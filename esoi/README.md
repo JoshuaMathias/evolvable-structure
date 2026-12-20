@@ -40,6 +40,11 @@ esoi_status, next_priority = ensure_structure(intent_specification, built_work, 
 best_implementations = optimize_intent(intent, intent_owner, switching_tier=switching_tier)
 outputs = operate_esoi(solution_name, call_inputs, call_parameters, context, switching_tier=switching_tier, confirmation_tier=confirmation_tier)
 next_step, intent = apply_framework(owner, current_focus, starting_point=starting_point)
+next_focus = understand_next_focus(recipient, intent, current_focus, scope=scope)
+chosen, arm = interpret_a_request(person, text, candidates, classifier=classifier, paid_ok=paid_ok)
+dependents, review = review_the_impact_of_a_change(change, why, change=change, why=why)
+material = import_existing_material(intent, source, intent=intent, source=source)
+components, configuration = retrofit_an_existing_project(path, intent, path=path, intent=intent)
 ```
 
 ## Running experiments
@@ -147,14 +152,20 @@ next_step, intent = apply_framework(owner, current_focus, starting_point=startin
   - **[Lasting progress](../implementations/python/esoi/SPECS.md#ideal-lasting-progress):** Progress over time comes from iterating on the same things. What is changed in a way that is useful the next time accumulates, and what is done only for now is done again.
   - **[Self-sustaining progress](../implementations/python/esoi/SPECS.md#ideal-self-evolving-structure):** Where it is clear how to improve and what the next highest priority improvement is, progress continues without further instruction.
   - **[Leveraged structure](../implementations/python/esoi/SPECS.md#ideal-declared-once):** Effort that builds on existing structure compounds, and effort that duplicates it divides. This holds wherever the advantages of what exists outweigh its disadvantages for the purpose at hand.
-- **Uses:** [Display specifications readably](../implementations/python/esoi/understanding/readable_specs/README.md), [Correct specifications in place](../implementations/python/esoi/understanding/specification_correction/README.md), [Review intents with their results](../implementations/python/esoi/understanding/review_tracker/README.md), [Select implementations by context](../implementations/python/esoi/runtime/implementation_selection/README.md), [Compare implementations by metric](../implementations/python/esoi/optimization/leaderboard/README.md), [Hold intent specifications](../implementations/python/esoi/structure/intent_registry/README.md), [Adopt solutions defined elsewhere](../implementations/python/esoi/structure/library_adoption/README.md), [Map parts to purposes](../implementations/python/esoi/structure/ownership_map/README.md), [Distribute guidance](../implementations/python/esoi/structure/skill_distribution/README.md), [Weigh structure against its cost](../implementations/python/esoi/structure/structure_budget/README.md), [Check the structure rules](../implementations/python/esoi/structure/structure_check/README.md), [Assess how a structure divides work](../implementations/python/esoi/structure/structure_quality/README.md), [Derive facts from what is built](../implementations/python/esoi/structure/intent_registry/specify_from_code/README.md), [Follow the specification template](../implementations/python/esoi/structure/intent_registry/template_sync/README.md)
+- **Uses:** [Display specifications readably](../implementations/python/esoi/understanding/readable_specs/README.md), [Correct specifications in place](../implementations/python/esoi/understanding/specification_correction/README.md), [Review intents with their results](../implementations/python/esoi/understanding/review_tracker/README.md), [Select implementations by context](../implementations/python/esoi/runtime/implementation_selection/README.md), [Compare implementations by metric](../implementations/python/esoi/optimization/leaderboard/README.md), [Hold intent specifications](../implementations/python/esoi/structure/intent_registry/README.md), [Evaluate a condition](../implementations/python/esoi/structure/intent_registry/README.md), [Adopt solutions defined elsewhere](../implementations/python/esoi/structure/library_adoption/README.md), [Map parts to purposes](../implementations/python/esoi/structure/ownership_map/README.md), [Distribute guidance](../implementations/python/esoi/structure/skill_distribution/README.md), [Weigh structure against its cost](../implementations/python/esoi/structure/structure_budget/README.md), [Check the structure rules](../implementations/python/esoi/structure/structure_check/README.md), [Assess how a structure divides work](../implementations/python/esoi/structure/structure_quality/README.md), [Label cases](../implementations/python/esoi/structure/intent_registry/label_cases/README.md), [Retire a specification](../implementations/python/esoi/structure/intent_registry/lifecycle/README.md), [Override a selection](../implementations/python/esoi/structure/intent_registry/lifecycle/README.md), [Record the latest interaction](../implementations/python/esoi/structure/intent_registry/record_the_latest_interaction/README.md), [Roll back a change](../implementations/python/esoi/structure/intent_registry/roll_back_a_change/README.md), [Derive facts from what is built](../implementations/python/esoi/structure/intent_registry/specify_from_code/README.md), [Follow the specification template](../implementations/python/esoi/structure/intent_registry/template_sync/README.md)
 - **Used by:** [Apply the framework](../implementations/python/esoi/README.md)
 - **Entry call:** `esoi.run("ensure-structure", '.')`
 - **Selected implementation:** **Structure Tools:** An open-source library of automation tools and documentation, applicable to any system and intent. It holds an intent's specifications as one network, with sub-intents arising as implementations of solutions. Each solution's specification is what stays stable for those who depend on it, its implementations are what may change, and its milestones give its priorities in order. It traces everything implemented to the solution it serves, verifies on each change that the network is whole and consistent against the structure's own rules, each stated with the risk it mitigates, and reports what falls short with the next action to take. It measures how well the structure divides its work and whether the structure is worth its cost, and lets an intent build on solutions defined under another intent instead of defining them again.
-- **Metric:** **[Measure evolvability](../implementations/python/esoi/SPECS.md#metric-for-ensure-structure):** Ensures a structure retains the benefits of its past as its intent changes, with as little human input as possible.
+- **Metric:** **[Measure evolvability](../implementations/python/esoi/SPECS.md#metric-for-ensure-structure-evolvability):** Ensures a structure retains the benefits of its past as its intent changes, with as little human input as possible.
   - **Formula:** No formula is written yet
   - **Measured by:**
     - **[Measure evolvability](../implementations/python/esoi/optimization/provide_measuring_solutions/measuring/SPECS.md#measure-evolvability):** Ensures a structure retains the benefits of its past as its intent changes, with as little human input as possible.
+- **Metric:** **[Measure structure completeness](../implementations/python/esoi/SPECS.md#metric-for-ensure-structure-structure-completeness):** Ensures everything people can do through a structure has a named handler at every step, with nothing ambiguous or contradictory.
+  - **Formula:** [(measure-structure-completeness, 1)]
+  - **Measured by:**
+    - **[Measure structure completeness](../implementations/python/esoi/optimization/provide_measuring_solutions/measuring/SPECS.md#measure-structure-completeness):** Ensures everything people can do through a structure has a named handler at every step, with nothing ambiguous or contradictory.
+    - **[Measure by an agent trial](../implementations/python/esoi/optimization/provide_measuring_solutions/measuring/SPECS.md#measure-by-agent-trial):** Ensures a trial that an AI can carry out is handed to one, with a fixed result form that is validated.
+    - **[Measure from a perspective](../implementations/python/esoi/optimization/provide_measuring_solutions/measuring/SPECS.md#measure-by-perspective):** Ensures everyone who applies a measuring solution is told from which perspective and by whom.
 
 ### [Optimize intent](../implementations/python/esoi/README.md) (`optimize-intent`)
 
@@ -194,7 +205,7 @@ next_step, intent = apply_framework(owner, current_focus, starting_point=startin
   - **[Unseen dependencies](../implementations/python/esoi/SPECS.md#prob-dependents-unaware-of-change):** Something changes, and the solutions that need to change their definition or implementation as a result are not known.
 - **Ideals:**
   - **[Scaled value](../implementations/python/esoi/SPECS.md#ideal-effortless-substitution):** The value of a contribution is the sum of all that benefits from it. A contribution made once, where many depend on it, can benefit them all.
-- **Uses:** [Hold intent specifications](../implementations/python/esoi/structure/intent_registry/README.md), [Measure implementations on real cases](../implementations/python/esoi/optimization/measurement_harness/README.md), [Compare implementations by metric](../implementations/python/esoi/optimization/leaderboard/README.md), [Assemble systems by interface](../implementations/python/esoi/runtime/assemble_by_name/README.md), [Verify dependent systems](../implementations/python/esoi/runtime/consumer_check/README.md), [Select implementations by context](../implementations/python/esoi/runtime/implementation_selection/README.md), [Reuse unchanged outputs](../implementations/python/esoi/runtime/reuse_outputs/README.md)
+- **Uses:** [Hold intent specifications](../implementations/python/esoi/structure/intent_registry/README.md), [Measure implementations on real cases](../implementations/python/esoi/optimization/measurement_harness/README.md), [Compare implementations by metric](../implementations/python/esoi/optimization/leaderboard/README.md), [Assemble systems by interface](../implementations/python/esoi/runtime/assemble_by_name/README.md), [Verify dependent systems](../implementations/python/esoi/runtime/consumer_check/README.md), [Select implementations by context](../implementations/python/esoi/runtime/implementation_selection/README.md), [Reuse unchanged outputs](../implementations/python/esoi/runtime/reuse_outputs/README.md), [Run a solution flow](../implementations/python/esoi/runtime/run_a_solution_flow/README.md)
 - **Used by:** [Apply the framework](../implementations/python/esoi/README.md)
 - **Entry call:** `esoi.run("operate-esoi", 'structure-check')`
 - **Selected implementation:** **ESOI Runtime:** An open-source library that a program uses while it runs, applicable to any software system and intent. Each use of a solution's interface is served the implementation selected as best, or the choice made for the context of that use. Whole systems are assembled from parts that state what they need as solutions' interfaces, in the order of those needs, and what each part requires of its environment is verified before anything runs. A system built on another's solutions verifies from its own side that it still depends on them soundly, and judges by its own metric each implementation they newly select.
@@ -217,11 +228,116 @@ next_step, intent = apply_framework(owner, current_focus, starting_point=startin
 - **Ideals:**
   - **[Rooted intention](../implementations/python/esoi/SPECS.md#ideal-adoptable-structure):** An intention is fulfilled through the structure beneath it. A foundation that is ready when an intention forms lets effort go to the intention itself, and where it is shared across intents it brings what was learned under the others.
   - **[Lasting progress](../implementations/python/esoi/SPECS.md#ideal-lasting-progress):** Progress over time comes from iterating on the same things. What is changed in a way that is useful the next time accumulates, and what is done only for now is done again.
-- **Uses:** [Communicate intent](../implementations/python/esoi/README.md), [Design the framework](../implementations/python/esoi/README.md), [Ensure structure](../implementations/python/esoi/README.md), [Optimize intent](../implementations/python/esoi/README.md), [Operate ESOI](../implementations/python/esoi/README.md), [Distribute guidance](../implementations/python/esoi/structure/skill_distribution/README.md), [Start where the owner is](../implementations/python/esoi/ui/start_where_owner_is/README.md), [Follow application steps](../implementations/python/esoi/ui/the_steps/README.md), [Define the intent](../implementations/python/esoi/ui/the_steps/define_the_intent/README.md), [Learn ESOI](../implementations/python/esoi/ui/the_steps/learn_esoi/README.md), [Write the implementations](../implementations/python/esoi/ui/the_steps/write_the_implementations/README.md)
+- **Uses:** [Communicate intent](../implementations/python/esoi/README.md), [Design the framework](../implementations/python/esoi/README.md), [Ensure structure](../implementations/python/esoi/README.md), [Optimize intent](../implementations/python/esoi/README.md), [Operate ESOI](../implementations/python/esoi/README.md), [Distribute guidance](../implementations/python/esoi/structure/skill_distribution/README.md), [Start where the owner is](../implementations/python/esoi/ui/start_where_owner_is/README.md), [Specify an integrated self](../implementations/python/esoi/ui/start_where_owner_is/README.md), [Follow application steps](../implementations/python/esoi/ui/the_steps/README.md), [Define the intent](../implementations/python/esoi/ui/the_steps/define_the_intent/README.md), [Learn ESOI](../implementations/python/esoi/ui/the_steps/learn_esoi/README.md), [Judge context sufficiency](../implementations/python/esoi/ui/the_steps/learn_esoi/README.md), [Write the implementations](../implementations/python/esoi/ui/the_steps/write_the_implementations/README.md)
 - **Entry call:** `esoi.run("apply-framework", '.')`
 - **Selected implementation:** **ESOI User Interface:** The intent is specified from its owner's own words through the framework's guidance and specification templates, each part first in its simplest form, and the open-source ESOI library then carries out what can be automated in each part. It displays and searches specifications, verifies that they stay connected to each other and to what is built, runs metrics by their cascading tiers, selects the best implementation, and serves that selection wherever the solution is used. Quest and AHOHS integrate ESOI as solutions in this sub-intent. Life Design and Quest creation are the interfaces to the starting point: Life Design is recommended first, after which Quest creation starts each new intention underneath the top intention it serves.
 - **Metric:** **[Measure application effort](../implementations/python/esoi/SPECS.md#metric-for-apply-the-framework):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
   - **Formula:** No formula is written yet
+  - **Measured by:**
+    - **[Measure application effort](../implementations/python/esoi/optimization/provide_measuring_solutions/measuring/SPECS.md#measure-adoption-effort):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
+
+### [Understand next focus](../implementations/python/esoi/README.md) (`understand-next-focus`)
+
+**Purpose:** Direct present attention where it's most useful.
+
+**Approach:** Take the recipient and the intent, find the next milestone of the intent's solutions and the first measurement toward it that this recipient can make, and return it as a solution interface to apply; choose by ESOI's ideals and metric, not by guess.
+
+**Out of scope:** Doing the focus (the recipient does it, through the solution returned); the entry for a person with no intent (start-where-owner-is).
+
+- **Problems:**
+  - **[Progress waits on people](../implementations/python/esoi/SPECS.md#prob-progress-waits-on-people):** Progress stops when no person is attending to it, because knowing what to improve next and whether a change is better depends on a person's instruction and review.
+  - **[Missing root structure](../implementations/python/esoi/SPECS.md#prob-structure-reinvented):** An intention is pursued with no root structure beneath it, so what its owner means, what already exists and has been built toward it, which way of achieving it is best, who depends on each contribution and what must wait for a person are known only as far as someone's attention holds them.
+- **Ideals:**
+  - **[Lasting progress](../implementations/python/esoi/SPECS.md#ideal-lasting-progress):** Progress over time comes from iterating on the same things. What is changed in a way that is useful the next time accumulates, and what is done only for now is done again.
+  - **[Rooted intention](../implementations/python/esoi/SPECS.md#ideal-adoptable-structure):** An intention is fulfilled through the structure beneath it. A foundation that is ready when an intention forms lets effort go to the intention itself, and where it is shared across intents it brings what was learned under the others.
+- **Entry call:** No entry declared
+- **Selected implementation:** **[esoi next](../implementations/python/esoi/SPECS.md#understand-next-focusesoi-next):** The command line `esoi next [solution / intent / milestone id]` is the interface: it finds the subject, its first milestone not met, and the first measurement toward it, and prints it, with --json for an AI. No code changes for this specification.
+- **Metric:** **[Measure intent fidelity](../implementations/python/esoi/SPECS.md#metric-for-understand-next-focus):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
+  - **Formula:** [(measure-intent-fidelity, 1)]
+  - **Measured by:**
+    - **[Measure intent fidelity](../implementations/python/esoi/optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
+
+### [Interpret a request](../implementations/python/esoi/README.md) (`interpret-a-request`)
+
+**Purpose:** Take a request in the person's own words to the act or solution it means, without ESOI reading the words.
+
+**Approach:** Give the text and the candidates to the caller's classifier, accept only an answer that names a candidate, and otherwise ask one question whose choices are exact commands.
+
+**Application question:** Which of these do you mean?
+
+**Out of scope:** Understanding the words (the classifier's), and doing what the request asks (the chosen act's).
+
+- **Problems:**
+  - **[Progress waits on people](../implementations/python/esoi/SPECS.md#prob-progress-waits-on-people):** Progress stops when no person is attending to it, because knowing what to improve next and whether a change is better depends on a person's instruction and review.
+- **Ideals:**
+  - **[Rooted intention](../implementations/python/esoi/SPECS.md#ideal-adoptable-structure):** An intention is fulfilled through the structure beneath it. A foundation that is ready when an intention forms lets effort go to the intention itself, and where it is shared across intents it brings what was learned under the others.
+- **Entry call:** No entry declared
+- **Selected implementation:** None selected
+- **Metric:** **[Measure the share of tries that turned out right](../implementations/python/esoi/SPECS.md#metric-for-interpret-a-request):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+  - **Formula:** [(measure-success-share, 1)]
+  - **Measured by:**
+    - **[Measure the share of tries that turned out right](../implementations/python/esoi/optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+
+### [Review the impact of a change](../implementations/python/esoi/README.md) (`review-the-impact-of-a-change`)
+
+**Purpose:** Make sure what depends on a specification is looked at when it changes.
+
+**Approach:** Walk the links from the changed specification to what depends on it, nearest first, record a review on each dependent solution and intent with why, and close each with what was decided.
+
+**Application question:** Which specification changed, and why?
+
+**Out of scope:** Deciding what to change in a dependent, and the change itself.
+
+- **Problems:**
+  - **[Unseen dependencies](../implementations/python/esoi/SPECS.md#prob-dependents-unaware-of-change):** Something changes, and the solutions that need to change their definition or implementation as a result are not known.
+- **Ideals:**
+  - **[Lasting progress](../implementations/python/esoi/SPECS.md#ideal-lasting-progress):** Progress over time comes from iterating on the same things. What is changed in a way that is useful the next time accumulates, and what is done only for now is done again.
+- **Entry call:** No entry declared
+- **Selected implementation:** None selected
+- **Metric:** **[Measure the share of tries that turned out right](../implementations/python/esoi/SPECS.md#metric-for-review-the-impact-of-a-change):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+  - **Formula:** [(measure-success-share, 1)]
+  - **Measured by:**
+    - **[Measure the share of tries that turned out right](../implementations/python/esoi/optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+
+### [Import existing material](../implementations/python/esoi/README.md) (`import-existing-material`)
+
+**Purpose:** Bring what already exists into an intent as material to specify from, without writing specifications for the owner.
+
+**Approach:** Split the document at blank lines, keep each paragraph as knowledge on the intent with its source, and write no specification.
+
+**Application question:** Which document, for which intent?
+
+**Out of scope:** Proposing problems, ideals or solutions from the material (a model or the owner), and importing code (retrofit).
+
+- **Problems:**
+  - **[Missing root structure](../implementations/python/esoi/SPECS.md#prob-structure-reinvented):** An intention is pursued with no root structure beneath it, so what its owner means, what already exists and has been built toward it, which way of achieving it is best, who depends on each contribution and what must wait for a person are known only as far as someone's attention holds them.
+- **Ideals:**
+  - **[Rooted intention](../implementations/python/esoi/SPECS.md#ideal-adoptable-structure):** An intention is fulfilled through the structure beneath it. A foundation that is ready when an intention forms lets effort go to the intention itself, and where it is shared across intents it brings what was learned under the others.
+- **Entry call:** No entry declared
+- **Selected implementation:** None selected
+- **Metric:** **[Measure application effort](../implementations/python/esoi/SPECS.md#metric-for-import-existing-material):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
+  - **Formula:** [(measure-adoption-effort, 1)]
+  - **Measured by:**
+    - **[Measure application effort](../implementations/python/esoi/optimization/provide_measuring_solutions/measuring/SPECS.md#measure-adoption-effort):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
+
+### [Retrofit an existing project](../implementations/python/esoi/README.md) (`retrofit-an-existing-project`)
+
+**Purpose:** Give a project that is already built the minimum structure to start applying ESOI, without guessing what its parts are for.
+
+**Approach:** Write only what is missing: a clean configuration, an empty intent file and one component per top-level folder with its path and no role, and say what the owner and a model must supply.
+
+**Application question:** Which project, already built?
+
+**Out of scope:** In-depth retrofit: what the code is for and which solution each part serves.
+
+- **Problems:**
+  - **[Missing root structure](../implementations/python/esoi/SPECS.md#prob-structure-reinvented):** An intention is pursued with no root structure beneath it, so what its owner means, what already exists and has been built toward it, which way of achieving it is best, who depends on each contribution and what must wait for a person are known only as far as someone's attention holds them.
+- **Ideals:**
+  - **[Rooted intention](../implementations/python/esoi/SPECS.md#ideal-adoptable-structure):** An intention is fulfilled through the structure beneath it. A foundation that is ready when an intention forms lets effort go to the intention itself, and where it is shared across intents it brings what was learned under the others.
+- **Entry call:** No entry declared
+- **Selected implementation:** None selected
+- **Metric:** **[Measure application effort](../implementations/python/esoi/SPECS.md#metric-for-retrofit-an-existing-project):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
+  - **Formula:** [(measure-adoption-effort, 1)]
   - **Measured by:**
     - **[Measure application effort](../implementations/python/esoi/optimization/provide_measuring_solutions/measuring/SPECS.md#measure-adoption-effort):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
 
@@ -235,6 +351,11 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - **[Structure Tools](../implementations/python/esoi/structure/README.md)** (sub-intent): ESOI projects automatically benefit from ESOI standards.
 - **[ESOI User Interface](../implementations/python/esoi/ui/README.md)** (sub-intent): The experience of intent owners is optimized through a wealth of solutions that are automatically fit to their present moment.
 - **[Pragmatic Understanding](../implementations/python/esoi/understanding/README.md)** (sub-intent): An intent specification provides a full picture of the intent from every angle necessary to delegate its fulfilment.
+- **[Understand next focus](../implementations/python/esoi/README.md)** (solution with implementations and parts below it): Direct present attention where it's most useful.
+- **[Interpret a request](../implementations/python/esoi/README.md)** (solution with implementations and parts below it): Take a request in the person's own words to the act or solution it means, without ESOI reading the words.
+- **[Review the impact of a change](../implementations/python/esoi/README.md)** (solution with implementations and parts below it): Make sure what depends on a specification is looked at when it changes.
+- **[Import existing material](../implementations/python/esoi/README.md)** (solution with implementations and parts below it): Bring what already exists into an intent as material to specify from, without writing specifications for the owner.
+- **[Retrofit an existing project](../implementations/python/esoi/README.md)** (solution with implementations and parts below it): Give a project that is already built the minimum structure to start applying ESOI, without guessing what its parts are for.
 
 ## Specification files
 

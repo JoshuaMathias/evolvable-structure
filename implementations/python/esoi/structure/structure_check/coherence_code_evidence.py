@@ -166,7 +166,7 @@ class Code:
         self.modules: Dict[str, Set[str]] = defaultdict(set)
         for row in implementations:
             module = self.module_of(artifacts.code_of(row))
-            if module:
+            if module and row.get("solution_id"):   # a row of a file with no solution_id column names no solution to map
                 self.modules[row["solution_id"]].add(module)
         for m, text in self.source.items():
             for sid in re.findall(r"@implementation\(\s*[\"']([\w.-]+)[\"']", text):

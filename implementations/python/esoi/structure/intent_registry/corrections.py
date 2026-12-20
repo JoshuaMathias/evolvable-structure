@@ -148,3 +148,9 @@ def from_git(config: Config, ident: str, since: str, until: str = "", by: str = 
             pairs.append(dict(spec_id=ident, kind=kind_of(found, field, template), field=field, before=before, after=after, date=date, by=by,
                               before_by="ai", source=source or f"git {since}..{until or 'HEAD'}"))
     return pairs, ""
+
+
+def event(config: Config, ident: str, kind: str, what: str, before: str, after: str, by: str = "person", source: str = "") -> int:
+    """Record that an esoi command wrote something to a specification that is not a person's change over earlier text (an add, a move, a retirement, a grouping): ``field`` is `(added)`, `(moved)`,
+    `(retired)` or `(grouped)`, so `esoi rollback ID` can undo it."""
+    return record(config, [dict(spec_id=ident, kind=kind, field=what, before=before, after=after, date=datetime.date.today().isoformat(), by=by, before_by="", source=source or what.strip("()"))])

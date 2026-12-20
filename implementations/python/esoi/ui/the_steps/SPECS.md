@@ -8,7 +8,7 @@
 
 ### prob-no-order-to-follow
 
-<!-- esoi-base: name=5161d148 description=c9577597 who_has_it=56d8e985 significance=97ac054a impediment=702d4c56 constraints=0efc30a7 workarounds=1d47baea solution_ids=17513b0b ideal_ids=c97a8476 parent_problem_ids=1749fd6d -->
+<!-- esoi-base: name=5161d148 description=c9577597 who_has_it=56d8e985 significance=97ac054a impediment=702d4c56 constraints=0efc30a7 workarounds=1d47baea solution_ids=477f4e0c ideal_ids=c97a8476 parent_problem_ids=1749fd6d -->
 
 **Name:** No order to follow
 
@@ -27,6 +27,7 @@
 **Solution ids:**
 - [the-steps](#the-steps) (Follow application steps)
 - [start-where-owner-is](../start_where_owner_is/SPECS.md#start-where-owner-is) (Start where the owner is)
+- [specify-integrated-self](../start_where_owner_is/SPECS.md#specify-integrated-self) (Specify an integrated self)
 
 **Ideal ids:**
 - [ideal-followable-process](#ideal-followable-process) (Evident next step)

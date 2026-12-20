@@ -300,11 +300,14 @@ def render(page: PageData, index: Index, template, chosen: Dict[str, Any], tree:
     title = (index.names.get(here.ident) if here else "") or page.folder.name
     lines = [f"# Specifications of {page.folder.name}", "", f"**{title}**" if here else "", INTRO, ""]
     lines += navigation(page, index, tree)
+    bare = here is not None and not any(in_group(s, k) for s in page.sections for k in ("problem", "ideal", "solution"))   # a new intent: its three headings are shown empty
     for kind in TITLES:
         mine = [s for s in page.sections if in_group(s, kind)]
-        if not mine:
+        if not mine and not (bare and kind in ("problem", "ideal", "solution")):
             continue
         lines += [f"## {TITLES[kind]}", ""]
+        if not mine:
+            lines += ["None yet.", ""]
         if kind == "solution" and here and owned_solutions:
             lines += solution_summary(page, index, owned_solutions, chosen)
         for s in mine:

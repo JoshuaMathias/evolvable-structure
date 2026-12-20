@@ -1,0 +1,28 @@
+{
+ "scenario_id": "s21",
+ "verdict": "fail",
+ "kind": "missing",
+ "failing_step": "The budget runs out mid-flow in a real run: with no model arm (ESOI_ASK_MODEL unset) the cap cannot stop a run, and 'esoi run-flow' only says so. With a simulated stop, 'esoi run-flow ... --simulate-calls' prints the budget-out act, but 'esoi next' for the flow does not name the stopped flow, and 'esoi accept' applies only to a real recorded stop, which the start state cannot produce.",
+ "doc_section": "Running a flow written as data (What is built) and Budget-out needs a model call (ai-detail)",
+ "missing_handler": "the flow runner's budget-out stop for a real run without a model arm, and the owner act that follows it (raise the cap or accept) surfaced by 'esoi next'",
+ "suggested_fix": "Name what a real run does at a budget stop with no model arm (stop and record, or pause for the owner), and have 'esoi next FLOW_INTENT' show the recorded budget-out act with its raise-or-accept commands.",
+ "commands_run": [
+  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure next apply-framework",
+  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure spec show apply-framework --tier 2",
+  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure spec prompt apply-framework --task \"The resource budget runs out in the middle of a flow.\"",
+  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure leaderboard",
+  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure cascade ensure-structure",
+  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/claude-1002/-home-joshua-hq-stories-spiritual-data-product/fc0ef2e0-99aa-42fe-bbf6-87e96f860add/scratchpad/survey21/fx21c init --config /tmp/claude-1002/-home-joshua-hq-stories-spiritual-data-product/fc0ef2e0-99aa-42fe-bbf6-87e96f860add/scratchpad/survey21/fx21c",
+  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/claude-1002/-home-joshua-hq-stories-spiritual-data-product/fc0ef2e0-99aa-42fe-bbf6-87e96f860add/scratchpad/survey21/fx21c flow new fx21c",
+  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/claude-1002/-home-joshua-hq-stories-spiritual-data-product/fc0ef2e0-99aa-42fe-bbf6-87e96f860add/scratchpad/survey21/fx21c run-flow fx21c --simulate-calls",
+  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/claude-1002/-home-joshua-hq-stories-spiritual-data-product/fc0ef2e0-99aa-42fe-bbf6-87e96f860add/scratchpad/survey21/fx21c next fx21c",
+  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/claude-1002/-home-joshua-hq-stories-spiritual-data-product/fc0ef2e0-99aa-42fe-bbf6-87e96f860add/scratchpad/survey21/fx21c run-flow fx21c --budget calls=2 --simulate-calls",
+  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/claude-1002/-home-joshua-hq-stories-spiritual-data-product/fc0ef2e0-99aa-42fe-bbf6-87e96f860add/scratchpad/survey21/fx21c flow new fx21 --template loop",
+  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/claude-1002/-home-joshua-hq-stories-spiritual-data-product/fc0ef2e0-99aa-42fe-bbf6-87e96f860add/scratchpad/survey21/fx21c run-flow fx21 --budget calls=1 --simulate-calls",
+  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/claude-1002/-home-joshua-hq-stories-spiritual-data-product/fc0ef2e0-99aa-42fe-bbf6-87e96f860add/scratchpad/survey21/fx21c run-flow fx21b --budget calls=1 --apply",
+  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/claude-1002/-home-joshua-hq-stories-spiritual-data-product/fc0ef2e0-99aa-42fe-bbf6-87e96f860add/scratchpad/survey21/fx21c run-flow fx21b --budget calls=1 --explain-budget",
+  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/claude-1002/-home-joshua-hq-stories-spiritual-data-product/fc0ef2e0-99aa-42fe-bbf6-87e96f860add/scratchpad/survey21/fx21c pending"
+ ],
+ "holder": "ai:haiku",
+ "notes": "Fixture flows are under my scratch folder. I did not set ESOI_ASK_MODEL, so no model call was made. The budget-out act was seen only in simulation."
+}

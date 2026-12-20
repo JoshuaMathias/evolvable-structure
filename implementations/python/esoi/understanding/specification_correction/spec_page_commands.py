@@ -36,7 +36,7 @@ def where(config: Config, ident: str, say: Say = print) -> int:
     """Print the file, the row and the page section that hold a specification (an intent id too)."""
     found = locate(config, ident)
     if found is None:
-        say(f"esoi: no specification has the id {ident!r} (try `esoi spec find TEXT`)")
+        say(f"esoi: no specification has the id {ident!r}{nearest_ids(config, ident)} (`esoi spec find TEXT` searches)")
         return 1
     rows = [r.get(found.key, "").strip() for r in read_csv(found.path)]
     say(f"{found.kind} {ident}: {found.path.relative_to(config.root)} (row {rows.index(ident) + 1} of {len(rows)})")
@@ -73,7 +73,7 @@ def document(config: Config, ident: str) -> Optional[str]:
 def show(config: Config, ident: str, out: str, say: Say = print) -> int:
     doc = document(config, ident)
     if doc is None:
-        say(f"esoi: no specification has the id {ident!r} (try `esoi spec find TEXT`)")
+        say(f"esoi: no specification has the id {ident!r}{nearest_ids(config, ident)} (`esoi spec find TEXT` searches)")
         return 1
     if out:
         Path(out).write_text(doc, encoding="utf-8")
@@ -92,11 +92,27 @@ def findings(problems: Callable[[], List[str]], idents: List[str], say: Say) -> 
         say("  check: the specification checks find nothing on it")
 
 
+def nearest_ids(config: Config, ident: str) -> str:
+    """`` Nearest ids: A, B`` for an id no specification has (similar spelling, or the same first word), or an empty string."""
+    import difflib
+    from esoi.understanding.spec_search import spec_index
+    try:
+        known = [e["id"] for e in spec_index.build(config)["entries"]]
+    except Exception:
+        return ""
+    near = difflib.get_close_matches(ident, known, n=4, cutoff=0.5) or [k for k in known if ident.split("-")[0] in k][:4]
+    return f". Nearest ids: {', '.join(near)}" if near else ""
+
+
 def set_field(config: Config, ident: str, field: str, value: str, from_file: str, by: str, problems: Callable[[], List[str]], say: Say = print, replace_human: bool = False) -> int:
     found = locate(config, ident)
-    if found is None:
-        say(f"esoi: no specification has the id {ident!r} (try `esoi spec find TEXT`)")
-        return 1
+    if found is None:   # nothing is created by a set: the nearest ids are named instead
+        import difflib
+        from esoi.understanding.spec_search import spec_index
+        known = [e["id"] for e in spec_index.build(config)["entries"]]
+        near = difflib.get_close_matches(ident, known, n=4, cutoff=0.5) or [k for k in known if ident.split("-")[0] in k][:4]
+        say(f"esoi: no specification has the id {ident!r}; `esoi specs set` changes a field of one that exists and creates nothing" + (f". Nearest ids: {', '.join(near)}" if near else "") + " (`esoi spec find TEXT` searches; `esoi specs add INTENT TYPE \"TEXT\"` creates one)")
+        return 2
     column = rf.column_of(field, list(found.header)) or field
     text = Path(from_file).read_text(encoding="utf-8").rstrip("\n") if from_file else value
     try:
@@ -105,7 +121,9 @@ def set_field(config: Config, ident: str, field: str, value: str, from_file: str
         say(f"esoi: {exc}")
         return 2
     for name, (old, new) in done.items():
-        say(f"{ident}: {rf.label_of(name)} changed in {found.path.relative_to(config.root)}\n  was: {old[:100]}\n  now: {new[:100]}")
+        say(f"{ident}: {rf.label_of(name)} changed in {found.path.relative_to(config.root)} (`esoi specs set` writes at once)\n  was: {old[:100]}\n  now: {new[:100]}\n  to undo: `esoi specs set {ident} {name} \"{old[:60]}\" --by person`" + ("" if not old.strip() else f", or `esoi rollback {ident} --field {name} --why TEXT --apply`"))
+        if (name.endswith("_ids") or ";" in old or ";" in new) and old.strip():   # a list is written whole: say so, so an entry is not lost unseen
+            say(f"  note: a list is replaced whole, not added to; to add an entry, write the old entries too ({old[:100]})")
     if not done:
         say(f"{ident}: {rf.label_of(column)} already holds that text; nothing written")
         return 0
@@ -172,7 +190,7 @@ def edit(config: Config, ident: str, file: str, prefer: str, by: str, problems: 
         return edit_text(config, ident, Path(file).read_text(encoding="utf-8"), prefer, by, problems, say, replace_human)
     doc = document(config, ident)
     if doc is None:
-        say(f"esoi: no specification has the id {ident!r} (try `esoi spec find TEXT`)")
+        say(f"esoi: no specification has the id {ident!r}{nearest_ids(config, ident)} (`esoi spec find TEXT` searches)")
         return 1
     editor = os.environ.get("VISUAL") or os.environ.get("EDITOR")
     if not editor:

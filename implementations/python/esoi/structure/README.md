@@ -43,12 +43,18 @@ Each solution as a function call: inputs by position, parameters by name, output
 
 ```python
 specification_network = intent_registry(intent, specifications, specification_location=specification_location)
+result, names_read, findings = evaluate_a_condition(expression, values, ...)
 unresolved_references, root_descriptions = library_adoption(adopting_solutions, library_specifications, libraries=libraries, library_locations=library_locations)
 part_ownership, solution_parts = ownership_map(parts, groups, built_parts=built_parts)
 shared_copies, installed_copy = skill_distribution(author_guidance, maintenance_location, source=source, shared_files=shared_files, private_content=private_content)
 cost_returned, unreturning_elements = structure_budget(elements, change_costs, prevented_mistakes)
 departures = structure_check(intent, rules=rules, rule_settings=rule_settings)
 quality_number, quality_scores, flagged_qualities, worst_places = structure_quality(built_work, specifications, tests, change_history, structure=structure, history_read=history_read, tightened_limits=tightened_limits)
+sheet, correction = label_cases(component, case, value, component=component, case=case, field=field, value=value, why=why, by=by)
+archived, links = retire_a_specification(id, into, why, id=id, into=into, why=why)
+selected, record = override_a_selection(solution, implementation, why, solution=solution, implementation=implementation, why=why)
+record, answer = record_the_latest_interaction(person, act, choice, focus=focus, store=store)
+restored, record = roll_back_a_change(id, field, why, id=id, field=field, why=why, by=by)
 unspecified_facts, written_specifications = specify_from_code(built_work, specifications, specification_location=specification_location)
 field_lists, mismatch_report = template_sync(templates, template_location=template_location)
 ```
@@ -67,7 +73,7 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
 - **[Rules unjustified](structure_budget/SPECS.md#prob-rules-unjustified):** A rule is kept with no account of the mistake that justified it or of what it has prevented since, so whether it still earns its place cannot be told.
 - **[Structure rules decay](structure_check/SPECS.md#prob-structure-rules-decay):** The rules a structure depends on are followed by whoever knows them and broken by whoever comes next, and each departure goes unnoticed until others have built on it.
 - **[Scope and modularity drift](structure_quality/SPECS.md#prob-scope-and-modularity-drift):** A structure that was divided well when it was made loses its shape as it is added to: parts take on more than one purpose, grow beyond what can be understood whole, repeat each other, and come to depend on one another's insides.
-- and 3 more: all 13 are in [intent_registry/specify_from_code/SPECS.md](intent_registry/specify_from_code/SPECS.md#problems)
+- and 8 more: all 18 are in [intent_registry/label_cases/SPECS.md](intent_registry/label_cases/SPECS.md#problems)
 
 **Ideals**
 
@@ -116,6 +122,29 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
   - **Measured by:**
     - **[Measure implementations on real cases](../optimization/measurement_harness/README.md):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
       - **Parameters:** Cases: an intent's solutions with the two places a person starts from, what is built and the intent's entry, and the number of steps allowed. Pass rule: a solution passes when its specification is found within the steps allowed from both starts and is kept in one place only; arrangements compete on the share passed. Ensures: Ensures anyone working on a part of an intent reaches the specification of that part, and from any specification reaches what fulfills it. Limits: At the offline tier it reads only what an arrangement shows, so whether a person finds a specification sooner, and whether they can tell whose words it holds, are seen only in the tiers where readers look. A specification can be reached and still be wrong.
+
+### [Evaluate a condition](intent_registry/README.md) (`evaluate-a-condition`)
+
+**Purpose:** Let a flow, a cascade and a milestone state a condition once and get the same exact answer everywhere.
+
+**Approach:** Check a pure Python expression against an allowlist, bind its named values, evaluate it, and return the result with the names it read.
+
+**Application question:** What must be true, and which named values does it read?
+
+**Out of scope:** Where the values come from, caching, and what is done with the result.
+
+- **Problems:**
+  - **[Reach of a change unknown](SPECS.md#prob-change-reach-unknown):** When an intent changes, what the change touches among everything specified and built is not known.
+  - **[Short-lived work](../SPECS.md#prob-work-does-not-last):** What is built to finish the task at hand serves only that task: when the purpose changes it is rebuilt or stands in the way, so effort does not accumulate into progress over time.
+- **Ideals:**
+  - **[Leveraged structure](../SPECS.md#ideal-declared-once):** Effort that builds on existing structure compounds, and effort that duplicates it divides. This holds wherever the advantages of what exists outweigh its disadvantages for the purpose at hand.
+- **Used by:** [Ensure structure](../README.md)
+- **Entry call:** No entry declared
+- **Selected implementation:** None selected
+- **Metric:** **[Measure the share of tries that turned out right](intent_registry/SPECS.md#metric-for-evaluate-a-condition):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+  - **Formula:** [(measure-success-share, 1)]
+  - **Measured by:**
+    - **[Measure the share of tries that turned out right](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
 ### [Adopt solutions defined elsewhere](library_adoption/README.md) (`library-adoption`)
 
@@ -286,6 +315,117 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
     - **[Rate a measure's specification](../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating/README.md):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
       - **Parameters:** Measure: the metric of a solution whose implementations may call an AI, one at a time (the metrics named under Measures metric ids). Role: what its solution needs. Rater: the intent owner. Scale: the metric-fit scale (the measure-rating arm metric-fit), one question of validity, a level from 0 to 1. Was the solution Metric fit (measure-solution-consideration-fit), now only these parameters. Purpose: Ensures the metric of a solution whose implementations may call an AI measures what that solution needs, as its intent owner judges it. Approach: Rate one metric at a time on one question of validity, from the intent owner's judgement of its design and of what its runs have covered, as a level from 0 to 1. Measures of success: The share of the listed metrics rated by their intent owner, and the agreement of a second rater with the owner on the level given to a sample of them. Limitations: It is one judgement at one time, of the metric's design and of what its runs have covered. It runs no case itself, so a fault that shows only when implementations are scored is not seen.
 
+### [Label cases](intent_registry/label_cases/README.md) (`label-cases`)
+
+**Purpose:** Let the people who know say what is right in a metric's cases, apart from the labels written first.
+
+**Approach:** Show each case's label and whether a person has looked at it, and record a person's correction or confirmation with where their words are.
+
+**Application question:** Which case, and is its label right?
+
+**Out of scope:** Deciding what is right (the person's), and measuring an implementation against labels (Check answers against labels).
+
+- **Problems:**
+  - **[Labels unverified](intent_registry/label_cases/SPECS.md#prob-labels-unverified):** The cases a metric scores are labelled once, often by the same AI that is measured, and nobody has looked at whether the labels are right, so the number it gives may measure the labels' mistakes.
+- **Ideals:**
+  - **[Optimized human value](../SPECS.md#ideal-review-by-metric):** An intent owner's most practical value may be at any part of a structure, to optimize a system's intended outcomes. An optimized structure makes it more likely for the greatest value opportunities to be at the root metric.
+- **Used by:** [Ensure structure](../README.md)
+- **Entry call:** No entry declared
+- **Selected implementation:** None selected
+- **Metric:** **[Measure the share of tries that turned out right](intent_registry/label_cases/SPECS.md#metric-for-label-cases):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+  - **Formula:** [(measure-success-share, 1)]
+  - **Measured by:**
+    - **[Measure the share of tries that turned out right](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+
+### [Retire a specification](intent_registry/lifecycle/README.md) (`retire-a-specification`)
+
+**Purpose:** Let a specification that is no longer wanted, or is a duplicate, leave use without losing why.
+
+**Approach:** Mark it archived with the date and the reason, and for a merge point every link to it at the specification that takes its place.
+
+**Application question:** What is retired, into what, and why?
+
+**Out of scope:** Deciding that two specifications are duplicates (the owner's, or the finder's).
+
+- **Problems:**
+  - **[Obsolete specification keeps steering](intent_registry/lifecycle/SPECS.md#prob-obsolete-specification-steers):** A specification no one wants any more stays in the structure, so it keeps being found, offered as a focus and chosen as an answer, and steers work toward what was dropped.
+  - **[Duplicate solution](../SPECS.md#prob-duplicate-solution):** A new solution is added that duplicates an existing one.
+- **Ideals:**
+  - **[Leveraged structure](../SPECS.md#ideal-declared-once):** Effort that builds on existing structure compounds, and effort that duplicates it divides. This holds wherever the advantages of what exists outweigh its disadvantages for the purpose at hand.
+- **Used by:** [Ensure structure](../README.md)
+- **Entry call:** No entry declared
+- **Selected implementation:** None selected
+- **Metric:** **[Measure the share of tries that turned out right](intent_registry/lifecycle/SPECS.md#metric-for-retire-a-specification):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+  - **Formula:** [(measure-success-share, 1)]
+  - **Measured by:**
+    - **[Measure the share of tries that turned out right](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+
+### [Override a selection](intent_registry/lifecycle/README.md) (`override-a-selection`)
+
+**Purpose:** Let the owner choose an implementation the metric did not select, and keep the choice and why.
+
+**Approach:** Write the owner's choice as the selected implementation, record who chose and why, and say how to stop the metric switching it back.
+
+**Application question:** Which implementation do you choose over the metric's, and why?
+
+**Out of scope:** Deciding whether the owner is right (the metric and the owner's reasons are the judges).
+
+- **Problems:**
+  - **[Decision not the owner's](intent_registry/lifecycle/SPECS.md#prob-decision-not-owners):** The metric picks the implementation that runs, and the owner who knows something it does not has no way to choose another that is kept and explained, so the decision is not theirs.
+- **Ideals:**
+  - **[Optimized human value](../SPECS.md#ideal-review-by-metric):** An intent owner's most practical value may be at any part of a structure, to optimize a system's intended outcomes. An optimized structure makes it more likely for the greatest value opportunities to be at the root metric.
+- **Used by:** [Ensure structure](../README.md)
+- **Entry call:** `esoi next SOLUTION`
+- **Selected implementation:** None selected
+- **Metric:** **[Reproduce results from kept records](intent_registry/lifecycle/SPECS.md#metric-for-override-a-selection):** Ensures a result describes the implementation as those who depend on the solution experience it, and can be produced again by anyone.
+  - **Formula:** [(measure-provenance-completeness, 1)]
+  - **Measured by:**
+    - **[Reproduce results from kept records](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-provenance-completeness):** Ensures a result describes the implementation as those who depend on the solution experience it, and can be produced again by anyone.
+
+### [Record the latest interaction](intent_registry/record_the_latest_interaction/README.md) (`record-the-latest-interaction`)
+
+**Purpose:** Keep what was last offered to a person, and what became of it, so nothing is asked twice and one authorized answer closes an act for everyone.
+
+**Approach:** Record each act offered to a person key with the digest of the specifications it rests on; accept an answer by choice id only while that digest holds; close the act for everyone on the first authorized answer.
+
+**Application question:** Who is asking (a key you supply), and which of the offered acts are you answering?
+
+**Out of scope:** The conversation, the words, and who the person is (the caller's); interpreting free text.
+
+- **Problems:**
+  - **[Asked twice or answered stale](intent_registry/record_the_latest_interaction/SPECS.md#prob-asked-twice-or-stale):** A person is asked the same question again, or answers a question about specifications that have since changed, so effort is repeated and answers are applied to what they were not about.
+- **Ideals:**
+  - **[Lasting progress](../SPECS.md#ideal-lasting-progress):** Progress over time comes from iterating on the same things. What is changed in a way that is useful the next time accumulates, and what is done only for now is done again.
+- **Used by:** [Ensure structure](../README.md)
+- **Entry call:** No entry declared
+- **Selected implementation:** None selected
+- **Metric:** **[Measure the share of tries that turned out right](intent_registry/record_the_latest_interaction/SPECS.md#metric-for-record-the-latest-interaction):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+  - **Formula:** [(measure-success-share, 1)]
+  - **Measured by:**
+    - **[Measure the share of tries that turned out right](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+
+### [Roll back a change](intent_registry/roll_back_a_change/README.md) (`roll-back-a-change`)
+
+**Purpose:** Put a specification back to what it said before a person's change, with why recorded.
+
+**Approach:** Step one change back through the recorded corrections of the field, refuse when the text changed since, and record who rolled back and why; where nothing is recorded give the git commands to read the earlier text.
+
+**Application question:** Which specification and field, and why back?
+
+**Out of scope:** Undoing a selection or a link (they have no recorded history here), and any git write.
+
+- **Problems:**
+  - **[Change cannot be undone](intent_registry/roll_back_a_change/SPECS.md#prob-change-cannot-be-undone):** A change to a specification that turns out wrong cannot be put back by anyone except by reading the history of the files, so people avoid changing or lose what was right.
+- **Ideals:**
+  - **[Lasting progress](../SPECS.md#ideal-lasting-progress):** Progress over time comes from iterating on the same things. What is changed in a way that is useful the next time accumulates, and what is done only for now is done again.
+- **Used by:** [Ensure structure](../README.md)
+- **Entry call:** No entry declared
+- **Selected implementation:** None selected
+- **Metric:** **[Reproduce results from kept records](intent_registry/roll_back_a_change/SPECS.md#metric-for-roll-back-a-change):** Ensures a result describes the implementation as those who depend on the solution experience it, and can be produced again by anyone.
+  - **Formula:** [(measure-provenance-completeness, 1)]
+  - **Measured by:**
+    - **[Reproduce results from kept records](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-provenance-completeness):** Ensures a result describes the implementation as those who depend on the solution experience it, and can be produced again by anyone.
+
 ### [Derive facts from what is built](intent_registry/specify_from_code/README.md) (`specify-from-code`)
 
 **Purpose:** Spare those who specify an intent from restating what is already stated by what is built.
@@ -338,6 +478,7 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
 This intent is implemented by the sub-intents and solutions below it; each shows whether it goes deeper.
 
 - **[Hold intent specifications](intent_registry/README.md)** (solution with implementations and parts below it): Hold an intent's specifications as one source of truth for all who work on it.
+- **[Evaluate a condition](intent_registry/README.md)** (solution with implementations and parts below it): Let a flow, a cascade and a milestone state a condition once and get the same exact answer everywhere.
 - **[Adopt solutions defined elsewhere](library_adoption/README.md)** (solution with implementations): Let an intent build on solutions defined elsewhere while specifying only what is its own.
 - **[Map parts to purposes](ownership_map/README.md)** (solution with implementations): Give every part of what is built a known purpose.
 - **[Distribute guidance](skill_distribution/README.md)** (solution with implementations): Deliver an author's current guidance, whole and safe, to all who would apply it.
@@ -347,7 +488,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ## Specification files
 
-- Specifications beside the code: [implementations/python/esoi/structure/intent_registry](intent_registry/README.md), [implementations/python/esoi/structure/library_adoption](library_adoption/README.md), [implementations/python/esoi/structure/ownership_map](ownership_map/README.md), [implementations/python/esoi/structure/skill_distribution](skill_distribution/README.md), [implementations/python/esoi/structure/structure_budget](structure_budget/README.md), [implementations/python/esoi/structure/structure_check](structure_check/README.md), [implementations/python/esoi/structure/structure_quality](structure_quality/README.md), [implementations/python/esoi/structure/intent_registry/specify_from_code](intent_registry/specify_from_code/README.md), [implementations/python/esoi/structure/intent_registry/template_sync](intent_registry/template_sync/README.md)
+- Specifications beside the code: [implementations/python/esoi/structure/intent_registry](intent_registry/README.md), [implementations/python/esoi/structure/library_adoption](library_adoption/README.md), [implementations/python/esoi/structure/ownership_map](ownership_map/README.md), [implementations/python/esoi/structure/skill_distribution](skill_distribution/README.md), [implementations/python/esoi/structure/structure_budget](structure_budget/README.md), [implementations/python/esoi/structure/structure_check](structure_check/README.md), [implementations/python/esoi/structure/structure_quality](structure_quality/README.md), [implementations/python/esoi/structure/intent_registry/label_cases](intent_registry/label_cases/README.md), [implementations/python/esoi/structure/intent_registry/lifecycle](intent_registry/lifecycle/README.md), [implementations/python/esoi/structure/intent_registry/record_the_latest_interaction](intent_registry/record_the_latest_interaction/README.md), [implementations/python/esoi/structure/intent_registry/roll_back_a_change](intent_registry/roll_back_a_change/README.md), [implementations/python/esoi/structure/intent_registry/specify_from_code](intent_registry/specify_from_code/README.md), [implementations/python/esoi/structure/intent_registry/template_sync](intent_registry/template_sync/README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 - Specifications: [intent.csv](intent.csv), [problems.csv](problems.csv), [ideals.csv](ideals.csv)
 - This intent's solutions, problems and ideals are kept in the folders beside the code listed above; `esoi specs where ID` names the file of any specification

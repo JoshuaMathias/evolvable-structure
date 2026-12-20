@@ -10,6 +10,19 @@ from esoi import command_table
 
 def run_init(config, args: argparse.Namespace) -> int:
     from esoi.standards.the_standard.interface import init
+    target = Path(args.dir)
+    named = getattr(args, "config", None)
+    if str(args.dir) == "." and named:   # `esoi --config DIR init`: DIR is the folder to write into (never its parent)
+        target = Path(named)
+        if not target.is_dir():
+            print(f"esoi: {named} is not a folder that exists: create it first (`mkdir`), or name it as `esoi init DIR`", file=sys.stderr)
+            return 2
+    args.dir = str(target)
+    if args.no_example:
+        from esoi.standards.the_standard.scaffold import init_bare
+        init_bare(Path(args.dir), args.force)
+        print("next: add the first intent with `esoi intent add NAME --vision TEXT --apply`, then `esoi next`")
+        return 0
     init(Path(args.dir), args.package, args.force)
     print("next: write the top intent (the name and vision statement in intent.csv say why your project exists), "
           "git init && git add . && git commit, then `esoi run greet_a_person --impl live --record` and `esoi check --strict`")
@@ -87,16 +100,40 @@ def spec_index_action(args: argparse.Namespace, index) -> int:
     return 0
 
 
-def spec_related_action(args: argparse.Namespace, index) -> int:
+#: Names a person meets in an act or in a scenario that are not specification ids, and the specification that holds each: the name is found by what it is called, not by its id.
+ACT_ALIASES = {"advance-solution": "understand-next-focus", "advance-a-solution": "understand-next-focus", "advance": "understand-next-focus",
+               "run-flow": "run-a-solution-flow", "flow-outcome": "run-a-solution-flow", "flow-with-conditions": "run-a-solution-flow", "recover": "run-a-solution-flow",
+               "keep-an-artifact-current": "specification-writing", "place-intent": "solution-placement",
+               "interpret-request": "start-where-owner-is", "owner-unavailable": "understand-next-focus", "form-metric": "keep-metric-record", "new-metric": "keep-metric-record", "write-code": "override-a-selection", "add-problem": "specification-writing", "budget-out": "run-a-solution-flow", "limit-reached": "run-a-solution-flow", "owners-disagree": "solution-placement", "waiting-for-person": "run-a-solution-flow", "review-after-change": "review-the-impact-of-a-change", "entry": "start-where-owner-is", "life-design": "specify-integrated-self"}
+
+
+def did_you_mean(index, target: str) -> str:
+    """The ids that look like a name no specification has: an act or scenario name (``ACT_ALIASES``), a close spelling, or ids sharing its words."""
+    import difflib
+    ids = [e["id"] for e in index["entries"]]
+    close = difflib.get_close_matches(target, ids, n=3, cutoff=0.6)
+    words = {w for w in target.lower().replace("_", "-").split("-") if len(w) > 3}
+    shared = [i for i in ids if words and len(words & set(i.lower().split("-"))) >= 1][:3]
+    found = list(dict.fromkeys(([ACT_ALIASES[target]] if target in ACT_ALIASES and ACT_ALIASES[target] in ids else []) + close + shared))
+    return f"; did you mean: {', '.join(found)}? (`esoi spec show ID --tier 2`)" if found else "; `esoi spec find TEXT` finds one by its words"
+
+
+def spec_related_action(args: argparse.Namespace, index, config) -> int:
     """``esoi spec related``: the specifications linked to a specification, with the step and link that reach each."""
     from esoi.understanding.spec_search import spec_index
     try:
         hits = spec_index.related(index, args.target, args.depth, max(args.k, 1))
     except KeyError:
-        print(f"esoi: no specification {args.target!r}", file=sys.stderr)
+        print(f"esoi: no specification {args.target!r} in {config.root} (a project's own specifications are read with --config <its folder>){did_you_mean(index, args.target)}", file=sys.stderr)
         return 1
     by_id = {e["id"]: e for e in index["entries"]}
     print("\n".join(f"{spec_index.line(by_id[h['id']])}  (step {h['depth']} via {h['via']})" for h in hits))
+    acts = sorted(a for a, sid in ACT_ALIASES.items() if sid == args.target and a not in ("advance", "advance-a-solution", "entry", "recover"))
+    if acts:   # the acts `esoi next` returns that this specification carries out
+        print(f"acts of {args.target} that `esoi next` returns: {', '.join(acts)} (`esoi next SOLUTION_ID` names the one that applies and its exact command)")
+        for act in acts:
+            if act in ACT_COMMANDS:
+                print(f"  {act}: `{ACT_COMMANDS[act]}`")
     return 0
 
 
@@ -104,9 +141,13 @@ def spec_show_action(config, args: argparse.Namespace, index) -> int:
     """``esoi spec show``: one specification at the asked tier."""
     from esoi.understanding.spec_search import spec_index
     try:
-        print(spec_index.show(config, index, args.target, args.tier))
+        target = args.target
+        if spec_index.get(index, target) is None and ACT_ALIASES.get(target) and spec_index.get(index, ACT_ALIASES[target]) is not None:   # an act's name resolves to the specification that carries it out
+            print(f"({target} is an act `esoi next` returns; it is carried out by {ACT_ALIASES[target]})")
+            target = ACT_ALIASES[target]
+        print(spec_index.show(config, index, target, args.tier))
     except KeyError:
-        print(f"esoi: no specification {args.target!r}", file=sys.stderr)
+        print(f"esoi: no specification {args.target!r} in {config.root} (a project's own specifications are read with --config <its folder>){did_you_mean(index, args.target)}", file=sys.stderr)
         return 1
     return 0
 
@@ -122,7 +163,7 @@ def spec_prompt_action(config, args: argparse.Namespace) -> int:
     try:
         made = solution_prompt.prompt(network, args.target, args.task, solution_prompt.budget_of(config, args.budget), knowledge=args.knowledge)
     except KeyError:
-        print(f"esoi: no solution {args.target!r}", file=sys.stderr)
+        print(f"esoi: no solution {args.target!r} in {config.root} (a prompt is for a solution; `esoi spec show {args.target}` says what it is, if anything; a project's own are read with --config <its folder>)", file=sys.stderr)
         return 1
     print(json.dumps(made, indent=1) if args.json else made["text"])
     return 0
@@ -181,9 +222,14 @@ def run_knowledge(config, args: argparse.Namespace) -> int:
         print("applied" if args.apply else "dry run: add --apply to write")
         return 0
     if args.action == "add":
+        if not args.apply:   # a dry run, like every other command that writes a specification
+            where = args.solution or args.intent
+            word = args.kind or "knowledge"
+            print(f"would add {'an' if word[0] in 'aeiou' else 'a'} {word} item" + (f" on {where}" if where else "") + f": {args.claim!r} (source: {args.source or 'none'}); add --apply to write it")
+            return 0
         try:
             found, created = knowledge.add(config, {"claim": args.claim, "kind": args.kind, "source": args.source,
-                                                    "solution_ids": [args.solution] if args.solution else [], "expiration": args.expiration,
+                                                    "solution_ids": [args.solution or args.intent] if (args.solution or args.intent) else [], "expiration": args.expiration,
                                                     "perspective": args.perspective, "context": args.context})
         except ValueError as exc:
             print(f"esoi: {exc}", file=sys.stderr)
@@ -191,7 +237,7 @@ def run_knowledge(config, args: argparse.Namespace) -> int:
         print(f"{'added' if created else 'already held'} {found}")
         return 0
     for item in knowledge.all_items(config):
-        if not args.solution or args.solution in item["solution_ids"]:
+        if not (args.solution or args.intent) or (args.solution or args.intent) in item["solution_ids"]:
             print(knowledge.line(item))
     return 0
 
@@ -212,11 +258,117 @@ def run_spec(config, args: argparse.Namespace) -> int:
         print(f"esoi: spec {args.action} needs a {'specification id' if args.action == 'show' else 'use case text'}", file=sys.stderr)
         return 2
     if args.action == "find":
+        from esoi.understanding.find_applicable_solution import find_applicable
+        from esoi.understanding.find_applicable_solution.lexical_finder import lexical_finder
+        try:
+            find_applicable.adopted()
+        except find_applicable.FinderNotAdopted:   # no finder adopted: the default lexical one answers, and says so
+            find_applicable.adopt(lexical_finder)
+            print("(no finder is adopted: the default lexical finder ranks by shared words; the hub of hubs' finding is better)")
         print(spec_index.render_scan(index, spec_index.find_specs(index, args.target, args.k, args.expand)))
         return 0
     if args.action == "related":
-        return spec_related_action(args, index)
+        return spec_related_action(args, index, config)
     return spec_show_action(config, args, index)
+
+
+POOR_MATCH = 0.5   # below this likelihood a candidate is shown, but the create act is offered with it
+
+
+ACT_COMMANDS = {"owners-disagree": 'esoi place INTENT --solution ID --by NAME --apply   (a placement), or esoi disagree SPEC_ID FIELD --answer "TEXT" --by NAME --apply   (a field); esoi place INTENT --show / esoi disagree SPEC_ID lists the answers', "new-metric": 'esoi new metric SOLUTION_ID "WHAT IT MEASURES, as a share or a count" --apply   (then: esoi metric compose SOLUTION_ID --use METRIC_A:0.6,METRIC_B:0.4 --apply)', "form-metric": 'esoi new metric SOLUTION_ID "WHAT IT MEASURES, as a share or a count" --apply   (or: esoi specs add INTENT metric "TEXT" --solution SOLUTION_ID --apply); then, to combine other metrics with weights: esoi metric compose SOLUTION_ID --use METRIC_A:0.6,METRIC_B:0.4 --apply',
+                "write-code": "esoi new implementation SOLUTION_ID NAME --apply", "add-problem": 'esoi specs add INTENT problem "WHAT GOES WRONG WITHOUT IT" --apply'}
+
+
+def route_by_act(text: str, found: list):
+    """An act `esoi next` returns is named in a request when every word of its name is there, or a word that means the same (owners-disagree: collaborators who disagree): its solution is raised to the top
+    with the act named, so the request reaches the command that handles it. One rule for every act; the words come from the act's own name and the shared synonym table."""
+    from esoi.understanding.find_applicable_solution.lexical_finder import stems
+    wanted = stems(text)
+    hits = []
+    for act, sid in ACT_ALIASES.items():
+        words = [w for w in act.split("-") if w not in ("or", "of", "the", "a", "an", "to", "and")]
+        if len(words) >= 2 and all(stems(w) <= wanted or stems(w) & wanted for w in words):
+            hits.append((act, sid))
+    named: dict = {}
+    for act, sid in hits:
+        named.setdefault(sid, []).append(act)
+    for sid, act_names in named.items():   # one entry for a solution, naming every act of it the request names
+        found = [dict(c) for c in found if c["id"] != sid]
+        found.insert(0, {"id": sid, "likelihood": 0.7, "adapting_parameter": "", "act": act_names[0], "acts": act_names})
+    return found, hits
+
+
+def with_vocabulary(config, entries: list) -> list:
+    """Each solution entry with ``vocab``: the words of its description, usage notes, inputs, outputs and effects and of its implementations' descriptions (where the commands it carries are written), so a
+    request in the words of how it is used finds it. The same rule for every solution; nothing is written per request."""
+    from esoi.structure.intent_registry import registry as registry_module
+    loaded = registry_module.load(config)
+    impls: dict = {}
+    for r in loaded.implementations:
+        impls.setdefault(r.get("solution_id", ""), []).append(" ".join(str(r.get(k, "")) for k in ("name", "description", "advantages")))
+    rows = {r.get("solution_id", ""): r for r in loaded.every_solution()}
+    out = []
+    for e in entries:
+        row = rows.get(e["id"])
+        if row is None or e.get("kind") != "solution":
+            out.append(e)
+            continue
+        acts = " ".join(a.replace("-", " ") for a, sid in ACT_ALIASES.items() if sid == e["id"])   # the acts `esoi next` returns that this solution carries out
+        vocab = " ".join([str(row.get(k, "")) for k in ("description", "usage_notes", "inputs", "outputs", "effects", "measures_of_success")] + impls.get(e["id"], []) + [acts])
+        out.append(dict(e, vocab=vocab, command_bearing="esoi " in vocab))
+    return out
+
+
+def run_find_unguarded(config, args: argparse.Namespace) -> int:
+    """``esoi find TEXT``: candidate solutions of this project for a job in its own words, best first; with none, the next act (create one by the Specify loop)."""
+    import json
+    from esoi.understanding.find_applicable_solution import find_applicable
+    from esoi.understanding.find_applicable_solution.lexical_finder import NO_CANDIDATE_BELOW, lexical_finder
+    from esoi.understanding.spec_search import spec_index
+    index = spec_index.build(config)
+    from esoi.understanding.solution_consideration.knowledge import archived_ids
+    retired = archived_ids(config)
+    index = dict(index, entries=[e for e in index["entries"] if e["id"] not in retired])   # a retired specification is not offered as a candidate
+    index = dict(index, entries=with_vocabulary(config, index["entries"]))
+    adopted = True
+    try:
+        finder = find_applicable.adopted()
+    except find_applicable.FinderNotAdopted:
+        finder, adopted = lexical_finder, False
+    found = [c for c in find_applicable.find(index["entries"], args.text, count=args.k, finder=finder) if c["likelihood"] >= NO_CANDIDATE_BELOW]
+    found, acts_hit = route_by_act(args.text, found)
+    known_ids = {e["id"] for e in index["entries"]}
+    found = [c for c in found if c["id"] in known_ids]   # an act's solution that this project does not have is not offered
+    by_id = {e["id"]: e for e in index["entries"]}
+    top = next((e["id"] for e in index["entries"] if e["kind"] == "intent" and not e.get("refs")), "") or next((e["id"] for e in index["entries"] if e["kind"] == "intent"), "")
+    nothing = {"kind": "create-solution", "applies": "specification-writing", "parameters": {"specification_type": "solutions"},
+               "command": f'esoi specs add {top or "INTENT_ID"} solution "{args.text}"', "holder": {"type": "", "name": ""},
+               "text": f"no solution of this project does this yet: create one through the Specify loop. Dry run: `esoi specs add {top or 'INTENT_ID'} solution \"{args.text}\"` (add --apply to write), then `esoi next NEW_SOLUTION_ID` (the id `specs add` prints) names the field to fill in"}
+    how = ("the adopted finder" if adopted else "the default lexical finder (it ranks by words shared with each solution's name, purpose and approach; it cannot tell that different words mean the same thing, and the hub of hubs' finding is better; adopt one with ESOI_FINDER=module:function)")
+    from esoi.understanding.find_applicable_solution.lexical_finder import stems
+    life = bool(stems(args.text) & {"life", "area", "balanc", "whole", "health"} - {"health"}) or "my life" in args.text.lower()   # wording about a life, its areas or balance is Life Design: the integrated self
+    life_route = 'esoi intent design NAME --vision "WHAT YOU WANT YOUR LIFE TO BE" --areas "A;B;C" --apply   (a dry run without --apply; --seed writes a labelled default of four areas)'
+    by_entry = {e["id"]: e for e in index["entries"]}
+    top = found[0] if found else None
+    clear = bool(top) and by_entry.get(top["id"], {}).get("command_bearing") and top["likelihood"] >= 0.25 and (len(found) < 2 or top["likelihood"] - found[1]["likelihood"] >= 0.1)   # a command-bearing top hit well ahead of the rest counts
+    poor = not found or (max(c["likelihood"] for c in found) < POOR_MATCH and not clear)   # a poor match is not an answer: the way to create one is named beside the candidates
+    nothing["new_solution_dry_run"] = f'esoi new solution SOLUTION_ID'
+    nothing["new_intention_dry_run"] = f'esoi intent add NAME --vision "{args.text}"'
+    if args.json:
+        print(json.dumps({"finder": "adopted" if adopted else "lexical", "candidates": found, "act": nothing if poor else None, "otherwise": nothing, "poor_match": poor, "life_design": life_route if life else None}, indent=1))
+        return 0
+    print(f"candidates for {args.text!r}, found by {how}:")
+    for c in found:
+        print(f"  {c['likelihood']:.2f}  {c['id']}: {by_id[c['id']].get('title', '')}" + (f"  (handled by the act `{c['act']}`: `esoi next INTENT_OR_SOLUTION_ID` returns it" + (f"; the command: `{ACT_COMMANDS[c['act']]}`" if c["act"] in ACT_COMMANDS else " with its exact command") + ")" if c.get("act") else ""))
+    if not found:
+        print("  none")
+    if life:
+        print(f"This is about a life, its areas or its balance: that is Life Design (Specify an integrated self). Run: `{life_route}`")
+    if poor:
+        print(("" if not found else f"the best match is below {POOR_MATCH:.2f}, so it is probably not what you want. ") + nothing["text"].rstrip(". ") +
+              f". Or: a new solution with code, `{nothing['new_solution_dry_run']}` (a dry run; add --apply), or a new intention, `{nothing['new_intention_dry_run']}` (a dry run; add --apply). "
+              "Which fits is for you or a model to choose; ESOI reads no words.")
+    return 0
 
 
 def projects_init(projects, home, args: argparse.Namespace) -> int:
@@ -285,6 +437,7 @@ def run_projects(config, args: argparse.Namespace) -> int:
 TABLE = """
 init | needs_config=False | scaffold a passing example repository
     dir | nargs=? default=. |
+    --no-example | action=store_true | for a project that is not software: write only esoi.toml and an empty esoi/intent.csv (no example solution, code or evaluation folder)
     --package | default= | the package name (default: the folder name)
     --force | action=store_true | overwrite files that exist
 skill | | the public copy of the author's skill
@@ -349,9 +502,14 @@ consider | | one generated prompt per solution a change, candidate or request co
     --knowledge | default=candidates choices=candidates,ranked,none | knowledge items beside each prompt for your retrieval, ranked into it, or none
     --no-stale | action=store_true | skip the check of which results describe older code (faster)
     --cache | default=None | read the index from this file when the specifications have not changed, else rebuild it there
+find | | candidate solutions of this project for a job in its own words, best first; with none, the act that creates one
+    text | | the job, in its own words
+    -k | dest=k type=int default=5 | how many candidates at most
+    --json | action=store_true | the candidates and the act as data
 knowledge | | knowledge specifications: one row per piece of knowledge, linked to solutions (knowledge.csv beside problems.csv)
     action | choices=list,add,migrate,cards |
     --solution | default= | list, add: the solution; cards: the solution whose cards to export
+    --intent | default= | add: attach the item to an intent instead (what exists already for a project under way, before any solution exists); list: only this intent's
     --claim | default= | add: what is known, in one sentence
     --kind | default= | add: a chosen assumption, a best guess (the default), evidence, a theory, a perspective or a lesson
     --source | default= | add: where it comes from, written result:<component>/<arm>@<date>, url:<address> grade <A-D>, person:<who>, <date>: "<words>", or mistake:<id>
@@ -375,3 +533,11 @@ docs | needs_config=False | the four-category docs standard, and the wiki genera
 def register(sub) -> None:
     """Add this container's sub-commands to the ``esoi`` parser."""
     command_table.register(sub, TABLE, globals(), {"skill": {"needs_config": lambda args: args.action != "install"}})
+
+
+def run_find(config, args: argparse.Namespace) -> int:
+    try:
+        return run_find_unguarded(config, args)
+    except (ValueError, KeyError, TypeError, OSError, ImportError) as error:
+        print(f"esoi: find could not do that: {error} ({type(error).__name__})", file=sys.stderr)
+        return 2

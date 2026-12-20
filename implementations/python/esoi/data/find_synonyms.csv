@@ -1,0 +1,14 @@
+group,words
+owners,owner;owners;collaborator;collaborators;co-owner;coowner;teammate;teammates;colleague;partner;person;people;members
+disagree,disagree;disagreement;differ;differs;different;conflict;dispute;contradict;clash;disagrees;differently
+budget,budget;cap;limit;quota;allowance;spend;spending;cost;calls;tokens;money;seconds
+stops,stop;stops;halt;halts;halfway;midway;exhausted;runs-out;out;exceeded;passes;past;reached;reach;hit
+flow,flow;workflow;pipeline;steps;step;loop;loops;condition;conditions;sequence;repeat
+label,label;labels;labelled;mark;marking;annotate;reviewer;review;reviews;verify;check;correct
+undo,rollback;rolled;undo;revert;reverts;restore;back
+away,away;absent;unavailable;leave;holiday;vacation;travelling;sick;ill;trip
+existing,existing;legacy;already;inherited;brownfield;imported;import;bring
+retire,retire;retired;obsolete;duplicate;duplicates;merge;merged;deprecate;drop
+find,find;search;locate;discover;match;lookup
+new,new;create;add;start;begin;scaffold
+belong,belong;belongs;place;placed;placement;parent;under;connect;connected

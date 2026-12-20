@@ -61,13 +61,27 @@ def parse_code_shas(cell: str) -> Dict[str, str]:
     return {entry: sha for entry, _, sha in (part.rpartition("@") for part in (cell or "").split(";") if "@" in part)}
 
 
+def unversioned_digest(config: Config) -> str:
+    """A short digest of the measured code and the evaluation folder (not the results logs), for a project that is not under git."""
+    import hashlib
+    skip = {str(config.results), str(config.per_case), str(config.runs_log)}
+    digest = hashlib.sha256()
+    for entry in list(own_code_paths(config)) + [config.evaluation_dir]:
+        base = Path(config.root) / entry
+        for path in sorted(base.rglob("*") if base.is_dir() else [base]):
+            rel = str(path.relative_to(config.root)) if path.is_file() and path.is_relative_to(config.root) else ""
+            if rel and "__pycache__" not in rel and rel not in skip and not rel.endswith((".pyc", "results.csv", "per_case.csv", "runs.csv")):
+                digest.update(rel.encode() + path.read_bytes())
+    return digest.hexdigest()[:10]
+
+
 def current_sha(config: Config, component: str = "", impl: str = "") -> str:
     """The short commit, suffixed ``-dirty`` when the measured code has uncommitted changes (the results log itself is not the
     code under test). With a component and arm, only uncommitted changes to what that arm measures under the repository's
     staleness rule count (``esoi.optimization.when_metrics_are_run.know_what_a_result_measures.staleness``)."""
     sha = git(config, "rev-parse", "--short", "HEAD")
     if not sha:
-        return sha
+        return "unversioned:" + unversioned_digest(config)   # no git here: the measured code is identified by a digest of its files
     if component and impl and ownership_index.rule_for(config) != "repo_wide":
         return sha + ("-dirty" if staleness.dirty_counts(config, component, impl) else "")
     if git(config, "status", "--porcelain", "--untracked-files=no", "--", *own_code_paths(config),

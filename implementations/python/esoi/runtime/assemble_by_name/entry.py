@@ -25,6 +25,7 @@ set raises ``Pending``, whose lines (and structured ``reasons``) name exactly wh
 from __future__ import annotations
 
 import inspect
+import json
 import os
 from dataclasses import replace
 from pathlib import Path
@@ -90,6 +91,23 @@ def run(target: Any, input: Any = None, *, assembler: Any, environ: Optional[Map
     call_context.framework()   # resolved once for this call, whatever the caller is (an outer using_framework block keeps its own)
     handle_only = not isinstance(target, str)
     env, sid, chosen = prepare(assembler, solution_of(assembler, target) if handle_only else target, environ, arms)
+    if not handle_only:
+        try:
+            answer = run_one(assembler, sid, env, chosen, input, options, provided, lock, handle_only)
+            from esoi.runtime.run_a_solution_flow import run_records
+            run_records.resolve_failures(sid)   # a run that works closes the failures of earlier runs of it
+            return answer
+        except Exception as error:   # a failed run is kept as a record, and `esoi next` returns the way back; the error still reaches the caller
+            from esoi.runtime.run_a_solution_flow import run_records
+            if not isinstance(error, (EntryError, Pending)) and not os.environ.get("ESOI_IN_ENTRY_CHECK"):   # the entry check runs every example to see whether it answers: its failures are findings (S37), not failures of a person's run
+                run_records.record_failure(sid, chosen.get(sid, ""), input, error, where="esoi.run")
+            raise
+    return run_one(assembler, sid, env, chosen, input, options, provided, lock, handle_only)
+
+
+def run_one(assembler: Any, sid: str, env: Mapping[str, str], chosen: Mapping[str, str], input: Any, options: Optional[Mapping[str, Any]], provided: Optional[Mapping[str, Any]],
+            lock: Any, handle_only: bool) -> Any:
+    """The part of ``run`` after the target is resolved (``run`` records a failure around it)."""
     entry = declared(assembler, sid)
     if entry is None:
         raise EntryError(f"{sid} declares no interface: declare it with @solution({sid!r}, kind=..., entry=...) on a Protocol or "
@@ -97,9 +115,46 @@ def run(target: Any, input: Any = None, *, assembler: Any, environ: Optional[Map
     if handle_only:
         return build_handle(assembler, sid, env, chosen, options, provided, lock)
     if not inspect.isclass(entry.interface):     # a function solution is its own entry
-        return run_function(assembler, sid, entry, env, chosen, input)
+        scope = next(one.scope for one in assembler.chain() if selection_registry.REGISTRY.get((one.scope, sid)) is entry)
+        return kept_answer(sid, entry, input, chosen, options, env, lambda: declare.resolve(sid, chosen.get(sid), environ=env, scope=scope),
+                           lambda: run_function(assembler, sid, entry, env, chosen, input))
     handle = interface_handle(assembler, sid, entry, env, chosen, (options, provided, lock))
-    return handle if entry.kind == "store" and input is None else entry_answer(sid, entry, handle, input)
+    if entry.kind == "store" and input is None:
+        return handle
+    return kept_answer(sid, entry, input, chosen, options, env, lambda: getattr(handle, entry.entry), lambda: entry_answer(sid, entry, handle, input))
+
+
+LAST: dict = {"reused": False}   # whether the latest ``run`` was served from a kept output (read it right after the call)
+
+
+def kept_answer(sid: str, entry: Any, input: Any, chosen: Mapping[str, str], options: Optional[Mapping[str, Any]], env: Mapping[str, str],
+                implementation: Callable[[], Any], compute: Callable[[], Any]) -> Any:
+    """The answer of an ``event`` or ``evaluate`` solution, kept: the same solution, implementation version, input and parameters (the arms chosen, the
+    options and the interpretive framework) are answered from the kept output (``esoi.runtime.reuse_outputs.reuse``); a changed input, parameter or implementation computes
+    again and replaces it. ``ESOI_REUSE=never`` turns it off, and an answer that is not JSON data is returned without being kept."""
+    from esoi.runtime.reuse_outputs import reuse
+    LAST["reused"] = False
+    if entry.kind not in ("event", "evaluate") or (env.get("ESOI_REUSE", "") or "").strip().lower() == "never":
+        return compute()
+    try:
+        method = implementation()
+        owner = getattr(method, "__self__", None)
+        arm = f"{type(owner).__module__}.{type(owner).__qualname__}" if owner is not None else f"{getattr(method, '__module__', '')}.{getattr(method, '__qualname__', '')}"
+        parameters = {"arms": dict(chosen), "arm": arm, "options": dict(options or {}), "framework": repr(call_context.framework())}   # the arm that runs is part of the key
+        version = reuse.version_of(method, type(owner) if owner is not None else method)   # and so is the code of its module (and of its class's module)
+        found = reuse.lookup(sid, input, parameters, version, "always")
+    except (TypeError, ValueError):
+        return compute()
+    if found["reused"]:
+        LAST["reused"] = True
+        return found["outputs"]
+    outputs = compute()
+    try:
+        json.dumps(outputs)
+    except (TypeError, ValueError):
+        return outputs
+    reuse.record(sid, input, parameters, version, outputs)
+    return outputs
 
 
 def interface_handle(assembler: Any, sid: str, entry: Any, env: Mapping[str, str], chosen: Mapping[str, str], rest: tuple) -> Any:

@@ -268,7 +268,7 @@
 - [measure-structure-cost-against-catches](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-structure-cost-against-catches) (Measure structure return for cost)
 
 **Parent metric ids:**
-- [metric-evolvability](../../SPECS.md#metric-for-ensure-structure)
+- [metric-evolvability](../../SPECS.md#metric-for-ensure-structure-evolvability)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 

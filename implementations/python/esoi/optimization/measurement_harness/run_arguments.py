@@ -14,10 +14,11 @@ from esoi.structure.intent_registry.config import Config
 def build_parser(component: str) -> argparse.ArgumentParser:
     """The argument parser of one component's run."""
     ap = argparse.ArgumentParser(prog=f"esoi run {component}", description=f"Evaluate the {component} component on its own.")
-    ap.add_argument("--impl", required=True, help="implementation name (impls/<name>.py) or module:build")
+    ap.add_argument("--impl", required=True, help="implementation name (impls/<name>.py) or module:build (left out, `esoi run COMPONENT` runs the selected one: see `esoi select`)")
     ap.add_argument("--only", default=None, help="comma-separated case ids")
     ap.add_argument("--failed", action="store_true",
                     help="run only the cases whose latest run (of this implementation, on these cases) failed; cannot be combined with --only or --sample")
+    ap.add_argument("--fallback", action="store_true", help="with no --impl, when the selected implementation has no code (or only the stub `esoi new implementation` wrote), run the one the code declares instead of refusing")
     ap.add_argument("--keep-going", action="store_true",
                     help="run past a failing case; without it an unrecorded run stops at the first failure so the implementation can be improved at once")
     ap.add_argument("--fresh", action="store_true",

@@ -46,7 +46,7 @@
 
 ### prob-swappable-needs-ceremony
 
-<!-- esoi-base: name=375cde8f description=e589e9b0 who_has_it=da1ab261 significance=c64c47ca impediment=7a4ef5e3 constraints=766066da workarounds=16eb75f2 solution_ids=e5780f1a ideal_ids=31cf60cb parent_problem_ids=6b2c3d7d -->
+<!-- esoi-base: name=375cde8f description=e589e9b0 who_has_it=da1ab261 significance=c64c47ca impediment=7a4ef5e3 constraints=766066da workarounds=16eb75f2 solution_ids=bd7cf2b6 ideal_ids=31cf60cb parent_problem_ids=6b2c3d7d -->
 
 **Name:** Replaceability mistimed
 
@@ -65,6 +65,7 @@
 **Solution ids:**
 - [implementation-selection](implementation_selection/SPECS.md#implementation-selection) (Select implementations by context)
 - [assemble-by-name](assemble_by_name/SPECS.md#assemble-by-name) (Assemble systems by interface)
+- [run-a-solution-flow](run_a_solution_flow/SPECS.md#run-a-solution-flow) (Run a solution flow)
 
 **Ideal ids:**
 - [ideal-effortless-substitution](../SPECS.md#ideal-effortless-substitution) (Scaled value)

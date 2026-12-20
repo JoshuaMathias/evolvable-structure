@@ -1,0 +1,17 @@
+{
+ "scenario_id": "s13",
+ "verdict": "pass",
+ "holder": "ai:haiku",
+ "commands_run": [
+  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure next apply-framework",
+  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure retire start-where-owner-is --why \"duplicates specify-integrated-self\"",
+  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure retire --help"
+ ],
+ "checks": [
+  {
+   "command": "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config FRESH retire start-where-owner-is --why \"duplicates specify-integrated-self\"",
+   "expect": "would retire (add --apply and --why TEXT to write) solution start-where-owner-is: archived = 2026-12-20: retired"
+  }
+ ],
+ "notes": "Retire (dry run) names the consequences and the archived marker; retire has no --into here, which is the merge case (s09). Apply was not run on the repository."
+}

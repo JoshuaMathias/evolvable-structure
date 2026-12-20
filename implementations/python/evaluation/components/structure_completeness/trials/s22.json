@@ -1,0 +1,22 @@
+{
+  "scenario_id": "s22",
+  "verdict": "pass",
+  "commands_run": [
+    "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/esoi-empty-kvvf1gri next",
+    "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/esoi-empty-kvvf1gri next --prompt \"I want to learn ESOI\"",
+    "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure learn",
+    "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure learn \"ESOI\""
+  ],
+  "checks": [
+    {
+      "command": "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure next --prompt \"I want to learn ESOI\"",
+      "expect": "esoi learn"
+    },
+    {
+      "command": "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure learn",
+      "expect": "Topics ESOI can explain"
+    }
+  ],
+  "holder": "ai:haiku",
+  "notes": "Novice route: next on the empty fixture gives the entry act (Start where the owner is); next --prompt matches 'learn' by shared words and prints esoi learn; esoi learn lists the six specification types and 17 principles. Defect: the prompt output says ESOI reads none of the words and then says it matched by shared words. learn ESOI is refused (ESOI is not a topic)."
+}

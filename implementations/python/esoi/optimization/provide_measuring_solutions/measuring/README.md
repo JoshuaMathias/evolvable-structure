@@ -30,6 +30,9 @@ current_streak, longest_streak = measure_daily_streak(days, done_definition=done
 reached, reached_on = measure_outcome_by_date(evidence, outcome=outcome, deadline=deadline)
 part_likelihoods, verdict, questions = measure_field_rating(field_definition, value, sufficient_line=sufficient_line)
 share, perspectives_missing = measure_perspective_coverage(subject, perspectives_listed, subject=subject, perspectives=perspectives)
+measure_structure_completeness()
+measure_by_agent_trial()
+measure_by_perspective(perspective=perspective, holder=holder)
 owner_rating, ordering_disagreements = metric_refinement(metric_specification, solution_specification, ordered_implementations, metric=metric, rating_scale=rating_scale)
 ```
 
@@ -272,6 +275,44 @@ owner_rating, ordering_disagreements = metric_refinement(metric_specification, s
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
 
+### [Measure structure completeness](SPECS.md#measure-structure-completeness) (`measure-structure-completeness`)
+
+**Purpose:** Ensures everything people can do through a structure has a named handler at every step, with nothing ambiguous or contradictory.
+
+**Approach:** Have an agent that has only the repository walk each scenario through the structure with its real next command and specifications, and count the scenarios in which every step has a named handler and nothing is ambiguous or contradictory.
+
+**Application question:** Which scenarios define everything people can do, and which flow is each walked through?
+
+**Out of scope:** Whether a handler does its work well, and whether the scenarios cover everything people will do.
+
+- **Used by:** [Provide measuring solutions](../README.md)
+- **Entry call:** No entry declared
+- **Selected implementation:** None selected
+
+### [Measure by an agent trial](SPECS.md#measure-by-agent-trial) (`measure-by-agent-trial`)
+
+**Purpose:** Ensures a trial that an AI can carry out is handed to one, with a fixed result form that is validated.
+
+**Approach:** Print one self-contained brief for the agent, have it submit its result in a fixed form, reject a malformed result with how to fix it, and score the stored results.
+
+**Application question:** Which trial is handed to the agent, and in which form does it return its result?
+
+- **Used by:** [Provide measuring solutions](../README.md)
+- **Entry call:** No entry declared
+- **Selected implementation:** None selected
+
+### [Measure from a perspective](SPECS.md#measure-by-perspective) (`measure-by-perspective`)
+
+**Purpose:** Ensures everyone who applies a measuring solution is told from which perspective and by whom.
+
+**Approach:** Carry the perspective and the holder as optional parameters of the class, each resolved from the tier that places the solution, then the classes the solution specializes, then the default of this class.
+
+**Application question:** From which perspective is this measuring solution applied here, and is it held by code, an AI or a human?
+
+- **Used by:** [Provide measuring solutions](../README.md)
+- **Entry call:** No entry declared
+- **Selected implementation:** None selected
+
 ### [Refine metrics toward owner value](metric_refinement/README.md) (`metric-refinement`)
 
 **Purpose:** Refine each metric toward what its intent owner values.
@@ -322,6 +363,9 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - **[Measure an outcome reached by a date](SPECS.md#measure-outcome-by-date)**: Ensures a person can see whether a result they named was reached by the date they set.
 - **[Rate a field against its definition](SPECS.md#measure-field-rating)**: Say how well a value meets its field's definition, part by part, and what to ask for each part that fails.
 - **[Measure perspective coverage](SPECS.md#measure-perspective-coverage)**: Ensures a person can see how many of the perspectives that bear on a set of specifications, a metric or a result either contributed to it or were named as missing.
+- **[Measure structure completeness](SPECS.md#measure-structure-completeness)**: Ensures everything people can do through a structure has a named handler at every step, with nothing ambiguous or contradictory.
+- **[Measure by an agent trial](SPECS.md#measure-by-agent-trial)**: Ensures a trial that an AI can carry out is handed to one, with a fixed result form that is validated.
+- **[Measure from a perspective](SPECS.md#measure-by-perspective)**: Ensures everyone who applies a measuring solution is told from which perspective and by whom.
 
 ## Specification files
 

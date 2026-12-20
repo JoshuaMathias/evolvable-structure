@@ -15,7 +15,8 @@ from esoi.structure.intent_registry.specify_from_code import declarations
 from esoi.structure.intent_registry import registry as registry_module
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.specs import TEMPLATE_DATA, load_template
-from esoi.structure.intent_registry.tables import glob_re, ids, write_csv
+from esoi.structure.intent_registry import intents
+from esoi.structure.intent_registry.tables import glob_re, ids, read_csv, read_header, write_csv
 
 IMPLEMENTATION = "simple"
 MODULE = '''"""{title}: the interface and its first implementation. Edit both; `esoi specs sync` keeps the specifications in step."""
@@ -52,7 +53,7 @@ def new_spec_rows(tables: Dict[str, tuple], sid: str, module: str, command: str)
         "problems": declarations.blank(tables["problems"][0], problem_id=f"prob-{sid}", solution_ids=sid, ideal_ids=f"ideal-{sid}"),
         "ideals": declarations.blank(tables["ideals"][0], ideal_id=f"ideal-{sid}", problem_ids=f"prob-{sid}"),
         "solutions": declarations.blank(tables["solutions"][0], solution_id=sid, name=declarations.title(sid),
-                                        problem_ids=f"prob-{sid}", ideal_ids=f"ideal-{sid}", metric_ids=f"metric-{sid}",
+                                        problem_ids=f"prob-{sid}", ideal_ids=f"ideal-{sid}", metric_ids=f"metric-{sid}", authoritative_metric_id=f"metric-{sid}",
                                         implementations=IMPLEMENTATION, selected=IMPLEMENTATION),
         "implementations": declarations.blank(tables["implementations"][0], implementation_id=f"{sid}:{IMPLEMENTATION}",
                                               solution_id=sid, artifacts=module, name=declarations.title(IMPLEMENTATION)),
@@ -79,21 +80,23 @@ def write_components(config: Config, folder: Path, sid: str, fn: str, module: st
     return str((folder / "components.csv").relative_to(config.root))
 
 
-def create(config: Config, solution_id: str, intent_id: Optional[str] = None) -> List[str]:
+def create(config: Config, solution_id: str, intent_id: Optional[str] = None, apply: bool = True) -> List[str]:
     """Create the solution ``solution_id``; returns the files written or changed (repository-relative). Raises
     ``ValueError`` when the id is taken, the package is not configured, or any file it would write exists."""
     sid = slug(solution_id)
     if not sid or not config.package_dir:
         raise ValueError("a solution needs an id and a configured package (`package` in esoi.toml)")
     loaded = registry_module.load(config)
-    if sid in {r.get("solution_id") for r in loaded.every_solution()}:
-        raise ValueError(f"the solution {sid!r} already exists")
+    exists = sid in {r.get("solution_id") for r in loaded.every_solution()}   # a solution written with `esoi specs add` gets its code and evaluation folder here, without its specifications written twice
     fn = sid.replace("-", "_")
     module = f"{config.package_dir}/{fn}.py"
     component = f"{config.evaluation_dir}/{fn}"
     taken = [p for p in (module, f"{component}/score.py", f"{component}/cases.json") if (config.root / p).exists()]
     if taken:
         raise ValueError(f"would overwrite {', '.join(taken)}")
+    if exists:
+        holder = next((r for r in loaded.every_solution() if r.get("solution_id") == sid), {}).get("intent_id") or intent_id
+        intent_id = intent_id or holder
     folder = declarations.intent_folder(config, intent_id)
     template = load_template(TEMPLATE_DATA)
     tables = {name: declarations.table_rows(folder, f"{name}.csv", key, template, entity) for name, key, entity in (
@@ -101,7 +104,24 @@ def create(config: Config, solution_id: str, intent_id: Optional[str] = None) ->
         ("implementations", "implementation_id", "implementation"), ("metrics", "metric_id", "metric"))}
     new_rows = new_spec_rows(tables, sid, module, f"esoi run {fn} --impl {IMPLEMENTATION}")
     written: List[str] = []
+    if not apply:   # a dry run: the files that would be written or changed, nothing written
+        planned = [str((folder / f"{name}.csv").relative_to(config.root)) for name in tables] + [str((folder / "components.csv").relative_to(config.root)),
+                                                                                                module, f"{component}/__init__.py", f"{component}/score.py", f"{component}/cases.json"]
+        return planned
+    if exists:   # a solution written by `specs add` still gets its metric row (the id the next-step text names), linked back from the solution
+        solution_row = next((r for r in loaded.every_solution() if r.get("solution_id") == sid), {})
+        if not (solution_row.get("metric_ids") or "").strip() and "metrics" in tables:
+            columns, rows = tables["metrics"]
+            if not any(r.get("metric_id") == new_rows["metrics"].get("metric_id") for r in rows):
+                write_csv(folder / "metrics.csv", columns, rows + [new_rows["metrics"]])
+                written.append(str((folder / "metrics.csv").relative_to(config.root)))
+                from esoi.structure.intent_registry import rowedit
+                located = rowedit.locate(config, sid)
+                if located is not None:
+                    rowedit.write_changes(config, located, {"metric_ids": new_rows["metrics"]["metric_id"], "authoritative_metric_id": new_rows["metrics"]["metric_id"]}, "ai")
     for name, (columns, rows) in tables.items():
+        if exists:
+            continue
         write_csv(folder / f"{name}.csv", columns, rows + [new_rows[name]])
         written.append(str((folder / f"{name}.csv").relative_to(config.root)))
     written.append(write_components(config, folder, sid, fn, module, component))
@@ -113,3 +133,46 @@ def create(config: Config, solution_id: str, intent_id: Optional[str] = None) ->
         path.write_text(text, encoding="utf-8")
         written.append(rel)
     return written
+
+
+IMPL_STUB = '''"""{name}: an implementation of {sid} (a stub: write what it does, then `esoi run {comp} --impl {name} --record`)."""
+
+
+def build(meter):
+    def run(kind, args):
+        raise NotImplementedError("write the {name} implementation of {sid}")
+    return run
+'''
+
+
+def create_implementation(config: Config, solution_id: str, name: str, apply: bool = False) -> List[str]:
+    """``esoi new implementation SOLUTION NAME [--apply]``: the arm file with a ``build`` stub and the implementation row, so a selection that names it has code to write. A dry run unless ``apply``."""
+    from esoi.structure.intent_registry.registry import harness_arms
+    loaded = registry_module.load(config)
+    row = next((r for r in loaded.every_solution() if r.get("solution_id") == solution_id), None)
+    if row is None:
+        raise ValueError(f"{solution_id!r} is not a solution here")
+    name = slug(name).replace("-", "_")
+    if not name:
+        raise ValueError("name the implementation: `esoi new implementation SOLUTION NAME`")
+    arms = harness_arms(config, row.get("metric_command", ""))
+    if not arms:
+        raise ValueError(f"{solution_id} has no metric component yet, so an implementation has nowhere to be measured: `esoi next {solution_id}` names the metric to add first")
+    comp = arms[0][0]
+    rel = f"{config.evaluation_dir}/{comp}/impls/{name}.py"
+    if (config.root / rel).exists():
+        raise ValueError(f"{rel} exists; nothing is overwritten")
+    folder = next((i.folder for i in intents.discover(config) if i.intent_id == row.get("intent_id")), None) or declarations.intent_folder(config, None)
+    rows_path = folder / "implementations.csv"
+    header = read_header(rows_path) if rows_path.is_file() else ["implementation_id", "solution_id", "name", "description", "advantages", "disadvantages", "artifacts", "sub_intent", "uses_solution_ids"]
+    new_row = {c: "" for c in header} | {"implementation_id": f"{solution_id}:{name}", "solution_id": solution_id, "name": name, "description": f"The {name} implementation of {solution_id} (a stub until its code is written).", "artifacts": rel}
+    lines = [f"{'wrote' if apply else 'would write'} {rel} (a `build` stub) and the implementation {solution_id}:{name} in {rows_path.relative_to(config.root)}"]
+    if apply:
+        path = config.root / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(IMPL_STUB.format(name=name, sid=solution_id, comp=comp), encoding="utf-8")
+        write_csv(rows_path, header, (read_csv(rows_path) if rows_path.is_file() else []) + [new_row])
+        lines.append(f"next: write the code in {rel}, then `esoi run {comp} --impl {name} --record`")
+    else:
+        lines.append("add --apply to write them")
+    return lines

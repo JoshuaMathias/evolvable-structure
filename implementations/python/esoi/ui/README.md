@@ -18,13 +18,16 @@ Each arrow points to a solution that uses the outputs of the one it comes from, 
 
 ```mermaid
 flowchart LR
-    s0["Follow application steps<br/>(the-steps)"]
-    s1["Define the intent<br/>(define-intent)"]
-    s2["Learn ESOI<br/>(learn-esoi)"]
-    s3["Write the implementations<br/>(write-implementations)"]
-    s1 -->|"intent, served, timeframe, index_match"| s0
-    s2 -->|"explanation"| s0
-    s3 -->|"implementations, alternatives, ready_to_measure"| s0
+    s0["Start where the owner is<br/>(start-where-owner-is)"]
+    s1["Specify an integrated self<br/>(specify-integrated-self)"]
+    s2["Follow application steps<br/>(the-steps)"]
+    s3["Define the intent<br/>(define-intent)"]
+    s4["Learn ESOI<br/>(learn-esoi)"]
+    s5["Write the implementations<br/>(write-implementations)"]
+    s1 -->|"top_intent"| s0
+    s3 -->|"intent, served, timeframe, index_match"| s2
+    s4 -->|"explanation"| s2
+    s5 -->|"implementations, alternatives, ready_to_measure"| s2
 ```
 
 ## Code view
@@ -32,10 +35,12 @@ flowchart LR
 Each solution as a function call: inputs by position, parameters by name, outputs on the left.
 
 ```python
-intent = start_where_owner_is(owner, current_focus, starting_point=starting_point)
+intent = start_where_owner_is(owner, top_of_mind, existing_material, default_entry=default_entry)
+top_intent = specify_integrated_self(end_statement, everything, existing_intents, feedback, owner=owner, suggestion_count=suggestion_count)
 next_step = the_steps(intent_or_change, work_size=work_size)
 intent, served, timeframe, index_match = define_intent(owner_words, esoi_index, work_size=work_size)
 explanation = learn_esoi(topic)
+lacks, asked = judge_context_sufficiency(person, topic, person=person, topic=topic)
 implementations, alternatives, ready_to_measure = write_implementations(solution, metric, work_size=work_size)
 ```
 
@@ -61,9 +66,9 @@ implementations, alternatives, ready_to_measure = write_implementations(solution
 
 **Purpose:** Give every intent owner the best entry into the framework for where they are now.
 
-**Approach:** Begin from what the owner wants for their whole life, and start each new intention underneath the intention it serves.
+**Approach:** Take the owner's prompt as the answer to the one question, ask it aloud once and only when nothing was given, and begin from what the owner says they are trying to do now; an empty answer or I don't know goes straight to Life Design, with no second ask.
 
-**Application question:** What do you want now?
+**Application question:** What's top of mind right now?
 
 **Out of scope:** Steps after the entry; the rest of the path belongs to the solution this sub-intent implements.
 
@@ -72,12 +77,38 @@ implementations, alternatives, ready_to_measure = write_implementations(solution
   - **[No order to follow](the_steps/SPECS.md#prob-no-order-to-follow):** Those who apply ESOI know its parts and not the order in which to apply them, so they begin with what is most familiar and omit what addresses the greatest risks.
 - **Ideals:**
   - **[Rooted intention](../SPECS.md#ideal-adoptable-structure):** An intention is fulfilled through the structure beneath it. A foundation that is ready when an intention forms lets effort go to the intention itself, and where it is shared across intents it brings what was learned under the others.
+- **Uses:** [Specify an integrated self](start_where_owner_is/README.md)
 - **Used by:** [Apply the framework](../README.md)
-- **Entry call:** No entry declared
+- **Entry call:** `esoi next --prompt "WORDS"`
 - **Selected implementation:** None selected
 - **Metric:** **[Measure application effort](start_where_owner_is/SPECS.md#metric-for-start-where-the-owner-is):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
   - **Formula:** [(measure-adoption-effort, 1)]
   - **Measured by:**
+    - **[Measure application effort](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-adoption-effort):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
+
+### [Specify an integrated self](start_where_owner_is/README.md) (`specify-integrated-self`)
+
+**Purpose:** Give a person one integrated self: a coherent set of top-level intents that what they want and must do all falls under.
+
+**Approach:** Start from what they would say at the end of their life, gather everything they want and must do, propose the areas that cover it, and let them reshape and confirm; then create the one top intent with a solution and a placed intent for each confirmed area.
+
+**Application question:** At the end of your life, what is one thing you could say to remind yourself that you're satisfied with the life you lived?
+
+**Out of scope:** What happens after the intents exist (the Specify loop for each intent); placing existing work under the intents; the first piece of work.
+
+- **Problems:**
+  - **[Missing root structure](../SPECS.md#prob-structure-reinvented):** An intention is pursued with no root structure beneath it, so what its owner means, what already exists and has been built toward it, which way of achieving it is best, who depends on each contribution and what must wait for a person are known only as far as someone's attention holds them.
+  - **[No order to follow](the_steps/SPECS.md#prob-no-order-to-follow):** Those who apply ESOI know its parts and not the order in which to apply them, so they begin with what is most familiar and omit what addresses the greatest risks.
+- **Ideals:**
+  - **[Rooted intention](../SPECS.md#ideal-adoptable-structure):** An intention is fulfilled through the structure beneath it. A foundation that is ready when an intention forms lets effort go to the intention itself, and where it is shared across intents it brings what was learned under the others.
+- **Used by:** [Start where the owner is](start_where_owner_is/README.md), [Apply the framework](../README.md)
+- **Entry call:** `implements`
+- **Selected implementation:** None selected
+- **Metric:** **[Measure intent fidelity](start_where_owner_is/SPECS.md#metric-for-specify-an-integrated-self):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
+  - **Formula:** [(measure-intent-fidelity, 1), (measure-intent-owner-value-efficiency, 1), (measure-adoption-effort, 1)]
+  - **Measured by:**
+    - **[Measure intent fidelity](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
+    - **[Intent owner value efficiency](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-owner-value-efficiency):** Ensures an intent owner's contributions fulfill as much of their intent as possible, for the resources they spend, through ESOI's structure.
     - **[Measure application effort](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-adoption-effort):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
 
 ### [Follow application steps](the_steps/README.md) (`the-steps`)
@@ -153,6 +184,28 @@ implementations, alternatives, ready_to_measure = write_implementations(solution
     - **[Measure the share of tries that turned out right](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
     - **[Measure application effort](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-adoption-effort):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
 
+### [Judge context sufficiency](the_steps/learn_esoi/README.md) (`judge-context-sufficiency`)
+
+**Purpose:** Say whether a person lacks what a topic needs, so ESOI explains only then.
+
+**Approach:** Ask the caller's judge, a model, whether the person lacks what the topic needs, and where there is none ask the person one question with exact commands; remember what they say they know.
+
+**Application question:** Do you already know what this topic is?
+
+**Out of scope:** Explaining the topic (Learn ESOI) and reading the person's words.
+
+- **Problems:**
+  - **[Parts of ESOI misapplied](the_steps/learn_esoi/SPECS.md#prob-newcomer-misapplies-esoi):** Those who have read ESOI's definitions but not tried them write problems as tasks, solutions as code and ideals as tools, so structure that looks complete cannot be trusted.
+- **Ideals:**
+  - **[Correct first application](the_steps/learn_esoi/SPECS.md#ideal-newcomer-applies-correctly):** Whoever applies a part of ESOI for the first time applies it correctly, so what they build on is sound from the start.
+- **Used by:** [Apply the framework](../README.md)
+- **Entry call:** No entry declared
+- **Selected implementation:** None selected
+- **Metric:** **[Measure the share of tries that turned out right](the_steps/learn_esoi/SPECS.md#metric-for-judge-context-sufficiency):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+  - **Formula:** [(measure-success-share, 1)]
+  - **Measured by:**
+    - **[Measure the share of tries that turned out right](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+
 ### [Write the implementations](the_steps/write_the_implementations/README.md) (`write-implementations`)
 
 **Purpose:** Give each solution more than one way to do its job, so that a measurement and not a preference decides.
@@ -183,6 +236,7 @@ implementations, alternatives, ready_to_measure = write_implementations(solution
 This intent is implemented by the sub-intents and solutions below it; each shows whether it goes deeper.
 
 - **[Start where the owner is](start_where_owner_is/README.md)** (solution with implementations): Give every intent owner the best entry into the framework for where they are now.
+- **[Specify an integrated self](start_where_owner_is/README.md)** (solution with implementations): Give a person one integrated self: a coherent set of top-level intents that what they want and must do all falls under.
 - **[Follow application steps](the_steps/README.md)** (solution with implementations and parts below it): Guide anyone applying ESOI to their next step.
 
 ## Specification files

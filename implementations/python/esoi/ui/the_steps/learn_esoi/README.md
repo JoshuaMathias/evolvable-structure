@@ -1,12 +1,12 @@
-# Learn ESOI
+# learn_esoi
 
-**Purpose:** Give whoever is about to apply a part of ESOI the understanding of just that part.
-
-Breadcrumb: [Top](../../../../../../esoi/README.md) > [ESOI User Interface](../../README.md) > [Follow application steps](../README.md) > Learn ESOI
+Breadcrumb: [Top](../../../../../../esoi/README.md) > [ESOI User Interface](../../README.md) > [Follow application steps](../README.md) > learn_esoi
 
 Part of [Follow application steps](../README.md)
 
 ## [Learn ESOI](README.md) (`learn-esoi`)
+
+**Purpose:** Give whoever is about to apply a part of ESOI the understanding of just that part.
 
 **Approach:** Take what needs to be learned in this moment and explain just that topic in a short text drawn from ESOI's existing explanation text: what it is, what it is not and what it connects to. Run only when the context-sufficiency judge says the person lacks what the topic needs.
 
@@ -36,16 +36,48 @@ Part of [Follow application steps](../README.md)
 **How it is scored:** **[Measure the share of tries that turned out right](SPECS.md#metric-for-learn-esoi)**. Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
+## [Judge context sufficiency](README.md) (`judge-context-sufficiency`)
+
+**Purpose:** Say whether a person lacks what a topic needs, so ESOI explains only then.
+
+**Approach:** Ask the caller's judge, a model, whether the person lacks what the topic needs, and where there is none ask the person one question with exact commands; remember what they say they know.
+
+**Application question:** Do you already know what this topic is?
+
+**Out of scope:** Explaining the topic (Learn ESOI) and reading the person's words.
+
+- **Problems:**
+  - **[Parts of ESOI misapplied](SPECS.md#prob-newcomer-misapplies-esoi):** Those who have read ESOI's definitions but not tried them write problems as tasks, solutions as code and ideals as tools, so structure that looks complete cannot be trusted.
+- **Ideals:**
+  - **[Correct first application](SPECS.md#ideal-newcomer-applies-correctly):** Whoever applies a part of ESOI for the first time applies it correctly, so what they build on is sound from the start.
+- **Used by:** [Apply the framework](../../../README.md)
+- **Entry call:** No entry declared
+- **Selected implementation:** None selected
+- **Metric:** **[Measure the share of tries that turned out right](SPECS.md#metric-for-judge-context-sufficiency):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+  - **Formula:** [(measure-success-share, 1)]
+  - **Measured by:**
+    - **[Measure the share of tries that turned out right](../../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+- Implemented by: [`implementations/python/esoi/ui/the_steps/learn_esoi/learn.py`](learn.py)
+
+### Top implementations of Judge context sufficiency
+
+*No implementation has a recorded result yet, so the choice is not backed by a measurement.*
+
+**How it is scored:** **[Measure the share of tries that turned out right](SPECS.md#metric-for-judge-context-sufficiency)**. Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
 ## Implementations
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
 | **[Explain Just the Topic From ESOI's Text](SPECS.md#learn-esoiexplain-the-topic)** | `learn-esoi:explain-the-topic` | The topic is matched to the passages of ESOI's explanation text and templates that bear on it, and those are condensed into a short explanation of what the topic is, what it is not and what it connects to. It is shown only when the context-sufficiency judge says the person lacks what the topic needs. | no code yet | selected | none |
 | **[Show Every Template Up Front](SPECS.md#learn-esoishow-all-templates)** | `learn-esoi:show-all-templates` | Every specification template and principle is given to the person to read before they begin, whatever topic they are about to apply and whatever they already know. | no code yet |  | none |
+| **[Ask once, then remember](SPECS.md#judge-context-sufficiencyask-then-remember)** | `judge-context-sufficiency:ask-then-remember` | `esoi learn TOPIC --person KEY` asks the one question, `--known --apply` records the answer in the person's record, and ESOI_JUDGE (paid unless the caller approves it) replaces the question. | [`learn.py`](learn.py) |  | none |
 
 ## Metrics
 
 - **[Measure the share of tries that turned out right](SPECS.md#metric-for-learn-esoi):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+- **[Measure the share of tries that turned out right](SPECS.md#metric-for-judge-context-sufficiency):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
 ## Problems
 

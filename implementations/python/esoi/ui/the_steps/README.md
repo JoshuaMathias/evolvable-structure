@@ -26,7 +26,7 @@ Part of [ESOI User Interface](../README.md)
   - **Formula:** No formula is written yet
   - **Measured by:**
     - **[Measure steps followed](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-steps-followed):** Ensures anyone applying ESOI knows their next step at every point, and arrives at a correct application without help.
-- Implemented by: [`.claude-plugin/marketplace.json`](../../../../../.claude-plugin/marketplace.json), [`docs/assets/esoi-structure.svg`](../../../../../docs/assets/esoi-structure.svg), [`docs/explanation/a-cascade-runs-one-criterion.md`](../../../../../docs/explanation/a-cascade-runs-one-criterion.md), [`docs/explanation/a-metric-builds-on-its-foundation.md`](../../../../../docs/explanation/a-metric-builds-on-its-foundation.md), [`docs/explanation/a-problem-says-what-is-true.md`](../../../../../docs/explanation/a-problem-says-what-is-true.md), [`docs/explanation/a-solution-holds-alternatives-of-one-job.md`](../../../../../docs/explanation/a-solution-holds-alternatives-of-one-job.md), [`docs/explanation/admitting-a-technology.md`](../../../../../docs/explanation/admitting-a-technology.md), [`docs/explanation/adopting-solutions-from-a-library.md`](../../../../../docs/explanation/adopting-solutions-from-a-library.md) and 188 more
+- Implemented by: [`.claude-plugin/marketplace.json`](../../../../../.claude-plugin/marketplace.json), [`docs/assets/esoi-structure.svg`](../../../../../docs/assets/esoi-structure.svg), [`docs/explanation/a-cascade-runs-one-criterion.md`](../../../../../docs/explanation/a-cascade-runs-one-criterion.md), [`docs/explanation/a-metric-builds-on-its-foundation.md`](../../../../../docs/explanation/a-metric-builds-on-its-foundation.md), [`docs/explanation/a-problem-says-what-is-true.md`](../../../../../docs/explanation/a-problem-says-what-is-true.md), [`docs/explanation/a-solution-holds-alternatives-of-one-job.md`](../../../../../docs/explanation/a-solution-holds-alternatives-of-one-job.md), [`docs/explanation/admitting-a-technology.md`](../../../../../docs/explanation/admitting-a-technology.md), [`docs/explanation/adopting-solutions-from-a-library.md`](../../../../../docs/explanation/adopting-solutions-from-a-library.md) and 190 more
 
 ### Top implementations of Follow application steps
 
@@ -39,6 +39,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 - **[Define the intent](define_the_intent/README.md)** (solution with implementations): Give the work one stated top intent so that everything below it can be judged by what it is for.
 - **[Learn ESOI](learn_esoi/README.md)** (solution with implementations): Give whoever is about to apply a part of ESOI the understanding of just that part.
+- **[Judge context sufficiency](learn_esoi/README.md)** (solution with implementations): Say whether a person lacks what a topic needs, so ESOI explains only then.
 - **[Write the implementations](write_the_implementations/README.md)** (solution with implementations): Give each solution more than one way to do its job, so that a measurement and not a preference decides.
 
 ## Diagram

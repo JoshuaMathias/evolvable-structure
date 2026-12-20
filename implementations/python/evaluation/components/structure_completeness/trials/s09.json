@@ -1,0 +1,17 @@
+{
+ "scenario_id": "s09",
+ "verdict": "pass",
+ "holder": "ai:haiku",
+ "commands_run": [
+  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure next apply-framework",
+  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure retire start-where-owner-is --into specify-integrated-self",
+  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure retire start-where-owner-is --why \"duplicates specify-integrated-self\""
+ ],
+ "checks": [
+  {
+   "command": "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config FRESH retire start-where-owner-is --into specify-integrated-self",
+   "expect": "would retire (add --apply and --why TEXT to write) solution start-where-owner-is: archived = 2026-12-20: merged into specify-integrated-self"
+  }
+ ],
+ "notes": "Dry run only. retire --into names what moves: the implementation stays archived with it (or is moved or retired too), and the metric moves to the surviving solution. --apply was NOT run on the repository, so the write path is verified only by its dry run. The 'reason not given yet' text suggests --why is optional at dry run but required at apply."
+}

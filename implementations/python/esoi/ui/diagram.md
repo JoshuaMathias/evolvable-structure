@@ -8,11 +8,14 @@ Each arrow points to a solution that uses the outputs of the one it comes from, 
 
 ```mermaid
 flowchart LR
-    s0["Follow application steps<br/>(the-steps)"]
-    s1["Define the intent<br/>(define-intent)"]
-    s2["Learn ESOI<br/>(learn-esoi)"]
-    s3["Write the implementations<br/>(write-implementations)"]
-    s1 -->|"intent, served, timeframe, index_match"| s0
-    s2 -->|"explanation"| s0
-    s3 -->|"implementations, alternatives, ready_to_measure"| s0
+    s0["Start where the owner is<br/>(start-where-owner-is)"]
+    s1["Specify an integrated self<br/>(specify-integrated-self)"]
+    s2["Follow application steps<br/>(the-steps)"]
+    s3["Define the intent<br/>(define-intent)"]
+    s4["Learn ESOI<br/>(learn-esoi)"]
+    s5["Write the implementations<br/>(write-implementations)"]
+    s1 -->|"top_intent"| s0
+    s3 -->|"intent, served, timeframe, index_match"| s2
+    s4 -->|"explanation"| s2
+    s5 -->|"implementations, alternatives, ready_to_measure"| s2
 ```

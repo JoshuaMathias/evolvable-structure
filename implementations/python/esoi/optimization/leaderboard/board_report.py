@@ -108,7 +108,12 @@ def say_component(report: Report, comp: Component) -> int:
     """Print one component's verdict, rows, comparisons and flags; returns how many flags count against a strict run."""
     config, say, sel, rows = report.config, report.say, comp.sel, comp.rows
     label, detail = verdict(rows, sel, config.evaluation, comp.history, comp.per_case, comp.policy) if sel else ("UNMEASURED", "no selected implementation: " + best_guess(rows, config.evaluation)[1])
-    say(f"{comp.name} (selected: {sel or 'none recorded'}) {label}: {detail}")
+    from esoi.optimization.leaderboard.selected_implementation import for_component
+    official = for_component(config, comp.name)   # the one selection every command names; `sel` stays the arm this verdict compares against
+    shown = official["id"] if official and official["id"] else (sel or "none recorded")
+    if label == "WIN" and "not yet significant" in detail:   # a lead that is not yet shown to be real is said as that
+        label = "WIN (leads, not yet significant)"
+    say(f"component {comp.name} (selected: {shown}{'; compared as ' + sel if sel and shown != sel else ''}) {label}: {detail}")
     for line in format_rows(rows, sel, config.evaluation):
         say(line)
     if report.stale and report.attested:
@@ -179,7 +184,11 @@ def say_solutions(config: Config, registry: Registry, results: Dict, history: Di
     for sid, v in sorted(solution_verdicts(config, registry.solutions, results, history, registry, per_case).items()):
         reason = f"  kept because: {v['selected_by']}" if v["verdict"] == "TIE" else ""
         title = f"{called[sid]} ({sid})" if called.get(sid) and called[sid].lower() != sid.lower() else sid
-        say(f"  {v['verdict']:<10} {title}: {v['detail']}{reason}")
+        shown_verdict = "WIN (leads, not yet significant)" if v["verdict"] == "WIN" and "not yet significant" in str(v["detail"]) else v["verdict"]
+        say(f"  {shown_verdict:<10} {title}: {v['detail']}{reason}")
+        from esoi.optimization.leaderboard import selection_line
+        if chosen_line := selection_line.line(config, sid, registry):
+            say(f"             {chosen_line}")
 
 
 def say_complementary(config: Config, apart: Dict[str, Dict[str, Row]], selected: Dict[str, str], say: Callable[[str], None]) -> None:

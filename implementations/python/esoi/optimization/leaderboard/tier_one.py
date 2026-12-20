@@ -72,9 +72,13 @@ def questions(problems: Sequence[str] = (), ideals: Sequence[str] = ()) -> List[
 def scale_of(config, metric: Dict[str, str]) -> rating_scale.Scale:
     """The scale the metric's idea stage names (``default`` when it names none), or ``ScaleError``."""
     from esoi.optimization.leaderboard.cascade_stages import load_stages
-    stages, _ = load_stages(config, metric)
-    idea = next((s for s in stages if s.idea), None)
-    return rating_scale.parse(idea.scale if idea else rating_scale.DEFAULT_NAME, getattr(config, "root", None))
+    from esoi.structure.intent_registry.tables import once_per_snapshot
+
+    def work() -> rating_scale.Scale:
+        stages, _ = load_stages(config, metric)
+        idea = next((s for s in stages if s.idea), None)
+        return rating_scale.parse(idea.scale if idea else rating_scale.DEFAULT_NAME, getattr(config, "root", None))
+    return once_per_snapshot(("scale_of", str(getattr(config, "root", "")), metric.get("metric_id", ""), tuple(sorted((k, str(v)) for k, v in metric.items()))), work)   # parsed once for a check, not once per call
 
 
 def text_of(row: Dict[str, str]) -> str:
@@ -212,12 +216,17 @@ def read_ratings(config) -> List[Dict[str, str]]:
     path = ratings_path(config)
     if not path.exists():
         return []
-    with open(path, newline="", encoding="utf-8-sig") as fh:
-        rows = [r for r in csv.DictReader(fh) if r.get("metric_id")]
-    for row in rows:
-        if "record_sha" in row and "spec_sha" not in row:
-            row["spec_sha"] = row.pop("record_sha")   # a file written before the rename
-    return sorted(rows, key=lambda r: r.get("date") or "")
+    from esoi.structure.intent_registry.tables import once_per_snapshot
+
+    def work() -> List[Dict[str, str]]:
+        with open(path, newline="", encoding="utf-8-sig") as fh:
+            rows = [r for r in csv.DictReader(fh) if r.get("metric_id")]
+        for row in rows:
+            if "record_sha" in row and "spec_sha" not in row:
+                row["spec_sha"] = row.pop("record_sha")   # a file written before the rename
+        return sorted(rows, key=lambda r: r.get("date") or "")
+    stat = path.stat()
+    return [dict(r) for r in once_per_snapshot(("read_ratings", str(path), stat.st_mtime_ns, stat.st_size), work)]   # read once for a check; every caller gets rows of its own
 
 
 def metric_row(loaded, metric_id: str) -> Dict[str, str]:

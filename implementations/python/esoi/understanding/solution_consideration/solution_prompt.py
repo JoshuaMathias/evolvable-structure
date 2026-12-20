@@ -276,7 +276,9 @@ def selection_section(network: Network, sid: str) -> Section:
     from esoi.runtime.implementation_selection.select import default_name
     row = network.solutions[sid]
     selected = default_name(row, network.registry.implementations)
-    lines = [f"Selected in the specifications: {selected or 'none'}"]
+    from esoi.optimization.leaderboard import selection_line
+    one = selection_line.line(network.config, sid) if network.on_disk else ""   # the one answer every command gives (spec show, next, select, cascade, leaderboard)
+    lines = [one or f"Selected in the specifications: {selected or 'none'}"]
     lines += runtime_layer_lines(network, sid)
     lines += metric_cascade_lines(network, sid, selected)
     return Section(0, "Selection", lines)
@@ -292,7 +294,7 @@ def runtime_layer_lines(network: Network, sid: str) -> List[str]:
         picked = selection_cascade.choose(sid, None, environ)
     except Exception:   # nothing selected or nothing declared: the specifications line above says so
         return []
-    return [f"Runs now: {picked.name}, chosen by the {picked.layer} layer ({picked.source})"]
+    return [f"code layer: runs now {picked.name}, chosen by the {picked.layer} layer ({picked.source})"]
 
 
 def metric_cascade_lines(network: Network, sid: str, selected: str) -> List[str]:

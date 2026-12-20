@@ -1,0 +1,18 @@
+{
+ "scenario_id": "s14",
+ "verdict": "pass",
+ "holder": "ai:haiku",
+ "commands_run": [
+  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure next apply-framework",
+  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure override-finding S26 ensure-structure --why \"owner accepts the open fields for now\" --by Me",
+  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure override-finding S26 metric-trace-completeness --why \"trace gap accepted for now\" --by Me",
+  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure check --findings"
+ ],
+ "checks": [
+  {
+   "command": "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config FRESH override-finding S26 metric-trace-completeness --why \"trace gap accepted for now\" --by Me",
+   "expect": "would override (add --apply and --why TEXT to write) S26 metric-trace-completeness (by Me)"
+  }
+ ],
+ "notes": "Dry run only. --by is required and refuses ai. The finding to override is the S26 R2 line for metric-trace-completeness (formula not filled). Apply not run on the repository; the recorded override was not seen in check output."
+}

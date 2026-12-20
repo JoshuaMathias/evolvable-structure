@@ -3,6 +3,14 @@
 The `esoi` package checks the structure you wrote, runs and records measurements, ranks the alternatives, and builds a review
 sheet. It is one implementation; the specification formats are plain CSV, so another tool could read the same files.
 
+## Two flows: what to do next, and writing specifications
+
+Applying ESOI in general means asking what to do next on any intent and doing what the answer says. `esoi next [solution | intent | milestone id]` is that command line. Today it shows the next milestone and the next measurement toward it (see [Milestones and tasks](../reference/milestones-and-tasks.md)); the design is that it returns the next solution to apply, with its application question, each input with a prompt for how to answer it (or the parameters, when you are building a structure), the context from the specifications connected to that solution in the intent, and an ordered list of candidates when the question is whether to use an existing solution. A parameter is set once, when a solution is put into a structure; an input is supplied each time the system uses it.
+
+Writing specifications is one use of that interface, not the whole of it: the Specify loop (brainstorm one-liners, write the full specifications, the owner's feedback at the end of each iteration) is reached when the next step is to specify. Learning ESOI happens only when you lack what the moment needs; you do not read the whole skill at every turn. Learning it comes after you see value, not before.
+
+Outputs a solution computes are kept under an exact key (solution, implementation version, inputs, parameters); a person's own words are interpreted once into a structured specification so that different phrasings share the later caches. For the flow of solutions and what is built, see [How a solution is applied, from start to finish](../explanation/how-a-solution-is-applied-from-start-to-finish.md); for each step's code and the proposals, see [the detail for AI and for checking](../reference/how-a-solution-is-applied-ai-detail.md).
+
 ## Install
 
 ```bash
@@ -129,6 +137,28 @@ tells you whether they are stale; a new field appears as a missing column in you
 | `esoi skill sync\|check\|install` | Generates and verifies the public copy of the skill, or installs it ([guide](install-the-skill.md)) |
 | `esoi consumer check` | Checks a repository that builds on a library |
 | `esoi hygiene [--history]` | Scans for secrets and private data before a public push (a folder that is not a git checkout is walked; `[hygiene.patterns]` adds your own secret shapes) |
+| `esoi next [subject] [--json] [--all]` | Shows the next milestone to work on for a solution, an intent (the top intent by default) or a milestone id, and the next measurement toward it |
+| `esoi intent add NAME --vision TEXT [--owner NAME] [--by ai\|owner] [--implements SOLUTION_ID] [--unplaced] [--apply]` | Writes an intent: the first of a project is its top intent, later ones are subfolders; a dry run without `--apply` |
+| `esoi intent design NAME --vision TEXT --areas "A;B;C" [--apply]` | In an empty project, the integrated self with one area solution and one sub-intent per area |
+| `esoi place CHILD --solution ID [--apply] [--replace]` | Connects an intent to the solution of its parent that it helps carry out |
+| `esoi specs add\|write\|move ...` | Adds a specification, writes a field in a mode (upsert, create, update, keep), moves a specification between intents |
+| `esoi run-flow INTENT_ID [--budget ...] [--apply]` | Runs the flow written as data in `flow.json`, with a budget cap and a failure record |
+| `esoi rollback ID --why TEXT`, `esoi retire ID [--into ID]`, `esoi override`, `esoi override-finding`, `esoi away` | Roll back a person's recorded change, retire or merge a specification, an owner's override of a choice or a finding, an owner away |
+| `esoi affects ID`, `esoi reviewed ID --of ID`, `esoi why ID` | Which specifications depend on a changed one, closing a review, and what a specification rests on |
+| `esoi next --person KEY --focus ID`, `esoi pending`, `esoi reply`, `esoi defer`, `esoi focus` | The latest-interaction record: open acts, answering one by its choice id, deferring one |
+| `esoi flow new INTENT [--template converge\|loop]`, `esoi learn flows` | Write a valid starter `flow.json` and print the grammar of a flow (`bind`, `if`, `for_each`, `repeat_until`, `pause`, `ask_model`, `call`) |
+| `esoi run-flow INTENT [--simulate-calls] [--explain-budget] [--max-iterations N] [--budget calls=N] [--answer STEP=VALUE] [--apply]` | Run the flow (an answer not in a pause's choices ends `invalid-answer`, exit 2); `--simulate-calls` answers every model call with a free placeholder and writes nothing; `--explain-budget` prints what the calls cost against the cap |
+| `esoi accept INTENT --why TEXT --by NAME [--apply]` | A person accepts a stopped flow (limit reached, budget out) where it stands |
+| `esoi place INTENT --show`, `esoi place INTENT --solution ID --replace --by PARENT_OWNER [--agreed-by A,B]` | List each owner's answer to a placement; the parent's owner resolves a disagreement, or the co-owners agree |
+| `esoi disagree ID [FIELD] [--answer TEXT --by NAME] [--apply]` | A second owner's different answer on a field, held beside the written one; resolved with `esoi specs set ID FIELD TEXT --by NAME --confirm` (the parent owner decides; with no parent owner the co-owners agree and one decides) |
+| `esoi away OWNER --intent ID --until DATE [--stand-in NAME]`, `esoi defer`, `esoi pending` | An owner away (a stand-in gets the act), deferring an open act, listing what is open for a person |
+| `esoi new metric SOLUTION_ID "TEXT" [--apply]`, `esoi specs add INTENT metric "TEXT" --solution ID --apply` | Create a metric for a solution and its header-only cases file (a dry run unless `--apply`); `esoi next SOLUTION` names the next empty field |
+| `esoi specs group A B --under PARENT [--apply]`, `esoi new implementation SOLUTION NAME [--apply]`, `esoi run COMPONENT [--fallback]` | Move up to three intents under a parent; write an implementation stub and its specification row; `esoi run` without `--impl` refuses when the selected implementation is only a stub, and `--fallback` runs the declared one |
+| `esoi components set ID role\|path "TEXT" [--apply]` | Say what a component is for (a role is the owner's to say) or create one with a path; `esoi retrofit` writes the component rows |
+| `esoi new solution ID [--apply]`, `esoi knowledge add ... [--apply]` | Both are dry runs until `--apply` |
+| `esoi find TEXT [--json]` | Finds a solution by words; on a poor match prints the create route |
+| `esoi next --prompt TEXT` | With text that is not "I don't know", returns an `interpret-request` act: find, learn, new-intention, whole-life, each with its exact command |
+| `esoi interpret`, `esoi learn`, `esoi feedback`, `esoi labels`, `esoi import`, `esoi retrofit` | Offer the open acts for a free-text answer, explain a topic once (six specification types, then the principles), record feedback as a review, review a metric's case labels, import a document as knowledge, and write component rows for an existing project |
 | `esoi select <solution>` | Shows which implementation runs and which layer of the cascade chose it |
 | `esoi select --promote [solution] [--dry-run]` | Switches `selected` to the rival with the highest result on the solution's metric (the verdict says if the lead is significant), or prints the proposal |
 | `esoi follow [--parent P] [--solution ID] [--plan] [--run-free] [--json]` | Judges a parent repository's current selections on your own metric: adopt, keep an override, drop it, or not measured ([how-to](follow-a-parent-repositorys-selections.md)) |

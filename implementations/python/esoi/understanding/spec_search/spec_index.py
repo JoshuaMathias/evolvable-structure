@@ -259,7 +259,11 @@ def show(config: Config, index: Dict[str, Any], entry_id: str, tier: int = 1) ->
         lines += [entry["summary"], "links: " + (", ".join(entry["refs"]) or "none")]
     if tier >= 2:
         row = full_row(config, entry)
-        lines += [f"{key}: {squash(value)}" for key, value in row.items() if squash(value)]
+        lines += [f"{key}: {squash(value)}" for key, value in row.items() if squash(value) and not (key == "selected" and entry["kind"] == "solution")]   # the selection is the one line below, not a raw cell
+    if tier >= 1 and entry["kind"] == "solution":   # the same one line `esoi select`, `leaderboard` and `cascade` print
+        from esoi.optimization.leaderboard import selection_line
+        if chosen := selection_line.line(config, entry["id"]):
+            lines.append(chosen)
     return "\n".join(lines)
 
 

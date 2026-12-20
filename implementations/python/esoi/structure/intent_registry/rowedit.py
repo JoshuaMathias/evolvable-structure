@@ -128,7 +128,31 @@ def set_fields(config: Config, ident: str, changes: Dict[str, object], by: str =
     done = {field: (found.row.get(field, ""), text) for field, text in new.items() if found.row.get(field, "") != text}
     if done:
         write_changes(config, found, new, by, "records set", replace_human)
+        if found.kind == "solution":
+            link_back(config, found.ident, done)
     return found, done
+
+
+REVERSE = {"problem_ids": "problem", "ideal_ids": "ideal", "metric_ids": "metric"}   # a solution's links, each listed back in the target's solution_ids (rule R3)
+
+
+def link_back(config: Config, solution: str, done: Dict[str, Tuple[str, str]]) -> List[str]:
+    """After a solution's ``problem_ids``, ``ideal_ids`` or ``metric_ids`` change, list the solution in each added target's ``solution_ids`` and take it out of a removed one's, so both sides agree (R3)."""
+    said: List[str] = []
+    for field, (old, new) in done.items():
+        if field not in REVERSE:
+            continue
+        before, after = set(list_cell(old)), set(list_cell(new))
+        for target, add in [(t, True) for t in sorted(after - before)] + [(t, False) for t in sorted(before - after)]:
+            there = locate(config, target)
+            if there is None or "solution_ids" not in there.header:
+                continue
+            have = list_cell(there.row.get("solution_ids", ""))
+            want = have + [solution] if add and solution not in have else [h for h in have if h != solution] if not add else have
+            if want != have:
+                write_changes(config, there, {"solution_ids": cell_of(want)}, "person", "records set")
+                said.append(f"{target}.solution_ids {'lists' if add else 'no longer lists'} {solution}")
+    return said
 
 
 def list_cell(text: str) -> List[str]:

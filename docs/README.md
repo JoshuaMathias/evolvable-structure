@@ -99,6 +99,7 @@ Why it is built this way. Start with the idea, then the pieces.
 - [Override only what differs, and say why](explanation/override-only-what-differs.md): why defaults are hierarchical and an override cites its own specifications.
 - [Adopting solutions from a library](explanation/adopting-solutions-from-a-library.md): adopted, specialized and own solutions, and why an application refers to a library's jobs instead of copying them.
 - [What belongs in the library and what stays in an application](explanation/what-belongs-where.md): the test, with a table.
+- [How a solution is applied, from start to finish](explanation/how-a-solution-is-applied-from-start-to-finish.md): the solution flow for the next interface with the specification writing flow nested in it, what is built, and the decisions waiting for the author.
 - [Versioning](explanation/versioning.md): the package version, the skill and template stamp, and the template version a repository records (rule S34).
 - [Where each part of esoi lives](explanation/layout-of-esoi.md): the four containers, the rule for a solution folder, and where each old module went.
 - [Applying ESOI beyond code](explanation/beyond-code.md)
@@ -135,6 +136,7 @@ Facts to look up.
 - [Remote sync](reference/remote-sync.md): `esoi remote`, the `[remote]` table, the adapter contract, the state file and the merge rules.
 - [The roots page](reference/roots-page.md): `esoi/ROOTS.md`, what a root is, the `roots.csv` that names each type's creating and applying root, and the gaps it shows.
 - [The README of an intent folder](reference/intent-readme.md): the layout every generated page follows, and how it is measured.
+- [How a solution is applied: detail for AI and for checking](reference/how-a-solution-is-applied-ai-detail.md): the companion of the short page, with the solution flow beside its code, the proposals and what the code can run automatically.
 - [Docs commands](reference/docs-commands.md): `esoi docs check` and `esoi docs wiki`.
 - [Consideration commands](reference/consider-commands.md): `esoi consider` and its options.
 - [Knowledge specifications](reference/knowledge-specs.md): one row per piece of knowledge a solution rests on, in `knowledge.csv`.

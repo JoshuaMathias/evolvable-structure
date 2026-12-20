@@ -1,0 +1,26 @@
+{
+ "scenario_id": "s15",
+ "verdict": "pass",
+ "commands_run": [
+  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure next apply-framework",
+  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure next apply-framework",
+  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure spec show apply-framework --tier 2",
+  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure spec prompt apply-framework --task \"The identical request is run twice with nothing changed.\"",
+  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure leaderboard",
+  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure cascade ensure-structure",
+  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/claude-1002/-home-joshua-hq-stories-spiritual-data-product/fc0ef2e0-99aa-42fe-bbf6-87e96f860add/scratchpad/survey13/s15b/f intent design life --vision \"Live well\" --areas \"Health;Work\" --apply",
+  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/claude-1002/-home-joshua-hq-stories-spiritual-data-product/fc0ef2e0-99aa-42fe-bbf6-87e96f860add/scratchpad/survey13/s15b/f intent design life --vision \"Live well\" --areas \"Health;Work\" --apply"
+ ],
+ "checks": [
+  {
+   "command": "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config FRESH next apply-framework",
+   "expect": "Next milestone (1 of 1) of solution \"Apply the framework\" (apply-framework)"
+  },
+  {
+   "command": "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config FRESH next apply-framework",
+   "expect": "Intent: Evolvable Structure that Optimizes Intent (ESOI)"
+  }
+ ],
+ "holder": "ai:haiku",
+ "notes": "Repeat of `next apply-framework` is byte-identical (cmp). The second `intent design ... --apply` on a scratch copy of the empty fixture prints 'unchanged: the integrated self life is already written with its 2 area(s): Health, Work' (exit 0) instead of the spec's 'kept: input and code unchanged' wording (defect, not scored). Leaderboard and cascade on the repo exit 0; 'UNMEASURED' rows are shown as such. A repeat in an intent with existing intents exits 2 ('already has an intent'), not tested as a pass."
+}

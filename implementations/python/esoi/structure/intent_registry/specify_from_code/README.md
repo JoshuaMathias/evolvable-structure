@@ -2,9 +2,9 @@
 
 **Purpose:** Spare those who specify an intent from restating what is already stated by what is built.
 
-Breadcrumb: [Top](../../../../../../esoi/README.md) > [Structure Tools](../../README.md) > [Hold intent specifications](../README.md) > Derive facts from what is built
+Breadcrumb: [Top](../../../../../../esoi/README.md) > [Structure Tools](../../README.md) > [intent_registry](../README.md) > Derive facts from what is built
 
-Part of [Hold intent specifications](../README.md)
+Part of [intent_registry](../README.md)
 
 ## [Derive facts from what is built](README.md) (`specify-from-code`)
 

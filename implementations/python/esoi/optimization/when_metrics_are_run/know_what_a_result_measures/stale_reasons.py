@@ -53,6 +53,9 @@ def other_cases_reason(config: Config, component: str, row: Dict[str, str]) -> s
 
 def code_reason(config: Config, component: str, row: Dict[str, str]) -> str:
     """Why a row no longer counts when it was run on uncommitted code or the measured code has changed since its commit."""
+    if row["git_sha"].startswith("unversioned:"):   # not under git: the digest recorded is compared with the digest of the code now
+        from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.code_provenance import unversioned_digest
+        return "" if row["git_sha"][len("unversioned:"):] == unversioned_digest(config) else "the measured code changed since the run (this folder is not under git, so the run's digest is compared)"
     if row["git_sha"].endswith("-dirty"):
         return "its latest row was recorded on uncommitted code"
     return code_changed_reason(config, component, row)

@@ -62,7 +62,7 @@ def report_standings(config, stages, standing, decision, chosen: str, say: Calla
     latest = stages[max(st.reached for st in standing.values())].name
     deciding = f"decided at {decision.sufficient}, the tier stated as sufficient for switching; latest stage run: {latest}" if decision.sufficient \
         else f"latest stage run: {stages[decision.stage].name}"
-    say(f"  chosen by the cascade: {decision.winner} ({deciding}; selected in the specifications: {chosen or 'none'})")
+    say(f"  chosen by the cascade (the metric's reading, not the selection, which is the line below): {decision.winner} ({deciding})")
     if decision.why:
         say(f"  why it stands: {decision.why}")
     for line in challenger_lines(stages, standing, decision):
@@ -172,6 +172,10 @@ def run_cli(config, solution: str = "", strict: bool = False, say: Callable[[str
             continue
         found += 1
         behind += report_metric(run, metric, stages, errors, owners)
+        from esoi.optimization.leaderboard import selection_line
+        for owner in owners:
+            if chosen_line := selection_line.line(config, owner, loaded):
+                say(f"  {chosen_line}")
     if solution and not found:
         say(f"no cascading conditionals are recorded for {solution}")
     return 1 if strict and behind else 0

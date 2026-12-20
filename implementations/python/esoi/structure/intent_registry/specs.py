@@ -114,7 +114,8 @@ OVERALL_COLUMN = "overall_solution_id"
 TECHNICAL_COLUMNS = {
     "solutions.csv": {"interface_name", "implementations", "selected",
                       "milestones_sentence", "milestones_end_condition",   # the owner's words per milestone key (milestones.py), edge columns of `milestones`
-                      "adopts", "specializes"},   # @library/solution: the library solution this row adopts (a reference only) or specializes
+                      "adopts", "specializes",   # @library/solution: the library solution this row adopts (a reference only) or specializes; a plain id: the class in this repository it specializes
+                      "perspective", "holder", "promotion"},   # promotion: `proposal` keeps a person's choice from being switched back by the metric. holder: ai, human or code, optionally :name, who applies it by default. perspective: kind or kind:name (automated, or any kind a class states): the perspective a measuring solution is applied from by default; read by `esoi next` through the specializes chain
     "implementations.csv": {"sub_intent", "selected",   # selected: the legacy overall network flags its chosen way
                             "archived",   # ARCHIVED_COLUMN: a date and reason; the implementation is no longer under consideration
                             "baseline"},   # BASELINE_COLUMN: a reason; a workaround kept to measure against, never the solution's approach

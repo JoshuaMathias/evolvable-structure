@@ -35,6 +35,7 @@ assembled_system = assemble_by_name(solutions, declared_needs, context_choices, 
 unsound_points, distance_behind, improvement_advice = consumer_check(dependent_system, solutions_built_on, points_of_dependence=points_of_dependence, behind_policy=behind_policy)
 serving_implementation, leading_choice = implementation_selection(use, use_context, selected_implementation, solution=solution, context_choice=context_choice, sufficient_tier=sufficient_tier)
 outputs, reused, produced_by = reuse_outputs(solution_name, call_inputs, call_parameters, implementation_version, keep=keep, expiration=expiration)
+flow_outputs, run_record = run_a_solution_flow(flow_inputs, prior_run, flow=flow)
 ```
 
 ## Problems and ideals
@@ -157,6 +158,29 @@ outputs, reused, produced_by = reuse_outputs(solution_name, call_inputs, call_pa
     - **[Check promises with scripts](../optimization/measurement_harness/scripted_check/README.md):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
     - **[Meter case resources](../optimization/measurement_harness/resource_metering/README.md):** Keep every case within the time and money a person will accept, so readers can trust a measurement's cost was checked.
 
+### [Run a solution flow](run_a_solution_flow/README.md) (`run-a-solution-flow`)
+
+**Purpose:** Let an intent's flow run from its specification, re-running only what changed.
+
+**Approach:** Walk the flow's steps in order, call each through `esoi.run` only when its input hash differs from the recorded run, and record each outcome, condition and loop.
+
+**Application question:** Which flow should run for this intent, and with what cap?
+
+**Out of scope:** Evaluating a condition (Evaluate a condition); writing the flow; the gap checks; creating or revising an artifact.
+
+- **Problems:**
+  - **[Replaceability mistimed](SPECS.md#prob-swappable-needs-ceremony):** Making a part of a system replaceable costs effort before any alternative to it exists, so parts tend to be built fixed to the one way they were first carried out, and a later improvement can't reach those who depend on them.
+  - **[Short-lived work](../SPECS.md#prob-work-does-not-last):** What is built to finish the task at hand serves only that task: when the purpose changes it is rebuilt or stands in the way, so effort does not accumulate into progress over time.
+- **Ideals:**
+  - **[Lasting progress](../SPECS.md#ideal-lasting-progress):** Progress over time comes from iterating on the same things. What is changed in a way that is useful the next time accumulates, and what is done only for now is done again.
+- **Used by:** [Operate ESOI](../README.md)
+- **Entry call:** No entry declared
+- **Selected implementation:** None selected
+- **Metric:** **[Reproduce results from kept records](run_a_solution_flow/SPECS.md#metric-for-run-a-solution-flow):** Ensures a result describes the implementation as those who depend on the solution experience it, and can be produced again by anyone.
+  - **Formula:** [(measure-provenance-completeness, 1)]
+  - **Measured by:**
+    - **[Reproduce results from kept records](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-provenance-completeness):** Ensures a result describes the implementation as those who depend on the solution experience it, and can be produced again by anyone.
+
 ## One level below
 
 This intent is implemented by the sub-intents and solutions below it; each shows whether it goes deeper.
@@ -165,10 +189,11 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - **[Verify dependent systems](consumer_check/README.md)** (solution with implementations): Show every system built on another's solutions whether its dependence on them is sound.
 - **[Select implementations by context](implementation_selection/README.md)** (solution with implementations): Serve every use of a solution with the implementation decided as best for its context.
 - **[Reuse unchanged outputs](reuse_outputs/README.md)** (solution with implementations): Spare callers the cost of recomputing outputs that would come out the same, such as derived assumptions.
+- **[Run a solution flow](run_a_solution_flow/README.md)** (solution with implementations): Let an intent's flow run from its specification, re-running only what changed.
 
 ## Specification files
 
-- Specifications beside the code: [implementations/python/esoi/runtime/assemble_by_name](assemble_by_name/README.md), [implementations/python/esoi/runtime/consumer_check](consumer_check/README.md), [implementations/python/esoi/runtime/implementation_selection](implementation_selection/README.md), [implementations/python/esoi/runtime/reuse_outputs](reuse_outputs/README.md)
+- Specifications beside the code: [implementations/python/esoi/runtime/assemble_by_name](assemble_by_name/README.md), [implementations/python/esoi/runtime/consumer_check](consumer_check/README.md), [implementations/python/esoi/runtime/implementation_selection](implementation_selection/README.md), [implementations/python/esoi/runtime/reuse_outputs](reuse_outputs/README.md), [implementations/python/esoi/runtime/run_a_solution_flow](run_a_solution_flow/README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 - Specifications: [intent.csv](intent.csv), [problems.csv](problems.csv)
 - This intent's solutions, problems and ideals are kept in the folders beside the code listed above; `esoi specs where ID` names the file of any specification

@@ -53,6 +53,10 @@ the condition for moving on, joined by `` | ``::
 * ``stop``: when a run of this stage stops early: ``failure`` (at the first failing case), ``failures:N`` (after N failing cases),
   ``failure-if-one`` (at the first failing case while only one implementation is under consideration) or ``never``. Blank, the tier's default
   applies: ``failure-if-one`` at tier 4, ``never`` otherwise.
+* ``applies``: the id of the measuring solution the stage applies, with the stage's own keys (``sample``, ``real``, ``by``) and the metric's ``parameters`` as its parameters;
+  ``esoi next`` names it with the parts of the cases still without a passing result, and who performs it (the ``perspective`` on its ``specializes`` chain, ``automated`` when none).
+* ``perspective``: the perspective the tier's measuring solution is applied from (an actor, the intent owner, a named person or rep, a domain expert), overriding the default its class chain gives (``perspective``, from ``measure-by-perspective`` down); the value is ``kind`` or ``kind:name`` (the kind is open, the name optional for any kind; ``automated`` needs no one).
+* ``holder``: who applies the tier's measuring solution (``ai``, ``human`` or ``code``, each optionally ``:name``, the list open), overriding the default its class chain gives; separate from ``perspective``.
 * ``by``: who performs the stage, ``ai``, ``human``, ``both`` (the two together) or ``either`` (an AI or a human, whichever is
   available); reported with the stage, and a person's corrections to an AI judgement are kept apart from it (tier 1:
   ``tier_one``; cases: ``case_corrections``).
@@ -99,7 +103,7 @@ from esoi.structure.intent_registry import edges as edge_fields
 SEPARATOR, PAIR_SEPARATOR = " > ", " | "
 PUBLIC_STAGE = "public"
 KEYS = ("sample", "real", "gate", "min-pass-rate", "max-age-days", "kind", "scale", "inherits", "lead", "lead-on", "tie-break", "requires",
-        "tier", "stop", "by", "sufficient")
+        "tier", "stop", "by", "sufficient", "applies", "perspective", "holder")
 FINAL_TIER = "final"
 STOPS = ("failure", "failure-if-one", "never")   # or failures:N, stop after N failing cases
 STOP = re.compile(r"^(?:failure|failure-if-one|never|failures:[1-9]\d*)$")
@@ -136,6 +140,9 @@ class Stage:
     rating: str = ""               # optional: the rating or value this conditional produces, who rates and how, when `record` does not say it
     pass_text: str = ""            # the value required to move on, in words (the template's "pass" field; accompanies gate/floor, does not replace them)
     when: str = ""                 # only the condition under which the conditional is worth running
+    holder: str = ""               # who applies the tier's measuring solution, narrower than its class's default: ``ai``, ``human`` or ``code``, each optionally ``:name``; open
+    perspective: str = ""          # the perspective the tier's measuring solution is applied from, narrower than its class's default: ``kind`` or ``kind:name``, the kind open (automated needs no one)
+    applies: str = ""              # the measuring solution this tier applies (blank: the metric's own); `esoi next` names it, its parameters and the parts still unmeasured
     sufficient: bool = False       # the metric's default sufficient tier: switching to the best implementation is decided at this stage when the caller states none
 
     @property
@@ -293,7 +300,11 @@ def build(name: str, values: Dict[str, str]) -> Tuple[Stage, List[str]]:
     if sufficient and sufficient != "yes":
         problems.append(f"sufficient={sufficient} is not yes (it marks the stage that is sufficient for switching; leave it out elsewhere)")
     stage = Stage(name, sample, real, gate, floor, age, kind, values.get("scale", ""), values.get("inherits", ""), required, tier, stop, by)
-    return dataclasses.replace(stage, sufficient=sufficient == "yes"), problems
+    applies = values.get("applies", "")
+    if applies and not re.match(r"^[a-z][a-z0-9-]*$", applies):
+        problems.append(f"applies={applies} is not a solution id")
+        applies = ""
+    return dataclasses.replace(stage, sufficient=sufficient == "yes", applies=applies, perspective=values.get("perspective", ""), holder=values.get("holder", "")), problems
 
 
 def parse_expiration(text: str) -> Tuple[Optional[int], str]:

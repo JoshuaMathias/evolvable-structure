@@ -243,6 +243,67 @@ def uses_problems(ctx: Context, spec_rows: Dict[str, Dict[str, str]]) -> List[st
     return bad
 
 
+UNPLACED_FIX = ("Fix: {name} isn't connected to a solution yet. Run `esoi next {id}`: it asks which of its parent's solutions {name} helps carry out "
+                "(until then it is tracked, not a failure)")
+
+
+FILL_FIX = ("Fix: write what is missing on {name}: `esoi specs set {id} FIELD \"YOUR TEXT\" --by person` for each field the line names "
+            "(until then it is tracked, not a failure)")
+
+
+def unplaced_to_advisory(ctx: Context, found: list, bad: List[str]) -> List[str]:
+    """Findings that wait on the owner's words, not on a mistake, go to the advisory findings with the step that clears them, and do not fail the check: an intent in a subfolder
+    whose ``implements`` is still empty (unplaced: it implements nothing, and states no opportunities of its own), and a placed sub-intent whose own words (opportunities, description,
+    advantages, disadvantages) are not written yet."""
+    unplaced = {i.intent_id for i in found if not i.is_top and i.intent_id and not i.row.get("implements", "").strip()}
+    placed = {i.intent_id for i in found if not i.is_top and i.intent_id and i.row.get("implements", "").strip()}
+    kept: List[str] = []
+    names = {i.intent_id: (i.row.get("name", "") or i.intent_id) for i in found}
+    for line in bad:
+        who = line.split(":", 1)[0].removeprefix("S28 ")
+        waiting = "states in `opportunities`" in line or "a sub-intent is an implementation of the solution it implements; its" in line
+        if who in unplaced and ("implements ''" in line or "states in `opportunities`" in line):
+            ctx.advisory.append(f"{line}. {UNPLACED_FIX.format(id=who, name=names.get(who, who))}")
+        elif who in placed and waiting:
+            ctx.advisory.append(f"{line}. {FILL_FIX.format(id=who, name=names.get(who, who))}")
+        else:
+            kept.append(line)
+    return kept
+
+
+def flow_diagram_findings(ctx: Context, found: list) -> List[str]:
+    """S38 (advisory): where an intent has both a ``flow.json`` and a generated ``diagram.md``, every solution the flow calls should be a node of the diagram; flow.json is a third copy of the flow beside the
+    coherence paragraph and the diagram, so a disagreement is shown, not failed."""
+    import json
+    import re
+    out: List[str] = []
+    names = {r.get("solution_id", ""): (r.get("name") or r.get("solution_id", "")) for r in ctx.registry.every_solution()}
+    for intent in found:
+        flow, diagram = intent.folder / "flow.json", intent.folder / "diagram.md"
+        if not (flow.is_file() and diagram.is_file()):
+            continue
+        try:
+            data = json.loads(flow.read_text(encoding="utf-8"))
+        except ValueError:
+            continue
+        nodes = set(re.findall(r'\["([^"]+)"\]', diagram.read_text(encoding="utf-8")))
+        calls: List[str] = []
+
+        def visit(steps):
+            for st in steps:
+                if "call" in st:
+                    calls.append(st["call"])
+                for key in ("then", "else", "do"):
+                    visit(st.get(key, []))
+        visit(data.get("steps", []))
+        for sid in dict.fromkeys(calls):
+            label = names.get(sid, sid)
+            if label not in nodes and sid not in nodes:
+                out.append(f"S38 {intent.intent_id}: its flow.json calls {sid} ({label}), which is not a node of its diagram.md; next: draw it into the diagram (the implementations' `uses_solution_ids` and the solutions' outputs make the diagram, "
+                           "then `esoi check --write-docs`), or take the call out of the flow")
+    return out
+
+
 def run(ctx: Context) -> List[str]:
     config = ctx.config
     if not config.intent_mode:
@@ -257,6 +318,8 @@ def run(ctx: Context) -> List[str]:
     solutions = {r.get("solution_id", ""): r for r in ctx.registry.every_solution()}
     bad += sub_intent_link_problems(found, spec_rows, by_id, solutions)
     ctx.advisory.extend(old_form_findings(found, spec_rows))
+    bad = unplaced_to_advisory(ctx, found, bad)
+    ctx.advisory.extend(flow_diagram_findings(ctx, found))
     bad += shared_id_problems(ctx, by_id)
     bad += uses_problems(ctx, spec_rows)
     if not config.is_disabled("S46"):

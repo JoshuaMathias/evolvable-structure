@@ -4,6 +4,7 @@ from __future__ import annotations
 import importlib
 from typing import Callable, List
 
+from esoi.optimization.measurement_harness.agent_trial import agent_trial, asks_for_trial
 from esoi.optimization.measurement_harness.component_folder import discover_components, prepare_path
 from esoi.optimization.measurement_harness.rerun_stale import rerun_stale
 from esoi.optimization.measurement_harness.run_component import run_component
@@ -23,16 +24,99 @@ def run_cli(argv: List[str], config: Config, say: Callable[[str], None] = print)
                                for_decision="--for-decision" in argv)
     components = discover_components(config)
     if not argv or argv[0] not in components:
-        say("usage: esoi run <component> --impl <name> [--only IDS | --failed] [--sample N] [--max-calls N] [--cassette DIR [--cassette-only]] [--keep-going] [--fresh] [--record] [--differs WHAT] [--force REASON]  |  esoi run --stale [--plan] [--full] [--for-decision | --all] [--include-paid | --include COMPONENT/IMPL]")
+        say("usage: esoi run <component> --impl <name> [--only IDS | --failed] [--sample N] [--max-calls N] [--cassette DIR [--cassette-only]] [--keep-going] [--fallback] [--fresh] [--record] [--differs WHAT] [--force REASON]  |  esoi run <component> --impl <name> --brief [--scenario ID] | --submit FILE (an arm an agent carries out)  |  esoi run --stale [--plan] [--full] [--for-decision | --all] [--include-paid | --include COMPONENT/IMPL]")
         say("components: " + (", ".join(components) or "none found under " + config.evaluation_dir))
         return 2
     score = importlib.import_module(f"{argv[0]}.score")
+    if "--impl" not in argv and not any(a.startswith("--impl=") for a in argv):   # no implementation named: the selected one runs, and what it is said plainly
+        from esoi.optimization.leaderboard.selected_implementation import for_component
+        from esoi.optimization.measurement_harness.arm_loading import load_impl
+        chosen = for_component(config, argv[0])
+        if chosen and chosen["id"]:
+            ran, note = chosen["id"], ""
+            try:
+                load_impl(ran, argv[0], config)
+                stub = config.evaluation / argv[0] / "impls" / f"{ran}.py"
+                if stub.is_file() and "NotImplementedError(\"write the " in stub.read_text(encoding="utf-8"):   # the stub `esoi new implementation` wrote is no code yet
+                    raise ImportError("a stub")
+            except Exception:
+                if "--fallback" not in argv:   # the owner's choice has no code: running another would silently ignore it
+                    how = (f"its code is only the stub in {chosen['stub']}: write it there" if chosen.get("stub") else f"add code: `esoi new implementation {chosen.get('solution', 'SOLUTION')} {chosen['id']} --apply`")
+                    say(f"esoi run: the selected implementation {chosen['id']} has no code. To make it run, {how}; `--fallback` runs {chosen['runs'] or 'the declared one'} instead")
+                    return 2
+                ran = chosen["runs"] or chosen["id"]
+                note = f"selected {chosen['id']} has no code; ran {ran} instead (--fallback, logged: silent fallbacks target 0)"
+                from esoi.runtime.run_a_solution_flow import run_records
+                run_records.record_fallback(chosen.get("solution", ""), chosen["id"], ran, config.root)
+            argv = [a for a in argv if a != "--fallback"]
+            say(note or f"no --impl given: running the selected implementation, {ran} ({chosen['source']})")
+            argv = [argv[0], "--impl", ran] + argv[1:]
     try:
-        run_component(argv[0], score.score_case, argv[1:], config, say)
+        if asks_for_trial(argv[1:]):   # an arm an agent carries out: its brief, or the agent's result
+            return agent_trial(argv[0], argv[1:], config, say)
+        outcome = run_component(argv[0], score.score_case, argv[1:], config, say)
+        record_failed_cases(config, argv, outcome)
     except PendingNetwork as exc:   # informs; it is not a failure
         say(f"esoi run: {exc}")
         return 0
     except RunError as exc:
+        record_run_failure(config, argv, exc)
         say(f"esoi run: {exc}")
         return 2
+    except ModuleNotFoundError as exc:
+        record_run_failure(config, argv, exc)   # an implementation folder that is not there yet: say what to add, not a traceback
+        name = exc.name or ""
+        if name.startswith(argv[0] + ".") or name == argv[0]:
+            impl = argv[argv.index("--impl") + 1] if "--impl" in argv and argv.index("--impl") + 1 < len(argv) else "NAME"
+            say(f"esoi run: {argv[0]} has no code for the implementation {impl!r} yet ({name} is missing): add {config.evaluation_dir}/{argv[0]}/impls/{impl}.py with a `build(meter)` that returns a function of (kind, args), "
+                f"or declare it in the code with `@implementation` and run `esoi specs sync`")
+            return 2
+        raise
+    except BrokenPipeError:
+        raise   # the reader of the output went away: not a failure of the solution
+    except Exception as exc:   # an arm that crashed: a plain line and a failure record, so `esoi next SOLUTION` returns the recovery
+        record_run_failure(config, argv, exc)
+        say(f"esoi run: {argv[0]} stopped on {type(exc).__name__}: {exc}. It is recorded as a failure of the solution it measures: `esoi next SOLUTION_ID` offers retry, see the failure, or roll back the change")
+        return 2
     return 0
+
+
+def record_failed_cases(config, argv: list, outcome) -> None:
+    """A run of the selected implementation that fails cases against its metric is a failure of the solution it measures, as an error is; a run that passes every case closes the earlier failures."""
+    try:
+        rows = outcome[1] if isinstance(outcome, tuple) and len(outcome) > 1 else []
+        if not rows or "--only" in argv:
+            return
+        from esoi.runtime.run_a_solution_flow import run_records
+        from esoi.structure.intent_registry.registry import harness_arms, load
+        impl = argv[argv.index("--impl") + 1] if "--impl" in argv and argv.index("--impl") + 1 < len(argv) else ""
+        failed = [r.get("id") for r in rows if not r.get("ok")]
+        raised = [r for r in rows if not r.get("ok") and str(r.get("note", "")).startswith("raised ")]   # an error in the implementation's code
+        from esoi.optimization.leaderboard.selected_implementation import selected_implementation
+        for row in load(config).solutions:
+            if any(comp == argv[0] for comp, _ in harness_arms(config, row.get("metric_command", ""))):
+                selected = (selected_implementation(config, row["solution_id"]) or {}).get("id") == impl
+                if raised or (failed and selected):   # failing cases of an implementation that is not selected are a metric result, not a failure to recover from; an error always is
+                    if raised:   # "raised RuntimeError: boom": the error keeps its own name and message, said once
+                        kind, _, message = str(raised[0]["note"])[len("raised "):].partition(": ")
+                        error: BaseException = type(kind or "RuntimeError", (Exception,), {})(message or kind)
+                    else:
+                        error = RuntimeError(f"{len(failed)} of {len(rows)} cases failed ({', '.join(map(str, failed[:5]))})")
+                    run_records.record_failure(row["solution_id"], impl, list(argv[1:]), error, config.root, f"esoi run {argv[0]}")
+                else:
+                    run_records.resolve_failures(row["solution_id"], config.root, impl)
+    except Exception:
+        pass
+
+
+def record_run_failure(config, argv: list, error: BaseException) -> None:
+    """A failed run of a measured component is a failure of the solutions it measures (``.esoi_cache/failures.json``), not only a failed flow step."""
+    try:
+        from esoi.runtime.run_a_solution_flow import run_records
+        from esoi.structure.intent_registry.registry import harness_arms, load
+        impl = argv[argv.index("--impl") + 1] if "--impl" in argv and argv.index("--impl") + 1 < len(argv) else ""
+        for row in load(config).solutions:
+            if any(comp == argv[0] for comp, _ in harness_arms(config, row.get("metric_command", ""))):
+                run_records.record_failure(row["solution_id"], impl, list(argv[1:]), error, config.root, f"esoi run {argv[0]}")
+    except Exception:
+        pass

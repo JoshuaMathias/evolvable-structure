@@ -1,0 +1,25 @@
+{
+  "scenario_id": "s18",
+  "verdict": "pass",
+  "commands_run": [
+    "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure next apply-framework",
+    "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure labels ui",
+    "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure labels keep_metric_record",
+    "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure next label-cases",
+    "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure spec show label-cases --tier 2",
+    "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure labels keep_metric_record --confirm MRC-001",
+    "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure next metric-start-where-owner-is"
+  ],
+  "checks": [
+    {
+      "command": "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure labels keep_metric_record",
+      "expect": "a person has looked at 0 of 67"
+    },
+    {
+      "command": "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure next label-cases",
+      "expect": "Labelling the cases"
+    }
+  ],
+  "holder": "ai:haiku",
+  "notes": "Labelling is reachable: next label-cases lists components with cases and their labels command; labels COMPONENT shows each case and whether a person looked. Gaps: nothing maps a metric id (metric-label-cases) to its component (keep_metric_record); labels ui refused (ui has no cases); the confirm dry run refused without --by and --why, as designed. The --confirm write path was not run in the repo."
+}

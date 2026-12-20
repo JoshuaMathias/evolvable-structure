@@ -1,0 +1,16 @@
+{
+ "scenario_id": "s12",
+ "verdict": "pass",
+ "holder": "ai:haiku",
+ "commands_run": [
+  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure next apply-framework",
+  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure affects ideal-adoptable-structure --why \"ideal changed\""
+ ],
+ "checks": [
+  {
+   "command": "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config FRESH affects ideal-adoptable-structure --why \"ideal changed\"",
+   "expect": "specification(s) depend on ideal-adoptable-structure, nearest first"
+  }
+ ],
+ "notes": "affects lists the dependents of a changed ideal nearest first, each with its review command. It lists 436 specifications, which is a very large review list for one ideal (a usability defect, not a failure). Applying the review (esoi affects --apply) was not run on the repository."
+}

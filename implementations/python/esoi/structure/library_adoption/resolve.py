@@ -84,7 +84,7 @@ def references(config: Config, registry: Registry) -> Tuple[List[Reference], Lis
     for row in rows:
         for kind in KINDS:
             cell = (row.get(kind) or "").strip()
-            if not cell:
+            if not cell or (kind == "specializes" and not cell.startswith("@")):   # a plain id names a class in this repository (see ``perspective_of``)
                 continue
             parsed = parse(cell)
             if parsed is None:
@@ -204,3 +204,30 @@ def unresolved(config: Config, registry: Registry) -> List[str]:
         elif lib.solution(ref.solution_id) is None:
             out.append(f"{ref.local_id}: the library {ref.library} has no solution {ref.solution_id}")
     return out
+
+
+BASE_CLASS = "measure-by-perspective"   # the class every measuring solution specializes; its ``perspective`` is the default of the ``perspective`` parameter
+
+
+def class_value(registry: Registry, solution_id: str, column: str) -> str:
+    """The default of a base-class parameter (``perspective`` or ``holder``) for a measuring solution: the first solution on its ``specializes`` chain (plain solution
+    ids in this repository) that states one in ``column``, then the base class ``measure-by-perspective``; an empty string when none does. A chain stops at a repeat."""
+    rows = {r.get("solution_id"): r for r in registry.every_solution()}
+    seen = set()
+    while solution_id in rows and solution_id not in seen:
+        seen.add(solution_id)
+        row = rows[solution_id]
+        if (row.get(column) or "").strip():
+            return row[column].strip()
+        solution_id = (row.get("specializes") or "").strip()
+    return (rows.get(BASE_CLASS, {}).get(column) or "").strip()
+
+
+def perspective_of(registry: Registry, solution_id: str) -> str:
+    """The default perspective (``kind`` or ``kind:name``) a measuring solution is applied from."""
+    return class_value(registry, solution_id, "perspective")
+
+
+def holder_of(registry: Registry, solution_id: str) -> str:
+    """The default holder (``ai``, ``human`` or ``code``, each optionally ``:name``) that applies a measuring solution."""
+    return class_value(registry, solution_id, "holder")

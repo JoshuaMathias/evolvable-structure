@@ -268,7 +268,7 @@
 **Command:** esoi run score_structure_quality --impl balanced_static; esoi run score_structure_quality --impl file_size_only; esoi run score_structure_quality --impl expert_review
 
 **Parent metric ids:**
-- [metric-evolvability](../../SPECS.md#metric-for-ensure-structure)
+- [metric-evolvability](../../SPECS.md#metric-for-ensure-structure-evolvability)
 
 **Run policy ids:**
 - [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Run metrics when they can change a decision)

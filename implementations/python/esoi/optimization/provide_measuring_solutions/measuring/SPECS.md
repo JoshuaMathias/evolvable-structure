@@ -109,6 +109,9 @@
 > - [measure-outcome-by-date](#measure-outcome-by-date): Record whether the named outcome is reached and when, and answer yes when it was reached on or before the deadline and no when the deadline has passed without it. No implementation is selected yet.
 > - [measure-field-rating](#measure-field-rating): Take the field's definition (its question, its parts, its "What it's not"). For each part, give the likelihood that the value meets it as a probability, calibrated on labelled values. Give a question, in the field's own words, for each part that fails. No implementation is selected yet.
 > - [measure-perspective-coverage](#measure-perspective-coverage): List the perspectives that bear on what is measured: the people served, the people who maintain the work, a critic looking for risk and someone a year from now, and any other that would judge differently. Divide the number that contributed or were named as missing by the number listed. No implementation is selected yet.
+> - [measure-structure-completeness](#measure-structure-completeness): Have an agent that has only the repository walk each scenario through the structure with its real next command and specifications, and count the scenarios in which every step has a named handler and nothing is ambiguous or contradictory. No implementation is selected yet.
+> - [measure-by-agent-trial](#measure-by-agent-trial): Print one self-contained brief for the agent, have it submit its result in a fixed form, reject a malformed result with how to fix it, and score the stored results. No implementation is selected yet.
+> - [measure-by-perspective](#measure-by-perspective): Carry the perspective and the holder as optional parameters of the class, each resolved from the tier that places the solution, then the classes the solution specializes, then the default of this class. No implementation is selected yet.
 > - [metric-refinement](metric_refinement/SPECS.md#metric-refinement): Hold each metric to its intent owner's own judgement of what it should value, compare alternative forms of the metric by that judgement, and refine it wherever its results and that judgement differ. Chosen now: [Fit Rated by the Intent Owner](metric_refinement/SPECS.md#metric-refinementowner-rated-fit) (it is the one selected).
 
 ### measure-exploration-yield
@@ -143,7 +146,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Specializes, Perspective, Holder.
 
 ### measure-case-discrimination
 
@@ -177,7 +180,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Specializes, Perspective, Holder.
 
 ### measure-provenance-completeness
 
@@ -211,7 +214,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Specializes, Perspective, Holder.
 
 ### measure-adoption-effort
 
@@ -247,7 +250,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Specializes, Perspective, Holder.
 
 ### measure-intent-fidelity
 
@@ -283,7 +286,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Specializes, Perspective, Holder.
 
 ### measure-evolvability
 
@@ -319,7 +322,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Specializes, Perspective, Holder.
 
 ### measure-intent-owner-value-efficiency
 
@@ -355,7 +358,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Specializes, Perspective, Holder.
 
 ### measure-contribution-reach
 
@@ -391,7 +394,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Specializes, Perspective, Holder.
 
 ### measure-structure-cost-against-catches
 
@@ -425,7 +428,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Specializes, Perspective, Holder.
 
 ### measure-steps-followed
 
@@ -459,7 +462,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Specializes, Perspective, Holder.
 
 ### measure-solution-applicability
 
@@ -500,7 +503,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Effects, Usage notes, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Effects, Usage notes, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Specializes, Perspective, Holder.
 
 ### measure-count-against-target
 
@@ -538,7 +541,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Specializes, Perspective, Holder.
 
 ### measure-success-share
 
@@ -576,7 +579,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Specializes, Perspective, Holder.
 
 ### measure-daily-streak
 
@@ -614,7 +617,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Specializes, Perspective, Holder.
 
 ### measure-outcome-by-date
 
@@ -652,7 +655,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Specializes, Perspective, Holder.
 
 ### measure-field-rating
 
@@ -690,7 +693,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Specializes, Perspective, Holder.
 
 ### measure-perspective-coverage
 
@@ -738,4 +741,120 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Effects, Usage notes, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Effects, Usage notes, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Specializes, Perspective, Holder.
+
+### measure-structure-completeness
+
+<!-- esoi-base: name=cc47ade4 approach=71c79f4d purpose=b095e595 description=41aa71cd out_of_scope=6540afca measures_of_success=e046a3ad milestones=c82f26c2 limitations=a02b3293 application_question=3233a416 milestones_sentence=da270e68 specializes=54ae9b14 -->
+
+> No implementation is selected yet.
+
+**Name:** Measure structure completeness
+
+**Approach:** Have an agent that has only the repository walk each scenario through the structure with its real next command and specifications, and count the scenarios in which every step has a named handler and nothing is ambiguous or contradictory.
+
+**Purpose:** Ensures everything people can do through a structure has a named handler at every step, with nothing ambiguous or contradictory.
+
+**Description:** A structure is complete only when everything people can do through it has a place that handles it. A held-out set of scenarios, the owner's definition of everything people can do, is walked step by step by an agent that knows nothing but the repository's own specifications and its next command, and a scenario passes only when every step has a named handler, nothing is ambiguous and nothing contradicts, so a gap is found by a walk and not by a person who already knows where to look.
+
+**Out of scope:** Whether a handler does its work well, and whether the scenarios cover everything people will do.
+
+**Measures of success:** The share of scenarios that pass, with each failure naming the step, the document section, the missing handler and a suggested fix, and a second blind walker agreeing with the first on the verdict of a sample of scenarios.
+
+**Milestones:**
+- walks-defined
+  - **Sentence:** Every scenario states what a pass requires and the walk is given to an agent as one self-contained brief.
+- one-scenario-walked
+  - **Sentence:** One scenario is walked by an agent through the real next command and its trial result is stored in the fixed schema.
+- all-scenarios-walked
+  - **Sentence:** Every scenario is walked and the share that pass is recorded.
+- second-walker-agrees
+  - **Sentence:** A second agent on a different model walks a sample and agrees with the first on the verdicts.
+
+**Limitations:** It sees only the scenarios someone thought to define, so a gap no scenario reaches is not seen. A step marked proposed or not built counts as addressed when what the person sees is fully specified, so it can pass a structure whose handlers do not yet exist. A walking agent reads differently from a person, and one agent's verdict on an ambiguity may differ from another's.
+
+**Application question:** Which scenarios define everything people can do, and which flow is each walked through?
+
+**Specializes:** measure-by-agent-trial
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
+
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Perspective, Holder.
+
+### measure-by-agent-trial
+
+<!-- esoi-base: name=bdf935fa approach=53612b6c purpose=c9d65ba4 description=dc4a940a measures_of_success=9e69f798 milestones=e3a7194b limitations=cf739134 application_question=0eaa6736 milestones_sentence=735187fd specializes=585c7005 perspective=5ff941e0 holder=32e83e92 -->
+
+> No implementation is selected yet.
+
+**Name:** Measure by an agent trial
+
+**Approach:** Print one self-contained brief for the agent, have it submit its result in a fixed form, reject a malformed result with how to fix it, and score the stored results.
+
+**Purpose:** Ensures a trial that an AI can carry out is handed to one, with a fixed result form that is validated.
+
+**Description:** Some measures are trials that an AI agent can carry out alone: it is given one brief, does the work with the real commands, and submits a result in a fixed form that is checked before it is kept. A measure of this class names the commands, the result form and the pass rule, so any agent is handed the same work and any result is read the same way.
+
+**Measures of success:** The share of trials an agent completed with a valid result.
+
+**Milestones:**
+- brief-printed
+  - **Sentence:** One command prints a self-contained brief for the agent: the purpose, the pass rule, the case and the exact commands.
+- result-validated
+  - **Sentence:** A submitted result in the fixed form is kept, and a malformed one is rejected with how to fix it.
+- results-scored
+  - **Sentence:** The stored results are scored like any other arm's, so the leaderboard and the cascade read them.
+
+**Limitations:** It covers trials an agent can do from the repository alone; a trial that needs a person's own situation is of another class.
+
+**Application question:** Which trial is handed to the agent, and in which form does it return its result?
+
+**Specializes:** measure-by-perspective
+
+**Perspective:** blind-walker
+
+**Holder:** ai
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
+
+> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+
+### measure-by-perspective
+
+<!-- esoi-base: name=7533d985 approach=e9813b2d purpose=745e45e9 description=1970a6b3 measures_of_success=cfda784f milestones=a4372b3d limitations=f197479f knowledge=4fe2accb parameters=b1672d0c application_question=d1163675 milestones_sentence=5402958d perspective=3c1a5654 holder=5694d08a -->
+
+> No implementation is selected yet.
+
+**Name:** Measure from a perspective
+
+**Approach:** Carry the perspective and the holder as optional parameters of the class, each resolved from the tier that places the solution, then the classes the solution specializes, then the default of this class.
+
+**Purpose:** Ensures everyone who applies a measuring solution is told from which perspective and by whom.
+
+**Description:** Every measuring solution is applied from some perspective and held by someone. The perspective is what the measure is applied from: nothing at all for code that needs no one, an actor of a solution, the intent owner, a named person or rep, or a domain expert. The holder is who applies it: code, an AI or a human, each optionally named. This class is the parent that all measuring solutions specialize. It carries two optional parameters, perspective and holder, with a few documented defaults for kinds of metric, so a tier that places a solution can state either and a class below can set the defaults for its kind of measure.
+
+**Measures of success:** The share of acts that name the perspective they are carried out from and who holds them.
+
+**Milestones:**
+- perspective-named
+  - **Sentence:** Every act that `esoi next` returns for a tier names the perspective and the holder and, when one is named, who.
+
+**Limitations:** It names the perspective and the holder and does not check that they were as named; the submission of a trial may state the holder that actually did it.
+
+**Knowledge:**
+- The actor serves as someone responsible for improving results on a metric, so the actor's focus is on measurable results; an actor is one perspective a metric can be applied from. *(perspective; Joshua, 2026-12-19)* <!-- k-understand-next-focus-7 -->
+- Both the owner's perspective and the actor's involve creativity, but they are a different type of focus: the owner's is on what is wanted, the actor's on what moves a measure. *(perspective; Joshua, 2026-12-19)* <!-- k-understand-next-focus-8 -->
+
+**Parameters:**
+- perspective (the perspective the measuring solution is applied from, written kind or kind:name, for example blind-walker or domain-expert:a-named-person; the kind list is open and the name optional; automated, which needs no one, by default)
+- holder (who applies the measuring solution, written ai, human or code, each optionally followed by :name, for example ai:haiku or human:a-named-person; the list is open; code by default)
+
+**Application question:** From which perspective is this measuring solution applied here, and is it held by code, an AI or a human?
+
+**Perspective:** automated
+
+**Holder:** code
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
+
+> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Tags, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Specializes.

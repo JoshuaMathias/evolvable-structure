@@ -35,6 +35,35 @@ from esoi.understanding.spec_search.identifiers import tokens
 FILE = "knowledge.csv"
 COLUMNS = ["knowledge_id", "claim", "kind", "source", "perspective", "context", "solution_ids", "status", "status_by", "recorded", "expiration", "investigation_id"]
 KINDS = ("assumption", "best guess", "evidence", "theory", "perspective", "lesson")
+#: Kinds that record an event on a specification or intent, so a reader finds it by its kind and not by a prefix of the claim: `away` (an owner is away), `review` and `reviewed` (a change waits to
+#: be looked at, and the look is done), `override` (an owner's decision over a metric's choice or a finding), `archived` (a specification is retired, with the date and reason).
+EVENT_KINDS = ("away", "review", "reviewed", "override", "archived")
+LEGACY_PREFIX = {"AWAY ": "away", "REVIEWED ": "reviewed", "REVIEW ": "review"}   # claims written before the kinds existed: still read as the events they are
+
+
+def archived_ids(config) -> dict:
+    """``{specification id: "date: reason"}`` of the specifications retired by a knowledge item of kind ``archived`` (the claim is `ID: DATE: REASON`). Retiring writes this, not a column: a column on a
+    specification file is a field of the template, which only its owner writes."""
+    found = {}
+    for item in all_items(config):
+        kind, body = event_of(item)
+        if kind == "archived":
+            ident, _, rest = body.partition(": ")
+            found[ident.strip()] = rest.strip()
+    return found
+
+
+def event_of(item) -> tuple:
+    """``(kind, body)`` of an item that records an event: its kind when it is an event kind, else the kind a legacy claim prefix implies (the body is the claim without the prefix and the stamp)."""
+    claim = str(item.get("claim", ""))
+    body = claim.rpartition(" @ ")[0] or claim
+    kind = (item.get("kind") or "").strip().lower()
+    if kind in EVENT_KINDS:
+        return kind, body
+    for prefix, legacy in LEGACY_PREFIX.items():
+        if body.startswith(prefix):
+            return legacy, body[len(prefix):]
+    return kind, body
 STATUSES = ("active", "superseded", "contradicted", "expired")
 SOURCE_WEIGHT = {"person": 4.0, "result": 3.5, "mistake": 3.0, "evidence": 2.0, "other": 1.0, "field": 0.5}
 GRADE_WEIGHT = {"A": 3.0, "B": 2.5, "C": 2.0, "D": 1.0}
@@ -168,7 +197,10 @@ def select(found: Sequence[Mapping[str, Any]], task: str, finder: Any = None) ->
 
 
 def folder_of(config, sid: str) -> Path:
-    """The specifications folder whose ``solutions.csv`` holds ``sid`` (the structure folder when none does)."""
+    """The specifications folder whose ``solutions.csv`` holds ``sid``, or the folder of the intent that is ``sid`` (existing material attached to an intent); the structure folder when none does."""
+    for found in intents.discover(config):
+        if found.intent_id == sid:
+            return found.folder
     for _, folder in intents.folders(config):
         if any(r.get("solution_id") == sid for r in read_csv(folder / "solutions.csv")):
             return folder
@@ -181,9 +213,13 @@ def add(config, item: Mapping[str, Any]) -> Tuple[str, bool]:
     solutions = list(item.get("solution_ids") or []) if not isinstance(item.get("solution_ids"), str) else ids(item["solution_ids"])
     if not solutions or not (item.get("claim") or "").strip() or not (item.get("source") or "").strip():
         raise ValueError("a knowledge item needs a claim, a source and at least one solution id")
+    from esoi.structure.intent_registry import registry as registry_module
+    known = {r.get("solution_id") for r in registry_module.load(config).every_solution()} | {i.intent_id for i in intents.discover(config)}
+    if unknown := [sid for sid in solutions if sid not in known]:
+        raise ValueError(f"no solution or intent {', '.join(map(repr, unknown))}: a knowledge item belongs to solutions or intents that exist (esoi specs where ID finds one)")
     kind = (item.get("kind") or "best guess").strip().lower()
-    if kind not in KINDS:
-        raise ValueError(f"kind must be one of {', '.join(KINDS)}, not {kind!r}")
+    if kind not in KINDS + EVENT_KINDS:
+        raise ValueError(f"kind must be one of {', '.join(KINDS + EVENT_KINDS)}, not {kind!r}")
     folder = folder_of(config, solutions[0])
     held = [investigations.renamed(r) for r in read_csv(folder / FILE)]
     claim = " ".join(str(item["claim"]).split())
@@ -255,20 +291,20 @@ def problems(config, registry, history, on: Optional[datetime.date] = None) -> L
     """``(key, problem)`` for rule S61: a row without a source, an unknown kind, status or solution, an active item past its expiration,
     and an active item sourced on a result that a newer result of the same arm departs from."""
     on = on or today()
-    known = {r.get("solution_id", "") for r in registry.every_solution()}
+    known = {r.get("solution_id", "") for r in registry.every_solution()} | {i.intent_id for i in intents.discover(config) if i.intent_id}   # an item may be attached to an intent (existing material, a placement, a review)
     out: List[Tuple[str, str]] = []
     for row in rows(config):
         key = (row.get("knowledge_id") or "").strip() or "(no id)"
         item = item_of(row, on)
         if not item["source"]:
             out.append((key, "has no source; name a result, a graded address, a person's words with the date, or a mistake"))
-        if item["kind"] not in KINDS:
-            out.append((key, f"kind {item['kind']!r} is not one of {', '.join(KINDS)}"))
+        if item["kind"] not in KINDS + EVENT_KINDS:
+            out.append((key, f"kind {item['kind']!r} is not one of {', '.join(KINDS + EVENT_KINDS)}"))
         if (row.get("status") or "active").strip().lower() not in STATUSES:
             out.append((key, f"status {row.get('status')!r} is not one of {', '.join(STATUSES)}"))
         unknown = [s for s in item["solution_ids"] if s not in known]
         if not item["solution_ids"] or unknown:
-            out.append((key, f"names no known solution ({', '.join(unknown) or 'none'})"))
+            out.append((key, f"names no known solution or intent ({', '.join(unknown) or 'none'})"))
         if item["status"] == "expired" and (row.get("status") or "active").strip().lower() == "active":
             out.append((key, f"expired on {item['expiration']}; renew it with a new source or set its status to expired"))
         if item["status"] == "active" and (newer := newer_result(item["source"], history)):

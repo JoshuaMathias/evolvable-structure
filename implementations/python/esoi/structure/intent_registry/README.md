@@ -1,12 +1,12 @@
-# Hold intent specifications
+# intent_registry
 
-**Purpose:** Hold an intent's specifications as one source of truth for all who work on it.
-
-Breadcrumb: [Top](../../../../../esoi/README.md) > [Structure Tools](../README.md) > Hold intent specifications
+Breadcrumb: [Top](../../../../../esoi/README.md) > [Structure Tools](../README.md) > intent_registry
 
 Part of [Structure Tools](../README.md)
 
 ## [Hold intent specifications](README.md) (`intent-registry`)
+
+**Purpose:** Hold an intent's specifications as one source of truth for all who work on it.
 
 **Approach:** Keep each specification once in a consistent form, connected in both directions to those it relates to and marked with who chose its words, so that what is stable, what is changeable and what comes next are read from one network.
 
@@ -36,7 +36,7 @@ Part of [Structure Tools](../README.md)
   - **Measured by:**
     - **[Measure implementations on real cases](../../optimization/measurement_harness/README.md):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
       - **Parameters:** Cases: an intent's solutions with the two places a person starts from, what is built and the intent's entry, and the number of steps allowed. Pass rule: a solution passes when its specification is found within the steps allowed from both starts and is kept in one place only; arrangements compete on the share passed. Ensures: Ensures anyone working on a part of an intent reaches the specification of that part, and from any specification reaches what fulfills it. Limits: At the offline tier it reads only what an arrangement shows, so whether a person finds a specification sooner, and whether they can tell whose words it holds, are seen only in the tiers where readers look. A specification can be reached and still be wrong.
-- Implemented by: [`esoi/COMPONENTS.md`](../../../../../esoi/COMPONENTS.md), [`esoi/ROOTS.md`](../../../../../esoi/ROOTS.md), [`esoi/components.csv`](../../../../../esoi/components.csv), [`esoi/considerations.csv`](../../../../../esoi/considerations.csv), [`esoi/esoi_template.csv`](../../../../../esoi/esoi_template.csv), [`esoi/metric-run-policy.md`](../../../../../esoi/metric-run-policy.md), [`esoi/network.md`](../../../../../esoi/network.md), [`esoi/roots.csv`](../../../../../esoi/roots.csv) and 118 more
+- Implemented by: [`esoi/COMPONENTS.md`](../../../../../esoi/COMPONENTS.md), [`esoi/ROOTS.md`](../../../../../esoi/ROOTS.md), [`esoi/components.csv`](../../../../../esoi/components.csv), [`esoi/considerations.csv`](../../../../../esoi/considerations.csv), [`esoi/esoi_template.csv`](../../../../../esoi/esoi_template.csv), [`esoi/metric-run-policy.md`](../../../../../esoi/metric-run-policy.md), [`esoi/network.md`](../../../../../esoi/network.md), [`esoi/roots.csv`](../../../../../esoi/roots.csv) and 135 more
 
 ### Top implementations of Hold intent specifications
 
@@ -49,8 +49,44 @@ The one in use is chosen at the deciding stage of the cascade (see the leaderboa
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-hold-intent-specifications-spec-completeness)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
+## [Evaluate a condition](README.md) (`evaluate-a-condition`)
+
+**Purpose:** Let a flow, a cascade and a milestone state a condition once and get the same exact answer everywhere.
+
+**Approach:** Check a pure Python expression against an allowlist, bind its named values, evaluate it, and return the result with the names it read.
+
+**Application question:** What must be true, and which named values does it read?
+
+**Out of scope:** Where the values come from, caching, and what is done with the result.
+
+- **Problems:**
+  - **[Reach of a change unknown](../SPECS.md#prob-change-reach-unknown):** When an intent changes, what the change touches among everything specified and built is not known.
+  - **[Short-lived work](../../SPECS.md#prob-work-does-not-last):** What is built to finish the task at hand serves only that task: when the purpose changes it is rebuilt or stands in the way, so effort does not accumulate into progress over time.
+- **Ideals:**
+  - **[Leveraged structure](../../SPECS.md#ideal-declared-once):** Effort that builds on existing structure compounds, and effort that duplicates it divides. This holds wherever the advantages of what exists outweigh its disadvantages for the purpose at hand.
+- **Used by:** [Ensure structure](../../README.md)
+- **Entry call:** No entry declared
+- **Selected implementation:** None selected
+- **Metric:** **[Measure the share of tries that turned out right](SPECS.md#metric-for-evaluate-a-condition):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+  - **Formula:** [(measure-success-share, 1)]
+  - **Measured by:**
+    - **[Measure the share of tries that turned out right](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+- Implemented by: [`implementations/python/esoi/runtime/evaluate_a_condition/conditions.py`](../../runtime/evaluate_a_condition/conditions.py)
+
+### Top implementations of Evaluate a condition
+
+*No implementation has a recorded result yet, so the choice is not backed by a measurement.*
+
+**How it is scored:** **[Measure the share of tries that turned out right](SPECS.md#metric-for-evaluate-a-condition)**. Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
 ## One level below
 
+- **[Label cases](label_cases/README.md)** (solution with implementations): Let the people who know say what is right in a metric's cases, apart from the labels written first.
+- **[Retire a specification](lifecycle/README.md)** (solution with implementations): Let a specification that is no longer wanted, or is a duplicate, leave use without losing why.
+- **[Override a selection](lifecycle/README.md)** (solution with implementations): Let the owner choose an implementation the metric did not select, and keep the choice and why.
+- **[Record the latest interaction](record_the_latest_interaction/README.md)** (solution with implementations): Keep what was last offered to a person, and what became of it, so nothing is asked twice and one authorized answer closes an act for everyone.
+- **[Roll back a change](roll_back_a_change/README.md)** (solution with implementations): Put a specification back to what it said before a person's change, with why recorded.
 - **[Derive facts from what is built](specify_from_code/README.md)** (solution with implementations): Spare those who specify an intent from restating what is already stated by what is built.
 - **[Follow the specification template](template_sync/README.md)** (solution with implementations): Keep every specification true to the specification templates as their author refines them.
 
@@ -74,11 +110,14 @@ flowchart LR
 | **[Specifications in One Central Folder](SPECS.md#intent-registryesoi_folder)** | `intent-registry:esoi_folder` | Every specification of an intent is kept in one folder set apart for the purpose, one table for each type of specification, with a sub-intent as a folder of its own inside it. What is built lives elsewhere and is referred to by its path. | [`interface.py`](interface.py) |  | [Follow the specification template](template_sync/README.md) |
 | **[Specifications beside What Is Built](SPECS.md#intent-registrybeside_code)** | `intent-registry:beside_code` | Each solution's specifications are kept once, in the folder that holds what is built from them; where a solution's implementations are spread over several folders, in the nearest folder that contains them all. The intent names which folders may hold specifications, and all of them are read as one network. A sub-intent is a folder that carries its own intent beside what it builds, so folders within folders show the hierarchy of intents as the work itself is organized. Each such folder gets a generated page that says what it is for. | [`interface.py`](interface.py) | selected | [Follow the specification template](template_sync/README.md), [Derive facts from what is built](specify_from_code/README.md) |
 | **[Shared Sheet as Source](SPECS.md#intent-registrysheet-as-source)** | `intent-registry:sheet-as-source` | The specifications are written and kept where people already write together, such as a shared spreadsheet, and the intent reads them from there. Nothing is specified beside what is built: a part leads to its specification only through a link to the shared place. | no code yet |  | [Sync remote copies](../../understanding/remote_copy_sync/README.md) |
+| **[Intent folder from confirmed answers](SPECS.md#intent-registryintent-from-confirmed-answers)** | `intent-registry:intent-from-confirmed-answers` | Built as `esoi intent add NAME --vision TEXT [--owner NAME] [--under PATH]`, which extends the `esoi intent` command and not `esoi init`. From the name, vision statement and owner the person confirmed it creates a new intent folder under the project's structure folder, with an `intent.csv` of one row (an id derived from the name) and the five specification files holding only their header lines: no example solution and no example code. It refuses to overwrite an existing folder and, without `--apply`, only reports what it would write. Each new intention is its own top-level intent with no parent, and the link is recorded later by the Specify loop. | [`add_intent.py`](add_intent.py) |  | none |
+| **[Allowlisted Python expression](SPECS.md#evaluate-a-conditionallowlisted-python-expression)** | `evaluate-a-condition:allowlisted-python-expression` | `conditions.evaluate(expression, values)` parses the expression, refuses any syntax or call outside the allowlist and any name not bound, evaluates the rest with no builtins but the pure ones, and returns the result, the names read and the findings; `evaluate_circumstance` answers the existing circumstances grammar in the same shape. | [`conditions.py`](../../runtime/evaluate_a_condition/conditions.py) |  | none |
 
 ## Metrics
 
 - **[Measure implementations on real cases](SPECS.md#metric-for-hold-intent-specifications-spec-completeness):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `live_checker`, 14 of 14 cases)
 - **[Measure implementations on real cases](SPECS.md#metric-for-hold-intent-specifications-navigable-records):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `beside_code`, 23 of 50 cases)
+- **[Measure the share of tries that turned out right](SPECS.md#metric-for-evaluate-a-condition):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
 ## Problems
 
@@ -93,6 +132,10 @@ flowchart LR
 
 - Up: [implementations/python/esoi](../../README.md)
 - Intent: [Structure Tools](../README.md)
+- Down: [implementations/python/esoi/structure/intent_registry/label_cases](label_cases/README.md)
+- Down: [implementations/python/esoi/structure/intent_registry/lifecycle](lifecycle/README.md)
+- Down: [implementations/python/esoi/structure/intent_registry/record_the_latest_interaction](record_the_latest_interaction/README.md)
+- Down: [implementations/python/esoi/structure/intent_registry/roll_back_a_change](roll_back_a_change/README.md)
 - Down: [implementations/python/esoi/structure/intent_registry/specify_from_code](specify_from_code/README.md)
 - Down: [implementations/python/esoi/structure/intent_registry/template_sync](template_sync/README.md)
 - Repository: [top README](../../../../../README.md)

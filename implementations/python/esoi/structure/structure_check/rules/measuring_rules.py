@@ -21,6 +21,9 @@ SUMMARIES = {
            "A solution still holding the fixed sentences an earlier migration wrote (an approach that points back to the metric's record, a description that only "
            "says it carries the metric out, the milestone `carries-out-metric`) needs its own description, approach, measures of success and milestones, or its "
            "metric should name a way of measuring that has them in `measuring_solution_ids` with its own `parameters` (waive as the solution id).",
+    "S72": "Advisory: a metric traces back. Every metric names where its numbers and its way of measuring come from: a measuring solution (`measuring_solution_ids`) or a parent metric "
+           "(`parent_metric_ids`), and one with a literal pass bar in its cascade (`min-pass-rate=`, `floor=`) names the measuring solution that bar comes from (waive as the metric id, or "
+           "override it with `esoi override-finding S72 METRIC_ID --why TEXT`, a person only).",
 }
 
 
@@ -34,6 +37,13 @@ def run(ctx: Context) -> List[str]:
         if not ctx.waived("S68", mid):
             ctx.advisory.append(f"S68 {mid}: lists {len(owners)} solutions in solution_ids ({', '.join(owners)}); the template gives a metric the one solution it measures, "
                                 "so keep one and let the others set parameters through their own metric")
+    for metric in ctx.registry.metrics:   # S72: a metric traces back (decided, Joshua 2026-12-19): it names a measuring solution or a parent metric
+        mid = metric.get("metric_id", "")
+        names = (metric.get("measuring_solution_ids") or "").strip() or (metric.get("parent_metric_ids") or "").strip()
+        literal = any(token in (metric.get("cascading_conditionals") or "") for token in ("min-pass-rate=", "floor="))
+        if mid and not names and not ctx.waived("S72", mid):
+            ctx.advisory.append(f"S72 {mid}: the metric traces back to no measuring solution and no parent metric" + (", and its cascade has a literal pass bar" if literal else "") +
+                                "; next: name the measuring solution its way of measuring comes from (`esoi specs set METRIC measuring_solution_ids ID --by person`), or override this finding as the owner")
     for row in ctx.registry.solutions + ctx.registry.specifications:
         sid = row.get("solution_id", "")
         fields = measuring.placeholder_fields(row)

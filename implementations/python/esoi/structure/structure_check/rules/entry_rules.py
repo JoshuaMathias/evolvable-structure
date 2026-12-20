@@ -282,6 +282,7 @@ def child_json(ctx: Context, args: List[str]) -> object:
     env = dict(os.environ)
     paths = [str(ctx.root / p) for p in (ctx.config.python_path or ["."])] + [str(Path(__file__).resolve().parents[4])]
     env["PYTHONPATH"] = os.pathsep.join(paths + [env.get("PYTHONPATH", "")])
+    print("esoi check: running the entry examples of every solution in a child process (S37); this takes a while on a large project, and the answer is kept until the code or the specifications change", file=sys.stderr, flush=True)
     done = subprocess.run([sys.executable, "-m", *args, "--json", str(ctx.root)], cwd=ctx.root, env=env, capture_output=True,
                           text=True, timeout=float(ctx.config.option("S37", "timeout", 600)))
     try:

@@ -14,7 +14,7 @@
     esoi specs pages [--check]|apply     the SPECS.md page of each specification folder: write it, or write a person's edits on it into the CSV files
     esoi admit SOLUTION NAME --why TEXT    register a newly found technology as an implementation of a solution (a rival with no arm until its code is declared);
                                            with --changed WHAT instead of NAME: record a justified change to the specification
-    esoi new solution ID [--intent ID]     a solution in one command: specifications, code with declarations, evaluation folder
+    esoi new solution ID [--intent ID] [--apply]   a solution in one command: specifications, code with declarations, evaluation folder (a dry run without --apply)
     esoi run COMPONENT --impl NAME [--record]   run and record one implementation over a component's cases
     esoi stale --explain COMPONENT | --count   which changed files a recorded result measures, and how many rows each staleness rule calls stale
     esoi leaderboard [--strict]            rank the implementations of every evaluated solution
@@ -32,6 +32,26 @@
     esoi fields rename [--apply]           rename or add specification columns as the template renamed or added them (the map is data/column_renames.csv; dry run without --apply)
     esoi migrate metrics [--dry-run]       move each metric's name, purpose and limitations to the solution that carries the metric out (writes unless --dry-run)
     esoi intent migrate [--apply]          move a legacy overall layout to the intent layout (dry run without --apply)
+    esoi place INTENT --solution ID [--apply] [--replace] [--by NAME]   connect an intent below another to the solution of its parent it implements (dry run without --apply)
+    esoi specs add INTENT problem|ideal|solution "TEXT" [--apply] | move ID --to INTENT [--apply]   add or move one specification (dry run without --apply)
+    esoi run-flow INTENT [--apply] [--budget calls=N]   run an intent's flow (flow.json: steps, if, for each, repeat until with a limit); a dry run shows the steps; every stop is recorded as data
+    esoi rollback ID [--field F] [--why TEXT] [--apply]   put a field back to the text before a person's latest change (dry run without --apply)
+    esoi next --person KEY [--focus ID]    the act, recorded as offered to the person (an opaque key the caller supplies)
+    esoi reply --person KEY --act ID --choice CHOICE [--apply] | pending --person KEY | defer ACT --until DATE --why TEXT | focus   answer, list, put off, or list candidates as data (no free text is read)
+    esoi retire ID --why TEXT [--into TARGET] [--apply]   retire a specification, or merge it into another (links repointed); dry run without --apply
+    esoi override SOLUTION --implementation NAME --why TEXT [--apply] | override-finding CODE KEY --why TEXT [--apply]   the owner's override of the metric's choice, or of a check finding, recorded
+    esoi away OWNER --intent ID --until DATE --why TEXT [--apply]   an owner is unavailable: the stand-in rule sends the act to the parent's owner, or it waits
+    esoi specs write ID FIELD TEXT [--mode upsert|create|update|keep] [--by ai|person] [--apply]   keep one field current: create, revise, or write nothing; a person's text is never overwritten by an AI
+    esoi why ID [--json] | affects ID [--why TEXT] [--apply] | reviewed ID --of CHANGED --why TEXT [--apply]   the trace up to what a specification rests on; what depends on it when it changes; close a review
+    esoi interpret --person KEY TEXT [--paid-ok]   a request in the person's words: the caller's classifier (ESOI_CLASSIFIER) chooses among the candidates, else one question with exact commands; ESOI reads none of the words
+    esoi learn [TOPIC] [--person KEY] [--explain|--known --apply]   explain one topic from ESOI's own text only when the person lacks it (the judge ESOI_JUDGE, or the person's own answer)
+    esoi import INTENT --from FILE [--apply] | retrofit PATH [--apply] | labels COMPONENT [--correct CASE ...] | feedback ID --text TEXT --by KEY   bring material in, review labels, record an owner's feedback
+    esoi find TEXT [-k N] [--json]          candidate solutions of this project for a job in its own words (a default lexical finder; none: the act that creates one)
+    esoi specs add INTENT metric "TEXT" --solution ID [--apply]   a solution's metric and its cases file scaffold (dry run without --apply)
+    esoi intent design NAME --vision TEXT [--areas "A;B"] [--apply]   the integrated self: one top intent, a solution per area, a placed intent per area
+    esoi next --prompt TEXT                the prompt as the answer to the entry question, and the route it takes
+    esoi init [DIR] --no-example           a clean esoi.toml and an empty esoi/intent.csv for a project that is not software
+    esoi intent add NAME --vision TEXT [--owner NAME] [--under PATH] [--apply]   a further top-level intent: its own folder, no example (dry run without --apply)
     esoi spec index [--out FILE]|find TEXT [-k N] [--expand N]|show ID [--tier 0|1|2]|related ID [--depth N]|intent [ID] [--cache FILE]   the specification index: find the few specifications a new use case needs
     esoi spec prompt SOLUTION [--task T] [--budget N] [--with CSV] [--json]   the prompt for one solution's own consideration, formed from its network of specifications
     esoi consider TEXT [--solution ID] [--max N] [--list]   one generated prompt per solution a change or candidate concerns, and per parent level (JSON)
@@ -77,8 +97,9 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: Optional[List[str]] = None) -> int:
     argv = sys.argv[1:] if argv is None else list(argv)
-    if "run" in argv:   # everything after `run` belongs to the harness, flags included
-        position = argv.index("run")
+    command = next((i for i, a in enumerate(argv) if not a.startswith("-") and not (i and argv[i - 1] == "--config")), -1)   # the subcommand: the first word that is not an option or its value
+    if command >= 0 and argv[command] == "run":   # everything after `run` belongs to the harness, flags included; a later word `run` (a solution called run) is only an argument
+        position = command
         args = build_parser().parse_args(argv[:position + 1])
         args.rest = argv[position + 1:]
     else:

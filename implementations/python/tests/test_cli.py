@@ -126,16 +126,16 @@ def test_specs_sync_writes_what_the_code_declares_and_new_solution_creates_one(r
     assert run(repo, "records", "sync") == 0
     assert "greet-a-person:friendly" in (repo / "esoi" / "implementations.csv").read_text()
     assert run(repo, "records", "sync") == 0 and "already match" in capsys.readouterr().out.splitlines()[-1]
-    assert run(repo, "new", "solution", "voice-greeting") == 0
+    assert run(repo, "new", "solution", "voice-greeting", "--apply") == 0
     assert (repo / "demo" / "voice_greeting.py").is_file() and (repo / "evaluation" / "components" / "voice_greeting" / "cases.json").is_file()
-    assert run(repo, "new", "solution", "voice-greeting") == 2 and "already exists" in capsys.readouterr().err
+    assert run(repo, "new", "solution", "voice-greeting") == 2 and "would overwrite" in capsys.readouterr().err
 
 
 def test_select_explains_the_cascade_and_writes_a_snapshot(repo, capsys, monkeypatch):
     monkeypatch.setenv("ESOI_SELECT_GREET_A_PERSON", "greet")
     assert run(repo, "select", "greet-a-person") == 0
     out = capsys.readouterr().out
-    assert "greet-a-person: greet (chosen by the environment layer" in out and "  project: greet" in out
+    assert "code layer: greet by the environment layer" in out and "  project: greet" in out and "selected implementation of greet-a-person:" in out
     monkeypatch.delenv("ESOI_SELECT_GREET_A_PERSON")
     assert run(repo, "select", "greet-a-person", "--name", "ghost") == 2 and "unknown implementation 'ghost'" in capsys.readouterr().err
     assert run(repo, "select", "--snapshot", str(repo / "esoi_selection.json")) == 0

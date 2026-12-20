@@ -91,7 +91,7 @@
 
 ### intent-registry
 
-<!-- esoi-base: name=a4ec719f approach=ef1b680e purpose=0a35a751 description=a6b7cb01 out_of_scope=d465f61e measures_of_success=09d9ed0a milestones=02d2f765 knowledge=e39650d1 tags=2cb0e73a parameters=8b3ff609 inputs=d67dea8a outputs=3f950f0c effects=287afa53 usage_notes=c00d6536 application_question=2e180c6b problem_ids=3e2c385b ideal_ids=a7085812 metric_ids=afbdf2e0 interface_name=e4b76294 implementations=4bebbea3 selected=5c2cfa6e authoritative_metric_id=6d4135ee ideal_ids_limitations=10647df9 metric_ids_limitations=2b5d54de milestones_sentence=0582a4fc -->
+<!-- esoi-base: name=a4ec719f approach=ef1b680e purpose=0a35a751 description=a6b7cb01 out_of_scope=d465f61e measures_of_success=09d9ed0a milestones=02d2f765 knowledge=e39650d1 tags=2cb0e73a parameters=8b3ff609 inputs=d67dea8a outputs=3f950f0c effects=287afa53 usage_notes=c00d6536 application_question=2e180c6b problem_ids=3e2c385b ideal_ids=a7085812 metric_ids=afbdf2e0 interface_name=e4b76294 implementations=3524bbdb selected=5c2cfa6e authoritative_metric_id=6d4135ee ideal_ids_limitations=10647df9 metric_ids_limitations=2b5d54de milestones_sentence=0582a4fc -->
 
 > Chosen now: [Specifications beside What Is Built](#intent-registrybeside_code) (it is the one selected and it leads the metric, 23 of 50 cases).
 
@@ -163,6 +163,7 @@
 - [esoi_folder](#intent-registryesoi_folder) (Specifications in One Central Folder)
 - [beside_code](#intent-registrybeside_code) (Specifications beside What Is Built)
 - [sheet-as-source](#intent-registrysheet-as-source) (Shared Sheet as Source)
+- [intent-from-confirmed-answers](#intent-registryintent-from-confirmed-answers) (Intent folder from confirmed answers)
 
 **Selected:** [beside_code](#intent-registrybeside_code) (Specifications beside What Is Built)
 
@@ -171,6 +172,64 @@
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Parent problem ids, Parent ideal ids, Governs metric ids.
+
+### evaluate-a-condition
+
+<!-- esoi-base: name=734c2368 approach=e0738926 purpose=7dc643ec description=da889677 out_of_scope=f6280765 measures_of_success=f65f3fa5 milestones=889025bc parameters=25568368 inputs=083ef848 outputs=01c7685d effects=2df657a8 application_question=425ffe93 problem_ids=b0f89d35 ideal_ids=6170bc12 metric_ids=d3d4b1c6 implementations=1a501a19 authoritative_metric_id=d3d4b1c6 milestones_sentence=ea748ad0 -->
+
+> No implementation is selected yet.
+
+**Name:** Evaluate a condition
+
+**Approach:** Check a pure Python expression against an allowlist, bind its named values, evaluate it, and return the result with the names it read.
+
+**Purpose:** Let a flow, a cascade and a milestone state a condition once and get the same exact answer everywhere.
+
+**Description:** A flow, a cascade and a milestone each need to say what must be true, and they should get the same exact answer wherever the condition is written. A condition is a pure Python expression over named values: it is checked against an allowlist of syntax before it runs, every name it reads must be bound before it, and it returns the result with the names it read. The existing circumstances grammar is answered in the same shape, so callers have one evaluator.
+
+**Out of scope:** Where the values come from, caching, and what is done with the result.
+
+**Measures of success:** Every expression is evaluated as a person expects, the same expression and values always give the same result, and every seeded unsafe expression (an import, a dunder access, an unbound name) is refused without being run.
+
+**Milestones:**
+- circumstances-through-it
+  - **Sentence:** Every existing circumstance expression gives an identical result through it.
+- flow-conditions-through-it
+  - **Sentence:** The `if` and `repeat until` conditions of a flow are evaluated through it.
+
+**Parameters:** time_limit, size_limit and allowlist (each with a default: the size limit is 2000 characters; the allowlist is the syntax and pure builtins of `conditions.py`)
+
+**Inputs:**
+- expression
+- values (the named values)
+
+**Outputs:**
+- result
+- names_read
+- findings (unbound names and disallowed constructs)
+
+**Effects:** None: it writes nothing.
+
+**Application question:** What must be true, and which named values does it read?
+
+**Problem ids:**
+- [prob-change-reach-unknown](../SPECS.md#prob-change-reach-unknown) (Reach of a change unknown)
+- [prob-work-does-not-last](../../SPECS.md#prob-work-does-not-last) (Short-lived work)
+
+**Ideal ids:**
+- [ideal-declared-once](../../SPECS.md#ideal-declared-once) (Leveraged structure)
+
+**Metric ids:**
+- [metric-evaluate-a-condition](#metric-for-evaluate-a-condition)
+
+**Implementations:**
+- [allowlisted-python-expression](#evaluate-a-conditionallowlisted-python-expression) (Allowlisted Python expression)
+
+**Authoritative metric id:** [metric-evaluate-a-condition](#metric-for-evaluate-a-condition)
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
+
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Usage notes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
@@ -240,6 +299,44 @@
 - [remote-copy-sync](../../understanding/remote_copy_sync/SPECS.md#remote-copy-sync) (Sync remote copies)
 
 > Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Sub intent.
+
+### intent-registry:intent-from-confirmed-answers
+
+<!-- esoi-base: name=72a254b5 description=3ec4d310 advantages=828e5a53 disadvantages=c6a8c63e artifacts=306bf992 solution_id=841740c4 -->
+
+**Name:** Intent folder from confirmed answers
+
+**Description:** Built as `esoi intent add NAME --vision TEXT [--owner NAME] [--under PATH]`, which extends the `esoi intent` command and not `esoi init`. From the name, vision statement and owner the person confirmed it creates a new intent folder under the project's structure folder, with an `intent.csv` of one row (an id derived from the name) and the five specification files holding only their header lines: no example solution and no example code. It refuses to overwrite an existing folder and, without `--apply`, only reports what it would write. Each new intention is its own top-level intent with no parent, and the link is recorded later by the Specify loop.
+
+**Advantages:** Because it extends the existing scaffold, no new command or solution is needed, and an intent owner is never left with an example that is not theirs.
+
+**Disadvantages:** Until the Specify loop records the link, the new intent has no parent, so `esoi check` reports it as a sub-intent that implements nothing; it does not yet fill the intent's opportunities or background.
+
+**Artifacts:**
+- [implementations/python/esoi/structure/intent_registry/add_intent.py](add_intent.py)
+
+**Solution id:** [intent-registry](#intent-registry) (Hold intent specifications)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids.
+
+### evaluate-a-condition:allowlisted-python-expression
+
+<!-- esoi-base: name=503e048d description=6ce71ebb advantages=20cc6f51 disadvantages=179ee238 artifacts=f0ae44b7 solution_id=15909672 -->
+
+**Name:** Allowlisted Python expression
+
+**Description:** `conditions.evaluate(expression, values)` parses the expression, refuses any syntax or call outside the allowlist and any name not bound, evaluates the rest with no builtins but the pure ones, and returns the result, the names read and the findings; `evaluate_circumstance` answers the existing circumstances grammar in the same shape.
+
+**Advantages:** One evaluator for a flow, a cascade bar and a milestone, with an unsafe or unbound expression refused before it runs.
+
+**Disadvantages:** It does not yet replace the cascade bar comparison or the milestone end condition, and an expression is Python, which a person must be able to read.
+
+**Artifacts:**
+- [implementations/python/esoi/runtime/evaluate_a_condition/conditions.py](../../runtime/evaluate_a_condition/conditions.py)
+
+**Solution id:** [evaluate-a-condition](#evaluate-a-condition) (Evaluate a condition)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids.
 
 ## Metrics
 
@@ -349,7 +446,7 @@
 **Command:** esoi run navigable_specs --impl beside_code; esoi run navigable_specs --impl esoi_folder
 
 **Parent metric ids:**
-- [metric-evolvability](../../SPECS.md#metric-for-ensure-structure)
+- [metric-evolvability](../../SPECS.md#metric-for-ensure-structure-evolvability)
 
 **Run policy ids:**
 - [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Run metrics when they can change a decision)
@@ -357,3 +454,37 @@
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 
 > Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations.
+
+### Metric for Evaluate a condition
+
+<!-- esoi-base: purpose=e25cd3a5 cascading_conditionals=4d86e4a7 formula=740fdc59 expiration=1509b020 solution_ids=15909672 measuring_solution_ids=f9028ead cascading_conditionals_instruction=46f98034 -->
+
+**Metric id:** metric-evaluate-a-condition · **Measures:** [evaluate-a-condition](#evaluate-a-condition)
+
+**Formula:** [(measure-success-share, 1)]
+
+> **Measured by:**
+>
+> - **Measure the share of tries that turned out right** ([measure-success-share](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share)): Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+
+**Purpose:** The share of expressions evaluated as a person expects, with every seeded unsafe expression refused unrun.
+
+**Cascading conditionals:**
+- idea [kind=idea | scale=default | tier=1]
+  - **Instruction:** Before it is built, the owner, or an AI acting as them, reads the specification and answers how likely it would give one exact answer to a condition.
+- expressions [sample=full | real=no | gate=all-pass | tier=2]
+  - **Instruction:** Every example expression, safe and unsafe, is evaluated and the results are compared with the expected ones.
+- thirty [sample=sample:30 | real=yes | tier=4]
+  - **Instruction:** Thirty conditions written by people are evaluated and each is read back by its writer.
+
+**Expiration:** Results expire when the allowlist changes; a tier's result otherwise stands.
+
+**Solution ids:**
+- [evaluate-a-condition](#evaluate-a-condition) (Evaluate a condition)
+
+**Measuring solution ids:**
+- [measure-success-share](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share) (Measure the share of tries that turned out right)
+
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
+
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Parameters, Command, Parent metric ids, Run policy ids.

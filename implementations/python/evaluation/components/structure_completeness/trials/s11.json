@@ -1,0 +1,26 @@
+{
+ "scenario_id": "s11",
+ "verdict": "pass",
+ "holder": "ai:haiku",
+ "commands_run": [
+  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/esoi-empty-vhrs8xpl next",
+  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/esoi-empty-vhrs8xpl intent add \"Parenting routine\" --vision \"I am a parent who keeps a steady evening routine with my child\" --owner Me --apply",
+  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/esoi-empty-vhrs8xpl next parenting-routine",
+  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/esoi-empty-vhrs8xpl specs add parenting-routine problem \"My child has no steady evening routine\""
+ ],
+ "checks": [
+  {
+   "command": "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config FRESH next",
+   "expect": "no intent yet: apply Start where the owner is (start-where-owner-is)"
+  },
+  {
+   "command": "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config FRESH intent add \"Parenting routine\" --vision \"I am a parent who keeps a steady evening routine with my child\" --owner Me --apply",
+   "expect": "wrote the intent parenting-routine"
+  },
+  {
+   "command": "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config FRESH next parenting-routine",
+   "expect": "the intent has no specifications yet: apply Write specifications (specification-writing) with specification_type=problems"
+  }
+ ],
+ "notes": "Non-software: the empty project's intent is written, the next act names the first specification type, and specs add works (dry run shown; add --apply not run in the walk). The entry act text is long and says the question is asked once; with --prompt there are different candidates (see s01)."
+}

@@ -68,7 +68,7 @@ def join_metrics(solutions: List[Dict[str, str]], metrics: List[Dict[str, str]])
 RULE_COLUMNS = {
     "components.csv": ["component_id", "layer", "path", "role", "solutions"],
     "solutions.csv": ["solution_id", "implementations", "selected"],
-    "waivers.csv": ["rule", "path", "reason"],
+    "waivers.csv": ["rule", "path", "reason", "by"],
 }
 OPTIONAL_COLUMNS = {"solutions.csv": ["interface_name"]}
 

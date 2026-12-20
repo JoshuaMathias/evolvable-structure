@@ -357,6 +357,29 @@ def result_rows(root: Path) -> str:
     return render_csv(RESULT_COLUMNS, [dict(base, impl="live", passed="2", dev="2/2"), dict(base, impl="shout", passed="1", dev="1/2")])
 
 
+BARE_CONFIG = """# esoi configuration for a project that is not software: its intents and specifications, and no code. Every key is optional.
+records.template_version = {version}
+"""
+INTENT_HEADER = "intent_id,name,vision_statement,opportunities,owner,background,solution_coherence,solution_diagram,implements\n"
+
+
+def init_bare(root: Path, force: bool = False, say=print) -> List[str]:
+    """``esoi init --no-example``: a clean ``esoi.toml`` and an empty ``esoi/intent.csv`` (a header only), with no example solution, no code and no evaluation folder, for an owner whose
+    intents are not software. The first intent is then added with ``esoi intent add NAME --vision TEXT --apply``."""
+    root = Path(root).resolve()
+    written = []
+    for rel, text in (("esoi.toml", BARE_CONFIG.format(version=max(template_version(bundled_stamp()), 1))), (f"{DEFAULT_STRUCTURE_DIR}/intent.csv", INTENT_HEADER)):
+        path = root / rel
+        if path.exists() and not force:
+            say(f"kept existing {rel}")
+            continue
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+        written.append(rel)
+    say(f"wrote {len(written)} file(s) under {root}")
+    return written
+
+
 def init(root: Path, package: str = "", force: bool = False, say=print) -> List[str]:
     """Write the example repository under ``root``; returns the files written. Existing files are never overwritten
     unless ``force`` is set."""

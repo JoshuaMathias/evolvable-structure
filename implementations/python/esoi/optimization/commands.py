@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 from pathlib import Path
 
@@ -57,14 +58,16 @@ def run_cascade(config, args: argparse.Namespace) -> int:
     return cascade_report_run_cli(config, args.solution, args.strict)
 
 
-def run_next(config, args: argparse.Namespace) -> int:
+def run_next_unguarded(config, args: argparse.Namespace) -> int:
     from esoi.optimization.keep_metric_record import next_milestone
     for name, value in (("target", args.target), ("met", args.met)):
         if value:
             return next_milestone.set_field(config, value[0], name, value[1] if name != "met" or len(value) > 1 else "", args.by, args.replace_human)
     if args.work is not None or args.artifacts is not None:
         return next_milestone.write_work(config, args.subject, args.by, args.work, args.artifacts)
-    return next_milestone.run_cli(config, args.subject, args.json, args.all)
+    from esoi.structure.intent_registry import intents
+    with intents.session():   # the specification folders are found once for the whole answer (finding them globs the tree, and `next` asks for them hundreds of times)
+        return next_milestone.run_cli(config, args.subject, args.json, args.all, prompt=args.prompt, person=args.person, focus=args.focus)
 
 
 def run_evidence(config, args: argparse.Namespace) -> int:
@@ -88,6 +91,8 @@ def explain_selection(config, args: argparse.Namespace) -> int:
         if args.solution in selector.table:
             name = selector.chosen_name(args.solution, args.name)
             print(f"{args.solution}: {name} (choices: {', '.join(selector.names(args.solution))})")
+            say_if_specifications_differ(config, args.solution, name)
+            say_selection_line(config, args.solution)
             return 0
     environ = dict(os.environ, **{selection_registry.ROOT_ENV: str(config.root)})
     try:
@@ -96,11 +101,37 @@ def explain_selection(config, args: argparse.Namespace) -> int:
         if config.selection_table:
             Selector.from_config(config).chosen_name(args.solution, args.name)   # says "no selection table entry ..."
         raise
-    print(f"{args.solution}: {picked.name} (chosen by the {picked.layer} layer; choices: "
-          f"{', '.join(selection_cascade.names(args.solution, environ))})")
+    from esoi.optimization.leaderboard import selection_line
+    answer = selection_line.line(config, args.solution) if not args.name else ""
+    if answer:   # the one answer, then how the code's layers vote
+        print(answer)
+        print(f"  code layer: {picked.name} by the {picked.layer} layer; choices: {', '.join(selection_cascade.names(args.solution, environ))}")
+    else:
+        print(f"{args.solution}: {picked.name} (chosen by the {picked.layer} layer; choices: {', '.join(selection_cascade.names(args.solution, environ))})")
     for layer, value, source in selection_cascade.explain(args.solution, args.name, environ):
         print(f"  {layer}: {value} ({source})")
     return 0
+
+
+def say_selection_line(config, solution: str) -> None:
+    from esoi.optimization.leaderboard import selection_line
+    if found := selection_line.line(config, solution):
+        print(f"  {found}")
+
+
+def say_if_specifications_differ(config, solution: str, running: str) -> None:
+    """``esoi leaderboard`` reports the implementation the specifications select (by its id) and this command the arm the code runs (by its name, from a layer): say when they differ, and which decided."""
+    from esoi.structure.intent_registry import intents, registry
+    try:
+        with intents.session():
+            loaded = registry.load(config)
+    except Exception:
+        return
+    row = next((r for r in loaded.solutions if r.get("solution_id") == solution or (r.get("interface_name") or "") == solution), None)
+    chosen = (row or {}).get("selected", "").strip()
+    if row and chosen and chosen != running and running not in chosen and chosen not in running:
+        print(f"  note: the specifications of {row['solution_id']} mark `{chosen}` as selected (`esoi leaderboard` shows it); the code runs `{running}`, decided by the layer named above, "
+              "which wins at run time. Make the layer's choice match (or remove it) for the two to agree.")
 
 
 def run_select(config, args: argparse.Namespace) -> int:
@@ -122,7 +153,21 @@ def run_select(config, args: argparse.Namespace) -> int:
     try:
         return explain_selection(config, args)
     except (ValueError, OSError, ImportError, AttributeError) as exc:   # unknown solution or name, table cannot load
+        if "unknown implementation" in str(exc) and "choices: none" not in str(exc) and not getattr(args, "name", None):   # the specifications select one the code does not declare (an owner's override): say what is selected and what runs
+            import re
+            from esoi.runtime.implementation_selection import selection_cascade, selection_registry
+            named = re.search(r"unknown implementation '([^']+)'", str(exc))
+            declared = list(selection_cascade.names(args.solution, dict(os.environ, **{selection_registry.ROOT_ENV: str(config.root)})))
+            from esoi.optimization.leaderboard import selection_line
+            print(selection_line.line(config, args.solution) or f"{args.solution}: selected {named.group(1) if named else '?'}; no code declared for it")
+            return 0
         print(f"esoi: {exc}", file=sys.stderr)
+        if "unknown implementation" in str(exc) and "choices: none" in str(exc):
+            print(f"esoi: {args.solution} has no implementation declared in the code, so nothing can be selected for it. Declare one with `@implementation(\"{args.solution}\", \"NAME\")` in the code "
+                  f"and record it with `esoi admit {args.solution} NAME --why TEXT`; if a run of it failed at runtime, `esoi next {args.solution}` returns the recovery act.", file=sys.stderr)
+        elif "unknown implementation" in str(exc):
+            print("esoi: the specifications select an implementation the code does not declare. `esoi leaderboard` ranks the evaluation arms, which are not the code's implementations "
+                  "(`@implementation` in the code): select one the code declares (`esoi specs set SOLUTION selected NAME --by person`), or declare the selected one in the code.", file=sys.stderr)
         return 2
 
 
@@ -145,7 +190,10 @@ cascade | | the stages of a costly metric, what each implementation reached, and
     solution | nargs=? default= |
     --strict | action=store_true | exit 1 when the cascade chooses another implementation than `selected`
 next | | the next milestone to work on for a solution, an intent or a milestone id, and the next measurement toward it (computed, never stored; a task in another system carries the milestone id)
-    subject | nargs=? default= | a solution id, an intent id or a milestone id (<solution id>#<key>); none means the top intent
+    subject | nargs=? default= | a solution id, an intent id or a milestone id (<solution id>#<key>); none: with no intent yet the entry act, with several parent-less intents the choose-intent act, else the top intent
+    --person | default= | the opaque key of the person asking, supplied by the caller (ESOI never resolves identity): the act is recorded as offered to them, and their last focus is the default focus
+    --focus | default= | what to focus on (an intent or a solution id), a parameter from the caller
+    --prompt | default=None | a free-text prompt sent with nothing else: it is taken as the answer to the entry question (top_of_mind) and the route it takes is printed; empty or I don't know goes to Life Design
     --json | action=store_true | the same as data, with the milestone id
     --all | action=store_true | for an intent: every solution's next milestone, earliest target completion time first
     --target | nargs=2 default=None metavar=MILESTONE_ID,DATE | set a milestone's target completion time (a date or YYYY-MM-DDTHH:MM; an empty text clears it)
@@ -180,3 +228,12 @@ select | | show which implementation runs, or promote a winner
 def register(sub) -> None:
     """Add this container's sub-commands to the ``esoi`` parser."""
     command_table.register(sub, TABLE, globals())
+
+
+def run_next(config, args: argparse.Namespace) -> int:
+    """``esoi next``; bad input (an unreadable record, a store named wrongly) is one plain line, never a traceback."""
+    try:
+        return run_next_unguarded(config, args)
+    except (ValueError, KeyError, TypeError, OSError, ImportError) as error:
+        print(f"esoi: next could not do that: {error} ({type(error).__name__})", file=sys.stderr)
+        return 2

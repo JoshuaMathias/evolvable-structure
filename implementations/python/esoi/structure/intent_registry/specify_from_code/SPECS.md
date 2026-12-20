@@ -208,7 +208,7 @@
 **Command:** esoi run specify_from_code --impl live_declarations
 
 **Parent metric ids:**
-- [metric-evolvability](../../../SPECS.md#metric-for-ensure-structure)
+- [metric-evolvability](../../../SPECS.md#metric-for-ensure-structure-evolvability)
 
 **Run policy ids:**
 - [when-metrics-are-run](../../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Run metrics when they can change a decision)

@@ -149,7 +149,7 @@ def score_summary(run: Run, summary: Dict[str, Any], parts: list, rows: list) ->
 def say_totals(run: Run, summary: Dict[str, Any], totals: Totals, parts: list) -> None:
     """Print the run's headline line and the notes that explain how to read it."""
     say, component, (passed, total, cost) = run.say, run.component, totals
-    say(f"\n{component} / {run.args.impl}: {passed}/{total} passed (dev {summary['dev']}, held-out "
+    say(f"\ncomponent {component} / {run.args.impl}: {passed}/{total} passed (dev {summary['dev']}, held-out "
         f"{summary['heldout']}), {summary['model_calls']} model calls, {summary['tokens_in']} in / {summary['tokens_out']} out tokens, "
         f"cost {'$' + str(cost) if cost != '' else 'unknown (no price for the model in `prices`)'}, {summary['seconds']}s")
     if parts:   # the composed headline weights each part by its share, so its counts are not the raw ones that dev and held-out add up
@@ -277,7 +277,7 @@ def measure_run(run: Run, tools: Tools) -> tuple:
     try:
         # a development run stops at the first failure, for fixing; a recorded run is a whole measurement unless its stage's stop rule says
         # otherwise (the skill's tiers: tier 4 stops on failure while one implementation is under consideration); --keep-going always runs on
-        rows, reused, stopped = run_cases(run.cases, tools, run.say, False if args.keep_going else (run.stops if args.record else True))
+        rows, reused, stopped = run_cases(run.cases, tools, run.say, False if (args.keep_going or getattr(tools.score, "RUNS_WHOLE_SET", False)) else (run.stops if args.record else True))   # a scorer that sets RUNS_WHOLE_SET measures a whole set: a failing case does not end it
         own_at = (meter.calls, meter.tokens_in, meter.tokens_out, meter.cost_usd, time.time())   # the consumer's own spend, before the foundation part
         if run.builds and not stopped:   # the foundation's part: reused when current, else run through the foundation's own scorer
             parts = foundation_parts.measure(run.config, run.component, run.impl,
@@ -302,7 +302,7 @@ def run_component(component: str, scorer: Callable, argv: List[str], config: Con
     score = importlib.import_module(f"{component}.score")
     builds = foundations_to_compose(config, component, args, say)
     git_sha = code_provenance.current_sha(config, component, impl)
-    reuse = {} if (args.fresh or args.only) else run_log.reusable(runs_path, component, impl, cases_sha, git_sha)
+    reuse = {} if (args.fresh or args.only or getattr(score, "NO_REUSE", False)) else run_log.reusable(runs_path, component, impl, cases_sha, git_sha)   # a scorer that reads stored results (NO_REUSE) is scored again every run
     log = run_log.RunLog(runs_path, dict(component=component, impl=impl, cases_sha=cases_sha, git_sha=git_sha, sample=sample,
                                          recorded="yes" if args.record else "no"))
     log.begin()

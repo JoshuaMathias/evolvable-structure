@@ -51,7 +51,7 @@ See [the specs page](specs-page.md).
 ## Commands
 
 ```bash
-esoi knowledge add --solution cards-from-files --kind lesson --claim "A card per file is an index, not a card set." --source "mistake:M-12" [--perspective "..."] [--context "..."]
+esoi knowledge add --apply --solution cards-from-files --kind lesson --claim "A card per file is an index, not a card set." --source "mistake:M-12" [--perspective "..."] [--context "..."]
 esoi knowledge list --solution cards-from-files
 esoi knowledge migrate            # dry run: the items each free-text Knowledge cell holds
 esoi knowledge migrate --apply    # write the rows and leave each cell as their ids

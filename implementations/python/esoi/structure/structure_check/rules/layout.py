@@ -115,8 +115,10 @@ def ownership_problems(ctx: Context) -> List[str]:
     bad: List[str] = []
     config = ctx.config
     for f, owning in ctx.owners.items():
+        if not owning and (not config.package or not ctx.components):   # a project with no code components (not software, or none listed yet) owns no files: its specification files need none
+            continue
         if not owning:
-            bad.append(f"S1 {f}: belongs to no component (add it to {config.structure_dir}/components.csv)")
+            bad.append(f"S1 {f}: belongs to no component (add it to {config.structure_dir}/components.csv: `esoi components set COMPONENT_ID path \"{f}\" --apply` adds a component for it)")
         elif len(owning) > 1:
             bad.append(f"S1 {f}: belongs to several components {owning}")
     if not config.root_python_files:

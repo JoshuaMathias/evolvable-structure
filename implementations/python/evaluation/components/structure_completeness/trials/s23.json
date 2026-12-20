@@ -1,0 +1,24 @@
+{
+ "scenario_id": "s23",
+ "verdict": "fail",
+ "kind": "contradictory",
+ "failing_step": "Recover from the runtime failure: 'esoi next greet-a-person' offers 'Switch to shout ... (this selects it)', but 'esoi select greet-a-person' already reports 'selected implementation of greet-a-person: shout' while saying a call to the solution runs greet, and the start state reports live as selected but running greet. The owner cannot tell which implementation a switch would change.",
+ "doc_section": "What is built (flow runner / recover act) and s23: live and greet (ai-detail)",
+ "missing_handler": "the implementation selection layer that decides which code a call runs (greet, live or shout) after a runtime failure",
+ "suggested_fix": "Declare the measured implementations with @implementation or make 'select', 'next' and 'cascade' name the one that runs, so the recover choice 'another-implementation' says what changes.",
+ "commands_run": [
+  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/esoi-scaffold-run-h7m6cgy6 next greet-a-person",
+  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/esoi-scaffold-run-h7m6cgy6 leaderboard",
+  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/esoi-scaffold-run-h7m6cgy6 cascade",
+  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/esoi-scaffold-run-h7m6cgy6 run greet_a_person --impl live",
+  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/esoi-scaffold-run-h7m6cgy6 run --help",
+  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/claude-1002/-home-joshua-hq-stories-spiritual-data-product/fc0ef2e0-99aa-42fe-bbf6-87e96f860add/scratchpad/survey21/s23copy run greet_a_person --impl live --fresh --record",
+  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/claude-1002/-home-joshua-hq-stories-spiritual-data-product/fc0ef2e0-99aa-42fe-bbf6-87e96f860add/scratchpad/survey21/s23copy next greet-a-person",
+  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/claude-1002/-home-joshua-hq-stories-spiritual-data-product/fc0ef2e0-99aa-42fe-bbf6-87e96f860add/scratchpad/survey21/s23copy leaderboard",
+  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/claude-1002/-home-joshua-hq-stories-spiritual-data-product/fc0ef2e0-99aa-42fe-bbf6-87e96f860add/scratchpad/survey21/s23copy run greet_a_person --impl live --failed --record",
+  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/claude-1002/-home-joshua-hq-stories-spiritual-data-product/fc0ef2e0-99aa-42fe-bbf6-87e96f860add/scratchpad/survey21/s23copy next greet-a-person --json",
+  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/claude-1002/-home-joshua-hq-stories-spiritual-data-product/fc0ef2e0-99aa-42fe-bbf6-87e96f860add/scratchpad/survey21/s23copy select greet-a-person"
+ ],
+ "holder": "ai:haiku",
+ "notes": "The failure was made in a copy of the scaffold (s23copy under my scratch folder): live.py was edited to raise RuntimeError; the scaffold itself was not changed. The run recorded the failure and next showed a recover act with five choices, and --failed reran it. Defects seen: the recorded message reads 'raised RuntimeError: raised RuntimeError: boom at runtime' (doubled prefix); the ask-owner choice has no command. Building a runtime failure needs an edited implementation, so the scenario cannot be reached from the start state with commands alone."
+}

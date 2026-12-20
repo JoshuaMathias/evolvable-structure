@@ -8,7 +8,7 @@
 
 ### prob-newcomer-misapplies-esoi
 
-<!-- esoi-base: name=2026e89f description=2612ac63 who_has_it=1b787f42 significance=8d1e9c1b impediment=64e4b9a6 constraints=8484e2ff workarounds=e7eea1b1 solution_ids=b98c2d17 ideal_ids=9559d5f8 -->
+<!-- esoi-base: name=2026e89f description=2612ac63 who_has_it=1b787f42 significance=8d1e9c1b impediment=64e4b9a6 constraints=8484e2ff workarounds=e7eea1b1 solution_ids=b9ca051b ideal_ids=9559d5f8 -->
 
 **Name:** Parts of ESOI misapplied
 
@@ -26,6 +26,7 @@
 
 **Solution ids:**
 - [learn-esoi](#learn-esoi) (Learn ESOI)
+- [judge-context-sufficiency](#judge-context-sufficiency) (Judge context sufficiency)
 
 **Ideal ids:**
 - [ideal-newcomer-applies-correctly](#ideal-newcomer-applies-correctly) (Correct first application)
@@ -36,7 +37,7 @@
 
 ### ideal-newcomer-applies-correctly
 
-<!-- esoi-base: name=0fb203c7 principle=6afeb456 state_description=b4939ace hints_of_measurement=210e4f14 problem_ids=488d36db solution_ids=b98c2d17 -->
+<!-- esoi-base: name=0fb203c7 principle=6afeb456 state_description=b4939ace hints_of_measurement=210e4f14 problem_ids=488d36db solution_ids=b9ca051b -->
 
 **Name:** Correct first application
 
@@ -51,6 +52,7 @@
 
 **Solution ids:**
 - [learn-esoi](#learn-esoi) (Learn ESOI)
+- [judge-context-sufficiency](#judge-context-sufficiency) (Judge context sufficiency)
 
 > Not filled in (add a line such as `**Parent ideal ids:** text` to fill one): Parent ideal ids.
 
@@ -123,6 +125,64 @@
 
 > Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Parameters, Interface name, Governs metric ids.
 
+### judge-context-sufficiency
+
+<!-- esoi-base: name=2cb09dc8 approach=b90c2acd purpose=7a235795 description=11bab4b6 out_of_scope=475c10e9 measures_of_success=8726cb35 milestones=629884ab parameters=a0fd9ab0 inputs=8465384d outputs=ceefe8e5 effects=5664dc8c application_question=8f66c170 problem_ids=488d36db ideal_ids=9559d5f8 metric_ids=6bcad297 implementations=ce61683a authoritative_metric_id=6bcad297 milestones_sentence=52f2b238 -->
+
+> No implementation is selected yet.
+
+**Name:** Judge context sufficiency
+
+**Approach:** Ask the caller's judge, a model, whether the person lacks what the topic needs, and where there is none ask the person one question with exact commands; remember what they say they know.
+
+**Purpose:** Say whether a person lacks what a topic needs, so ESOI explains only then.
+
+**Description:** Learn ESOI should run only when the person lacks what the moment needs, and ESOI cannot tell that from words. The judge is a model the caller supplies (named by ESOI_JUDGE, refused if paid and not approved); without it the person is asked one question with the commands to be shown the explanation or to record that they know it, and a person who said they know a topic is not asked again.
+
+**Out of scope:** Explaining the topic (Learn ESOI) and reading the person's words.
+
+**Measures of success:** The share of explanations the person says they needed, and the share of skipped explanations after which what they write is right.
+
+**Milestones:**
+- ask-the-person
+  - **Sentence:** Ask the person.
+- judge-arm
+  - **Sentence:** Judge arm.
+
+**Parameters:**
+- person (an opaque key)
+- topic
+
+**Inputs:**
+- person
+- topic
+
+**Outputs:**
+- lacks (whether the person lacks what the topic needs)
+- asked (the one question, with its commands)
+
+**Effects:** Writes the topics a person says they know into their interaction record.
+
+**Application question:** Do you already know what this topic is?
+
+**Problem ids:**
+- [prob-newcomer-misapplies-esoi](#prob-newcomer-misapplies-esoi) (Parts of ESOI misapplied)
+
+**Ideal ids:**
+- [ideal-newcomer-applies-correctly](#ideal-newcomer-applies-correctly) (Correct first application)
+
+**Metric ids:**
+- [metric-judge-context-sufficiency](#metric-for-judge-context-sufficiency)
+
+**Implementations:**
+- [ask-then-remember](#judge-context-sufficiencyask-then-remember) (Ask once, then remember)
+
+**Authoritative metric id:** [metric-judge-context-sufficiency](#metric-for-judge-context-sufficiency)
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
+
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Usage notes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
+
 ## Implementations
 
 ### learn-esoi:explain-the-topic
@@ -141,6 +201,25 @@
 - Applied by hand or by an AI from the explanation text in docs/explanation/ and the templates, as the section of the skill's steps named Learn ESOI says
 
 **Solution id:** [learn-esoi](#learn-esoi) (Learn ESOI)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids, Baseline.
+
+### judge-context-sufficiency:ask-then-remember
+
+<!-- esoi-base: name=39eada11 description=1680b81c advantages=893305c3 disadvantages=9280d6ae artifacts=d7f43684 solution_id=4cdcafbd -->
+
+**Name:** Ask once, then remember
+
+**Description:** `esoi learn TOPIC --person KEY` asks the one question, `--known --apply` records the answer in the person's record, and ESOI_JUDGE (paid unless the caller approves it) replaces the question.
+
+**Advantages:** It never explains to someone who has said they know, and needs no model to run.
+
+**Disadvantages:** Without a judge it relies on the person's own account of what they know, which may be wrong.
+
+**Artifacts:**
+- [implementations/python/esoi/ui/the_steps/learn_esoi/learn.py](learn.py)
+
+**Solution id:** [judge-context-sufficiency](#judge-context-sufficiency) (Judge context sufficiency)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids, Baseline.
 
@@ -210,3 +289,37 @@
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 
 > Not filled in (add a line such as `**Purpose:** text` to fill one): Purpose, Limitations, Expiration, Command, Parent metric ids.
+
+### Metric for Judge context sufficiency
+
+<!-- esoi-base: purpose=72aa078a cascading_conditionals=4c72a453 formula=740fdc59 expiration=fd3abcb9 solution_ids=4cdcafbd measuring_solution_ids=f9028ead cascading_conditionals_instruction=e3d00057 -->
+
+**Metric id:** metric-judge-context-sufficiency · **Measures:** [judge-context-sufficiency](#judge-context-sufficiency)
+
+**Formula:** [(measure-success-share, 1)]
+
+> **Measured by:**
+>
+> - **Measure the share of tries that turned out right** ([measure-success-share](../../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share)): Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+
+**Purpose:** The share of explanations after which what the person writes on the topic is right, over those the judge or the person said were needed.
+
+**Cascading conditionals:**
+- idea [kind=idea | scale=default | tier=1]
+  - **Instruction:** Before it is built, the owner, or an AI acting as them, reads the specification and answers how likely it would do what its purpose says.
+- round-trip [sample=sample:1 | real=no | gate=all-pass | tier=3]
+  - **Instruction:** One case is run from a dry run through its write and back, in a fresh project.
+- thirty [sample=sample:30 | real=no | tier=4]
+  - **Instruction:** Thirty cases are run the same way.
+
+**Expiration:** Results expire when the command's behaviour changes; a tier's result otherwise stands.
+
+**Solution ids:**
+- [judge-context-sufficiency](#judge-context-sufficiency) (Judge context sufficiency)
+
+**Measuring solution ids:**
+- [measure-success-share](../../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share) (Measure the share of tries that turned out right)
+
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
+
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Command, Parent metric ids, Run policy ids.

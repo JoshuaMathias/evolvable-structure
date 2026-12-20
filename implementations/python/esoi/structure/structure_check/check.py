@@ -13,6 +13,7 @@ files (``COMPONENTS.md``, the tracker tabs, and anything a plugin's ``write_docs
 """
 from __future__ import annotations
 
+import re
 from concurrent.futures import wait
 from pathlib import Path
 from typing import Callable, List, Optional, Tuple
@@ -119,6 +120,16 @@ def check_in_session(config: Config, strict: bool, files: Optional[List[str]], f
             lines = group.run(ctx)
         bad.extend(line for line in lines if not config.is_disabled(rule_id(line)))
     wait(list(ctx.background.values()))   # a started check no rule collected still ends before the check does
+    advisory_all = list(ctx.advisory)
+    for w in ctx.registry.waivers:   # an owner's override (a waiver that records who made it) suppresses the open finding it names, whatever rule found it
+        if not (w.get("by") or "").strip():
+            continue
+        code, key = w["rule"], w["path"]
+        hit = lambda line: line.startswith(code + " ") and key in line
+        if any(hit(l) for l in bad + advisory_all):
+            ctx.used_waivers.add((code, key))
+            bad = [l for l in bad if not hit(l)]
+            ctx.advisory[:] = [l for l in ctx.advisory if not hit(l)]
     if not config.is_disabled("S9"):
         bad += waiver_problems(ctx)
     if ctx.modules is not None:
@@ -224,8 +235,65 @@ def information_lines(information: List[str], listed: bool) -> List[str]:
     return [head] + (["  " + line for line in information] if listed else [])
 
 
+#: The correcting step of a rule, for the rules where one is known: why the finding matters, the next step in words (printed once under the problems of that rule), and the exact
+#: command for an AI (only in ``esoi check --json``). A rule not listed has no step written yet.
+FIXES = {
+    "S1": ("a file is not listed under any component, so ESOI cannot say what part of the structure it belongs to",
+           "add it to the component that owns its folder, or give it a component of its own: `esoi components set COMPONENT_ID path \"GLOB\" --apply` (creates the component when the id is new; a project with no code components needs none)", "esoi components set COMPONENT_ID path \"GLOB\" --apply"),
+    "S24": ("a metric names a result nothing has recorded, so its number cannot be read", "run it and record the result (`esoi run COMPONENT --impl NAME --record`), or override the finding as the owner with a reason",
+            "esoi run COMPONENT --impl NAME --record  (or: esoi override-finding S24 KEY --why TEXT --by person --apply)"),
+    "S22": ("a usage note states a number, but numbers live in the results log", "name what was measured in the usage note, and leave the number to `esoi leaderboard`", "esoi specs set SOLUTION_ID usage_notes \"TEXT WITHOUT THE NUMBER\" --by person"),
+    "S2": ("a component has no role, or a layer the project does not use", "say what the folder is for: `esoi components set COMPONENT role \"TEXT\" --apply` (a role is the owner's to say)",
+           "esoi components set COMPONENT_ID role \"TEXT\" --apply  (and layer, to one the project uses)"),
+    "S72": ("a metric names no measuring solution and no parent metric, so its way of measuring cannot be traced", "name the measuring solution it comes from, or override the finding as the owner with a recorded reason",
+            "esoi specs set METRIC_ID measuring_solution_ids MEASURING_SOLUTION_ID --by person  (or: esoi override-finding S72 METRIC_ID --why TEXT --apply)"),
+    "S7": ("a specification file lacks a column the rules read", "add the missing column to the first line of that file (files made by `esoi intent add` and `esoi specs add` already have them)",
+           "edit the first line of the named CSV file to add the column"),
+    "S8": ("a generated page is older than the specifications it is made from",
+           "regenerate the pages", "esoi readmes; esoi check --write-docs"),
+    "S17": ("the review tracker is older than the specifications it is built from", "rebuild the tracker", "esoi tracker build"),
+    "S26": ("a specification file or field the template asks for is still empty",
+            "run `esoi next INTENT_ID`: it names the type to specify next (problems, then ideals, then solutions) and proposes one-liners; a single empty field is written with `esoi specs set ID FIELD VALUE --by person`",
+            "esoi next INTENT_ID --json (the act names the solution to apply); esoi specs set ID FIELD VALUE --by person"),
+    "S28": ("an intent is not connected to the solution it helps carry out",
+            "run `esoi next INTENT_ID` for it: it asks, in plain words, which of its parent's solutions it helps carry out",
+            "esoi place INTENT_ID --solution SOLUTION_ID --apply"),
+}
+
+
+def fix_codes(bad: List[str]) -> List[str]:
+    return sorted({line.split()[0] for line in bad if re.match(r"^S\d+ ", line)}, key=lambda c: int(c[1:]))
+
+
+def fix_acts(config: Config) -> List[dict]:
+    """One ``fix-finding`` act per rule code among the problems and findings that has a correcting step: the finding, the exact command, and the override a person may make instead."""
+    bad, advisory, _, _ = check_reusing(config)
+    out = []
+    for code in fix_codes(bad + advisory):
+        if code not in FIXES:
+            continue
+        sample = next(line for line in bad + advisory if line.startswith(code + " "))
+        key = sample.split()[1].rstrip(":") if len(sample.split()) > 1 else "KEY"
+        out.append({"id": f"fix-{code}", "text": f"{code} {FIXES[code][0]} ({sample[len(code) + 1:][:110]}). Next: {FIXES[code][1]}.", "command": FIXES[code][2],
+                    "override": f'esoi override-finding {code} {key} --why TEXT --by person --apply'})
+    return out
+
+
+def fix_lines(bad: List[str]) -> List[str]:
+    """``fix`` lines for the rules among the problems that have a correcting step (why, then the next step in words), and one line naming those that have none."""
+    codes = fix_codes(bad)
+    out = [f"fix {code}: {FIXES[code][0]}. Next: {FIXES[code][1]}." for code in codes if code in FIXES]
+    none = [c for c in codes if c not in FIXES]
+    return out + ([f"no correcting step is written yet for: {', '.join(none)}"] if none else [])
+
+
+def fixes_json(bad: List[str]) -> List[dict]:
+    """The same fixes as data, with the exact command an AI runs."""
+    return [{"code": c, "why": FIXES[c][0], "next": FIXES[c][1], "command": FIXES[c][2]} for c in fix_codes(bad) if c in FIXES]
+
+
 def run_cli(config: Config, strict: bool, write: bool, say: Callable[[str], None] = print, findings: bool = False,
-            for_decision: bool = False, full: bool = False) -> int:
+            for_decision: bool = False, full: bool = False, as_json: bool = False) -> int:
     """Print the problems (they decide the exit code), then the to-do findings of the advisory rules: a count per rule, and with
     ``findings`` every line, then one information line for stale results nothing depends on (each listed with ``findings`` or
     ``strict``). Findings and information never change the exit code. A rule group whose inputs have not changed since the last
@@ -233,12 +301,23 @@ def run_cli(config: Config, strict: bool, write: bool, say: Callable[[str], None
     if write:
         write_docs(config, say)
     bad, advisory, information, (reused, total) = check_reusing(config, strict, None, for_decision, reuse=bool(config.cache), full=full)
+    if as_json:
+        import json
+        say(json.dumps({"problems": bad, "advisory": advisory, "fixes": fixes_json(bad + advisory), "ok": not bad}, indent=1, ensure_ascii=False))
+        return 1 if bad else 0
     for line in bad:
+        say(line)
+    for line in fix_lines(bad):
         say(line)
     for line in advisory_lines(advisory, findings):
         say(line)
     for line in information_lines(information, findings or strict):
         say(line)
+    from esoi.runtime.run_a_solution_flow import run_records as _records
+    say(f"info: silent fallbacks: {_records.fallback_count(config.root)} (target 0; each one is a run of the declared implementation in place of the selected one, taken with --fallback and logged in .esoi_cache/fallbacks.json)")
+    from esoi.structure.intent_registry.lifecycle import lifecycle
+    if lifecycle.overridden(config):
+        say(f"info: {lifecycle.overridden(config)} finding(s) overridden by an owner (waivers recorded as overrides: who, when, why in the intent's knowledge)")
     if reused:
         say(f"info: {reused} of {total} rule groups unchanged since the last check; `esoi check --full` runs all of them")
     for line in (reused_notes(config, full)[0] if config.cache else notes(config)):

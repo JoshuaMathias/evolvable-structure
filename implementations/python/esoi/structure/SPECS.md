@@ -79,7 +79,7 @@
 
 ### prob-change-reach-unknown
 
-<!-- esoi-base: name=12e62cb0 description=bda97815 who_has_it=0650d07f significance=90f92893 impediment=50e04790 constraints=d1c6891e workarounds=5cc130b6 solution_ids=39b8e94f ideal_ids=357834a0 parent_problem_ids=0b42a250 -->
+<!-- esoi-base: name=12e62cb0 description=bda97815 who_has_it=0650d07f significance=90f92893 impediment=50e04790 constraints=d1c6891e workarounds=5cc130b6 solution_ids=c347fb6a ideal_ids=357834a0 parent_problem_ids=0b42a250 -->
 
 **Name:** Reach of a change unknown
 
@@ -98,6 +98,7 @@
 **Solution ids:**
 - [intent-registry](intent_registry/SPECS.md#intent-registry) (Hold intent specifications)
 - [ownership-map](ownership_map/SPECS.md#ownership-map) (Map parts to purposes)
+- [evaluate-a-condition](intent_registry/SPECS.md#evaluate-a-condition) (Evaluate a condition)
 
 **Ideal ids:**
 - [ideal-lasting-progress](../SPECS.md#ideal-lasting-progress) (Lasting progress)

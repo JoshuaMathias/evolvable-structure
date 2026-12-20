@@ -1,0 +1,21 @@
+{
+ "scenario_id": "s06",
+ "verdict": "pass",
+ "holder": "ai:haiku",
+ "commands_run": [
+  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure next apply-framework",
+  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure spec show apply-framework --tier 2",
+  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure spec prompt apply-framework --task \"An owner says ESOI was applied wrongly and gives feedback.\"",
+  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure feedback apply-framework --text \"ESOI was applied wrongly here\" --by Me",
+  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/claude-1002/-home-joshua-hq-stories-spiritual-data-product/fc0ef2e0-99aa-42fe-bbf6-87e96f860add/scratchpad/survey11/s06fx feedback fixture --text \"ESOI was applied wrongly: the problem is not a problem of the owner\" --by Me --apply",
+  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/claude-1002/-home-joshua-hq-stories-spiritual-data-product/fc0ef2e0-99aa-42fe-bbf6-87e96f860add/scratchpad/survey11/s06fx next fixture",
+  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/claude-1002/-home-joshua-hq-stories-spiritual-data-product/fc0ef2e0-99aa-42fe-bbf6-87e96f860add/scratchpad/survey11/s06fx reviewed fixture --of feedback-by-Me --why \"Not applied: the problem is the owner's, kept for review\""
+ ],
+ "checks": [
+  {
+   "command": "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config FRESH feedback apply-framework --text \"ESOI was applied wrongly here\" --by Me",
+   "expect": "would record (add --apply) the feedback of Me on apply-framework"
+  }
+ ],
+ "notes": "The owner's feedback is a dry run on the repository (feedback writes only with --apply, not run on the repo). The full feedback, review and close cycle ran on a scratch copy of the scaffold fixture (intent fixture): feedback --apply, next shows 'Me says ESOI was applied wrongly', reviewed --apply is the close step (only the dry run was printed for reviewed; not verified applied). The repo-state walk therefore shows the dry run and the fixture shows the cycle."
+}

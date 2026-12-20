@@ -36,3 +36,22 @@
 **Uses solution ids:**
 - [implementation-selection](../runtime/implementation_selection/SPECS.md#implementation-selection) (Select implementations by context)
 - [skill-distribution](../structure/skill_distribution/SPECS.md#skill-distribution) (Distribute guidance)
+
+## Problems
+
+None yet.
+
+## Ideals
+
+None yet.
+
+## Solutions
+
+None yet.
+
+> **Solutions of this intent at a glance** (generated)
+>
+> - [apply-philosophy](apply_philosophy/SPECS.md#apply-philosophy): Judge each decision through the interpretive framework, and name the assumptions the judgement rests on. Chosen now: [Model Judge with the Framework in Its Prompt](apply_philosophy/SPECS.md#apply-philosophymodel-judge) (it is the one selected).
+> - [instruct-as-author](instruct_as_author/SPECS.md#instruct-as-author): Write the root instruction in the author's words only, and derive all other instruction from it. Chosen now: [The Author's SKILL.md](instruct_as_author/SPECS.md#instruct-as-authorauthors-skill-file) (it is the one selected).
+> - [interpret-philosophy](interpret_philosophy/SPECS.md#interpret-philosophy): Specify how the philosophy's assumptions about reality, knowledge, value and method decide judgements. Chosen now: [Judged Merge of a Person's Layer](interpret_philosophy/SPECS.md#interpret-philosophyjudged-merge) (it is the one selected).
+> - [the-standard](the_standard/SPECS.md#the-standard): Convey ESOI as its author states it in a form a newcomer can act on alone, and improve that form wherever a newcomer had to ask. Chosen now: [Documentation by Reader Need](the_standard/SPECS.md#the-standarddocumentation-folder) (it is the one selected).

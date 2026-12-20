@@ -119,7 +119,7 @@ def add_command(sub, line: str, handlers: Dict[str, Callable], extra: Optional[D
     if handler is None:
         raise TableError(f"command {name!r} has no function run_{name.replace('-', '_')}")
     aliases = [a for a in options.pop("aliases", "").split(",") if a]
-    parser = sub.add_parser(name, help=help_text, add_help=options.pop("add_help", True))
+    parser = sub.add_parser(name, help=help_text, description=help_text, add_help=options.pop("add_help", True))   # the whole text of the command is in its own `--help`
     for alias in aliases:
         sub.choices[alias] = parser   # runs the same command; added after the help entry, so the help shows the new spelling only
     parser.set_defaults(handler=handler, **options, **(extra or {}).get(name, {}))
