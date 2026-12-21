@@ -92,7 +92,7 @@ _What does the solution offer? Specify for each: name, offer (explanatory phrase
 
 ### Effects
 
-_For each variable changed between input and output, what was the change is changed outside of the inputs? Often nothing, as the impact of outputs doesn't count._
+_For each variable changed between input and output, what was the change is changed outside of the inputs? Often nothing, as the impact of outputs doesn't count. Specify for each: name, effect_
 
 <!-- your answer -->
 
