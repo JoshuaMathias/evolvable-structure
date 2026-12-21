@@ -271,6 +271,19 @@ def unplaced_to_advisory(ctx: Context, found: list, bad: List[str]) -> List[str]
     return kept
 
 
+TOP_UNLINKED_FIX = ("Fix: write `implements` on {name}'s top intent as @life-design/<solution>, the solution of the owner's life design that this project "
+                    "carries out (`esoi specs set {id} implements \"@life-design/SOLUTION\" --by person`); the owner's account holds the same project id "
+                    "as the repository id of the intent (until then it is tracked, not a failure)")
+
+
+def untraced_top_findings(found: list) -> List[str]:
+    """S28 (advisory): a project's top intent whose ``implements`` is empty is not traced to a solution of the owner's life design, so nobody can follow the project up to
+    the intent it serves. The connection is one id, the project's own intent id, plus the life design solution it carries out."""
+    return [f"S28 {i.intent_id}: the top intent implements no solution of the owner's life design, so the project cannot be traced up to the intent it serves. "
+            + TOP_UNLINKED_FIX.format(id=i.intent_id, name=i.row.get("name", "") or i.intent_id)
+            for i in found if i.is_top and i.intent_id and not i.row.get("implements", "").strip()]
+
+
 def flow_diagram_findings(ctx: Context, found: list) -> List[str]:
     """S38 (advisory): where an intent has both a ``flow.json`` and a generated ``diagram.md``, every solution the flow calls should be a node of the diagram; flow.json is a third copy of the flow beside the
     coherence paragraph and the diagram, so a disagreement is shown, not failed."""
@@ -320,6 +333,7 @@ def run(ctx: Context) -> List[str]:
     ctx.advisory.extend(old_form_findings(found, spec_rows))
     bad = unplaced_to_advisory(ctx, found, bad)
     ctx.advisory.extend(flow_diagram_findings(ctx, found))
+    ctx.advisory.extend(untraced_top_findings(found))
     bad += shared_id_problems(ctx, by_id)
     bad += uses_problems(ctx, spec_rows)
     if not config.is_disabled("S46"):
