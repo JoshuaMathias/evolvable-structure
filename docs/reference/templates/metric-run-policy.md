@@ -86,7 +86,7 @@ _What classifications may be necessary to avoid risk? Risk Addressed: Every tag 
 
 ### Parameters
 
-_Parameters_
+_What is chosen when incorporating the solution to a new structure? Specify for each: name, decision (explanatory phrase)_
 
 For this policy: The triggers and stages: which event starts which kind of run, the staged sample sizes, the call budget.
 
@@ -94,7 +94,7 @@ For this policy: The triggers and stages: which event starts which kind of run, 
 
 ### Inputs
 
-_Inputs_
+_What is provided when inputing a new solution? Specify for each: name, contribution (explanatory phrase)_
 
 For this policy: What a run needs: the committed code, the case files, the implementation, access to any live service.
 
@@ -102,7 +102,7 @@ For this policy: What a run needs: the committed code, the case files, the imple
 
 ### Outputs
 
-_Outputs_
+_What does the solution offer? Specify for each: name, offer (explanatory phrase) Note: If input variables are changed but still refer to the same thing, use the same name and let the offer explain the difference._
 
 For this policy: What a run produces: a row in the results log carrying the commit and the hash of the cases.
 
@@ -110,7 +110,7 @@ For this policy: What a run produces: a row in the results log carrying the comm
 
 ### Effects
 
-_Effects_
+_For each variable changed between input and output, what was the change is changed outside of the inputs? Often nothing, as the impact of outputs doesn't count._
 
 For this policy: Spend, and who approves it; any live service a run touches.
 

@@ -146,32 +146,24 @@
   }
  ],
  "skill": {
-  "commit": "45528e8a0df8f6a0f0b4e9bc50d21cab1896d2fe",
-  "committed": false,
-  "copy_sha256": "0a6488bcd8ffec744e9279e4fbb3c93c83178fde1a1cc5ac0c7709a09d6b92b4",
-  "date": "2026-12-18",
-  "skill_md_sha256": "e99a9137e9f87542e70595dfef913e9006308f1c7fc82bfe32a6373787e0aae5"
+  "commit": "fd0212cd20d85ebd0dd80d516182f2638ab0574c",
+  "committed": true,
+  "copy_sha256": "75532b658cb8327b65b4578cb845aad8cafe836855a699e05215e6aaf5c8b2cb",
+  "date": "2026-12-20",
+  "skill_md_sha256": "453d9c06765721f207703beec5972b6080ba2a9cb3b536524632288fa365f727"
  },
  "template": {
   "changes": [
-   "ideal.state_description: question reworded",
-   "solution.name: question reworded",
-   "solution.purpose: question reworded",
-   "solution.description: question reworded",
-   "solution.effects: question reworded",
-   "implementation.definition: question reworded",
-   "implementation.name: question reworded",
-   "metric.definition: question reworded",
-   "metric.cascading_conditionals: made required",
-   "metric.cascading_conditionals: question reworded",
-   "metric.formula: added (required)",
-   "metric.record: removed"
+   "solution.parameters: question reworded",
+   "solution.inputs: question reworded",
+   "solution.outputs: question reworded",
+   "solution.effects: question reworded"
   ],
-  "date": "2026-12-17",
-  "sha256": "5689b1f790fe",
-  "skill_commit": "cc0820470f03c77bef926554fd470f8de3577f4a",
-  "skill_committed": false,
-  "skill_md_sha256": "e99a9137e9f87542e70595dfef913e9006308f1c7fc82bfe32a6373787e0aae5",
+  "date": "2026-12-20",
+  "sha256": "4c7eefa90e67",
+  "skill_commit": "640b28dee6f0aee110392a3eca61ad38bd25fbaa",
+  "skill_committed": true,
+  "skill_md_sha256": "453d9c06765721f207703beec5972b6080ba2a9cb3b536524632288fa365f727",
   "version": 12
  }
 }

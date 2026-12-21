@@ -42,10 +42,10 @@ Write each item as a heading with the id and a short title, then one bullet per 
 - **What are inherent limitations of the solution's approach to achieve its purpose?** <!-- Limitations -->
 - **What knowledge informs the solution's definition or implementations? This can be a list of many items, including chosen assumptions, best guesses, evidence, theories, or perspectives which inform the solution or its implementations.** <!-- Knowledge -->
 - **What classifications may be necessary to avoid risk? Risk Addressed: Every tag should name what risk it mitigates, which are linked problems, whether from the same intent as the solution or from other intents (such as R1-R4 below which are problems defined for ESOI). Tags are not problems themselves; they help mitigate structural problems such as through tagging topics or types of technology used. Note: Possible risks (structural problems): R1 (duplication): Adding a new solution that duplicates an existing one. R2 (opportunity): Not leveraging the benefits of an existing solution, such as partial overlap of purpose. R3 (dependency): Not being aware of solutions that need to change definition or implementation due to something else changing. R4 (mistake): Using a solution when it should not be for the particular use case.** <!-- Tags -->
-- **Parameters** <!-- Parameters -->
-- **Inputs** <!-- Inputs -->
-- **Outputs** <!-- Outputs -->
-- **Effects** <!-- Effects -->
+- **What is chosen when incorporating the solution to a new structure? Specify for each: name, decision (explanatory phrase)** <!-- Parameters -->
+- **What is provided when inputing a new solution? Specify for each: name, contribution (explanatory phrase)** <!-- Inputs -->
+- **What does the solution offer? Specify for each: name, offer (explanatory phrase) Note: If input variables are changed but still refer to the same thing, use the same name and let the offer explain the difference.** <!-- Outputs -->
+- **For each variable changed between input and output, what was the change is changed outside of the inputs? Often nothing, as the impact of outputs doesn't count.** <!-- Effects -->
 - **Other information on when and how to use the solution** <!-- Usage notes -->
 - **What question would prompt the end user to choose values for the parameters and inputs of the solution's interface? (e.g. "What is your unifying technique?") The question should be direct, simple and unique to the particular solution, not a research question. This is how humans interacting with ESOI specify their choices and their uncertainties open to experimentation, and for technical solutions it translates to a function call. Consider the purpose and approach fields when answering. The below fields are not part of the solution's spec as there can be many answers; instead, end users of solutions may specify them per use of the solution:** <!-- Application question -->
 - **Addresses:** <!-- problem ids -->  **Pursues:** <!-- ideal ids -->
