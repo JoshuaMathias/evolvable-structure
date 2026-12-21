@@ -8,7 +8,7 @@
 
 ### provide-measuring-solutions
 
-<!-- esoi-base: name=5d0c101c approach=2a0dbae9 purpose=f41e5f95 description=0f9da253 out_of_scope=8a95883b measures_of_success=68eece66 milestones=1aed8b59 parameters=41166023 inputs=add697fc outputs=f54c45b8 usage_notes=da18a506 application_question=475a64fd problem_ids=601226eb ideal_ids=674989fe metric_ids=9a4e76f0 implementations=82226049 selected=82226049 authoritative_metric_id=9a4e76f0 milestones_sentence=793c23cf -->
+<!-- esoi-base: name=5d0c101c approach=2a0dbae9 purpose=f41e5f95 description=0f9da253 out_of_scope=8a95883b measures_of_success=68eece66 milestones=1aed8b59 parameters=41166023 inputs=add697fc outputs=f54c45b8 usage_notes=653d7618 application_question=475a64fd problem_ids=601226eb ideal_ids=674989fe metric_ids=9a4e76f0 implementations=82226049 selected=82226049 authoritative_metric_id=9a4e76f0 milestones_sentence=793c23cf -->
 
 > Chosen now: [Measuring Solutions](measuring/SPECS.md#measuring) (it is the one selected).
 
@@ -36,7 +36,7 @@
 - measuring_solution (the id of the measuring solution to apply)
 - parameters (the metric's answers to that solution's application question)
 
-**Usage notes:** People write period goals, quest completion criteria and solution milestones in raw values (for example 500 paying subscribers by March), never as scores; the measuring solution gives the normalized score of the same raw value, so a goal and a metric run compare directly.
+**Usage notes:** Milestones, period goals and quest completion criteria may be written in either value: the raw value (for example 500 paying subscribers by March) or the normalized score. The measuring solution gives both for the same reading, so a goal and a metric run compare directly.
 
 **Application question:** Which measuring solution does the metric apply, and with which parameters?
 
