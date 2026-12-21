@@ -430,17 +430,20 @@ def test_a_planted_cycle_is_reported():
     assert any("default arms form a cycle: a -> b -> a" in line for line in bad)
 
 
-def test_a_need_on_a_solution_with_no_arm_is_reported_unless_consumer_provided():
+def test_a_need_on_a_solution_with_no_arm_is_reported_unless_it_is_a_parameter():
     needs = {"a:x": {"b"}, "b:y": set()}
     solutions, impls = planted(uses="b")
     solutions[1]["selected"] = ""
-    assert any("has no default arm and is not tagged consumer-provided" in line for line in problems(solutions, impls, needs))
-    solutions[1]["tags"] = "external;consumer-provided"
+    assert any("has no default arm and a does not list it among its parameters" in line for line in problems(solutions, impls, needs))
+    solutions[0]["parameters"] = "b (the store the incorporator supplies)"
     assert problems(solutions, impls, needs) == []
-    solutions[1]["tags"] = '[{"tag": "consumer-provided", "risk_ids": []}]'   # the JSON form of the cell reads the same
+    solutions[0]["parameters"] = "other (not it), b"
     assert problems(solutions, impls, needs) == []
-    solutions[1]["selected"] = "y"
-    assert any("tagged consumer-provided but has a default arm" in line for line in problems(solutions, impls, needs))
+    solutions[0]["parameters"] = "other (not it)"
+    assert problems(solutions, impls, needs) != []
+    solutions[0]["parameters"] = "b"
+    solutions[1]["selected"] = "y"   # a parameter that also has a default arm is fine
+    assert problems(solutions, impls, needs) == []
 
 
 def test_a_need_on_an_unknown_solution_is_reported():
@@ -453,7 +456,7 @@ def test_sync_uses_writes_the_column_from_the_parameters_and_uses_problems_then_
     parts.register(INDEX, "acme-index", consumer.StoreIndex)
     folder = tmp_path / "records"
     folder.mkdir()
-    (folder / "solutions.csv").write_text(f"solution_id,selected,tags\n{STORE},memory,\n{INDEX},,consumer-provided\n")
+    (folder / "solutions.csv").write_text(f"solution_id,selected,tags\n{STORE},memory,\n{INDEX},,\n")
     (folder / "implementations.csv").write_text(
         f"implementation_id,solution_id,uses_solution_ids\n{STORE}:memory,{STORE},\n{INDEX}:acme-index,{INDEX},\n")
     # acme-index is registered by the consumer, so it is declared in code; load it through the registry by name
@@ -912,7 +915,7 @@ def test_a_described_alternative_with_no_filepath_and_no_declaration_has_no_need
     parts.register(INDEX, "acme-index", consumer.StoreIndex)
     folder = tmp_path / "records"
     folder.mkdir()
-    (folder / "solutions.csv").write_text(f"solution_id,selected,tags\n{STORE},memory,\n{INDEX},,consumer-provided\n")
+    (folder / "solutions.csv").write_text(f"solution_id,selected,tags\n{STORE},memory,\n{INDEX},,\n")
     (folder / "implementations.csv").write_text(
         "implementation_id,solution_id,filepath,uses_solution_ids\n"
         f"{STORE}:memory,{STORE},,\n{INDEX}:acme-index,{INDEX},,\n{STORE}:hand-wired,{STORE},,{INDEX}\n")

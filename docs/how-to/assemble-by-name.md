@@ -104,8 +104,10 @@ parts.sync_uses(Path("esoi"))                 # rewrite the column from the cons
 assert parts.uses_problems(Path("esoi")) == []   # needs match the column; no default arm cycles; every need is met
 ```
 
-`uses_problems` also reports a need on a solution that has no default arm unless it is tagged `consumer-provided` (the
-consumer supplies it), and the reverse: a `consumer-provided` solution that has a default arm. An arm that cannot be
+`uses_problems` also reports a need on a solution that has no default arm, unless the needing solution lists it among its
+`parameters` (by solution id or interface name): a dependency that whoever incorporates the solution must supply is a parameter
+of the solution that uses it. A parameter that also has a default arm is fine; the default is used unless the incorporator
+chooses otherwise. An arm that cannot be
 imported (an optional extra is not installed) is reported as a finding, and `sync_uses` leaves its row alone and returns the
 finding. A recorded alternative that names no code (no code in its `artifacts`) and has no declaration is a described alternative, an
 "arm not built yet": it has no needs, is not a finding, and `sync_uses` keeps its `uses_solution_ids` as written.
