@@ -8,7 +8,7 @@
 
 ### provide-measuring-solutions
 
-<!-- esoi-base: name=5d0c101c approach=2a0dbae9 purpose=f41e5f95 description=388842d4 out_of_scope=8a95883b measures_of_success=68eece66 milestones=1aed8b59 parameters=41166023 inputs=add697fc outputs=f54c45b8 application_question=475a64fd problem_ids=601226eb ideal_ids=674989fe metric_ids=9a4e76f0 implementations=82226049 selected=82226049 authoritative_metric_id=9a4e76f0 milestones_sentence=793c23cf -->
+<!-- esoi-base: name=5d0c101c approach=2a0dbae9 purpose=f41e5f95 description=32547040 out_of_scope=8a95883b measures_of_success=68eece66 milestones=1aed8b59 parameters=41166023 inputs=add697fc outputs=f54c45b8 usage_notes=7cb765ed application_question=475a64fd problem_ids=601226eb ideal_ids=674989fe metric_ids=9a4e76f0 implementations=82226049 selected=82226049 authoritative_metric_id=9a4e76f0 milestones_sentence=793c23cf -->
 
 > Chosen now: [Measuring Solutions](measuring/SPECS.md#measuring) (it is the one selected).
 
@@ -18,7 +18,7 @@
 
 **Purpose:** Give every metric a measuring solution to apply, found in one place apart from the solution it measures.
 
-**Description:** Every metric measures with a measuring solution, and the measuring solutions are held together in one hierarchy beneath this solution, apart from the intents of the solutions they measure. A metric applies one by name and gives its own parameters, so a measure that only restates a foundational one with fixed parameters is not written twice; a new measuring solution is written only when consideration of existing and more foundational solutions finds none that fits.
+**Description:** Every metric measures with a measuring solution, and the measuring solutions are held together in one hierarchy beneath this solution, apart from the intents of the solutions they measure. A metric applies one by name and gives its own parameters, so a measure that only restates a foundational one with fixed parameters is not written twice; a new measuring solution is written only when consideration of existing and more foundational solutions finds none that fits. Every measuring solution offers a reading in its natural units (a count, rate, rating or time), named with its unit; turning a reading into a 0 to 1 score (which way is better, which reading means 0 and which means 1) belongs to the formula of the metric that applies it.
 
 **Out of scope:** Deciding whether a measure is good, which belongs to the measures of the measuring solutions, and running a metric.
 
@@ -35,6 +35,8 @@
 **Outputs:**
 - measuring_solution (the id of the measuring solution to apply)
 - parameters (the metric's answers to that solution's application question)
+
+**Usage notes:** People write period goals, quest completion criteria and solution milestones as readings (for example 500 paying subscribers by March), never as scores; the metric's formula gives the score of any goal, so a goal and a metric run compare directly.
 
 **Application question:** Which measuring solution does the metric apply, and with which parameters?
 
@@ -59,7 +61,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Effects, Usage notes, Interface name, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Effects, Interface name, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Metrics
 
