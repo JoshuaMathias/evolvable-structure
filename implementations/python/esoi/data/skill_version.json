@@ -146,11 +146,11 @@
   }
  ],
  "skill": {
-  "commit": "252cacefa537033193ba60a89a25eb7021e4ec68",
+  "commit": "5d5907a4e5a34a991bd86ffb53aaa2d1b1dc967f",
   "committed": true,
-  "copy_sha256": "a19338695c65d709473ddb881af3b027a3a7ef38e7f9f6a2a25d68fb449820e6",
+  "copy_sha256": "4452ddc941127d8351dad5ae1da98d0f4bd15e58e21e77cb4c79a0393beb147c",
   "date": "2026-12-20",
-  "skill_md_sha256": "1ae9f939b19a6711627ed759843592a28ec6716ca93d9ceb46f50d9f7ee36b6f"
+  "skill_md_sha256": "e5d9c6a8c98c8e1ab1cd82c452086ff3f73af8c65933ddfbe7dcb1e1dfd84659"
  },
  "template": {
   "changes": [
@@ -160,10 +160,10 @@
    "solution.effects: question reworded"
   ],
   "date": "2026-12-20",
-  "sha256": "91561a4b7877",
-  "skill_commit": "252cacefa537033193ba60a89a25eb7021e4ec68",
+  "sha256": "c1d71ca54cac",
+  "skill_commit": "5d5907a4e5a34a991bd86ffb53aaa2d1b1dc967f",
   "skill_committed": true,
-  "skill_md_sha256": "1ae9f939b19a6711627ed759843592a28ec6716ca93d9ceb46f50d9f7ee36b6f",
+  "skill_md_sha256": "e5d9c6a8c98c8e1ab1cd82c452086ff3f73af8c65933ddfbe7dcb1e1dfd84659",
   "version": 12
  }
 }

@@ -110,7 +110,7 @@ For this policy: What a run produces: a row in the results log carrying the comm
 
 ### Effects
 
-_For each variable changed between input and output, what was the change is changed outside of the inputs? Often nothing, as the impact of outputs doesn't count._
+_What are intended effects outside of outputs, while carrying out the solution? Often nothing, as the impact of outputs doesn't count. Specify for each: name, effect (explanatory phrase)_
 
 For this policy: Spend, and who approves it; any live service a run touches.
 

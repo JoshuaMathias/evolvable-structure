@@ -106,8 +106,8 @@ The five specification templates within an intent (each intent can have multiple
         - Outputs: What does the solution offer?
             - Specify for each: name, offer (explanatory phrase)
             - Note: If input variables are changed but still refer to the same thing, use the same name and let the offer explain the difference.
-        - Effects: For each variable changed between input and output, what was the change is changed outside of the inputs? Often nothing, as the impact of outputs doesn't count.
-            - Specify for each: name, effect
+        - Effects: What are intended effects outside of outputs, while carrying out the solution? Often nothing, as the impact of outputs doesn't count.
+            - Specify for each: name, effect (explanatory phrase)
         - Other information on when and how to use the solution
     - Application Question (optional): What question would prompt the end user to choose values for the parameters and inputs of the solution's interface? (e.g. "What is your unifying technique?") The question should be direct, simple and unique to the particular solution, not a research question. This is how humans interacting with ESOI specify their choices and their uncertainties open to experimentation, and for technical solutions it translates to a function call. Consider the purpose and approach fields when answering. The below fields are not part of the solution's spec as there can be many answers; instead, end users of solutions may specify them per use of the solution:
         - Application Answer (optional)
