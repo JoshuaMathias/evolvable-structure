@@ -85,7 +85,7 @@ The five specification templates within an intent (each intent can have multiple
         - Measures of Success: What would indicate the solution is successful? Measure every aspect of the approach, and move towards all ideals this solution's scope can address.
             - Note: These are metric solutions, with specific fields defined there. However, humans using ESOI may specify this in natural language, which AI can then translate into fully specified metrics. It also represents the ideal measurement for this solution, which may or may not match exactly to metric solutions.
         - Milestones: What are the solution's priorities in order? Every solution specifies at least one.
-            - Each milestone is a value or tier of one or more metrics; this doesn't have to be the authoritative metric directly but it should relate to it.
+            - Each milestone is either reaching a tier or specific values values of outputs from one or more solutions used by the solution's metric.
             - End condition (optional): Condition for the milestone to no longer be a priority (date or other circumstance), at which point it's archived.
             - Met: Whether the milestone has been reached, and when.
             - Target completion time (optional): Planned completion date and time (which other dependent milestones may rely on). May be a date or a specific minute of a date where precision is needed.

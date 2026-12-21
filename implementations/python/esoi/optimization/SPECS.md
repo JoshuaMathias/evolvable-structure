@@ -12,7 +12,7 @@
 
 ### optimization
 
-<!-- esoi-base: name=cc035fd4 vision_statement=c8dca057 opportunities=0c47f29a solution_coherence=2de42ca9 solution_diagram=b7774162 implements=990c65f7 description=33365f2d advantages=a40f638c disadvantages=9a220102 artifacts=0927e4bc uses_solution_ids=8bda1017 -->
+<!-- esoi-base: name=cc035fd4 vision_statement=c8dca057 opportunities=0c47f29a solution_coherence=66158ba4 solution_diagram=b7774162 implements=990c65f7 description=33365f2d advantages=a40f638c disadvantages=9a220102 artifacts=0927e4bc uses_solution_ids=8bda1017 -->
 
 **Name [human]:** Pragmatic Optimization
 
@@ -20,7 +20,7 @@
 
 **Opportunities:** Because the same tools serve any system, what one system learns could serve every other: a metric refined by one intent owner, or an alternative measured in one project, could become the starting point wherever a like solution appears. Optimization could also reach beyond software to anything a metric can represent, such as a way of teaching or what an organization offers.
 
-**Solution coherence:** These solutions make improvement by metric continuous. Provide measuring solutions gives every metric a measuring solution to apply with its own parameters, held in one hierarchy apart from the intents of the solutions they measure. In that hierarchy, Refine metrics toward owner value holds each metric to its intent owner's judgement, and has Compare implementations by metric compare alternative forms of a metric by the owner's ratings. Explore alternatives widens what is compared beyond what a solution's contributors already know, and each alternative found enters the comparison as an idea. Test metrics with known-worse implementations supplies deliberately worse implementations, which shows whether a metric rates a worse implementation lower. Replay real use measures an implementation on what people really asked, so a metric is judged on real use. Weigh metric parts folds accuracy, cost and time into one number, with weights from Set measure priorities from ideals, which records why and refuses to decide when its evidence decides nothing. Measure implementations on real cases measures every implementation as it is truly used, keeps each result with what produced it, and settles a case a script can decide with a scripted check before it spends a model call. Run metrics when they can change a decision weighs what a run costs against what it could change. It learns which results still describe what they measured from Check result freshness, and turns for what others have already measured to Grade public evidence. Grade public evidence grades what others report and sets each grade beside the standings that Compare implementations by metric holds. Compare implementations by metric reads each solution, its implementations and its metric from Hold intent specifications, and determines the best implementation tier by tier, stating how certain its lead is. It holds a part to the whole it serves by consulting Confirm against the parent metric. Promote the best implementation makes the implementation that Compare implementations by metric determines best its solution's selection, acting only on a lead stated certain and only on results produced on the same cases. Select implementations by context then serves that selection to all who depend on the solution. Work toward the next milestone finds the solution a request serves through Search specifications, directs the work to that solution's next priority, and shows what the work changed in the metric. It reads the metric's latest result from Compare implementations by metric. It trusts that result only when Check result freshness judges it current. It otherwise makes an offline run, within the limits that Run metrics when they can change a decision sets for it.
+**Solution coherence:** These solutions make improvement by metric continuous. Provide measuring solutions gives every metric a measuring solution to apply with its own parameters, held in one hierarchy apart from the intents of the solutions they measure. In that hierarchy, Refine metrics toward owner value holds each metric to its intent owner's judgement, and has Compare implementations by metric compare alternative forms of a metric by the owner's ratings. Explore alternatives widens what is compared beyond what a solution's contributors already know, and each alternative found enters the comparison as an idea. Test metrics with known-worse implementations supplies deliberately worse implementations, which shows whether a metric rates a worse implementation lower. Replay real use measures an implementation on what people really asked, so a metric is judged on real use. Weigh metric parts folds accuracy, cost and time into one number, with weights from Set measure priorities from ideals, which records why and refuses to decide when its evidence decides nothing. Measure implementations on real cases measures every implementation as it is truly used, keeps each result with what produced it, and settles a case a script can decide with a scripted check before it spends a model call. Run metrics when they can change a decision weighs what a run costs against what it could change. It learns which results still describe what they measured from Check result freshness, and turns for what others have already measured to Grade public evidence. Grade public evidence grades what others report and sets each grade beside the standings that Compare implementations by metric holds. Compare implementations by metric reads each solution, its implementations and its metric from Hold intent specifications, and determines the best implementation tier by tier, stating how certain its lead is. It holds a part to the whole it serves by consulting Confirm against the parent metric. Promote the best implementation makes the implementation that Compare implementations by metric determines best its solution's selection, acting only on a lead stated certain and only on results produced on the same cases. Select implementations by context then serves that selection to all who depend on the solution. Work toward the next milestone finds the solution a request serves through Search specifications, directs the work to that solution's next priority, and shows what the work changed in the metric. It reads the metric's latest result from Compare implementations by metric. It trusts that result only when Check result freshness judges it current. It otherwise makes an offline run, within the limits that Run metrics when they can change a decision sets for it. Plan toward a milestone in periods turns each milestone into goals for shorter periods, so Work toward the next milestone knows what is next down to the day.
 
 **Solution diagram:** flowchart LR; n0["Provide measuring solutions"]; n1["Explore alternatives"]; n2["Test metrics with known-worse implementations"]; n3["Replay real use"]; n4["Refine metrics toward owner value"]; n5["Compare implementations by metric"]; n6["Weigh metric parts"]; n7["Set measure priorities from ideals"]; n8["Run metrics when they can change a decision"]; n9["Check result freshness"]; n10["Grade public evidence"]; n11["Hold intent specifications"]; n12["Confirm against the parent metric"]; n13["Promote the best implementation"]; n14["Work toward the next milestone"]; n15["Search specifications"]; n5 -->|"The comparison of alternative forms of a metric"| n4; n7 -->|"The priorities decided for each solution's metric"| n6; n9 -->|"Which results still describe what they measured"| n8; n10 -->|"Graded evidence that others measured"| n8; n5 -->|"The standings of one's own results"| n10; n11 -->|"Each solution, its implementations and its metric"| n5; n12 -->|"The result of the whole a part serves"| n5; n5 -->|"The implementation determined best and how certain its lead is"| n13; n15 -->|"The solution a request serves"| n14; n5 -->|"The latest result of a solution's metric"| n14; n9 -->|"Whether that result is still current"| n14; n8 -->|"The limits of an offline run"| n14
 
@@ -223,7 +223,7 @@
 
 ### prob-improvement-unaccounted
 
-<!-- esoi-base: name=c54077a4 description=6d965c7d who_has_it=08ffb418 significance=4d2f4f3e impediment=927c999e constraints=44aacf95 workarounds=f8213a8c solution_ids=afdb9271 ideal_ids=09e53d05 parent_problem_ids=38c8dced -->
+<!-- esoi-base: name=c54077a4 description=6d965c7d who_has_it=08ffb418 significance=4d2f4f3e impediment=927c999e constraints=44aacf95 workarounds=f8213a8c solution_ids=8f2731c5 ideal_ids=09e53d05 parent_problem_ids=38c8dced -->
 
 **Name:** Unaccounted improvement
 
@@ -241,6 +241,7 @@
 
 **Solution ids:**
 - [keep-metric-record](keep_metric_record/SPECS.md#keep-metric-record) (Work toward the next milestone)
+- [plan-toward-a-milestone-in-periods](plan_in_periods/SPECS.md#plan-toward-a-milestone-in-periods) (Plan toward a milestone in periods)
 
 **Ideal ids:**
 - [ideal-best-available-implementation](#ideal-best-available-implementation) (Realized improvement)
@@ -255,7 +256,7 @@
 
 ### ideal-best-available-implementation
 
-<!-- esoi-base: name=562057f0 principle=5a64af0e state_description=91ff1c48 hints_of_measurement=cac6928f problem_ids=31dfbc30 solution_ids=097e0ffd parent_ideal_ids=a7913531 -->
+<!-- esoi-base: name=562057f0 principle=5a64af0e state_description=91ff1c48 hints_of_measurement=cac6928f problem_ids=31dfbc30 solution_ids=a6060d9d parent_ideal_ids=a7913531 -->
 
 **Name:** Realized improvement
 
@@ -276,6 +277,7 @@
 - [implementation-selection](../runtime/implementation_selection/SPECS.md#implementation-selection) (Select implementations by context)
 - [keep-metric-record](keep_metric_record/SPECS.md#keep-metric-record) (Work toward the next milestone)
 - [parent-confirmation](leaderboard/parent_confirmation/SPECS.md#parent-confirmation) (Confirm against the parent metric)
+- [plan-toward-a-milestone-in-periods](plan_in_periods/SPECS.md#plan-toward-a-milestone-in-periods) (Plan toward a milestone in periods)
 
 **Parent ideal ids:**
 - [ideal-review-by-metric](../SPECS.md#ideal-review-by-metric) (Optimized human value)
@@ -381,3 +383,31 @@
 
 **Parent ideal ids:**
 - [ideal-trustworthy-evidence](#ideal-trustworthy-evidence) (Trustworthy evidence)
+
+## Metrics
+
+### Metric for Plan toward a milestone in periods
+
+<!-- esoi-base: purpose=3ae196e4 cascading_conditionals=72aa2562 formula=6152ed40 solution_ids=cde30f2b measuring_solution_ids=f9028ead -->
+
+**Metric id:** metric-period-goals-met-on-time · **Measures:** [plan-toward-a-milestone-in-periods](plan_in_periods/SPECS.md#plan-toward-a-milestone-in-periods)
+
+**Formula:** [(measure-success-share.share, 1)]
+
+> **Measured by:**
+>
+> - **Measure the share of tries that turned out right** ([measure-success-share](provide_measuring_solutions/measuring/SPECS.md#measure-success-share)): Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+
+**Purpose:** Period goals met on time
+
+**Cascading conditionals:** one-quest [sample=sample:1 | real=yes | tier=3]
+
+**Solution ids:**
+- [plan-toward-a-milestone-in-periods](plan_in_periods/SPECS.md#plan-toward-a-milestone-in-periods) (Plan toward a milestone in periods)
+
+**Measuring solution ids:**
+- [measure-success-share](provide_measuring_solutions/measuring/SPECS.md#measure-success-share) (Measure the share of tries that turned out right)
+
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
+
+> Not filled in (add a line such as `**Switching tier:** text` to fill one): Switching tier, Expiration, Command.
