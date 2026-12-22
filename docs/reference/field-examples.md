@@ -58,6 +58,12 @@ _Prompt: How are solutions connected in the intent's implementation, what is tra
 
 > flowchart LR; n0["Apply the framework"]; n1["Design the framework"]; n2["Communicate intent"]; n3["Ensure structure"]; n4["Optimize intent"]; n5["Operate ESOI"]; n1 -->|"The framework's design decisions, in its author's own words"| n0; n2 -->|"An intent specification that others can act on as the owner would"| n0; n3 -->|"The network in which everything built serves a solution and the next priority is clear"| n0; n4 -->|"The best implementation of each solution, determined by its authoritative metric"| n0; n5 -->|"The selected implementation, served to all who depend on its solution"| n0
 
+### Definitions (optional)
+
+_Prompt: As an intent implements design choices, it may bring in terms that the rest of its specs use. Definitions from parent intents are inherited automatically. Terms are ordered by when they first appear in the intent's fields, including its implementation fields. Name: The term. Definition: What the term means for the intent._
+
+_(this example leaves it empty)_
+
 ## Problem: Best alternative unknown (`prob-best-alternative-unknown`)
 
 ### Name (optional)
@@ -278,7 +284,7 @@ _Prompt: What would indicate the solution is successful? Measure every aspect of
 
 ### Milestones
 
-_Prompt: What are the solution's priorities in order? Every solution specifies at least one. Each milestone is a value or tier of one or more metrics; this doesn't have to be the authoritative metric directly but it should relate to it. End condition (optional): Condition for the milestone to no longer be a priority (date or other circumstance), at which point it's archived. Met: Whether the milestone has been reached, and when. Target completion time (optional): Planned completion date and time (which other dependent milestones may rely on). May be a date or a specific minute of a date where precision is needed._
+_Prompt: What are the solution's priorities in order? Every solution specifies at least one. Each milestone is either reaching a tier or specific values values of outputs from one or more solutions used by the solution's metric. End condition (optional): Condition for the milestone to no longer be a priority (date or other circumstance), at which point it's archived. Met: Whether the milestone has been reached, and when. Target completion time (optional): Planned completion date and time (which other dependent milestones may rely on). May be a date or a specific minute of a date where precision is needed._
 
 > simulated-ai-intent [metric=metric-intent-owner-value-efficiency@tier-4] > humans-indicate-same [metric=metric-intent-owner-value-efficiency@tier-5] > formal-research-study [metric=metric-intent-owner-value-efficiency@tier-final]
 
@@ -318,7 +324,7 @@ _Prompt: What classifications may be necessary to avoid risk? Risk Addressed: Ev
 
 ### Parameters (optional)
 
-_Prompt: Parameters_
+_Prompt: What is chosen when incorporating the solution to a new structure? Specify for each: name, decision (explanatory phrase)_
 
 > switching_tier (The lowest tiers of solution metrics that determine switching to the best implementations.)
 
@@ -330,7 +336,7 @@ _Prompt: Parameters_
 
 ### Inputs (optional)
 
-_Prompt: Inputs_
+_Prompt: What is provided when inputing a new solution? Specify for each: name, contribution (explanatory phrase)_
 
 > intent
 > intent_owner (An intent, an intent owner.)
@@ -345,7 +351,7 @@ Lesson: Inputs and outputs are stated at the level of the intent when the soluti
 
 ### Outputs (optional)
 
-_Prompt: Outputs_
+_Prompt: What does the solution offer? Specify for each: name, offer (explanatory phrase) Note: If input variables are changed but still refer to the same thing, use the same name and let the offer explain the difference._
 
 > best_implementations (The current best implementations of intent solutions.)
 
@@ -359,7 +365,7 @@ Lesson: Inputs and outputs are stated at the level of the intent when the soluti
 
 ### Effects (optional)
 
-_Prompt: Effects_
+_Prompt: What are intended effects outside of outputs, while carrying out the solution? Often nothing, as the impact of outputs doesn't count. Specify for each: name, effect (explanatory phrase)_
 
 > owners_informed (Solution owners are informed of implementation gaps), intent_owners_informed (Intent owners are informed where their contribution would be most valuable)
 
@@ -419,13 +425,19 @@ _Prompt: What potential or creativity is inspired by this intent?_
 
 _Prompt: What is a paragraph which describes how all the intent's solutions fit together to accomplish the intent's vision statement?_
 
-> These solutions make improvement by metric continuous. Provide measuring solutions gives every metric a measuring solution to apply with its own parameters, held in one hierarchy apart from the intents of the solutions they measure. In that hierarchy, Refine metrics toward owner value holds each metric to its intent owner's judgement, and has Compare implementations by metric compare alternative forms of a metric by the owner's ratings. Explore alternatives widens what is compared beyond what a solution's contributors already know, and each alternative found enters the comparison as an idea. Test metrics with known-worse implementations supplies deliberately worse implementations, which shows whether a metric rates a worse implementation lower. Replay real use measures an implementation on what people really asked, so a metric is judged on real use. Weigh metric parts folds accuracy, cost and time into one number, with weights from Set measure priorities from ideals, which records why and refuses to decide when its evidence decides nothing. Measure implementations on real cases measures every implementation as it is truly used, keeps each result with what produced it, and settles a case a script can decide with a scripted check before it spends a model call. Run metrics when they can change a decision weighs what a run costs against what it could change. It learns which results still describe what they measured from Check result freshness, and turns for what others have already measured to Grade public evidence. Grade public evidence grades what others report and sets each grade beside the standings that Compare implementations by metric holds. Compare implementations by metric reads each solution, its implementations and its metric from Hold intent specifications, and determines the best implementation tier by tier, stating how certain its lead is. It holds a part to the whole it serves by consulting Confirm against the parent metric. Promote the best implementation makes the implementation that Compare implementations by metric determines best its solution's selection, acting only on a lead stated certain and only on results produced on the same cases. Select implementations by context then serves that selection to all who depend on the solution. Work toward the next milestone finds the solution a request serves through Search specifications, directs the work to that solution's next priority, and shows what the work changed in the metric. It reads the metric's latest result from Compare implementations by metric. It trusts that result only when Check result freshness judges it current. It otherwise makes an offline run, within the limits that Run metrics when they can change a decision sets for it.
+> These solutions make improvement by metric continuous. Provide measuring solutions gives every metric a measuring solution to apply with its own parameters, held in one hierarchy apart from the intents of the solutions they measure. In that hierarchy, Refine metrics toward owner value holds each metric to its intent owner's judgement, and has Compare implementations by metric compare alternative forms of a metric by the owner's ratings. Explore alternatives widens what is compared beyond what a solution's contributors already know, and each alternative found enters the comparison as an idea. Test metrics with known-worse implementations supplies deliberately worse implementations, which shows whether a metric rates a worse implementation lower. Replay real use measures an implementation on what people really asked, so a metric is judged on real use. Weigh metric parts folds accuracy, cost and time into one number, with weights from Set measure priorities from ideals, which records why and refuses to decide when its evidence decides nothing. Measure implementations on real cases measures every implementation as it is truly used, keeps each result with what produced it, and settles a case a script can decide with a scripted check before it spends a model call. Run metrics when they can change a decision weighs what a run costs against what it could change. It learns which results still describe what they measured from Check result freshness, and turns for what others have already measured to Grade public evidence. Grade public evidence grades what others report and sets each grade beside the standings that Compare implementations by metric holds. Compare implementations by metric reads each solution, its implementations and its metric from Hold intent specifications, and determines the best implementation tier by tier, stating how certain its lead is. It holds a part to the whole it serves by consulting Confirm against the parent metric. Promote the best implementation makes the implementation that Compare implementations by metric determines best its solution's selection, acting only on a lead stated certain and only on results produced on the same cases. Select implementations by context then serves that selection to all who depend on the solution. Work toward the next milestone finds the solution a request serves through Search specifications, directs the work to that solution's next priority, and shows what the work changed in the metric. It reads the metric's latest result from Compare implementations by metric. It trusts that result only when Check result freshness judges it current. It otherwise makes an offline run, within the limits that Run metrics when they can change a decision sets for it. Plan toward a milestone in periods turns each milestone into goals for shorter periods, so Work toward the next milestone knows what is next down to the day.
 
 ### Solution diagram (optional)
 
 _Prompt: How are solutions connected in the intent's implementation, what is transferred in each edge, and in what direction?_
 
 > flowchart LR; n0["Provide measuring solutions"]; n1["Explore alternatives"]; n2["Test metrics with known-worse implementations"]; n3["Replay real use"]; n4["Refine metrics toward owner value"]; n5["Compare implementations by metric"]; n6["Weigh metric parts"]; n7["Set measure priorities from ideals"]; n8["Run metrics when they can change a decision"]; n9["Check result freshness"]; n10["Grade public evidence"]; n11["Hold intent specifications"]; n12["Confirm against the parent metric"]; n13["Promote the best implementation"]; n14["Work toward the next milestone"]; n15["Search specifications"]; n5 -->|"The comparison of alternative forms of a metric"| n4; n7 -->|"The priorities decided for each solution's metric"| n6; n9 -->|"Which results still describe what they measured"| n8; n10 -->|"Graded evidence that others measured"| n8; n5 -->|"The standings of one's own results"| n10; n11 -->|"Each solution, its implementations and its metric"| n5; n12 -->|"The result of the whole a part serves"| n5; n5 -->|"The implementation determined best and how certain its lead is"| n13; n15 -->|"The solution a request serves"| n14; n5 -->|"The latest result of a solution's metric"| n14; n9 -->|"Whether that result is still current"| n14; n8 -->|"The limits of an offline run"| n14
+
+### Definitions (optional)
+
+_Prompt: As an intent implements design choices, it may bring in terms that the rest of its specs use. Definitions from parent intents are inherited automatically. Terms are ordered by when they first appear in the intent's fields, including its implementation fields. Name: The term. Definition: What the term means for the intent._
+
+_(this example leaves it empty)_
 
 ### Description
 

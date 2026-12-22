@@ -6,7 +6,15 @@ Breadcrumb: [Top](../../../../../../../../../esoi/README.md) > [Pragmatic Optimi
 
 This sub-intent is an implementation of the solution `measure-rating` of its parent intent [`measurement-quality`](../README.md).
 
-Opportunities: What people did with a result (kept it, edited it, undid it, asked again) is real-use ground truth that no stated level gives, and it arrives with every use; reading it could show which results drift from what happened and recalibrate them, for every metric alike.
+**Opportunities:** What people did with a result (kept it, edited it, undid it, asked again) is real-use ground truth that no stated level gives, and it arrives with every use; reading it could show which results drift from what happened and recalibrate them, for every metric alike.
+
+**Owner:** Joshua Mathias
+
+**Description:** Turns each metric's result into a calibrated probability that the measured solution fulfills its role, with its uncertainty, starting from a stated prior and updating on the metric's own results and on recorded outcomes of use.
+
+**Advantages:** Results mean the same chance across metrics, so they can be compared and combined, and a result shows how sure it is.
+
+**Disadvantages:** Outcomes arrive late and rarely, so until enough are recorded a result rests on its stated prior.
 
 ## How the solutions fit together
 

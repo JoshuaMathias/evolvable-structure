@@ -6,7 +6,15 @@ Breadcrumb: [Top](../../../../esoi/README.md) > ESOI User Interface
 
 This sub-intent is an implementation of the solution `apply-framework` of its parent intent [`esoi`](../../../../esoi/README.md).
 
-Opportunities: Each intent owner could meet the framework through the entry that fits where they are now, and a wealth of solutions fitted automatically to that moment could replace one fixed path for everyone. Each integration of the framework into another system, such as Quest or AHOHS, could improve the path for every owner that system serves.
+**Opportunities:** Each intent owner could meet the framework through the entry that fits where they are now, and a wealth of solutions fitted automatically to that moment could replace one fixed path for everyone. Each integration of the framework into another system, such as Quest or AHOHS, could improve the path for every owner that system serves.
+
+**Description:** The intent is specified from its owner's own words through the framework's guidance and specification templates, each part first in its simplest form, and the open-source ESOI library then carries out what can be automated in each part. It displays and searches specifications, verifies that they stay connected to each other and to what is built, runs metrics by their cascading tiers, selects the best implementation, and serves that selection wherever the solution is used. Quest and AHOHS integrate ESOI as solutions in this sub-intent. Life Design and Quest creation are the interfaces to the starting point: Life Design is recommended first, after which Quest creation starts each new intention underneath the top intention it serves.
+
+**Advantages:** Because verification and selection are automated, specifications stay consistent as the intent grows and the best implementation is used without anyone attending to it. Because AI can run the library's tools continually, progress continues with little human input. Because the library reads specifications written from the templates alone, an intent can be established before the library is taken up.
+
+**Disadvantages:** Its automation reaches only what a program can run, which favors intents built as software. The library must be installed, and specifications kept where and how it reads them, before it returns that cost. What is automated can be trusted more than it deserves: a passing check says specifications are consistent, not that they say what the intent owner means.
+
+**Artifacts:** [implementations/python/esoi/ui/apply_esoi.py::EsoiUserInterface](apply_esoi.py) | the entry that calls each other sub-intent in turn; [implementations/python/esoi/](..) | the library, one folder per solution; $ esoi check | verifies an intent's specifications and what is built from them; [docs/how-to/](../../../../docs/how-to) | how each tool is applied; [implementations/python/esoi/ui/the_steps/](the_steps) | Application steps, the written order of the work
 
 ## How the solutions fit together
 

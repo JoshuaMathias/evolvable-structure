@@ -42,6 +42,8 @@
 - [measurement-harness](../optimization/measurement_harness/SPECS.md#measurement-harness) (Measure implementations on real cases)
 - [leaderboard](../optimization/leaderboard/SPECS.md#leaderboard) (Compare implementations by metric)
 
+> Not filled in (add a line such as `**Definitions:** text` to fill one): Definitions.
+
 ## Problems
 
 ### prob-swappable-needs-ceremony

@@ -6,7 +6,15 @@ Breadcrumb: [Top](../../../../../../esoi/README.md) > [Pragmatic Optimization](.
 
 This sub-intent is an implementation of the solution `provide-measuring-solutions` of its parent intent [`optimization`](../../README.md).
 
-Opportunities: A foundational measure improved once could improve every metric that applies it, and a measure that many metrics apply could be found by what it measures.
+**Opportunities:** A foundational measure improved once could improve every metric that applies it, and a measure that many metrics apply could be found by what it measures.
+
+**Owner:** Joshua Mathias
+
+**Description:** Every measuring solution is held in this one hierarchy, with Measurement quality as the sub-intent that refines them. A metric of any intent names one of its solutions and gives parameters, and the solution's own specification says what each parameter means.
+
+**Advantages:** Every measure is found in one place, so a new metric sees what exists before it writes a measure, and an improvement to one measuring solution reaches every metric that applies it.
+
+**Disadvantages:** A reader of a solution's intent has to go to another hierarchy to read how its metric measures, and the hierarchy grows with every measure that is not consolidated.
 
 ## Code view
 

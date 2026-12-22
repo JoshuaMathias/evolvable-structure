@@ -6,11 +6,27 @@ Breadcrumb: [Top](../../../../esoi/README.md) > ESOI Standards
 
 This sub-intent is an implementation of the solution `design-framework` of its parent intent [`esoi`](../../../../esoi/README.md).
 
-Opportunities: The author's philosophy and assumptions, held in the author's own words, could be interpreted into a framework that any AI applies to decisions the author never wrote about, and could be examined, compared with other philosophies and revised as the author's thinking develops. Each judgement derived from them could be traced to the assumption it rests on, and changed where that assumption changes.
+**Opportunities:** The author's philosophy and assumptions, held in the author's own words, could be interpreted into a framework that any AI applies to decisions the author never wrote about, and could be examined, compared with other philosophies and revised as the author's thinking develops. Each judgement derived from them could be traced to the assumption it rests on, and changed where that assumption changes.
+
+**Description:** The root philosophy, the assumptions that follow from it and the instruction of the framework, kept as the author's words, with the solutions that interpret the philosophy and apply it to decisions. Following the current state of ESOI principles, AI extrapolates as much as possible based on what the author provides and does so with the highest quality reasonably possible according to metrics. Framework guidance teaches the instruction to everyone who applies the framework.
+
+**Advantages:** Every judgement in the framework can be traced to one place, the author's own words, so AI acts from the author's meaning and not from habit. The philosophy is interpreted once and applied wherever a decision needs it, and a judgement that rests on an assumption changes where the assumption changes.
+
+**Disadvantages:** It is one person's philosophy in that person's words, so readers of a different background may need those words translated, and a judgement derived from it is only as sound as the interpretation of the philosophy. Changes to the author's own words are only proposed to the author, so they wait for the author.
+
+**Artifacts:** [implementations/python/esoi/standards/flow.py::StandardsFlow](flow.py) | the entry that calls each part in turn, run as esoi.run("design-framework", "."); [implementations/python/esoi/standards/the_standard/](the_standard) | Framework guidance, the standard document and the documentation folder
 
 ## How the solutions fit together
 
 The framework is sufficient for AI to embody its philosophy when the philosophy is interpreted into how judgements are made, and each decision is judged that way and traced to what it rests on. Interpret philosophy turns the author's philosophy and assumptions, held here in the author's words, into an interpretive framework. Apply philosophy judges each decision by an interpretive framework and names the assumptions the judgement rests on, so a caller can keep the judgement as its own derived assumption. Instruct as the author holds the root instruction in the author's words only. Convey framework guidance takes that root instruction from Instruct as the author, and teaches anyone to carry out the author's instructions without the author.
+
+## Definitions
+
+- **Evolvable**: Changeable towards a different purpose while retaining benefits from the past.
+- **Structure**: Something that is relatively stable over time, and which enables other purposes which leverage the structure.
+- **Evolvable Structure**: Structure that finds the ideal balance of longevity and changeability through predicting what will likely be useful to change in the future vs what is more useful as stable and unchanging. This is done through intentionally choosing a niche of changeability based on the purpose of the structure's creation and opportunities related to that purpose.
+- **Adaptable**: Changeable to handle different situations or contexts in the moment.
+- **Intent**: A conceptualization within consciousness which motivates a future state. Useful context can be lost when translating consciousness into the physical world. Consequently, ESOI specifies intent as Problems, Solutions, Implementations, Ideals, and Metrics. An intent brings insights on risks, uncertainties, and opportunities. Risks are addressed by considering disadvantages of Implementations and Metrics, uncertainties are addressed by Metrics, and opportunities are addressed by Solutions. Note: Downstream automation may create intents without consciousness, but any automated system originated as a conscious intent at some point. Intents of consciousness should be prioritized over non-conscious intents.
 
 ## Diagram
 

@@ -30,7 +30,7 @@
 
 **Description:** The root intent for metrics: each metric is a solution here, separate from the intent of the solution it serves, refined until its result reflects how likely that solution fulfills its role toward its intent's ideals, and reused through its parameters.
 
-> Not filled in (add a line such as `**Solution diagram:** text` to fill one): Solution diagram, Advantages, Disadvantages, Artifacts, Uses solution ids.
+> Not filled in (add a line such as `**Solution diagram:** text` to fill one): Solution diagram, Definitions, Advantages, Disadvantages, Artifacts, Uses solution ids.
 
 ## Problems
 

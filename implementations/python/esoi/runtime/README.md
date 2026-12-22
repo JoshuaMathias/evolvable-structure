@@ -6,7 +6,15 @@ Breadcrumb: [Top](../../../../esoi/README.md) > ESOI Runtime
 
 This sub-intent is an implementation of the solution `operate-esoi` of its parent intent [`esoi`](../../../../esoi/README.md).
 
-Opportunities: A library that is present while a system runs sees each use as it happens: which implementation served, in what context, and what depended on it. Dependencies could then be learned from operation where no one declared them, alternatives could be compared on the real uses a system meets, and a system could show anyone what it is made of at this moment.
+**Opportunities:** A library that is present while a system runs sees each use as it happens: which implementation served, in what context, and what depended on it. Dependencies could then be learned from operation where no one declared them, alternatives could be compared on the real uses a system meets, and a system could show anyone what it is made of at this moment.
+
+**Description:** An open-source library that a program uses while it runs, applicable to any software system and intent. Each use of a solution's interface is served the implementation selected as best, or the choice made for the context of that use. Whole systems are assembled from parts that state what they need as solutions' interfaces, in the order of those needs, and what each part requires of its environment is verified before anything runs. A system built on another's solutions verifies from its own side that it still depends on them soundly, and judges by its own metric each implementation they newly select.
+
+**Advantages:** Because the library runs inside the program, an improvement takes effect at the next use, wherever the solution is used, with no release or change by those who depend on it. The same tools serve any software system and intent, so one system builds on another's solutions the same way it builds on its own. Because it's an open-source repository, many people can contribute alternatives and benefit from them. Because dependencies are assembled and verified automatically, a missing or mistaken one is evident before it causes harm.
+
+**Disadvantages:** It serves only software, and only programs written in Python; operation of any other kind applies the same principles by hand. A program that uses it can't run without it, so a fault in the library reaches every program built on it. Because the implementation is chosen while the program runs, reading the code doesn't show which one runs; the library has to be asked.
+
+**Artifacts:** [implementations/python/esoi/runtime/flow.py::RuntimeFlow](flow.py) | the entry that calls each tool in turn, run as esoi.run("operate-esoi", "<solution id>"); [implementations/python/esoi/runtime/](.) | the tools themselves, one folder per solution; $ esoi select | shows or switches the implementation in use; $ esoi requirements | lists what the implementations need from their environment; $ esoi consumer check | verifies a system built on another's solutions; [docs/how-to/](../../../../docs/how-to) | how each tool is applied
 
 ## How the solutions fit together
 

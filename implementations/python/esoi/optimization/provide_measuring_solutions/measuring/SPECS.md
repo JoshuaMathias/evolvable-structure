@@ -34,7 +34,7 @@
 - [metric-refinement](metric_refinement/SPECS.md#metric-refinement) (Refine metrics toward owner value)
 - [apply-philosophy](../../../standards/apply_philosophy/SPECS.md#apply-philosophy) (Apply philosophy)
 
-> Not filled in (add a line such as `**Background:** text` to fill one): Background, Solution coherence, Solution diagram, Artifacts.
+> Not filled in (add a line such as `**Background:** text` to fill one): Background, Solution coherence, Solution diagram, Definitions, Artifacts.
 
 ## Problems
 

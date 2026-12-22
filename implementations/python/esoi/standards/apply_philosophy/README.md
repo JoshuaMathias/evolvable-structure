@@ -6,6 +6,14 @@ Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI Standards](../README.md
 
 Part of [ESOI Standards](../README.md)
 
+## Definitions
+
+- **Evolvable**: Changeable towards a different purpose while retaining benefits from the past.
+- **Structure**: Something that is relatively stable over time, and which enables other purposes which leverage the structure.
+- **Evolvable Structure**: Structure that finds the ideal balance of longevity and changeability through predicting what will likely be useful to change in the future vs what is more useful as stable and unchanging. This is done through intentionally choosing a niche of changeability based on the purpose of the structure's creation and opportunities related to that purpose.
+- **Adaptable**: Changeable to handle different situations or contexts in the moment.
+- **Intent**: A conceptualization within consciousness which motivates a future state. Useful context can be lost when translating consciousness into the physical world. Consequently, ESOI specifies intent as Problems, Solutions, Implementations, Ideals, and Metrics. An intent brings insights on risks, uncertainties, and opportunities. Risks are addressed by considering disadvantages of Implementations and Metrics, uncertainties are addressed by Metrics, and opportunities are addressed by Solutions. Note: Downstream automation may create intents without consciousness, but any automated system originated as a conscious intent at some point. Intents of consciousness should be prioritized over non-conscious intents.
+
 ## [Apply philosophy](README.md) ([`apply-philosophy`](SPECS.md#apply-philosophy))
 
 **Approach:** Judge each decision through the interpretive framework, and name the assumptions the judgement rests on.

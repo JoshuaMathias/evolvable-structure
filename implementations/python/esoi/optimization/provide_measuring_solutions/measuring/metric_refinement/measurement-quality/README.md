@@ -1,12 +1,18 @@
 # Measurement Quality
 
-**Vision statement:** All metrics reflect the likelihood that the solution measured fulfills its role to bring about the intent's ideals.
+**Vision statement [human]:** All metrics reflect the likelihood that the solution measured fulfills its role to bring about the intent's ideals.
 
 Breadcrumb: [Top](../../../../../../../../esoi/README.md) > [Pragmatic Optimization](../../../../README.md) > [Measuring Solutions](../../README.md) > Measurement Quality
 
 This sub-intent arises as the implementation `metric-refinement:metric-hierarchy` of its parent intent [`measuring`](../../README.md).
 
-Opportunities: A measure of one role (does this writing convey what its owner means?) could serve every intent where content plays that role, so a refinement made for one reaches the rest; a person could judge their own practice records with the same defined levels an AI uses.
+**Opportunities:** A measure of one role (does this writing convey what its owner means?) could serve every intent where content plays that role, so a refinement made for one reaches the rest; a person could judge their own practice records with the same defined levels an AI uses.
+
+**Owner [human]:** Joshua Mathias
+
+**Background [human]:** From Joshua's dissertation proposal, researcher positionality (2026): "My personal epistemological values directly influenced the study's methods. These values were influenced by my life experience and define how I evaluate objective truth (I consider objectivity to be relative and contextual). My three epistemological values require accounting for as much data as reasonably possible, using a quantitative approach to compare alternatives, and taking into account alternative perspectives. The greatest transformation of my life resulted in these values, when I realized I had dedicated my life towards a mistaken, biased spiritual belief. When this realization hit, I turned to my experience with machine learning experiments, which taught me the value of statistical comparisons to make decisions. I found myself dissatisfied with bias in scientific research and existing methods for evaluating theories and paradigms." The same proposal names his bias and mitigates it through method: experience "enables effective qualitative coding through subjective understanding and comparison, but experience also introduces bias", offset by quantitative ranking across cases and by letting participants propose what is counted.
+
+**Description:** The root intent for metrics: each metric is a solution here, separate from the intent of the solution it serves, refined until its result reflects how likely that solution fulfills its role toward its intent's ideals, and reused through its parameters.
 
 ## How the solutions fit together
 

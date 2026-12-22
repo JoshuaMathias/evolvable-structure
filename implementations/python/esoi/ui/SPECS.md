@@ -44,6 +44,8 @@
 - [operate-esoi](../SPECS.md#operate-esoi) (Operate ESOI)
 - [skill-distribution](../structure/skill_distribution/SPECS.md#skill-distribution) (Distribute guidance)
 
+> Not filled in (add a line such as `**Definitions:** text` to fill one): Definitions.
+
 ## Problems
 
 None yet.

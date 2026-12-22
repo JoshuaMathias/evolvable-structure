@@ -32,7 +32,7 @@
 **Uses solution ids:**
 - [likelihood-calibration](#likelihood-calibration) (Calibrate likelihoods)
 
-> Not filled in (add a line such as `**Background:** text` to fill one): Background, Solution diagram, Artifacts.
+> Not filled in (add a line such as `**Background:** text` to fill one): Background, Solution diagram, Definitions, Artifacts.
 
 ## Problems
 

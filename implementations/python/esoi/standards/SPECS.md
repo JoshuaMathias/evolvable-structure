@@ -9,7 +9,7 @@
 
 ### standards
 
-<!-- esoi-base: name=8499a69f vision_statement=fa8ec2c4 opportunities=bb5cb2de solution_coherence=f9ebc837 solution_diagram=f2cc3e3f implements=ce7fcfb0 description=07385d35 advantages=c7d0fbad disadvantages=9324103d artifacts=8633fefe uses_solution_ids=a1bf3155 -->
+<!-- esoi-base: name=8499a69f vision_statement=fa8ec2c4 opportunities=bb5cb2de solution_coherence=f9ebc837 solution_diagram=f2cc3e3f definitions=84bdf97b implements=ce7fcfb0 description=07385d35 advantages=c7d0fbad disadvantages=9324103d artifacts=8633fefe uses_solution_ids=a1bf3155 -->
 
 **Name:** ESOI Standards
 
@@ -20,6 +20,13 @@
 **Solution coherence:** The framework is sufficient for AI to embody its philosophy when the philosophy is interpreted into how judgements are made, and each decision is judged that way and traced to what it rests on. Interpret philosophy turns the author's philosophy and assumptions, held here in the author's words, into an interpretive framework. Apply philosophy judges each decision by an interpretive framework and names the assumptions the judgement rests on, so a caller can keep the judgement as its own derived assumption. Instruct as the author holds the root instruction in the author's words only. Convey framework guidance takes that root instruction from Instruct as the author, and teaches anyone to carry out the author's instructions without the author.
 
 **Solution diagram:** flowchart LR; n0["Interpret philosophy"]; n1["Apply philosophy"]; n2["Convey framework guidance"]; n3["Instruct as the author"]; n3 -->|"The root instruction, in the author's words"| n2
+
+**Definitions [human]:**
+- Evolvable: Changeable towards a different purpose while retaining benefits from the past.
+- Structure: Something that is relatively stable over time, and which enables other purposes which leverage the structure.
+- Evolvable Structure: Structure that finds the ideal balance of longevity and changeability through predicting what will likely be useful to change in the future vs what is more useful as stable and unchanging. This is done through intentionally choosing a niche of changeability based on the purpose of the structure's creation and opportunities related to that purpose.
+- Adaptable: Changeable to handle different situations or contexts in the moment.
+- Intent: A conceptualization within consciousness which motivates a future state. Useful context can be lost when translating consciousness into the physical world. Consequently, ESOI specifies intent as Problems, Solutions, Implementations, Ideals, and Metrics. An intent brings insights on risks, uncertainties, and opportunities. Risks are addressed by considering disadvantages of Implementations and Metrics, uncertainties are addressed by Metrics, and opportunities are addressed by Solutions. Note: Downstream automation may create intents without consciousness, but any automated system originated as a conscious intent at some point. Intents of consciousness should be prioritized over non-conscious intents.
 
 **Implements:** [design-framework](../SPECS.md#design-framework) (Design the framework)
 
