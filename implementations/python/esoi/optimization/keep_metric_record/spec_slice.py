@@ -10,9 +10,10 @@ Nothing here calls a model and nothing guesses:
 
   * the specifications are the repository's own ``esoi/`` files, found from the working folder; with no working folder, or outside a
     repository that has specifications, the answer is ``None``;
-  * the solution is chosen by a ``Chooser`` (default: ``lexical_choice``, the best lexical matches of the specification index)
-    and only when it is clear: the chooser is sure, or every candidate it offers belongs to one solution. An ambiguous request
-    gets no slice, because a wrong metric measured with confidence is worse than none;
+  * the solution is chosen by a ``Chooser`` (default: ``lexical_choice``, the adopted finder's best matches of the
+    specification index, kept only when the request's own words are evidence for the solution) and only when it is clear: the
+    chooser is sure, or every candidate it offers belongs to one solution. An ambiguous request gets no slice, because a wrong
+    metric measured with confidence is worse than none;
   * a milestone's target is a number only when its text holds exactly one number; otherwise it is ``None``. A percent is read
     as a fraction (``100%`` is 1.0), the scale of a pass rate or a share;
   * a metric is the solution's ``authoritative_metric_id``, or its only metric; a solution with several and no named one gets
@@ -36,6 +37,7 @@ from typing import Any, Callable, Dict, List, Optional, Protocol, Sequence, Tupl
 
 from esoi.structure.intent_registry import config as config_module, fields, registry as registry_module
 from esoi.understanding.spec_search import spec_index
+from esoi.understanding.find_applicable_solution import lexical_finder
 from esoi.structure.intent_registry.tables import ids
 
 log = logging.getLogger("esoi.optimization.keep_metric_record.spec_slice")
@@ -45,7 +47,11 @@ MILESTONE_CHARS = 280
 # Specifications that state intent are candidates; implementations are reached through their solution.
 CANDIDATE_KINDS = ("intent", "problem", "ideal", "solution", "metric")
 LEXICAL_PICKS = 3        # how many of the best lexical matches the default chooser offers
-MIN_LEXICAL_SCORE = 12.0  # a best match scoring below this is no evidence the request concerns anything
+# Evidence is the lexical finder's likelihood (0 to 1, the share of a passage's words, rarer words counting more) for the chosen solution, never the
+# adopted finder's score: that may be relative to its best candidate (1.0 for any request) and so says only the order. 0.2 is the lowest round value
+# at which none of the labelled unrelated requests (short or long) got a slice; the highest of them reached 0.17 (k-keep-metric-record-7).
+MIN_LEXICAL_SCORE = 0.2
+PASSAGE_BREAK = re.compile(r"\n+|(?<=[.!?;])\s+")   # a long request is judged sentence by sentence: over all its words the evidence is diluted
 
 ARCHIVED_MARK = re.compile(r"^[\(\[]?\s*archived\b[\)\]]?\s*[:\-]?\s*", re.IGNORECASE)
 NUMBER_TOKEN = re.compile(r"(?<![\w.])(\d+(?:\.\d+)?)(%?)(?![\w])")
@@ -137,12 +143,17 @@ def target_of(text: str) -> Tuple[Optional[float], str]:
 
 def lexical_choice(request: str, index: Dict[str, Any], picks: int = LEXICAL_PICKS, min_score: float = MIN_LEXICAL_SCORE,
                    kinds: Sequence[str] = CANDIDATE_KINDS) -> Chosen:
-    """The default chooser: the best ``picks`` lexical matches of the wanted kinds, or nothing when even the best scores below
-    ``min_score``. Never sure: a lexical match alone is not agreement between two searches."""
+    """The default chooser: the adopted finder's best ``picks`` matches of the wanted kinds, when they settle on one solution
+    and some passage of the request is evidence for it (its lexical likelihood is at least ``min_score``); else nothing. Never
+    sure: one finder's match is not agreement between two searches."""
     hits = [h for h in spec_index.find_specs(index, request, k=len(index["entries"])) if h["kind"] in kinds]
-    if not hits or hits[0]["score"] < min_score:
+    chosen = Chosen(tuple(h["id"] for h in hits[:picks]))
+    owners = solutions_of(chosen, index)
+    if not owners:
         return Chosen()
-    return Chosen(tuple(h["id"] for h in hits[:picks]))
+    passages = [p for p in PASSAGE_BREAK.split(request) if p.strip()]
+    evidence = lexical_finder.best_likelihoods(index["entries"], passages).get(owners[0], 0.0)
+    return chosen if evidence >= min_score else Chosen()
 
 
 def solutions_of(chosen: Chosen, index: Dict[str, Any]) -> List[str]:

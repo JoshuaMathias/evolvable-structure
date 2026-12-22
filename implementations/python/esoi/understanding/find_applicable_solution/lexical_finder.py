@@ -1,7 +1,8 @@
 """A default finder for Find an applicable solution: lexical, from the project's own specifications. It ranks the solutions of the index by how many of the words of the job appear
 in each one's name, purpose and approach (name and purpose count double), and returns the best first with a likelihood from 0 to 1. It is a word-overlap finder and nothing more: it
 cannot tell that two different words mean the same thing, and the hub of hubs' finding is better. ``esoi find`` uses it only when no finder is adopted (``adopt(function)`` or
-``ESOI_FINDER=module:function`` keeps working and wins); the library's other callers still raise ``FinderNotAdopted`` with none adopted, so a missing finder stays visible there."""
+``ESOI_FINDER=module:function`` keeps working and wins); the library's other callers still raise ``FinderNotAdopted`` with none adopted, so a missing finder stays visible there. The specification slice also reads its likelihood (``best_likelihoods``) as the evidence
+that a request concerns the solution the adopted finder put first, because this one is not relative to the best candidate."""
 from __future__ import annotations
 
 from typing import Any, Dict, List, Mapping, Sequence
@@ -49,6 +50,23 @@ def lexical_finder(entries: Sequence[Mapping[str, Any]], purpose: str, approach:
     wanted = stems(" ".join([purpose, approach, problems, ideals]))
     if not wanted:
         return []
+    scored = scored_against(documents(entries), wanted)
+    return [{"id": i, "likelihood": round(l, 3), "adapting_parameter": ""} for l, i in scored[:count]]
+
+
+def best_likelihoods(entries: Sequence[Mapping[str, Any]], texts: Sequence[str]) -> Dict[str, float]:
+    """``{solution id: its highest likelihood over the texts}``, each text scored on its own as a job: the evidence a long request holds, which one score over all its words would dilute."""
+    docs = documents(entries)
+    best: Dict[str, float] = {}
+    for text in dict.fromkeys(texts):
+        wanted = stems(text)
+        for likelihood, sid in scored_against(docs, wanted) if wanted else ():
+            best[sid] = max(best.get(sid, 0.0), likelihood)
+    return best
+
+
+def documents(entries: Sequence[Mapping[str, Any]]) -> List[tuple]:
+    """``(id, name and purpose words, the other words)`` of each solution among the entries."""
     by_id = {str(e["id"]): e for e in entries}
     docs = []
     for entry in entries:
@@ -61,6 +79,11 @@ def lexical_finder(entries: Sequence[Mapping[str, Any]], purpose: str, approach:
             if linked is not None and linked.get("kind") in ("problem", "ideal"):
                 single |= stems(" ".join(str(linked.get(k, "")) for k in ("title", "summary")))
         docs.append((str(entry["id"]), double, single - double))
+    return docs
+
+
+def scored_against(docs: Sequence[tuple], wanted: set) -> List[tuple]:
+    """``(likelihood, solution id)`` of the solutions that share a word with ``wanted``, best first."""
     seen = {w: sum(1 for _, d, one in docs if w in d or w in one) for w in wanted}
     weight = {w: 1.0 / (1 + seen[w]) ** 0.5 for w in wanted}   # a rarer word is worth more
     total = sum(weight.values()) * 2 or 1.0
@@ -70,4 +93,4 @@ def lexical_finder(entries: Sequence[Mapping[str, Any]], purpose: str, approach:
         if hits:
             scored.append((min(1.0, hits / total * 1.4), sid))
     scored.sort(key=lambda s: (-s[0], s[1]))
-    return [{"id": i, "likelihood": round(l, 3), "adapting_parameter": ""} for l, i in scored[:count]]
+    return scored

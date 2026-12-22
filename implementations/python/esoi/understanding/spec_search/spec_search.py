@@ -31,6 +31,7 @@ from __future__ import annotations
 
 import json
 import logging
+import math
 import re
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
@@ -57,13 +58,15 @@ LINE_TEXT = 160
 class Gate:
     """When the cheap stages decide alone. ``sure``: both searches rank the same view first and the top cosine is at least
     ``sure_vector`` or the top lexical score at least ``sure_lexical``. ``nothing``: the top cosine is below
-    ``nothing_vector`` and the top lexical score below ``nothing_lexical``. A vector search that gives no scores can never
-    make a sure answer. ``agree_rank``: a view in the top few of both searches joins a sure answer. ``pool``: how many
+    ``nothing_vector`` and the lexical search found nothing or its top score is below ``nothing_lexical``. A vector search that
+    gives no scores can never make a sure answer. The lexical score is the adopted finder's likelihood, from 0 to 1, and may be
+    relative to its best candidate, so both lexical thresholds are off by default: set them only for a finder whose score varies
+    across requests. ``agree_rank``: a view in the top few of both searches joins a sure answer. ``pool``: how many
     candidates the single judging call sees."""
     sure_vector: float = 0.72
-    sure_lexical: float = 60.0
+    sure_lexical: float = math.inf
     nothing_vector: float = 0.52
-    nothing_lexical: float = 12.0
+    nothing_lexical: float = 0.0
     agree_rank: int = 3
     pool: int = 20
 
@@ -231,7 +234,7 @@ def gate_decision(lexical: List[Tuple[str, float]], semantic: List[Tuple[str, fl
     top_vec = semantic[0][1] if semantic else 0.0
     if lexical and semantic and lexical[0][0] == semantic[0][0] and (top_vec >= gate.sure_vector or top_lex >= gate.sure_lexical):
         return "sure"
-    if top_vec < gate.nothing_vector and top_lex < gate.nothing_lexical:
+    if top_vec < gate.nothing_vector and (not lexical or top_lex < gate.nothing_lexical):
         return "nothing"
     return "ask"
 

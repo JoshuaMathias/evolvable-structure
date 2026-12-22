@@ -69,11 +69,22 @@ def test_parse_ids_drops_unoffered_and_unreadable():
 
 
 def test_gate_decisions():
-    assert ss.gate_decision([("a", 70.0)], [("a", 0.0)]) == "sure"
-    assert ss.gate_decision([("a", 5.0)], [("a", 0.3)]) == "nothing"
-    assert ss.gate_decision([("a", 30.0)], [("b", 0.6)]) == "ask"
-    assert ss.gate_decision([("a", 30.0)], [("a", 0.0)]) == "ask"          # bare keys are never strong evidence
-    assert ss.gate_decision([("a", 30.0)], [("a", 0.8)], ss.Gate(sure_vector=0.9)) == "ask"
+    scored = ss.Gate(sure_lexical=0.7, nothing_lexical=0.2)   # for a finder whose score varies across requests
+    assert ss.gate_decision([("a", 0.9)], [("a", 0.0)], scored) == "sure"
+    assert ss.gate_decision([("a", 0.1)], [("a", 0.3)], scored) == "nothing"
+    assert ss.gate_decision([("a", 0.5)], [("b", 0.6)], scored) == "ask"
+    assert ss.gate_decision([("a", 0.5)], [("a", 0.0)], scored) == "ask"          # bare keys are never strong evidence
+    assert ss.gate_decision([("a", 1.0)], [("a", 0.8)], ss.Gate(sure_vector=0.9)) == "ask"
+
+
+def test_the_default_gate_judges_what_the_finder_found_and_nothing_only_when_it_found_nothing():
+    assert ss.gate_decision([("a", 0.01)], []) == "ask"          # a likelihood never falls under a threshold of another scale
+    assert ss.gate_decision([("a", 1.0)], [("a", 0.0)]) == "ask"  # the top of a relative score is no proof
+    assert ss.gate_decision([], []) == "nothing"
+    assert ss.gate_decision([("a", 0.3)], [("a", 0.8)]) == "sure"
+    judge = Judge('{"ids": ["sol-invoice-queue"]}')
+    got = ss.search("nightly invoice batch", views(), judge=judge, expand=0)   # no vector search: it used to answer nothing
+    assert got.route == "judged" and got.ids == ["sol-invoice-queue"]
 
 
 def test_nothing_credible_costs_no_call():
@@ -155,8 +166,8 @@ def test_link_kinds_interleave_one_of_each_before_a_second():
 def test_tags_boost_or_filter():
     table = ss.TagTable(tag_problems={"paperwork": ("prob-refund-disputes",)}, solution_tags={"sol-tax-export": ("paperwork",)})
     kinds = ("problem", "solution")
-    plain = ss.search("export refund invoices", views(table), expand=0, ranked_kinds=kinds, unjudged_top=9, gate=ss.Gate(nothing_lexical=0.0))
-    kept = ss.search("export refund invoices", views(table), expand=0, ranked_kinds=kinds, unjudged_top=9, gate=ss.Gate(nothing_lexical=0.0), tags=["paperwork"],
+    plain = ss.search("export refund invoices", views(table), expand=0, ranked_kinds=kinds, unjudged_top=9)
+    kept = ss.search("export refund invoices", views(table), expand=0, ranked_kinds=kinds, unjudged_top=9, tags=["paperwork"],
                      tag_mode="filter")
     assert set(kept.ids) == {"prob-refund-disputes", "sol-tax-export"} < set(plain.ids)
 

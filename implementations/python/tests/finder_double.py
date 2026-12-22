@@ -15,5 +15,6 @@ def finder(entries, purpose, approach, problems, ideals, count):
     for entry in entries:
         shared = wanted & words(" ".join([entry["id"].replace("-", " "), entry.get("title", ""), entry.get("summary", "")]))
         if shared:
-            scored.append((entry["id"], 10.0 * len(shared)))   # scaled so the default Gate thresholds, tuned to one finder's scores, mean something
-    return sorted(scored, key=lambda pair: (-pair[1], pair[0]))[:count]
+            scored.append((entry["id"], len(shared)))
+    best = max((n for _, n in scored), default=1)   # relative to the best, as a likelihood from 0 to 1: the finder contract, and how the hub's finder scores
+    return [(i, n / best) for i, n in sorted(scored, key=lambda pair: (-pair[1], pair[0]))[:count]]
