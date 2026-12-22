@@ -19,7 +19,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable, Dict, List, Optional, Tuple
 
-from esoi.structure.intent_registry import authorship, edges, intents
+from esoi.structure.intent_registry import authorship, definitions, edges, intents
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.specs import HUMAN_COLUMN
 from esoi.understanding.specification_correction import spec_page_metric as metric_view
@@ -72,9 +72,11 @@ def expected_pages(config: Config, registry: Registry, results=None) -> Tuple[Li
     for row in registry.every_solution():
         owned.setdefault(row.get("intent_id", ""), []).append(row)
     texts: Dict[Path, str] = {}
+    found = intents.discover(config)
     for page in pages:
         here = next((s for s in page.sections if s.kind == "intent"), None)
-        texts[page.folder] = rp.render(page, index, template, chosen, tree, owned.get(here.ident, []) if here else None)
+        above = [d for d in definitions.resolve(found, here.ident) if d.intent_id != here.ident] if here else []
+        texts[page.folder] = rp.render(page, index, template, chosen, tree, owned.get(here.ident, []) if here else None, above)
     return pages, texts
 
 

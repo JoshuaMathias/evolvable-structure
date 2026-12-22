@@ -64,6 +64,7 @@ meant for a solution that is technology).
 | `background` | no | What information about the intent's creator or current owner, could inform how this intent is specified? |
 | `solution_coherence` | no | What is a paragraph which describes how all the intent's solutions fit together to accomplish the intent's vision statement? |
 | `solution_diagram` | no | How are solutions connected in the intent's implementation, what is transferred in each edge, and in what direction? |
+| `definitions` | no | As an intent implements design choices, it may bring in terms that the rest of its specs use. Definitions from parent intents are inherited automatically. Terms are ordered by when they first appear in the intent's fields, including its implementation fields. Name: The term. Definition: What the term means for the intent. |
 
 What it is not: A general category like "parenting" or "career." An intent is also not an organization itself, rather the container of specification that clarifies why the organization exists (as a solution and implementation within an intent). In this example, different versions of the same organization can be documented as separate alternative implementations.
 
@@ -96,7 +97,7 @@ What it is not: A practical metric or solution, or technology.
 
 Connects to: Problems the ideal opposes Solutions that work towards the ideal
 
-**Solution**: A strategic definition of how one or more problems can be addressed to fulfill the intent. Exists to answer: What solutions to the intent's problems inspired the intent and create a path from problems to ideals?
+**Solution**: A strategic definition of how one or more problems can be addressed to fulfill the intent. Applies the definitions of the intent where applicable. Exists to answer: What solutions to the intent's problems inspired the intent and create a path from problems to ideals?
 
 | Column | Required | Question |
 |---|---|---|

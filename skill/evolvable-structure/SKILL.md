@@ -44,6 +44,9 @@ Intent specification template:
         - Implementation fields (linked): Description, Advantages, Disadvantages, etc. Intents implement solutions of parent intents.
         - Solution Coherence (optional): What is a paragraph which describes how all the intent's solutions fit together to accomplish the intent's vision statement?
         - Solution Diagram (optional): How are solutions connected in the intent's implementation, what is transferred in each edge, and in what direction?
+        - Definitions (optional): As an intent implements design choices, it may bring in terms that the rest of its specs use. Definitions from parent intents are inherited automatically. Terms are ordered by when they first appear in the intent's fields, including its implementation fields.
+            - Name: The term.
+            - Definition: What the term means for the intent.
     - What it's not: A general category like "parenting" or "career." An intent is also not an organization itself, rather the container of specification that clarifies why the organization exists (as a solution and implementation within an intent). In this example, different versions of the same organization can be documented as separate alternative implementations.
 
 The five specification templates within an intent (each intent can have multiple of the below items, which relate to each other in a network):
@@ -73,8 +76,8 @@ The five specification templates within an intent (each intent can have multiple
     - Connects to:
         - **Problems** the ideal opposes
         - **Solutions** that work towards the ideal
-- Strategic **Solution**: A strategic definition of how one or more problems can be addressed to fulfill the intent.
-    - Exists to answer: What solutions to the intent's problems inspired the intent and create a path from problems to ideals? 
+- Strategic **Solution**: A strategic definition of how one or more problems can be addressed to fulfill the intent. Applies the definitions of the intent where applicable.
+    - Exists to answer: What solutions to the intent's problems inspired the intent and create a path from problems to ideals?
     - Specify:
         - Name: What's a name that describes the type of solution it is? Use a verb phrase so someone applying this knows what they're doing (not what the author of the solution is doing).
         - Approach (one-liner): An inspiring sentence and normative principle which clarifies how the solution solves problems, which applies to every implementation. This is also the solution's human-readable strategy statement. Start with a verb and name no actor (worded in command form like a responsibility).

@@ -52,6 +52,12 @@ _How are solutions connected in the intent's implementation, what is transferred
 
 <!-- your answer -->
 
+## Definitions
+
+_As an intent implements design choices, it may bring in terms that the rest of its specs use. Definitions from parent intents are inherited automatically. Terms are ordered by when they first appear in the intent's fields, including its implementation fields. Name: The term. Definition: What the term means for the intent._
+
+<!-- your answer -->
+
 ## What it is not
 
 A general category like "parenting" or "career." An intent is also not an organization itself, rather the container of specification that clarifies why the organization exists (as a solution and implementation within an intent). In this example, different versions of the same organization can be documented as separate alternative implementations.

@@ -293,9 +293,19 @@ def solution_summary(page: PageData, index: Index, rows: List[Dict[str, str]], c
     return out + [""]
 
 
+def inherited_definitions(page: PageData, index: Index, found: List[Any]) -> List[str]:
+    """The generated block of the definitions an intent inherits (its own are the editable ``definitions`` field), each linking to the intent that defines it."""
+    from esoi.understanding.readable_specs import readme_definitions
+    out = ["> **Definitions inherited from the intents above** (generated)", ">"]
+    for d in found:
+        target = index.target(page.folder, d.intent_id)
+        out.append("> " + readme_definitions.entry_line(d, "", index.names.get(d.intent_id, d.intent_id), target or ""))
+    return out + [""]
+
+
 def render(page: PageData, index: Index, template, chosen: Dict[str, Any], tree: Tree,
-           owned_solutions: Optional[List[Dict[str, str]]] = None) -> str:
-    """The text of one folder's specifications page."""
+           owned_solutions: Optional[List[Dict[str, str]]] = None, inherited: Optional[List[Any]] = None) -> str:
+    """The text of one folder's specifications page (``inherited``: the definitions the folder's intent takes from the intents above it)."""
     here = next((s for s in page.sections if s.kind == "intent"), None)
     title = (index.names.get(here.ident) if here else "") or page.folder.name
     lines = [f"# Specifications of {page.folder.name}", "", f"**{title}**" if here else "", INTRO, ""]
@@ -312,4 +322,6 @@ def render(page: PageData, index: Index, template, chosen: Dict[str, Any], tree:
             lines += solution_summary(page, index, owned_solutions, chosen)
         for s in mine:
             lines += spec_lines(page, index, s, template, chosen)
+        if kind == "intent" and inherited:
+            lines += inherited_definitions(page, index, inherited)
     return re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).rstrip() + "\n"

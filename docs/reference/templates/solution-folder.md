@@ -2,7 +2,7 @@
 
 # The solution folder (template, specifications beside the code)
 
-> A strategic definition of how one or more problems can be addressed to fulfill the intent. Exists to answer: What solutions to the intent's problems inspired the intent and create a path from problems to ideals?
+> A strategic definition of how one or more problems can be addressed to fulfill the intent. Applies the definitions of the intent where applicable. Exists to answer: What solutions to the intent's problems inspired the intent and create a path from problems to ideals?
 
 A repository that keeps its specifications beside the code lists, in `esoi.toml`, the folders that may hold them (`[records] beside_code = ["pkg", "pkg/*"]`). A folder that holds specifications is a code folder: it keeps the code, the specification files of the solutions whose code it holds, and a generated `README.md`. It is not an intent unless it also holds an `intent.csv`. Each specification lives once. The standard is [specifications beside the code](../../reference/specs-beside-code.md).
 

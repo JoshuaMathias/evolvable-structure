@@ -12,3 +12,4 @@ solutions.csv,,application_question
 ideals.csv,,solution_ids
 implementations.csv,filepath,artifacts
 intent.csv,filepath,artifacts
+intent.csv,,definitions

@@ -5,7 +5,7 @@ from pathlib import Path
 from typing import Dict, List, Tuple
 from esoi.structure.intent_registry import artifacts
 from esoi.structure.intent_registry import besidecode, intents, one_liner
-from esoi.understanding.readable_specs import diagram, readme_links, readme_solution_block as solution_block, readme_top_implementations, readme_trail
+from esoi.understanding.readable_specs import diagram, readme_definitions, readme_links, readme_solution_block as solution_block, readme_top_implementations, readme_trail
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.intents import Intent
 from esoi.structure.intent_registry.registry import Registry
@@ -164,6 +164,7 @@ def render_folder(registry: Registry, view: View, owner: str, folder: Path) -> s
     ideals, links up and down, and the diagram when the folders below it hold solutions it builds on."""
     solutions = [r for r in registry.every_solution() if r.get("solution_id", "") in ids_in(folder, "solutions.csv", "solution_id")]
     lines = folder_heading(registry, view, owner, folder, solutions)
+    lines += readme_definitions.lines(view, folder, owner)
     parent = view.intent(owner)
     single, parent_shown = len(solutions) == 1, parent is not None and parent.folder.resolve() != folder.resolve()
     for r in solutions:

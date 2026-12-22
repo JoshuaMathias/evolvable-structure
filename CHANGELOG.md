@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Template 13: an intent gains the optional `definitions` field.** The terms the intent's specifications use, one `Term: definition` per line; an intent inherits the definitions of every intent above it (`esoi.structure.intent_registry.definitions.resolve`: its own, then each ancestor's, nearest first, each term once). Every README of an intent or solution folder shows a `## Definitions` section after the vision statement and solution coherence, each inherited term linking to the intent that defines it, and an intent's `SPECS.md` shows the inherited ones as a generated quote beside the editable field. The Solution's definition now says it applies the definitions of the intent where applicable. `esoi fields rename --apply` adds the `definitions` column to every `intent.csv` (map entry in `data/column_renames.csv`). ESOI Standards holds ESOI's own terms from the author's Definitions section.
+
 ## 0.18.1 (2026-12-18)
 
 Fix: the installed package now ships every JSON data file (`standards/interpret_philosophy/author_framework.json` was missing from the wheel, so Apply philosophy raised FileNotFoundError in production). Package data now includes `**/*.json`.

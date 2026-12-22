@@ -66,6 +66,12 @@ An intent operates through a coherent, evolving set of solutions, and says so in
   `esoi diagram` draws the intent's solutions as nodes and, from the solution that provides to the one that builds on it, an edge
   labelled with the provider's `outputs`, as Mermaid in `diagram.md` (GitHub renders it). Keep the hand-written field for what the
   interfaces do not say: a flow no implementation declares yet, or why the edges are shaped as they are.
+- **`definitions`** (optional): the terms the intent's specifications use, one per line as `Term: definition`, ordered by when each term
+  first appears in the intent's fields (implementation fields included). An intent inherits the definitions of every intent above it, so
+  a term is written once, where it is introduced; a term written again lower down replaces the inherited meaning. Each README of an intent
+  or solution folder lists the terms that apply to it in a `## Definitions` section, each inherited term linking to the intent that
+  defines it, and an intent's `SPECS.md` page shows the inherited ones beside the editable field. The definitions of ESOI's own terms
+  (Evolvable, Structure, Evolvable Structure, Adaptable, Intent) are the `definitions` of ESOI Standards, in the author's words.
 
 Every solution is motivated by at least one problem of its own intent (rule R3 inside S26); it may also link problems of other
 intents or of the parent's network, but not only those.

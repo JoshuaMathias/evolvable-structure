@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from pathlib import Path
 from typing import List, Optional
-from esoi.understanding.readable_specs import diagram, readme_adopted, readme_links, readme_solution_block as solution_block, readme_top_implementations, readme_trail
+from esoi.understanding.readable_specs import diagram, readme_adopted, readme_definitions, readme_links, readme_solution_block as solution_block, readme_top_implementations, readme_trail
 from esoi.structure.intent_registry import one_liner
 from esoi.structure.intent_registry.intents import Intent
 from esoi.structure.intent_registry.registry import Registry
@@ -282,6 +282,7 @@ def render_glance(registry: Registry, intent: Intent, view: View) -> str:
         lines += [f"Opportunities: {opportunities}", ""]
     if intent.row.get("solution_coherence", "").strip():
         lines += ["## How the solutions fit together", "", one_line(intent.row["solution_coherence"]), ""]
+    lines += readme_definitions.lines(view, intent.folder, intent.intent_id)
     picture = diagram.block(registry, intent)
     if picture:
         lines += ["## Diagram", "", "Each arrow points to a solution that uses the outputs of the one it comes from, and its label names those outputs.", ""] + picture + [""]
