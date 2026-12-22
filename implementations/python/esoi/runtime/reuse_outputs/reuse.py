@@ -8,11 +8,13 @@ recomputed.
 """
 from __future__ import annotations
 
+import contextlib
 import datetime
 import hashlib
 import inspect
 import json
 import os
+import threading
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Mapping, Optional
 
@@ -20,6 +22,23 @@ KEEP = ("never", "always", "until expiration")
 STORE_ENV = "ESOI_REUSE_DIR"
 STORE_FILE = "outputs.json"
 DEPENDENTS: Dict[str, List[Callable[[str, str, str], None]]] = {}   # solution name -> callbacks (solution, old version, new version)
+
+
+WRITING = threading.Lock()
+
+
+@contextlib.contextmanager
+def alone(path: Path):
+    """One writer of the store at a time, among the threads of this process and, where the system has file locks, among processes: two writers would each put back a file without the other's output."""
+    try:
+        import fcntl
+    except ImportError:
+        fcntl = None      # type: ignore[assignment]
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with WRITING, open(path.with_suffix(".lock"), "w", encoding="utf-8") as handle:
+        if fcntl is not None:
+            fcntl.flock(handle, fcntl.LOCK_EX)
+        yield
 
 
 def digest(*parts: Any) -> str:
@@ -71,15 +90,17 @@ def record(solution_name: str, call_inputs: Any, call_parameters: Any, implement
            directory: str = "") -> None:
     """Keep an output. Replacing an entry made by another implementation version tells the solution's registered dependents."""
     path = store_path(directory)
-    held = read_store(path)
     key = digest(solution_name, call_inputs, call_parameters)
-    old = held.get(key)
     stamp = datetime.datetime.now(datetime.timezone.utc)
-    held[key] = {"solution": solution_name, "implementation_version": implementation_version, "outputs": outputs,
-                 "recorded": stamp.isoformat(timespec="seconds"),
-                 "expiration": (stamp + datetime.timedelta(days=expiration_days)).isoformat(timespec="seconds") if expiration_days else None}
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(held, indent=1, sort_keys=True, ensure_ascii=False), encoding="utf-8")
+    with alone(path):
+        held = read_store(path)
+        old = held.get(key)
+        held[key] = {"solution": solution_name, "implementation_version": implementation_version, "outputs": outputs,
+                     "recorded": stamp.isoformat(timespec="seconds"),
+                     "expiration": (stamp + datetime.timedelta(days=expiration_days)).isoformat(timespec="seconds") if expiration_days else None}
+        fresh = path.with_suffix(f".{os.getpid()}.tmp")
+        fresh.write_text(json.dumps(held, indent=1, sort_keys=True, ensure_ascii=False), encoding="utf-8")
+        os.replace(fresh, path)      # a reader sees the old file or the new one, never half of one
     if old and old["implementation_version"] != implementation_version:
         for tell in DEPENDENTS.get(solution_name, []):
             tell(solution_name, old["implementation_version"], implementation_version)
