@@ -3,10 +3,11 @@ from __future__ import annotations
 
 from pathlib import Path
 from typing import List, Optional
-from esoi.understanding.readable_specs import diagram, readme_adopted, readme_definitions, readme_links, readme_solution_block as solution_block, readme_top_implementations, readme_trail
-from esoi.structure.intent_registry import one_liner
+from esoi.understanding.readable_specs import diagram, readme_adopted, readme_definitions, readme_intent_fields, readme_links, readme_solution_block as solution_block, readme_top_implementations, readme_trail
+from esoi.structure.intent_registry import authorship, one_liner
 from esoi.structure.intent_registry.intents import Intent
 from esoi.structure.intent_registry.registry import Registry
+from esoi.structure.intent_registry.specs import HUMAN_COLUMN
 from esoi.understanding.readable_specs.readme_view import DIVIDER, FILE, LIST_LIMIT, NOTE, SPEC_FILES, SPECS_LINE, View, entry_call, first_sentence, impl_label, leader, link, list_item, metric_names, mine, named, one_line, spec_cell, vision_lines
 
 SPECS_PAGE = "SPECS.md"
@@ -15,7 +16,7 @@ SPECS_PAGE = "SPECS.md"
 def heading(intent: Intent, view: View) -> List[str]:
     """The title, the vision statement under it, and the breadcrumb line to this page."""
     name = one_line(intent.row.get("name", "")) or intent.intent_id
-    return [f"# {name}", ""] + vision_lines(intent.row.get("vision_statement", "")) + \
+    return [f"# {name}", ""] + vision_lines(intent.row.get("vision_statement", ""), "vision_statement" in authorship.listed(intent.row.get(HUMAN_COLUMN))) + \
         [readme_trail.breadcrumb(intent.folder, readme_trail.intent_steps(view, intent)), ""]
 
 
@@ -246,8 +247,8 @@ def render_full(registry: Registry, intent: Intent, view: View) -> str:
     """The specification tables only (the page as it was before the at-a-glance standard)."""
     lines = heading(intent, view)
     if not intent.is_top:
-        lines += [f"This sub-intent {arising(intent)} of its parent "
-                  f"intent `{intent.parent}`.", "", f"Opportunities: {one_line(intent.row.get('opportunities', ''))}", ""]
+        lines += [f"This sub-intent {arising(intent)} of its parent intent `{intent.parent}`.", ""]
+    lines += readme_intent_fields.lines(view, intent)
     if intent.row.get("solution_coherence", "").strip():
         lines += ["## How the solutions fit together", "", one_line(intent.row["solution_coherence"]), ""]
     lines += running_experiments(view, intent) + readme_adopted.lines(view, registry, intent)
@@ -275,11 +276,9 @@ def solutions_section(view: View, registry: Registry, intent: Intent) -> List[st
 def render_glance(registry: Registry, intent: Intent, view: View) -> str:
     """The at-a-glance page: the summary a reader needs first, a divider, then the full specifications."""
     lines = heading(intent, view)
-    opportunities = one_line(intent.row.get("opportunities", ""))
     if not intent.is_top:
-        lines += [arises(view, intent), ""] + ([f"Opportunities: {opportunities}", ""] if opportunities else [])
-    elif opportunities:
-        lines += [f"Opportunities: {opportunities}", ""]
+        lines += [arises(view, intent), ""]
+    lines += readme_intent_fields.lines(view, intent)
     if intent.row.get("solution_coherence", "").strip():
         lines += ["## How the solutions fit together", "", one_line(intent.row["solution_coherence"]), ""]
     lines += readme_definitions.lines(view, intent.folder, intent.intent_id)
