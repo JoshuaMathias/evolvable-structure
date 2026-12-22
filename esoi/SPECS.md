@@ -17,7 +17,7 @@
 
 ### esoi
 
-<!-- esoi-base: name=d93ef9d7 vision_statement=d9bf1ab6 opportunities=e04ae04d owner=e6545957 background=ba056300 solution_coherence=fd4bde44 solution_diagram=66f25aa4 implements=3360f788 -->
+<!-- esoi-base: name=d93ef9d7 vision_statement=d9bf1ab6 opportunities=e04ae04d owner=e6545957 background=ba056300 solution_coherence=fd4bde44 solution_diagram=66f25aa4 implements=2d374f1c -->
 
 **Name [human]:** Evolvable Structure that Optimizes Intent (ESOI)
 
@@ -33,7 +33,7 @@
 
 **Solution diagram:** flowchart LR; n0["Apply the framework"]; n1["Design the framework"]; n2["Communicate intent"]; n3["Ensure structure"]; n4["Optimize intent"]; n5["Operate ESOI"]; n1 -->|"The framework's design decisions, in its author's own words"| n0; n2 -->|"An intent specification that others can act on as the owner would"| n0; n3 -->|"The network in which everything built serves a solution and the next priority is clear"| n0; n4 -->|"The best implementation of each solution, determined by its authoritative metric"| n0; n5 -->|"The selected implementation, served to all who depend on its solution"| n0
 
-**Implements:** @life-design/enable-progress-over-time:esoi
+**Implements:** @life-design/understand-next-focus
 
 ## Problems
 
@@ -56,7 +56,7 @@ None yet.
 > - [operate-esoi](../implementations/python/esoi/SPECS.md#operate-esoi): Establish stable interfaces through which end users are served the best implementation for their context automatically. Chosen now: [ESOI Runtime](../implementations/python/esoi/runtime/SPECS.md#runtime) (it is the one selected).
 > - [apply-framework](../implementations/python/esoi/SPECS.md#apply-framework): Walk an intent owner through the most efficient path to sufficient specification such that every next effort leverages the past. Chosen now: [ESOI User Interface](../implementations/python/esoi/ui/SPECS.md#ui) (it is the one selected).
 > - [understand-next-focus](../implementations/python/esoi/SPECS.md#understand-next-focus): Take the recipient and the intent, find the next milestone of the intent's solutions and the first measurement toward it that this recipient can make, and return it as a solution interface to apply; choose by ESOI's ideals and metric, not by guess. Chosen now: [esoi next](../implementations/python/esoi/SPECS.md#understand-next-focusesoi-next) (it is the one selected).
-> - [interpret-a-request](../implementations/python/esoi/SPECS.md#interpret-a-request): Give the text and the candidates to the caller's classifier, accept only an answer that names a candidate, and otherwise ask one question whose choices are exact commands. No implementation is selected yet.
-> - [review-the-impact-of-a-change](../implementations/python/esoi/SPECS.md#review-the-impact-of-a-change): Walk the links from the changed specification to what depends on it, nearest first, record a review on each dependent solution and intent with why, and close each with what was decided. No implementation is selected yet.
-> - [import-existing-material](../implementations/python/esoi/SPECS.md#import-existing-material): Split the document at blank lines, keep each paragraph as knowledge on the intent with its source, and write no specification. No implementation is selected yet.
-> - [retrofit-an-existing-project](../implementations/python/esoi/SPECS.md#retrofit-an-existing-project): Write only what is missing: a clean configuration, an empty intent file and one component per top-level folder with its path and no role, and say what the owner and a model must supply. No implementation is selected yet.
+> - [interpret-a-request](../implementations/python/esoi/SPECS.md#interpret-a-request): Give the text and the candidates to the caller's classifier, accept only an answer that names a candidate, and otherwise ask one question whose choices are exact commands. Chosen now: [One question with the candidates as commands](../implementations/python/esoi/SPECS.md#interpret-a-requestquestion-with-commands) (it is the one selected).
+> - [review-the-impact-of-a-change](../implementations/python/esoi/SPECS.md#review-the-impact-of-a-change): Walk the links from the changed specification to what depends on it, nearest first, record a review on each dependent solution and intent with why, and close each with what was decided. Chosen now: [Link walk with recorded reviews](../implementations/python/esoi/SPECS.md#review-the-impact-of-a-changelink-walk) (it is the one selected).
+> - [import-existing-material](../implementations/python/esoi/SPECS.md#import-existing-material): Split the document at blank lines, keep each paragraph as knowledge on the intent with its source, and write no specification. Chosen now: [Paragraphs as knowledge](../implementations/python/esoi/SPECS.md#import-existing-materialparagraphs-as-knowledge) (it is the one selected).
+> - [retrofit-an-existing-project](../implementations/python/esoi/SPECS.md#retrofit-an-existing-project): Write only what is missing: a clean configuration, an empty intent file and one component per top-level folder with its path and no role, and say what the owner and a model must supply. Chosen now: [One component per folder](../implementations/python/esoi/SPECS.md#retrofit-an-existing-projectone-component-per-folder) (it is the one selected).

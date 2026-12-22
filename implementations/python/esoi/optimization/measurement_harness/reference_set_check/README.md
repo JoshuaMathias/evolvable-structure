@@ -43,7 +43,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Needed and Forbidden Items Listed per Case](SPECS.md#reference-set-checklisted-items)** | `reference-set-check:listed-items` | Not yet built. Each case lists its needed and forbidden items, and a returned set passes only when it holds every needed item, no forbidden item and no more than the cap. | no code yet |  | none |
+| **[Needed and Forbidden Items Listed per Case](SPECS.md#reference-set-checklisted-items)** | `reference-set-check:listed-items` | Not yet built. Each case lists its needed and forbidden items, and a returned set passes only when it holds every needed item, no forbidden item and no more than the cap. | no code yet | selected | none |
 
 ## Metrics
 

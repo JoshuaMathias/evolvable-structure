@@ -133,6 +133,8 @@ class Selector:
         """The implementation used when nothing asks for another."""
         self.implementations(solution_id)
         found = self.extra_default.get(solution_id) or self.table[solution_id].get("default") or self.defaults.get(solution_id)
+        if not found and len(self.implementations(solution_id)) == 1:   # one alternative is the one in use
+            found = next(iter(self.implementations(solution_id)))
         if not found:
             raise ValueError(f"solution {solution_id!r} has no default: its table entry holds none and the specifications "
                              "name no `selected` implementation for it")

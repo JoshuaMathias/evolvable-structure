@@ -56,3 +56,20 @@ def test_promote_names_the_winner_as_the_records_do():
     assert spec_name(rows, "rel", "lexical_index") == "lexical-index"
     assert spec_name(rows, "rel", "Index_With_Links") == "index-with-links"
     assert spec_name(rows, "rel", "new_arm") == "new_arm"
+
+
+def test_the_only_implementation_is_the_default_without_any_default_named():
+    s = Selector({"solo": {"implementations": {"only": "collections:Counter"}}})
+    assert s.default_name("solo") == "only"
+    assert s.resolve("solo").__name__ == "Counter"
+    with pytest.raises(ValueError, match="has no default"):
+        Selector({"two": {"implementations": {"a": "collections:Counter", "b": "collections:OrderedDict"}}}).default_name("two")
+
+
+def test_a_solution_with_one_implementation_and_no_selected_cell_has_it_selected():
+    from esoi.structure.intent_registry.registry import select_only_implementations
+    rows = [{"solution_id": "a", "selected": ""}, {"solution_id": "b", "selected": ""}, {"solution_id": "c", "selected": "x"}]
+    impls = [{"solution_id": "a", "implementation_id": "a:one"}, {"solution_id": "b", "implementation_id": "b:one"},
+             {"solution_id": "b", "implementation_id": "b:two"}, {"solution_id": "c", "implementation_id": "c:y"}]
+    select_only_implementations(rows, impls)
+    assert [r["selected"] for r in rows] == ["one", "", "x"]

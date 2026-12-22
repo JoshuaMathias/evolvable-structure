@@ -1042,7 +1042,7 @@
 
 <!-- esoi-base: name=d58d4e15 approach=1cf52018 purpose=903ffc29 description=1c7a2fac out_of_scope=5b0b2131 measures_of_success=71e486ba milestones=ddd9ee1c parameters=45c21090 inputs=9ef1b1e9 outputs=be1adee7 effects=7536ee86 application_question=e5dc2159 problem_ids=38c8dced ideal_ids=82e33341 metric_ids=ac9f14e8 implementations=d8a59809 authoritative_metric_id=ac9f14e8 milestones_sentence=39999155 -->
 
-> No implementation is selected yet.
+> Chosen now: [One question with the candidates as commands](#interpret-a-requestquestion-with-commands) (it is the one selected).
 
 **Name:** Interpret a request
 
@@ -1101,7 +1101,7 @@
 
 <!-- esoi-base: name=ce4777be approach=b0b85cae purpose=41da53d4 description=0bd9a281 out_of_scope=03d58f44 measures_of_success=ea1095e0 milestones=3fc90efc parameters=0c5467d2 inputs=5baff6d2 outputs=044e70a3 effects=ae2da795 application_question=250c6917 problem_ids=278041e9 ideal_ids=357834a0 metric_ids=580f354e implementations=3be59171 authoritative_metric_id=580f354e milestones_sentence=271dec79 -->
 
-> No implementation is selected yet.
+> Chosen now: [Link walk with recorded reviews](#review-the-impact-of-a-changelink-walk) (it is the one selected).
 
 **Name:** Review the impact of a change
 
@@ -1159,7 +1159,7 @@
 
 <!-- esoi-base: name=731ae7fd approach=1b83b26d purpose=31bb4503 description=c7bebd25 out_of_scope=35efb41f measures_of_success=f4e9df29 milestones=34e2e9ad parameters=937cbfe0 inputs=d5e82ac2 outputs=583c4550 effects=588f34b6 application_question=f5859ac5 problem_ids=db1e4c34 ideal_ids=82e33341 metric_ids=81dcf83a implementations=6312ebba authoritative_metric_id=81dcf83a milestones_sentence=abab0063 -->
 
-> No implementation is selected yet.
+> Chosen now: [Paragraphs as knowledge](#import-existing-materialparagraphs-as-knowledge) (it is the one selected).
 
 **Name:** Import existing material
 
@@ -1215,7 +1215,7 @@
 
 <!-- esoi-base: name=bc2cd0d6 approach=aa458c68 purpose=0a7b3424 description=53777011 out_of_scope=de0ae63c measures_of_success=1a7c30ee milestones=a2ca2ac8 parameters=255f88cc inputs=4b934cad outputs=aa6d43ce effects=6cba7665 application_question=3cd1c839 problem_ids=db1e4c34 ideal_ids=82e33341 metric_ids=9e264fb7 implementations=e6322d89 authoritative_metric_id=9e264fb7 milestones_sentence=29de742d -->
 
-> No implementation is selected yet.
+> Chosen now: [One component per folder](#retrofit-an-existing-projectone-component-per-folder) (it is the one selected).
 
 **Name:** Retrofit an existing project
 

@@ -101,6 +101,18 @@ def adopted_row(config: Config) -> Callable[[Dict[str, str]], Optional[Dict[str,
     return library_row
 
 
+def select_only_implementations(solutions: List[Dict[str, str]], implementations: List[Dict[str, str]]) -> None:
+    """A solution with exactly one implementation and no ``selected`` cell has that one selected: with one alternative it is the one in use, whether or
+    not anything measured it. Done where the specifications load, so every reader (the selector, the checks, the pages) sees the same selection."""
+    held: Dict[str, List[str]] = {}
+    for impl in implementations:
+        held.setdefault(impl.get("solution_id", ""), []).append(impl.get("implementation_id", ""))
+    for row in solutions:
+        only = held.get(row.get("solution_id", ""), [])
+        if not (row.get("selected") or "").strip() and len(only) == 1 and ":" in only[0]:
+            row["selected"] = only[0].partition(":")[2]
+
+
 def load(config: Config) -> Registry:
     """The specifications of every intent folder as one registry (the one structure folder in the legacy layout).
 
@@ -112,6 +124,8 @@ def load(config: Config) -> Registry:
     metrics = read_rows(config, "metrics.csv")
     missing: List[Tuple[str, str]] = []
     rows = join_metrics(fill_columns("solutions.csv", read_rows(config, "solutions.csv"), missing), metrics)
+    implementations = read_rows(config, "implementations.csv")
+    select_only_implementations(rows, implementations)
     adopted = [r for r in rows if adopts(r)]
     every = rows
     from esoi.structure.intent_registry import measuring
@@ -127,7 +141,7 @@ def load(config: Config) -> Registry:
         metrics=metrics,
         problems=read_rows(config, "problems.csv"),
         ideals=read_rows(config, "ideals.csv"),
-        implementations=read_rows(config, "implementations.csv"),
+        implementations=implementations,
         applied=read_rows(config, "applied_solutions.csv"),
         waivers=fill_columns("waivers.csv", read_rows(config, "waivers.csv"), missing),
         principles=read_rows(config, "principles.csv"),

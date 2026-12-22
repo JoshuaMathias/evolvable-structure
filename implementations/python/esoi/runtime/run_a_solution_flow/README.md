@@ -43,7 +43,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[The flow.json runner](SPECS.md#run-a-solution-flowflow-json-runner)** | `run-a-solution-flow:flow-json-runner` | `esoi run-flow INTENT [--apply] [--budget calls=N]` reads the flow, shows the steps in a dry run, and with `--apply` runs them, keeps the record, stops before a call that would pass the budget, and ends a loop at its maximum with the outcome limit-reached. | [`flow_run.py`](flow_run.py) |  | none |
+| **[The flow.json runner](SPECS.md#run-a-solution-flowflow-json-runner)** | `run-a-solution-flow:flow-json-runner` | `esoi run-flow INTENT [--apply] [--budget calls=N]` reads the flow, shows the steps in a dry run, and with `--apply` runs them, keeps the record, stops before a call that would pass the budget, and ends a loop at its maximum with the outcome limit-reached. | [`flow_run.py`](flow_run.py) | selected | none |
 
 ## Metrics
 

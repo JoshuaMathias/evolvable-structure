@@ -10,7 +10,7 @@
 
 <!-- esoi-base: name=4450bfee approach=f5e7f08c purpose=3d5a4dc8 description=8197bfb4 out_of_scope=2a0db1d1 measures_of_success=6d343f96 milestones=de118bd6 parameters=557cf091 inputs=fd51a336 outputs=250fae41 effects=9baf6ee3 application_question=6fc27fce problem_ids=4d709241 ideal_ids=357834a0 metric_ids=f33631ae implementations=ccd424d3 authoritative_metric_id=f33631ae milestones_sentence=a33488d4 -->
 
-> No implementation is selected yet.
+> Chosen now: [The flow.json runner](#run-a-solution-flowflow-json-runner) (it is the one selected).
 
 **Name:** Run a solution flow
 

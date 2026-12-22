@@ -10,7 +10,7 @@
 
 <!-- esoi-base: name=7e26ed51 approach=8dc4da10 purpose=58193f50 description=44cdf228 out_of_scope=cccef781 measures_of_success=9fa059b7 milestones=c2bae211 limitations=ac44850a knowledge=3c6c9ec4 parameters=c1782243 inputs=67a8d75e outputs=905aabda application_question=6df7a02b problem_ids=4ac3ed85 ideal_ids=d27fc6ad metric_ids=05fa6094 implementations=26314b00 authoritative_metric_id=05fa6094 -->
 
-> No implementation is selected yet.
+> Chosen now: [Deployment Replay](#real-use-replayinside-the-deployment) (it is the one selected).
 
 **Name:** Replay real use
 

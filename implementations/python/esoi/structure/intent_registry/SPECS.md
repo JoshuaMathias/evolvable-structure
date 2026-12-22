@@ -177,7 +177,7 @@
 
 <!-- esoi-base: name=734c2368 approach=e0738926 purpose=7dc643ec description=da889677 out_of_scope=f6280765 measures_of_success=f65f3fa5 milestones=889025bc parameters=25568368 inputs=083ef848 outputs=01c7685d effects=2df657a8 application_question=425ffe93 problem_ids=b0f89d35 ideal_ids=6170bc12 metric_ids=d3d4b1c6 implementations=1a501a19 authoritative_metric_id=d3d4b1c6 milestones_sentence=ea748ad0 -->
 
-> No implementation is selected yet.
+> Chosen now: [Allowlisted Python expression](#evaluate-a-conditionallowlisted-python-expression) (it is the one selected).
 
 **Name:** Evaluate a condition
 

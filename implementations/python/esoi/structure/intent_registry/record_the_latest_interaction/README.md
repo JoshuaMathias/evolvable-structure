@@ -42,7 +42,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[File store](SPECS.md#record-the-latest-interactionfile-store)** | `record-the-latest-interaction:file-store` | One JSON file per person key in `esoi/interactions/`, beside the specifications and committed-optional, read and written through a small store interface (`load`, `save`, `keys`) so a deployment can name a durable store with ESOI_INTERACTION_STORE. | [`interactions.py`](interactions.py) |  | none |
+| **[File store](SPECS.md#record-the-latest-interactionfile-store)** | `record-the-latest-interaction:file-store` | One JSON file per person key in `esoi/interactions/`, beside the specifications and committed-optional, read and written through a small store interface (`load`, `save`, `keys`) so a deployment can name a durable store with ESOI_INTERACTION_STORE. | [`interactions.py`](interactions.py) | selected | none |
 
 ## Metrics
 

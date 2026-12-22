@@ -43,7 +43,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Deployment Replay](SPECS.md#real-use-replayinside-the-deployment)** | `real-use-replay:inside-the-deployment` | Not yet built. Recorded requests, tagged with what each needed, are replayed through the implementation inside the deployment and read there; only ids, tags and verdicts leave it. | no code yet |  | none |
+| **[Deployment Replay](SPECS.md#real-use-replayinside-the-deployment)** | `real-use-replay:inside-the-deployment` | Not yet built. Recorded requests, tagged with what each needed, are replayed through the implementation inside the deployment and read there; only ids, tags and verdicts leave it. | no code yet | selected | none |
 
 ## Metrics
 

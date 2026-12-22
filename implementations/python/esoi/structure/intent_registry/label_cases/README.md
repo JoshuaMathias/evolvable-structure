@@ -42,7 +42,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Review sheet and corrections](SPECS.md#label-casesreview-sheet-and-corrections)** | `label-cases:review-sheet-and-corrections` | `esoi labels COMPONENT` prints the sheet, and `--correct CASE --field F --value V --why WHERE --by NAME [--apply]` or `--confirm CASE` records a person's judgement; a rerun uses it. | [`labels.py`](labels.py) |  | none |
+| **[Review sheet and corrections](SPECS.md#label-casesreview-sheet-and-corrections)** | `label-cases:review-sheet-and-corrections` | `esoi labels COMPONENT` prints the sheet, and `--correct CASE --field F --value V --why WHERE --by NAME [--apply]` or `--confirm CASE` records a person's judgement; a rerun uses it. | [`labels.py`](labels.py) | selected | none |
 
 ## Metrics
 

@@ -129,7 +129,7 @@
 
 <!-- esoi-base: name=2cb09dc8 approach=b90c2acd purpose=7a235795 description=11bab4b6 out_of_scope=475c10e9 measures_of_success=8726cb35 milestones=629884ab parameters=a0fd9ab0 inputs=8465384d outputs=ceefe8e5 effects=5664dc8c application_question=8f66c170 problem_ids=488d36db ideal_ids=9559d5f8 metric_ids=6bcad297 implementations=ce61683a authoritative_metric_id=6bcad297 milestones_sentence=52f2b238 -->
 
-> No implementation is selected yet.
+> Chosen now: [Ask once, then remember](#judge-context-sufficiencyask-then-remember) (it is the one selected).
 
 **Name:** Judge context sufficiency
 

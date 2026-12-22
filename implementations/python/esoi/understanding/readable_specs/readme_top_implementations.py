@@ -12,7 +12,7 @@ from typing import Dict, List, Optional
 
 from esoi.optimization.leaderboard import ranking
 from esoi.structure.intent_registry.registry import Registry, harness_arms
-from esoi.understanding.readable_specs.readme_view import View, first_sentence, impl_row, one_line, selected_of
+from esoi.understanding.readable_specs.readme_view import View, first_sentence, impl_row, one_line
 
 TOP = 3
 
@@ -68,7 +68,7 @@ def section(registry: Registry, view: View, solution: Dict[str, str], unmeasured
     """The heading, table and metric note of one solution ([] when it has no metric specification at all). A solution with no recorded result is
     named in ``unmeasured`` and given no section when the caller passes that list, so a page states it once for all of them."""
     sid = solution.get("solution_id", "")
-    picked = selected_of(registry, solution).split(":")[-1].split("@")[0]
+    picked = one_line(solution.get("selected", "")).split(":")[-1].split("@")[0]
     lines: List[str] = []
     for metric in metrics_of(registry, solution)[:1]:
         arms = harness_arms(view.config, metric.get("command", "")) if view.config is not None else []

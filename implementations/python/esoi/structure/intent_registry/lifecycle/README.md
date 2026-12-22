@@ -77,8 +77,8 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Archive and repoint](SPECS.md#retire-a-specificationarchive-and-repoint)** | `retire-a-specification:archive-and-repoint` | `esoi retire ID --why TEXT [--into TARGET] [--apply]` is a dry run first and prints each link it would repoint; a retired intent is no longer offered by `esoi focus` or counted as having no parent. | [`lifecycle.py`](lifecycle.py) |  | none |
-| **[Owner choice](SPECS.md#override-a-selectionowner-choice)** | `override-a-selection:owner-choice` | `esoi override SOLUTION --implementation NAME --why TEXT [--apply]` is a dry run first, a person only, and prints the command that keeps the choice from being promoted over. | [`lifecycle.py`](lifecycle.py) |  | none |
+| **[Archive and repoint](SPECS.md#retire-a-specificationarchive-and-repoint)** | `retire-a-specification:archive-and-repoint` | `esoi retire ID --why TEXT [--into TARGET] [--apply]` is a dry run first and prints each link it would repoint; a retired intent is no longer offered by `esoi focus` or counted as having no parent. | [`lifecycle.py`](lifecycle.py) | selected | none |
+| **[Owner choice](SPECS.md#override-a-selectionowner-choice)** | `override-a-selection:owner-choice` | `esoi override SOLUTION --implementation NAME --why TEXT [--apply]` is a dry run first, a person only, and prints the command that keeps the choice from being promoted over. | [`lifecycle.py`](lifecycle.py) | selected | none |
 
 ## Metrics
 

@@ -38,7 +38,7 @@
 
 <!-- esoi-base: name=7ae87c69 approach=18a96b6c purpose=719259f9 description=15f9b0ea out_of_scope=92189d65 measures_of_success=d6089f49 milestones=18b71ead parameters=a2ef2385 inputs=8ffc4167 outputs=c403c413 effects=00c6d413 application_question=1e55caae problem_ids=8735c2d4 ideal_ids=a7913531 metric_ids=c82cb4bb implementations=af6aa6bb authoritative_metric_id=c82cb4bb milestones_sentence=a51d6b33 -->
 
-> No implementation is selected yet.
+> Chosen now: [Review sheet and corrections](#label-casesreview-sheet-and-corrections) (it is the one selected).
 
 **Name:** Label cases
 

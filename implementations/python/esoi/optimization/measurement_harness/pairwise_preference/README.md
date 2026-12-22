@@ -43,7 +43,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Each Pair Read in Both Orders](SPECS.md#pairwise-preferenceboth-orders)** | `pairwise-preference:both-orders` | Not yet built. A reader sees the two outputs for a case once in each order; an implementation wins the case only when it is preferred in both orders, and otherwise the case is a tie. | no code yet |  | none |
+| **[Each Pair Read in Both Orders](SPECS.md#pairwise-preferenceboth-orders)** | `pairwise-preference:both-orders` | Not yet built. A reader sees the two outputs for a case once in each order; an implementation wins the case only when it is preferred in both orders, and otherwise the case is a tie. | no code yet | selected | none |
 
 ## Metrics
 

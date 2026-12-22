@@ -42,7 +42,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Recorded corrections history](SPECS.md#roll-back-a-changecorrections-history)** | `roll-back-a-change:corrections-history` | `esoi rollback ID [--field F] [--by person] [--force] --why TEXT [--apply]` reads corrections.csv, steps further back on each use, and prints git commands (never run) where nothing is recorded. | [`rollback.py`](rollback.py) |  | none |
+| **[Recorded corrections history](SPECS.md#roll-back-a-changecorrections-history)** | `roll-back-a-change:corrections-history` | `esoi rollback ID [--field F] [--by person] [--force] --why TEXT [--apply]` reads corrections.csv, steps further back on each use, and prints git commands (never run) where nothing is recorded. | [`rollback.py`](rollback.py) | selected | none |
 
 ## Metrics
 

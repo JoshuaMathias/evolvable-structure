@@ -10,7 +10,7 @@
 
 <!-- esoi-base: name=17fdfd37 approach=6675c37f purpose=13e5f290 description=ad30e376 out_of_scope=681b2444 measures_of_success=80f82362 milestones=ce29fc61 limitations=22dcf575 knowledge=543e0c65 parameters=bd262f7b inputs=52d2726a outputs=c11cfaf2 application_question=a7237010 problem_ids=4ac3ed85 ideal_ids=d27fc6ad metric_ids=06fa84db implementations=9a4f51e4 authoritative_metric_id=06fa84db -->
 
-> No implementation is selected yet.
+> Chosen now: [Each Pair Read in Both Orders](#pairwise-preferenceboth-orders) (it is the one selected).
 
 **Name:** Prefer outputs pairwise
 

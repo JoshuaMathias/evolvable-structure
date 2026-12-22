@@ -10,7 +10,7 @@
 
 <!-- esoi-base: name=5f27ba12 approach=1fe5db70 purpose=cd0cf394 description=e07ca233 out_of_scope=d66e335a measures_of_success=953c3088 milestones=b706628f limitations=cb97fd02 knowledge=e5ca2615 parameters=c98314a7 inputs=e1810fea outputs=657db1f0 application_question=ea874b9e problem_ids=4ac3ed85 ideal_ids=d27fc6ad metric_ids=76dfcd70 implementations=7b0501a3 authoritative_metric_id=76dfcd70 -->
 
-> No implementation is selected yet.
+> Chosen now: [Needed and Forbidden Items Listed per Case](#reference-set-checklisted-items) (it is the one selected).
 
 **Name:** Check returned sets against references
 

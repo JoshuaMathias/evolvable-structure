@@ -10,7 +10,7 @@
 
 <!-- esoi-base: name=07712dec approach=188c756b purpose=04717c5f description=92238ecd out_of_scope=dcacf3f9 measures_of_success=1ad09d83 milestones=9eb593f7 parameters=49aecb9c inputs=a84ad0de outputs=103eed0d usage_notes=b4afd9d2 application_question=a931df98 problem_ids=38e35816 ideal_ids=82e33341 metric_ids=234fc041 implementations=0c74e777 authoritative_metric_id=234fc041 milestones_sentence=fbfdbb3c -->
 
-> No implementation is selected yet.
+> Chosen now: [Quest ESOI Integration](#start-where-owner-isquest-esoi-integration) (it is the one selected).
 
 **Name:** Start where the owner is
 
@@ -64,7 +64,7 @@
 
 <!-- esoi-base: name=6f0adb4a approach=3ec71f36 purpose=9f1f236c description=0cca5e9f out_of_scope=99cfd603 measures_of_success=8c1e4a79 milestones=837b1266 parameters=18ae572f inputs=69775804 outputs=c8b73acf effects=77601d63 usage_notes=e6fbbe46 application_question=70d13bf9 problem_ids=38e35816 ideal_ids=82e33341 metric_ids=176662c8 implementations=4926be7e authoritative_metric_id=176662c8 milestones_sentence=88d346c2 -->
 
-> No implementation is selected yet.
+> Chosen now: [Life design flow](#specify-integrated-selflife-design-flow) (it is the one selected).
 
 **Name:** Specify an integrated self
 

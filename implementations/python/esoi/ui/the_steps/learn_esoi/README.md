@@ -81,7 +81,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 |---|---|---|---|---|---|
 | **[Explain Just the Topic From ESOI's Text](SPECS.md#learn-esoiexplain-the-topic)** | `learn-esoi:explain-the-topic` | The topic is matched to the passages of ESOI's explanation text and templates that bear on it, and those are condensed into a short explanation of what the topic is, what it is not and what it connects to. It is shown only when the context-sufficiency judge says the person lacks what the topic needs. | no code yet | selected | none |
 | **[Show Every Template Up Front](SPECS.md#learn-esoishow-all-templates)** | `learn-esoi:show-all-templates` | Every specification template and principle is given to the person to read before they begin, whatever topic they are about to apply and whatever they already know. | no code yet |  | none |
-| **[Ask once, then remember](SPECS.md#judge-context-sufficiencyask-then-remember)** | `judge-context-sufficiency:ask-then-remember` | `esoi learn TOPIC --person KEY` asks the one question, `--known --apply` records the answer in the person's record, and ESOI_JUDGE (paid unless the caller approves it) replaces the question. | [`learn.py`](learn.py) |  | none |
+| **[Ask once, then remember](SPECS.md#judge-context-sufficiencyask-then-remember)** | `judge-context-sufficiency:ask-then-remember` | `esoi learn TOPIC --person KEY` asks the one question, `--known --apply` records the answer in the person's record, and ESOI_JUDGE (paid unless the caller approves it) replaces the question. | [`learn.py`](learn.py) | selected | none |
 
 ## Metrics
 

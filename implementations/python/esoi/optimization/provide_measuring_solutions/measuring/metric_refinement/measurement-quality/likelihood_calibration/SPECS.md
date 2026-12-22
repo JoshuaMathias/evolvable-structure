@@ -97,7 +97,7 @@
 >
 > - [likelihood-calibration](#likelihood-calibration): Record outcomes beside results; map levels or scores to probabilities by calibration against those outcomes (falling back to a stated prior when outcomes are few); report each result with an interval; recalibrate when calibration error grows. Chosen now: [Stated Prior, Updated on Evidence](#likelihood-calibrationprior-and-update) (it is the one selected).
 > - [measure-likelihood-calibration](#measure-likelihood-calibration): Record outcomes beside results, then report each result's Brier score, calibration error and interval. No implementation is selected yet.
-> - [outcome-observation](#outcome-observation): Link each result to the later actions on it and classify every linked action as kept, edited, undone or asked again. No implementation is selected yet.
+> - [outcome-observation](#outcome-observation): Link each result to the later actions on it and classify every linked action as kept, edited, undone or asked again. Chosen now: [Later Actions Linked to Each Result](#outcome-observationlinked-actions) (it is the one selected).
 
 ### likelihood-calibration
 
@@ -196,7 +196,7 @@
 
 <!-- esoi-base: name=57c4d212 approach=f4cf95f4 purpose=bfa49b72 description=7f0b8d35 out_of_scope=6db0691e measures_of_success=71f7f270 milestones=df8369bd limitations=65fae254 knowledge=ec353d7d parameters=86715cbd inputs=e8a42a2d outputs=8d5945e0 application_question=e15d1af6 problem_ids=511123ad ideal_ids=fe66f66c metric_ids=3fe819ba implementations=d14c45b5 authoritative_metric_id=3fe819ba -->
 
-> No implementation is selected yet.
+> Chosen now: [Later Actions Linked to Each Result](#outcome-observationlinked-actions) (it is the one selected).
 
 **Name:** Observe outcomes of results
 

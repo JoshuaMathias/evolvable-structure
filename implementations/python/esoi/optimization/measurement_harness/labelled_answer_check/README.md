@@ -43,7 +43,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Labelled Cases Scored against Accepted Answers](SPECS.md#labelled-answer-checklabelled-cases)** | `labelled-answer-check:labelled-cases` | Not yet built. Each answer is scored against its labelled case and the answers accepted for it; for an implementation that learns, labelled cases are split with a fixed seed into learn and test parts. | no code yet |  | none |
+| **[Labelled Cases Scored against Accepted Answers](SPECS.md#labelled-answer-checklabelled-cases)** | `labelled-answer-check:labelled-cases` | Not yet built. Each answer is scored against its labelled case and the answers accepted for it; for an implementation that learns, labelled cases are split with a fixed seed into learn and test parts. | no code yet | selected | none |
 
 ## Metrics
 
