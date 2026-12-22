@@ -131,12 +131,15 @@ def kept_answer(sid: str, entry: Any, input: Any, chosen: Mapping[str, str], opt
                 implementation: Callable[[], Any], compute: Callable[[], Any]) -> Any:
     """The answer of an ``event`` or ``evaluate`` solution, kept: the same solution, implementation version, input and parameters (the arms chosen, the
     options and the interpretive framework) are answered from the kept output (``esoi.runtime.reuse_outputs.reuse``); a changed input, parameter or implementation computes
-    again and replaces it. ``ESOI_REUSE=never`` turns it off, and an answer that is not JSON data is returned without being kept."""
+    again and replaces it. ``ESOI_REUSE=never`` turns it off, and so does ``keep="never"`` on the solution's declaration, for one that changes something. An answer that is not JSON data
+    is returned without being kept, and so is every answer to a call whose input or options hold something that is not data (a client, a function): such a thing can only be named by
+    its address in memory, which another object may have later, and the kept answer would then be given to a different call."""
     from esoi.runtime.reuse_outputs import reuse
     LAST["reused"] = False
-    if entry.kind not in ("event", "evaluate") or (env.get("ESOI_REUSE", "") or "").strip().lower() == "never":
+    if entry.kind not in ("event", "evaluate") or entry.keep == "never" or (env.get("ESOI_REUSE", "") or "").strip().lower() == "never":
         return compute()
     try:
+        json.dumps([input, dict(options or {})])      # a TypeError here means the call holds something that is not data, so nothing names it reliably
         method = implementation()
         owner = getattr(method, "__self__", None)
         arm = f"{type(owner).__module__}.{type(owner).__qualname__}" if owner is not None else f"{getattr(method, '__module__', '')}.{getattr(method, '__qualname__', '')}"

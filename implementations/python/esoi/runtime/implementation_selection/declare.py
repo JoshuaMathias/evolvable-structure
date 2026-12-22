@@ -95,7 +95,7 @@ class Solution:
 KINDS = ("event", "evaluate", "store")
 
 
-def solution(solution_id: str, scope: Optional[str] = None, *, kind: str = "", entry: str = "", example: Any = None):
+def solution(solution_id: str, scope: Optional[str] = None, *, kind: str = "", entry: str = "", example: Any = None, keep: str = "always"):
     """Declare the interface of a solution. On a function the result is callable and runs the selected implementation;
     a class (a Protocol) is returned unchanged and reached with ``resolve(solution_id)``. The scope is the declaring
     package unless given.
@@ -103,7 +103,11 @@ def solution(solution_id: str, scope: Optional[str] = None, *, kind: str = "", e
     ``kind`` and ``entry`` make the solution reachable by the one-line entry ``esoi.runtime.assemble_by_name.entry.run(solution_id, input)``: an
     ``event`` returns the output of ``entry`` for the input, an ``evaluate`` returns ``entry``'s feedback or score on the
     artifact passed as input, a ``store`` returns the ready handle (or, given an input, ``entry``'s answer to it). A function
-    is its own entry (``kind`` defaults to ``event``). ``example`` is an input the entry accepts offline."""
+    is its own entry (``kind`` defaults to ``event``). ``example`` is an input the entry accepts offline. ``keep`` says whether ``run`` may answer a repeated identical call from
+    the kept output (Reuse unchanged outputs): ``never`` for a solution that changes something or reads what changes by itself, since its kept answer would say a change was made that
+    was not."""
+    if keep not in ("always", "never"):
+        raise ValueError(f"@solution({solution_id!r}): keep {keep!r} is not always or never")
     if kind and kind not in KINDS:
         raise ValueError(f"@solution({solution_id!r}): kind {kind!r} is not one of {', '.join(KINDS)}")
 
@@ -114,6 +118,7 @@ def solution(solution_id: str, scope: Optional[str] = None, *, kind: str = "", e
         declared.kind = kind or ("" if inspect.isclass(interface) else "event")
         declared.entry = entry
         declared.example = example
+        declared.keep = keep
         if inspect.isclass(interface) and entry and not callable(getattr(interface, entry, None)):
             raise ValueError(f"@solution({solution_id!r}): entry {entry!r} is not a method of {interface.__name__}")
         wrapped = interface if inspect.isclass(interface) else Solution(solution_id, interface)

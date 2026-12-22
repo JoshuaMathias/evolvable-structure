@@ -42,6 +42,7 @@ class Entry:
     kind: str = ""          # what the one-line entry returns: event (output for an input), evaluate (feedback on an artifact),
                             # store (the ready handle; with an input, its query); see esoi.runtime.assemble_by_name.entry
     entry: str = ""         # the method of the interface the one-line entry calls (a function solution is its own entry)
+    keep: str = "always"    # whether run() may answer a repeated identical call from the kept output: never for a solution that changes something
     example: Any = None     # an input the entry accepts offline, shown in the README and run by metric-one-line-entry
     replaced: set = field(default_factory=set)   # names a consumer replaced on purpose: a later declaration of one is ignored
 
