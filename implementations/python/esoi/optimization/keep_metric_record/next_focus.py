@@ -159,11 +159,12 @@ class IntentHeld:
 @dataclass(frozen=True)
 class Situation:
     """Everything the order is made from. ``offers``: the solutions of the containing intent that nothing carries out, in their listed order. ``work_due``: whether work is left to do now, when the
-    caller knows more than ``work`` says."""
+    caller knows more than ``work`` says. ``kinds``: only candidates of these kinds are wanted, for a caller that can show no other (all when empty); the order is the one they have among all."""
     intents: Tuple[IntentHeld, ...] = ()
     offers: Tuple[SolutionInUse, ...] = ()
     now: str = ""
     work_due: Optional[bool] = None
+    kinds: Tuple[str, ...] = ()
 
 
 def built(kind: Any, value: Any) -> Any:
@@ -445,7 +446,7 @@ def next_focus(value: Any) -> NextFocus:
     first = next(((s, m) for s, m in offered(held) if m), None)
     if first and held.intents:       # one at a time: the next is offered once this one is taken on or passed over
         found.append(Candidate(f"take_on:{held.intents[0].intent_id}:{first[0].solution_id}", TAKE_ON, held.intents[0].intent_id, first[0].solution_id, first[0].solution_id, milestone=first[1].key, effort=3.0))
-    return NextFocus(priority, tuple(in_order(standing(found, priority, held))), is_work_due(held))
+    return NextFocus(priority, tuple(c for c in in_order(standing(found, priority, held)) if not held.kinds or c.kind in held.kinds), is_work_due(held))
 
 
 def of_project(config: Any, intent_id: str = "", now: str = "") -> Situation:

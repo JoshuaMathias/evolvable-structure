@@ -44,6 +44,11 @@ def test_it_runs_by_its_id_and_its_interface_from_plain_data():
     assert esoi.next_focus.situation(json.loads(json.dumps(GARDEN))) == rules.situation(GARDEN)
 
 
+def test_a_caller_that_can_show_only_some_kinds_gets_those_in_the_same_order():
+    everything, some = rules.next_focus(GARDEN), rules.next_focus({**GARDEN, "kinds": ["specify"]})
+    assert [c for c in everything.candidates if c.kind == "specify"] == list(some.candidates) and len(everything.candidates) > len(some.candidates)
+
+
 def test_a_misspelled_fact_is_an_error_and_never_ignored():
     with pytest.raises(ValueError, match="milestons"):
         rules.situation({"intents": [{"intent_id": "garden", "solutions": [{"solution_id": "water", "milestons": []}]}]})
