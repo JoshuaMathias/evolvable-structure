@@ -78,6 +78,72 @@
 
 > Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Parent problem ids, Parent ideal ids, Governs metric ids.
 
+### understand-next-focus
+
+<!-- esoi-base: name=ac3abcb3 approach=40800dcd purpose=10b23abc description=55b8dfcc out_of_scope=24f6e30e measures_of_success=39733653 milestones=ead9b0bd knowledge=e6b23920 parameters=38f71004 inputs=3e34f899 outputs=641c35cd effects=436e9d2b problem_ids=de7c4411 ideal_ids=26a989c7 metric_ids=b1f8e4ae implementations=b4a4c2f9 selected=b4a4c2f9 authoritative_metric_id=b1f8e4ae milestones_sentence=695a5fa1 -->
+
+> Chosen now: [esoi next](#understand-next-focusesoi-next) (it is the one selected).
+
+**Name:** Understand next focus
+
+**Approach:** Take the recipient and the intent, find the next milestone of the intent's solutions and the first measurement toward it that this recipient can make, and return it as a solution interface to apply; choose by ESOI's ideals and metric, not by guess.
+
+**Purpose:** Direct present attention where it's most useful.
+
+**Description:** Whoever needs to know what to do next, a person or an AI, should get it by asking for the next step, and the answer is always a solution interface or a measurement to make, never an open list of options. Whose intent is served and who acts on it are different, so a request names the recipient whose attention is directed and, separately, the intent the focus advances, and the same interface answers what the owner should focus on and what an actor should focus on to advance the owner's intent. A person with no intent yet asks through the entry question of start-where-owner-is. `esoi next` is its command line.
+
+**Out of scope:** Doing the focus (the recipient does it, through the solution returned); the entry for a person with no intent (start-where-owner-is).
+
+**Measures of success:** The share of requests for a next focus in which the recipient judges the focus returned to be the best use of their attention for the intent named, for humans and for AIs.
+
+**Milestones:**
+- thirty-asks [metric=metric-understand-next-focus@tier-4]
+  - **Sentence:** Tier 4 of Next focus on 30 requests, for humans and for AIs.
+
+**Knowledge:**
+- The focus a person or AI has now may itself be suboptimal, so it is optional context for deciding the next focus and never the starting point or the answer. *(perspective; ChatGPT conversation shared by Joshua, 2026-12-19)* <!-- k-understand-next-focus-1 -->
+- Whose intent is served and who acts on it are different questions, so a request for a next focus names both and does not fold them into one. *(perspective; ChatGPT conversation shared by Joshua, 2026-12-19)* <!-- k-understand-next-focus-2 -->
+- What is next to focus on differs for an AI and a human: the same intent has next foci that suit what each can do, so the answer depends on who is to act. *(perspective; ChatGPT conversation shared by Joshua, 2026-12-19)* <!-- k-understand-next-focus-3 -->
+- The same solution can answer both 'what should the owner focus on' and 'what should the actor focus on to advance the owner's intent', so one interface serves both and they are not two solutions. *(perspective; ChatGPT conversation shared by Joshua, 2026-12-19)* <!-- k-understand-next-focus-4 -->
+- Compared against the ideals of Understand next focus (Rooted intention: every focus traces to an intent; Lasting progress: the answer holds when someone else acts) and its metric (the recipient judges the focus best for them): intent owner alone fails when an AI or another person acts; person alone leaves open whether it means the owner or the actor; actor alone loses whose intent the focus advances, so it is not rooted; a recipient with the intent as a separate input answers both questions with one interface. The recipient is written type or type:name; it is separate from the perspective parameter of measure-by-perspective, which says from which perspective a measure is applied. Chosen: recipient plus intent as separate inputs. *(best guess; the AI that wrote it, comparing the four candidate inputs against the ideals and the metric of this solution; for the author to confirm. The author's notes of 2026-12-18 name the input focuser (an intent owner, an actor of a solution, or both))* <!-- k-understand-next-focus-5 -->
+- The intent owner serves as a perspective, which the specifications represent: what the owner wants is held in the intent's specifications and the focus is judged against them. A metric can be applied from that perspective. *(perspective; Joshua, 2026-12-19)* <!-- k-understand-next-focus-6 -->
+- The actor serves as someone responsible for improving results on a metric, so the actor's focus is on measurable results; an actor is one perspective a metric can be applied from. *(perspective; Joshua, 2026-12-19)* <!-- k-understand-next-focus-7 -->
+- Both the owner's perspective and the actor's involve creativity, but they are a different type of focus: the owner's is on what is wanted, the actor's on what moves a measure. *(perspective; Joshua, 2026-12-19)* <!-- k-understand-next-focus-8 -->
+
+**Parameters:** scope (the areas of attention or projects considered; the whole person by default)
+
+**Inputs:**
+- recipient (whose attention is directed and who acts, written type or type:name, for example ai, human or a named person; an intent owner by default)
+- intent (whose intent the focus advances, separate from the recipient; optional, the recipient's own intents by default)
+- current_focus (optional context only: what the recipient focuses on now, which may itself be suboptimal)
+
+**Outputs:** next_focus (the solution interface to apply, or the measurement to make, that is best for the recipient and the intent)
+
+**Effects:** None: it reads the specifications and returns a focus; the recipient does the act.
+
+**Problem ids:**
+- [prob-next-step-unknown](../SPECS.md#prob-next-step-unknown) (Next step unknown)
+- [prob-progress-waits-on-people](../../SPECS.md#prob-progress-waits-on-people) (Progress waits on people)
+- [prob-structure-reinvented](../../SPECS.md#prob-structure-reinvented) (Missing root structure)
+
+**Ideal ids:**
+- [ideal-lasting-progress](../../SPECS.md#ideal-lasting-progress) (Lasting progress)
+- [ideal-adoptable-structure](../../SPECS.md#ideal-adoptable-structure) (Rooted intention)
+
+**Metric ids:**
+- [metric-understand-next-focus](#metric-for-understand-next-focus)
+
+**Implementations:**
+- [esoi-next](#understand-next-focusesoi-next) (esoi next)
+
+**Selected:** [esoi-next](#understand-next-focusesoi-next) (esoi next)
+
+**Authoritative metric id:** [metric-understand-next-focus](#metric-for-understand-next-focus)
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
+
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Usage notes, Application question, Interface name, Parent problem ids, Parent ideal ids, Governs metric ids.
+
 ## Implementations
 
 ### keep-metric-record:library-modules
@@ -104,6 +170,30 @@
 - [know-what-a-result-measures](../when_metrics_are_run/know_what_a_result_measures/SPECS.md#know-what-a-result-measures) (Check result freshness)
 - [measurement-harness](../measurement_harness/SPECS.md#measurement-harness) (Measure implementations on real cases)
 - [when-metrics-are-run](../when_metrics_are_run/SPECS.md#when-metrics-are-run) (Run metrics when they can change a decision)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
+
+### understand-next-focus:esoi-next
+
+<!-- esoi-base: name=02624ba2 description=4021bed4 advantages=50d660f1 disadvantages=ddb1a0b3 artifacts=24d76d9f solution_id=5bb54ed3 uses_solution_ids=2aa8c697 -->
+
+**Name:** esoi next
+
+**Description:** The command line `esoi next [solution | intent | milestone id]` is the interface: it finds the subject, its first milestone not met, and the first measurement toward it, and prints it, with --json for an AI. No code changes for this specification.
+
+**Advantages:** It exists and is already used as the next step by people and AIs, and every act it returns names its solution, its parameters, the parts still to do and who is to do them.
+
+**Disadvantages:** It takes a solution, an intent or a milestone and not yet a recipient and an intent as separate inputs, and it prints a milestone and a measurement, not the solution's application form.
+
+**Artifacts:**
+- [implementations/python/esoi/optimization/keep_metric_record/next_milestone.py](next_milestone.py)
+
+**Solution id:** [understand-next-focus](#understand-next-focus) (Understand next focus)
+
+**Uses solution ids:**
+- [review-the-impact-of-a-change](../../structure/intent_registry/review_the_impact_of_a_change/SPECS.md#review-the-impact-of-a-change) (Review the impact of a change)
+- [interpret-a-request](../../structure/intent_registry/interpret_a_request/SPECS.md#interpret-a-request) (Interpret a request)
+- [import-existing-material](../../structure/intent_registry/import_existing_material/SPECS.md#import-existing-material) (Import existing material)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
@@ -170,4 +260,41 @@
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Switching tier.
+
+### Metric for Understand next focus
+
+<!-- esoi-base: purpose=658ad702 cascading_conditionals=ffbd6653 formula=20e8c6a2 expiration=f6404f4b solution_ids=5bb54ed3 measuring_solution_ids=41a3f478 cascading_conditionals_instruction=a055f7ac cascading_conditionals_when=d711c93d -->
+
+**Metric id:** metric-understand-next-focus · **Measures:** [understand-next-focus](#understand-next-focus)
+
+**Formula:** [(measure-intent-fidelity, 1)]
+
+> **Measured by:**
+>
+> - **Measure intent fidelity** ([measure-intent-fidelity](../provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity)): Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
+
+**Purpose:** The share of requests for a next focus in which the recipient judges the focus returned to be the best use of their attention for the intent named, over all requests evaluated, for humans and for AIs.
+
+**Cascading conditionals:**
+- idea [kind=idea | scale=default | tier=1]
+  - **Instruction:** Before it is built, the intent owner, or an AI acting as them, reads the specification and answers how likely it would direct attention where it is most useful.
+  - **When:** Before an implementation is built.
+- one-ask [sample=sample:1 | real=yes | gate=all-pass | tier=3 | by=human]
+  - **Instruction:** One request is answered and the recipient says whether the focus is the best use of their attention.
+  - **When:** After the idea tier passes.
+- thirty-asks [sample=sample:30 | real=yes | tier=4]
+  - **Instruction:** Thirty diverse requests, some for AIs and some for humans, are answered the same way.
+  - **When:** After one request passes.
+
+**Expiration:** Results expire when the way a focus is chosen changes; a tier's result otherwise stands.
+
+**Solution ids:**
+- [understand-next-focus](#understand-next-focus) (Understand next focus)
+
+**Measuring solution ids:**
+- [measure-intent-fidelity](../provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity) (Measure intent fidelity)
+
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
+
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Switching tier, Parameters, Command, Parent metric ids, Run policy ids.

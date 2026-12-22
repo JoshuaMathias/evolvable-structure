@@ -6,7 +6,15 @@ Breadcrumb: [Top](../../../../esoi/README.md) > Structure Tools
 
 This sub-intent is an implementation of the solution `ensure-structure` of its parent intent [`esoi`](../../../../esoi/README.md).
 
-Opportunities: A structure that verifies and measures itself could be kept almost entirely by AI. A library of reusable problems, ideals, solutions and metrics, each adaptable to the intent that takes it up, could let an intent begin from what other intents have specified. Metrics may gain the most from a library of their own, in which measures used across an industry are matched to solutions by meaning and each metric's implementations keep improving. Ideals could be shared as values and truths. A shared problem is the least certain to be worthwhile, since a problem is tied closely to the intent that has it.
+**Opportunities:** A structure that verifies and measures itself could be kept almost entirely by AI. A library of reusable problems, ideals, solutions and metrics, each adaptable to the intent that takes it up, could let an intent begin from what other intents have specified. Metrics may gain the most from a library of their own, in which measures used across an industry are matched to solutions by meaning and each metric's implementations keep improving. Ideals could be shared as values and truths. A shared problem is the least certain to be worthwhile, since a problem is tied closely to the intent that has it.
+
+**Description:** An open-source library of automation tools and documentation, applicable to any system and intent. It holds an intent's specifications as one network, with sub-intents arising as implementations of solutions. Each solution's specification is what stays stable for those who depend on it, its implementations are what may change, and its milestones give its priorities in order. It traces everything implemented to the solution it serves, verifies on each change that the network is whole and consistent against the structure's own rules, each stated with the risk it mitigates, and reports what falls short with the next action to take. It measures how well the structure divides its work and whether the structure is worth its cost, and lets an intent build on solutions defined under another intent instead of defining them again.
+
+**Advantages:** Because verification is automatic and names the next action, AI can keep a structure consistent and improving with little human input. Because the same tools serve any intent whose specifications are kept in the library's layout, what one use teaches improves the tools for all.
+
+**Disadvantages:** It verifies form and connection, not meaning: a structure can pass every check and still specify the wrong thing. Its tracing of what is built to solutions works on the files of a repository; what an intent holds elsewhere is structured by hand. An intent must take up its conventions and layout, and the rules it enforces can constrain a structure that would be better shaped differently.
+
+**Artifacts:** [implementations/python/esoi/structure/flow.py::StructureFlow](flow.py) | the entry that calls each tool in turn, run as esoi.run("ensure-structure", "."); [implementations/python/esoi/structure/](.) | the tools themselves, one folder per solution; $ esoi check | verifies an intent's specifications and what is built from them; $ esoi structure-quality | measures how well the work is divided into solutions; $ esoi template sync | follows the specification templates as they change; [esoi/standards/](../../../../esoi/standards) | the rules, each with the risk it mitigates
 
 ## How the solutions fit together
 
@@ -50,10 +58,14 @@ shared_copies, installed_copy = skill_distribution(author_guidance, maintenance_
 cost_returned, unreturning_elements = structure_budget(elements, change_costs, prevented_mistakes)
 departures = structure_check(intent, rules=rules, rule_settings=rule_settings)
 quality_number, quality_scores, flagged_qualities, worst_places = structure_quality(built_work, specifications, tests, change_history, structure=structure, history_read=history_read, tightened_limits=tightened_limits)
+material = import_existing_material(intent, source, intent=intent, source=source)
+components, configuration = retrofit_an_existing_project(path, intent, path=path, intent=intent)
+chosen, arm = interpret_a_request(person, text, candidates, classifier=classifier, paid_ok=paid_ok)
 sheet, correction = label_cases(component, case, value, component=component, case=case, field=field, value=value, why=why, by=by)
 archived, links = retire_a_specification(id, into, why, id=id, into=into, why=why)
 selected, record = override_a_selection(solution, implementation, why, solution=solution, implementation=implementation, why=why)
 record, answer = record_the_latest_interaction(person, act, choice, focus=focus, store=store)
+dependents, review = review_the_impact_of_a_change(change, why, change=change, why=why)
 restored, record = roll_back_a_change(id, field, why, id=id, field=field, why=why, by=by)
 unspecified_facts, written_specifications = specify_from_code(built_work, specifications, specification_location=specification_location)
 field_lists, mismatch_report = template_sync(templates, template_location=template_location)
@@ -65,15 +77,15 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
 
 - **[Purpose untraceable](SPECS.md#prob-purposeless-oversized-code):** Parts of what is built can no longer be traced to a purpose they serve, and they are kept because what removing them would cost is unknown.
 - **[Reach of a change unknown](SPECS.md#prob-change-reach-unknown):** When an intent changes, what the change touches among everything specified and built is not known.
+- **[Existing material retyped](SPECS.md#prob-existing-material-retyped):** An owner or a project already has documents, folders and files that say what is wanted, and without a way in they are retyped as specifications by hand, so the structure is started late or not at all.
+- **[Request reaches no act](SPECS.md#prob-request-reaches-no-act):** A person says what they want in their own words, and the same request worded another way lands somewhere else or nowhere, because nothing connects the words to the act or solution that serves it.
 - **[Reason and result apart](intent_registry/SPECS.md#prob-spec-far-from-code):** Those who work on a part of what is built do not come across the reason for it, and those who specify a reason do not see what fulfills it.
 - **[Authorship unknown](intent_registry/SPECS.md#prob-review-not-recorded):** A specification does not say whether its words are its intent owner's or were written on the owner's behalf and not yet confirmed, so words the owner chose are changed as freely as a draft, and a draft is trusted as the owner's.
 - **[Borrowed solutions restated](library_adoption/SPECS.md#prob-copied-library-solutions):** An intent that builds on solutions defined under another intent restates them as its own, so one solution is specified in two places and the two drift apart.
 - **[Guidance unsafe to share](skill_distribution/SPECS.md#prob-skill-cannot-be-reached-safely):** Guidance is maintained where its author works, among what is private, so the copy others receive is incomplete, out of date, or carries what was not meant to be shared.
 - **[Structure costs more than it returns](structure_budget/SPECS.md#prob-structure-costs-more-than-it-returns):** Every rule, specification and check adds work to each change, and past a point contributors spend more on satisfying the structure than the structure returns to them.
 - **[Rules unjustified](structure_budget/SPECS.md#prob-rules-unjustified):** A rule is kept with no account of the mistake that justified it or of what it has prevented since, so whether it still earns its place cannot be told.
-- **[Structure rules decay](structure_check/SPECS.md#prob-structure-rules-decay):** The rules a structure depends on are followed by whoever knows them and broken by whoever comes next, and each departure goes unnoticed until others have built on it.
-- **[Scope and modularity drift](structure_quality/SPECS.md#prob-scope-and-modularity-drift):** A structure that was divided well when it was made loses its shape as it is added to: parts take on more than one purpose, grow beyond what can be understood whole, repeat each other, and come to depend on one another's insides.
-- and 8 more: all 18 are in [intent_registry/label_cases/SPECS.md](intent_registry/label_cases/SPECS.md#problems)
+- and 10 more: all 20 are in [structure_check/SPECS.md](structure_check/SPECS.md#problems)
 
 **Ideals**
 
@@ -315,6 +327,75 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
     - **[Rate a measure's specification](../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating/README.md):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
       - **Parameters:** Measure: the metric of a solution whose implementations may call an AI, one at a time (the metrics named under Measures metric ids). Role: what its solution needs. Rater: the intent owner. Scale: the metric-fit scale (the measure-rating arm metric-fit), one question of validity, a level from 0 to 1. Was the solution Metric fit (measure-solution-consideration-fit), now only these parameters. Purpose: Ensures the metric of a solution whose implementations may call an AI measures what that solution needs, as its intent owner judges it. Approach: Rate one metric at a time on one question of validity, from the intent owner's judgement of its design and of what its runs have covered, as a level from 0 to 1. Measures of success: The share of the listed metrics rated by their intent owner, and the agreement of a second rater with the owner on the level given to a sample of them. Limitations: It is one judgement at one time, of the metric's design and of what its runs have covered. It runs no case itself, so a fault that shows only when implementations are scored is not seen.
 
+### [Import existing material](intent_registry/import_existing_material/README.md) ([`import-existing-material`](intent_registry/import_existing_material/SPECS.md#import-existing-material))
+
+**Purpose:** Bring what already exists into an intent as material to specify from, without writing specifications for the owner.
+
+**Approach:** Split the document at blank lines, keep each paragraph as knowledge on the intent with its source, and write no specification.
+
+**Application question:** Which document, for which intent?
+
+**Out of scope:** Proposing problems, ideals or solutions from the material (a model or the owner), and importing code (retrofit).
+
+- **Problems:**
+  - **[Existing material retyped](SPECS.md#prob-existing-material-retyped):** An owner or a project already has documents, folders and files that say what is wanted, and without a way in they are retyped as specifications by hand, so the structure is started late or not at all.
+  - **[Missing root structure](../SPECS.md#prob-structure-reinvented):** An intention is pursued with no root structure beneath it, so what its owner means, what already exists and has been built toward it, which way of achieving it is best, who depends on each contribution and what must wait for a person are known only as far as someone's attention holds them.
+- **Ideals:**
+  - **[Rooted intention](../SPECS.md#ideal-adoptable-structure):** An intention is fulfilled through the structure beneath it. A foundation that is ready when an intention forms lets effort go to the intention itself, and where it is shared across intents it brings what was learned under the others.
+- **Used by:** [Understand next focus](../optimization/keep_metric_record/README.md), [Ensure structure](../README.md)
+- **Entry call:** No entry declared
+- **Selected implementation:** **[Paragraphs as knowledge](intent_registry/import_existing_material/SPECS.md#import-existing-materialparagraphs-as-knowledge):** `esoi import INTENT --from FILE [--apply]` is a dry run first and shows the paragraphs and the digest; `esoi next INTENT` then shows the material.
+- **Metric:** **[Measure application effort](intent_registry/import_existing_material/SPECS.md#metric-for-import-existing-material):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
+  - **Formula:** [(measure-adoption-effort, 1)]
+  - **Measured by:**
+    - **[Measure application effort](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-adoption-effort):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
+
+### [Retrofit an existing project](intent_registry/import_existing_material/README.md) ([`retrofit-an-existing-project`](intent_registry/import_existing_material/SPECS.md#retrofit-an-existing-project))
+
+**Purpose:** Give a project that is already built the minimum structure to start applying ESOI, without guessing what its parts are for.
+
+**Approach:** Write only what is missing: a clean configuration, an empty intent file and one component per top-level folder with its path and no role, and say what the owner and a model must supply.
+
+**Application question:** Which project, already built?
+
+**Out of scope:** In-depth retrofit: what the code is for and which solution each part serves.
+
+- **Problems:**
+  - **[Existing material retyped](SPECS.md#prob-existing-material-retyped):** An owner or a project already has documents, folders and files that say what is wanted, and without a way in they are retyped as specifications by hand, so the structure is started late or not at all.
+  - **[Missing root structure](../SPECS.md#prob-structure-reinvented):** An intention is pursued with no root structure beneath it, so what its owner means, what already exists and has been built toward it, which way of achieving it is best, who depends on each contribution and what must wait for a person are known only as far as someone's attention holds them.
+- **Ideals:**
+  - **[Rooted intention](../SPECS.md#ideal-adoptable-structure):** An intention is fulfilled through the structure beneath it. A foundation that is ready when an intention forms lets effort go to the intention itself, and where it is shared across intents it brings what was learned under the others.
+- **Used by:** [Ensure structure](../README.md)
+- **Entry call:** No entry declared
+- **Selected implementation:** **[One component per folder](intent_registry/import_existing_material/SPECS.md#retrofit-an-existing-projectone-component-per-folder):** `esoi retrofit PATH [--intent ID] [--apply]` is a dry run first and lists the components it would write; the next steps are `esoi intent add` and the owner's roles.
+- **Metric:** **[Measure application effort](intent_registry/import_existing_material/SPECS.md#metric-for-retrofit-an-existing-project):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
+  - **Formula:** [(measure-adoption-effort, 1)]
+  - **Measured by:**
+    - **[Measure application effort](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-adoption-effort):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
+
+### [Interpret a request](intent_registry/interpret_a_request/README.md) ([`interpret-a-request`](intent_registry/interpret_a_request/SPECS.md#interpret-a-request))
+
+**Purpose:** Take a request in the person's own words to the act or solution it means, without ESOI reading the words.
+
+**Approach:** Give the text and the candidates to the caller's classifier, accept only an answer that names a candidate, and otherwise ask one question whose choices are exact commands.
+
+**Application question:** Which of these do you mean?
+
+**Out of scope:** Understanding the words (the classifier's), and doing what the request asks (the chosen act's).
+
+- **Problems:**
+  - **[Request reaches no act](SPECS.md#prob-request-reaches-no-act):** A person says what they want in their own words, and the same request worded another way lands somewhere else or nowhere, because nothing connects the words to the act or solution that serves it.
+  - **[Progress waits on people](../SPECS.md#prob-progress-waits-on-people):** Progress stops when no person is attending to it, because knowing what to improve next and whether a change is better depends on a person's instruction and review.
+- **Ideals:**
+  - **[Rooted intention](../SPECS.md#ideal-adoptable-structure):** An intention is fulfilled through the structure beneath it. A foundation that is ready when an intention forms lets effort go to the intention itself, and where it is shared across intents it brings what was learned under the others.
+- **Used by:** [Understand next focus](../optimization/keep_metric_record/README.md), [Ensure structure](../README.md)
+- **Entry call:** No entry declared
+- **Selected implementation:** **[One question with the candidates as commands](intent_registry/interpret_a_request/SPECS.md#interpret-a-requestquestion-with-commands):** `esoi interpret --person KEY TEXT` builds the candidates from the person's open acts and `esoi focus`, calls the classifier named by ESOI_CLASSIFIER when there is one and it is allowed, and otherwise prints the question and a numbered list of exact commands.
+- **Metric:** **[Measure the share of tries that turned out right](intent_registry/interpret_a_request/SPECS.md#metric-for-interpret-a-request):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+  - **Formula:** [(measure-success-share, 1)]
+  - **Measured by:**
+    - **[Measure the share of tries that turned out right](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+
 ### [Label cases](intent_registry/label_cases/README.md) ([`label-cases`](intent_registry/label_cases/SPECS.md#label-cases))
 
 **Purpose:** Let the people who know say what is right in a metric's cases, apart from the labels written first.
@@ -404,6 +485,29 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
   - **Measured by:**
     - **[Measure the share of tries that turned out right](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
+### [Review the impact of a change](intent_registry/review_the_impact_of_a_change/README.md) ([`review-the-impact-of-a-change`](intent_registry/review_the_impact_of_a_change/SPECS.md#review-the-impact-of-a-change))
+
+**Purpose:** Make sure what depends on a specification is looked at when it changes.
+
+**Approach:** Walk the links from the changed specification to what depends on it, nearest first, record a review on each dependent solution and intent with why, and close each with what was decided.
+
+**Application question:** Which specification changed, and why?
+
+**Out of scope:** Deciding what to change in a dependent, and the change itself.
+
+- **Problems:**
+  - **[Reach of a change unknown](SPECS.md#prob-change-reach-unknown):** When an intent changes, what the change touches among everything specified and built is not known.
+  - **[Unseen dependencies](../SPECS.md#prob-dependents-unaware-of-change):** Something changes, and the solutions that need to change their definition or implementation as a result are not known.
+- **Ideals:**
+  - **[Lasting progress](../SPECS.md#ideal-lasting-progress):** Progress over time comes from iterating on the same things. What is changed in a way that is useful the next time accumulates, and what is done only for now is done again.
+- **Used by:** [Understand next focus](../optimization/keep_metric_record/README.md), [Ensure structure](../README.md)
+- **Entry call:** No entry declared
+- **Selected implementation:** **[Link walk with recorded reviews](intent_registry/review_the_impact_of_a_change/SPECS.md#review-the-impact-of-a-changelink-walk):** `esoi affects ID [--why TEXT --apply]` follows the link columns outward to four steps, `esoi reviewed ID --of CHANGED --why TEXT --apply` closes a review, and `esoi next` returns the open review as an act.
+- **Metric:** **[Measure the share of tries that turned out right](intent_registry/review_the_impact_of_a_change/SPECS.md#metric-for-review-the-impact-of-a-change):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+  - **Formula:** [(measure-success-share, 1)]
+  - **Measured by:**
+    - **[Measure the share of tries that turned out right](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+
 ### [Roll back a change](intent_registry/roll_back_a_change/README.md) ([`roll-back-a-change`](intent_registry/roll_back_a_change/SPECS.md#roll-back-a-change))
 
 **Purpose:** Put a specification back to what it said before a person's change, with why recorded.
@@ -488,7 +592,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ## Specification files
 
-- Specifications beside the code: [implementations/python/esoi/structure/intent_registry](intent_registry/README.md), [implementations/python/esoi/structure/library_adoption](library_adoption/README.md), [implementations/python/esoi/structure/ownership_map](ownership_map/README.md), [implementations/python/esoi/structure/skill_distribution](skill_distribution/README.md), [implementations/python/esoi/structure/structure_budget](structure_budget/README.md), [implementations/python/esoi/structure/structure_check](structure_check/README.md), [implementations/python/esoi/structure/structure_quality](structure_quality/README.md), [implementations/python/esoi/structure/intent_registry/label_cases](intent_registry/label_cases/README.md), [implementations/python/esoi/structure/intent_registry/lifecycle](intent_registry/lifecycle/README.md), [implementations/python/esoi/structure/intent_registry/record_the_latest_interaction](intent_registry/record_the_latest_interaction/README.md), [implementations/python/esoi/structure/intent_registry/roll_back_a_change](intent_registry/roll_back_a_change/README.md), [implementations/python/esoi/structure/intent_registry/specify_from_code](intent_registry/specify_from_code/README.md), [implementations/python/esoi/structure/intent_registry/template_sync](intent_registry/template_sync/README.md)
+- Specifications beside the code: [implementations/python/esoi/structure/intent_registry](intent_registry/README.md), [implementations/python/esoi/structure/library_adoption](library_adoption/README.md), [implementations/python/esoi/structure/ownership_map](ownership_map/README.md), [implementations/python/esoi/structure/skill_distribution](skill_distribution/README.md), [implementations/python/esoi/structure/structure_budget](structure_budget/README.md), [implementations/python/esoi/structure/structure_check](structure_check/README.md), [implementations/python/esoi/structure/structure_quality](structure_quality/README.md), [implementations/python/esoi/structure/intent_registry/import_existing_material](intent_registry/import_existing_material/README.md), [implementations/python/esoi/structure/intent_registry/interpret_a_request](intent_registry/interpret_a_request/README.md), [implementations/python/esoi/structure/intent_registry/label_cases](intent_registry/label_cases/README.md), [implementations/python/esoi/structure/intent_registry/lifecycle](intent_registry/lifecycle/README.md), [implementations/python/esoi/structure/intent_registry/record_the_latest_interaction](intent_registry/record_the_latest_interaction/README.md), [implementations/python/esoi/structure/intent_registry/review_the_impact_of_a_change](intent_registry/review_the_impact_of_a_change/README.md), [implementations/python/esoi/structure/intent_registry/roll_back_a_change](intent_registry/roll_back_a_change/README.md), [implementations/python/esoi/structure/intent_registry/specify_from_code](intent_registry/specify_from_code/README.md), [implementations/python/esoi/structure/intent_registry/template_sync](intent_registry/template_sync/README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 - Specifications: [intent.csv](intent.csv), [problems.csv](problems.csv), [ideals.csv](ideals.csv)
 - This intent's solutions, problems and ideals are kept in the folders beside the code listed above; `esoi specs where ID` names the file of any specification

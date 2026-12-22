@@ -1,12 +1,12 @@
-# Work toward the next milestone
+# keep_metric_record
 
-**Purpose:** Direct each piece of work to its solution's next priority, and show what it changed.
-
-Breadcrumb: [Top](../../../../../esoi/README.md) > [Pragmatic Optimization](../README.md) > Work toward the next milestone
+Breadcrumb: [Top](../../../../../esoi/README.md) > [Pragmatic Optimization](../README.md) > keep_metric_record
 
 Part of [Pragmatic Optimization](../README.md)
 
 ## [Work toward the next milestone](README.md) ([`keep-metric-record`](SPECS.md#keep-metric-record))
+
+**Purpose:** Direct each piece of work to its solution's next priority, and show what it changed.
 
 **Approach:** Give each piece of work the next milestone of the solution it serves, read that solution's metric independently before and after the work, and keep both readings beside what the worker reports.
 
@@ -41,15 +41,53 @@ The one in use is chosen at the deciding stage of the cascade (see the leaderboa
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-work-toward-the-next-milestone)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
+## [Understand next focus](README.md) ([`understand-next-focus`](SPECS.md#understand-next-focus))
+
+**Purpose:** Direct present attention where it's most useful.
+
+**Approach:** Take the recipient and the intent, find the next milestone of the intent's solutions and the first measurement toward it that this recipient can make, and return it as a solution interface to apply; choose by ESOI's ideals and metric, not by guess.
+
+**Out of scope:** Doing the focus (the recipient does it, through the solution returned); the entry for a person with no intent (start-where-owner-is).
+
+- **Problems:**
+  - **[Next step unknown](../SPECS.md#prob-next-step-unknown):** Whoever should act next, a person or an AI, cannot tell which solution interface to use or which measurement to make toward a milestone, so progress waits for someone to decide it.
+  - **[Progress waits on people](../../SPECS.md#prob-progress-waits-on-people):** Progress stops when no person is attending to it, because knowing what to improve next and whether a change is better depends on a person's instruction and review.
+  - **[Missing root structure](../../SPECS.md#prob-structure-reinvented):** An intention is pursued with no root structure beneath it, so what its owner means, what already exists and has been built toward it, which way of achieving it is best, who depends on each contribution and what must wait for a person are known only as far as someone's attention holds them.
+- **Ideals:**
+  - **[Lasting progress](../../SPECS.md#ideal-lasting-progress):** Progress over time comes from iterating on the same things. What is changed in a way that is useful the next time accumulates, and what is done only for now is done again.
+  - **[Rooted intention](../../SPECS.md#ideal-adoptable-structure):** An intention is fulfilled through the structure beneath it. A foundation that is ready when an intention forms lets effort go to the intention itself, and where it is shared across intents it brings what was learned under the others.
+- **Uses:** [Review the impact of a change](../../structure/intent_registry/review_the_impact_of_a_change/README.md), [Interpret a request](../../structure/intent_registry/interpret_a_request/README.md), [Import existing material](../../structure/intent_registry/import_existing_material/README.md)
+- **Used by:** [Optimize intent](../../README.md)
+- **Entry call:** No entry declared
+- **Selected implementation:** **[esoi next](SPECS.md#understand-next-focusesoi-next):** The command line `esoi next [solution / intent / milestone id]` is the interface: it finds the subject, its first milestone not met, and the first measurement toward it, and prints it, with --json for an AI. No code changes for this specification.
+- **Metric:** **[Measure intent fidelity](SPECS.md#metric-for-understand-next-focus):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
+  - **Formula:** [(measure-intent-fidelity, 1)]
+  - **Measured by:**
+    - **[Measure intent fidelity](../provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
+- Implemented by: [`implementations/python/esoi/optimization/keep_metric_record/next_milestone.py`](next_milestone.py)
+
+### Top implementations of Understand next focus
+
+| Implementation | Result | In use |
+|---|---|---|
+| esoi next (`esoi-next`) | not measured | selected |
+
+*No implementation has a recorded result yet, so the choice is not backed by a measurement.*
+
+**How it is scored:** **[Measure intent fidelity](SPECS.md#metric-for-understand-next-focus)**. Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
+Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
 ## Implementations
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
 | **[Readings Taken by a Program](SPECS.md#keep-metric-recordlibrary-modules)** | `keep-metric-record:library-modules` | A program reads the metric before and after each piece of work and calls no model. Before the work, it finds in the intent specification the solution the request serves and that solution's next milestone, and reads the solution's metric from its latest current result or from an offline run within a time limit. After the work, it reads the metric again, writes both readings to a ledger of its own, and sets them beside what the worker reported. The source of the specification, the means of reading and the ledger are each given to it, so each can be replaced alone. | [`interface.py`](interface.py) | selected | [Search specifications](../../understanding/spec_search/README.md), [Compare implementations by metric](../leaderboard/README.md), [Check result freshness](../when_metrics_are_run/know_what_a_result_measures/README.md), [Measure implementations on real cases](../measurement_harness/README.md), [Run metrics when they can change a decision](../when_metrics_are_run/README.md) |
+| **[esoi next](SPECS.md#understand-next-focusesoi-next)** | `understand-next-focus:esoi-next` | The command line `esoi next [solution / intent / milestone id]` is the interface: it finds the subject, its first milestone not met, and the first measurement toward it, and prints it, with --json for an AI. No code changes for this specification. | [`next_milestone.py`](next_milestone.py) | selected | [Review the impact of a change](../../structure/intent_registry/review_the_impact_of_a_change/README.md), [Interpret a request](../../structure/intent_registry/interpret_a_request/README.md), [Import existing material](../../structure/intent_registry/import_existing_material/README.md) |
 
 ## Metrics
 
 - **[Measure implementations on real cases](SPECS.md#metric-for-work-toward-the-next-milestone):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `live_record`, 67 of 67 cases)
+- **[Measure intent fidelity](SPECS.md#metric-for-understand-next-focus):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
 
 ## Where to go next
 

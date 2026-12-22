@@ -36,7 +36,7 @@ Part of [Structure Tools](../README.md)
   - **Measured by:**
     - **[Measure implementations on real cases](../../optimization/measurement_harness/README.md):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
       - **Parameters:** Cases: an intent's solutions with the two places a person starts from, what is built and the intent's entry, and the number of steps allowed. Pass rule: a solution passes when its specification is found within the steps allowed from both starts and is kept in one place only; arrangements compete on the share passed. Ensures: Ensures anyone working on a part of an intent reaches the specification of that part, and from any specification reaches what fulfills it. Limits: At the offline tier it reads only what an arrangement shows, so whether a person finds a specification sooner, and whether they can tell whose words it holds, are seen only in the tiers where readers look. A specification can be reached and still be wrong.
-- Implemented by: [`esoi/COMPONENTS.md`](../../../../../esoi/COMPONENTS.md), [`esoi/ROOTS.md`](../../../../../esoi/ROOTS.md), [`esoi/components.csv`](../../../../../esoi/components.csv), [`esoi/considerations.csv`](../../../../../esoi/considerations.csv), [`esoi/esoi_template.csv`](../../../../../esoi/esoi_template.csv), [`esoi/metric-run-policy.md`](../../../../../esoi/metric-run-policy.md), [`esoi/network.md`](../../../../../esoi/network.md), [`esoi/roots.csv`](../../../../../esoi/roots.csv) and 135 more
+- Implemented by: [`esoi/COMPONENTS.md`](../../../../../esoi/COMPONENTS.md), [`esoi/ROOTS.md`](../../../../../esoi/ROOTS.md), [`esoi/components.csv`](../../../../../esoi/components.csv), [`esoi/considerations.csv`](../../../../../esoi/considerations.csv), [`esoi/esoi_template.csv`](../../../../../esoi/esoi_template.csv), [`esoi/metric-run-policy.md`](../../../../../esoi/metric-run-policy.md), [`esoi/network.md`](../../../../../esoi/network.md), [`esoi/roots.csv`](../../../../../esoi/roots.csv) and 136 more
 
 ### Top implementations of Hold intent specifications
 
@@ -86,10 +86,14 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## One level below
 
+- **[Import existing material](import_existing_material/README.md)** (solution with implementations): Bring what already exists into an intent as material to specify from, without writing specifications for the owner.
+- **[Retrofit an existing project](import_existing_material/README.md)** (solution with implementations): Give a project that is already built the minimum structure to start applying ESOI, without guessing what its parts are for.
+- **[Interpret a request](interpret_a_request/README.md)** (solution with implementations): Take a request in the person's own words to the act or solution it means, without ESOI reading the words.
 - **[Label cases](label_cases/README.md)** (solution with implementations): Let the people who know say what is right in a metric's cases, apart from the labels written first.
 - **[Retire a specification](lifecycle/README.md)** (solution with implementations): Let a specification that is no longer wanted, or is a duplicate, leave use without losing why.
 - **[Override a selection](lifecycle/README.md)** (solution with implementations): Let the owner choose an implementation the metric did not select, and keep the choice and why.
 - **[Record the latest interaction](record_the_latest_interaction/README.md)** (solution with implementations): Keep what was last offered to a person, and what became of it, so nothing is asked twice and one authorized answer closes an act for everyone.
+- **[Review the impact of a change](review_the_impact_of_a_change/README.md)** (solution with implementations): Make sure what depends on a specification is looked at when it changes.
 - **[Roll back a change](roll_back_a_change/README.md)** (solution with implementations): Put a specification back to what it said before a person's change, with why recorded.
 - **[Derive facts from what is built](specify_from_code/README.md)** (solution with implementations): Spare those who specify an intent from restating what is already stated by what is built.
 - **[Follow the specification template](template_sync/README.md)** (solution with implementations): Keep every specification true to the specification templates as their author refines them.

@@ -6,7 +6,15 @@ Breadcrumb: [Top](../../../../esoi/README.md) > Pragmatic Optimization
 
 This sub-intent is an implementation of the solution `optimize-intent` of its parent intent [`esoi`](../../../../esoi/README.md).
 
-Opportunities: Because the same tools serve any system, what one system learns could serve every other: a metric refined by one intent owner, or an alternative measured in one project, could become the starting point wherever a like solution appears. Optimization could also reach beyond software to anything a metric can represent, such as a way of teaching or what an organization offers.
+**Opportunities:** Because the same tools serve any system, what one system learns could serve every other: a metric refined by one intent owner, or an alternative measured in one project, could become the starting point wherever a like solution appears. Optimization could also reach beyond software to anything a metric can represent, such as a way of teaching or what an organization offers.
+
+**Description [human]:** An open-source library of automation tools and documentation, applicable to any system and intent. For each solution it keeps one authoritative metric, runs the metric's cascading tiers from least to most costly, and automatically selects the implementation with the best value, so all who depend on the solution benefit by default. Metrics are themselves solutions in their own intent hierarchy, reused through parameters and improved to better represent the intent owner. Exploration draws on systematic diversity of consideration and perspective and is weighed against the intention at hand, with immediate improvement placed before further measurement. ESOI specifications are displayed for people, and their corrections are tracked.
+
+**Advantages [human]:** The library tools enable use of the same tools by any system and intent. Because it's an open-source repository, many people can contribute and benefit. The automation tools and associated documentation make it efficient for AI to continuously iterate on a human intent, while ensuring ESOI is appropriately applied. The automated display of ESOI specifications and tracking of human corrections facilitates human intervention.
+
+**Disadvantages [human]:** It pursues whatever the metric says, so a metric that misrepresents the owner is optimized just as faithfully. Its automation reaches only what a program can run; elsewhere a person applies the documentation by hand. A project must adopt the library's conventions and specification layout before it benefits.
+
+**Artifacts [human]:** [implementations/python/esoi/optimization/flow.py::OptimizationFlow](flow.py) | the entry that calls each tool in turn; [implementations/python/esoi/optimization/](.) | the tools themselves, one folder per solution; $ esoi run | measures one implementation on a solution's cases; $ esoi leaderboard | ranks the implementations of each solution; $ esoi cascade | shows a metric's tiers and what to run next; $ esoi select | shows or switches the implementation in use; [docs/how-to/](../../../../docs/how-to) | how each tool is applied; `esoi.run("optimize-intent", ".")` | the call from code that returns the report of each tool
 
 ## How the solutions fit together
 
@@ -61,6 +69,7 @@ Each solution as a function call: inputs by position, parameters by name, output
 ```python
 alternative_ideas = alternative_exploration(solution_specification, implementations, known_results, perspectives=perspectives, stopping_gain=stopping_gain)
 before_work, after_work = keep_metric_record(work_request, intent_specification, kept_results, work_and_request=work_and_request, metric_reading_means=metric_reading_means, reading_time_limit=reading_time_limit)
+next_focus = understand_next_focus(recipient, intent, current_focus, scope=scope)
 standings = leaderboard(kept_results, metric_tiers, idea_ratings, project_lead_requirement=project_lead_requirement, caller_sufficient_tier=caller_sufficient_tier)
 result, case_outcomes, passed_share, passed_range, balanced_score, held_out_passed_share, kind_shares, repeat_agreement, gate_failures = measurement_harness(cases, scorer, implementation, services, cases=cases, pass_rule=pass_rule, gates=gates, held_out_cases=held_out_cases, repeats=repeats, spend_limit=spend_limit, weights=weights, cost_budget=cost_budget, time_budget=time_budget, implementation=implementation)
 goals = plan_toward_a_milestone_in_periods(milestone, readings, periods=periods, division=division)
@@ -90,11 +99,11 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
 - **[Selection follows any lead](SPECS.md#prob-any-lead-replaces-the-selected-arm):** The selected implementation is replaced on any lead, whether or not the lead is beyond chance or worth what the change costs those who depend on the solution.
 - **[Metric measures a stand-in](SPECS.md#prob-metric-measures-a-stand-in):** A metric's result does not move with what its intent owner values, so an implementation can score higher without serving the owner better.
 - **[Unaccounted improvement](SPECS.md#prob-improvement-unaccounted):** Work to improve an implementation begins without knowing which priority it should serve, and ends without knowing what it changed in the metric it was meant to raise.
+- **[Next step unknown](SPECS.md#prob-next-step-unknown):** Whoever should act next, a person or an AI, cannot tell which solution interface to use or which measurement to make toward a milestone, so progress waits for someone to decide it.
 - **[Narrow exploration](alternative_exploration/SPECS.md#prob-alternatives-unconsidered):** The alternatives compared for a solution are those its contributors already know, so a better way that lies in another field, perspective or method goes unproposed.
 - **[Measurement of a copy](measurement_harness/SPECS.md#prob-evaluation-detached-from-shipped-code):** What is measured is a copy, a part or an earlier form of an implementation, and not the implementation as it is truly used.
 - **[Best implementation not in use](promote_the_winner/SPECS.md#prob-winner-not-adopted):** An implementation that its solution's metric shows to be better than the selected one is not put into use.
-- **[Measurement at the wrong time](when_metrics_are_run/SPECS.md#prob-metrics-run-at-the-wrong-time):** A metric is run where what it would teach is worth less than its cost, or is not run where a decision depends on what it would teach.
-- and 1 more: all 11 are in [when_metrics_are_run/know_what_a_result_measures/SPECS.md](when_metrics_are_run/know_what_a_result_measures/SPECS.md#problems)
+- and 2 more: all 12 are in [when_metrics_are_run/SPECS.md](when_metrics_are_run/SPECS.md#problems)
 
 **Ideals**
 
@@ -154,6 +163,30 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
   - **Measured by:**
     - **[Measure implementations on real cases](measurement_harness/README.md):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
       - **Parameters:** Cases: pieces of work, each with the solution and next priority it belongs to and the value its metric truly had before and after. Pass rule: a piece of work passes when it was given the right solution and next priority and the readings kept before and after it are the values the metric truly had. Ensures: Ensures every piece of work is directed to its solution's next priority, and that its effect on the solution's metric is known independently of whoever did the work. Limits: It sees whether the right metric was read rightly, not whether the work was worth doing. A metric too costly to read at once leaves a piece of work with one reading or none, which counts against the share although nothing went wrong. A difference between two readings may have a cause other than the work.
+
+### [Understand next focus](keep_metric_record/README.md) ([`understand-next-focus`](keep_metric_record/SPECS.md#understand-next-focus))
+
+**Purpose:** Direct present attention where it's most useful.
+
+**Approach:** Take the recipient and the intent, find the next milestone of the intent's solutions and the first measurement toward it that this recipient can make, and return it as a solution interface to apply; choose by ESOI's ideals and metric, not by guess.
+
+**Out of scope:** Doing the focus (the recipient does it, through the solution returned); the entry for a person with no intent (start-where-owner-is).
+
+- **Problems:**
+  - **[Next step unknown](SPECS.md#prob-next-step-unknown):** Whoever should act next, a person or an AI, cannot tell which solution interface to use or which measurement to make toward a milestone, so progress waits for someone to decide it.
+  - **[Progress waits on people](../SPECS.md#prob-progress-waits-on-people):** Progress stops when no person is attending to it, because knowing what to improve next and whether a change is better depends on a person's instruction and review.
+  - **[Missing root structure](../SPECS.md#prob-structure-reinvented):** An intention is pursued with no root structure beneath it, so what its owner means, what already exists and has been built toward it, which way of achieving it is best, who depends on each contribution and what must wait for a person are known only as far as someone's attention holds them.
+- **Ideals:**
+  - **[Lasting progress](../SPECS.md#ideal-lasting-progress):** Progress over time comes from iterating on the same things. What is changed in a way that is useful the next time accumulates, and what is done only for now is done again.
+  - **[Rooted intention](../SPECS.md#ideal-adoptable-structure):** An intention is fulfilled through the structure beneath it. A foundation that is ready when an intention forms lets effort go to the intention itself, and where it is shared across intents it brings what was learned under the others.
+- **Uses:** [Review the impact of a change](../structure/intent_registry/review_the_impact_of_a_change/README.md), [Interpret a request](../structure/intent_registry/interpret_a_request/README.md), [Import existing material](../structure/intent_registry/import_existing_material/README.md)
+- **Used by:** [Optimize intent](../README.md)
+- **Entry call:** No entry declared
+- **Selected implementation:** **[esoi next](keep_metric_record/SPECS.md#understand-next-focusesoi-next):** The command line `esoi next [solution / intent / milestone id]` is the interface: it finds the subject, its first milestone not met, and the first measurement toward it, and prints it, with --json for an AI. No code changes for this specification.
+- **Metric:** **[Measure intent fidelity](keep_metric_record/SPECS.md#metric-for-understand-next-focus):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
+  - **Formula:** [(measure-intent-fidelity, 1)]
+  - **Measured by:**
+    - **[Measure intent fidelity](provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
 
 ### [Compare implementations by metric](leaderboard/README.md) ([`leaderboard`](leaderboard/SPECS.md#leaderboard))
 
@@ -589,6 +622,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - **[Measuring Solutions](provide_measuring_solutions/measuring/README.md)** (sub-intent): Every metric applies a measuring solution with its own parameters, and no measure is written twice.
 - **[Explore alternatives](alternative_exploration/README.md)** (solution with implementations): Widen the alternatives compared for a solution beyond what its contributors already know.
 - **[Work toward the next milestone](keep_metric_record/README.md)** (solution with implementations): Direct each piece of work to its solution's next priority, and show what it changed.
+- **[Understand next focus](keep_metric_record/README.md)** (solution with implementations): Direct present attention where it's most useful.
 - **[Compare implementations by metric](leaderboard/README.md)** (solution with implementations and parts below it): Determine the best implementation of each solution by its metric.
 - **[Measure implementations on real cases](measurement_harness/README.md)** (solution with implementations and parts below it): Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 - **[Plan toward a milestone in periods](plan_in_periods/README.md)** (solution with implementations): Show what to reach in each period, from now until a milestone is due.

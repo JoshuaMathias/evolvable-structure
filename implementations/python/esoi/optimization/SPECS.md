@@ -47,6 +47,8 @@
 - [implementation-selection](../runtime/implementation_selection/SPECS.md#implementation-selection) (Select implementations by context)
 - [spec-search](../understanding/spec_search/SPECS.md#spec-search) (Search specifications)
 
+> Not filled in (add a line such as `**Definitions:** text` to fill one): Definitions.
+
 ## Problems
 
 ### prob-measurements-untrusted
@@ -251,6 +253,29 @@
 - [prob-progress-waits-on-people](../SPECS.md#prob-progress-waits-on-people) (Progress waits on people)
 
 > Not filled in (add a line such as `**Parent ideal ids:** text` to fill one): Parent ideal ids.
+
+### prob-next-step-unknown
+
+<!-- esoi-base: name=f9fc6336 description=3529553f who_has_it=462b20c3 significance=4b4ed717 solution_ids=5bb54ed3 ideal_ids=7e43951a parent_problem_ids=38c8dced -->
+
+**Name:** Next step unknown
+
+**Description:** Whoever should act next, a person or an AI, cannot tell which solution interface to use or which measurement to make toward a milestone, so progress waits for someone to decide it.
+
+**Who has it:** Intent owners, and the people and AI who act for them.
+
+**Significance:** On one extreme, an open list of options leaves the choice to whoever asks; on the other, one step is fixed that no longer serves the intent when its situation changes.
+
+**Solution ids:**
+- [understand-next-focus](keep_metric_record/SPECS.md#understand-next-focus) (Understand next focus)
+
+**Ideal ids:**
+- [ideal-self-evolving-structure](../SPECS.md#ideal-self-evolving-structure) (Self-sustaining progress)
+
+**Parent problem ids:**
+- [prob-progress-waits-on-people](../SPECS.md#prob-progress-waits-on-people) (Progress waits on people)
+
+> Not filled in (add a line such as `**Impediment:** text` to fill one): Impediment, Constraints, Workarounds, Parent ideal ids.
 
 ## Ideals
 

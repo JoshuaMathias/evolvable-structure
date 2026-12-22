@@ -44,6 +44,8 @@
 - [implementation-selection](../runtime/implementation_selection/SPECS.md#implementation-selection) (Select implementations by context)
 - [leaderboard](../optimization/leaderboard/SPECS.md#leaderboard) (Compare implementations by metric)
 
+> Not filled in (add a line such as `**Definitions:** text` to fill one): Definitions.
+
 ## Problems
 
 ### prob-purposeless-oversized-code
@@ -79,7 +81,7 @@
 
 ### prob-change-reach-unknown
 
-<!-- esoi-base: name=12e62cb0 description=bda97815 who_has_it=0650d07f significance=90f92893 impediment=50e04790 constraints=d1c6891e workarounds=5cc130b6 solution_ids=c347fb6a ideal_ids=357834a0 parent_problem_ids=0b42a250 -->
+<!-- esoi-base: name=12e62cb0 description=bda97815 who_has_it=0650d07f significance=90f92893 impediment=50e04790 constraints=d1c6891e workarounds=5cc130b6 solution_ids=ac913084 ideal_ids=357834a0 parent_problem_ids=0b42a250 -->
 
 **Name:** Reach of a change unknown
 
@@ -99,6 +101,7 @@
 - [intent-registry](intent_registry/SPECS.md#intent-registry) (Hold intent specifications)
 - [ownership-map](ownership_map/SPECS.md#ownership-map) (Map parts to purposes)
 - [evaluate-a-condition](intent_registry/SPECS.md#evaluate-a-condition) (Evaluate a condition)
+- [review-the-impact-of-a-change](intent_registry/review_the_impact_of_a_change/SPECS.md#review-the-impact-of-a-change) (Review the impact of a change)
 
 **Ideal ids:**
 - [ideal-lasting-progress](../SPECS.md#ideal-lasting-progress) (Lasting progress)
@@ -107,6 +110,53 @@
 - [prob-work-does-not-last](../SPECS.md#prob-work-does-not-last) (Short-lived work)
 
 > Not filled in (add a line such as `**Parent ideal ids:** text` to fill one): Parent ideal ids.
+
+### prob-existing-material-retyped
+
+<!-- esoi-base: name=6255ce9b description=839841d1 who_has_it=56b7074d significance=35031c28 solution_ids=f811a3f1 ideal_ids=82e33341 parent_problem_ids=db1e4c34 -->
+
+**Name:** Existing material retyped
+
+**Description:** An owner or a project already has documents, folders and files that say what is wanted, and without a way in they are retyped as specifications by hand, so the structure is started late or not at all.
+
+**Who has it:** Intent owners and projects that began before they applied ESOI.
+
+**Significance:** On one extreme, nothing is brought in and the owner starts from nothing, repeating what already exists; on the other, material is turned into specifications without the owner saying what it is for, and the structure states what nobody meant.
+
+**Solution ids:**
+- [import-existing-material](intent_registry/import_existing_material/SPECS.md#import-existing-material) (Import existing material)
+- [retrofit-an-existing-project](intent_registry/import_existing_material/SPECS.md#retrofit-an-existing-project) (Retrofit an existing project)
+
+**Ideal ids:**
+- [ideal-adoptable-structure](../SPECS.md#ideal-adoptable-structure) (Rooted intention)
+
+**Parent problem ids:**
+- [prob-structure-reinvented](../SPECS.md#prob-structure-reinvented) (Missing root structure)
+
+> Not filled in (add a line such as `**Impediment:** text` to fill one): Impediment, Constraints, Workarounds, Parent ideal ids.
+
+### prob-request-reaches-no-act
+
+<!-- esoi-base: name=ddb9eb68 description=749b3b4c who_has_it=0ed8cc76 significance=4958c239 solution_ids=73f7580f ideal_ids=82e33341 parent_problem_ids=38c8dced -->
+
+**Name:** Request reaches no act
+
+**Description:** A person says what they want in their own words, and the same request worded another way lands somewhere else or nowhere, because nothing connects the words to the act or solution that serves it.
+
+**Who has it:** Intent owners and the AI that serve them.
+
+**Significance:** On one extreme, only exact commands work and the people who do not know them are stopped; on the other, software guesses at the meaning of words and acts on a wrong reading.
+
+**Solution ids:**
+- [interpret-a-request](intent_registry/interpret_a_request/SPECS.md#interpret-a-request) (Interpret a request)
+
+**Ideal ids:**
+- [ideal-adoptable-structure](../SPECS.md#ideal-adoptable-structure) (Rooted intention)
+
+**Parent problem ids:**
+- [prob-progress-waits-on-people](../SPECS.md#prob-progress-waits-on-people) (Progress waits on people)
+
+> Not filled in (add a line such as `**Impediment:** text` to fill one): Impediment, Constraints, Workarounds, Parent ideal ids.
 
 ## Ideals
 

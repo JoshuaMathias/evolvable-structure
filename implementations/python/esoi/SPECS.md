@@ -64,9 +64,9 @@
 - [ensure-structure](#ensure-structure) (Ensure structure)
 - [start-where-owner-is](ui/start_where_owner_is/SPECS.md#start-where-owner-is) (Start where the owner is)
 - [specify-integrated-self](ui/start_where_owner_is/SPECS.md#specify-integrated-self) (Specify an integrated self)
-- [understand-next-focus](#understand-next-focus) (Understand next focus)
-- [import-existing-material](#import-existing-material) (Import existing material)
-- [retrofit-an-existing-project](#retrofit-an-existing-project) (Retrofit an existing project)
+- [understand-next-focus](optimization/keep_metric_record/SPECS.md#understand-next-focus) (Understand next focus)
+- [import-existing-material](structure/intent_registry/import_existing_material/SPECS.md#import-existing-material) (Import existing material)
+- [retrofit-an-existing-project](structure/intent_registry/import_existing_material/SPECS.md#retrofit-an-existing-project) (Retrofit an existing project)
 
 **Ideal ids:**
 - [ideal-adoptable-structure](#ideal-adoptable-structure) (Rooted intention)
@@ -191,8 +191,8 @@
 - [optimize-intent](#optimize-intent) (Optimize intent)
 - [structure-check](structure/structure_check/SPECS.md#structure-check) (Check the structure rules)
 - [apply-framework](#apply-framework) (Apply the framework)
-- [understand-next-focus](#understand-next-focus) (Understand next focus)
-- [interpret-a-request](#interpret-a-request) (Interpret a request)
+- [understand-next-focus](optimization/keep_metric_record/SPECS.md#understand-next-focus) (Understand next focus)
+- [interpret-a-request](structure/intent_registry/interpret_a_request/SPECS.md#interpret-a-request) (Interpret a request)
 
 **Ideal ids:**
 - [ideal-review-by-metric](#ideal-review-by-metric) (Optimized human value)
@@ -297,7 +297,7 @@
 - [consumer-check](runtime/consumer_check/SPECS.md#consumer-check) (Verify dependent systems)
 - [ensure-structure](#ensure-structure) (Ensure structure)
 - [reuse-outputs](runtime/reuse_outputs/SPECS.md#reuse-outputs) (Reuse unchanged outputs)
-- [review-the-impact-of-a-change](#review-the-impact-of-a-change) (Review the impact of a change)
+- [review-the-impact-of-a-change](structure/intent_registry/review_the_impact_of_a_change/SPECS.md#review-the-impact-of-a-change) (Review the impact of a change)
 
 **Ideal ids:**
 - [ideal-effortless-substitution](#ideal-effortless-substitution) (Scaled value)
@@ -374,7 +374,7 @@
 
 ### ideal-adoptable-structure
 
-<!-- esoi-base: name=0ba4dbb8 principle=b2c01d03 state_description=45a525c4 hints_of_measurement=735c0126 problem_ids=9c12ed96 solution_ids=aaf83805 -->
+<!-- esoi-base: name=0ba4dbb8 principle=b2c01d03 state_description=45a525c4 hints_of_measurement=735c0126 problem_ids=5f3c4cf0 solution_ids=aaf83805 -->
 
 **Name:** Rooted intention
 
@@ -387,16 +387,18 @@
 **Problem ids:**
 - [prob-structure-reinvented](#prob-structure-reinvented) (Missing root structure)
 - [prob-others-cannot-adopt](standards/the_standard/SPECS.md#prob-others-cannot-adopt) (Framework bound to its author)
+- [prob-existing-material-retyped](structure/SPECS.md#prob-existing-material-retyped) (Existing material retyped)
+- [prob-request-reaches-no-act](structure/SPECS.md#prob-request-reaches-no-act) (Request reaches no act)
 
 **Solution ids:**
 - [apply-framework](#apply-framework) (Apply the framework)
 - [the-standard](standards/the_standard/SPECS.md#the-standard) (Convey framework guidance)
 - [start-where-owner-is](ui/start_where_owner_is/SPECS.md#start-where-owner-is) (Start where the owner is)
 - [specify-integrated-self](ui/start_where_owner_is/SPECS.md#specify-integrated-self) (Specify an integrated self)
-- [understand-next-focus](#understand-next-focus) (Understand next focus)
-- [interpret-a-request](#interpret-a-request) (Interpret a request)
-- [import-existing-material](#import-existing-material) (Import existing material)
-- [retrofit-an-existing-project](#retrofit-an-existing-project) (Retrofit an existing project)
+- [understand-next-focus](optimization/keep_metric_record/SPECS.md#understand-next-focus) (Understand next focus)
+- [interpret-a-request](structure/intent_registry/interpret_a_request/SPECS.md#interpret-a-request) (Interpret a request)
+- [import-existing-material](structure/intent_registry/import_existing_material/SPECS.md#import-existing-material) (Import existing material)
+- [retrofit-an-existing-project](structure/intent_registry/import_existing_material/SPECS.md#retrofit-an-existing-project) (Retrofit an existing project)
 
 > Not filled in (add a line such as `**Parent ideal ids:** text` to fill one): Parent ideal ids.
 
@@ -421,10 +423,10 @@
 **Solution ids:**
 - [ensure-structure](#ensure-structure) (Ensure structure)
 - [apply-framework](#apply-framework) (Apply the framework)
-- [understand-next-focus](#understand-next-focus) (Understand next focus)
+- [understand-next-focus](optimization/keep_metric_record/SPECS.md#understand-next-focus) (Understand next focus)
 - [run-a-solution-flow](runtime/run_a_solution_flow/SPECS.md#run-a-solution-flow) (Run a solution flow)
 - [record-the-latest-interaction](structure/intent_registry/record_the_latest_interaction/SPECS.md#record-the-latest-interaction) (Record the latest interaction)
-- [review-the-impact-of-a-change](#review-the-impact-of-a-change) (Review the impact of a change)
+- [review-the-impact-of-a-change](structure/intent_registry/review_the_impact_of_a_change/SPECS.md#review-the-impact-of-a-change) (Review the impact of a change)
 - [roll-back-a-change](structure/intent_registry/roll_back_a_change/SPECS.md#roll-back-a-change) (Roll back a change)
 
 **Parent ideal ids:**
@@ -488,7 +490,7 @@
 
 ### ideal-self-evolving-structure
 
-<!-- esoi-base: name=18fa4c82 principle=ca1cc6d0 state_description=9d809ea3 hints_of_measurement=48367bb5 problem_ids=38c8dced solution_ids=27ff4f14 parent_ideal_ids=82e33341 -->
+<!-- esoi-base: name=18fa4c82 principle=ca1cc6d0 state_description=9d809ea3 hints_of_measurement=48367bb5 problem_ids=af9e5365 solution_ids=27ff4f14 parent_ideal_ids=82e33341 -->
 
 **Name:** Self-sustaining progress
 
@@ -500,6 +502,7 @@
 
 **Problem ids:**
 - [prob-progress-waits-on-people](#prob-progress-waits-on-people) (Progress waits on people)
+- [prob-next-step-unknown](optimization/SPECS.md#prob-next-step-unknown) (Next step unknown)
 
 **Solution ids:**
 - [ensure-structure](#ensure-structure) (Ensure structure)
@@ -973,302 +976,6 @@
 
 > Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Effects, Usage notes, Application question, Parent problem ids, Parent ideal ids, Governs metric ids.
 
-### understand-next-focus
-
-<!-- esoi-base: name=ac3abcb3 approach=40800dcd purpose=10b23abc description=55b8dfcc out_of_scope=24f6e30e measures_of_success=39733653 milestones=ead9b0bd knowledge=e6b23920 parameters=38f71004 inputs=3e34f899 outputs=641c35cd effects=436e9d2b problem_ids=acb0441c ideal_ids=26a989c7 metric_ids=b1f8e4ae implementations=b4a4c2f9 selected=b4a4c2f9 authoritative_metric_id=b1f8e4ae milestones_sentence=695a5fa1 -->
-
-> Chosen now: [esoi next](#understand-next-focusesoi-next) (it is the one selected).
-
-**Name:** Understand next focus
-
-**Approach:** Take the recipient and the intent, find the next milestone of the intent's solutions and the first measurement toward it that this recipient can make, and return it as a solution interface to apply; choose by ESOI's ideals and metric, not by guess.
-
-**Purpose:** Direct present attention where it's most useful.
-
-**Description:** Whoever needs to know what to do next, a person or an AI, should get it by asking for the next step, and the answer is always a solution interface or a measurement to make, never an open list of options. Whose intent is served and who acts on it are different, so a request names the recipient whose attention is directed and, separately, the intent the focus advances, and the same interface answers what the owner should focus on and what an actor should focus on to advance the owner's intent. A person with no intent yet asks through the entry question of start-where-owner-is. `esoi next` is its command line.
-
-**Out of scope:** Doing the focus (the recipient does it, through the solution returned); the entry for a person with no intent (start-where-owner-is).
-
-**Measures of success:** The share of requests for a next focus in which the recipient judges the focus returned to be the best use of their attention for the intent named, for humans and for AIs.
-
-**Milestones:**
-- thirty-asks [metric=metric-understand-next-focus@tier-4]
-  - **Sentence:** Tier 4 of Next focus on 30 requests, for humans and for AIs.
-
-**Knowledge:**
-- The focus a person or AI has now may itself be suboptimal, so it is optional context for deciding the next focus and never the starting point or the answer. *(perspective; ChatGPT conversation shared by Joshua, 2026-12-19)* <!-- k-understand-next-focus-1 -->
-- Whose intent is served and who acts on it are different questions, so a request for a next focus names both and does not fold them into one. *(perspective; ChatGPT conversation shared by Joshua, 2026-12-19)* <!-- k-understand-next-focus-2 -->
-- What is next to focus on differs for an AI and a human: the same intent has next foci that suit what each can do, so the answer depends on who is to act. *(perspective; ChatGPT conversation shared by Joshua, 2026-12-19)* <!-- k-understand-next-focus-3 -->
-- The same solution can answer both 'what should the owner focus on' and 'what should the actor focus on to advance the owner's intent', so one interface serves both and they are not two solutions. *(perspective; ChatGPT conversation shared by Joshua, 2026-12-19)* <!-- k-understand-next-focus-4 -->
-- Compared against the ideals of Understand next focus (Rooted intention: every focus traces to an intent; Lasting progress: the answer holds when someone else acts) and its metric (the recipient judges the focus best for them): intent owner alone fails when an AI or another person acts; person alone leaves open whether it means the owner or the actor; actor alone loses whose intent the focus advances, so it is not rooted; a recipient with the intent as a separate input answers both questions with one interface. The recipient is written type or type:name; it is separate from the perspective parameter of measure-by-perspective, which says from which perspective a measure is applied. Chosen: recipient plus intent as separate inputs. *(best guess; the AI that wrote it, comparing the four candidate inputs against the ideals and the metric of this solution; for the author to confirm. The author's notes of 2026-12-18 name the input focuser (an intent owner, an actor of a solution, or both))* <!-- k-understand-next-focus-5 -->
-- The intent owner serves as a perspective, which the specifications represent: what the owner wants is held in the intent's specifications and the focus is judged against them. A metric can be applied from that perspective. *(perspective; Joshua, 2026-12-19)* <!-- k-understand-next-focus-6 -->
-- The actor serves as someone responsible for improving results on a metric, so the actor's focus is on measurable results; an actor is one perspective a metric can be applied from. *(perspective; Joshua, 2026-12-19)* <!-- k-understand-next-focus-7 -->
-- Both the owner's perspective and the actor's involve creativity, but they are a different type of focus: the owner's is on what is wanted, the actor's on what moves a measure. *(perspective; Joshua, 2026-12-19)* <!-- k-understand-next-focus-8 -->
-
-**Parameters:** scope (the areas of attention or projects considered; the whole person by default)
-
-**Inputs:**
-- recipient (whose attention is directed and who acts, written type or type:name, for example ai, human or a named person; an intent owner by default)
-- intent (whose intent the focus advances, separate from the recipient; optional, the recipient's own intents by default)
-- current_focus (optional context only: what the recipient focuses on now, which may itself be suboptimal)
-
-**Outputs:** next_focus (the solution interface to apply, or the measurement to make, that is best for the recipient and the intent)
-
-**Effects:** None: it reads the specifications and returns a focus; the recipient does the act.
-
-**Problem ids:**
-- [prob-progress-waits-on-people](#prob-progress-waits-on-people) (Progress waits on people)
-- [prob-structure-reinvented](#prob-structure-reinvented) (Missing root structure)
-
-**Ideal ids:**
-- [ideal-lasting-progress](#ideal-lasting-progress) (Lasting progress)
-- [ideal-adoptable-structure](#ideal-adoptable-structure) (Rooted intention)
-
-**Metric ids:**
-- [metric-understand-next-focus](#metric-for-understand-next-focus)
-
-**Implementations:**
-- [esoi-next](#understand-next-focusesoi-next) (esoi next)
-
-**Selected:** [esoi-next](#understand-next-focusesoi-next) (esoi next)
-
-**Authoritative metric id:** [metric-understand-next-focus](#metric-for-understand-next-focus)
-
-> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
-
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Usage notes, Application question, Interface name, Parent problem ids, Parent ideal ids, Governs metric ids.
-
-### interpret-a-request
-
-<!-- esoi-base: name=d58d4e15 approach=1cf52018 purpose=903ffc29 description=1c7a2fac out_of_scope=5b0b2131 measures_of_success=71e486ba milestones=ddd9ee1c parameters=45c21090 inputs=9ef1b1e9 outputs=be1adee7 effects=7536ee86 application_question=e5dc2159 problem_ids=38c8dced ideal_ids=82e33341 metric_ids=ac9f14e8 implementations=d8a59809 authoritative_metric_id=ac9f14e8 milestones_sentence=39999155 -->
-
-> Chosen now: [One question with the candidates as commands](#interpret-a-requestquestion-with-commands) (it is the one selected).
-
-**Name:** Interpret a request
-
-**Approach:** Give the text and the candidates to the caller's classifier, accept only an answer that names a candidate, and otherwise ask one question whose choices are exact commands.
-
-**Purpose:** Take a request in the person's own words to the act or solution it means, without ESOI reading the words.
-
-**Description:** A person says what they want in their own words, and the same request worded another way should reach the same place. ESOI does not read the words: it hands the text, with the candidates (the acts open for the person, and the intents and solutions of the project as ids, names and purposes), to a classifier the caller supplies and records which arm answered. With no classifier, or when the classifier is a paid one that was not approved, or its answer names nothing offered, it asks one question with every candidate as an exact command, which reads nothing of the words.
-
-**Out of scope:** Understanding the words (the classifier's), and doing what the request asks (the chosen act's).
-
-**Measures of success:** The share of requests that reach the act the person meant, and the share of reworded requests that reach the same one as the first wording.
-
-**Milestones:**
-- model-free-question
-  - **Sentence:** A request worded two ways gets the same question, with every candidate as an exact command.
-- classifier-arm
-  - **Sentence:** A caller's classifier chooses among the candidates and its arm is recorded.
-
-**Parameters:**
-- classifier (module:function named by ESOI_CLASSIFIER; none by default)
-- paid_ok (a classifier declared PAID = True is refused without it)
-
-**Inputs:**
-- person (an opaque key supplied by the caller)
-- text (the person's words)
-- candidates (the open acts, and the intents and solutions, as ids, names, purposes and commands)
-
-**Outputs:**
-- chosen (a candidate and its command) or question (the candidates as exact commands)
-- arm (which arm answered)
-
-**Effects:** Writes one line to the person's interaction record: when, the arm, what it chose and a digest of the text (not the text).
-
-**Application question:** Which of these do you mean?
-
-**Problem ids:**
-- [prob-progress-waits-on-people](#prob-progress-waits-on-people) (Progress waits on people)
-
-**Ideal ids:**
-- [ideal-adoptable-structure](#ideal-adoptable-structure) (Rooted intention)
-
-**Metric ids:**
-- [metric-interpret-a-request](#metric-for-interpret-a-request)
-
-**Implementations:**
-- [question-with-commands](#interpret-a-requestquestion-with-commands) (One question with the candidates as commands)
-
-**Authoritative metric id:** [metric-interpret-a-request](#metric-for-interpret-a-request)
-
-> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
-
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Usage notes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
-
-### review-the-impact-of-a-change
-
-<!-- esoi-base: name=ce4777be approach=b0b85cae purpose=41da53d4 description=0bd9a281 out_of_scope=03d58f44 measures_of_success=ea1095e0 milestones=3fc90efc parameters=0c5467d2 inputs=5baff6d2 outputs=044e70a3 effects=ae2da795 application_question=250c6917 problem_ids=278041e9 ideal_ids=357834a0 metric_ids=580f354e implementations=3be59171 authoritative_metric_id=580f354e milestones_sentence=271dec79 -->
-
-> Chosen now: [Link walk with recorded reviews](#review-the-impact-of-a-changelink-walk) (it is the one selected).
-
-**Name:** Review the impact of a change
-
-**Approach:** Walk the links from the changed specification to what depends on it, nearest first, record a review on each dependent solution and intent with why, and close each with what was decided.
-
-**Purpose:** Make sure what depends on a specification is looked at when it changes.
-
-**Description:** A change to an ideal, a problem, a solution or a metric can leave what depends on it no longer fitting, and nobody sees which dependents. The dependency walk lists them by distance with the command that reviews each, records a review on each with why it changed, so `esoi next` returns it, and closes it with what the owner decided. Nothing is rewritten for the owner.
-
-**Out of scope:** Deciding what to change in a dependent, and the change itself.
-
-**Measures of success:** The share of changes after which every dependent was reviewed, and the share of reviews closed with a recorded decision.
-
-**Milestones:**
-- walk-and-record
-  - **Sentence:** Walk and record.
-- reviews-closed
-  - **Sentence:** Reviews closed.
-
-**Parameters:**
-- change (the specification that changed)
-- why (why it changed)
-
-**Inputs:**
-- change
-- why
-
-**Outputs:**
-- dependents (nearest first, each with its review command)
-- review (a record on each dependent until closed)
-
-**Effects:** Writes a REVIEW item as knowledge on each dependent solution and intent, and a REVIEWED item when it is closed.
-
-**Application question:** Which specification changed, and why?
-
-**Problem ids:**
-- [prob-dependents-unaware-of-change](#prob-dependents-unaware-of-change) (Unseen dependencies)
-
-**Ideal ids:**
-- [ideal-lasting-progress](#ideal-lasting-progress) (Lasting progress)
-
-**Metric ids:**
-- [metric-review-the-impact-of-a-change](#metric-for-review-the-impact-of-a-change)
-
-**Implementations:**
-- [link-walk](#review-the-impact-of-a-changelink-walk) (Link walk with recorded reviews)
-
-**Authoritative metric id:** [metric-review-the-impact-of-a-change](#metric-for-review-the-impact-of-a-change)
-
-> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
-
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Usage notes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
-
-### import-existing-material
-
-<!-- esoi-base: name=731ae7fd approach=1b83b26d purpose=31bb4503 description=c7bebd25 out_of_scope=35efb41f measures_of_success=f4e9df29 milestones=34e2e9ad parameters=937cbfe0 inputs=d5e82ac2 outputs=583c4550 effects=588f34b6 application_question=f5859ac5 problem_ids=db1e4c34 ideal_ids=82e33341 metric_ids=81dcf83a implementations=6312ebba authoritative_metric_id=81dcf83a milestones_sentence=abab0063 -->
-
-> Chosen now: [Paragraphs as knowledge](#import-existing-materialparagraphs-as-knowledge) (it is the one selected).
-
-**Name:** Import existing material
-
-**Approach:** Split the document at blank lines, keep each paragraph as knowledge on the intent with its source, and write no specification.
-
-**Purpose:** Bring what already exists into an intent as material to specify from, without writing specifications for the owner.
-
-**Description:** An owner often has a document that already says what they want. Importing keeps its paragraphs as knowledge attached to the intent, each with the file, a digest and the paragraph number, so the Specify loop can read them when it proposes the first one-liners; it reads nothing for meaning, writes no specification and never overwrites held text.
-
-**Out of scope:** Proposing problems, ideals or solutions from the material (a model or the owner), and importing code (retrofit).
-
-**Measures of success:** The share of imported paragraphs that the owner keeps as useful material, and nothing overwritten.
-
-**Milestones:**
-- paragraphs-with-source
-  - **Sentence:** Paragraphs with source.
-- material-used
-  - **Sentence:** Material used.
-
-**Parameters:**
-- intent
-- source (a document)
-
-**Inputs:**
-- intent
-- source
-
-**Outputs:** material (knowledge with its source on the intent)
-
-**Effects:** Writes knowledge items on the intent; nothing else.
-
-**Application question:** Which document, for which intent?
-
-**Problem ids:**
-- [prob-structure-reinvented](#prob-structure-reinvented) (Missing root structure)
-
-**Ideal ids:**
-- [ideal-adoptable-structure](#ideal-adoptable-structure) (Rooted intention)
-
-**Metric ids:**
-- [metric-import-existing-material](#metric-for-import-existing-material)
-
-**Implementations:**
-- [paragraphs-as-knowledge](#import-existing-materialparagraphs-as-knowledge) (Paragraphs as knowledge)
-
-**Authoritative metric id:** [metric-import-existing-material](#metric-for-import-existing-material)
-
-> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
-
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Usage notes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
-
-### retrofit-an-existing-project
-
-<!-- esoi-base: name=bc2cd0d6 approach=aa458c68 purpose=0a7b3424 description=53777011 out_of_scope=de0ae63c measures_of_success=1a7c30ee milestones=a2ca2ac8 parameters=255f88cc inputs=4b934cad outputs=aa6d43ce effects=6cba7665 application_question=3cd1c839 problem_ids=db1e4c34 ideal_ids=82e33341 metric_ids=9e264fb7 implementations=e6322d89 authoritative_metric_id=9e264fb7 milestones_sentence=29de742d -->
-
-> Chosen now: [One component per folder](#retrofit-an-existing-projectone-component-per-folder) (it is the one selected).
-
-**Name:** Retrofit an existing project
-
-**Approach:** Write only what is missing: a clean configuration, an empty intent file and one component per top-level folder with its path and no role, and say what the owner and a model must supply.
-
-**Purpose:** Give a project that is already built the minimum structure to start applying ESOI, without guessing what its parts are for.
-
-**Description:** A project already built has files and folders but no intent or components. The retrofit gives every top-level folder a component row with its path and leaves the role empty, because what a folder is for is the owner's to say; it never overwrites an existing file or row, and records the source. Which solution each part serves, in depth, is for a model or the owner.
-
-**Out of scope:** In-depth retrofit: what the code is for and which solution each part serves.
-
-**Measures of success:** The share of folders given a component and the share of roles the owner later fills.
-
-**Milestones:**
-- components-from-folders
-  - **Sentence:** Components from folders.
-- roles-filled
-  - **Sentence:** Roles filled.
-
-**Parameters:**
-- path
-- intent (an existing intent to record the source on)
-
-**Inputs:**
-- path
-- intent
-
-**Outputs:**
-- components (one per top-level folder)
-- configuration (clean, no example)
-
-**Effects:** Writes esoi.toml, esoi/intent.csv (header only) and components.csv rows where missing, and a source item as knowledge when an intent is named.
-
-**Application question:** Which project, already built?
-
-**Problem ids:**
-- [prob-structure-reinvented](#prob-structure-reinvented) (Missing root structure)
-
-**Ideal ids:**
-- [ideal-adoptable-structure](#ideal-adoptable-structure) (Rooted intention)
-
-**Metric ids:**
-- [metric-retrofit-an-existing-project](#metric-for-retrofit-an-existing-project)
-
-**Implementations:**
-- [one-component-per-folder](#retrofit-an-existing-projectone-component-per-folder) (One component per folder)
-
-**Authoritative metric id:** [metric-retrofit-an-existing-project](#metric-for-retrofit-an-existing-project)
-
-> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
-
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Usage notes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
-
 ## Implementations
 
 ### apply-framework:documents-only
@@ -1311,101 +1018,6 @@
 - [implementations/python/evaluation/components/structure_completeness/impls/blind_agent_walk.py](../evaluation/components/structure_completeness/impls/blind_agent_walk.py)
 
 **Solution id:** [ensure-structure](#ensure-structure) (Ensure structure)
-
-> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids.
-
-### understand-next-focus:esoi-next
-
-<!-- esoi-base: name=02624ba2 description=4021bed4 advantages=50d660f1 disadvantages=ddb1a0b3 artifacts=24d76d9f solution_id=5bb54ed3 -->
-
-**Name:** esoi next
-
-**Description:** The command line `esoi next [solution | intent | milestone id]` is the interface: it finds the subject, its first milestone not met, and the first measurement toward it, and prints it, with --json for an AI. No code changes for this specification.
-
-**Advantages:** It exists and is already used as the next step by people and AIs, and every act it returns names its solution, its parameters, the parts still to do and who is to do them.
-
-**Disadvantages:** It takes a solution, an intent or a milestone and not yet a recipient and an intent as separate inputs, and it prints a milestone and a measurement, not the solution's application form.
-
-**Artifacts:**
-- [implementations/python/esoi/optimization/keep_metric_record/next_milestone.py](optimization/keep_metric_record/next_milestone.py)
-
-**Solution id:** [understand-next-focus](#understand-next-focus) (Understand next focus)
-
-> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids.
-
-### interpret-a-request:question-with-commands
-
-<!-- esoi-base: name=709bd679 description=542bd095 advantages=db0696b0 disadvantages=910c42c2 artifacts=ec9fb740 solution_id=73f7580f -->
-
-**Name:** One question with the candidates as commands
-
-**Description:** `esoi interpret --person KEY TEXT` builds the candidates from the person's open acts and `esoi focus`, calls the classifier named by ESOI_CLASSIFIER when there is one and it is allowed, and otherwise prints the question and a numbered list of exact commands.
-
-**Advantages:** Nothing in ESOI reads the words, so a wrong guess from a word list cannot happen, and a classifier can be swapped without changing ESOI.
-
-**Disadvantages:** Without a classifier the person picks from the whole list, which is long in a large project; the classifier arm needs a model the caller pays for.
-
-**Artifacts:**
-- [implementations/python/esoi/structure/intent_registry/interpret_a_request/interpret.py](structure/intent_registry/interpret_a_request/interpret.py)
-
-**Solution id:** [interpret-a-request](#interpret-a-request) (Interpret a request)
-
-> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids.
-
-### review-the-impact-of-a-change:link-walk
-
-<!-- esoi-base: name=09213d83 description=9ea71c85 advantages=9fe509dd disadvantages=a718936d artifacts=680ab517 solution_id=cc2c9d21 -->
-
-**Name:** Link walk with recorded reviews
-
-**Description:** `esoi affects ID [--why TEXT --apply]` follows the link columns outward to four steps, `esoi reviewed ID --of CHANGED --why TEXT --apply` closes a review, and `esoi next` returns the open review as an act.
-
-**Advantages:** It needs no new store (the reviews are knowledge on the dependent) and works on any specification.
-
-**Disadvantages:** It follows declared links only, so a dependency nobody wrote down is not found, and it does not look at recorded results made stale.
-
-**Artifacts:**
-- [implementations/python/esoi/structure/intent_registry/review_the_impact_of_a_change/trace.py](structure/intent_registry/review_the_impact_of_a_change/trace.py)
-
-**Solution id:** [review-the-impact-of-a-change](#review-the-impact-of-a-change) (Review the impact of a change)
-
-> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids.
-
-### import-existing-material:paragraphs-as-knowledge
-
-<!-- esoi-base: name=db11e1a3 description=d187749b advantages=1e17554f disadvantages=6f0ca848 artifacts=9d07c482 solution_id=f7f41436 -->
-
-**Name:** Paragraphs as knowledge
-
-**Description:** `esoi import INTENT --from FILE [--apply]` is a dry run first and shows the paragraphs and the digest; `esoi next INTENT` then shows the material.
-
-**Advantages:** It needs no reading of the words and keeps the owner's own text with its source.
-
-**Disadvantages:** Paragraphs are the document's, not ESOI's understanding: what they mean is for a model or the owner.
-
-**Artifacts:**
-- [implementations/python/esoi/structure/intent_registry/import_existing_material/import_material.py](structure/intent_registry/import_existing_material/import_material.py)
-
-**Solution id:** [import-existing-material](#import-existing-material) (Import existing material)
-
-> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids.
-
-### retrofit-an-existing-project:one-component-per-folder
-
-<!-- esoi-base: name=e43f582b description=36cf67cc advantages=30406bf3 disadvantages=ba2bddad artifacts=9d07c482 solution_id=94955012 -->
-
-**Name:** One component per folder
-
-**Description:** `esoi retrofit PATH [--intent ID] [--apply]` is a dry run first and lists the components it would write; the next steps are `esoi intent add` and the owner's roles.
-
-**Advantages:** It makes `esoi check` quiet about ownership at once and invents nothing.
-
-**Disadvantages:** The roles are empty until the owner writes them, which `esoi check` reports (S2), and the grouping is by top-level folder only.
-
-**Artifacts:**
-- [implementations/python/esoi/structure/intent_registry/import_existing_material/import_material.py](structure/intent_registry/import_existing_material/import_material.py)
-
-**Solution id:** [retrofit-an-existing-project](#retrofit-an-existing-project) (Retrofit an existing project)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids.
 
@@ -1850,176 +1462,3 @@
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 
 > Not filled in (add a line such as `**Parameters:** text` to fill one): Parameters, Run policy ids.
-
-### Metric for Understand next focus
-
-<!-- esoi-base: purpose=658ad702 cascading_conditionals=ffbd6653 formula=20e8c6a2 expiration=f6404f4b solution_ids=5bb54ed3 measuring_solution_ids=41a3f478 cascading_conditionals_instruction=a055f7ac cascading_conditionals_when=d711c93d -->
-
-**Metric id:** metric-understand-next-focus · **Measures:** [understand-next-focus](#understand-next-focus)
-
-**Formula:** [(measure-intent-fidelity, 1)]
-
-> **Measured by:**
->
-> - **Measure intent fidelity** ([measure-intent-fidelity](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity)): Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
-
-**Purpose:** The share of requests for a next focus in which the recipient judges the focus returned to be the best use of their attention for the intent named, over all requests evaluated, for humans and for AIs.
-
-**Cascading conditionals:**
-- idea [kind=idea | scale=default | tier=1]
-  - **Instruction:** Before it is built, the intent owner, or an AI acting as them, reads the specification and answers how likely it would direct attention where it is most useful.
-  - **When:** Before an implementation is built.
-- one-ask [sample=sample:1 | real=yes | gate=all-pass | tier=3 | by=human]
-  - **Instruction:** One request is answered and the recipient says whether the focus is the best use of their attention.
-  - **When:** After the idea tier passes.
-- thirty-asks [sample=sample:30 | real=yes | tier=4]
-  - **Instruction:** Thirty diverse requests, some for AIs and some for humans, are answered the same way.
-  - **When:** After one request passes.
-
-**Expiration:** Results expire when the way a focus is chosen changes; a tier's result otherwise stands.
-
-**Solution ids:**
-- [understand-next-focus](#understand-next-focus) (Understand next focus)
-
-**Measuring solution ids:**
-- [measure-intent-fidelity](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity) (Measure intent fidelity)
-
-> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
-
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Parameters, Command, Parent metric ids, Run policy ids.
-
-### Metric for Interpret a request
-
-<!-- esoi-base: purpose=2a9a4a1f cascading_conditionals=9b27496d formula=740fdc59 expiration=d21eac61 solution_ids=73f7580f measuring_solution_ids=f9028ead cascading_conditionals_instruction=beb974e3 -->
-
-**Metric id:** metric-interpret-a-request · **Measures:** [interpret-a-request](#interpret-a-request)
-
-**Formula:** [(measure-success-share, 1)]
-
-> **Measured by:**
->
-> - **Measure the share of tries that turned out right** ([measure-success-share](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share)): Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
-
-**Purpose:** The share of requests that reach the act the person meant, with reworded requests reaching the same act as the first wording.
-
-**Cascading conditionals:**
-- idea [kind=idea | scale=default | tier=1]
-  - **Instruction:** Before it is built, the owner, or an AI acting as them, reads the specification and answers how likely it would take a request to what it means without ESOI reading the words.
-- question [sample=sample:1 | real=no | gate=all-pass | tier=3]
-  - **Instruction:** One request worded two ways is asked of the model-free arm and gets the same question.
-- thirty [sample=sample:30 | real=yes | tier=4 | perspective=domain-expert]
-  - **Instruction:** Thirty requests, each worded two ways, are classified by the caller's classifier and each is read back by the person who made it.
-
-**Expiration:** Results expire when the candidates or the question change; a tier's result otherwise stands.
-
-**Solution ids:**
-- [interpret-a-request](#interpret-a-request) (Interpret a request)
-
-**Measuring solution ids:**
-- [measure-success-share](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share) (Measure the share of tries that turned out right)
-
-> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
-
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Parameters, Command, Parent metric ids, Run policy ids.
-
-### Metric for Review the impact of a change
-
-<!-- esoi-base: purpose=9822b6dd cascading_conditionals=4c72a453 formula=740fdc59 expiration=fd3abcb9 solution_ids=cc2c9d21 measuring_solution_ids=f9028ead cascading_conditionals_instruction=e3d00057 -->
-
-**Metric id:** metric-review-the-impact-of-a-change · **Measures:** [review-the-impact-of-a-change](#review-the-impact-of-a-change)
-
-**Formula:** [(measure-success-share, 1)]
-
-> **Measured by:**
->
-> - **Measure the share of tries that turned out right** ([measure-success-share](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share)): Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
-
-**Purpose:** The share of dependents of a changed specification that were reviewed with a recorded decision.
-
-**Cascading conditionals:**
-- idea [kind=idea | scale=default | tier=1]
-  - **Instruction:** Before it is built, the owner, or an AI acting as them, reads the specification and answers how likely it would do what its purpose says.
-- round-trip [sample=sample:1 | real=no | gate=all-pass | tier=3]
-  - **Instruction:** One case is run from a dry run through its write and back, in a fresh project.
-- thirty [sample=sample:30 | real=no | tier=4]
-  - **Instruction:** Thirty cases are run the same way.
-
-**Expiration:** Results expire when the command's behaviour changes; a tier's result otherwise stands.
-
-**Solution ids:**
-- [review-the-impact-of-a-change](#review-the-impact-of-a-change) (Review the impact of a change)
-
-**Measuring solution ids:**
-- [measure-success-share](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share) (Measure the share of tries that turned out right)
-
-> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
-
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Parameters, Command, Parent metric ids, Run policy ids.
-
-### Metric for Import existing material
-
-<!-- esoi-base: purpose=4cac1d7b cascading_conditionals=4c72a453 formula=731bf5b1 expiration=fd3abcb9 solution_ids=f7f41436 measuring_solution_ids=8e9649c6 cascading_conditionals_instruction=e3d00057 -->
-
-**Metric id:** metric-import-existing-material · **Measures:** [import-existing-material](#import-existing-material)
-
-**Formula:** [(measure-adoption-effort, 1)]
-
-> **Measured by:**
->
-> - **Measure application effort** ([measure-adoption-effort](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-adoption-effort)): Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
-
-**Purpose:** The time and attention an owner spends from a document to a first set of one-liners, against writing them without it.
-
-**Cascading conditionals:**
-- idea [kind=idea | scale=default | tier=1]
-  - **Instruction:** Before it is built, the owner, or an AI acting as them, reads the specification and answers how likely it would do what its purpose says.
-- round-trip [sample=sample:1 | real=no | gate=all-pass | tier=3]
-  - **Instruction:** One case is run from a dry run through its write and back, in a fresh project.
-- thirty [sample=sample:30 | real=no | tier=4]
-  - **Instruction:** Thirty cases are run the same way.
-
-**Expiration:** Results expire when the command's behaviour changes; a tier's result otherwise stands.
-
-**Solution ids:**
-- [import-existing-material](#import-existing-material) (Import existing material)
-
-**Measuring solution ids:**
-- [measure-adoption-effort](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-adoption-effort) (Measure application effort)
-
-> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
-
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Parameters, Command, Parent metric ids, Run policy ids.
-
-### Metric for Retrofit an existing project
-
-<!-- esoi-base: purpose=d4d18e9d cascading_conditionals=4c72a453 formula=731bf5b1 expiration=fd3abcb9 solution_ids=94955012 measuring_solution_ids=8e9649c6 cascading_conditionals_instruction=e3d00057 -->
-
-**Metric id:** metric-retrofit-an-existing-project · **Measures:** [retrofit-an-existing-project](#retrofit-an-existing-project)
-
-**Formula:** [(measure-adoption-effort, 1)]
-
-> **Measured by:**
->
-> - **Measure application effort** ([measure-adoption-effort](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-adoption-effort)): Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
-
-**Purpose:** The time and attention from a built project to every file having an owning component and a first intent.
-
-**Cascading conditionals:**
-- idea [kind=idea | scale=default | tier=1]
-  - **Instruction:** Before it is built, the owner, or an AI acting as them, reads the specification and answers how likely it would do what its purpose says.
-- round-trip [sample=sample:1 | real=no | gate=all-pass | tier=3]
-  - **Instruction:** One case is run from a dry run through its write and back, in a fresh project.
-- thirty [sample=sample:30 | real=no | tier=4]
-  - **Instruction:** Thirty cases are run the same way.
-
-**Expiration:** Results expire when the command's behaviour changes; a tier's result otherwise stands.
-
-**Solution ids:**
-- [retrofit-an-existing-project](#retrofit-an-existing-project) (Retrofit an existing project)
-
-**Measuring solution ids:**
-- [measure-adoption-effort](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-adoption-effort) (Measure application effort)
-
-> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
-
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Parameters, Command, Parent metric ids, Run policy ids.
