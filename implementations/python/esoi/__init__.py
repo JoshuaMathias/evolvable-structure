@@ -238,7 +238,7 @@ NAMESPACES: Dict[str, Dict[str, Tuple[str, ...]]] = {
         "esoi.optimization.keep_metric_record.next_focus": ('Candidate', 'Held', 'Input', 'IntentHeld', 'LACKS', 'Match', 'NextFocus', 'Priority', 'Reach', 'STEPS', 'Situation', 'SolutionInUse', 'Work', 'in_order', 'may_interrupt', 'next_focus', 'next_priority', 'offered', 'of_project', 'situation', 'tied'),
     },
     "structure_fit": {
-        "esoi.optimization.provide_measuring_solutions.measuring.structure_fit.interface": ('BELONGS', 'BUILDS', 'Brief', 'Contender', 'Fit', 'PRINCIPLES', 'Principle', 'Settled', 'fit', 'found_by_principle', 'prompt', 'rate', 'rated_by', 'read', 'settle', 'worth_rating'),
+        "esoi.optimization.provide_measuring_solutions.measuring.structure_fit.interface": ('BELONGS', 'BUILDS', 'Brief', 'Contender', 'Fit', 'PRINCIPLES', 'Principle', 'Settled', 'defined_levels_prompt', 'fit', 'found_by_principle', 'prompt', 'rate', 'rated_by', 'read', 'settle', 'worth_rating'),
     },
     "scaffold": {
         "esoi.standards.the_standard.scaffold": ('init',),

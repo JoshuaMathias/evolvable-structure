@@ -63,18 +63,15 @@ def test_a_reply_is_read_or_is_a_failed_call():
             sf.read(bad)
 
 
-def test_only_a_refusal_is_read_twice():
-    def model(*replies):
-        left, asked = list(replies), []
-        return (lambda prompt: asked.append(prompt) or left.pop(0)), asked
-    ask, asked = model(reply(1, 1))
-    assert sf.rate(BRIEF, ask).passed and len(asked) == 1
-    ask, asked = model(reply(0.5, 1), reply(0.75, 1))
-    assert sf.rate(BRIEF, ask).passed and len(asked) == 2
-    ask, asked = model(reply(0.25, 1), reply(0.5, 1))
-    assert sf.rate(BRIEF, ask).level("Belongs") == 0.25 and len(asked) == 2
-    ask, asked = model(reply(0.5, 1))
-    assert not sf.rate(BRIEF, ask, confirm_refusal=False).passed and len(asked) == 1
+def test_a_rating_is_one_call_and_a_brief_with_a_part_missing_is_none():
+    asked = []
+    ask = lambda text: asked.append(text) or reply(0.5, 1)      # noqa: E731
+    assert not sf.rate(BRIEF, ask).passed and not sf.rate(BRIEF, ask, sf.defined_levels_prompt).passed
+    assert len(asked) == 2 and "Misplaced" not in asked[0] and "Misplaced" in asked[1]
+    assert all(question in text for text in asked for question, _ in sf.scale().questions)
+    with pytest.raises(ValueError):
+        sf.rate(sf.Brief("a change", "library: general", "a solution", "a priority", ""), ask)
+    assert len(asked) == 2
 
 
 def test_a_near_tie_goes_to_the_better_structure_once_it_is_proven():
@@ -98,5 +95,5 @@ def test_the_cases_name_no_adopter_and_state_a_whole_brief():
 def test_the_arm_returns_the_prompt_when_no_model_is_given():
     from dataclasses import asdict
     out = sf.TwoQuestionsOneCall().measure(asdict(BRIEF))
-    assert not out["rated"] and "Misplaced" in out["prompt"]
+    assert not out["rated"] and "Belongs" in out["prompt"]
     assert sf.TwoQuestionsOneCall().measure(asdict(BRIEF), lambda prompt: reply(1, 1))["passed"]

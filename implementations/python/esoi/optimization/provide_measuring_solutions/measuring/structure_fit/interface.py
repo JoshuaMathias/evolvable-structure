@@ -4,7 +4,7 @@ Three steps, the cheapest first, and the caller supplies the model (this library
 
 1. ``worth_rating`` says whether a rating could change anything: only for work that creates specifications or structure, or to separate results that are within a metric's noise, and only once the
    free checks that bear on it (``principles.found_by_principle``) find nothing and the brief states what is needed.
-2. ``rate`` asks both questions in one call (a refusal is read a second time): ``prompt``, then ``read``. A person can answer the same two questions: ``fit``.
+2. ``rate`` asks both questions in one call: ``prompt``, then ``read``. A person can answer the same two questions: ``fit``.
 3. ``settle`` uses the answers as a gate and to settle a near tie. They are never added to a metric's score."""
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ from esoi.optimization.leaderboard import rating_scale
 from esoi.optimization.provide_measuring_solutions.measuring.structure_fit.principles import BELONGS, BUILDS, PRINCIPLES, Principle, found_by_principle, rated_by
 from esoi.runtime.implementation_selection.declare import implementation, solution
 
-__all__ = ["BELONGS", "BUILDS", "Brief", "Contender", "Fit", "PRINCIPLES", "Principle", "Settled", "StructureFitMeasuring", "fit", "found_by_principle", "prompt", "rate", "rated_by", "read", "settle",
+__all__ = ["BELONGS", "BUILDS", "Brief", "Contender", "Fit", "PRINCIPLES", "Principle", "Settled", "StructureFitMeasuring", "defined_levels_prompt", "fit", "found_by_principle", "prompt", "rate", "rated_by", "read", "settle",
            "worth_rating"]
 
 AskModel = Callable[[str], str]     # the caller's model: a prompt in, its reply out
@@ -81,14 +81,26 @@ def worth_rating(creates_structure: bool = False, within_noise: bool = False, br
     return True, "it creates structure" if creates_structure else "it separates results within the metric's noise"
 
 
+def stated(brief: Brief) -> str:
+    return "\n\n".join(f"{f.name.replace('_', ' ').upper()}\n{getattr(brief, f.name)}" for f in fields(brief))
+
+
 def prompt(brief: Brief) -> str:
-    """The one prompt that asks both questions. The scale's own text says what every level means."""
+    """The one prompt that asks both questions, with what each level means in a few words. On the recorded cases it judged as well as the prompt that defines every level for each question
+    (``defined_levels_prompt``), for half the words."""
+    held = scale()
+    asked = "\n".join(f"{area}: {question}" for area, (question, _) in zip(held.areas, held.questions))
+    levels = ", ".join(f"{value:g} {held.meaning(value)}" for value in held.values)
+    reply = ", ".join(f'"{area}": {{"reason": "one sentence", "level": number}}' for area in held.areas)
+    return f"{stated(brief)}\n\nAnswer two questions about this change, apart from each other.\n{asked}\nLevels: {levels}.\nReply with JSON only: {{{reply}}}"
+
+
+def defined_levels_prompt(brief: Brief) -> str:
+    """The same two questions with every level defined for each and each part of the change named first. It is stricter and names the question at fault more surely, and it refuses more sound changes."""
     held = scale()
     levels = "\n\n".join(f"{area}: {question}\n" + "\n".join(f"- {held.label(v, area)}: {held.meaning(v, area)}" for v in held.values)
                          for area, (question, _) in zip(held.areas, held.questions))
-    return (f"You rate one change to a structure.\n\nRate: {held.object}.\nJudge from: {held.domain}.\n\n"
-            f"THE CHANGE\n{brief.change}\n\nTHE PLACES AND WHAT EACH IS FOR\n{brief.places}\n\nTHE SOLUTION IT SERVES\n{brief.solution}\n\nTHE NEXT PRIORITY\n{brief.next_priority}\n\n"
-            f"WHAT ALREADY EXISTS\n{brief.exists}\n\n"
+    return (f"You rate one change to a structure.\n\nRate: {held.object}.\nJudge from: {held.domain}.\n\n{stated(brief)}\n\n"
             "Answer the two questions apart from each other: a change can be in the right place and hard to build on, or the reverse. First name each part of the change, the place whose stated purpose it "
             "matches, and what exists that already does it. Then give the level whose meaning is true. When a part is in doubt between two levels, give the lower.\n\n"
             f"{levels}\n- {rating_scale.NOT_APPLICABLE}: {held.not_applicable}\n\n"
@@ -115,16 +127,11 @@ def read(reply: str) -> Fit:
     return fit(given)
 
 
-def rate(brief: Brief, ask_model: AskModel, confirm_refusal: bool = True) -> Fit:
-    """One call of the caller's model, and a second only when the first refuses: on the recorded cases a sound change was sometimes refused by one reading, and no mistake was passed by any, so a
-    second reading corrects the first at little risk. ``confirm_refusal=False`` keeps it to one call. When both refuse, the first stands."""
+def rate(brief: Brief, ask_model: AskModel, words: Callable[[Brief], str] = prompt) -> Fit:
+    """One call of the caller's model. ``words``: which prompt asks (``prompt``, or ``defined_levels_prompt`` for the stricter one)."""
     if brief.lacks():
         raise ValueError(f"the brief does not state: {', '.join(brief.lacks())}")
-    first = read(ask_model(prompt(brief)))
-    if first.passed or not confirm_refusal:
-        return first
-    second = read(ask_model(prompt(brief)))
-    return second if second.passed else first
+    return read(ask_model(words(brief)))
 
 
 def settle(contenders: Sequence[Contender], in_use: str) -> Settled:
@@ -162,12 +169,12 @@ class StructureFitMeasuring(Protocol):
 
 @implementation("measure-structure-fit", "two-questions-one-call")
 class TwoQuestionsOneCall:
-    """Both questions in one prompt to the caller's model, a refusal read a second time. With no model given it returns the prompt, for a person or the caller to answer."""
+    """Both questions in one prompt to the caller's model. With no model given it returns the prompt, for a person or the caller to answer."""
 
     def measure(self, brief: Mapping[str, str], ask_model: Optional[AskModel] = None) -> Dict[str, Any]:
-        stated = Brief(**{f.name: str(brief.get(f.name, "")) for f in fields(Brief)})
-        worth, why = worth_rating(creates_structure=True, brief=stated)
+        held = Brief(**{f.name: str(brief.get(f.name, "")) for f in fields(Brief)})
+        worth, why = worth_rating(creates_structure=True, brief=held)
         if not worth or ask_model is None:
-            return {"rated": False, "why": why if not worth else "no model was given", "prompt": prompt(stated) if worth else ""}
-        found = rate(stated, ask_model)
+            return {"rated": False, "why": why if not worth else "no model was given", "prompt": prompt(held) if worth else ""}
+        found = rate(held, ask_model)
         return {"rated": True, "score": found.score, "passed": found.passed, "why": found.why, "answers": [a.as_dict() for a in found.answers]}
