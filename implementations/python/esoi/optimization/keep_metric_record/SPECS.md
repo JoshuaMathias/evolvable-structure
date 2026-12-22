@@ -80,13 +80,13 @@
 
 ### understand-next-focus
 
-<!-- esoi-base: name=ac3abcb3 approach=40800dcd purpose=10b23abc description=55b8dfcc out_of_scope=24f6e30e measures_of_success=39733653 milestones=ead9b0bd knowledge=e6b23920 parameters=38f71004 inputs=3e34f899 outputs=641c35cd effects=436e9d2b problem_ids=de7c4411 ideal_ids=26a989c7 metric_ids=b1f8e4ae implementations=b4a4c2f9 selected=b4a4c2f9 authoritative_metric_id=b1f8e4ae milestones_sentence=695a5fa1 -->
+<!-- esoi-base: name=ac3abcb3 approach=8b186c80 purpose=10b23abc description=55b8dfcc out_of_scope=24f6e30e measures_of_success=39733653 milestones=ead9b0bd knowledge=1f626460 parameters=38f71004 inputs=754f6eae outputs=f08353dd effects=436e9d2b usage_notes=55ef668f problem_ids=de7c4411 ideal_ids=26a989c7 metric_ids=b1f8e4ae interface_name=a70d35ee implementations=58c36e0d selected=3dcd9d7a authoritative_metric_id=b1f8e4ae milestones_sentence=695a5fa1 -->
 
-> Chosen now: [esoi next](#understand-next-focusesoi-next) (it is the one selected).
+> Chosen now: [Needs of the Next Priority](#understand-next-focusneeds-of-the-next-priority) (it is the one selected and the metric determines it best, 30 of 30 cases).
 
 **Name:** Understand next focus
 
-**Approach:** Take the recipient and the intent, find the next milestone of the intent's solutions and the first measurement toward it that this recipient can make, and return it as a solution interface to apply; choose by ESOI's ideals and metric, not by guess.
+**Approach:** Find everything that could be applied now for the recipient's intents, put first what the next priority needs, then what comes earlier in applying ESOI, then what is least certain, and return each as a solution interface to apply.
 
 **Purpose:** Direct present attention where it's most useful.
 
@@ -109,6 +109,8 @@
 - The intent owner serves as a perspective, which the specifications represent: what the owner wants is held in the intent's specifications and the focus is judged against them. A metric can be applied from that perspective. *(perspective; Joshua, 2026-12-19)* <!-- k-understand-next-focus-6 -->
 - The actor serves as someone responsible for improving results on a metric, so the actor's focus is on measurable results; an actor is one perspective a metric can be applied from. *(perspective; Joshua, 2026-12-19)* <!-- k-understand-next-focus-7 -->
 - Both the owner's perspective and the actor's involve creativity, but they are a different type of focus: the owner's is on what is wanted, the actor's on what moves a measure. *(perspective; Joshua, 2026-12-19)* <!-- k-understand-next-focus-8 -->
+- What to do next is always applying a solution: a question is an application waiting on an input, looking back at a milestone applies the solution that tracks it, and a gap in a specification applies the solution that fills it. They are considered in one list, ordered by what the next priority needs, then the standard order of applying ESOI, then the lowest certainty. *(assumption; The author, 2026-12-22)* <!-- k-understand-next-focus-9 -->
+- The definition of what is next, its candidates and their order belong to this library. A library of AI judgement adds only what needs judgement (ties, drafts, whether to interrupt), and a product supplies its records and context and carries the answer out. Written once in a product, the logic cannot serve another product and drifts from this one. *(assumption; The author, 2026-12-22)* <!-- k-understand-next-focus-10 -->
 
 **Parameters:** scope (the areas of attention or projects considered; the whole person by default)
 
@@ -116,10 +118,16 @@
 - recipient (whose attention is directed and who acts, written type or type:name, for example ai, human or a named person; an intent owner by default)
 - intent (whose intent the focus advances, separate from the recipient; optional, the recipient's own intents by default)
 - current_focus (optional context only: what the recipient focuses on now, which may itself be suboptimal)
+- situation (what is held for the intents in their owner's order: their solutions, what was answered, their milestones and the work planned; a project's own specifications give it too)
 
-**Outputs:** next_focus (the solution interface to apply, or the measurement to make, that is best for the recipient and the intent)
+**Outputs:**
+- next_focus (the solution interface to apply, or the measurement to make, that is best for the recipient and the intent)
+- candidates (every solution that could be applied now, in order, each with how much the next priority needs it, its step and how settled it is)
+- priority (the next unmet milestone, or planned work of its size, everything is ordered for)
 
 **Effects:** None: it reads the specifications and returns a focus; the recipient does the act.
+
+**Usage notes:** `esoi.run("understand-next-focus", {"now": ..., "intents": [...]})` takes plain data and calls no model; `esoi next` answers from a project's files, and `esoi next --everything` lists every candidate. A product states its situation, shows `candidates` and does not order them again. Where the rules leave a tie, and whether an interruption is worth it to this person, a judge decides: those are not made here.
 
 **Problem ids:**
 - [prob-next-step-unknown](../SPECS.md#prob-next-step-unknown) (Next step unknown)
@@ -133,16 +141,19 @@
 **Metric ids:**
 - [metric-understand-next-focus](#metric-for-understand-next-focus)
 
+**Interface name:** FocusUnderstanding
+
 **Implementations:**
 - [esoi-next](#understand-next-focusesoi-next) (esoi next)
+- [needs-of-the-next-priority](#understand-next-focusneeds-of-the-next-priority) (Needs of the Next Priority)
 
-**Selected:** [esoi-next](#understand-next-focusesoi-next) (esoi next)
+**Selected:** [needs-of-the-next-priority](#understand-next-focusneeds-of-the-next-priority) (Needs of the Next Priority)
 
 **Authoritative metric id:** [metric-understand-next-focus](#metric-for-understand-next-focus)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Usage notes, Application question, Interface name, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Application question, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
@@ -194,6 +205,31 @@
 - [review-the-impact-of-a-change](../../structure/intent_registry/review_the_impact_of_a_change/SPECS.md#review-the-impact-of-a-change) (Review the impact of a change)
 - [interpret-a-request](../../structure/intent_registry/interpret_a_request/SPECS.md#interpret-a-request) (Interpret a request)
 - [import-existing-material](../../structure/intent_registry/import_existing_material/SPECS.md#import-existing-material) (Import existing material)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
+
+### understand-next-focus:needs-of-the-next-priority
+
+<!-- esoi-base: name=010a0180 description=bdf0016c advantages=44292a90 disadvantages=1c33e6f9 artifacts=78186a94 solution_id=5bb54ed3 uses_solution_ids=06a73317 -->
+
+**Name:** Needs of the Next Priority
+
+**Description:** Reads a situation stated as plain data: the intents in their owner's order, their solutions, what is held for each, their milestones and the work planned. It finds the next priority, then every candidate (work to carry on, answers that are missing, unconfirmed or aged, milestones to look back at, solutions to take on, and gaps in the specification, each with the solution of this library that fills it), and orders them by three rules one after the other: what the next priority needs, the step of applying ESOI, the least certain. It says when the rules leave a tie and which candidates may ask for attention unasked: a gap in a specification may only when the next priority cannot go on without it, or serves it and no work is left.
+
+**Advantages:** Any product gets the same answer from the same facts, with no file, model or database. Each rule can be read and tested alone. Doing the work comes before specifying it.
+
+**Disadvantages:** The rules are strict, so an early step that matters little comes before a later one that matters more. What is worth an interruption to one person is left to the caller. It knows only what it is told: a gap no fact states isn't found.
+
+**Artifacts:**
+- [implementations/python/esoi/optimization/keep_metric_record/interface.py::NeedsOfTheNextPriority](interface.py)
+- [implementations/python/esoi/optimization/keep_metric_record/next_focus.py](next_focus.py)
+- $ esoi run next_focus --impl needs_first | measures this implementation on its solution's metric
+
+**Solution id:** [understand-next-focus](#understand-next-focus) (Understand next focus)
+
+**Uses solution ids:**
+- [intent-registry](../../structure/intent_registry/SPECS.md#intent-registry) (Hold intent specifications)
+- [the-steps](../../ui/the_steps/SPECS.md#the-steps) (Follow application steps)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
@@ -264,7 +300,7 @@
 
 ### Metric for Understand next focus
 
-<!-- esoi-base: purpose=658ad702 cascading_conditionals=ffbd6653 formula=20e8c6a2 expiration=f6404f4b solution_ids=5bb54ed3 measuring_solution_ids=41a3f478 cascading_conditionals_instruction=a055f7ac cascading_conditionals_when=d711c93d -->
+<!-- esoi-base: purpose=658ad702 cascading_conditionals=7fe6c816 formula=20e8c6a2 expiration=f6404f4b solution_ids=5bb54ed3 measuring_solution_ids=41a3f478 command=fc96aa97 cascading_conditionals_instruction=4a08722a cascading_conditionals_when=2691ff72 -->
 
 **Metric id:** metric-understand-next-focus · **Measures:** [understand-next-focus](#understand-next-focus)
 
@@ -280,9 +316,12 @@
 - idea [kind=idea | scale=default | tier=1]
   - **Instruction:** Before it is built, the intent owner, or an AI acting as them, reads the specification and answers how likely it would direct attention where it is most useful.
   - **When:** Before an implementation is built.
+- cases [sample=full | real=no | gate=all-pass | tier=2]
+  - **Instruction:** Written situations, each made to show one thing an order can get wrong, are answered at no cost and compared with what their writer expects.
+  - **When:** After the idea tier passes, and when the rules change.
 - one-ask [sample=sample:1 | real=yes | gate=all-pass | tier=3 | by=human]
   - **Instruction:** One request is answered and the recipient says whether the focus is the best use of their attention.
-  - **When:** After the idea tier passes.
+  - **When:** After the cases pass.
 - thirty-asks [sample=sample:30 | real=yes | tier=4]
   - **Instruction:** Thirty diverse requests, some for AIs and some for humans, are answered the same way.
   - **When:** After one request passes.
@@ -295,6 +334,8 @@
 **Measuring solution ids:**
 - [measure-intent-fidelity](../provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity) (Measure intent fidelity)
 
+**Command:** esoi run next_focus --impl needs_first; esoi run next_focus --impl least_certain_first
+
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Switching tier, Parameters, Command, Parent metric ids, Run policy ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Switching tier, Parameters, Parent metric ids, Run policy ids.

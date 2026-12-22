@@ -640,9 +640,9 @@
  "understand-next-focus": {
   "default": "needs-of-the-next-priority",
   "evidence": {
-   "detail": "the selected implementation has no recorded row",
-   "p": null,
-   "verdict": "UNMEASURED"
+   "detail": "needs_first is better than least_certain_first (two-sided exact McNemar test, Holm-adjusted p=3.05e-05, 16 of 30 cases disagree)",
+   "p": 3.1e-05,
+   "verdict": "WIN"
   },
   "modules": {
    "esoi-next": "esoi.optimization.keep_metric_record.next_milestone",

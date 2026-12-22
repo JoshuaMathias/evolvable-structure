@@ -33,12 +33,12 @@ Part of [Pragmatic Understanding](../README.md)
 
 ### Top implementations of Ground problems in context
 
-| Implementation | Result | In use |
-|---|---|---|
-| Occasions Read From The Record (`read-recorded-signals`) | not measured | selected |
-| Items Counted As Written (`count-the-items`) | not measured |  |
+| # | Implementation | Result | Cost per pass | In use |
+|---|---|---|---|---|
+| 1 | `recorded_signals` | 100% (18 of 18 cases) | free |  |
+| 2 | `count_the_items` | 44% (8 of 18 cases) | free |  |
 
-*No implementation has a recorded result yet, so the choice is not backed by a measurement.*
+The one in use is chosen at the deciding stage of the cascade (see the leaderboard), which can differ from the latest run ranked here.
 
 **How it is scored:** **[Measure the share of tries that turned out right](SPECS.md#metric-for-ground-problems-in-context)**. Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
@@ -52,7 +52,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- **[Measure the share of tries that turned out right](SPECS.md#metric-for-ground-problems-in-context):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make. (no result recorded)
+- **[Measure the share of tries that turned out right](SPECS.md#metric-for-ground-problems-in-context):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make. (leader `recorded_signals`, 18 of 18 cases)
 
 ## Problems
 

@@ -935,3 +935,5 @@ date,component,impl,cases,passed,dev,heldout,model_calls,tokens_in,tokens_out,co
 2026-12-22,ground_problems,recorded_signals,18,18,18/18,0/0,0,0,0,0.0,0.0,166d14f5,909981cf,none,set 18/18,,
 2026-12-22,ground_problems,recorded_signals,18,18,18/18,0/0,0,0,0,0.0,0.6,4a9fb2a1,909981cf,none,set 18/18,,
 2026-12-22,ground_problems,count_the_items,18,8,8/18,0/0,0,0,0,0.0,0.6,4a9fb2a1,909981cf,none,set 8/18 | forced past unsolved failures: the baseline is expected to fail,,
+2026-12-22,next_focus,needs_first,30,30,30/30,0/0,0,0,0,0.0,0.7,a32cedc8,213219e7,none,situation 30/30,,
+2026-12-22,next_focus,least_certain_first,30,14,14/30,0/0,0,0,0,0.0,0.6,a32cedc8,213219e7,none,situation 14/30,,

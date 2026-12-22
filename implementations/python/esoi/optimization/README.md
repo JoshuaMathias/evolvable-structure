@@ -69,7 +69,7 @@ Each solution as a function call: inputs by position, parameters by name, output
 ```python
 alternative_ideas = alternative_exploration(solution_specification, implementations, known_results, perspectives=perspectives, stopping_gain=stopping_gain)
 before_work, after_work = keep_metric_record(work_request, intent_specification, kept_results, work_and_request=work_and_request, metric_reading_means=metric_reading_means, reading_time_limit=reading_time_limit)
-next_focus = understand_next_focus(recipient, intent, current_focus, scope=scope)
+next_focus, candidates, priority = understand_next_focus(recipient, intent, current_focus, situation, scope=scope)
 standings = leaderboard(kept_results, metric_tiers, idea_ratings, project_lead_requirement=project_lead_requirement, caller_sufficient_tier=caller_sufficient_tier)
 result, case_outcomes, passed_share, passed_range, balanced_score, held_out_passed_share, kind_shares, repeat_agreement, gate_failures = measurement_harness(cases, scorer, implementation, services, cases=cases, pass_rule=pass_rule, gates=gates, held_out_cases=held_out_cases, repeats=repeats, spend_limit=spend_limit, weights=weights, cost_budget=cost_budget, time_budget=time_budget, implementation=implementation)
 goals = plan_toward_a_milestone_in_periods(milestone, readings, periods=periods, division=division)
@@ -168,7 +168,7 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
 
 **Purpose:** Direct present attention where it's most useful.
 
-**Approach:** Take the recipient and the intent, find the next milestone of the intent's solutions and the first measurement toward it that this recipient can make, and return it as a solution interface to apply; choose by ESOI's ideals and metric, not by guess.
+**Approach:** Find everything that could be applied now for the recipient's intents, put first what the next priority needs, then what comes earlier in applying ESOI, then what is least certain, and return each as a solution interface to apply.
 
 **Out of scope:** Doing the focus (the recipient does it, through the solution returned); the entry for a person with no intent (start-where-owner-is).
 
@@ -179,10 +179,10 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
 - **Ideals:**
   - **[Lasting progress](../SPECS.md#ideal-lasting-progress):** Progress over time comes from iterating on the same things. What is changed in a way that is useful the next time accumulates, and what is done only for now is done again.
   - **[Rooted intention](../SPECS.md#ideal-adoptable-structure):** An intention is fulfilled through the structure beneath it. A foundation that is ready when an intention forms lets effort go to the intention itself, and where it is shared across intents it brings what was learned under the others.
-- **Uses:** [Review the impact of a change](../structure/intent_registry/review_the_impact_of_a_change/README.md), [Interpret a request](../structure/intent_registry/interpret_a_request/README.md), [Import existing material](../structure/intent_registry/import_existing_material/README.md)
+- **Uses:** [Review the impact of a change](../structure/intent_registry/review_the_impact_of_a_change/README.md), [Interpret a request](../structure/intent_registry/interpret_a_request/README.md), [Import existing material](../structure/intent_registry/import_existing_material/README.md), [Hold intent specifications](../structure/intent_registry/README.md), [Follow application steps](../ui/the_steps/README.md)
 - **Used by:** [Optimize intent](../README.md)
-- **Entry call:** No entry declared
-- **Selected implementation:** **[esoi next](keep_metric_record/SPECS.md#understand-next-focusesoi-next):** The command line `esoi next [solution / intent / milestone id]` is the interface: it finds the subject, its first milestone not met, and the first measurement toward it, and prints it, with --json for an AI. No code changes for this specification.
+- **Entry call:** `esoi.run("understand-next-focus", ...)`
+- **Selected implementation:** **[Needs of the Next Priority](keep_metric_record/SPECS.md#understand-next-focusneeds-of-the-next-priority):** Reads a situation stated as plain data: the intents in their owner's order, their solutions, what is held for each, their milestones and the work planned. It finds the next priority, then every candidate (work to carry on, answers that are missing, unconfirmed or aged, milestones to look back at, solutions to take on, and gaps in the specification, each with the solution of this library that fills it), and orders them by three rules one after the other: what the next priority needs, the step of applying ESOI, the least certain. It says when the rules leave a tie and which candidates may ask for attention unasked: a gap in a specification may only when the next priority cannot go on without it, or serves it and no work is left.
 - **Metric:** **[Measure intent fidelity](keep_metric_record/SPECS.md#metric-for-understand-next-focus):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
   - **Formula:** [(measure-intent-fidelity, 1)]
   - **Measured by:**
