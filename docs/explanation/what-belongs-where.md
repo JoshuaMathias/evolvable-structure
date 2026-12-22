@@ -51,5 +51,6 @@ owner's prompt changes the library.
 ## Keeping it true
 
 Each adopting application can add a small test that fails when one of its modules defines a function the library already
-provides (a name validator, a dependency-graph walk). The library's own specifications say which part serves which solution: a
+provides (a name validator, a dependency-graph walk). A standard with a `general-logic` check stops a commit that adds logic using
+nothing of the application's own ([navigate standards by risk tag](../how-to/navigate-standards-by-risk-tag.md)). The library's own specifications say which part serves which solution: a
 new general part is a component in `esoi/components.csv` that serves a solution in the specifications beside the code (`implementations/python/esoi/**/solutions.csv`).

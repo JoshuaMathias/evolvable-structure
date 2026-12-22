@@ -78,6 +78,52 @@ def undecorated_defs(source: str, added: Dict[int, str]) -> List[int]:
             if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and not n.decorator_list and n.lineno in added]
 
 
+FUNCTIONS = (ast.FunctionDef, ast.AsyncFunctionDef)
+
+
+def own_names(tree: ast.Module, packages: List[str]) -> set:
+    """The names a module binds by importing one of ``packages`` (the project's own), at the top or inside a function."""
+    def own(module: str) -> bool:
+        return any(module == p or module.startswith(p + ".") for p in packages)
+    names = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.ImportFrom) and (node.level or own(node.module or "")):
+            names |= {a.asname or a.name for a in node.names}
+        elif isinstance(node, ast.Import):
+            names |= {a.asname or a.name.split(".")[0] for a in node.names if own(a.name)}
+    return names
+
+
+def puts_in_order(function: ast.AST) -> bool:
+    """Whether a function ranks: it sorts or picks by a key, or weighs with ``math``."""
+    for node in ast.walk(function):
+        if isinstance(node, ast.Call) and any(k.arg == "key" for k in node.keywords):
+            if (getattr(node.func, "id", "") or getattr(node.func, "attr", "")) in ("sorted", "sort", "min", "max"):
+                return True
+        if isinstance(node, ast.Attribute) and isinstance(node.value, ast.Name) and node.value.id == "math":
+            return True
+    return False
+
+
+def general_logic(source: str, added: Dict[int, str], packages: List[str], new_module: bool) -> List[int]:
+    """The lines where logic starts that uses nothing of the project's own ``packages``, so it would serve any project: a new module of functions that imports none of them (its first
+    function), and an added top-level function that ranks with none of their names. It reads structure only: a general rule that takes the project's own types is not seen."""
+    try:
+        tree = ast.parse(source)
+    except SyntaxError:
+        return []
+    functions = [n for n in tree.body if isinstance(n, FUNCTIONS)]
+    own = own_names(tree, packages)
+    if new_module and functions and not own:
+        return [functions[0].lineno]
+    return [f.lineno for f in functions if f.lineno in added and puts_in_order(f)
+            and not own & {n.id for n in ast.walk(f) if isinstance(n, ast.Name)}]
+
+
+def is_new(root: Path, file: str) -> bool:
+    return bool(git(root, "diff", "--cached", "--name-only", "--diff-filter=A", "--", file).strip())
+
+
 def check_one(std: Standard, check: Check, root: Path, file: str, added: Dict[int, str], staged: List[str]) -> List[Finding]:
     if check.kind == "regex":
         pattern = re.compile(check.argument)
@@ -87,7 +133,37 @@ def check_one(std: Standard, check: Check, root: Path, file: str, added: Dict[in
         source = git(root, "show", f":{file}")
         return [Finding(std.id, file, n, check.message) for n in undecorated_defs(source, added)
                 if not waived(std.id, added.get(n, ""))]
+    if check.kind == "general-logic":
+        found = general_logic(git(root, "show", f":{file}"), added, packages_of(check), is_new(root, file))
+        return [Finding(std.id, file, n, check.message) for n in found if not waived(std.id, added.get(n, ""))]
     return []
+
+
+def packages_of(check: Check) -> List[str]:
+    return [p.strip() for p in check.argument.split(",") if p.strip()]
+
+
+def check_tree(root: Path, standard: str) -> str:
+    """One standard's line and general-logic checks over every tracked file in its scope, old code included: each finding, then the share of files with none. A reading of how far a repository is
+    from the standard, never a gate."""
+    std = next((s for s in load(root) if s.id == standard), None)
+    if std is None:
+        return f"no standard named {standard}"
+    files = [f for f in git(root, "ls-files").splitlines() if matches(f, std.paths) and (root / f).is_file()]
+    findings: List[Finding] = []
+    for file in files:
+        source = (root / file).read_text(encoding="utf-8")
+        lines = dict(enumerate(source.splitlines(), 1))
+        for check in std.checks:
+            if check.kind == "regex":
+                pattern = re.compile(check.argument)
+                found = [n for n, text in lines.items() if pattern.search(text)]
+            else:
+                found = general_logic(source, lines, packages_of(check), True) if check.kind == "general-logic" else []
+            findings += [Finding(std.id, file, n, check.message.split(".")[0]) for n in found if not waived(std.id, lines[n])]
+    broken = {f.file for f in findings}
+    share = 1 - len(broken) / len(files) if files else 1.0
+    return "\n".join([*map(str, findings), f"{len(findings)} finding(s) in {len(broken)} of {len(files)} files; share of files with none: {share:.3f}"])
 
 
 def untested(std, check, in_scope: List[str], staged: List[str], diff: dict) -> bool:

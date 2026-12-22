@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Standards: the `general-logic:<packages>` check.** A commit is stopped when it adds a module, or a ranking function, that uses nothing of the project's own packages, because that logic belongs in a library. `standards_nav check-tree <standard>` reads one standard over the whole repository and gives the share of files that meet it.
+
 ## 0.19.3 (2026-12-22)
 
 Template version 14.

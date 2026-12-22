@@ -68,9 +68,15 @@ not the index.
 
 `python -m esoi.understanding.spec_search.standards_nav check-staged <repo>` runs every `Check:` line over the lines the staged change adds. Old code
 is never flagged, so a repository with a long history adopts a standard without a waiver per old violation. It exits 1 on a
-finding; a hook on `git commit` turns that into a block. Three kinds of check exist: `regex:` over added lines,
-`undecorated-def` (a top-level function with no decorator in a module that should hold handlers only), and
-`needs-test:<glob>` (a change under the paths with no staged file matching the glob).
+finding; a hook on `git commit` turns that into a block. Four kinds of check exist: `regex:` over added lines,
+`undecorated-def` (a top-level function with no decorator in a module that should hold handlers only),
+`general-logic:<packages>` (a new module of functions that imports none of the project's own packages, or an added function that
+ranks without using them: it would serve any project, so it belongs in the layer that others can use, see
+[what belongs where](../explanation/what-belongs-where.md)), and `needs-test:<glob>` (a change under the paths with no staged file
+matching the glob). `general-logic` reads structure only: a general rule that takes the project's own types passes unseen.
+
+`python -m esoi.understanding.spec_search.standards_nav check-tree <standard> [repo]` reads one standard over the whole repository, old code included, and
+prints the share of files that meet it. It is a measure of the distance left, never a gate.
 
 `python -m esoi.understanding.spec_search.standards_nav install-hook [repo]` writes a `pre-commit` hook where git looks for hooks (it honours
 `core.hooksPath` and never overwrites another hook). It blocks on findings and, when there are none, lists the rules for

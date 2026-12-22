@@ -101,3 +101,53 @@ def test_lint_enforces_the_standard_for_writing_standards(tmp_path):
     (root / "docs/standards/tags.csv").write_text(
         "tag,mitigates,meaning,keywords\nlogic-in-entry-layer,p1,A thing,route\nlow-quality-code,p1,Risk of x because y,quality\n")
     assert any("starts 'Risk of" in p for p in nav.lint(root))
+
+
+LAYER = """# Own logic only
+
+**Tags:** low-quality-code
+**Paths:** app/**/*.py
+**Rule:** Keep only what needs this project here.
+**Check:** general-logic:app.storage, app.models => A library can hold this.
+"""
+RANKS = "def best(rows):\n    return sorted(rows, key=lambda r: r['score'])\n"
+
+
+def staged_general(tmp_path, files, before=()):
+    (tmp_path / "docs/standards").mkdir(parents=True)
+    (tmp_path / "docs/standards/own.md").write_text(LAYER)
+    (tmp_path / "app").mkdir()
+    git = lambda *cmd: subprocess.run(["git", "-C", str(tmp_path), "-c", "user.email=a@b.c", "-c", "user.name=t", *cmd], check=True, capture_output=True)
+    git("init", "-q")
+    for name, text in before:
+        (tmp_path / "app" / name).write_text(text)
+    git("add", "-A")
+    git("commit", "-qm", "base")
+    for name, text in files:
+        (tmp_path / "app" / name).write_text(text)
+    git("add", "-A")
+    return [(f.file, f.line) for f in standards_check.check_staged(tmp_path)]
+
+
+def test_a_new_module_that_uses_nothing_of_the_projects_own_is_general_logic(tmp_path):
+    rules = "import math\n\n\ndef due(age):\n    return age > 30\n"
+    storing = "from app.storage import rows\n\n\ndef due(age):\n    return rows(age)\n"
+    shapes = "class Row:\n    pass\n"
+    assert staged_general(tmp_path, [("rules.py", rules), ("storing.py", storing), ("shapes.py", shapes)]) == [("app/rules.py", 4)]
+
+
+def test_an_added_function_that_ranks_without_the_projects_own_names_is_general_logic(tmp_path):
+    base = "from app.models import Row\n\n\ndef plain(x):\n    return x\n"
+    own = "\n\ndef newest(rows):\n    return sorted([Row(r) for r in rows], key=str)\n"
+    assert staged_general(tmp_path, [("mixed.py", base + own + "\n\n" + RANKS)], [("mixed.py", base)]) == [("app/mixed.py", 12)]
+
+
+def test_old_general_logic_is_not_flagged_and_a_reasoned_waiver_holds(tmp_path):
+    waived = RANKS.replace("(rows):", "(rows):  # standards-waive: own the order the screen draws")
+    assert staged_general(tmp_path, [("old.py", RANKS + "\nLIMIT = 3\n"), ("new.py", waived)], [("old.py", RANKS)]) == []
+
+
+def test_the_whole_tree_reads_old_code_and_gives_the_share_that_meets_the_standard(tmp_path):
+    staged_general(tmp_path, [("shapes.py", "class Row:\n    pass\n")], [("old.py", RANKS)])
+    text = standards_check.check_tree(tmp_path, "own")
+    assert "app/old.py:1" in text and text.endswith("1 finding(s) in 1 of 2 files; share of files with none: 0.500")

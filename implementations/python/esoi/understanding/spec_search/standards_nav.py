@@ -8,14 +8,15 @@ carries these lines (the rest of the file is read only by someone who needs the 
     **Rule:** One sentence an author can act on without opening the file.
     **Check:** regex:\\b(embed_text|call_llm)\\( => Say what bounds this call ...
     **Check:** undecorated-def => A route module holds handlers only; move the helper into a service.
+    **Check:** general-logic:shop.storage, shop.models => This uses nothing of ours, so a library can hold it.
     **Check:** needs-test:tests/** => A change under these paths ships with a test.
 
 Tags name the risk a standard mitigates (the skill's R1 to R4 style risks, here the risk of low quality code), so a tag
 is a handle on a problem the repository's specifications define, never a topic. Navigation is by tag and path: ``for_file``
 returns only the rules whose paths match the file being edited, so an author sees three lines instead of a standards
 index. Running the ``Check:`` lines on a commit is ``esoi.understanding.spec_search.standards_check``; this module is
-the one command-line front for ``for-task``, ``for-file``, ``lint``, ``measure``, ``compare``, ``train``, ``check-staged``
-and ``install-hook`` (``python -m esoi.understanding.spec_search.standards_nav``). The module reads no environment and
+the one command-line front for ``for-task``, ``for-file``, ``lint``, ``measure``, ``compare``, ``train``, ``check-staged``,
+``check-tree`` and ``install-hook`` (``python -m esoi.understanding.spec_search.standards_nav``). The module reads no environment and
 writes nothing.
 """
 from __future__ import annotations
@@ -32,7 +33,7 @@ MAX_SHOWN = 4
 
 @dataclass(frozen=True)
 class Check:
-    kind: str          # regex | undecorated-def | needs-test
+    kind: str          # regex | undecorated-def | general-logic | needs-test
     argument: str
     message: str
 
@@ -84,7 +85,7 @@ def parse_check(raw: str) -> Optional[Check]:
     body, _, message = raw.partition("=>")
     body, message = body.strip(), message.strip()
     kind, _, argument = body.partition(":")
-    if kind not in ("regex", "undecorated-def", "needs-test") or not message:
+    if kind not in ("regex", "undecorated-def", "general-logic", "needs-test") or not message:
         return None
     return Check(kind, argument.strip(), message)
 
@@ -297,6 +298,9 @@ def build_parser():
     f.add_argument("--tag", action="append", default=[])
     c = sub.add_parser("check-staged", help="check the staged change against the standards' Check lines")
     c.add_argument("repo", nargs="?", default=".")
+    w = sub.add_parser("check-tree", help="read one standard over the whole repository, old code included, and the share of files that meet it")
+    w.add_argument("standard")
+    w.add_argument("repo", nargs="?", default=".")
     t = sub.add_parser("for-task", help="print the standards a described task is likely to meet, before any code exists")
     t.add_argument("task", nargs="+")
     t.add_argument("--repo", default=".")
@@ -360,6 +364,9 @@ def hook_or_staged(args, root: Optional[Path]) -> int:
     from esoi.understanding.spec_search import standards_check
     if args.cmd == "install-hook":
         print(standards_check.install_hook(root or Path(args.repo).resolve()))
+        return 0
+    if args.cmd == "check-tree":
+        print(standards_check.check_tree(root, args.standard) if root else "no standards folder found")
         return 0
     text = standards_check.report(standards_check.check_staged(root)) if root else ""
     print(text or (standards_check.advisory(root) if root else ""))
