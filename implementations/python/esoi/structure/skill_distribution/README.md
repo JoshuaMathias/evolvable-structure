@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../esoi/README.md) > [Structure Tools](../README.m
 
 Part of [Structure Tools](../README.md)
 
-## [Distribute guidance](README.md) (`skill-distribution`)
+## [Distribute guidance](README.md) ([`skill-distribution`](SPECS.md#skill-distribution))
 
 **Approach:** Derive every shared copy from the author's one source, verify that each copy equals what the source produces now and holds nothing private, and offer it in a form that needs nothing else to receive.
 

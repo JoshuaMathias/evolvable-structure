@@ -4,7 +4,7 @@ Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI User Interface](../READ
 
 Part of [ESOI User Interface](../README.md)
 
-## [Start where the owner is](README.md) (`start-where-owner-is`)
+## [Start where the owner is](README.md) ([`start-where-owner-is`](SPECS.md#start-where-owner-is))
 
 **Purpose:** Give every intent owner the best entry into the framework for where they are now.
 
@@ -35,7 +35,7 @@ Part of [ESOI User Interface](../README.md)
 **How it is scored:** **[Measure application effort](SPECS.md#metric-for-start-where-the-owner-is)**. Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
-## [Specify an integrated self](README.md) (`specify-integrated-self`)
+## [Specify an integrated self](README.md) ([`specify-integrated-self`](SPECS.md#specify-integrated-self))
 
 **Purpose:** Give a person one integrated self: a coherent set of top-level intents that what they want and must do all falls under.
 

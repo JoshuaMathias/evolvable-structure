@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../../../../../esoi/README.md) > [Pragmatic Optimi
 
 Part of [Measurement Quality](../README.md)
 
-## [Measure measurement quality](README.md) (`measure-measurement-quality`)
+## [Measure measurement quality](README.md) ([`measure-measurement-quality`](SPECS.md#measure-measurement-quality))
 
 **Approach:** Rate each measure's validity, reliability and economy, each with a reason, and combine the three ratings into one weighted number that passes or fails.
 

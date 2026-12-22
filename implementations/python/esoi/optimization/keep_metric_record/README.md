@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../esoi/README.md) > [Pragmatic Optimization](../R
 
 Part of [Pragmatic Optimization](../README.md)
 
-## [Work toward the next milestone](README.md) (`keep-metric-record`)
+## [Work toward the next milestone](README.md) ([`keep-metric-record`](SPECS.md#keep-metric-record))
 
 **Approach:** Give each piece of work the next milestone of the solution it serves, read that solution's metric independently before and after the work, and keep both readings beside what the worker reports.
 

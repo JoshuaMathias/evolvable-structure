@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../esoi/README.md) > [Pragmatic Understanding](../
 
 Part of [Pragmatic Understanding](../README.md)
 
-## [Identify relevant solutions](README.md) (`solution-relevance`)
+## [Identify relevant solutions](README.md) ([`solution-relevance`](SPECS.md#solution-relevance))
 
 **Approach:** Compare a matter, in its own words, with what an intent's specifications say, and return the solutions it most concerns, best first, with the level above each.
 

@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../esoi/README.md) > [Pragmatic Understanding](../
 
 Part of [Pragmatic Understanding](../README.md)
 
-## [Consider existing solutions](README.md) (`solution-consideration`)
+## [Consider existing solutions](README.md) ([`solution-consideration`](SPECS.md#solution-consideration))
 
 **Approach:** Prepare, for each solution a matter concerns, a briefing of what that solution has specified, measured and learned, placing what decides the judgement first within the attention available, and for each new solution list the existing and the more foundational candidates in order of the similarity of their problems and then their ideals.
 

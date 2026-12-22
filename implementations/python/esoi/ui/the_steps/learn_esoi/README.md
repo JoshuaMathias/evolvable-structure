@@ -4,7 +4,7 @@ Breadcrumb: [Top](../../../../../../esoi/README.md) > [ESOI User Interface](../.
 
 Part of [Follow application steps](../README.md)
 
-## [Learn ESOI](README.md) (`learn-esoi`)
+## [Learn ESOI](README.md) ([`learn-esoi`](SPECS.md#learn-esoi))
 
 **Purpose:** Give whoever is about to apply a part of ESOI the understanding of just that part.
 
@@ -36,7 +36,7 @@ Part of [Follow application steps](../README.md)
 **How it is scored:** **[Measure the share of tries that turned out right](SPECS.md#metric-for-learn-esoi)**. Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
-## [Judge context sufficiency](README.md) (`judge-context-sufficiency`)
+## [Judge context sufficiency](README.md) ([`judge-context-sufficiency`](SPECS.md#judge-context-sufficiency))
 
 **Purpose:** Say whether a person lacks what a topic needs, so ESOI explains only then.
 

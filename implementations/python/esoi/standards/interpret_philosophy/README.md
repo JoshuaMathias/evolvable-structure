@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI Standards](../README.md
 
 Part of [ESOI Standards](../README.md)
 
-## [Interpret philosophy](README.md) (`interpret-philosophy`)
+## [Interpret philosophy](README.md) ([`interpret-philosophy`](SPECS.md#interpret-philosophy))
 
 **Approach:** Specify how the philosophy's assumptions about reality, knowledge, value and method decide judgements.
 

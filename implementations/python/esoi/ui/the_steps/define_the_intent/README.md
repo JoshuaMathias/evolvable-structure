@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../../esoi/README.md) > [ESOI User Interface](../.
 
 Part of [Follow application steps](../README.md)
 
-## [Define the intent](README.md) (`define-intent`)
+## [Define the intent](README.md) ([`define-intent`](SPECS.md#define-intent))
 
 **Approach:** Draft the intent's name, its present-tense vision, who it serves and its next milestone from the owner's own words, and ask the owner to confirm each before anything below is written.
 

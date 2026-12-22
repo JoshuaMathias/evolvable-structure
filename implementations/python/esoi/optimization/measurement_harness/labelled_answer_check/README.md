@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../../esoi/README.md) > [Pragmatic Optimization](.
 
 Part of [Measure implementations on real cases](../README.md)
 
-## [Check answers against labels](README.md) (`labelled-answer-check`)
+## [Check answers against labels](README.md) ([`labelled-answer-check`](SPECS.md#labelled-answer-check))
 
 **Approach:** Compare each answer with its case's label and accepted answers. For an implementation that learns, score only cases it did not learn from.
 

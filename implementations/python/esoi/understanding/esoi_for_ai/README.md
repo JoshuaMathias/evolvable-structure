@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../esoi/README.md) > [Pragmatic Understanding](../
 
 Part of [Pragmatic Understanding](../README.md)
 
-## [Apply ESOI in AI behaviour](README.md) (`esoi-for-ai`)
+## [Apply ESOI in AI behaviour](README.md) ([`esoi-for-ai`](SPECS.md#esoi-for-ai))
 
 **Approach:** Give an AI that carries out an intent the framework's principles, and measure by one judge whether it acts by them.
 

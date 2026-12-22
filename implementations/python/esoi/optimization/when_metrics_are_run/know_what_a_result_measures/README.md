@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../../esoi/README.md) > [Pragmatic Optimization](.
 
 Part of [Run metrics when they can change a decision](../README.md)
 
-## [Check result freshness](README.md) (`know-what-a-result-measures`)
+## [Check result freshness](README.md) ([`know-what-a-result-measures`](SPECS.md#know-what-a-result-measures))
 
 **Approach:** Compare what changed since each result was produced with what that result measured, report as overtaken every result whose implementation, cases or circumstances changed, and name what changed.
 

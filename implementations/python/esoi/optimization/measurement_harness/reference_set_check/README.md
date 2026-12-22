@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../../esoi/README.md) > [Pragmatic Optimization](.
 
 Part of [Measure implementations on real cases](../README.md)
 
-## [Check returned sets against references](README.md) (`reference-set-check`)
+## [Check returned sets against references](README.md) ([`reference-set-check`](SPECS.md#reference-set-check))
 
 **Approach:** Judge each returned set against reader-listed needed items, forbidden items and a size cap, and pass it only when it holds every needed item, no forbidden item and no more than the cap.
 

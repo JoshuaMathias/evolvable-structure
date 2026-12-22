@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../../../esoi/README.md) > [Pragmatic Optimization
 
 Part of [Measuring Solutions](../README.md)
 
-## [Refine metrics toward owner value](README.md) (`metric-refinement`)
+## [Refine metrics toward owner value](README.md) ([`metric-refinement`](SPECS.md#metric-refinement))
 
 **Approach:** Hold each metric to its intent owner's own judgement of what it should value, compare alternative forms of the metric by that judgement, and refine it wherever its results and that judgement differ.
 

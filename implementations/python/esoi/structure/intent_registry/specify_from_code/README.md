@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../../esoi/README.md) > [Structure Tools](../../RE
 
 Part of [intent_registry](../README.md)
 
-## [Derive facts from what is built](README.md) (`specify-from-code`)
+## [Derive facts from what is built](README.md) ([`specify-from-code`](SPECS.md#specify-from-code))
 
 **Approach:** Derive into each specification the facts that what is built already states of itself, and leave every written word untouched.
 

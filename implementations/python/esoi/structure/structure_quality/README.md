@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../esoi/README.md) > [Structure Tools](../README.m
 
 Part of [Structure Tools](../README.md)
 
-## [Assess how a structure divides work](README.md) (`structure-quality`)
+## [Assess how a structure divides work](README.md) ([`structure-quality`](SPECS.md#structure-quality))
 
 **Approach:** Measure how well a structure divides its work as one number, by qualities and weights fixed beforehand, and name where the division is worst.
 

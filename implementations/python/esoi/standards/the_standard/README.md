@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI Standards](../README.md
 
 Part of [ESOI Standards](../README.md)
 
-## [Convey framework guidance](README.md) (`the-standard`)
+## [Convey framework guidance](README.md) ([`the-standard`](SPECS.md#the-standard))
 
 **Approach:** Convey ESOI as its author states it in a form a newcomer can act on alone, and improve that form wherever a newcomer had to ask.
 

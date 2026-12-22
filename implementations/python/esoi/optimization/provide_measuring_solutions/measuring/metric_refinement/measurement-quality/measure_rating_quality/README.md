@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../../../../../esoi/README.md) > [Pragmatic Optimi
 
 Part of [Measurement Quality](../README.md)
 
-## [Rate scale levels](README.md) (`measure-rating-quality`)
+## [Rate scale levels](README.md) ([`measure-rating-quality`](SPECS.md#measure-rating-quality))
 
 **Approach:** Improve a scale by rating its levels with a reason for each and checking them against how two raters rate the same items.
 

@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../esoi/README.md) > [Pragmatic Understanding](../
 
 Part of [Pragmatic Understanding](../README.md)
 
-## [Review intents with their results](README.md) (`review-tracker`)
+## [Review intents with their results](README.md) ([`review-tracker`](SPECS.md#review-tracker))
 
 **Approach:** Bring each specification of an intent before its owner beside its latest result, where they already review, and keep what they note with the specification it concerns.
 

@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../esoi/README.md) > [Structure Tools](../README.m
 
 Part of [Structure Tools](../README.md)
 
-## [Adopt solutions defined elsewhere](README.md) (`library-adoption`)
+## [Adopt solutions defined elsewhere](README.md) ([`library-adoption`](SPECS.md#library-adoption))
 
 **Approach:** Refer to each solution an intent builds on at the intent that defines it, distinguish what is adopted, specialized and the intent's own, and report every reference that fails to resolve and every adopted solution that is restated.
 

@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../../esoi/README.md) > [Pragmatic Optimization](.
 
 Part of [Measure implementations on real cases](../README.md)
 
-## [Check promises with scripts](README.md) (`scripted-check`)
+## [Check promises with scripts](README.md) ([`scripted-check`](SPECS.md#scripted-check))
 
 **Approach:** Check each promise with its own script, run apart from the implementation and with no model.
 

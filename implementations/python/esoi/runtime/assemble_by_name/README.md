@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI Runtime](../README.md) 
 
 Part of [ESOI Runtime](../README.md)
 
-## [Assemble systems by interface](README.md) (`assemble-by-name`)
+## [Assemble systems by interface](README.md) ([`assemble-by-name`](SPECS.md#assemble-by-name))
 
 **Approach:** Declare each need as a solution's interface, fill every need with the implementation chosen for the context in the order the needs require, and refuse to start when a need or a requirement of the environment cannot be met.
 

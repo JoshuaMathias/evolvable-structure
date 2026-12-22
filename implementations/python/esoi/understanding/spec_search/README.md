@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../esoi/README.md) > [Pragmatic Understanding](../
 
 Part of [Pragmatic Understanding](../README.md)
 
-## [Search specifications](README.md) (`spec-search`)
+## [Search specifications](README.md) ([`spec-search`](SPECS.md#spec-search))
 
 **Approach:** Rank an intent's specifications by their bearing on a task, and return the few that rank highest, each with what it connects to, or nothing where none bears.
 

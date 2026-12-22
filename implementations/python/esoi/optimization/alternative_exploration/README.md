@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../esoi/README.md) > [Pragmatic Optimization](../R
 
 Part of [Pragmatic Optimization](../README.md)
 
-## [Explore alternatives](README.md) (`alternative-exploration`)
+## [Explore alternatives](README.md) ([`alternative-exploration`](SPECS.md#alternative-exploration))
 
 **Approach:** Seek alternatives systematically across diverse perspectives, specify each as an idea to be rated before it is built, and continue only while another alternative is likely to gain more than delaying the decision costs.
 

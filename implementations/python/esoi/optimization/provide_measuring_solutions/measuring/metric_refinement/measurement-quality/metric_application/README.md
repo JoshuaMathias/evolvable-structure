@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../../../../../esoi/README.md) > [Pragmatic Optimi
 
 Part of [Measurement Quality](../README.md)
 
-## [Apply a measure across intents](README.md) (`metric-application`)
+## [Apply a measure across intents](README.md) ([`metric-application`](SPECS.md#metric-application))
 
 **Approach:** An application names the measure it applies and gives only what differs; the library merges them and reports an area left on the measure's own words.
 

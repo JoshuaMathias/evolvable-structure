@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../../esoi/README.md) > [ESOI User Interface](../.
 
 Part of [Follow application steps](../README.md)
 
-## [Write the implementations](README.md) (`write-implementations`)
+## [Write the implementations](README.md) ([`write-implementations`](SPECS.md#write-implementations))
 
 **Approach:** Write the implementation planned for a solution and at least one alternative to compete with it on the same metric, using a simple one such as do nothing when there is no second idea.
 

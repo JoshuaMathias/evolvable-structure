@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../../esoi/README.md) > [Pragmatic Optimization](.
 
 Part of [Measure implementations on real cases](../README.md)
 
-## [Replay real use](README.md) (`real-use-replay`)
+## [Replay real use](README.md) ([`real-use-replay`](SPECS.md#real-use-replay))
 
 **Approach:** Replay tagged real requests inside the deployment, read each result against its tag, and release only ids, tags and verdicts.
 

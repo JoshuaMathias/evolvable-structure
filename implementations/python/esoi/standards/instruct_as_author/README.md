@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI Standards](../README.md
 
 Part of [ESOI Standards](../README.md)
 
-## [Instruct as the author](README.md) (`instruct-as-author`)
+## [Instruct as the author](README.md) ([`instruct-as-author`](SPECS.md#instruct-as-author))
 
 **Approach:** Write the root instruction in the author's words only, and derive all other instruction from it.
 

@@ -71,7 +71,7 @@ agreement, agreement_range, disagreed_cases, kappa, kappa_range = second_reading
 
 ## Solutions
 
-### [Measure content representation](content_representation/README.md) (`content-representation`)
+### [Measure content representation](content_representation/README.md) ([`content-representation`](content_representation/SPECS.md#content-representation))
 
 **Purpose:** Measure how likely a piece of content fulfills its role of conveying its owner's meaning to its audience.
 
@@ -95,7 +95,7 @@ agreement, agreement_range, disagreed_cases, kappa, kappa_range = second_reading
     - **[Measure measurement quality](measure_measurement_quality/README.md):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
       - **Parameters:** object: the content-quality measure and its applications (writing-quality, specification-quality, site language)
 
-### [Hold knowledge in context](contextual_knowledge/README.md) (`contextual-knowledge`)
+### [Hold knowledge in context](contextual_knowledge/README.md) ([`contextual-knowledge`](contextual_knowledge/SPECS.md#contextual-knowledge))
 
 **Purpose:** Hold each piece of knowledge in the context it was seen from, so objectivity stays relative and contextual.
 
@@ -119,7 +119,7 @@ agreement, agreement_range, disagreed_cases, kappa, kappa_range = second_reading
     - **[Measure measurement quality](measure_measurement_quality/README.md):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
       - **Parameters:** object: the knowledge rows of an intent, through their perspective and context fields
 
-### [Settle what counts as evidence](epistemology/README.md) (`epistemology`)
+### [Settle what counts as evidence](epistemology/README.md) ([`epistemology`](epistemology/SPECS.md#epistemology))
 
 **Purpose:** Settle what counts as enough evidence, and what counts as the best alternative, for an intent's owner and for every solution that measures on the owner's behalf.
 
@@ -147,7 +147,7 @@ agreement, agreement_range, disagreed_cases, kappa, kappa_range = second_reading
     - **[Check answers against labels](../../../../measurement_harness/labelled_answer_check/README.md):** Show the people who rely on an implementation's answers how well it does on cases it has not seen.
       - **Parameters:** The labelled cases are the owner's corrections of a selection, a rating or a weight, each labelled with the standard the owner chose, fixed before any implementation is scored. The answers accepted for a case are the owner's choice and any standard the owner states would have done as well. No implementation learns from the cases, so there are no splits.
 
-### [Measure measurement quality](measure_measurement_quality/README.md) (`measure-measurement-quality`)
+### [Measure measurement quality](measure_measurement_quality/README.md) ([`measure-measurement-quality`](measure_measurement_quality/SPECS.md#measure-measurement-quality))
 
 **Purpose:** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
 
@@ -160,7 +160,7 @@ agreement, agreement_range, disagreed_cases, kappa, kappa_range = second_reading
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
 
-### [Rate a measure's specification](measure_rating/README.md) (`measure-rating`)
+### [Rate a measure's specification](measure_rating/README.md) ([`measure-rating`](measure_rating/SPECS.md#measure-rating))
 
 **Purpose:** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
 
@@ -188,7 +188,7 @@ agreement, agreement_range, disagreed_cases, kappa, kappa_range = second_reading
   - **Measured by:**
     - **[Measure measurement quality](measure_measurement_quality/README.md):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
 
-### [Rate scale levels](measure_rating_quality/README.md) (`measure-rating-quality`)
+### [Rate scale levels](measure_rating_quality/README.md) ([`measure-rating-quality`](measure_rating_quality/SPECS.md#measure-rating-quality))
 
 **Purpose:** Give people who rely on a rating scale levels they can trust to guide their decisions.
 
@@ -199,7 +199,7 @@ agreement, agreement_range, disagreed_cases, kappa, kappa_range = second_reading
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
 
-### [Set measure priorities from ideals](measurement_philosophy/README.md) (`measurement-philosophy`)
+### [Set measure priorities from ideals](measurement_philosophy/README.md) ([`measurement-philosophy`](measurement_philosophy/SPECS.md#measurement-philosophy))
 
 **Purpose:** Make a solution's measure priorities and each stage's required certainty follow what its ideals ask, so that no priority or stage threshold is set by hand.
 
@@ -227,7 +227,7 @@ agreement, agreement_range, disagreed_cases, kappa, kappa_range = second_reading
     - **[Check answers against labels](../../../../measurement_harness/labelled_answer_check/README.md):** Show the people who rely on an implementation's answers how well it does on cases it has not seen.
       - **Parameters:** The labelled cases are the owner's corrections of a weight or a ranking of measures, each labelled with the order the owner chose, fixed before any implementation is scored. The answers accepted for a case are the owner's order and any order the owner states would have done as well. No implementation learns from the cases, so there are no splits.
 
-### [Apply a measure across intents](metric_application/README.md) (`metric-application`)
+### [Apply a measure across intents](metric_application/README.md) ([`metric-application`](metric_application/SPECS.md#metric-application))
 
 **Purpose:** Let one measure of a role serve every intent where a solution plays that role, in each one's own terms.
 
@@ -254,7 +254,7 @@ agreement, agreement_range, disagreed_cases, kappa, kappa_range = second_reading
     - **[Rate scale levels](measure_rating_quality/README.md):** Give people who rely on a rating scale levels they can trust to guide their decisions.
       - **Parameters:** object: one application of a measure (its scale text or CSV with the meanings it gives each level)
 
-### [Define rating scales](rating_scales/README.md) (`rating-scales`)
+### [Define rating scales](rating_scales/README.md) ([`rating-scales`](rating_scales/SPECS.md#rating-scales))
 
 **Purpose:** Show readers how likely each rated thing is to fulfill its role, in a form a rater can see and a reader can dispute.
 
@@ -281,7 +281,7 @@ agreement, agreement_range, disagreed_cases, kappa, kappa_range = second_reading
   - **Measured by:**
     - **[Rate scale levels](measure_rating_quality/README.md):** Give people who rely on a rating scale levels they can trust to guide their decisions.
 
-### [Compare second readings](second_reading/README.md) (`second-reading`)
+### [Compare second readings](second_reading/README.md) ([`second-reading`](second_reading/SPECS.md#second-reading))
 
 **Purpose:** Give metric owners and anyone choosing between options evidence that a label, grade or verdict does not depend on which reader gave it.
 

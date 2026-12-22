@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../esoi/README.md) > [Pragmatic Optimization](../R
 
 Part of [Pragmatic Optimization](../README.md)
 
-## [Measure implementations on real cases](README.md) (`measurement-harness`)
+## [Measure implementations on real cases](README.md) ([`measurement-harness`](SPECS.md#measurement-harness))
 
 **Approach:** Run every implementation on the same cases, drawn in the shares users meet them and run through the path users take. Fail the run on any must-never-fail case, check against cases held out from tuning, and keep each result with what produced it.
 

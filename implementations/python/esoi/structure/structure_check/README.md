@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../esoi/README.md) > [Structure Tools](../README.m
 
 Part of [Structure Tools](../README.md)
 
-## [Check the structure rules](README.md) (`structure-check`)
+## [Check the structure rules](README.md) ([`structure-check`](SPECS.md#structure-check))
 
 **Approach:** Verify every rule of the structure on each change and report each departure with its place and next action, flagging any accepted exception that no longer applies.
 

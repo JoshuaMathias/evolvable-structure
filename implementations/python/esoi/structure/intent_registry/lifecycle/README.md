@@ -4,7 +4,7 @@ Breadcrumb: [Top](../../../../../../esoi/README.md) > [Structure Tools](../../RE
 
 Part of [intent_registry](../README.md)
 
-## [Retire a specification](README.md) (`retire-a-specification`)
+## [Retire a specification](README.md) ([`retire-a-specification`](SPECS.md#retire-a-specification))
 
 **Purpose:** Let a specification that is no longer wanted, or is a duplicate, leave use without losing why.
 
@@ -35,7 +35,7 @@ Part of [intent_registry](../README.md)
 **How it is scored:** **[Measure the share of tries that turned out right](SPECS.md#metric-for-retire-a-specification)**. Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
-## [Override a selection](README.md) (`override-a-selection`)
+## [Override a selection](README.md) ([`override-a-selection`](SPECS.md#override-a-selection))
 
 **Purpose:** Let the owner choose an implementation the metric did not select, and keep the choice and why.
 

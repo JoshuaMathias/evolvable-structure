@@ -107,7 +107,7 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
 
 ## Solutions
 
-### [Explore alternatives](alternative_exploration/README.md) (`alternative-exploration`)
+### [Explore alternatives](alternative_exploration/README.md) ([`alternative-exploration`](alternative_exploration/SPECS.md#alternative-exploration))
 
 **Purpose:** Widen the alternatives compared for a solution beyond what its contributors already know.
 
@@ -130,7 +130,7 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
   - **Measured by:**
     - **[Measure exploration yield](provide_measuring_solutions/measuring/SPECS.md#measure-exploration-yield):** Ensures the effort spent exploring brings a solution promising alternatives that its contributors had not considered.
 
-### [Work toward the next milestone](keep_metric_record/README.md) (`keep-metric-record`)
+### [Work toward the next milestone](keep_metric_record/README.md) ([`keep-metric-record`](keep_metric_record/SPECS.md#keep-metric-record))
 
 **Purpose:** Direct each piece of work to its solution's next priority, and show what it changed.
 
@@ -155,7 +155,7 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
     - **[Measure implementations on real cases](measurement_harness/README.md):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
       - **Parameters:** Cases: pieces of work, each with the solution and next priority it belongs to and the value its metric truly had before and after. Pass rule: a piece of work passes when it was given the right solution and next priority and the readings kept before and after it are the values the metric truly had. Ensures: Ensures every piece of work is directed to its solution's next priority, and that its effect on the solution's metric is known independently of whoever did the work. Limits: It sees whether the right metric was read rightly, not whether the work was worth doing. A metric too costly to read at once leaves a piece of work with one reading or none, which counts against the share although nothing went wrong. A difference between two readings may have a cause other than the work.
 
-### [Compare implementations by metric](leaderboard/README.md) (`leaderboard`)
+### [Compare implementations by metric](leaderboard/README.md) ([`leaderboard`](leaderboard/SPECS.md#leaderboard))
 
 **Purpose:** Determine the best implementation of each solution by its metric.
 
@@ -185,7 +185,7 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
     - **[Measure implementations on real cases](measurement_harness/README.md):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
       - **Parameters:** Cases: comparisons of implementations with their results and how each was produced, each with the choice an intent owner who knows that would make and how sure that owner is. Pass rule: a comparison passes when the implementation determined best is the owner's choice and the certainty stated for its lead agrees with how sure the owner is. Ensures: Ensures the implementation determined best is the one the intent owner would choose with full knowledge of the same results. Limits: The intent owner's choice is itself a judgement, and a mismatch may reveal a metric that lacks a factor more than a fault in the comparison. A case made for the metric has a right answer by construction, which a real comparison lacks. Alternatives that were never measured are not seen.
 
-### [Measure implementations on real cases](measurement_harness/README.md) (`measurement-harness`)
+### [Measure implementations on real cases](measurement_harness/README.md) ([`measurement-harness`](measurement_harness/SPECS.md#measurement-harness))
 
 **Purpose:** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 
@@ -213,7 +213,7 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
   - **Measured by:**
     - **[Reproduce results from kept records](provide_measuring_solutions/measuring/SPECS.md#measure-provenance-completeness):** Ensures a result describes the implementation as those who depend on the solution experience it, and can be produced again by anyone.
 
-### [Plan toward a milestone in periods](plan_in_periods/README.md) (`plan-toward-a-milestone-in-periods`)
+### [Plan toward a milestone in periods](plan_in_periods/README.md) ([`plan-toward-a-milestone-in-periods`](plan_in_periods/SPECS.md#plan-toward-a-milestone-in-periods))
 
 **Purpose:** Show what to reach in each period, from now until a milestone is due.
 
@@ -235,7 +235,7 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
   - **Measured by:**
     - **[Measure the share of tries that turned out right](provide_measuring_solutions/measuring/SPECS.md#measure-success-share):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
-### [Promote the best implementation](promote_the_winner/README.md) (`promote-the-winner`)
+### [Promote the best implementation](promote_the_winner/README.md) ([`promote-the-winner`](promote_the_winner/SPECS.md#promote-the-winner))
 
 **Purpose:** Make the best implementation of each solution its selection, for all who depend on it.
 
@@ -261,7 +261,7 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
     - **[Measure implementations on real cases](measurement_harness/README.md):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
       - **Parameters:** Cases: occasions when a determination could change a solution's selection: evidence current and comparable, evidence that is not, a change permitted, and approval required. Pass rule: an occasion passes when the selection ends as it should: changed to the implementation determined best where evidence is current and comparable and the change is permitted, prepared for a person where approval is required, and left as it was otherwise. Ensures: Ensures each solution's selection is the implementation its metric determines best, so those who depend on it benefit by default, and that no selection changes on evidence that does not warrant it. Limits: It sees whether a change followed the evidence, not whether the evidence deserved to be followed: a metric that misrepresents the intent owner is promoted just as soundly. A case made for the metric has a right outcome by construction. How long a change left for a person waits is not seen.
 
-### [Provide measuring solutions](provide_measuring_solutions/README.md) (`provide-measuring-solutions`)
+### [Provide measuring solutions](provide_measuring_solutions/README.md) ([`provide-measuring-solutions`](provide_measuring_solutions/SPECS.md#provide-measuring-solutions))
 
 **Purpose:** Give every metric a measuring solution to apply, found in one place apart from the solution it measures.
 
@@ -281,14 +281,14 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
 - **Uses:** [Refine metrics toward owner value](provide_measuring_solutions/measuring/metric_refinement/README.md), [Apply philosophy](../standards/apply_philosophy/README.md), [Measure exploration yield](provide_measuring_solutions/measuring/SPECS.md#measure-exploration-yield), [Measure metric discrimination](provide_measuring_solutions/measuring/SPECS.md#measure-case-discrimination), [Reproduce results from kept records](provide_measuring_solutions/measuring/SPECS.md#measure-provenance-completeness), [Measure application effort](provide_measuring_solutions/measuring/SPECS.md#measure-adoption-effort), [Measure intent fidelity](provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity), [Measure evolvability](provide_measuring_solutions/measuring/SPECS.md#measure-evolvability), [Intent owner value efficiency](provide_measuring_solutions/measuring/SPECS.md#measure-intent-owner-value-efficiency), [Measure contribution reach](provide_measuring_solutions/measuring/SPECS.md#measure-contribution-reach), [Measure structure return for cost](provide_measuring_solutions/measuring/SPECS.md#measure-structure-cost-against-catches), [Measure steps followed](provide_measuring_solutions/measuring/SPECS.md#measure-steps-followed), [Measure solution applicability](provide_measuring_solutions/measuring/SPECS.md#measure-solution-applicability), [Measure a count against a target](provide_measuring_solutions/measuring/SPECS.md#measure-count-against-target), [Measure the share of tries that turned out right](provide_measuring_solutions/measuring/SPECS.md#measure-success-share), [Measure days done in a row](provide_measuring_solutions/measuring/SPECS.md#measure-daily-streak), [Measure an outcome reached by a date](provide_measuring_solutions/measuring/SPECS.md#measure-outcome-by-date), [Rate a field against its definition](provide_measuring_solutions/measuring/SPECS.md#measure-field-rating), [Measure perspective coverage](provide_measuring_solutions/measuring/SPECS.md#measure-perspective-coverage), [Measure structure completeness](provide_measuring_solutions/measuring/SPECS.md#measure-structure-completeness), [Measure by an agent trial](provide_measuring_solutions/measuring/SPECS.md#measure-by-agent-trial), [Measure from a perspective](provide_measuring_solutions/measuring/SPECS.md#measure-by-perspective)
 - **Used by:** [Optimize intent](../README.md)
 - **Entry call:** No entry declared
-- **Selected implementation:** **Measuring Solutions:** Every measuring solution is held in this one hierarchy, with Measurement quality as the sub-intent that refines them. A metric of any intent names one of its solutions and gives parameters, and the solution's own specification says what each parameter means.
+- **Selected implementation:** **[Measuring Solutions](provide_measuring_solutions/measuring/README.md):** Every measuring solution is held in this one hierarchy, with Measurement quality as the sub-intent that refines them. A metric of any intent names one of its solutions and gives parameters, and the solution's own specification says what each parameter means.
 - **Metric:** **[Check promises with scripts](provide_measuring_solutions/SPECS.md#metric-for-provide-measuring-solutions):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
   - **Formula:** [(scripted-check, 1)]
   - **Measured by:**
     - **[Check promises with scripts](measurement_harness/scripted_check/README.md):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
       - **Parameters:** Promises: every metric names a measuring solution that exists; every measuring solution is in the measuring hierarchy. Scripts: one script reads every metrics file.
 
-### [Run metrics when they can change a decision](when_metrics_are_run/README.md) (`when-metrics-are-run`)
+### [Run metrics when they can change a decision](when_metrics_are_run/README.md) ([`when-metrics-are-run`](when_metrics_are_run/SPECS.md#when-metrics-are-run))
 
 **Purpose:** Spare the people who run metrics from paying for measurements that cannot change a decision, and from skipping the ones a decision needs.
 
@@ -312,7 +312,7 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
     - **[Measure implementations on real cases](measurement_harness/README.md):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
       - **Parameters:** Cases: occasions when a metric could be run or a result relied on, each with the decision that is right for it. Pass rule: an occasion passes when a measurement worth its cost is run, one not worth its cost is declined, and a result that no longer describes its implementation is reported before anything rests on it. Ensures: Ensures measurement is run where what it teaches is worth its cost, and that no decision rests on a result that no longer describes what was decided between. Limits: Whether a measurement was worth its cost is known only afterwards, and only for those that were run; the worth of a declined measurement is an estimate. A case made for the metric has a right outcome by construction. Each occasion weighs the same, though one costly mistake can outweigh many small ones.
 
-### [Confirm against the parent metric](leaderboard/parent_confirmation/README.md) (`parent-confirmation`)
+### [Confirm against the parent metric](leaderboard/parent_confirmation/README.md) ([`parent-confirmation`](leaderboard/parent_confirmation/SPECS.md#parent-confirmation))
 
 **Purpose:** Protect the whole a part serves by ensuring no implementation of the part is chosen on a gain that lowers the whole's result.
 
@@ -336,7 +336,7 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
   - **Measured by:**
     - **[Measure measurement quality](provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/README.md):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
 
-### [Test metrics with known-worse implementations](measurement_harness/discriminating_cases/README.md) (`discriminating-cases`)
+### [Test metrics with known-worse implementations](measurement_harness/discriminating_cases/README.md) ([`discriminating-cases`](measurement_harness/discriminating_cases/SPECS.md#discriminating-cases))
 
 **Purpose:** Show that a metric can tell a better implementation from a worse one.
 
@@ -358,7 +358,7 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
   - **Measured by:**
     - **[Measure metric discrimination](provide_measuring_solutions/measuring/SPECS.md#measure-case-discrimination):** Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.
 
-### [Check answers against labels](measurement_harness/labelled_answer_check/README.md) (`labelled-answer-check`)
+### [Check answers against labels](measurement_harness/labelled_answer_check/README.md) ([`labelled-answer-check`](measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check))
 
 **Purpose:** Show the people who rely on an implementation's answers how well it does on cases it has not seen.
 
@@ -382,7 +382,7 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
   - **Measured by:**
     - **[Measure measurement quality](provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/README.md):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
 
-### [Prefer outputs pairwise](measurement_harness/pairwise_preference/README.md) (`pairwise-preference`)
+### [Prefer outputs pairwise](measurement_harness/pairwise_preference/README.md) ([`pairwise-preference`](measurement_harness/pairwise_preference/SPECS.md#pairwise-preference))
 
 **Purpose:** Decide which of two implementations' outputs a reader prefers when outputs have no pass or fail.
 
@@ -406,7 +406,7 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
   - **Measured by:**
     - **[Measure measurement quality](provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/README.md):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
 
-### [Replay real use](measurement_harness/real_use_replay/README.md) (`real-use-replay`)
+### [Replay real use](measurement_harness/real_use_replay/README.md) ([`real-use-replay`](measurement_harness/real_use_replay/SPECS.md#real-use-replay))
 
 **Purpose:** Show developers and reviewers whether a system serves what people actually asked, rather than what its authors imagined.
 
@@ -430,7 +430,7 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
   - **Measured by:**
     - **[Measure measurement quality](provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/README.md):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
 
-### [Check returned sets against references](measurement_harness/reference_set_check/README.md) (`reference-set-check`)
+### [Check returned sets against references](measurement_harness/reference_set_check/README.md) ([`reference-set-check`](measurement_harness/reference_set_check/SPECS.md#reference-set-check))
 
 **Purpose:** Give owners of a step that returns a set of items a trustworthy yes or no on whether each returned set was right.
 
@@ -454,7 +454,7 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
   - **Measured by:**
     - **[Measure measurement quality](provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/README.md):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
 
-### [Meter case resources](measurement_harness/resource_metering/README.md) (`resource-metering`)
+### [Meter case resources](measurement_harness/resource_metering/README.md) ([`resource-metering`](measurement_harness/resource_metering/SPECS.md#resource-metering))
 
 **Purpose:** Keep every case within the time and money a person will accept, so readers can trust a measurement's cost was checked.
 
@@ -478,7 +478,7 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
   - **Measured by:**
     - **[Measure measurement quality](provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/README.md):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
 
-### [Check promises with scripts](measurement_harness/scripted_check/README.md) (`scripted-check`)
+### [Check promises with scripts](measurement_harness/scripted_check/README.md) ([`scripted-check`](measurement_harness/scripted_check/SPECS.md#scripted-check))
 
 **Purpose:** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
 
@@ -502,7 +502,7 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
   - **Measured by:**
     - **[Measure measurement quality](provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/README.md):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
 
-### [Weigh metric parts](measurement_harness/weighing/README.md) (`weighing-metric-parts`)
+### [Weigh metric parts](measurement_harness/weighing/README.md) ([`weighing-metric-parts`](measurement_harness/weighing/SPECS.md#weighing-metric-parts))
 
 **Purpose:** Give every value between 0 and 1 in a metric a meaning and a source.
 
@@ -533,7 +533,7 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
     - **[Check answers against labels](measurement_harness/labelled_answer_check/README.md):** Show the people who rely on an implementation's answers how well it does on cases it has not seen.
       - **Parameters:** The labelled cases are the owner's corrections of a weight, each labelled with the order and worth the owner chose, fixed before any implementation is scored. The answers accepted for a case are the owner's weights within the range the owner states, and a refusal where the owner states that the evidence decides nothing. No implementation learns from the cases, so there are no splits.
 
-### [Check result freshness](when_metrics_are_run/know_what_a_result_measures/README.md) (`know-what-a-result-measures`)
+### [Check result freshness](when_metrics_are_run/know_what_a_result_measures/README.md) ([`know-what-a-result-measures`](when_metrics_are_run/know_what_a_result_measures/SPECS.md#know-what-a-result-measures))
 
 **Purpose:** Tell which results still describe what they measured.
 
@@ -556,7 +556,7 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
     - **[Measure implementations on real cases](measurement_harness/README.md):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
       - **Parameters:** Cases: histories of changes, each with the results measured before them and what each result truly measured. Pass rule: a result is judged rightly when it is kept as current and nothing it measured changed, or reported as overtaken and something did; the value is the share judged rightly across a set of changes. Ensures: Ensures no result is relied on after what it measured changed, and that as few results as possible are measured again when it did not. Limits: It weighs a result wrongly kept the same as one wrongly given up; the greater harm of the first is carried only by the pass conditions. Cases written by hand show what each way of judging can and cannot notice, not how often real changes fall in each case. What a result truly measured is itself a person's judgement for each such case. A change in circumstances outside the implementation, such as a service it relies on, is seen only where it is declared.
 
-### [Grade public evidence](when_metrics_are_run/public_evidence/README.md) (`public-evidence`)
+### [Grade public evidence](when_metrics_are_run/public_evidence/README.md) ([`public-evidence`](when_metrics_are_run/public_evidence/SPECS.md#public-evidence))
 
 **Purpose:** Save teams choosing between alternatives the cost of measuring what others have already measured.
 

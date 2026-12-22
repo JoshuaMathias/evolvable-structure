@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../../../../../esoi/README.md) > [Pragmatic Optimi
 
 Part of [Measurement Quality](../README.md)
 
-## [Hold knowledge in context](README.md) (`contextual-knowledge`)
+## [Hold knowledge in context](README.md) ([`contextual-knowledge`](SPECS.md#contextual-knowledge))
 
 **Approach:** Add a perspective and a context to each knowledge row; when two rows conflict, compare their contexts before their sources; carry both into any metric case or rating that uses the row; each knowledge item holds one perspective, a person's or a domain's, and similar claims from distinct perspectives are separate items, each written from its own perspective.
 

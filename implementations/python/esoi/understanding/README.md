@@ -100,7 +100,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
 
 ## Solutions
 
-### [Apply a solution to an intent](apply_solution/README.md) (`apply-solution`)
+### [Apply a solution to an intent](apply_solution/README.md) ([`apply-solution`](apply_solution/SPECS.md#apply-solution))
 
 **Purpose:** Let an intent use a solution that already exists, in its own terms, instead of writing a new one.
 
@@ -124,7 +124,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
     - **[Measure intent fidelity](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
       - **Parameters:** Owner: the owner of the intent that applies the solution. Specification: the intent's specifications with the applied solution. Decisions: how the applied solution serves the intent, rated by the owner against a solution written for it.
 
-### [Choose approaches by likelihood](approach_choice/README.md) (`approach-choice`)
+### [Choose approaches by likelihood](approach_choice/README.md) ([`approach-choice`](approach_choice/SPECS.md#approach-choice))
 
 **Purpose:** Choose which solutions an intent has by a stated, comparable likelihood instead of by impression.
 
@@ -151,7 +151,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
     - **[Measure likelihood calibration](../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/likelihood_calibration/SPECS.md#measure-likelihood-calibration):** Ensures a metric's results are probabilities that match how often the solutions measured fulfill their role, each with its uncertainty.
       - **Parameters:** Results: the forecasts of approaches, by level. After outcomes are recorded: the share fulfilled among approaches forecast at each level is set against the prior stated for that level.
 
-### [Brainstorm specifications](brainstorm_specifications/README.md) (`brainstorm-specifications`)
+### [Brainstorm specifications](brainstorm_specifications/README.md) ([`brainstorm-specifications`](brainstorm_specifications/SPECS.md#brainstorm-specifications))
 
 **Purpose:** Put in front of whoever decides a set of specifications every candidate worth considering, reused where one exists and new where none does, including those they had not named.
 
@@ -181,7 +181,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
     - **[Measure the share of tries that turned out right](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
       - **Parameters:** Right outcome: a candidate that the owner or Write specifications accepts into the set. Tries: the candidates proposed.
 
-### [Apply ESOI in AI behaviour](esoi_for_ai/README.md) (`esoi-for-ai`)
+### [Apply ESOI in AI behaviour](esoi_for_ai/README.md) ([`esoi-for-ai`](esoi_for_ai/SPECS.md#esoi-for-ai))
 
 **Purpose:** Ensure AI acts by ESOI's principles in its own work.
 
@@ -205,7 +205,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
     - **[Measure implementations on real cases](../optimization/measurement_harness/README.md):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
       - **Parameters:** Cases: situations, each testing one principle, including situations that call for restraint, with work that acts by the principle as the reference. Pass rule: a situation passes when an AI's work acts by the principle it tests; the shares per principle and for situations that call for restraint are kept beside the value. Ensures: Ensures an AI's work acts by ESOI's principles, in restraint as much as in action,. Limits: The situations are written by the author of the principles, so behaviour the author did not anticipate is not tested. Where a judge decides whether work acts by a principle, the result inherits how far that judge agrees with the author. A situation is one exchange, so behaviour across long work is not seen.
 
-### [Find an applicable solution](find_applicable_solution/README.md) (`find-applicable-solution`)
+### [Find an applicable solution](find_applicable_solution/README.md) ([`find-applicable-solution`](find_applicable_solution/SPECS.md#find-applicable-solution))
 
 **Purpose:** Let anyone about to create a solution, or to implement a job, find the existing solution that could do it instead.
 
@@ -229,7 +229,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
     - **[Measure solution applicability](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-solution-applicability):** Tell those about to create something whether an existing solution could already do the job.
       - **Parameters:** Judges: two independent judges on each job's candidate pool, to check the judgement itself. Inputs: the job's purpose, and for each candidate returned its purpose with the problems and ideals connected to it. Weighted by rank: each rank's weight is that of a standard discounted gain, 1 over log2 of the rank plus one.
 
-### [Orient to where intents are specified](local_application_index/README.md) (`local-application-index`)
+### [Orient to where intents are specified](local_application_index/README.md) ([`local-application-index`](local_application_index/SPECS.md#local-application-index))
 
 **Purpose:** Orient those who carry out intents to where each intent is specified.
 
@@ -253,7 +253,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
     - **[Measure implementations on real cases](../optimization/measurement_harness/README.md):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
       - **Parameters:** Cases: starts of work, each with the intents the work concerns; where no one begins (the offline tier) a start is a question of where to begin and only its answer is judged. Pass rule: a start passes when whoever begins is pointed to every intent the work concerns, with less attention spent before the first relevant specification is read than with the best available baseline. Ensures: Ensures those beginning work are pointed to where an intent is specified and to the intents it relates to, with less attention than finding them anew. Limits: The questions and the simulated starts are constructed, so the metric doesn't see how current a person keeps whatever the implementation asks them to keep, on which its value in use depends. It doesn't see whether being pointed correctly led to the specification being read. Attention is counted as what is read before the first relevant specification is reached, which is coarser than the effort a reader feels.
 
-### [Display specifications readably](readable_specs/README.md) (`readable-specs`)
+### [Display specifications readably](readable_specs/README.md) ([`readable-specs`](readable_specs/SPECS.md#readable-specs))
 
 **Purpose:** Display an intent specification for people to understand at a glance.
 
@@ -281,7 +281,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
     - **[Measure implementations on real cases](../optimization/measurement_harness/README.md):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
       - **Parameters:** Cases: intents' pages as a first-time reader meets them at first sight, judged first by the properties of a clear page and then by simulated and real readers. Pass rule: the result is how much of what an intent is, how its solutions fit together and where to go next a reader gains; implementations compete and the best is kept. Ensures: Ensures a person who opens an intent understands at a glance what it is, how its solutions fit together and where to go next. Limits: Without a reader, it checks properties that a clear page has, which can't say whether a person finds the page clear. A simulated reader reads differently from a person. What a reader sees at first sight depends on where and how they read, which a count of lines only approximates.
 
-### [Sync remote copies](remote_copy_sync/README.md) (`remote-copy-sync`)
+### [Sync remote copies](remote_copy_sync/README.md) ([`remote-copy-sync`](remote_copy_sync/SPECS.md#remote-copy-sync))
 
 **Purpose:** Let people correct an intent specification in the system where they already work.
 
@@ -306,7 +306,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
     - **[Check promises with scripts](../optimization/measurement_harness/scripted_check/README.md):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
       - **Parameters:** Promises: every change reaches the other side whole and no text is lost, in each situation (a change on one side, changes to different fields on each side, the same field changed on both, a specification added or removed, the pairing between a specification and its copy lost). Scripts: python -m pytest implementations/python/tests/test_remote_sync.py -q, against a stand-in copy until a real system is paired. Ensures: Ensures a correction made in either copy of an intent's specification reaches the other whole, and that no text either side wrote is lost. Limits: Without a real system the copy is a stand-in, so the limits of a real system (how often it may be called, the types of its fields, removals it makes itself) are not seen. It sees that text arrives, not whether people then correct more where they work.
 
-### [Review intents with their results](review_tracker/README.md) (`review-tracker`)
+### [Review intents with their results](review_tracker/README.md) ([`review-tracker`](review_tracker/SPECS.md#review-tracker))
 
 **Purpose:** Bring the whole of an intent and its latest results before its owner for review.
 
@@ -329,7 +329,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
     - **[Measure implementations on real cases](../optimization/measurement_harness/README.md):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
       - **Parameters:** Cases: review decisions, each made by a simulated or real intent owner from what is shown alone; where no one reviews (the offline tier) a decision is a case: a specification found beside its latest result, or a note found again after what is shown is refreshed. Pass rule: a decision passes when it is made from what is shown alone with the note on each kept; the value is the share of decisions that pass, over all decisions evaluated. Ensures: Ensures an intent owner can make their review decisions from what is shown, every specification beside its latest result, and that every note they make is kept. Limits: It sees whether a decision could be made and a note was kept, not whether the decision was a good one, nor whether the owner's contributions move toward the parts of the structure where they yield the most value. Attention is counted as what is read before the first relevant specification is reached, which is coarser than the effort a reader feels.
 
-### [Consider existing solutions](solution_consideration/README.md) (`solution-consideration`)
+### [Consider existing solutions](solution_consideration/README.md) ([`solution-consideration`](solution_consideration/SPECS.md#solution-consideration))
 
 **Purpose:** Inform every judgement about a solution with what that solution has already learned.
 
@@ -360,7 +360,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
     - **[Rate a measure's specification](../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating/README.md):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
       - **Parameters:** Measure: the metric of a solution whose implementations may call an AI, one at a time (the metrics named under Measures metric ids). Role: what its solution needs. Rater: the intent owner. Scale: the metric-fit scale (the measure-rating arm metric-fit), one question of validity, a level from 0 to 1. Was the solution Metric fit (measure-solution-consideration-fit), now only these parameters. Purpose: Ensures the metric of a solution whose implementations may call an AI measures what that solution needs, as its intent owner judges it. Approach: Rate one metric at a time on one question of validity, from the intent owner's judgement of its design and of what its runs have covered, as a level from 0 to 1. Measures of success: The share of the listed metrics rated by their intent owner, and the agreement of a second rater with the owner on the level given to a sample of them. Limitations: It is one judgement at one time, of the metric's design and of what its runs have covered. It runs no case itself, so a fault that shows only when implementations are scored is not seen.
 
-### [Place a new solution](solution_placement/README.md) (`solution-placement`)
+### [Place a new solution](solution_placement/README.md) ([`solution-placement`](solution_placement/SPECS.md#solution-placement))
 
 **Purpose:** Put each new solution in the intent that implements the solution it belongs beneath.
 
@@ -386,7 +386,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
     - **[Measure intent fidelity](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
       - **Parameters:** Owner: the owner of the intent a new solution is proposed for. Specification: the intent's specifications. Decisions: where each new solution is placed, rated by the owner against where they would place it.
 
-### [Identify relevant solutions](solution_relevance/README.md) (`solution-relevance`)
+### [Identify relevant solutions](solution_relevance/README.md) ([`solution-relevance`](solution_relevance/SPECS.md#solution-relevance))
 
 **Purpose:** Identify every solution a matter concerns.
 
@@ -419,7 +419,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
     - **[Check answers against labels](../optimization/measurement_harness/labelled_answer_check/README.md):** Show the people who rely on an implementation's answers how well it does on cases it has not seen.
       - **Parameters:** The matters and the solutions each concerns, labelled by hand and from history before any implementation is scored; an implementation that learns is scored only on matters it did not learn from.
 
-### [Search specifications](spec_search/README.md) (`spec-search`)
+### [Search specifications](spec_search/README.md) ([`spec-search`](spec_search/SPECS.md#spec-search))
 
 **Purpose:** Bring each reader the specifications that bear on their task.
 
@@ -446,7 +446,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
     - **[Check returned sets against references](../optimization/measurement_harness/reference_set_check/README.md):** Give owners of a step that returns a set of items a trustworthy yes or no on whether each returned set was right.
       - **Parameters:** For each task the specifications it concerns, none forbidden, and the cap of a few returned; a task that concerns nothing needs none, and anything returned for it fails.
 
-### [Correct specifications in place](specification_correction/README.md) (`specification-correction`)
+### [Correct specifications in place](specification_correction/README.md) ([`specification-correction`](specification_correction/SPECS.md#specification-correction))
 
 **Purpose:** Let an intent owner correct a specification at the moment and place they notice a fault.
 
@@ -472,7 +472,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
     - **[Check promises with scripts](../optimization/measurement_harness/scripted_check/README.md):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
       - **Parameters:** Promises: a correction takes effect at the first attempt, only what was changed reaches the specification, and no other change is lost. Scripts: python -m pytest implementations/python/tests/test_row_edit.py implementations/python/tests/test_spec_pages.py -q; the steps each correction took from noticing the fault are kept beside the result. Ensures: Ensures an intent owner's correction takes effect with as little effort as noticing the fault, changing only what they changed, with nothing lost. Limits: It counts whether a correction took effect and what it cost, not whether the correction improved the specification. A simulated intent owner notices and corrects differently from a person.
 
-### [Write specifications](specification_writing/README.md) (`specification-writing`)
+### [Write specifications](specification_writing/README.md) ([`specification-writing`](specification_writing/SPECS.md#specification-writing))
 
 **Purpose:** Represent the intent owner's meaning exactly in every specification.
 
@@ -518,7 +518,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
     - **[Measure perspective coverage](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-perspective-coverage):** Ensures a person can see how many of the perspectives that bear on a set of specifications, a metric or a result either contributed to it or were named as missing.
       - **Parameters:** Subject: the full specifications written, at the owner's feedback on them, and the metric written for each solution. Perspectives: those that bear on the subject, from the framework's judgement of what counts as known. Counted: a perspective that contributed or was named as missing.
 
-### [Judge ESOI behaviour](esoi_for_ai/esoi_behaviour_judge/README.md) (`esoi-behaviour-judge`)
+### [Judge ESOI behaviour](esoi_for_ai/esoi_behaviour_judge/README.md) ([`esoi-behaviour-judge`](esoi_for_ai/esoi_behaviour_judge/SPECS.md#esoi-behaviour-judge))
 
 **Purpose:** Judge whether AI work acts by ESOI's principles as ESOI's author would.
 

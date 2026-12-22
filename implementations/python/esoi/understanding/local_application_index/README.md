@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../esoi/README.md) > [Pragmatic Understanding](../
 
 Part of [Pragmatic Understanding](../README.md)
 
-## [Orient to where intents are specified](README.md) (`local-application-index`)
+## [Orient to where intents are specified](README.md) ([`local-application-index`](SPECS.md#local-application-index))
 
 **Approach:** Point whoever begins work, from the place where they begin (a folder, a file or a request), to the intent that work belongs to, what to read first in its specification, and the intents it relates to.
 

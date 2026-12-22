@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI User Interface](../READ
 
 Part of [ESOI User Interface](../README.md)
 
-## [Follow application steps](README.md) (`the-steps`)
+## [Follow application steps](README.md) ([`the-steps`](SPECS.md#the-steps))
 
 **Approach:** State one order of application, sized to the work, that makes the next step evident at every point and marks where a person is needed, from the first step to the return after a change.
 

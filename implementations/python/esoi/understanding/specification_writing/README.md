@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../esoi/README.md) > [Pragmatic Understanding](../
 
 Part of [Pragmatic Understanding](../README.md)
 
-## [Write specifications](README.md) (`specification-writing`)
+## [Write specifications](README.md) ([`specification-writing`](SPECS.md#specification-writing))
 
 **Approach:** Judge each specification against its intent owner's meaning for precision, efficiency and clarity, rewrite until all three hold, and bring the owner's earlier corrections to each new writing. For problems, ideals and solutions, decide the set (with candidates from Brainstorm specifications), write each, link them with the check that every critical problem is opposed by an ideal, reuse where an existing one serves, and iterate until a pass adds or changes nothing. For a solution, combine the metric solutions that Brainstorm specifications applied into the solution's one authoritative metric, with equal shares at each level of its structure unless a reason is stated, write its cases and its cascade, and check that the metric tells a worse implementation from a better one.
 

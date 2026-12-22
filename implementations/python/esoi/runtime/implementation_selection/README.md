@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI Runtime](../README.md) 
 
 Part of [ESOI Runtime](../README.md)
 
-## [Select implementations by context](README.md) (`implementation-selection`)
+## [Select implementations by context](README.md) ([`implementation-selection`](SPECS.md#implementation-selection))
 
 **Approach:** Resolve each use of a solution to the most specific choice that applies to its context, default to the implementation the solution's metric selected, and refuse a choice that names no known implementation.
 

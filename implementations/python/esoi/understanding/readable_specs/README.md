@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../esoi/README.md) > [Pragmatic Understanding](../
 
 Part of [Pragmatic Understanding](../README.md)
 
-## [Display specifications readably](README.md) (`readable-specs`)
+## [Display specifications readably](README.md) ([`readable-specs`](SPECS.md#readable-specs))
 
 **Approach:** Generate, from the specifications, pages that give a reader first what they need first, and report any page that differs from its specifications.
 

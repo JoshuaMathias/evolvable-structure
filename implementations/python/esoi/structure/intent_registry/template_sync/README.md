@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../../esoi/README.md) > [Structure Tools](../../RE
 
 Part of [intent_registry](../README.md)
 
-## [Follow the specification template](README.md) (`template-sync`)
+## [Follow the specification template](README.md) ([`template-sync`](SPECS.md#template-sync))
 
 **Approach:** Take the fields of every specification from the author's templates themselves, name what each refinement leaves unanswered, and carry existing specifications to the refined templates with their words intact.
 

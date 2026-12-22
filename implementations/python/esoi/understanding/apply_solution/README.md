@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../esoi/README.md) > [Pragmatic Understanding](../
 
 Part of [Pragmatic Understanding](../README.md)
 
-## [Apply a solution to an intent](README.md) (`apply-solution`)
+## [Apply a solution to an intent](README.md) ([`apply-solution`](SPECS.md#apply-solution))
 
 **Approach:** Answer the solution's application question for the intent, and record the solution among the intent's solutions with those parameter values and its origin.
 

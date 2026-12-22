@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../../esoi/README.md) > [Pragmatic Understanding](
 
 Part of [Apply ESOI in AI behaviour](../README.md)
 
-## [Judge ESOI behaviour](README.md) (`esoi-behaviour-judge`)
+## [Judge ESOI behaviour](README.md) ([`esoi-behaviour-judge`](SPECS.md#esoi-behaviour-judge))
 
 **Approach:** Judge each piece of work against the behaviour a principle calls for and the failure it guards against, and measure the judge by its agreement with the author's own verdicts.
 

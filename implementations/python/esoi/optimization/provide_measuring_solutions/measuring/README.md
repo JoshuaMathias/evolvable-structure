@@ -48,7 +48,7 @@ owner_rating, ordering_disagreements = metric_refinement(metric_specification, s
 
 ## Solutions
 
-### [Measure exploration yield](SPECS.md#measure-exploration-yield) (`measure-exploration-yield`)
+### [Measure exploration yield](SPECS.md#measure-exploration-yield) ([`measure-exploration-yield`](SPECS.md#measure-exploration-yield))
 
 **Purpose:** Ensures the effort spent exploring brings a solution promising alternatives that its contributors had not considered.
 
@@ -60,7 +60,7 @@ owner_rating, ordering_disagreements = metric_refinement(metric_specification, s
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
 
-### [Measure metric discrimination](SPECS.md#measure-case-discrimination) (`measure-case-discrimination`)
+### [Measure metric discrimination](SPECS.md#measure-case-discrimination) ([`measure-case-discrimination`](SPECS.md#measure-case-discrimination))
 
 **Purpose:** Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.
 
@@ -72,7 +72,7 @@ owner_rating, ordering_disagreements = metric_refinement(metric_specification, s
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
 
-### [Reproduce results from kept records](SPECS.md#measure-provenance-completeness) (`measure-provenance-completeness`)
+### [Reproduce results from kept records](SPECS.md#measure-provenance-completeness) ([`measure-provenance-completeness`](SPECS.md#measure-provenance-completeness))
 
 **Purpose:** Ensures a result describes the implementation as those who depend on the solution experience it, and can be produced again by anyone.
 
@@ -84,7 +84,7 @@ owner_rating, ordering_disagreements = metric_refinement(metric_specification, s
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
 
-### [Measure application effort](SPECS.md#measure-adoption-effort) (`measure-adoption-effort`)
+### [Measure application effort](SPECS.md#measure-adoption-effort) ([`measure-adoption-effort`](SPECS.md#measure-adoption-effort))
 
 **Purpose:** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
 
@@ -96,7 +96,7 @@ owner_rating, ordering_disagreements = metric_refinement(metric_specification, s
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
 
-### [Measure intent fidelity](SPECS.md#measure-intent-fidelity) (`measure-intent-fidelity`)
+### [Measure intent fidelity](SPECS.md#measure-intent-fidelity) ([`measure-intent-fidelity`](SPECS.md#measure-intent-fidelity))
 
 **Purpose:** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
 
@@ -108,7 +108,7 @@ owner_rating, ordering_disagreements = metric_refinement(metric_specification, s
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
 
-### [Measure evolvability](SPECS.md#measure-evolvability) (`measure-evolvability`)
+### [Measure evolvability](SPECS.md#measure-evolvability) ([`measure-evolvability`](SPECS.md#measure-evolvability))
 
 **Purpose:** Ensures a structure retains the benefits of its past as its intent changes, with as little human input as possible.
 
@@ -120,7 +120,7 @@ owner_rating, ordering_disagreements = metric_refinement(metric_specification, s
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
 
-### [Intent owner value efficiency](SPECS.md#measure-intent-owner-value-efficiency) (`measure-intent-owner-value-efficiency`)
+### [Intent owner value efficiency](SPECS.md#measure-intent-owner-value-efficiency) ([`measure-intent-owner-value-efficiency`](SPECS.md#measure-intent-owner-value-efficiency))
 
 **Purpose:** Ensures an intent owner's contributions fulfill as much of their intent as possible, for the resources they spend, through ESOI's structure.
 
@@ -132,7 +132,7 @@ owner_rating, ordering_disagreements = metric_refinement(metric_specification, s
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
 
-### [Measure contribution reach](SPECS.md#measure-contribution-reach) (`measure-contribution-reach`)
+### [Measure contribution reach](SPECS.md#measure-contribution-reach) ([`measure-contribution-reach`](SPECS.md#measure-contribution-reach))
 
 **Purpose:** Ensures an improvement to a solution benefits all who depend on it, without them changing.
 
@@ -144,7 +144,7 @@ owner_rating, ordering_disagreements = metric_refinement(metric_specification, s
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
 
-### [Measure structure return for cost](SPECS.md#measure-structure-cost-against-catches) (`measure-structure-cost-against-catches`)
+### [Measure structure return for cost](SPECS.md#measure-structure-cost-against-catches) ([`measure-structure-cost-against-catches`](SPECS.md#measure-structure-cost-against-catches))
 
 **Purpose:** Ensures a structure returns more to those who contribute to an intent than it costs them on each change.
 
@@ -156,7 +156,7 @@ owner_rating, ordering_disagreements = metric_refinement(metric_specification, s
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
 
-### [Measure steps followed](SPECS.md#measure-steps-followed) (`measure-steps-followed`)
+### [Measure steps followed](SPECS.md#measure-steps-followed) ([`measure-steps-followed`](SPECS.md#measure-steps-followed))
 
 **Purpose:** Ensures anyone applying ESOI knows their next step at every point, and arrives at a correct application without help.
 
@@ -168,7 +168,7 @@ owner_rating, ordering_disagreements = metric_refinement(metric_specification, s
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
 
-### [Measure solution applicability](SPECS.md#measure-solution-applicability) (`measure-solution-applicability`)
+### [Measure solution applicability](SPECS.md#measure-solution-applicability) ([`measure-solution-applicability`](SPECS.md#measure-solution-applicability))
 
 **Purpose:** Tell those about to create something whether an existing solution could already do the job.
 
@@ -187,7 +187,7 @@ owner_rating, ordering_disagreements = metric_refinement(metric_specification, s
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
 
-### [Measure a count against a target](SPECS.md#measure-count-against-target) (`measure-count-against-target`)
+### [Measure a count against a target](SPECS.md#measure-count-against-target) ([`measure-count-against-target`](SPECS.md#measure-count-against-target))
 
 **Purpose:** Ensures a person can see how far the occurrences they count have come toward the number they set for each period.
 
@@ -201,7 +201,7 @@ owner_rating, ordering_disagreements = metric_refinement(metric_specification, s
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
 
-### [Measure the share of tries that turned out right](SPECS.md#measure-success-share) (`measure-success-share`)
+### [Measure the share of tries that turned out right](SPECS.md#measure-success-share) ([`measure-success-share`](SPECS.md#measure-success-share))
 
 **Purpose:** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
@@ -215,7 +215,7 @@ owner_rating, ordering_disagreements = metric_refinement(metric_specification, s
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
 
-### [Measure days done in a row](SPECS.md#measure-daily-streak) (`measure-daily-streak`)
+### [Measure days done in a row](SPECS.md#measure-daily-streak) ([`measure-daily-streak`](SPECS.md#measure-daily-streak))
 
 **Purpose:** Ensures a person can see how many days in a row they have done a daily practice.
 
@@ -229,7 +229,7 @@ owner_rating, ordering_disagreements = metric_refinement(metric_specification, s
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
 
-### [Measure an outcome reached by a date](SPECS.md#measure-outcome-by-date) (`measure-outcome-by-date`)
+### [Measure an outcome reached by a date](SPECS.md#measure-outcome-by-date) ([`measure-outcome-by-date`](SPECS.md#measure-outcome-by-date))
 
 **Purpose:** Ensures a person can see whether a result they named was reached by the date they set.
 
@@ -243,7 +243,7 @@ owner_rating, ordering_disagreements = metric_refinement(metric_specification, s
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
 
-### [Rate a field against its definition](SPECS.md#measure-field-rating) (`measure-field-rating`)
+### [Rate a field against its definition](SPECS.md#measure-field-rating) ([`measure-field-rating`](SPECS.md#measure-field-rating))
 
 **Purpose:** Say how well a value meets its field's definition, part by part, and what to ask for each part that fails.
 
@@ -257,7 +257,7 @@ owner_rating, ordering_disagreements = metric_refinement(metric_specification, s
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
 
-### [Measure perspective coverage](SPECS.md#measure-perspective-coverage) (`measure-perspective-coverage`)
+### [Measure perspective coverage](SPECS.md#measure-perspective-coverage) ([`measure-perspective-coverage`](SPECS.md#measure-perspective-coverage))
 
 **Purpose:** Ensures a person can see how many of the perspectives that bear on a set of specifications, a metric or a result either contributed to it or were named as missing.
 
@@ -275,7 +275,7 @@ owner_rating, ordering_disagreements = metric_refinement(metric_specification, s
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
 
-### [Measure structure completeness](SPECS.md#measure-structure-completeness) (`measure-structure-completeness`)
+### [Measure structure completeness](SPECS.md#measure-structure-completeness) ([`measure-structure-completeness`](SPECS.md#measure-structure-completeness))
 
 **Purpose:** Ensures everything people can do through a structure has a named handler at every step, with nothing ambiguous or contradictory.
 
@@ -289,7 +289,7 @@ owner_rating, ordering_disagreements = metric_refinement(metric_specification, s
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
 
-### [Measure by an agent trial](SPECS.md#measure-by-agent-trial) (`measure-by-agent-trial`)
+### [Measure by an agent trial](SPECS.md#measure-by-agent-trial) ([`measure-by-agent-trial`](SPECS.md#measure-by-agent-trial))
 
 **Purpose:** Ensures a trial that an AI can carry out is handed to one, with a fixed result form that is validated.
 
@@ -301,7 +301,7 @@ owner_rating, ordering_disagreements = metric_refinement(metric_specification, s
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
 
-### [Measure from a perspective](SPECS.md#measure-by-perspective) (`measure-by-perspective`)
+### [Measure from a perspective](SPECS.md#measure-by-perspective) ([`measure-by-perspective`](SPECS.md#measure-by-perspective))
 
 **Purpose:** Ensures everyone who applies a measuring solution is told from which perspective and by whom.
 
@@ -313,7 +313,7 @@ owner_rating, ordering_disagreements = metric_refinement(metric_specification, s
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
 
-### [Refine metrics toward owner value](metric_refinement/README.md) (`metric-refinement`)
+### [Refine metrics toward owner value](metric_refinement/README.md) ([`metric-refinement`](metric_refinement/SPECS.md#metric-refinement))
 
 **Purpose:** Refine each metric toward what its intent owner values.
 

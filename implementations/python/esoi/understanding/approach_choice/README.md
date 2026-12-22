@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../esoi/README.md) > [Pragmatic Understanding](../
 
 Part of [Pragmatic Understanding](../README.md)
 
-## [Choose approaches by likelihood](README.md) (`approach-choice`)
+## [Choose approaches by likelihood](README.md) ([`approach-choice`](SPECS.md#approach-choice))
 
 **Approach:** Rate each candidate on the three parts with a level and a reason, combine them with approach_forecast into a likelihood with a stated prior, and compare candidates by it; record outcomes as they come and update the prior by calibration.
 

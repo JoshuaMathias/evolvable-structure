@@ -42,7 +42,7 @@ steps_and_explanations = the_standard(author_words, newcomer, intent=intent, new
 
 ## Solutions
 
-### [Apply philosophy](apply_philosophy/README.md) (`apply-philosophy`)
+### [Apply philosophy](apply_philosophy/README.md) ([`apply-philosophy`](apply_philosophy/SPECS.md#apply-philosophy))
 
 **Purpose:** Give every decision in the framework a judgement traced to its philosophy.
 
@@ -66,7 +66,7 @@ steps_and_explanations = the_standard(author_words, newcomer, intent=intent, new
   - **Measured by:**
     - **[Measure intent fidelity](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
 
-### [Instruct as the author](instruct_as_author/README.md) (`instruct-as-author`)
+### [Instruct as the author](instruct_as_author/README.md) ([`instruct-as-author`](instruct_as_author/SPECS.md#instruct-as-author))
 
 **Purpose:** Give everyone who applies the framework the author's own direction, which no other instruction overrides.
 
@@ -87,7 +87,7 @@ steps_and_explanations = the_standard(author_words, newcomer, intent=intent, new
   - **Measured by:**
     - **[Measure intent fidelity](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
 
-### [Interpret philosophy](interpret_philosophy/README.md) (`interpret-philosophy`)
+### [Interpret philosophy](interpret_philosophy/README.md) ([`interpret-philosophy`](interpret_philosophy/SPECS.md#interpret-philosophy))
 
 **Purpose:** Let anyone judge as a philosophy would, without its holder.
 
@@ -111,7 +111,7 @@ steps_and_explanations = the_standard(author_words, newcomer, intent=intent, new
   - **Measured by:**
     - **[Measure intent fidelity](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
 
-### [Convey framework guidance](the_standard/README.md) (`the-standard`)
+### [Convey framework guidance](the_standard/README.md) ([`the-standard`](the_standard/SPECS.md#the-standard))
 
 **Purpose:** Enable anyone to apply ESOI without its author.
 

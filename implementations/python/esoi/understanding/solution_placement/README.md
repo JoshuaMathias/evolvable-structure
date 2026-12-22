@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../esoi/README.md) > [Pragmatic Understanding](../
 
 Part of [Pragmatic Understanding](../README.md)
 
-## [Place a new solution](README.md) (`solution-placement`)
+## [Place a new solution](README.md) ([`solution-placement`](SPECS.md#solution-placement))
 
 **Approach:** Propose the implementing intent of a matching solution as the home of a new solution, naming the problems and ideals that made it match.
 

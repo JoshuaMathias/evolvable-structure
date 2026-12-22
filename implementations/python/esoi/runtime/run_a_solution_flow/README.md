@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI Runtime](../README.md) 
 
 Part of [ESOI Runtime](../README.md)
 
-## [Run a solution flow](README.md) (`run-a-solution-flow`)
+## [Run a solution flow](README.md) ([`run-a-solution-flow`](SPECS.md#run-a-solution-flow))
 
 **Approach:** Walk the flow's steps in order, call each through `esoi.run` only when its input hash differs from the recorded run, and record each outcome, condition and loop.
 

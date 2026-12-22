@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../../esoi/README.md) > [Pragmatic Optimization](.
 
 Part of [Run metrics when they can change a decision](../README.md)
 
-## [Grade public evidence](README.md) (`public-evidence`)
+## [Grade public evidence](README.md) ([`public-evidence`](SPECS.md#public-evidence))
 
 **Approach:** Grade each reported result about an alternative by how far its source can be trusted and how nearly its conditions match ours, state the reason for each grade, and measure only what the graded evidence cannot settle.
 

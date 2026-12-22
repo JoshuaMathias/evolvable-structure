@@ -52,7 +52,7 @@ flow_outputs, run_record = run_a_solution_flow(flow_inputs, prior_run, flow=flow
 
 ## Solutions
 
-### [Assemble systems by interface](assemble_by_name/README.md) (`assemble-by-name`)
+### [Assemble systems by interface](assemble_by_name/README.md) ([`assemble-by-name`](assemble_by_name/SPECS.md#assemble-by-name))
 
 **Purpose:** Compose any system from parts that depend only on each other's interfaces.
 
@@ -79,7 +79,7 @@ flow_outputs, run_record = run_a_solution_flow(flow_inputs, prior_run, flow=flow
     - **[Measure implementations on real cases](../optimization/measurement_harness/README.md):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
       - **Parameters:** Cases: assemblies of parts, each part declaring the needs it has, some with a need that cannot be met. Pass rule: an assembly passes when it builds every part with its needs met through interfaces, or is refused before anything runs with the unmet need named. Ensures: Ensures a system is composed only of parts that meet each other's needs through interfaces, and never starts with a need unmet. Limits: A need that a part uses without declaring is not seen, so a dependency that bypasses an interface is found only by reading the part. Whether a dependency is known to the solution depended on is not yet measured. Whether the implementation that fills a need behaves as its interface promises is outside the measurement. Constructed systems hold the hazards their authors thought of, so one nobody imagined is not seen until a real system meets it.
 
-### [Verify dependent systems](consumer_check/README.md) (`consumer-check`)
+### [Verify dependent systems](consumer_check/README.md) ([`consumer-check`](consumer_check/SPECS.md#consumer-check))
 
 **Purpose:** Show every system built on another's solutions whether its dependence on them is sound.
 
@@ -106,7 +106,7 @@ flow_outputs, run_record = run_a_solution_flow(flow_inputs, prior_run, flow=flow
     - **[Measure implementations on real cases](../optimization/measurement_harness/README.md):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
       - **Parameters:** Cases: dependent systems, built for the purpose and real ones, each with its points of dependence on another's solutions and the state of each, sound or unsound with what is wrong. Pass rule: a point passes when the implementation reports its state as it truly is; a point it never brings to light fails; the value is the share passed over all systems. Ensures: Ensures what a system built on another's solutions is told about its dependence is true: nothing unsound passes unseen, and nothing sound is called unsound. Limits: A point of dependence that neither the implementation nor an independent inspection brings to light is not counted. A true report that a part meets the cases of the solution it serves doesn't show that those cases represent what the dependent system's own users need. A constructed dependent system is simpler than a real one. Whether each improvement offered was judged rightly by the dependent system's own metric is not seen.
 
-### [Select implementations by context](implementation_selection/README.md) (`implementation-selection`)
+### [Select implementations by context](implementation_selection/README.md) ([`implementation-selection`](implementation_selection/SPECS.md#implementation-selection))
 
 **Purpose:** Serve every use of a solution with the implementation decided as best for its context.
 
@@ -134,7 +134,7 @@ flow_outputs, run_record = run_a_solution_flow(flow_inputs, prior_run, flow=flow
     - **[Measure implementations on real cases](../optimization/measurement_harness/README.md):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
       - **Parameters:** Cases: uses of a solution in different contexts, each with the implementation decided for its context, and some contexts for which none can be. Pass rule: a use passes when it is served by the implementation decided for its context or, where none can be, is refused with the valid choices. Ensures: Ensures every use of a solution is served by the implementation decided for its context, and never silently by another. Limits: It confirms that what was decided is what served, not that the decision was good. A use that reaches an implementation without going through the solution's interface is not seen. A context that no case or observation covers is not seen. A choice for a context that has no reason, or has outlived its reason, counts as served as decided.
 
-### [Reuse unchanged outputs](reuse_outputs/README.md) (`reuse-outputs`)
+### [Reuse unchanged outputs](reuse_outputs/README.md) ([`reuse-outputs`](reuse_outputs/SPECS.md#reuse-outputs))
 
 **Purpose:** Spare callers the cost of recomputing outputs that would come out the same, such as derived assumptions.
 
@@ -158,7 +158,7 @@ flow_outputs, run_record = run_a_solution_flow(flow_inputs, prior_run, flow=flow
     - **[Check promises with scripts](../optimization/measurement_harness/scripted_check/README.md):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
     - **[Meter case resources](../optimization/measurement_harness/resource_metering/README.md):** Keep every case within the time and money a person will accept, so readers can trust a measurement's cost was checked.
 
-### [Run a solution flow](run_a_solution_flow/README.md) (`run-a-solution-flow`)
+### [Run a solution flow](run_a_solution_flow/README.md) ([`run-a-solution-flow`](run_a_solution_flow/SPECS.md#run-a-solution-flow))
 
 **Purpose:** Let an intent's flow run from its specification, re-running only what changed.
 

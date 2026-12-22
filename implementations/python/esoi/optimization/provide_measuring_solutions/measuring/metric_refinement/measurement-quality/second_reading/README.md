@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../../../../../esoi/README.md) > [Pragmatic Optimi
 
 Part of [Measurement Quality](../README.md)
 
-## [Compare second readings](README.md) (`second-reading`)
+## [Compare second readings](README.md) ([`second-reading`](SPECS.md#second-reading))
 
 **Approach:** Compare each reading in a sample with an independent second reading, and report how often the two differ.
 

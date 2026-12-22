@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../../esoi/README.md) > [Pragmatic Optimization](.
 
 Part of [Measure implementations on real cases](../README.md)
 
-## [Meter case resources](README.md) (`resource-metering`)
+## [Meter case resources](README.md) ([`resource-metering`](SPECS.md#resource-metering))
 
 **Approach:** Fail any case whose seconds or money pass a bound the owner set in advance. Price money at fixed prices, so a result never depends on a price that moved.
 

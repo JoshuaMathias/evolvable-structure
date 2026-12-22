@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../esoi/README.md) > [Pragmatic Understanding](../
 
 Part of [Pragmatic Understanding](../README.md)
 
-## [Correct specifications in place](README.md) (`specification-correction`)
+## [Correct specifications in place](README.md) ([`specification-correction`](SPECS.md#specification-correction))
 
 **Approach:** Write each correction into the one field it changes, wherever the specification is read, marked with who made it and merged with any change made elsewhere in the meantime.
 

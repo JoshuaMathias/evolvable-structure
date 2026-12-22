@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../../esoi/README.md) > [Structure Tools](../../RE
 
 Part of [intent_registry](../README.md)
 
-## [Label cases](README.md) (`label-cases`)
+## [Label cases](README.md) ([`label-cases`](SPECS.md#label-cases))
 
 **Approach:** Show each case's label and whether a person has looked at it, and record a person's correction or confirmation with where their words are.
 

@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI Standards](../README.md
 
 Part of [ESOI Standards](../README.md)
 
-## [Apply philosophy](README.md) (`apply-philosophy`)
+## [Apply philosophy](README.md) ([`apply-philosophy`](SPECS.md#apply-philosophy))
 
 **Approach:** Judge each decision through the interpretive framework, and name the assumptions the judgement rests on.
 

@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../esoi/README.md) > [Structure Tools](../README.m
 
 Part of [Structure Tools](../README.md)
 
-## [Map parts to purposes](README.md) (`ownership-map`)
+## [Map parts to purposes](README.md) ([`ownership-map`](SPECS.md#ownership-map))
 
 **Approach:** Tie each part of what is built to the solutions it serves, so that every part is traced to a problem and an ideal.
 

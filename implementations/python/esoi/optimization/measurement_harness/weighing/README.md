@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../../esoi/README.md) > [Pragmatic Optimization](.
 
 Part of [Measure implementations on real cases](../README.md)
 
-## [Weigh metric parts](README.md) (`weighing-metric-parts`)
+## [Weigh metric parts](README.md) ([`weighing-metric-parts`](SPECS.md#weighing-metric-parts))
 
 **Approach:** Decide each value from the evidence its metric names (the solution's priorities, the owner's pairwise comparisons or recorded outcomes) and from the evidence standard, and keep no weight, step or bar without a recorded reason.
 

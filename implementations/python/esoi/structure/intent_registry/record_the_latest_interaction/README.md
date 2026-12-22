@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../../esoi/README.md) > [Structure Tools](../../RE
 
 Part of [intent_registry](../README.md)
 
-## [Record the latest interaction](README.md) (`record-the-latest-interaction`)
+## [Record the latest interaction](README.md) ([`record-the-latest-interaction`](SPECS.md#record-the-latest-interaction))
 
 **Approach:** Record each act offered to a person key with the digest of the specifications it rests on; accept an answer by choice id only while that digest holds; close the act for everyone on the first authorized answer.
 

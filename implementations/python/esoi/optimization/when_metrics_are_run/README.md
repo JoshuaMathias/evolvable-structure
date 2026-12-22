@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../esoi/README.md) > [Pragmatic Optimization](../R
 
 Part of [Pragmatic Optimization](../README.md)
 
-## [Run metrics when they can change a decision](README.md) (`when-metrics-are-run`)
+## [Run metrics when they can change a decision](README.md) ([`when-metrics-are-run`](SPECS.md#when-metrics-are-run))
 
 **Approach:** Order known improvements before measurement. Run a metric only while what may be learned outweighs its cost. Check after each round of cases and stop once the two best are clearly different.
 

@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../esoi/README.md) > [Pragmatic Understanding](../
 
 Part of [Pragmatic Understanding](../README.md)
 
-## [Sync remote copies](README.md) (`remote-copy-sync`)
+## [Sync remote copies](README.md) ([`remote-copy-sync`](SPECS.md#remote-copy-sync))
 
 **Approach:** Keep a copy of an intent's specification in the system where people already work, and bring each correction made there to the source of truth, and each change at the source to the copy, with no text lost.
 

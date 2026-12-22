@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../../esoi/README.md) > [Pragmatic Optimization](.
 
 Part of [Measure implementations on real cases](../README.md)
 
-## [Prefer outputs pairwise](README.md) (`pairwise-preference`)
+## [Prefer outputs pairwise](README.md) ([`pairwise-preference`](SPECS.md#pairwise-preference))
 
 **Approach:** Prefer an output only when it wins in both presentation orders, so position cannot decide a case.
 

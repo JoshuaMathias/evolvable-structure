@@ -62,7 +62,7 @@ implementations, alternatives, ready_to_measure = write_implementations(solution
 
 ## Solutions
 
-### [Start where the owner is](start_where_owner_is/README.md) (`start-where-owner-is`)
+### [Start where the owner is](start_where_owner_is/README.md) ([`start-where-owner-is`](start_where_owner_is/SPECS.md#start-where-owner-is))
 
 **Purpose:** Give every intent owner the best entry into the framework for where they are now.
 
@@ -86,7 +86,7 @@ implementations, alternatives, ready_to_measure = write_implementations(solution
   - **Measured by:**
     - **[Measure application effort](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-adoption-effort):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
 
-### [Specify an integrated self](start_where_owner_is/README.md) (`specify-integrated-self`)
+### [Specify an integrated self](start_where_owner_is/README.md) ([`specify-integrated-self`](start_where_owner_is/SPECS.md#specify-integrated-self))
 
 **Purpose:** Give a person one integrated self: a coherent set of top-level intents that what they want and must do all falls under.
 
@@ -111,7 +111,7 @@ implementations, alternatives, ready_to_measure = write_implementations(solution
     - **[Intent owner value efficiency](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-owner-value-efficiency):** Ensures an intent owner's contributions fulfill as much of their intent as possible, for the resources they spend, through ESOI's structure.
     - **[Measure application effort](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-adoption-effort):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
 
-### [Follow application steps](the_steps/README.md) (`the-steps`)
+### [Follow application steps](the_steps/README.md) ([`the-steps`](the_steps/SPECS.md#the-steps))
 
 **Purpose:** Guide anyone applying ESOI to their next step.
 
@@ -134,7 +134,7 @@ implementations, alternatives, ready_to_measure = write_implementations(solution
   - **Measured by:**
     - **[Measure steps followed](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-steps-followed):** Ensures anyone applying ESOI knows their next step at every point, and arrives at a correct application without help.
 
-### [Define the intent](the_steps/define_the_intent/README.md) (`define-intent`)
+### [Define the intent](the_steps/define_the_intent/README.md) ([`define-intent`](the_steps/define_the_intent/SPECS.md#define-intent))
 
 **Purpose:** Give the work one stated top intent so that everything below it can be judged by what it is for.
 
@@ -159,7 +159,7 @@ implementations, alternatives, ready_to_measure = write_implementations(solution
     - **[Rate a field against its definition](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-field-rating):** Say how well a value meets its field's definition, part by part, and what to ask for each part that fails.
     - **[Measure the share of tries that turned out right](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
-### [Learn ESOI](the_steps/learn_esoi/README.md) (`learn-esoi`)
+### [Learn ESOI](the_steps/learn_esoi/README.md) ([`learn-esoi`](the_steps/learn_esoi/SPECS.md#learn-esoi))
 
 **Purpose:** Give whoever is about to apply a part of ESOI the understanding of just that part.
 
@@ -184,7 +184,7 @@ implementations, alternatives, ready_to_measure = write_implementations(solution
     - **[Measure the share of tries that turned out right](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
     - **[Measure application effort](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-adoption-effort):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
 
-### [Judge context sufficiency](the_steps/learn_esoi/README.md) (`judge-context-sufficiency`)
+### [Judge context sufficiency](the_steps/learn_esoi/README.md) ([`judge-context-sufficiency`](the_steps/learn_esoi/SPECS.md#judge-context-sufficiency))
 
 **Purpose:** Say whether a person lacks what a topic needs, so ESOI explains only then.
 
@@ -206,7 +206,7 @@ implementations, alternatives, ready_to_measure = write_implementations(solution
   - **Measured by:**
     - **[Measure the share of tries that turned out right](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
-### [Write the implementations](the_steps/write_the_implementations/README.md) (`write-implementations`)
+### [Write the implementations](the_steps/write_the_implementations/README.md) ([`write-implementations`](the_steps/write_the_implementations/SPECS.md#write-implementations))
 
 **Purpose:** Give each solution more than one way to do its job, so that a measurement and not a preference decides.
 

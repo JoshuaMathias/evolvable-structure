@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../esoi/README.md) > [Pragmatic Optimization](../R
 
 Part of [Pragmatic Optimization](../README.md)
 
-## [Promote the best implementation](README.md) (`promote-the-winner`)
+## [Promote the best implementation](README.md) ([`promote-the-winner`](SPECS.md#promote-the-winner))
 
 **Approach:** Select whichever implementation the solution's metric determines best, on current and comparable evidence kept with the change, and prepare the change for a person wherever approval is required.
 

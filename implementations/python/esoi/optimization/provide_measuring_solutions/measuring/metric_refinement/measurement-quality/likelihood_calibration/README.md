@@ -45,7 +45,7 @@ outcome_class, share_replaced, amount_added = outcome_observation(results, later
 
 ## Solutions
 
-### [Calibrate likelihoods](SPECS.md#likelihood-calibration) (`likelihood-calibration`)
+### [Calibrate likelihoods](SPECS.md#likelihood-calibration) ([`likelihood-calibration`](SPECS.md#likelihood-calibration))
 
 **Purpose:** Make every metric's result mean the chance that the solution measured fulfills its role, with how sure that chance is.
 
@@ -70,7 +70,7 @@ outcome_class, share_replaced, amount_added = outcome_observation(results, later
   - **Measured by:**
     - **[Measure likelihood calibration](SPECS.md#measure-likelihood-calibration):** Ensures a metric's results are probabilities that match how often the solutions measured fulfill their role, each with its uncertainty.
 
-### [Measure likelihood calibration](SPECS.md#measure-likelihood-calibration) (`measure-likelihood-calibration`)
+### [Measure likelihood calibration](SPECS.md#measure-likelihood-calibration) ([`measure-likelihood-calibration`](SPECS.md#measure-likelihood-calibration))
 
 **Purpose:** Ensures a metric's results are probabilities that match how often the solutions measured fulfill their role, each with its uncertainty.
 
@@ -82,7 +82,7 @@ outcome_class, share_replaced, amount_added = outcome_observation(results, later
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
 
-### [Observe outcomes of results](SPECS.md#outcome-observation) (`outcome-observation`)
+### [Observe outcomes of results](SPECS.md#outcome-observation) ([`outcome-observation`](SPECS.md#outcome-observation))
 
 **Purpose:** Give measure designers, and the calibration that tests those measures, a record of how real people treated each result, so a measure is judged against what happened and not against opinion.
 

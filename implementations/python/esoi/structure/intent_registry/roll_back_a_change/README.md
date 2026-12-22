@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../../esoi/README.md) > [Structure Tools](../../RE
 
 Part of [intent_registry](../README.md)
 
-## [Roll back a change](README.md) (`roll-back-a-change`)
+## [Roll back a change](README.md) ([`roll-back-a-change`](SPECS.md#roll-back-a-change))
 
 **Approach:** Step one change back through the recorded corrections of the field, refuse when the text changed since, and record who rolled back and why; where nothing is recorded give the git commands to read the earlier text.
 

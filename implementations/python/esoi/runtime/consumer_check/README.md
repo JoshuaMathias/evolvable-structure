@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI Runtime](../README.md) 
 
 Part of [ESOI Runtime](../README.md)
 
-## [Verify dependent systems](README.md) (`consumer-check`)
+## [Verify dependent systems](README.md) ([`consumer-check`](SPECS.md#consumer-check))
 
 **Approach:** Verify from the dependent system's side that each point of dependence is known, meets the standard of the solution it serves and is current or knowingly held back, and judge each improvement offered by the dependent system's own metric.
 

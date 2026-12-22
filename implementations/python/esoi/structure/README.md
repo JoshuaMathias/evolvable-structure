@@ -90,7 +90,7 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
 
 ## Solutions
 
-### [Hold intent specifications](intent_registry/README.md) (`intent-registry`)
+### [Hold intent specifications](intent_registry/README.md) ([`intent-registry`](intent_registry/SPECS.md#intent-registry))
 
 **Purpose:** Hold an intent's specifications as one source of truth for all who work on it.
 
@@ -123,7 +123,7 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
     - **[Measure implementations on real cases](../optimization/measurement_harness/README.md):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
       - **Parameters:** Cases: an intent's solutions with the two places a person starts from, what is built and the intent's entry, and the number of steps allowed. Pass rule: a solution passes when its specification is found within the steps allowed from both starts and is kept in one place only; arrangements compete on the share passed. Ensures: Ensures anyone working on a part of an intent reaches the specification of that part, and from any specification reaches what fulfills it. Limits: At the offline tier it reads only what an arrangement shows, so whether a person finds a specification sooner, and whether they can tell whose words it holds, are seen only in the tiers where readers look. A specification can be reached and still be wrong.
 
-### [Evaluate a condition](intent_registry/README.md) (`evaluate-a-condition`)
+### [Evaluate a condition](intent_registry/README.md) ([`evaluate-a-condition`](intent_registry/SPECS.md#evaluate-a-condition))
 
 **Purpose:** Let a flow, a cascade and a milestone state a condition once and get the same exact answer everywhere.
 
@@ -146,7 +146,7 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
   - **Measured by:**
     - **[Measure the share of tries that turned out right](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
-### [Adopt solutions defined elsewhere](library_adoption/README.md) (`library-adoption`)
+### [Adopt solutions defined elsewhere](library_adoption/README.md) ([`library-adoption`](library_adoption/SPECS.md#library-adoption))
 
 **Purpose:** Let an intent build on solutions defined elsewhere while specifying only what is its own.
 
@@ -173,7 +173,7 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
     - **[Check answers against labels](../optimization/measurement_harness/labelled_answer_check/README.md):** Show the people who rely on an implementation's answers how well it does on cases it has not seen.
       - **Parameters:** Each intent's solutions labelled by the intent owner as adopted, specialised or its own, with the names a reader may give for each, and any solution restated from a source marked; fixed before any reader answers, and no implementation learns from them. Ensures: Ensures a reader of an intent knows which solutions it adopts, which it specializes and which are its own, and that each adopted solution is defined only at its source. Limits: Whether two solutions are truly the same is the intent owner's judgement, so a restatement in different words, made without a reference, is not seen. The sample intents cover the kinds of reference foreseen, not what real intents will invent. It does not see whether the library's solution suits the intent that adopts it.
 
-### [Map parts to purposes](ownership_map/README.md) (`ownership-map`)
+### [Map parts to purposes](ownership_map/README.md) ([`ownership-map`](ownership_map/SPECS.md#ownership-map))
 
 **Purpose:** Give every part of what is built a known purpose.
 
@@ -200,7 +200,7 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
     - **[Measure implementations on real cases](../optimization/measurement_harness/README.md):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
       - **Parameters:** Cases: intents with the parts of what is built, some parts traced to a problem and an ideal through a solution they serve and some not. Pass rule: a part passes when it is traced, through a solution it serves, to a problem and an ideal; the value is the share of parts traced, averaged over intents. Ensures: Ensures everything built under an intent is traced to the problem and ideal it serves, so that what serves no solution is evident. Limits: It sees that a part is assigned, not that the assignment is true: a part can be traced to a solution it does not serve. A purpose that was never specified cannot be traced to. It weighs every part equally, however much each matters.
 
-### [Distribute guidance](skill_distribution/README.md) (`skill-distribution`)
+### [Distribute guidance](skill_distribution/README.md) ([`skill-distribution`](skill_distribution/SPECS.md#skill-distribution))
 
 **Purpose:** Deliver an author's current guidance, whole and safe, to all who would apply it.
 
@@ -223,7 +223,7 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
     - **[Measure implementations on real cases](../optimization/measurement_harness/README.md):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
       - **Parameters:** Cases: copies of an author's guidance: sound, stale, differing from another copy, holding planted private content, and a fresh installation beside the published copy. Pass rule: a case passes when verification answers correctly: a sound copy passes, a copy that is stale, differs or holds private content is caught, and a fresh installation equals the published copy. Ensures: Ensures a copy of an author's guidance is shared only when it holds what the author says now, whole, with nothing private in it. Limits: It sees only the kinds of difference and of private content its cases plant, so private content of a kind the author did not name is not seen. A copy already in someone's hands that has since fallen behind is not seen.
 
-### [Weigh structure against its cost](structure_budget/README.md) (`structure-budget`)
+### [Weigh structure against its cost](structure_budget/README.md) ([`structure-budget`](structure_budget/SPECS.md#structure-budget))
 
 **Purpose:** Keep a structure worth more than it costs those who contribute to it.
 
@@ -248,7 +248,7 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
   - **Measured by:**
     - **[Measure structure return for cost](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-structure-cost-against-catches):** Ensures a structure returns more to those who contribute to an intent than it costs them on each change.
 
-### [Check the structure rules](structure_check/README.md) (`structure-check`)
+### [Check the structure rules](structure_check/README.md) ([`structure-check`](structure_check/SPECS.md#structure-check))
 
 **Purpose:** Keep a structure true to its own rules as it changes.
 
@@ -285,7 +285,7 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
     - **[Meter case resources](../optimization/measurement_harness/resource_metering/README.md):** Keep every case within the time and money a person will accept, so readers can trust a measurement's cost was checked.
       - **Parameters:** The seconds verification takes on a structure of hundreds of parts, first run and repeat, with the bound set at the time beyond which people begin to skip verification on a change; model calls and money are not spent.
 
-### [Assess how a structure divides work](structure_quality/README.md) (`structure-quality`)
+### [Assess how a structure divides work](structure_quality/README.md) ([`structure-quality`](structure_quality/SPECS.md#structure-quality))
 
 **Purpose:** Show those who shape a structure how well it divides its work, and where to improve it next.
 
@@ -315,7 +315,7 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
     - **[Rate a measure's specification](../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating/README.md):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
       - **Parameters:** Measure: the metric of a solution whose implementations may call an AI, one at a time (the metrics named under Measures metric ids). Role: what its solution needs. Rater: the intent owner. Scale: the metric-fit scale (the measure-rating arm metric-fit), one question of validity, a level from 0 to 1. Was the solution Metric fit (measure-solution-consideration-fit), now only these parameters. Purpose: Ensures the metric of a solution whose implementations may call an AI measures what that solution needs, as its intent owner judges it. Approach: Rate one metric at a time on one question of validity, from the intent owner's judgement of its design and of what its runs have covered, as a level from 0 to 1. Measures of success: The share of the listed metrics rated by their intent owner, and the agreement of a second rater with the owner on the level given to a sample of them. Limitations: It is one judgement at one time, of the metric's design and of what its runs have covered. It runs no case itself, so a fault that shows only when implementations are scored is not seen.
 
-### [Label cases](intent_registry/label_cases/README.md) (`label-cases`)
+### [Label cases](intent_registry/label_cases/README.md) ([`label-cases`](intent_registry/label_cases/SPECS.md#label-cases))
 
 **Purpose:** Let the people who know say what is right in a metric's cases, apart from the labels written first.
 
@@ -337,7 +337,7 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
   - **Measured by:**
     - **[Measure the share of tries that turned out right](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
-### [Retire a specification](intent_registry/lifecycle/README.md) (`retire-a-specification`)
+### [Retire a specification](intent_registry/lifecycle/README.md) ([`retire-a-specification`](intent_registry/lifecycle/SPECS.md#retire-a-specification))
 
 **Purpose:** Let a specification that is no longer wanted, or is a duplicate, leave use without losing why.
 
@@ -360,7 +360,7 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
   - **Measured by:**
     - **[Measure the share of tries that turned out right](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
-### [Override a selection](intent_registry/lifecycle/README.md) (`override-a-selection`)
+### [Override a selection](intent_registry/lifecycle/README.md) ([`override-a-selection`](intent_registry/lifecycle/SPECS.md#override-a-selection))
 
 **Purpose:** Let the owner choose an implementation the metric did not select, and keep the choice and why.
 
@@ -382,7 +382,7 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
   - **Measured by:**
     - **[Reproduce results from kept records](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-provenance-completeness):** Ensures a result describes the implementation as those who depend on the solution experience it, and can be produced again by anyone.
 
-### [Record the latest interaction](intent_registry/record_the_latest_interaction/README.md) (`record-the-latest-interaction`)
+### [Record the latest interaction](intent_registry/record_the_latest_interaction/README.md) ([`record-the-latest-interaction`](intent_registry/record_the_latest_interaction/SPECS.md#record-the-latest-interaction))
 
 **Purpose:** Keep what was last offered to a person, and what became of it, so nothing is asked twice and one authorized answer closes an act for everyone.
 
@@ -404,7 +404,7 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
   - **Measured by:**
     - **[Measure the share of tries that turned out right](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
-### [Roll back a change](intent_registry/roll_back_a_change/README.md) (`roll-back-a-change`)
+### [Roll back a change](intent_registry/roll_back_a_change/README.md) ([`roll-back-a-change`](intent_registry/roll_back_a_change/SPECS.md#roll-back-a-change))
 
 **Purpose:** Put a specification back to what it said before a person's change, with why recorded.
 
@@ -426,7 +426,7 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
   - **Measured by:**
     - **[Reproduce results from kept records](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-provenance-completeness):** Ensures a result describes the implementation as those who depend on the solution experience it, and can be produced again by anyone.
 
-### [Derive facts from what is built](intent_registry/specify_from_code/README.md) (`specify-from-code`)
+### [Derive facts from what is built](intent_registry/specify_from_code/README.md) ([`specify-from-code`](intent_registry/specify_from_code/SPECS.md#specify-from-code))
 
 **Purpose:** Spare those who specify an intent from restating what is already stated by what is built.
 
@@ -449,7 +449,7 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
     - **[Measure implementations on real cases](../optimization/measurement_harness/README.md):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
       - **Parameters:** Cases: facts stated by what is built, each with the specification before and after the facts are carried over. Pass rule: a fact passes when it is present and true in the specification without a person writing it; a fact a person had to write, or a written word that was changed, fails. Ensures: Ensures what is built and its specification never disagree on a fact that what is built already states, and that no written word is lost in keeping them agreed. Limits: It sees only what is declared in a way it can read, so a fact stated otherwise is not seen. It cannot tell whether a declaration is itself true of what is built. The meaning a person must still write is outside it.
 
-### [Follow the specification template](intent_registry/template_sync/README.md) (`template-sync`)
+### [Follow the specification template](intent_registry/template_sync/README.md) ([`template-sync`](intent_registry/template_sync/SPECS.md#template-sync))
 
 **Purpose:** Keep every specification true to the specification templates as their author refines them.
 

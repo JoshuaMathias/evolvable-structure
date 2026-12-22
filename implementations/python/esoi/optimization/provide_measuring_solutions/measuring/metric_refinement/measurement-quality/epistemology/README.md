@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../../../../../esoi/README.md) > [Pragmatic Optimi
 
 Part of [Measurement Quality](../README.md)
 
-## [Settle what counts as evidence](README.md) (`epistemology`)
+## [Settle what counts as evidence](README.md) ([`epistemology`](SPECS.md#epistemology))
 
 **Approach:** Judge on all the evidence reasonably reachable, compare alternatives by number and say how sure the comparison is, hear the views that would disagree, and name the context a result holds in.
 

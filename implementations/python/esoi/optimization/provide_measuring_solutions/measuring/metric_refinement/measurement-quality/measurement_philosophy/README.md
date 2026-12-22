@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../../../../../esoi/README.md) > [Pragmatic Optimi
 
 Part of [Measurement Quality](../README.md)
 
-## [Set measure priorities from ideals](README.md) (`measurement-philosophy`)
+## [Set measure priorities from ideals](README.md) ([`measurement-philosophy`](SPECS.md#measurement-philosophy))
 
 **Approach:** Count each measure as much as the ideals it serves, and raise the certainty each stage requires with the stage's cost, up to a last stage set by the cost of a wrong result.
 

@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../esoi/README.md) > [Structure Tools](../README.m
 
 Part of [Structure Tools](../README.md)
 
-## [Weigh structure against its cost](README.md) (`structure-budget`)
+## [Weigh structure against its cost](README.md) ([`structure-budget`](SPECS.md#structure-budget))
 
 **Approach:** Admit each element of structure with the mistake or opportunity that justifies it, weigh what the structure costs each change against what it prevents or opens up, and remove what no longer returns its cost.
 

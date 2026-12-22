@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI Runtime](../README.md) 
 
 Part of [ESOI Runtime](../README.md)
 
-## [Reuse unchanged outputs](README.md) (`reuse-outputs`)
+## [Reuse unchanged outputs](README.md) ([`reuse-outputs`](SPECS.md#reuse-outputs))
 
 **Approach:** Keep each output under the implementation version, inputs and parameters that produced it, and recompute it when any of these changes.
 

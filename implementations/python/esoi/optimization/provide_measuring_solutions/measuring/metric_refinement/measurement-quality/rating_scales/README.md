@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../../../../../esoi/README.md) > [Pragmatic Optimi
 
 Part of [Measurement Quality](../README.md)
 
-## [Define rating scales](README.md) (`rating-scales`)
+## [Define rating scales](README.md) ([`rating-scales`](SPECS.md#rating-scales))
 
 **Approach:** Define each scale by what it rates, the fewest levels that separate decisions, and a phrase and meaning for every level and area, then rate the scale on rating quality.
 

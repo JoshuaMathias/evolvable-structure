@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../esoi/README.md) > [Pragmatic Optimization](../R
 
 Part of [Pragmatic Optimization](../README.md)
 
-## [Provide measuring solutions](README.md) (`provide-measuring-solutions`)
+## [Provide measuring solutions](README.md) ([`provide-measuring-solutions`](SPECS.md#provide-measuring-solutions))
 
 **Approach:** Hold every measuring solution in one hierarchy, and have each metric apply one with its own parameters instead of writing a measure of its own.
 
@@ -24,7 +24,7 @@ Part of [Pragmatic Optimization](../README.md)
 - **Uses:** [Refine metrics toward owner value](measuring/metric_refinement/README.md), [Apply philosophy](../../standards/apply_philosophy/README.md), [Measure exploration yield](measuring/SPECS.md#measure-exploration-yield), [Measure metric discrimination](measuring/SPECS.md#measure-case-discrimination), [Reproduce results from kept records](measuring/SPECS.md#measure-provenance-completeness), [Measure application effort](measuring/SPECS.md#measure-adoption-effort), [Measure intent fidelity](measuring/SPECS.md#measure-intent-fidelity), [Measure evolvability](measuring/SPECS.md#measure-evolvability), [Intent owner value efficiency](measuring/SPECS.md#measure-intent-owner-value-efficiency), [Measure contribution reach](measuring/SPECS.md#measure-contribution-reach), [Measure structure return for cost](measuring/SPECS.md#measure-structure-cost-against-catches), [Measure steps followed](measuring/SPECS.md#measure-steps-followed), [Measure solution applicability](measuring/SPECS.md#measure-solution-applicability), [Measure a count against a target](measuring/SPECS.md#measure-count-against-target), [Measure the share of tries that turned out right](measuring/SPECS.md#measure-success-share), [Measure days done in a row](measuring/SPECS.md#measure-daily-streak), [Measure an outcome reached by a date](measuring/SPECS.md#measure-outcome-by-date), [Rate a field against its definition](measuring/SPECS.md#measure-field-rating), [Measure perspective coverage](measuring/SPECS.md#measure-perspective-coverage), [Measure structure completeness](measuring/SPECS.md#measure-structure-completeness), [Measure by an agent trial](measuring/SPECS.md#measure-by-agent-trial), [Measure from a perspective](measuring/SPECS.md#measure-by-perspective)
 - **Used by:** [Optimize intent](../../README.md)
 - **Entry call:** No entry declared
-- **Selected implementation:** **Measuring Solutions:** Every measuring solution is held in this one hierarchy, with Measurement quality as the sub-intent that refines them. A metric of any intent names one of its solutions and gives parameters, and the solution's own specification says what each parameter means.
+- **Selected implementation:** **[Measuring Solutions](measuring/README.md):** Every measuring solution is held in this one hierarchy, with Measurement quality as the sub-intent that refines them. A metric of any intent names one of its solutions and gives parameters, and the solution's own specification says what each parameter means.
 - **Metric:** **[Check promises with scripts](SPECS.md#metric-for-provide-measuring-solutions):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
   - **Formula:** [(scripted-check, 1)]
   - **Measured by:**

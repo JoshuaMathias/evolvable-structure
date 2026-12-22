@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../esoi/README.md) > [Pragmatic Understanding](../
 
 Part of [Pragmatic Understanding](../README.md)
 
-## [Find an applicable solution](README.md) (`find-applicable-solution`)
+## [Find an applicable solution](README.md) ([`find-applicable-solution`](SPECS.md#find-applicable-solution))
 
 **Approach:** Search from the purpose of the job, narrowed by its approach, problems and ideals when given, and return the solutions most likely to apply, each with how to adapt it.
 

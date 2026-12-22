@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../../esoi/README.md) > [Pragmatic Optimization](.
 
 Part of [Measure implementations on real cases](../README.md)
 
-## [Test metrics with known-worse implementations](README.md) (`discriminating-cases`)
+## [Test metrics with known-worse implementations](README.md) ([`discriminating-cases`](SPECS.md#discriminating-cases))
 
 **Approach:** Present each metric with implementations made deliberately worse in ways that matter, and rely on it only where it rates each of them lower.
 

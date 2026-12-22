@@ -95,7 +95,8 @@ def block(registry: Registry, view: View, folder: Path, solution: Dict[str, str]
     (when ``leaderboard``) the top implementations table under it."""
     sid = solution.get("solution_id", "")
     name = readme_links.name_of(solution, "solution_id")
-    lines = [f"{level} {readme_links.linked(view, folder, sid, name, 'solution')} (`{sid}`)", ""]
+    full = readme_links.links_of(view).specs_entry(folder, sid)   # the handle opens the solution's every field
+    lines = [f"{level} {readme_links.linked(view, folder, sid, name, 'solution')} ({f'[`{sid}`]({full})' if full else f'`{sid}`'})", ""]
     purpose, approach = one_line(solution.get("purpose", "")) or one_line(solution.get("description", "")), one_line(solution.get("approach", ""))
     if purpose and show_purpose:
         lines += [f"**Purpose:** {purpose}", ""]

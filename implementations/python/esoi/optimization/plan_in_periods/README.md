@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../esoi/README.md) > [Pragmatic Optimization](../R
 
 Part of [Pragmatic Optimization](../README.md)
 
-## [Plan toward a milestone in periods](README.md) (`plan-toward-a-milestone-in-periods`)
+## [Plan toward a milestone in periods](README.md) ([`plan-toward-a-milestone-in-periods`](SPECS.md#plan-toward-a-milestone-in-periods))
 
 **Approach:** Divide the distance from today's readings to the milestone into goals for shorter periods, each a condition on the same outputs and due within the milestone's target time.
 

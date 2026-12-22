@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../../esoi/README.md) > [Pragmatic Optimization](.
 
 Part of [Compare implementations by metric](../README.md)
 
-## [Confirm against the parent metric](README.md) (`parent-confirmation`)
+## [Confirm against the parent metric](README.md) ([`parent-confirmation`](SPECS.md#parent-confirmation))
 
 **Approach:** Run the parent's metric with each leading implementation of the part in place, and confirm those not significantly below the best at the parent.
 

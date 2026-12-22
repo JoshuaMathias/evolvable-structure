@@ -48,6 +48,14 @@ class Links:
         folder, anchor = found
         return f"{link(from_folder, folder / SPECS)}#{anchor}"
 
+    def specs_entry(self, from_folder: Path, ident: str) -> str:
+        """The relative link to the specification's own section of a ``SPECS.md`` ('' when none holds it), so a handle can open every field of it."""
+        found = self.index.where.get(ident) if self.index is not None else None
+        if not found:
+            return ""
+        folder, anchor = found
+        return f"{link(from_folder, folder / SPECS)}#{anchor}"
+
     def rows_of(self, registry: Registry) -> Dict[str, Dict[str, str]]:
         """The solution rows of a registry by id (built once for each registry)."""
         if self.cached_for is not registry:
@@ -82,7 +90,11 @@ def one_liner_of(row: Dict[str, str], key: str) -> str:
 
 def entry(view: View, from_folder: Path, row: Dict[str, str], key: str, kind: str = "", said: Optional[str] = None) -> str:
     """``**[Name](link):** one-liner``: the bold linked name of a specification, then its one-liner (the name alone when it has none)."""
-    shown = linked(view, from_folder, row.get(key, ""), name_of(row, key), kind)
+    sub = row.get("sub_intent", "").strip() if key == "implementation_id" else ""
+    if sub and view.intent(sub) is not None:   # an implementation carried out by a sub-intent opens that intent's page
+        shown = linked(view, from_folder, sub, name_of(row, key), "intent")
+    else:
+        shown = linked(view, from_folder, row.get(key, ""), name_of(row, key), kind)
     text = one_liner_of(row, key) if said is None else one_line(said)
     return f"**{shown}:** {text}" if text else f"**{shown}**"
 
