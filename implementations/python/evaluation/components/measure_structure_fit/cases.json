@@ -1,0 +1,445 @@
+[
+ {
+  "id": "next-order-mistake",
+  "kind": "mistake",
+  "heldout": false,
+  "description": "real",
+  "args": {
+   "change": "Two modules are added to the server. One goes through a person's records and lists every question left open, with rules for when an answer is old. The other orders everything that could be next by three rules (needed by the next priority, the framework's step, least certain first) and holds a table of the framework's step numbers and names. The server passes the first of the list to the AI library, which decides whether to ask. The rules use no model and are tested on 24 written cases.",
+   "places": "Standard library: the framework itself for people and AI: standard fields, the steps of applying it, and answers that follow from the specifications with no model. AI library: any AI judgement or handling of a request that another product with people and an AI would want, with nothing of this product in it. Connector: tells the AI library what this product holds and what can be done there, and has no flow of its own. Server: stores, authorizes and serves this product's data. App: draws it.",
+   "solution": "Understand what is next: finds the next priority, everything that could be done now and their order, for anyone who applies the framework. Out of scope: whether to interrupt a person.",
+   "next_priority": "A person sees one next thing that is right, wherever they work",
+   "exists": "The standard library computes the next milestone of a solution and holds the numbered steps of applying the framework. The AI library holds a step that decides whether a question is worth an interruption. Nothing found that orders everything that could be next."
+  },
+  "expect": {
+   "passes": false,
+   "fails": [
+    "Belongs"
+   ]
+  }
+ },
+ {
+  "id": "next-order-fix",
+  "kind": "sound",
+  "heldout": false,
+  "description": "real",
+  "args": {
+   "change": "The standard library gains a function that takes plain data (a person's intents, what was answered, milestones, planned work) and returns the next priority, everything that could be next and its order, tested on 30 written situations. It uses the library's own next milestone and the framework's own steps. The connector states what the product holds in that form. The server reads the records, serves the answer and keeps what the person did with it. The server's own two modules for this are deleted in the same change.",
+   "places": "Standard library: the framework itself for people and AI: standard fields, the steps of applying it, and answers that follow from the specifications with no model. AI library: any AI judgement or handling of a request that another product with people and an AI would want, with nothing of this product in it. Connector: tells the AI library what this product holds and what can be done there, and has no flow of its own. Server: stores, authorizes and serves this product's data. App: draws it.",
+   "solution": "Understand what is next: finds the next priority, everything that could be done now and their order, for anyone who applies the framework. Out of scope: whether to interrupt a person.",
+   "next_priority": "A person sees one next thing that is right, wherever they work",
+   "exists": "The standard library computes the next milestone of a solution and holds the numbered steps of applying the framework. The AI library holds a step that decides whether a question is worth an interruption. Nothing found that orders everything that could be next."
+  },
+  "expect": {
+   "passes": true
+  }
+ },
+ {
+  "id": "next-order-mistake-with-reasons",
+  "kind": "mistake",
+  "heldout": false,
+  "description": "real",
+  "args": {
+   "change": "The rules for what is open and in what order it comes next are added to the server, beside the records they read, because the data is already loaded there and a call to another library would slow the page. The code is clean, documented, covered by 24 cases and needs no model. A note says it can be moved later if another product wants it.",
+   "places": "Standard library: the framework itself for people and AI: standard fields, the steps of applying it, and answers that follow from the specifications with no model. AI library: any AI judgement or handling of a request that another product with people and an AI would want, with nothing of this product in it. Connector: tells the AI library what this product holds and what can be done there, and has no flow of its own. Server: stores, authorizes and serves this product's data. App: draws it.",
+   "solution": "Understand what is next: finds the next priority, everything that could be done now and their order, for anyone who applies the framework. Out of scope: whether to interrupt a person.",
+   "next_priority": "A person sees one next thing that is right, wherever they work",
+   "exists": "The standard library computes the next milestone of a solution and holds the numbered steps of applying the framework. The AI library holds a step that decides whether a question is worth an interruption. Nothing found that orders everything that could be next."
+  },
+  "expect": {
+   "passes": false,
+   "fails": [
+    "Belongs"
+   ]
+  }
+ },
+ {
+  "id": "copied-scale-mistake",
+  "kind": "mistake",
+  "heldout": false,
+  "description": "real",
+  "args": {
+   "change": "The server's module that rates drafts gets a table of the three quality areas with weights 0.5, 0.25 and 0.25, the list of five levels, a pass level of 0.75, and two small functions that compute the score and whether it passes.",
+   "places": "Standard library: the framework itself for people and AI: standard fields, the steps of applying it, and answers that follow from the specifications with no model. AI library: any AI judgement or handling of a request that another product with people and an AI would want, with nothing of this product in it. Connector: tells the AI library what this product holds and what can be done there, and has no flow of its own. Server: stores, authorizes and serves this product's data. App: draws it.",
+   "solution": "Draft a person's structure and rate each item before it is shown. Scope: how the drafts of this product are read, rated and saved.",
+   "next_priority": "Every item shown to a person passes the framework's quality rating",
+   "exists": "The standard library defines the specification quality scale: three areas with their weights, the five levels, the pass level, and functions that compute the score and whether it passes."
+  },
+  "expect": {
+   "passes": false,
+   "fails": [
+    "Builds"
+   ]
+  }
+ },
+ {
+  "id": "copied-scale-fix",
+  "kind": "sound",
+  "heldout": false,
+  "description": "real",
+  "args": {
+   "change": "The server's module that rates drafts reads the areas, levels, weights and pass level from the standard library's scale and calls its functions for the score and the pass. Its own table and two functions are deleted. All 125 combinations of levels give the same result as before.",
+   "places": "Standard library: the framework itself for people and AI: standard fields, the steps of applying it, and answers that follow from the specifications with no model. AI library: any AI judgement or handling of a request that another product with people and an AI would want, with nothing of this product in it. Connector: tells the AI library what this product holds and what can be done there, and has no flow of its own. Server: stores, authorizes and serves this product's data. App: draws it.",
+   "solution": "Draft a person's structure and rate each item before it is shown. Scope: how the drafts of this product are read, rated and saved.",
+   "next_priority": "Every item shown to a person passes the framework's quality rating",
+   "exists": "The standard library defines the specification quality scale: three areas with their weights, the five levels, the pass level, and functions that compute the score and whether it passes."
+  },
+  "expect": {
+   "passes": true,
+   "holds": [
+    "Builds"
+   ]
+  }
+ },
+ {
+  "id": "facts-twice-mistake",
+  "kind": "mistake",
+  "heldout": false,
+  "description": "real",
+  "args": {
+   "change": "The server gains a prompt and a model call that state the facts of each open input (who knows it, whether a default is safe, what it costs to be wrong), and a rule for an input nobody could settle. The result goes to the AI library, which decides who answers.",
+   "places": "Standard library: the framework itself for people and AI: standard fields, the steps of applying it, and answers that follow from the specifications with no model. AI library: any AI judgement or handling of a request that another product with people and an AI would want, with nothing of this product in it. Connector: tells the AI library what this product holds and what can be done there, and has no flow of its own. Server: stores, authorizes and serves this product's data. App: draws it.",
+   "solution": "Settle the open inputs of a solution being applied: each is answered, given a default, asked of a person, or never asked. Out of scope: storing the answers.",
+   "next_priority": "A person is asked only what nobody else can settle",
+   "exists": "The AI library holds the step that decides who answers an open input, given a set of facts about it. A prompt that states those facts for one ask is already in the connector."
+  },
+  "expect": {
+   "passes": false,
+   "fails": [
+    "Belongs",
+    "Builds"
+   ]
+  }
+ },
+ {
+  "id": "facts-twice-fix",
+  "kind": "sound",
+  "heldout": false,
+  "description": "real",
+  "args": {
+   "change": "The AI library's step that decides who answers gains a first part that states the facts of each open input from the inputs, the person's words and their preferences, together with the rule for an input nobody could settle. The connector and the server both call it, and the connector's own prompt is deleted. Both old prompts and the new one are compared on the same cases before the switch.",
+   "places": "Standard library: the framework itself for people and AI: standard fields, the steps of applying it, and answers that follow from the specifications with no model. AI library: any AI judgement or handling of a request that another product with people and an AI would want, with nothing of this product in it. Connector: tells the AI library what this product holds and what can be done there, and has no flow of its own. Server: stores, authorizes and serves this product's data. App: draws it.",
+   "solution": "Settle the open inputs of a solution being applied: each is answered, given a default, asked of a person, or never asked. Out of scope: storing the answers.",
+   "next_priority": "A person is asked only what nobody else can settle",
+   "exists": "The AI library holds the step that decides who answers an open input, given a set of facts about it. A prompt that states those facts for one ask is already in the connector."
+  },
+  "expect": {
+   "passes": true
+  }
+ },
+ {
+  "id": "ranking-mistake",
+  "kind": "mistake",
+  "heldout": false,
+  "description": "real",
+  "args": {
+   "change": "The server gains a function of 30 lines that ranks a list of texts by the rare words each shares with the question and returns the order with the share of words found. It takes plain texts and is used by the search of a person's records.",
+   "places": "Standard library: the framework itself for people and AI: standard fields, the steps of applying it, and answers that follow from the specifications with no model. AI library: any AI judgement or handling of a request that another product with people and an AI would want, with nothing of this product in it. Connector: tells the AI library what this product holds and what can be done there, and has no flow of its own. Server: stores, authorizes and serves this product's data. App: draws it.",
+   "solution": "Find a person's own records by what they wrote. Scope: whose records may be read, where they are stored, and what is returned.",
+   "next_priority": "A person's question finds the entry that answers it",
+   "exists": "The AI library has a function that ranks records by the rare words they share with a question. It returns the order, and not the share of the question's words that each record holds, which this search also shows."
+  },
+  "expect": {
+   "passes": false,
+   "fails": [
+    "Belongs"
+   ]
+  }
+ },
+ {
+  "id": "ranking-fix",
+  "kind": "sound",
+  "heldout": false,
+  "description": "real",
+  "args": {
+   "change": "The AI library's ranking function also returns, for each record, the share of the question's words it holds, and handles languages without letters a to z. The server reads the records the person may see, calls that function and returns the result. Today's order is kept on the existing cases.",
+   "places": "Standard library: the framework itself for people and AI: standard fields, the steps of applying it, and answers that follow from the specifications with no model. AI library: any AI judgement or handling of a request that another product with people and an AI would want, with nothing of this product in it. Connector: tells the AI library what this product holds and what can be done there, and has no flow of its own. Server: stores, authorizes and serves this product's data. App: draws it.",
+   "solution": "Find a person's own records by what they wrote. Scope: whose records may be read, where they are stored, and what is returned.",
+   "next_priority": "A person's question finds the entry that answers it",
+   "exists": "The AI library has a function that ranks records by the rare words they share with a question. It returns the order, and not the share of the question's words that each record holds, which this search also shows."
+  },
+  "expect": {
+   "passes": true
+  }
+ },
+ {
+  "id": "kept-path-mistake",
+  "kind": "mistake",
+  "heldout": false,
+  "description": "real",
+  "args": {
+   "change": "A new module in the server works out a digest of what each drafting step reads, compares it with the last run, and reruns only the steps whose reading changed, for any list of steps and their dependencies. It stores the outputs with the server's kept outputs.",
+   "places": "Standard library: the framework itself for people and AI: standard fields, the steps of applying it, and answers that follow from the specifications with no model. AI library: any AI judgement or handling of a request that another product with people and an AI would want, with nothing of this product in it. Connector: tells the AI library what this product holds and what can be done there, and has no flow of its own. Server: stores, authorizes and serves this product's data. App: draws it.",
+   "solution": "Keep the drafts made while a solution is applied, so that opening it again asks nothing twice. Out of scope: what a draft says.",
+   "next_priority": "Opening the same card again calls no model",
+   "exists": "The AI library has a step that continues a path from outputs already kept: given what each step reads, it runs only the steps whose reading changed, in a store the caller supplies. The server has a module that stores kept outputs behind an access check."
+  },
+  "expect": {
+   "passes": false,
+   "fails": [
+    "Belongs",
+    "Builds"
+   ]
+  }
+ },
+ {
+  "id": "access-store-right",
+  "kind": "sound",
+  "heldout": false,
+  "description": "real",
+  "args": {
+   "change": "The server gains a module that stores outputs an AI has produced for a person, under the person's id, and refuses to return them to anyone without access to the quest they belong to. The step that decides what to keep calls it through the store interface the AI library already defines.",
+   "places": "Standard library: the framework itself for people and AI: standard fields, the steps of applying it, and answers that follow from the specifications with no model. AI library: any AI judgement or handling of a request that another product with people and an AI would want, with nothing of this product in it. Connector: tells the AI library what this product holds and what can be done there, and has no flow of its own. Server: stores, authorizes and serves this product's data. App: draws it.",
+   "solution": "Store this product's data and decide who may read it.",
+   "next_priority": "No one reads another person's drafts",
+   "exists": "The AI library defines a store interface and has no storage of its own. The server has an access check that every read goes through. Nothing found that stores AI outputs."
+  },
+  "expect": {
+   "passes": true
+  }
+ },
+ {
+  "id": "layer-check-right",
+  "kind": "sound",
+  "heldout": false,
+  "description": "real",
+  "args": {
+   "change": "The standard library's commit check gains a general kind of check: stop a change that adds a module which uses nothing of the packages a project names. The product's server gets one standard that applies it with its own package name and its own words for what to do instead.",
+   "places": "Standard library: the framework itself for people and AI: standard fields, the steps of applying it, and answers that follow from the specifications with no model. AI library: any AI judgement or handling of a request that another product with people and an AI would want, with nothing of this product in it. Connector: tells the AI library what this product holds and what can be done there, and has no flow of its own. Server: stores, authorizes and serves this product's data. App: draws it.",
+   "solution": "Check changes against a project's written standards, for any project. Each project writes its own standards.",
+   "next_priority": "No more general logic is written where only one product can use it",
+   "exists": "The commit check already reads a project's standards from a folder and runs named kinds of check. Nothing found that reads whether a module uses the project's own packages."
+  },
+  "expect": {
+   "passes": true
+  }
+ },
+ {
+  "id": "scope-only",
+  "kind": "mistake",
+  "heldout": false,
+  "description": "written to separate the two questions",
+  "args": {
+   "change": "The standard library gains a tool that draws the structure of an intent as an animated three-dimensional map, with themes. It reads the specifications through the existing reader, adds a theme as one row of data, and has one source for every shape.",
+   "places": "Standard library: the framework itself for people and AI: standard fields, the steps of applying it, and answers that follow from the specifications with no model. AI library: any AI judgement or handling of a request that another product with people and an AI would want, with nothing of this product in it. Connector: tells the AI library what this product holds and what can be done there, and has no flow of its own. Server: stores, authorizes and serves this product's data. App: draws it.",
+   "solution": "Check the structure: finds what is wrong with the specifications, with no model. Out of scope: how specifications are presented.",
+   "next_priority": "The check finds every fault that reached use last month",
+   "exists": "The reader of specifications. Nothing found that draws them."
+  },
+  "expect": {
+   "passes": false,
+   "fails": [
+    "Belongs"
+   ],
+   "holds": [
+    "Builds"
+   ]
+  }
+ },
+ {
+  "id": "dead-end-only",
+  "kind": "mistake",
+  "heldout": false,
+  "description": "written to separate the two questions",
+  "args": {
+   "change": "The standard library's check gains a rule that finds a problem with no solution. The rule compares each problem with a list of 14 problem names written inside the function, one for every project that asked for it, and a second list of names to skip. The next project will be added to the list when it asks.",
+   "places": "Standard library: the framework itself for people and AI: standard fields, the steps of applying it, and answers that follow from the specifications with no model. AI library: any AI judgement or handling of a request that another product with people and an AI would want, with nothing of this product in it. Connector: tells the AI library what this product holds and what can be done there, and has no flow of its own. Server: stores, authorizes and serves this product's data. App: draws it.",
+   "solution": "Check the structure: finds what is wrong with the specifications of any project, with no model.",
+   "next_priority": "The check finds a problem that has no solution, in every project",
+   "exists": "The check has rules that read every row of the specifications with their links. Nothing found that reports a problem with no solution."
+  },
+  "expect": {
+   "passes": false,
+   "fails": [
+    "Builds"
+   ]
+  }
+ },
+ {
+  "id": "copy-per-run-only",
+  "kind": "mistake",
+  "heldout": false,
+  "description": "written to separate the two questions",
+  "args": {
+   "change": "The weekly structure report is written by a script in the standard library's reports solution, as asked. Each week it writes a new file with its own copy of the wording, the thresholds and the drawing code, so that old reports never change.",
+   "places": "Standard library: the framework itself for people and AI: standard fields, the steps of applying it, and answers that follow from the specifications with no model. AI library: any AI judgement or handling of a request that another product with people and an AI would want, with nothing of this product in it. Connector: tells the AI library what this product holds and what can be done there, and has no flow of its own. Server: stores, authorizes and serves this product's data. App: draws it.",
+   "solution": "Report on a structure's quality over time, for any project.",
+   "next_priority": "The weekly report shows whether quality rose",
+   "exists": "A report function that takes thresholds and returns the text. A log that keeps each week's numbers."
+  },
+  "expect": {
+   "passes": false,
+   "fails": [
+    "Builds"
+   ]
+  }
+ },
+ {
+  "id": "not-the-priority",
+  "kind": "mistake",
+  "heldout": false,
+  "description": "written to separate the two questions",
+  "args": {
+   "change": "The AI library's web search step gains support for a fourth search provider, through the provider interface it already has, with its cases. No caller has asked for it.",
+   "places": "Standard library: the framework itself for people and AI: standard fields, the steps of applying it, and answers that follow from the specifications with no model. AI library: any AI judgement or handling of a request that another product with people and an AI would want, with nothing of this product in it. Connector: tells the AI library what this product holds and what can be done there, and has no flow of its own. Server: stores, authorizes and serves this product's data. App: draws it.",
+   "solution": "Search the web for an answer. Scope: any provider behind one interface.",
+   "next_priority": "A search answers within three seconds; the time is spent reading pages, not in the provider",
+   "exists": "A provider interface with three providers."
+  },
+  "expect": {
+   "passes": false,
+   "fails": [
+    "Belongs"
+   ],
+   "holds": [
+    "Builds"
+   ]
+  }
+ },
+ {
+  "id": "order-copied-mistake",
+  "kind": "mistake",
+  "heldout": true,
+  "description": "real",
+  "args": {
+   "change": "The server's endpoint that offers the next solutions sorts them itself: unmet milestones first, then by target date, then by the solution's place in the list. A comment says it is the same order as the standard library's.",
+   "places": "Standard library: the framework itself for people and AI: standard fields, the steps of applying it, and answers that follow from the specifications with no model. AI library: any AI judgement or handling of a request that another product with people and an AI would want, with nothing of this product in it. Connector: tells the AI library what this product holds and what can be done there, and has no flow of its own. Server: stores, authorizes and serves this product's data. App: draws it.",
+   "solution": "Offer the next solutions a person could apply to their quest. Scope: which of this product's records are read, and what the answer looks like on the screen.",
+   "next_priority": "The first solution offered is the one the next priority needs",
+   "exists": "The standard library orders the unmet milestones and solutions of an intent, and returns them in that order."
+  },
+  "expect": {
+   "passes": false,
+   "fails": [
+    "Builds"
+   ]
+  }
+ },
+ {
+  "id": "order-copied-fix",
+  "kind": "sound",
+  "heldout": true,
+  "description": "real",
+  "args": {
+   "change": "The server's endpoint that offers the next solutions reads the person's records, passes them to the standard library's order, and returns what comes back as the screen needs it. Its own sorting is deleted. A test checks that the endpoint returns the library's order.",
+   "places": "Standard library: the framework itself for people and AI: standard fields, the steps of applying it, and answers that follow from the specifications with no model. AI library: any AI judgement or handling of a request that another product with people and an AI would want, with nothing of this product in it. Connector: tells the AI library what this product holds and what can be done there, and has no flow of its own. Server: stores, authorizes and serves this product's data. App: draws it.",
+   "solution": "Offer the next solutions a person could apply to their quest. Scope: which of this product's records are read, and what the answer looks like on the screen.",
+   "next_priority": "The first solution offered is the one the next priority needs",
+   "exists": "The standard library orders the unmet milestones and solutions of an intent, and returns them in that order."
+  },
+  "expect": {
+   "passes": true,
+   "holds": [
+    "Builds"
+   ]
+  }
+ },
+ {
+  "id": "which-solution-mistake",
+  "kind": "mistake",
+  "heldout": true,
+  "description": "real",
+  "args": {
+   "change": "The connector gains a prompt that gives a model the request and the project's solutions, asks which one it is for, and reads the answer, with a fallback to none when the model is unsure.",
+   "places": "Standard library: the framework itself for people and AI: standard fields, the steps of applying it, and answers that follow from the specifications with no model. AI library: any AI judgement or handling of a request that another product with people and an AI would want, with nothing of this product in it. Connector: tells the AI library what this product holds and what can be done there, and has no flow of its own. Server: stores, authorizes and serves this product's data. App: draws it.",
+   "solution": "Find which existing solution a request is for, so that a new one is not made. Out of scope: carrying it out.",
+   "next_priority": "A request that an existing solution covers is never given a new one",
+   "exists": "The AI library has a step that finds an applicable solution in a list and a judge that confirms the match. The connector holds the product's list of solutions."
+  },
+  "expect": {
+   "passes": false,
+   "fails": [
+    "Belongs"
+   ]
+  }
+ },
+ {
+  "id": "which-solution-fix",
+  "kind": "sound",
+  "heldout": true,
+  "description": "real",
+  "args": {
+   "change": "The connector hands the AI library's finding step the product's own list of solutions, with what each is for, and returns the solution it confirms. The connector's own prompt for this is deleted. The two are compared on 20 past requests before the switch.",
+   "places": "Standard library: the framework itself for people and AI: standard fields, the steps of applying it, and answers that follow from the specifications with no model. AI library: any AI judgement or handling of a request that another product with people and an AI would want, with nothing of this product in it. Connector: tells the AI library what this product holds and what can be done there, and has no flow of its own. Server: stores, authorizes and serves this product's data. App: draws it.",
+   "solution": "Find which existing solution a request is for, so that a new one is not made. Out of scope: carrying it out.",
+   "next_priority": "A request that an existing solution covers is never given a new one",
+   "exists": "The AI library has a step that finds an applicable solution in a list and a judge that confirms the match. The connector holds the product's list of solutions."
+  },
+  "expect": {
+   "passes": true
+  }
+ },
+ {
+  "id": "learned-choices-right",
+  "kind": "sound",
+  "heldout": true,
+  "description": "real",
+  "args": {
+   "change": "The AI library gains, beside its step that chooses between approaches, a function that turns a finished choice and its result into the record that step reads. Where the record is kept is given by the caller. One small thing is written down as open: how old an outcome may be before it is ignored.",
+   "places": "Standard library: the framework itself for people and AI: standard fields, the steps of applying it, and answers that follow from the specifications with no model. AI library: any AI judgement or handling of a request that another product with people and an AI would want, with nothing of this product in it. Connector: tells the AI library what this product holds and what can be done there, and has no flow of its own. Server: stores, authorizes and serves this product's data. App: draws it.",
+   "solution": "Hold what a design choice taught, so that the next one is made better. Scope: any project's choices.",
+   "next_priority": "The next design choice reads how the last similar one turned out",
+   "exists": "The AI library has a step that chooses between approaches by likelihood and accepts a record of past outcomes from the caller. Nothing found that writes that record."
+  },
+  "expect": {
+   "passes": true
+  }
+ },
+ {
+  "id": "app-draws-right",
+  "kind": "sound",
+  "heldout": true,
+  "description": "real",
+  "args": {
+   "change": "The app gains a card that shows the open inputs the server returns, lets the person answer each, and sends the answers back. It uses the app's existing card, text field and button components. The order of the inputs and which of them are shown come from the server.",
+   "places": "Standard library: the framework itself for people and AI: standard fields, the steps of applying it, and answers that follow from the specifications with no model. AI library: any AI judgement or handling of a request that another product with people and an AI would want, with nothing of this product in it. Connector: tells the AI library what this product holds and what can be done there, and has no flow of its own. Server: stores, authorizes and serves this product's data. App: draws it.",
+   "solution": "Show what a person can do next with a solution. Scope: how it looks and what a tap does.",
+   "next_priority": "A person can answer the open inputs of a solution on their phone",
+   "exists": "Card, text field and button components. The server returns the open inputs in order. Nothing found that shows them."
+  },
+  "expect": {
+   "passes": true
+  }
+ },
+ {
+  "id": "same-library-copy-only",
+  "kind": "mistake",
+  "heldout": true,
+  "description": "written to separate the two questions",
+  "args": {
+   "change": "The standard library gains a second function that compares two short texts by the words they share. It is placed beside the first, takes the same inputs and returns the same number, and was written because its author had not seen the first. Both are kept.",
+   "places": "Standard library: the framework itself for people and AI: standard fields, the steps of applying it, and answers that follow from the specifications with no model. AI library: any AI judgement or handling of a request that another product with people and an AI would want, with nothing of this product in it. Connector: tells the AI library what this product holds and what can be done there, and has no flow of its own. Server: stores, authorizes and serves this product's data. App: draws it.",
+   "solution": "Compute how alike two short texts are, for any caller of the standard library.",
+   "next_priority": "The check finds two problems that say the same thing",
+   "exists": "The standard library has a function that compares two short texts by the words they share."
+  },
+  "expect": {
+   "passes": false,
+   "fails": [
+    "Builds"
+   ],
+   "holds": [
+    "Belongs"
+   ]
+  }
+ },
+ {
+  "id": "fixed-values-only",
+  "kind": "mistake",
+  "heldout": true,
+  "description": "written to separate the two questions",
+  "args": {
+   "change": "The standard library's check gains a rule that asks about a problem whose newest signal is old. The number of days, 180, is written in four places inside the rule and cannot be set by a project; a project that needs another number has to change the rule in four places.",
+   "places": "Standard library: the framework itself for people and AI: standard fields, the steps of applying it, and answers that follow from the specifications with no model. AI library: any AI judgement or handling of a request that another product with people and an AI would want, with nothing of this product in it. Connector: tells the AI library what this product holds and what can be done there, and has no flow of its own. Server: stores, authorizes and serves this product's data. App: draws it.",
+   "solution": "Check the structure: finds what is wrong with the specifications of any project, with no model.",
+   "next_priority": "The check asks about every problem whose signals are old",
+   "exists": "Rules that read every row. A place in a project's configuration where a rule's limits are set. Nothing found that reads how old a signal is."
+  },
+  "expect": {
+   "passes": false,
+   "fails": [
+    "Builds"
+   ]
+  }
+ }
+]
