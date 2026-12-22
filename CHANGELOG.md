@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.19.0 (2026-12-21)
+
+Skill commit 21a7339, template version 13.
+
 - **Fix: `run` could answer a write from a kept output, so a change was reported as made and never was.** A call's options were part of the key of its kept output by their text, and the text of a client object is its address in memory. When a later object got the same address, a repeated call was answered from the kept output of the earlier one: a specification edit sent twice through a service client came back "applied" the second time without running (seen in about 1 of 8 repeats). A call whose input or options hold something that is not data is now always run. A solution also states whether its outputs may be kept at all, as Reuse unchanged outputs says: `@solution(..., keep="never")` for one that changes something.
 
 - **Fix: the specification slice and the gated specification search compared finder scores with thresholds of an earlier scale.** A finder's likelihood runs from 0 to 1, but `keep_metric_record` required 12.0, so no run got a specification slice and no before and after metric reading, and `spec_search.Gate` defaulted to 12.0 and 60.0, so a gated search with no vector search always answered nothing. The default chooser now keeps the adopted finder's order and asks the lexical finder for evidence, sentence by sentence (`MIN_LEXICAL_SCORE` 0.2); the gate's lexical thresholds are off by default, so such a request now costs its one judging call. `lexical_finder.best_likelihoods` is new.
