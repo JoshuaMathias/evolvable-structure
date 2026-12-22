@@ -47,11 +47,12 @@ PURPOSE_QUESTION = "How likely would the implementation achieve the purpose of t
 PROBLEM_QUESTION = "How likely would the implementation solve this problem: {}?"
 IDEAL_QUESTION = "How likely would the implementation bring about this ideal: {}?"
 RATINGS_FILE = "tier_one_ratings.csv"
-RATING_FIELDS = ("date", "metric_id", "impl", "score", "judge", "by", "note", "spec_sha", "evidence", "role", "answers", "decision", "blind", "perspective")
+RATING_FIELDS = ("date", "metric_id", "impl", "score", "judge", "by", "note", "spec_sha", "evidence", "role", "answers", "decision", "blind", "perspective", "brief")
 CHOOSE = "choose"
 WITHDRAW = "withdraw"
 ANSWERS = "answers the blind rating of"
 OVERRIDES = "chosen over a counted rating that does not pass"
+STRUCTURE_METRIC = "structure-fit"   # a structure fit rating belongs to the implementation and to every metric, so it names no metric of the project
 UNREVIEWED = ("reviewed_by",)   # a review mark is not the content rated
 KAPPA_FLOOR = 0.4               # below it agreement is "fair" at best (Landis and Koch's bands); the anchors do not hold raters together
 KAPPA_EVIDENCE = 10             # questions compared before a kappa says anything about a scale
@@ -367,6 +368,45 @@ def withdraw(config, metric_id: str, arm: str, reason: str, judge: str = "human"
                judge=provenance.judge_of(dict(judge=judge)), by=by, note=reason.strip(), spec_sha=spec_sha(rated), evidence=evidence,
                role="owner", decision=WITHDRAW, blind="", perspective=stored)
     return finish(config, row)
+
+
+def record_structure(config, implementation_id: str, given: Sequence[Tuple[object, str]], brief: Dict[str, str], judge: str = "ai", by: str = "", evidence: str = "",
+                     today: Optional[datetime.date] = None, loaded=None) -> Dict[str, str]:
+    """Keep a structure fit rating of an implementation with the brief it was judged from: ``given`` is ``(level, reason)`` for Belongs and Builds. It counts while the implementation's specification
+    is unchanged, and a person's counts over an AI's."""
+    from esoi.optimization.provide_measuring_solutions.measuring.structure_fit import interface as structure_fit_measure
+    from esoi.structure.intent_registry import registry as registry_module
+    loaded = loaded or registry_module.load(config)
+    rated = implementation_row(loaded, implementation_id)
+    if rated is None:
+        raise ValueError(f"{implementation_id!r} is not an implementation of the specifications")
+    if missing := provenance.problem(dict(judge=judge, role="owner", by=by, evidence=evidence)):
+        raise ValueError(missing)
+    found = structure_fit_measure.fit(given)
+    row = dict(date=(today or datetime.date.today()).isoformat(), metric_id=STRUCTURE_METRIC, impl=implementation_id, score=f"{found.score:g}",
+               answers=json.dumps([a.as_dict() for a in found.answers], ensure_ascii=False), judge=provenance.judge_of(dict(judge=judge)), by=by, note="",
+               spec_sha=spec_sha(rated), evidence=evidence, role="owner", decision="", blind="", perspective="", brief=json.dumps(brief, ensure_ascii=False))
+    return finish(config, row)
+
+
+def implementation_row(loaded, implementation_id: str) -> Optional[Dict[str, str]]:
+    return next((r for r in loaded.implementations if (r.get("implementation_id") or "").strip() == implementation_id), None)
+
+
+def structure_rating(config, implementation_id: str, loaded):
+    """The structure fit that counts for an implementation (``Fit``), or ``None``: not rated, rated on an earlier version of its specification, or against levels since rewritten."""
+    rated = implementation_row(loaded, implementation_id)
+    rows = [r for r in read_ratings(config) if r.get("metric_id") == STRUCTURE_METRIC and r.get("impl") == implementation_id and r.get("spec_sha") == spec_sha(rated)]
+    row = newest_that_counts(config, rows, False) if rated and rows else None
+    if row is None:
+        return None
+    from esoi.optimization.provide_measuring_solutions.measuring.structure_fit import interface as structure_fit_measure
+    try:
+        answers = json.loads(row.get("answers") or "[]")
+        found = structure_fit_measure.fit([(a["level"], a["reason"]) for a in answers])
+    except (ValueError, KeyError, TypeError):
+        return None
+    return found if [a.meaning for a in found.answers] == [a.get("meaning") for a in answers] else None
 
 
 def answers_of(config, metric: Dict[str, str], row: Dict[str, str]) -> List[rating_scale.Answer]:

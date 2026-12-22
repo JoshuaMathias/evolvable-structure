@@ -56,5 +56,19 @@ Both have to reach 0.75. Belongs decides before Builds. `esoi.named_scale("struc
    ```
    It is one call. Pass `structure_fit.defined_levels_prompt` as `words` for a stricter reading that defines every level for each question: it costs twice the words and refuses more sound changes.
 4. **Act on it.** A refusal names the part to mend. Mend that part and rate again.
-5. **Settle a near tie** with `structure_fit.settle(contenders, in_use)`. The better structure is used. One that has only passed a lower tier becomes the direction of the work, and what is in use
-   stays until the new one passes that tier. The rating is never added to a metric's score.
+5. **Settle a near tie** with `structure_fit.settle(contenders, in_use, variation)`. The higher result wins, however small its lead. A lower one with better structure wins only when the higher one
+   is not significantly better and leads by no more than the metric's run-to-run variation (the same implementation run more than once). If variation was never measured, the higher result stays
+   and the reason says structure could not be applied. One that has only passed a lower tier becomes the direction of the work, and what is in use stays until the new one passes that tier. The
+   rating is never added to a metric's score. `esoi check`, `esoi select` and the reports do this themselves once every implementation in the near tie is rated.
+
+## Keep the rating of an implementation
+
+State once where changes can go, in `esoi.toml`: `[consider] places = "docs/layers.md#Where each piece goes"` (a file, or one section of it). Then:
+
+```bash
+esoi structure-fit <solution>:<name>                    # prints the prompt, its brief filled from the specifications and the project's search
+esoi structure-fit <solution>:<name> --answer '<json>'  # keeps the reply
+```
+
+The rating stops counting when the implementation's specification changes, and a person's rating (`--judge human --by NAME --evidence WHERE`) counts over an AI's. Once a project keeps a rating,
+`esoi check` lists, as advice, a solution tagged `creates-structure`, `root-structure` or `restructuring` whose selected implementation has none (rule S75; a waiver says why not).

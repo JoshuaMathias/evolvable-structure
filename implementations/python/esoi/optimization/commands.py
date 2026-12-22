@@ -213,6 +213,15 @@ evidence | | public evidence: list, grade or rank what others measured, never co
     --dimension | default= | only this dimension
     --weights | default= | rank: dimension=weight pairs, such as quality=2,cost=1 (default: every dimension present, equal)
     --file | default= | read this evidence CSV instead of the configured one
+structure-fit | | rate an implementation's structure fit: without an answer it prints the prompt (the brief filled from the specifications and the project's own search), with one it keeps the rating
+    implementation | | the implementation's id, <solution id>:<name>
+    --change | default= | what the change adds, moves or removes (default: the implementation's description)
+    --next | dest=next_priority default= | the next priority (default: the solution's next milestone)
+    --places | default= | where changes can go: a file, or file#heading (default: [consider] places in esoi.toml)
+    --answer | default=None | the reply to the prompt as JSON, or - to read it from standard input
+    --judge | choices=ai,human default=ai |
+    --by | default= | who judged
+    --evidence | default= | for a person's rating: where they said it
 evidence-table | | a Markdown table of every evaluated solution's arms with Wilson intervals and verdicts
     --file | default= | write the table between the marker lines of this file instead of printing it
     --begin | default=None | the line that opens the block (default: <!-- esoi:evidence-table:begin -->)
@@ -228,6 +237,11 @@ select | | show which implementation runs, or promote a winner
     --dry-run | action=store_true | promote: print what would change without writing it
     --snapshot | default=None metavar=FILE | write the defaults and modules as JSON for a package without the specifications
 """
+
+
+def run_structure_fit(config, args: argparse.Namespace) -> int:
+    from esoi.optimization.provide_measuring_solutions.measuring.structure_fit.rate_implementation import run_cli
+    return run_cli(config, args)
 
 
 def register(sub) -> None:

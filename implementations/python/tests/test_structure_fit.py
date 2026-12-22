@@ -74,16 +74,29 @@ def test_a_rating_is_one_call_and_a_brief_with_a_part_missing_is_none():
     assert len(asked) == 2
 
 
-def test_a_near_tie_goes_to_the_better_structure_once_it_is_proven():
-    kept, better = sf.Contender("kept", 4, rated(0.75, 0.75)), rated(1, 0.75)
-    assert sf.settle([kept, sf.Contender("new", 4, better)], "kept").in_use == "new"
-    lower = sf.settle([kept, sf.Contender("new", 2, better)], "kept")
-    assert (lower.in_use, lower.direction) == ("kept", "new")
-    assert sf.settle([kept, sf.Contender("new", 4, rated(0.75, 0.75))], "kept").in_use == "kept"      # an equal fit changes nothing
-    assert sf.settle([kept, sf.Contender("new", 4)], "kept").in_use == "kept"                         # nor does one nobody rated
-    failing = sf.settle([sf.Contender("kept", 4, rated(0.25, 1)), sf.Contender("new", 4, rated(0.5, 1))], "kept")
-    assert failing.in_use == "kept"                                                                     # neither passes
-    assert sf.settle([sf.Contender("kept", 4, rated(0.25, 1)), sf.Contender("new", 4, rated(0.75, 0.75))], "kept").in_use == "new"
+def near(name, score, fit=None, tier=4, below=False):
+    return sf.Contender(name, tier, fit, score, below)
+
+
+def test_the_higher_score_wins_unless_a_lower_one_with_better_structure_is_within_the_noise():
+    good, better, bad = rated(0.75, 0.75), rated(1, 0.75), rated(0.25, 1)
+    kept = near("kept", 0.90, good)
+    assert sf.settle([near("new", 0.91, good), kept], "kept", 0.05).in_use == "new"                        # the higher score wins, however small its lead
+    assert sf.settle([near("new", 0.91, better), kept], "kept", None).in_use == "new"
+    top = near("top", 0.92, good)
+    assert sf.settle([top, near("lower", 0.90, better)], "top", 0.05).in_use == "lower"                    # better structure within the noise
+    assert sf.settle([top, near("lower", 0.90, better)], "top", 0.01).in_use == "top"                      # the lead is wider than the noise
+    assert sf.settle([top, near("lower", 0.90, better, below=True)], "top", 0.05).in_use == "top"          # the higher one is significantly better
+    unmeasured = sf.settle([top, near("lower", 0.90, better)], "top", None)
+    assert unmeasured.in_use == "top" and "could not be applied" in unmeasured.why
+    unrated = sf.settle([top, near("lower", 0.90)], "top", 0.05)
+    assert unrated.in_use == "top" and "not rated" in unrated.why
+    assert sf.settle([top, near("lower", 0.90, good)], "top", 0.05).in_use == "top"                        # an equal fit changes nothing
+    assert sf.settle([near("top", 0.92, bad), near("lower", 0.90, rated(0.5, 1))], "top", 0.05).in_use == "top"   # the gate: a failing one never wins from below
+    assert sf.settle([near("top", 0.92, bad), near("lower", 0.90, good)], "top", 0.05).in_use == "lower"
+    proving = sf.settle([top, near("lower", 0.90, better, tier=2)], "top", 0.05)
+    assert (proving.in_use, proving.direction) == ("top", "lower")
+    assert sf.settle([near("a", 0.9, good), near("b", 0.9, better)], "a", None).in_use == "b"               # structure separates equal scores
 
 
 def test_the_cases_name_no_adopter_and_state_a_whole_brief():

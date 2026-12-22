@@ -5,7 +5,7 @@ Three steps, the cheapest first, and the caller supplies the model (this library
 1. ``worth_rating`` says whether a rating could change anything: only for work that creates specifications or structure, or to separate results that are within a metric's noise, and only once the
    free checks that bear on it (``principles.found_by_principle``) find nothing and the brief states what is needed.
 2. ``rate`` asks both questions in one call: ``prompt``, then ``read``. A person can answer the same two questions: ``fit``.
-3. ``settle`` uses the answers as a gate and to settle a near tie. They are never added to a metric's score."""
+3. ``settle`` uses the answers as a gate and to settle a near tie: the higher result wins unless a lower one with better structure is within the metric's noise. They are never added to a metric's score."""
 from __future__ import annotations
 
 import json
@@ -20,6 +20,7 @@ __all__ = ["BELONGS", "BUILDS", "Brief", "Contender", "Fit", "PRINCIPLES", "Prin
            "worth_rating"]
 
 AskModel = Callable[[str], str]     # the caller's model: a prompt in, its reply out
+NO_DIFFERENCE = 1e-9               # two results that differ by rounding only are equal
 
 
 @dataclass(frozen=True)
@@ -50,10 +51,13 @@ class Fit:
 
 @dataclass(frozen=True)
 class Contender:
-    """An implementation whose result is within the metric's noise of the best. ``tier``: the highest tier it has passed. ``fit``: ``None`` when it was not rated."""
+    """An implementation in a near tie. ``tier``: the highest tier it has passed. ``fit``: ``None`` when it was not rated. ``score``: its result on the metric. ``significantly_below``: the best result
+    is significantly better than its own (the metric's exact test)."""
     name: str
     tier: int
     fit: Optional[Fit] = None
+    score: float = 0.0
+    significantly_below: bool = False
 
 
 @dataclass(frozen=True)
@@ -134,27 +138,40 @@ def rate(brief: Brief, ask_model: AskModel, words: Callable[[Brief], str] = prom
     return read(ask_model(words(brief)))
 
 
-def settle(contenders: Sequence[Contender], in_use: str) -> Settled:
-    """Which of the implementations that a metric cannot tell apart is used now, and which the next work goes into. The caller has already kept only those within noise of the best.
+def settle(contenders: Sequence[Contender], in_use: str, variation: Optional[float] = None) -> Settled:
+    """Which implementation is used now, and which the next work goes into. ``variation``: the metric's measured run-to-run variation (the same implementation run more than once), ``None`` when never measured.
 
-    The one that passes with the best fit wins. When it has passed a lower tier than the one in use, it becomes the direction and the one in use stays until the new one has passed that tier. With no
-    passing fit, or an equal one, what is in use stays."""
+    The higher score wins, however small its lead. One exception: a lower-scoring implementation with better structure wins when the best result is not significantly better than it and leads by no more than
+    ``variation``. Better structure means it passes the gate and the higher one does not, or both pass and it fits better. Structure separates equal scores too, and is never added to a score. A winner that
+    has passed a lower tier than the one in use becomes the direction, and the one in use stays until the winner has passed that tier. ``contenders`` are given in the order that separates what this does not."""
     known = {c.name: c for c in contenders}
     if in_use not in known:
         raise ValueError(f"{in_use!r}, the one in use, is not among the contenders")
     current = known[in_use]
+
+    def structure(c: Contender) -> Tuple[bool, float]:
+        return (True, c.fit.score) if c.fit is not None and c.fit.passed else (False, 0.0)
+
+    best_score = max(c.score for c in contenders)
+    top = [c for c in contenders if best_score - c.score <= NO_DIFFERENCE]
     unrated = sorted(c.name for c in contenders if c.fit is None)
+    chosen = max(top, key=lambda c: (structure(c), c.name == in_use))
+    why = f"{chosen.name} has the highest result"
     if unrated:
-        return Settled(in_use, in_use, f"not rated for structure fit: {', '.join(unrated)}")
-    passing = [c for c in contenders if c.fit.passed]
-    if not passing:
-        return Settled(in_use, in_use, "none passes structure fit, so what is in use stays and its structure is mended first")
-    best = max(passing, key=lambda c: (c.fit.score, c.name == in_use, c.tier))
-    if best.name == in_use or (current.fit.passed and best.fit.score <= current.fit.score):
-        return Settled(in_use, in_use, f"{in_use} has the best structure fit of the near ties")
-    if best.tier < current.tier:
-        return Settled(in_use, best.name, f"{best.name} has the better structure fit and has passed tier {best.tier}; {in_use} stays in use until {best.name} passes tier {current.tier}")
-    return Settled(best.name, best.name, f"{best.name} has the better structure fit, and the metric does not tell them apart")
+        chosen = next((c for c in top if c.name == in_use), top[0])
+        why = f"{chosen.name} has the highest result; structure could not be applied: not rated for structure fit: {', '.join(unrated)}"
+    else:
+        better = [c for c in contenders if c not in top and structure(c) > structure(chosen)]
+        near = [c for c in better if variation is not None and not c.significantly_below and best_score - c.score <= variation + NO_DIFFERENCE]
+        if near:
+            found = max(near, key=lambda c: (structure(c), c.score, c.name == in_use))
+            why = f"{found.name} has better structure than {chosen.name}, whose lead is not significant and within the metric's run-to-run variation ({variation:.3g})"
+            chosen = found
+        elif better and variation is None:
+            why += "; structure could not be applied: the metric's run-to-run variation was never measured (run one implementation twice)"
+    if chosen.name != in_use and chosen.tier < current.tier:
+        return Settled(in_use, chosen.name, f"{why}; it has passed tier {chosen.tier}, so {in_use} stays in use until {chosen.name} passes tier {current.tier}")
+    return Settled(chosen.name, chosen.name, why)
 
 
 @solution("measure-structure-fit", kind="evaluate", entry="measure", example={

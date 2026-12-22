@@ -200,6 +200,8 @@ class Decision:
     challengers: List[str] = field(default_factory=list)   # arms that lead the leader at an earlier shared stage but have no result at `stage`, best first: reported, never chosen, until run there
     challenger_stages: Dict[str, str] = field(default_factory=dict)   # for each challenger, the name of the earlier stage it leads at
     parent_results: Dict[str, List[str]] = field(default_factory=dict)   # for each leader (winner, leader, contenders) when the stage ``requires`` a parent: its parent result as text, or the missing row named
+    compared: Dict[str, Row] = field(default_factory=dict)   # the results at ``stage`` the choice was made among
+    direction: str = ""              # where the next work goes, when a near tie is settled and it is not the arm in use
 
 
 def led_earlier(counting: Dict[str, "Standing"], latest: int, leader: str, impl: str) -> Optional[Tuple[int, Row]]:
@@ -329,7 +331,9 @@ def decision_for(config, component: str, stages: List[Stage], history: Dict[str,
         for name in names:
             parts[name] = standings(stages, {impl: [results_log.as_whole(r) for r in rows] for impl, rows in found.get(name, {}).items()},
                                     today, stale, config.evaluation)
-    return standing, decide(stages, standing, config.evaluation, incumbent, parts, others, sufficient_index, baseline)
+    from esoi.optimization.leaderboard import structure_tie
+    decision = decide(stages, standing, config.evaluation, incumbent, parts, others, sufficient_index, baseline)
+    return standing, structure_tie.settled(config, component, stages, standing, decision, incumbent)
 
 
 def decide(stages: List[Stage], standing: Dict[str, Standing], eval_dir: Optional[Path] = None, incumbent: str = "",
@@ -391,6 +395,7 @@ def decide(stages: List[Stage], standing: Dict[str, Standing], eval_dir: Optiona
         names = [impl for impl in ranking_order(at_latest, reference) if impl != winner and impl in selectable]
         kept, extra = superseded_by_higher(stages, selectable, [winner] + names, latest, highest)
         notes += extra
+        comparable_selectable = {impl: row for impl, row in comparable_selectable.items() if impl in kept or impl not in [winner] + names}
         if kept and kept[0] != winner and not held:
             winner = kept[0]
     if held:
@@ -406,7 +411,7 @@ def decide(stages: List[Stage], standing: Dict[str, Standing], eval_dir: Optiona
     notes += [f"{impl} leads {leader} at {stages[at].name} and is not yet measured at {stages[latest].name}, so {winner} stays until it is; "
               f"run it at {stages[latest].name} to settle which is better" for impl, at in challengers.items()]
     return Decision(winner, latest, leader, sorted(held), notes, "" if held else choice.why, requirement.declared, choice.contenders,
-                    stages[latest].name if used else "", list(challengers), {impl: stages[at].name for impl, at in challengers.items()}, taken)
+                    stages[latest].name if used else "", list(challengers), {impl: stages[at].name for impl, at in challengers.items()}, taken, compared=comparable_selectable)
 
 
 def ranking_order(at_latest: Dict[str, Row], reference: Row) -> List[str]:
