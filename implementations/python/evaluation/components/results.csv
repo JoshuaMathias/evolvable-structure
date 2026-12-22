@@ -937,3 +937,7 @@ date,component,impl,cases,passed,dev,heldout,model_calls,tokens_in,tokens_out,co
 2026-12-22,ground_problems,count_the_items,18,8,8/18,0/0,0,0,0,0.0,0.6,4a9fb2a1,909981cf,none,set 8/18 | forced past unsolved failures: the baseline is expected to fail,,
 2026-12-22,next_focus,needs_first,30,30,30/30,0/0,0,0,0,0.0,0.7,a32cedc8,213219e7,none,situation 30/30,,
 2026-12-22,next_focus,least_certain_first,30,14,14/30,0/0,0,0,0,0.0,0.6,a32cedc8,213219e7,none,situation 14/30,,
+2026-12-22,measure_structure_fit,refuses_everything,24,14,10/16,4/8,0,0,0,0.0,0.6,44bd1894,abf1bb09,none,"mistake 14/14, sound 0/10",,
+2026-12-22,measure_structure_fit,two_questions,24,22,16/16,6/8,24,11263,3324,,165.2,44bd1894,abf1bb09,haiku,"mistake 13/14, sound 9/10",,
+2026-12-22,measure_structure_fit,defined_levels,24,21,15/16,6/8,24,26298,6695,,272.2,44bd1894,abf1bb09,haiku,"mistake 13/14, sound 8/10",,
+2026-12-22,measure_structure_fit,one_open_question,24,22,14/16,8/8,24,7874,1780,,115.6,44bd1894,abf1bb09,haiku,"mistake 12/14, sound 10/10",,

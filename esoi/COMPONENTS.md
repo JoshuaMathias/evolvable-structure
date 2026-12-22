@@ -186,3 +186,6 @@ Edit the CSV, never this file. The rules are listed by `esoi rules`.
 | Problem Context Rule | `rules-problem-context` | tools | The advisory rule S74: a problem's context holds real signals a reader can trace,  an empty context is never asked about problem by problem. | structure-check, ground-problems-in-context |
 | Problem Context Cases | `eval-ground-problems` | evaluation | Cases for reading a set of problems against its signals. | ground-problems-in-context |
 | Next Focus Cases | `eval-next-focus` | evaluation | Written situations with the order and the interruptions they should give. | understand-next-focus |
+| Structure Fit | `structure-fit` | tools | How each principle is applied by a metric, the two questions of the structure-fit scale asked in one call of the caller's model, and the settling of a near tie. | measure-structure-fit |
+| Structure Fit Scale | `structure-fit-scale` | core | The wording of the structure-fit scale, kept in one place. | measure-structure-fit, rating-scales |
+| Structure Fit Cases | `eval-measure-structure-fit` | evaluation | Mistakes of structure, the changes that mended them and sound changes, each as a brief. | measure-structure-fit |

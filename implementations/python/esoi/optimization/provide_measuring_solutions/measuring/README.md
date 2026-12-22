@@ -42,6 +42,7 @@ measure_structure_completeness()
 measure_by_agent_trial()
 measure_by_perspective(perspective=perspective, holder=holder)
 owner_rating, ordering_disagreements = metric_refinement(metric_specification, solution_specification, ordered_implementations, metric=metric, rating_scale=rating_scale)
+belongs, builds, score, passed = measure_structure_fit(change, solution, next_priority, exists, places=places, words=words)
 ```
 
 ## Problems and ideals
@@ -49,10 +50,12 @@ owner_rating, ordering_disagreements = metric_refinement(metric_specification, s
 **Problems**
 
 - **[Measure restated per metric](SPECS.md#prob-measure-restated-per-metric):** A metric that needs a measure writes one of its own, so the same measure exists several times with fixed parameters and each copy is improved alone.
+- **[Progress lost behind a good result](structure_fit/SPECS.md#prob-metric-blind-to-structure):** A metric reads what an implementation does now, so work that passes can sit in the wrong place, repeat what exists or have to be redone for the next change, and nothing in its result shows it.
 
 **Ideals**
 
 - **[Measure defined once](SPECS.md#ideal-measure-defined-once):** A way of measuring has one definition wherever it is used, and each metric that uses it gives only its own parameters.
+- **[Foresighted measurement](structure_fit/SPECS.md#ideal-metric-sees-the-next-change):** A result is worth more when the next one can be built on it, and a measure that sees only the first rewards work that has to be done again.
 
 ## Solutions
 
@@ -349,6 +352,30 @@ owner_rating, ordering_disagreements = metric_refinement(metric_specification, s
     - **[Prefer outputs pairwise](../../measurement_harness/pairwise_preference/README.md):** Decide which of two implementations' outputs a reader prefers when outputs have no pass or fail.
       - **Parameters:** Criterion: which implementation the intent owner values more. Cases: pairs of implementations of one solution. Reader: the intent owner, judging each pair directly. Repeat sample: pairs the owner judges again, to count their agreement with themselves. The share of pairs the metric orders as the owner did is the result. Was the solution Owner representation (measure-owner-representation), now only these parameters. Purpose: Ensures a metric orders implementations as its intent owner would, so that what is optimized is what the owner values. Approach: Have the intent owner judge pairs of implementations directly, and count the pairs the metric orders as the owner did. Measures of success: The share of pairs the metric orders as the owner does, over all pairs judged, and the agreement of the owner with themselves when they judge the same pair again. Limitations: The owner's direct judgement is limited by what they can observe of an implementation, so a metric can be right where the owner is mistaken. Direct judgement costs the owner's attention, so only a sample of pairs is ever judged. A value the owner holds goes unseen where no two compared implementations differ in it.
 
+### [Measure structure fit](structure_fit/README.md) ([`measure-structure-fit`](structure_fit/SPECS.md#measure-structure-fit))
+
+**Purpose:** Ensures a metric prefers the work that later progress can build on.
+
+**Approach:** Judge each change to a structure by whether it belongs where it is and whether it makes later progress easier, after every check that needs no judgement.
+
+**Application question:** What are the places a change can go in your project, and what is each one for?
+
+**Out of scope:** Whether the change works. How well a whole structure divides its work, which is read from the code without a rating. How clearly a specification is written.
+
+- **Problems:**
+  - **[Progress lost behind a good result](structure_fit/SPECS.md#prob-metric-blind-to-structure):** A metric reads what an implementation does now, so work that passes can sit in the wrong place, repeat what exists or have to be redone for the next change, and nothing in its result shows it.
+- **Ideals:**
+  - **[Foresighted measurement](structure_fit/SPECS.md#ideal-metric-sees-the-next-change):** A result is worth more when the next one can be built on it, and a measure that sees only the first rewards work that has to be done again.
+- **Uses:** [Define rating scales](metric_refinement/measurement-quality/rating_scales/README.md), [Check the structure rules](../../../structure/structure_check/README.md)
+- **Used by:** [Provide measuring solutions](../README.md)
+- **Entry call:** `esoi.run("measure-structure-fit", ...)`
+- **Selected implementation:** **[Two Questions in One Reading](structure_fit/SPECS.md#measure-structure-fittwo-questions-one-call):** A table says how each of the thirteen principles is applied: by rules the structure check already runs, by the ratings of metrics and specifications that already exist, or by one of two questions, Belongs and Builds. Free checks come first and a brief that lacks a part is not rated. Both questions are asked in one short prompt that says what each level means in a few words. The number orders by Belongs, and by Builds only among equals.
+- **Metric:** **[Check answers against labels](structure_fit/SPECS.md#metric-for-measure-structure-fit):** Show the people who rely on an implementation's answers how well it does on cases it has not seen.
+  - **Formula:** [(labelled-answer-check, 1)]
+  - **Measured by:**
+    - **[Check answers against labels](../../measurement_harness/labelled_answer_check/README.md):** Show the people who rely on an implementation's answers how well it does on cases it has not seen.
+      - **Parameters:** Labelled cases: changes to a structure whose mistake is known because it was later mended or was written with one fault. Accepted answers: whether the change passes, and which question finds the fault. Parts: cases the wording was adjusted on, and cases held out. Limits: a mistake is described by someone who knows it is one, so the brief states what the author may not have seen.
+
 ## One level below
 
 This intent is implemented by the sub-intents and solutions below it; each shows whether it goes deeper. A link to SPECS.md goes to a solution with no page of its own: its full specification, with its implementations, is there.
@@ -374,10 +401,11 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - **[Measure structure completeness](SPECS.md#measure-structure-completeness)**: Ensures everything people can do through a structure has a named handler at every step, with nothing ambiguous or contradictory.
 - **[Measure by an agent trial](SPECS.md#measure-by-agent-trial)**: Ensures a trial that an AI can carry out is handed to one, with a fixed result form that is validated.
 - **[Measure from a perspective](SPECS.md#measure-by-perspective)**: Ensures everyone who applies a measuring solution is told from which perspective and by whom.
+- **[Measure structure fit](structure_fit/README.md)** (solution with implementations): Ensures a metric prefers the work that later progress can build on.
 
 ## Specification files
 
-- Specifications beside the code: [implementations/python/esoi/optimization/provide_measuring_solutions/measuring/metric_refinement](metric_refinement/README.md)
+- Specifications beside the code: [implementations/python/esoi/optimization/provide_measuring_solutions/measuring/metric_refinement](metric_refinement/README.md), [implementations/python/esoi/optimization/provide_measuring_solutions/measuring/structure_fit](structure_fit/README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 - Specifications: [intent.csv](intent.csv), [problems.csv](problems.csv), [ideals.csv](ideals.csv), [solutions.csv](solutions.csv)
 - This intent's solutions, problems and ideals are kept in the folders beside the code listed above; `esoi specs where ID` names the file of any specification

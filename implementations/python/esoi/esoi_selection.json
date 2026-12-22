@@ -81,6 +81,7 @@
    "measure-count-against-target": "esoi",
    "measure-daily-streak": "esoi",
    "measure-outcome-by-date": "esoi",
+   "measure-structure-fit": "esoi",
    "measurement-philosophy": "esoi",
    "metric-application": "esoi",
    "metric-refinement": "esoi",
@@ -355,6 +356,18 @@
   },
   "modules": {
    "live_index": "esoi.understanding.local_application_index.interface"
+  }
+ },
+ "measure-structure-fit": {
+  "default": "two-questions-one-call",
+  "evidence": {
+   "detail": "two_questions leads defined_levels (defined_levels 0.875 against two_questions 0.917; best guess, not yet significant, two-sided exact McNemar test, Holm-adjusted p=1, 3 of 24 cases disagree); one_open_question is exactly equal to two_questions on the metric (one_open_question 0.917 against two_questions 0.917), so two_questions stays",
+   "p": 1.0,
+   "verdict": "TIE"
+  },
+  "modules": {
+   "defined-levels": "esoi.optimization.provide_measuring_solutions.measuring.structure_fit.interface",
+   "two-questions-one-call": "esoi.optimization.provide_measuring_solutions.measuring.structure_fit.interface"
   }
  },
  "measurement-harness": {
