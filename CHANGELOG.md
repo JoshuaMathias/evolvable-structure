@@ -2,11 +2,16 @@
 
 ## Unreleased
 
+## 0.19.3 (2026-12-22)
+
+Template version 14.
+
 - **Template 14: a problem gains the optional `context` field**: the real signals that suggest the problem is present, and when. One line per occasion, `WHEN (source): what was seen`; a signal may quote the intent's background. `esoi fields rename --apply` adds the column to every `problems.csv`. A solution's Knowledge now also covers feedback on versions of its implementations.
 - **Ground problems in context (new solution under Pragmatic Understanding), and `esoi problem-context [INTENT] [--signals FILE]`.** Shows which problems rest on signals and which are assumed, the order the signals support (separate occasions, separate sources, how recent) and which gathered signals no problem explains. It calls no model. Its cases run with `esoi run ground_problems`.
 - **Rule S74 (advisory): a problem's context holds signals a reader can trace.** Asks about an item with no date or source, a date after today, one event written twice, a quote the background does not hold, and a newest signal older than `stale_after_days` (180). It never asks for an item: an empty context is a foreseen problem.
 - A prompt that considers a solution shows the three newest signals of each problem it addresses.
 - Guidance: the skill's `principles/problem_context.md`, and steps 5 and 7 begin the set of problems from what happened.
+- Fix: outputs kept by several writers at once are no longer lost.
 
 ## 0.19.2 (2026-12-21)
 
