@@ -159,12 +159,14 @@ class IntentHeld:
 @dataclass(frozen=True)
 class Situation:
     """Everything the order is made from. ``offers``: the solutions of the containing intent that nothing carries out, in their listed order. ``work_due``: whether work is left to do now, when the
-    caller knows more than ``work`` says. ``kinds``: only candidates of these kinds are wanted, for a caller that can show no other (all when empty); the order is the one they have among all."""
+    caller knows more than ``work`` says. ``kinds``: only candidates of these kinds are wanted, for a caller that can show no other (all when empty); the order is the one they have among all.
+    ``set_aside``: ids of the candidates their owner put aside for good, which stay in the list, marked, and are never asked about."""
     intents: Tuple[IntentHeld, ...] = ()
     offers: Tuple[SolutionInUse, ...] = ()
     now: str = ""
     work_due: Optional[bool] = None
     kinds: Tuple[str, ...] = ()
+    set_aside: Tuple[str, ...] = ()
 
 
 def built(kind: Any, value: Any) -> Any:
@@ -270,6 +272,7 @@ class Candidate:
     effort: float = 1.0
     matched: Optional[Match] = None
     asks_unprompted: bool = True       # False while its intent is too new to be asked about
+    set_aside: bool = False            # its owner put it aside for good
 
 
 def gap_of(item: Input, solution: SolutionInUse, now: datetime.datetime) -> Optional[Dict[str, Any]]:
@@ -414,7 +417,7 @@ def tied(ordered: Sequence[Candidate]) -> List[Candidate]:
 def may_interrupt(one: Candidate, work_due: bool) -> bool:
     """What may ask for its owner's attention unasked. Doing comes before specifying: a gap in a specification may only when the next priority cannot go on without it, or when it serves that priority and
     no work is left to do now. Work to carry on is never an interruption: its owner planned it."""
-    if one.kind == DO or not one.asks_unprompted:
+    if one.kind == DO or one.set_aside or not one.asks_unprompted:
         return False
     return one.kind != SPECIFY or one.needed == HOLDS_UP or (one.needed == SERVES_NEXT and not work_due)
 
@@ -446,6 +449,7 @@ def next_focus(value: Any) -> NextFocus:
     first = next(((s, m) for s, m in offered(held) if m), None)
     if first and held.intents:       # one at a time: the next is offered once this one is taken on or passed over
         found.append(Candidate(f"take_on:{held.intents[0].intent_id}:{first[0].solution_id}", TAKE_ON, held.intents[0].intent_id, first[0].solution_id, first[0].solution_id, milestone=first[1].key, effort=3.0))
+    found = [dataclasses.replace(c, set_aside=True) if c.candidate_id in held.set_aside else c for c in found]
     return NextFocus(priority, tuple(c for c in in_order(standing(found, priority, held)) if not held.kinds or c.kind in held.kinds), is_work_due(held))
 
 

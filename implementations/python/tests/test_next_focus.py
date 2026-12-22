@@ -49,6 +49,12 @@ def test_a_caller_that_can_show_only_some_kinds_gets_those_in_the_same_order():
     assert [c for c in everything.candidates if c.kind == "specify"] == list(some.candidates) and len(everything.candidates) > len(some.candidates)
 
 
+def test_what_was_put_aside_for_good_stays_listed_and_lets_the_next_ask():
+    first, *rest = rules.next_focus(GARDEN).interrupting
+    after = rules.next_focus({**GARDEN, "set_aside": [first.candidate_id]})
+    assert [c.candidate_id for c in after.interrupting] == [c.candidate_id for c in rest] and after.candidates[0].set_aside
+
+
 def test_a_misspelled_fact_is_an_error_and_never_ignored():
     with pytest.raises(ValueError, match="milestons"):
         rules.situation({"intents": [{"intent_id": "garden", "solutions": [{"solution_id": "water", "milestons": []}]}]})
