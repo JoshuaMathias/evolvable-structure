@@ -933,3 +933,5 @@ date,component,impl,cases,passed,dev,heldout,model_calls,tokens_in,tokens_out,co
 2026-12-14,know_stale_results,live_checker,27,27,27/27,0/0,0,0,0,0.0,1.4,72cf7b9,8d4c50d1,none,"mutations detected 14/14, clean fixtures passed 13/13 | reused 27 case(s) already run for this implementation version",,
 2026-12-14,sync_the_template,live_parser,17,17,17/17,0/0,0,0,0,0.0,0.4,72cf7b9,9241affd,none,"carry 6/6, parse 9/9, stale 2/2 | reused 17 case(s) already run for this implementation version",,
 2026-12-22,ground_problems,recorded_signals,18,18,18/18,0/0,0,0,0,0.0,0.0,166d14f5,909981cf,none,set 18/18,,
+2026-12-22,ground_problems,recorded_signals,18,18,18/18,0/0,0,0,0,0.0,0.6,4a9fb2a1,909981cf,none,set 18/18,,
+2026-12-22,ground_problems,count_the_items,18,8,8/18,0/0,0,0,0,0.0,0.6,4a9fb2a1,909981cf,none,set 8/18 | forced past unsolved failures: the baseline is expected to fail,,
