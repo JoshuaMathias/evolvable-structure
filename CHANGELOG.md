@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 0.19.1 (2026-12-21)
+
+Skill commit 21a7339, template version 13.
+
+- Fix: the packaged `esoi_selection.json` lacked 18 solutions, so an installed package selected no implementation for them (Apply philosophy failed every call of the hub judge of applicable solutions). Regenerated, and a test keeps it current.
+
 ## 0.19.0 (2026-12-21)
 
 Skill commit 21a7339, template version 13.

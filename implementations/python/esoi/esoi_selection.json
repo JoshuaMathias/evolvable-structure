@@ -14,8 +14,8 @@
     "root": "metric-refinement"
    },
    "measuring": {
-    "arm": "",
-    "root": "metric-refinement"
+    "arm": "measuring",
+    "root": "provide-measuring-solutions"
    },
    "optimization": {
     "arm": "optimization",
@@ -46,44 +46,65 @@
    "alternative-exploration": "esoi",
    "apply-framework": "esoi",
    "apply-philosophy": "esoi",
+   "apply-solution": "esoi",
    "approach-choice": "esoi",
    "assemble-by-name": "esoi",
+   "brainstorm-specifications": "esoi",
    "communicate-intent": "esoi",
    "consumer-check": "esoi",
    "contextual-knowledge": "esoi",
+   "define-intent": "esoi",
    "design-framework": "esoi",
    "discriminating-cases": "esoi",
    "ensure-structure": "esoi",
    "epistemology": "esoi",
    "esoi-behaviour-judge": "esoi",
    "esoi-for-ai": "esoi",
+   "evaluate-a-condition": "esoi",
+   "find-applicable-solution": "esoi",
    "implementation-selection": "esoi",
+   "import-existing-material": "esoi",
    "instruct-as-author": "esoi",
    "intent-registry": "esoi",
+   "interpret-a-request": "esoi",
    "interpret-philosophy": "esoi",
+   "judge-context-sufficiency": "esoi",
    "keep-metric-record": "esoi",
    "know-what-a-result-measures": "esoi",
+   "label-cases": "esoi",
    "leaderboard": "esoi",
+   "learn-esoi": "esoi",
    "library-adoption": "esoi",
    "likelihood-calibration": "esoi",
    "local-application-index": "esoi",
+   "measure-count-against-target": "esoi",
+   "measure-daily-streak": "esoi",
+   "measure-outcome-by-date": "esoi",
    "measurement-philosophy": "esoi",
    "metric-application": "esoi",
    "metric-refinement": "esoi",
    "operate-esoi": "esoi",
    "optimize-intent": "esoi",
    "outcome-observation": "esoi",
+   "override-a-selection": "esoi",
    "ownership-map": "esoi",
    "parent-confirmation": "esoi",
+   "plan-toward-a-milestone-in-periods": "esoi",
    "promote-the-winner": "esoi",
    "provide-measuring-solutions": "esoi",
    "public-evidence": "esoi",
    "rating-scales": "esoi",
    "readable-specs": "esoi",
    "real-use-replay": "esoi",
+   "record-the-latest-interaction": "esoi",
    "remote-copy-sync": "esoi",
+   "retire-a-specification": "esoi",
+   "retrofit-an-existing-project": "esoi",
    "reuse-outputs": "esoi",
+   "review-the-impact-of-a-change": "esoi",
    "review-tracker": "esoi",
+   "roll-back-a-change": "esoi",
+   "run-a-solution-flow": "esoi",
    "second-reading": "esoi",
    "skill-distribution": "esoi",
    "solution-consideration": "esoi",
@@ -93,6 +114,7 @@
    "specification-correction": "esoi",
    "specification-writing": "esoi",
    "specify-from-code": "esoi",
+   "specify-integrated-self": "esoi",
    "start-where-owner-is": "esoi",
    "structure-budget": "esoi",
    "structure-check": "esoi",
@@ -100,8 +122,10 @@
    "template-sync": "esoi",
    "the-standard": "esoi",
    "the-steps": "esoi",
+   "understand-next-focus": "esoi",
    "weighing-metric-parts": "esoi",
-   "when-metrics-are-run": "esoi"
+   "when-metrics-are-run": "esoi",
+   "write-implementations": "esoi"
   }
  },
  "apply-framework": {
@@ -109,6 +133,18 @@
   "modules": {
    "documents-only": "esoi.ui.apply_esoi",
    "ui": "esoi.ui.apply_esoi"
+  }
+ },
+ "apply-philosophy": {
+  "default": "model-judge",
+  "modules": {
+   "model-judge": "esoi.standards.apply_philosophy.interface"
+  }
+ },
+ "apply-solution": {
+  "default": "applied-row",
+  "modules": {
+   "applied-row": "esoi.understanding.apply_solution.interface"
   }
  },
  "approach-choice": {
@@ -126,6 +162,12 @@
   },
   "modules": {
    "assembler": "esoi.runtime.assemble_by_name.interface"
+  }
+ },
+ "brainstorm-specifications": {
+  "default": "propose-from-context",
+  "modules": {
+   "propose-from-context": "esoi.understanding.brainstorm_specifications.interface"
   }
  },
  "communicate-intent": {
@@ -159,6 +201,11 @@
  },
  "ensure-structure": {
   "default": "structure",
+  "evidence": {
+   "detail": "the selected implementation has no recorded row",
+   "p": null,
+   "verdict": "UNMEASURED"
+  },
   "modules": {
    "structure": "esoi.structure.flow"
   }
@@ -185,6 +232,12 @@
    "skill-as-standing-instructions": "esoi.understanding.esoi_for_ai.interface"
   }
  },
+ "evaluate-a-condition": {
+  "default": "allowlisted-python-expression",
+  "modules": {
+   "allowlisted-python-expression": "esoi.runtime.evaluate_a_condition.conditions"
+  }
+ },
  "implementation-selection": {
   "default": "declarations",
   "evidence": {
@@ -196,6 +249,12 @@
    "declarations": "esoi.runtime.implementation_selection.interface"
   }
  },
+ "import-existing-material": {
+  "default": "paragraphs-as-knowledge",
+  "modules": {
+   "paragraphs-as-knowledge": "esoi.structure.intent_registry.import_existing_material.import_material"
+  }
+ },
  "intent-registry": {
   "default": "beside_code",
   "evidence": {
@@ -205,7 +264,27 @@
   },
   "modules": {
    "beside_code": "esoi.structure.intent_registry.interface",
-   "esoi_folder": "esoi.structure.intent_registry.interface"
+   "esoi_folder": "esoi.structure.intent_registry.interface",
+   "intent-from-confirmed-answers": "esoi.structure.intent_registry.add_intent"
+  }
+ },
+ "interpret-a-request": {
+  "default": "question-with-commands",
+  "modules": {
+   "question-with-commands": "esoi.structure.intent_registry.interpret_a_request.interpret"
+  }
+ },
+ "interpret-philosophy": {
+  "default": "judged-merge",
+  "modules": {
+   "author-layer": "esoi.standards.interpret_philosophy.interface",
+   "judged-merge": "esoi.standards.interpret_philosophy.interface"
+  }
+ },
+ "judge-context-sufficiency": {
+  "default": "ask-then-remember",
+  "modules": {
+   "ask-then-remember": "esoi.ui.the_steps.learn_esoi.learn"
   }
  },
  "keep-metric-record": {
@@ -230,6 +309,12 @@
    "component_paths": "esoi.optimization.when_metrics_are_run.know_what_a_result_measures.staleness",
    "import_closure": "esoi.optimization.when_metrics_are_run.know_what_a_result_measures.staleness",
    "repo_wide": "esoi.optimization.when_metrics_are_run.know_what_a_result_measures.staleness"
+  }
+ },
+ "label-cases": {
+  "default": "review-sheet-and-corrections",
+  "modules": {
+   "review-sheet-and-corrections": "esoi.structure.intent_registry.label_cases.labels"
   }
  },
  "leaderboard": {
@@ -281,6 +366,12 @@
   "default": "optimization",
   "modules": {
    "optimization": "esoi.optimization.flow"
+  }
+ },
+ "override-a-selection": {
+  "default": "owner-choice",
+  "modules": {
+   "owner-choice": "esoi.structure.intent_registry.lifecycle.lifecycle"
   }
  },
  "ownership-map": {
@@ -335,6 +426,12 @@
    "links_page": "esoi.understanding.readable_specs.interface"
   }
  },
+ "record-the-latest-interaction": {
+  "default": "file-store",
+  "modules": {
+   "file-store": "esoi.structure.intent_registry.record_the_latest_interaction.interactions"
+  }
+ },
  "remote-copy-sync": {
   "default": "adapter_sync",
   "modules": {
@@ -347,6 +444,30 @@
    "call-meter-and-run-cost": "esoi.optimization.measurement_harness.resource_metering.interface"
   }
  },
+ "retire-a-specification": {
+  "default": "archive-and-repoint",
+  "modules": {
+   "archive-and-repoint": "esoi.structure.intent_registry.lifecycle.lifecycle"
+  }
+ },
+ "retrofit-an-existing-project": {
+  "default": "one-component-per-folder",
+  "modules": {
+   "one-component-per-folder": "esoi.structure.intent_registry.import_existing_material.import_material"
+  }
+ },
+ "reuse-outputs": {
+  "default": "json-file-store",
+  "modules": {
+   "json-file-store": "esoi.runtime.reuse_outputs.interface"
+  }
+ },
+ "review-the-impact-of-a-change": {
+  "default": "link-walk",
+  "modules": {
+   "link-walk": "esoi.structure.intent_registry.review_the_impact_of_a_change.trace"
+  }
+ },
  "review-tracker": {
   "default": "tracker-and-sheet",
   "evidence": {
@@ -356,6 +477,18 @@
   },
   "modules": {
    "tracker-and-sheet": "esoi.understanding.review_tracker.interface"
+  }
+ },
+ "roll-back-a-change": {
+  "default": "corrections-history",
+  "modules": {
+   "corrections-history": "esoi.structure.intent_registry.roll_back_a_change.rollback"
+  }
+ },
+ "run-a-solution-flow": {
+  "default": "flow-json-runner",
+  "modules": {
+   "flow-json-runner": "esoi.runtime.run_a_solution_flow.flow_run"
   }
  },
  "scripted-check": {
@@ -492,6 +625,12 @@
    "esoi-steps": "esoi.ui.the_steps.interface"
   }
  },
+ "understand-next-focus": {
+  "default": "esoi-next",
+  "modules": {
+   "esoi-next": "esoi.optimization.keep_metric_record.next_milestone"
+  }
+ },
  "weighing-metric-parts": {
   "default": "priorities-to-weights",
   "evidence": {
@@ -500,6 +639,7 @@
    "verdict": "UNMEASURED"
   },
   "modules": {
+   "framework-judged": "esoi.optimization.measurement_harness.weighing.interface",
    "outcome-fitted": "esoi.optimization.measurement_harness.weighing.interface",
    "priorities-to-weights": "esoi.optimization.measurement_harness.weighing.interface",
    "stated-priorities": "esoi.optimization.measurement_harness.weighing.interface"
