@@ -114,6 +114,12 @@ Lesson: Significance states the degree of harm, across its range where there are
 
 </details>
 
+### Context (optional)
+
+_Prompt: What real world signals suggest that the problem is present, and when? This can be a list of many items, with time the context occurred, and may reference relevant text from the intent background._
+
+_(this example leaves it empty)_
+
 ### Impediment (optional)
 
 _Prompt: Why was the problem not already resolved?_
@@ -302,7 +308,7 @@ _(this example leaves it empty)_
 
 ### Knowledge (optional)
 
-_Prompt: What knowledge informs the solution's definition or implementations? This can be a list of many items, including chosen assumptions, best guesses, evidence, theories, or perspectives which inform the solution or its implementations._
+_Prompt: What knowledge informs the solution's definition or implementations? This can be a list of many items, including chosen assumptions, best guesses, evidence, theories, or perspectives which inform the solution or its implementations. This includes feedback associated with specific versions of implementations._
 
 - Whether to keep exploring alternatives or act on the best known one is a trade-off with a mathematical treatment, so the balance can be reasoned about instead of guessed. _(theory; Exploration versus exploitation in multi-armed bandits: Robbins 1952; Sutton and Barto, Reinforcement Learning, 2018)_
 - A measurement is worth running only when what it could change in the decision is worth more than it costs. _(theory; Value of information: Howard, Information Value Theory, 1966)_

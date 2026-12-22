@@ -39,7 +39,7 @@
 **Parent problem ids:**
 - [prob-structure-reinvented](#prob-structure-reinvented) (Missing root structure)
 
-> Not filled in (add a line such as `**Parent ideal ids:** text` to fill one): Parent ideal ids.
+> Not filled in (add a line such as `**Context:** text` to fill one): Context, Parent ideal ids.
 
 ### prob-structure-reinvented
 
@@ -71,7 +71,7 @@
 **Ideal ids:**
 - [ideal-adoptable-structure](#ideal-adoptable-structure) (Rooted intention)
 
-> Not filled in (add a line such as `**Parent problem ids:** text` to fill one): Parent problem ids, Parent ideal ids.
+> Not filled in (add a line such as `**Context:** text` to fill one): Context, Parent problem ids, Parent ideal ids.
 
 ### prob-work-does-not-last
 
@@ -102,7 +102,7 @@
 **Parent problem ids:**
 - [prob-structure-reinvented](#prob-structure-reinvented) (Missing root structure)
 
-> Not filled in (add a line such as `**Parent ideal ids:** text` to fill one): Parent ideal ids.
+> Not filled in (add a line such as `**Context:** text` to fill one): Context, Parent ideal ids.
 
 ### prob-best-alternative-unknown
 
@@ -135,7 +135,7 @@
 **Parent problem ids:**
 - [prob-structure-reinvented](#prob-structure-reinvented) (Missing root structure)
 
-> Not filled in (add a line such as `**Parent ideal ids:** text` to fill one): Parent ideal ids.
+> Not filled in (add a line such as `**Context:** text` to fill one): Context, Parent ideal ids.
 
 ### prob-switching-means-editing-code
 
@@ -167,7 +167,7 @@
 **Parent problem ids:**
 - [prob-structure-reinvented](#prob-structure-reinvented) (Missing root structure)
 
-> Not filled in (add a line such as `**Parent ideal ids:** text` to fill one): Parent ideal ids.
+> Not filled in (add a line such as `**Context:** text` to fill one): Context, Parent ideal ids.
 
 ### prob-progress-waits-on-people
 
@@ -201,7 +201,7 @@
 **Parent problem ids:**
 - [prob-structure-reinvented](#prob-structure-reinvented) (Missing root structure)
 
-> Not filled in (add a line such as `**Parent ideal ids:** text` to fill one): Parent ideal ids.
+> Not filled in (add a line such as `**Context:** text` to fill one): Context, Parent ideal ids.
 
 ### prob-duplicate-solution
 
@@ -239,7 +239,7 @@
 **Parent problem ids:**
 - [prob-structure-reinvented](#prob-structure-reinvented) (Missing root structure)
 
-> Not filled in (add a line such as `**Parent ideal ids:** text` to fill one): Parent ideal ids.
+> Not filled in (add a line such as `**Context:** text` to fill one): Context, Parent ideal ids.
 
 ### prob-existing-solution-unused
 
@@ -271,7 +271,7 @@
 **Parent problem ids:**
 - [prob-structure-reinvented](#prob-structure-reinvented) (Missing root structure)
 
-> Not filled in (add a line such as `**Parent ideal ids:** text` to fill one): Parent ideal ids.
+> Not filled in (add a line such as `**Context:** text` to fill one): Context, Parent ideal ids.
 
 ### prob-dependents-unaware-of-change
 
@@ -306,7 +306,7 @@
 **Parent problem ids:**
 - [prob-structure-reinvented](#prob-structure-reinvented) (Missing root structure)
 
-> Not filled in (add a line such as `**Parent ideal ids:** text` to fill one): Parent ideal ids.
+> Not filled in (add a line such as `**Context:** text` to fill one): Context, Parent ideal ids.
 
 ### prob-solution-misused
 
@@ -338,7 +338,7 @@
 **Parent problem ids:**
 - [prob-structure-reinvented](#prob-structure-reinvented) (Missing root structure)
 
-> Not filled in (add a line such as `**Parent ideal ids:** text` to fill one): Parent ideal ids.
+> Not filled in (add a line such as `**Context:** text` to fill one): Context, Parent ideal ids.
 
 ## Ideals
 

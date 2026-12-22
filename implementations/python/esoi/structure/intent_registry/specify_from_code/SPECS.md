@@ -33,7 +33,7 @@
 **Parent problem ids:**
 - [prob-structure-costs-more-than-it-returns](../../structure_budget/SPECS.md#prob-structure-costs-more-than-it-returns) (Structure costs more than it returns)
 
-> Not filled in (add a line such as `**Parent ideal ids:** text` to fill one): Parent ideal ids.
+> Not filled in (add a line such as `**Context:** text` to fill one): Context, Parent ideal ids.
 
 ## Ideals
 

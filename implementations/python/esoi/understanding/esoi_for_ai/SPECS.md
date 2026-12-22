@@ -33,7 +33,7 @@
 **Parent problem ids:**
 - [prob-intent-lost-between-person-and-code](../../SPECS.md#prob-intent-lost-between-person-and-code) (Intent lost in translation)
 
-> Not filled in (add a line such as `**Parent ideal ids:** text` to fill one): Parent ideal ids.
+> Not filled in (add a line such as `**Context:** text` to fill one): Context, Parent ideal ids.
 
 ## Ideals
 

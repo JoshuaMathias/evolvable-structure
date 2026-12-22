@@ -13,6 +13,7 @@ One spreadsheet tab per intent type, so a person can review problems, ideals, so
 | `description` | generated |
 | `who_has_it` | generated |
 | `significance` | generated |
+| `context` | generated |
 | `impediment` | generated |
 | `constraints` | generated |
 | `workarounds` | generated |

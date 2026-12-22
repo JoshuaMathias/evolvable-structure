@@ -61,7 +61,7 @@
 **Parent problem ids:**
 - [prob-metric-measures-a-stand-in](../../../../SPECS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
 
-> Not filled in (add a line such as `**Constraints:** text` to fill one): Constraints, Parent ideal ids.
+> Not filled in (add a line such as `**Context:** text` to fill one): Context, Constraints, Parent ideal ids.
 
 ### prob-judgement-defined-per-use
 
@@ -90,7 +90,7 @@
 **Parent problem ids:**
 - [prob-metric-measures-a-stand-in](../../../../SPECS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
 
-> Not filled in (add a line such as `**Constraints:** text` to fill one): Constraints, Parent ideal ids.
+> Not filled in (add a line such as `**Context:** text` to fill one): Context, Constraints, Parent ideal ids.
 
 ### prob-level-meaning-misfits
 
@@ -119,7 +119,7 @@
 **Parent problem ids:**
 - [prob-metric-measures-a-stand-in](../../../../SPECS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
 
-> Not filled in (add a line such as `**Constraints:** text` to fill one): Constraints, Parent ideal ids.
+> Not filled in (add a line such as `**Context:** text` to fill one): Context, Constraints, Parent ideal ids.
 
 ### prob-measure-quality-unjudged
 
@@ -151,7 +151,7 @@
 **Parent problem ids:**
 - [prob-metric-measures-a-stand-in](../../../../SPECS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
 
-> Not filled in (add a line such as `**Parent ideal ids:** text` to fill one): Parent ideal ids.
+> Not filled in (add a line such as `**Context:** text` to fill one): Context, Parent ideal ids.
 
 ### prob-knowledge-context-unstated
 
@@ -178,7 +178,7 @@
 **Parent problem ids:**
 - [prob-measurements-untrusted](../../../../SPECS.md#prob-measurements-untrusted) (Results untrusted)
 
-> Not filled in (add a line such as `**Constraints:** text` to fill one): Constraints, Parent ideal ids.
+> Not filled in (add a line such as `**Context:** text` to fill one): Context, Constraints, Parent ideal ids.
 
 ### prob-data-coverage-unchecked
 
@@ -206,7 +206,7 @@
 **Parent problem ids:**
 - [prob-metric-measures-a-stand-in](../../../../SPECS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
 
-> Not filled in (add a line such as `**Constraints:** text` to fill one): Constraints, Parent ideal ids.
+> Not filled in (add a line such as `**Context:** text` to fill one): Context, Constraints, Parent ideal ids.
 
 ### prob-perspectives-unrecorded
 
@@ -236,7 +236,7 @@
 **Parent problem ids:**
 - [prob-metric-measures-a-stand-in](../../../../SPECS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
 
-> Not filled in (add a line such as `**Constraints:** text` to fill one): Constraints, Parent ideal ids.
+> Not filled in (add a line such as `**Context:** text` to fill one): Context, Constraints, Parent ideal ids.
 
 ### prob-evidence-standard-decided-by-no-one
 
@@ -265,7 +265,7 @@
 **Parent problem ids:**
 - [prob-measurements-untrusted](../../../../SPECS.md#prob-measurements-untrusted) (Results untrusted)
 
-> Not filled in (add a line such as `**Parent ideal ids:** text` to fill one): Parent ideal ids.
+> Not filled in (add a line such as `**Context:** text` to fill one): Context, Parent ideal ids.
 
 ### prob-priorities-invented-per-metric
 
@@ -295,7 +295,7 @@
 **Parent problem ids:**
 - [prob-metric-measures-a-stand-in](../../../../SPECS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
 
-> Not filled in (add a line such as `**Parent ideal ids:** text` to fill one): Parent ideal ids.
+> Not filled in (add a line such as `**Context:** text` to fill one): Context, Parent ideal ids.
 
 ## Ideals
 

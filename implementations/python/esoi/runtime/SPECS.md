@@ -75,4 +75,4 @@
 **Parent problem ids:**
 - [prob-switching-means-editing-code](../SPECS.md#prob-switching-means-editing-code) (Contributions stay local)
 
-> Not filled in (add a line such as `**Parent ideal ids:** text` to fill one): Parent ideal ids.
+> Not filled in (add a line such as `**Context:** text` to fill one): Context, Parent ideal ids.

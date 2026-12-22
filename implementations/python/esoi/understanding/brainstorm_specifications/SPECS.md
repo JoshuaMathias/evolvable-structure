@@ -30,7 +30,7 @@
 **Ideal ids:**
 - [ideal-nothing-that-matters-missed](#ideal-nothing-that-matters-missed) (Nothing that matters missed)
 
-> Not filled in (add a line such as `**Parent problem ids:** text` to fill one): Parent problem ids, Parent ideal ids.
+> Not filled in (add a line such as `**Context:** text` to fill one): Context, Parent problem ids, Parent ideal ids.
 
 ## Ideals
 
@@ -58,7 +58,7 @@
 
 ### brainstorm-specifications
 
-<!-- esoi-base: name=c63d1bcd approach=5de201a1 purpose=ff35af23 description=96632c8c out_of_scope=ed8cb6c4 measures_of_success=625a0ac8 milestones=825a13ad limitations=b2b8e7da knowledge=a812e86c parameters=9ce9b6ac inputs=9c0fd831 outputs=fb89960c effects=6f9286ec usage_notes=429bafae application_question=6fec501d problem_ids=29c0f4cd ideal_ids=ba150141 metric_ids=782b00aa interface_name=482ae816 implementations=9f001192 selected=77035474 authoritative_metric_id=782b00aa milestones_sentence=688f2e19 -->
+<!-- esoi-base: name=c63d1bcd approach=5de201a1 purpose=ff35af23 description=96632c8c out_of_scope=ed8cb6c4 measures_of_success=625a0ac8 milestones=825a13ad limitations=b2b8e7da knowledge=a812e86c parameters=9ce9b6ac inputs=1cdcb7f9 outputs=fb89960c effects=6f9286ec usage_notes=429bafae application_question=6fec501d problem_ids=29c0f4cd ideal_ids=ba150141 metric_ids=782b00aa interface_name=482ae816 implementations=9f001192 selected=77035474 authoritative_metric_id=782b00aa milestones_sentence=688f2e19 -->
 
 > Chosen now: [Find, Apply, Then Propose What Is Uncovered](#brainstorm-specificationspropose-from-context) (it is the one selected).
 
@@ -92,7 +92,7 @@
 
 **Parameters:** specification_type (problems, ideals, solutions or implementations: set when the solution is placed in the structure; the question that type exists to answer is looked up from the template data by it, so it is not an input)
 
-**Inputs:** intent_context (the intent's vision, its background and what is already specified), available_solutions (the solutions already available, each with its purpose, problems and ideals)
+**Inputs:** intent_context (the intent's vision, its background, what is already specified and, for problems, the gathered signals that no problem explains yet), available_solutions (the solutions already available, each with its purpose, problems and ideals)
 
 **Outputs:** candidates (candidate specifications of the type as one-liners only, each with a name and one sentence, what it draws on, and marked reused, applied or new; for solutions also the one-line purpose of each measure of success), which the owner reviews before anything is written in full
 
@@ -129,11 +129,11 @@
 
 ### brainstorm-specifications:propose-from-context
 
-<!-- esoi-base: name=737b61b5 description=8c9d08ce advantages=ee018ad8 disadvantages=2cf47092 artifacts=2d736086 solution_id=79552eed uses_solution_ids=cce5d287 -->
+<!-- esoi-base: name=737b61b5 description=360933ac advantages=ee018ad8 disadvantages=2cf47092 artifacts=2d736086 solution_id=79552eed uses_solution_ids=0fb0344c -->
 
 **Name:** Find, Apply, Then Propose What Is Uncovered
 
-**Description:** The AI first finds the existing specifications of the type that could apply: for solutions with Find an applicable solution, foundational and library solutions first, and for problems or ideals the reusable ones from the library, if any. For solutions only, it then applies each found candidate with Apply a solution to an intent and marks it applies, does not apply, or applies but needs a new one. It also breaks each solution's measures of success into purpose statements, finds a metric solution for each purpose with Find an applicable solution, applies it, or proposes a new metric solution from the purpose. Last it reads the question the type exists to answer from the template data by the parameter, reads the intent's vision, background and what is already specified, and proposes many new candidates only for what is still uncovered, favouring coverage and surprise over correctness. Each candidate is a name and a sentence with what it draws on, marked reused or new, and the choice is left to the owner or to Write specifications.
+**Description:** The AI first finds the existing specifications of the type that could apply: for solutions with Find an applicable solution, foundational and library solutions first, and for problems or ideals the reusable ones from the library, if any. For solutions only, it then applies each found candidate with Apply a solution to an intent and marks it applies, does not apply, or applies but needs a new one. It also breaks each solution's measures of success into purpose statements, finds a metric solution for each purpose with Find an applicable solution, applies it, or proposes a new metric solution from the purpose. Last it reads the question the type exists to answer from the template data by the parameter, reads the intent's vision, background, what is already specified and, for problems, the signals from Ground problems in context that no problem explains yet, and proposes many new candidates only for what is still uncovered, favouring coverage and surprise over correctness. Each candidate is a name and a sentence with what it draws on, marked reused or new, and the choice is left to the owner or to Write specifications.
 
 **Advantages:** Because existing specifications are found and applied first, structure is reused and not rebuilt. Because new candidates are proposed only for what is uncovered, the list stays short, and each says what it draws on.
 
@@ -149,6 +149,7 @@
 - [template-sync](../../structure/intent_registry/template_sync/SPECS.md#template-sync) (Follow the specification template)
 - [find-applicable-solution](../find_applicable_solution/SPECS.md#find-applicable-solution) (Find an applicable solution)
 - [apply-solution](../apply_solution/SPECS.md#apply-solution) (Apply a solution to an intent)
+- [ground-problems-in-context](../problem_context/SPECS.md#ground-problems-in-context) (Ground problems in context)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Baseline.
 

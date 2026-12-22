@@ -3,6 +3,22 @@
 A problem must be true today. An ideal must be the state you want, not a way of getting there. Why:
 [A problem says what is true; an ideal says the state you want](../explanation/a-problem-says-what-is-true.md).
 
+## Start the set from what happened
+
+A set of problems written from memory holds what its writer already believed. Before writing any, gather the signals that suggest them:
+what people said, corrected or asked twice, what failed, what was measured.
+
+1. **Collect first, group later.** One line per occasion, with when it occurred, where it was seen and what was seen:
+   `2026-03-14 (support call): Asked for the change twice and was told both times it was done.`
+2. **Account for every signal.** It goes in the `context` of a problem, or is set aside with a reason. One that no problem explains is
+   usually a problem you have not written.
+3. **Compare the problems by separate occasions, separate sources and how recent they are.** This informs the significance. You decide it.
+4. **Leave the context empty when nothing has happened yet.** A foreseen problem is a good problem. An invented signal is worse than none.
+
+`esoi problem-context INTENT_ID --signals signals.csv` shows the order the signals support and what no problem explains. The file has the
+columns `when`, `source`, `text`, and `problem_ids` or `set_aside` once you have decided. The guidance in full is in the skill's
+`principles/problem_context.md`.
+
 ## Write or review a problem
 
 1. **Say what is missing, exactly.** Name the gap, not a category. "No shared way to judge what one part adds to the whole", not

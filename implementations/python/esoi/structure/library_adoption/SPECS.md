@@ -34,7 +34,7 @@
 **Parent problem ids:**
 - [prob-duplicate-solution](../../SPECS.md#prob-duplicate-solution) (Duplicate solution)
 
-> Not filled in (add a line such as `**Parent ideal ids:** text` to fill one): Parent ideal ids.
+> Not filled in (add a line such as `**Context:** text` to fill one): Context, Parent ideal ids.
 
 ## Ideals
 

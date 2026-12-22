@@ -77,7 +77,7 @@
 **Parent problem ids:**
 - [prob-intent-lost-between-person-and-code](../SPECS.md#prob-intent-lost-between-person-and-code) (Intent lost in translation)
 
-> Not filled in (add a line such as `**Parent ideal ids:** text` to fill one): Parent ideal ids.
+> Not filled in (add a line such as `**Context:** text` to fill one): Context, Parent ideal ids.
 
 ### prob-change-reach-unknown
 
@@ -109,7 +109,7 @@
 **Parent problem ids:**
 - [prob-work-does-not-last](../SPECS.md#prob-work-does-not-last) (Short-lived work)
 
-> Not filled in (add a line such as `**Parent ideal ids:** text` to fill one): Parent ideal ids.
+> Not filled in (add a line such as `**Context:** text` to fill one): Context, Parent ideal ids.
 
 ### prob-existing-material-retyped
 
@@ -133,7 +133,7 @@
 **Parent problem ids:**
 - [prob-structure-reinvented](../SPECS.md#prob-structure-reinvented) (Missing root structure)
 
-> Not filled in (add a line such as `**Impediment:** text` to fill one): Impediment, Constraints, Workarounds, Parent ideal ids.
+> Not filled in (add a line such as `**Context:** text` to fill one): Context, Impediment, Constraints, Workarounds, Parent ideal ids.
 
 ### prob-request-reaches-no-act
 
@@ -156,7 +156,7 @@
 **Parent problem ids:**
 - [prob-progress-waits-on-people](../SPECS.md#prob-progress-waits-on-people) (Progress waits on people)
 
-> Not filled in (add a line such as `**Impediment:** text` to fill one): Impediment, Constraints, Workarounds, Parent ideal ids.
+> Not filled in (add a line such as `**Context:** text` to fill one): Context, Impediment, Constraints, Workarounds, Parent ideal ids.
 
 ## Ideals
 

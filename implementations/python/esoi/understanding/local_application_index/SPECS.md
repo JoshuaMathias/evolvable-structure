@@ -33,7 +33,7 @@
 **Parent problem ids:**
 - [prob-intent-specs-not-found-for-new-input](../spec_search/SPECS.md#prob-intent-specs-not-found-for-new-input) (Relevant specifications not found)
 
-> Not filled in (add a line such as `**Parent ideal ids:** text` to fill one): Parent ideal ids.
+> Not filled in (add a line such as `**Context:** text` to fill one): Context, Parent ideal ids.
 
 ## Ideals
 

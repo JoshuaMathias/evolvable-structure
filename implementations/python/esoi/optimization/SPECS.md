@@ -88,7 +88,7 @@
 **Parent problem ids:**
 - [prob-best-alternative-unknown](../SPECS.md#prob-best-alternative-unknown) (Best alternative unknown)
 
-> Not filled in (add a line such as `**Parent ideal ids:** text` to fill one): Parent ideal ids.
+> Not filled in (add a line such as `**Context:** text` to fill one): Context, Parent ideal ids.
 
 ### prob-simulated-arm-false-loss
 
@@ -119,7 +119,7 @@
 **Parent problem ids:**
 - [prob-measurements-untrusted](#prob-measurements-untrusted) (Results untrusted)
 
-> Not filled in (add a line such as `**Parent ideal ids:** text` to fill one): Parent ideal ids.
+> Not filled in (add a line such as `**Context:** text` to fill one): Context, Parent ideal ids.
 
 ### prob-one-run-decides-a-ranking
 
@@ -148,7 +148,7 @@
 **Parent problem ids:**
 - [prob-measurements-untrusted](#prob-measurements-untrusted) (Results untrusted)
 
-> Not filled in (add a line such as `**Parent ideal ids:** text` to fill one): Parent ideal ids.
+> Not filled in (add a line such as `**Context:** text` to fill one): Context, Parent ideal ids.
 
 ### prob-any-lead-replaces-the-selected-arm
 
@@ -179,7 +179,7 @@
 **Parent problem ids:**
 - [prob-best-alternative-unknown](../SPECS.md#prob-best-alternative-unknown) (Best alternative unknown)
 
-> Not filled in (add a line such as `**Parent ideal ids:** text` to fill one): Parent ideal ids.
+> Not filled in (add a line such as `**Context:** text` to fill one): Context, Parent ideal ids.
 
 ### prob-metric-measures-a-stand-in
 
@@ -221,7 +221,7 @@
 **Parent problem ids:**
 - [prob-best-alternative-unknown](../SPECS.md#prob-best-alternative-unknown) (Best alternative unknown)
 
-> Not filled in (add a line such as `**Parent ideal ids:** text` to fill one): Parent ideal ids.
+> Not filled in (add a line such as `**Context:** text` to fill one): Context, Parent ideal ids.
 
 ### prob-improvement-unaccounted
 
@@ -252,7 +252,7 @@
 **Parent problem ids:**
 - [prob-progress-waits-on-people](../SPECS.md#prob-progress-waits-on-people) (Progress waits on people)
 
-> Not filled in (add a line such as `**Parent ideal ids:** text` to fill one): Parent ideal ids.
+> Not filled in (add a line such as `**Context:** text` to fill one): Context, Parent ideal ids.
 
 ### prob-next-step-unknown
 
@@ -275,7 +275,7 @@
 **Parent problem ids:**
 - [prob-progress-waits-on-people](../SPECS.md#prob-progress-waits-on-people) (Progress waits on people)
 
-> Not filled in (add a line such as `**Impediment:** text` to fill one): Impediment, Constraints, Workarounds, Parent ideal ids.
+> Not filled in (add a line such as `**Context:** text` to fill one): Context, Impediment, Constraints, Workarounds, Parent ideal ids.
 
 ## Ideals
 

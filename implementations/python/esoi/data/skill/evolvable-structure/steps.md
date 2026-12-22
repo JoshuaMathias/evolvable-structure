@@ -76,8 +76,12 @@ The loop ends when the owner confirms the whole set. Reuse is on for solutions n
 
 #### Problems
 
-5. **Write the problems.** One Problem specification each: a name (optional), what it is, who has it, its significance (why it
-   matters and how large the impact is), the impediment (why it was not already resolved, optional), the constraints a
+5. **Write the problems, from what happened.** Gather the real signals first and let them suggest the set (`principles/problem_context.md`):
+   what people said, corrected or asked twice, what failed, what was measured, each with when and where it was seen. Every signal ends in the
+   context of a problem or is set aside with a reason, and one that no problem explains is a problem still missing. A problem that is foreseen and not yet
+   seen is written with its context left empty, never filled in.
+   One Problem specification each: a name (optional), what it is, who has it, its significance (why it
+   matters and how large the impact is), its context (the signals, optional), the impediment (why it was not already resolved, optional), the constraints a
    solution has to satisfy (optional) and the current workarounds (optional). Give each specification a short, clear id (13). A problem describes today, so every sentence must be
    true: no sweeping "never", "nobody" or "always" a person who knows the field would call false, and no strawman written
    to make a solution look needed. Say what is missing, for whom, how often and at what cost, in plain words (7, 13).
@@ -87,7 +91,8 @@ The loop ends when the owner confirms the whole set. Reuse is on for solutions n
    not only the one you are editing: a Concept AI design that searched only the conceptai repo invented its own
    workspaces, projects and datasets while quest-backend's research endpoints already had all three (Joshua,
    2026-12-12).
-7. **Review the problems again** in light of what step 6 found. Merge, split, reword or drop them.
+7. **Review the problems again** in light of what step 6 found. Merge, split, reword or drop them. Compare them by their context: how many
+   separate occasions, from how many sources, how recent. Ask of a problem with no new signal for long whether it was solved.
 10. **List the difficulties.** What may make this hard: missing knowledge, approvals needed, dependencies, risks. Each
     one becomes a problem, a piece of knowledge to find, or an open question for a person. A constraint shared by many
     intents (a spending budget, a privacy rule) is specified once, in the intent it belongs to, and applied where it

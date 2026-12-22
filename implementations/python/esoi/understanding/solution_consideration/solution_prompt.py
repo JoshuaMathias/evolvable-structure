@@ -342,6 +342,13 @@ def metric_section(network: Network, sid: str) -> Section:
     return Section(1, "Metric", lines)
 
 
+def recent(problem: Dict[str, str], count: int = 3) -> List[str]:
+    """The newest signals of a problem's context, so whoever weighs the solution sees what happened and when."""
+    from esoi.understanding.problem_context.signals import parse, render
+    found = sorted(parse(problem.get("context", "")), key=lambda s: s.last.isoformat() if s.last else "", reverse=True)
+    return [clip(render([s]), 200) for s in found[:count]]
+
+
 def problems_ideals_section(network: Network, sid: str) -> Section:
     row = network.solutions[sid]
     lines: List[str] = []
@@ -349,7 +356,8 @@ def problems_ideals_section(network: Network, sid: str) -> Section:
     ideals = {i.get("ideal_id", ""): i for i in network.registry.ideals}
     for pid in ids(row.get("problem_ids", "")):
         p = problems.get(pid, {})
-        lines.append(f"Problem {pid}: {clip(p.get('description', ''), 500)} Why it matters: {clip(p.get('significance', ''), 300)}")
+        lines.append(f"Problem {pid}: {clip(p.get('description', ''), 500)} Why it matters: {clip(p.get('significance', ''), 300)}"
+                     + (f" Seen: {'; '.join(recent(p))}" if p.get("context") else ""))
     for iid in ids(row.get("ideal_ids", "")):
         i = ideals.get(iid, {})
         lines.append(f"Ideal {iid} ({i.get('name', '')}): {clip(i.get('principle', ''), 300)} Reached when: {clip(i.get('hints_of_measurement', ''), 300)}")

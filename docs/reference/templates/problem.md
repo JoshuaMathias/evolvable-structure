@@ -34,6 +34,12 @@ _Why does this problem matter and what is the size or degree of impact?_
 
 <!-- your answer -->
 
+## Context
+
+_What real world signals suggest that the problem is present, and when? This can be a list of many items, with time the context occurred, and may reference relevant text from the intent background._
+
+<!-- your answer -->
+
 ## Impediment
 
 _Why was the problem not already resolved?_

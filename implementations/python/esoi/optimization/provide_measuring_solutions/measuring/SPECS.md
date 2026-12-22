@@ -63,7 +63,7 @@
 **Ideal ids:**
 - [ideal-measure-defined-once](#ideal-measure-defined-once) (Measure defined once)
 
-> Not filled in (add a line such as `**Parent problem ids:** text` to fill one): Parent problem ids, Parent ideal ids.
+> Not filled in (add a line such as `**Context:** text` to fill one): Context, Parent problem ids, Parent ideal ids.
 
 ## Ideals
 

@@ -35,7 +35,7 @@
 **Parent problem ids:**
 - [prob-others-cannot-adopt](../../standards/the_standard/SPECS.md#prob-others-cannot-adopt) (Framework bound to its author)
 
-> Not filled in (add a line such as `**Parent ideal ids:** text` to fill one): Parent ideal ids.
+> Not filled in (add a line such as `**Context:** text` to fill one): Context, Parent ideal ids.
 
 ## Ideals
 

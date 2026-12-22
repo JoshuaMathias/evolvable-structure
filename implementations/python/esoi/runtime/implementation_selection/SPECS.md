@@ -30,7 +30,7 @@
 **Ideal ids:**
 - [ideal-metric-chosen-defaults](../../optimization/SPECS.md#ideal-metric-chosen-defaults) (Humble selection)
 
-> Not filled in (add a line such as `**Parent problem ids:** text` to fill one): Parent problem ids, Parent ideal ids.
+> Not filled in (add a line such as `**Context:** text` to fill one): Context, Parent problem ids, Parent ideal ids.
 
 ## Solutions
 

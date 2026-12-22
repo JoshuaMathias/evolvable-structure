@@ -72,7 +72,7 @@ _What are inherent limitations of the solution's approach to achieve its purpose
 
 ### Knowledge
 
-_What knowledge informs the solution's definition or implementations? This can be a list of many items, including chosen assumptions, best guesses, evidence, theories, or perspectives which inform the solution or its implementations._
+_What knowledge informs the solution's definition or implementations? This can be a list of many items, including chosen assumptions, best guesses, evidence, theories, or perspectives which inform the solution or its implementations. This includes feedback associated with specific versions of implementations._
 
 For this policy: What informed it: how noisy the metrics are, what a run costs, how fast the measured code changes, how often the models or prices behind a metric change.
 

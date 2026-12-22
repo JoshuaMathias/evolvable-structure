@@ -78,6 +78,11 @@ def run_tracker(config, args: argparse.Namespace) -> int:
     return 1 if bad else 0
 
 
+def run_problem_context(config, args: argparse.Namespace) -> int:
+    from esoi.understanding.problem_context.interface import run_cli
+    return run_cli(config, args)
+
+
 def run_sheet_sync(config, args: argparse.Namespace) -> int:
     from esoi.understanding.review_tracker.interface import run_cli
     return run_cli(config, args.mode, args.dry_run)
@@ -454,6 +459,10 @@ diagram | | draw each intent's solution diagram (Mermaid) from the solutions' ou
     --check | action=store_true | only report the diagrams that are out of date
 tracker | | the review tracker
     action | choices=build,check |
+problem-context | | what real signals each intent's problems rest on, the order they support, and the gathered signals no problem explains (reads only; no model)
+    intent | nargs=? default= | one intent (default: every intent with problems)
+    --signals | default= | a CSV of gathered signals: when, source, text, and problem_ids or set_aside once decided
+    --json | action=store_true | the report as JSON
 sheet-sync | | sync the tracker with a Google Sheet
     mode | choices=sync,push,pull,check |
     --dry-run | action=store_true |

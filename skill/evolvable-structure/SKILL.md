@@ -57,6 +57,7 @@ The five specification templates within an intent (each intent can have multiple
         - Description (one-liner): What is the problem?
         - Who has it: Who or what has the problem?
         - Significance: Why does this problem matter and what is the size or degree of impact?
+        - Context (optional): What real world signals suggest that the problem is present, and when? This can be a list of many items, with time the context occurred, and may reference relevant text from the intent background.
         - Impediment (optional): Why was the problem not already resolved?
         - Constraints (optional): What do solutions to this problem have to satisfy?
         - Workarounds (optional): What solutions or workarounds already attempt to address the problem?
@@ -93,7 +94,7 @@ The five specification templates within an intent (each intent can have multiple
             - Met: Whether the milestone has been reached, and when.
             - Target completion time (optional): Planned completion date and time (which other dependent milestones may rely on). May be a date or a specific minute of a date where precision is needed.
         - Limitations (optional): What are inherent limitations of the solution's approach to achieve its purpose?
-        - Knowledge (optional): What knowledge informs the solution's definition or implementations? This can be a list of many items, including chosen assumptions, best guesses, evidence, theories, or perspectives which inform the solution or its implementations.
+        - Knowledge (optional): What knowledge informs the solution's definition or implementations? This can be a list of many items, including chosen assumptions, best guesses, evidence, theories, or perspectives which inform the solution or its implementations. This includes feedback associated with specific versions of implementations.
         - Tags (optional): What classifications may be necessary to avoid risk?
             - Risk Addressed: Every tag should name what risk it mitigates, which are linked problems, whether from the same intent as the solution or from other intents (such as R1-R4 below which are problems defined for ESOI). Tags are not problems themselves; they help mitigate structural problems such as through tagging topics or types of technology used.
             - Note: Possible risks (structural problems):

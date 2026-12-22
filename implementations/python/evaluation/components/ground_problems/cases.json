@@ -1,0 +1,579 @@
+[
+ {
+  "id": "GRP-001",
+  "kind": "set",
+  "area": "set",
+  "description": "a foreseen problem has no signal: assumed, never asked about, no score",
+  "args": {
+   "problems": [
+    {
+     "problem_id": "a",
+     "description": "The a problem.",
+     "context": ""
+    }
+   ],
+   "gathered": [],
+   "today": "2026-06-30",
+   "background": "I have two children and I plan only on Sundays, after they sleep."
+  },
+  "expect": {
+   "eq": {
+    "states": {
+     "a": "assumed"
+    },
+    "asked": [],
+    "score": null
+   }
+  }
+ },
+ {
+  "id": "GRP-002",
+  "kind": "set",
+  "area": "set",
+  "description": "one dated and sourced item stands as current",
+  "args": {
+   "problems": [
+    {
+     "problem_id": "a",
+     "description": "The a problem.",
+     "context": "2026-06-01 (support call): Asked twice for the same change."
+    }
+   ],
+   "gathered": [],
+   "today": "2026-06-30",
+   "background": "I have two children and I plan only on Sundays, after they sleep."
+  },
+  "expect": {
+   "eq": {
+    "states": {
+     "a": "current"
+    },
+    "occasions": {
+     "a": 1
+    },
+    "asked": []
+   }
+  }
+ },
+ {
+  "id": "GRP-003",
+  "kind": "set",
+  "area": "set",
+  "description": "five items of one call are one occasion",
+  "args": {
+   "problems": [
+    {
+     "problem_id": "a",
+     "description": "The a problem.",
+     "context": "2026-06-01 (support call): Remark 0.\n2026-06-01 (support call): Remark 1.\n2026-06-01 (support call): Remark 2.\n2026-06-01 (support call): Remark 3.\n2026-06-01 (support call): Remark 4."
+    }
+   ],
+   "gathered": [],
+   "today": "2026-06-30",
+   "background": "I have two children and I plan only on Sundays, after they sleep."
+  },
+  "expect": {
+   "eq": {
+    "occasions": {
+     "a": 1
+    },
+    "asked": []
+   }
+  }
+ },
+ {
+  "id": "GRP-004",
+  "kind": "set",
+  "area": "set",
+  "description": "three occasions outrank five lines of one occasion",
+  "args": {
+   "problems": [
+    {
+     "problem_id": "a",
+     "description": "The a problem.",
+     "context": "2026-06-01 (support call): Remark 0.\n2026-06-01 (support call): Remark 1.\n2026-06-01 (support call): Remark 2.\n2026-06-01 (support call): Remark 3.\n2026-06-01 (support call): Remark 4."
+    },
+    {
+     "problem_id": "b",
+     "description": "The b problem.",
+     "context": "2026-05-01 (survey): Slow.\n2026-05-20 (support call): Slow again.\n2026-06-10 (log): Took 40 seconds."
+    }
+   ],
+   "gathered": [],
+   "today": "2026-06-30",
+   "background": "I have two children and I plan only on Sundays, after they sleep."
+  },
+  "expect": {
+   "eq": {
+    "order": [
+     "b",
+     "a"
+    ],
+    "occasions": {
+     "a": 1,
+     "b": 3
+    }
+   }
+  }
+ },
+ {
+  "id": "GRP-005",
+  "kind": "set",
+  "area": "set",
+  "description": "recent signals come before old ones, even when the old are more",
+  "args": {
+   "problems": [
+    {
+     "problem_id": "a",
+     "description": "The a problem.",
+     "context": "2025-01-01 (survey): One.\n2025-02-01 (log): Two.\n2025-03-01 (call): Three."
+    },
+    {
+     "problem_id": "b",
+     "description": "The b problem.",
+     "context": "2026-06-10 (log): Once."
+    }
+   ],
+   "gathered": [],
+   "today": "2026-06-30",
+   "background": "I have two children and I plan only on Sundays, after they sleep."
+  },
+  "expect": {
+   "eq": {
+    "order": [
+     "b",
+     "a"
+    ],
+    "states": {
+     "a": "past",
+     "b": "current"
+    },
+    "asked": [
+     "a"
+    ]
+   }
+  }
+ },
+ {
+  "id": "GRP-006",
+  "kind": "set",
+  "area": "set",
+  "description": "an item with no date or source is asked about",
+  "args": {
+   "problems": [
+    {
+     "problem_id": "a",
+     "description": "The a problem.",
+     "context": "People find it confusing."
+    }
+   ],
+   "gathered": [],
+   "today": "2026-06-30",
+   "background": "I have two children and I plan only on Sundays, after they sleep."
+  },
+  "expect": {
+   "eq": {
+    "states": {
+     "a": "untraceable"
+    },
+    "occasions": {
+     "a": 0
+    },
+    "asked": [
+     "a"
+    ]
+   }
+  }
+ },
+ {
+  "id": "GRP-007",
+  "kind": "set",
+  "area": "set",
+  "description": "a date after today is asked about and supports nothing",
+  "args": {
+   "problems": [
+    {
+     "problem_id": "a",
+     "description": "The a problem.",
+     "context": "2026-09-01 (forecast): Will fail."
+    }
+   ],
+   "gathered": [],
+   "today": "2026-06-30",
+   "background": "I have two children and I plan only on Sundays, after they sleep."
+  },
+  "expect": {
+   "eq": {
+    "states": {
+     "a": "untraceable"
+    },
+    "asked": [
+     "a"
+    ]
+   }
+  }
+ },
+ {
+  "id": "GRP-008",
+  "kind": "set",
+  "area": "set",
+  "description": "the same event written twice counts once and is asked about",
+  "args": {
+   "problems": [
+    {
+     "problem_id": "a",
+     "description": "The a problem.",
+     "context": "2026-06-01 (log): Failed at noon.\n2026-06-02 (log): Failed at noon."
+    }
+   ],
+   "gathered": [],
+   "today": "2026-06-30",
+   "background": "I have two children and I plan only on Sundays, after they sleep."
+  },
+  "expect": {
+   "eq": {
+    "occasions": {
+     "a": 1
+    },
+    "asked": [
+     "a"
+    ]
+   }
+  }
+ },
+ {
+  "id": "GRP-009",
+  "kind": "set",
+  "area": "set",
+  "description": "a month is a time",
+  "args": {
+   "problems": [
+    {
+     "problem_id": "a",
+     "description": "The a problem.",
+     "context": "2026-05 (team meeting): Named as the main trouble."
+    }
+   ],
+   "gathered": [],
+   "today": "2026-06-30",
+   "background": "I have two children and I plan only on Sundays, after they sleep."
+  },
+  "expect": {
+   "eq": {
+    "states": {
+     "a": "current"
+    },
+    "occasions": {
+     "a": 1
+    },
+    "asked": []
+   }
+  }
+ },
+ {
+  "id": "GRP-010",
+  "kind": "set",
+  "area": "set",
+  "description": "a span of days is a time",
+  "args": {
+   "problems": [
+    {
+     "problem_id": "a",
+     "description": "The a problem.",
+     "context": "2026-06-01 to 2026-06-03 (log): Failed each morning."
+    }
+   ],
+   "gathered": [],
+   "today": "2026-06-30",
+   "background": "I have two children and I plan only on Sundays, after they sleep."
+  },
+  "expect": {
+   "eq": {
+    "states": {
+     "a": "current"
+    },
+    "occasions": {
+     "a": 1
+    },
+    "asked": []
+   }
+  }
+ },
+ {
+  "id": "GRP-011",
+  "kind": "set",
+  "area": "set",
+  "description": "a month that does not exist is no time",
+  "args": {
+   "problems": [
+    {
+     "problem_id": "a",
+     "description": "The a problem.",
+     "context": "2026-13 (log): Failed."
+    }
+   ],
+   "gathered": [],
+   "today": "2026-06-30",
+   "background": "I have two children and I plan only on Sundays, after they sleep."
+  },
+  "expect": {
+   "eq": {
+    "states": {
+     "a": "untraceable"
+    },
+    "asked": [
+     "a"
+    ]
+   }
+  }
+ },
+ {
+  "id": "GRP-012",
+  "kind": "set",
+  "area": "set",
+  "description": "a quote the background holds needs no date",
+  "args": {
+   "problems": [
+    {
+     "problem_id": "a",
+     "description": "The a problem.",
+     "context": "(background): \"I plan only on Sundays\""
+    }
+   ],
+   "gathered": [],
+   "today": "2026-06-30",
+   "background": "I have two children and I plan only on Sundays, after they sleep."
+  },
+  "expect": {
+   "eq": {
+    "asked": []
+   }
+  }
+ },
+ {
+  "id": "GRP-013",
+  "kind": "set",
+  "area": "set",
+  "description": "a quote the background does not hold is asked about",
+  "args": {
+   "problems": [
+    {
+     "problem_id": "a",
+     "description": "The a problem.",
+     "context": "(background): \"I never plan\""
+    }
+   ],
+   "gathered": [],
+   "today": "2026-06-30",
+   "background": "I have two children and I plan only on Sundays, after they sleep."
+  },
+  "expect": {
+   "eq": {
+    "asked": [
+     "a"
+    ]
+   }
+  }
+ },
+ {
+  "id": "GRP-014",
+  "kind": "set",
+  "area": "set",
+  "description": "a gathered signal no problem explains is shown and lowers the score",
+  "args": {
+   "problems": [
+    {
+     "problem_id": "a",
+     "description": "The a problem.",
+     "context": "2026-06-01 (log): Failed."
+    }
+   ],
+   "gathered": [
+    {
+     "when": "2026-06-01",
+     "source": "log",
+     "text": "Failed.",
+     "problem_ids": [
+      "a"
+     ],
+     "set_aside": ""
+    },
+    {
+     "when": "2026-06-02",
+     "source": "call",
+     "text": "Could not find the button.",
+     "problem_ids": [],
+     "set_aside": ""
+    }
+   ],
+   "today": "2026-06-30",
+   "background": "I have two children and I plan only on Sundays, after they sleep."
+  },
+  "expect": {
+   "eq": {
+    "unexplained": [
+     "Could not find the button."
+    ],
+    "score": 0.5
+   }
+  }
+ },
+ {
+  "id": "GRP-015",
+  "kind": "set",
+  "area": "set",
+  "description": "a signal set aside with a reason is accounted for",
+  "args": {
+   "problems": [
+    {
+     "problem_id": "a",
+     "description": "The a problem.",
+     "context": "2026-06-01 (log): Failed."
+    }
+   ],
+   "gathered": [
+    {
+     "when": "2026-06-01",
+     "source": "log",
+     "text": "Failed.",
+     "problem_ids": [
+      "a"
+     ],
+     "set_aside": ""
+    },
+    {
+     "when": "2026-06-02",
+     "source": "call",
+     "text": "Wrong number.",
+     "problem_ids": [],
+     "set_aside": "outside this intent"
+    }
+   ],
+   "today": "2026-06-30",
+   "background": "I have two children and I plan only on Sundays, after they sleep."
+  },
+  "expect": {
+   "eq": {
+    "unexplained": [],
+    "score": 1.0
+   }
+  }
+ },
+ {
+  "id": "GRP-016",
+  "kind": "set",
+  "area": "set",
+  "description": "a signal placed on a problem that is not in the set is unexplained",
+  "args": {
+   "problems": [
+    {
+     "problem_id": "a",
+     "description": "The a problem.",
+     "context": ""
+    }
+   ],
+   "gathered": [
+    {
+     "when": "2026-06-01",
+     "source": "log",
+     "text": "Failed.",
+     "problem_ids": [
+      "gone"
+     ],
+     "set_aside": ""
+    }
+   ],
+   "today": "2026-06-30",
+   "background": "I have two children and I plan only on Sundays, after they sleep."
+  },
+  "expect": {
+   "eq": {
+    "unexplained": [
+     "Failed."
+    ],
+    "score": 0.0
+   }
+  }
+ },
+ {
+  "id": "GRP-017",
+  "kind": "set",
+  "area": "set",
+  "description": "a signal held in a context counts as placed without its id",
+  "args": {
+   "problems": [
+    {
+     "problem_id": "a",
+     "description": "The a problem.",
+     "context": "2026-06-01 (log): Failed."
+    }
+   ],
+   "gathered": [
+    {
+     "when": "2026-06-01",
+     "source": "log",
+     "text": "failed.",
+     "problem_ids": [],
+     "set_aside": ""
+    }
+   ],
+   "today": "2026-06-30",
+   "background": "I have two children and I plan only on Sundays, after they sleep."
+  },
+  "expect": {
+   "eq": {
+    "unexplained": [],
+    "score": 1.0
+   }
+  }
+ },
+ {
+  "id": "GRP-018",
+  "kind": "set",
+  "area": "set",
+  "description": "assumed problems beside grounded ones do not lower the score",
+  "args": {
+   "problems": [
+    {
+     "problem_id": "a",
+     "description": "The a problem.",
+     "context": "2026-06-01 (log): Failed."
+    },
+    {
+     "problem_id": "b",
+     "description": "The b problem.",
+     "context": ""
+    },
+    {
+     "problem_id": "c",
+     "description": "The c problem.",
+     "context": ""
+    }
+   ],
+   "gathered": [
+    {
+     "when": "2026-06-01",
+     "source": "log",
+     "text": "Failed.",
+     "problem_ids": [
+      "a"
+     ],
+     "set_aside": ""
+    }
+   ],
+   "today": "2026-06-30",
+   "background": "I have two children and I plan only on Sundays, after they sleep."
+  },
+  "expect": {
+   "eq": {
+    "order": [
+     "a",
+     "b",
+     "c"
+    ],
+    "asked": [],
+    "score": 1.0
+   }
+  }
+ }
+]

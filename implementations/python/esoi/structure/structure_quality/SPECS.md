@@ -33,7 +33,7 @@
 **Parent problem ids:**
 - [prob-work-does-not-last](../../SPECS.md#prob-work-does-not-last) (Short-lived work)
 
-> Not filled in (add a line such as `**Parent ideal ids:** text` to fill one): Parent ideal ids.
+> Not filled in (add a line such as `**Context:** text` to fill one): Context, Parent ideal ids.
 
 ## Ideals
 

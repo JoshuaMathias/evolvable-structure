@@ -31,7 +31,7 @@
 **Ideal ids:**
 - [ideal-newcomer-applies-correctly](#ideal-newcomer-applies-correctly) (Correct first application)
 
-> Not filled in (add a line such as `**Parent problem ids:** text` to fill one): Parent problem ids, Parent ideal ids.
+> Not filled in (add a line such as `**Context:** text` to fill one): Context, Parent problem ids, Parent ideal ids.
 
 ## Ideals
 
