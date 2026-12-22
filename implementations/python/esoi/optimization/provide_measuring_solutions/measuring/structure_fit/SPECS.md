@@ -62,9 +62,9 @@
 
 ### measure-structure-fit
 
-<!-- esoi-base: name=d079957e approach=baa6b305 purpose=6adf1caf description=229e8c8f out_of_scope=845ad736 measures_of_success=a1bf7045 milestones=fdff8e6c limitations=067536ce knowledge=627e9dd0 tags=5c7bc81a parameters=4943ef5d inputs=2282635f outputs=9b143464 effects=36c91fff usage_notes=31a36e43 application_question=3b45a69e problem_ids=03fe5d8b ideal_ids=9641941d metric_ids=0744fc4b interface_name=ed420222 implementations=e3ea6a6a selected=b040cd4e authoritative_metric_id=0744fc4b milestones_sentence=e6fd2316 -->
+<!-- esoi-base: name=d079957e approach=baa6b305 purpose=6adf1caf description=229e8c8f out_of_scope=845ad736 measures_of_success=a1bf7045 milestones=fdff8e6c limitations=83ed29ed knowledge=627e9dd0 tags=5c7bc81a parameters=4943ef5d inputs=2282635f outputs=9b143464 effects=36c91fff usage_notes=31a36e43 application_question=3b45a69e problem_ids=03fe5d8b ideal_ids=9641941d metric_ids=0744fc4b interface_name=ed420222 implementations=e3ea6a6a selected=b040cd4e authoritative_metric_id=0744fc4b milestones_sentence=e6fd2316 -->
 
-> Chosen now: [Two Questions in One Reading](#measure-structure-fittwo-questions-one-call) (it is the one selected). [One Open Question](#measure-structure-fitone-open-question) is a challenger at mistakes.
+> Chosen now: [Two Questions in One Reading](#measure-structure-fittwo-questions-one-call) (it is the one selected).
 
 **Name:** Measure structure fit
 
@@ -88,7 +88,7 @@
 - owners-agree [metric=metric-structure-fit@tier-final]
   - **Sentence:** The final tier: the changes it accepted were not moved, merged or redone within three months for a reason it could have seen.
 
-**Limitations:** It judges what the brief says, so a brief that leaves out what exists, or describes the places wrongly, leads to a wrong rating. Readings of a change near the pass level can differ. It cannot tell whether the stated places are themselves right.
+**Limitations:** It judges what the brief says, so a brief that leaves out what exists, or describes the places wrongly, leads to a wrong rating. A value fixed in several places is sometimes accepted, and a fault of one question sometimes lowers both. Readings of a change near the pass level can differ. It cannot tell whether the stated places are themselves right.
 
 **Knowledge:**
 - The two questions are not one: cases exist that only the first refuses and cases that only the second refuses, and each kind was refused as expected. *(evidence; result:measure_structure_fit@2026-12-22)* <!-- k-structure-fit-1 -->

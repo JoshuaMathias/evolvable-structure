@@ -941,3 +941,7 @@ date,component,impl,cases,passed,dev,heldout,model_calls,tokens_in,tokens_out,co
 2026-12-22,measure_structure_fit,two_questions,24,22,16/16,6/8,24,11263,3324,,165.2,44bd1894,abf1bb09,haiku,"mistake 13/14, sound 9/10",,
 2026-12-22,measure_structure_fit,defined_levels,24,21,15/16,6/8,24,26298,6695,,272.2,44bd1894,abf1bb09,haiku,"mistake 13/14, sound 8/10",,
 2026-12-22,measure_structure_fit,one_open_question,24,22,14/16,8/8,24,7874,1780,,115.6,44bd1894,abf1bb09,haiku,"mistake 12/14, sound 10/10",,
+2026-12-22,measure_structure_fit,two_questions,24,23,16/16,7/8,24,11263,3316,,166.8,8626ac7a,abf1bb09,haiku,"mistake 13/14, sound 10/10",,
+2026-12-22,measure_structure_fit,one_open_question,24,22,14/16,8/8,24,7874,1798,,115.4,8626ac7a,abf1bb09,haiku,"mistake 12/14, sound 10/10",,
+2026-12-22,measure_structure_fit,two_questions,24,21,15/16,6/8,24,11263,3323,,168.1,8626ac7a,abf1bb09,haiku,"mistake 11/14, sound 10/10",,
+2026-12-22,measure_structure_fit,one_open_question,24,21,14/16,7/8,24,7874,1842,,118.7,8626ac7a,abf1bb09,haiku,"mistake 11/14, sound 10/10",,

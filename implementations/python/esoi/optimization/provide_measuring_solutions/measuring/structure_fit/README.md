@@ -33,9 +33,9 @@ Part of [Measuring Solutions](../README.md)
 
 | # | Implementation | Result | Cost per pass | In use |
 |---|---|---|---|---|
-| 1 | `one_open_question` | 92% (22 of 24 cases) | 1.1 calls |  |
-| 2 | `two_questions` | 92% (22 of 24 cases) | 1.1 calls |  |
-| 3 | `defined_levels` | 88% (21 of 24 cases) | 1.1 calls |  |
+| 1 | `defined_levels` | 88% (21 of 24 cases) | 1.1 calls |  |
+| 2 | `one_open_question` | 88% (21 of 24 cases) | 1.1 calls |  |
+| 3 | `two_questions` | 88% (21 of 24 cases) | 1.1 calls |  |
 
 The one in use is chosen at the deciding stage of the cascade (see the leaderboard), which can differ from the latest run ranked here.
 
@@ -54,7 +54,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- **[Check answers against labels](SPECS.md#metric-for-measure-structure-fit):** Show the people who rely on an implementation's answers how well it does on cases it has not seen. (leader `one_open_question`, 22 of 24 cases)
+- **[Check answers against labels](SPECS.md#metric-for-measure-structure-fit):** Show the people who rely on an implementation's answers how well it does on cases it has not seen. (leader `defined_levels`, 21 of 24 cases)
 
 ## Problems
 
