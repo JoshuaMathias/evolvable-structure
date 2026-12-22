@@ -247,6 +247,8 @@ FIXES = {
            "esoi components set COMPONENT_ID role \"TEXT\" --apply  (and layer, to one the project uses)"),
     "S72": ("a metric names no measuring solution and no parent metric, so its way of measuring cannot be traced", "name the measuring solution it comes from, or override the finding as the owner with a recorded reason",
             "esoi specs set METRIC_ID measuring_solution_ids MEASURING_SOLUTION_ID --by person  (or: esoi override-finding S72 METRIC_ID --why TEXT --apply)"),
+    "S73": ("a solution in an intent's top list is connected to nothing and no person marked it, so nowhere shows where it fits", "place it beside its code, record who calls it, or mark it as a top solution",
+            "esoi specs place --apply  (or: esoi specs set IMPLEMENTATION_ID uses_solution_ids SOLUTION_ID --by person)"),
     "S7": ("a specification file lacks a column the rules read", "add the missing column to the first line of that file (files made by `esoi intent add` and `esoi specs add` already have them)",
            "edit the first line of the named CSV file to add the column"),
     "S8": ("a generated page is older than the specifications it is made from",

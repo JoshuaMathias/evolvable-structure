@@ -25,6 +25,7 @@ from esoi.structure.structure_check.rules import (
     layout,
     measurement,
     measuring_rules,
+    top_list_rules,
     milestone_rules,
     milestone_work_rules,
     one_criterion,
@@ -35,7 +36,7 @@ from esoi.structure.structure_check.rules import (
 )
 from esoi.structure.structure_check.rules.base import Context, RuleGroup
 
-BUILTIN: List[RuleGroup] = [layout.GROUP, registry_rules.GROUP, measurement.GROUP, generated.GROUP, intents.GROUP, declarations.GROUP, cascade_rules.GROUP, hierarchy_rules.GROUP, version_rules.GROUP, entry_rules.GROUP, beside_rules.GROUP, one_criterion.GROUP, foundation_rules.GROUP, wording.GROUP, adoption_rules.GROUP, applied_rules.GROUP, structure_quality_rules.GROUP, consideration_rules.GROUP, artifact_rules.GROUP, milestone_rules.GROUP, milestone_work_rules.GROUP, measuring_rules.GROUP]
+BUILTIN: List[RuleGroup] = [layout.GROUP, registry_rules.GROUP, measurement.GROUP, generated.GROUP, intents.GROUP, declarations.GROUP, cascade_rules.GROUP, hierarchy_rules.GROUP, version_rules.GROUP, entry_rules.GROUP, beside_rules.GROUP, one_criterion.GROUP, foundation_rules.GROUP, wording.GROUP, adoption_rules.GROUP, applied_rules.GROUP, structure_quality_rules.GROUP, consideration_rules.GROUP, artifact_rules.GROUP, milestone_rules.GROUP, milestone_work_rules.GROUP, measuring_rules.GROUP, top_list_rules.GROUP]
 
 
 def load_plugin(spec: str, root: Path) -> ModuleType:

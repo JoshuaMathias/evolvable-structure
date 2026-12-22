@@ -15,7 +15,7 @@ from esoi.structure.intent_registry.specify_from_code import declarations
 from esoi.structure.intent_registry import registry as registry_module
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.specs import TEMPLATE_DATA, load_template
-from esoi.structure.intent_registry import intents
+from esoi.structure.intent_registry import besidecode, intents
 from esoi.structure.intent_registry.tables import glob_re, ids, read_csv, read_header, write_csv
 
 IMPLEMENTATION = "simple"
@@ -67,7 +67,7 @@ def write_components(config: Config, folder: Path, sid: str, fn: str, module: st
     columns = columns if (folder / "components.csv").is_file() else ["component_id", "layer", "path", "role", "solutions"]
     layer = next(iter(config.layer_names), "core")
     extra: List[Dict[str, str]] = []
-    for cid, path, where, role in ((fn, f"{config.package_dir}/{fn}.py", module,
+    for cid, path, where, role in ((fn, module, module,
                                     f"The {declarations.title(sid).lower()} solution's interface and implementations."),
                                    (f"eval-{fn}", f"{component}/**", f"{component}/score.py", f"Cases and scorer for {sid}.")):
         owners = [r for r in rows if any(glob_re(p).match(where) for p in ids(r.get("path", "")))]
@@ -80,6 +80,16 @@ def write_components(config: Config, folder: Path, sid: str, fn: str, module: st
     return str((folder / "components.csv").relative_to(config.root))
 
 
+def code_module(config: Config, fn: str, folder: Path, beside: bool) -> str:
+    """Where the new solution's code goes: with specs kept beside the code, a folder of its own below the owning intent's folder (the package folder
+    for the top intent), so its specifications sit with it and not in the intent's top list; otherwise one file in the package folder."""
+    if not beside:
+        return f"{config.package_dir}/{fn}.py"
+    package = (config.root / config.package_dir).resolve()
+    base = folder.resolve() if folder.resolve() != config.structure.resolve() and package in [folder.resolve(), *folder.resolve().parents] else package
+    return f"{(base / fn / fn).relative_to(config.root.resolve()).as_posix()}.py"
+
+
 def create(config: Config, solution_id: str, intent_id: Optional[str] = None, apply: bool = True) -> List[str]:
     """Create the solution ``solution_id``; returns the files written or changed (repository-relative). Raises
     ``ValueError`` when the id is taken, the package is not configured, or any file it would write exists."""
@@ -89,15 +99,16 @@ def create(config: Config, solution_id: str, intent_id: Optional[str] = None, ap
     loaded = registry_module.load(config)
     exists = sid in {r.get("solution_id") for r in loaded.every_solution()}   # a solution written with `esoi specs add` gets its code and evaluation folder here, without its specifications written twice
     fn = sid.replace("-", "_")
-    module = f"{config.package_dir}/{fn}.py"
     component = f"{config.evaluation_dir}/{fn}"
-    taken = [p for p in (module, f"{component}/score.py", f"{component}/cases.json") if (config.root / p).exists()]
-    if taken:
-        raise ValueError(f"would overwrite {', '.join(taken)}")
     if exists:
         holder = next((r for r in loaded.every_solution() if r.get("solution_id") == sid), {}).get("intent_id") or intent_id
         intent_id = intent_id or holder
     folder = declarations.intent_folder(config, intent_id)
+    beside = bool(besidecode.hosts(config))
+    module = code_module(config, fn, folder, beside)
+    taken = [p for p in (module, f"{component}/score.py", f"{component}/cases.json") if (config.root / p).exists()]
+    if taken:
+        raise ValueError(f"would overwrite {', '.join(taken)}")
     template = load_template(TEMPLATE_DATA)
     tables = {name: declarations.table_rows(folder, f"{name}.csv", key, template, entity) for name, key, entity in (
         ("problems", "problem_id", "problem"), ("ideals", "ideal_id", "ideal"), ("solutions", "solution_id", "solution"),
@@ -132,6 +143,12 @@ def create(config: Config, solution_id: str, intent_id: Optional[str] = None, ap
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8")
         written.append(rel)
+    if beside:   # the solution's specifications go beside its code, not into the intent's top list
+        init = (config.root / module).parent / "__init__.py"
+        if not init.exists():
+            init.write_text("", encoding="utf-8")
+            written.append(str(init.relative_to(config.root)))
+        besidecode.place_ids(config, {sid, f"{sid}:{IMPLEMENTATION}", f"metric-{sid}", f"prob-{sid}", f"ideal-{sid}"})
     return written
 
 

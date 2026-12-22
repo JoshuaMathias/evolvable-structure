@@ -336,6 +336,15 @@ def run_cli(config: Config, mode: str, do_apply: bool, say=print, after_apply: O
     return 0
 
 
+def place_ids(config: Config, idents: Set[str]) -> int:
+    """Place only the named specifications beside their code (the ``esoi specs place --apply`` moves, limited to these ids): what a command that has just
+    written the rows of one new solution calls so they land in the folder of its code, not in the intent's top list. Returns the number moved."""
+    if not hosts(config):
+        return 0
+    moves = [m for m in plan(config, "beside") if m.ident in idents]
+    return apply(config, moves) if moves else 0
+
+
 def relative_to_root(config: Config, folder: Path) -> str:
     try:
         return Path(folder).resolve().relative_to(config.root.resolve()).as_posix() or "."
