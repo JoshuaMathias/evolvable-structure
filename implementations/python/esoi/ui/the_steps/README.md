@@ -81,9 +81,6 @@ flowchart LR
 
 - Up: [implementations/python/esoi](../../README.md)
 - Intent: [ESOI User Interface](../README.md)
-- Down: [implementations/python/esoi/ui/the_steps/define_the_intent](define_the_intent/README.md)
-- Down: [implementations/python/esoi/ui/the_steps/learn_esoi](learn_esoi/README.md)
-- Down: [implementations/python/esoi/ui/the_steps/write_the_implementations](write_the_implementations/README.md)
 - Repository: [top README](../../../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

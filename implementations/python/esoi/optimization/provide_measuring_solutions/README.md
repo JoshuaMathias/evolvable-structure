@@ -51,7 +51,6 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 - Up: [implementations/python/esoi](../../README.md)
 - Intent: [Pragmatic Optimization](../README.md)
-- Down: [implementations/python/esoi/optimization/provide_measuring_solutions/measuring/metric_refinement](measuring/metric_refinement/README.md)
 - Repository: [top README](../../../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

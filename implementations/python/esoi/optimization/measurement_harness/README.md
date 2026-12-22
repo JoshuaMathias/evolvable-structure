@@ -97,14 +97,6 @@ flowchart LR
 
 - Up: [implementations/python/esoi](../../README.md)
 - Intent: [Pragmatic Optimization](../README.md)
-- Down: [implementations/python/esoi/optimization/measurement_harness/discriminating_cases](discriminating_cases/README.md)
-- Down: [implementations/python/esoi/optimization/measurement_harness/labelled_answer_check](labelled_answer_check/README.md)
-- Down: [implementations/python/esoi/optimization/measurement_harness/pairwise_preference](pairwise_preference/README.md)
-- Down: [implementations/python/esoi/optimization/measurement_harness/real_use_replay](real_use_replay/README.md)
-- Down: [implementations/python/esoi/optimization/measurement_harness/reference_set_check](reference_set_check/README.md)
-- Down: [implementations/python/esoi/optimization/measurement_harness/resource_metering](resource_metering/README.md)
-- Down: [implementations/python/esoi/optimization/measurement_harness/scripted_check](scripted_check/README.md)
-- Down: [implementations/python/esoi/optimization/measurement_harness/weighing](weighing/README.md)
 - Repository: [top README](../../../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

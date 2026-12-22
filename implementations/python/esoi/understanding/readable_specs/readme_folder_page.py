@@ -63,8 +63,9 @@ def folder_links(view: View, owner: str, folder: Path) -> List[str]:
     parent = view.intent(owner)
     if parent is not None:
         out.append(f"- Intent: [{one_line(parent.row.get('name', '')) or parent.intent_id}]({link(folder, parent.folder / FILE)})")
+    # A folder whose solutions "One level below" already lists (with its purpose) is not listed again here.
     out += [f"- Down: [{one_line(down.relative_to(config.root).as_posix())}]({link(folder, down / FILE)})"
-            for down in readme_trail.child_folders(view, folder)]
+            for down in readme_trail.child_folders(view, folder) if not ids_in(down, "solutions.csv", "solution_id")]
     if (config.root / FILE).is_file():
         out.append(f"- Repository: [top README]({link(folder, config.root / FILE)})")
     return out + [SPECS_LINE] if any((folder / name).is_file() for name, _ in SPEC_FILES) else out

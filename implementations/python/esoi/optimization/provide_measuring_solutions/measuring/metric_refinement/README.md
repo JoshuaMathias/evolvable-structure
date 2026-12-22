@@ -68,16 +68,6 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 - Up: [implementations/python/esoi/optimization/provide_measuring_solutions](../../README.md)
 - Intent: [Measuring Solutions](../README.md)
-- Down: [implementations/python/esoi/optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/content_representation](measurement-quality/content_representation/README.md)
-- Down: [implementations/python/esoi/optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/contextual_knowledge](measurement-quality/contextual_knowledge/README.md)
-- Down: [implementations/python/esoi/optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/epistemology](measurement-quality/epistemology/README.md)
-- Down: [implementations/python/esoi/optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality](measurement-quality/measure_measurement_quality/README.md)
-- Down: [implementations/python/esoi/optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating](measurement-quality/measure_rating/README.md)
-- Down: [implementations/python/esoi/optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating_quality](measurement-quality/measure_rating_quality/README.md)
-- Down: [implementations/python/esoi/optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measurement_philosophy](measurement-quality/measurement_philosophy/README.md)
-- Down: [implementations/python/esoi/optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/metric_application](measurement-quality/metric_application/README.md)
-- Down: [implementations/python/esoi/optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/rating_scales](measurement-quality/rating_scales/README.md)
-- Down: [implementations/python/esoi/optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/second_reading](measurement-quality/second_reading/README.md)
 - Repository: [top README](../../../../../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

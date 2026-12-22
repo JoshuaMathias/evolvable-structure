@@ -80,7 +80,6 @@ flowchart LR
 
 - Up: [implementations/python/esoi](../../README.md)
 - Intent: [Pragmatic Understanding](../README.md)
-- Down: [implementations/python/esoi/understanding/esoi_for_ai/esoi_behaviour_judge](esoi_behaviour_judge/README.md)
 - Repository: [top README](../../../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

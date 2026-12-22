@@ -132,12 +132,6 @@ flowchart LR
 
 - Up: [implementations/python/esoi](../../README.md)
 - Intent: [Structure Tools](../README.md)
-- Down: [implementations/python/esoi/structure/intent_registry/label_cases](label_cases/README.md)
-- Down: [implementations/python/esoi/structure/intent_registry/lifecycle](lifecycle/README.md)
-- Down: [implementations/python/esoi/structure/intent_registry/record_the_latest_interaction](record_the_latest_interaction/README.md)
-- Down: [implementations/python/esoi/structure/intent_registry/roll_back_a_change](roll_back_a_change/README.md)
-- Down: [implementations/python/esoi/structure/intent_registry/specify_from_code](specify_from_code/README.md)
-- Down: [implementations/python/esoi/structure/intent_registry/template_sync](template_sync/README.md)
 - Repository: [top README](../../../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 
