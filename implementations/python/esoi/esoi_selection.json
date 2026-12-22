@@ -242,9 +242,9 @@
  "ground-problems-in-context": {
   "default": "read-recorded-signals",
   "evidence": {
-   "detail": "the selected implementation has no recorded row",
-   "p": null,
-   "verdict": "UNMEASURED"
+   "detail": "recorded_signals is better than count_the_items (two-sided exact McNemar test, Holm-adjusted p=0.00195, 10 of 18 cases disagree)",
+   "p": 0.001953,
+   "verdict": "WIN"
   },
   "modules": {
    "read-recorded-signals": "esoi.understanding.problem_context.interface"
@@ -638,9 +638,15 @@
   }
  },
  "understand-next-focus": {
-  "default": "esoi-next",
+  "default": "needs-of-the-next-priority",
+  "evidence": {
+   "detail": "the selected implementation has no recorded row",
+   "p": null,
+   "verdict": "UNMEASURED"
+  },
   "modules": {
-   "esoi-next": "esoi.optimization.keep_metric_record.next_milestone"
+   "esoi-next": "esoi.optimization.keep_metric_record.next_milestone",
+   "needs-of-the-next-priority": "esoi.optimization.keep_metric_record.interface"
   }
  },
  "weighing-metric-parts": {

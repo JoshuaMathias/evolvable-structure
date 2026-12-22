@@ -66,6 +66,10 @@ def run_next_unguarded(config, args: argparse.Namespace) -> int:
     if args.work is not None or args.artifacts is not None:
         return next_milestone.write_work(config, args.subject, args.by, args.work, args.artifacts)
     from esoi.structure.intent_registry import intents
+    if args.everything:
+        from esoi.optimization.keep_metric_record import next_focus
+        with intents.session():
+            return next_focus.run_cli(config, args.subject, args.json)
     with intents.session():   # the specification folders are found once for the whole answer (finding them globs the tree, and `next` asks for them hundreds of times)
         return next_milestone.run_cli(config, args.subject, args.json, args.all, prompt=args.prompt, person=args.person, focus=args.focus)
 
@@ -196,6 +200,7 @@ next | | the next milestone to work on for a solution, an intent or a milestone 
     --prompt | default=None | a free-text prompt sent with nothing else: it is taken as the answer to the entry question (top_of_mind) and the route it takes is printed; empty or I don't know goes to Life Design
     --json | action=store_true | the same as data, with the milestone id
     --all | action=store_true | for an intent: every solution's next milestone, earliest target completion time first
+    --everything | action=store_true | every solution that could be applied now, in order: what the next priority needs, then the steps' own order, then the least certain (of one intent when SUBJECT names it)
     --target | nargs=2 default=None metavar=MILESTONE_ID,DATE | set a milestone's target completion time (a date or YYYY-MM-DDTHH:MM; an empty text clears it)
     --met | nargs=2 default=None metavar=MILESTONE_ID,DATE | record a milestone as met on this date
     --work | default=None metavar=TEXT | rewrite the latest actor's own account of the latest work toward SUBJECT's milestone (a milestone id, or the next milestone SUBJECT would show), stamped with --by and the current time; never protected by human_written_fields

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **What is next, from plain data: `esoi.run("understand-next-focus", {...})`, `esoi.next_focus` and `esoi next --everything`.** Understand next focus gains an interface and an arm that needs no project files: state the intents, what is held for their solutions, their milestones and the planned work, and it finds the next priority, every solution that could be applied now (work to carry on, answers that are missing, unconfirmed or aged, milestones to look back at, solutions to take on, and gaps in the specification with the solution that fills each) and their order: what the next priority needs, the order of the steps, the least certain. It says where the rules leave a tie and which may ask for attention. No model is called.
 - **Standards: the `general-logic:<packages>` check.** A commit is stopped when it adds a module, or a ranking function, that uses nothing of the project's own packages, because that logic belongs in a library. `standards_nav check-tree <standard>` reads one standard over the whole repository and gives the share of files that meet it.
 
 ## 0.19.3 (2026-12-22)

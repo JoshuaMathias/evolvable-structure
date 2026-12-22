@@ -1,0 +1,2096 @@
+[
+ {
+  "id": "NXF-001",
+  "kind": "situation",
+  "area": "situation",
+  "description": "nothing is held: nothing is next",
+  "args": {
+   "intents": [],
+   "now": "2026-06-15T09:00:00+00:00"
+  },
+  "expect": {
+   "eq": {
+    "priority": "",
+    "order": [],
+    "asks": [],
+    "tied": 0
+   }
+  }
+ },
+ {
+  "id": "NXF-002",
+  "kind": "situation",
+  "area": "situation",
+  "description": "a missing metric on the solution the next milestone rests on comes before the ideals nobody wrote",
+  "args": {
+   "intents": [
+    {
+     "intent_id": "garden",
+     "solutions": [
+      {
+       "solution_id": "water",
+       "inputs": [
+        {
+         "name": "how",
+         "leads": true,
+         "left_open": false,
+         "held": {
+          "text": "yes",
+          "by_owner": true,
+          "certainty": 1.0,
+          "at": "2026-06-10"
+         }
+        }
+       ],
+       "milestones": [
+        {
+         "key": "tomatoes",
+         "sentence": "tomatoes",
+         "target": "2026-08-01",
+         "met": "",
+         "measured": true,
+         "looked_at": "2026-06-10"
+        }
+       ],
+       "has_metric": false,
+       "has_last_milestone": true,
+       "carried_out": true
+      }
+     ],
+     "work": [],
+     "lacking": [
+      "ideals"
+     ]
+    }
+   ],
+   "now": "2026-06-15T09:00:00+00:00"
+  },
+  "expect": {
+   "eq": {
+    "priority": "tomatoes",
+    "order": [
+     "specify/metric:water",
+     "specify/ideals:garden"
+    ],
+    "asks": [
+     "specify/metric:water"
+    ]
+   }
+  }
+ },
+ {
+  "id": "NXF-003",
+  "kind": "situation",
+  "area": "situation",
+  "description": "a draft to confirm for the next milestone comes before a question nobody answered elsewhere in the intent",
+  "args": {
+   "intents": [
+    {
+     "intent_id": "garden",
+     "solutions": [
+      {
+       "solution_id": "compost",
+       "inputs": [
+        {
+         "name": "how",
+         "leads": true,
+         "left_open": false
+        }
+       ],
+       "milestones": [],
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true
+      },
+      {
+       "solution_id": "water",
+       "inputs": [
+        {
+         "name": "how",
+         "leads": true,
+         "left_open": false,
+         "held": {
+          "text": "at dawn",
+          "by_owner": false,
+          "certainty": 1.0,
+          "at": "2026-06-10"
+         }
+        }
+       ],
+       "milestones": [
+        {
+         "key": "tomatoes",
+         "sentence": "tomatoes",
+         "target": "2026-08-01",
+         "met": "",
+         "measured": true,
+         "looked_at": "2026-06-10"
+        }
+       ],
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true
+      }
+     ],
+     "work": []
+    }
+   ],
+   "now": "2026-06-15T09:00:00+00:00"
+  },
+  "expect": {
+   "eq": {
+    "priority": "tomatoes",
+    "order": [
+     "confirm:water",
+     "answer:compost"
+    ],
+    "asks": [
+     "confirm:water",
+     "answer:compost"
+    ]
+   }
+  }
+ },
+ {
+  "id": "NXF-004",
+  "kind": "situation",
+  "area": "situation",
+  "description": "on one solution its open question comes before its missing metric: the metric is chosen for the answer",
+  "args": {
+   "intents": [
+    {
+     "intent_id": "garden",
+     "solutions": [
+      {
+       "solution_id": "water",
+       "inputs": [
+        {
+         "name": "how",
+         "leads": true,
+         "left_open": false
+        }
+       ],
+       "milestones": [
+        {
+         "key": "tomatoes",
+         "sentence": "tomatoes",
+         "target": "",
+         "met": "",
+         "measured": true,
+         "looked_at": "2026-06-10"
+        }
+       ],
+       "has_metric": false,
+       "has_last_milestone": true,
+       "carried_out": true
+      }
+     ],
+     "work": []
+    }
+   ],
+   "now": "2026-06-15T09:00:00+00:00"
+  },
+  "expect": {
+   "eq": {
+    "priority": "tomatoes",
+    "order": [
+     "answer:water",
+     "specify/metric:water"
+    ],
+    "asks": [
+     "answer:water",
+     "specify/metric:water"
+    ]
+   }
+  }
+ },
+ {
+  "id": "NXF-005",
+  "kind": "situation",
+  "area": "situation",
+  "description": "a draft comes before a less settled metric: the framework's order decides before certainty",
+  "args": {
+   "intents": [
+    {
+     "intent_id": "garden",
+     "solutions": [
+      {
+       "solution_id": "water",
+       "inputs": [
+        {
+         "name": "how",
+         "leads": true,
+         "left_open": false,
+         "held": {
+          "text": "at dawn",
+          "by_owner": false,
+          "certainty": 1.0,
+          "at": "2026-06-10"
+         }
+        }
+       ],
+       "milestones": [
+        {
+         "key": "tomatoes",
+         "sentence": "tomatoes",
+         "target": "",
+         "met": "",
+         "measured": true,
+         "looked_at": "2026-06-10"
+        }
+       ],
+       "has_metric": false,
+       "has_last_milestone": true,
+       "carried_out": true
+      }
+     ],
+     "work": []
+    }
+   ],
+   "now": "2026-06-15T09:00:00+00:00"
+  },
+  "expect": {
+   "eq": {
+    "priority": "tomatoes",
+    "order": [
+     "confirm:water",
+     "specify/metric:water"
+    ],
+    "asks": [
+     "confirm:water",
+     "specify/metric:water"
+    ]
+   }
+  }
+ },
+ {
+  "id": "NXF-006",
+  "kind": "situation",
+  "area": "situation",
+  "description": "same need and step: nothing held comes before a draft",
+  "args": {
+   "intents": [
+    {
+     "intent_id": "garden",
+     "solutions": [
+      {
+       "solution_id": "compost",
+       "inputs": [
+        {
+         "name": "how",
+         "leads": true,
+         "left_open": false,
+         "held": {
+          "text": "in autumn",
+          "by_owner": false,
+          "certainty": 1.0,
+          "at": "2026-06-10"
+         }
+        }
+       ],
+       "milestones": [],
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true
+      },
+      {
+       "solution_id": "prune",
+       "inputs": [
+        {
+         "name": "how",
+         "leads": true,
+         "left_open": false
+        }
+       ],
+       "milestones": [],
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true
+      },
+      {
+       "solution_id": "water",
+       "inputs": [
+        {
+         "name": "how",
+         "leads": true,
+         "left_open": false,
+         "held": {
+          "text": "yes",
+          "by_owner": true,
+          "certainty": 1.0,
+          "at": "2026-06-10"
+         }
+        }
+       ],
+       "milestones": [
+        {
+         "key": "tomatoes",
+         "sentence": "tomatoes",
+         "target": "",
+         "met": "",
+         "measured": true,
+         "looked_at": "2026-06-10"
+        }
+       ],
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true
+      }
+     ],
+     "work": []
+    }
+   ],
+   "now": "2026-06-15T09:00:00+00:00"
+  },
+  "expect": {
+   "eq": {
+    "priority": "tomatoes",
+    "order": [
+     "answer:prune",
+     "confirm:compost"
+    ],
+    "asks": [
+     "answer:prune",
+     "confirm:compost"
+    ],
+    "tied": 1
+   }
+  }
+ },
+ {
+  "id": "NXF-007",
+  "kind": "situation",
+  "area": "situation",
+  "description": "with nothing the next milestone waits for, what is missing follows the framework's order",
+  "args": {
+   "intents": [
+    {
+     "intent_id": "garden",
+     "solutions": [
+      {
+       "solution_id": "water",
+       "inputs": [
+        {
+         "name": "how",
+         "leads": true,
+         "left_open": false,
+         "held": {
+          "text": "yes",
+          "by_owner": true,
+          "certainty": 1.0,
+          "at": "2026-06-10"
+         }
+        }
+       ],
+       "milestones": [
+        {
+         "key": "tomatoes",
+         "sentence": "tomatoes",
+         "target": "",
+         "met": "",
+         "measured": true,
+         "looked_at": "2026-06-10"
+        }
+       ],
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true
+      },
+      {
+       "solution_id": "compost",
+       "inputs": [
+        {
+         "name": "how",
+         "leads": true,
+         "left_open": false,
+         "held": {
+          "text": "yes",
+          "by_owner": true,
+          "certainty": 1.0,
+          "at": "2026-06-10"
+         }
+        }
+       ],
+       "milestones": [],
+       "has_metric": false,
+       "has_last_milestone": true,
+       "carried_out": true
+      }
+     ],
+     "work": [],
+     "unserved_ideals": [
+      "quiet"
+     ],
+     "lacking": [
+      "problems",
+      "ideals"
+     ],
+     "matches": [
+      {
+       "lack": "library",
+       "about": [
+        "kitchen-garden"
+       ]
+      }
+     ]
+    }
+   ],
+   "now": "2026-06-15T09:00:00+00:00"
+  },
+  "expect": {
+   "eq": {
+    "priority": "tomatoes",
+    "order": [
+     "specify/problems:garden",
+     "specify/library:kitchen-garden",
+     "specify/metric:compost",
+     "specify/implementation:quiet"
+    ],
+    "asks": []
+   }
+  }
+ },
+ {
+  "id": "NXF-008",
+  "kind": "situation",
+  "area": "situation",
+  "description": "nothing is planned beneath the next milestone: that holds it up and asks even while work is due",
+  "args": {
+   "intents": [
+    {
+     "intent_id": "garden",
+     "solutions": [
+      {
+       "solution_id": "water",
+       "inputs": [
+        {
+         "name": "how",
+         "leads": true,
+         "left_open": false,
+         "held": {
+          "text": "yes",
+          "by_owner": true,
+          "certainty": 1.0,
+          "at": "2026-06-10"
+         }
+        }
+       ],
+       "milestones": [
+        {
+         "key": "tomatoes",
+         "sentence": "tomatoes",
+         "target": "",
+         "met": "",
+         "measured": true,
+         "looked_at": "2026-06-10"
+        }
+       ],
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true
+      },
+      {
+       "solution_id": "compost",
+       "inputs": [
+        {
+         "name": "how",
+         "leads": true,
+         "left_open": false
+        }
+       ],
+       "milestones": [],
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true
+      }
+     ],
+     "work": [
+      {
+       "work_id": "beds",
+       "name": "beds",
+       "start": "2026-06-01",
+       "end": "2026-06-30",
+       "solution_id": "water",
+       "under": "",
+       "milestone_size": true,
+       "done": false
+      }
+     ]
+    }
+   ],
+   "now": "2026-06-15T09:00:00+00:00",
+   "work_due": true
+  },
+  "expect": {
+   "eq": {
+    "priority": "beds",
+    "order": [
+     "do:beds",
+     "specify/plan:water",
+     "answer:compost"
+    ],
+    "asks": [
+     "specify/plan:water",
+     "answer:compost"
+    ]
+   }
+  }
+ },
+ {
+  "id": "NXF-009",
+  "kind": "situation",
+  "area": "situation",
+  "description": "work is due, so a missing metric for the next milestone waits",
+  "args": {
+   "intents": [
+    {
+     "intent_id": "garden",
+     "solutions": [
+      {
+       "solution_id": "water",
+       "inputs": [
+        {
+         "name": "how",
+         "leads": true,
+         "left_open": false,
+         "held": {
+          "text": "yes",
+          "by_owner": true,
+          "certainty": 1.0,
+          "at": "2026-06-10"
+         }
+        }
+       ],
+       "milestones": [
+        {
+         "key": "tomatoes",
+         "sentence": "tomatoes",
+         "target": "",
+         "met": "",
+         "measured": true,
+         "looked_at": "2026-06-10"
+        }
+       ],
+       "has_metric": false,
+       "has_last_milestone": true,
+       "carried_out": true
+      }
+     ],
+     "work": []
+    }
+   ],
+   "now": "2026-06-15T09:00:00+00:00",
+   "work_due": true
+  },
+  "expect": {
+   "eq": {
+    "priority": "tomatoes",
+    "order": [
+     "specify/metric:water"
+    ],
+    "asks": []
+   }
+  }
+ },
+ {
+  "id": "NXF-010",
+  "kind": "situation",
+  "area": "situation",
+  "description": "work is due: the metric is first and waits, the question behind it may ask",
+  "args": {
+   "intents": [
+    {
+     "intent_id": "garden",
+     "solutions": [
+      {
+       "solution_id": "water",
+       "inputs": [
+        {
+         "name": "how",
+         "leads": true,
+         "left_open": false,
+         "held": {
+          "text": "yes",
+          "by_owner": true,
+          "certainty": 1.0,
+          "at": "2026-06-10"
+         }
+        }
+       ],
+       "milestones": [
+        {
+         "key": "tomatoes",
+         "sentence": "tomatoes",
+         "target": "",
+         "met": "",
+         "measured": true,
+         "looked_at": "2026-06-10"
+        }
+       ],
+       "has_metric": false,
+       "has_last_milestone": true,
+       "carried_out": true
+      },
+      {
+       "solution_id": "compost",
+       "inputs": [
+        {
+         "name": "how",
+         "leads": true,
+         "left_open": false
+        }
+       ],
+       "milestones": [],
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true
+      }
+     ],
+     "work": []
+    }
+   ],
+   "now": "2026-06-15T09:00:00+00:00",
+   "work_due": true
+  },
+  "expect": {
+   "eq": {
+    "priority": "tomatoes",
+    "order": [
+     "specify/metric:water",
+     "answer:compost"
+    ],
+    "asks": [
+     "answer:compost"
+    ]
+   }
+  }
+ },
+ {
+  "id": "NXF-011",
+  "kind": "situation",
+  "area": "situation",
+  "description": "a gap in another intent never asks",
+  "args": {
+   "intents": [
+    {
+     "intent_id": "garden",
+     "solutions": [
+      {
+       "solution_id": "water",
+       "inputs": [
+        {
+         "name": "how",
+         "leads": true,
+         "left_open": false,
+         "held": {
+          "text": "yes",
+          "by_owner": true,
+          "certainty": 1.0,
+          "at": "2026-06-10"
+         }
+        }
+       ],
+       "milestones": [
+        {
+         "key": "tomatoes",
+         "sentence": "tomatoes",
+         "target": "",
+         "met": "",
+         "measured": true,
+         "looked_at": "2026-06-10"
+        }
+       ],
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true
+      }
+     ],
+     "work": []
+    },
+    {
+     "intent_id": "boat",
+     "solutions": [
+      {
+       "solution_id": "sand",
+       "inputs": [
+        {
+         "name": "how",
+         "leads": true,
+         "left_open": false,
+         "held": {
+          "text": "yes",
+          "by_owner": true,
+          "certainty": 1.0,
+          "at": "2026-06-10"
+         }
+        }
+       ],
+       "milestones": [],
+       "has_metric": false,
+       "has_last_milestone": true,
+       "carried_out": true
+      }
+     ],
+     "work": []
+    }
+   ],
+   "now": "2026-06-15T09:00:00+00:00"
+  },
+  "expect": {
+   "eq": {
+    "priority": "tomatoes",
+    "order": [
+     "specify/metric:sand"
+    ],
+    "asks": []
+   }
+  }
+ },
+ {
+  "id": "NXF-012",
+  "kind": "situation",
+  "area": "situation",
+  "description": "no solution is named for the work that comes first: that is settled before its plan",
+  "args": {
+   "intents": [
+    {
+     "intent_id": "garden",
+     "solutions": [
+      {
+       "solution_id": "water",
+       "inputs": [
+        {
+         "name": "how",
+         "leads": true,
+         "left_open": false,
+         "held": {
+          "text": "yes",
+          "by_owner": true,
+          "certainty": 1.0,
+          "at": "2026-06-10"
+         }
+        }
+       ],
+       "milestones": [],
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true
+      }
+     ],
+     "work": [
+      {
+       "work_id": "fence",
+       "name": "fence",
+       "start": "2026-06-01",
+       "end": "2026-06-30",
+       "solution_id": "",
+       "under": "",
+       "milestone_size": true,
+       "done": false
+      }
+     ]
+    }
+   ],
+   "now": "2026-06-15T09:00:00+00:00"
+  },
+  "expect": {
+   "eq": {
+    "priority": "fence",
+    "order": [
+     "do:fence",
+     "specify/purpose:fence"
+    ],
+    "asks": [
+     "specify/purpose:fence"
+    ]
+   }
+  }
+ },
+ {
+  "id": "NXF-013",
+  "kind": "situation",
+  "area": "situation",
+  "description": "the next milestone may have been reached: asking comes before specifying anything for it",
+  "args": {
+   "intents": [
+    {
+     "intent_id": "garden",
+     "solutions": [
+      {
+       "solution_id": "water",
+       "inputs": [
+        {
+         "name": "how",
+         "leads": true,
+         "left_open": false
+        }
+       ],
+       "milestones": [
+        {
+         "key": "tomatoes",
+         "sentence": "tomatoes",
+         "target": "",
+         "met": "",
+         "measured": false,
+         "looked_at": "2026-05-01"
+        }
+       ],
+       "has_metric": false,
+       "has_last_milestone": true,
+       "carried_out": true
+      }
+     ],
+     "work": []
+    }
+   ],
+   "now": "2026-06-15T09:00:00+00:00"
+  },
+  "expect": {
+   "eq": {
+    "priority": "tomatoes",
+    "order": [
+     "look_back:water",
+     "answer:water",
+     "specify/metric:water"
+    ],
+    "asks": [
+     "look_back:water",
+     "answer:water",
+     "specify/metric:water"
+    ]
+   }
+  }
+ },
+ {
+  "id": "NXF-014",
+  "kind": "situation",
+  "area": "situation",
+  "description": "a target that passed is asked about once, although the two weeks have not",
+  "args": {
+   "intents": [
+    {
+     "intent_id": "garden",
+     "solutions": [
+      {
+       "solution_id": "water",
+       "inputs": [
+        {
+         "name": "how",
+         "leads": true,
+         "left_open": false,
+         "held": {
+          "text": "yes",
+          "by_owner": true,
+          "certainty": 1.0,
+          "at": "2026-06-10"
+         }
+        }
+       ],
+       "milestones": [
+        {
+         "key": "tomatoes",
+         "sentence": "tomatoes",
+         "target": "2026-06-12",
+         "met": "",
+         "measured": false,
+         "looked_at": "2026-06-05"
+        }
+       ],
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true
+      }
+     ],
+     "work": []
+    }
+   ],
+   "now": "2026-06-15T09:00:00+00:00"
+  },
+  "expect": {
+   "eq": {
+    "priority": "tomatoes",
+    "order": [
+     "look_back:water"
+    ],
+    "asks": [
+     "look_back:water"
+    ]
+   }
+  }
+ },
+ {
+  "id": "NXF-015",
+  "kind": "situation",
+  "area": "situation",
+  "description": "a milestone recorded values decide is never asked about",
+  "args": {
+   "intents": [
+    {
+     "intent_id": "garden",
+     "solutions": [
+      {
+       "solution_id": "water",
+       "inputs": [
+        {
+         "name": "how",
+         "leads": true,
+         "left_open": false,
+         "held": {
+          "text": "yes",
+          "by_owner": true,
+          "certainty": 1.0,
+          "at": "2026-06-10"
+         }
+        }
+       ],
+       "milestones": [
+        {
+         "key": "tomatoes",
+         "sentence": "tomatoes",
+         "target": "",
+         "met": "",
+         "measured": true,
+         "looked_at": "2026-01-01"
+        }
+       ],
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true
+      }
+     ],
+     "work": []
+    }
+   ],
+   "now": "2026-06-15T09:00:00+00:00"
+  },
+  "expect": {
+   "eq": {
+    "priority": "tomatoes",
+    "order": [],
+    "asks": []
+   }
+  }
+ },
+ {
+  "id": "NXF-016",
+  "kind": "situation",
+  "area": "situation",
+  "description": "looking back at a milestone that is not next comes after the question of the solution that is",
+  "args": {
+   "intents": [
+    {
+     "intent_id": "garden",
+     "solutions": [
+      {
+       "solution_id": "compost",
+       "inputs": [
+        {
+         "name": "how",
+         "leads": true,
+         "left_open": false,
+         "held": {
+          "text": "yes",
+          "by_owner": true,
+          "certainty": 1.0,
+          "at": "2026-06-10"
+         }
+        }
+       ],
+       "milestones": [
+        {
+         "key": "heap",
+         "sentence": "heap",
+         "target": "",
+         "met": "",
+         "measured": false,
+         "looked_at": "2026-05-01"
+        }
+       ],
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true
+      },
+      {
+       "solution_id": "water",
+       "inputs": [
+        {
+         "name": "how",
+         "leads": true,
+         "left_open": false
+        }
+       ],
+       "milestones": [
+        {
+         "key": "tomatoes",
+         "sentence": "tomatoes",
+         "target": "2026-08-01",
+         "met": "",
+         "measured": true,
+         "looked_at": "2026-06-10"
+        }
+       ],
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true
+      }
+     ],
+     "work": []
+    }
+   ],
+   "now": "2026-06-15T09:00:00+00:00"
+  },
+  "expect": {
+   "eq": {
+    "priority": "tomatoes",
+    "order": [
+     "answer:water",
+     "look_back:compost"
+    ],
+    "asks": [
+     "answer:water",
+     "look_back:compost"
+    ]
+   }
+  }
+ },
+ {
+  "id": "NXF-017",
+  "kind": "situation",
+  "area": "situation",
+  "description": "beyond the first intent the owner's order of intents decides before the step",
+  "args": {
+   "intents": [
+    {
+     "intent_id": "garden",
+     "solutions": [
+      {
+       "solution_id": "water",
+       "inputs": [
+        {
+         "name": "how",
+         "leads": true,
+         "left_open": false,
+         "held": {
+          "text": "yes",
+          "by_owner": true,
+          "certainty": 1.0,
+          "at": "2026-06-10"
+         }
+        }
+       ],
+       "milestones": [
+        {
+         "key": "tomatoes",
+         "sentence": "tomatoes",
+         "target": "",
+         "met": "",
+         "measured": true,
+         "looked_at": "2026-06-10"
+        }
+       ],
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true
+      }
+     ],
+     "work": []
+    },
+    {
+     "intent_id": "boat",
+     "solutions": [
+      {
+       "solution_id": "sand",
+       "inputs": [
+        {
+         "name": "how",
+         "leads": true,
+         "left_open": false,
+         "held": {
+          "text": "by hand",
+          "by_owner": false,
+          "certainty": 1.0,
+          "at": "2026-06-10"
+         }
+        }
+       ],
+       "milestones": [],
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true
+      }
+     ],
+     "work": []
+    },
+    {
+     "intent_id": "choir",
+     "solutions": [
+      {
+       "solution_id": "rehearse",
+       "inputs": [
+        {
+         "name": "how",
+         "leads": true,
+         "left_open": false
+        }
+       ],
+       "milestones": [],
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true
+      }
+     ],
+     "work": [],
+     "lacking": [
+      "problems"
+     ]
+    }
+   ],
+   "now": "2026-06-15T09:00:00+00:00"
+  },
+  "expect": {
+   "eq": {
+    "priority": "tomatoes",
+    "order": [
+     "confirm:sand",
+     "specify/problems:choir",
+     "answer:rehearse"
+    ],
+    "asks": [
+     "confirm:sand",
+     "answer:rehearse"
+    ]
+   }
+  }
+ },
+ {
+  "id": "NXF-018",
+  "kind": "situation",
+  "area": "situation",
+  "description": "the earliest date is the next priority, whichever solution it belongs to",
+  "args": {
+   "intents": [
+    {
+     "intent_id": "garden",
+     "solutions": [
+      {
+       "solution_id": "water",
+       "inputs": [
+        {
+         "name": "how",
+         "leads": true,
+         "left_open": false,
+         "held": {
+          "text": "yes",
+          "by_owner": true,
+          "certainty": 1.0,
+          "at": "2026-06-10"
+         }
+        }
+       ],
+       "milestones": [
+        {
+         "key": "tomatoes",
+         "sentence": "tomatoes",
+         "target": "2026-09-01",
+         "met": "",
+         "measured": true,
+         "looked_at": "2026-06-10"
+        }
+       ],
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true
+      },
+      {
+       "solution_id": "compost",
+       "inputs": [
+        {
+         "name": "how",
+         "leads": true,
+         "left_open": false
+        }
+       ],
+       "milestones": [
+        {
+         "key": "heap",
+         "sentence": "heap",
+         "target": "2026-07-01",
+         "met": "",
+         "measured": true,
+         "looked_at": "2026-06-10"
+        }
+       ],
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true
+      }
+     ],
+     "work": []
+    }
+   ],
+   "now": "2026-06-15T09:00:00+00:00"
+  },
+  "expect": {
+   "eq": {
+    "priority": "heap",
+    "order": [
+     "answer:compost"
+    ],
+    "asks": [
+     "answer:compost"
+    ]
+   }
+  }
+ },
+ {
+  "id": "NXF-019",
+  "kind": "situation",
+  "area": "situation",
+  "description": "an intent with no milestone passes the priority to the next one",
+  "args": {
+   "intents": [
+    {
+     "intent_id": "garden",
+     "solutions": [
+      {
+       "solution_id": "water",
+       "inputs": [
+        {
+         "name": "how",
+         "leads": true,
+         "left_open": false
+        }
+       ],
+       "milestones": [],
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true
+      }
+     ],
+     "work": []
+    },
+    {
+     "intent_id": "boat",
+     "solutions": [
+      {
+       "solution_id": "sand",
+       "inputs": [
+        {
+         "name": "how",
+         "leads": true,
+         "left_open": false
+        }
+       ],
+       "milestones": [
+        {
+         "key": "launch",
+         "sentence": "launch",
+         "target": "",
+         "met": "",
+         "measured": true,
+         "looked_at": "2026-06-10"
+        }
+       ],
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true
+      }
+     ],
+     "work": []
+    }
+   ],
+   "now": "2026-06-15T09:00:00+00:00"
+  },
+  "expect": {
+   "eq": {
+    "priority": "launch",
+    "order": [
+     "answer:sand",
+     "answer:water"
+    ],
+    "asks": [
+     "answer:sand",
+     "answer:water"
+    ]
+   }
+  }
+ },
+ {
+  "id": "NXF-020",
+  "kind": "situation",
+  "area": "situation",
+  "description": "no milestone anywhere: the framework's order alone, and the first intent's gaps may ask",
+  "args": {
+   "intents": [
+    {
+     "intent_id": "garden",
+     "solutions": [],
+     "work": [],
+     "lacking": [
+      "ideals",
+      "solutions",
+      "problems"
+     ]
+    }
+   ],
+   "now": "2026-06-15T09:00:00+00:00"
+  },
+  "expect": {
+   "eq": {
+    "priority": "",
+    "order": [
+     "specify/problems:garden"
+    ],
+    "asks": [
+     "specify/problems:garden"
+    ]
+   }
+  }
+ },
+ {
+  "id": "NXF-021",
+  "kind": "situation",
+  "area": "situation",
+  "description": "an intent too new to be asked about its gaps",
+  "args": {
+   "intents": [
+    {
+     "intent_id": "garden",
+     "solutions": [],
+     "work": [],
+     "lacking": [
+      "problems"
+     ],
+     "settled": false
+    }
+   ],
+   "now": "2026-06-15T09:00:00+00:00"
+  },
+  "expect": {
+   "eq": {
+    "priority": "",
+    "order": [
+     "specify/problems:garden"
+    ],
+    "asks": []
+   }
+  }
+ },
+ {
+  "id": "NXF-022",
+  "kind": "situation",
+  "area": "situation",
+  "description": "everything one solution waits on is one candidate, and settings given one by one are not asked again as a whole",
+  "args": {
+   "intents": [
+    {
+     "intent_id": "garden",
+     "solutions": [
+      {
+       "solution_id": "water",
+       "inputs": [
+        {
+         "name": "how",
+         "leads": true,
+         "left_open": false
+        },
+        {
+         "name": "liters",
+         "leads": false,
+         "left_open": true
+        },
+        {
+         "name": "time",
+         "leads": false,
+         "left_open": false,
+         "held": {
+          "text": "dawn",
+          "by_owner": true,
+          "certainty": 1.0,
+          "at": "2026-06-10"
+         }
+        },
+        {
+         "name": "hose",
+         "leads": false,
+         "left_open": false
+        }
+       ],
+       "milestones": [
+        {
+         "key": "tomatoes",
+         "sentence": "tomatoes",
+         "target": "",
+         "met": "",
+         "measured": true,
+         "looked_at": "2026-06-10"
+        }
+       ],
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true
+      }
+     ],
+     "work": []
+    }
+   ],
+   "now": "2026-06-15T09:00:00+00:00"
+  },
+  "expect": {
+   "eq": {
+    "priority": "tomatoes",
+    "order": [
+     "answer:water"
+    ],
+    "asks": [
+     "answer:water"
+    ],
+    "tied": 1
+   }
+  }
+ },
+ {
+  "id": "NXF-023",
+  "kind": "situation",
+  "area": "situation",
+  "description": "an owner's sure answer rests; an unsure one is asked about after a month",
+  "args": {
+   "intents": [
+    {
+     "intent_id": "garden",
+     "solutions": [
+      {
+       "solution_id": "water",
+       "inputs": [
+        {
+         "name": "how",
+         "leads": true,
+         "left_open": false,
+         "held": {
+          "text": "at dawn",
+          "by_owner": true,
+          "certainty": 1.0,
+          "at": "2026-04-20"
+         }
+        }
+       ],
+       "milestones": [
+        {
+         "key": "tomatoes",
+         "sentence": "tomatoes",
+         "target": "",
+         "met": "",
+         "measured": true,
+         "looked_at": "2026-06-10"
+        }
+       ],
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true
+      },
+      {
+       "solution_id": "compost",
+       "inputs": [
+        {
+         "name": "how",
+         "leads": true,
+         "left_open": false,
+         "held": {
+          "text": "maybe autumn",
+          "by_owner": true,
+          "certainty": 0.25,
+          "at": "2026-04-20"
+         }
+        }
+       ],
+       "milestones": [],
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true
+      },
+      {
+       "solution_id": "prune",
+       "inputs": [
+        {
+         "name": "how",
+         "leads": true,
+         "left_open": false,
+         "held": {
+          "text": "maybe May",
+          "by_owner": true,
+          "certainty": 0.25,
+          "at": "2026-06-01"
+         }
+        }
+       ],
+       "milestones": [],
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true
+      }
+     ],
+     "work": []
+    }
+   ],
+   "now": "2026-06-15T09:00:00+00:00"
+  },
+  "expect": {
+   "eq": {
+    "priority": "tomatoes",
+    "order": [
+     "revisit:compost"
+    ],
+    "asks": [
+     "revisit:compost"
+    ]
+   }
+  }
+ },
+ {
+  "id": "NXF-024",
+  "kind": "situation",
+  "area": "situation",
+  "description": "a milestone reached since the answer was given asks about the answer again",
+  "args": {
+   "intents": [
+    {
+     "intent_id": "garden",
+     "solutions": [
+      {
+       "solution_id": "water",
+       "inputs": [
+        {
+         "name": "how",
+         "leads": true,
+         "left_open": false,
+         "held": {
+          "text": "at dawn",
+          "by_owner": true,
+          "certainty": 1.0,
+          "at": "2026-04-20"
+         }
+        }
+       ],
+       "milestones": [
+        {
+         "key": "seedlings",
+         "sentence": "seedlings",
+         "target": "",
+         "met": "2026-05-20",
+         "measured": false,
+         "looked_at": "2026-06-10"
+        },
+        {
+         "key": "tomatoes",
+         "sentence": "tomatoes",
+         "target": "",
+         "met": "",
+         "measured": true,
+         "looked_at": "2026-06-10"
+        }
+       ],
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true
+      }
+     ],
+     "work": []
+    }
+   ],
+   "now": "2026-06-15T09:00:00+00:00"
+  },
+  "expect": {
+   "eq": {
+    "priority": "tomatoes",
+    "order": [
+     "revisit:water"
+    ],
+    "asks": [
+     "revisit:water"
+    ]
+   }
+  }
+ },
+ {
+  "id": "NXF-025",
+  "kind": "situation",
+  "area": "situation",
+  "description": "a solution whose answer the serving one builds on serves the next milestone too",
+  "args": {
+   "intents": [
+    {
+     "intent_id": "garden",
+     "solutions": [
+      {
+       "solution_id": "prune",
+       "inputs": [
+        {
+         "name": "how",
+         "leads": true,
+         "left_open": false
+        }
+       ],
+       "milestones": [],
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true
+      },
+      {
+       "solution_id": "water",
+       "inputs": [
+        {
+         "name": "how",
+         "leads": true,
+         "left_open": false,
+         "held": {
+          "text": "yes",
+          "by_owner": true,
+          "certainty": 1.0,
+          "at": "2026-06-10"
+         }
+        }
+       ],
+       "milestones": [
+        {
+         "key": "tomatoes",
+         "sentence": "tomatoes",
+         "target": "",
+         "met": "",
+         "measured": true,
+         "looked_at": "2026-06-10"
+        }
+       ],
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true,
+       "builds_on": [
+        "soil"
+       ]
+      },
+      {
+       "solution_id": "soil",
+       "inputs": [
+        {
+         "name": "how",
+         "leads": true,
+         "left_open": false,
+         "held": {
+          "text": "clay",
+          "by_owner": false,
+          "certainty": 1.0,
+          "at": "2026-06-10"
+         }
+        }
+       ],
+       "milestones": [],
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true
+      }
+     ],
+     "work": []
+    }
+   ],
+   "now": "2026-06-15T09:00:00+00:00"
+  },
+  "expect": {
+   "eq": {
+    "priority": "tomatoes",
+    "order": [
+     "confirm:soil",
+     "answer:prune"
+    ],
+    "asks": [
+     "confirm:soil",
+     "answer:prune"
+    ]
+   }
+  }
+ },
+ {
+  "id": "NXF-026",
+  "kind": "situation",
+  "area": "situation",
+  "description": "a solution to take on comes after what the next milestone needs; one with a milestone is offered before one without",
+  "args": {
+   "intents": [
+    {
+     "intent_id": "garden",
+     "solutions": [
+      {
+       "solution_id": "water",
+       "inputs": [
+        {
+         "name": "how",
+         "leads": true,
+         "left_open": false
+        }
+       ],
+       "milestones": [
+        {
+         "key": "tomatoes",
+         "sentence": "tomatoes",
+         "target": "",
+         "met": "",
+         "measured": true,
+         "looked_at": "2026-06-10"
+        }
+       ],
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true
+      }
+     ],
+     "work": []
+    }
+   ],
+   "now": "2026-06-15T09:00:00+00:00",
+   "offers": [
+    {
+     "solution_id": "rest",
+     "inputs": [],
+     "milestones": [],
+     "has_metric": true,
+     "has_last_milestone": true,
+     "carried_out": true
+    },
+    {
+     "solution_id": "share",
+     "inputs": [],
+     "milestones": [
+      {
+       "key": "feast",
+       "sentence": "feast",
+       "target": "",
+       "met": "",
+       "measured": false,
+       "looked_at": "2026-06-10"
+      }
+     ],
+     "has_metric": true,
+     "has_last_milestone": true,
+     "carried_out": true
+    }
+   ]
+  },
+  "expect": {
+   "eq": {
+    "priority": "tomatoes",
+    "order": [
+     "answer:water",
+     "take_on:share"
+    ],
+    "asks": [
+     "answer:water",
+     "take_on:share"
+    ]
+   }
+  }
+ },
+ {
+  "id": "NXF-027",
+  "kind": "situation",
+  "area": "situation",
+  "description": "two questions the rules cannot tell apart are a tie",
+  "args": {
+   "intents": [
+    {
+     "intent_id": "garden",
+     "solutions": [
+      {
+       "solution_id": "water",
+       "inputs": [
+        {
+         "name": "how",
+         "leads": true,
+         "left_open": false
+        }
+       ],
+       "milestones": [
+        {
+         "key": "tomatoes",
+         "sentence": "tomatoes",
+         "target": "2026-08-01",
+         "met": "",
+         "measured": true,
+         "looked_at": "2026-06-10"
+        }
+       ],
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true
+      },
+      {
+       "solution_id": "compost",
+       "inputs": [
+        {
+         "name": "how",
+         "leads": true,
+         "left_open": false
+        }
+       ],
+       "milestones": [],
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true
+      },
+      {
+       "solution_id": "prune",
+       "inputs": [
+        {
+         "name": "how",
+         "leads": true,
+         "left_open": false
+        }
+       ],
+       "milestones": [],
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true
+      }
+     ],
+     "work": []
+    }
+   ],
+   "now": "2026-06-15T09:00:00+00:00"
+  },
+  "expect": {
+   "eq": {
+    "priority": "tomatoes",
+    "order": [
+     "answer:water",
+     "answer:compost",
+     "answer:prune"
+    ],
+    "asks": [
+     "answer:water",
+     "answer:compost",
+     "answer:prune"
+    ],
+    "tied": 1
+   }
+  }
+ },
+ {
+  "id": "NXF-028",
+  "kind": "situation",
+  "area": "situation",
+  "description": "a tie at the top is said",
+  "args": {
+   "intents": [
+    {
+     "intent_id": "garden",
+     "solutions": [
+      {
+       "solution_id": "compost",
+       "inputs": [
+        {
+         "name": "how",
+         "leads": true,
+         "left_open": false
+        }
+       ],
+       "milestones": [],
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true
+      },
+      {
+       "solution_id": "prune",
+       "inputs": [
+        {
+         "name": "how",
+         "leads": true,
+         "left_open": false
+        }
+       ],
+       "milestones": [],
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true
+      },
+      {
+       "solution_id": "water",
+       "inputs": [
+        {
+         "name": "how",
+         "leads": true,
+         "left_open": false,
+         "held": {
+          "text": "yes",
+          "by_owner": true,
+          "certainty": 1.0,
+          "at": "2026-06-10"
+         }
+        }
+       ],
+       "milestones": [
+        {
+         "key": "tomatoes",
+         "sentence": "tomatoes",
+         "target": "",
+         "met": "",
+         "measured": true,
+         "looked_at": "2026-06-10"
+        }
+       ],
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true
+      }
+     ],
+     "work": []
+    }
+   ],
+   "now": "2026-06-15T09:00:00+00:00"
+  },
+  "expect": {
+   "eq": {
+    "priority": "tomatoes",
+    "order": [
+     "answer:compost",
+     "answer:prune"
+    ],
+    "asks": [
+     "answer:compost",
+     "answer:prune"
+    ],
+    "tied": 2
+   }
+  }
+ },
+ {
+  "id": "NXF-029",
+  "kind": "situation",
+  "area": "situation",
+  "description": "today's part of a longer piece of work is what to carry on with",
+  "args": {
+   "intents": [
+    {
+     "intent_id": "garden",
+     "solutions": [
+      {
+       "solution_id": "water",
+       "inputs": [
+        {
+         "name": "how",
+         "leads": true,
+         "left_open": false,
+         "held": {
+          "text": "yes",
+          "by_owner": true,
+          "certainty": 1.0,
+          "at": "2026-06-10"
+         }
+        }
+       ],
+       "milestones": [],
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true
+      }
+     ],
+     "work": [
+      {
+       "work_id": "june",
+       "name": "june",
+       "start": "2026-06-01",
+       "end": "2026-06-30",
+       "solution_id": "water",
+       "under": "",
+       "milestone_size": true,
+       "done": false
+      },
+      {
+       "work_id": "week",
+       "name": "week",
+       "start": "2026-06-15",
+       "end": "2026-06-21",
+       "solution_id": "water",
+       "under": "june",
+       "milestone_size": false,
+       "done": false
+      },
+      {
+       "work_id": "monday",
+       "name": "monday",
+       "start": "2026-06-15",
+       "end": "2026-06-15",
+       "solution_id": "water",
+       "under": "week",
+       "milestone_size": false,
+       "done": false
+      },
+      {
+       "work_id": "sunday",
+       "name": "sunday",
+       "start": "2026-06-14",
+       "end": "2026-06-14",
+       "solution_id": "water",
+       "under": "week",
+       "milestone_size": false,
+       "done": false
+      }
+     ]
+    }
+   ],
+   "now": "2026-06-15T09:00:00+00:00"
+  },
+  "expect": {
+   "eq": {
+    "priority": "june",
+    "order": [
+     "do:monday"
+    ],
+    "asks": []
+   }
+  }
+ },
+ {
+  "id": "NXF-030",
+  "kind": "situation",
+  "area": "situation",
+  "description": "nothing is planned for the next milestone and its solution's question was never answered: the answer comes first, since the plan is made from it",
+  "args": {
+   "now": "2026-06-15T09:00:00+00:00",
+   "work_due": true,
+   "intents": [
+    {
+     "intent_id": "garden",
+     "solutions": [
+      {
+       "solution_id": "water",
+       "has_metric": true,
+       "has_last_milestone": true,
+       "inputs": [
+        {
+         "name": "how",
+         "leads": true
+        }
+       ],
+       "milestones": [
+        {
+         "key": "tomatoes",
+         "measured": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "expect": {
+   "eq": {
+    "priority": "tomatoes",
+    "order": [
+     "answer:water",
+     "specify/plan:water"
+    ],
+    "asks": [
+     "answer:water",
+     "specify/plan:water"
+    ]
+   }
+  }
+ }
+]
