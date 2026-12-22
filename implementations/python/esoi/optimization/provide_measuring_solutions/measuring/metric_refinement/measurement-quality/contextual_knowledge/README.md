@@ -30,6 +30,10 @@ Part of [Measurement Quality](../README.md)
 
 ### Top implementations of Hold knowledge in context
 
+| Implementation | Result | In use |
+|---|---|---|
+| A Context Column in knowledge.csv (`context-field`) | not measured | selected |
+
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
 **How it is scored:** **[Measure measurement quality](SPECS.md#metric-for-hold-knowledge-in-context)**. Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.

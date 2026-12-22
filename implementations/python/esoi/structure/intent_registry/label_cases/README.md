@@ -20,7 +20,7 @@ Part of [intent_registry](../README.md)
   - **[Optimized human value](../../../SPECS.md#ideal-review-by-metric):** An intent owner's most practical value may be at any part of a structure, to optimize a system's intended outcomes. An optimized structure makes it more likely for the greatest value opportunities to be at the root metric.
 - **Used by:** [Ensure structure](../../../README.md)
 - **Entry call:** No entry declared
-- **Selected implementation:** None selected
+- **Selected implementation:** **[Review sheet and corrections](SPECS.md#label-casesreview-sheet-and-corrections):** `esoi labels COMPONENT` prints the sheet, and `--correct CASE --field F --value V --why WHERE --by NAME [--apply]` or `--confirm CASE` records a person's judgement; a rerun uses it.
 - **Metric:** **[Measure the share of tries that turned out right](SPECS.md#metric-for-label-cases):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
   - **Formula:** [(measure-success-share, 1)]
   - **Measured by:**
@@ -28,6 +28,10 @@ Part of [intent_registry](../README.md)
 - Implemented by: [`implementations/python/esoi/structure/intent_registry/label_cases/labels.py`](labels.py)
 
 ### Top implementations of Label cases
+
+| Implementation | Result | In use |
+|---|---|---|
+| Review sheet and corrections (`review-sheet-and-corrections`) | not measured | selected |
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 

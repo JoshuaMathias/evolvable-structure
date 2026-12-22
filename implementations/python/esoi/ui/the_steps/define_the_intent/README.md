@@ -31,6 +31,11 @@ Part of [Follow application steps](../README.md)
 
 ### Top implementations of Define the intent
 
+| Implementation | Result | In use |
+|---|---|---|
+| Draft From the Owner's Words, Then Ask (`draft-and-ask`) | not measured | selected |
+| Start Without a Stated Intent (`do-nothing`) | not measured |  |
+
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
 **How it is scored:** **[Rate a field against its definition](SPECS.md#metric-for-define-the-intent)**. Say how well a value meets its field's definition, part by part, and what to ask for each part that fails.

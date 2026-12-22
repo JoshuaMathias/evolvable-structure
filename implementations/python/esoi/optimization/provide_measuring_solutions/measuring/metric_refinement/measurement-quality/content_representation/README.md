@@ -30,6 +30,12 @@ Part of [Measurement Quality](../README.md)
 
 ### Top implementations of Measure content representation
 
+| Implementation | Result | In use |
+|---|---|---|
+| One Measure, Medium as a Parameter (`one-measure-medium-parameter`) | not measured | selected |
+| A Measure per Medium (`measure-per-medium`) | not measured |  |
+| Separate Measures per Problem (`measure-per-problem`) | not measured |  |
+
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
 **How it is scored:** **[Measure measurement quality](SPECS.md#metric-for-measure-content-representation)**. Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.

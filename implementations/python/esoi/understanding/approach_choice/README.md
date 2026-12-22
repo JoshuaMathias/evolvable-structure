@@ -34,6 +34,10 @@ Part of [Pragmatic Understanding](../README.md)
 
 ### Top implementations of Choose approaches by likelihood
 
+| Implementation | Result | In use |
+|---|---|---|
+| Foundation Scales and Forecast (`foundation-scales`) | not measured | selected |
+
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
 **How it is scored:** **[Rate scale levels](SPECS.md#metric-for-choose-approaches-by-likelihood)**. Give people who rely on a rating scale levels they can trust to guide their decisions.

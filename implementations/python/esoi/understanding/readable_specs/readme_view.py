@@ -41,6 +41,16 @@ def vision_lines(text: str) -> List[str]:
     return [f"**Vision statement:** {clean}", ""] if clean else []
 
 
+def selected_of(registry: Registry, solution: Dict[str, str]) -> str:
+    """The implementation selected now: the ``selected`` cell, else the only implementation a solution has (one alternative is the one in use)."""
+    picked = one_line(solution.get("selected", ""))
+    if picked:
+        return picked
+    sid = solution.get("solution_id", "")
+    rows = [r for r in registry.implementations if r.get("solution_id") == sid]
+    return rows[0].get("implementation_id", "").partition(":")[2] if len(rows) == 1 else ""
+
+
 def impl_row(registry: Registry, solution_id: str, selected: str) -> Optional[Dict[str, str]]:
     """The implementation specification a ``selected`` cell names (the arm's name, its full id or its file), or None."""
     picked = one_line(selected)

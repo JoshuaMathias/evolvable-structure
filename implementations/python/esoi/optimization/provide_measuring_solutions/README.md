@@ -33,6 +33,10 @@ Part of [Pragmatic Optimization](../README.md)
 
 ### Top implementations of Provide measuring solutions
 
+| Implementation | Result | In use |
+|---|---|---|
+| Measuring Solutions (`measuring`) | not measured | selected |
+
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
 **How it is scored:** **[Check promises with scripts](SPECS.md#metric-for-provide-measuring-solutions)**. Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.

@@ -37,6 +37,11 @@ Part of [Pragmatic Understanding](../README.md)
 
 ### Top implementations of Brainstorm specifications
 
+| Implementation | Result | In use |
+|---|---|---|
+| Find, Apply, Then Propose What Is Uncovered (`propose-from-context`) | not measured | selected |
+| Decide Among What Was Named (`decide-among-what-was-named`) | not measured |  |
+
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
 **How it is scored:** **[Measure exploration yield](SPECS.md#metric-for-brainstorm-specifications)**. Ensures the effort spent exploring brings a solution promising alternatives that its contributors had not considered.

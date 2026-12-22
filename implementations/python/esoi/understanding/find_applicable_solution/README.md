@@ -30,6 +30,7 @@ Part of [Pragmatic Understanding](../README.md)
 
 ### Top implementations of Find an applicable solution
 
+
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
 **How it is scored:** **[Measure solution applicability](SPECS.md#metric-for-find-an-applicable-solution)**. Tell those about to create something whether an existing solution could already do the job.

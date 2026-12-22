@@ -36,6 +36,13 @@ Part of [ESOI Standards](../README.md)
 
 ### Top implementations of Convey framework guidance
 
+| Implementation | Result | In use |
+|---|---|---|
+| Documentation by Reader Need (`documentation-folder`) | not measured | selected |
+| Single Reference Document (`standard-document`) | not measured |  |
+| Worked Example Alone (`worked-example-repository`) | not measured |  |
+| Guided Questions (`guided-questionnaire`) | not measured |  |
+
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
 **How it is scored:** **[Measure application effort](../../SPECS.md#metric-for-apply-the-framework)**. Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.

@@ -53,6 +53,12 @@ Part of [Pragmatic Understanding](../README.md)
 
 ### Top implementations of Write specifications
 
+| Implementation | Result | In use |
+|---|---|---|
+| Rated Writing Taught by Corrections (`rate-and-rewrite`) | not measured | selected |
+| Owner Reading and Teaching (`owner-reads-every-spec`) | not measured |  |
+| Write Each Type Once, in Order (`write-once-in-order`) | not measured |  |
+
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
 **How it is scored:** **[Measure content representation](SPECS.md#metric-for-write-specifications-specification-quality)**. Measure how likely a piece of content fulfills its role of conveying its owner's meaning to its audience.

@@ -34,6 +34,10 @@ Part of [Structure Tools](../README.md)
 
 ### Top implementations of Adopt solutions defined elsewhere
 
+| Implementation | Result | In use |
+|---|---|---|
+| Reference Kept on the Specification (`reference-column`) | not measured | selected |
+
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
 **How it is scored:** **[Check answers against labels](SPECS.md#metric-for-adopt-solutions-defined-elsewhere)**. Show the people who rely on an implementation's answers how well it does on cases it has not seen.

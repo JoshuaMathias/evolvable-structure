@@ -31,6 +31,10 @@ Part of [Measure implementations on real cases](../README.md)
 
 ### Top implementations of Check promises with scripts
 
+| Implementation | Result | In use |
+|---|---|---|
+| Case Expectations in expect.py (`expect-checks`) | not measured | selected |
+
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
 **How it is scored:** **[Measure measurement quality](SPECS.md#metric-for-check-promises-with-scripts)**. Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.

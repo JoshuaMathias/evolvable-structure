@@ -33,6 +33,10 @@ Part of [Measurement Quality](../README.md)
 
 ### Top implementations of Define rating scales
 
+| Implementation | Result | In use |
+|---|---|---|
+| rating_scale.py Form Check and Rating-Quality (`defined-levels-and-rating-quality`) | not measured | selected |
+
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
 **How it is scored:** **[Rate scale levels](SPECS.md#metric-for-define-rating-scales)**. Give people who rely on a rating scale levels they can trust to guide their decisions.

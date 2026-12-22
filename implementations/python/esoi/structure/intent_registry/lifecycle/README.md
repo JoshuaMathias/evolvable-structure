@@ -21,7 +21,7 @@ Part of [intent_registry](../README.md)
   - **[Leveraged structure](../../../SPECS.md#ideal-declared-once):** Effort that builds on existing structure compounds, and effort that duplicates it divides. This holds wherever the advantages of what exists outweigh its disadvantages for the purpose at hand.
 - **Used by:** [Ensure structure](../../../README.md)
 - **Entry call:** No entry declared
-- **Selected implementation:** None selected
+- **Selected implementation:** **[Archive and repoint](SPECS.md#retire-a-specificationarchive-and-repoint):** `esoi retire ID --why TEXT [--into TARGET] [--apply]` is a dry run first and prints each link it would repoint; a retired intent is no longer offered by `esoi focus` or counted as having no parent.
 - **Metric:** **[Measure the share of tries that turned out right](SPECS.md#metric-for-retire-a-specification):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
   - **Formula:** [(measure-success-share, 1)]
   - **Measured by:**
@@ -29,6 +29,10 @@ Part of [intent_registry](../README.md)
 - Implemented by: [`implementations/python/esoi/structure/intent_registry/lifecycle/lifecycle.py`](lifecycle.py)
 
 ### Top implementations of Retire a specification
+
+| Implementation | Result | In use |
+|---|---|---|
+| Archive and repoint (`archive-and-repoint`) | not measured | selected |
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
@@ -51,7 +55,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
   - **[Optimized human value](../../../SPECS.md#ideal-review-by-metric):** An intent owner's most practical value may be at any part of a structure, to optimize a system's intended outcomes. An optimized structure makes it more likely for the greatest value opportunities to be at the root metric.
 - **Used by:** [Ensure structure](../../../README.md)
 - **Entry call:** `esoi next SOLUTION`
-- **Selected implementation:** None selected
+- **Selected implementation:** **[Owner choice](SPECS.md#override-a-selectionowner-choice):** `esoi override SOLUTION --implementation NAME --why TEXT [--apply]` is a dry run first, a person only, and prints the command that keeps the choice from being promoted over.
 - **Metric:** **[Reproduce results from kept records](SPECS.md#metric-for-override-a-selection):** Ensures a result describes the implementation as those who depend on the solution experience it, and can be produced again by anyone.
   - **Formula:** [(measure-provenance-completeness, 1)]
   - **Measured by:**
@@ -59,6 +63,10 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - Implemented by: [`implementations/python/esoi/structure/intent_registry/lifecycle/lifecycle.py`](lifecycle.py)
 
 ### Top implementations of Override a selection
+
+| Implementation | Result | In use |
+|---|---|---|
+| Owner choice (`owner-choice`) | not measured | selected |
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 

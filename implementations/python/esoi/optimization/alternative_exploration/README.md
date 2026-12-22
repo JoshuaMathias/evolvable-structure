@@ -29,6 +29,11 @@ Part of [Pragmatic Optimization](../README.md)
 
 ### Top implementations of Explore alternatives
 
+| Implementation | Result | In use |
+|---|---|---|
+| Perspectives Taken in Turn (`perspectives-in-turn`) | not measured | selected |
+| Search of What Others Have Built (`prior-work-search`) | not measured |  |
+
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
 **How it is scored:** **[Measure exploration yield](SPECS.md#metric-for-explore-alternatives)**. Ensures the effort spent exploring brings a solution promising alternatives that its contributors had not considered.

@@ -31,6 +31,11 @@ Part of [Follow application steps](../README.md)
 
 ### Top implementations of Learn ESOI
 
+| Implementation | Result | In use |
+|---|---|---|
+| Explain Just the Topic From ESOI's Text (`explain-the-topic`) | not measured | selected |
+| Show Every Template Up Front (`show-all-templates`) | not measured |  |
+
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
 **How it is scored:** **[Measure the share of tries that turned out right](SPECS.md#metric-for-learn-esoi)**. Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
@@ -52,7 +57,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
   - **[Correct first application](SPECS.md#ideal-newcomer-applies-correctly):** Whoever applies a part of ESOI for the first time applies it correctly, so what they build on is sound from the start.
 - **Used by:** [Apply the framework](../../../README.md)
 - **Entry call:** No entry declared
-- **Selected implementation:** None selected
+- **Selected implementation:** **[Ask once, then remember](SPECS.md#judge-context-sufficiencyask-then-remember):** `esoi learn TOPIC --person KEY` asks the one question, `--known --apply` records the answer in the person's record, and ESOI_JUDGE (paid unless the caller approves it) replaces the question.
 - **Metric:** **[Measure the share of tries that turned out right](SPECS.md#metric-for-judge-context-sufficiency):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
   - **Formula:** [(measure-success-share, 1)]
   - **Measured by:**
@@ -60,6 +65,10 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - Implemented by: [`implementations/python/esoi/ui/the_steps/learn_esoi/learn.py`](learn.py)
 
 ### Top implementations of Judge context sufficiency
+
+| Implementation | Result | In use |
+|---|---|---|
+| Ask once, then remember (`ask-then-remember`) | not measured | selected |
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 

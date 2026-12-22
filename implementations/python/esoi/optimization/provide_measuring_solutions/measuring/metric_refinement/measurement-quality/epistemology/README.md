@@ -34,6 +34,12 @@ Part of [Measurement Quality](../README.md)
 
 ### Top implementations of Settle what counts as evidence
 
+| Implementation | Result | In use |
+|---|---|---|
+| Value of Information from the Four Values (`value-of-information`) | not measured | selected |
+| Model-Drafted Standard, Owner Reviewed (`model-drafted-standard`) | not measured |  |
+| One House Standard (`house-standard`) | not measured |  |
+
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-settle-what-counts-as-evidence)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.

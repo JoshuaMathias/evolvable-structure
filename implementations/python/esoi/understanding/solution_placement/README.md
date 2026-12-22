@@ -32,6 +32,10 @@ Part of [Pragmatic Understanding](../README.md)
 
 ### Top implementations of Place a new solution
 
+| Implementation | Result | In use |
+|---|---|---|
+| Implementing Intent of the Match (`implementing-intent-of-match`) | not measured | selected |
+
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
 **How it is scored:** **[Measure intent fidelity](SPECS.md#metric-for-place-a-new-solution)**. Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.

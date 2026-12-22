@@ -66,7 +66,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
   - **[Leveraged structure](../../SPECS.md#ideal-declared-once):** Effort that builds on existing structure compounds, and effort that duplicates it divides. This holds wherever the advantages of what exists outweigh its disadvantages for the purpose at hand.
 - **Used by:** [Ensure structure](../../README.md)
 - **Entry call:** No entry declared
-- **Selected implementation:** None selected
+- **Selected implementation:** **[Allowlisted Python expression](SPECS.md#evaluate-a-conditionallowlisted-python-expression):** `conditions.evaluate(expression, values)` parses the expression, refuses any syntax or call outside the allowlist and any name not bound, evaluates the rest with no builtins but the pure ones, and returns the result, the names read and the findings; `evaluate_circumstance` answers the existing circumstances grammar in the same shape.
 - **Metric:** **[Measure the share of tries that turned out right](SPECS.md#metric-for-evaluate-a-condition):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
   - **Formula:** [(measure-success-share, 1)]
   - **Measured by:**
@@ -74,6 +74,10 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - Implemented by: [`implementations/python/esoi/runtime/evaluate_a_condition/conditions.py`](../../runtime/evaluate_a_condition/conditions.py)
 
 ### Top implementations of Evaluate a condition
+
+| Implementation | Result | In use |
+|---|---|---|
+| Allowlisted Python expression (`allowlisted-python-expression`) | not measured | selected |
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 

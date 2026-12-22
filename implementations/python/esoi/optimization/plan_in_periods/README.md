@@ -28,6 +28,7 @@ Part of [Pragmatic Optimization](../README.md)
 
 ### Top implementations of Plan toward a milestone in periods
 
+
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
 **How it is scored:** **[Measure the share of tries that turned out right](../SPECS.md#metric-for-plan-toward-a-milestone-in-periods)**. Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.

@@ -12,7 +12,7 @@ from typing import Dict, List, Optional
 
 from esoi.optimization.leaderboard import ranking
 from esoi.structure.intent_registry.registry import Registry, harness_arms
-from esoi.understanding.readable_specs.readme_view import View, first_sentence, one_line
+from esoi.understanding.readable_specs.readme_view import View, first_sentence, impl_row, one_line, selected_of
 
 TOP = 3
 
@@ -68,16 +68,15 @@ def section(registry: Registry, view: View, solution: Dict[str, str], unmeasured
     """The heading, table and metric note of one solution ([] when it has no metric specification at all). A solution with no recorded result is
     named in ``unmeasured`` and given no section when the caller passes that list, so a page states it once for all of them."""
     sid = solution.get("solution_id", "")
-    picked = one_line(solution.get("selected", "")).split(":")[-1].split("@")[0]
+    picked = selected_of(registry, solution).split(":")[-1].split("@")[0]
     lines: List[str] = []
     for metric in metrics_of(registry, solution)[:1]:
         arms = harness_arms(view.config, metric.get("command", "")) if view.config is not None else []
         rows = view.results.get(arms[0][0], {}) if arms else {}
         ranked = ranking.rank(rows) if rows else []
-        if not ranked and unmeasured is not None:
-            unmeasured.append(one_line(solution.get("name", "")) or sid)
-            continue
         lines += [f"{level} Top implementations of {one_line(solution.get('name', '')) or sid}", ""]
+        if not ranked:
+            lines += unmeasured_table(registry, sid, picked)
         if ranked:
             lines += ["| # | Implementation | Result | Cost per pass | In use |", "|---|---|---|---|---|"]
             for row in shown(ranked, picked):
@@ -89,7 +88,7 @@ def section(registry: Registry, view: View, solution: Dict[str, str], unmeasured
             if more > 0:
                 lines += ["", f"{more} more compared; the full list is in the results log."]
         else:
-            lines.append("*No implementation has a recorded result yet, so the choice is not backed by a measurement.*")
+            lines += ["", "*No implementation has a recorded result yet, so the choice is not backed by a measurement.*"]
         name = one_line(metric.get("name", "")) or metric.get("metric_id", "")
         if folder is not None:
             from esoi.understanding.readable_specs import readme_links
@@ -98,6 +97,19 @@ def section(registry: Registry, view: View, solution: Dict[str, str], unmeasured
         lines += ["", f"**How it is scored:** {name}." + (f" {what}" if what and what.rstrip('.') != name.rstrip('.') else ""),
                   "Result is the share of the metric's cases an implementation passes (its balanced score when it has one); "
                   "cost per pass is dollars per passing case.", ""]
+    return lines
+
+
+def unmeasured_table(registry: Registry, sid: str, picked: str) -> List[str]:
+    """The implementations of a solution with no recorded result: each with 'not measured', the selected one marked, so what is in use shows without a measurement."""
+    rows = [r for r in registry.implementations if r.get("solution_id") == sid]
+    if not rows:
+        return []
+    chosen = impl_row(registry, sid, picked)
+    lines = ["| Implementation | Result | In use |", "|---|---|---|"]
+    for r in sorted(rows, key=lambda r: r is not chosen):
+        short = r.get("implementation_id", "").partition(":")[2] or r.get("implementation_id", "")
+        lines.append(f"| {impl_name(registry, sid, short)} | not measured | {'selected' if r is chosen else ''} |")
     return lines
 
 

@@ -33,6 +33,10 @@ Part of [Measurement Quality](../README.md)
 
 ### Top implementations of Apply a measure across intents
 
+| Implementation | Result | In use |
+|---|---|---|
+| Scale Adaptation in rating_scale.py (`scale-adaptation`) | not measured | selected |
+
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
 **How it is scored:** **[Rate scale levels](SPECS.md#metric-for-apply-a-measure-across-intents)**. Give people who rely on a rating scale levels they can trust to guide their decisions.

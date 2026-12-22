@@ -31,6 +31,11 @@ Part of [ESOI Standards](../README.md)
 
 ### Top implementations of Interpret philosophy
 
+| Implementation | Result | In use |
+|---|---|---|
+| Judged Merge of a Person's Layer (`judged-merge`) | not measured | selected |
+| Author's Layer Alone (`author-layer`) | not measured |  |
+
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
 **How it is scored:** **[Measure intent fidelity](SPECS.md#metric-for-interpret-philosophy)**. Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.

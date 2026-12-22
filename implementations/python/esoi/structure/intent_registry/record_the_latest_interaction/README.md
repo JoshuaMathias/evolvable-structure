@@ -20,7 +20,7 @@ Part of [intent_registry](../README.md)
   - **[Lasting progress](../../../SPECS.md#ideal-lasting-progress):** Progress over time comes from iterating on the same things. What is changed in a way that is useful the next time accumulates, and what is done only for now is done again.
 - **Used by:** [Ensure structure](../../../README.md)
 - **Entry call:** No entry declared
-- **Selected implementation:** None selected
+- **Selected implementation:** **[File store](SPECS.md#record-the-latest-interactionfile-store):** One JSON file per person key in `esoi/interactions/`, beside the specifications and committed-optional, read and written through a small store interface (`load`, `save`, `keys`) so a deployment can name a durable store with ESOI_INTERACTION_STORE.
 - **Metric:** **[Measure the share of tries that turned out right](SPECS.md#metric-for-record-the-latest-interaction):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
   - **Formula:** [(measure-success-share, 1)]
   - **Measured by:**
@@ -28,6 +28,10 @@ Part of [intent_registry](../README.md)
 - Implemented by: [`implementations/python/esoi/structure/intent_registry/record_the_latest_interaction/interactions.py`](interactions.py)
 
 ### Top implementations of Record the latest interaction
+
+| Implementation | Result | In use |
+|---|---|---|
+| File store (`file-store`) | not measured | selected |
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 

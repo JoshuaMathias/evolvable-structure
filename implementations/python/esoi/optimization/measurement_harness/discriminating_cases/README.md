@@ -29,6 +29,11 @@ Part of [Measure implementations on real cases](../README.md)
 
 ### Top implementations of Test metrics with known-worse implementations
 
+| Implementation | Result | In use |
+|---|---|---|
+| Naive Implementations Kept beside the Cases (`broken-baselines`) | not measured | selected |
+| Automatic Small Changes (`mutation-testing`) | not measured |  |
+
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
 **How it is scored:** **[Measure metric discrimination](SPECS.md#metric-for-test-metrics-with-known-worse-implementations)**. Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.

@@ -22,13 +22,17 @@ Part of [Measure implementations on real cases](../README.md)
   - **[Faithful measurement](../../SPECS.md#ideal-faithful-measurement):** The real thing, the problem solved in the wild, is what matters. A measurement has value to the degree that what it measures is what is truly used, in the conditions of its use, and that its result moves when the real outcome does.
 - **Used by:** [Measure implementations on real cases](../README.md), [Optimize intent](../../../README.md)
 - **Entry call:** No entry declared
-- **Selected implementation:** None selected
+- **Selected implementation:** **[Each Pair Read in Both Orders](SPECS.md#pairwise-preferenceboth-orders):** Not yet built. A reader sees the two outputs for a case once in each order; an implementation wins the case only when it is preferred in both orders, and otherwise the case is a tie.
 - **Metric:** **[Measure measurement quality](SPECS.md#metric-for-prefer-outputs-pairwise):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
   - **Formula:** No formula is written yet
   - **Measured by:**
     - **[Measure measurement quality](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/README.md):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
 
 ### Top implementations of Prefer outputs pairwise
+
+| Implementation | Result | In use |
+|---|---|---|
+| Each Pair Read in Both Orders (`both-orders`) | not measured | selected |
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 

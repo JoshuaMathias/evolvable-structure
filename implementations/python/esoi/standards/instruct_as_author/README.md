@@ -27,6 +27,10 @@ Part of [ESOI Standards](../README.md)
 
 ### Top implementations of Instruct as the author
 
+| Implementation | Result | In use |
+|---|---|---|
+| The Author's SKILL.md (`authors-skill-file`) | not measured | selected |
+
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
 **How it is scored:** **[Measure intent fidelity](SPECS.md#metric-for-instruct-as-the-author)**. Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.

@@ -22,13 +22,17 @@ Part of [ESOI User Interface](../README.md)
 - **Uses:** [Specify an integrated self](README.md)
 - **Used by:** [Apply the framework](../../README.md)
 - **Entry call:** `esoi next --prompt "WORDS"`
-- **Selected implementation:** None selected
+- **Selected implementation:** **[Quest ESOI Integration](SPECS.md#start-where-owner-isquest-esoi-integration):** Quest, a product that applies ESOI, is where the owner enters. It asks the one entry question of the solution, and when the owner does not know or does not say, Life Design comes first, where the owner's top intentions are specified once through Specify an integrated self. A new intention is created as its own top-level intent with no parent. Both are interfaces of Quest over the framework's solutions, so each improves as the solutions beneath it improve.
 - **Metric:** **[Measure application effort](SPECS.md#metric-for-start-where-the-owner-is):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
   - **Formula:** [(measure-adoption-effort, 1)]
   - **Measured by:**
     - **[Measure application effort](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-adoption-effort):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
 
 ### Top implementations of Start where the owner is
+
+| Implementation | Result | In use |
+|---|---|---|
+| Quest ESOI Integration (`quest-esoi-integration`) | not measured | selected |
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
@@ -52,7 +56,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
   - **[Rooted intention](../../SPECS.md#ideal-adoptable-structure):** An intention is fulfilled through the structure beneath it. A foundation that is ready when an intention forms lets effort go to the intention itself, and where it is shared across intents it brings what was learned under the others.
 - **Used by:** [Start where the owner is](README.md), [Apply the framework](../../README.md)
 - **Entry call:** `implements`
-- **Selected implementation:** None selected
+- **Selected implementation:** **[Life design flow](SPECS.md#specify-integrated-selflife-design-flow):** Translated from the life design flow of a product that applies ESOI: one answer from the end of life, one list of everything wanted and needed, a proposal of about four top-level intents, reshaping by the person with the AI rewriting only the intents that need it, and one batch that creates the confirmed intents. The answers are kept so a changed answer resumes at the first changed step.
 - **Metric:** **[Measure intent fidelity](SPECS.md#metric-for-specify-an-integrated-self):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
   - **Formula:** [(measure-intent-fidelity, 1), (measure-intent-owner-value-efficiency, 1), (measure-adoption-effort, 1)]
   - **Measured by:**
@@ -61,6 +65,10 @@ Result is the share of the metric's cases an implementation passes (its balanced
     - **[Measure application effort](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-adoption-effort):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
 
 ### Top implementations of Specify an integrated self
+
+| Implementation | Result | In use |
+|---|---|---|
+| Life design flow (`life-design-flow`) | not measured | selected |
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 

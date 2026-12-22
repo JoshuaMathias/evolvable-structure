@@ -31,6 +31,10 @@ Part of [Compare implementations by metric](../README.md)
 
 ### Top implementations of Confirm against the parent metric
 
+| Implementation | Result | In use |
+|---|---|---|
+| A Stage That Requires the Parent at the Peer Floor (`peer-floor`) | not measured | selected |
+
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
 **How it is scored:** **[Measure measurement quality](SPECS.md#metric-for-confirm-against-the-parent-metric)**. Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.

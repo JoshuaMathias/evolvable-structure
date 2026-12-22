@@ -272,7 +272,7 @@ components, configuration = retrofit_an_existing_project(path, intent, path=path
 - **Ideals:**
   - **[Rooted intention](../implementations/python/esoi/SPECS.md#ideal-adoptable-structure):** An intention is fulfilled through the structure beneath it. A foundation that is ready when an intention forms lets effort go to the intention itself, and where it is shared across intents it brings what was learned under the others.
 - **Entry call:** No entry declared
-- **Selected implementation:** None selected
+- **Selected implementation:** **[One question with the candidates as commands](../implementations/python/esoi/SPECS.md#interpret-a-requestquestion-with-commands):** `esoi interpret --person KEY TEXT` builds the candidates from the person's open acts and `esoi focus`, calls the classifier named by ESOI_CLASSIFIER when there is one and it is allowed, and otherwise prints the question and a numbered list of exact commands.
 - **Metric:** **[Measure the share of tries that turned out right](../implementations/python/esoi/SPECS.md#metric-for-interpret-a-request):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
   - **Formula:** [(measure-success-share, 1)]
   - **Measured by:**
@@ -293,7 +293,7 @@ components, configuration = retrofit_an_existing_project(path, intent, path=path
 - **Ideals:**
   - **[Lasting progress](../implementations/python/esoi/SPECS.md#ideal-lasting-progress):** Progress over time comes from iterating on the same things. What is changed in a way that is useful the next time accumulates, and what is done only for now is done again.
 - **Entry call:** No entry declared
-- **Selected implementation:** None selected
+- **Selected implementation:** **[Link walk with recorded reviews](../implementations/python/esoi/SPECS.md#review-the-impact-of-a-changelink-walk):** `esoi affects ID [--why TEXT --apply]` follows the link columns outward to four steps, `esoi reviewed ID --of CHANGED --why TEXT --apply` closes a review, and `esoi next` returns the open review as an act.
 - **Metric:** **[Measure the share of tries that turned out right](../implementations/python/esoi/SPECS.md#metric-for-review-the-impact-of-a-change):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
   - **Formula:** [(measure-success-share, 1)]
   - **Measured by:**
@@ -314,7 +314,7 @@ components, configuration = retrofit_an_existing_project(path, intent, path=path
 - **Ideals:**
   - **[Rooted intention](../implementations/python/esoi/SPECS.md#ideal-adoptable-structure):** An intention is fulfilled through the structure beneath it. A foundation that is ready when an intention forms lets effort go to the intention itself, and where it is shared across intents it brings what was learned under the others.
 - **Entry call:** No entry declared
-- **Selected implementation:** None selected
+- **Selected implementation:** **[Paragraphs as knowledge](../implementations/python/esoi/SPECS.md#import-existing-materialparagraphs-as-knowledge):** `esoi import INTENT --from FILE [--apply]` is a dry run first and shows the paragraphs and the digest; `esoi next INTENT` then shows the material.
 - **Metric:** **[Measure application effort](../implementations/python/esoi/SPECS.md#metric-for-import-existing-material):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
   - **Formula:** [(measure-adoption-effort, 1)]
   - **Measured by:**
@@ -335,7 +335,7 @@ components, configuration = retrofit_an_existing_project(path, intent, path=path
 - **Ideals:**
   - **[Rooted intention](../implementations/python/esoi/SPECS.md#ideal-adoptable-structure):** An intention is fulfilled through the structure beneath it. A foundation that is ready when an intention forms lets effort go to the intention itself, and where it is shared across intents it brings what was learned under the others.
 - **Entry call:** No entry declared
-- **Selected implementation:** None selected
+- **Selected implementation:** **[One component per folder](../implementations/python/esoi/SPECS.md#retrofit-an-existing-projectone-component-per-folder):** `esoi retrofit PATH [--intent ID] [--apply]` is a dry run first and lists the components it would write; the next steps are `esoi intent add` and the owner's roles.
 - **Metric:** **[Measure application effort](../implementations/python/esoi/SPECS.md#metric-for-retrofit-an-existing-project):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
   - **Formula:** [(measure-adoption-effort, 1)]
   - **Measured by:**

@@ -34,6 +34,12 @@ Part of [Measurement Quality](../README.md)
 
 ### Top implementations of Set measure priorities from ideals
 
+| Implementation | Result | In use |
+|---|---|---|
+| Ideals-Derived Priorities with Certainty by Stage (`ideals-derived-priorities`) | not measured | selected |
+| Owner-Ranked Measures (`owner-ranked-measures`) | not measured |  |
+| Outcome-Fitted Priorities (`fitted-from-outcomes`) | not measured |  |
+
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-set-measure-priorities-from-ideals)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.

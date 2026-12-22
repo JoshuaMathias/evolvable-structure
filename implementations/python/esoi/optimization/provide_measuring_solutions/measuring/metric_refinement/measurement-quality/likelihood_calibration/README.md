@@ -70,6 +70,18 @@ outcome_class, share_replaced, amount_added = outcome_observation(results, later
   - **Measured by:**
     - **[Measure likelihood calibration](SPECS.md#measure-likelihood-calibration):** Ensures a metric's results are probabilities that match how often the solutions measured fulfill their role, each with its uncertainty.
 
+#### Top implementations of Calibrate likelihoods
+
+| Implementation | Result | In use |
+|---|---|---|
+| Stated Prior, Updated on Evidence (`prior-and-update`) | not measured | selected |
+| Calibration against Recorded Outcomes (`outcome-calibration`) | not measured |  |
+
+*No implementation has a recorded result yet, so the choice is not backed by a measurement.*
+
+**How it is scored:** **[Measure likelihood calibration](SPECS.md#metric-for-calibrate-likelihoods)**. Ensures a metric's results are probabilities that match how often the solutions measured fulfill their role, each with its uncertainty.
+Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
 ### [Measure likelihood calibration](SPECS.md#measure-likelihood-calibration) ([`measure-likelihood-calibration`](SPECS.md#measure-likelihood-calibration))
 
 **Purpose:** Ensures a metric's results are probabilities that match how often the solutions measured fulfill their role, each with its uncertainty.
@@ -99,16 +111,23 @@ outcome_class, share_replaced, amount_added = outcome_observation(results, later
   - **[Role reflected](../SPECS.md#ideal-role-reflected):** What a metric reports is the chance that the solution does the job its intent assigns it, and not a quantity that merely goes with it.
 - **Used by:** [Calibrate likelihoods](SPECS.md#likelihood-calibration), [Rate a measure's specification](../measure_rating/README.md)
 - **Entry call:** No entry declared
-- **Selected implementation:** None selected
+- **Selected implementation:** **[Later Actions Linked to Each Result](SPECS.md#outcome-observationlinked-actions):** Not yet built. Each result is linked to the person's next actions on it within the metric's window and classified as kept, edited, undone or asked again; the outcomes feed likelihood calibration.
 - **Metric:** **[Measure measurement quality](SPECS.md#metric-for-observe-outcomes-of-results):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
   - **Formula:** No formula is written yet
   - **Measured by:**
     - **[Measure measurement quality](../measure_measurement_quality/README.md):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
       - **Parameters:** object: the Outcome observation method as specified
 
-### Not yet measured
+#### Top implementations of Observe outcomes of results
 
-*No implementation of Calibrate likelihoods, Observe outcomes of results has a recorded result yet, so those choices are not backed by a measurement.*
+| Implementation | Result | In use |
+|---|---|---|
+| Later Actions Linked to Each Result (`linked-actions`) | not measured | selected |
+
+*No implementation has a recorded result yet, so the choice is not backed by a measurement.*
+
+**How it is scored:** **[Measure measurement quality](SPECS.md#metric-for-observe-outcomes-of-results)**. Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
+Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## One level below
 

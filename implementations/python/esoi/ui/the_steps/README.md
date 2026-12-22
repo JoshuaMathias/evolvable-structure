@@ -30,6 +30,12 @@ Part of [ESOI User Interface](../README.md)
 
 ### Top implementations of Follow application steps
 
+| Implementation | Result | In use |
+|---|---|---|
+| Complete Ordered Steps (`esoi-steps`) | not measured | selected |
+| Project Documentation Checklist (`board-checklist`) | not measured |  |
+| Every Operation as a Solution Call (AI Hub of Hubs Structure) (`ahohs-solution-calls`) | not measured |  |
+
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
 **How it is scored:** **[Measure steps followed](SPECS.md#metric-for-follow-application-steps)**. Ensures anyone applying ESOI knows their next step at every point, and arrives at a correct application without help.

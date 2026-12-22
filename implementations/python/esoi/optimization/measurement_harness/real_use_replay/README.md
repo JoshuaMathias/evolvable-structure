@@ -22,13 +22,17 @@ Part of [Measure implementations on real cases](../README.md)
   - **[Faithful measurement](../../SPECS.md#ideal-faithful-measurement):** The real thing, the problem solved in the wild, is what matters. A measurement has value to the degree that what it measures is what is truly used, in the conditions of its use, and that its result moves when the real outcome does.
 - **Used by:** [Measure implementations on real cases](../README.md), [Optimize intent](../../../README.md)
 - **Entry call:** No entry declared
-- **Selected implementation:** None selected
+- **Selected implementation:** **[Deployment Replay](SPECS.md#real-use-replayinside-the-deployment):** Not yet built. Recorded requests, tagged with what each needed, are replayed through the implementation inside the deployment and read there; only ids, tags and verdicts leave it.
 - **Metric:** **[Measure measurement quality](SPECS.md#metric-for-replay-real-use):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
   - **Formula:** No formula is written yet
   - **Measured by:**
     - **[Measure measurement quality](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/README.md):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
 
 ### Top implementations of Replay real use
+
+| Implementation | Result | In use |
+|---|---|---|
+| Deployment Replay (`inside-the-deployment`) | not measured | selected |
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 

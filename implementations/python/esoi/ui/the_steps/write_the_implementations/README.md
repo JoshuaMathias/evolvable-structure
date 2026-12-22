@@ -31,6 +31,11 @@ Part of [Follow application steps](../README.md)
 
 ### Top implementations of Write the implementations
 
+| Implementation | Result | In use |
+|---|---|---|
+| Write the Plan and an Alternative (`planned-plus-alternative`) | not measured | selected |
+| Write the Planned Implementation Only (`plan-only`) | not measured |  |
+
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
 **How it is scored:** **[Rate a field against its definition](SPECS.md#metric-for-write-the-implementations)**. Say how well a value meets its field's definition, part by part, and what to ask for each part that fails.

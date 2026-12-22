@@ -32,6 +32,11 @@ Part of [Structure Tools](../README.md)
 
 ### Top implementations of Weigh structure against its cost
 
+| Implementation | Result | In use |
+|---|---|---|
+| Written Weighing Rule (`written-weighing-rule`) | not measured | selected |
+| Measured Cost and Prevention (`measured-cost-and-catches`) | not measured |  |
+
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
 **How it is scored:** **[Measure structure return for cost](SPECS.md#metric-for-weigh-structure-against-its-cost)**. Ensures a structure returns more to those who contribute to an intent than it costs them on each change.

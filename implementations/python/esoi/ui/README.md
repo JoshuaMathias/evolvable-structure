@@ -80,7 +80,7 @@ implementations, alternatives, ready_to_measure = write_implementations(solution
 - **Uses:** [Specify an integrated self](start_where_owner_is/README.md)
 - **Used by:** [Apply the framework](../README.md)
 - **Entry call:** `esoi next --prompt "WORDS"`
-- **Selected implementation:** None selected
+- **Selected implementation:** **[Quest ESOI Integration](start_where_owner_is/SPECS.md#start-where-owner-isquest-esoi-integration):** Quest, a product that applies ESOI, is where the owner enters. It asks the one entry question of the solution, and when the owner does not know or does not say, Life Design comes first, where the owner's top intentions are specified once through Specify an integrated self. A new intention is created as its own top-level intent with no parent. Both are interfaces of Quest over the framework's solutions, so each improves as the solutions beneath it improve.
 - **Metric:** **[Measure application effort](start_where_owner_is/SPECS.md#metric-for-start-where-the-owner-is):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
   - **Formula:** [(measure-adoption-effort, 1)]
   - **Measured by:**
@@ -103,7 +103,7 @@ implementations, alternatives, ready_to_measure = write_implementations(solution
   - **[Rooted intention](../SPECS.md#ideal-adoptable-structure):** An intention is fulfilled through the structure beneath it. A foundation that is ready when an intention forms lets effort go to the intention itself, and where it is shared across intents it brings what was learned under the others.
 - **Used by:** [Start where the owner is](start_where_owner_is/README.md), [Apply the framework](../README.md)
 - **Entry call:** `implements`
-- **Selected implementation:** None selected
+- **Selected implementation:** **[Life design flow](start_where_owner_is/SPECS.md#specify-integrated-selflife-design-flow):** Translated from the life design flow of a product that applies ESOI: one answer from the end of life, one list of everything wanted and needed, a proposal of about four top-level intents, reshaping by the person with the AI rewriting only the intents that need it, and one batch that creates the confirmed intents. The answers are kept so a changed answer resumes at the first changed step.
 - **Metric:** **[Measure intent fidelity](start_where_owner_is/SPECS.md#metric-for-specify-an-integrated-self):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
   - **Formula:** [(measure-intent-fidelity, 1), (measure-intent-owner-value-efficiency, 1), (measure-adoption-effort, 1)]
   - **Measured by:**
@@ -200,7 +200,7 @@ implementations, alternatives, ready_to_measure = write_implementations(solution
   - **[Correct first application](the_steps/learn_esoi/SPECS.md#ideal-newcomer-applies-correctly):** Whoever applies a part of ESOI for the first time applies it correctly, so what they build on is sound from the start.
 - **Used by:** [Apply the framework](../README.md)
 - **Entry call:** No entry declared
-- **Selected implementation:** None selected
+- **Selected implementation:** **[Ask once, then remember](the_steps/learn_esoi/SPECS.md#judge-context-sufficiencyask-then-remember):** `esoi learn TOPIC --person KEY` asks the one question, `--known --apply` records the answer in the person's record, and ESOI_JUDGE (paid unless the caller approves it) replaces the question.
 - **Metric:** **[Measure the share of tries that turned out right](the_steps/learn_esoi/SPECS.md#metric-for-judge-context-sufficiency):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
   - **Formula:** [(measure-success-share, 1)]
   - **Measured by:**

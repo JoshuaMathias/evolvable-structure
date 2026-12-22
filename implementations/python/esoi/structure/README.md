@@ -140,7 +140,7 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
   - **[Leveraged structure](../SPECS.md#ideal-declared-once):** Effort that builds on existing structure compounds, and effort that duplicates it divides. This holds wherever the advantages of what exists outweigh its disadvantages for the purpose at hand.
 - **Used by:** [Ensure structure](../README.md)
 - **Entry call:** No entry declared
-- **Selected implementation:** None selected
+- **Selected implementation:** **[Allowlisted Python expression](intent_registry/SPECS.md#evaluate-a-conditionallowlisted-python-expression):** `conditions.evaluate(expression, values)` parses the expression, refuses any syntax or call outside the allowlist and any name not bound, evaluates the rest with no builtins but the pure ones, and returns the result, the names read and the findings; `evaluate_circumstance` answers the existing circumstances grammar in the same shape.
 - **Metric:** **[Measure the share of tries that turned out right](intent_registry/SPECS.md#metric-for-evaluate-a-condition):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
   - **Formula:** [(measure-success-share, 1)]
   - **Measured by:**
@@ -331,7 +331,7 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
   - **[Optimized human value](../SPECS.md#ideal-review-by-metric):** An intent owner's most practical value may be at any part of a structure, to optimize a system's intended outcomes. An optimized structure makes it more likely for the greatest value opportunities to be at the root metric.
 - **Used by:** [Ensure structure](../README.md)
 - **Entry call:** No entry declared
-- **Selected implementation:** None selected
+- **Selected implementation:** **[Review sheet and corrections](intent_registry/label_cases/SPECS.md#label-casesreview-sheet-and-corrections):** `esoi labels COMPONENT` prints the sheet, and `--correct CASE --field F --value V --why WHERE --by NAME [--apply]` or `--confirm CASE` records a person's judgement; a rerun uses it.
 - **Metric:** **[Measure the share of tries that turned out right](intent_registry/label_cases/SPECS.md#metric-for-label-cases):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
   - **Formula:** [(measure-success-share, 1)]
   - **Measured by:**
@@ -354,7 +354,7 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
   - **[Leveraged structure](../SPECS.md#ideal-declared-once):** Effort that builds on existing structure compounds, and effort that duplicates it divides. This holds wherever the advantages of what exists outweigh its disadvantages for the purpose at hand.
 - **Used by:** [Ensure structure](../README.md)
 - **Entry call:** No entry declared
-- **Selected implementation:** None selected
+- **Selected implementation:** **[Archive and repoint](intent_registry/lifecycle/SPECS.md#retire-a-specificationarchive-and-repoint):** `esoi retire ID --why TEXT [--into TARGET] [--apply]` is a dry run first and prints each link it would repoint; a retired intent is no longer offered by `esoi focus` or counted as having no parent.
 - **Metric:** **[Measure the share of tries that turned out right](intent_registry/lifecycle/SPECS.md#metric-for-retire-a-specification):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
   - **Formula:** [(measure-success-share, 1)]
   - **Measured by:**
@@ -376,7 +376,7 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
   - **[Optimized human value](../SPECS.md#ideal-review-by-metric):** An intent owner's most practical value may be at any part of a structure, to optimize a system's intended outcomes. An optimized structure makes it more likely for the greatest value opportunities to be at the root metric.
 - **Used by:** [Ensure structure](../README.md)
 - **Entry call:** `esoi next SOLUTION`
-- **Selected implementation:** None selected
+- **Selected implementation:** **[Owner choice](intent_registry/lifecycle/SPECS.md#override-a-selectionowner-choice):** `esoi override SOLUTION --implementation NAME --why TEXT [--apply]` is a dry run first, a person only, and prints the command that keeps the choice from being promoted over.
 - **Metric:** **[Reproduce results from kept records](intent_registry/lifecycle/SPECS.md#metric-for-override-a-selection):** Ensures a result describes the implementation as those who depend on the solution experience it, and can be produced again by anyone.
   - **Formula:** [(measure-provenance-completeness, 1)]
   - **Measured by:**
@@ -398,7 +398,7 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
   - **[Lasting progress](../SPECS.md#ideal-lasting-progress):** Progress over time comes from iterating on the same things. What is changed in a way that is useful the next time accumulates, and what is done only for now is done again.
 - **Used by:** [Ensure structure](../README.md)
 - **Entry call:** No entry declared
-- **Selected implementation:** None selected
+- **Selected implementation:** **[File store](intent_registry/record_the_latest_interaction/SPECS.md#record-the-latest-interactionfile-store):** One JSON file per person key in `esoi/interactions/`, beside the specifications and committed-optional, read and written through a small store interface (`load`, `save`, `keys`) so a deployment can name a durable store with ESOI_INTERACTION_STORE.
 - **Metric:** **[Measure the share of tries that turned out right](intent_registry/record_the_latest_interaction/SPECS.md#metric-for-record-the-latest-interaction):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
   - **Formula:** [(measure-success-share, 1)]
   - **Measured by:**
@@ -420,7 +420,7 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
   - **[Lasting progress](../SPECS.md#ideal-lasting-progress):** Progress over time comes from iterating on the same things. What is changed in a way that is useful the next time accumulates, and what is done only for now is done again.
 - **Used by:** [Ensure structure](../README.md)
 - **Entry call:** No entry declared
-- **Selected implementation:** None selected
+- **Selected implementation:** **[Recorded corrections history](intent_registry/roll_back_a_change/SPECS.md#roll-back-a-changecorrections-history):** `esoi rollback ID [--field F] [--by person] [--force] --why TEXT [--apply]` reads corrections.csv, steps further back on each use, and prints git commands (never run) where nothing is recorded.
 - **Metric:** **[Reproduce results from kept records](intent_registry/roll_back_a_change/SPECS.md#metric-for-roll-back-a-change):** Ensures a result describes the implementation as those who depend on the solution experience it, and can be produced again by anyone.
   - **Formula:** [(measure-provenance-completeness, 1)]
   - **Measured by:**

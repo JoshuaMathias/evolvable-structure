@@ -376,7 +376,7 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
   - **[Faithful measurement](SPECS.md#ideal-faithful-measurement):** The real thing, the problem solved in the wild, is what matters. A measurement has value to the degree that what it measures is what is truly used, in the conditions of its use, and that its result moves when the real outcome does.
 - **Used by:** [Measure implementations on real cases](measurement_harness/README.md), [Optimize intent](../README.md)
 - **Entry call:** No entry declared
-- **Selected implementation:** None selected
+- **Selected implementation:** **[Labelled Cases Scored against Accepted Answers](measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-checklabelled-cases):** Not yet built. Each answer is scored against its labelled case and the answers accepted for it; for an implementation that learns, labelled cases are split with a fixed seed into learn and test parts.
 - **Metric:** **[Measure measurement quality](measurement_harness/labelled_answer_check/SPECS.md#metric-for-check-answers-against-labels):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
   - **Formula:** No formula is written yet
   - **Measured by:**
@@ -400,7 +400,7 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
   - **[Faithful measurement](SPECS.md#ideal-faithful-measurement):** The real thing, the problem solved in the wild, is what matters. A measurement has value to the degree that what it measures is what is truly used, in the conditions of its use, and that its result moves when the real outcome does.
 - **Used by:** [Measure implementations on real cases](measurement_harness/README.md), [Optimize intent](../README.md)
 - **Entry call:** No entry declared
-- **Selected implementation:** None selected
+- **Selected implementation:** **[Each Pair Read in Both Orders](measurement_harness/pairwise_preference/SPECS.md#pairwise-preferenceboth-orders):** Not yet built. A reader sees the two outputs for a case once in each order; an implementation wins the case only when it is preferred in both orders, and otherwise the case is a tie.
 - **Metric:** **[Measure measurement quality](measurement_harness/pairwise_preference/SPECS.md#metric-for-prefer-outputs-pairwise):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
   - **Formula:** No formula is written yet
   - **Measured by:**
@@ -424,7 +424,7 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
   - **[Faithful measurement](SPECS.md#ideal-faithful-measurement):** The real thing, the problem solved in the wild, is what matters. A measurement has value to the degree that what it measures is what is truly used, in the conditions of its use, and that its result moves when the real outcome does.
 - **Used by:** [Measure implementations on real cases](measurement_harness/README.md), [Optimize intent](../README.md)
 - **Entry call:** No entry declared
-- **Selected implementation:** None selected
+- **Selected implementation:** **[Deployment Replay](measurement_harness/real_use_replay/SPECS.md#real-use-replayinside-the-deployment):** Not yet built. Recorded requests, tagged with what each needed, are replayed through the implementation inside the deployment and read there; only ids, tags and verdicts leave it.
 - **Metric:** **[Measure measurement quality](measurement_harness/real_use_replay/SPECS.md#metric-for-replay-real-use):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
   - **Formula:** No formula is written yet
   - **Measured by:**
@@ -448,7 +448,7 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
   - **[Faithful measurement](SPECS.md#ideal-faithful-measurement):** The real thing, the problem solved in the wild, is what matters. A measurement has value to the degree that what it measures is what is truly used, in the conditions of its use, and that its result moves when the real outcome does.
 - **Used by:** [Measure implementations on real cases](measurement_harness/README.md), [Optimize intent](../README.md)
 - **Entry call:** No entry declared
-- **Selected implementation:** None selected
+- **Selected implementation:** **[Needed and Forbidden Items Listed per Case](measurement_harness/reference_set_check/SPECS.md#reference-set-checklisted-items):** Not yet built. Each case lists its needed and forbidden items, and a returned set passes only when it holds every needed item, no forbidden item and no more than the cap.
 - **Metric:** **[Measure measurement quality](measurement_harness/reference_set_check/SPECS.md#metric-for-check-returned-sets-against-references):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
   - **Formula:** No formula is written yet
   - **Measured by:**

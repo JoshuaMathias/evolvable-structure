@@ -20,7 +20,7 @@ Part of [intent_registry](../README.md)
   - **[Lasting progress](../../../SPECS.md#ideal-lasting-progress):** Progress over time comes from iterating on the same things. What is changed in a way that is useful the next time accumulates, and what is done only for now is done again.
 - **Used by:** [Ensure structure](../../../README.md)
 - **Entry call:** No entry declared
-- **Selected implementation:** None selected
+- **Selected implementation:** **[Recorded corrections history](SPECS.md#roll-back-a-changecorrections-history):** `esoi rollback ID [--field F] [--by person] [--force] --why TEXT [--apply]` reads corrections.csv, steps further back on each use, and prints git commands (never run) where nothing is recorded.
 - **Metric:** **[Reproduce results from kept records](SPECS.md#metric-for-roll-back-a-change):** Ensures a result describes the implementation as those who depend on the solution experience it, and can be produced again by anyone.
   - **Formula:** [(measure-provenance-completeness, 1)]
   - **Measured by:**
@@ -28,6 +28,10 @@ Part of [intent_registry](../README.md)
 - Implemented by: [`implementations/python/esoi/structure/intent_registry/roll_back_a_change/rollback.py`](rollback.py)
 
 ### Top implementations of Roll back a change
+
+| Implementation | Result | In use |
+|---|---|---|
+| Recorded corrections history (`corrections-history`) | not measured | selected |
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 

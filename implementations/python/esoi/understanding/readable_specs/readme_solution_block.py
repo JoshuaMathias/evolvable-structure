@@ -13,7 +13,7 @@ from esoi.structure.intent_registry import measuring
 from esoi.structure.intent_registry.registry import Registry
 from esoi.structure.intent_registry.tables import ids
 from esoi.understanding.readable_specs import readme_links, readme_top_implementations
-from esoi.understanding.readable_specs.readme_view import View, entry_call, impl_label, impl_row, one_line
+from esoi.understanding.readable_specs.readme_view import View, entry_call, impl_label, impl_row, one_line, selected_of
 
 NO_FORMULA = "No formula is written yet"
 
@@ -25,7 +25,7 @@ def formula_of(metric: Dict[str, str]) -> str:
 
 def implementation_line(registry: Registry, view: View, folder: Path, solution: Dict[str, str]) -> str:
     """The selected implementation: bold linked name, its one-liner and the solutions it uses (links), or the plain label when it has no specification."""
-    sid, picked = solution.get("solution_id", ""), solution.get("selected", "")
+    sid, picked = solution.get("solution_id", ""), selected_of(registry, solution)
     row = impl_row(registry, sid, picked)
     if row is None:
         return f"- **Selected implementation:** {impl_label(registry, sid, picked)}"

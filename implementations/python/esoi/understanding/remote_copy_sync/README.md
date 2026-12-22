@@ -32,6 +32,11 @@ Part of [Pragmatic Understanding](../README.md)
 
 ### Top implementations of Sync remote copies
 
+| Implementation | Result | In use |
+|---|---|---|
+| Two-Way Sync through an Adapter (`adapter_sync`) | not measured | selected |
+| One-Way Export (`export_only`) | not measured |  |
+
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
 **How it is scored:** **[Check promises with scripts](SPECS.md#metric-for-sync-remote-copies)**. Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.

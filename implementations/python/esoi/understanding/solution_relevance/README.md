@@ -40,6 +40,13 @@ Part of [Pragmatic Understanding](../README.md)
 
 ### Top implementations of Identify relevant solutions
 
+| Implementation | Result | In use |
+|---|---|---|
+| Word Matches Weighted by Connections (`index_with_links`) | not measured | selected |
+| Word Matches Alone (`lexical_index`) | not measured |  |
+| AI Reading of Every Solution (`model_classifier`) | not measured |  |
+| Word Matches, then an AI (`lexical_then_model`) | not measured |  |
+
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
 **How it is scored:** **[Rate a measure's specification](../solution_consideration/SPECS.md#metric-for-consider-existing-solutions-fit)**. Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.

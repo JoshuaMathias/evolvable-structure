@@ -31,6 +31,10 @@ Part of [ESOI Runtime](../README.md)
 
 ### Top implementations of Reuse unchanged outputs
 
+| Implementation | Result | In use |
+|---|---|---|
+| Kept Outputs in a Project File (`json-file-store`) | not measured | selected |
+
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
 **How it is scored:** **[Check promises with scripts](SPECS.md#metric-for-reuse-unchanged-outputs)**. Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.

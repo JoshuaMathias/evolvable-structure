@@ -21,7 +21,7 @@ Part of [ESOI Runtime](../README.md)
   - **[Lasting progress](../../SPECS.md#ideal-lasting-progress):** Progress over time comes from iterating on the same things. What is changed in a way that is useful the next time accumulates, and what is done only for now is done again.
 - **Used by:** [Operate ESOI](../../README.md)
 - **Entry call:** No entry declared
-- **Selected implementation:** None selected
+- **Selected implementation:** **[The flow.json runner](SPECS.md#run-a-solution-flowflow-json-runner):** `esoi run-flow INTENT [--apply] [--budget calls=N]` reads the flow, shows the steps in a dry run, and with `--apply` runs them, keeps the record, stops before a call that would pass the budget, and ends a loop at its maximum with the outcome limit-reached.
 - **Metric:** **[Reproduce results from kept records](SPECS.md#metric-for-run-a-solution-flow):** Ensures a result describes the implementation as those who depend on the solution experience it, and can be produced again by anyone.
   - **Formula:** [(measure-provenance-completeness, 1)]
   - **Measured by:**
@@ -29,6 +29,10 @@ Part of [ESOI Runtime](../README.md)
 - Implemented by: [`implementations/python/esoi/ask_model_claude.py`](../../ask_model_claude.py), [`implementations/python/esoi/runtime/run_a_solution_flow/flow_run.py`](flow_run.py), [`implementations/python/esoi/runtime/run_a_solution_flow/simulated_arm.py`](simulated_arm.py)
 
 ### Top implementations of Run a solution flow
+
+| Implementation | Result | In use |
+|---|---|---|
+| The flow.json runner (`flow-json-runner`) | not measured | selected |
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 

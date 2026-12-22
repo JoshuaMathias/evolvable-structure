@@ -34,6 +34,13 @@ Part of [Measurement Quality](../README.md)
 
 ### Top implementations of Rate a measure's specification
 
+| Implementation | Result | In use |
+|---|---|---|
+| Measurement-Quality Scale (`measurement-quality-scale`) | not measured | selected |
+| Metric-Fit Scale (`metric-fit`) | not measured |  |
+| Coverage Record beside Each Rating (`coverage-record`) | not measured |  |
+| Calibrated Likelihood (`likelihood_calibration`) | not measured |  |
+
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
 **How it is scored:** **[Measure measurement quality](SPECS.md#metric-for-rate-a-measures-specification)**. Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.

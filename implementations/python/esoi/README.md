@@ -31,6 +31,10 @@ Part of [Evolvable Structure that Optimizes Intent (ESOI)](../../../esoi/README.
 
 ### Top implementations of Design the framework
 
+| Implementation | Result | In use |
+|---|---|---|
+| ESOI Standards (`standards`) | not measured | selected |
+
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
 **How it is scored:** **[Measure intent fidelity](SPECS.md#metric-for-design-the-framework)**. Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
@@ -70,6 +74,10 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - Implemented by: [`implementations/python/esoi/understanding/flow.json`](understanding/flow.json), [`implementations/python/esoi/understanding/flow.py`](understanding/flow.py), [`implementations/python/esoi/understanding/interface.py`](understanding/interface.py)
 
 ### Top implementations of Communicate intent
+
+| Implementation | Result | In use |
+|---|---|---|
+| Pragmatic Understanding (`understanding`) | not measured | selected |
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
@@ -112,6 +120,11 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ### Top implementations of Ensure structure
 
+| Implementation | Result | In use |
+|---|---|---|
+| Structure Tools (`structure`) | not measured | selected |
+| Blind agent walk of the scenarios (`blind_agent_walk`) | not measured |  |
+
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
 **How it is scored:** **[Measure evolvability](SPECS.md#metric-for-ensure-structure-evolvability)**. Ensures a structure retains the benefits of its past as its intent changes, with as little human input as possible.
@@ -145,6 +158,10 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ### Top implementations of Optimize intent
 
+| Implementation | Result | In use |
+|---|---|---|
+| Pragmatic Optimization (`optimization`) | not measured | selected |
+
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
 **How it is scored:** **[Intent owner value efficiency](SPECS.md#metric-for-optimize-intent)**. Ensures an intent owner's contributions fulfill as much of their intent as possible, for the resources they spend, through ESOI's structure.
@@ -174,6 +191,10 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - Implemented by: [`implementations/python/esoi/runtime/flow.py`](runtime/flow.py), [`implementations/python/esoi/runtime/interface.py`](runtime/interface.py)
 
 ### Top implementations of Operate ESOI
+
+| Implementation | Result | In use |
+|---|---|---|
+| ESOI Runtime (`runtime`) | not measured | selected |
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
@@ -205,6 +226,11 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ### Top implementations of Apply the framework
 
+| Implementation | Result | In use |
+|---|---|---|
+| ESOI User Interface (`ui`) | not measured | selected |
+| Documentation Applied by Hand (`documents-only`) | not measured |  |
+
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
 **How it is scored:** **[Measure application effort](SPECS.md#metric-for-apply-the-framework)**. Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
@@ -234,6 +260,10 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ### Top implementations of Understand next focus
 
+| Implementation | Result | In use |
+|---|---|---|
+| esoi next (`esoi-next`) | not measured | selected |
+
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
 **How it is scored:** **[Measure intent fidelity](SPECS.md#metric-for-understand-next-focus)**. Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
@@ -254,7 +284,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - **Ideals:**
   - **[Rooted intention](SPECS.md#ideal-adoptable-structure):** An intention is fulfilled through the structure beneath it. A foundation that is ready when an intention forms lets effort go to the intention itself, and where it is shared across intents it brings what was learned under the others.
 - **Entry call:** No entry declared
-- **Selected implementation:** None selected
+- **Selected implementation:** **[One question with the candidates as commands](SPECS.md#interpret-a-requestquestion-with-commands):** `esoi interpret --person KEY TEXT` builds the candidates from the person's open acts and `esoi focus`, calls the classifier named by ESOI_CLASSIFIER when there is one and it is allowed, and otherwise prints the question and a numbered list of exact commands.
 - **Metric:** **[Measure the share of tries that turned out right](SPECS.md#metric-for-interpret-a-request):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
   - **Formula:** [(measure-success-share, 1)]
   - **Measured by:**
@@ -262,6 +292,10 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - Implemented by: [`implementations/python/esoi/structure/intent_registry/interpret_a_request/interpret.py`](structure/intent_registry/interpret_a_request/interpret.py)
 
 ### Top implementations of Interpret a request
+
+| Implementation | Result | In use |
+|---|---|---|
+| One question with the candidates as commands (`question-with-commands`) | not measured | selected |
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
@@ -283,7 +317,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - **Ideals:**
   - **[Lasting progress](SPECS.md#ideal-lasting-progress):** Progress over time comes from iterating on the same things. What is changed in a way that is useful the next time accumulates, and what is done only for now is done again.
 - **Entry call:** No entry declared
-- **Selected implementation:** None selected
+- **Selected implementation:** **[Link walk with recorded reviews](SPECS.md#review-the-impact-of-a-changelink-walk):** `esoi affects ID [--why TEXT --apply]` follows the link columns outward to four steps, `esoi reviewed ID --of CHANGED --why TEXT --apply` closes a review, and `esoi next` returns the open review as an act.
 - **Metric:** **[Measure the share of tries that turned out right](SPECS.md#metric-for-review-the-impact-of-a-change):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
   - **Formula:** [(measure-success-share, 1)]
   - **Measured by:**
@@ -291,6 +325,10 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - Implemented by: [`implementations/python/esoi/structure/intent_registry/review_the_impact_of_a_change/trace.py`](structure/intent_registry/review_the_impact_of_a_change/trace.py)
 
 ### Top implementations of Review the impact of a change
+
+| Implementation | Result | In use |
+|---|---|---|
+| Link walk with recorded reviews (`link-walk`) | not measured | selected |
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
@@ -312,7 +350,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - **Ideals:**
   - **[Rooted intention](SPECS.md#ideal-adoptable-structure):** An intention is fulfilled through the structure beneath it. A foundation that is ready when an intention forms lets effort go to the intention itself, and where it is shared across intents it brings what was learned under the others.
 - **Entry call:** No entry declared
-- **Selected implementation:** None selected
+- **Selected implementation:** **[Paragraphs as knowledge](SPECS.md#import-existing-materialparagraphs-as-knowledge):** `esoi import INTENT --from FILE [--apply]` is a dry run first and shows the paragraphs and the digest; `esoi next INTENT` then shows the material.
 - **Metric:** **[Measure application effort](SPECS.md#metric-for-import-existing-material):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
   - **Formula:** [(measure-adoption-effort, 1)]
   - **Measured by:**
@@ -320,6 +358,10 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - Implemented by: [`implementations/python/esoi/structure/intent_registry/import_existing_material/import_material.py`](structure/intent_registry/import_existing_material/import_material.py)
 
 ### Top implementations of Import existing material
+
+| Implementation | Result | In use |
+|---|---|---|
+| Paragraphs as knowledge (`paragraphs-as-knowledge`) | not measured | selected |
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
@@ -341,7 +383,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - **Ideals:**
   - **[Rooted intention](SPECS.md#ideal-adoptable-structure):** An intention is fulfilled through the structure beneath it. A foundation that is ready when an intention forms lets effort go to the intention itself, and where it is shared across intents it brings what was learned under the others.
 - **Entry call:** No entry declared
-- **Selected implementation:** None selected
+- **Selected implementation:** **[One component per folder](SPECS.md#retrofit-an-existing-projectone-component-per-folder):** `esoi retrofit PATH [--intent ID] [--apply]` is a dry run first and lists the components it would write; the next steps are `esoi intent add` and the owner's roles.
 - **Metric:** **[Measure application effort](SPECS.md#metric-for-retrofit-an-existing-project):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
   - **Formula:** [(measure-adoption-effort, 1)]
   - **Measured by:**
@@ -349,6 +391,10 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - Implemented by: [`implementations/python/esoi/structure/intent_registry/import_existing_material/import_material.py`](structure/intent_registry/import_existing_material/import_material.py)
 
 ### Top implementations of Retrofit an existing project
+
+| Implementation | Result | In use |
+|---|---|---|
+| One component per folder (`one-component-per-folder`) | not measured | selected |
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 

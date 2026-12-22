@@ -31,6 +31,10 @@ Part of [Measure implementations on real cases](../README.md)
 
 ### Top implementations of Meter case resources
 
+| Implementation | Result | In use |
+|---|---|---|
+| Call Meter and Run Cost (`call-meter-and-run-cost`) | not measured | selected |
+
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
 **How it is scored:** **[Measure measurement quality](SPECS.md#metric-for-meter-case-resources)**. Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.

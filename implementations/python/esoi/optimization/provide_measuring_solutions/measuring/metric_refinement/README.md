@@ -34,6 +34,11 @@ Part of [Measuring Solutions](../README.md)
 
 ### Top implementations of Refine metrics toward owner value
 
+| Implementation | Result | In use |
+|---|---|---|
+| Fit Rated by the Intent Owner (`owner-rated-fit`) | not measured | selected |
+| Metrics as Solutions in a Hierarchy of Their Own (`metric-hierarchy`) | not measured |  |
+
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
 **How it is scored:** **[Prefer outputs pairwise](SPECS.md#metric-for-refine-metrics-toward-owner-value)**. Decide which of two implementations' outputs a reader prefers when outputs have no pass or fail.

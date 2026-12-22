@@ -38,6 +38,13 @@ Part of [Measure implementations on real cases](../README.md)
 
 ### Top implementations of Weigh metric parts
 
+| Implementation | Result | In use |
+|---|---|---|
+| Priorities to Weights (`priorities-to-weights`) | not measured | selected |
+| Stated Pairwise Priorities (`stated-priorities`) | not measured |  |
+| Outcome-Fitted Weights (`outcome-fitted`) | not measured |  |
+| Weights Judged by the Framework (`framework-judged`) | not measured |  |
+
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-weigh-metric-parts)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
