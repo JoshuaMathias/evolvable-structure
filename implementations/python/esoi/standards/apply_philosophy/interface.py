@@ -75,6 +75,8 @@ class ModelJudge:
         known = {a["id"] for a in held["assumptions"]}
         applied = [a for a in found.get("assumptions_applied", []) if a.get("id") in known]
         said = found.get("judgement", "")
+        if not said:
+            raise ValueError("the reply holds no judgement")     # a failed call: raising keeps it from being kept and reused as an answer
         wanted = {p["id"]: dict(p) for p in prior}
         used = [wanted[i] for i in found.get("earlier_applied", []) if i in wanted]
         return {"earlier_applied": used, "judgement": (said if isinstance(said, str) else json.dumps(said, ensure_ascii=False)).strip(), "assumptions_applied": applied}

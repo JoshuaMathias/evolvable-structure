@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 0.19.2 (2026-12-21)
+
+Skill commit 21a7339, template version 13.
+
+- Fix: Apply philosophy kept a reply that held no judgement and reused it as the answer, so a retry never asked again. Such a reply is now a failed call.
+
 ## 0.19.1 (2026-12-21)
 
 Skill commit 21a7339, template version 13.
