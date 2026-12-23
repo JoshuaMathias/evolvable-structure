@@ -27,6 +27,7 @@ Steps for a task you already know you want to do.
 - [Apply ESOI with the Python tools](how-to/apply-with-tools.md)
 - [Measure structure quality](how-to/measure-structure-quality.md): `esoi structure-quality` at stage one and two, comparing two structures, how to read the report, the rules S54 to S59, and tightening budgets.
 - [Judge whether a change enables progress over time](how-to/judge-structure-fit.md): how the thirteen principles became free checks and two questions, the brief, the levels, and settling a near tie.
+- [Tell whoever makes a change what it will be judged by](how-to/judge-a-change.md): whose solution its files are, the rules routed to the lines written, and the measures its tags call for.
 - [Judge a screen before anyone is shown it](how-to/judge-a-screen.md): three questions asked of its pictures, and a commit check that a changed screen has a current passing rating.
 - [Set the interpretive framework once](how-to/set-the-interpretive-framework.md): where the philosophy and assumptions are set (the caller's layer, else the project's, else the author's), how a call carries them, and how a changed assumption makes dependent judgements recompute.
 - [Migrate to intents](how-to/migrate-to-intents.md): from the two-level overall layout.

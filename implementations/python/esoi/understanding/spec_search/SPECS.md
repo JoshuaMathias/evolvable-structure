@@ -62,7 +62,7 @@
 
 ### spec-search
 
-<!-- esoi-base: name=d49afa6f approach=b80a9a60 purpose=32b4bdc0 description=b4a396bc out_of_scope=a6f30068 measures_of_success=8df78740 milestones=f2cf8ef5 knowledge=e6d222e1 parameters=961a60ce inputs=27be7bdc outputs=ead4fde8 effects=903ea500 usage_notes=f5f1da72 application_question=54cf16a2 problem_ids=ddd843de ideal_ids=bb10f9da metric_ids=19500e18 interface_name=24193290 implementations=969b3a17 selected=969b3a17 authoritative_metric_id=19500e18 milestones_sentence=582a6dd6 -->
+<!-- esoi-base: name=d49afa6f approach=b80a9a60 purpose=32b4bdc0 description=b4a396bc out_of_scope=a6f30068 measures_of_success=8df78740 milestones=f2cf8ef5 knowledge=e6d222e1 parameters=961a60ce inputs=5f1371a7 outputs=ead4fde8 effects=903ea500 usage_notes=7a1b9715 application_question=54cf16a2 problem_ids=ddd843de ideal_ids=bb10f9da metric_ids=19500e18 interface_name=24193290 implementations=969b3a17 selected=969b3a17 authoritative_metric_id=19500e18 milestones_sentence=582a6dd6 -->
 
 > Chosen now: [Staged Search with a Confidence Gate](#spec-searchlexical-vector-gated) (it is the one selected and it leads the metric, 6 of 6 cases).
 
@@ -94,13 +94,13 @@
 
 **Parameters:** result_count (How many specifications are returned), connections (Whether what they connect to is brought along and of which kinds), tags (Tags to narrow by)
 
-**Inputs:** task (A task in its own words), specifications (The intent's specifications), adopted_finder (The implementation of Find an applicable solution the repository adopts, which the search names as missing when there is none), own_ranking (Optionally, the intent's own ranking by meaning and judge)
+**Inputs:** task (A task in its own words), specifications (The intent's specifications), adopted_finder (The implementation of Find an applicable solution the repository adopts, which the search names as missing when there is none), own_ranking (Optionally, the intent's own ranking by meaning and judge), changed_files (In place of a task, the files of a change and the lines written to them, for which it returns whose solution they are, the rules routed to them and the measures their tags call for)
 
 **Outputs:** relevant_specifications (The specifications that bear on the task, best first, each with what it connects to), nothing_relevant_indication (An indication when nothing bears on the task)
 
 **Effects:** None.
 
-**Usage notes:** Use at the start of a task, and again when the task changes.
+**Usage notes:** Use at the start of a task, and again when the task changes. For a change of files, change_selection.select answers with no model.
 
 **Application question:** What task are you beginning, and how many of the specifications that bear on it do you want to read?
 

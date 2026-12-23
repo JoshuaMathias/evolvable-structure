@@ -42,6 +42,7 @@ The field that makes tag matching work is the tag's row in `docs/standards/tags.
 | `mitigates` | id of the problem in the repository's specifications | keeps a tag a risk and never a topic |
 | `meaning` | one sentence starting "Risk of ... because ..." | what the tag protects, in the words of the failure |
 | `keywords` | `;`-separated task-language words and synonyms | `for-task` matching before code exists |
+| `measuring_solution_ids` | optional, the measuring solutions a change with this risk is judged by | [judging a change](judge-a-change.md) |
 
 Keep an umbrella tag (such as `low-quality-code`) to a keyword that rarely occurs, or it matches every task. When a standard
 is missed or shown in vain, the fix is a keyword, a `When:` regex or a path, and the miss becomes a labelled case (task or
@@ -68,19 +69,19 @@ not the index.
 
 `python -m esoi.understanding.spec_search.standards_nav check-staged <repo>` runs every `Check:` line over the lines the staged change adds. Old code
 is never flagged, so a repository with a long history adopts a standard without a waiver per old violation. It exits 1 on a
-finding; a hook on `git commit` turns that into a block. Four kinds of check exist: `regex:` over added lines,
+finding; a hook on `git commit` turns that into a block. Five kinds of check exist: `regex:` over added lines,
 `undecorated-def` (a top-level function with no decorator in a module that should hold handlers only),
 `general-logic:<packages>` (a new module of functions that imports none of the project's own packages, or an added function that
 ranks without using them: it would serve any project, so it belongs in the layer that others can use, see
-[what belongs where](../explanation/what-belongs-where.md)), and `needs-test:<glob>` (a change under the paths with no staged file
-matching the glob). `general-logic` reads structure only: a general rule that takes the project's own types passes unseen.
+[what belongs where](../explanation/what-belongs-where.md)), `needs-test:<glob>` (a change under the paths with no staged file
+matching the glob), and `rated:<folder>` (a changed screen with no current passing rating, see [judge a screen](judge-a-screen.md)). `general-logic` reads structure only: a general rule that takes the project's own types passes unseen.
 
 `python -m esoi.understanding.spec_search.standards_nav check-tree <standard> [repo]` reads one standard over the whole repository, old code included, and
 prints the share of files that meet it. It is a measure of the distance left, never a gate.
 
 `python -m esoi.understanding.spec_search.standards_nav install-hook [repo]` writes a `pre-commit` hook where git looks for hooks (it honours
 `core.hooksPath` and never overwrites another hook). It blocks on findings and, when there are none, lists the rules for
-the staged files that have no automatic check so the author confirms them by hand. It does nothing when esoi is not
+the staged lines that have no automatic check so the author confirms them by hand. It does nothing when esoi is not
 importable, so a server checkout still commits.
 
 A finding is waived at its line with `standards-waive: <standard id> <reason of three or more words>`. The reason stays in

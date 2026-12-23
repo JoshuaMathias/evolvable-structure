@@ -164,6 +164,7 @@ class Tag:
     mitigates: str     # the id of the problem in the repository's specifications that the tag is a handle on
     meaning: str       # "Risk of X because Y", one sentence
     keywords: Tuple[str, ...]   # task-language words that suggest the risk, for matching before any code exists
+    measures: Tuple[str, ...] = ()   # the measuring solutions a change with this risk is judged by
 
 
 def load_tags(root: Path) -> Dict[str, Tag]:
@@ -175,7 +176,8 @@ def load_tags(root: Path) -> Dict[str, Tag]:
     with path.open(newline="", encoding="utf-8") as handle:
         rows = list(csv.DictReader(handle))
     return {r["tag"]: Tag(r["tag"], r.get("mitigates", ""), r.get("meaning", ""),
-                          tuple(w.strip().lower() for w in (r.get("keywords") or "").split(";") if w.strip())) for r in rows}
+                          tuple(w.strip().lower() for w in (r.get("keywords") or "").split(";") if w.strip()),
+                          listed(r.get("measuring_solution_ids") or "", ";")) for r in rows}
 
 
 WORD = re.compile(r"[a-z][a-z0-9-]+")

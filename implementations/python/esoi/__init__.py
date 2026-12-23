@@ -237,6 +237,10 @@ NAMESPACES: Dict[str, Dict[str, Tuple[str, ...]]] = {
     "next_focus": {
         "esoi.optimization.keep_metric_record.next_focus": ('Candidate', 'Held', 'Input', 'IntentHeld', 'LACKS', 'Match', 'NextFocus', 'Priority', 'Reach', 'STEPS', 'Situation', 'SolutionInUse', 'Work', 'in_order', 'may_interrupt', 'next_focus', 'next_priority', 'offered', 'of_project', 'situation', 'tied'),
     },
+    "change_quality": {
+        "esoi.optimization.provide_measuring_solutions.measuring.change_quality.interface": ('BROKEN', 'HOLDS', 'NOT_SHOWN', 'Reading', 'Verdict', 'prompt', 'read', 'together'),
+        "esoi.understanding.spec_search.change_selection": ('Owner', 'Rule', 'Selection', 'select', 'written'),
+    },
     "screen_quality": {
         "esoi.optimization.provide_measuring_solutions.measuring.screen_quality.interface": ('Brief', 'Frame', 'Look', 'Rating', 'prompt', 'rate', 'rating', 'read'),
     },

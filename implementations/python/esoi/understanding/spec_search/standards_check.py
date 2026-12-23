@@ -241,11 +241,14 @@ def unchecked(root: Path) -> List[Standard]:
 
 
 def advisory(root: Path) -> str:
-    rules = unchecked(root)
-    if not rules:
+    """The rules that apply to the staged lines and that no check runs, each named: a standard that routes to many rules lists those it routes here."""
+    from esoi.understanding.spec_search import change_selection
+    files = {s.file for s in unchecked(root)}
+    if not files:
         return ""
-    return "\n".join(["Rules for this change with no automatic check (confirm each by hand before committing):",
-                      *[f"  - [{', '.join(s.tags)}] {s.rule} ({s.file})" for s in rules]])
+    staged = sorted(added_lines(git(root, "diff", "--cached", "-U0", "--no-color", "--diff-filter=ACMR")))
+    rules = [r for r in change_selection.select(root, staged, change_selection.written(root, staged=True)).rules if r.file in files]
+    return "\n".join(["Rules for this change with no automatic check (confirm each by hand before committing):", *[f"  - {r.id}: {r.rule} ({r.file})" for r in rules]]) if rules else ""
 
 
 def report(findings: List[Finding]) -> str:

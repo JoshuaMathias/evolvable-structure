@@ -19,7 +19,7 @@ Part of [Measuring Solutions](../README.md)
 - **Ideals:**
   - **[Self-explaining screens](SPECS.md#ideal-screen-explains-itself):** A screen is good when the person it is for understands it without the person who made it.
 - **Uses:** [Define rating scales](../metric_refinement/measurement-quality/rating_scales/README.md)
-- **Used by:** [Provide measuring solutions](../../README.md)
+- **Used by:** [Measure change quality](../change_quality/README.md), [Provide measuring solutions](../../README.md)
 - **Entry call:** `esoi.run("measure-screen-quality", ...)`
 - **Selected implementation:** **[Look First, Then Rate](SPECS.md#measure-screen-qualitylook-first-then-rate):** One call to a strong model that can see. It first answers as the person, from the pictures, and lists what it could not explain and what is said more than once. Then it rates the three questions with every level defined, told that small faults are normal and that a failing level needs a fault most people would trip on.
 - **Metric:** **[Check answers against labels](SPECS.md#metric-for-measure-screen-quality):** Show the people who rely on an implementation's answers how well it does on cases it has not seen.

@@ -191,3 +191,4 @@ Edit the CSV, never this file. The rules are listed by `esoi rules`.
 | Structure Fit Cases | `eval-measure-structure-fit` | evaluation | Mistakes of structure, the changes that mended them and sound changes, each as a brief. | measure-structure-fit |
 | Screen Quality | `screen-quality` | tools | The three questions asked of a screen's pictures, and the record that says whether a changed screen has a current passing rating. | measure-screen-quality |
 | Screen Quality Scale | `screen-quality-scale` | core | The wording of the screen-quality scale, kept in one place. | measure-screen-quality, rating-scales |
+| Change Quality | `change-quality` | tools | Whether a change holds the rules that apply to it, with the measures its tags call for. | measure-change-quality |

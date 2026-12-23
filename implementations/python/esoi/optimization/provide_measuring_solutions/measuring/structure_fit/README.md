@@ -19,7 +19,7 @@ Part of [Measuring Solutions](../README.md)
 - **Ideals:**
   - **[Foresighted measurement](SPECS.md#ideal-metric-sees-the-next-change):** A result is worth more when the next one can be built on it, and a measure that sees only the first rewards work that has to be done again.
 - **Uses:** [Define rating scales](../metric_refinement/measurement-quality/rating_scales/README.md), [Check the structure rules](../../../../structure/structure_check/README.md)
-- **Used by:** [Provide measuring solutions](../../README.md)
+- **Used by:** [Measure change quality](../change_quality/README.md), [Provide measuring solutions](../../README.md)
 - **Entry call:** `esoi.run("measure-structure-fit", ...)`
 - **Selected implementation:** **[Two Questions in One Reading](SPECS.md#measure-structure-fittwo-questions-one-call):** A table says how each of the thirteen principles is applied: by rules the structure check already runs, by the ratings of metrics and specifications that already exist, or by one of two questions, Belongs and Builds. Free checks come first and a brief that lacks a part is not rated. Both questions are asked in one short prompt that says what each level means in a few words. The number orders by Belongs, and by Builds only among equals.
 - **Metric:** **[Check answers against labels](SPECS.md#metric-for-measure-structure-fit):** Show the people who rely on an implementation's answers how well it does on cases it has not seen.

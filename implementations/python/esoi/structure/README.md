@@ -203,7 +203,7 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
   - **[Evident purpose](SPECS.md#ideal-purposeful-code):** Whatever exists in a structure exists to serve a solution, and its purpose stays evident for as long as it exists. What serves no solution takes attention that the rest deserves.
   - **[Understood intent](../SPECS.md#ideal-explicit-intent):** An intention is fulfilled only to the degree that it is understood by those who carry it out, and it is understood only where its specification is precise, efficient and clear together.
 - **Uses:** [Hold intent specifications](intent_registry/README.md)
-- **Used by:** [Check the structure rules](structure_check/README.md), [Ensure structure](../README.md)
+- **Used by:** [Check the structure rules](structure_check/README.md), [Measure change quality](../optimization/provide_measuring_solutions/measuring/change_quality/README.md), [Ensure structure](../README.md)
 - **Entry call:** `esoi.run("ownership-map", '.')`
 - **Selected implementation:** **[Written List of Groups](ownership_map/SPECS.md#ownership-mapcomponent-rows):** One list names every group of parts as a component: the files it holds, by pattern, and the solutions it serves. On each change every file is matched to exactly one component, and a file matched by none or by two, a component that serves no solution, and a pattern that no file matches are each reported. An index of components is generated from the list for readers.
 - **Metric:** **[Measure implementations on real cases](ownership_map/SPECS.md#metric-for-map-parts-to-purposes):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
