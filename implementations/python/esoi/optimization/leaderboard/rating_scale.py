@@ -36,7 +36,7 @@ values stay comparable and no description written for one rating is applied to a
 
 The same parts can be rows of a CSV (``value,meaning``: ``construct``, ``object``, ... or a number). ``default`` is ESOI's scale for a
 "How likely would ..." question about an implementation's specification (``DEFAULT_SPEC``); ``metric-fit`` is the scale for a metric's metric
-(``METRIC_FIT_SPEC``); ``specification-quality`` is the root scale for any specification (``SPECIFICATION_QUALITY_SPEC``); ``content-quality`` is the root foundation for content in any medium (``CONTENT_QUALITY_SPEC``), ``writing-quality`` builds on it (``WRITING_QUALITY_SPEC``) and ``specification-quality`` builds on ``writing-quality``; a second hierarchy is for effective measurement: ``measurement-quality`` (``MEASUREMENT_QUALITY_SPEC``: validity, reliability, economy of a measure) is its root and ``rating-quality`` (``RATING_QUALITY_SPEC``) builds on it to judge a rating scale only (``rate_scale`` rates one); ``metric-fit`` belongs under ``measurement-quality`` and moves there when it is re-rated on five levels (its four levels already have recorded ratings, and values are fixed along a chain); a third hierarchy is for applying ESOI: ``critical-thinking`` (``CRITICAL_THINKING_SPEC``: Evidence read in the intent's context, and Perspectives, each base level a stated degree of likelihood that a judgement holds) is its root and ``approach-choice`` (``APPROACH_CHOICE_SPEC``: Effectiveness, Perspectives and the Skill of whatever carries the approach) builds on it for choosing an intent's solutions, its weighted levels combined by ``approach_forecast`` into one forecast that recorded outcomes test; ``certainty`` is the scale for how settled a person's own answer to an Application Question is (``CERTAINTY_SPEC``, one rating per answer, no questions of its own; ``by_priority`` orders answers lowest certainty first); ``structure-fit`` is the foundation for how well a change serves progress over time (``structure_fit_scale``). ``named_scale(name)`` returns a named scale to an adopter. A named scale may add parts after it (``default; pass: 0.75``). Every part not recognised is refused, as are duplicate values: a scale is read exactly or not at all.
+(``METRIC_FIT_SPEC``); ``specification-quality`` is the root scale for any specification (``SPECIFICATION_QUALITY_SPEC``); ``content-quality`` is the root foundation for content in any medium (``CONTENT_QUALITY_SPEC``), ``writing-quality`` builds on it (``WRITING_QUALITY_SPEC``), ``specification-quality`` builds on ``writing-quality``, and ``screen-quality`` builds on ``content-quality`` for one screen of an interface (``screen_quality_scale``); a second hierarchy is for effective measurement: ``measurement-quality`` (``MEASUREMENT_QUALITY_SPEC``: validity, reliability, economy of a measure) is its root and ``rating-quality`` (``RATING_QUALITY_SPEC``) builds on it to judge a rating scale only (``rate_scale`` rates one); ``metric-fit`` belongs under ``measurement-quality`` and moves there when it is re-rated on five levels (its four levels already have recorded ratings, and values are fixed along a chain); a third hierarchy is for applying ESOI: ``critical-thinking`` (``CRITICAL_THINKING_SPEC``: Evidence read in the intent's context, and Perspectives, each base level a stated degree of likelihood that a judgement holds) is its root and ``approach-choice`` (``APPROACH_CHOICE_SPEC``: Effectiveness, Perspectives and the Skill of whatever carries the approach) builds on it for choosing an intent's solutions, its weighted levels combined by ``approach_forecast`` into one forecast that recorded outcomes test; ``certainty`` is the scale for how settled a person's own answer to an Application Question is (``CERTAINTY_SPEC``, one rating per answer, no questions of its own; ``by_priority`` orders answers lowest certainty first); ``structure-fit`` is the foundation for how well a change serves progress over time (``structure_fit_scale``). ``named_scale(name)`` returns a named scale to an adopter. A named scale may add parts after it (``default; pass: 0.75``). Every part not recognised is refused, as are duplicate values: a scale is read exactly or not at all.
 
 Building on a foundation scale (``FOUNDATION_SCALES``, today ``content-quality``, ``writing-quality``, ``measurement-quality``, ``rating-quality``, ``critical-thinking`` and ``structure-fit``; the owner, 2026-12-15: a general content-quality metric is the
 reusable base, the chain being content-quality, then writing-quality, then specification-quality, because the three areas (precision, efficiency, clarity) do not depend on words, and "every application of the metric should specify its own version of meaning for each rating value"): a scale text that starts
@@ -70,6 +70,7 @@ from pathlib import Path
 from typing import Dict, List, Optional, Sequence, Tuple
 
 from esoi.optimization.leaderboard.stats import CONFIDENCE
+from esoi.optimization.leaderboard.screen_quality_scale import SCREEN_QUALITY_SPEC
 from esoi.optimization.leaderboard.structure_fit_scale import STRUCTURE_FIT_SPEC
 
 DEFAULT_NAME = "default"
@@ -83,6 +84,7 @@ RATING_QUALITY_NAME = "rating-quality"
 CRITICAL_THINKING_NAME = "critical-thinking"
 APPROACH_CHOICE_NAME = "approach-choice"
 STRUCTURE_FIT_NAME = "structure-fit"
+SCREEN_QUALITY_NAME = "screen-quality"
 FOUNDATION_SCALES = {CONTENT_QUALITY_NAME, WRITING_QUALITY_NAME, MEASUREMENT_QUALITY_NAME, RATING_QUALITY_NAME, CRITICAL_THINKING_NAME, STRUCTURE_FIT_NAME}   # reusable bases: a scale that starts with one builds on it, replacing its parts with its own
 NOT_APPLICABLE = "n/a"
 NUMBER = re.compile(r"^-?\d+(?:\.\d+)?$")
@@ -372,7 +374,7 @@ NAMED = {DEFAULT_NAME: DEFAULT_SPEC, METRIC_FIT_NAME: METRIC_FIT_SPEC, CONTENT_Q
          WRITING_QUALITY_NAME: WRITING_QUALITY_SPEC, MEASUREMENT_QUALITY_NAME: MEASUREMENT_QUALITY_SPEC, RATING_QUALITY_NAME: RATING_QUALITY_SPEC,
          SPECIFICATION_QUALITY_NAME: SPECIFICATION_QUALITY_SPEC, CERTAINTY_NAME: CERTAINTY_SPEC,
          CRITICAL_THINKING_NAME: CRITICAL_THINKING_SPEC, APPROACH_CHOICE_NAME: APPROACH_CHOICE_SPEC,
-         STRUCTURE_FIT_NAME: STRUCTURE_FIT_SPEC}
+         STRUCTURE_FIT_NAME: STRUCTURE_FIT_SPEC, SCREEN_QUALITY_NAME: SCREEN_QUALITY_SPEC}
 
 
 class ScaleError(ValueError):

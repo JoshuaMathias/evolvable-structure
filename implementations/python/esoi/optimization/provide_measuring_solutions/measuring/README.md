@@ -42,6 +42,7 @@ measure_structure_completeness()
 measure_by_agent_trial()
 measure_by_perspective(perspective=perspective, holder=holder)
 owner_rating, ordering_disagreements = metric_refinement(metric_specification, solution_specification, ordered_implementations, metric=metric, rating_scale=rating_scale)
+understood, arranged, worded, passed, says, mend = measure_screen_quality(person, purpose, opened_by, frames, rules=rules, model=model, draws=draws, redraws=redraws)
 belongs, builds, score, passed = measure_structure_fit(change, solution, next_priority, exists, places=places, words=words)
 ```
 
@@ -50,11 +51,13 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 **Problems**
 
 - **[Measure restated per metric](SPECS.md#prob-measure-restated-per-metric):** A metric that needs a measure writes one of its own, so the same measure exists several times with fixed parameters and each copy is improved alone.
+- **[A screen that passes and confuses](screen_quality/SPECS.md#prob-screen-passes-and-confuses):** A screen can follow every written rule and pass every script while the person who meets it cannot tell what it is, why it is there or what it wants.
 - **[Progress lost behind a good result](structure_fit/SPECS.md#prob-metric-blind-to-structure):** A metric reads what an implementation does now, so work that passes can sit in the wrong place, repeat what exists or have to be redone for the next change, and nothing in its result shows it.
 
 **Ideals**
 
 - **[Measure defined once](SPECS.md#ideal-measure-defined-once):** A way of measuring has one definition wherever it is used, and each metric that uses it gives only its own parameters.
+- **[Self-explaining screens](screen_quality/SPECS.md#ideal-screen-explains-itself):** A screen is good when the person it is for understands it without the person who made it.
 - **[Foresighted measurement](structure_fit/SPECS.md#ideal-metric-sees-the-next-change):** A result is worth more when the next one can be built on it, and a measure that sees only the first rewards work that has to be done again.
 
 ## Solutions
@@ -352,6 +355,30 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
     - **[Prefer outputs pairwise](../../measurement_harness/pairwise_preference/README.md):** Decide which of two implementations' outputs a reader prefers when outputs have no pass or fail.
       - **Parameters:** Criterion: which implementation the intent owner values more. Cases: pairs of implementations of one solution. Reader: the intent owner, judging each pair directly. Repeat sample: pairs the owner judges again, to count their agreement with themselves. The share of pairs the metric orders as the owner did is the result. Was the solution Owner representation (measure-owner-representation), now only these parameters. Purpose: Ensures a metric orders implementations as its intent owner would, so that what is optimized is what the owner values. Approach: Have the intent owner judge pairs of implementations directly, and count the pairs the metric orders as the owner did. Measures of success: The share of pairs the metric orders as the owner does, over all pairs judged, and the agreement of the owner with themselves when they judge the same pair again. Limitations: The owner's direct judgement is limited by what they can observe of an implementation, so a metric can be right where the owner is mistaken. Direct judgement costs the owner's attention, so only a sample of pairs is ever judged. A value the owner holds goes unseen where no two compared implementations differ in it.
 
+### [Measure screen quality](screen_quality/README.md) ([`measure-screen-quality`](screen_quality/SPECS.md#measure-screen-quality))
+
+**Purpose:** Ensures a screen makes sense to the person who meets it before its owner or anyone else is shown it.
+
+**Approach:** Look at each changed screen as the person who meets it for the first time and then as an expert designer, and let no single weakness hide behind the rest.
+
+**Application question:** Who meets this screen, and what happened just before it appeared?
+
+**Out of scope:** Whether the screen works. Whether the work sits in the right place in a structure. Motion, sound and use over time.
+
+- **Problems:**
+  - **[A screen that passes and confuses](screen_quality/SPECS.md#prob-screen-passes-and-confuses):** A screen can follow every written rule and pass every script while the person who meets it cannot tell what it is, why it is there or what it wants.
+- **Ideals:**
+  - **[Self-explaining screens](screen_quality/SPECS.md#ideal-screen-explains-itself):** A screen is good when the person it is for understands it without the person who made it.
+- **Uses:** [Define rating scales](metric_refinement/measurement-quality/rating_scales/README.md), `implementations/python/esoi/optimization/provide_measuring_solutions/measuring/screen_quality/interface.py::rating_only_prompt`
+- **Used by:** [Provide measuring solutions](../README.md)
+- **Entry call:** `esoi.run("measure-screen-quality", ...)`
+- **Selected implementation:** **[Look First, Then Rate](screen_quality/SPECS.md#measure-screen-qualitylook-first-then-rate):** One call to a strong model that can see. It first answers as the person, from the pictures, and lists what it could not explain and what is said more than once. Then it rates the three questions with every level defined, told that small faults are normal and that a failing level needs a fault most people would trip on.
+- **Metric:** **[Check answers against labels](screen_quality/SPECS.md#metric-for-measure-screen-quality):** Show the people who rely on an implementation's answers how well it does on cases it has not seen.
+  - **Formula:** [(labelled-answer-check, 1)]
+  - **Measured by:**
+    - **[Check answers against labels](../../measurement_harness/labelled_answer_check/README.md):** Show the people who rely on an implementation's answers how well it does on cases it has not seen.
+      - **Parameters:** Labelled cases: pictures of screens with a brief. Accepted answers: whether the screen passes, and for a planted fault which question finds it. Limits: a public page is called sound because many people use it, not because anyone proved it.
+
 ### [Measure structure fit](structure_fit/README.md) ([`measure-structure-fit`](structure_fit/SPECS.md#measure-structure-fit))
 
 **Purpose:** Ensures a metric prefers the work that later progress can build on.
@@ -401,11 +428,12 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - **[Measure structure completeness](SPECS.md#measure-structure-completeness)**: Ensures everything people can do through a structure has a named handler at every step, with nothing ambiguous or contradictory.
 - **[Measure by an agent trial](SPECS.md#measure-by-agent-trial)**: Ensures a trial that an AI can carry out is handed to one, with a fixed result form that is validated.
 - **[Measure from a perspective](SPECS.md#measure-by-perspective)**: Ensures everyone who applies a measuring solution is told from which perspective and by whom.
+- **[Measure screen quality](screen_quality/README.md)** (solution with implementations and parts below it): Ensures a screen makes sense to the person who meets it before its owner or anyone else is shown it.
 - **[Measure structure fit](structure_fit/README.md)** (solution with implementations): Ensures a metric prefers the work that later progress can build on.
 
 ## Specification files
 
-- Specifications beside the code: [implementations/python/esoi/optimization/provide_measuring_solutions/measuring/metric_refinement](metric_refinement/README.md), [implementations/python/esoi/optimization/provide_measuring_solutions/measuring/structure_fit](structure_fit/README.md)
+- Specifications beside the code: [implementations/python/esoi/optimization/provide_measuring_solutions/measuring/metric_refinement](metric_refinement/README.md), [implementations/python/esoi/optimization/provide_measuring_solutions/measuring/screen_quality](screen_quality/README.md), [implementations/python/esoi/optimization/provide_measuring_solutions/measuring/structure_fit](structure_fit/README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 - Specifications: [intent.csv](intent.csv), [problems.csv](problems.csv), [ideals.csv](ideals.csv), [solutions.csv](solutions.csv)
 - This intent's solutions, problems and ideals are kept in the folders beside the code listed above; `esoi specs where ID` names the file of any specification

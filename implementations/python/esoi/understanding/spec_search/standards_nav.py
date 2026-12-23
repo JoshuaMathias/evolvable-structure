@@ -10,6 +10,7 @@ carries these lines (the rest of the file is read only by someone who needs the 
     **Check:** undecorated-def => A route module holds handlers only; move the helper into a service.
     **Check:** general-logic:shop.storage, shop.models => This uses nothing of ours, so a library can hold it.
     **Check:** needs-test:tests/** => A change under these paths ships with a test.
+    **Check:** rated:evaluation/screens => A changed screen goes in with a current passing rating of its pictures.
 
 Tags name the risk a standard mitigates (the skill's R1 to R4 style risks, here the risk of low quality code), so a tag
 is a handle on a problem the repository's specifications define, never a topic. Navigation is by tag and path: ``for_file``
@@ -33,7 +34,7 @@ MAX_SHOWN = 4
 
 @dataclass(frozen=True)
 class Check:
-    kind: str          # regex | undecorated-def | general-logic | needs-test
+    kind: str          # regex | undecorated-def | general-logic | needs-test | rated
     argument: str
     message: str
 
@@ -85,7 +86,7 @@ def parse_check(raw: str) -> Optional[Check]:
     body, _, message = raw.partition("=>")
     body, message = body.strip(), message.strip()
     kind, _, argument = body.partition(":")
-    if kind not in ("regex", "undecorated-def", "general-logic", "needs-test") or not message:
+    if kind not in ("regex", "undecorated-def", "general-logic", "needs-test", "rated") or not message:
         return None
     return Check(kind, argument.strip(), message)
 

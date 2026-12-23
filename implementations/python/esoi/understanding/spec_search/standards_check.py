@@ -18,7 +18,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, List
 
-from esoi.understanding.spec_search.standards_nav import (WAIVER, Check, Standard, glob_to_regex, lint, load, matches,
+from esoi.understanding.spec_search.standards_nav import (WAIVER, Check, Standard, find_root, glob_to_regex, lint, load, matches,
                                                            standards_dir)
 
 
@@ -174,6 +174,35 @@ def untested(std, check, in_scope: List[str], staged: List[str], diff: dict) -> 
     return not any(waived_no_test(std.id, t) for f in in_scope for t in diff[f].values())
 
 
+def unrated(std, check, root: Path, in_scope: List[str], diff: dict) -> List[Finding]:
+    """The staged screens with no current passing rating (``screen_quality.records``), except in a file whose added lines waive it."""
+    from esoi.optimization.provide_measuring_solutions.measuring.screen_quality import records
+    asked = [f for f in in_scope if not any(waived(std.id, text) for text in diff[f].values())]
+    found = records.between(root, check.argument, asked, "HEAD") if asked else []
+    return [Finding(std.id, file, 0, f"{why}. {check.message}") for file, why in found]
+
+
+def unrated_on_disk(files: List[Path]) -> List[str]:
+    """Before any commit: the screens among ``files``, as they are on disk, that would be refused for want of a current passing rating. For whoever is about to report that work is done. The files may
+    be in several repositories; one with no such standard adds nothing."""
+    from esoi.optimization.provide_measuring_solutions.measuring.screen_quality import records
+    out: List[str] = []
+    by_root: Dict[Path, List[str]] = {}
+    for file in files:
+        root = find_root(file.resolve()) if file.exists() else None
+        if root is not None:
+            by_root.setdefault(root, []).append(file.resolve().relative_to(root).as_posix())
+    for root, names in by_root.items():
+        for std in load(root):
+            for check in (c for c in std.checks if c.kind == "rated"):
+                diff = {n: added_lines(git(root, "diff", "HEAD", "-U0", "--no-color", "--", n)).get(n) or dict(enumerate((root / n).read_text(encoding="utf-8", errors="replace").splitlines(), 1))
+                        for n in names if matches(n, std.paths)}
+                asked = [n for n, added in diff.items() if not any(waived(std.id, text) for text in added.values())]
+                found = records.between(root, check.argument, asked, "HEAD", None) if asked else []
+                out += [f"{root.name}/{file}: {why}. {check.message}" for file, why in found]
+    return out
+
+
 def standard_findings(std, root: Path, staged: List[str], diff: dict) -> List[Finding]:
     """The findings of one standard's checks over the staged files in its scope."""
     findings: List[Finding] = []
@@ -182,6 +211,9 @@ def standard_findings(std, root: Path, staged: List[str], diff: dict) -> List[Fi
         if check.kind == "needs-test":
             if untested(std, check, in_scope, staged, diff):
                 findings.append(Finding(std.id, in_scope[0], 0, check.message))
+            continue
+        if check.kind == "rated":
+            findings += unrated(std, check, root, in_scope, diff)
             continue
         for f in in_scope:
             findings += check_one(std, check, root, f, diff[f], staged)
