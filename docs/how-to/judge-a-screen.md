@@ -35,6 +35,8 @@ State facts in the brief: who, what for, what happened just before. A brief that
 The hook calls no model. It compares the lines that draw with those that were rated, so a change of logic asks for nothing. For work that is not committed yet, `standards_check.unrated_on_disk(files)`
 gives the same answer, and `records.between(root, folder, scope, base, "HEAD")` reads everything since a release.
 
+The check warns and never blocks: an unrated or failing screen is tracked, and `records.outstanding(root, folder, scope)` lists every one, derived from the records. Put that list in release results.
+
 ## Know how far to trust it
 
 Build a set of your own: screens your owner rejected, sound screens many people use, and sound ones with a single fault planted. Report the poor ones let through and the sound ones refused apart, and keep

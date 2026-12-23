@@ -55,11 +55,13 @@ def test_the_hook_lists_the_routed_rules(repo):
 def test_a_measure_not_made_is_owed_and_a_broken_rule_is_advice_unless_it_decides(repo):
     chosen = selection.select(repo, ["src/New.tsx"], lambda _: "<Button />")
     broken = [quality.Reading("one-button", quality.BROKEN, "two")]
-    assert quality.together(chosen, broken, {}).owed == ("measure-screen-quality",)
+    unmade = quality.together(chosen, broken, {})                                   # a screen rating is tracked: said, never owed or refused
+    assert unmade.passed and unmade.owed == () and unmade.advice[0].rule == "measure-screen-quality"
     advised = quality.together(chosen, broken, {"measure-screen-quality": True})
     assert advised.passed and advised.advice == tuple(broken)
     assert quality.together(chosen, broken, {"measure-screen-quality": True}, ["one-button"]).refused_by == ("one-button",)
-    assert quality.together(chosen, [], {"measure-screen-quality": False}).refused_by == ("measure-screen-quality",)
+    refused = quality.together(chosen, [], {"measure-screen-quality": False})
+    assert refused.passed and refused.advice[0].rule == "measure-screen-quality"
 
 
 def test_a_rule_the_reply_leaves_out_is_never_taken_to_hold(repo):

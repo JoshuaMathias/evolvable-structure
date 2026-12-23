@@ -17,6 +17,7 @@ from esoi.understanding.spec_search.change_selection import Rule, Selection
 __all__ = ["BROKEN", "ChangeQualityMeasuring", "HOLDS", "NOT_SHOWN", "Reading", "Verdict", "prompt", "read", "together"]
 
 HOLDS, BROKEN, NOT_SHOWN = "holds", "broken", "not shown"
+TRACKED = ("measure-screen-quality",)      # said as advice and kept listed by the project's records; never stops a change
 
 
 @dataclass(frozen=True)
@@ -63,11 +64,12 @@ def read(reply: str, rules: Sequence[Rule]) -> List[Reading]:
 def together(selection: Selection, readings: Sequence[Reading], made: Mapping[str, bool], deciding: Sequence[str] = ()) -> Verdict:
     """One result. ``made``: ``{measuring solution id: whether it passed}``. Every measure the selection calls for has to be made and to pass. A broken rule stops the change only when it is one of
     ``deciding``, the rules a project has measured its judge to be right about; any other is advice."""
-    owed = tuple(m for m in selection.measures if m not in made)
-    refused = [m for m, passed in made.items() if m in selection.measures and not passed]
+    owed = tuple(m for m in selection.measures if m not in made and m not in TRACKED)
+    refused = [m for m, passed in made.items() if m in selection.measures and not passed and m not in TRACKED]
+    tracked = [Reading(m, BROKEN, "not passed; tracked, stops nothing") for m in selection.measures if m in TRACKED and not made.get(m)]
     broken = [r for r in readings if r.result == BROKEN]
     refused += [r.rule for r in broken if r.rule in deciding]
-    return Verdict(not refused and not owed, tuple(refused), owed, tuple(r for r in broken if r.rule not in deciding))
+    return Verdict(not refused and not owed, tuple(refused), owed, tuple([*tracked, *(r for r in broken if r.rule not in deciding)]))
 
 
 @solution("measure-change-quality", kind="evaluate", entry="measure", example={"selection": Selection(files=("a.py",)), "shown": "+ total = 1", "made": {}})

@@ -28,6 +28,7 @@ class Finding:
     file: str
     line: int
     message: str
+    blocks: bool = True          # False: said and tracked, and the commit goes on
 
     def __str__(self) -> str:
         where = f"{self.file}:{self.line}" if self.line else self.file
@@ -179,7 +180,7 @@ def unrated(std, check, root: Path, in_scope: List[str], diff: dict) -> List[Fin
     from esoi.optimization.provide_measuring_solutions.measuring.screen_quality import records
     asked = [f for f in in_scope if not any(waived(std.id, text) for text in diff[f].values())]
     found = records.between(root, check.argument, asked, "HEAD") if asked else []
-    return [Finding(std.id, file, 0, f"{why}. {check.message}") for file, why in found]
+    return [Finding(std.id, file, 0, f"{why}. {check.message}", blocks=False) for file, why in found]
 
 
 def unrated_on_disk(files: List[Path]) -> List[str]:
@@ -251,19 +252,27 @@ def advisory(root: Path) -> str:
     return "\n".join(["Rules for this change with no automatic check (confirm each by hand before committing):", *[f"  - {r.id}: {r.rule} ({r.file})" for r in rules]]) if rules else ""
 
 
+def blocking(findings: List[Finding]) -> List[Finding]:
+    return [f for f in findings if f.blocks]
+
+
 def report(findings: List[Finding]) -> str:
-    if not findings:
-        return ""
-    head = f"{len(findings)} standards finding(s) in the lines this commit adds:"
-    tail = (f"Fix them, or waive one at its line with `{WAIVER} <standard id> <reason in three or more words>` "
-            "(a missing test is waived on any changed line of the module with `standards-waive: <standard id> no-test <reason>`).")
-    return "\n".join([head, *[f"  {f}" for f in findings], tail])
+    """What the commit is told: the findings that stop it, then the warnings that stop nothing."""
+    stops, warns = blocking(findings), [f for f in findings if not f.blocks]
+    lines: List[str] = []
+    if stops:
+        lines += [f"{len(stops)} standards finding(s) in the lines this commit adds:", *[f"  {f}" for f in stops],
+                  f"Fix them, or waive one at its line with `{WAIVER} <standard id> <reason in three or more words>` "
+                  "(a missing test is waived on any changed line of the module with `standards-waive: <standard id> no-test <reason>`)."]
+    if warns:
+        lines += [f"WARNING: {len(warns)} screen(s) with no current passing rating. Nothing is blocked: the project's records keep them listed until they pass.", *[f"  {f}" for f in warns]]
+    return "\n".join(lines)
 
 
 HOOK_MARK = "# Installed by `python -m esoi.understanding.spec_search.standards_nav install-hook`."
 HOOK = """#!/bin/sh
 """ + HOOK_MARK + """ Checks the staged change against the repository's standards
-# (docs/standards or esoi/standards): a finding blocks the commit, rules with no automatic check are listed.
+# (docs/standards or esoi/standards): a finding blocks the commit, except a screen rating, which warns; rules with no automatic check are listed.
 # Tries the interpreter that installed the hook first, then the repository's own environments.
 # Fails open when esoi is not importable, so a checkout without it (a server) still commits.
 root=$(git rev-parse --show-toplevel)

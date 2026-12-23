@@ -120,3 +120,14 @@ def test_what_is_on_disk_is_checked_before_anyone_reports_it_done(repo):
     rated(root)
     (root / "src/New.tsx").write_text("<New> // standards-waive: rated drawn by another screen\n")
     assert standards_check.unrated_on_disk(asked) == []
+
+
+def test_an_unrated_screen_warns_and_is_listed_and_blocks_nothing(repo):
+    root, run = repo
+    (root / "src/Card.tsx").write_text("<Card big>\n")
+    run("add", "-A")
+    found = standards_check.check_staged(root)
+    assert found and standards_check.blocking(found) == [] and standards_check.report(found).startswith("WARNING")
+    assert [s for s, _ in records.outstanding(root, "screens", ["src/**/*.tsx"])] == ["screen card"]
+    rated(root)
+    assert records.outstanding(root, "screens", ["src/**/*.tsx"]) == []

@@ -180,3 +180,12 @@ def between(root: Path, path: str, scope: Sequence[str], base: str, at: Optional
         names += [n for n in git(root, "ls-files", "--others", "--exclude-standard").splitlines() if n not in names]
     changed = [n for n in names if matches(n, tuple(scope))]
     return findings(load(root, path, reader(root, at)), changed, reader(root, base), reader(root, at)) if changed else []
+
+
+def outstanding(root: Path, path: str, scope: Sequence[str]) -> List[Tuple[str, str]]:
+    """The tracked list: ``(screen or file, what is missing)`` for every screen with no current passing rating now, and every new design no screen covers, since the commit that brought the folder in.
+    Derived from the records and the history, so nothing has to be kept up by hand and nothing is blocked to keep it true."""
+    began = git(root, "log", "--diff-filter=A", "--format=%H", "-1", "HEAD", "--", f"{path}/{SETTINGS}").strip()
+    folder, paths = load(root, path), listing(root)
+    out = [(f"screen {s.id}", why) for s in folder.screens if (why := standing(folder, s, reader(root, None), paths))]
+    return out + [(file, why) for file, why in between(root, path, scope, began or "HEAD", None) if not why.startswith("the screen ")]

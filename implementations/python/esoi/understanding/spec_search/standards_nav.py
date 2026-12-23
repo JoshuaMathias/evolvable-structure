@@ -371,9 +371,10 @@ def hook_or_staged(args, root: Optional[Path]) -> int:
     if args.cmd == "check-tree":
         print(standards_check.check_tree(root, args.standard) if root else "no standards folder found")
         return 0
-    text = standards_check.report(standards_check.check_staged(root)) if root else ""
-    print(text or (standards_check.advisory(root) if root else ""))
-    return 1 if text else 0
+    found = standards_check.check_staged(root) if root else []
+    stops = standards_check.blocking(found)
+    print("\n".join(x for x in (standards_check.report(found), "" if stops or not root else standards_check.advisory(root)) if x))
+    return 1 if stops else 0
 
 
 if __name__ == "__main__":
