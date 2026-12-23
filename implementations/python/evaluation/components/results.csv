@@ -948,3 +948,4 @@ date,component,impl,cases,passed,dev,heldout,model_calls,tokens_in,tokens_out,co
 2026-12-22,measure_structure_fit,two_questions,26,22,14/16,8/10,26,13603,3620,0.00317,127.8,e42d9f8e,eb47162f,claude-haiku-5-5,"mistake 14/15, sound 8/11",,
 2026-12-22,measure_structure_fit,refuses_everything,26,15,10/16,5/10,0,0,0,0.0,1.0,e42d9f8e,eb47162f,none,"mistake 15/15, sound 0/11",,
 2026-12-22,measure_structure_fit,two_questions,26,23,14/16,9/10,26,13620,3736,0.00323,128.8,699b5293,8662f501,claude-haiku-5-5,"mistake 12/15, sound 11/11",,
+2026-12-22,measure_implementations,live_harness,33,33,28/28,5/5,0,0,0,0.0,1.1,e8a627bd,3fe6368e,none,"cost 5/5, external 2/2, order 4/4, paid 4/4, record 4/4, run 10/10, simulated 3/3, validity 1/1",,
