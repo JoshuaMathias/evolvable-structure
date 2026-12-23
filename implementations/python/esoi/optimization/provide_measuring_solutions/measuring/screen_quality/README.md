@@ -18,7 +18,7 @@ Part of [Measuring Solutions](../README.md)
   - **[A screen that passes and confuses](SPECS.md#prob-screen-passes-and-confuses):** A screen can follow every written rule and pass every script while the person who meets it cannot tell what it is, why it is there or what it wants.
 - **Ideals:**
   - **[Self-explaining screens](SPECS.md#ideal-screen-explains-itself):** A screen is good when the person it is for understands it without the person who made it.
-- **Uses:** [Define rating scales](../metric_refinement/measurement-quality/rating_scales/README.md), `implementations/python/esoi/optimization/provide_measuring_solutions/measuring/screen_quality/interface.py::rating_only_prompt`
+- **Uses:** [Define rating scales](../metric_refinement/measurement-quality/rating_scales/README.md)
 - **Used by:** [Provide measuring solutions](../../README.md)
 - **Entry call:** `esoi.run("measure-screen-quality", ...)`
 - **Selected implementation:** **[Look First, Then Rate](SPECS.md#measure-screen-qualitylook-first-then-rate):** One call to a strong model that can see. It first answers as the person, from the pictures, and lists what it could not explain and what is said more than once. Then it rates the three questions with every level defined, told that small faults are normal and that a failing level needs a fault most people would trip on.
@@ -46,7 +46,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
 | **[Look First, Then Rate](SPECS.md#measure-screen-qualitylook-first-then-rate)** | `measure-screen-quality:look-first-then-rate` | One call to a strong model that can see. It first answers as the person, from the pictures, and lists what it could not explain and what is said more than once. Then it rates the three questions with every level defined, told that small faults are normal and that a failing level needs a fault most people would trip on. | [`interface.py`](interface.py) | selected | [Define rating scales](../metric_refinement/measurement-quality/rating_scales/README.md) |
-| **[Rating Only](SPECS.md#measure-screen-qualityrating-only)** | `measure-screen-quality:rating-only` | The same three questions and levels with no account of the screen first and no word on what counts as a failing fault. | no code yet |  | `implementations/python/esoi/optimization/provide_measuring_solutions/measuring/screen_quality/interface.py::rating_only_prompt` |
+| **[Rating Only](SPECS.md#measure-screen-qualityrating-only)** | `measure-screen-quality:rating-only` | The same three questions and levels with no account of the screen first and no word on what counts as a failing fault. | [`interface.py`](interface.py) |  | [Define rating scales](../metric_refinement/measurement-quality/rating_scales/README.md) |
 
 ## Metrics
 

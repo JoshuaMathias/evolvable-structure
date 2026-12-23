@@ -173,25 +173,25 @@
 
 ### measure-screen-quality:rating-only
 
-<!-- esoi-base: name=71aa088b description=3d2fc3a3 advantages=d121f18a disadvantages=25c4121d artifacts=66660a83 solution_id=3b218340 sub_intent=c9733799 uses_solution_ids=609fb522 -->
+<!-- esoi-base: name=71aa088b description=3d2fc3a3 advantages=49ac358b disadvantages=ae2eb612 artifacts=609fb522 solution_id=3b218340 uses_solution_ids=732bf004 -->
 
 **Name:** Rating Only
 
 **Description:** The same three questions and levels with no account of the screen first and no word on what counts as a failing fault.
 
-**Advantages:** A shorter prompt and reply
+**Advantages:** A shorter prompt and reply, and on one pass it let no poor screen through.
 
-**Disadvantages:** and on one pass it let no poor screen through.
+**Disadvantages:** It refuses about one sound screen in seven, and it gives the maker less to act on.
 
 **Artifacts:**
-- It refuses about one sound screen in seven
+- [implementations/python/esoi/optimization/provide_measuring_solutions/measuring/screen_quality/interface.py::rating_only_prompt](interface.py)
 
 **Solution id:** [measure-screen-quality](#measure-screen-quality) (Measure screen quality)
 
-**Sub intent:** and it gives the maker less to act on.
-
 **Uses solution ids:**
-- [implementations/python/esoi/optimization/provide_measuring_solutions/measuring/screen_quality/interface.py::rating_only_prompt](interface.py)
+- [rating-scales](../metric_refinement/measurement-quality/rating_scales/SPECS.md#rating-scales) (Define rating scales)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
 ## Metrics
 
