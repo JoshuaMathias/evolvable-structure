@@ -93,10 +93,13 @@ def test_one_command_goes_from_a_change_to_a_rating_and_the_advisory_lists_the_u
     assert not [line for line in check.check_all(cfg)[0] if line.startswith("S75")]         # and it never fails
 
 
-def test_a_brief_does_not_name_the_rated_implementation_as_already_existing(cfg, pair):
+def test_a_brief_names_neither_the_rated_implementation_nor_its_alternatives_as_already_existing(cfg, pair):
     from esoi.optimization.provide_measuring_solutions.measuring.structure_fit import rate_implementation
     loaded = registry.load(cfg)
     for implementation in pair:
         found = rate_implementation.brief_for(cfg, loaded, implementation).exists
         lines = found.split("\n")
-        assert not [line for line in lines if line.startswith((f"{implementation}: ", f"{SOLUTION}: "))], found   # a sibling is named, itself is not
+        assert not [line for line in lines if line.startswith((f"{SOLUTION}:", f"{SOLUTION}: "))], found
+    words = rate_implementation.brief_for(cfg, loaded, pair[1]).change
+    elsewhere = rate_implementation.exists_of(cfg, words, "another-solution")                 # the same words under a different solution: still named
+    assert f"{pair[1]}: " in elsewhere, elsewhere

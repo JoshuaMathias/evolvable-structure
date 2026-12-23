@@ -47,7 +47,7 @@ Both have to reach 0.75. Belongs decides before Builds. `esoi.named_scale("struc
 ## Steps
 
 1. **Decide whether to rate at all.** Rate work that creates specifications or structure, and results a metric cannot tell apart. `worth_rating` answers this, and stops at a free check that already found a fault.
-2. **Write the brief:** the change, the places and what each is for, the solution it serves, the next priority, and what a search found that already exists. A brief without the last part is not rated,
+2. **Write the brief:** the change, the places and what each is for, the solution it serves, the next priority, and what a search found that already exists. The other implementations of the same solution are left out: they are alternatives a metric chooses between, never duplicates. A brief without the last part is not rated,
    because whoever repeats something is the one who does not know it exists.
 3. **Rate it.** The library calls no model, so give it yours, or answer the two questions yourself with `fit`:
    ```python

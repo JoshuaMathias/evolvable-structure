@@ -85,6 +85,10 @@ def worth_rating(creates_structure: bool = False, within_noise: bool = False, br
     return True, "it creates structure" if creates_structure else "it separates results within the metric's noise"
 
 
+ALTERNATIVES = ("A solution may have several implementations: alternatives that its metric chooses between. Another implementation of the same solution is never a second copy, however much they share. "
+                "Writing again what a different solution already does is one.")
+
+
 def stated(brief: Brief) -> str:
     return "\n\n".join(f"{f.name.replace('_', ' ').upper()}\n{getattr(brief, f.name)}" for f in fields(brief))
 
@@ -96,7 +100,7 @@ def prompt(brief: Brief) -> str:
     asked = "\n".join(f"{area}: {question}" for area, (question, _) in zip(held.areas, held.questions))
     levels = ", ".join(f"{value:g} {held.meaning(value)}" for value in held.values)
     reply = ", ".join(f'"{area}": {{"reason": "one sentence", "level": number}}' for area in held.areas)
-    return f"{stated(brief)}\n\nAnswer two questions about this change, apart from each other.\n{asked}\nLevels: {levels}.\nReply with JSON only: {{{reply}}}"
+    return f"{stated(brief)}\n\nAnswer two questions about this change, apart from each other. {ALTERNATIVES}\n{asked}\nLevels: {levels}.\nReply with JSON only: {{{reply}}}"
 
 
 def defined_levels_prompt(brief: Brief) -> str:
@@ -105,6 +109,7 @@ def defined_levels_prompt(brief: Brief) -> str:
     levels = "\n\n".join(f"{area}: {question}\n" + "\n".join(f"- {held.label(v, area)}: {held.meaning(v, area)}" for v in held.values)
                          for area, (question, _) in zip(held.areas, held.questions))
     return (f"You rate one change to a structure.\n\nRate: {held.object}.\nJudge from: {held.domain}.\n\n{stated(brief)}\n\n"
+            f"{ALTERNATIVES}\n\n"
             "Answer the two questions apart from each other: a change can be in the right place and hard to build on, or the reverse. First name each part of the change, the place whose stated purpose it "
             "matches, and what exists that already does it. Then give the level whose meaning is true. When a part is in doubt between two levels, give the lower.\n\n"
             f"{levels}\n- {rating_scale.NOT_APPLICABLE}: {held.not_applicable}\n\n"
