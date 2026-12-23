@@ -142,3 +142,14 @@ decisions (Standards), the author or the readers (Understanding), the project's 
 (Optimization), the programs that embed the library (Runtime) and the intent owners who meet the framework (User Interface). A reader who opens a solution's folder finds what it is for, how it is measured and what runs it, in one
 place, and the top of the package shows only what an outsider meets first. The `[records] beside_code` and `arm_folders` settings
 of `esoi.toml` list the nested folders.
+
+## Places a change can go
+
+- **Standards** (`standards/`): the philosophy, the assumptions, the instruction, the documentation and the templates.
+- **Pragmatic Understanding** (`understanding/`): how people and agents reach and apply what is specified: readable pages, search, finding and considering solutions.
+- **Structure Tools** (`structure/`): keeping specifications and code one true and lean structure: the registry of specifications, the check and its rules, the structure budget, distributing the skill.
+- **Pragmatic Optimization** (`optimization/`): measuring solutions, running metrics, comparing results, ratings, choosing and promoting implementations.
+- **ESOI Runtime** (`runtime/`): selecting and assembling implementations inside other people's running programs, and what they need installed.
+- **ESOI User Interface** (`ui/`): the owner's way in.
+- **A solution's own folder**: its specifications, interface, arms and tests. A new behaviour is first a case, a metric stage, an arm or a flow step of an existing solution.
+- **The adopting application**: its own domain, names, prompts, settings and the arms that only it needs. The library holds only what any adopter could use.

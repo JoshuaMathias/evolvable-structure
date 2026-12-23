@@ -71,4 +71,4 @@ esoi structure-fit <solution>:<name> --answer '<json>'  # keeps the reply
 ```
 
 The rating stops counting when the implementation's specification changes, and a person's rating (`--judge human --by NAME --evidence WHERE`) counts over an AI's. Once a project keeps a rating,
-`esoi check` lists, as advice, a solution tagged `creates-structure`, `root-structure` or `restructuring` whose selected implementation has none (rule S75; a waiver says why not).
+`esoi check` lists, as advice, every solution whose selected implementation has none, once the project keeps any rating (rule S75; it never fails the check, and a waiver says why a solution does not apply it).

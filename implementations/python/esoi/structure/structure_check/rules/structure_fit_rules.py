@@ -1,25 +1,15 @@
-"""S75, advisory: a solution that creates specifications or structure has a structure fit rating of its selected implementation."""
+"""S75, advisory: the selected implementation of every solution has a structure fit rating."""
 from __future__ import annotations
 
-import json
 from typing import List
 
 from esoi.structure.structure_check.rules.base import Context, RuleGroup
 
-CREATES_STRUCTURE = frozenset({"creates-structure", "root-structure", "restructuring"})   # the tags of a solution that creates specifications or structure
-
 SUMMARIES = {
-    "S75": "Advisory: the selected implementation of a solution that creates specifications or structure (tagged `creates-structure`, `root-structure` or `restructuring`) has a structure fit "
-           "rating of its specification as it is now (`esoi structure-fit <solution>:<name>`). Listed once a project keeps any structure fit rating. A metric that does not apply "
+    "S75": "Advisory: the selected implementation of every solution, whatever its metric, has a structure fit rating of its specification as it is now "
+           "(`esoi structure-fit <solution>:<name>`). Listed once a project keeps any structure fit rating; it never fails the check. A solution that does not apply "
            "structure fit says why in a waiver (waive as the solution id).",
 }
-
-
-def tags_of(solution: dict) -> set:
-    try:
-        return {str(t.get("tag", "")) for t in json.loads(solution.get("tags") or "[]") if isinstance(t, dict)}
-    except (ValueError, TypeError):
-        return set()
 
 
 def run(ctx: Context) -> List[str]:
@@ -30,11 +20,9 @@ def run(ctx: Context) -> List[str]:
         return []
     for solution in ctx.registry.solutions:
         sid = solution.get("solution_id", "")
-        if not tags_of(solution) & CREATES_STRUCTURE or not (solution.get("selected") or "").strip():
-            continue
-        arm = arm_selection.selected_arm(ctx.config, solution, "", ctx.registry)[1]
-        if arm and tier_one.structure_rating(ctx.config, f"{sid}:{arm}", ctx.registry) is None and not ctx.waived("S75", sid):
-            ctx.advisory.append(f"S75 {sid}: its selected implementation {arm} has no structure fit rating; next: `esoi structure-fit {sid}:{arm}`, or waive with why this metric does not apply it")
+        rated = arm_selection.selected_implementation(ctx.config, solution, ctx.registry)
+        if rated and tier_one.structure_rating(ctx.config, rated, ctx.registry) is None and not ctx.waived("S75", sid):
+            ctx.advisory.append(f"S75 {sid}: its selected implementation {rated} has no structure fit rating; next: `esoi structure-fit {rated}`, or waive with why this solution does not apply it")
     return []
 
 

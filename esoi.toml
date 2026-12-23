@@ -140,6 +140,8 @@ cost_per_case_usd = 0.002
 seconds_per_case = 2
 
 [consider]
+# Where a change can go: what structure fit judges a change against.
+places = "docs/explanation/layout-of-esoi.md#Places a change can go"
 # Every solution has a consideration record here (rule S69): the existing solutions and the more foundational ones that could exist, as found by
 # Find an applicable solution in the implementation the repository adopts, and the decision. A solution that existed before the file says so.
 solutions = "esoi/considerations.csv"

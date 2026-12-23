@@ -34,8 +34,8 @@ def places_of(config, given: str = "") -> str:
     return (after[:end.start()] if end else after).strip()
 
 
-def exists_of(config, text: str, solution_id: str) -> str:
-    """What the project's own search finds that does the same or part of it, the solution it serves left out."""
+def exists_of(config, text: str, *itself: str) -> str:
+    """What the project's own search finds that does the same or part of it, ``itself`` left out: the solution served and, for an implementation, its own id and name (what is judged is not a second copy of itself)."""
     from esoi.understanding.find_applicable_solution import find_applicable
     from esoi.understanding.find_applicable_solution.lexical_finder import NO_CANDIDATE_BELOW, lexical_finder
     from esoi.understanding.spec_search import spec_index
@@ -45,8 +45,8 @@ def exists_of(config, text: str, solution_id: str) -> str:
     except find_applicable.FinderNotAdopted:
         finder = lexical_finder
     by_id = {e["id"]: e for e in entries}
-    found: List[str] = [f"{c['id']}: {by_id[c['id']].get('title', '')}" for c in find_applicable.find(entries, text, count=FOUND + 1, finder=finder)
-                        if c["likelihood"] >= NO_CANDIDATE_BELOW and c["id"] in by_id and c["id"] != solution_id]
+    found: List[str] = [f"{c['id']}: {by_id[c['id']].get('title', '')}" for c in find_applicable.find(entries, text, count=FOUND + len(itself), finder=finder)
+                        if c["likelihood"] >= NO_CANDIDATE_BELOW and c["id"] in by_id and c["id"] not in itself]
     return "\n".join(found[:FOUND]) or f"nothing found for: {text}"
 
 
@@ -58,7 +58,7 @@ def brief_for(config, loaded, implementation_id: str, change: str = "", next_pri
     change = change or (row.get("description") or "").strip()
     scope = "; ".join(f"{label}: {solution[key].strip()}" for label, key in (("purpose", "purpose"), ("out of scope", "out_of_scope")) if (solution.get(key) or "").strip())
     next_priority = next_priority or (solution.get("milestones_sentence") or solution.get("milestones") or "").strip()
-    return interface.Brief(change, places_of(config, places), scope, next_priority, exists_of(config, change, row.get("solution_id", "")) if change else "")
+    return interface.Brief(change, places_of(config, places), scope, next_priority, exists_of(config, change, row.get("solution_id", ""), implementation_id, implementation_id.split(":", 1)[-1]) if change else "")
 
 
 def run_cli(config, args: argparse.Namespace) -> int:

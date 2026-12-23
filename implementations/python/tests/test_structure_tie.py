@@ -5,7 +5,7 @@ import json
 import pytest
 
 from esoi.__main__ import main
-from esoi.optimization.leaderboard import results_log, stage_standings, tier_one
+from esoi.optimization.leaderboard import results_log, stage_standings, structure_tie, tier_one
 from esoi.structure.intent_registry import registry, tables
 from esoi.structure.structure_check import check
 from test_tiers import edit_implementation
@@ -80,6 +80,23 @@ def test_one_command_goes_from_a_change_to_a_rating_and_the_advisory_lists_the_u
     assert "library: general rules" in shown and "not this" not in shown and "Belongs" in shown
     assert not tier_one.read_ratings(cfg)
     assert not [line for line in check.check_all(cfg)[1] if line.startswith("S75")]            # a project with no ratings sees nothing
+    tied = structure_tie.unrated(cfg)                                                        # the arms of the example's near tie, to be rated
+    assert tied
     reply = json.dumps({area: {"reason": "r", "level": 1} for area in ("Belongs", "Builds")})
     assert main(command + ["--answer", reply]) == 0
     assert tier_one.structure_rating(cfg, pair[0], registry.load(cfg)).passed
+    rate(cfg, tied[0], 1)
+    assert tied[0] not in structure_tie.unrated(cfg)
+    edit_implementation(cfg, pair[0].rsplit(":", 1)[-1], description="another thing")           # its rating stops counting
+    listed = [line for line in check.check_all(cfg)[1] if line.startswith("S75")]           # opted in: listed though the solution carries no structure tag
+    assert [line for line in listed if line.startswith(f"S75 {SOLUTION}:")]
+    assert not [line for line in check.check_all(cfg)[0] if line.startswith("S75")]         # and it never fails
+
+
+def test_a_brief_does_not_name_the_rated_implementation_as_already_existing(cfg, pair):
+    from esoi.optimization.provide_measuring_solutions.measuring.structure_fit import rate_implementation
+    loaded = registry.load(cfg)
+    for implementation in pair:
+        found = rate_implementation.brief_for(cfg, loaded, implementation).exists
+        lines = found.split("\n")
+        assert not [line for line in lines if line.startswith((f"{implementation}: ", f"{SOLUTION}: "))], found   # a sibling is named, itself is not

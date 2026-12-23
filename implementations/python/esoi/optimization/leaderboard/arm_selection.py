@@ -36,6 +36,18 @@ def selected_arm(config: Config, row: Row, component: str = "", registry: Option
     return component, chosen if chosen and known else (listed[0] if listed else "")
 
 
+def selected_implementation(config: Config, row: Row, registry: Registry) -> str:
+    """The id of the implementation record the solution's selection means (``<solution id>:<name>``, a variant counting as its implementation), or ``""`` when nothing is selected or no record names it."""
+    if not (row.get("selected") or "").strip():
+        return ""
+    known = {(r.get("implementation_id") or "").strip() for r in registry.implementations}
+    for name in (chosen_name(row, registry), selected_arm(config, row, "", registry)[1]):
+        found = f"{row.get('solution_id', '')}:{name.split('@')[0]}"
+        if name and found in known:
+            return found
+    return ""
+
+
 def selected_impls(config: Config, solutions: List[Row], registry: Optional[Registry] = None) -> Dict[str, str]:
     """{component: selected impl name} for solutions whose metric is one or more harness commands (see ``selected_arm``)."""
     out: Dict[str, str] = {}
