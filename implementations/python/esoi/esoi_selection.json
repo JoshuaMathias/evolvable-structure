@@ -78,9 +78,11 @@
    "library-adoption": "esoi",
    "likelihood-calibration": "esoi",
    "local-application-index": "esoi",
+   "measure-change-quality": "esoi",
    "measure-count-against-target": "esoi",
    "measure-daily-streak": "esoi",
    "measure-outcome-by-date": "esoi",
+   "measure-screen-quality": "esoi",
    "measure-structure-fit": "esoi",
    "measurement-philosophy": "esoi",
    "metric-application": "esoi",
@@ -356,6 +358,19 @@
   },
   "modules": {
    "live_index": "esoi.understanding.local_application_index.interface"
+  }
+ },
+ "measure-change-quality": {
+  "default": "each-rule-then-together",
+  "modules": {
+   "each-rule-then-together": "esoi.optimization.provide_measuring_solutions.measuring.change_quality.interface"
+  }
+ },
+ "measure-screen-quality": {
+  "default": "look-first-then-rate",
+  "modules": {
+   "look-first-then-rate": "esoi.optimization.provide_measuring_solutions.measuring.screen_quality.interface",
+   "rating-only": "esoi.optimization.provide_measuring_solutions.measuring.screen_quality.interface"
   }
  },
  "measure-structure-fit": {

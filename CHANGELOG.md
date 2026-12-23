@@ -2,13 +2,16 @@
 
 ## Unreleased
 
-- **`esoi run COMPONENT --impl NAME` works a tier case by case.** With no other flag it takes the first tier with something left to do and orders its cases by their recorded results: never passed, then unsteady until they pass twice in a row (more when one version gave both results), then not run yet, then passes on an earlier version, rechecked once at the end. It says why each case is next and stops at the first failure. `--record` reuses what is settled on this version.
-- **A run that may spend money goes past a failure only with a reason.** `--keep-going` takes the reason, and is refused while a known failure is unsolved or before a few cases pass (`--force "reason"` overrides). A recorded run stops at its first failure too, unless its stage says `stop=never` or is the final tier; `--fresh` needs `--force "reason"`. Runs that cannot spend are unchanged.
-- `--only` takes a pattern (`'CHAT-*'`), and so does a stage's `sample=only:`. `[harness.also_runs]` names code in other repositories an implementation drives, so a change there rechecks earlier passes. A case keeps its history when other cases of its file change, and results are reused after a commit that changed nothing the implementation measures.
-- **Structure fit settles near ties.** `esoi structure-fit` keeps an implementation's rating; when every implementation in a near tie is rated, the check, `esoi select` and the reports apply `settle`: the higher result wins unless a lower one with better structure is not significantly behind and within the metric's measured run-to-run variation. Advisory S75 lists every solution whose selected implementation is unrated. A project with no ratings sees no change. A brief no longer names the rated implementation itself as something that already exists.
-- **Measure structure fit: one measuring solution for whether work enables progress over time (`esoi.structure_fit`, the `structure-fit` scale).** Each of the thirteen principles is applied by a check that already runs, a rating that already exists, or one of two questions (Belongs, Builds) asked in one call of the caller's model. `worth_rating` says when a rating could change anything, `rate` asks, and `settle` decides between implementations a metric cannot tell apart, without touching a score. The selection of an implementation does not ask it by itself yet. How: `docs/how-to/judge-structure-fit.md`.
-- **What is next, from plain data: `esoi.run("understand-next-focus", {...})`, `esoi.next_focus` and `esoi next --everything`.** Understand next focus gains an interface and an arm that needs no project files: state the intents, what is held for their solutions, their milestones and the planned work, and it finds the next priority, every solution that could be applied now (work to carry on, answers that are missing, unconfirmed or aged, milestones to look back at, solutions to take on, and gaps in the specification with the solution that fills each) and their order: what the next priority needs, the order of the steps, the least certain. It says where the rules leave a tie and which may ask for attention. No model is called.
-- **Standards: the `general-logic:<packages>` check.** A commit is stopped when it adds a module, or a ranking function, that uses nothing of the project's own packages, because that logic belongs in a library. `standards_nav check-tree <standard>` reads one standard over the whole repository and gives the share of files that meet it.
+## 0.19.4 (2026-12-23)
+
+Template version 14.
+
+- What is next, from plain data: `esoi.next_focus`, `esoi.run("understand-next-focus", ...)` and `esoi next --everything`.
+- Structure fit: one measure of whether work enables progress over time, with near ties settled and ratings kept.
+- Screen quality: a changed screen is rated from pictures; unrated or failing screens are listed.
+- Change quality: what applies to a change is found from its files and judged by the same finding.
+- `esoi run` works a tier case by case; a paid run goes past a failure only with a stated reason.
+- Standards: the `general-logic:<packages>` check.
 
 ## 0.19.3 (2026-12-22)
 
