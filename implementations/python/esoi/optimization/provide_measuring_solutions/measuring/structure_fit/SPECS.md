@@ -62,7 +62,7 @@
 
 ### measure-structure-fit
 
-<!-- esoi-base: name=d079957e approach=baa6b305 purpose=6adf1caf description=229e8c8f out_of_scope=845ad736 measures_of_success=a1bf7045 milestones=fdff8e6c limitations=83ed29ed knowledge=627e9dd0 tags=5c7bc81a parameters=4943ef5d inputs=2282635f outputs=9b143464 effects=36c91fff usage_notes=31a36e43 application_question=3b45a69e problem_ids=03fe5d8b ideal_ids=9641941d metric_ids=0744fc4b interface_name=ed420222 implementations=e3ea6a6a selected=b040cd4e authoritative_metric_id=0744fc4b milestones_sentence=e6fd2316 -->
+<!-- esoi-base: name=d079957e approach=baa6b305 purpose=6adf1caf description=229e8c8f out_of_scope=845ad736 measures_of_success=a1bf7045 milestones=fdff8e6c limitations=83ed29ed knowledge=e2e0ff73 tags=5c7bc81a parameters=4943ef5d inputs=2282635f outputs=9b143464 effects=36c91fff usage_notes=31a36e43 application_question=3b45a69e problem_ids=03fe5d8b ideal_ids=9641941d metric_ids=0744fc4b interface_name=ed420222 implementations=e3ea6a6a selected=b040cd4e authoritative_metric_id=0744fc4b milestones_sentence=e6fd2316 -->
 
 > Chosen now: [Two Questions in One Reading](#measure-structure-fittwo-questions-one-call) (it is the one selected).
 
@@ -95,7 +95,7 @@
 - A rating must be of what the change does and not of what was there before it. While the scale did not say so, a change that removed a copy was refused for a fault it had not made. *(lesson; result:measure_structure_fit@2026-12-22)* <!-- k-structure-fit-2 -->
 - A reader who isn't told that calling something in another place is using it, and that tests and settings belong with what they serve, refuses sound changes for having parts with no place of their own. The long definitions need this said; the short prompt does not. *(lesson; result:measure_structure_fit@2026-12-22)* <!-- k-structure-fit-3 -->
 - A short prompt that says what each level means in a few words judges as well as one that defines every level for each question. One open question with the same brief accepts far more mistakes, so the two questions earn their place and the long definitions do not. *(evidence; result:measure_structure_fit@2026-12-22)* <!-- k-structure-fit-4 -->
-- Whoever repeats something is the one who does not know it exists, so a brief that does not say what a search found is not rated. *(theory; person:Joshua's audit of misplaced logic, 2026-12-22)* <!-- k-structure-fit-5 -->
+- Alternatives are intended: one solution, several implementations, a metric chooses. A brief that listed the sibling implementations as what already exists got alternatives refused as duplicates, so they are left out of it. Code written again from another solution is still a second copy. *(lesson; Joshua 2026-12-22)* <!-- k-structure-fit-5 -->
 
 **Tags:** [{"tag": "measurement", "risk_ids": ["prob-duplicate-solution", "prob-existing-solution-unused"]}]
 
