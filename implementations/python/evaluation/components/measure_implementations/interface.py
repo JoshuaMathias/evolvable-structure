@@ -12,6 +12,8 @@ Kinds and the dict an implementation returns:
             -> {"git_sha": bool, "dirty": bool, "cases_sha_matches": bool, "cases_sha_changes": bool, "rows": n}
   run       args {impl, argv: [extra flags]} -> {"cases": n, "passed": n, "error": exception name | None}
             the shared ``run_component`` driver on the mini component (``--only``, ``--max-calls``)
+  order     args {history: {case id: "F1 P2 ..."}, now} -> {"next": [ids], "settled": [ids], "survey": bool}
+            what a tier runs next from each case's recorded results, and whether a survey of every case may run
   validity  args {} -> {"cases": n, "good_passed": n, "bad_passed": n}
             a component is valid offline when a reference good implementation passes every case and a reference bad
             one fails every case

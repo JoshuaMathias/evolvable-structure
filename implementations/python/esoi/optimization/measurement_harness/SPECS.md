@@ -41,7 +41,7 @@
 
 <!-- esoi-base: name=0c32e95e approach=2b8179d1 purpose=3a3812a9 description=564d16af out_of_scope=b06900b7 measures_of_success=ffc988c0 milestones=af0a9909 limitations=759054fe knowledge=5493b786 parameters=e1aa0503 inputs=8ff9ac4b outputs=08ad866c effects=92dccb3a usage_notes=7ab11ead application_question=4ead02c1 problem_ids=a78d7da6 ideal_ids=d27fc6ad metric_ids=c6bc4732 interface_name=6d89a6dd implementations=734ece10 selected=6b0e5d51 authoritative_metric_id=c6bc4732 ideal_ids_limitations=77793832 milestones_sentence=bfaae6e1 -->
 
-> Chosen now: [Cases Kept beside the Implementation](#measurement-harnesscomponent-harness) (it is the one selected and the metric determines it best, 29 of 29 cases).
+> Chosen now: [Cases Kept beside the Implementation](#measurement-harnesscomponent-harness) (it is the one selected and it leads the metric, 29 of 29 cases).
 
 **Name:** Measure implementations on real cases
 

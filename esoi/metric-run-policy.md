@@ -52,8 +52,9 @@ Across the three stages that is about 43 case runs per arm, about 580,000 input 
 
 - While working: run the cases for the part you changed (`esoi run <component> --impl live_checker`), and the tests
   (`python -m pytest implementations/python/tests`).
-- While improving an arm: an unrecorded run stops at its first failing case and every run is saved in `runs.csv`; fix the arm, then
-  rerun only the failing cases with `--failed`. The whole set waits until they pass (`--force "reason"` overrides).
+- While improving an arm: run `esoi run <component> --impl <name>` with no other flag. It takes the next case the recorded results call for and stops
+  at the first failure; fix it and run the same command again. Every case past its failures (`--keep-going "reason"`) is rare
+  (`docs/explanation/when-metrics-are-run.md`, "When to run every case past its failures").
 - Known improvements that are not blocked are finished before a metric is run. A paid arm or a run on the large set also waits for
   its other condition (a weekly cadence or a person's approval, written as the stage's `when=`).
 - Before committing: `esoi check`.

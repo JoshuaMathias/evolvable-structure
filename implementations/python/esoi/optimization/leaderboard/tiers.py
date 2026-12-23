@@ -502,32 +502,52 @@ def stage_decision(config, solution_id: str, stage_name: str, impl: str, today: 
     return allowed_at(c, arm, names.index(stage_name), f"stage {stage_name}")
 
 
+def component_stages(config, component: str, loaded) -> Tuple[Optional[Dict[str, str]], List[Stage]]:
+    """``(metric, stages)`` of the first metric whose command runs the component and whose cascade can be read, or ``(None, [])``."""
+    from esoi.structure.intent_registry import registry as registry_module
+    for metric in loaded.metrics:
+        if component in [c for c, _ in registry_module.harness_arms(config, metric.get("command", ""))]:
+            stages, errors = load_stages(config, metric)
+            if stages and not errors:
+                return metric, stages
+    return None, []
+
+
+def tiers_to_run(config, component: str, live: bool, loaded=None) -> List[Tuple[str, str]]:
+    """``[(what the tier is called, its sample label)]`` in order: the tiers of the component's metric that an arm carries out by running cases
+    (``live``: it may call a model, so a stage that allows none is not its). A sample label is blank for every case."""
+    from esoi.structure.intent_registry import registry as registry_module
+    metric, stages = component_stages(config, component, loaded or registry_module.load(config))
+    found: List[Tuple[str, str]] = []
+    for stage, tier in zip(stages, stage_tiers(stages)):
+        if stage.unrun or stage.sample == "sample" or (live and stage.real is False):
+            continue
+        found.append((f"tier {label(tier)} ({stage.name})", "" if stage.sample == "full" else stage.sample))
+    return found
+
+
 def run_stop_rule(config, component: str, impl: str, sample: str, loaded=None) -> Tuple[bool, str]:
     """``(stops, why)``: whether a recorded run of ``impl`` on ``component`` with this sample stops at its first failing case, by the stop rule of
     the stage it is a run of (the first stage ``stage_standings.matches`` gives it, the arm's model use known from ``paid_gating.declared_live``),
     on the first metric whose command runs the component. Implementations under consideration are counted for the metric's
-    solution as ``solution_cascade`` finds it."""
+    solution as ``solution_cascade`` finds it. A run that does not stop has a ``why`` only where the metric says so itself: ``stop=never``, or
+    the final tier."""
     from esoi.optimization.leaderboard import stage_standings
     from esoi.optimization.leaderboard.archived import considered
     from esoi.optimization.when_metrics_are_run.paid_gating import declared_live
     from esoi.structure.intent_registry import registry as registry_module
     loaded = loaded or registry_module.load(config)
-    for metric in loaded.metrics:
-        if component not in [c for c, _ in registry_module.harness_arms(config, metric.get("command", ""))]:
-            continue
-        stages, errors = load_stages(config, metric)
-        if errors or not stages:
-            continue
-        probe = dict(sample=sample, model_calls="1" if declared_live(config, component, impl, None) else "0", model="")
-        index = stage_standings.stage_index(stages, probe)
-        if index is None:
-            return False, ""
-        tier = stage_tiers(stages)[index]
-        owner = next((s["solution_id"] for s in loaded.solutions + loaded.specifications
-                      if solution_cascade(config, loaded, s["solution_id"])[0] is metric), "")
-        count = considered(config, owner, loaded) if owner else 1
-        if (after := stops_on_failure(stages[index], tier, count)):
-            return after, f"the stop rule of {metric['metric_id']}'s {stages[index].name} stage (tier {label(tier)}, {count} implementation(s) under consideration)"
+    metric, stages = component_stages(config, component, loaded)
+    if metric is None:
         return False, ""
-    return False, ""
-
+    probe = dict(sample=sample, model_calls="1" if declared_live(config, component, impl, None) else "0", model="")
+    index = stage_standings.stage_index(stages, probe)
+    if index is None:
+        return False, ""
+    tier = stage_tiers(stages)[index]
+    owner = next((s["solution_id"] for s in loaded.solutions + loaded.specifications
+                  if solution_cascade(config, loaded, s["solution_id"])[0] is metric), "")
+    count = considered(config, owner, loaded) if owner else 1
+    rule = f"the stop rule of {metric['metric_id']}'s {stages[index].name} stage (tier {label(tier)}, {count} implementation(s) under consideration)"
+    after = stops_on_failure(stages[index], tier, count)
+    return after, rule if after or stages[index].stop == "never" or tier == FINAL else ""

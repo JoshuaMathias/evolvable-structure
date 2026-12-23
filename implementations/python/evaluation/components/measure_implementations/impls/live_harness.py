@@ -9,7 +9,7 @@ import io
 from shared_fixtures.interface import harness_fixture
 
 from esoi.optimization.measurement_harness.interface import record_result, run_component
-from esoi.optimization.when_metrics_are_run.interface import paid_reason
+from esoi.optimization.when_metrics_are_run.interface import paid_reason, tier_plan
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import stale_reason
 
 
@@ -37,7 +37,7 @@ def record(args):
 
 def run(args):
     with harness_fixture.mini_component() as (config, name):
-        keep_going = [] if args.get("stop_at_first_failure") else ["--keep-going"]   # an unrecorded run otherwise stops at the first failure
+        keep_going = [] if args.get("stop_at_first_failure") else ["--keep-going", "every case is wanted", "--force", "nothing is being fixed"]   # an unrecorded run otherwise stops at the first failure
         argv = ["--impl", args["impl"]] + keep_going + list(args.get("argv", []))
         score = importlib.import_module(f"{name}.score")
         try:
@@ -124,7 +124,16 @@ def simulated(args):
                 "paid": bool(paid_reason(config, name, "spender", row))}
 
 
-KINDS = {"record": record, "run": run, "validity": validity, "cost": cost, "paid": paid, "external": external, "simulated": simulated}
+def order(args):
+    """What a tier runs next: ``history`` gives each case its results in order (``F1`` a failure on version 1, ``P2`` a pass on version 2) and
+    ``now`` is the version in hand. Returns the cases due, in order, those settled, and whether a survey of every case may run."""
+    plan = tier_plan.TierPlan([{"id": cid} for cid in args["history"]],
+                              {cid: [tier_plan.Outcome(word[0] == "P", word[1:], at) for at, word in enumerate(text.split(), 1)]
+                               for cid, text in args["history"].items()}, args["now"], lambda version: version == args["now"])
+    return {"next": [d.case_id for d in plan.next_due()], "settled": plan.settled(), "survey": not tier_plan.survey_refused(plan)}
+
+
+KINDS = {"order": order, "record": record, "run": run, "validity": validity, "cost": cost, "paid": paid, "external": external, "simulated": simulated}
 
 
 def build(meter):

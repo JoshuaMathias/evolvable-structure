@@ -8,7 +8,9 @@ the repository. ``esoi run <component> --impl <name>`` drives it:
 
   * ``CallMeter`` counts every model call a run makes, so cost is checked against the harness, not guessed;
     ``--max-calls`` aborts a run that exceeds its budget (``BudgetExceeded``).
-  * ``--only`` runs named cases, ``--sample N`` runs N cases spread over the strata (the same cases every time;
+  * the plain command works the tier in hand one case at a time, in the order the recorded results of each case give, says why each is next and
+    stops at the first failure (``case_choice``, ``when_metrics_are_run.tier_plan``). ``--record`` reuses what is settled on this version.
+  * ``--only`` runs named cases (a pattern such as ``OVR-*`` names a set that is worked like a tier), ``--sample N`` runs N cases spread over the strata (the same cases every time;
     a smaller N is a prefix of a larger one, so a cheap first run is part of the bigger run).
   * ``--record`` appends the summary to the results log with ``git_sha`` (suffixed ``-dirty`` when the measured
     code has uncommitted changes) and ``cases_sha`` (a hash of the case files), the provenance the leaderboard
@@ -30,7 +32,7 @@ import argparse
 import importlib
 import json
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any, Callable, Dict, List, NamedTuple, Optional, Tuple
 
@@ -39,20 +41,21 @@ from esoi.optimization.leaderboard import gate_cases
 from esoi.optimization.leaderboard.case_identity import cases_digest
 from esoi.optimization.measurement_harness import balance
 from esoi.optimization.measurement_harness.resource_metering.interface import cassette as cassettes
-from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import builds_on, code_provenance
+from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import builds_on
 from esoi.optimization.measurement_harness.arm_loading import load_impl
 from esoi.optimization.measurement_harness.resource_metering.interface import CallMeter
-from esoi.optimization.measurement_harness.case_loading import load_cases, sample_label
+from esoi.optimization.measurement_harness.case_choice import SPEND_STOP, Choice, Request, choose
+from esoi.optimization.measurement_harness.case_loading import load_cases
 from esoi.optimization.measurement_harness.check_guards import check_guards
 from esoi.optimization.measurement_harness.offline_guard import OfflineGuard, refuse_offline_network
 from esoi.optimization.measurement_harness.per_case_log import write_per_case
 from esoi.optimization.measurement_harness.record_result import record_result
 from esoi.optimization.measurement_harness.record_slices import record_slices
-from esoi.optimization.measurement_harness.run_arguments import Target, build_parser, name_cases_to_run, narrow_cases
+from esoi.optimization.measurement_harness.run_arguments import Target, build_parser, failed_case_names
 from esoi.optimization.measurement_harness.run_cases import Tools, run_cases
 from esoi.optimization.measurement_harness.resource_metering.interface import run_cost
 from esoi.optimization.measurement_harness.run_errors import RunError
-from esoi.optimization.when_metrics_are_run.interface import SIMULATED_MODEL, declared_live, declares_simulated, impl_path, run_guards, run_log
+from esoi.optimization.when_metrics_are_run.interface import SIMULATED_MODEL, declared_live, declares_simulated, impl_path, run_guards, run_log, tier_plan
 from esoi.optimization.measurement_harness import foundation_parts
 from esoi.runtime.implementation_selection import variants
 from esoi.structure.intent_registry.config import Config
@@ -109,6 +112,7 @@ class Run:
     cases: List[Dict[str, Any]]
     stops: object = False    # a recorded run's stop rule: False (run every case), or after how many failing cases it stops (its stage's stop rule)
     stop_why: str = ""
+    choice: Optional[Choice] = None
 
 
 def build_summary(run: Run, rows: List[Dict[str, Any]], reused: Dict[str, Any], own_at: Tuple, started: float, meter: CallMeter) -> Dict[str, Any]:
@@ -230,17 +234,17 @@ def finish_run(run: Run, summary: Dict[str, Any], rows: list, notes: list, stopp
     if stopped and args.record:
         summary["stopped"] = f"{stopped} after {len(rows)} of {len(run.cases)} case(s), by {run.stop_why}"
         say(f"{stopped}, by {run.stop_why}: recorded as a stopped run, which is never a stage's result (its stage is not passed); fix it "
-            "and record again (--keep-going runs past failures)")
+            "and run without --record, which takes the failing case first")
     elif stopped:
-        say(f"{stopped}: fix it and rerun just the failing case(s) with --failed; every case run is saved in {config.runs_log} "
-            "(this run is not recorded; add --keep-going to run past failures)")
+        say(f"{stopped}: fix it, then run the same command again, which takes the failing case first; every case run is saved in {config.runs_log}")
+    elif run.choice and run.choice.queued:
+        say(f"{run.choice.tier}: {run.choice.plan.describe()}. Run the same command for what is next, or add --record to write the result of a settled tier")
 
 
 def open_run(component: str, argv: List[str], config: Config, say: Callable[[str], None], guards: bool):
-    """Read the command line and choose the cases: ``(args, cases, circumstances, impl, sample label, cases digest)``."""
+    """Read the command line and choose the cases: ``(args, choice, circumstances, implementation, cases digest)``."""
     args = build_parser(component).parse_args(argv)
     cases = load_cases(component, config)
-    whole = len(cases)
     try:
         circs = circumstances.for_component(config, component)   # an unreadable circumstance fails here, before any model call
         circumstances.check_fields(circs, cases)
@@ -248,36 +252,58 @@ def open_run(component: str, argv: List[str], config: Config, say: Callable[[str
         raise RunError(str(exc)) from exc
     impl = args.impl if ":" in args.impl else variants.canonical(args.impl)   # one spelling of a variant in every specification
     refuse_offline_network(config, component, impl)
-    cases_sha = cases_digest(component, config.evaluation)
-    name_cases_to_run(args, Target(config, component, impl, cases_sha), say, guards)
-    cases = narrow_cases(args, component, cases)
-    sample = sample_label(args, cases, whole)
-    budget = args.max_calls if args.max_calls is not None else "none"
-    say(f"{component}: {len(cases)} case(s), impl {args.impl}, model-call budget {budget}: "
-        f"{', '.join(str(c['id']) for c in cases[:12])}{' ...' if len(cases) > 12 else ''}")
-    return args, cases, circs, impl, sample, cases_sha
+    target = Target(config, component, impl, cases_digest(component, config.evaluation))
+    if args.failed:
+        args.only = failed_case_names(args, target)
+    score = importlib.import_module(f"{component}.score")
+    plannable = not (getattr(score, "RUNS_WHOLE_SET", False) or getattr(score, "NO_REUSE", False))   # such a scorer measures a whole set, or stored results, every time
+    choice = choose(Request(target, args, cases, plannable, guards, say))
+    args.queued = choice.queued or bool(choice.tier)
+    ids = [str(c["id"]) for c in choice.cases]
+    say(f"{component}: {len(ids)} case(s), impl {args.impl}, model-call budget {args.max_calls if args.max_calls is not None else 'none'}: "
+        f"{', '.join(ids[:12])}{' ...' if len(ids) > 12 else ''}")
+    return args, choice, circs, impl, target.cases_sha
 
 
-def foundations_to_compose(config: Config, component: str, args: Any, say: Callable[[str], None]) -> list:
-    """The foundations whose parts the run composes: only a whole-set run composes them."""
+def foundations_to_compose(config: Config, component: str, choice: Choice, say: Callable[[str], None]) -> list:
+    """The foundations whose parts the run composes: only a run that takes every case, once each, composes them."""
     declared = builds_on.declared(config, component)
-    if declared and (args.only or args.sample is not None):
-        say("note: a sampled or --only run scores the consumer's own cases only; the foundation parts are not composed")
+    whole = not choice.queued or not (choice.plan.settled() or choice.plan.unsolved())
+    if declared and (choice.sample or not whole):
+        say("note: a run of part of the set scores the consumer's own cases only; the foundation parts are not composed")
         return []
     return declared
+
+
+def stop_rule(config: Config, component: str, impl: str, args: argparse.Namespace, choice: Choice, guards: bool, score: Any) -> Tuple[Any, str]:
+    """``(stops, why)``: after how many failing cases the run stops, or ``False``. A run stops at its first failure, to be fixed, unless a survey was
+    asked for, the scorer measures a whole set, or it is a recorded measurement whose stage runs every case."""
+    if args.keep_going is not None or getattr(score, "RUNS_WHOLE_SET", False):
+        return False, ""
+    if not args.record:
+        return True, ""
+    from esoi.optimization.leaderboard.tiers import run_stop_rule
+    stops, why = run_stop_rule(config, component, impl, choice.sample)
+    if guards and choice.spends and not stops and not why:   # the metric itself does not ask for every case
+        return True, SPEND_STOP
+    return stops, why
+
+
+def solved_on_this_version(choice: Choice, rows: List[Dict[str, Any]]) -> List[str]:
+    """The note that says which passing cases had also failed on this version, so a recorded number does not hide an unsteady case."""
+    unsteady = [str(r["id"]) for r in rows if r["ok"] and any(not o.ok and choice.version.is_current(o.version) for o in choice.plan.history.get(str(r["id"]), []))]
+    return [f"failed and then passed on this version: {', '.join(unsteady)}"] if unsteady else []
 
 
 def measure_run(run: Run, tools: Tools) -> tuple:
     """Run the cases (and the foundation part) under the guard and the log; ``(rows, reused, stopped, own spend, parts)``.
     What was scored stays in the log when the run is stopped or crashes."""
-    meter, guard, log, args = tools.meter, tools.guard, tools.log, run.args
+    meter, guard, log = tools.meter, tools.guard, tools.log
     parts: list = []
     if guard:
         guard.start()
     try:
-        # a development run stops at the first failure, for fixing; a recorded run is a whole measurement unless its stage's stop rule says
-        # otherwise (the skill's tiers: tier 4 stops on failure while one implementation is under consideration); --keep-going always runs on
-        rows, reused, stopped = run_cases(run.cases, tools, run.say, False if (args.keep_going or getattr(tools.score, "RUNS_WHOLE_SET", False)) else (run.stops if args.record else True))   # a scorer that sets RUNS_WHOLE_SET measures a whole set: a failing case does not end it
+        rows, reused, stopped = run_cases(run.choice.to_run, tools, run.say, run.stops)
         own_at = (meter.calls, meter.tokens_in, meter.tokens_out, meter.cost_usd, time.time())   # the consumer's own spend, before the foundation part
         if run.builds and not stopped:   # the foundation's part: reused when current, else run through the foundation's own scorer
             parts = foundation_parts.measure(run.config, run.component, run.impl,
@@ -294,31 +320,47 @@ def measure_run(run: Run, tools: Tools) -> tuple:
 def run_component(component: str, scorer: Callable, argv: List[str], config: Config,
                   say: Callable[[str], None] = print, guards: bool = True) -> Tuple[Dict[str, Any], List[Dict[str, Any]]]:
     """Drive one implementation over a component's cases; print each case; optionally record. Returns (summary, rows)."""
-    args, cases, circs, impl, sample, cases_sha = open_run(component, argv, config, say, guards)
+    args, choice, circs, impl, cases_sha = open_run(component, argv, config, say, guards)
     runs_path = config.root / config.runs_log
-    notes = check_guards(config, component, impl, sample, args, say) if guards else []
+    notes = choice.notes + (check_guards(config, component, impl, choice.sample, args, say) if guards else [])
     meter, guard = make_meter(config, component, impl, args)
     fn = load_impl(impl, component, config)(meter)
     score = importlib.import_module(f"{component}.score")
-    builds = foundations_to_compose(config, component, args, say)
-    git_sha = code_provenance.current_sha(config, component, impl)
-    reuse = {} if (args.fresh or args.only or getattr(score, "NO_REUSE", False)) else run_log.reusable(runs_path, component, impl, cases_sha, git_sha)   # a scorer that reads stored results (NO_REUSE) is scored again every run
-    log = run_log.RunLog(runs_path, dict(component=component, impl=impl, cases_sha=cases_sha, git_sha=git_sha, sample=sample,
-                                         recorded="yes" if args.record else "no"))
-    log.begin()
+    builds = foundations_to_compose(config, component, choice, say)
+    reuse = rows_to_reuse(config, component, impl, cases_sha, args, choice, score)
+    version = choice.version
+    log = run_log.RunLog(runs_path, dict(component=component, impl=impl, cases_sha=cases_sha, git_sha=version.current.split(";")[0].split("#")[0],
+                                         sample=choice.sample, recorded="yes" if args.record else "no"), choice.run_id, version.current,
+                         {str(c["id"]): tier_plan.case_digest(c) for c in choice.cases})
+    log.begin("; ".join(choice.notes))
     started = time.time()
-    stops, stop_why = (False, "")
-    if args.record and not args.keep_going:
-        from esoi.optimization.leaderboard.tiers import run_stop_rule
-        stops, stop_why = run_stop_rule(config, component, impl, sample)
-    run = Run(config, component, impl, args, say, sample, builds, circs, cases, stops, stop_why)
-    rows, reused, stopped, own_at, parts = measure_run(run, Tools(scorer, fn, score, meter, guard, log, reuse))
+    stops, stop_why = stop_rule(config, component, impl, args, choice, guards, score)
+    run = Run(config, component, impl, args, say, choice.sample, builds, circs, choice.cases, stops, stop_why, choice)
+    tools = Tools(scorer, fn, score, meter, guard, log, reuse, choice.plan.heard if choice.queued else (lambda row: None))
+    rows, reused, stopped, own_at, parts = measure_run(run, tools)
+    run = replace(run, cases=choice.ran(rows))
     log.end("done" if not stopped else stopped.replace("stopped at", "stopped: at"))
     summary = build_summary(run, rows, reused, own_at, started, meter)
     totals = score_summary(run, summary, parts, rows)
     say_totals(run, summary, totals, parts)
     add_component_headline(summary, score, rows, component, say)
+    if args.record:
+        notes += solved_on_this_version(choice, rows)
     finish_run(run, summary, rows, notes + run_notes(meter, reused, parts, builds), stopped)
     if args.record:
         record_run(run, summary, rows, parts)
     return summary, rows
+
+
+def rows_to_reuse(config: Config, component: str, impl: str, cases_sha: str, args: argparse.Namespace, choice: Choice, score: Any) -> Dict[str, Dict[str, Any]]:
+    """The rows this version already has for the cases, so they are not run again: none for ``--fresh``, for named cases (asked for by name to be
+    run), in the plain command (it takes only cases that are due) or for a scorer that reads stored results (``NO_REUSE``). A run that may
+    spend runs again a case that still needs a pass, whatever its latest result."""
+    survey = args.keep_going is not None and choice.spends
+    if args.fresh or choice.queued or getattr(score, "NO_REUSE", False) or (args.only and "*" not in args.only and not survey):
+        return {}
+    version = choice.version
+    digests = {str(c["id"]): tier_plan.case_digest(c) for c in choice.cases}
+    found = run_log.reusable(config.root / config.runs_log, component, impl, cases_sha, version.current.split(";")[0].split("#")[0], version.is_current, digests)
+    settled = set(choice.plan.settled())
+    return {cid: row for cid, row in found.items() if cid in settled or not choice.spends}

@@ -50,7 +50,7 @@ def test_an_unrecorded_run_stops_at_the_first_failure_and_still_saves_what_it_sc
     assert [e["case_id"] for e in entries(cfg, "case")] == ["C1", "C2"]
     assert entries(cfg, "end")[0]["status"].startswith("stopped")
     assert not cfg.results_path.exists()   # saved in the run log, never in the results the leaderboard reads
-    assert any("--failed" in line for line in lines)
+    assert any("run the same command again" in line for line in lines)
     _, rows, _ = run(cfg, score, "rl_stop", "--only", "C1", "--keep-going")
     assert len(rows) == 1
 
@@ -68,17 +68,17 @@ def test_keep_going_and_record_run_every_case(tmp_path, monkeypatch):
 def test_a_budget_abort_keeps_the_cases_scored_before_it(tmp_path):
     cfg, score = make(tmp_path, "rl_budget")
     with pytest.raises(paid_gating.BudgetExceeded):
-        run(cfg, score, "rl_budget", "--max-calls", "1", "--keep-going")
+        run(cfg, score, "rl_budget", "--max-calls", "1")
     assert [e["case_id"] for e in entries(cfg, "case")] == ["C1"]
     assert entries(cfg, "end")[0]["status"] == "stopped: BudgetExceeded"
 
 
-def test_failed_reruns_only_the_failing_cases_and_the_whole_set_waits_for_them(tmp_path, monkeypatch):
+def test_the_plain_command_takes_the_failing_case_first_and_a_recorded_whole_run_waits_for_it(tmp_path, monkeypatch):
     monkeypatch.delenv("ESOI_TEST_B", raising=False)
     cfg, score = make(tmp_path, "rl_failed")
     run(cfg, score, "rl_failed")   # stops at C2
-    _, rows, lines = run(cfg, score, "rl_failed")   # a plain run reruns just the failing case, and says so
-    assert [r["id"] for r in rows] == ["C2"] and any("only those run" in line for line in lines)
+    _, rows, lines = run(cfg, score, "rl_failed")   # a plain run takes the failing case first, and says why
+    assert [r["id"] for r in rows] == ["C2"] and any("next: C2, because it has never passed" in line for line in lines)
     with pytest.raises(run_errors.RunError, match="not run on the whole set.*C2.*--failed"):
         run(cfg, score, "rl_failed", "--record")
     with pytest.raises(run_errors.RunError, match="drop --only"):
@@ -90,7 +90,8 @@ def test_failed_reruns_only_the_failing_cases_and_the_whole_set_waits_for_them(t
     monkeypatch.setenv("ESOI_TEST_B", "1")
     _, rows, _ = run(cfg, score, "rl_failed", "--failed")
     assert rows[0]["ok"]
-    run(cfg, score, "rl_failed")   # solved: the whole set runs
+    _, rows, _ = run(cfg, score, "rl_failed")   # the last failures and the pass are on one version, so C2 is asked for more passes; C1 and C3 are settled
+    assert [r["id"] for r in rows] == ["C2", "C2"]
     with pytest.raises(run_errors.RunError, match="nothing to rerun"):
         run(cfg, score, "rl_failed", "--failed")
 
@@ -115,7 +116,7 @@ def test_a_later_stage_reuses_cases_run_for_the_same_code_and_reruns_them_after_
     second, rows, lines = run(cfg, score, "rl_reuse", "--record")
     assert len(rows) == 3 and second["model_calls"] == 3   # the spend of the reused case is counted once, in its own row
     assert sum("reused" in line for line in lines) == 1 and "reused 1 case(s)" in second["details"]
-    again, _, lines = run(cfg, score, "rl_reuse", "--fresh")
+    again, _, lines = run(cfg, score, "rl_reuse", "--fresh", "--force", "checking --fresh")
     assert not any("reused" in line for line in lines)
     version[0] = "def5678"
     _, _, lines = run(cfg, score, "rl_reuse")

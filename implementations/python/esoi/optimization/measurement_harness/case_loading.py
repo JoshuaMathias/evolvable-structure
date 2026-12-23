@@ -40,6 +40,8 @@ def sample_label(args: argparse.Namespace, cases: List[dict], whole: int) -> str
     """The ``sample`` cell of a run: blank for the full set, ``only:ids`` for ``--only``, else ``sample:N``."""
     if len(cases) == whole:
         return ""
+    if args.only and "*" in args.only:   # a pattern names a set of cases (a tier's own), so the set keeps its name
+        return "only:" + args.only
     if args.only:
         return "only:" + ",".join(str(c["id"]) for c in cases)
     return f"sample:{args.sample}"

@@ -28,7 +28,7 @@ Edit the CSV, never this file. The rules are listed by `esoi rules`.
 | Run Harness | `harness` | tools | Running one implementation over a component's cases and recording the result. | measurement-harness |
 | Solution Diagram Drawer | `diagram` | tools | Drawing each intent's solution diagram (Mermaid) from the solutions' outputs and the implementations' dependencies, and listing the diagrams out of date. | intent-registry, readable-specs |
 | Run Guards | `run-guards` | tools | Refusing an esoi run that cannot inform a decision: a perfect arm already caps it, a public result already exists, or the cases that failed last have not been rerun to a pass. | measurement-harness |
-| Run Log | `run-log` | tools | Saving every run case by case, even a stopped one, and reading it back to rerun only the failing cases and to reuse cases an earlier stage already ran. | measurement-harness, leaderboard |
+| Run Log | `run-log` | tools | Saving every run case by case, even a stopped one, and reading it back to choose which case of a tier runs next and to reuse what is settled on this version. | measurement-harness, leaderboard |
 | Model Call Cassette | `cassette` | tools | Recording model calls in a plain JSONL cassette and replaying a call it already holds without calling the model, with replayed usage kept apart from real spend. | measurement-harness |
 | Parent Selection Follower | `follow` | tools | Comparing a parent repository's current selections with this repository's lock and overrides and judging each change on this repository's own metric, as advice. | consumer-check |
 | Review Tracker Builder | `tracker` | tools | Building the review tracker tabs and syncing them with a sheet. | review-tracker |

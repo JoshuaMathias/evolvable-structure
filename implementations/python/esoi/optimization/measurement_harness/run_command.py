@@ -8,7 +8,7 @@ from esoi.optimization.measurement_harness.agent_trial import agent_trial, asks_
 from esoi.optimization.measurement_harness.component_folder import discover_components, prepare_path
 from esoi.optimization.measurement_harness.rerun_stale import rerun_stale
 from esoi.optimization.measurement_harness.run_component import run_component
-from esoi.optimization.measurement_harness.run_errors import PendingNetwork, RunError
+from esoi.optimization.measurement_harness.run_errors import NothingDue, PendingNetwork, RunError
 from esoi.structure.intent_registry.config import Config
 
 
@@ -24,7 +24,7 @@ def run_cli(argv: List[str], config: Config, say: Callable[[str], None] = print)
                                for_decision="--for-decision" in argv)
     components = discover_components(config)
     if not argv or argv[0] not in components:
-        say("usage: esoi run <component> --impl <name> [--only IDS | --failed] [--sample N] [--max-calls N] [--cassette DIR [--cassette-only]] [--keep-going] [--fallback] [--fresh] [--record] [--differs WHAT] [--force REASON]  |  esoi run <component> --impl <name> --brief [--scenario ID] | --submit FILE (an arm an agent carries out)  |  esoi run --stale [--plan] [--full] [--for-decision | --all] [--include-paid | --include COMPONENT/IMPL]")
+        say("usage: esoi run <component> --impl <name> [--only IDS|PATTERN | --failed] [--sample N] [--max-calls N] [--cassette DIR [--cassette-only]] [--keep-going REASON] [--fallback] [--fresh] [--record] [--differs WHAT] [--force REASON]  |  esoi run <component> --impl <name> --brief [--scenario ID] | --submit FILE (an arm an agent carries out)  |  esoi run --stale [--plan] [--full] [--for-decision | --all] [--include-paid | --include COMPONENT/IMPL]")
         say("components: " + (", ".join(components) or "none found under " + config.evaluation_dir))
         return 2
     score = importlib.import_module(f"{argv[0]}.score")
@@ -56,7 +56,7 @@ def run_cli(argv: List[str], config: Config, say: Callable[[str], None] = print)
             return agent_trial(argv[0], argv[1:], config, say)
         outcome = run_component(argv[0], score.score_case, argv[1:], config, say)
         record_failed_cases(config, argv, outcome)
-    except PendingNetwork as exc:   # informs; it is not a failure
+    except (NothingDue, PendingNetwork) as exc:   # informs; it is not a failure
         say(f"esoi run: {exc}")
         return 0
     except RunError as exc:

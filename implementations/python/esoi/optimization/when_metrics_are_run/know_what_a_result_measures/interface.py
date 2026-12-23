@@ -7,6 +7,7 @@ from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.stale_re
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.code_provenance import code_shas, current_sha, external_code_paths
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.ownership_index import RULES
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.staleness import count_stale, explain_cli
+from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.versions import VersionCheck
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.attest import note, run_cli as attest_run_cli
 
-__all__ = ["Foundation", "defect_reason", "RULES", "attest_run_cli", "builds_on", "builds_on_identity", "code_provenance", "code_shas", "count_stale", "current_sha", "declared", "declared_arms", "explain_cli", "external_code_paths", "load_config", "note", "problems", "stale_reason", "stale_reasons"]
+__all__ = ["Foundation", "VersionCheck", "defect_reason", "RULES", "attest_run_cli", "builds_on", "builds_on_identity", "code_provenance", "code_shas", "count_stale", "current_sha", "declared", "declared_arms", "explain_cli", "external_code_paths", "load_config", "note", "problems", "stale_reason", "stale_reasons"]

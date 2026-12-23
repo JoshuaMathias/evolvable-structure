@@ -501,5 +501,113 @@
     "error": null
    }
   }
+ },
+ {
+  "id": "MSR-030",
+  "kind": "order",
+  "area": "order",
+  "description": "the order: never passed (the latest failure first), then unsteady, then not run yet, then passed on an earlier version",
+  "args": {
+   "history": {
+    "a": "P1",
+    "b": "",
+    "c": "F1 P2",
+    "d": "F1",
+    "e": "F1 F2",
+    "f": "P2"
+   },
+   "now": "2"
+  },
+  "expect": {
+   "eq": {
+    "next": [
+     "e",
+     "d",
+     "c",
+     "b",
+     "a"
+    ],
+    "settled": [
+     "f"
+    ]
+   }
+  }
+ },
+ {
+  "id": "MSR-031",
+  "kind": "order",
+  "area": "order",
+  "description": "after a fix two passes in a row settle a case, and a pass with nothing changed needs one more for each change of side",
+  "args": {
+   "history": {
+    "a": "F1 P2 P2",
+    "b": "F2 P2 P2",
+    "c": "F2 P2 P2 P2",
+    "d": "P1 F1 P2 P2"
+   },
+   "now": "2"
+  },
+  "expect": {
+   "eq": {
+    "next": [
+     "b"
+    ],
+    "settled": [
+     "a",
+     "c",
+     "d"
+    ]
+   }
+  }
+ },
+ {
+  "id": "MSR-032",
+  "kind": "order",
+  "area": "order",
+  "description": "a survey of every case may run when nothing known is unsolved and a few cases pass",
+  "args": {
+   "history": {
+    "a": "P2",
+    "b": "P2",
+    "c": "P2",
+    "d": "",
+    "e": "",
+    "f": ""
+   },
+   "now": "2"
+  },
+  "expect": {
+   "eq": {
+    "next": [
+     "d",
+     "e",
+     "f"
+    ],
+    "survey": true
+   }
+  },
+  "heldout": true
+ },
+ {
+  "id": "MSR-033",
+  "kind": "order",
+  "area": "order",
+  "description": "a survey is refused before some cases pass",
+  "args": {
+   "history": {
+    "a": "P2",
+    "b": "",
+    "c": "",
+    "d": "",
+    "e": "",
+    "f": ""
+   },
+   "now": "2"
+  },
+  "expect": {
+   "eq": {
+    "survey": false
+   }
+  }
  }
 ]

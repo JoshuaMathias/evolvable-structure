@@ -49,7 +49,7 @@ def spend(args):
         limit = args["max_calls"]
         try:
             with contextlib.redirect_stdout(io.StringIO()):
-                summary, _ = run_component(name, score.score_case, ["--impl", "spender", "--keep-going", "--max-calls", str(limit)], config)
+                summary, _ = run_component(name, score.score_case, ["--impl", "spender", "--keep-going", "the limit is what is measured", "--force", "a fixture", "--max-calls", str(limit)], config)
         except BudgetExceeded as error:
             return verdict([f"RUN-BUDGET stopped at the limit of {limit} calls: {error}"])
     if summary["model_calls"] > limit:

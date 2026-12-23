@@ -8,3 +8,7 @@ class RunError(ValueError):
 
 class PendingNetwork(RunError):
     """The arm declares a network requirement and ``ESOI_OFFLINE=1`` is set: it is pending, not failed, and nothing was started."""
+
+
+class NothingDue(RunError):
+    """Nothing the plan would run can run now: it informs, it is not a failure, and nothing was started."""

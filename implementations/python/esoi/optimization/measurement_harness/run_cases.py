@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import time
 from dataclasses import dataclass
-from typing import Any, Callable, Dict, List, Tuple
+from typing import Any, Callable, Dict, Iterable, List, Tuple
 
 from esoi.optimization.measurement_harness.resource_metering.interface import access
 from esoi.optimization.measurement_harness.resource_metering.interface import CallMeter
@@ -46,7 +46,8 @@ def score_one(scorer: Callable, fn: Callable, case: Dict[str, Any], meter: CallM
 
 @dataclass(frozen=True)
 class Tools:
-    """What scores the cases: the scorer and its module, the arm's function, the call meter and its offline guard, the run log and the rows to reuse."""
+    """What scores the cases: the scorer and its module, the arm's function, the call meter and its offline guard, the run log, the rows to reuse, and who is
+    told of each result as it comes (a plan that decides the next case from it)."""
     scorer: Callable
     fn: Callable
     score: Any
@@ -54,9 +55,10 @@ class Tools:
     guard: Any
     log: Any
     reuse: Dict[str, Any]
+    heard: Callable[[Dict[str, Any]], None] = lambda row: None
 
 
-def run_cases(cases: List[Dict[str, Any]], tools: Tools, say: Callable[[str], None], stop_at_fail) -> Tuple[List[Dict[str, Any]], Dict[str, Any], str]:
+def run_cases(cases: Iterable[Dict[str, Any]], tools: Tools, say: Callable[[str], None], stop_at_fail) -> Tuple[List[Dict[str, Any]], Dict[str, Any], str]:
     """Run the cases in order. ``stop_at_fail`` is ``False`` (run every case), ``True`` (stop at the first failing case) or a number of failing
     cases to stop after (a stage's ``stop=failures:N``). Returns (rows, the spend carried over from reused rows, the reason it stopped early or '')."""
     limit = 0 if stop_at_fail is False else (1 if stop_at_fail is True else int(stop_at_fail))
@@ -76,6 +78,7 @@ def run_cases(cases: List[Dict[str, Any]], tools: Tools, say: Callable[[str], No
         rows.append(row)
         log.case(row, spent)
         say(f"[{row['id']:9}] {'PASS' if row['ok'] else 'FAIL'} calls={row['calls']} {row.get('got', '')} | {row.get('note', '')}")
+        tools.heard(row)
         failed += not row["ok"]
         if limit and failed >= limit:
             return rows, reused, (f"stopped at the first failing case, {row['id']}" if limit == 1 else

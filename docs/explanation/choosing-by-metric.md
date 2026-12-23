@@ -353,7 +353,9 @@ the tier 1 stage, `by=human` requires a person's decision: an AI's rating, even 
 stands in for the person, and the metric's case corrections need a person's decision too. Like `owner = "human"`, it needs a
 `[tier_one] verifier`; without one the tiers refuse, with the reason. A recorded run (`esoi run --record`)
 follows the stop rule of the stage it is a run of; when it stops, its row is recorded with a `stopped` column and no slice or
-per-case rows, and is never a stage's result or a ranking's evidence, so its stage is not passed. `--keep-going` runs every case.
+per-case rows, and is never a stage's result or a ranking's evidence, so its stage is not passed. Where a run
+may spend money it stops at its first failure under every stage except one that says `stop=never` or is the final tier; `--keep-going "reason"` runs every case
+([when that pays](when-metrics-are-run.md#when-to-run-every-case-past-its-failures)).
 
 Other programs read tiers through `esoi.passed_tier`, `esoi.tier_allowed` and `esoi.tier_status`
 ([gate work by tier](../how-to/gate-work-by-tier.md)); `esoi cascade` prints each stage's tier.

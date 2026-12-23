@@ -9,8 +9,10 @@ never install or require them on your own.
 
 - `esoi check` runs the structural rules over specifications kept as plain CSV: every specification links up, every solution has a metric
   and a selected implementation, every file belongs to a component, and recorded results are current.
-- `esoi run` runs each implementation of a solution on the same cases and records the result; `esoi leaderboard` ranks them
-  and says which one the metric selects.
+- `esoi run COMPONENT --impl NAME`, with no other flag, works the tier in hand one case at a time from what is recorded of each case, says why
+  each is next, and stops at the first failure to be fixed (`metrics.md` "Working a tier"). Do not name every case by hand or add
+  `--keep-going` to get a whole run. `--record` writes the result once the tier is settled, and `esoi leaderboard` ranks the
+  implementations and says which one the metric selects.
 - `esoi cascade` reads a costly metric's `cascading_conditionals` (stages, cheapest first, each with the gate to move on and
   when a result expires). It shows every implementation's result per stage (a stage not run is empty, never estimated), the
   implementation chosen by the latest stage run, and the next stage worth running; rules S32 and S33 check the list and the

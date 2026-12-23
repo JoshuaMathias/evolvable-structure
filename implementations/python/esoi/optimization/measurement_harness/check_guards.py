@@ -37,7 +37,7 @@ def check_guards(config: Config, component: str, impl: str, sample: str, args: a
     ``details`` are returned. The ceiling guard and the public-first guard are in ``esoi.optimization.when_metrics_are_run.run_guards``."""
     forced, differs, capped, public, lines = guard_findings(config, component, impl, sample, args)
     notes: List[str] = []
-    unsolved = "" if getattr(args, "failed", False) or sample else unsolved_reason(config, component, impl)
+    unsolved = "" if getattr(args, "failed", False) or getattr(args, "queued", False) or sample else unsolved_reason(config, component, impl)
     settle(unsolved, forced, f"{impl} is not run on the whole set: {unsolved}", f"forced past unsolved failures: {forced}", notes)
     for line in lines:
         say(f"public result: {line}")

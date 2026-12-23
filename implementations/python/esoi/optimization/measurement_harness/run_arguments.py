@@ -2,12 +2,13 @@
 from __future__ import annotations
 
 import argparse
+import fnmatch
 from dataclasses import dataclass
-from typing import Any, Callable, Dict, List
+from typing import Any, Dict, List
 
 from esoi.optimization.measurement_harness.case_loading import stratified_sample
 from esoi.optimization.measurement_harness.run_errors import RunError
-from esoi.optimization.when_metrics_are_run.interface import unsolved_cases, failed_cases
+from esoi.optimization.when_metrics_are_run.interface import failed_cases
 from esoi.structure.intent_registry.config import Config
 
 
@@ -15,12 +16,12 @@ def build_parser(component: str) -> argparse.ArgumentParser:
     """The argument parser of one component's run."""
     ap = argparse.ArgumentParser(prog=f"esoi run {component}", description=f"Evaluate the {component} component on its own.")
     ap.add_argument("--impl", required=True, help="implementation name (impls/<name>.py) or module:build (left out, `esoi run COMPONENT` runs the selected one: see `esoi select`)")
-    ap.add_argument("--only", default=None, help="comma-separated case ids")
+    ap.add_argument("--only", default=None, help="comma-separated case ids, run once each; a pattern ('OVR-*') names a set of cases, taken in order like a tier")
     ap.add_argument("--failed", action="store_true",
                     help="run only the cases whose latest run (of this implementation, on these cases) failed; cannot be combined with --only or --sample")
     ap.add_argument("--fallback", action="store_true", help="with no --impl, when the selected implementation has no code (or only the stub `esoi new implementation` wrote), run the one the code declares instead of refusing")
-    ap.add_argument("--keep-going", action="store_true",
-                    help="run past a failing case; without it an unrecorded run stops at the first failure so the implementation can be improved at once")
+    ap.add_argument("--keep-going", nargs="?", const="", default=None, metavar="REASON",
+                    help="survey: run every case past its failures, to see all the kinds of failure at once. A run that may spend money needs the reason, no failure waiting to be fixed, and a few passing cases")
     ap.add_argument("--fresh", action="store_true",
                     help="run every case, including ones already run for this implementation version (a --sample or whole run reuses those)")
     ap.add_argument("--sample", type=int, default=None, metavar="N",
@@ -59,23 +60,15 @@ def failed_case_names(args: argparse.Namespace, target: Target) -> str:
     return ",".join(failing)
 
 
-def name_cases_to_run(args: argparse.Namespace, target: Target, say: Callable[[str], None], guards: bool) -> None:
-    """Set ``args.only`` to the failing cases (``--failed``) or to the unsolved ones (a plain unguarded-by-flags run)."""
-    if args.failed:
-        args.only = failed_case_names(args, target)
-    elif guards and not (args.only or args.sample is not None or args.record or args.force is not None):
-        unsolved = unsolved_cases(target.config, target.component, target.impl)
-        if unsolved:   # the failing cases are rerun by themselves; the whole set waits until they pass
-            say(f"{len(unsolved)} case(s) failed in the latest run and have not passed since, so only those run ({', '.join(unsolved[:8])}"
-                f"{' ...' if len(unsolved) > 8 else ''}); pass --force \"reason\" to run the whole set")
-            args.only = ",".join(unsolved)
+def matches_any(case_id: str, names: List[str]) -> bool:
+    return any(case_id == n or ("*" in n and fnmatch.fnmatchcase(case_id, n)) for n in names)
 
 
 def narrow_cases(args: argparse.Namespace, component: str, cases: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-    """The cases ``--only`` names, then the ``--sample`` spread over them."""
+    """The cases ``--only`` names (ids or patterns), then the ``--sample`` spread over them."""
     if args.only:
-        keep = {c.strip() for c in args.only.split(",")}
-        cases = [c for c in cases if c["id"] in keep]
+        names = [c.strip() for c in args.only.split(",")]
+        cases = [c for c in cases if matches_any(str(c["id"]), names)]
         if not cases:
             raise RunError(f"--only {args.only!r} matches no case of {component}")
     if args.sample is not None:

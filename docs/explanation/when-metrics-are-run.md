@@ -119,30 +119,61 @@ Every override is recorded in the row's `details`, so a later reader sees why a 
 
 The skill says: "All runs are recorded and saved even if stopped midrun. When building or improving an implementation, improvements
 are made immediately after a single failure case without needing to run the rest of the metric. The failing case or cases are rerun
-by themselves and a run on all cases is not done until the failing cases are solved." The tools follow it with four small parts.
+by themselves and a run on all cases is not done until the failing cases are solved." One plan carries it out
+(`esoi.optimization.when_metrics_are_run.tier_plan`), read from the recorded results of each case, and the plain command
+(`esoi run COMPONENT --impl NAME`, with no other flag) follows it. It takes the first tier with something left to do, runs one case at a time, says why
+each case is next, and stops at the first failure so that it is fixed. The same command again takes that case first.
 
-- **Every run is saved.** `esoi run` appends each case to `runs.csv`, beside the results log, the moment the case finishes, with a
-  line when the run starts and one when it ends (`done`, or `stopped: ...` for Ctrl-C, a spent call budget or a crash). A killed run
-  keeps what it scored. The leaderboard and the cascade never read this log; a run counts for them only when `--record` also put its
-  summary in the results log.
-- **An unrecorded run stops at the first failing case**, so the implementation is improved at once. A recorded run is a whole
-  measurement, so it runs every case; `--keep-going` makes an unrecorded run do the same. Stopping by default (rather than only on a
-  flag) is the more evolvable choice because the unrecorded run is the one used while improving, and the option that needs a flag
-  should be the one that spends more.
-- **`--failed` reruns only the cases that failed last** for that implementation on those cases (the latest outcome of each case in
-  `runs.csv`), as a run of named cases, so it records as `only:` rows and never decides a verdict.
-- **A run of every case waits for them.** While cases that failed in a development run have not passed since, a whole-set run is
-  refused with the cases named; `--force "reason"` overrides it and the reason is recorded in the row's `details`. A failure inside
-  a finished, recorded whole run is a measurement (a baseline that fails by design is one), so it does not block.
+| Order | Cases | Settled when |
+|---|---|---|
+| 1. Never passed | failed every time so far, the latest failure first | it passes, and is then unsteady |
+| 2. Unsteady | has failed and has passed, those that failed last first | it passes twice in a row, or more often when results disagree (below) |
+| 3. Not run yet | no recorded result, in the order of the set | it passes once |
+| 4. Passed on an earlier version | the code it measures has changed since, those that ever failed first | it passes once on this version |
 
-The cascade does not repeat itself either: a later stage that covers cases an earlier stage ran for the same implementation version
-and cases reuses their rows (the run says so, and `details` records how many) and runs only the rest. A changed implementation has
-another version, so nothing is reused and the stage is run in full again, which is the re-record the skill allows. Code with
-uncommitted changes, or of no known version, is never reused. Pass `--fresh` to run every case anyway.
+- **More passes when results disagree.** After a fix, two passes in a row settle a case. When a case passes on the very version it
+  failed on, nothing explains the pass, so each time the results on that version changed sides asks for one more pass, up to five. A case that
+  passes half the time gets two in a row one time in four, so two alone would settle many cases that still fail.
+- **What a new version keeps.** Every result stays in the case's history, so a change never sends the work back to the start: failures are
+  still first, and a run of passes carries over. What a change takes away is the right to call the tier passed, so an earlier pass is
+  rechecked once, last, when nothing is failing. Rechecking after each fix would be a whole run per fix. A version counts as changed only
+  when code the implementation measures changed, by the staleness rule below, so an unrelated commit rechecks nothing. An implementation that
+  drives code in another repository names it (`[harness.also_runs]` in `esoi.toml`: `"component/implementation" = ["../app/src"]`), or a change there is not seen.
+  A case whose own wording changed starts a new history; the other cases of its file keep theirs.
+- **Uncommitted code** has no name a later run could recognise. Its results guide the order, but where a run may spend money the last recheck
+  waits for the commit.
+- **Recording costs little.** `--record` reuses each case settled on this version and writes the result. The row names every case that
+  also failed on that version, so an unsteady case is not hidden behind a whole number.
+- **Named cases** (`--only A,B`) are run as asked, once each, in the same order, stopping at a failure. A pattern (`--only 'CHAT-*'`)
+  names a set and is worked like a tier; a stage can name its cases the same way (`sample=only:CHAT-*`). `--failed` runs the cases that failed last.
+  A failure that waits for someone's decision is left out by naming the others.
+
+### When to run every case past its failures
+
+A survey shows all the kinds of failure at once. It costs a run of the set, and most of what it finds is out of date after the first fix,
+so it is rare. It pays when nothing known is waiting to be fixed, enough cases pass that the rest is about the cases and not about something
+broken everywhere, and the answer changes what is done next:
+
+- choosing between designs, where which kinds of failure remain decides the design and not only the next fix;
+- fixing is slow or costly per round (a rebuild, a retraining, a person's review), so causes that cases share are worth finding together;
+- giving two implementations comparable numbers, or a before and after for a decision someone is about to make.
+
+It does not pay at the beginning, when the first failure usually shows a cause many cases share, nor while known failures wait, nor to see
+how much a number moves by chance: the passes in a row above answer that for the cases where it matters.
+
+`--keep-going "reason"` runs it. Where a run may spend money the reason is required and kept with the run, and the run is refused while a case is
+unsolved or fewer than three pass (half the set, when it is smaller than six); `--force "reason"` overrides that. A recorded run that may spend stops at
+its first failure too, unless a reason is given or the metric itself asks for every case (`stop=never`, or the final tier). A run that cannot spend
+is not held to this: a free whole run costs only its time, so a baseline that fails by design is recorded as before.
+
+A comparison between implementations rests on numbers obtained the same way for each. A tier worked to the end was improved on its own
+cases, so its number says that the tier is passed, not how the implementation does on cases it has not seen; held-out cases and later tiers say that.
+
+A later stage that covers cases an earlier stage ran for the same version reuses their rows (the run says so, and `details` records how
+many). Pass `--fresh` to run them again anyway, with `--force "reason"` where the run may spend.
 
 Improving comes before measuring, both for agility and to avoid the waste of reruns: improvements that are known and not blocked are
-finished before a metric is run. Running without `--failed`, an unrecorded `esoi run` that finds unsolved failures reruns just those
-cases and says so (pass `--force "reason"` for the whole set); a recorded run of every case is refused until they pass.
+finished before a metric is run.
 
 A metric that is expensive, or on a large set of cases rather than a representative sample, normally carries other conditions
 that say when it is worth running, such as a weekly release frequency or a person's approval. A stage's `when=` holds that
