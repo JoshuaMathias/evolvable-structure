@@ -448,11 +448,11 @@
   "heldout": true,
   "description": "real",
   "args": {
-   "change": "A second implementation of Recall earlier requests ranks what was said by the words it shares with the request, damped by age. It sits behind the solution's interface beside the one in use and both run on the same cases.",
+   "change": "A second implementation of Recall earlier requests ranks what was said by the words it shares with the request, damped by age. It reads what was said through Keep items, sits behind the solution's interface beside the one in use and both run on the same cases.",
    "places": "Library: what any project can use, one folder per solution holding its interface and its implementations. Product: this product's own data, settings and the implementations only it needs.",
    "solution": "purpose: Recall what was said in earlier requests that bears on the one being handled.; out of scope: ranking passages of documents.",
    "next_priority": "A model-free and a stored-summary way of recalling are measured on the same cases and the better one is used.",
-   "exists": "nothing found for: recall, earlier requests, shared words, age"
+   "exists": "Keep items: saves, loads and deletes any item on the product's storage through one interface"
   },
   "expect": {
    "passes": true,
