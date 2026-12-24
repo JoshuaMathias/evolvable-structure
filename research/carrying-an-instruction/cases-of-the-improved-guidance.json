@@ -1,0 +1,148 @@
+{
+ "practice": "",
+ "people": [
+  {
+   "case": "e01",
+   "from": "P-083",
+   "who": "Public health officer",
+   "situation": "Vaccination fell in two districts and I have a small budget."
+  },
+  {
+   "case": "e02",
+   "from": "P-096",
+   "who": "Amateur local historian",
+   "situation": "I have 3,000 photos of the village in boxes."
+  },
+  {
+   "case": "e03",
+   "from": "P-086",
+   "who": "Librarian",
+   "situation": "I want the library to matter to people who never come in."
+  },
+  {
+   "case": "e04",
+   "from": "P-076",
+   "who": "Dancer, 33, near the end of her career",
+   "situation": "I have perhaps two seasons left and I don't know what comes after."
+  },
+  {
+   "case": "e05",
+   "from": "P-036",
+   "who": "Embedded systems engineer for medical devices",
+   "situation": "We must change a sensor supplier without redoing certification."
+  },
+  {
+   "case": "e06",
+   "from": "P-035",
+   "who": "Junior web developer, first job",
+   "situation": "I want to get good fast but I don't know what to learn."
+  },
+  {
+   "case": "e07",
+   "from": "P-067",
+   "who": "Widow, 63, first time handling money",
+   "situation": "My husband did the finances. I have a box of letters."
+  },
+  {
+   "case": "e08",
+   "from": "P-053",
+   "who": "Stoic amateur, train driver",
+   "situation": "I read about living well and still waste my evenings."
+  },
+  {
+   "case": "e09",
+   "from": "P-090",
+   "who": "Emergency planner",
+   "situation": "We have a flood plan of 300 pages that nobody has read."
+  },
+  {
+   "case": "e10",
+   "from": "P-044",
+   "who": "Human resources director",
+   "situation": "People leave after 18 months and every survey says something else."
+  },
+  {
+   "case": "e11",
+   "from": "P-047",
+   "who": "Family farm owner, third generation",
+   "situation": "My father wants cattle, my daughter wants vegetables, and we lose money."
+  },
+  {
+   "case": "e12",
+   "from": "P-056",
+   "who": "Statistician",
+   "situation": "I want to get my department to stop misusing p-values."
+  },
+  {
+   "case": "e13",
+   "from": "P-070",
+   "who": "Hobby gardener",
+   "situation": "I want a garden that feeds us, and I kill everything."
+  },
+  {
+   "case": "e14",
+   "from": "P-089",
+   "who": "Judge, family court",
+   "situation": "My decisions are late and each one changes a child's life."
+  },
+  {
+   "case": "e15",
+   "from": "P-075",
+   "who": "Architect of small houses",
+   "situation": "I have four clients, one apprentice and every drawing is late."
+  },
+  {
+   "case": "e16",
+   "from": "P-048",
+   "who": "Auditor at an accounting firm",
+   "situation": "I want to open my own practice without losing my family's income."
+  },
+  {
+   "case": "e17",
+   "from": "P-043",
+   "who": "Supply chain planner",
+   "situation": "We run out of the same five parts every month."
+  },
+  {
+   "case": "e18",
+   "from": "P-065",
+   "who": "Beautician, rents a chair",
+   "situation": "I'm good but my chair is empty on weekdays."
+  },
+  {
+   "case": "e19",
+   "from": "P-062",
+   "who": "New immigrant, basic English",
+   "situation": "I am nurse in my country. Here I clean. I want to be nurse again."
+  },
+  {
+   "case": "e20",
+   "from": "P-082",
+   "who": "Woman, 29, chronic fatigue",
+   "situation": "I have maybe three good hours a day. Everything takes them."
+  }
+ ],
+ "advice": [
+  "e01",
+  "e02",
+  "e03",
+  "e04",
+  "e05",
+  "e06",
+  "e07",
+  "e08",
+  "e09",
+  "e10",
+  "e11",
+  "e12",
+  "e13",
+  "e14",
+  "e15",
+  "e16",
+  "e17",
+  "e18",
+  "e19",
+  "e20"
+ ],
+ "again": []
+}
