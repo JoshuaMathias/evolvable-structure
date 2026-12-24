@@ -12,6 +12,7 @@ the repository. ``esoi run <component> --impl <name>`` drives it:
     stops at the first failure (``case_choice``, ``when_metrics_are_run.tier_plan``). ``--record`` reuses what is settled on this version.
   * ``--only`` runs named cases (a pattern such as ``OVR-*`` names a set that is worked like a tier), ``--sample N`` runs N cases spread over the strata (the same cases every time;
     a smaller N is a prefix of a larger one, so a cheap first run is part of the bigger run).
+  * cases of a tier are refused while an earlier stage of the metric has not passed for the implementation (``tier_order``).
   * ``--record`` appends the summary to the results log with ``git_sha`` (suffixed ``-dirty`` when the measured
     code has uncommitted changes) and ``cases_sha`` (a hash of the case files), the provenance the leaderboard
     and the check (rules S16, S20) rely on, and ``sample`` (``sample:N`` for ``--sample N``, ``only:ids`` for
@@ -47,6 +48,7 @@ from esoi.optimization.measurement_harness.resource_metering.interface import Ca
 from esoi.optimization.measurement_harness.case_choice import SPEND_STOP, Choice, Request, choose
 from esoi.optimization.measurement_harness.case_loading import load_cases
 from esoi.optimization.measurement_harness.check_guards import check_guards, written_reasons
+from esoi.optimization.measurement_harness.tier_order import tier_order_notes
 from esoi.optimization.measurement_harness.offline_guard import OfflineGuard, refuse_offline_network
 from esoi.optimization.measurement_harness.per_case_log import write_per_case
 from esoi.optimization.measurement_harness.record_result import record_result
@@ -340,6 +342,7 @@ def run_component(component: str, scorer: Callable, argv: List[str], config: Con
     args, choice, circs, impl, cases_sha = open_run(component, argv, config, say, guards)
     runs_path = config.root / config.runs_log
     notes = choice.notes + (check_guards(config, component, impl, choice.sample, args, say) if guards else [])
+    notes += tier_order_notes(config, component, impl, choice.cases, load_cases(component, config), choice.sample, args, say)
     meter, guard = make_meter(config, component, impl, args)
     fn = load_impl(impl, component, config)(meter)
     score = importlib.import_module(f"{component}.score")

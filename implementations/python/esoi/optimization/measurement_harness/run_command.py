@@ -8,7 +8,7 @@ from esoi.optimization.measurement_harness.agent_trial import agent_trial, asks_
 from esoi.optimization.measurement_harness.component_folder import discover_components, prepare_path
 from esoi.optimization.measurement_harness.rerun_stale import rerun_stale
 from esoi.optimization.measurement_harness.run_component import run_component
-from esoi.optimization.measurement_harness.run_errors import NothingDue, PendingNetwork, RunError, SetupError
+from esoi.optimization.measurement_harness.run_errors import NothingDue, PendingNetwork, RunError, SetupError, TierNotReached
 from esoi.optimization.when_metrics_are_run.interface import run_log
 from esoi.structure.intent_registry.config import Config
 
@@ -65,6 +65,9 @@ def run_cli(argv: List[str], config: Config, say: Callable[[str], None] = print)
     except (NothingDue, PendingNetwork) as exc:   # informs; it is not a failure
         say(f"esoi run: {exc}")
         return 0
+    except TierNotReached as exc:   # refused before anything ran: not a failure of the solution
+        say(f"esoi run: {exc}")
+        return 2
     except SetupError as exc:   # a file of the measurement, not the implementation: no failure to recover from
         say(f"esoi run: {exc}")
         return 2

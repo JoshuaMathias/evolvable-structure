@@ -372,11 +372,13 @@ def load_cascade(config, solution_id: str, today: Optional[datetime.date], loade
     return cascade_of(config, loaded, solution_id, metric, stages, today), ""
 
 
-def cascade_of(config, loaded, solution_id: str, metric: Dict[str, str], stages: List[Stage], today: Optional[datetime.date] = None) -> Cascade:
-    """The cascade of a given metric of a solution with its results read (``load_cascade`` for the metric that decides; a milestone may name another)."""
+def cascade_of(config, loaded, solution_id: str, metric: Dict[str, str], stages: List[Stage], today: Optional[datetime.date] = None,
+               component: str = "") -> Cascade:
+    """The cascade of a given metric of a solution with its results read (``load_cascade`` for the metric that decides; a milestone may name another).
+    ``component`` names which of the metric command's components is read (default: the first)."""
     from esoi.optimization.leaderboard import cascade_report, inherited_gate, results_log, stage_standings
     from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import stale_reason
-    component, _ = cascade_report.metric_arm(config, loaded, metric, [solution_id])
+    component = component or cascade_report.metric_arm(config, loaded, metric, [solution_id])[0]
     history = results_log.all_results(config.results_path).get(component, {}) if component else {}
     stopped = results_log.all_results(config.results_path, stopped=True).get(component, {}) if component else {}
     standing = stage_standings.standings(stages, history, today, remembered(lambda row: stale_reason(config, component, row, True), config, component),

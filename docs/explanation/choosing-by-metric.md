@@ -370,7 +370,8 @@ decides nothing.
 whichever is available) says who performs a stage; `esoi cascade` shows it. On
 the tier 1 stage, `by=human` requires a person's decision: an AI's rating, even as owner, does not pass it, no higher result
 stands in for the person, and the metric's case corrections need a person's decision too. Like `owner = "human"`, it needs a
-`[tier_one] verifier`; without one the tiers refuse, with the reason. A recorded run (`esoi run --record`)
+`[tier_one] verifier`; without one the tiers refuse, with the reason. `esoi run` refuses the cases of a tier while an earlier stage has not passed for the
+implementation ([gate work by tier](../how-to/gate-work-by-tier.md)). A recorded run (`esoi run --record`)
 follows the stop rule of the stage it is a run of; when it stops, its row is recorded with a `stopped` column and no slice or
 per-case rows, and is never a stage's result or a ranking's evidence, so its stage is not passed. Where a run
 may spend money it stops at its first failure under every stage except one that says `stop=never` or is the final tier; `--keep-going "reason"` runs every case

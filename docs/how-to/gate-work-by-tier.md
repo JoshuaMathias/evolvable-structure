@@ -53,4 +53,11 @@ alone are `esoi.tier_one_solution_questions(loaded_registry, solution_id)`. An e
 Any specification (an intent, problem, ideal, solution, implementation or metric) is rated at tier 1 on the `specification-quality` scale: `esoi.specification_brief(cfg, spec_id, owner_words="")` shows the specification, its links and the template's questions for its type.
 `esoi.rate_specification(cfg, spec_id, [(level, reason), ...])` records the rating and `esoi.specification_passes(cfg, spec_id)` returns `(passed, why)`.
 
+`esoi run` applies the same gate itself, on the metric that runs the component: cases of a tier are not run while an earlier
+stage has not passed for that implementation, whether the plain command chose them or `--only`, `--sample` or `--failed` named
+them. A case belongs to the first stage whose `only:` pattern or `sample:N` set holds it. The refusal names the tier, the stage
+that stops it and the command that runs that stage; `--force "reason"` runs anyway and records the reason in the row's details.
+A stage passes on recorded results, so record a settled tier (`--record`) before running the next. A `real=no` stage on the full
+set stays runnable by an implementation that calls no model. Ablation and validity arms are not gated.
+
 Policy beyond the cascade (a study clock, a freeze) belongs to the program: it calls `tier_allowed` and adds its own refusals.

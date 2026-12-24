@@ -16,6 +16,8 @@ def run_command(component: str, impl: str, stage: Stage) -> str:
     """The ``esoi run`` line that records a result for this stage. It is a suggestion: a stage with ``real=yes`` calls a
     model, so it needs the metric run policy's estimate, budget and approval first."""
     flag = f" --sample {stage.sample[len('sample:'):]}" if stage.sample.startswith("sample:") else ""
+    if stage.sample.startswith("only:"):
+        flag = f" --only '{stage.sample[len('only:'):]}'"
     pick = " (choose the sample size)" if stage.sample == "sample" else ""
     return f"esoi run {component} --impl {impl}{flag} --record{pick}"
 
