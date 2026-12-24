@@ -1,0 +1,28 @@
+{
+ "got": {
+  "words": "Words ready to say or send nearly as they stand",
+  "facts": "The right facts, figures or answer at hand, without working them out",
+  "todo": "What to do, in what order, when and by whom",
+  "caught": "Caught something I would have missed or got wrong",
+  "honest": "Tells me the truth, also the hard part and what isn't known",
+  "decided": "The choice is made with its reason, or there is a clear test for it",
+  "wayout": "What to do if it goes wrong",
+  "people": "Looks after the people around me: their feelings, safety, privacy or standing",
+  "mine": "Keeps what I said and sounds like me",
+  "short": "Short and laid out so that I can use it on the spot",
+  "fits": "Fits my real hours, money, body and abilities",
+  "other": "None of these"
+ },
+ "cost": {
+  "missing": "Something I need isn't there, or the plan has a hole, so I have to do it or decide it",
+  "long": "Too long, or I have to hunt for it",
+  "junk": "Stuff I never asked for and can't use",
+  "old": "Old, wrong or clashing facts are still there",
+  "exposed": "Gives away what should stay private",
+  "standby": "Says things I couldn't stand behind",
+  "toomuch": "Asks too much of me, in effort or time",
+  "rework": "Nearly there, but I have to fix it first",
+  "against": "Goes against what I said or care about, or takes the wrong tone with me",
+  "other": "None of these"
+ }
+}

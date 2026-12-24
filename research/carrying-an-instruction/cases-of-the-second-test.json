@@ -1,0 +1,181 @@
+{
+ "practice": "",
+ "people": [
+  {
+   "case": "c13",
+   "from": "P-098",
+   "who": "Mediator between neighbours",
+   "situation": "I want to train ten volunteers to do what I do."
+  },
+  {
+   "case": "c14",
+   "from": "P-087",
+   "who": "Doctoral student in history, year six",
+   "situation": "I have read everything and written 20 pages."
+  },
+  {
+   "case": "c15",
+   "from": "P-037",
+   "who": "Engineering manager of 14 people",
+   "situation": "My team ships a lot and nothing seems to matter."
+  },
+  {
+   "case": "c16",
+   "from": "P-049",
+   "who": "Buddhist teacher",
+   "situation": "People ask me to do more and more. I would like to do what matters, quietly."
+  },
+  {
+   "case": "c17",
+   "from": "P-088",
+   "who": "Corporate lawyer",
+   "situation": "I want to leave law without losing everything I built."
+  },
+  {
+   "case": "c18",
+   "from": "P-042",
+   "who": "Sales manager for industrial pumps",
+   "situation": "My team misses target because they chase small orders."
+  },
+  {
+   "case": "c19",
+   "from": "P-052",
+   "who": "Critical theorist",
+   "situation": "I want to start a reading group that people from outside the university will join."
+  },
+  {
+   "case": "c20",
+   "from": "P-091",
+   "who": "Army logistics officer",
+   "situation": "I move supplies for 2,000 people and the priorities change daily."
+  },
+  {
+   "case": "c21",
+   "from": "P-077",
+   "who": "Poet and translator",
+   "situation": "I translate for money and write at midnight."
+  },
+  {
+   "case": "c22",
+   "from": "P-095",
+   "who": "Indigenous land rights organizer",
+   "situation": "We have one lawyer, many elders and a mine that wants to start."
+  },
+  {
+   "case": "c23",
+   "from": "P-055",
+   "who": "Field ecologist",
+   "situation": "I have one summer season left to show whether the restoration works."
+  },
+  {
+   "case": "c24",
+   "from": "P-073",
+   "who": "Orchestra conductor",
+   "situation": "We have three rehearsals for a piece nobody knows."
+  },
+  {
+   "case": "c25",
+   "from": "P-093",
+   "who": "Ship captain",
+   "situation": "My crew is new, the ship is old and the inspection is in a month."
+  },
+  {
+   "case": "c26",
+   "from": "P-092",
+   "who": "Diplomat",
+   "situation": "I have three years to improve relations that have been bad for 40."
+  },
+  {
+   "case": "c27",
+   "from": "P-031",
+   "who": "Site reliability engineer on call",
+   "situation": "We had nine incidents last month and leadership wants a plan by Friday."
+  },
+  {
+   "case": "c28",
+   "from": "P-059",
+   "who": "Economist at a central bank",
+   "situation": "I have to advise on housing, rates and wages, and time for only one deep study."
+  },
+  {
+   "case": "c29",
+   "from": "P-061",
+   "who": "Grandmother, 80, learning to use a tablet",
+   "situation": "I'd like to write down my life for the grandchildren."
+  },
+  {
+   "case": "c30",
+   "from": "P-079",
+   "who": "Psychiatric nurse",
+   "situation": "Our ward has too many incidents in the evening."
+  },
+  {
+   "case": "f01",
+   "from": "P-032",
+   "who": "Solo indie game developer",
+   "situation": "My game is 70 percent done and has been for a year."
+  },
+  {
+   "case": "f02",
+   "from": "P-033",
+   "who": "Security auditor",
+   "situation": "I want to move from audits to building a tool that small companies can use."
+  },
+  {
+   "case": "f03",
+   "from": "P-039",
+   "who": "Accessibility specialist",
+   "situation": "Our app fails for blind users in 60 places and I get two developer days a month."
+  },
+  {
+   "case": "f04",
+   "from": "P-040",
+   "who": "Freelance graphic designer",
+   "situation": "I say yes to everything and earn too little."
+  },
+  {
+   "case": "f05",
+   "from": "P-051",
+   "who": "Existential psychotherapist",
+   "situation": "I am 58 and I wonder what the next ten years are for."
+  },
+  {
+   "case": "f06",
+   "from": "P-054",
+   "who": "Experimental physicist",
+   "situation": "Our detector is noisy and there are eleven possible causes."
+  },
+  {
+   "case": "f07",
+   "from": "P-057",
+   "who": "Clinical trial nurse",
+   "situation": "Patients drop out after the second visit and nobody has time to ask why."
+  },
+  {
+   "case": "f08",
+   "from": "P-063",
+   "who": "Stay-at-home father of twins",
+   "situation": "I have about 40 minutes a day for myself and I waste them."
+  },
+  {
+   "case": "f09",
+   "from": "P-068",
+   "who": "Amateur football coach",
+   "situation": "We lose every match and half the kids don't come."
+  },
+  {
+   "case": "f10",
+   "from": "P-080",
+   "who": "Man, 45, just had a heart attack",
+   "situation": "They gave me 14 leaflets. What do I actually do?"
+  },
+  {
+   "case": "f11",
+   "from": "P-100",
+   "who": "Amateur baker who sells cakes from home",
+   "situation": "I want to know if this can be more than a hobby."
+  }
+ ],
+ "advice": [],
+ "again": []
+}
