@@ -37,7 +37,7 @@ KNOWLEDGE_MODES = ("candidates", "ranked", "none")
 DEFINITION_FIELDS = (("description", "Description"), ("purpose", "Purpose"), ("approach", "Approach"), ("out_of_scope", "Out of scope"),
                      ("milestones", "Milestones"), ("measures_of_success", "Measures of success"),
                      ("parameters", "Parameters"), ("inputs", "Inputs"), ("outputs", "Outputs"), ("effects", "Effects"),
-                     ("usage_notes", "Usage notes"))
+                     ("operator", "Normally carried out by"), ("usage_notes", "Usage notes"))
 
 
 @dataclass

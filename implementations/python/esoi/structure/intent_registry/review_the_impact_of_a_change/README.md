@@ -19,6 +19,7 @@ Part of [intent_registry](../README.md)
   - **[Unseen dependencies](../../../SPECS.md#prob-dependents-unaware-of-change):** Something changes, and the solutions that need to change their definition or implementation as a result are not known.
 - **Ideals:**
   - **[Lasting progress](../../../SPECS.md#ideal-lasting-progress):** Progress over time comes from iterating on the same things. What is changed in a way that is useful the next time accumulates, and what is done only for now is done again.
+- **Uses:** [Evolve a way of working](../../provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working)
 - **Used by:** [Understand next focus](../../../optimization/keep_metric_record/README.md), [Ensure structure](../../../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[Link walk with recorded reviews](SPECS.md#review-the-impact-of-a-changelink-walk):** `esoi affects ID [--why TEXT --apply]` follows the link columns outward to four steps, `esoi reviewed ID --of CHANGED --why TEXT --apply` closes a review, and `esoi next` returns the open review as an act.
@@ -43,7 +44,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Link walk with recorded reviews](SPECS.md#review-the-impact-of-a-changelink-walk)** | `review-the-impact-of-a-change:link-walk` | `esoi affects ID [--why TEXT --apply]` follows the link columns outward to four steps, `esoi reviewed ID --of CHANGED --why TEXT --apply` closes a review, and `esoi next` returns the open review as an act. | [`trace.py`](trace.py) | selected | none |
+| **[Link walk with recorded reviews](SPECS.md#review-the-impact-of-a-changelink-walk)** | `review-the-impact-of-a-change:link-walk` | `esoi affects ID [--why TEXT --apply]` follows the link columns outward to four steps, `esoi reviewed ID --of CHANGED --why TEXT --apply` closes a review, and `esoi next` returns the open review as an act. | [`trace.py`](trace.py) | selected | [Evolve a way of working](../../provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working) |
 
 ## Metrics
 

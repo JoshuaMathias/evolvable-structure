@@ -92,7 +92,7 @@
 
 ### template-sync
 
-<!-- esoi-base: name=ca2e1da1 approach=141d8767 purpose=88b0691a description=d223f165 out_of_scope=b49702eb measures_of_success=a0c31c05 milestones=bc6406b0 knowledge=35cc7c71 tags=7f0bd032 parameters=d02833fa inputs=0bc0b1af outputs=7864ab9d effects=46ddb2fc usage_notes=fe93db4d application_question=4c3ab741 problem_ids=4a24bb52 ideal_ids=04ee9e23 metric_ids=287cc078 interface_name=2780d2ff implementations=6d1f6316 selected=6d1f6316 authoritative_metric_id=287cc078 milestones_sentence=a5d89969 specializes=623144ea -->
+<!-- esoi-base: name=ca2e1da1 approach=141d8767 purpose=88b0691a description=d223f165 out_of_scope=b49702eb measures_of_success=a0c31c05 milestones=bc6406b0 knowledge=35cc7c71 tags=7f0bd032 parameters=d02833fa inputs=0bc0b1af outputs=7864ab9d effects=46ddb2fc usage_notes=fe93db4d application_question=4c3ab741 problem_ids=4a24bb52 ideal_ids=04ee9e23 metric_ids=287cc078 interface_name=2780d2ff implementations=6d1f6316 selected=6d1f6316 authoritative_metric_id=287cc078 milestones_sentence=a5d89969 -->
 
 > Chosen now: [Template Parser](#template-synctemplate-parser) (it is the one selected and it leads the metric, 17 of 17 cases).
 
@@ -159,17 +159,15 @@
 
 **Authoritative metric id:** [metric-template-agreement](#metric-for-follow-the-specification-template)
 
-**Specializes:** evolve-data-model
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
 ### template-sync:template-parser
 
-<!-- esoi-base: name=15546bf3 description=05ad3ef8 advantages=183d3230 disadvantages=c176ee77 artifacts=18aa4766 solution_id=289155a5 -->
+<!-- esoi-base: name=15546bf3 description=05ad3ef8 advantages=183d3230 disadvantages=c176ee77 artifacts=18aa4766 solution_id=289155a5 uses_solution_ids=623144ea -->
 
 **Name:** Template Parser
 
@@ -189,7 +187,10 @@
 
 **Solution id:** [template-sync](#template-sync) (Follow the specification template)
 
-> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids.
+**Uses solution ids:**
+- [evolve-data-model](../../provide_evolvable_approaches/evolvability/SPECS.md#evolve-data-model) (Evolve a data model)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
 ## Metrics
 

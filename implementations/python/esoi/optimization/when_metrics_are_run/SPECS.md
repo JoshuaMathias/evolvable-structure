@@ -66,7 +66,7 @@
 
 ### when-metrics-are-run
 
-<!-- esoi-base: name=06cde165 approach=ff9507e4 purpose=2416773e description=fbf05e92 out_of_scope=65b31619 measures_of_success=47ad37f1 milestones=136d3202 limitations=3eb31c37 knowledge=c9718cbb tags=5c7bc81a parameters=c7cedab4 inputs=e2bcf4c0 outputs=eae4d183 effects=e929d05c usage_notes=1a250314 application_question=bace939b problem_ids=f645e307 ideal_ids=9ec1141a metric_ids=67538bb8 interface_name=875dd501 implementations=19cea44a selected=0dac98b8 governs_metric_ids=a051f45e authoritative_metric_id=67538bb8 milestones_sentence=28a9c3b4 specializes=06474cab -->
+<!-- esoi-base: name=06cde165 approach=ff9507e4 purpose=2416773e description=fbf05e92 out_of_scope=65b31619 measures_of_success=47ad37f1 milestones=136d3202 limitations=3eb31c37 knowledge=c9718cbb tags=5c7bc81a parameters=c7cedab4 inputs=e2bcf4c0 outputs=eae4d183 effects=e929d05c usage_notes=1a250314 application_question=bace939b problem_ids=f645e307 ideal_ids=9ec1141a metric_ids=67538bb8 interface_name=875dd501 implementations=19cea44a selected=0dac98b8 governs_metric_ids=a051f45e authoritative_metric_id=67538bb8 milestones_sentence=28a9c3b4 -->
 
 > Chosen now: [When a Decision Depends on It](#when-metrics-are-runon-a-decision) (it is the one selected and it leads the metric, 27 of 27 cases).
 
@@ -189,17 +189,15 @@
 
 **Authoritative metric id:** [metric-decisions-backed-by-current-results](#metric-for-run-metrics-when-they-can-change-a-decision)
 
-**Specializes:** evolve-python-code
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Parent problem ids:** text` to fill one): Parent problem ids, Parent ideal ids.
+> Not filled in (add a line such as `**Specializes:** text` to fill one): Specializes, Parent problem ids, Parent ideal ids.
 
 ## Implementations
 
 ### when-metrics-are-run:on-a-decision
 
-<!-- esoi-base: name=73f56a6c description=9fef98bf advantages=08608bf8 disadvantages=e6b1b2c1 artifacts=a4ffa314 solution_id=a8083038 uses_solution_ids=40b1c9e1 -->
+<!-- esoi-base: name=73f56a6c description=9fef98bf advantages=08608bf8 disadvantages=e6b1b2c1 artifacts=a4ffa314 solution_id=a8083038 uses_solution_ids=16cccbd6 -->
 
 **Name:** When a Decision Depends on It
 
@@ -219,6 +217,7 @@
 **Uses solution ids:**
 - [know-what-a-result-measures](know_what_a_result_measures/SPECS.md#know-what-a-result-measures) (Check result freshness)
 - [public-evidence](public_evidence/SPECS.md#public-evidence) (Grade public evidence)
+- [evolve-python-code](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) (Evolve Python code)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 

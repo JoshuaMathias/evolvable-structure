@@ -13,6 +13,7 @@ from typing import Dict, List, Optional
 
 from esoi.optimization.leaderboard import noted_standing, ranking
 from esoi.structure.intent_registry.registry import Registry, harness_arms
+from esoi.structure.library_adoption import inheritance
 from esoi.understanding.readable_specs.readme_view import View, first_sentence, impl_row, one_line
 
 TOP = 3
@@ -64,6 +65,12 @@ def shown(ranked: List[Dict[str, str]], picked: str) -> List[Dict[str, str]]:
     return ranked[:TOP] + [r for r in ranked[TOP:] if r.get("impl", "").split("@")[0] == picked]
 
 
+def in_use_from_parent(registry: Registry, solution: Dict[str, str]) -> List[str]:
+    """That what is in use is the parent's, when the solution selects none: the table above then marks none of its own as selected."""
+    parent, _, best = solution.get(inheritance.BEST, "").partition(":")
+    return ["", f"In use: {impl_name(registry, parent, best)}, inherited from {parent} until this solution selects its own. This metric has not measured it for this solution."] if best else []
+
+
 def section(registry: Registry, view: View, solution: Dict[str, str], unmeasured: Optional[List[str]] = None, level: str = "###",
             folder: Optional[Path] = None) -> List[str]:
     """The heading, table and metric note of one solution ([] when it has no metric specification at all). A solution with no recorded result is
@@ -78,7 +85,7 @@ def section(registry: Registry, view: View, solution: Dict[str, str], unmeasured
         lines += [f"{level} Top implementations of {one_line(solution.get('name', '')) or sid}", ""]
         noted = noted_standing.comparison(view.config, sid, registry) if view.config is not None and not arms else None
         if noted is not None:
-            lines += noted_table(registry, sid, picked, noted) + [""]
+            lines += noted_table(registry, sid, picked, noted) + in_use_from_parent(registry, solution) + [""]
             continue
         if not ranked:
             lines += unmeasured_table(registry, sid, picked)
@@ -94,6 +101,7 @@ def section(registry: Registry, view: View, solution: Dict[str, str], unmeasured
                 lines += ["", f"{more} more compared; the full list is in the results log."]
         else:
             lines += ["", "*No implementation has a recorded result yet, so the choice is not backed by a measurement.*"]
+        lines += in_use_from_parent(registry, solution)
         name = one_line(metric.get("name", "")) or metric.get("metric_id", "")
         if folder is not None:
             from esoi.understanding.readable_specs import readme_links

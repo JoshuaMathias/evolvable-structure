@@ -67,7 +67,7 @@ What the *caller* chooses by name on each request (a format, a policy, a sort or
 ## Settings nobody has to know
 
 A setting such as whether an answer may be reused is worked out for each solution. Its own declaration decides, if it has one. Otherwise caution comes from any of these: a solution it
-specializes, a tag (`settings` in `standards/tags.csv`), or what its code does. `esoi select ID` shows what was set and why, and where the code that runs is. When a call fails, the error names the
+specializes, an approach its implementation applies, a tag (`settings` in `standards/tags.csv`), or what its code does. `esoi select ID` shows what was set and why, and where the code that runs is. When a call fails, the error names the
 solution, the implementation that ran and its file.
 
 An answer is kept only when all its code reaches is known: code and plain values of its own package, other solutions, and the parts of Python that give the same each time. It comes back as it was:

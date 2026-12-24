@@ -25,6 +25,7 @@ from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.specs import HUMAN_COLUMN, is_baseline
 from esoi.structure.intent_registry.rowedit import KINDS
 from esoi.structure.intent_registry.tables import read_csv, read_header
+from esoi.structure.library_adoption import inheritance
 from esoi.understanding.review_tracker import field_merge
 from esoi.understanding.readable_specs import spec_fields as rf
 from esoi.understanding.readable_specs import spec_knowledge
@@ -230,6 +231,8 @@ def spec_lines(page: PageData, index: Index, section: Section, template, chosen:
         out += [metric_view.id_line(section.row, link_to(page, index)), ""]
     if section.ident in chosen:
         out += [chosen[section.ident].line(index, page.folder), ""]
+        if chosen[section.ident].inherited:   # shown, never written into the fields below
+            out += [f"> Inherited, and not written here: {chosen[section.ident].inherited}.", ""]
     empty = []
     links = {**{link: [name for name, _ in found] for link, found in edges.edge_fields(template, section.kind).items()},
              **rf.cascade_edge_links(section.kind)}
@@ -292,6 +295,7 @@ def solution_summary(page: PageData, index: Index, rows: List[Dict[str, str]], c
         target = index.target(page.folder, sid)
         approach = " ".join((r.get("approach") or r.get("purpose") or "").split())
         line = f"> - [{sid}]({target})" if target else f"> - {sid}"
+        approach = inheritance.with_source(r, approach, "approach", "purpose")
         out.append(line + (f": {approach}" if approach else "") + (f" {chosen[sid].line(index, page.folder).lstrip('> ').strip()}" if sid in chosen else ""))
     return out + [""]
 

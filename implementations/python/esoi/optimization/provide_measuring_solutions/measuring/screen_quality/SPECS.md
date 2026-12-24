@@ -62,7 +62,7 @@
 
 ### measure-screen-quality
 
-<!-- esoi-base: name=ff422059 approach=3433118d purpose=a9549b9f description=b4757b43 out_of_scope=09f4ab6a measures_of_success=0f469937 milestones=1ed25b7f limitations=86160322 knowledge=fd916610 tags=5c7bc81a parameters=790a3e6f inputs=5ee83312 outputs=5ad400de effects=725a1880 usage_notes=22a31904 application_question=909dd8db problem_ids=429347b5 ideal_ids=f2b7b9f8 metric_ids=ad15fd20 interface_name=cdecf307 implementations=c5483b03 selected=69f184b6 authoritative_metric_id=ad15fd20 milestones_sentence=c825439f specializes=585c7005 -->
+<!-- esoi-base: name=ff422059 approach=3433118d purpose=a9549b9f description=b4757b43 out_of_scope=09f4ab6a measures_of_success=0f469937 milestones=1ed25b7f limitations=86160322 knowledge=fd916610 tags=5c7bc81a parameters=790a3e6f inputs=5ee83312 outputs=5ad400de effects=725a1880 usage_notes=22a31904 application_question=909dd8db specializes=585c7005 problem_ids=429347b5 ideal_ids=f2b7b9f8 metric_ids=ad15fd20 interface_name=cdecf307 implementations=c5483b03 selected=69f184b6 authoritative_metric_id=ad15fd20 milestones_sentence=c825439f -->
 
 > Chosen now: [Rating after a First Look](#measure-screen-qualitylook-first-then-rate) (it is the one selected).
 
@@ -122,6 +122,8 @@
 
 **Application question:** Who meets this screen, and what happened just before it appeared?
 
+**Specializes:** measure-by-perspective
+
 **Problem ids:**
 - [prob-screen-passes-and-confuses](#prob-screen-passes-and-confuses) (A screen that passes and confuses)
 
@@ -141,8 +143,6 @@
 
 **Authoritative metric id:** [metric-screen-quality](#metric-for-measure-screen-quality)
 
-**Specializes:** measure-by-perspective
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Parent problem ids:** text` to fill one): Parent problem ids, Parent ideal ids, Governs metric ids, Perspective, Holder.
@@ -151,7 +151,7 @@
 
 ### measure-screen-quality:look-first-then-rate
 
-<!-- esoi-base: name=d3c576d5 description=f08f4eee advantages=c40eb619 disadvantages=0b8ccc52 artifacts=21e0fab9 solution_id=3b218340 uses_solution_ids=732bf004 -->
+<!-- esoi-base: name=d3c576d5 description=f08f4eee advantages=c40eb619 disadvantages=0b8ccc52 artifacts=21e0fab9 solution_id=3b218340 uses_solution_ids=791f0d47 -->
 
 **Name:** Rating after a First Look
 
@@ -170,6 +170,7 @@
 
 **Uses solution ids:**
 - [rating-scales](../metric_refinement/measurement-quality/rating_scales/SPECS.md#rating-scales) (Define rating scales)
+- [evolve-without-breaking-dependents](../../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents) (Evolve without breaking dependents)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 

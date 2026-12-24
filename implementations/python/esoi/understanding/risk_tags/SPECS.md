@@ -66,13 +66,13 @@
 
 ### find-risk-tags
 
-<!-- esoi-base: name=cb343180 approach=bb3e0df0 purpose=f03e1e18 description=686e6858 out_of_scope=c33082aa measures_of_success=96397b30 milestones=5799e61c limitations=3e3e4dda parameters=893bc58c inputs=665b1e84 outputs=cf792345 effects=f4599032 usage_notes=1132bfcb application_question=f899aeb3 problem_ids=1a31409c ideal_ids=2a55af41 metric_ids=3b5702dc interface_name=4633fa5d implementations=ce37df8d selected=ec145cd7 authoritative_metric_id=3b5702dc milestones_sentence=979f9b2f specializes=06474cab -->
+<!-- esoi-base: name=cb343180 approach=edfa01e5 purpose=f03e1e18 description=686e6858 out_of_scope=c33082aa measures_of_success=96397b30 milestones=5799e61c limitations=3e3e4dda parameters=893bc58c inputs=665b1e84 outputs=cf792345 effects=f4599032 usage_notes=1132bfcb application_question=f899aeb3 problem_ids=1a31409c ideal_ids=2a55af41 metric_ids=3b5702dc interface_name=4633fa5d implementations=ce37df8d selected=ec145cd7 authoritative_metric_id=3b5702dc milestones_sentence=979f9b2f -->
 
 > Chosen now: [Stated Tags and Conditions](#find-risk-tagsstated_and_conditions) (it is the one selected and the metric determines it best, 11 of 11 cases).
 
 **Name:** Find the risk tags
 
-**Approach:** Read the tags stated on the solution and on what it specializes, and add each tag whose condition a file or a word in it meets, naming what shows it.
+**Approach:** Read the tags stated on the solution, on what it specializes and on the approaches its implementation applies, and add each tag whose condition a file or a word in it meets, naming what shows it.
 
 **Purpose:** Name every known risk that a solution or a change is exposed to, without its author having to think of it.
 
@@ -124,15 +124,13 @@
 
 **Authoritative metric id:** [metric-risk-tags-found](#metric-for-find-the-risk-tags)
 
-**Specializes:** evolve-python-code
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ### apply-risk-tags
 
-<!-- esoi-base: name=815efde9 approach=7f68480b purpose=93f6f24a description=7de02fc3 out_of_scope=64288828 measures_of_success=7a4187e9 milestones=7cd511ae limitations=4fe9f223 parameters=2e5d76a6 inputs=9148a9d7 outputs=7f279a23 effects=894ba678 usage_notes=6fe0d676 application_question=87ec672f problem_ids=1a31409c ideal_ids=2a55af41 metric_ids=11491834 interface_name=005ce9cf implementations=7883a2e3 selected=7883a2e3 authoritative_metric_id=11491834 milestones_sentence=76a2bbeb specializes=06474cab -->
+<!-- esoi-base: name=815efde9 approach=7f68480b purpose=93f6f24a description=7de02fc3 out_of_scope=64288828 measures_of_success=7a4187e9 milestones=7cd511ae limitations=4fe9f223 parameters=2e5d76a6 inputs=9148a9d7 outputs=7f279a23 effects=894ba678 usage_notes=6fe0d676 application_question=87ec672f problem_ids=1a31409c ideal_ids=2a55af41 metric_ids=11491834 interface_name=005ce9cf implementations=7883a2e3 selected=7883a2e3 authoritative_metric_id=11491834 milestones_sentence=76a2bbeb -->
 
 > Chosen now: [Tag Table](#apply-risk-tagsfrom_the_tag_table) (it is the one selected and the metric determines it best, 6 of 6 cases).
 
@@ -189,17 +187,15 @@
 
 **Authoritative metric id:** [metric-risk-tags-applied](#metric-for-apply-the-risk-tags)
 
-**Specializes:** evolve-python-code
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
 ### find-risk-tags:stated_and_conditions
 
-<!-- esoi-base: name=e1945a5f description=94115c30 advantages=6ee45f2b disadvantages=9775018c artifacts=45854409 solution_id=f47818f2 -->
+<!-- esoi-base: name=e1945a5f description=94115c30 advantages=6ee45f2b disadvantages=9775018c artifacts=45854409 solution_id=f47818f2 uses_solution_ids=06474cab -->
 
 **Name:** Stated Tags and Conditions
 
@@ -215,11 +211,14 @@
 
 **Solution id:** [find-risk-tags](#find-risk-tags) (Find the risk tags)
 
-> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids, Baseline.
+**Uses solution ids:**
+- [evolve-python-code](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) (Evolve Python code)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Baseline.
 
 ### apply-risk-tags:from_the_tag_table
 
-<!-- esoi-base: name=8c14d88c description=6d1b94b7 advantages=de30cf51 disadvantages=e13b506d artifacts=38124a99 solution_id=d193ce2f -->
+<!-- esoi-base: name=8c14d88c description=6d1b94b7 advantages=de30cf51 disadvantages=e13b506d artifacts=38124a99 solution_id=d193ce2f uses_solution_ids=06474cab -->
 
 **Name:** Tag Table
 
@@ -236,7 +235,10 @@
 
 **Solution id:** [apply-risk-tags](#apply-risk-tags) (Apply the risk tags)
 
-> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids, Baseline.
+**Uses solution ids:**
+- [evolve-python-code](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) (Evolve Python code)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Baseline.
 
 ## Baselines
 

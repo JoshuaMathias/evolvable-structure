@@ -8,7 +8,7 @@
 
 ### measurement-philosophy
 
-<!-- esoi-base: name=06ade322 approach=8429cc4d purpose=146055f5 description=243f80ac out_of_scope=d85eda5a measures_of_success=fba44a05 milestones=0904551b limitations=93ac9e11 knowledge=d249cf1a parameters=4c3b368a inputs=315e9ace outputs=72c5de1d effects=92d46394 usage_notes=641da216 application_question=0f03fcde problem_ids=8ee73612 ideal_ids=55edc935 metric_ids=c234f9d6 interface_name=2d892954 implementations=6e4d118a selected=5b8874f5 authoritative_metric_id=c234f9d6 milestones_sentence=3efa02f7 specializes=29492f16 -->
+<!-- esoi-base: name=06ade322 approach=8429cc4d purpose=146055f5 description=243f80ac out_of_scope=d85eda5a measures_of_success=fba44a05 milestones=0904551b limitations=93ac9e11 knowledge=d249cf1a parameters=4c3b368a inputs=315e9ace outputs=72c5de1d effects=92d46394 usage_notes=641da216 application_question=0f03fcde problem_ids=8ee73612 ideal_ids=55edc935 metric_ids=c234f9d6 interface_name=2d892954 implementations=6e4d118a selected=5b8874f5 authoritative_metric_id=c234f9d6 milestones_sentence=3efa02f7 -->
 
 > Chosen now: [Ideals-Derived Priorities with Certainty by Stage](#measurement-philosophyideals-derived-priorities) (it is the one selected).
 
@@ -89,17 +89,15 @@
 
 **Authoritative metric id:** [metric-measurement-philosophy](#metric-for-set-measure-priorities-from-ideals)
 
-**Specializes:** evolve-philosophy
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
 ### measurement-philosophy:ideals-derived-priorities
 
-<!-- esoi-base: name=0144bddc description=9846a0bc advantages=3ee9ad90 disadvantages=b3487625 solution_id=f7a8c37e uses_solution_ids=0d2d5972 -->
+<!-- esoi-base: name=0144bddc description=9846a0bc advantages=3ee9ad90 disadvantages=b3487625 solution_id=f7a8c37e uses_solution_ids=acc3755e -->
 
 **Name:** Ideals-Derived Priorities with Certainty by Stage
 
@@ -113,6 +111,7 @@
 
 **Uses solution ids:**
 - [epistemology](../epistemology/SPECS.md#epistemology) (Settle what counts as evidence)
+- [evolve-philosophy](../../../../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-philosophy) (Evolve a philosophy)
 
 > Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Sub intent.
 

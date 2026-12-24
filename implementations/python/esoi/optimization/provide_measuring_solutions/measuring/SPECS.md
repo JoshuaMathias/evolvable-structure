@@ -12,7 +12,7 @@
 
 ### measuring
 
-<!-- esoi-base: name=410f0617 vision_statement=b08fdbff opportunities=1cc1ee2c owner=e6545957 implements=4fec6b35 description=c744aba0 advantages=787bc069 disadvantages=f13d96d6 uses_solution_ids=b732b3f2 -->
+<!-- esoi-base: name=410f0617 vision_statement=b08fdbff opportunities=1cc1ee2c owner=e6545957 implements=4fec6b35 description=c744aba0 advantages=787bc069 disadvantages=f13d96d6 uses_solution_ids=36721a58 -->
 
 **Name:** Measuring Solutions
 
@@ -33,6 +33,7 @@
 **Uses solution ids:**
 - [metric-refinement](metric_refinement/SPECS.md#metric-refinement) (Refine metrics toward owner value)
 - [apply-philosophy](../../../standards/apply_philosophy/SPECS.md#apply-philosophy) (Apply philosophy)
+- [evolve-without-breaking-dependents](../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents) (Evolve without breaking dependents)
 
 > Not filled in (add a line such as `**Background:** text` to fill one): Background, Solution coherence, Solution diagram, Definitions, Artifacts.
 
@@ -125,9 +126,11 @@
 
 ### measure-exploration-yield
 
-<!-- esoi-base: name=bacd0fa0 approach=e2d7fb3d purpose=1fee3a04 description=d3610400 measures_of_success=e5e82f81 milestones=9d75cc5d limitations=d3b209ca application_question=9f726247 milestones_sentence=167d5e28 specializes=585c7005 -->
+<!-- esoi-base: name=bacd0fa0 approach=e2d7fb3d purpose=1fee3a04 description=d3610400 measures_of_success=e5e82f81 milestones=9d75cc5d limitations=d3b209ca application_question=9f726247 specializes=585c7005 milestones_sentence=167d5e28 -->
 
 > No implementation is selected yet.
+
+> Inherited, and not written here: knowledge, parameters from measure-by-perspective.
 
 **Name:** Measure exploration yield
 
@@ -161,9 +164,11 @@
 
 ### measure-case-discrimination
 
-<!-- esoi-base: name=98b0c2f9 approach=690e8749 purpose=3b48ab6f description=f4b18b4e measures_of_success=7df8b8ba milestones=16b67cc6 limitations=463b168a application_question=84bbbb85 milestones_sentence=03976c08 specializes=585c7005 -->
+<!-- esoi-base: name=98b0c2f9 approach=690e8749 purpose=3b48ab6f description=f4b18b4e measures_of_success=7df8b8ba milestones=16b67cc6 limitations=463b168a application_question=84bbbb85 specializes=585c7005 milestones_sentence=03976c08 -->
 
 > No implementation is selected yet.
+
+> Inherited, and not written here: knowledge, parameters from measure-by-perspective.
 
 **Name:** Measure metric discrimination
 
@@ -197,9 +202,11 @@
 
 ### measure-provenance-completeness
 
-<!-- esoi-base: name=0d543ea2 approach=9e5a1b8e purpose=540bc802 description=64d82c62 measures_of_success=cc271291 milestones=2f52d08b limitations=84a66e35 application_question=4e2b8f59 milestones_sentence=7d0c11f6 specializes=585c7005 -->
+<!-- esoi-base: name=0d543ea2 approach=9e5a1b8e purpose=540bc802 description=64d82c62 measures_of_success=cc271291 milestones=2f52d08b limitations=84a66e35 application_question=4e2b8f59 specializes=585c7005 milestones_sentence=7d0c11f6 -->
 
 > No implementation is selected yet.
+
+> Inherited, and not written here: knowledge, parameters from measure-by-perspective.
 
 **Name:** Reproduce results from kept records
 
@@ -233,9 +240,11 @@
 
 ### measure-adoption-effort
 
-<!-- esoi-base: name=f366a368 approach=a56a49fe purpose=35274c02 description=70252993 measures_of_success=10dcf55e milestones=825e6084 limitations=abb2246e application_question=61ce8017 milestones_sentence=9ff87b1e specializes=585c7005 -->
+<!-- esoi-base: name=f366a368 approach=a56a49fe purpose=35274c02 description=70252993 measures_of_success=10dcf55e milestones=825e6084 limitations=abb2246e application_question=61ce8017 specializes=585c7005 milestones_sentence=9ff87b1e -->
 
 > No implementation is selected yet.
+
+> Inherited, and not written here: knowledge, parameters from measure-by-perspective.
 
 **Name:** Measure application effort
 
@@ -271,9 +280,11 @@
 
 ### measure-intent-fidelity
 
-<!-- esoi-base: name=f7d298dd approach=b33a6cf1 purpose=0f62621b description=bbb6f514 measures_of_success=4332ebfb milestones=9164d55b limitations=e06d34a4 application_question=ac405d0f milestones_sentence=5ef3f74a specializes=585c7005 -->
+<!-- esoi-base: name=f7d298dd approach=b33a6cf1 purpose=0f62621b description=bbb6f514 measures_of_success=4332ebfb milestones=9164d55b limitations=e06d34a4 application_question=ac405d0f specializes=585c7005 milestones_sentence=5ef3f74a -->
 
 > No implementation is selected yet.
+
+> Inherited, and not written here: knowledge, parameters from measure-by-perspective.
 
 **Name:** Measure intent fidelity
 
@@ -309,9 +320,11 @@
 
 ### measure-evolvability
 
-<!-- esoi-base: name=89d5aff4 approach=060f0456 purpose=6740f3b1 description=6e6c4b38 measures_of_success=02ce7686 milestones=4593d596 limitations=25236b94 application_question=ac8ec5f7 milestones_sentence=71f8afbd specializes=585c7005 -->
+<!-- esoi-base: name=89d5aff4 approach=060f0456 purpose=6740f3b1 description=6e6c4b38 measures_of_success=02ce7686 milestones=4593d596 limitations=25236b94 application_question=ac8ec5f7 specializes=585c7005 milestones_sentence=71f8afbd -->
 
 > No implementation is selected yet.
+
+> Inherited, and not written here: knowledge, parameters from measure-by-perspective.
 
 **Name:** Measure evolvability
 
@@ -347,9 +360,11 @@
 
 ### measure-intent-owner-value-efficiency
 
-<!-- esoi-base: name=3a6ad14f approach=184a8a1f purpose=61c380c0 description=8924b3ce measures_of_success=f6a93cac milestones=825e6084 limitations=9d2e39f1 application_question=7fb774a0 milestones_sentence=0f6e5390 specializes=585c7005 -->
+<!-- esoi-base: name=3a6ad14f approach=184a8a1f purpose=61c380c0 description=8924b3ce measures_of_success=f6a93cac milestones=825e6084 limitations=9d2e39f1 application_question=7fb774a0 specializes=585c7005 milestones_sentence=0f6e5390 -->
 
 > No implementation is selected yet.
+
+> Inherited, and not written here: knowledge, parameters from measure-by-perspective.
 
 **Name [human]:** Measure intent owner value efficiency
 
@@ -385,9 +400,11 @@
 
 ### measure-contribution-reach
 
-<!-- esoi-base: name=958bba50 approach=4bad4bf4 purpose=1c8f657b description=594bc0c3 measures_of_success=bf7ded07 milestones=49f6dfe0 limitations=ad6743a4 application_question=af3aa197 milestones_sentence=95e47b23 specializes=585c7005 -->
+<!-- esoi-base: name=958bba50 approach=4bad4bf4 purpose=1c8f657b description=594bc0c3 measures_of_success=bf7ded07 milestones=49f6dfe0 limitations=ad6743a4 application_question=af3aa197 specializes=585c7005 milestones_sentence=95e47b23 -->
 
 > No implementation is selected yet.
+
+> Inherited, and not written here: knowledge, parameters from measure-by-perspective.
 
 **Name:** Measure contribution reach
 
@@ -423,9 +440,11 @@
 
 ### measure-structure-cost-against-catches
 
-<!-- esoi-base: name=296967c2 approach=95ccc17e purpose=dd6210ab description=095a1ec5 measures_of_success=3928d6ec milestones=e8651f6b limitations=f3048974 application_question=297b672c milestones_sentence=257a2395 specializes=585c7005 -->
+<!-- esoi-base: name=296967c2 approach=95ccc17e purpose=dd6210ab description=095a1ec5 measures_of_success=3928d6ec milestones=e8651f6b limitations=f3048974 application_question=297b672c specializes=585c7005 milestones_sentence=257a2395 -->
 
 > No implementation is selected yet.
+
+> Inherited, and not written here: knowledge, parameters from measure-by-perspective.
 
 **Name:** Measure structure return for cost
 
@@ -459,9 +478,11 @@
 
 ### measure-steps-followed
 
-<!-- esoi-base: name=c688c9ff approach=4af5c722 purpose=6d2e1104 description=b5a1dbe6 measures_of_success=90d92c97 milestones=86ddb8fa limitations=6d8a4f8f application_question=14318865 milestones_sentence=a22e5a29 specializes=585c7005 -->
+<!-- esoi-base: name=c688c9ff approach=4af5c722 purpose=6d2e1104 description=b5a1dbe6 measures_of_success=90d92c97 milestones=86ddb8fa limitations=6d8a4f8f application_question=14318865 specializes=585c7005 milestones_sentence=a22e5a29 -->
 
 > No implementation is selected yet.
+
+> Inherited, and not written here: knowledge, parameters from measure-by-perspective.
 
 **Name:** Measure steps followed
 
@@ -495,9 +516,11 @@
 
 ### measure-solution-applicability
 
-<!-- esoi-base: name=8a3a0dc2 approach=d7c550d3 purpose=a6e23fa9 description=96abfbb6 out_of_scope=aa7c4798 measures_of_success=d67ce36e milestones=4f747229 parameters=645dca3c inputs=f7c40cae outputs=7e4e0f4c application_question=d7013141 problem_ids=2f79f6c2 ideal_ids=6170bc12 milestones_sentence=3dee17e1 specializes=585c7005 -->
+<!-- esoi-base: name=8a3a0dc2 approach=d7c550d3 purpose=a6e23fa9 description=96abfbb6 out_of_scope=aa7c4798 measures_of_success=d67ce36e milestones=4f747229 parameters=645dca3c inputs=f7c40cae outputs=7e4e0f4c application_question=d7013141 specializes=585c7005 problem_ids=2f79f6c2 ideal_ids=6170bc12 milestones_sentence=3dee17e1 -->
 
 > No implementation is selected yet.
+
+> Inherited, and not written here: knowledge, limitations from measure-by-perspective.
 
 **Name:** Measure solution applicability
 
@@ -523,6 +546,8 @@
 
 **Application question:** What job do you need done, and which existing solution might do it?
 
+**Specializes:** measure-by-perspective
+
 **Problem ids:**
 - [prob-duplicate-solution](../../../SPECS.md#prob-duplicate-solution) (Duplicate solution)
 - [prob-solution-misused](../../../SPECS.md#prob-solution-misused) (Solution misused)
@@ -530,17 +555,17 @@
 **Ideal ids:**
 - [ideal-declared-once](../../../SPECS.md#ideal-declared-once) (Leveraged structure)
 
-**Specializes:** measure-by-perspective
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Effects, Usage notes, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Perspective, Holder.
 
 ### measure-count-against-target
 
-<!-- esoi-base: name=e9be36fd approach=0a0094f5 purpose=1faa15a1 description=6d6f9728 out_of_scope=670e664d measures_of_success=4575fb88 milestones=fec458ff limitations=78eae7fd parameters=31542cd0 inputs=38cd484b outputs=e8a73e96 application_question=7c2cd107 milestones_sentence=121d4c45 specializes=585c7005 -->
+<!-- esoi-base: name=e9be36fd approach=0a0094f5 purpose=1faa15a1 description=6d6f9728 out_of_scope=670e664d measures_of_success=4575fb88 milestones=fec458ff limitations=78eae7fd parameters=31542cd0 inputs=38cd484b outputs=e8a73e96 application_question=7c2cd107 specializes=585c7005 milestones_sentence=121d4c45 -->
 
 > No implementation is selected yet.
+
+> Inherited, and not written here: knowledge from measure-by-perspective.
 
 **Name:** Measure a count against a target
 
@@ -578,9 +603,11 @@
 
 ### measure-success-share
 
-<!-- esoi-base: name=cf611e9b approach=0e6a2efb purpose=65de69e2 description=f7e55845 out_of_scope=973d2d97 measures_of_success=f66c0b0e milestones=fec458ff limitations=a7fced21 parameters=e010a5e0 inputs=7bb4355c outputs=8a535dba application_question=8bb6fa7d milestones_sentence=6404ccdc specializes=585c7005 -->
+<!-- esoi-base: name=cf611e9b approach=0e6a2efb purpose=65de69e2 description=f7e55845 out_of_scope=973d2d97 measures_of_success=f66c0b0e milestones=fec458ff limitations=a7fced21 parameters=e010a5e0 inputs=7bb4355c outputs=8a535dba application_question=8bb6fa7d specializes=585c7005 milestones_sentence=6404ccdc -->
 
 > No implementation is selected yet.
+
+> Inherited, and not written here: knowledge from measure-by-perspective.
 
 **Name:** Measure the share of tries that turned out right
 
@@ -618,9 +645,11 @@
 
 ### measure-daily-streak
 
-<!-- esoi-base: name=2f502c18 approach=53152ab6 purpose=29cf4393 description=3661dd01 out_of_scope=f3a973fc measures_of_success=697ae747 milestones=fec458ff limitations=53c9e8f9 parameters=fc46de44 inputs=4de3367f outputs=249bab96 application_question=9fe955ce milestones_sentence=5dbeb03f specializes=585c7005 -->
+<!-- esoi-base: name=2f502c18 approach=53152ab6 purpose=29cf4393 description=3661dd01 out_of_scope=f3a973fc measures_of_success=697ae747 milestones=fec458ff limitations=53c9e8f9 parameters=fc46de44 inputs=4de3367f outputs=249bab96 application_question=9fe955ce specializes=585c7005 milestones_sentence=5dbeb03f -->
 
 > No implementation is selected yet.
+
+> Inherited, and not written here: knowledge from measure-by-perspective.
 
 **Name:** Measure days done in a row
 
@@ -658,9 +687,11 @@
 
 ### measure-outcome-by-date
 
-<!-- esoi-base: name=b479f9a9 approach=48111cf3 purpose=f3afb6dc description=6de0ad50 out_of_scope=57c3cab3 measures_of_success=e9572ffd milestones=fec458ff limitations=492dc78d parameters=eec51d62 inputs=1917636f outputs=4c91c095 application_question=1c8431d5 milestones_sentence=0ff8843c specializes=585c7005 -->
+<!-- esoi-base: name=b479f9a9 approach=48111cf3 purpose=f3afb6dc description=6de0ad50 out_of_scope=57c3cab3 measures_of_success=e9572ffd milestones=fec458ff limitations=492dc78d parameters=eec51d62 inputs=1917636f outputs=4c91c095 application_question=1c8431d5 specializes=585c7005 milestones_sentence=0ff8843c -->
 
 > No implementation is selected yet.
+
+> Inherited, and not written here: knowledge from measure-by-perspective.
 
 **Name:** Measure an outcome reached by a date
 
@@ -698,9 +729,11 @@
 
 ### measure-field-rating
 
-<!-- esoi-base: name=3f16a324 approach=7895660d purpose=7e17ad11 description=c4e6e687 out_of_scope=d450a719 measures_of_success=2daa01fa milestones=770d1bba limitations=0d3223b7 parameters=28e329bd inputs=310b6af0 outputs=4835aa4d application_question=00e83e18 milestones_sentence=921bf471 specializes=585c7005 -->
+<!-- esoi-base: name=3f16a324 approach=7895660d purpose=7e17ad11 description=c4e6e687 out_of_scope=d450a719 measures_of_success=2daa01fa milestones=770d1bba limitations=0d3223b7 parameters=28e329bd inputs=310b6af0 outputs=4835aa4d application_question=00e83e18 specializes=585c7005 milestones_sentence=921bf471 -->
 
 > No implementation is selected yet.
+
+> Inherited, and not written here: knowledge from measure-by-perspective.
 
 **Name:** Rate a field against its definition
 
@@ -738,7 +771,7 @@
 
 ### measure-perspective-coverage
 
-<!-- esoi-base: name=5bbcf091 approach=35ddeb73 purpose=03947e61 description=71c8454c out_of_scope=1d00fb99 measures_of_success=386393e5 milestones=fec458ff limitations=50855aed knowledge=4a3309dd parameters=8373fc17 inputs=a88d0d75 outputs=398d3bdc application_question=d5655696 problem_ids=6f893b60 ideal_ids=7260319a milestones_sentence=f55c8867 specializes=585c7005 -->
+<!-- esoi-base: name=5bbcf091 approach=35ddeb73 purpose=03947e61 description=71c8454c out_of_scope=1d00fb99 measures_of_success=386393e5 milestones=fec458ff limitations=50855aed knowledge=4a3309dd parameters=8373fc17 inputs=a88d0d75 outputs=398d3bdc application_question=d5655696 specializes=585c7005 problem_ids=6f893b60 ideal_ids=7260319a milestones_sentence=f55c8867 -->
 
 > No implementation is selected yet.
 
@@ -774,13 +807,13 @@
 
 **Application question:** What is being measured, and which perspectives bear on it?
 
+**Specializes:** measure-by-perspective
+
 **Problem ids:**
 - [prob-perspectives-unrecorded](metric_refinement/measurement-quality/SPECS.md#prob-perspectives-unrecorded) (Perspectives unrecorded)
 
 **Ideal ids:**
 - [ideal-whole-evidence](metric_refinement/measurement-quality/SPECS.md#ideal-whole-evidence) (Whole evidence in context)
-
-**Specializes:** measure-by-perspective
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -788,9 +821,11 @@
 
 ### measure-structure-completeness
 
-<!-- esoi-base: name=cc47ade4 approach=71c79f4d purpose=b095e595 description=41aa71cd out_of_scope=6540afca measures_of_success=e046a3ad milestones=c82f26c2 limitations=a02b3293 application_question=3233a416 milestones_sentence=da270e68 specializes=54ae9b14 -->
+<!-- esoi-base: name=cc47ade4 approach=71c79f4d purpose=b095e595 description=41aa71cd out_of_scope=6540afca measures_of_success=e046a3ad milestones=c82f26c2 limitations=a02b3293 application_question=3233a416 specializes=54ae9b14 milestones_sentence=da270e68 -->
 
 > No implementation is selected yet.
+
+> Inherited, and not written here: knowledge, parameters from measure-by-perspective; tags from measure-by-agent-trial.
 
 **Name:** Measure structure completeness
 
@@ -826,9 +861,11 @@
 
 ### measure-by-agent-trial
 
-<!-- esoi-base: name=bdf935fa approach=53612b6c purpose=c9d65ba4 description=dc4a940a measures_of_success=9e69f798 milestones=e3a7194b limitations=cf739134 tags=e6920423 application_question=0eaa6736 milestones_sentence=735187fd specializes=585c7005 perspective=5ff941e0 holder=32e83e92 -->
+<!-- esoi-base: name=bdf935fa approach=53612b6c purpose=c9d65ba4 description=dc4a940a measures_of_success=9e69f798 milestones=e3a7194b limitations=cf739134 tags=e6920423 application_question=0eaa6736 specializes=585c7005 milestones_sentence=735187fd perspective=5ff941e0 holder=32e83e92 -->
 
 > No implementation is selected yet.
+
+> Inherited, and not written here: knowledge, parameters from measure-by-perspective.
 
 **Name:** Measure by an agent trial
 
@@ -866,7 +903,7 @@
 
 ### measure-by-perspective
 
-<!-- esoi-base: name=7533d985 approach=e9813b2d purpose=745e45e9 description=1970a6b3 measures_of_success=cfda784f milestones=a4372b3d limitations=f197479f knowledge=4fe2accb parameters=b1672d0c application_question=d1163675 milestones_sentence=5402958d specializes=cd5d3589 perspective=3c1a5654 holder=5694d08a -->
+<!-- esoi-base: name=7533d985 approach=e9813b2d purpose=745e45e9 description=1970a6b3 measures_of_success=cfda784f milestones=a4372b3d limitations=f197479f knowledge=4fe2accb parameters=b1672d0c application_question=d1163675 milestones_sentence=5402958d perspective=3c1a5654 holder=5694d08a -->
 
 > No implementation is selected yet.
 
@@ -896,21 +933,21 @@
 
 **Application question:** From which perspective is this measuring solution applied here, and is it held by code, an AI or a human?
 
-**Specializes:** evolve-without-breaking-dependents
-
 **Perspective:** automated
 
 **Holder:** code
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Tags, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Tags, Inputs, Outputs, Effects, Usage notes, Specializes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
 
 ### compare-with-alternatives
 
-<!-- esoi-base: name=451d181c approach=d9a40c90 purpose=d6a2cb3b description=a5fe4f67 out_of_scope=498ecc58 measures_of_success=3a7eb481 milestones=9b09c8f3 limitations=9c6de945 parameters=07e5253d application_question=55a11618 problem_ids=2371ee41 ideal_ids=4a4d2e68 milestones_sentence=0a52acfc specializes=585c7005 perspective=3c1a5654 holder=5694d08a -->
+<!-- esoi-base: name=451d181c approach=d9a40c90 purpose=d6a2cb3b description=a5fe4f67 out_of_scope=498ecc58 measures_of_success=3a7eb481 milestones=9b09c8f3 limitations=9c6de945 parameters=07e5253d application_question=55a11618 specializes=585c7005 problem_ids=2371ee41 ideal_ids=4a4d2e68 milestones_sentence=0a52acfc perspective=3c1a5654 holder=5694d08a -->
 
 > No implementation is selected yet.
+
+> Inherited, and not written here: knowledge from measure-by-perspective.
 
 **Name:** Compare with alternatives
 
@@ -948,13 +985,13 @@
 
 **Application question:** Whose decision to use which project or solution should this inform, which alternatives would they otherwise use, and on which tasks that resemble theirs would one number settle it?
 
+**Specializes:** measure-by-perspective
+
 **Problem ids:**
 - [prob-measure-restated-per-metric](#prob-measure-restated-per-metric) (Measure restated per metric)
 
 **Ideal ids:**
 - [ideal-measure-defined-once](#ideal-measure-defined-once) (Measure defined once)
-
-**Specializes:** measure-by-perspective
 
 **Perspective:** automated
 
@@ -966,9 +1003,11 @@
 
 ### ask-skeptics-to-try-it
 
-<!-- esoi-base: name=14c52b5d approach=b00370ba purpose=38c41093 description=b0f8d552 out_of_scope=397ae1fe measures_of_success=03df2a06 milestones=d31925ff limitations=2de372e9 parameters=00ddc68d application_question=7cb6e643 problem_ids=2371ee41 ideal_ids=4a4d2e68 milestones_sentence=7742d1ed specializes=54ae9b14 perspective=e5624e31 holder=32e83e92 -->
+<!-- esoi-base: name=14c52b5d approach=b00370ba purpose=38c41093 description=b0f8d552 out_of_scope=397ae1fe measures_of_success=03df2a06 milestones=d31925ff limitations=2de372e9 parameters=00ddc68d application_question=7cb6e643 specializes=54ae9b14 problem_ids=2371ee41 ideal_ids=4a4d2e68 milestones_sentence=7742d1ed perspective=e5624e31 holder=32e83e92 -->
 
 > No implementation is selected yet.
+
+> Inherited, and not written here: knowledge from measure-by-perspective; tags from measure-by-agent-trial.
 
 **Name:** Ask skeptics to try it
 
@@ -1004,13 +1043,13 @@
 
 **Application question:** Which project or solution should people be able to decide on, who would be the hardest to convince and why, and what would each of them try first?
 
+**Specializes:** measure-by-agent-trial
+
 **Problem ids:**
 - [prob-measure-restated-per-metric](#prob-measure-restated-per-metric) (Measure restated per metric)
 
 **Ideal ids:**
 - [ideal-measure-defined-once](#ideal-measure-defined-once) (Measure defined once)
-
-**Specializes:** measure-by-agent-trial
 
 **Perspective:** skeptic
 

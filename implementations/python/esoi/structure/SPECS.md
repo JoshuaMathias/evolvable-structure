@@ -12,7 +12,7 @@
 
 ### structure
 
-<!-- esoi-base: name=e7e1f186 vision_statement=a38ed4ad opportunities=cecec44a solution_coherence=aba2ded2 solution_diagram=9074288b implements=664cb3d9 description=298be656 advantages=ac512d41 disadvantages=62d9ca2e artifacts=e6f31a83 uses_solution_ids=7213913a -->
+<!-- esoi-base: name=e7e1f186 vision_statement=a38ed4ad opportunities=cecec44a solution_coherence=aba2ded2 solution_diagram=9074288b implements=664cb3d9 description=298be656 advantages=ac512d41 disadvantages=62d9ca2e artifacts=e6f31a83 uses_solution_ids=266719e3 -->
 
 **Name:** Structure Tools
 
@@ -46,6 +46,7 @@
 - [review-tracker](../understanding/review_tracker/SPECS.md#review-tracker) (Review intents with their results)
 - [implementation-selection](../runtime/implementation_selection/SPECS.md#implementation-selection) (Select implementations by context)
 - [leaderboard](../optimization/leaderboard/SPECS.md#leaderboard) (Compare implementations by metric)
+- [evolve-python-code](provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) (Evolve Python code)
 
 > Not filled in (add a line such as `**Definitions:** text` to fill one): Definitions.
 

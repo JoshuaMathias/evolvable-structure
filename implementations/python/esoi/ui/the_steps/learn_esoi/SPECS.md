@@ -60,7 +60,7 @@
 
 ### learn-esoi
 
-<!-- esoi-base: name=23a2c39b approach=49d1bf16 purpose=e967a867 description=adf38c6a out_of_scope=da56ad2b measures_of_success=1c9012f2 milestones=0118db74 limitations=b8d7f1b6 knowledge=792d24ec inputs=b907aa22 outputs=9a3f835e effects=7eddb207 usage_notes=507f5a36 application_question=f2b90435 problem_ids=488d36db ideal_ids=9559d5f8 metric_ids=27b03c7b implementations=8bebc5ca selected=9446f4cc parent_problem_ids=ec698463 parent_ideal_ids=c97a8476 authoritative_metric_id=27b03c7b milestones_sentence=1e3368cc specializes=5048992d -->
+<!-- esoi-base: name=23a2c39b approach=49d1bf16 purpose=e967a867 description=adf38c6a out_of_scope=da56ad2b measures_of_success=1c9012f2 milestones=0118db74 limitations=b8d7f1b6 knowledge=792d24ec inputs=b907aa22 outputs=9a3f835e effects=7eddb207 usage_notes=507f5a36 application_question=f2b90435 problem_ids=488d36db ideal_ids=9559d5f8 metric_ids=27b03c7b implementations=8bebc5ca selected=9446f4cc parent_problem_ids=ec698463 parent_ideal_ids=c97a8476 authoritative_metric_id=27b03c7b milestones_sentence=1e3368cc -->
 
 > Chosen now: [The Topic's Part of ESOI's Text](#learn-esoiexplain-the-topic) (it is the one selected).
 
@@ -121,15 +121,13 @@
 
 **Authoritative metric id:** [metric-learn-esoi](#metric-for-learn-esoi)
 
-**Specializes:** evolve-way-of-working
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Parameters, Interface name, Governs metric ids.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Parameters, Specializes, Interface name, Governs metric ids.
 
 ### judge-context-sufficiency
 
-<!-- esoi-base: name=2cb09dc8 approach=b90c2acd purpose=7a235795 description=11bab4b6 out_of_scope=475c10e9 measures_of_success=8726cb35 milestones=629884ab parameters=a0fd9ab0 inputs=8465384d outputs=ceefe8e5 effects=5664dc8c application_question=8f66c170 problem_ids=488d36db ideal_ids=9559d5f8 metric_ids=6bcad297 implementations=ce61683a authoritative_metric_id=6bcad297 milestones_sentence=52f2b238 specializes=5048992d -->
+<!-- esoi-base: name=2cb09dc8 approach=b90c2acd purpose=7a235795 description=11bab4b6 out_of_scope=475c10e9 measures_of_success=8726cb35 milestones=629884ab parameters=a0fd9ab0 inputs=8465384d outputs=ceefe8e5 effects=5664dc8c application_question=8f66c170 problem_ids=488d36db ideal_ids=9559d5f8 metric_ids=6bcad297 implementations=ce61683a authoritative_metric_id=6bcad297 milestones_sentence=52f2b238 -->
 
 > Chosen now: [Remembered First Answer](#judge-context-sufficiencyask-then-remember) (it is the one selected).
 
@@ -181,17 +179,15 @@
 
 **Authoritative metric id:** [metric-judge-context-sufficiency](#metric-for-judge-context-sufficiency)
 
-**Specializes:** evolve-way-of-working
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Usage notes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Usage notes, Specializes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
 ### learn-esoi:explain-the-topic
 
-<!-- esoi-base: name=4c7ad57c description=592d8f25 advantages=75e3f9f3 disadvantages=36a67751 artifacts=d6a483e1 solution_id=b98c2d17 -->
+<!-- esoi-base: name=4c7ad57c description=592d8f25 advantages=75e3f9f3 disadvantages=36a67751 artifacts=d6a483e1 solution_id=b98c2d17 uses_solution_ids=5048992d -->
 
 **Name:** The Topic's Part of ESOI's Text
 
@@ -206,11 +202,14 @@
 
 **Solution id:** [learn-esoi](#learn-esoi) (Learn ESOI)
 
-> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids, Baseline.
+**Uses solution ids:**
+- [evolve-way-of-working](../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working) (Evolve a way of working)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Baseline.
 
 ### judge-context-sufficiency:ask-then-remember
 
-<!-- esoi-base: name=440ea664 description=1680b81c advantages=893305c3 disadvantages=9280d6ae artifacts=d7f43684 solution_id=4cdcafbd -->
+<!-- esoi-base: name=440ea664 description=1680b81c advantages=893305c3 disadvantages=9280d6ae artifacts=d7f43684 solution_id=4cdcafbd uses_solution_ids=5048992d -->
 
 **Name:** Remembered First Answer
 
@@ -225,7 +224,10 @@
 
 **Solution id:** [judge-context-sufficiency](#judge-context-sufficiency) (Judge context sufficiency)
 
-> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids, Baseline.
+**Uses solution ids:**
+- [evolve-way-of-working](../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working) (Evolve a way of working)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Baseline.
 
 ## Baselines
 

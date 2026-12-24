@@ -8,9 +8,11 @@
 
 ### measure-measurement-quality
 
-<!-- esoi-base: name=d8fdf12f approach=01e03725 purpose=7b77cf71 description=661af24c out_of_scope=e3ded93a measures_of_success=0ac3d0cd milestones=5fa7bae5 limitations=61fbd903 application_question=4c33a00d milestones_sentence=8d585e11 specializes=585c7005 -->
+<!-- esoi-base: name=d8fdf12f approach=01e03725 purpose=7b77cf71 description=661af24c out_of_scope=e3ded93a measures_of_success=0ac3d0cd milestones=5fa7bae5 limitations=61fbd903 application_question=4c33a00d specializes=585c7005 milestones_sentence=8d585e11 -->
 
 > No implementation is selected yet.
+
+> Inherited, and not written here: knowledge, parameters from measure-by-perspective.
 
 **Name:** Measure measurement quality
 

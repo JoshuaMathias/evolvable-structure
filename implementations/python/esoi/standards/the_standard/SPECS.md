@@ -42,7 +42,7 @@
 
 ### the-standard
 
-<!-- esoi-base: name=66e88335 approach=77bf960c purpose=25b10d76 description=9a99cd99 out_of_scope=02e0fcb1 measures_of_success=46ad6373 milestones=ddb546ba knowledge=5cc02610 tags=ec591713 parameters=e89fb3a3 inputs=4e9a6e9b outputs=88e7eeb2 effects=3c30abc3 usage_notes=e5bad964 application_question=6cb80fac problem_ids=1749fd6d ideal_ids=a351a697 metric_ids=531bb23e interface_name=07c8ba83 implementations=b5d7a2d4 selected=a6d135ff authoritative_metric_id=51b8749b ideal_ids_limitations=1a602929 metric_ids_limitations=32c0c11a milestones_sentence=d3a7055f specializes=053ff53f -->
+<!-- esoi-base: name=66e88335 approach=77bf960c purpose=25b10d76 description=9a99cd99 out_of_scope=02e0fcb1 measures_of_success=46ad6373 milestones=ddb546ba knowledge=5cc02610 tags=ec591713 parameters=e89fb3a3 inputs=4e9a6e9b outputs=88e7eeb2 effects=3c30abc3 usage_notes=e5bad964 application_question=6cb80fac problem_ids=1749fd6d ideal_ids=a351a697 metric_ids=531bb23e interface_name=07c8ba83 implementations=b5d7a2d4 selected=a6d135ff authoritative_metric_id=51b8749b ideal_ids_limitations=1a602929 metric_ids_limitations=32c0c11a milestones_sentence=d3a7055f -->
 
 > Chosen now: [Documentation by Reader Need](#the-standarddocumentation-folder) (it is the one selected).
 
@@ -111,11 +111,9 @@
 
 **Authoritative metric id:** [metric-docs-and-templates](#metric-for-convey-framework-guidance)
 
-**Specializes:** evolve-documentation
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
@@ -141,7 +139,7 @@
 
 ### the-standard:documentation-folder
 
-<!-- esoi-base: name=c65e0bc5 description=8aa3263f advantages=a314e4ea disadvantages=7bf23774 artifacts=3d002f05 solution_id=bab5b2e1 uses_solution_ids=d217bfd3 -->
+<!-- esoi-base: name=c65e0bc5 description=8aa3263f advantages=a314e4ea disadvantages=7bf23774 artifacts=3d002f05 solution_id=bab5b2e1 uses_solution_ids=94a4959f -->
 
 **Name:** Documentation by Reader Need
 
@@ -165,6 +163,7 @@
 - [the-steps](../../ui/the_steps/SPECS.md#the-steps) (Follow application steps)
 - [skill-distribution](../../structure/skill_distribution/SPECS.md#skill-distribution) (Distribute guidance)
 - [instruct-as-author](../instruct_as_author/SPECS.md#instruct-as-author) (Instruct as the author)
+- [evolve-documentation](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-documentation) (Evolve documentation)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Baseline.
 

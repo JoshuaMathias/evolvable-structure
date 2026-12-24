@@ -36,6 +36,7 @@ class OptimizationFlow:
             }
             from esoi.optimization.leaderboard.arm_selection import chosen_name
             from esoi.structure.intent_registry.registry import load_project
+            from esoi.structure.library_adoption.inheritance import BEST
             loaded = load_project(project)[1]
-            report["best_implementations"] = {row["solution_id"]: chosen for row in loaded.every_solution() if (chosen := chosen_name(row, loaded))}
+            report["best_implementations"] = {row["solution_id"]: chosen for row in loaded.every_solution() if (chosen := chosen_name(row, loaded) or row.get(BEST, ""))}
             return report

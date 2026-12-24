@@ -8,7 +8,7 @@
 
 ### apply-philosophy
 
-<!-- esoi-base: name=e5a9c6b5 approach=97756a1b purpose=081aa56a description=95f238f9 out_of_scope=2c523186 measures_of_success=25595e77 milestones=2c92d642 limitations=711df911 knowledge=ecde7dff parameters=383b8017 inputs=ae4dc42d outputs=ebfd72a0 usage_notes=8c5744cf application_question=a651d3ae problem_ids=9658c47c ideal_ids=ade3d4a6 metric_ids=f2ad580a interface_name=ba9a62bd implementations=953418de selected=953418de authoritative_metric_id=f2ad580a milestones_sentence=6c2bc83d specializes=29492f16 -->
+<!-- esoi-base: name=e5a9c6b5 approach=97756a1b purpose=081aa56a description=95f238f9 out_of_scope=2c523186 measures_of_success=25595e77 milestones=2c92d642 limitations=711df911 knowledge=ecde7dff parameters=383b8017 inputs=ae4dc42d outputs=ebfd72a0 usage_notes=8c5744cf application_question=a651d3ae problem_ids=9658c47c ideal_ids=ade3d4a6 metric_ids=f2ad580a interface_name=ba9a62bd implementations=953418de selected=953418de authoritative_metric_id=f2ad580a milestones_sentence=6c2bc83d -->
 
 > Chosen now: [Model Judge with the Framework in Its Prompt](#apply-philosophymodel-judge) (it is the one selected).
 
@@ -68,17 +68,15 @@
 
 **Authoritative metric id:** [metric-apply-philosophy](#metric-for-apply-philosophy)
 
-**Specializes:** evolve-philosophy
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Effects, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Effects, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
 ### apply-philosophy:model-judge
 
-<!-- esoi-base: name=a4a310d7 description=4527c011 advantages=e6093d3f disadvantages=ebd391ee artifacts=5e38557d solution_id=9cf2d412 uses_solution_ids=295ee7c7 -->
+<!-- esoi-base: name=a4a310d7 description=4527c011 advantages=e6093d3f disadvantages=ebd391ee artifacts=5e38557d solution_id=9cf2d412 uses_solution_ids=738c7da7 -->
 
 **Name:** Model Judge with the Framework in Its Prompt
 
@@ -96,6 +94,7 @@
 
 **Uses solution ids:**
 - [reuse-outputs](../../runtime/reuse_outputs/SPECS.md#reuse-outputs) (Reuse unchanged outputs)
+- [evolve-philosophy](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-philosophy) (Evolve a philosophy)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 

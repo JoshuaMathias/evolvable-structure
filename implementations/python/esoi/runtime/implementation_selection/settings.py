@@ -1,8 +1,9 @@
 """The settings of a solution, found without its author having to know them. What says something, in this order:
 
 1. the solution's own declaration (``@solution(..., keep="never")``), which decides;
-2. the solutions it specializes, one or several, the nearest first (the ``specializes`` cell of its specification);
-3. its tags, and those of what it specializes (the ``settings`` column of the project's ``tags.csv`` beside its standards, such as ``keep=never``);
+2. the solution it specializes, and what that one specializes, the nearest first (the ``specializes`` cell of its specification), then the approaches its implementation in use applies
+   (among the dependencies of that implementation) and what those specialize;
+3. its tags, and those of all of these (the ``settings`` column of the project's ``tags.csv`` beside its standards, such as ``keep=never``);
 4. what its code reaches: anything that isn't known to give the same each time (``rests_on``), such as the clock, a file, another package, or an object that is not plain data;
 5. the default.
 
@@ -17,7 +18,7 @@ from __future__ import annotations
 import inspect
 import os
 from pathlib import Path
-from typing import Any, Dict, Iterator, List, NamedTuple, Tuple
+from typing import Any, Dict, Iterator, List, NamedTuple, Set, Tuple
 
 from esoi.runtime.implementation_selection import selection_cascade, selection_registry
 from esoi.structure.intent_registry.tables import ids, nearest_first
@@ -36,19 +37,34 @@ class Setting(NamedTuple):
 def setting(name: str, solution_id: str, scope: str, target: Any = None) -> Setting:
     """The value of one setting of a solution, and where it came from. ``target`` is the implementation that runs."""
     kinds = list(chain(solution_id, scope))
-    said = [(getattr(selection_registry.REGISTRY.get((where, sid)), name, ""), "declared" if sid == solution_id else f"it specializes {sid}, which declares it") for sid, where in kinds]
+    applied = applied_among(kinds)
+
+    def how_reached(sid: str) -> str:
+        return "applies" if sid in applied else "specializes"
+
+    said = [(getattr(selection_registry.REGISTRY.get((where, sid)), name, ""), "declared" if sid == solution_id else f"it {how_reached(sid)} {sid}, which declares it") for sid, where in kinds]
     if said[0][0]:
         return Setting(*said[0])
-    said += [(value, f"the tag {tag}" + ("" if sid == solution_id else f" of {sid}, which it specializes")) for sid, where in kinds for tag, value in tagged(name, sid, where)]
+    said += [(value, f"the tag {tag}" + ("" if sid == solution_id else f" of {sid}, which it {how_reached(sid)}")) for sid, where in kinds for tag, value in tagged(name, sid, where)]
     found = varying(target) if name == "keep" and target is not None else ""
     said += [(CAUTIOUS[name], f"its code uses {found}")] if found else []
     return next((Setting(*one) for one in said if one[0] == CAUTIOUS[name]), Setting(DEFAULTS[name], "the default"))
 
 
+def applied_among(kinds: List[Tuple[str, str]]) -> Set[str]:
+    """Those of a chain that were reached by applying an approach: the approaches themselves and what they specialize."""
+    found: Set[str] = set()
+    for sid, where in kinds:
+        said = facts(sid, where)
+        found.update(cell.rpartition("/")[2] for cell in ids(said.get("applies", "")) + (ids(said.get("specializes", "")) if sid in found else []))
+    return found
+
+
 def chain(solution_id: str, scope: str) -> Iterator[Tuple[str, str]]:
-    """The solution and all it specializes, the nearest first, each with its scope."""
+    """The solution, all it specializes and the approaches applied in making it, the nearest first, each with its scope."""
     def above(one: Tuple[str, str]) -> List[Tuple[str, str]]:
-        named = [cell[1:].partition("/") if cell.startswith("@") else (one[1], "/", cell) for cell in ids(facts(*one).get("specializes", ""))]
+        said = facts(*one)
+        named = [cell[1:].partition("/") if cell.startswith("@") else (one[1], "/", cell) for cell in ids(said.get("specializes", "")) + ids(said.get("applies", ""))]
         return [(base, where) for where, _, base in named]
     return nearest_first((solution_id, scope), above)
 
@@ -65,7 +81,7 @@ def facts(solution_id: str, scope: str) -> Dict[str, Any]:
         return {}
     if project is None:
         return {}
-    return kinds_of(project).get(solution_id) or {k: v for k, v in project.snapshot.get(solution_id, {}).items() if k in ("specializes", "tag_settings")}
+    return kinds_of(project).get(solution_id) or {k: v for k, v in project.snapshot.get(solution_id, {}).items() if k in ("specializes", "applies", "tag_settings")}
 
 
 def kinds_of(project: Any) -> Dict[str, Dict[str, Any]]:
@@ -79,7 +95,7 @@ def kinds_of(project: Any) -> Dict[str, Dict[str, Any]]:
 def facts_of(registry: Any, root: Path) -> Dict[str, Dict[str, Any]]:
     """The same for every solution of a project, from its specifications, its tag table and the files of its implementations; a solution that says nothing is left out. The tags are found and
     applied by the solutions for that, so whichever implementation finds them, what they set follows."""
-    from esoi.structure.intent_registry.tables import ids
+    from esoi.structure.intent_registry.tables import ids, stated
     from esoi.understanding.risk_tags.interface import apply_tags, find_tags
     from esoi.understanding.spec_search.standards_nav import load_tags
     table = {name: tag for name, tag in load_tags(root).items() if tag.settings}
@@ -89,10 +105,8 @@ def facts_of(registry: Any, root: Path) -> Dict[str, Dict[str, Any]]:
         held.update({name: (root / name).read_text(encoding="utf-8", errors="ignore") for one in ids(spec.get("artifacts", "")) if (name := one.split("::")[0].split(" | ")[0].strip()).endswith(".py")
                      and (root / name).is_file()})
     out: Dict[str, Dict[str, Any]] = {}
-    for row in registry.every_solution():
-        said: Dict[str, Any] = {}
-        if (row.get("specializes") or "").strip():
-            said["specializes"] = row["specializes"].strip()
+    for row in map(stated, registry.every_solution()):    # what it inherits is followed along the chain, so each setting says whose it is
+        said: Dict[str, Any] = {name: row[name].strip() for name in ("specializes", "applies") if (row.get(name) or "").strip()}
         found = [list(one) for one in apply_tags(find_tags([row], files.get(row.get("solution_id", ""), {}), table), table, ()).settings] if table else []
         if found:
             said["tag_settings"] = found

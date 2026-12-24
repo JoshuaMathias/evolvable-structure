@@ -96,7 +96,7 @@ class Config:
     docs: Dict[str, Any] = field(default_factory=dict)   # [docs] wiki_extra: pages outside docs/ the generated wiki carries
     skill: Dict[str, Any] = field(default_factory=dict)
     parent: Dict[str, Any] = field(default_factory=dict)   # [parent] records = "../hub" or snapshot = "..json": the package this one builds on (rule S35)
-    records: Dict[str, Any] = field(default_factory=dict)   # [records] approved_fields: columns the specification's owner approved
+    records: Dict[str, Any] = field(default_factory=dict)   # [records] approved_fields: columns the specification's owner approved; operator_types: kinds of operator the project adds
     switching: Dict[str, Any] = field(default_factory=dict)   # [switching] and [switching.<solution id>]: stricter requirements for switching (esoi.optimization.leaderboard.switching_policy.policy_for)
     tier_one: Dict[str, Any] = field(default_factory=dict)   # [tier_one] verifier = "module:function": who may vouch for a person's tier 1 rating (esoi.optimization.leaderboard.tier_one)
     expiration: Dict[str, Any] = field(default_factory=dict)   # [expiration] default = "90 days": when results expire unless a metric or stage says otherwise (esoi.optimization.leaderboard.cascade_stages.load_stages)
@@ -120,6 +120,12 @@ class Config:
         names = self.layer_names
         if len(set(names)) != len(names):
             raise ConfigError("layers lists a layer twice")
+
+    @property
+    def operator_types(self) -> List[str]:
+        """The kinds of operator this project adds to the template's: ``operator_types = ["community"]`` under ``[records]``."""
+        found = self.records.get("operator_types", []) if isinstance(self.records, dict) else []
+        return [found] if isinstance(found, str) else [str(one) for one in found]
 
     @property
     def approved_fields(self) -> Dict[str, Set[str]]:

@@ -22,7 +22,7 @@ Part of [Measurement Quality](../README.md)
 - **Ideals:**
   - **[Checkable levels](../SPECS.md#ideal-checkable-levels):** Every level of every scale states a degree of the likelihood that the rated thing fulfills its role, in terms a rater can see, so two raters with the same evidence reach the same level.
   - **[Role reflected](../SPECS.md#ideal-role-reflected):** What a metric reports is the chance that the solution does the job its intent assigns it, and not a quantity that merely goes with it.
-- **Uses:** [Apply a measure across intents](../metric_application/README.md), [Compare second readings](../second_reading/README.md)
+- **Uses:** [Apply a measure across intents](../metric_application/README.md), [Compare second readings](../second_reading/README.md), [Evolve without breaking dependents](../../../../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents)
 - **Used by:** [Measure screen quality](../../../screen_quality/README.md), [Measure structure fit](../../../structure_fit/README.md), [Rate a measure's specification](../measure_rating/README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[rating_scale.py Form Check and Rating-Quality](SPECS.md#rating-scalesdefined-levels-and-rating-quality):** Checks a scale's form in code (the parser refuses an undefined part, and problem() reports a missing area meaning) and leaves judgement to rating-quality, which applies measurement-quality to the scale, so rating effort goes only to what code cannot check. Selected because: the only implementation.
@@ -47,7 +47,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[rating_scale.py Form Check and Rating-Quality](SPECS.md#rating-scalesdefined-levels-and-rating-quality)** | `rating-scales:defined-levels-and-rating-quality` | Checks a scale's form in code (the parser refuses an undefined part, and problem() reports a missing area meaning) and leaves judgement to rating-quality, which applies measurement-quality to the scale, so rating effort goes only to what code cannot check. Selected because: the only implementation. | no code yet | selected | [Apply a measure across intents](../metric_application/README.md), [Compare second readings](../second_reading/README.md) |
+| **[rating_scale.py Form Check and Rating-Quality](SPECS.md#rating-scalesdefined-levels-and-rating-quality)** | `rating-scales:defined-levels-and-rating-quality` | Checks a scale's form in code (the parser refuses an undefined part, and problem() reports a missing area meaning) and leaves judgement to rating-quality, which applies measurement-quality to the scale, so rating effort goes only to what code cannot check. Selected because: the only implementation. | no code yet | selected | [Apply a measure across intents](../metric_application/README.md), [Compare second readings](../second_reading/README.md), [Evolve without breaking dependents](../../../../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents) |
 
 ## Metrics
 

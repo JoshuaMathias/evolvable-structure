@@ -8,9 +8,11 @@
 
 ### measure-rating-quality
 
-<!-- esoi-base: name=0c8132fa approach=1cdb4113 purpose=e458ce65 description=75cd11fe measures_of_success=0429b94c milestones=2c2f39b5 limitations=a90c6083 application_question=7b0b63e7 milestones_sentence=d2669d6e specializes=585c7005 -->
+<!-- esoi-base: name=0c8132fa approach=1cdb4113 purpose=e458ce65 description=75cd11fe measures_of_success=0429b94c milestones=2c2f39b5 limitations=a90c6083 application_question=7b0b63e7 specializes=585c7005 milestones_sentence=d2669d6e -->
 
 > No implementation is selected yet.
+
+> Inherited, and not written here: knowledge, parameters from measure-by-perspective.
 
 **Name:** Rate scale levels
 

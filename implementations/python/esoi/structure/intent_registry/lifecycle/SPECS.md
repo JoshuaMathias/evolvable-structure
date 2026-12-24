@@ -62,7 +62,7 @@
 
 ### retire-a-specification
 
-<!-- esoi-base: name=45f12618 approach=c4080b30 purpose=3184a994 description=fd626c1b out_of_scope=cae449a4 measures_of_success=b98ce69f milestones=ff7c0f02 parameters=043fe584 inputs=55e08ea7 outputs=478930ca effects=a65bcbca application_question=ea6d0bce problem_ids=93bfc067 ideal_ids=6170bc12 metric_ids=c77fce21 implementations=348adbb7 authoritative_metric_id=c77fce21 milestones_sentence=7f2559c7 specializes=5048992d -->
+<!-- esoi-base: name=45f12618 approach=c4080b30 purpose=3184a994 description=fd626c1b out_of_scope=cae449a4 measures_of_success=b98ce69f milestones=ff7c0f02 parameters=043fe584 inputs=55e08ea7 outputs=478930ca effects=a65bcbca application_question=ea6d0bce problem_ids=93bfc067 ideal_ids=6170bc12 metric_ids=c77fce21 implementations=348adbb7 authoritative_metric_id=c77fce21 milestones_sentence=7f2559c7 -->
 
 > Chosen now: [Archive with Repointed Links](#retire-a-specificationarchive-and-repoint) (it is the one selected).
 
@@ -117,15 +117,13 @@
 
 **Authoritative metric id:** [metric-retire-a-specification](#metric-for-retire-a-specification)
 
-**Specializes:** evolve-way-of-working
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Usage notes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Usage notes, Specializes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ### override-a-selection
 
-<!-- esoi-base: name=c014a8c1 approach=67a648aa purpose=1d6cb505 description=9474ec35 out_of_scope=301a0202 measures_of_success=39780fbe milestones=29f9d0c8 parameters=a091a274 inputs=a091a274 outputs=19ffb222 effects=a9bfa0db usage_notes=d365b1cd application_question=f4bf7a04 problem_ids=90919047 ideal_ids=a7913531 metric_ids=4f2e3148 implementations=fee7b371 authoritative_metric_id=4f2e3148 milestones_sentence=707a9597 specializes=5048992d -->
+<!-- esoi-base: name=c014a8c1 approach=67a648aa purpose=1d6cb505 description=9474ec35 out_of_scope=301a0202 measures_of_success=39780fbe milestones=29f9d0c8 parameters=a091a274 inputs=a091a274 outputs=19ffb222 effects=a9bfa0db usage_notes=d365b1cd application_question=f4bf7a04 problem_ids=90919047 ideal_ids=a7913531 metric_ids=4f2e3148 implementations=fee7b371 authoritative_metric_id=4f2e3148 milestones_sentence=707a9597 -->
 
 > Chosen now: [Owner choice](#override-a-selectionowner-choice) (it is the one selected).
 
@@ -181,17 +179,15 @@
 
 **Authoritative metric id:** [metric-override-a-selection](#metric-for-override-a-selection)
 
-**Specializes:** evolve-way-of-working
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Specializes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
 ### retire-a-specification:archive-and-repoint
 
-<!-- esoi-base: name=13760ce4 description=aca1aa64 advantages=ad357e01 disadvantages=15d72402 artifacts=5ab4a2de solution_id=d439854e -->
+<!-- esoi-base: name=13760ce4 description=aca1aa64 advantages=ad357e01 disadvantages=15d72402 artifacts=5ab4a2de solution_id=d439854e uses_solution_ids=5048992d -->
 
 **Name:** Archive with Repointed Links
 
@@ -206,11 +202,14 @@
 
 **Solution id:** [retire-a-specification](#retire-a-specification) (Retire a specification)
 
-> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids.
+**Uses solution ids:**
+- [evolve-way-of-working](../../provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working) (Evolve a way of working)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
 ### override-a-selection:owner-choice
 
-<!-- esoi-base: name=f8eede54 description=492f8316 advantages=4c606878 disadvantages=30b9bf60 artifacts=5ab4a2de solution_id=aed2698d -->
+<!-- esoi-base: name=f8eede54 description=492f8316 advantages=4c606878 disadvantages=30b9bf60 artifacts=5ab4a2de solution_id=aed2698d uses_solution_ids=5048992d -->
 
 **Name:** Owner choice
 
@@ -225,7 +224,10 @@
 
 **Solution id:** [override-a-selection](#override-a-selection) (Override a selection)
 
-> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids.
+**Uses solution ids:**
+- [evolve-way-of-working](../../provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working) (Evolve a way of working)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
 ## Metrics
 

@@ -8,7 +8,7 @@
 
 ### public-evidence
 
-<!-- esoi-base: name=c511bd34 approach=63adc676 purpose=bd82f7b1 description=36e61c53 out_of_scope=bee21e82 measures_of_success=23df0232 milestones=409847af limitations=86e2227f knowledge=36db4faf parameters=f95170a1 inputs=e424956c outputs=f8fc539f effects=14dd1bae usage_notes=4a2a31fa application_question=1bbd65cc problem_ids=39e7585b ideal_ids=a3c5646b metric_ids=06a0ddb1 interface_name=1a6bd499 implementations=575a51ef selected=a20f6f94 authoritative_metric_id=06a0ddb1 ideal_ids_limitations=e4c305d0 milestones_sentence=506b47f8 specializes=d823598b -->
+<!-- esoi-base: name=c511bd34 approach=63adc676 purpose=bd82f7b1 description=36e61c53 out_of_scope=bee21e82 measures_of_success=23df0232 milestones=409847af limitations=86e2227f knowledge=36db4faf parameters=f95170a1 inputs=e424956c outputs=f8fc539f effects=14dd1bae usage_notes=4a2a31fa application_question=1bbd65cc problem_ids=39e7585b ideal_ids=a3c5646b metric_ids=06a0ddb1 interface_name=1a6bd499 implementations=575a51ef selected=a20f6f94 authoritative_metric_id=06a0ddb1 ideal_ids_limitations=e4c305d0 milestones_sentence=506b47f8 -->
 
 > Chosen now: [Grades by Visible Weights](#public-evidencegraded) (it is the one selected and the metric determines it best, 11 of 11 cases).
 
@@ -80,17 +80,15 @@
 
 **Authoritative metric id:** [metric-public-evidence](#metric-for-grade-public-evidence)
 
-**Specializes:** evolve-research
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
 ### public-evidence:graded
 
-<!-- esoi-base: name=3337f6d2 description=6f152838 advantages=ab491af1 disadvantages=eadc6b5a artifacts=52d34ac7 solution_id=19f78287 uses_solution_ids=6a86dd61 -->
+<!-- esoi-base: name=3337f6d2 description=6f152838 advantages=ab491af1 disadvantages=eadc6b5a artifacts=52d34ac7 solution_id=19f78287 uses_solution_ids=1fbe3909 -->
 
 **Name:** Grades by Visible Weights
 
@@ -108,6 +106,7 @@
 
 **Uses solution ids:**
 - [leaderboard](../../leaderboard/SPECS.md#leaderboard) (Compare implementations by metric)
+- [evolve-research](../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-research) (Evolve research)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 

@@ -9,7 +9,7 @@
 
 ### standards
 
-<!-- esoi-base: name=8499a69f vision_statement=fa8ec2c4 opportunities=bb5cb2de solution_coherence=f9ebc837 solution_diagram=f2cc3e3f definitions=84bdf97b implements=ce7fcfb0 description=07385d35 advantages=c7d0fbad disadvantages=9324103d artifacts=8633fefe uses_solution_ids=a1bf3155 -->
+<!-- esoi-base: name=8499a69f vision_statement=fa8ec2c4 opportunities=bb5cb2de solution_coherence=f9ebc837 solution_diagram=f2cc3e3f definitions=84bdf97b implements=ce7fcfb0 description=07385d35 advantages=c7d0fbad disadvantages=9324103d artifacts=8633fefe uses_solution_ids=1acec18c -->
 
 **Name:** ESOI Standards
 
@@ -43,6 +43,7 @@
 **Uses solution ids:**
 - [implementation-selection](../runtime/implementation_selection/SPECS.md#implementation-selection) (Select implementations by context)
 - [skill-distribution](../structure/skill_distribution/SPECS.md#skill-distribution) (Distribute guidance)
+- [evolve-philosophy](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-philosophy) (Evolve a philosophy)
 
 ## Problems
 

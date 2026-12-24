@@ -66,7 +66,7 @@
 
 ### consumer-check
 
-<!-- esoi-base: name=626a00a3 approach=44259ccb purpose=77ef3881 description=928966e3 out_of_scope=1ee74472 measures_of_success=7d50c492 milestones=f4ae29ef knowledge=3889b6c7 tags=6206ffff parameters=e71b5291 inputs=4179d79d outputs=ae62e427 effects=1257b455 usage_notes=c6cf8133 application_question=fa93eb60 problem_ids=d11d776f ideal_ids=bd4ef76c metric_ids=9c675ef7 interface_name=22c6b1a9 implementations=0e9b2eac selected=ea7013f2 parent_problem_ids=c96d5a96 parent_ideal_ids=31cf60cb authoritative_metric_id=9c675ef7 ideal_ids_limitations=73c291a0 milestones_sentence=499fe05b specializes=06474cab -->
+<!-- esoi-base: name=626a00a3 approach=44259ccb purpose=77ef3881 description=928966e3 out_of_scope=1ee74472 measures_of_success=7d50c492 milestones=f4ae29ef knowledge=3889b6c7 tags=6206ffff parameters=e71b5291 inputs=4179d79d outputs=ae62e427 effects=1257b455 usage_notes=c6cf8133 application_question=fa93eb60 problem_ids=d11d776f ideal_ids=bd4ef76c metric_ids=9c675ef7 interface_name=22c6b1a9 implementations=0e9b2eac selected=ea7013f2 parent_problem_ids=c96d5a96 parent_ideal_ids=31cf60cb authoritative_metric_id=9c675ef7 ideal_ids_limitations=73c291a0 milestones_sentence=499fe05b -->
 
 > Chosen now: [Declared List, Verified by Command](#consumer-checkconsumer-command) (it is the one selected and the metric determines it best, 22 of 22 cases).
 
@@ -145,17 +145,15 @@
 
 **Authoritative metric id:** [metric-consumer-soundness](#metric-for-verify-dependent-systems)
 
-**Specializes:** evolve-python-code
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Specializes, Governs metric ids.
 
 ## Implementations
 
 ### consumer-check:consumer-command
 
-<!-- esoi-base: name=8d1f4e40 description=13c8ff94 advantages=fddc3cf0 disadvantages=4b374ea8 artifacts=a9c0ea31 solution_id=fa09114c uses_solution_ids=ed2c6df7 -->
+<!-- esoi-base: name=8d1f4e40 description=13c8ff94 advantages=fddc3cf0 disadvantages=4b374ea8 artifacts=a9c0ea31 solution_id=fa09114c uses_solution_ids=cf29b420 -->
 
 **Name:** Declared List, Verified by Command
 
@@ -179,6 +177,7 @@
 - [assemble-by-name](../assemble_by_name/SPECS.md#assemble-by-name) (Assemble systems by interface)
 - [leaderboard](../../optimization/leaderboard/SPECS.md#leaderboard) (Compare implementations by metric)
 - [measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness) (Measure implementations on real cases)
+- [evolve-python-code](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) (Evolve Python code)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 

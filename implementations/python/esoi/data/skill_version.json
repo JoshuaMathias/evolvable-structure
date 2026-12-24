@@ -182,25 +182,38 @@
    "skill_committed": true,
    "skill_md_sha256": "88c6a31abd315745411eeb39ac61a9dd1adcdccbdb650d10314d16598c0fc5d3",
    "version": 14
+  },
+  {
+   "changes": [
+    "intent.definitions: question reworded",
+    "ideal.doctrine: added (optional)"
+   ],
+   "date": "2026-12-23",
+   "sha256": "3215df9a242a",
+   "skill_commit": "",
+   "skill_committed": false,
+   "skill_md_sha256": "eaf5c6aa608c86864f8cce8fbf4e161116d83affba444a3b46463c15fabac1f7",
+   "version": 15
   }
  ],
  "skill": {
   "commit": "",
   "committed": false,
-  "copy_sha256": "7da1023672672fd0142d151ba66c3ff0aa3fd68131206e13986f106368078bab",
-  "date": "2026-12-23",
-  "skill_md_sha256": "eaf5c6aa608c86864f8cce8fbf4e161116d83affba444a3b46463c15fabac1f7"
+  "copy_sha256": "1854ca6e416edcb86329e0dedd0511dfcbb2d720bf85d9b7efd56d7c62b2edae",
+  "date": "2026-12-24",
+  "skill_md_sha256": "6b6ca5e4d306c1403946bda22ad4b36e367e09b778e9a49aae441fb6ce2f61b9"
  },
  "template": {
   "changes": [
-   "intent.definitions: question reworded",
-   "ideal.doctrine: added (optional)"
+   "solution.application_question: question reworded",
+   "solution.operator: added (optional)",
+   "solution.specializes: added (optional)"
   ],
-  "date": "2026-12-23",
-  "sha256": "3215df9a242a",
+  "date": "2026-12-24",
+  "sha256": "7f368ddf6c76",
   "skill_commit": "",
   "skill_committed": false,
-  "skill_md_sha256": "eaf5c6aa608c86864f8cce8fbf4e161116d83affba444a3b46463c15fabac1f7",
-  "version": 15
+  "skill_md_sha256": "6b6ca5e4d306c1403946bda22ad4b36e367e09b778e9a49aae441fb6ce2f61b9",
+  "version": 16
  }
 }

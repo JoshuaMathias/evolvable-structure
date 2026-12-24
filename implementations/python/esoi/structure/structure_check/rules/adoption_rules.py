@@ -19,7 +19,7 @@ import ast
 from typing import Dict, List, Optional
 
 from esoi.structure.intent_registry import artifacts
-from esoi.structure.intent_registry.tables import ids
+from esoi.structure.intent_registry.tables import general_of
 from esoi.structure.library_adoption.interface import Libraries, Reference, follow, references, unresolved
 from esoi.structure.intent_registry.parsed_source import decorator_calls, nodes_of, tree_of
 from esoi.structure.structure_check.rules.base import Context, RuleGroup
@@ -75,12 +75,12 @@ def roots_of(home: Libraries, lib) -> list:
 
 
 def overlap_lines(ctx: Context, lib, own: dict, theirs: list) -> List[str]:
-    """S53 for each library solution whose purpose and description share most of their content words with an own solution, except one it already specializes:
-    specializing a general approach says nothing about any other solution of a library."""
+    """S53 for each library solution whose purpose and description share most of their content words with an own solution, except one it already specializes or applies:
+    applying a general approach says nothing about any other solution of a library."""
     sid = own.get("solution_id", "")
     words = content(" ".join([own.get("purpose", ""), own.get("description", "")]))
     out: List[str] = []
-    general = set(ids(own.get("specializes") or ""))
+    general = set(general_of(own))
     for row, other in theirs:
         if f"@{lib.name}/{row.get('solution_id', '')}" in general:
             continue

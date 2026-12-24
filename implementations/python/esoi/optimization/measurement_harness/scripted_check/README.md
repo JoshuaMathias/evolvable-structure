@@ -20,6 +20,7 @@ Part of [Measure implementations on real cases](../README.md)
 - **Ideals:**
   - **[Trustworthy evidence](../../SPECS.md#ideal-trustworthy-evidence):** A decision is only as sound as the evidence beneath it. Evidence is trustworthy when what produced it is known, when it can be produced again, and when it is compared only with what is comparable. A metric remains a limited approximation, so trustworthy evidence states its own uncertainty.
   - **[Faithful measurement](../../SPECS.md#ideal-faithful-measurement):** The real thing, the problem solved in the wild, is what matters. A measurement has value to the degree that what it measures is what is truly used, in the conditions of its use, and that its result moves when the real outcome does.
+- **Uses:** [Evolve without breaking dependents](../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents)
 - **Used by:** [Measure implementations on real cases](../README.md), [Optimize intent](../../../README.md)
 - **Entry call:** `esoi.run("scripted-check", {'out': {'n': 1}, 'expect': {'eq': {'n': 1}}})`
 - **Selected implementation:** **[Case Expectations in expect.py](SPECS.md#scripted-checkexpect-checks):** A case names a kind and its arguments and states what it expects as data (equality, contained and forbidden text, lists, tolerances, size and time budgets), and expect.check runs those expectations on the output with no model.
@@ -44,7 +45,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Case Expectations in expect.py](SPECS.md#scripted-checkexpect-checks)** | `scripted-check:expect-checks` | A case names a kind and its arguments and states what it expects as data (equality, contained and forbidden text, lists, tolerances, size and time budgets), and expect.check runs those expectations on the output with no model. | [`interface.py`](interface.py) | selected | none |
+| **[Case Expectations in expect.py](SPECS.md#scripted-checkexpect-checks)** | `scripted-check:expect-checks` | A case names a kind and its arguments and states what it expects as data (equality, contained and forbidden text, lists, tolerances, size and time budgets), and expect.check runs those expectations on the output with no model. | [`interface.py`](interface.py) | selected | [Evolve without breaking dependents](../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents) |
 
 ## Metrics
 

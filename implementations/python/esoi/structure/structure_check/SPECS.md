@@ -66,7 +66,7 @@
 
 ### structure-check
 
-<!-- esoi-base: name=020a5911 approach=7605f7ce purpose=2cc91701 description=85200474 out_of_scope=67c41789 measures_of_success=cd64c24b milestones=86100164 knowledge=b483e02c tags=7f0bd032 parameters=1c97d26a inputs=c5572986 outputs=3d0000b2 effects=9ee7bb4d usage_notes=2e1423bb application_question=9fb14689 problem_ids=7fe26150 ideal_ids=6f0d89f0 metric_ids=e6f92f59 interface_name=30f7f6a4 implementations=13dee203 selected=bf05a287 authoritative_metric_id=6954269e ideal_ids_limitations=cf3c41de metric_ids_limitations=34edbe1f milestones_sentence=12593aae specializes=06474cab -->
+<!-- esoi-base: name=020a5911 approach=7605f7ce purpose=2cc91701 description=85200474 out_of_scope=67c41789 measures_of_success=cd64c24b milestones=86100164 knowledge=b483e02c tags=7f0bd032 parameters=1c97d26a inputs=c5572986 outputs=3d0000b2 effects=9ee7bb4d usage_notes=2e1423bb application_question=9fb14689 problem_ids=7fe26150 ideal_ids=6f0d89f0 metric_ids=e6f92f59 interface_name=30f7f6a4 implementations=13dee203 selected=bf05a287 authoritative_metric_id=6954269e ideal_ids_limitations=cf3c41de metric_ids_limitations=34edbe1f milestones_sentence=12593aae -->
 
 > Chosen now: [Whole-Intent Rule Runner](#structure-checkrule-script) (it is the one selected and it leads the metric, 76 of 76 cases).
 
@@ -143,17 +143,15 @@
 
 **Authoritative metric id:** [metric-violation-detection](#metric-for-check-the-structure-rules-violation-detection)
 
-**Specializes:** evolve-python-code
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
 ### structure-check:rule-script
 
-<!-- esoi-base: name=04803cb6 description=8f6406d4 advantages=c27dd4cc disadvantages=77b0dde9 artifacts=7647bc60 solution_id=a5ee610b uses_solution_ids=274747d9 -->
+<!-- esoi-base: name=04803cb6 description=8f6406d4 advantages=c27dd4cc disadvantages=77b0dde9 artifacts=7647bc60 solution_id=a5ee610b uses_solution_ids=9dc7f4f1 -->
 
 **Name:** Whole-Intent Rule Runner
 
@@ -183,6 +181,7 @@
 - [review-tracker](../../understanding/review_tracker/SPECS.md#review-tracker) (Review intents with their results)
 - [leaderboard](../../optimization/leaderboard/SPECS.md#leaderboard) (Compare implementations by metric)
 - [implementation-selection](../../runtime/implementation_selection/SPECS.md#implementation-selection) (Select implementations by context)
+- [evolve-python-code](../provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) (Evolve Python code)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Baseline.
 

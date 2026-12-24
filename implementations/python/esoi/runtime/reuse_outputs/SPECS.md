@@ -8,7 +8,7 @@
 
 ### reuse-outputs
 
-<!-- esoi-base: name=ab568d79 approach=1de53851 purpose=8cf1c3f1 description=8993df6e out_of_scope=88a9b2ef measures_of_success=bf4a85c7 milestones=951f54b3 parameters=8be1cca1 inputs=8a83d448 outputs=01963146 effects=004df34d usage_notes=6eafa39e application_question=3e25fbdf problem_ids=f1570b5f ideal_ids=6170bc12 metric_ids=f8ce03b3 interface_name=8ac35810 implementations=eecbd557 selected=eecbd557 authoritative_metric_id=f8ce03b3 milestones_sentence=2d28ce06 specializes=06474cab -->
+<!-- esoi-base: name=ab568d79 approach=1de53851 purpose=8cf1c3f1 description=8993df6e out_of_scope=88a9b2ef measures_of_success=bf4a85c7 milestones=951f54b3 parameters=8be1cca1 inputs=8a83d448 outputs=01963146 effects=004df34d usage_notes=6eafa39e application_question=3e25fbdf problem_ids=f1570b5f ideal_ids=6170bc12 metric_ids=f8ce03b3 interface_name=8ac35810 implementations=eecbd557 selected=eecbd557 authoritative_metric_id=f8ce03b3 milestones_sentence=2d28ce06 -->
 
 > Chosen now: [Kept Outputs in Project Files](#reuse-outputsjson-file-store) (it is the one selected).
 
@@ -68,17 +68,15 @@
 
 **Authoritative metric id:** [metric-reuse-outputs](#metric-for-reuse-unchanged-outputs)
 
-**Specializes:** evolve-python-code
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
 ### reuse-outputs:json-file-store
 
-<!-- esoi-base: name=2905b2a5 description=cde65ca9 advantages=85cdb91d disadvantages=58e27809 artifacts=399a88d0 solution_id=295ee7c7 -->
+<!-- esoi-base: name=2905b2a5 description=cde65ca9 advantages=85cdb91d disadvantages=58e27809 artifacts=399a88d0 solution_id=295ee7c7 uses_solution_ids=06474cab -->
 
 **Name:** Kept Outputs in Project Files
 
@@ -94,7 +92,10 @@
 
 **Solution id:** [reuse-outputs](#reuse-outputs) (Reuse unchanged outputs)
 
-> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids.
+**Uses solution ids:**
+- [evolve-python-code](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) (Evolve Python code)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
 ## Metrics
 

@@ -39,7 +39,7 @@
 
 ### measurement-harness
 
-<!-- esoi-base: name=0c32e95e approach=2b8179d1 purpose=3a3812a9 description=564d16af out_of_scope=b06900b7 measures_of_success=ffc988c0 milestones=af0a9909 limitations=759054fe knowledge=5493b786 parameters=e1aa0503 inputs=8ff9ac4b outputs=08ad866c effects=92dccb3a usage_notes=5ea0f3a2 application_question=4ead02c1 problem_ids=a78d7da6 ideal_ids=d27fc6ad metric_ids=c6bc4732 interface_name=6d89a6dd implementations=734ece10 selected=6b0e5d51 authoritative_metric_id=c6bc4732 ideal_ids_limitations=77793832 milestones_sentence=bfaae6e1 specializes=06474cab -->
+<!-- esoi-base: name=0c32e95e approach=2b8179d1 purpose=3a3812a9 description=564d16af out_of_scope=b06900b7 measures_of_success=ffc988c0 milestones=af0a9909 limitations=759054fe knowledge=5493b786 parameters=e1aa0503 inputs=8ff9ac4b outputs=08ad866c effects=92dccb3a usage_notes=5ea0f3a2 application_question=4ead02c1 problem_ids=a78d7da6 ideal_ids=d27fc6ad metric_ids=c6bc4732 interface_name=6d89a6dd implementations=734ece10 selected=6b0e5d51 authoritative_metric_id=c6bc4732 ideal_ids_limitations=77793832 milestones_sentence=bfaae6e1 -->
 
 > Chosen now: [Cases Kept beside the Implementation](#measurement-harnesscomponent-harness) (it is the one selected and the metric determines it best, 33 of 33 cases).
 
@@ -119,17 +119,15 @@
 
 **Authoritative metric id:** [metric-provenance-completeness](#metric-for-measure-implementations-on-real-cases)
 
-**Specializes:** evolve-python-code
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
 ### measurement-harness:component-harness
 
-<!-- esoi-base: name=03c6548b description=a9501745 advantages=c1356bb6 disadvantages=100b56ed artifacts=c1d90eed solution_id=554efb0d uses_solution_ids=8a5c22f8 -->
+<!-- esoi-base: name=03c6548b description=a9501745 advantages=c1356bb6 disadvantages=100b56ed artifacts=c1d90eed solution_id=554efb0d uses_solution_ids=d3a4ee41 -->
 
 **Name:** Cases Kept beside the Implementation
 
@@ -158,6 +156,7 @@
 - [labelled-answer-check](labelled_answer_check/SPECS.md#labelled-answer-check) (Check answers against labels)
 - [pairwise-preference](pairwise_preference/SPECS.md#pairwise-preference) (Prefer outputs pairwise)
 - [real-use-replay](real_use_replay/SPECS.md#real-use-replay) (Replay real use)
+- [evolve-python-code](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) (Evolve Python code)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 

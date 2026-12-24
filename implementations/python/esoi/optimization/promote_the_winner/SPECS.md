@@ -41,7 +41,7 @@
 
 ### promote-the-winner
 
-<!-- esoi-base: name=fd3cdfa6 approach=9c8bb915 purpose=ae927d59 description=3a007725 out_of_scope=3ee3664b measures_of_success=1fe872b7 milestones=65435a63 knowledge=3c1b7d97 tags=51a91ab8 parameters=df4a5391 inputs=59062a1c outputs=317157c6 effects=ed4bc88f usage_notes=189e339b application_question=1042af26 problem_ids=643faeaf ideal_ids=5f333583 metric_ids=c7c271f1 interface_name=00cb2f49 implementations=cf30fb10 selected=cf30fb10 authoritative_metric_id=c7c271f1 ideal_ids_limitations=c5cc3798 milestones_sentence=c0d58283 specializes=06474cab -->
+<!-- esoi-base: name=fd3cdfa6 approach=9c8bb915 purpose=ae927d59 description=3a007725 out_of_scope=3ee3664b measures_of_success=1fe872b7 milestones=65435a63 knowledge=3c1b7d97 tags=51a91ab8 parameters=df4a5391 inputs=59062a1c outputs=317157c6 effects=ed4bc88f usage_notes=189e339b application_question=1042af26 problem_ids=643faeaf ideal_ids=5f333583 metric_ids=c7c271f1 interface_name=00cb2f49 implementations=cf30fb10 selected=cf30fb10 authoritative_metric_id=c7c271f1 ideal_ids_limitations=c5cc3798 milestones_sentence=c0d58283 -->
 
 > Chosen now: [Promotion Written into the Specification](#promote-the-winnermargin-promotion) (it is the one selected and it leads the metric, 17 of 17 cases).
 
@@ -107,17 +107,15 @@
 
 **Authoritative metric id:** [metric-promotion-correctness](#metric-for-promote-the-best-implementation)
 
-**Specializes:** evolve-python-code
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
 ### promote-the-winner:margin-promotion
 
-<!-- esoi-base: name=3a0d0ce3 description=4289b997 advantages=759892bc disadvantages=4ec8d60e artifacts=0f7a1080 solution_id=541c80e4 uses_solution_ids=7c8f8546 -->
+<!-- esoi-base: name=3a0d0ce3 description=4289b997 advantages=759892bc disadvantages=4ec8d60e artifacts=0f7a1080 solution_id=541c80e4 uses_solution_ids=28de7438 -->
 
 **Name:** Promotion Written into the Specification
 
@@ -139,6 +137,7 @@
 - [measurement-harness](../measurement_harness/SPECS.md#measurement-harness) (Measure implementations on real cases)
 - [intent-registry](../../structure/intent_registry/SPECS.md#intent-registry) (Hold intent specifications)
 - [implementation-selection](../../runtime/implementation_selection/SPECS.md#implementation-selection) (Select implementations by context)
+- [evolve-python-code](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) (Evolve Python code)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 

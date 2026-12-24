@@ -18,6 +18,7 @@ Part of [intent_registry](../README.md)
   - **[Labels unverified](SPECS.md#prob-labels-unverified):** The cases a metric scores are labelled once, often by the same AI that is measured, and nobody has looked at whether the labels are right, so the number it gives may measure the labels' mistakes.
 - **Ideals:**
   - **[Optimized human value](../../../SPECS.md#ideal-review-by-metric):** An intent owner's most practical value may be at any part of a structure, to optimize a system's intended outcomes. An optimized structure makes it more likely for the greatest value opportunities to be at the root metric.
+- **Uses:** [Evolve a data model](../../provide_evolvable_approaches/evolvability/SPECS.md#evolve-data-model)
 - **Used by:** [Ensure structure](../../../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[Review sheet and corrections](SPECS.md#label-casesreview-sheet-and-corrections):** `esoi labels COMPONENT` prints the sheet, and `--correct CASE --field F --value V --why WHERE --by NAME [--apply]` or `--confirm CASE` records a person's judgement; a rerun uses it.
@@ -42,7 +43,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Review sheet and corrections](SPECS.md#label-casesreview-sheet-and-corrections)** | `label-cases:review-sheet-and-corrections` | `esoi labels COMPONENT` prints the sheet, and `--correct CASE --field F --value V --why WHERE --by NAME [--apply]` or `--confirm CASE` records a person's judgement; a rerun uses it. | [`labels.py`](labels.py) | selected | none |
+| **[Review sheet and corrections](SPECS.md#label-casesreview-sheet-and-corrections)** | `label-cases:review-sheet-and-corrections` | `esoi labels COMPONENT` prints the sheet, and `--correct CASE --field F --value V --why WHERE --by NAME [--apply]` or `--confirm CASE` records a person's judgement; a rerun uses it. | [`labels.py`](labels.py) | selected | [Evolve a data model](../../provide_evolvable_approaches/evolvability/SPECS.md#evolve-data-model) |
 
 ## Metrics
 

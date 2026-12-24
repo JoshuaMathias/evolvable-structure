@@ -58,7 +58,7 @@
 
 ### define-intent
 
-<!-- esoi-base: name=3ebda020 approach=a23c0ebe purpose=75c41869 description=b39e72ca out_of_scope=bf310aa1 measures_of_success=4c127133 milestones=b5d018b8 limitations=8958c925 knowledge=5896dce3 parameters=57c0748c inputs=ebfdd014 outputs=bd44d81c effects=0f3e2f97 usage_notes=2027affa application_question=511ad915 problem_ids=f03524ae ideal_ids=2de8f34e metric_ids=03022591 implementations=91132d71 selected=17a8786c parent_problem_ids=ec698463 parent_ideal_ids=c97a8476 authoritative_metric_id=03022591 milestones_sentence=9f396194 specializes=5048992d -->
+<!-- esoi-base: name=3ebda020 approach=a23c0ebe purpose=75c41869 description=b39e72ca out_of_scope=bf310aa1 measures_of_success=4c127133 milestones=b5d018b8 limitations=8958c925 knowledge=5896dce3 parameters=57c0748c inputs=ebfdd014 outputs=bd44d81c effects=0f3e2f97 usage_notes=2027affa application_question=511ad915 problem_ids=f03524ae ideal_ids=2de8f34e metric_ids=03022591 implementations=91132d71 selected=17a8786c parent_problem_ids=ec698463 parent_ideal_ids=c97a8476 authoritative_metric_id=03022591 milestones_sentence=9f396194 -->
 
 > Chosen now: [Draft from the Owner's Words, with Questions](#define-intentdraft-and-ask) (it is the one selected).
 
@@ -125,17 +125,15 @@
 
 **Authoritative metric id:** [metric-define-intent](#metric-for-define-the-intent)
 
-**Specializes:** evolve-way-of-working
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Interface name, Governs metric ids.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Specializes, Interface name, Governs metric ids.
 
 ## Implementations
 
 ### define-intent:draft-and-ask
 
-<!-- esoi-base: name=b24ae8c0 description=6290c531 advantages=9793a437 disadvantages=64d68538 artifacts=96115d01 solution_id=f55184a4 -->
+<!-- esoi-base: name=b24ae8c0 description=6290c531 advantages=9793a437 disadvantages=64d68538 artifacts=96115d01 solution_id=f55184a4 uses_solution_ids=5048992d -->
 
 **Name:** Draft from the Owner's Words, with Questions
 
@@ -150,7 +148,10 @@
 
 **Solution id:** [define-intent](#define-intent) (Define the intent)
 
-> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids, Baseline.
+**Uses solution ids:**
+- [evolve-way-of-working](../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working) (Evolve a way of working)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Baseline.
 
 ## Baselines
 

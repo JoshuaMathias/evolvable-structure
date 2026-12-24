@@ -143,6 +143,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
   - **[Applicable solution unfound](find_applicable_solution/SPECS.md#prob-applicable-solution-unfound):** Someone about to create a solution or implement a job does not learn that an existing solution, perhaps with a parameter, could already do it.
 - **Ideals:**
   - **[Leveraged structure](../SPECS.md#ideal-declared-once):** Effort that builds on existing structure compounds, and effort that duplicates it divides. This holds wherever the advantages of what exists outweigh its disadvantages for the purpose at hand.
+- **Uses:** [Evolve Python code](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code)
 - **Used by:** [Brainstorm specifications](brainstorm_specifications/README.md), [Communicate intent](../README.md)
 - **Entry call:** `esoi.run("apply-solution", '.')`
 - **Selected implementation:** **[Applied Row Read Through to Its Origin](apply_solution/SPECS.md#apply-solutionapplied-row):** The intent keeps one row for each solution it applies. The row names the solution it uses (its origin) and the version policy, and holds the parameter values the intent binds, its answer to the solution's application question and the problems and ideals of its own that the use serves. Everything the solution itself says is read from the origin each time, so an improvement to the origin reaches every intent that applies it. The structure check (rule S70) reports an origin that does not resolve, a binding that names nothing in the solution's interface, a required parameter left unbound and any text copied from the origin.
@@ -168,7 +169,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
   - **[Best alternative unknown](../SPECS.md#prob-best-alternative-unknown):** There may be a better way to achieve an intention, which is not considered or effectively compared with alternatives.
 - **Ideals:**
   - **[Reasoned approach choice](approach_choice/SPECS.md#ideal-reasoned-approach-choice):** Which solutions an intent has is a judgement, and a judgement is worth what its reasoning is worth. An approach chosen for stated reasons, each a likelihood that outcomes can test, can be trusted as far as those reasons have held before.
-- **Uses:** [Compare implementations by metric](../optimization/leaderboard/README.md)
+- **Uses:** [Compare implementations by metric](../optimization/leaderboard/README.md), [Evolve a way of working](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working)
 - **Used by:** [Communicate intent](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[Foundation Scales and Forecast](approach_choice/SPECS.md#approach-choicefoundation-scales):** Two named scales: the critical-thinking foundation (Evidence, read in the intent's context, and Perspectives; each level a stated likelihood that a judgement holds), and approach-choice, which builds on it for one approach for one intent with three parts (Effectiveness, Perspectives, and the Skill of whatever carries the approach). approach_forecast combines the answers, leaves out n/a parts, maps the number onto the stated priors and updates it as a Beta-binomial on recorded outcomes. An application gives its own object and meanings in a scale file that builds on approach-choice, and may rate only the parts it can.
@@ -195,7 +196,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
   - **[Set decided from what was named](brainstorm_specifications/SPECS.md#prob-set-decided-from-what-was-named):** The set of problems, ideals or solutions of an intent is decided from what its owner or writer can name at the time, so something that matters is left out.
 - **Ideals:**
   - **[Nothing that matters missed](brainstorm_specifications/SPECS.md#ideal-nothing-that-matters-missed):** A set is decided among everything worth considering, including what its owner had not thought of.
-- **Uses:** [Follow the specification template](../structure/intent_registry/template_sync/README.md), [Find an applicable solution](find_applicable_solution/README.md), [Apply a solution to an intent](apply_solution/README.md), [Ground problems in context](problem_context/README.md)
+- **Uses:** [Follow the specification template](../structure/intent_registry/template_sync/README.md), [Find an applicable solution](find_applicable_solution/README.md), [Apply a solution to an intent](apply_solution/README.md), [Ground problems in context](problem_context/README.md), [Evolve a way of working](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working)
 - **Used by:** [Follow application steps](../ui/the_steps/README.md), [Write specifications](specification_writing/README.md), [Communicate intent](../README.md)
 - **Entry call:** `esoi.run("brainstorm-specifications", '.')`
 - **Selected implementation:** **[Proposals for What a Search Leaves Uncovered](brainstorm_specifications/SPECS.md#brainstorm-specificationspropose-from-context):** The AI first finds the existing specifications of the type that could apply: for solutions with Find an applicable solution, foundational and library solutions first, and for problems or ideals the reusable ones from the library, if any. For solutions only, it then applies each found candidate with Apply a solution to an intent and marks it applies, does not apply, or applies but needs a new one. It also breaks each solution's measures of success into purpose statements, finds a metric solution for each purpose with Find an applicable solution, applies it, or proposes a new metric solution from the purpose. Last it reads the question the type exists to answer from the template data by the parameter, reads the intent's vision, background, what is already specified and, for problems, the signals from Ground problems in context that no problem explains yet, and proposes many new candidates only for what is still uncovered, favouring coverage and surprise over correctness. Each candidate is a name and a sentence with what it draws on, marked reused or new, and the choice is left to the owner or to Write specifications.
@@ -226,7 +227,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
   - **[AI behaviour drifts from principles](esoi_for_ai/SPECS.md#prob-ai-behaviour-drifts-from-principles):** An AI given ESOI's principles applies them inconsistently in its own work, and whether a change to how it is given them made its behaviour better or worse is not known.
 - **Ideals:**
   - **[Principled behaviour](esoi_for_ai/SPECS.md#ideal-principled-behaviour):** A principle exists to the degree that it is acted on. Work by an AI that acts by ESOI's principles, where they call for action and where they call for restraint, can be trusted without being read.
-- **Uses:** [Judge ESOI behaviour](esoi_for_ai/esoi_behaviour_judge/README.md), [Distribute guidance](../structure/skill_distribution/README.md)
+- **Uses:** [Judge ESOI behaviour](esoi_for_ai/esoi_behaviour_judge/README.md), [Distribute guidance](../structure/skill_distribution/README.md), [Evolve Python code](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code)
 - **Used by:** [Communicate intent](../README.md)
 - **Entry call:** `esoi.run("esoi-for-ai", '.')`
 - **Selected implementation:** **[Standing Instructions](esoi_for_ai/SPECS.md#esoi-for-aiskill-as-standing-instructions):** The principles are part of what the AI reads before every task, so they are present whether or not a task appears to call for them, and the AI closes its work with a short account of how it applied them.
@@ -277,6 +278,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
   - **[Duplicate solution](../SPECS.md#prob-duplicate-solution):** A new solution is added that duplicates an existing one.
 - **Ideals:**
   - **[Known structure](local_application_index/SPECS.md#ideal-found-structure):** Structure that already exists can serve only where it is known to exist. Knowing where each intent is specified, and how intents relate, is what lets work begin from what exists.
+- **Uses:** [Evolve Python code](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code)
 - **Used by:** [Communicate intent](../README.md)
 - **Entry call:** `esoi.run("local-application-index", '.')`
 - **Selected implementation:** **[Index Kept by the Person](local_application_index/SPECS.md#local-application-indexlive_index):** The person keeps an index of their own, outside every intent: one entry for each intent they work with, holding where it is kept, what to read first, where its specifications are and how it relates to others. A page for reading is generated from the entries, with the person's own notes kept apart from the generated part.
@@ -301,7 +303,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
   - **[Problems written from belief](problem_context/SPECS.md#prob-problems-written-from-belief):** The problems of an intent are often written from what the writer already believes, so what has happened to people is missing from the set or is added to a problem afterwards to support it.
 - **Ideals:**
   - **[Recognised problems](problem_context/SPECS.md#ideal-problems-people-recognise):** The problems an intent sets out to solve are the ones people meet.
-- **Uses:** [Hold intent specifications](../structure/intent_registry/README.md)
+- **Uses:** [Hold intent specifications](../structure/intent_registry/README.md), [Evolve a way of working](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working)
 - **Used by:** [Brainstorm specifications](brainstorm_specifications/README.md), [Communicate intent](../README.md)
 - **Entry call:** `esoi.run("ground-problems-in-context", '.')`
 - **Selected implementation:** **[Occasions Read From The Record](problem_context/SPECS.md#ground-problems-in-contextread-recorded-signals):** A person or an AI gathers the signals and writes them as lines, one per occasion. A reader with no model counts separate occasions and sources, dates each problem, orders the set, and returns every signal that no problem explains.
@@ -328,6 +330,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
   - **[Specifications unreadable at a glance](readable_specs/SPECS.md#prob-specs-unreadable-at-a-glance):** An intent specification complete enough to be a source of truth isn't readable at a glance: what the intent is, how its solutions fit together and where to go next are spread across many specifications and the connections between them.
 - **Ideals:**
   - **[Glanceable intent](readable_specs/SPECS.md#ideal-glanceable-intent):** Understanding begins at a glance: a reader who sees at once what an intent is, how its solutions fit together and where to go next reads on with purpose. What is seen at a glance is trusted only when it can't differ from what is specified.
+- **Uses:** [Evolve Python code](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code)
 - **Used by:** [Check the structure rules](../structure/structure_check/README.md), [Correct specifications in place](specification_correction/README.md), [Write specifications](specification_writing/README.md), [Ensure structure](../README.md), [Communicate intent](../README.md)
 - **Entry call:** `esoi.run("readable-specs", '.')`
 - **Selected implementation:** **[At a Glance, Full Specification below](readable_specs/SPECS.md#readable-specsat_a_glance):** The page opens with the intent's name, vision statement and opportunities, the paragraph on how its solutions fit together, and their diagram. Then come each solution with its selected implementation and how to use it, the problems and ideals in a line each, the metrics with the implementation that leads each, and links to the sub-intents and the parent intent. Below a divider, every specification follows in full.
@@ -358,7 +361,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
   - **[Correction out of reach](specification_correction/SPECS.md#prob-spec-hand-editing-is-hard):** An intent owner who notices that a specification doesn't say what they mean can't correct it at the moment and place they notice, because where a specification is read and where it is kept differ.
 - **Ideals:**
   - **[Effortless correction](specification_correction/SPECS.md#ideal-specs-edited-where-people-work):** A correction is made when it costs no more than noticing the fault, and it holds its value when it changes only what was meant and reaches everywhere the intent is read.
-- **Uses:** [Hold intent specifications](../structure/intent_registry/README.md)
+- **Uses:** [Hold intent specifications](../structure/intent_registry/README.md), [Evolve Python code](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code)
 - **Used by:** [Hold intent specifications](../structure/intent_registry/README.md), [Communicate intent](../README.md)
 - **Entry call:** `esoi.run("remote-copy-sync", '.')`
 - **Selected implementation:** **[Two-Way Sync through an Adapter](remote_copy_sync/SPECS.md#remote-copy-syncadapter_sync):** Changes travel both ways between the specifications of one intent and a copy that people edit in another system. Each specification is paired with its copy through a kept map between the two systems' identifiers, which also translates the connections between specifications. Each field is merged against what both sides held at the last sync, by a merge that keeps what either side wrote, so changes to different fields both stay. When both sides changed the same field, one side's text takes effect (the other system's, unless stated otherwise) and the text that yields is kept in a report of conflicts. A specification added on either side is created on the other, and a removal is only reported unless it is asked for. Everything particular to the other system sits behind an adapter that whoever uses that system supplies.
@@ -383,6 +386,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
   - **[Review requires reading implementations](review_tracker/SPECS.md#prob-review-needs-implementations):** An intent owner who wants to steer a system must read its implementations, because what is intended, how it is measured and the latest results aren't together where they can be reviewed.
 - **Ideals:**
   - **[Optimized human value](../SPECS.md#ideal-review-by-metric):** An intent owner's most practical value may be at any part of a structure, to optimize a system's intended outcomes. An optimized structure makes it more likely for the greatest value opportunities to be at the root metric.
+- **Uses:** [Evolve Python code](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code)
 - **Used by:** [Check the structure rules](../structure/structure_check/README.md), [Follow application steps](../ui/the_steps/README.md), [Ensure structure](../README.md), [Communicate intent](../README.md)
 - **Entry call:** `esoi.run("review-tracker", '.')`
 - **Selected implementation:** **[Spreadsheet of the Whole Network](review_tracker/SPECS.md#review-trackertracker-and-sheet):** The whole network of an intent is generated as five tables (problems, ideals, solutions, implementations and metrics), one row for each specification with its latest result and whether it passed, and mirrored to a spreadsheet where the reviewer reads, sorts and writes in columns of their own. Rows are matched by the id of the specification, so the reviewer's columns are kept each time the tables are generated, and are stored beside the specifications; every other column is generated again.
@@ -397,7 +401,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
 
 **Purpose:** Name every known risk that a solution or a change is exposed to, without its author having to think of it.
 
-**Approach:** Read the tags stated on the solution and on what it specializes, and add each tag whose condition a file or a word in it meets, naming what shows it.
+**Approach:** Read the tags stated on the solution, on what it specializes and on the approaches its implementation applies, and add each tag whose condition a file or a word in it meets, naming what shows it.
 
 **Application question:** Which circumstances of this job bring a risk that its kind does not already say?
 
@@ -409,6 +413,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
 - **Ideals:**
   - **[Prepared for known risks](risk_tags/SPECS.md#ideal-known-risk-met-prepared):** What one person learns from a mistake protects everyone who comes after, when it reaches them at the moment the same risk is present, and only then.
   - **[Structural integrity](../structure/structure_check/SPECS.md#ideal-structural-integrity):** A structure gives its benefits only while it holds. A departure is least costly to mend at the moment it is made, and a structure known to be sound after every change can be built on without inspection.
+- **Uses:** [Evolve Python code](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code)
 - **Used by:** [Communicate intent](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[Stated Tags and Conditions](risk_tags/SPECS.md#find-risk-tagsstated_and_conditions):** The tags written on the specification, those of the general solutions it specializes, and each tag whose condition is met: a pattern the path of a file matches, or a word in the text being written. The conditions are written once, in the tag's row.
@@ -435,6 +440,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
 - **Ideals:**
   - **[Prepared for known risks](risk_tags/SPECS.md#ideal-known-risk-met-prepared):** What one person learns from a mistake protects everyone who comes after, when it reaches them at the moment the same risk is present, and only then.
   - **[Structural integrity](../structure/structure_check/SPECS.md#ideal-structural-integrity):** A structure gives its benefits only while it holds. A departure is least costly to mend at the moment it is made, and a structure known to be sound after every change can be built on without inspection.
+- **Uses:** [Evolve Python code](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code)
 - **Used by:** [Communicate intent](../README.md)
 - **Entry call:** `esoi check`
 - **Selected implementation:** **[Tag Table](risk_tags/SPECS.md#apply-risk-tagsfrom_the_tag_table):** The rules are the standards that have the tag. The settings and the solutions that judge the work are in the tag's row.
@@ -447,7 +453,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
 
 ### [Consider existing solutions](solution_consideration/README.md) ([`solution-consideration`](solution_consideration/SPECS.md#solution-consideration))
 
-**Purpose:** Inform every judgement about a solution with what that solution has already learned.
+**Purpose:** Inform every judgement about a solution, and everyone who carries it out, with what that solution has already learned.
 
 **Approach:** Prepare, for each solution a matter concerns, a briefing of what that solution has specified, measured and learned, placing what decides the judgement first within the attention available, and for each new solution list the existing and the more foundational candidates in order of the similarity of their problems and then their ideals.
 
@@ -461,7 +467,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
 - **Ideals:**
   - **[Informed judgement](solution_consideration/SPECS.md#ideal-each-solution-considered):** A judgement about a solution is only as sound as what informs it, and what a solution has specified, measured and learned is the expertise that judging it requires. Each level of a hierarchy is a scope of its own, with value in how its parts combine.
   - **[Leveraged structure](../SPECS.md#ideal-declared-once):** Effort that builds on existing structure compounds, and effort that duplicates it divides. This holds wherever the advantages of what exists outweigh its disadvantages for the purpose at hand.
-- **Uses:** [Identify relevant solutions](solution_relevance/README.md)
+- **Uses:** [Identify relevant solutions](solution_relevance/README.md), [Evolve Python code](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code)
 - **Used by:** [Place a new solution](solution_placement/README.md), [Communicate intent](../README.md)
 - **Entry call:** `esoi.run("solution-consideration", {'project': '.', 'solution_id': ''})`
 - **Selected implementation:** **[Network by Closeness](solution_consideration/SPECS.md#solution-considerationnetwork_tiered):** A briefing is assembled from the network of specifications in rings of closeness to the solution: first its definition, its recorded results and which implementation is selected; then its metric, problems, ideals, implementations and the findings awaiting action on it; then its parent in brief, its children and the solutions it depends on by purpose and interface, and the solutions that depend on it by what they rely on. A solution with children adds how they combine. The rings fill the attention allowed in order, and what is cut is named. The solution's knowledge items are offered with the briefing: those that share rare words with the matter, with what is contradicted or expired left out.
@@ -493,7 +499,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
 - **Ideals:**
   - **[Relevant awareness](solution_relevance/SPECS.md#ideal-no-solution-skipped):** Awareness of a solution is useful when a matter concerns it, and only then. Awareness that is absent omits what the solution knows, and awareness that is everywhere costs the attention it was meant to save.
   - **[Leveraged structure](../SPECS.md#ideal-declared-once):** Effort that builds on existing structure compounds, and effort that duplicates it divides. This holds wherever the advantages of what exists outweigh its disadvantages for the purpose at hand.
-- **Uses:** [Consider existing solutions](solution_consideration/README.md)
+- **Uses:** [Consider existing solutions](solution_consideration/README.md), [Evolve a way of working](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working)
 - **Used by:** [Communicate intent](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[Implementing Intent of the Match](solution_placement/SPECS.md#solution-placementimplementing-intent-of-match):** The best-ranked candidate from Solution consideration that has an implementing sub-intent, and shares both a problem and an ideal with the new solution, is proposed as its home; when the candidates share only problems, or none has a sub-intent, no intent is proposed and the new solution stays beside its siblings.
@@ -520,7 +526,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
 - **Ideals:**
   - **[Relevant awareness](solution_relevance/SPECS.md#ideal-no-solution-skipped):** Awareness of a solution is useful when a matter concerns it, and only then. Awareness that is absent omits what the solution knows, and awareness that is everywhere costs the attention it was meant to save.
   - **[Leveraged structure](../SPECS.md#ideal-declared-once):** Effort that builds on existing structure compounds, and effort that duplicates it divides. This holds wherever the advantages of what exists outweigh its disadvantages for the purpose at hand.
-- **Uses:** [Search specifications](spec_search/README.md)
+- **Uses:** [Search specifications](spec_search/README.md), [Evolve Python code](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code)
 - **Used by:** [Consider existing solutions](solution_consideration/README.md), [Communicate intent](../README.md)
 - **Entry call:** `esoi.run("solution-relevance", ...)`
 - **Selected implementation:** **[Word Matches Weighted by Connections](solution_relevance/SPECS.md#solution-relevanceindex_with_links):** A matter is matched by its words against every specification, a word counting more the rarer it is and more in a name than in the body. Each match counts toward the solutions that specification names, and counts again at half weight for each solution or implementation it connects to, so a solution approached through several of its specifications rises. Scores are summed per solution, and a solution scoring under a quarter of the best is left out.
@@ -554,6 +560,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
 - **Ideals:**
   - **[Focused attention](spec_search/SPECS.md#ideal-right-spec-at-the-right-time):** Attention given to what does not bear on a task is taken from what does. Understanding is greatest when attention goes only to what bears on the task at hand, and nothing that bears on it is missing.
   - **[Leveraged structure](../SPECS.md#ideal-declared-once):** Effort that builds on existing structure compounds, and effort that duplicates it divides. This holds wherever the advantages of what exists outweigh its disadvantages for the purpose at hand.
+- **Uses:** [Evolve Python code](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code)
 - **Used by:** [Work toward the next milestone](../optimization/keep_metric_record/README.md), [Identify relevant solutions](solution_relevance/README.md), [Measure change quality](../optimization/provide_measuring_solutions/measuring/change_quality/README.md), [Optimize intent](../README.md), [Communicate intent](../README.md)
 - **Entry call:** `esoi.run("spec-search", ...)`
 - **Selected implementation:** **[Staged Search with a Confidence Gate](spec_search/SPECS.md#spec-searchlexical-vector-gated):** Relevance is found in stages of rising cost. Specifications are first found by the implementation of Find an applicable solution the repository adopts (with none adopted the search stops and says so), and what it returns is fused with a ranking by meaning when the intent supplies one. A gate then reads how strongly, and how alike, the two rankings point: a clear result or an empty one is returned at once, and any other is put once to a judge the intent supplies, over the best few candidates. Each specification returned brings the specifications it connects to. When no ranking by meaning or judge is supplied, or either fails, what the adopted finder returned is the answer.
@@ -582,7 +589,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
 - **Ideals:**
   - **[Effortless correction](specification_correction/SPECS.md#ideal-specs-edited-where-people-work):** A correction is made when it costs no more than noticing the fault, and it holds its value when it changes only what was meant and reaches everywhere the intent is read.
   - **[Understood intent](../SPECS.md#ideal-explicit-intent):** An intention is fulfilled only to the degree that it is understood by those who carry it out, and it is understood only where its specification is precise, efficient and clear together.
-- **Uses:** [Hold intent specifications](../structure/intent_registry/README.md), [Display specifications readably](readable_specs/README.md)
+- **Uses:** [Hold intent specifications](../structure/intent_registry/README.md), [Display specifications readably](readable_specs/README.md), [Evolve Python code](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code)
 - **Used by:** [Check the structure rules](../structure/structure_check/README.md), [Follow application steps](../ui/the_steps/README.md), [Ensure structure](../README.md), [Communicate intent](../README.md)
 - **Entry call:** `esoi.run("specification-correction", '.')`
 - **Selected implementation:** **[Field-by-Field Correction](specification_correction/SPECS.md#specification-correctionspecs_page):** Each folder that holds specifications gets one page on which every specification is a section named by its id, with its fields in the order of the specification template and every connection a link to the section it names. Fields left empty are visible, so what is missing can be seen and filled. A person edits a field on the page where they read it, and applying the page writes the edit into the specification. Each field is compared with the text the page was generated from, which tells a person's edit, a change made elsewhere and a conflict between the two apart, so neither overwrites the other. A new section becomes a new specification. Where no page is open, one field of a specification is changed by naming its id alone, and an unknown field is refused with the valid ones named. Both ways mark who made the change and verify the specification at once after it.
@@ -618,7 +625,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
   - **[Solution ready to carry out](specification_writing/SPECS.md#ideal-solution-ready-to-carry-out):** Each solution builds on what exists and is specified so that its owner or a delegate knows what to do next.
   - **[Best decided first](specification_writing/SPECS.md#ideal-best-decided-first):** What is best is decided, as a number, before anything is built to be the best.
   - **[Understood intent](../SPECS.md#ideal-explicit-intent):** An intention is fulfilled only to the degree that it is understood by those who carry it out, and it is understood only where its specification is precise, efficient and clear together.
-- **Uses:** [Compare implementations by metric](../optimization/leaderboard/README.md), [Hold intent specifications](../structure/intent_registry/README.md), [Display specifications readably](readable_specs/README.md), [Distribute guidance](../structure/skill_distribution/README.md), [Brainstorm specifications](brainstorm_specifications/README.md)
+- **Uses:** [Compare implementations by metric](../optimization/leaderboard/README.md), [Hold intent specifications](../structure/intent_registry/README.md), [Display specifications readably](readable_specs/README.md), [Distribute guidance](../structure/skill_distribution/README.md), [Brainstorm specifications](brainstorm_specifications/README.md), [Evolve Python code](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code)
 - **Used by:** [Follow application steps](../ui/the_steps/README.md), [Communicate intent](../README.md)
 - **Entry call:** `esoi.run("specification-writing", '.')`
 - **Selected implementation:** **[Rated Writing Taught by Corrections](specification_writing/SPECS.md#specification-writingrate-and-rewrite):** One practice whose three parts run together: guidance, rating and retention. For the field at hand, the writer is shown its prompt, the intent owner's confirmed example, the nearest correction the owner made and the lesson drawn from it. The writer then rates what they wrote in the three areas, each reason quoting the words that hold it at its level, and rewrites until it passes. Each time a person changes a field that already held text, what it said before and after is retained, with nothing asked of them. The same pairs test raters: a rater that does not prefer the owner's text to what it replaced is miscalibrated. For problems, ideals and solutions it also decides, writes and links the set, in the order problems, ideals, solutions. It decides each set from the candidates that Brainstorm specifications proposes, and gives a part its own solution only where its definition of best differs. It writes and rates each specification as above, links them, and checks that every critical problem is opposed by an ideal. It writes only the candidates that Brainstorm specifications marks new, since it has already found and applied the existing ones for solutions. What reuse finds, such as the problems and ideals an existing solution came from or a need already met, can change the set of an earlier type, so it returns there until a pass adds or changes nothing or the owner says it is done. It asks the owner only for the open questions, to confirm the ideals and where a choice sets direction.
@@ -654,6 +661,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
   - **[Uncalibrated judgement](esoi_for_ai/esoi_behaviour_judge/SPECS.md#prob-behaviour-verdicts-uncalibrated):** A judgement that stands in for the author's own, on whether work acts by ESOI's principles, may disagree with the author in ways that are not known.
 - **Ideals:**
   - **[Calibrated judgement](esoi_for_ai/esoi_behaviour_judge/SPECS.md#ideal-calibrated-judging):** A judgement that stands in for a person's is worth as much as its agreement with that person. Where the two disagree, knowing how they disagree is what allows the rest to be trusted.
+- **Uses:** [Evolve Python code](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code)
 - **Used by:** [Apply ESOI in AI behaviour](esoi_for_ai/README.md), [Communicate intent](../README.md)
 - **Entry call:** `esoi.run("esoi-behaviour-judge", '.')`
 - **Selected implementation:** **[AI Judge by Stated Criteria](esoi_for_ai/esoi_behaviour_judge/SPECS.md#esoi-behaviour-judgemodel-judge-on-the-rubric):** An AI reads each piece of work against the situation's criteria in words, the behaviour called for and the failure guarded against, without seeing any pattern or example answer, and gives a verdict with a reason. Fixed patterns run first and settle only the work that plainly fails.
@@ -682,7 +690,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - **[Review intents with their results](review_tracker/README.md)** (solution with implementations): Bring the whole of an intent and its latest results before its owner for review.
 - **[Find the risk tags](risk_tags/README.md)** (solution with implementations): Name every known risk that a solution or a change is exposed to, without its author having to think of it.
 - **[Apply the risk tags](risk_tags/README.md)** (solution with implementations): Bring what is known about a risk to whoever works on a solution exposed to it, at the moment it matters.
-- **[Consider existing solutions](solution_consideration/README.md)** (solution with implementations): Inform every judgement about a solution with what that solution has already learned.
+- **[Consider existing solutions](solution_consideration/README.md)** (solution with implementations): Inform every judgement about a solution, and everyone who carries it out, with what that solution has already learned.
 - **[Place a new solution](solution_placement/README.md)** (solution with implementations): Put each new solution in the intent that implements the solution it belongs beneath.
 - **[Identify relevant solutions](solution_relevance/README.md)** (solution with implementations): Identify every solution a matter concerns.
 - **[Search specifications](spec_search/README.md)** (solution with implementations): Bring each reader the specifications that bear on their task.

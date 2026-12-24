@@ -9,9 +9,10 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Dict, List
 
-from esoi.structure.intent_registry import measuring
+from esoi.structure.intent_registry import measuring, operators
 from esoi.structure.intent_registry.registry import Registry
 from esoi.structure.intent_registry.tables import ids
+from esoi.structure.library_adoption import inheritance
 from esoi.understanding.readable_specs import readme_links, readme_top_implementations
 from esoi.understanding.readable_specs.readme_view import View, entry_call, impl_label, impl_row, one_line
 
@@ -26,6 +27,11 @@ def formula_of(metric: Dict[str, str]) -> str:
 def implementation_line(registry: Registry, view: View, folder: Path, solution: Dict[str, str]) -> str:
     """The selected implementation: bold linked name, its one-liner and the solutions it uses (links), or the plain label when it has no specification."""
     sid, picked = solution.get("solution_id", ""), solution.get("selected", "")
+    if not picked and solution.get(inheritance.BEST):   # the parent's best is this one's until it selects its own; the parent's results are not its own
+        parent, _, picked = solution[inheritance.BEST].partition(":")
+        row = impl_row(registry, parent, picked)
+        name = impl_label(registry, parent, picked) if row is None else readme_links.entry(view, folder, row, "implementation_id")
+        return f"- **Selected implementation (inherited from {parent}):** {name}"
     row = impl_row(registry, sid, picked)
     if row is None:
         return f"- **Selected implementation:** {impl_label(registry, sid, picked)}{who_chose(solution)}"
@@ -125,7 +131,7 @@ def measuring_lines(registry: Registry, view: View, folder: Path, metric: Dict[s
             out.append(f"  - **`{sid}`**")
             continue
         purpose = one_line(row.get("purpose", "")) or one_line(row.get("description", ""))
-        out.append(f"  - {readme_links.entry(view, folder, row, 'solution_id', 'solution', purpose)}")
+        out.append(f"  - {readme_links.entry(view, folder, row, 'solution_id', 'solution', inheritance.with_source(row, purpose, 'purpose', 'description'))}")
         if one_line(answers.get(sid, "")):
             out.append(f"    - **Parameters:** {one_line(answers[sid])}")
     return out
@@ -142,6 +148,18 @@ def metric_lines(registry: Registry, view: View, folder: Path, metric: Dict[str,
     return lines + (["  - **Measured by:**"] + [("  " + m if m.startswith("  - ") else "  " + m) for m in measured] if measured else [])
 
 
+def inherited_metric_lines(registry: Registry, view: View, folder: Path, solution: Dict[str, str]) -> List[str]:
+    """One line for each metric that is the parent's, with whose it is; its formula and results are on the parent's page."""
+    where = inheritance.came_from(solution, "metric_ids")
+    rows = {m.get("metric_id", ""): m for m in registry.metrics}
+    return [f"- **Metric {where}:** {readme_links.entry(view, folder, rows[one], 'metric_id') if one in rows else f'`{one}`'}" for one in ids(solution.get("metric_ids", ""))] if where else []
+
+
+def marked(label: str, solution: Dict[str, str], *columns: str) -> str:
+    """A label with whose the value is, when the solution inherits it."""
+    return " ".join(part for part in (label, inheritance.came_from(solution, *columns)) if part)
+
+
 def block(registry: Registry, view: View, folder: Path, solution: Dict[str, str], level: str = "###", show_purpose: bool = True,
           leaderboard: bool = True, unmeasured=None, latest: bool = False) -> List[str]:
     """The block of one solution: heading with its bold linked name, purpose, selected implementation, metrics with formulas and measuring solutions, and
@@ -152,13 +170,17 @@ def block(registry: Registry, view: View, folder: Path, solution: Dict[str, str]
     lines = [f"{level} {readme_links.linked(view, folder, sid, name, 'solution')} ({f'[`{sid}`]({full})' if full else f'`{sid}`'})", ""]
     purpose, approach = one_line(solution.get("purpose", "")) or one_line(solution.get("description", "")), one_line(solution.get("approach", ""))
     if purpose and show_purpose:
-        lines += [f"**Purpose:** {purpose}", ""]
+        lines += [f"**{marked('Purpose', solution, 'purpose', 'description')}:** {purpose}", ""]
     if approach:
-        lines += [f"**Approach:** {approach}", ""]
+        lines += [f"**{marked('Approach', solution, 'approach')}:** {approach}", ""]
     for label, column in (("Application question", "application_question"), ("Out of scope", "out_of_scope")):   # the order of the template in SKILL.md
         said = one_line(solution.get(column, ""))
         if said and said.lower().rstrip(".") != "none":
-            lines += [f"**{label}:** {said}", ""]
+            lines += [f"**{marked(label, solution, column)}:** {said}", ""]
+    if (solution.get("operator") or "").strip():
+        lines += [f"**{marked('Normally carried out by', solution, 'operator')}:** {operators.in_words(solution['operator'], view.config.operator_types if view.config else ())}", ""]
+    if solution.get("specializes") and (said := inheritance.told(solution)):   # nothing of this is written into the solution's own specification
+        lines += [f"**Inherited:** {'; '.join(said)}", ""]
     lines += connection_lines(registry, view, folder, solution)
     lines += [f"- **Entry call:** {entry_call(view, view.config.package if view.config else '', sid, solution)}", implementation_line(registry, view, folder, solution)]
     lines += chosen_differently(view, sid)
@@ -169,6 +191,7 @@ def block(registry: Registry, view: View, folder: Path, solution: Dict[str, str]
             f"- **Declared, but not returned by the entry call yet:** {', '.join(f'`{m}`' for m in missing)}. The call returns a report on the parts of the solution")
     for metric in readme_top_implementations.metrics_of(registry, solution):
         lines += metric_lines(registry, view, folder, metric)
+    lines += inherited_metric_lines(registry, view, folder, solution)
     lines.append("")
     if leaderboard:
         lines += readme_top_implementations.section(registry, view, solution, unmeasured, level + "#", folder)

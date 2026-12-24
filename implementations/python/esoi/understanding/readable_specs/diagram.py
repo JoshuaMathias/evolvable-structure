@@ -21,7 +21,7 @@ from typing import Callable, Dict, List, Tuple
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.intents import Intent, discover
 from esoi.structure.intent_registry.registry import Registry
-from esoi.structure.intent_registry.tables import ids, written
+from esoi.structure.intent_registry.tables import calls, written
 from esoi.understanding.readable_specs.readme_view import without_id_prefix
 
 FILE = "diagram.md"
@@ -56,7 +56,7 @@ def edges(registry: Registry, intent_id: str) -> Dict[Tuple[str, str], str]:
     found: Dict[Tuple[str, str], str] = {}
     for impl in registry.implementations:
         user = impl.get("solution_id", "")
-        for provider in ids(impl.get("uses_solution_ids", "")):
+        for provider in calls(impl):
             if user in own and provider in own and provider != user:
                 found.setdefault((provider, user), output_label(own[provider].get("outputs", "")))
     return found

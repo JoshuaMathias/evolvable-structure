@@ -8,7 +8,7 @@
 
 ### labelled-answer-check
 
-<!-- esoi-base: name=66eafac8 approach=c42793fb purpose=15a254d1 description=ea6af5a4 out_of_scope=05c13723 measures_of_success=40e93fc7 milestones=75c8d91a limitations=e45a37c3 knowledge=f2fcb33d parameters=1410af6f inputs=00dd3f06 outputs=509f08fc application_question=247bef62 problem_ids=4ac3ed85 ideal_ids=d27fc6ad metric_ids=eb8e1cbd implementations=63e2a7e2 authoritative_metric_id=eb8e1cbd specializes=585c7005 -->
+<!-- esoi-base: name=66eafac8 approach=c42793fb purpose=15a254d1 description=ea6af5a4 out_of_scope=05c13723 measures_of_success=40e93fc7 milestones=75c8d91a limitations=e45a37c3 knowledge=f2fcb33d parameters=1410af6f inputs=00dd3f06 outputs=509f08fc application_question=247bef62 specializes=585c7005 problem_ids=4ac3ed85 ideal_ids=d27fc6ad metric_ids=eb8e1cbd implementations=63e2a7e2 authoritative_metric_id=eb8e1cbd -->
 
 > Chosen now: [Labelled Cases Scored against Accepted Answers](#labelled-answer-checklabelled-cases) (it is the one selected).
 
@@ -39,6 +39,8 @@
 
 **Application question:** Which labelled cases, accepted answers, parts and seed will this implementation's answers be checked against?
 
+**Specializes:** measure-by-perspective
+
 **Problem ids:**
 - [prob-measurements-untrusted](../../SPECS.md#prob-measurements-untrusted) (Results untrusted)
 - [prob-metric-measures-a-stand-in](../../SPECS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
@@ -55,8 +57,6 @@
 
 **Authoritative metric id:** [metric-labelled-answer-check](#metric-for-check-answers-against-labels)
 
-**Specializes:** measure-by-perspective
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Effects, Usage notes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
@@ -65,7 +65,7 @@
 
 ### labelled-answer-check:labelled-cases
 
-<!-- esoi-base: name=97bcdcaf description=dbd4dc67 advantages=cfdf827b disadvantages=fd20edc6 solution_id=06a1716c -->
+<!-- esoi-base: name=97bcdcaf description=dbd4dc67 advantages=cfdf827b disadvantages=fd20edc6 solution_id=06a1716c uses_solution_ids=cd5d3589 -->
 
 **Name:** Labelled Cases Scored against Accepted Answers
 
@@ -77,7 +77,10 @@
 
 **Solution id:** [labelled-answer-check](#labelled-answer-check) (Check answers against labels)
 
-> Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Sub intent, Uses solution ids.
+**Uses solution ids:**
+- [evolve-without-breaking-dependents](../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents) (Evolve without breaking dependents)
+
+> Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Sub intent.
 
 ## Metrics
 

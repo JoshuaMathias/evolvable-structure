@@ -9,13 +9,13 @@
 
 ### evolvability
 
-<!-- esoi-base: name=6c533143 vision_statement=111cd90e opportunities=cbeb0b7c owner=e6545957 implements=066b6e42 description=ff46209f advantages=42cc97d3 disadvantages=047c776a uses_solution_ids=c757cc66 -->
+<!-- esoi-base: name=6c533143 vision_statement=111cd90e opportunities=0460f346 owner=e6545957 implements=066b6e42 description=ff46209f advantages=42cc97d3 disadvantages=047c776a uses_solution_ids=c757cc66 -->
 
 **Name:** Evolvable Approaches
 
 **Vision statement:** Anything a solution is made of can change without its dependents noticing.
 
-**Opportunities:** An approach improved once could improve every solution that specializes it. An approach that works for one kind of material, such as reading stored data through an interface, could be tried on another that has none.
+**Opportunities:** An approach improved once could improve every implementation that applies it. An approach that works for one kind of material, such as reading stored data through an interface, could be tried on another that has none.
 
 **Owner:** Joshua Mathias
 
@@ -158,13 +158,15 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Inputs, Outputs, Effects, Usage notes, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Specializes, Perspective, Holder.
+> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Inputs, Outputs, Effects, Usage notes, Specializes, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Perspective, Holder.
 
 ### evolve-philosophy
 
-<!-- esoi-base: name=83d62b2b approach=6578bd92 purpose=fabb4b98 description=bb2272c7 measures_of_success=4be2de4f milestones=fdb1db12 limitations=130e7a03 application_question=3f2b29f4 problem_ids=adc7e0f2 ideal_ids=eef9597a metric_ids=923da6cf authoritative_metric_id=923da6cf milestones_sentence=b7d9003a specializes=cd5d3589 -->
+<!-- esoi-base: name=83d62b2b approach=6578bd92 purpose=fabb4b98 description=bb2272c7 measures_of_success=4be2de4f milestones=fdb1db12 limitations=130e7a03 application_question=3f2b29f4 specializes=cd5d3589 problem_ids=adc7e0f2 ideal_ids=eef9597a metric_ids=923da6cf authoritative_metric_id=923da6cf milestones_sentence=b7d9003a -->
 
 > No implementation is selected yet.
+
+> Inherited, and not written here: parameters from evolve-without-breaking-dependents.
 
 **Name:** Evolve a philosophy
 
@@ -184,6 +186,8 @@
 
 **Application question:** Which assumption might change, and which judgements rest on it?
 
+**Specializes:** evolve-without-breaking-dependents
+
 **Problem ids:**
 - [prob-change-breaks-dependents](#prob-change-breaks-dependents) (Change breaks dependents)
 
@@ -195,17 +199,17 @@
 
 **Authoritative metric id:** [metric-dependents-undisturbed](#metric-for-evolve-without-breaking-dependents)
 
-**Specializes:** evolve-without-breaking-dependents
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Perspective, Holder.
 
 ### evolve-design
 
-<!-- esoi-base: name=e80f18c5 approach=9e449565 purpose=68cef465 description=6578204c measures_of_success=c9a0c63e milestones=fdb1db12 limitations=4ebc6c85 application_question=10572108 problem_ids=adc7e0f2 ideal_ids=eef9597a metric_ids=923da6cf authoritative_metric_id=923da6cf milestones_sentence=aca46038 specializes=cd5d3589 -->
+<!-- esoi-base: name=e80f18c5 approach=9e449565 purpose=68cef465 description=6578204c measures_of_success=c9a0c63e milestones=fdb1db12 limitations=4ebc6c85 application_question=10572108 specializes=cd5d3589 problem_ids=adc7e0f2 ideal_ids=eef9597a metric_ids=923da6cf authoritative_metric_id=923da6cf milestones_sentence=aca46038 -->
 
 > No implementation is selected yet.
+
+> Inherited, and not written here: parameters from evolve-without-breaking-dependents.
 
 **Name:** Evolve a design
 
@@ -225,6 +229,8 @@
 
 **Application question:** What have people learned to expect here, and which values and arrangements only fill that expectation?
 
+**Specializes:** evolve-without-breaking-dependents
+
 **Problem ids:**
 - [prob-change-breaks-dependents](#prob-change-breaks-dependents) (Change breaks dependents)
 
@@ -236,17 +242,17 @@
 
 **Authoritative metric id:** [metric-dependents-undisturbed](#metric-for-evolve-without-breaking-dependents)
 
-**Specializes:** evolve-without-breaking-dependents
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Perspective, Holder.
 
 ### evolve-data-model
 
-<!-- esoi-base: name=c356adff approach=e36fa883 purpose=5b1ec119 description=1c78c8d8 measures_of_success=751d1e7e milestones=fdb1db12 limitations=2d4b71ae application_question=9cbafec0 problem_ids=adc7e0f2 ideal_ids=eef9597a metric_ids=923da6cf interface_name=cdfa9c25 implementations=f806ec3b selected=f806ec3b authoritative_metric_id=923da6cf milestones_sentence=98726a67 specializes=cd5d3589 -->
+<!-- esoi-base: name=c356adff approach=e36fa883 purpose=5b1ec119 description=1c78c8d8 measures_of_success=751d1e7e milestones=fdb1db12 limitations=2d4b71ae application_question=9cbafec0 specializes=cd5d3589 problem_ids=adc7e0f2 ideal_ids=eef9597a metric_ids=923da6cf interface_name=cdfa9c25 implementations=f806ec3b selected=f806ec3b authoritative_metric_id=923da6cf milestones_sentence=98726a67 -->
 
 > Chosen now: [Facts over Shapes](#evolve-data-modelfacts-over-shapes) (it is the one selected).
+
+> Inherited, and not written here: parameters from evolve-without-breaking-dependents.
 
 **Name:** Evolve a data model
 
@@ -266,6 +272,8 @@
 
 **Application question:** Which questions are asked of this data and which facts are stated to it, whatever its stored shape?
 
+**Specializes:** evolve-without-breaking-dependents
+
 **Problem ids:**
 - [prob-change-breaks-dependents](#prob-change-breaks-dependents) (Change breaks dependents)
 
@@ -284,17 +292,17 @@
 
 **Authoritative metric id:** [metric-dependents-undisturbed](#metric-for-evolve-without-breaking-dependents)
 
-**Specializes:** evolve-without-breaking-dependents
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Parent problem ids, Parent ideal ids, Governs metric ids, Perspective, Holder.
 
 ### evolve-code
 
-<!-- esoi-base: name=06cdf69f approach=e4469c70 purpose=dd997d7d description=a64ba96c measures_of_success=03744ea3 milestones=fdb1db12 limitations=f7c9497c application_question=ee6b764d problem_ids=adc7e0f2 ideal_ids=eef9597a metric_ids=923da6cf authoritative_metric_id=923da6cf milestones_sentence=7fb6848c specializes=cd5d3589 -->
+<!-- esoi-base: name=06cdf69f approach=e4469c70 purpose=dd997d7d description=a64ba96c measures_of_success=03744ea3 milestones=fdb1db12 limitations=f7c9497c application_question=ee6b764d specializes=cd5d3589 problem_ids=adc7e0f2 ideal_ids=eef9597a metric_ids=923da6cf authoritative_metric_id=923da6cf milestones_sentence=7fb6848c -->
 
 > No implementation is selected yet.
+
+> Inherited, and not written here: parameters from evolve-without-breaking-dependents.
 
 **Name:** Evolve code
 
@@ -314,6 +322,8 @@
 
 **Application question:** What do callers need to know, and what could be different the next time it is written?
 
+**Specializes:** evolve-without-breaking-dependents
+
 **Problem ids:**
 - [prob-change-breaks-dependents](#prob-change-breaks-dependents) (Change breaks dependents)
 
@@ -325,17 +335,17 @@
 
 **Authoritative metric id:** [metric-dependents-undisturbed](#metric-for-evolve-without-breaking-dependents)
 
-**Specializes:** evolve-without-breaking-dependents
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Perspective, Holder.
 
 ### evolve-python-code
 
-<!-- esoi-base: name=7b08cd81 approach=8ba5271e purpose=530d57ae description=7749fc4b measures_of_success=57d3af92 milestones=fdb1db12 limitations=6f0c717a application_question=c4a24a19 problem_ids=adc7e0f2 ideal_ids=eef9597a metric_ids=923da6cf interface_name=8270f282 implementations=a3c080f8 selected=a3c080f8 authoritative_metric_id=923da6cf milestones_sentence=391c8b94 specializes=b4c2e16c -->
+<!-- esoi-base: name=7b08cd81 approach=8ba5271e purpose=530d57ae description=7749fc4b measures_of_success=57d3af92 milestones=fdb1db12 limitations=6f0c717a application_question=c4a24a19 specializes=b4c2e16c problem_ids=adc7e0f2 ideal_ids=eef9597a metric_ids=923da6cf interface_name=8270f282 implementations=a3c080f8 selected=a3c080f8 authoritative_metric_id=923da6cf milestones_sentence=391c8b94 -->
 
 > Chosen now: [Declared Interface](#evolve-python-codedeclared-interface) (it is the one selected).
+
+> Inherited, and not written here: parameters from evolve-without-breaking-dependents.
 
 **Name:** Evolve Python code
 
@@ -355,6 +365,8 @@
 
 **Application question:** Which function or Protocol do callers use, and which implementations answer it?
 
+**Specializes:** evolve-code
+
 **Problem ids:**
 - [prob-change-breaks-dependents](#prob-change-breaks-dependents) (Change breaks dependents)
 
@@ -373,17 +385,17 @@
 
 **Authoritative metric id:** [metric-dependents-undisturbed](#metric-for-evolve-without-breaking-dependents)
 
-**Specializes:** evolve-code
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Parent problem ids, Parent ideal ids, Governs metric ids, Perspective, Holder.
 
 ### evolve-documentation
 
-<!-- esoi-base: name=60ff635e approach=71715462 purpose=f6721c59 description=8295c119 measures_of_success=440d171a milestones=fdb1db12 limitations=e5ef7306 application_question=f1bd20fb problem_ids=adc7e0f2 ideal_ids=eef9597a metric_ids=923da6cf authoritative_metric_id=923da6cf milestones_sentence=587c363a specializes=cd5d3589 -->
+<!-- esoi-base: name=60ff635e approach=71715462 purpose=f6721c59 description=8295c119 measures_of_success=440d171a milestones=fdb1db12 limitations=e5ef7306 application_question=f1bd20fb specializes=cd5d3589 problem_ids=adc7e0f2 ideal_ids=eef9597a metric_ids=923da6cf authoritative_metric_id=923da6cf milestones_sentence=587c363a -->
 
 > No implementation is selected yet.
+
+> Inherited, and not written here: parameters from evolve-without-breaking-dependents.
 
 **Name:** Evolve documentation
 
@@ -403,6 +415,8 @@
 
 **Application question:** Which question does this answer, who points to it, and which of its facts are stated elsewhere?
 
+**Specializes:** evolve-without-breaking-dependents
+
 **Problem ids:**
 - [prob-change-breaks-dependents](#prob-change-breaks-dependents) (Change breaks dependents)
 
@@ -414,17 +428,17 @@
 
 **Authoritative metric id:** [metric-dependents-undisturbed](#metric-for-evolve-without-breaking-dependents)
 
-**Specializes:** evolve-without-breaking-dependents
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Perspective, Holder.
 
 ### evolve-way-of-working
 
-<!-- esoi-base: name=2cef3a5f approach=8263f5b0 purpose=f6ce868e description=8f00d82e measures_of_success=0cc7b7bc milestones=fdb1db12 limitations=fc54e275 application_question=60ea1562 problem_ids=adc7e0f2 ideal_ids=eef9597a metric_ids=923da6cf authoritative_metric_id=923da6cf milestones_sentence=e6c73f26 specializes=cd5d3589 -->
+<!-- esoi-base: name=2cef3a5f approach=8263f5b0 purpose=f6ce868e description=8f00d82e measures_of_success=0cc7b7bc milestones=fdb1db12 limitations=fc54e275 application_question=60ea1562 specializes=cd5d3589 problem_ids=adc7e0f2 ideal_ids=eef9597a metric_ids=923da6cf authoritative_metric_id=923da6cf milestones_sentence=e6c73f26 -->
 
 > No implementation is selected yet.
+
+> Inherited, and not written here: parameters from evolve-without-breaking-dependents.
 
 **Name:** Evolve a way of working
 
@@ -444,6 +458,8 @@
 
 **Application question:** What do people hand in, what do they count on getting back, and which steps between are only how it is done today?
 
+**Specializes:** evolve-without-breaking-dependents
+
 **Problem ids:**
 - [prob-change-breaks-dependents](#prob-change-breaks-dependents) (Change breaks dependents)
 
@@ -455,17 +471,17 @@
 
 **Authoritative metric id:** [metric-dependents-undisturbed](#metric-for-evolve-without-breaking-dependents)
 
-**Specializes:** evolve-without-breaking-dependents
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Perspective, Holder.
 
 ### evolve-research
 
-<!-- esoi-base: name=a3480a34 approach=8930f151 purpose=60f8aa7f description=e42d763c measures_of_success=466c7935 milestones=fdb1db12 limitations=6b5a72ea application_question=556ba407 problem_ids=adc7e0f2 ideal_ids=eef9597a metric_ids=923da6cf authoritative_metric_id=923da6cf milestones_sentence=68a62d06 specializes=cd5d3589 -->
+<!-- esoi-base: name=a3480a34 approach=8930f151 purpose=60f8aa7f description=e42d763c measures_of_success=466c7935 milestones=fdb1db12 limitations=6b5a72ea application_question=556ba407 specializes=cd5d3589 problem_ids=adc7e0f2 ideal_ids=eef9597a metric_ids=923da6cf authoritative_metric_id=923da6cf milestones_sentence=68a62d06 -->
 
 > No implementation is selected yet.
+
+> Inherited, and not written here: parameters from evolve-without-breaking-dependents.
 
 **Name:** Evolve research
 
@@ -485,6 +501,8 @@
 
 **Application question:** Which question does the finding answer, and what was decided because of it?
 
+**Specializes:** evolve-without-breaking-dependents
+
 **Problem ids:**
 - [prob-change-breaks-dependents](#prob-change-breaks-dependents) (Change breaks dependents)
 
@@ -495,8 +513,6 @@
 - [metric-dependents-undisturbed](#metric-for-evolve-without-breaking-dependents)
 
 **Authoritative metric id:** [metric-dependents-undisturbed](#metric-for-evolve-without-breaking-dependents)
-
-**Specializes:** evolve-without-breaking-dependents
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 

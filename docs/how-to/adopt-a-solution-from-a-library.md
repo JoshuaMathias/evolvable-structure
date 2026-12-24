@@ -54,8 +54,9 @@ so your arm is scored on the library's cases plus your own, in one number.
 
 ## 5. Specialize, when the library's solution needs your data
 
-Write a full specification in your own `solutions.csv` with a short vision of what your data adds, scope the role (`purpose`, `out_of_scope`;
-the adopted solution is named in your implementations' dependencies), and set `specializes` to the library's solution:
+Write a solution in your own `solutions.csv` that says what your data adds and scopes the role (`purpose`, `out_of_scope`), and set `specializes` to the
+library's solution. Leave a field empty where the library's words hold for yours too: it is
+[inherited](../explanation/a-solution-inherits-from-the-one-it-specializes.md). Your problems and ideals are your own.
 
 ```csv
 solution_id,name,specializes

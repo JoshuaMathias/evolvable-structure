@@ -8,7 +8,7 @@
 
 ### epistemology
 
-<!-- esoi-base: name=2da4048f approach=deccac29 purpose=0f792713 description=f3df9efd out_of_scope=2be3a2b9 measures_of_success=d5808763 milestones=7c80f3bf limitations=42ee7073 knowledge=3eec2c54 parameters=eb35a54e inputs=bc4565cd outputs=4c6717ff effects=0bfe5513 usage_notes=296d14da application_question=1fee3b35 problem_ids=50edb31b ideal_ids=1c5e88da metric_ids=a9032c15 interface_name=307339a2 implementations=23f20f7f selected=4f5dd5d6 authoritative_metric_id=a9032c15 milestones_sentence=36543b11 specializes=29492f16 -->
+<!-- esoi-base: name=2da4048f approach=deccac29 purpose=0f792713 description=f3df9efd out_of_scope=2be3a2b9 measures_of_success=d5808763 milestones=7c80f3bf limitations=42ee7073 knowledge=3eec2c54 parameters=eb35a54e inputs=bc4565cd outputs=4c6717ff effects=0bfe5513 usage_notes=296d14da application_question=1fee3b35 problem_ids=50edb31b ideal_ids=1c5e88da metric_ids=a9032c15 interface_name=307339a2 implementations=23f20f7f selected=4f5dd5d6 authoritative_metric_id=a9032c15 milestones_sentence=36543b11 -->
 
 > Chosen now: [Value of Information from the Four Values](#epistemologyvalue-of-information) (it is the one selected).
 
@@ -84,17 +84,15 @@
 
 **Authoritative metric id:** [metric-epistemology](#metric-for-settle-what-counts-as-evidence)
 
-**Specializes:** evolve-philosophy
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
 ### epistemology:value-of-information
 
-<!-- esoi-base: name=9ded6e9b description=a2ce03d7 advantages=31ab7e56 disadvantages=a651f522 solution_id=0d2d5972 -->
+<!-- esoi-base: name=9ded6e9b description=a2ce03d7 advantages=31ab7e56 disadvantages=a651f522 solution_id=0d2d5972 uses_solution_ids=29492f16 -->
 
 **Name:** Value of Information from the Four Values
 
@@ -106,7 +104,10 @@
 
 **Solution id:** [epistemology](#epistemology) (Settle what counts as evidence)
 
-> Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Sub intent, Uses solution ids.
+**Uses solution ids:**
+- [evolve-philosophy](../../../../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-philosophy) (Evolve a philosophy)
+
+> Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Sub intent.
 
 ### epistemology:model-drafted-standard
 

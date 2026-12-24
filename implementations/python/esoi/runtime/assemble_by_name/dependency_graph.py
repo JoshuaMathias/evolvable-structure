@@ -4,7 +4,8 @@ from __future__ import annotations
 from typing import Dict, List, Mapping, Sequence, Set
 
 from esoi.structure.intent_registry import interface_items
-from esoi.structure.intent_registry.tables import ids
+from esoi.structure.intent_registry.tables import calls, is_approach
+from esoi.structure.library_adoption.inheritance import BEST
 
 
 
@@ -46,14 +47,14 @@ def need_problems(row: Mapping[str, str], rows: Mapping[str, Mapping[str, str]],
     """How one implementation's recorded uses and declared needs disagree, and which needs have no arm to build and are no parameter."""
     bad: List[str] = []
     iid = row["implementation_id"]
-    recorded = set(ids(row.get("uses_solution_ids", "")))
-    if iid in needs and recorded != needs[iid]:
+    recorded = set(calls(row))
+    if iid in needs and recorded != {n for n in needs[iid] if not is_approach(rows.get(n, {}))}:   # which approach an implementation applies is stated, not read from its parameters
         bad.append(f"{iid}: uses_solution_ids is {sorted(recorded) or 'empty'} but its constructor parameters need "
                    f"{sorted(needs[iid]) or 'nothing'} (sync_uses writes it)")
     for need in sorted(needs.get(iid, set())):
         if need not in rows:
             bad.append(f"{iid}: needs {need}, which is no solution in the specifications")
-        elif not rows[need].get("selected", "").strip() and not is_parameter(need, rows, row["solution_id"]):
+        elif not (rows[need].get("selected") or rows[need].get(BEST) or "").strip() and not is_parameter(need, rows, row["solution_id"]):
             bad.append(f"{iid}: needs {need}: the solution has no default arm and {row['solution_id']} does not list it among its parameters")
     return bad
 

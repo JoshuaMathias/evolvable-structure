@@ -8,7 +8,7 @@
 
 ### assemble-by-name
 
-<!-- esoi-base: name=9d9bd01f approach=c14e9fc7 purpose=52e1b46f description=69e9d8bc out_of_scope=149c33d2 measures_of_success=24c82c5c milestones=c51aa893 knowledge=5a8802e6 tags=4999fd2f parameters=9f3b00cc inputs=3b535ec1 outputs=4279e5f5 effects=dead5dee usage_notes=816e8a45 application_question=c22b26f6 problem_ids=40b1b61d ideal_ids=73d04e33 metric_ids=089bbfe0 interface_name=a2aef82b implementations=54729a6f selected=50141c21 parent_problem_ids=6b2c3d7d parent_ideal_ids=31cf60cb authoritative_metric_id=089bbfe0 ideal_ids_limitations=6d1f171f milestones_sentence=9545e247 specializes=06474cab -->
+<!-- esoi-base: name=9d9bd01f approach=c14e9fc7 purpose=52e1b46f description=69e9d8bc out_of_scope=149c33d2 measures_of_success=24c82c5c milestones=c51aa893 knowledge=5a8802e6 tags=4999fd2f parameters=9f3b00cc inputs=3b535ec1 outputs=4279e5f5 effects=dead5dee usage_notes=816e8a45 application_question=c22b26f6 problem_ids=40b1b61d ideal_ids=73d04e33 metric_ids=089bbfe0 interface_name=a2aef82b implementations=54729a6f selected=50141c21 parent_problem_ids=6b2c3d7d parent_ideal_ids=31cf60cb authoritative_metric_id=089bbfe0 ideal_ids_limitations=6d1f171f milestones_sentence=9545e247 -->
 
 > Chosen now: [Assembled Calls](#assemble-by-nameassembled-calls) (it is the one selected).
 
@@ -92,11 +92,9 @@
 
 **Authoritative metric id:** [metric-assemble-by-name](#metric-for-assemble-systems-by-interface)
 
-**Specializes:** evolve-python-code
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Specializes, Governs metric ids.
 
 ## Implementations
 
@@ -173,7 +171,7 @@
 
 ### assemble-by-name:assembled-calls
 
-<!-- esoi-base: name=e3892a43 description=5c0c6976 advantages=4e8febbc disadvantages=115dcccf artifacts=931e685b solution_id=ebae0942 -->
+<!-- esoi-base: name=e3892a43 description=5c0c6976 advantages=4e8febbc disadvantages=115dcccf artifacts=931e685b solution_id=ebae0942 uses_solution_ids=06474cab -->
 
 **Name:** Assembled Calls
 
@@ -192,7 +190,10 @@
 
 **Solution id:** [assemble-by-name](#assemble-by-name) (Assemble systems by interface)
 
-> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids.
+**Uses solution ids:**
+- [evolve-python-code](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) (Evolve Python code)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
 ## Metrics
 

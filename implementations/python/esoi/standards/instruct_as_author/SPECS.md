@@ -8,7 +8,7 @@
 
 ### instruct-as-author
 
-<!-- esoi-base: name=11fbbe17 approach=0b4a2863 purpose=d1c225e7 description=649fdcce measures_of_success=6ad95df3 milestones=31d3e0b4 knowledge=1b9405fe parameters=0f8baf17 inputs=8bbbc80a outputs=387f1a30 application_question=57b15983 problem_ids=9658c47c ideal_ids=ade3d4a6 metric_ids=b0020f3b implementations=c08af839 selected=c08af839 authoritative_metric_id=b0020f3b milestones_sentence=2d995f6e specializes=053ff53f -->
+<!-- esoi-base: name=11fbbe17 approach=0b4a2863 purpose=d1c225e7 description=649fdcce measures_of_success=6ad95df3 milestones=31d3e0b4 knowledge=1b9405fe parameters=0f8baf17 inputs=8bbbc80a outputs=387f1a30 application_question=57b15983 problem_ids=9658c47c ideal_ids=ade3d4a6 metric_ids=b0020f3b implementations=c08af839 selected=c08af839 authoritative_metric_id=b0020f3b milestones_sentence=2d995f6e -->
 
 > Chosen now: [The Author's SKILL.md](#instruct-as-authorauthors-skill-file) (it is the one selected).
 
@@ -54,17 +54,15 @@
 
 **Authoritative metric id:** [metric-instruct-as-author](#metric-for-instruct-as-the-author)
 
-**Specializes:** evolve-documentation
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Limitations, Tags, Effects, Usage notes, Interface name, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Limitations, Tags, Effects, Usage notes, Specializes, Interface name, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
 ### instruct-as-author:authors-skill-file
 
-<!-- esoi-base: name=c8cfa866 description=d73d2080 advantages=be4dea3e disadvantages=6692bcc4 artifacts=7673e4f9 solution_id=bcc1d563 -->
+<!-- esoi-base: name=c8cfa866 description=d73d2080 advantages=be4dea3e disadvantages=6692bcc4 artifacts=7673e4f9 solution_id=bcc1d563 uses_solution_ids=053ff53f -->
 
 **Name:** The Author's SKILL.md
 
@@ -80,7 +78,10 @@
 
 **Solution id:** [instruct-as-author](#instruct-as-author) (Instruct as the author)
 
-> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids, Baseline.
+**Uses solution ids:**
+- [evolve-documentation](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-documentation) (Evolve documentation)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Baseline.
 
 ## Metrics
 

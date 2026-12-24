@@ -28,8 +28,9 @@ from esoi.structure.intent_registry.specs import (
 )
 from esoi.structure.intent_registry.registry import Registry, first_arm
 from esoi.runtime.implementation_selection.select import Table, load_table
-from esoi.structure.intent_registry.tables import SEP, ids, is_command, read_csv, read_header, render_csv
+from esoi.structure.intent_registry.tables import SEP, ids, is_command, read_csv, read_header, render_csv, stated
 from esoi.structure.intent_registry.template_sync.template import load_for
+from esoi.structure.library_adoption import inheritance
 
 TRACKING = ["tracking_status", "tracking_owner", "tracking_updated", "tracking_notes"]
 TABS = ["problems", "ideals", "solutions", "implementations", "metrics"]
@@ -164,8 +165,8 @@ class Sources:
     by_solution: Dict[str, List[str]]
 
     def command_of(self, s: Row) -> str:
-        """The metric commands of a solution, joined."""
-        return SEP.join(self.metric_by_id[m]["command"] for m in ids(s.get("metric_ids", "")) if m in self.metric_by_id)
+        """The commands of the metrics a solution states, joined: the runs of an inherited metric are the parent's."""
+        return SEP.join(self.metric_by_id[m]["command"] for m in ids(stated(s).get("metric_ids", "")) if m in self.metric_by_id)
 
 
 def load_sources(config: Config, registry: Registry, template=None) -> Sources:
@@ -234,14 +235,19 @@ def implementation_row(src: Sources, sid: str, path: str, iid: str, is_sel: bool
 
 
 def solution_row(src: Sources, s: Row, impl_ids: List[str], selected_id: str, has_metric: bool, measured: bool) -> Row:
-    """The solution tab row: its fields, its implementations, its verdict and its status."""
+    """The solution tab row: its fields, its implementations, its verdict and its status. A value it inherits begins with where it comes from (``(inherited from PARENT) VALUE``), so the tab never
+    reads as if the solution stated it, and the best implementation of its parent stands where it selects none."""
     sid = s["solution_id"]
     verdict = src.verdicts.get(sid, {})
+
+    def cell(column: str) -> str:
+        return inheritance.with_source(s, s.get(column, ""), column)
+
     return {
-        **{k: s.get(k, "") for k in src.extra["solutions"]},
-        **{k: s.get(k, "") for k in ["solution_id"] + fields(src.template, "solution", True)
+        **{k: cell(k) for k in src.extra["solutions"]},
+        **{k: cell(k) for k in ["solution_id"] + fields(src.template, "solution", True)
            + ["problem_ids", "ideal_ids", "metric_ids", "interface_name", "authoritative_metric_id"]},
-        "implementation_ids": SEP.join(impl_ids), "selected_implementation_id": selected_id,
+        "implementation_ids": SEP.join(impl_ids), "selected_implementation_id": selected_id or cell(inheritance.BEST),
         "verdict": verdict.get("verdict", ""), "verdict_detail": verdict.get("detail", ""),
         "component_ids": SEP.join(src.by_solution.get(sid, [])),
         "auto_status": "specification" if not has_metric
@@ -260,7 +266,7 @@ def solution_and_implementation_rows(src: Sources) -> Tuple[List[Row], List[Row]
         impls += rows
         sel_res = src.results.get((comp, chosen_impl)) if comp else None
         sol_rows.append(solution_row(src, s, impl_ids, selected_id, has_metric, bool(sel_res)))
-        for mid in ids(s.get("metric_ids", "")):
+        for mid in ids(stated(s).get("metric_ids", "")):
             if mid in src.metric_by_id:
                 metric_users.setdefault(mid, []).append((s, sel_res, has_metric))
     return sol_rows, impls, metric_users
@@ -300,7 +306,7 @@ def ideal_rows(src: Sources) -> List[Row]:
         rows.append({**{k: i.get(k, "") for k in src.extra["ideals"]},
                      **{k: i.get(k, "") for k in ["ideal_id"] + fields(src.template, "ideal", True) + ["problem_ids"]},
                      "scope": "solution", "solution_ids": SEP.join(sids),
-                     "metric_ids": SEP.join(m for sid in sids for m in ids(src.sol_by_id[sid].get("metric_ids", ""))),
+                     "metric_ids": SEP.join(m for sid in sids for m in ids(stated(src.sol_by_id[sid]).get("metric_ids", ""))),
                      "auto_status": "measured" if measured else "unmeasured"})
     return rows + [principle_row(p) for p in src.registry.principles]
 

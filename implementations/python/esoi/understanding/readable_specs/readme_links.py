@@ -11,6 +11,7 @@ from typing import Any, Dict, List, Optional
 
 from esoi.structure.intent_registry import one_liner
 from esoi.structure.intent_registry.registry import Registry
+from esoi.structure.library_adoption import inheritance
 from esoi.understanding.readable_specs import readme_trail
 from esoi.understanding.readable_specs.readme_view import FILE, View, link, one_line, without_id_prefix
 
@@ -96,6 +97,8 @@ def entry(view: View, from_folder: Path, row: Dict[str, str], key: str, kind: st
     else:
         shown = linked(view, from_folder, row.get(key, ""), name_of(row, key), kind)
     text = one_liner_of(row, key) if said is None else one_line(said)
+    if key == "solution_id" and said is None:
+        text = inheritance.with_source(row, text, one_liner.field_of("solution"))
     return f"**{shown}:** {text}" if text else f"**{shown}**"
 
 

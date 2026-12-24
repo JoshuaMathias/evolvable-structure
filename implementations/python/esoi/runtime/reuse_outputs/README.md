@@ -19,6 +19,7 @@ Part of [ESOI Runtime](../README.md)
   - **[Dependence unverified](../consumer_check/SPECS.md#prob-embedding-soundness-unknown):** A system built on another's solutions cannot tell whether its use of them is still sound, or how far it has fallen behind their improvements.
 - **Ideals:**
   - **[Leveraged structure](../../SPECS.md#ideal-declared-once):** Effort that builds on existing structure compounds, and effort that duplicates it divides. This holds wherever the advantages of what exists outweigh its disadvantages for the purpose at hand.
+- **Uses:** [Evolve Python code](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code)
 - **Used by:** [Apply philosophy](../../standards/apply_philosophy/README.md), [Interpret philosophy](../../standards/interpret_philosophy/README.md), [Operate ESOI](../../README.md)
 - **Entry call:** `esoi.run("reuse-outputs", ...)`
 - **Selected implementation:** **[Kept Outputs in Project Files](SPECS.md#reuse-outputsjson-file-store):** Each output is a JSON file of its own under the project (.esoi_cache/outputs, or in the folder ESOI_REUSE_DIR names), named by a digest of the solution, its inputs and its parameters, with the implementation version that produced it (a digest of the implementation's source). A lookup returns the output only when the version matches and it has not expired. Recording an output made by a new version replaces the old one and tells the dependents registered for the solution.
@@ -44,7 +45,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Kept Outputs in Project Files](SPECS.md#reuse-outputsjson-file-store)** | `reuse-outputs:json-file-store` | Each output is a JSON file of its own under the project (.esoi_cache/outputs, or in the folder ESOI_REUSE_DIR names), named by a digest of the solution, its inputs and its parameters, with the implementation version that produced it (a digest of the implementation's source). A lookup returns the output only when the version matches and it has not expired. Recording an output made by a new version replaces the old one and tells the dependents registered for the solution. | [`interface.py`](interface.py) | selected | none |
+| **[Kept Outputs in Project Files](SPECS.md#reuse-outputsjson-file-store)** | `reuse-outputs:json-file-store` | Each output is a JSON file of its own under the project (.esoi_cache/outputs, or in the folder ESOI_REUSE_DIR names), named by a digest of the solution, its inputs and its parameters, with the implementation version that produced it (a digest of the implementation's source). A lookup returns the output only when the version matches and it has not expired. Recording an output made by a new version replaces the old one and tells the dependents registered for the solution. | [`interface.py`](interface.py) | selected | [Evolve Python code](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) |
 
 ## Metrics
 

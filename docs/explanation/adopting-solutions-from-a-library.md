@@ -28,13 +28,14 @@ as the way the reference is written.
 | Kind | What the library has | What the application records | Where its vision, problems, ideals and role come from |
 |---|---|---|---|
 | **Adopted** | The solution is defined | A reference (`adopts`), its binding, and its own arms, metrics, ports and components | The library, never copied |
-| **Specialized** | A general solution that needs the application's data to do its job | A full specification with its own short vision, naming the library solution it specializes (`specializes`) | Its own, scoped to the one part the library cannot know |
+| **Specialized** | A general solution, of which this is a narrower kind | What differs, naming the one library solution it specializes (`specializes`) | Problems and ideals are its own; every field it leaves empty, its metric and its best implementation come from the library's |
 | **Own** | Nothing for this job | Full specifications: problems, ideals, role, metrics and code | Its own |
 
-A plain id in `specializes` names a solution of the same repository. Naming the approach that keeps a solution changeable is the most common use of it:
-[Every solution names how it stays changeable](every-solution-names-how-it-stays-changeable.md).
+A plain id in `specializes` names a solution of the same repository. What is taken over, and what isn't:
+[A solution inherits from the one it specializes](a-solution-inherits-from-the-one-it-specializes.md). A library solution that an implementation makes use of to
+do another job is applied, not specialized: it is among the implementation's dependencies (`uses_solution_ids`).
 
-A solution may specialize more than one, separated by `;`. The test is the same for each: everything promised about the general solution also holds for this
+A solution specializes one other at most. The test: it does the same job for less, and everything promised about the general solution also holds for this
 one. If it is only true of the job, such as that it handles personal data, it is a tag:
 [Specialize or tag?](../how-to/navigate-standards-by-risk-tag.md#specialize-or-tag)
 
@@ -44,7 +45,7 @@ Ask of the job in front of you: would a stranger's use of the library need this?
 
 1. **Yes, and the library already has it**: adopt it. Do not write a vision, problems or ideals.
 2. **It is the library's job but needs this application's data** (its documents, its users, its vocabulary): specialize it. The specialized
-   solution says in one short sentence what this application adds, and delegates the general part to the adopted solution.
+   solution says in one short sentence what this application adds, and inherits the rest.
 3. **Only this application has the need**: it is your own solution. It carries its own metrics, customization and code.
 
 An own solution that proves general, because a second application wants it, is proposed back to the library, which then owns it and the

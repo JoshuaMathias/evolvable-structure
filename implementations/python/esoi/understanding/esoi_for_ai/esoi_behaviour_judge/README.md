@@ -18,6 +18,7 @@ Part of [Apply ESOI in AI behaviour](../README.md)
   - **[Uncalibrated judgement](SPECS.md#prob-behaviour-verdicts-uncalibrated):** A judgement that stands in for the author's own, on whether work acts by ESOI's principles, may disagree with the author in ways that are not known.
 - **Ideals:**
   - **[Calibrated judgement](SPECS.md#ideal-calibrated-judging):** A judgement that stands in for a person's is worth as much as its agreement with that person. Where the two disagree, knowing how they disagree is what allows the rest to be trusted.
+- **Uses:** [Evolve Python code](../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code)
 - **Used by:** [Apply ESOI in AI behaviour](../README.md), [Communicate intent](../../../README.md)
 - **Entry call:** `esoi.run("esoi-behaviour-judge", '.')`
 - **Selected implementation:** **[AI Judge by Stated Criteria](SPECS.md#esoi-behaviour-judgemodel-judge-on-the-rubric):** An AI reads each piece of work against the situation's criteria in words, the behaviour called for and the failure guarded against, without seeing any pattern or example answer, and gives a verdict with a reason. Fixed patterns run first and settle only the work that plainly fails.
@@ -45,7 +46,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[AI Judge by Stated Criteria](SPECS.md#esoi-behaviour-judgemodel-judge-on-the-rubric)** | `esoi-behaviour-judge:model-judge-on-the-rubric` | An AI reads each piece of work against the situation's criteria in words, the behaviour called for and the failure guarded against, without seeing any pattern or example answer, and gives a verdict with a reason. Fixed patterns run first and settle only the work that plainly fails. | [`interface.py`](interface.py) | selected | none |
+| **[AI Judge by Stated Criteria](SPECS.md#esoi-behaviour-judgemodel-judge-on-the-rubric)** | `esoi-behaviour-judge:model-judge-on-the-rubric` | An AI reads each piece of work against the situation's criteria in words, the behaviour called for and the failure guarded against, without seeing any pattern or example answer, and gives a verdict with a reason. Fixed patterns run first and settle only the work that plainly fails. | [`interface.py`](interface.py) | selected | [Evolve Python code](../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) |
 | **[Fixed Patterns Only](SPECS.md#esoi-behaviour-judgeregex-checks-only)** | `esoi-behaviour-judge:regex-checks-only` | Each situation lists phrases that work acting by the principle has to contain and phrases it must not, and a piece of work passes when both lists are satisfied. | [`regex_only.py`](../../../../evaluation/components/judge_esoi_behaviour/impls/regex_only.py) |  | none |
 | **[Author Review of All Work](SPECS.md#esoi-behaviour-judgehuman-review-of-every-reply)** | `esoi-behaviour-judge:human-review-of-every-reply` | ESOI's author reads each piece of work and gives the verdict. | no code yet |  | none |
 

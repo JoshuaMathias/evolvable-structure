@@ -1,7 +1,7 @@
 """Follow the links between specifications, up to what each rests on and down to what rests on it, and keep a change current in the things that depend on it.
 
-* ``why(ID)`` (``esoi why ID``): the trace from a specification UP to its roots: the problems and ideals of a solution, the parents those descend from, the metric it is judged by, the class it
-  specializes (the ``specializes`` chain), the implementation selected and which layer of the selection cascade chose it, and on every step the knowledge (assumptions, evidence, perspectives, overrides) recorded for it.
+* ``why(ID)`` (``esoi why ID``): the trace from a specification UP to its roots: the problems and ideals of a solution, the parents those descend from, the metric it is judged by, the solution it
+  specializes, the approaches its implementation applies, the implementation selected and which layer of the selection cascade chose it, and on every step the knowledge (assumptions, evidence, perspectives, overrides) recorded for it.
   The roots are where the walk ends (a specification with nothing above it), shown against ``roots.csv`` when the project has one.
 * ``affects(ID)`` (``esoi affects ID``): the dependency walk DOWN, what must be looked at when a specification changes (R3: a problem, ideal, solution, metric and implementation each list what they connect to). A dry run
   lists the dependents by distance with the command that reviews each; ``--apply --why`` records ``REVIEW`` on each as knowledge, so ``esoi next`` returns a ``review-after-change`` act for it until
@@ -15,9 +15,10 @@ from typing import Any, Dict, List, Optional, Tuple
 from esoi.structure.intent_registry import intents, registry
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.tables import SEP, read_csv
+from esoi.structure.library_adoption.inheritance import BEST
 
 UP = {"problem": ("ideal_ids", "parent_problem_ids", "parent_ideal_ids"), "ideal": ("problem_ids", "parent_ideal_ids"),
-      "solution": ("problem_ids", "ideal_ids", "parent_problem_ids", "parent_ideal_ids", "specializes", "authoritative_metric_id"),
+      "solution": ("problem_ids", "ideal_ids", "parent_problem_ids", "parent_ideal_ids", "specializes", "applies", "authoritative_metric_id"),
       "metric": ("measuring_solution_ids", "parent_metric_ids", "solution_ids"), "implementation": ("solution_id",), "intent": ("implements",)}
 KEYS = {"problem": "problem_id", "ideal": "ideal_id", "solution": "solution_id", "metric": "metric_id", "implementation": "implementation_id"}
 ASSUMPTION_KINDS = ("assumption", "theory", "perspective", "evidence", "best guess", "lesson")
@@ -82,6 +83,9 @@ def why(config: Config, ident: str, depth: int = 6) -> Tuple[Dict[str, Any], Opt
             if chosen:
                 entry["selected"] = chosen
                 entry["selected_how"] = f"`esoi select {i}` shows which layer of the selection cascade chose it, and `esoi leaderboard` the results behind it"
+            elif node["row"].get(BEST):
+                entry["selected"] = f"{node['row'][BEST]}, the one of the solution it specializes"
+                entry["selected_how"] = f"`esoi select {i}` shows it"
             if (node["row"].get("archived") or "").strip():
                 entry["archived"] = node["row"]["archived"]
         entry["knowledge"] = [{"kind": k.get("kind"), "claim": str(k.get("claim", ""))[:600], "source": str(k.get("source", ""))[:300]} for k in held.get(i, [])

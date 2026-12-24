@@ -8,7 +8,7 @@
 
 ### parent-confirmation
 
-<!-- esoi-base: name=b482598b approach=2a952fa2 purpose=2ea953b9 description=96d6ec31 out_of_scope=0fa7ced2 measures_of_success=a61b4605 milestones=97161cc3 limitations=fd84d493 knowledge=0f1d8c7f parameters=4e844b20 inputs=1f3cb895 outputs=d6d0939b application_question=e0157d48 problem_ids=9d6cdbbe ideal_ids=92916a86 metric_ids=d92db3c1 interface_name=b62dfae7 implementations=32560a65 selected=32560a65 authoritative_metric_id=d92db3c1 milestones_sentence=71a2776c specializes=06474cab -->
+<!-- esoi-base: name=b482598b approach=2a952fa2 purpose=2ea953b9 description=96d6ec31 out_of_scope=0fa7ced2 measures_of_success=a61b4605 milestones=97161cc3 limitations=fd84d493 knowledge=0f1d8c7f parameters=4e844b20 inputs=1f3cb895 outputs=d6d0939b application_question=e0157d48 problem_ids=9d6cdbbe ideal_ids=92916a86 metric_ids=d92db3c1 interface_name=b62dfae7 implementations=32560a65 selected=32560a65 authoritative_metric_id=d92db3c1 milestones_sentence=71a2776c -->
 
 > Chosen now: [A Stage That Requires the Parent at the Peer Floor](#parent-confirmationpeer-floor) (it is the one selected).
 
@@ -63,17 +63,15 @@
 
 **Authoritative metric id:** [metric-parent-confirmation](#metric-for-confirm-against-the-parent-metric)
 
-**Specializes:** evolve-python-code
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Effects, Usage notes, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Effects, Usage notes, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
 ### parent-confirmation:peer-floor
 
-<!-- esoi-base: name=7478ede9 description=54f293c4 advantages=952375ed disadvantages=2272fb40 artifacts=7ed050b2 solution_id=9b0c4cba -->
+<!-- esoi-base: name=7478ede9 description=54f293c4 advantages=952375ed disadvantages=2272fb40 artifacts=7ed050b2 solution_id=9b0c4cba uses_solution_ids=06474cab -->
 
 **Name:** A Stage That Requires the Parent at the Peer Floor
 
@@ -91,7 +89,10 @@
 
 **Solution id:** [parent-confirmation](#parent-confirmation) (Confirm against the parent metric)
 
-> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids.
+**Uses solution ids:**
+- [evolve-python-code](../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) (Evolve Python code)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
 ## Metrics
 

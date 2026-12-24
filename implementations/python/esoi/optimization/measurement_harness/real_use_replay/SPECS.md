@@ -8,7 +8,7 @@
 
 ### real-use-replay
 
-<!-- esoi-base: name=7e26ed51 approach=8dc4da10 purpose=58193f50 description=44cdf228 out_of_scope=cccef781 measures_of_success=9fa059b7 milestones=c2bae211 limitations=ac44850a knowledge=3c6c9ec4 parameters=c1782243 inputs=67a8d75e outputs=905aabda application_question=6df7a02b problem_ids=4ac3ed85 ideal_ids=d27fc6ad metric_ids=05fa6094 implementations=26314b00 authoritative_metric_id=05fa6094 specializes=585c7005 -->
+<!-- esoi-base: name=7e26ed51 approach=8dc4da10 purpose=58193f50 description=44cdf228 out_of_scope=cccef781 measures_of_success=9fa059b7 milestones=c2bae211 limitations=ac44850a knowledge=3c6c9ec4 parameters=c1782243 inputs=67a8d75e outputs=905aabda application_question=6df7a02b specializes=585c7005 problem_ids=4ac3ed85 ideal_ids=d27fc6ad metric_ids=05fa6094 implementations=26314b00 authoritative_metric_id=05fa6094 -->
 
 > Chosen now: [Deployment Replay](#real-use-replayinside-the-deployment) (it is the one selected).
 
@@ -39,6 +39,8 @@
 
 **Application question:** Which recorded requests may be replayed?
 
+**Specializes:** measure-by-perspective
+
 **Problem ids:**
 - [prob-measurements-untrusted](../../SPECS.md#prob-measurements-untrusted) (Results untrusted)
 - [prob-metric-measures-a-stand-in](../../SPECS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
@@ -55,8 +57,6 @@
 
 **Authoritative metric id:** [metric-real-use-replay](#metric-for-replay-real-use)
 
-**Specializes:** measure-by-perspective
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Effects, Usage notes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
@@ -65,7 +65,7 @@
 
 ### real-use-replay:inside-the-deployment
 
-<!-- esoi-base: name=8661435c description=69d5c5a7 advantages=8dde2c72 disadvantages=b5df8a0d solution_id=8229315c -->
+<!-- esoi-base: name=8661435c description=69d5c5a7 advantages=8dde2c72 disadvantages=b5df8a0d solution_id=8229315c uses_solution_ids=cd5d3589 -->
 
 **Name:** Deployment Replay
 
@@ -77,7 +77,10 @@
 
 **Solution id:** [real-use-replay](#real-use-replay) (Replay real use)
 
-> Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Sub intent, Uses solution ids.
+**Uses solution ids:**
+- [evolve-without-breaking-dependents](../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents) (Evolve without breaking dependents)
+
+> Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Sub intent.
 
 ## Metrics
 

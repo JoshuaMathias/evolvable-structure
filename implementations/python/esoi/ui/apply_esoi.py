@@ -70,8 +70,9 @@ def holds(name: str, parts: Mapping[str, Any], project: str) -> Tuple[Optional[b
         return (None, "no ownership report") if unowned is None else (not unowned, f"{len(unowned)} files belong to no component")
     if name == "measured":
         from esoi.structure.intent_registry.registry import load_project
+        from esoi.structure.library_adoption.inheritance import BEST
         rows = load_project(project)[1].every_solution()
-        lacking = sorted(r.get("solution_id", "") for r in rows if not (r.get("authoritative_metric_id") or "").strip() or not (r.get("selected") or "").strip())
+        lacking = sorted(r.get("solution_id", "") for r in rows if not (r.get("authoritative_metric_id") or "").strip() or not (r.get("selected") or r.get(BEST) or "").strip())
         return not lacking, f"{len(rows) - len(lacking)} of {len(rows)} solutions have both" + (f"; lacking: {', '.join(lacking)}" if lacking else "")
     chosen, names = part.get("implementation-selection"), part.get("assemble-by-name")
     if chosen is None or names is None:

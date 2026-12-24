@@ -14,6 +14,8 @@ Part of [Measurement Quality](../README.md)
 
 **Out of scope:** Judging a measure from the results of running it.
 
+**Inherited:** knowledge, parameters from measure-by-perspective
+
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
 

@@ -18,6 +18,7 @@ Part of [intent_registry](../README.md)
   - **[Asked twice or answered stale](SPECS.md#prob-asked-twice-or-stale):** A person is asked the same question again, or answers a question about specifications that have since changed, so effort is repeated and answers are applied to what they were not about.
 - **Ideals:**
   - **[Lasting progress](../../../SPECS.md#ideal-lasting-progress):** Progress over time comes from iterating on the same things. What is changed in a way that is useful the next time accumulates, and what is done only for now is done again.
+- **Uses:** [Evolve a data model](../../provide_evolvable_approaches/evolvability/SPECS.md#evolve-data-model)
 - **Used by:** [Ensure structure](../../../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[File store](SPECS.md#record-the-latest-interactionfile-store):** One JSON file per person key in `esoi/interactions/`, beside the specifications and committed-optional, read and written through a small store interface (`load`, `save`, `keys`) so a deployment can name a durable store with ESOI_INTERACTION_STORE.
@@ -42,7 +43,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[File store](SPECS.md#record-the-latest-interactionfile-store)** | `record-the-latest-interaction:file-store` | One JSON file per person key in `esoi/interactions/`, beside the specifications and committed-optional, read and written through a small store interface (`load`, `save`, `keys`) so a deployment can name a durable store with ESOI_INTERACTION_STORE. | [`interactions.py`](interactions.py) | selected | none |
+| **[File store](SPECS.md#record-the-latest-interactionfile-store)** | `record-the-latest-interaction:file-store` | One JSON file per person key in `esoi/interactions/`, beside the specifications and committed-optional, read and written through a small store interface (`load`, `save`, `keys`) so a deployment can name a durable store with ESOI_INTERACTION_STORE. | [`interactions.py`](interactions.py) | selected | [Evolve a data model](../../provide_evolvable_approaches/evolvability/SPECS.md#evolve-data-model) |
 
 ## Metrics
 

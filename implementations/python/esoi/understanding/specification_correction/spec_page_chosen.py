@@ -22,6 +22,7 @@ from esoi.optimization.leaderboard import ranking, results_log
 from esoi.optimization.leaderboard.arm_selection import implementation_of_arm
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.registry import Registry, first_arm, harness_arms
+from esoi.structure.library_adoption import inheritance
 from esoi.understanding.specification_correction import spec_page as rp
 
 
@@ -43,11 +44,14 @@ class Chosen:
     leader: str = ""              # the implementation key of the metric's decision when it names one other than the chosen implementation
     tier: str = ""                # the stage the decision was decided at
     status: str = ""              # "" (plain), "kept" (the chosen one is a kept incumbent) or "challenger" (leader names a challenger)
+    parent: str = ""              # the solution the chosen implementation is inherited from, when it is
+    inherited: str = ""           # what else the solution takes from the one it specializes, in words
 
     def shown(self, index: rp.Index, folder: Path, key: str) -> str:
         """An implementation as a link to its section by its name, or its key in code marks when the page index does not hold it."""
-        target = index.target(folder, f"{self.solution}:{key}") or index.target(folder, key)
-        name = index.names.get(f"{self.solution}:{key}") or index.names.get(key) or key
+        holder = self.parent or self.solution
+        target = index.target(folder, f"{holder}:{key}") or index.target(folder, key)
+        name = index.names.get(f"{holder}:{key}") or index.names.get(key) or key
         return f"[{name}]({target})" if target else f"`{key}`"
 
     def line(self, index: rp.Index, page_folder: Optional[Path] = None) -> str:
@@ -126,4 +130,12 @@ def chosen_lines(config: Config, registry: Registry, index: rp.Index, pages: Lis
                               by_metric if by_metric != selected else "")
         else:
             out[sid] = Chosen(folder_of[sid], sid, by_metric, leads)
+    for row in registry.every_solution():
+        held = out.get(row.get("solution_id", ""))
+        if held is None or not row.get("specializes"):
+            continue
+        if row.get(inheritance.BEST) and not held.chosen:
+            held.parent, _, held.chosen = row[inheritance.BEST].partition(":")
+            held.why = f"inherited from {held.parent} until this solution selects its own"
+        held.inherited = "; ".join(inheritance.told(row))
     return out

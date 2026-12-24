@@ -65,7 +65,7 @@
 
 ### solution-relevance
 
-<!-- esoi-base: name=f875fff6 approach=e5218609 purpose=d67e8734 description=8d4a6018 out_of_scope=e4671e26 measures_of_success=85fe4677 milestones=04407aa6 knowledge=f1d9fbbc parameters=c7b8834a inputs=0c80b12b outputs=b384175a effects=903ea500 usage_notes=b966bbc0 application_question=dbbbaa78 problem_ids=477ee40b ideal_ids=d485be77 metric_ids=e8207d39 interface_name=74e97341 implementations=b3f2fef7 selected=43e55c70 authoritative_metric_id=0b22358e ideal_ids_limitations=6d9028b3 milestones_sentence=b3c37dc1 specializes=06474cab -->
+<!-- esoi-base: name=f875fff6 approach=e5218609 purpose=d67e8734 description=8d4a6018 out_of_scope=e4671e26 measures_of_success=85fe4677 milestones=04407aa6 knowledge=f1d9fbbc parameters=c7b8834a inputs=0c80b12b outputs=b384175a effects=903ea500 usage_notes=b966bbc0 application_question=dbbbaa78 problem_ids=477ee40b ideal_ids=d485be77 metric_ids=e8207d39 interface_name=74e97341 implementations=b3f2fef7 selected=43e55c70 authoritative_metric_id=0b22358e ideal_ids_limitations=6d9028b3 milestones_sentence=b3c37dc1 -->
 
 > Chosen now: [Word Matches Weighted by Connections](#solution-relevanceindex_with_links) (it is the one selected and it leads the metric, 53 of 86 cases).
 
@@ -134,17 +134,15 @@
 
 **Authoritative metric id:** [metric-solution-relevance](#metric-for-identify-relevant-solutions)
 
-**Specializes:** evolve-python-code
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
 ### solution-relevance:index_with_links
 
-<!-- esoi-base: name=e454d56f description=1efe847d advantages=19e15d02 disadvantages=6122937f artifacts=4f8ac68d solution_id=6b704032 uses_solution_ids=d96dea04 -->
+<!-- esoi-base: name=e454d56f description=1efe847d advantages=19e15d02 disadvantages=6122937f artifacts=4f8ac68d solution_id=6b704032 uses_solution_ids=8372ed0d -->
 
 **Name:** Word Matches Weighted by Connections
 
@@ -161,6 +159,7 @@
 
 **Uses solution ids:**
 - [spec-search](../spec_search/SPECS.md#spec-search) (Search specifications)
+- [evolve-python-code](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) (Evolve Python code)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 

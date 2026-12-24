@@ -8,7 +8,7 @@
 
 ### import-existing-material
 
-<!-- esoi-base: name=731ae7fd approach=9102681d purpose=31bb4503 description=83e81c97 out_of_scope=35efb41f measures_of_success=f4e9df29 milestones=34e2e9ad parameters=937cbfe0 inputs=d5e82ac2 outputs=583c4550 effects=588f34b6 application_question=f5859ac5 problem_ids=85ff9960 ideal_ids=82e33341 metric_ids=81dcf83a implementations=6312ebba authoritative_metric_id=81dcf83a milestones_sentence=abab0063 specializes=5048992d -->
+<!-- esoi-base: name=731ae7fd approach=9102681d purpose=31bb4503 description=83e81c97 out_of_scope=35efb41f measures_of_success=f4e9df29 milestones=34e2e9ad parameters=937cbfe0 inputs=d5e82ac2 outputs=583c4550 effects=588f34b6 application_question=f5859ac5 problem_ids=85ff9960 ideal_ids=82e33341 metric_ids=81dcf83a implementations=6312ebba authoritative_metric_id=81dcf83a milestones_sentence=abab0063 -->
 
 > Chosen now: [Paragraphs as knowledge](#import-existing-materialparagraphs-as-knowledge) (it is the one selected).
 
@@ -59,15 +59,13 @@
 
 **Authoritative metric id:** [metric-import-existing-material](#metric-for-import-existing-material)
 
-**Specializes:** evolve-way-of-working
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Usage notes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Usage notes, Specializes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ### retrofit-an-existing-project
 
-<!-- esoi-base: name=bc2cd0d6 approach=aa458c68 purpose=0a7b3424 description=53777011 out_of_scope=de0ae63c measures_of_success=1a7c30ee milestones=a2ca2ac8 parameters=255f88cc inputs=4b934cad outputs=aa6d43ce effects=6cba7665 application_question=3cd1c839 problem_ids=85ff9960 ideal_ids=82e33341 metric_ids=9e264fb7 implementations=e6322d89 authoritative_metric_id=9e264fb7 milestones_sentence=29de742d specializes=5048992d -->
+<!-- esoi-base: name=bc2cd0d6 approach=aa458c68 purpose=0a7b3424 description=53777011 out_of_scope=de0ae63c measures_of_success=1a7c30ee milestones=a2ca2ac8 parameters=255f88cc inputs=4b934cad outputs=aa6d43ce effects=6cba7665 application_question=3cd1c839 problem_ids=85ff9960 ideal_ids=82e33341 metric_ids=9e264fb7 implementations=e6322d89 authoritative_metric_id=9e264fb7 milestones_sentence=29de742d -->
 
 > Chosen now: [One component per folder](#retrofit-an-existing-projectone-component-per-folder) (it is the one selected).
 
@@ -120,17 +118,15 @@
 
 **Authoritative metric id:** [metric-retrofit-an-existing-project](#metric-for-retrofit-an-existing-project)
 
-**Specializes:** evolve-way-of-working
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Usage notes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Usage notes, Specializes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
 ### import-existing-material:paragraphs-as-knowledge
 
-<!-- esoi-base: name=db11e1a3 description=623a9465 advantages=1e17554f disadvantages=6f0ca848 artifacts=9d07c482 solution_id=f7f41436 -->
+<!-- esoi-base: name=db11e1a3 description=623a9465 advantages=1e17554f disadvantages=6f0ca848 artifacts=9d07c482 solution_id=f7f41436 uses_solution_ids=5048992d -->
 
 **Name:** Paragraphs as knowledge
 
@@ -145,11 +141,14 @@
 
 **Solution id:** [import-existing-material](#import-existing-material) (Import existing material)
 
-> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids.
+**Uses solution ids:**
+- [evolve-way-of-working](../../provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working) (Evolve a way of working)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
 ### retrofit-an-existing-project:one-component-per-folder
 
-<!-- esoi-base: name=e43f582b description=36cf67cc advantages=30406bf3 disadvantages=ba2bddad artifacts=9d07c482 solution_id=94955012 -->
+<!-- esoi-base: name=e43f582b description=36cf67cc advantages=30406bf3 disadvantages=ba2bddad artifacts=9d07c482 solution_id=94955012 uses_solution_ids=5048992d -->
 
 **Name:** One component per folder
 
@@ -164,7 +163,10 @@
 
 **Solution id:** [retrofit-an-existing-project](#retrofit-an-existing-project) (Retrofit an existing project)
 
-> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids.
+**Uses solution ids:**
+- [evolve-way-of-working](../../provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working) (Evolve a way of working)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
 ## Metrics
 

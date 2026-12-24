@@ -58,7 +58,7 @@
 
 ### write-implementations
 
-<!-- esoi-base: name=970c27f1 approach=9e93eaaf purpose=0ac7c14d description=0872ed6c out_of_scope=9ab640b5 measures_of_success=55ffc0ea milestones=f354b655 limitations=743340f7 knowledge=3b12f86a parameters=789ed8ca inputs=424868da outputs=4b1e53ea effects=0265d52d usage_notes=54cc3ec8 application_question=2d352df1 problem_ids=514a2b0e ideal_ids=07a592bf metric_ids=67a24f5a implementations=9e2a8893 selected=74f44413 parent_problem_ids=ec698463 parent_ideal_ids=c97a8476 authoritative_metric_id=67a24f5a milestones_sentence=84cda85a specializes=5048992d -->
+<!-- esoi-base: name=970c27f1 approach=9e93eaaf purpose=0ac7c14d description=0872ed6c out_of_scope=9ab640b5 measures_of_success=55ffc0ea milestones=f354b655 limitations=743340f7 knowledge=3b12f86a parameters=789ed8ca inputs=424868da outputs=4b1e53ea effects=0265d52d usage_notes=54cc3ec8 application_question=2d352df1 problem_ids=514a2b0e ideal_ids=07a592bf metric_ids=67a24f5a implementations=9e2a8893 selected=74f44413 parent_problem_ids=ec698463 parent_ideal_ids=c97a8476 authoritative_metric_id=67a24f5a milestones_sentence=84cda85a -->
 
 > Chosen now: [Planned Implementation and an Alternative](#write-implementationsplanned-plus-alternative) (it is the one selected).
 
@@ -122,17 +122,15 @@
 
 **Authoritative metric id:** [metric-write-implementations](#metric-for-write-the-implementations)
 
-**Specializes:** evolve-way-of-working
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Interface name, Governs metric ids.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Specializes, Interface name, Governs metric ids.
 
 ## Implementations
 
 ### write-implementations:planned-plus-alternative
 
-<!-- esoi-base: name=364796c2 description=007f6d90 advantages=ca4a6bf8 disadvantages=dd1e4c08 artifacts=ff3d7cba solution_id=19618df7 -->
+<!-- esoi-base: name=364796c2 description=007f6d90 advantages=ca4a6bf8 disadvantages=dd1e4c08 artifacts=ff3d7cba solution_id=19618df7 uses_solution_ids=5048992d -->
 
 **Name:** Planned Implementation and an Alternative
 
@@ -147,7 +145,10 @@
 
 **Solution id:** [write-implementations](#write-implementations) (Write the implementations)
 
-> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids, Baseline.
+**Uses solution ids:**
+- [evolve-way-of-working](../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working) (Evolve a way of working)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Baseline.
 
 ## Baselines
 

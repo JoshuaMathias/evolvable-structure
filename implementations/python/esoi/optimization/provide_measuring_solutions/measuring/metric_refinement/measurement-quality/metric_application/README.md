@@ -22,6 +22,7 @@ Part of [Measurement Quality](../README.md)
   - **[Checkable levels](../SPECS.md#ideal-checkable-levels):** Every level of every scale states a degree of the likelihood that the rated thing fulfills its role, in terms a rater can see, so two raters with the same evidence reach the same level.
   - **[Defined once, applied everywhere](../SPECS.md#ideal-defined-once-applied-everywhere):** A role is measured once and the measure applied wherever a solution plays that role, through its parameters, each application saying what every level means for its own role and ideals.
   - **[Role reflected](../SPECS.md#ideal-role-reflected):** What a metric reports is the chance that the solution does the job its intent assigns it, and not a quantity that merely goes with it.
+- **Uses:** [Evolve without breaking dependents](../../../../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents)
 - **Used by:** [Define rating scales](../rating_scales/README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[Scale Adaptation in rating_scale.py](SPECS.md#metric-applicationscale-adaptation):** A scale text or CSV that starts with a named measure (`writing-quality; ...`, or a `builds on` row) replaces that measure's parts; values fixed, pass only raised; commits 82da7c1, 66e9d3f. Selected because: the only implementation.
@@ -46,7 +47,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Scale Adaptation in rating_scale.py](SPECS.md#metric-applicationscale-adaptation)** | `metric-application:scale-adaptation` | A scale text or CSV that starts with a named measure (`writing-quality; ...`, or a `builds on` row) replaces that measure's parts; values fixed, pass only raised; commits 82da7c1, 66e9d3f. Selected because: the only implementation. | no code yet | selected | none |
+| **[Scale Adaptation in rating_scale.py](SPECS.md#metric-applicationscale-adaptation)** | `metric-application:scale-adaptation` | A scale text or CSV that starts with a named measure (`writing-quality; ...`, or a `builds on` row) replaces that measure's parts; values fixed, pass only raised; commits 82da7c1, 66e9d3f. Selected because: the only implementation. | no code yet | selected | [Evolve without breaking dependents](../../../../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents) |
 
 ## Metrics
 

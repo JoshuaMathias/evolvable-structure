@@ -20,6 +20,7 @@ Part of [Follow application steps](../README.md)
 - **Ideals:**
   - **[Stated intent](SPECS.md#ideal-stated-intent):** Work begins from a stated intent, so that every later choice is accountable to what the work is for.
   - **[Evident next step](../SPECS.md#ideal-followable-process):** Work proceeds well when the next step is evident at every point, including the point to return to when something changes. What is evident is done, and what has to be remembered is what gets omitted.
+- **Uses:** [Evolve a way of working](../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working)
 - **Used by:** [Follow application steps](../README.md), [Apply the framework](../../../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[Draft from the Owner's Words, with Questions](SPECS.md#define-intentdraft-and-ask):** The AI drafts each field from the owner's words, checks the index for an existing intent, and asks the owner to confirm or change one field at a time at the level of the intent.
@@ -45,7 +46,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Draft from the Owner's Words, with Questions](SPECS.md#define-intentdraft-and-ask)** | `define-intent:draft-and-ask` | The AI drafts each field from the owner's words, checks the index for an existing intent, and asks the owner to confirm or change one field at a time at the level of the intent. | no code yet | selected | none |
+| **[Draft from the Owner's Words, with Questions](SPECS.md#define-intentdraft-and-ask)** | `define-intent:draft-and-ask` | The AI drafts each field from the owner's words, checks the index for an existing intent, and asks the owner to confirm or change one field at a time at the level of the intent. | no code yet | selected | [Evolve a way of working](../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working) |
 | **[Unstated Intent](SPECS.md#define-intentdo-nothing)** | `define-intent:do-nothing` | Begin work and let the intent emerge from what is built. | no code yet |  | none |
 
 ## Metrics

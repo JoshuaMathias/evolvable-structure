@@ -65,7 +65,7 @@
 
 ### specification-correction
 
-<!-- esoi-base: name=00371390 approach=4e2fb464 purpose=367ec39e description=aeb23aad out_of_scope=d4d8e3ef measures_of_success=6bc9eab7 milestones=8afbb588 knowledge=6bd431d4 parameters=c6adbf3b inputs=9ba3fce6 outputs=4582fb6b effects=a242d206 usage_notes=e7cb02eb application_question=4922ed9e problem_ids=f646955c ideal_ids=af071723 metric_ids=f8b4b66b interface_name=8403cb56 implementations=1573c289 selected=1573c289 parent_problem_ids=4013cee1 parent_ideal_ids=ade3d4a6 authoritative_metric_id=f8b4b66b milestones_sentence=6205425d specializes=06474cab -->
+<!-- esoi-base: name=00371390 approach=4e2fb464 purpose=367ec39e description=aeb23aad out_of_scope=d4d8e3ef measures_of_success=6bc9eab7 milestones=8afbb588 knowledge=6bd431d4 parameters=c6adbf3b inputs=9ba3fce6 outputs=4582fb6b effects=a242d206 usage_notes=e7cb02eb application_question=4922ed9e problem_ids=f646955c ideal_ids=af071723 metric_ids=f8b4b66b interface_name=8403cb56 implementations=1573c289 selected=1573c289 parent_problem_ids=4013cee1 parent_ideal_ids=ade3d4a6 authoritative_metric_id=f8b4b66b milestones_sentence=6205425d -->
 
 > Chosen now: [Field-by-Field Correction](#specification-correctionspecs_page) (it is the one selected).
 
@@ -129,17 +129,15 @@
 
 **Authoritative metric id:** [metric-spec-editability](#metric-for-correct-specifications-in-place)
 
-**Specializes:** evolve-python-code
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Specializes, Governs metric ids.
 
 ## Implementations
 
 ### specification-correction:specs_page
 
-<!-- esoi-base: name=c944072b description=56ed74fc advantages=2a4b32a7 disadvantages=1467e112 artifacts=ea4b97bb solution_id=ada43266 uses_solution_ids=95cdbfdf -->
+<!-- esoi-base: name=c944072b description=56ed74fc advantages=2a4b32a7 disadvantages=1467e112 artifacts=ea4b97bb solution_id=ada43266 uses_solution_ids=e5081fb0 -->
 
 **Name:** Field-by-Field Correction
 
@@ -163,6 +161,7 @@
 **Uses solution ids:**
 - [intent-registry](../../structure/intent_registry/SPECS.md#intent-registry) (Hold intent specifications)
 - [readable-specs](../readable_specs/SPECS.md#readable-specs) (Display specifications readably)
+- [evolve-python-code](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) (Evolve Python code)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 

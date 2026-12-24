@@ -39,7 +39,7 @@
 
 ### remote-copy-sync
 
-<!-- esoi-base: name=e2881532 approach=e84c1824 purpose=77070e14 description=7af0495d out_of_scope=b66993af measures_of_success=5fc50f5c milestones=53ee01ae knowledge=09438018 parameters=69d43f9f inputs=83f38b81 outputs=1832e4b3 effects=1d756bb9 usage_notes=d82c1b28 application_question=27b9764f problem_ids=73ea429b ideal_ids=af071723 metric_ids=1022579e interface_name=b96231a7 implementations=98f24463 selected=dc9996e6 authoritative_metric_id=1022579e milestones_sentence=8044610a specializes=06474cab -->
+<!-- esoi-base: name=e2881532 approach=e84c1824 purpose=77070e14 description=7af0495d out_of_scope=b66993af measures_of_success=5fc50f5c milestones=53ee01ae knowledge=09438018 parameters=69d43f9f inputs=83f38b81 outputs=1832e4b3 effects=1d756bb9 usage_notes=d82c1b28 application_question=27b9764f problem_ids=73ea429b ideal_ids=af071723 metric_ids=1022579e interface_name=b96231a7 implementations=98f24463 selected=dc9996e6 authoritative_metric_id=1022579e milestones_sentence=8044610a -->
 
 > Chosen now: [Two-Way Sync through an Adapter](#remote-copy-syncadapter_sync) (it is the one selected).
 
@@ -99,17 +99,15 @@
 
 **Authoritative metric id:** [metric-remote-sync-fidelity](#metric-for-sync-remote-copies)
 
-**Specializes:** evolve-python-code
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
 ### remote-copy-sync:adapter_sync
 
-<!-- esoi-base: name=ab4cd3e2 description=cdb6d767 advantages=cbf9a535 disadvantages=f093e7af artifacts=a90f687c solution_id=c1105401 uses_solution_ids=841740c4 -->
+<!-- esoi-base: name=ab4cd3e2 description=cdb6d767 advantages=cbf9a535 disadvantages=f093e7af artifacts=a90f687c solution_id=c1105401 uses_solution_ids=91456e90 -->
 
 **Name:** Two-Way Sync through an Adapter
 
@@ -130,6 +128,7 @@
 
 **Uses solution ids:**
 - [intent-registry](../../structure/intent_registry/SPECS.md#intent-registry) (Hold intent specifications)
+- [evolve-python-code](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) (Evolve Python code)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Baseline.
 

@@ -8,7 +8,7 @@
 
 ### rating-scales
 
-<!-- esoi-base: name=0d9cfb84 approach=65e57e2a purpose=37e481c1 description=683359e7 out_of_scope=a2a0a6af measures_of_success=4a802974 milestones=d8facbf6 parameters=95689037 inputs=8626cff9 outputs=96454810 application_question=34d99b4b problem_ids=7876da2d ideal_ids=b7b0a040 metric_ids=24648696 interface_name=f7d36577 implementations=a8f07ade selected=a8f07ade parent_problem_ids=afa12281 authoritative_metric_id=24648696 specializes=585c7005 -->
+<!-- esoi-base: name=0d9cfb84 approach=65e57e2a purpose=37e481c1 description=683359e7 out_of_scope=a2a0a6af measures_of_success=4a802974 milestones=d8facbf6 parameters=95689037 inputs=8626cff9 outputs=96454810 application_question=34d99b4b problem_ids=7876da2d ideal_ids=b7b0a040 metric_ids=24648696 interface_name=f7d36577 implementations=a8f07ade selected=a8f07ade parent_problem_ids=afa12281 authoritative_metric_id=24648696 -->
 
 > Chosen now: [rating_scale.py Form Check and Rating-Quality](#rating-scalesdefined-levels-and-rating-quality) (it is the one selected).
 
@@ -60,17 +60,15 @@
 
 **Authoritative metric id:** [metric-rating-quality](#metric-for-define-rating-scales)
 
-**Specializes:** measure-by-perspective
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Effects, Usage notes, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Effects, Usage notes, Specializes, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
 ### rating-scales:defined-levels-and-rating-quality
 
-<!-- esoi-base: name=dc8bc750 description=e1ccd723 advantages=c610fe94 disadvantages=44bce998 artifacts=af091c08 solution_id=732bf004 uses_solution_ids=0bbe7c96 -->
+<!-- esoi-base: name=dc8bc750 description=e1ccd723 advantages=c610fe94 disadvantages=44bce998 artifacts=af091c08 solution_id=732bf004 uses_solution_ids=f98b00a8 -->
 
 **Name:** rating_scale.py Form Check and Rating-Quality
 
@@ -88,6 +86,7 @@
 **Uses solution ids:**
 - [metric-application](../metric_application/SPECS.md#metric-application) (Apply a measure across intents)
 - [second-reading](../second_reading/SPECS.md#second-reading) (Compare second readings)
+- [evolve-without-breaking-dependents](../../../../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents) (Evolve without breaking dependents)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 

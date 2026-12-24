@@ -14,7 +14,7 @@ Rules (one rule of a registry's own check, and ``esoi specs`` for a repository t
 R1 every file has specifications and the template's columns; R2 every ``required=yes`` template field (and a solution's
 interface fields when ``interface_required``) is non-empty in each specification; R3 links resolve and agree on both
 sides and every problem has a solution and an ideal; R4 a problem is not phrased as the template says it is not
-(a task or recommendation) and does not name its own solution; R5 parent links resolve; R3 also checks that a solution's ``governs_metric_ids`` and the metrics' ``run_policy_ids``
+(a task or recommendation) and does not name its own solution; R5 parent links resolve; R9 a solution's operator is written so that it can be read (``operators``); R3 also checks that a solution's ``governs_metric_ids`` and the metrics' ``run_policy_ids``
 agree both ways (the solution that says when metrics are run, and the metrics it governs). A detailed solution may leave out its own problem and ideal when it names
 parent ones in the overall network (``parent_problem_ids``, ``parent_ideal_ids``), and then ``problems.csv`` and
 ``ideals.csv`` of the detailed level may be empty.
@@ -43,8 +43,9 @@ from typing import Dict, Iterable, List, Optional, Set, Tuple
 
 from esoi.structure.intent_registry import artifacts
 from esoi.structure.intent_registry import edges
+from esoi.structure.intent_registry import operators
 from esoi.structure.intent_registry.fields import load_renames, upgrade_rows
-from esoi.structure.intent_registry.tables import DEFAULT_METRIC_COMMAND, ids, is_command, overflow_rows, read_csv, read_header
+from esoi.structure.intent_registry.tables import DEFAULT_METRIC_COMMAND, ids, inherited, is_command, overflow_rows, read_csv, read_header, stated
 
 FILES = {"problem": ("problems.csv", "problem_id"), "ideal": ("ideals.csv", "ideal_id"),
          "solution": ("solutions.csv", "solution_id"), "implementation": ("implementations.csv", "implementation_id"),
@@ -115,8 +116,9 @@ TECHNICAL_COLUMNS = {
     "solutions.csv": {"interface_name", "implementations", "selected",
                       "selected_by",   # who or what chose `selected`, when and why: written with every choice (promote, override)
                       "milestones_sentence", "milestones_end_condition",   # the owner's words per milestone key (milestones.py), edge columns of `milestones`
-                      "adopts", "specializes",   # @library/solution: the library solution this row adopts (a reference only) or specializes; a plain id: the class in this repository it specializes
-                      "perspective", "holder", "promotion"},   # promotion: `proposal` keeps a person's choice from being switched back by the metric. holder: ai, human or code, optionally :name, who applies it by default. perspective: kind or kind:name (automated, or any kind a class states): the perspective a measuring solution is applied from by default; read by `esoi next` through the specializes chain
+                      "adopts",   # @library/solution: the library solution this row adopts (a reference only)
+                      "specializes",   # a field of the template since version 16; named here too for a project that keeps an older copy of the template
+                      "perspective", "holder", "promotion"},   # promotion: `proposal` keeps a person's choice from being switched back by the metric. holder: ai, human or code, optionally :name, who applies it by default. perspective: kind or kind:name (automated, or any kind a class states): the perspective a measuring solution is applied from by default; read by `esoi next` along what it specializes
     "implementations.csv": {"sub_intent", "selected",   # selected: the legacy overall network flags its chosen way
                             "archived",   # ARCHIVED_COLUMN: a date and reason; the implementation is no longer under consideration
                             "baseline"},   # BASELINE_COLUMN: a reason; a workaround kept to measure against, never the solution's approach
@@ -162,7 +164,8 @@ WORTH_MORE = ("approach", "problem_ids", "ideal_ids", "metric_ids", "measures_of
 
 def is_one_line(row: Dict[str, str]) -> bool:
     """Whether a solution has only what its code says of it, its purpose: enough for a small part, until someone starts to improve it on purpose and writes more."""
-    return bool(row.get("purpose", "").strip()) and not any(row.get(name, "").strip() for name in WORTH_MORE)
+    own = stated(row)
+    return bool(own.get("purpose", "").strip()) and not any(own.get(name, "").strip() for name in WORTH_MORE)
 
 
 def is_baseline(row: Optional[Dict[str, str]]) -> bool:
@@ -374,6 +377,7 @@ class SpecSet:
     specified: Set[str] = field(default_factory=set)
     measure_ids: Set[str] = field(default_factory=set)   # applied rows of kind measure (``applied_solutions.csv``): a metric's ``measuring_solution_ids`` may name them
     measuring: Set[str] = field(default_factory=set)   # solutions that carry out a metric (``measuring_solution_ids``): tied to the metric's solution, so they need no problem, ideal or metric of their own
+    inherits_metric: Set[str] = field(default_factory=set)   # solutions whose metric is the one of the solution they specialize
     bad: List[str] = field(default_factory=list)
 
     def skipped(self, entity: str, row: Dict[str, str]) -> bool:
@@ -415,7 +419,7 @@ def index_tables(rs: SpecSet, overall: Optional[Overall]) -> None:
             rid = row.get(rs.keys[entity], "")
             if rid in seen:
                 rs.bad.append(f"R1 {FILES[entity][0]} {rid}: id appears more than once")
-            seen[rid] = row
+            seen[rid] = stated(row)    # links are checked as written; what a solution inherits is its parent's to link
         rs.index[entity] = seen
         if not rows and not (overall is not None and entity in ("problem", "ideal")):
             rs.bad.append(f"R1 {FILES[entity][0]}: no specifications")
@@ -514,7 +518,7 @@ def check_solution_has(rs: SpecSet, sid: str, row: Dict[str, str]) -> None:
         check_own_intent(rs, sid, row, problem_ids)
     if not ids(row.get("ideal_ids", "")) and not ids(row.get("parent_ideal_ids", "")):
         rs.bad.append(f"R3 {sid}: has no ideal")
-    if not ids(row.get("metric_ids", "")):
+    if not ids(row.get("metric_ids", "")) and sid not in rs.inherits_metric:
         rs.bad.append(f"R3 {sid}: has no metric")
 
 
@@ -657,7 +661,8 @@ def check_specs(struct: Path, template: Template, waived: Optional[Set[str]] = N
                   require_parent: bool = False, tables: Optional[Dict[str, List[Dict[str, str]]]] = None,
                   retired: Optional[Set[str]] = None, scope: str = "the overall network",
                   approved: Optional[Dict[str, Set[str]]] = None, metric_command: str = DEFAULT_METRIC_COMMAND,
-                  adopted: Optional[Set[str]] = None, measure_ids: Optional[Set[str]] = None) -> List[str]:
+                  adopted: Optional[Set[str]] = None, measure_ids: Optional[Set[str]] = None,
+                  operator_types: Iterable[str] = ()) -> List[str]:
     """Problems found in the intent specifications of ``struct``. ``waived`` holds solution ids whose specifications are still
     to be written (each is justified in the registry's waivers); their own template fields, links, implementations
     and metrics are not checked, and nothing else is relaxed. A problem may carry a ``related_problem_ids`` column
@@ -671,9 +676,10 @@ def check_specs(struct: Path, template: Template, waived: Optional[Set[str]] = N
     the link should have resolved. ``adopted`` holds the ids of solutions adopted from a library: the library says what they are
     for, so their template fields, problems, ideals and metric are not required here, while their metrics, implementations
     and every id that points at them are checked like any solution's. ``measure_ids`` holds the ids of the applied rows of kind measure, which a metric's
-    ``measuring_solution_ids`` may name besides a measuring solution."""
+    ``measuring_solution_ids`` may name besides a measuring solution. ``operator_types`` are the kinds of operator the project adds to the template's."""
     rs = SpecSet(read_tables(struct, tables), {entity: key for entity, (_, key) in FILES.items()}, waived or set(), adopted or set(), measure_ids=set(measure_ids or ()))
     index_tables(rs, overall)
+    rs.inherits_metric = {r.get("solution_id", "") for r in rs.tables["solution"] if "metric_ids" in inherited(r)}
     commanded = solutions_with_a_command(rs.index["metric"].values(), metric_command)
     rs.specified = {rid for rid in rs.index["solution"] if rid not in commanded}
     from esoi.structure.intent_registry.measuring import measuring_set
@@ -683,6 +689,7 @@ def check_specs(struct: Path, template: Template, waived: Optional[Set[str]] = N
     check_ideal_links(rs)
     check_solution_links(rs)
     check_authoritative_metric(rs)
+    rs.bad += operators.findings(rs.tables["solution"], operator_types)
     check_run_policies(rs)
     check_implementations_and_metrics(rs, require_command)
     check_parent_links(rs, overall, retired or set(), scope, require_parent)

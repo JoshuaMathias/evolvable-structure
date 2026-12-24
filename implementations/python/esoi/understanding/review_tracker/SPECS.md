@@ -39,7 +39,7 @@
 
 ### review-tracker
 
-<!-- esoi-base: name=5ac7d3e0 approach=eebb3ed1 purpose=8d65c1c5 description=60f83785 out_of_scope=8ea333e8 measures_of_success=cfb5870e milestones=0d9b149d knowledge=3bb3daae parameters=5270485e inputs=a1fa8012 outputs=f593e252 effects=6a2d37f2 usage_notes=05cb41dd application_question=8d3a2a5f problem_ids=1e2748a9 ideal_ids=a7913531 metric_ids=e224f0fc interface_name=5ee84c19 implementations=ba094735 selected=4e9f6192 authoritative_metric_id=e224f0fc ideal_ids_limitations=2a93fe08 milestones_sentence=7837a11e specializes=06474cab -->
+<!-- esoi-base: name=5ac7d3e0 approach=eebb3ed1 purpose=8d65c1c5 description=60f83785 out_of_scope=8ea333e8 measures_of_success=cfb5870e milestones=0d9b149d knowledge=3bb3daae parameters=5270485e inputs=a1fa8012 outputs=f593e252 effects=6a2d37f2 usage_notes=05cb41dd application_question=8d3a2a5f problem_ids=1e2748a9 ideal_ids=a7913531 metric_ids=e224f0fc interface_name=5ee84c19 implementations=ba094735 selected=4e9f6192 authoritative_metric_id=e224f0fc ideal_ids_limitations=2a93fe08 milestones_sentence=7837a11e -->
 
 > Chosen now: [Spreadsheet of the Whole Network](#review-trackertracker-and-sheet) (it is the one selected and it leads the metric, 10 of 10 cases).
 
@@ -100,17 +100,15 @@
 
 **Authoritative metric id:** [metric-review-coverage](#metric-for-review-intents-with-their-results)
 
-**Specializes:** evolve-python-code
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
 ### review-tracker:tracker-and-sheet
 
-<!-- esoi-base: name=b63fc607 description=2c2f110f advantages=213e6d62 disadvantages=9970910c artifacts=61edb613 solution_id=c6305e42 -->
+<!-- esoi-base: name=b63fc607 description=2c2f110f advantages=213e6d62 disadvantages=9970910c artifacts=61edb613 solution_id=c6305e42 uses_solution_ids=06474cab -->
 
 **Name:** Spreadsheet of the Whole Network
 
@@ -128,7 +126,10 @@
 
 **Solution id:** [review-tracker](#review-tracker) (Review intents with their results)
 
-> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids, Baseline.
+**Uses solution ids:**
+- [evolve-python-code](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) (Evolve Python code)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Baseline.
 
 ## Baselines
 

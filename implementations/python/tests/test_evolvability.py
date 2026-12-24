@@ -11,11 +11,17 @@ from esoi.structure.library_adoption.resolve import unresolved
 
 
 def classify(cfg, **bases):
+    """The starter with approaches named in ``specializes``, as projects before version 16 of the template do."""
+    toml = cfg.root / "esoi.toml"
+    toml.write_text(toml.read_text(encoding="utf-8").replace("records.template_version = 16", "records.template_version = 15"), encoding="utf-8")
     path = cfg.structure / "solutions.csv"
     rows, header = read_csv(path), read_header(path)
     for row in rows:
         row["specializes"] = bases.get(row["solution_id"].replace("-", "_"), "")
     write_csv(path, header + ([] if "specializes" in header else ["specializes"]), rows)
+    path = cfg.structure / "implementations.csv"   # the starter's implementations apply approaches of their own
+    rows = [{**r, "uses_solution_ids": ";".join(u for u in r["uses_solution_ids"].split(";") if "/evolve-" not in u)} for r in read_csv(path)]
+    write_csv(path, read_header(path), rows)
     return config_module.load(cfg.root)
 
 
@@ -32,7 +38,7 @@ def test_a_chain_reaches_the_root_through_this_repository_and_the_installed_pack
 
 def test_a_solution_that_names_none_is_listed_and_nothing_fails(cfg):
     lines = []
-    assert "5 of" in evolvability.information(cfg, registry.load(cfg))   # the starter's solutions each name one
+    assert "2 of" in evolvability.information(cfg, registry.load(cfg))   # the implementations of the two that the starter wrote and the fixture left as they were
     cfg = classify(cfg)
     assert evolvability.information(cfg, registry.load(cfg)) == ""   # a project that does not use this reads nothing
     cfg = classify(cfg, greet_a_person="@esoi/evolve-code")
@@ -56,14 +62,14 @@ def test_a_broken_chain_says_why(cfg, bases, reason):
 
 def test_a_plain_id_that_names_no_solution_is_reported(cfg):
     cfg = classify(cfg, greet_a_person="missing")
-    assert unresolved(cfg, registry.load(cfg)) == ["greet-a-person: it specializes missing, which is no solution here"]
+    assert unresolved(cfg, registry.load(cfg)) == ["greet-a-person: it inherits nothing, because missing is no solution here; next: set `specializes` to the one solution it is a narrower kind of"]
 
 
 def test_every_approach_the_package_ships_reaches_the_root(cfg):
     names = [r["solution_id"] for r in evolvability.approaches(evolvability.Libraries(cfg))]
     assert names[0] == evolvability.ROOT and "evolve-data-model" in names
     cfg = classify(cfg, greet_a_person="@esoi/measure-by-perspective")
-    assert found(cfg, "greet-a-person").reached   # the foundational measure is evolvable too
+    assert not found(cfg, "greet-a-person").reached   # the general form of a measure is no kind of an approach, and nothing carries it out
 
 
 def test_an_interface_item_names_one_part_of_an_object():
@@ -106,12 +112,13 @@ def test_the_report_separates_an_approach_carried_out_in_code_from_one_only_name
 
 
 def test_a_solution_that_names_one_approach_and_carries_out_another_says_so():
-    named = evolvability.Trace("x", ("evolve-data-model", evolvability.ROOT), True, named=("evolve-data-model", evolvability.ROOT))
+    named = evolvability.Trace("x", ("evolve-data-model", evolvability.ROOT), True, named=("evolve-data-model", evolvability.ROOT), approach="evolve-data-model")
+    general = {"evolve-python-code": "evolve-code", "evolve-code": evolvability.ROOT}
     assert evolvability.standing(named, ["evolve-python-code"]).endswith("evolve-data-model is only named]")
-    assert "only named" not in evolvability.standing(evolvability.Trace("x", ("evolve-code", evolvability.ROOT), True, named=("evolve-code", evolvability.ROOT)), ["evolve-python-code"])
+    assert "only named" not in evolvability.standing(evolvability.Trace("x", ("evolve-code", evolvability.ROOT), True, named=("evolve-code", evolvability.ROOT), approach="evolve-code"), ["evolve-python-code"], general)
 
 
-def test_a_solution_may_specialize_several_and_one_way_to_the_root_is_enough(tmp_path):
+def test_an_older_solution_that_names_several_still_reaches_the_root(tmp_path):
     from esoi.structure.library_adoption.resolve import Libraries
     from esoi.structure.intent_registry.config import Config
     rows = {"x": "judge;evolve-code", "judge": "general", "general": "", "evolve-code": evolvability.ROOT, evolvability.ROOT: "", "round": "around;general", "around": "round", "gone": "missing;general"}

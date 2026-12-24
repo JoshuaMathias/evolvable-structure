@@ -110,6 +110,7 @@ Why it is built this way. Start with the idea, then the pieces.
 - [Declare environment needs beside the arm](explanation/environment-needs.md): why an arm states its variables, API keys and packages, and how assembly reports them.
 - [Override only what differs, and say why](explanation/override-only-what-differs.md): why defaults are hierarchical and an override cites its own specifications.
 - [Every solution names how it stays changeable](explanation/every-solution-names-how-it-stays-changeable.md): the approach for each kind of solution (data, design, code, documents and more), `esoi evolvability`, and objects with parts.
+- [A solution inherits from the one it specializes](explanation/a-solution-inherits-from-the-one-it-specializes.md): what a narrower kind takes over, what stays its own, and what it means when it has its own metric.
 - [Adopting solutions from a library](explanation/adopting-solutions-from-a-library.md): adopted, specialized and own solutions, and why an application refers to a library's jobs instead of copying them.
 - [What belongs in the library and what stays in an application](explanation/what-belongs-where.md): the test, with a table.
 - [How a solution is applied, from start to finish](explanation/how-a-solution-is-applied-from-start-to-finish.md): the solution flow for the next interface with the specification writing flow nested in it, what is built, and the decisions waiting for the author.
@@ -135,6 +136,7 @@ Facts to look up.
 - [Scope the role of a solution](how-to/scope-the-role-of-a-solution.md): purpose, exclusions and what a solution uses; rule S49.
 - [A solution holds alternatives of one job](explanation/a-solution-holds-alternatives-of-one-job.md): read the implementation list for purpose and specificity; split by purpose.
 - [Start from the flow](how-to/start-from-the-flow.md): write the flow the coherence paragraph describes, in the medium of the implementation, then what it reaches; rule S50.
+- [Operator: who carries a solution out](reference/operator.md): how the field is written, when nobody else can do it, and lists.
 - [Names and ids](reference/names-and-ids.md): the name leads every generated output, the id is the handle; rule S46.
 - [`esoi attest`](reference/attest.md): a recorded, reasoned attestation that an arm's changed code did not move its result.
 - [Component documents](reference/component-documents.md): the `documents` column of components.csv, whose document a file is, rule S1 for it.

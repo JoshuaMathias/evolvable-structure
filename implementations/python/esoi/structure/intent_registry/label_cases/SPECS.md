@@ -36,7 +36,7 @@
 
 ### label-cases
 
-<!-- esoi-base: name=7ae87c69 approach=18a96b6c purpose=719259f9 description=15f9b0ea out_of_scope=92189d65 measures_of_success=d6089f49 milestones=18b71ead parameters=a2ef2385 inputs=8ffc4167 outputs=c403c413 effects=00c6d413 application_question=1e55caae problem_ids=8735c2d4 ideal_ids=a7913531 metric_ids=c82cb4bb implementations=af6aa6bb authoritative_metric_id=c82cb4bb milestones_sentence=a51d6b33 specializes=623144ea -->
+<!-- esoi-base: name=7ae87c69 approach=18a96b6c purpose=719259f9 description=15f9b0ea out_of_scope=92189d65 measures_of_success=d6089f49 milestones=18b71ead parameters=a2ef2385 inputs=8ffc4167 outputs=c403c413 effects=00c6d413 application_question=1e55caae problem_ids=8735c2d4 ideal_ids=a7913531 metric_ids=c82cb4bb implementations=af6aa6bb authoritative_metric_id=c82cb4bb milestones_sentence=a51d6b33 -->
 
 > Chosen now: [Review sheet and corrections](#label-casesreview-sheet-and-corrections) (it is the one selected).
 
@@ -93,17 +93,15 @@
 
 **Authoritative metric id:** [metric-label-cases](#metric-for-label-cases)
 
-**Specializes:** evolve-data-model
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Usage notes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Usage notes, Specializes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
 ### label-cases:review-sheet-and-corrections
 
-<!-- esoi-base: name=7b7863d3 description=433a6871 advantages=f42bb546 disadvantages=56bab9e3 artifacts=93518b2c solution_id=356b4bbe -->
+<!-- esoi-base: name=7b7863d3 description=433a6871 advantages=f42bb546 disadvantages=56bab9e3 artifacts=93518b2c solution_id=356b4bbe uses_solution_ids=623144ea -->
 
 **Name:** Review sheet and corrections
 
@@ -118,7 +116,10 @@
 
 **Solution id:** [label-cases](#label-cases) (Label cases)
 
-> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids.
+**Uses solution ids:**
+- [evolve-data-model](../../provide_evolvable_approaches/evolvability/SPECS.md#evolve-data-model) (Evolve a data model)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
 ## Metrics
 

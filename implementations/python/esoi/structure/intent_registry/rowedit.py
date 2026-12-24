@@ -79,6 +79,9 @@ def add_row(folder: Path, name: str, header_if_new: List[str], row: Row, after: 
     write_csv(path, header, rows)
 
 
+OPTIONAL_WHEN_FIRST_SET = ("operator", "specializes")   # fields newer than many files: the column is added by the first value
+
+
 def valid_fields(found: Located, template=None) -> List[str]:
     """The fields of a specification that may be set: every column of its file but the id, and (with the template) the edge columns of its link columns and the
     columns esoi itself knows for that file, such as ``specializes``, which are added when first set."""
@@ -87,6 +90,7 @@ def valid_fields(found: Located, template=None) -> List[str]:
     columns = [c for c in found.header if c not in (found.key, HUMAN_COLUMN)]
     if template is None:
         return columns
+    columns += [r["field_key"] for r in template.get(found.kind, []) if r["group"] in ("specify", "interface") and r["field_key"] in OPTIONAL_WHEN_FIRST_SET and r["field_key"] not in columns]
     columns += [c for c in edges.columns_of(template, found.kind) if edges.split_column(c)[0] in found.header and c not in columns]
     return columns + sorted(TECHNICAL_COLUMNS.get(found.name, set()) - {*columns, found.key, HUMAN_COLUMN})
 

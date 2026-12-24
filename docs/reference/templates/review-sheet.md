@@ -47,6 +47,8 @@ One spreadsheet tab per intent type, so a person can review problems, ideals, so
 | `effects` | generated |
 | `usage_notes` | generated |
 | `application_question` | generated |
+| `operator` | generated |
+| `specializes` | generated |
 | `problem_ids` | generated |
 | `ideal_ids` | generated |
 | `metric_ids` | generated |

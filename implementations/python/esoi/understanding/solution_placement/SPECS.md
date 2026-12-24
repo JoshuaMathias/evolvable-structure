@@ -8,7 +8,7 @@
 
 ### solution-placement
 
-<!-- esoi-base: name=512ddaed approach=8eec36da purpose=7177274d description=256c2015 out_of_scope=6d0dd850 measures_of_success=f1306726 milestones=e2e3f15c parameters=69ee5e83 inputs=a530d08a outputs=59b744bf application_question=794bc6fa problem_ids=fc1ea85a ideal_ids=d485be77 metric_ids=3884b950 implementations=df9f05bc selected=df9f05bc authoritative_metric_id=3884b950 milestones_sentence=7553df78 specializes=5048992d -->
+<!-- esoi-base: name=512ddaed approach=8eec36da purpose=7177274d description=256c2015 out_of_scope=6d0dd850 measures_of_success=f1306726 milestones=e2e3f15c parameters=69ee5e83 inputs=a530d08a outputs=59b744bf application_question=794bc6fa problem_ids=fc1ea85a ideal_ids=d485be77 metric_ids=3884b950 implementations=df9f05bc selected=df9f05bc authoritative_metric_id=3884b950 milestones_sentence=7553df78 -->
 
 > Chosen now: [Implementing Intent of the Match](#solution-placementimplementing-intent-of-match) (it is the one selected).
 
@@ -58,17 +58,15 @@
 
 **Authoritative metric id:** [metric-solution-placement](#metric-for-place-a-new-solution)
 
-**Specializes:** evolve-way-of-working
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Effects, Usage notes, Interface name, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Effects, Usage notes, Specializes, Interface name, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
 ### solution-placement:implementing-intent-of-match
 
-<!-- esoi-base: name=c1aed975 description=7a681f18 advantages=2304a4fa disadvantages=bd4576fd artifacts=49429082 solution_id=f181bb55 uses_solution_ids=f0784809 -->
+<!-- esoi-base: name=c1aed975 description=7a681f18 advantages=2304a4fa disadvantages=bd4576fd artifacts=49429082 solution_id=f181bb55 uses_solution_ids=248f5014 -->
 
 **Name:** Implementing Intent of the Match
 
@@ -85,6 +83,7 @@
 
 **Uses solution ids:**
 - [solution-consideration](../solution_consideration/SPECS.md#solution-consideration) (Consider existing solutions)
+- [evolve-way-of-working](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working) (Evolve a way of working)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Baseline.
 

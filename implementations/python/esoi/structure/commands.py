@@ -82,6 +82,9 @@ def run_fields(config, args: argparse.Namespace) -> int:
 
 
 def run_migrate(config, args: argparse.Namespace) -> int:
+    if args.action == "approaches":
+        from esoi.structure.library_adoption import move_approaches
+        return move_approaches.run_cli(config, not args.dry_run, keep=args.keep or ())
     from esoi.structure.intent_registry import measuring
     plan = measuring.migrate(config, apply=not args.dry_run)
     for line in plan.lines:
@@ -453,7 +456,7 @@ def intent_tree_problems(config) -> list:
               "implementation": "implementation_id", "metric": "metric_id"}.items()}
     problems = [line for _, folder in intents.folders(config) for line in check_headers(folder, tpl, approved=config.approved_fields, metric_command=config.metric_command)]
     problems += check_specs(config.structure, tpl, overall=every, tables=tree, retired={"overall_solution_ids"}, scope="the intent tree",
-                             approved=config.approved_fields, metric_command=config.metric_command,
+                             operator_types=config.operator_types, approved=config.approved_fields, metric_command=config.metric_command,
                              measure_ids={r.get("applied_id", "") for r in loaded.applied if r.get("kind") == "measure"})
     return problems
 
@@ -463,7 +466,7 @@ def flat_specs_problems(config) -> list:
     from esoi.structure.intent_registry.template_sync import template
     from esoi.structure.intent_registry.specs import check_specs, overall_ids
     overall = overall_ids(config.root / config.overall) if config.overall and (config.root / config.overall).is_dir() else None
-    return check_specs(config.structure, template.load_for(config), overall=overall, approved=config.approved_fields, metric_command=config.metric_command)
+    return check_specs(config.structure, template.load_for(config), overall=overall, operator_types=config.operator_types, approved=config.approved_fields, metric_command=config.metric_command)
 
 
 def specs_check(config, args: argparse.Namespace) -> int:
@@ -697,11 +700,15 @@ def run_version(config, args: argparse.Namespace) -> int:
         if config is None:
             print("esoi: no esoi.toml found to record the template version in", file=sys.stderr)
             return 2
+        from esoi.structure.library_adoption.evolvability import becoming_approaches
+        warned = becoming_approaches(config)
         try:
             print(f"wrote {record(config)} under [records] in {config.source.name}")
         except VersionError as exc:
             print(f"esoi: {exc}", file=sys.stderr)
             return 2
+        if warned:
+            print(warned)
         return 0
     for line in versioning_report(config, args.package_version):
         print(line)
@@ -806,7 +813,7 @@ components | | change one field of a component's row in components.csv (a dry ru
     field | |
     value | |
     --apply | action=store_true | write it
-why | | why a specification is as it is: the trace up through its problems, ideals, parents, metric, the class it specializes and the selected implementation, with the knowledge recorded at each step, to where it rests on nothing above
+why | | why a specification is as it is: the trace up through its problems, ideals, parents, metric, the solution it specializes and the selected implementation, with the knowledge recorded at each step, to where it rests on nothing above
     id | |
     --json | action=store_true | as data
 affects | | what must be looked at when a specification changes: the dependents, nearest first, each with the command that reviews it (a dry run; --apply --why records a review on each)
@@ -972,15 +979,16 @@ intent | | the intent layout, and a further intent for a project
 fields | | change the columns of the specifications: the 2026-10-26 split, and the renames kept in data/column_renames.csv
     action | choices=migrate,rename,sub-intents |
     --apply | action=store_true | migrate, rename, sub-intents: write the files (without it, only report the plan)
-migrate | | move specifications to the template as it is now: `metrics` moves each metric's name, purpose and limitations to the measuring solution that carries it out (a dry run with --dry-run)
-    action | choices=metrics |
-    --dry-run | action=store_true | metrics: print the plan and write nothing
+migrate | | move specifications to the template as it is now: `metrics` moves each metric's name, purpose and limitations to the measuring solution that carries it out, `approaches` moves an approach to staying changeable from a solution's `specializes` to the dependencies of the implementation that applies it (a dry run with --dry-run)
+    action | choices=metrics,approaches |
+    --dry-run | action=store_true | print the plan and write nothing
+    --keep | nargs=* metavar=ID | approaches: solutions of this project that are themselves approaches; they go on specializing the approach they name
 milestones | | structured milestones: `migrate` converts each prose milestones cell to keyed milestones without changing a word (see docs/reference/milestones-and-tasks.md)
     action | choices=migrate |
     --apply | action=store_true | migrate: write the files (without it, only report the plan and what could not be parsed)
 version | needs_config=False | the package, skill and template versions
     --record | action=store_true | record the library's template version under [records] in esoi.toml
-evolvability | | which solutions name the approach that keeps them changeable (`specializes`), and which name none (tracked, never required)
+evolvability | | which solutions name the approach that keeps them changeable (among their implementation's dependencies), and which name none (tracked, never required)
     solution | nargs=? default= | one solution: its chain
     --json | action=store_true |
 parts | | what every function and class is for, read from its docstring and code, and the few where more work is worth most

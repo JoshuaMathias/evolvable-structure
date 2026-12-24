@@ -5,6 +5,10 @@ of AI that judges a change or an outside candidate across a whole project reads 
 whose arm already lost on the solution's own cases. The fix is one pass per relevant solution, each given a prompt that the
 solution's network of specifications forms, with nothing written per solution.
 
+The same prompt serves whoever carries a solution out. What they give it decides how good the result is, and what they need to know is what the solution
+already holds: its knowledge, the problems and ideals it serves, and how its result is measured. `esoi next` names the command where a solution says who
+[normally carries it out](../reference/operator.md).
+
 ## One solution's prompt
 
 ```bash

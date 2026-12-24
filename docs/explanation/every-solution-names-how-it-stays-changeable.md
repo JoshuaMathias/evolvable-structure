@@ -4,11 +4,21 @@ A solution promises that its implementations can change without effort or risk f
 nature: callers use its interface, and the code behind it can be swapped. A table, a screen design, a page or a routine has no interface unless
 someone gives it one, so calling it a solution does not make it changeable. What keeps the promise differs with what the solution is made of.
 
-So each way of keeping it is itself a solution, an **approach**, and a solution names the one it takes up in `specializes`.
+So each way of keeping it is itself a solution, an **approach**. Building with an approach is applying it: an implementation applies `evolve-python-code`, and
+its Dependencies (`uses_solution_ids`) name it, as they name every other solution the implementation applies.
+
+```csv
+implementation_id,uses_solution_ids
+order-history:event-table,evolve-our-postgres-schema
+order-history:monthly-files,evolve-data-model
+```
+
+The implementation holds it because the material is the implementation's choice: another implementation of the same solution may be made of something else and
+apply another approach.
 
 ## The approaches
 
-All of them specialize *Evolve without breaking dependents* (`evolve-without-breaking-dependents`), which asks the same five things of any
+All of them are narrower kinds of *Evolve without breaking dependents* (`evolve-without-breaking-dependents`), which asks the same five things of any
 material: what stays stable, what is free to change, how dependents are bound to the stable part alone, how a change reaches them, and what
 shows that they still work.
 
@@ -22,10 +32,10 @@ shows that they still work.
 | `evolve-documentation` | a page's address, its question and the source of each fact | the words and the arrangement |
 | `evolve-way-of-working` | what is handed in, what comes back and when | the steps, the tools and who does them |
 | `evolve-research` | the question and the stated certainty | the method, the sources and the conclusion |
-| `measure-by-perspective` | what is measured, from which perspective and by whom | how the measure is carried out |
 
 They are held under the solution *Provide evolvable approaches*, in the intent *Evolvable Approaches*
 (`implementations/python/esoi/structure/provide_evolvable_approaches/evolvability/`), as measures are held under *Provide measuring solutions*.
+`measure-by-perspective` is not one of them: it is the general form of a measure, and an implementation of a measure applies an approach like any other.
 
 ## A data model, the hardest case
 
@@ -57,8 +67,11 @@ The other materials follow the same form. A design's interface is its named role
 
 ## Where a more specific approach goes
 
-It specializes the broader one; it is not a part of it. A part (a sub-solution) does some of the whole's job, while a narrower kind does the
-same job for less: `evolve-python-code` is all of `evolve-code`, for Python.
+It specializes the broader one (`specializes`); it is not a part of it. A part (a sub-solution) does some of the whole's job, while a narrower kind does the
+same job for less: `evolve-python-code` is all of `evolve-code`, for Python. This is the only use of `specializes` here. Ask of any two solutions: is the
+first a narrower kind of the second, doing the same job for less? Then it specializes it. Does it, or its implementation, make use of the second to do a
+different job? Then it applies it. Keeping an order history is no kind of evolving a schema, so it applies the approach. What a narrower kind takes over is in
+[A solution inherits from the one it specializes](a-solution-inherits-from-the-one-it-specializes.md).
 
 Its file lives with the intent that needed it. ESOI holds the kinds that anyone could use. An approach for the database or the frontend
 framework an application uses lives in that application and names the general one:
@@ -66,26 +79,43 @@ framework an application uses lives in that application and names the general on
 ```csv
 solution_id,name,specializes
 evolve-our-postgres-schema,Evolve our Postgres schema,@esoi/evolve-data-model
-order-history,Keep order history,evolve-our-postgres-schema
 ```
 
 `@esoi/...` needs no configuration: the installed package carries its own specifications.
+
+A solution counts as an approach when what it specializes leads to `evolve-without-breaking-dependents`, here or through a library. Its id says nothing: an ordinary solution may be called
+`evolve-our-pricing`. That is why a project written before version 16 of the template moves its approaches to the dependencies (`esoi migrate approaches`) before it records the version: until then a
+solution that names an approach in `specializes` is read as one that applies it, and from then on as a narrower approach. `--keep ID` leaves the approaches of the project's own where they are.
 
 Go one level deeper only when the narrower kind has a different definition of best, or a different way to bind its dependents. When it only fixes
 a parameter, use the broader approach.
 
 ## Tracked, never required
 
-Naming an approach changes nothing by itself. A solution carries one out when its code uses the approach's function: `@solution("id")` on the interface for
-Python code, `evolve_data_model(...)` for stored data. A solution made of several materials can carry out several.
+Naming an approach brings its tags and settings, and changes no code. An implementation carries one out when its code uses the approach's function: `@solution("id")` on the interface for
+Python code, `evolve_data_model(...)` for stored data. An implementation made of several materials can apply several.
 
-`esoi evolvability` lists the approach of every solution, whether its code carries it out or only names it, and the solutions that name none.
+`esoi evolvability` lists the approach that the implementation in use of every solution applies, whether its code carries it out or only names it, and the solutions that name none.
 `esoi evolvability ID` shows one, and for an approach that is only named it puts the approach's questions, to be answered by whoever builds it. `esoi check` says the
 count in one information line once a project names its first approach. Nothing fails. A solution that finds no approach that fits is the sign that
 one is missing.
 
-A chain is used and not a tag, because a chain also says which approach, and what that approach asks. The approaches that are functions so far are the ones for
+A dependency is used and not a tag, because it also says which approach, and what that approach asks. The approaches that are functions so far are the ones for
 Python code and for data models. The others are questions until someone builds them.
+
+## When your project named approaches in `specializes`
+
+Before version 16 of the template, this page taught to name the approach in the solution's `specializes`. That was a mistake: it said that keeping an order
+history is a kind of evolving a data model. A project written that way keeps working, with the same tags and settings, and `esoi check` says in one
+information line how many solutions it concerns. Move them with one command:
+
+```bash
+esoi migrate approaches --dry-run    # which implementation will name which approach
+esoi migrate approaches
+```
+
+It adds the approach to the dependencies of the selected implementation, or of all while none is selected, and takes it out of `specializes`. It lists the
+solutions that have no implementation yet, since nothing applies an approach for them.
 
 ## Objects with parts
 

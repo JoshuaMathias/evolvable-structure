@@ -24,6 +24,7 @@ from typing import Any, Dict, List, Optional, Tuple
 from esoi.structure.intent_registry import one_liner
 from esoi.structure.intent_registry import intents, registry as registry_module
 from esoi.structure.intent_registry.config import Config
+from esoi.structure.intent_registry import tables
 from esoi.structure.intent_registry.tables import SEP
 from esoi.understanding.find_applicable_solution import find_applicable
 from esoi.structure.intent_registry import milestones
@@ -262,8 +263,11 @@ def show(config: Config, index: Dict[str, Any], entry_id: str, tier: int = 1) ->
         if chosen := selection_line.line(config, entry["id"]):
             lines.append(chosen)
     if tier >= 2:   # last, so each tier begins with all of the one before it
-        row = full_row(config, entry)
-        lines += [f"{key}: {squash(value)}" for key, value in row.items() if squash(value) and not (key == "selected" and entry["kind"] == "solution")]   # the selection is the line above, not a raw cell
+        row = dict(full_row(config, entry))
+        came = tables.inherited(row) if entry["kind"] == "solution" else {}
+        for made in (tables.INHERITED_KEY, tables.APPLIES, tables.IS_APPROACH, "inherited_selected"):   # worked out when the row is read, and no field of it
+            row.pop(made, None)
+        lines += [f"{key}{f' (inherited from {came[key]})' if key in came else ''}: {squash(value)}" for key, value in row.items() if squash(value) and not (key == "selected" and entry["kind"] == "solution")]   # the selection is the line above, not a raw cell
     return "\n".join(lines)
 
 

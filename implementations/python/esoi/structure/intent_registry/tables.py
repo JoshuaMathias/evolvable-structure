@@ -8,6 +8,7 @@ from __future__ import annotations
 import csv
 import hashlib
 import io
+import json
 import os
 import re
 import subprocess
@@ -15,7 +16,7 @@ import sys
 import unicodedata
 from contextlib import contextmanager
 from pathlib import Path
-from typing import Callable, Dict, Iterator, List, Tuple, TypeVar
+from typing import Callable, Dict, Iterator, List, Mapping, Tuple, TypeVar
 
 SEP = ";"
 
@@ -32,7 +33,7 @@ def id_of(text: str, words: int = 0) -> str:
 
 def nearest_first(start, above):
     """``start`` and everything ``above`` it leads to, the nearest first and in the order written, each once. ``above(one)`` gives what is directly above one. It is how
-    ``specializes`` is followed wherever it is read, since a solution may specialize several (``a;b``)."""
+    ``specializes`` is followed wherever it is read (a cell written before a solution had one parent may still name several)."""
     waiting, seen = [start], {start}
     while waiting:
         one = waiting.pop(0)
@@ -41,6 +42,43 @@ def nearest_first(start, above):
             if other not in seen:
                 seen.add(other)
                 waiting.append(other)
+
+
+INHERITED_KEY = "inherited"   # on a loaded solution row only, never a column of a file: JSON of ``{column: where its value comes from}``
+
+
+def inherited(row: Dict[str, str]) -> Dict[str, str]:
+    """``{column: the solution its value comes from}`` for every value a loaded solution takes from the solution it specializes. Empty for one that states everything itself."""
+    return json.loads(row.get(INHERITED_KEY) or "{}")
+
+
+def stated(row: Dict[str, str]) -> Dict[str, str]:
+    """The row with only what the solution states itself, as its file holds it: every inherited value is empty again."""
+    taken = inherited(row)
+    return {k: "" if k in taken else v for k, v in row.items() if k != INHERITED_KEY} if taken else row
+
+
+def general_of(row: Dict[str, str]) -> List[str]:
+    """What holds for everything a loaded row is made after: the solution it specializes, then the approaches its implementation in use applies."""
+    return list(dict.fromkeys(ids(row.get("specializes") or "") + ids(row.get(APPLIES) or "")))
+
+
+APPLIES = "applies"           # on loaded rows only, never a column of a file: the approaches among an implementation's dependencies, and on a solution those its implementation in use applies
+IS_APPROACH = "is_approach"   # on a loaded solution row only: "yes" when it is itself an approach to staying changeable (``library_adoption.inheritance.note_approaches`` says when)
+
+
+def is_approach(row: Mapping[str, str]) -> bool:
+    """Whether a loaded solution is itself an approach to staying changeable, which an implementation applies."""
+    return bool(row.get(IS_APPROACH))
+
+
+def calls(implementation: Mapping[str, str]) -> List[str]:
+    """The solutions among the dependencies (``uses_solution_ids``) of a loaded implementation that it calls or hands work to: all but the approaches it applies, which say how it is made and are no
+    step of it. Rows read straight from a file go through ``library_adoption.inheritance.note_approaches`` first, which finds those."""
+    applied = ids(implementation.get(APPLIES) or "")
+    return [one for one in ids(implementation.get("uses_solution_ids") or "") if one not in applied]
+
+
 SKIP_DIRS = {".git", "__pycache__", ".venv", "venv", "node_modules", ".pytest_cache", "build", "dist", ".esoi_cache"}
 CACHE_PREFIX = ".esoi_cache/"
 

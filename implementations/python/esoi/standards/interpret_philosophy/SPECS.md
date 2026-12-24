@@ -8,7 +8,7 @@
 
 ### interpret-philosophy
 
-<!-- esoi-base: name=6fc70c44 approach=03cb4b82 purpose=277129b9 description=c5fd3bfa out_of_scope=dc1916d1 measures_of_success=16e08d90 milestones=f902e29d limitations=309f0afb knowledge=75e53218 parameters=917bf3a9 inputs=0e23c2e9 outputs=ec5e95c9 usage_notes=def7aa87 application_question=4ebe8c90 problem_ids=9658c47c ideal_ids=ade3d4a6 metric_ids=de43a1b2 interface_name=10b126d2 implementations=e489bcf5 selected=29416795 authoritative_metric_id=de43a1b2 milestones_sentence=1a9bc668 specializes=29492f16 -->
+<!-- esoi-base: name=6fc70c44 approach=03cb4b82 purpose=277129b9 description=c5fd3bfa out_of_scope=dc1916d1 measures_of_success=16e08d90 milestones=f902e29d limitations=309f0afb knowledge=75e53218 parameters=917bf3a9 inputs=0e23c2e9 outputs=ec5e95c9 usage_notes=def7aa87 application_question=4ebe8c90 problem_ids=9658c47c ideal_ids=ade3d4a6 metric_ids=de43a1b2 interface_name=10b126d2 implementations=e489bcf5 selected=29416795 authoritative_metric_id=de43a1b2 milestones_sentence=1a9bc668 -->
 
 > Chosen now: [Judged Merge of a Person's Layer](#interpret-philosophyjudged-merge) (it is the one selected).
 
@@ -68,11 +68,9 @@
 
 **Authoritative metric id:** [metric-interpret-philosophy](#metric-for-interpret-philosophy)
 
-**Specializes:** evolve-philosophy
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Effects, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Effects, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
@@ -99,7 +97,7 @@
 
 ### interpret-philosophy:judged-merge
 
-<!-- esoi-base: name=d74b4f2b description=2a7bf062 advantages=6592f69d disadvantages=5c44fed9 artifacts=e6868380 solution_id=696997e1 uses_solution_ids=295ee7c7 -->
+<!-- esoi-base: name=d74b4f2b description=2a7bf062 advantages=6592f69d disadvantages=5c44fed9 artifacts=e6868380 solution_id=696997e1 uses_solution_ids=738c7da7 -->
 
 **Name:** Judged Merge of a Person's Layer
 
@@ -118,6 +116,7 @@
 
 **Uses solution ids:**
 - [reuse-outputs](../../runtime/reuse_outputs/SPECS.md#reuse-outputs) (Reuse unchanged outputs)
+- [evolve-philosophy](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-philosophy) (Evolve a philosophy)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 

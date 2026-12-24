@@ -1,4 +1,4 @@
-"""The approaches to staying changeable that are carried out in code: each is a function, and a solution specializes one by filling in its parameters. Importing this module runs nothing."""
+"""The approaches to staying changeable that are carried out in code: each is a function, and an implementation applies one by filling in its parameters. Importing this module runs nothing."""
 from typing import Any
 
 from esoi.runtime.implementation_selection.declare import solution

@@ -62,7 +62,7 @@
 
 ### readable-specs
 
-<!-- esoi-base: name=7f9386af approach=988d0dcd purpose=9c54bf6b description=7f090174 out_of_scope=7655b95d measures_of_success=8019a33d milestones=36ce09ed knowledge=3801c693 parameters=903ea500 inputs=41c40b0d outputs=2a7d337a effects=311cff84 usage_notes=ed760ffd application_question=8530b0dc problem_ids=cf013b23 ideal_ids=a138da57 metric_ids=4b757344 interface_name=47582fe0 implementations=035ba075 selected=d4c78d5b authoritative_metric_id=b174f121 milestones_sentence=24a8342d specializes=06474cab -->
+<!-- esoi-base: name=7f9386af approach=988d0dcd purpose=9c54bf6b description=7f090174 out_of_scope=7655b95d measures_of_success=8019a33d milestones=36ce09ed knowledge=3801c693 parameters=903ea500 inputs=41c40b0d outputs=2a7d337a effects=311cff84 usage_notes=ed760ffd application_question=8530b0dc problem_ids=cf013b23 ideal_ids=a138da57 metric_ids=4b757344 interface_name=47582fe0 implementations=035ba075 selected=d4c78d5b authoritative_metric_id=b174f121 milestones_sentence=24a8342d -->
 
 > Chosen now: [At a Glance, Full Specification below](#readable-specsat_a_glance) (it is the one selected and the metric determines it best, 2 of 4 cases).
 
@@ -128,11 +128,9 @@
 
 **Authoritative metric id:** [metric-readme-glanceability](#metric-for-display-specifications-readably-readme-glanceability)
 
-**Specializes:** evolve-python-code
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
@@ -157,7 +155,7 @@
 
 ### readable-specs:at_a_glance
 
-<!-- esoi-base: name=f1258ac3 description=7e37e65b advantages=994a68d8 disadvantages=1117a925 artifacts=e6c594fc solution_id=67269c86 -->
+<!-- esoi-base: name=f1258ac3 description=7e37e65b advantages=994a68d8 disadvantages=1117a925 artifacts=e6c594fc solution_id=67269c86 uses_solution_ids=06474cab -->
 
 **Name:** At a Glance, Full Specification below
 
@@ -172,7 +170,10 @@
 
 **Solution id:** [readable-specs](#readable-specs) (Display specifications readably)
 
-> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids.
+**Uses solution ids:**
+- [evolve-python-code](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) (Evolve Python code)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
 ### readable-specs:links_page
 

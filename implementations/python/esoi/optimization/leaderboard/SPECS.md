@@ -8,7 +8,7 @@
 
 ### leaderboard
 
-<!-- esoi-base: name=fe0524ff approach=d22bbec6 purpose=2c36fc25 description=a9d8d088 out_of_scope=e3796d6a measures_of_success=3a9749dc milestones=d86a2128 knowledge=d8a64281 tags=883c14b3 parameters=16a77fa8 inputs=531f80b8 outputs=f13a52ce effects=ab444b88 usage_notes=1099d32a application_question=53308847 problem_ids=49eb0632 ideal_ids=61759337 metric_ids=f4d3bc0e interface_name=4a6d15e1 implementations=4c974a72 selected=7a8c09b9 authoritative_metric_id=f4d3bc0e ideal_ids_limitations=8dca809f milestones_sentence=3047b95a specializes=06474cab -->
+<!-- esoi-base: name=fe0524ff approach=d22bbec6 purpose=2c36fc25 description=a9d8d088 out_of_scope=e3796d6a measures_of_success=3a9749dc milestones=d86a2128 knowledge=d8a64281 tags=883c14b3 parameters=16a77fa8 inputs=531f80b8 outputs=f13a52ce effects=ab444b88 usage_notes=1099d32a application_question=53308847 problem_ids=49eb0632 ideal_ids=61759337 metric_ids=f4d3bc0e interface_name=4a6d15e1 implementations=4c974a72 selected=7a8c09b9 authoritative_metric_id=f4d3bc0e ideal_ids_limitations=8dca809f milestones_sentence=3047b95a -->
 
 > Chosen now: [Highest Result, with Exact Tests of Its Lead](#leaderboardmargin-leaderboard) (it is the one selected and it leads the metric, 57 of 57 cases).
 
@@ -83,17 +83,15 @@
 
 **Authoritative metric id:** [metric-ranking-correctness](#metric-for-compare-implementations-by-metric)
 
-**Specializes:** evolve-python-code
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
 ### leaderboard:margin-leaderboard
 
-<!-- esoi-base: name=c5bb5cd8 description=8d831c7a advantages=7695b24b disadvantages=835e929b artifacts=3fd6b88d solution_id=6a86dd61 uses_solution_ids=c556679d -->
+<!-- esoi-base: name=c5bb5cd8 description=8d831c7a advantages=7695b24b disadvantages=835e929b artifacts=3fd6b88d solution_id=6a86dd61 uses_solution_ids=89de9084 -->
 
 **Name:** Highest Result, with Exact Tests of Its Lead
 
@@ -115,6 +113,7 @@
 **Uses solution ids:**
 - [intent-registry](../../structure/intent_registry/SPECS.md#intent-registry) (Hold intent specifications)
 - [parent-confirmation](parent_confirmation/SPECS.md#parent-confirmation) (Confirm against the parent metric)
+- [evolve-python-code](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) (Evolve Python code)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 

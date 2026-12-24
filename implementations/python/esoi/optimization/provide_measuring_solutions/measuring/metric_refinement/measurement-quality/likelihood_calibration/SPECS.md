@@ -101,9 +101,11 @@
 
 ### likelihood-calibration
 
-<!-- esoi-base: name=14299b97 approach=53eaea15 purpose=19e5f52b description=0b90d69a out_of_scope=a6b336b8 measures_of_success=951c4cd4 milestones=204f4c43 knowledge=a4d9c9d0 parameters=35cfcaed inputs=3f7dd4bc outputs=99929678 application_question=d6e8c005 problem_ids=511123ad ideal_ids=fe66f66c metric_ids=60f64720 interface_name=c6f1858c implementations=cd4111f8 selected=9dda9f3b parent_problem_ids=ddb7fa8e authoritative_metric_id=60f64720 specializes=585c7005 -->
+<!-- esoi-base: name=14299b97 approach=53eaea15 purpose=19e5f52b description=0b90d69a out_of_scope=a6b336b8 measures_of_success=951c4cd4 milestones=204f4c43 knowledge=a4d9c9d0 parameters=35cfcaed inputs=3f7dd4bc outputs=99929678 application_question=d6e8c005 specializes=585c7005 problem_ids=511123ad ideal_ids=fe66f66c metric_ids=60f64720 interface_name=c6f1858c implementations=cd4111f8 selected=9dda9f3b parent_problem_ids=ddb7fa8e authoritative_metric_id=60f64720 -->
 
 > Chosen now: [Stated Prior, Updated on Evidence](#likelihood-calibrationprior-and-update) (it is the one selected).
+
+> Inherited, and not written here: limitations from measure-by-perspective.
 
 **Name:** Calibrate likelihoods
 
@@ -133,6 +135,8 @@
 
 **Application question:** How will you know, later, whether the solution actually fulfilled its role?
 
+**Specializes:** measure-by-perspective
+
 **Problem ids:**
 - [prob-result-not-a-likelihood](#prob-result-not-a-likelihood) (Results that are not likelihoods)
 
@@ -156,17 +160,17 @@
 
 **Authoritative metric id:** [metric-likelihood-calibration](#metric-for-calibrate-likelihoods)
 
-**Specializes:** measure-by-perspective
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Effects, Usage notes, Parent ideal ids, Governs metric ids.
 
 ### measure-likelihood-calibration
 
-<!-- esoi-base: name=f479a0e5 approach=1be7ea91 purpose=225d3823 description=a276e4eb measures_of_success=7c4ab93d milestones=e643c3dd limitations=e8950b9b application_question=68b677ec milestones_sentence=2274610b specializes=585c7005 -->
+<!-- esoi-base: name=f479a0e5 approach=1be7ea91 purpose=225d3823 description=a276e4eb measures_of_success=7c4ab93d milestones=e643c3dd limitations=e8950b9b application_question=68b677ec specializes=585c7005 milestones_sentence=2274610b -->
 
 > No implementation is selected yet.
+
+> Inherited, and not written here: knowledge, parameters from measure-by-perspective.
 
 **Name:** Measure likelihood calibration
 
@@ -198,7 +202,7 @@
 
 ### outcome-observation
 
-<!-- esoi-base: name=57c4d212 approach=f4cf95f4 purpose=bfa49b72 description=7f0b8d35 out_of_scope=6db0691e measures_of_success=71f7f270 milestones=df8369bd limitations=65fae254 knowledge=ec353d7d parameters=86715cbd inputs=e8a42a2d outputs=8d5945e0 application_question=e15d1af6 problem_ids=511123ad ideal_ids=fe66f66c metric_ids=3fe819ba implementations=d14c45b5 authoritative_metric_id=3fe819ba specializes=623144ea -->
+<!-- esoi-base: name=57c4d212 approach=f4cf95f4 purpose=bfa49b72 description=7f0b8d35 out_of_scope=6db0691e measures_of_success=71f7f270 milestones=df8369bd limitations=65fae254 knowledge=ec353d7d parameters=86715cbd inputs=e8a42a2d outputs=8d5945e0 application_question=e15d1af6 problem_ids=511123ad ideal_ids=fe66f66c metric_ids=3fe819ba implementations=d14c45b5 authoritative_metric_id=3fe819ba -->
 
 > Chosen now: [Later Actions Linked to Each Result](#outcome-observationlinked-actions) (it is the one selected).
 
@@ -244,17 +248,15 @@
 
 **Authoritative metric id:** [metric-outcome-observation](#metric-for-observe-outcomes-of-results)
 
-**Specializes:** evolve-data-model
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Effects, Usage notes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Effects, Usage notes, Specializes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
 ### likelihood-calibration:prior-and-update
 
-<!-- esoi-base: name=716f690e description=8224360b advantages=db171f47 disadvantages=49ff537a solution_id=85355e49 uses_solution_ids=60f0b309 -->
+<!-- esoi-base: name=716f690e description=8224360b advantages=db171f47 disadvantages=49ff537a solution_id=85355e49 uses_solution_ids=187e2b6f -->
 
 **Name:** Stated Prior, Updated on Evidence
 
@@ -268,6 +270,7 @@
 
 **Uses solution ids:**
 - [outcome-observation](#outcome-observation) (Observe outcomes of results)
+- [evolve-without-breaking-dependents](../../../../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents) (Evolve without breaking dependents)
 
 > Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Sub intent.
 
@@ -292,7 +295,7 @@
 
 ### outcome-observation:linked-actions
 
-<!-- esoi-base: name=d7b5d123 description=1f8d7625 advantages=58e82988 disadvantages=d6cbc12a solution_id=60f0b309 -->
+<!-- esoi-base: name=d7b5d123 description=1f8d7625 advantages=58e82988 disadvantages=d6cbc12a solution_id=60f0b309 uses_solution_ids=623144ea -->
 
 **Name:** Later Actions Linked to Each Result
 
@@ -304,7 +307,10 @@
 
 **Solution id:** [outcome-observation](#outcome-observation) (Observe outcomes of results)
 
-> Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Sub intent, Uses solution ids.
+**Uses solution ids:**
+- [evolve-data-model](../../../../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-data-model) (Evolve a data model)
+
+> Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Sub intent.
 
 ## Metrics
 

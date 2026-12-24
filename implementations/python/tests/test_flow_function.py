@@ -106,7 +106,7 @@ def test_outside_a_run_the_function_is_a_plain_function():
 def project(tmp_path, monkeypatch):
     monkeypatch.setenv("ESOI_REUSE_DIR", str(tmp_path / "cache"))
     monkeypatch.delenv("ESOI_ASK_MODEL", raising=False)
-    (tmp_path / "esoi.toml").write_text("records.template_version = 15\n", encoding="utf-8")
+    (tmp_path / "esoi.toml").write_text("records.template_version = 16\n", encoding="utf-8")
     found = config_module.load(tmp_path)
     cfg = found[0] if isinstance(found, tuple) else found
     add_intent.run_cli(cfg, "My life", "I live well.", "key-ann", None, True, say=lambda t: None)

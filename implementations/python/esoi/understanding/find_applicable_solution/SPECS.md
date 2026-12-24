@@ -37,7 +37,7 @@
 
 ### find-applicable-solution
 
-<!-- esoi-base: name=338d6c75 approach=0081bf82 purpose=5700155f description=4615526d out_of_scope=4472b16d measures_of_success=b3b653ea milestones=272712cd limitations=d4f74ce4 parameters=429d2192 inputs=bd091819 outputs=d7dc0408 usage_notes=3cfefce8 application_question=be312d40 problem_ids=807576e2 ideal_ids=6170bc12 metric_ids=849d0454 interface_name=c80ecae5 authoritative_metric_id=849d0454 milestones_sentence=5e09fd84 specializes=06474cab -->
+<!-- esoi-base: name=338d6c75 approach=0081bf82 purpose=5700155f description=4615526d out_of_scope=4472b16d measures_of_success=b3b653ea milestones=272712cd limitations=d4f74ce4 parameters=429d2192 inputs=bd091819 outputs=d7dc0408 usage_notes=3cfefce8 application_question=be312d40 problem_ids=807576e2 ideal_ids=6170bc12 metric_ids=849d0454 interface_name=c80ecae5 authoritative_metric_id=849d0454 milestones_sentence=5e09fd84 -->
 
 > No implementation is selected yet.
 
@@ -83,11 +83,9 @@
 
 **Authoritative metric id:** [metric-find-applicable-solution](#metric-for-find-an-applicable-solution)
 
-**Specializes:** evolve-python-code
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Effects, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Effects, Specializes, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Metrics
 

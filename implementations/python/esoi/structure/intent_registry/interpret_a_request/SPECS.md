@@ -8,7 +8,7 @@
 
 ### interpret-a-request
 
-<!-- esoi-base: name=d58d4e15 approach=1cf52018 purpose=903ffc29 description=1c7a2fac out_of_scope=5b0b2131 measures_of_success=71e486ba milestones=ddd9ee1c parameters=45c21090 inputs=9ef1b1e9 outputs=be1adee7 effects=7536ee86 application_question=e5dc2159 problem_ids=fffaecf2 ideal_ids=82e33341 metric_ids=ac9f14e8 implementations=d8a59809 authoritative_metric_id=ac9f14e8 milestones_sentence=39999155 specializes=06474cab -->
+<!-- esoi-base: name=d58d4e15 approach=1cf52018 purpose=903ffc29 description=1c7a2fac out_of_scope=5b0b2131 measures_of_success=71e486ba milestones=ddd9ee1c parameters=45c21090 inputs=9ef1b1e9 outputs=be1adee7 effects=7536ee86 application_question=e5dc2159 problem_ids=fffaecf2 ideal_ids=82e33341 metric_ids=ac9f14e8 implementations=d8a59809 authoritative_metric_id=ac9f14e8 milestones_sentence=39999155 -->
 
 > Chosen now: [One question with the candidates as commands](#interpret-a-requestquestion-with-commands) (it is the one selected).
 
@@ -62,17 +62,15 @@
 
 **Authoritative metric id:** [metric-interpret-a-request](#metric-for-interpret-a-request)
 
-**Specializes:** evolve-python-code
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Usage notes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Usage notes, Specializes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
 ### interpret-a-request:question-with-commands
 
-<!-- esoi-base: name=709bd679 description=542bd095 advantages=db0696b0 disadvantages=910c42c2 artifacts=ec9fb740 solution_id=73f7580f -->
+<!-- esoi-base: name=709bd679 description=542bd095 advantages=db0696b0 disadvantages=910c42c2 artifacts=ec9fb740 solution_id=73f7580f uses_solution_ids=06474cab -->
 
 **Name:** One question with the candidates as commands
 
@@ -87,7 +85,10 @@
 
 **Solution id:** [interpret-a-request](#interpret-a-request) (Interpret a request)
 
-> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids.
+**Uses solution ids:**
+- [evolve-python-code](../../provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) (Evolve Python code)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
 ## Metrics
 

@@ -9,7 +9,7 @@
 
 ### ui
 
-<!-- esoi-base: name=d2f9133a vision_statement=c0f86f4d opportunities=2c70c6b7 solution_coherence=9f6e9f1c solution_diagram=cfe5f59b implements=1c678717 description=703c91b1 advantages=91c90623 disadvantages=33b65949 artifacts=0dd1f4c8 uses_solution_ids=6e5a79a5 -->
+<!-- esoi-base: name=d2f9133a vision_statement=c0f86f4d opportunities=2c70c6b7 solution_coherence=9f6e9f1c solution_diagram=cfe5f59b implements=1c678717 description=703c91b1 advantages=91c90623 disadvantages=33b65949 artifacts=0dd1f4c8 uses_solution_ids=39eff20c -->
 
 **Name:** ESOI User Interface
 
@@ -43,6 +43,7 @@
 - [optimize-intent](../SPECS.md#optimize-intent) (Optimize intent)
 - [operate-esoi](../SPECS.md#operate-esoi) (Operate ESOI)
 - [skill-distribution](../structure/skill_distribution/SPECS.md#skill-distribution) (Distribute guidance)
+- [evolve-way-of-working](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working) (Evolve a way of working)
 
 > Not filled in (add a line such as `**Definitions:** text` to fill one): Definitions.
 

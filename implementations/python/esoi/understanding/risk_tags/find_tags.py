@@ -1,10 +1,11 @@
-"""Where a tag can be read from: a specification, the specifications it specializes, or the files."""
+"""Where a tag can be read from: a specification, those of what it specializes or applies as an approach, or the files."""
 from __future__ import annotations
 
 import re
 from typing import Iterator, List, Mapping, Sequence
 
 from esoi.structure.intent_registry.fields import parse_tags
+from esoi.structure.intent_registry.tables import is_approach
 from esoi.understanding.risk_tags.interface import Found
 from esoi.understanding.spec_search.standards_nav import Tag, matches
 
@@ -23,7 +24,7 @@ def stated(row: Mapping[str, str]) -> List[str]:
 
 
 def inherited(specifications: Sequence[Mapping[str, str]]) -> Iterator[Found]:
-    return (Found(tag, f"it specializes {row.get('solution_id', '')}, which has it") for row in specifications for tag in stated(row))
+    return (Found(tag, f"it {'applies' if is_approach(row) else 'specializes'} {row.get('solution_id', '')}, which has it") for row in specifications for tag in stated(row))
 
 
 def shown_by(files: Mapping[str, str], table: Mapping[str, Tag]) -> Iterator[Found]:

@@ -18,6 +18,7 @@ Part of [Structure Tools](../README.md)
   - **[Guidance unsafe to share](SPECS.md#prob-skill-cannot-be-reached-safely):** Guidance is maintained where its author works, among what is private, so the copy others receive is incomplete, out of date, or carries what was not meant to be shared.
 - **Ideals:**
   - **[Faithful guidance](SPECS.md#ideal-installable-skill):** Guidance serves when those who apply it hold what its author means now, whole, and nothing the author did not mean for them.
+- **Uses:** [Evolve documentation](../provide_evolvable_approaches/evolvability/SPECS.md#evolve-documentation)
 - **Used by:** [Convey framework guidance](../../standards/the_standard/README.md), [Follow application steps](../../ui/the_steps/README.md), [Apply ESOI in AI behaviour](../../understanding/esoi_for_ai/README.md), [Write specifications](../../understanding/specification_writing/README.md), [Design the framework](../../README.md), [Ensure structure](../../README.md), [Apply the framework](../../README.md)
 - **Entry call:** `esoi.run("skill-distribution", '.')`
 - **Selected implementation:** **[Generated Public Copy](SPECS.md#skill-distributiongenerated-public-copy):** The author lists which files of the source are meant for others and marks any private passage within them. The shared copies are generated from that list, and a verification compares each copy with what the source would generate now and searches it for private terms, paths and addresses before anything is published. The copy is packaged so that receiving it takes one step.
@@ -43,7 +44,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Generated Public Copy](SPECS.md#skill-distributiongenerated-public-copy)** | `skill-distribution:generated-public-copy` | The author lists which files of the source are meant for others and marks any private passage within them. The shared copies are generated from that list, and a verification compares each copy with what the source would generate now and searches it for private terms, paths and addresses before anything is published. The copy is packaged so that receiving it takes one step. | [`interface.py`](interface.py) | selected | none |
+| **[Generated Public Copy](SPECS.md#skill-distributiongenerated-public-copy)** | `skill-distribution:generated-public-copy` | The author lists which files of the source are meant for others and marks any private passage within them. The shared copies are generated from that list, and a verification compares each copy with what the source would generate now and searches it for private terms, paths and addresses before anything is published. The copy is packaged so that receiving it takes one step. | [`interface.py`](interface.py) | selected | [Evolve documentation](../provide_evolvable_approaches/evolvability/SPECS.md#evolve-documentation) |
 | **[Copy Made by Hand](SPECS.md#skill-distributionhand-copied-folder)** | `skill-distribution:hand-copied-folder` | The author copies what is meant for others into a public place, leaves out what is private while copying, so the copy itself is never edited afterwards, and rereads the copy against the source before sharing it, each time the guidance changes. | no code yet |  | none |
 
 ## Metrics

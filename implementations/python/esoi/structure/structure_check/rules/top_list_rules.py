@@ -13,7 +13,7 @@ from pathlib import Path
 from typing import List, Set
 
 from esoi.structure.intent_registry import intents
-from esoi.structure.intent_registry.tables import ids, read_csv
+from esoi.structure.intent_registry.tables import calls, ids, read_csv
 from esoi.structure.structure_check.rules.base import Context, RuleGroup
 
 SUMMARIES = {
@@ -29,7 +29,7 @@ def connected(ctx: Context) -> Set[str]:
     """The solutions something uses or that use something: used by an implementation, implemented by an intent, a metric's measuring solution, or an implementation that uses one."""
     out: Set[str] = set()
     for row in ctx.registry.implementations:
-        used = ids(row.get("uses_solution_ids", ""))
+        used = calls(row)   # applying an approach says how a thing is made, not where it belongs
         out.update(used)
         if used:
             out.add(row.get("solution_id", ""))

@@ -124,6 +124,7 @@ def selected_implementation(config, solution_id: str, loaded: Optional[Any] = No
     """``{id, source, runs, note, by, why}`` for the solution, or None when it is not a solution here."""
     from esoi.structure.intent_registry import intents, registry
     from esoi.optimization.leaderboard import arm_selection
+    from esoi.structure.library_adoption.inheritance import BEST
     if loaded is None:
         with intents.session():
             loaded = registry.load(config)
@@ -141,16 +142,19 @@ def selected_implementation(config, solution_id: str, loaded: Optional[Any] = No
         chosen, source, by, why = override["id"], "override", override["by"], override["why"]
     elif recorded:
         chosen, source = recorded, "specifications"
-    elif ran["name"]:
+    elif ran["name"] and not (row.get(BEST) and same(ran["name"], row[BEST].partition(":")[2])):
         chosen, source = ran["name"], "code"
     elif lead:
         chosen, source = lead, "metric"
+    elif row.get(BEST):
+        chosen, source = row[BEST].partition(":")[2], "inherited"
+        why = row[BEST].partition(":")[0]
     else:
         chosen, source = declared[0] if declared else "", "code"
     runs = ran["name"]
     prefers = lead if lead and not same(lead, chosen) and lead != arm else ""
     note, arm_file, stub = "", "", ""
-    if chosen and not same(chosen, runs):
+    if chosen and source != "inherited" and not same(chosen, runs):
         from esoi.structure.intent_registry.registry import harness_arms
         arms = harness_arms(config, row.get("metric_command", ""))
         if arms:   # the code of a measured arm exists as a file even when the code does not declare it: never say there is no code for that
@@ -182,7 +186,8 @@ def in_words(config, solution_id: str, name: str, loaded) -> bool:
 
 def describe(found: Dict[str, str], solution_id: str) -> str:
     """The one line every command prints."""
-    where = {"override": f"the owner's override ({found['by'] or 'a person'}: {found['why'] or 'reason not given'})", "metric": "the metric's leader", "code": "the code declares it", "specifications": "the specifications record it"}[found["source"]]
+    where = {"override": f"the owner's override ({found['by'] or 'a person'}: {found['why'] or 'reason not given'})", "metric": "the metric's leader", "code": "the code declares it", "specifications": "the specifications record it",
+             "inherited": f"inherited from {found['why']}, whose results are not its own; it holds until this solution selects its own"}[found["source"]]
     if not found["id"]:
         where = "nothing is chosen yet"
     if found["runs"]:

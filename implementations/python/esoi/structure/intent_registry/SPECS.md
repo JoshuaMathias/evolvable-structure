@@ -91,7 +91,7 @@
 
 ### intent-registry
 
-<!-- esoi-base: name=a4ec719f approach=ef1b680e purpose=0a35a751 description=a6b7cb01 out_of_scope=d465f61e measures_of_success=09d9ed0a milestones=02d2f765 knowledge=e39650d1 tags=2cb0e73a parameters=8b3ff609 inputs=d67dea8a outputs=3f950f0c effects=287afa53 usage_notes=c00d6536 application_question=2e180c6b problem_ids=3e2c385b ideal_ids=a7085812 metric_ids=afbdf2e0 interface_name=e4b76294 implementations=3524bbdb selected=5c2cfa6e authoritative_metric_id=6d4135ee ideal_ids_limitations=10647df9 metric_ids_limitations=2b5d54de milestones_sentence=0582a4fc specializes=623144ea -->
+<!-- esoi-base: name=a4ec719f approach=ef1b680e purpose=0a35a751 description=a6b7cb01 out_of_scope=d465f61e measures_of_success=09d9ed0a milestones=02d2f765 knowledge=e39650d1 tags=2cb0e73a parameters=8b3ff609 inputs=d67dea8a outputs=3f950f0c effects=287afa53 usage_notes=c00d6536 application_question=2e180c6b problem_ids=3e2c385b ideal_ids=a7085812 metric_ids=afbdf2e0 interface_name=e4b76294 implementations=3524bbdb selected=5c2cfa6e authoritative_metric_id=6d4135ee ideal_ids_limitations=10647df9 metric_ids_limitations=2b5d54de milestones_sentence=0582a4fc -->
 
 > Chosen now: [Specifications beside What Is Built](#intent-registrybeside_code) (it is the one selected and it leads the metric, 23 of 50 cases).
 
@@ -169,15 +169,13 @@
 
 **Authoritative metric id:** [metric-navigable-records](#metric-for-hold-intent-specifications-navigable-records)
 
-**Specializes:** evolve-data-model
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ### evaluate-a-condition
 
-<!-- esoi-base: name=734c2368 approach=e0738926 purpose=7dc643ec description=da889677 out_of_scope=f6280765 measures_of_success=f65f3fa5 milestones=889025bc parameters=25568368 inputs=083ef848 outputs=01c7685d effects=2df657a8 application_question=425ffe93 problem_ids=b0f89d35 ideal_ids=6170bc12 metric_ids=d3d4b1c6 implementations=1a501a19 authoritative_metric_id=d3d4b1c6 milestones_sentence=ea748ad0 specializes=06474cab -->
+<!-- esoi-base: name=734c2368 approach=e0738926 purpose=7dc643ec description=da889677 out_of_scope=f6280765 measures_of_success=f65f3fa5 milestones=889025bc parameters=25568368 inputs=083ef848 outputs=01c7685d effects=2df657a8 application_question=425ffe93 problem_ids=b0f89d35 ideal_ids=6170bc12 metric_ids=d3d4b1c6 implementations=1a501a19 authoritative_metric_id=d3d4b1c6 milestones_sentence=ea748ad0 -->
 
 > Chosen now: [Allowlisted Python expression](#evaluate-a-conditionallowlisted-python-expression) (it is the one selected).
 
@@ -229,11 +227,9 @@
 
 **Authoritative metric id:** [metric-evaluate-a-condition](#metric-for-evaluate-a-condition)
 
-**Specializes:** evolve-python-code
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Usage notes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Usage notes, Specializes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
@@ -261,7 +257,7 @@
 
 ### intent-registry:beside_code
 
-<!-- esoi-base: name=97ac788c description=0913ee0d advantages=78254483 disadvantages=13b140d2 artifacts=ced6cbe9 solution_id=841740c4 uses_solution_ids=3de3f0b5 -->
+<!-- esoi-base: name=97ac788c description=0913ee0d advantages=78254483 disadvantages=13b140d2 artifacts=ced6cbe9 solution_id=841740c4 uses_solution_ids=e5b72fb7 -->
 
 **Name:** Specifications beside What Is Built
 
@@ -282,6 +278,7 @@
 **Uses solution ids:**
 - [template-sync](template_sync/SPECS.md#template-sync) (Follow the specification template)
 - [specify-from-code](specify_from_code/SPECS.md#specify-from-code) (Derive facts from what is built)
+- [evolve-data-model](../provide_evolvable_approaches/evolvability/SPECS.md#evolve-data-model) (Evolve a data model)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
@@ -325,7 +322,7 @@
 
 ### evaluate-a-condition:allowlisted-python-expression
 
-<!-- esoi-base: name=503e048d description=6ce71ebb advantages=20cc6f51 disadvantages=179ee238 artifacts=f0ae44b7 solution_id=15909672 -->
+<!-- esoi-base: name=503e048d description=6ce71ebb advantages=20cc6f51 disadvantages=179ee238 artifacts=f0ae44b7 solution_id=15909672 uses_solution_ids=06474cab -->
 
 **Name:** Allowlisted Python expression
 
@@ -340,7 +337,10 @@
 
 **Solution id:** [evaluate-a-condition](#evaluate-a-condition) (Evaluate a condition)
 
-> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids.
+**Uses solution ids:**
+- [evolve-python-code](../provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) (Evolve Python code)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
 ## Metrics
 

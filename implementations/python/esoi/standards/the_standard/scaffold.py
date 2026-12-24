@@ -241,14 +241,14 @@ def files_for(package: str, template) -> Dict[str, str]:
     structure = DEFAULT_STRUCTURE_DIR
 
     def sol_cols(extra: List[str]) -> List[str]:
-        return ["solution_id"] + fields(template, "solution", True) + extra
+        return list(dict.fromkeys(["solution_id"] + fields(template, "solution", True) + extra))
 
     solution = record("solution", template, SAMPLE["solution"], solution_id=SOLUTION, problem_ids="greeting-by-hand",
                       ideal_ids="consistent-greeting", metric_ids="greeting-pass-rate", interface_name="greet",
-                      implementations=";".join(IMPLEMENTATIONS), selected=next(iter(IMPLEMENTATIONS)), specializes="@esoi/evolve-python-code")
+                      implementations=";".join(IMPLEMENTATIONS), selected=next(iter(IMPLEMENTATIONS)))
     structure_solution = record("solution", template, STRUCTURE["solution"], solution_id="project-structure",
                                 problem_ids="purpose-unrecorded", ideal_ids="explicit-purpose", metric_ids="structure-coverage",
-                                implementations="esoi-specs", selected="esoi-specs", specializes="@esoi/evolve-way-of-working")
+                                implementations="esoi-specs", selected="esoi-specs")
     # A metric is carried out by a solution: its name, purpose and limitations are the measuring solution's (the template's metric note), the metric keeps the rest.
     def measuring_solution(metric_id: str, measured: str, sample: Dict[str, str]) -> Dict[str, str]:
         mid = "measure-" + metric_id
@@ -263,18 +263,18 @@ def files_for(package: str, template) -> Dict[str, str]:
     # The single solution at the top: why the project exists is the project's own, so every cell is left for it to write
     # and `esoi check` reports each one. Its implementation builds on the project's other solutions.
     purpose_solution = record("solution", template, {}, solution_id=PURPOSE, implementations="the-project;by-hand",
-                              selected="the-project", interface_name="purpose", specializes="@esoi/evolve-without-breaking-dependents")
+                              selected="the-project", interface_name="purpose")
     impl_rows = []
     for ident, (name, description, advantages, disadvantages) in IMPLEMENTATIONS.items():
         impl_rows.append(record("implementation", template, dict(name=name, description=description, advantages=advantages,
-                                disadvantages=disadvantages), implementation_id=f"{SOLUTION}:{ident}", solution_id=SOLUTION, artifacts=f"{package}/greet.py"))
+                                disadvantages=disadvantages), implementation_id=f"{SOLUTION}:{ident}", solution_id=SOLUTION, artifacts=f"{package}/greet.py", uses_solution_ids="@esoi/evolve-python-code"))
     impl_rows.append(record("implementation", template, dict(name="Specifications and checks with esoi", description="The project's intent specifications, checked and selected by metric with esoi, plus the solutions of this project.",
                                                              advantages="Reuses the generic esoi solutions instead of building them again.",
                                                              disadvantages="Depends on esoi; no rival has been compared yet.", artifacts="The intent specifications of this project and the checks that read them"),
                             implementation_id="project-structure:esoi-specs", solution_id="project-structure",
-                            uses_solution_ids="@esoi/structure-check"))
+                            uses_solution_ids="@esoi/structure-check;@esoi/evolve-way-of-working"))
     impl_rows.append(record("implementation", template, {}, implementation_id=f"{PURPOSE}:the-project", solution_id=PURPOSE,
-                            artifacts=f"{package}/greet.py", uses_solution_ids=f"{SOLUTION};project-structure"))
+                            artifacts=f"{package}/greet.py", uses_solution_ids=f"{SOLUTION};project-structure;@esoi/evolve-without-breaking-dependents"))
     impl_rows.append(record("implementation", template, dict(name="Greet by hand", description="Each person writing a greeting types it themselves.",
                                                              advantages="Needs no code.", disadvantages="Greetings come out different every time."),
                             implementation_id=f"{PURPOSE}:by-hand", solution_id=PURPOSE))

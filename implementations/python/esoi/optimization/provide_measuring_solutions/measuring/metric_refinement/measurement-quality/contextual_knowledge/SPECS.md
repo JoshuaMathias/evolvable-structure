@@ -8,7 +8,7 @@
 
 ### contextual-knowledge
 
-<!-- esoi-base: name=f6edec36 approach=e6464fb4 purpose=aa7c195b description=012d1c50 out_of_scope=1db87ea3 measures_of_success=a819c911 milestones=30bc208d knowledge=dfe8c8db parameters=eb942419 inputs=22b15ef5 outputs=57b22616 application_question=1fd9e232 problem_ids=af20471b ideal_ids=7260319a metric_ids=c633076f interface_name=e0f89587 implementations=da717c0c selected=da717c0c parent_problem_ids=97efeebd authoritative_metric_id=c633076f specializes=623144ea -->
+<!-- esoi-base: name=f6edec36 approach=e6464fb4 purpose=aa7c195b description=012d1c50 out_of_scope=1db87ea3 measures_of_success=a819c911 milestones=30bc208d knowledge=dfe8c8db parameters=eb942419 inputs=22b15ef5 outputs=57b22616 application_question=1fd9e232 problem_ids=af20471b ideal_ids=7260319a metric_ids=c633076f interface_name=e0f89587 implementations=da717c0c selected=da717c0c parent_problem_ids=97efeebd authoritative_metric_id=c633076f -->
 
 > Chosen now: [A Context Column in knowledge.csv](#contextual-knowledgecontext-field) (it is the one selected).
 
@@ -63,17 +63,15 @@
 
 **Authoritative metric id:** [metric-contextual-knowledge](#metric-for-hold-knowledge-in-context)
 
-**Specializes:** evolve-data-model
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Effects, Usage notes, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Effects, Usage notes, Specializes, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
 ### contextual-knowledge:context-field
 
-<!-- esoi-base: name=4830b18c description=36eb7eab advantages=63ff8daf disadvantages=69365624 solution_id=0e0a0a4e -->
+<!-- esoi-base: name=4830b18c description=36eb7eab advantages=63ff8daf disadvantages=69365624 solution_id=0e0a0a4e uses_solution_ids=623144ea -->
 
 **Name:** A Context Column in knowledge.csv
 
@@ -85,7 +83,10 @@
 
 **Solution id:** [contextual-knowledge](#contextual-knowledge) (Hold knowledge in context)
 
-> Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Sub intent, Uses solution ids.
+**Uses solution ids:**
+- [evolve-data-model](../../../../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-data-model) (Evolve a data model)
+
+> Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Sub intent.
 
 ## Metrics
 

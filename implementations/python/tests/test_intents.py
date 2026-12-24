@@ -78,9 +78,9 @@ def test_the_scaffold_leaves_the_top_intent_and_the_top_solution_to_the_project(
 
 def test_the_scaffold_has_a_top_solution_whose_implementation_builds_on_the_others(cfg):
     rows = {r["implementation_id"]: r for r in tables.read_csv(cfg.structure / "implementations.csv")}
-    assert set(tables.ids(rows["project-purpose:the-project"]["uses_solution_ids"])) == {"greet-a-person", "project-structure"}
+    assert set(tables.ids(rows["project-purpose:the-project"]["uses_solution_ids"])) == {"greet-a-person", "project-structure", "@esoi/evolve-without-breaking-dependents"}
     structure = rows["project-structure:esoi-specs"]["uses_solution_ids"]
-    assert structure == "@esoi/structure-check"   # the structure is one solution inside the top intent, not the top
+    assert structure == "@esoi/structure-check;@esoi/evolve-way-of-working"   # the structure is one solution inside the top intent, not the top
 
 
 def test_a_cross_project_use_must_be_written_with_a_project_id(cfg):

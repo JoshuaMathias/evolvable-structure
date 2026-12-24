@@ -25,6 +25,7 @@ Part of [ESOI Standards](../README.md)
   - **[Framework bound to its author](../the_standard/SPECS.md#prob-others-cannot-adopt):** ESOI is applied as its author intends only by those the author has taught, because what is written about it does not suffice alone.
 - **Ideals:**
   - **[Understood intent](../../SPECS.md#ideal-explicit-intent):** An intention is fulfilled only to the degree that it is understood by those who carry it out, and it is understood only where its specification is precise, efficient and clear together.
+- **Uses:** [Evolve documentation](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-documentation)
 - **Used by:** [Convey framework guidance](../the_standard/README.md), [Design the framework](../../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[The Author's SKILL.md](SPECS.md#instruct-as-authorauthors-skill-file):** One file, SKILL.md of the author's skill folder, written by the author alone and superseding every AI-written instruction. Every other instruction file (principle files, guides, the public copy in this library, copies in projects) is written or improved by AI from it, and AI proposes changes to SKILL.md as exact wording for the author to accept.
@@ -48,7 +49,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[The Author's SKILL.md](SPECS.md#instruct-as-authorauthors-skill-file)** | `instruct-as-author:authors-skill-file` | One file, SKILL.md of the author's skill folder, written by the author alone and superseding every AI-written instruction. Every other instruction file (principle files, guides, the public copy in this library, copies in projects) is written or improved by AI from it, and AI proposes changes to SKILL.md as exact wording for the author to accept. | no code yet | selected | none |
+| **[The Author's SKILL.md](SPECS.md#instruct-as-authorauthors-skill-file)** | `instruct-as-author:authors-skill-file` | One file, SKILL.md of the author's skill folder, written by the author alone and superseding every AI-written instruction. Every other instruction file (principle files, guides, the public copy in this library, copies in projects) is written or improved by AI from it, and AI proposes changes to SKILL.md as exact wording for the author to accept. | no code yet | selected | [Evolve documentation](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-documentation) |
 
 ## Metrics
 

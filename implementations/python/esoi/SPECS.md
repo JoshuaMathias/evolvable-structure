@@ -554,7 +554,7 @@
 
 ### design-framework
 
-<!-- esoi-base: name=974c2288 approach=440f5b63 purpose=fb852522 description=2a7ab249 out_of_scope=ee20659a measures_of_success=883f48f0 milestones=7243dc0c tags=7f0bd032 parameters=63648586 inputs=a21fef4e outputs=c89116aa application_question=0c00ac78 problem_ids=4013cee1 ideal_ids=ade3d4a6 metric_ids=e135ac0f interface_name=b9a13629 implementations=0b21aadd selected=0b21aadd authoritative_metric_id=e135ac0f milestones_sentence=9e071dfd specializes=29492f16 -->
+<!-- esoi-base: name=974c2288 approach=440f5b63 purpose=fb852522 description=2a7ab249 out_of_scope=ee20659a measures_of_success=883f48f0 milestones=7243dc0c tags=7f0bd032 parameters=63648586 inputs=a21fef4e outputs=c89116aa application_question=0c00ac78 problem_ids=4013cee1 ideal_ids=ade3d4a6 metric_ids=e135ac0f interface_name=b9a13629 implementations=0b21aadd selected=0b21aadd authoritative_metric_id=e135ac0f milestones_sentence=9e071dfd -->
 
 > Chosen now: [ESOI Standards](standards/SPECS.md#standards) (it is the one selected).
 
@@ -607,15 +607,13 @@
 
 **Authoritative metric id:** [metric-design-framework-fidelity](#metric-for-design-the-framework)
 
-**Specializes:** evolve-philosophy
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Effects, Usage notes, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Effects, Usage notes, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ### communicate-intent
 
-<!-- esoi-base: name=d7cd76b1 approach=b10eb300 purpose=2acd05aa description=2c4b02c0 out_of_scope=33cafa51 measures_of_success=103f3d59 milestones=583d7864 knowledge=99d1acf6 tags=d60c1c2c parameters=39093f1f inputs=108643a1 outputs=89308945 application_question=f287c05c problem_ids=64813caa ideal_ids=b3d4a189 metric_ids=3e7ef42c interface_name=6bec5244 implementations=04214cad selected=04214cad authoritative_metric_id=14f44a54 metric_ids_limitations=43a45c9f ideal_ids_limitations=45192cc7 milestones_sentence=a40a6048 specializes=053ff53f -->
+<!-- esoi-base: name=d7cd76b1 approach=b10eb300 purpose=2acd05aa description=2c4b02c0 out_of_scope=33cafa51 measures_of_success=103f3d59 milestones=583d7864 knowledge=99d1acf6 tags=d60c1c2c parameters=39093f1f inputs=108643a1 outputs=89308945 application_question=f287c05c problem_ids=64813caa ideal_ids=b3d4a189 metric_ids=3e7ef42c interface_name=6bec5244 implementations=04214cad selected=04214cad authoritative_metric_id=14f44a54 metric_ids_limitations=43a45c9f ideal_ids_limitations=45192cc7 milestones_sentence=a40a6048 -->
 
 > Chosen now: [Pragmatic Understanding](understanding/SPECS.md#understanding) (it is the one selected).
 
@@ -683,15 +681,13 @@
 
 **Authoritative metric id:** [metric-intent-fidelity](#metric-for-communicate-intent-intent-fidelity)
 
-**Specializes:** evolve-documentation
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Effects, Usage notes, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Effects, Usage notes, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ### ensure-structure
 
-<!-- esoi-base: name=e358d7c9 approach=def1789d purpose=5912cbbd description=9d26388c out_of_scope=da440186 measures_of_success=28eb7976 milestones=0568940c knowledge=b3178940 tags=7f0bd032 parameters=96579941 inputs=92937b53 outputs=22532d7a effects=be39aeb8 usage_notes=b616b423 application_question=3d041612 problem_ids=080c9699 ideal_ids=d5f7596d metric_ids=59ef9aff interface_name=624b82ed implementations=9b55ede6 selected=520cdb56 authoritative_metric_id=3845908f metric_ids_limitations=c3982bc4 ideal_ids_limitations=48547ae2 milestones_sentence=04cb5fea specializes=06474cab -->
+<!-- esoi-base: name=e358d7c9 approach=def1789d purpose=5912cbbd description=9d26388c out_of_scope=da440186 measures_of_success=28eb7976 milestones=0568940c knowledge=b3178940 tags=7f0bd032 parameters=96579941 inputs=92937b53 outputs=22532d7a effects=be39aeb8 usage_notes=b616b423 application_question=3d041612 problem_ids=080c9699 ideal_ids=d5f7596d metric_ids=59ef9aff interface_name=624b82ed implementations=9b55ede6 selected=520cdb56 authoritative_metric_id=3845908f metric_ids_limitations=c3982bc4 ideal_ids_limitations=48547ae2 milestones_sentence=04cb5fea -->
 
 > Chosen now: [Structure Tools](structure/SPECS.md#structure) (it is the one selected).
 
@@ -767,15 +763,13 @@
 
 **Authoritative metric id:** [metric-evolvability](#metric-for-ensure-structure-evolvability)
 
-**Specializes:** evolve-python-code
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ### optimize-intent
 
-<!-- esoi-base: name=73221520 approach=1fb09786 purpose=9b4a516c description=6b0dfccd out_of_scope=f3cb85bb measures_of_success=020ca4fe milestones=a7fde76b knowledge=f50d8cb0 tags=5bcba984 parameters=6e268d11 inputs=96786f52 outputs=bce5ed14 effects=224033b9 application_question=ac7393a8 problem_ids=8db30cca ideal_ids=c43ff6c8 metric_ids=31632b05 interface_name=18cdfeaa implementations=be92e94a selected=be92e94a authoritative_metric_id=31632b05 milestones_sentence=11e424b3 specializes=5048992d -->
+<!-- esoi-base: name=73221520 approach=1fb09786 purpose=9b4a516c description=6b0dfccd out_of_scope=f3cb85bb measures_of_success=020ca4fe milestones=a7fde76b knowledge=f50d8cb0 tags=5bcba984 parameters=6e268d11 inputs=96786f52 outputs=bce5ed14 effects=224033b9 application_question=ac7393a8 problem_ids=8db30cca ideal_ids=c43ff6c8 metric_ids=31632b05 interface_name=18cdfeaa implementations=be92e94a selected=be92e94a authoritative_metric_id=31632b05 milestones_sentence=11e424b3 -->
 
 > Chosen now: [Pragmatic Optimization](optimization/SPECS.md#optimization) (it is the one selected).
 
@@ -843,15 +837,13 @@
 
 **Authoritative metric id:** [metric-intent-owner-value-efficiency](#metric-for-optimize-intent)
 
-**Specializes:** evolve-way-of-working
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Usage notes, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Usage notes, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ### operate-esoi
 
-<!-- esoi-base: name=195fdbe2 approach=f5d0a861 purpose=7b308d9c description=0bf15a8d out_of_scope=c38d7317 measures_of_success=b897bbdc milestones=42e98a9c knowledge=80a0fe05 tags=c48320b0 parameters=53239f58 inputs=1062ae85 outputs=f9a3db1d effects=770a1482 problem_ids=c96d5a96 ideal_ids=31cf60cb metric_ids=91b1ec72 interface_name=b395bf01 implementations=d92c6a81 selected=d92c6a81 authoritative_metric_id=91b1ec72 metric_ids_limitations=852a942d ideal_ids_limitations=cfc3682d milestones_sentence=a98616e2 specializes=06474cab -->
+<!-- esoi-base: name=195fdbe2 approach=f5d0a861 purpose=7b308d9c description=0bf15a8d out_of_scope=c38d7317 measures_of_success=b897bbdc milestones=42e98a9c knowledge=80a0fe05 tags=c48320b0 parameters=53239f58 inputs=1062ae85 outputs=f9a3db1d effects=770a1482 problem_ids=c96d5a96 ideal_ids=31cf60cb metric_ids=91b1ec72 interface_name=b395bf01 implementations=d92c6a81 selected=d92c6a81 authoritative_metric_id=91b1ec72 metric_ids_limitations=852a942d ideal_ids_limitations=cfc3682d milestones_sentence=a98616e2 -->
 
 > Chosen now: [ESOI Runtime](runtime/SPECS.md#runtime) (it is the one selected).
 
@@ -917,15 +909,13 @@
 
 **Authoritative metric id:** [metric-contribution-reach](#metric-for-operate-esoi)
 
-**Specializes:** evolve-python-code
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Usage notes, Application question, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Usage notes, Application question, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ### apply-framework
 
-<!-- esoi-base: name=3ce9e407 approach=db563e9e purpose=054b52b5 description=992b1a47 out_of_scope=ac6f6f53 measures_of_success=883b8ad4 milestones=cf15327b knowledge=5881d246 tags=7f0bd032 parameters=36ec7d7e inputs=d2fd3dc2 outputs=0ec22664 effects=723b0d0f usage_notes=c9e60486 problem_ids=9631c403 ideal_ids=1d98189b metric_ids=ecbae8f8 interface_name=77bca628 implementations=1a4e1548 selected=d3ef7de5 authoritative_metric_id=b1f8e4ae metric_ids_limitations=6539bfd6 ideal_ids_limitations=ee6231cd milestones_sentence=17095c13 specializes=5048992d -->
+<!-- esoi-base: name=3ce9e407 approach=db563e9e purpose=054b52b5 description=992b1a47 out_of_scope=ac6f6f53 measures_of_success=883b8ad4 milestones=cf15327b knowledge=5881d246 tags=7f0bd032 parameters=36ec7d7e inputs=d2fd3dc2 outputs=0ec22664 effects=723b0d0f usage_notes=c9e60486 problem_ids=9631c403 ideal_ids=1d98189b metric_ids=ecbae8f8 interface_name=77bca628 implementations=1a4e1548 selected=d3ef7de5 authoritative_metric_id=b1f8e4ae metric_ids_limitations=6539bfd6 ideal_ids_limitations=ee6231cd milestones_sentence=17095c13 -->
 
 > Chosen now: [ESOI User Interface](ui/SPECS.md#ui) (it is the one selected).
 
@@ -993,11 +983,9 @@
 
 **Authoritative metric id:** [metric-understand-next-focus](optimization/keep_metric_record/SPECS.md#metric-for-understand-next-focus)
 
-**Specializes:** evolve-way-of-working
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Application question, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Application question, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 

@@ -43,7 +43,7 @@ Each solution as a function call: inputs by position, parameters by name, output
 
 ```python
 result_probability, calibration_error = likelihood_calibration(recorded_results, recorded_outcomes, owner_judgements, public_evidence, metric=metric, outcome_definition=outcome_definition, prior=prior)
-measure_likelihood_calibration()
+measure_likelihood_calibration(perspective=perspective, holder=holder)
 outcome_class, share_replaced, amount_added = outcome_observation(results, later_actions, result_types=result_types, counted_actions=counted_actions, edit_unit=edit_unit, window=window, privacy_terms=privacy_terms)
 ```
 
@@ -69,13 +69,15 @@ outcome_class, share_replaced, amount_added = outcome_observation(results, later
 
 **Out of scope:** Choosing what a solution's role is (the intent owner's), and the cascade's decision rule for switching implementations (the parent intent's cascading comparison), which reads these probabilities.
 
+**Inherited:** limitations from measure-by-perspective
+
 - **Problems:**
   - **[Results that are not likelihoods](SPECS.md#prob-result-not-a-likelihood):** A metric reports a score (weighted levels, a pass rate, a rank) and treats it as a likelihood without the science that would make it one: it is never checked against how often solutions with that result went on to fulfill their role, it carries no stated uncertainty from sample size, chance or correlated cases, and it ignores the base rate of success, so 0.75 on one metric and 0.75 on another do not mean the same chance.
   - **[One measurement decides](../../../../../SPECS.md#prob-one-run-decides-a-ranking):** A single measurement decides which implementation is best, although repeated measurements of the same implementation differ by chance.
 - **Ideals:**
   - **[Calibrated likelihood](SPECS.md#ideal-calibrated-likelihood):** A metric's result is a probability in the statistical sense: of the solutions given a result of 0.75, about three in four fulfill their role, and every result carries its uncertainty.
   - **[Role reflected](../SPECS.md#ideal-role-reflected):** What a metric reports is the chance that the solution does the job its intent assigns it, and not a quantity that merely goes with it.
-- **Uses:** [Observe outcomes of results](SPECS.md#outcome-observation)
+- **Uses:** [Observe outcomes of results](SPECS.md#outcome-observation), [Evolve without breaking dependents](../../../../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents)
 - **Used by:** [Rate a measure's specification](../measure_rating/README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[Stated Prior, Updated on Evidence](SPECS.md#likelihood-calibrationprior-and-update):** Each level of a scale states the probability it stands for and where that comes from (a base rate, public evidence, or the owner's judgement), and the probability is updated as results and outcomes are recorded (a Beta-binomial update per level), with an interval. Selected because: it works from the first rating, when outcomes are still few.
@@ -104,6 +106,8 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Application question:** Which outcome shows, later, that the solution fulfilled its role, and how many outcomes are recorded beside the results?
 
+**Inherited:** knowledge, parameters from measure-by-perspective
+
 - **Used by:** [Rate a measure's specification](../measure_rating/README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
@@ -123,6 +127,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - **Ideals:**
   - **[Calibrated likelihood](SPECS.md#ideal-calibrated-likelihood):** A metric's result is a probability in the statistical sense: of the solutions given a result of 0.75, about three in four fulfill their role, and every result carries its uncertainty.
   - **[Role reflected](../SPECS.md#ideal-role-reflected):** What a metric reports is the chance that the solution does the job its intent assigns it, and not a quantity that merely goes with it.
+- **Uses:** [Evolve a data model](../../../../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-data-model)
 - **Used by:** [Calibrate likelihoods](SPECS.md#likelihood-calibration), [Rate a measure's specification](../measure_rating/README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[Later Actions Linked to Each Result](SPECS.md#outcome-observationlinked-actions):** Not yet built. Each result is linked to the person's next actions on it within the metric's window and classified as kept, edited, undone or asked again; the outcomes feed likelihood calibration.

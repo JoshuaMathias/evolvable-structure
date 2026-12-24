@@ -2,7 +2,7 @@
 
 Read this when you write or review the fields of an intent, a problem, an ideal, a solution, an implementation or a metric (its cascading conditionals included). For each field: the template's prompt, then the example its author went through field by field and confirmed. The examples are ESOI's own specifications (so they stay neutral), copied from the ESOI repository's `docs/reference/field-examples.md`, which is generated from them; refresh this file from that page with `esoi skill refresh-examples --source <this skill's folder>`. The examples show a level of care to match, not a length or a number of sentences to copy: how long a one-liner should be is decided by the specification quality metric, and only an approach is best kept to one sentence of careful structure.
 
-## Intent: Evolvable Structure that Optimizes Intent (ESOI) (`esoi`)
+## Implementation: Evolvable Structure that Optimizes Intent (ESOI) (`esoi`)
 
 ### Name
 
@@ -14,11 +14,11 @@ _Prompt: What is a specific phrase which distinguishes the topic of the intent f
 
 _Prompt: What is this intent manifesting in present tense? e.g. "I am ..." or "The world is ..." Any subject and verb can be used. (One-liner: it is shown next to the name wherever specifications are listed. It is not always one sentence nor always more than one, as a mission or vision statement is sometimes more than one sentence; the specification quality metric decides.)_
 
-> A design framework for pragmatic understanding serves as a root structure to operationalize human intentions and scale the impact of contributions.
+> A design framework for pragmatic understanding serves as a root structure to operationalize human intentions and scale the value of contributions.
 
 <details><summary>What it replaced</summary>
 
-> Every intention is operationalized as an evolvable structure that optimizes the fulfilling of that intent.
+> A design framework for pragmatic understanding serves as a root structure to operationalize human intentions and scale the impact of contributions.
 
 </details>
 
@@ -50,43 +50,19 @@ _Prompt: What information about the intent's creator or current owner, could inf
 
 _Prompt: What is a paragraph which describes how all the intent's solutions fit together to accomplish the intent's vision statement?_
 
-> Framework application establishes the framework as the root structure of an intent by putting each of the other four solutions in place, after which the four work with each other directly. It begins with the intent in its owner's words, which Pragmatic understanding turns into an intent specification that others can act on as the owner would. It places that specification, and what is built toward it, in the network of Evolvable structure, where everything implemented has a purpose and the next priority is clear. It gives each solution an authoritative metric through Pragmatic optimization, which determines the best implementation of each and so raises the value of every contribution. It connects those who depend on each solution through Adaptable operation, which puts the selected implementation to use for all of them and so extends the reach of every contribution. Understanding writes, finds and corrects specifications in the network that structure holds, has its own ways of specifying compared by optimization, and receives the best of them through operation. Structure is kept readable and correctable for people by understanding, verifies each metric's tiers and results as optimization reads them, and through operation both verifies each selection and receives the best implementation of its own solutions. Optimization reads each solution, its implementations and its metric from structure, measures every alternative as operation would serve it, and finds through understanding the specifications that a piece of work concerns. Operation reads each solution's selection from structure and lets a dependent verify a newly selected implementation on its own metric through optimization; it draws nothing from understanding directly. An intention that is understood and held in a root structure is operationalized, and the value of each contribution multiplied by its reach is the impact that the vision scales; because the next priority and the measure of better are both specified, an intent owner sees the whole continue to progress with little of their input.
+> Apply the framework walks an intent owner from where they are to a sufficient specification, and puts the other five solutions to work along the way. It starts from Design the framework, which establishes the framework's design decisions in its author's own words. Apply the framework takes the owner's words through Communicate intent, which turns them into an intent specification that those who carry out the intent can act on as the owner would. It places that specification, and what is built toward it, in the structure that Ensure structure keeps, where everything built serves a solution and the next priority is clear. Apply the framework gives each solution an authoritative metric through Optimize intent, which determines the best implementation of each and so scales the value of every contribution. Apply the framework connects every dependent through Operate ESOI, which serves the selected implementation to everyone who depends on its solution, so each improvement reaches them without their doing anything. Because the next priority and the measure of better are both specified, an owner sees the whole keep progressing with little of their input.
 
 ### Solution diagram (optional)
 
 _Prompt: How are solutions connected in the intent's implementation, what is transferred in each edge, and in what direction?_
 
-```mermaid
-flowchart LR
-    A["Framework application"];
-    U["Pragmatic understanding"];
-    S["Evolvable structure"];
-    O["Pragmatic optimization"];
-    R["Adaptable operation"];
-    U -->|"An intent specification that others can act on as the owner would"| A;
-    S -->|"The network in which everything implemented has a purpose and the next priority is clear"| A;
-    O -->|"The best implementation of each solution, determined by its authoritative metric"| A;
-    R -->|"The selected implementation, put to use for all who depend on its solution"| A;
-    S -->|"The network in which specifications are written, found and corrected"| U;
-    O -->|"The comparison of understanding's own ways of specifying"| U;
-    R -->|"The best implementation of each of understanding's own solutions"| U;
-    U -->|"The readable form of the network, and the corrections people make to it"| S;
-    O -->|"Each metric's tiers and results, to be verified"| S;
-    R -->|"Each selection as it resolves, and the best implementation of each of structure's own solutions"| S;
-    S -->|"Each solution, its implementations and its metric"| O;
-    R -->|"Each alternative, served as it would be used, to be measured"| O;
-    U -->|"The specifications that a piece of work concerns"| O;
-    S -->|"Each solution's selection"| R;
-    O -->|"Verification of a newly selected implementation on a dependent's own metric"| R
-```
+> flowchart LR; n0["Apply the framework"]; n1["Design the framework"]; n2["Communicate intent"]; n3["Ensure structure"]; n4["Optimize intent"]; n5["Operate ESOI"]; n1 -->|"The framework's design decisions, in its author's own words"| n0; n2 -->|"An intent specification that others can act on as the owner would"| n0; n3 -->|"The network in which everything built serves a solution and the next priority is clear"| n0; n4 -->|"The best implementation of each solution, determined by its authoritative metric"| n0; n5 -->|"The selected implementation, served to all who depend on its solution"| n0
 
-<details><summary>Raw text</summary>
+### Definitions (optional)
 
-```text
-flowchart LR; A["Framework application"]; U["Pragmatic understanding"]; S["Evolvable structure"]; O["Pragmatic optimization"]; R["Adaptable operation"]; U -->|"An intent specification that others can act on as the owner would"| A; S -->|"The network in which everything implemented has a purpose and the next priority is clear"| A; O -->|"The best implementation of each solution, determined by its authoritative metric"| A; R -->|"The selected implementation, put to use for all who depend on its solution"| A; S -->|"The network in which specifications are written, found and corrected"| U; O -->|"The comparison of understanding's own ways of specifying"| U; R -->|"The best implementation of each of understanding's own solutions"| U; U -->|"The readable form of the network, and the corrections people make to it"| S; O -->|"Each metric's tiers and results, to be verified"| S; R -->|"Each selection as it resolves, and the best implementation of each of structure's own solutions"| S; S -->|"Each solution, its implementations and its metric"| O; R -->|"Each alternative, served as it would be used, to be measured"| O; U -->|"The specifications that a piece of work concerns"| O; S -->|"Each solution's selection"| R; O -->|"Verification of a newly selected implementation on a dependent's own metric"| R
-```
+_Prompt: As an intent implements design choices, it may bring in terms that the rest of its specs use. Definitions from parent intents are inherited automatically. Terms are ordered by when they first appear in the intent's fields, including its implementation fields and the specs directly contained by the intent (not implementations of its solutions). Name: The term. Intended meaning: What the term means for the intent. External definition: External definition of the same word(s) that most closely matches the intended meaning. For multi-word terms, prefer to match multiple words but matching on a single word may suffice. References: APA-formatted reference, including URL where available. This is a list, in case multiple definitions are used to cover multiple words or to capture all the intended meaning._
 
-</details>
+_(this example leaves it empty)_
 
 ## Problem: Best alternative unknown (`prob-best-alternative-unknown`)
 
@@ -137,6 +113,12 @@ _Prompt: Why does this problem matter and what is the size or degree of impact?_
 Lesson: Significance states the degree of harm, across its range where there are two ways to fail, not an anecdote.
 
 </details>
+
+### Context (optional)
+
+_Prompt: What real world signals suggest that the problem is present, and when? This can be a list of many items, with time the context occurred, and may reference relevant text from the intent background._
+
+_(this example leaves it empty)_
 
 ### Impediment (optional)
 
@@ -204,7 +186,7 @@ Lesson: An ideal's principle states a foundational truth or value descriptively.
 
 ### State description
 
-_Prompt: Use descriptive language to capture what the intent owner notices once the ideal is reached, with their feelings implied by word choice so the reader can step inside the experience._
+_Prompt: Use descriptive language to capture what the intent owner notices once the ideal is reached, with their feelings implied by word choice so the reader can step inside the experience. This is embodied writing._
 
 > I see a complex system of moving gears in front of me, segmented into connected components of smaller gear systems. At the center is a component labeled metric, and all other components are solutions. A drive gear in the center of the metric component moves the whole system. I notice that outer edges of the metric's gear system are causing a connecting gear between the metric and a solution to get stuck, and I can easily slide gears around and change their speed and size. I change configurations of the metric's gears until it doesn't cause gears connecting components to get stuck. Then I notice I can move around components and create or remove components, and some solutions are built of connecting components surrounding an inner metric. I notice some gears in solutions that aren't making a difference and make changes to the gears to improve their contribution to the overall system. Then I find my perspective zooming out until I see the gear system inside a heart, and then zoom out further to see a body of connected gear components. I realize it's my own body.
 
@@ -228,13 +210,13 @@ _Prompt: How would you know this ideal is reached? Note: These inform metrics of
 
 </details>
 
-## Solution: Pragmatic optimization (`esoi-optimization`)
+## Solution: Optimize intent (`optimize-intent`)
 
 ### Name
 
-_Prompt: What's a name that describes the type of solution it is?_
+_Prompt: What's a name that describes the type of solution it is? Use a verb phrase so someone applying this knows what they're doing (not what the author of the solution is doing)._
 
-> Pragmatic optimization
+> Optimize intent
 
 <details><summary>What it replaced</summary>
 
@@ -242,21 +224,21 @@ _Prompt: What's a name that describes the type of solution it is?_
 
 </details>
 
-### Description
+### Approach
 
-_Prompt: What is the solution's unique value proposition, which justifies its existence? (Consider how it differs from other solutions, without explicitly stating anything about other solutions)_
+_Prompt: An inspiring sentence and normative principle which clarifies how the solution solves problems, which applies to every implementation. This is also the solution's human-readable strategy statement. Start with a verb and name no actor (worded in command form like a responsibility). (One-liner: it is shown next to the name wherever specifications are listed. It is not always one sentence nor always more than one, as a mission or vision statement is sometimes more than one sentence; the specification quality metric decides. For an approach, it helps to limit it to one sentence, with careful sentence structure and word choice that summarize the strategy in one coherent flow.)_
 
-> Scaling value is achieved through optimizing solutions based on one holistic, authoritative metric per solution. A solution represents a strategic container of improvement; those who depend on the solution trust the interface while implementations inside a solution improve or change to raise scores on the solution's metric. Whichever implementation has the best metric value is automatically selected as the current best, and those who depend on the solution by default benefit from it. A solution's components are not implementations playing different roles at once: They are solutions within a single implementation, which is a sub-intent. Exploration of alternatives is informed through the systematic diversity of consideration and perspective. Metrics use tiers of cascading conditionals to lower cost while exploring and improve metric approaches over time. Reusability of metrics is achieved through metrics also being solutions as part of a metric intent hierarchy separate from the intent of the solution it's used for, and an authoritative metric often combines multiple metrics. Because optimizing on a metric makes implementations converge, every solution's authoritative metric differs from every other's, though the difference may lie only in the parameters of a shared metric solution. Automation supports all of these points.
+> Establish structure that optimizes a metric's representation of the intent owner and then optimizes the operation of the intent through the metric.
 
 <details><summary>What it replaced</summary>
 
-> Scaling value is achieved through optimizing solutions based on one holistic, authoritative metric per solution. A solution represents a strategic container of improvement; those who depend on the solution trust the interface while implementations inside a solution improve or change to raise scores on the solution's metric. Whichever implementation has the best metric value is automatically selected as the current best, and those who depend on the solution by default benefit from it. Components within a solution are solutions within an implementation that is a sub-intent, not different implementations playing different roles at the same time. Exploration of alternatives is informed through the systematic diversity of consideration and perspective. Metrics use tiers of cascading conditionals to lower cost while exploring and improve metric approaches over time. Reusability of metrics is achieved through metrics also being solutions as part of a metric intent hierarchy separate from the intent of the solution it's used for, and an authoritative metric often combines multiple metrics; since metrics result in convergence, all solutions differ in authoritative metric, but this difference can be through parameters of the same metric solution. ESOI's library of tools supports the automation of all of these points.
+> Establish structure that optimizes a metric's representation of the intent owner, leverages metrics to improve implementations, and prioritizes real world value through immediate improvement and a pragmatic balance of exploration vs intention.
 
 </details>
 
 ### Purpose
 
-_Prompt: An inspiring sentence which clarifies the niche of utility that the solution serves without enumerating use cases. Start with a verb and name who or what it serves where relevant._
+_Prompt: An inspiring sentence which clarifies the niche of utility that the solution serves without enumerating use cases. Start with a verb and name who or what it serves where relevant. This implicitly clarifies scope relative to other solutions in the same intent. Note: If purpose and approach sound like rephrasings of each other, then the purpose statement should likely be reworded: why did you choose this approach?_
 
 > Scale the value of the intent owner's contributions.
 
@@ -268,15 +250,15 @@ Lesson: A solution's purpose is short: a verb, and who or what is served.
 
 </details>
 
-### Approach
+### Description
 
-_Prompt: An inspiring sentence and normative principle which clarifies how the solution solves problems, which applies to every implementation. This is also the solution's human-readable strategy statement. Start with a verb and name no actor (worded in command form like a responsibility). (One-liner: it is shown next to the name wherever specifications are listed. It is not always one sentence nor always more than one, as a mission or vision statement is sometimes more than one sentence; the specification quality metric decides. For an approach, it helps to limit it to one sentence, with careful sentence structure and word choice that summarize the strategy in one coherent flow.)_
+_Prompt: What is the solution's unique value proposition, which justifies its existence? Cover all of its decision decisions. (Consider how it differs from other solutions or potential solutions, without explicitly stating anything about other solutions)_
 
-> Establish structure that optimizes a metric's representation of the intent owner, leverages metrics to improve implementations, and prioritizes real world value through immediate improvement and a pragmatic balance of exploration vs decision.
+> Scaling value is achieved through optimizing solutions based on one holistic, authoritative metric per solution. A solution represents a strategic container of improvement; those who depend on the solution trust the interface while implementations inside a solution improve or change to raise scores on the solution's metric. Whichever implementation has the best metric value is automatically selected as the current best, and those who depend on the solution by default benefit from it. A solution's components are not implementations playing different roles at once: They are solutions within a single implementation, which is a sub-intent. Exploration of alternatives is informed through the systematic diversity of consideration and perspective. Metrics use tiers of cascading conditionals to lower cost while exploring and improve metric approaches over time. Reusability of metrics is achieved through metrics also being solutions as part of a metric intent hierarchy separate from the intent of the solution it's used for, and an authoritative metric often combines multiple metrics. Because optimizing on a metric makes implementations converge, every solution's authoritative metric differs from every other's, though the difference may lie only in the parameters of a shared metric solution. Real world value is prioritized through immediate improvement upon learning and a pragmatic balance of exploration vs decision. Automation supports all of these points. Full policies and connotations for pragmatic optimization are described at ESOI's SKILL.md file.
 
 <details><summary>What it replaced</summary>
 
-> Establish structure that optimizes a metric's representation of the intent owner, leverages metrics to improve implementations, and prioritizes real world value through immediate improvement and a pragmatic balance of exploration vs intention.
+> Scaling value is achieved through optimizing solutions based on one holistic, authoritative metric per solution. A solution represents a strategic container of improvement; those who depend on the solution trust the interface while implementations inside a solution improve or change to raise scores on the solution's metric. Whichever implementation has the best metric value is automatically selected as the current best, and those who depend on the solution by default benefit from it. A solution's components are not implementations playing different roles at once: They are solutions within a single implementation, which is a sub-intent. Exploration of alternatives is informed through the systematic diversity of consideration and perspective. Metrics use tiers of cascading conditionals to lower cost while exploring and improve metric approaches over time. Reusability of metrics is achieved through metrics also being solutions as part of a metric intent hierarchy separate from the intent of the solution it's used for, and an authoritative metric often combines multiple metrics. Because optimizing on a metric makes implementations converge, every solution's authoritative metric differs from every other's, though the difference may lie only in the parameters of a shared metric solution. Automation supports all of these points.
 
 </details>
 
@@ -308,9 +290,9 @@ _Prompt: What would indicate the solution is successful? Measure every aspect of
 
 ### Milestones
 
-_Prompt: What are the solution's priorities in order? Every solution specifies at least one. Each milestone is a value or tier of one or more metrics; this doesn't have to be the authoritative metric directly but it should relate to it. End condition (optional): Condition for the milestone to no longer be a priority (date or other circumstance), at which point it's archived. Met: Whether the milestone has been reached, and when. Target completion time (optional): Planned completion date and time (which other dependent milestones may rely on). May be a date or a specific minute of a date where precision is needed._
+_Prompt: What are the solution's priorities in order? Every solution specifies at least one. Each milestone is either reaching a tier or specific values values of outputs from one or more solutions used by the solution's metric. End condition (optional): Condition for the milestone to no longer be a priority (date or other circumstance), at which point it's archived. Met: Whether the milestone has been reached, and when. Target completion time (optional): Planned completion date and time (which other dependent milestones may rely on). May be a date or a specific minute of a date where precision is needed._
 
-> 1. All of 7 simulated AI intent owners have measurable improvements to the combined efficiency and value of their contributions as a result of ESOI's pragmatic optimization, compared to the best available baselines. 2. All of 7 humans indicate the same, and any previous feedback to the contrary has been addressed and re-evaluated on the same person if available. 3. A formal research study of 30 or more participants finds that the efficiency of human value improves as a result of ESOI compared to top alternative frameworks.
+> simulated-ai-intent [metric=metric-intent-owner-value-efficiency@tier-4] > humans-indicate-same [metric=metric-intent-owner-value-efficiency@tier-5] > formal-research-study [metric=metric-intent-owner-value-efficiency@tier-final]
 
 <details><summary>What it replaced</summary>
 
@@ -318,9 +300,15 @@ _Prompt: What are the solution's priorities in order? Every solution specifies a
 
 </details>
 
+### Limitations (optional)
+
+_Prompt: What are inherent limitations of the solution's approach to achieve its purpose?_
+
+_(this example leaves it empty)_
+
 ### Knowledge (optional)
 
-_Prompt: What knowledge informs the solution's definition or implementations? This can be a list of many items, including chosen assumptions, best guesses, evidence, theories, or perspectives which inform the solution or its implementations._
+_Prompt: What knowledge informs the solution's definition or implementations? This can be a list of many items, including chosen assumptions, best guesses, evidence, theories, or perspectives which inform the solution or its implementations. This includes feedback associated with specific versions of implementations._
 
 - Whether to keep exploring alternatives or act on the best known one is a trade-off with a mathematical treatment, so the balance can be reasoned about instead of guessed. _(theory; Exploration versus exploitation in multi-armed bandits: Robbins 1952; Sutton and Barto, Reinforcement Learning, 2018)_
 - A measurement is worth running only when what it could change in the decision is worth more than it costs. _(theory; Value of information: Howard, Information Value Theory, 1966)_
@@ -342,13 +330,11 @@ _Prompt: What classifications may be necessary to avoid risk? Risk Addressed: Ev
 
 ### Parameters (optional)
 
-_Prompt: Parameters_
+_Prompt: What is chosen when incorporating the solution to a new structure? Specify for each: name, decision (explanatory phrase)_
 
-> The lowest tiers of solution metrics that determine switching to the best implementations.
+> switching_tier (The lowest tiers of solution metrics that determine switching to the best implementations.)
 
 <details><summary>What it replaced</summary>
-
-> The metric and its tiers for each solution.
 
 > The project folder.
 
@@ -356,13 +342,12 @@ _Prompt: Parameters_
 
 ### Inputs (optional)
 
-_Prompt: Inputs_
+_Prompt: What is provided when inputing a new solution? Specify for each: name, contribution (explanatory phrase)_
 
-> An intent, an intent owner.
+> intent
+> intent_owner (An intent, an intent owner.)
 
 <details><summary>What it replaced</summary>
-
-> An intent owner, an intent
 
 > A project folder.
 
@@ -372,13 +357,11 @@ Lesson: Inputs and outputs are stated at the level of the intent when the soluti
 
 ### Outputs (optional)
 
-_Prompt: Outputs_
+_Prompt: What does the solution offer? Specify for each: name, offer (explanatory phrase) Note: If input variables are changed but still refer to the same thing, use the same name and let the offer explain the difference._
 
-> The current best implementations of intent solutions.
+> best_implementations (The current best implementations of intent solutions.)
 
 <details><summary>What it replaced</summary>
-
-> The optimal fulfilling of the intent
 
 > One read-only report from each part: components measured, what a run costs, the standings, the proposals and the metric readings.
 
@@ -388,13 +371,11 @@ Lesson: Inputs and outputs are stated at the level of the intent when the soluti
 
 ### Effects (optional)
 
-_Prompt: Effects (other than outputs)_
+_Prompt: What are intended effects outside of outputs, while carrying out the solution? Often nothing, as the impact of outputs doesn't count. Specify for each: name, effect (explanatory phrase)_
 
-> Solution owners are informed of implementation gaps. Intent owners are informed where their contribution would be most valuable.
+> owners_informed (Solution owners are informed of implementation gaps), intent_owners_informed (Intent owners are informed where their contribution would be most valuable)
 
 <details><summary>What it replaced</summary>
-
-> The implementation in use changes to the one its metric ranks best.
 
 > Reads the project's records and results; writes nothing.
 
@@ -408,41 +389,29 @@ _(this example leaves it empty)_
 
 <details><summary>What it replaced</summary>
 
-> `esoi.run("esoi-optimization", ".")` returns the report of each part.
+> `esoi.run("optimize-intent", ".")` returns the report of each part.
 
 </details>
 
 ### Application question (optional)
 
-_Prompt: What question would prompt the end user to choose values for the parameters and inputs of the solution's interface? (e.g. "What is your unifying technique?") The question should be direct, simple and unique to the particular solution, not a research question. This is how humans interacting with ESOI specify their choices and their uncertainties open to experimentation, and for technical solutions it translates to a function call. Consider the purpose and approach fields._
+_Prompt: What question would prompt the end user or intent owner to choose values for the parameters of the solution's interface? (e.g. "What is your unifying technique?") This is not for asking about inputs. The question should be direct, simple and unique to the particular solution, not a research question. This is how humans interacting with ESOI specify their choices and their uncertainties open to experimentation, and for technical solutions it translates to a function call. Consider the purpose and approach fields when answering. The below fields are not part of the solution's spec as there can be many answers; instead, end users of solutions may specify them per use of the solution:_
 
 > What intent do you want to make progress on, and who will own its progress?
 
-<details><summary>What it replaced</summary>
+### Specializes (optional)
 
-> What structure would pragmatically scale the value of the intent owner's contribution?
-
-</details>
-
-### Application answer (optional)
-
-_Prompt: Application Answer_
+_Prompt: A unique identifier to a solution from which this solution inherits all fields, metrics, and current best implementation except where anything different is specified by this specializing solution. It does not inherit its other connections. This is also known as subclassing._
 
 _(this example leaves it empty)_
 
-### Certainty (optional)
-
-_Prompt: Certainty_
-
-_(this example leaves it empty)_
-
-## Implementation: ESOI library's optimization tools (`optimization`)
+## Implementation: Pragmatic Optimization (`optimization`)
 
 ### Name
 
 _Prompt: What is a specific phrase which distinguishes the topic of the intent from other intents?_
 
-> ESOI library's optimization tools
+> Pragmatic Optimization
 
 <details><summary>What it replaced</summary>
 
@@ -456,7 +425,7 @@ Lesson: Where the owner writes or picks his own words, they are used verbatim; o
 
 _Prompt: What is this intent manifesting in present tense? e.g. "I am ..." or "The world is ..." Any subject and verb can be used. (One-liner: it is shown next to the name wherever specifications are listed. It is not always one sentence nor always more than one, as a mission or vision statement is sometimes more than one sentence; the specification quality metric decides.)_
 
-> The best known implementation of every solution is selected automatically by a metric that represents its intent owner, all who depend on the solution benefit by default, and implementations keep improving through immediate improvement and a pragmatic balance of exploration vs decision.
+> The best known implementation of every solution is selected automatically by a metric, and the best metric is selected according to root philosophy.
 
 ### Opportunities (optional)
 
@@ -468,52 +437,19 @@ _Prompt: What potential or creativity is inspired by this intent?_
 
 _Prompt: What is a paragraph which describes how all the intent's solutions fit together to accomplish the intent's vision statement?_
 
-> Each solution here supplies one thing that continuous improvement by metric needs: a metric that represents its intent owner, alternatives worth comparing, results that can be trusted, measuring only where it is worth its cost, a sound determination of the best, its selection by default, and an account of what each piece of work changed. Metric refinement holds each metric to its intent owner's own judgement, and keeps the owner's ratings on the scale that Cascading comparison defines. Alternative exploration widens what is compared beyond what a solution's contributors already know, and each alternative found enters the comparison as an idea. Real measurement measures every implementation as it is truly used and keeps each result with what produced it. Before anything is spent, Real measurement asks whether the run is worth its cost, which Measurement policy decides. Real measurement also shows, by the worse implementations that Discriminating cases supplies, that a metric rates a worse implementation lower, and adds each result to the log that Cascading comparison reads. To decide what is worth measuring, Measurement policy learns which results still describe what they measured from Result currency, and turns for what others have already measured to Public evidence. Public evidence grades what others report and sets each grade beside the standings that Cascading comparison holds. Cascading comparison reads each solution, its implementations and its metric from Intent registry, and determines the best implementation tier by tier, stating how certain its lead is. Automatic promotion makes that implementation its solution's selection, acting only on a lead determined by Cascading comparison and only on results that were produced on the same cases by Real measurement; Contextual selection then serves the selection to all who depend on the solution. Measured improvement finds the solution a request serves through Specification search, directs the work to that solution's next priority, and shows what the work changed in the metric. For each reading, Measured improvement takes the metric's latest result from the log of Cascading comparison when Result currency judges that result current, and otherwise makes an offline run through Real measurement within the limits of Measurement policy. The metric thereby carries the intent owner's judgement through every step, so implementations keep improving where the owner is not attending.
+> These solutions make improvement by metric continuous. Provide measuring solutions gives every metric a measuring solution to apply with its own parameters, held in one hierarchy apart from the intents of the solutions they measure. In that hierarchy, Refine metrics toward owner value holds each metric to its intent owner's judgement, and has Compare implementations by metric compare alternative forms of a metric by the owner's ratings. Explore alternatives widens what is compared beyond what a solution's contributors already know, and each alternative found enters the comparison as an idea. Test metrics with known-worse implementations supplies deliberately worse implementations, which shows whether a metric rates a worse implementation lower. Replay real use measures an implementation on what people really asked, so a metric is judged on real use. Weigh metric parts folds accuracy, cost and time into one number, with weights from Set measure priorities from ideals, which records why and refuses to decide when its evidence decides nothing. Measure implementations on real cases measures every implementation as it is truly used, keeps each result with what produced it, and settles a case a script can decide with a scripted check before it spends a model call. Run metrics when they can change a decision weighs what a run costs against what it could change. It learns which results still describe what they measured from Check result freshness, and turns for what others have already measured to Grade public evidence. Grade public evidence grades what others report and sets each grade beside the standings that Compare implementations by metric holds. Compare implementations by metric reads each solution, its implementations and its metric from Hold intent specifications, and determines the best implementation tier by tier, stating how certain its lead is. It holds a part to the whole it serves by consulting Confirm against the parent metric. Promote the best implementation makes the implementation that Compare implementations by metric determines best its solution's selection, acting only on a lead stated certain and only on results produced on the same cases. Select implementations by context then serves that selection to all who depend on the solution. Work toward the next milestone finds the solution a request serves through Search specifications, directs the work to that solution's next priority, and shows what the work changed in the metric. It reads the metric's latest result from Compare implementations by metric. It trusts that result only when Check result freshness judges it current. It otherwise makes an offline run, within the limits that Run metrics when they can change a decision sets for it. Plan toward a milestone in periods turns each milestone into goals for shorter periods, so Work toward the next milestone knows what is next down to the day.
 
 ### Solution diagram (optional)
 
 _Prompt: How are solutions connected in the intent's implementation, what is transferred in each edge, and in what direction?_
 
-```mermaid
-flowchart LR
-    MR["Metric refinement"];
-    AE["Alternative exploration"];
-    RM["Real measurement"];
-    DC["Discriminating cases"];
-    MP["Measurement policy"];
-    RC["Result currency"];
-    PE["Public evidence"];
-    CC["Cascading comparison"];
-    AP["Automatic promotion"];
-    MI["Measured improvement"];
-    IR["Intent registry"];
-    CS["Contextual selection"];
-    SS["Specification search"];
-    CC -->|"The scale on which an intent owner rates a metric"| MR;
-    MR -->|"The intent owner's ratings of each metric"| CC;
-    IR -->|"Each solution, its implementations and its metric"| CC;
-    DC -->|"Whether the metric rated each worse implementation lower"| RM;
-    MP -->|"Whether a run is worth its cost"| RM;
-    RM -->|"Results kept with what produced them"| CC;
-    RC -->|"Which results still describe what they measured"| MP;
-    PE -->|"Graded evidence that others measured"| MP;
-    CC -->|"The standings of one's own results"| PE;
-    CC -->|"The implementation determined best and how certain its lead is"| AP;
-    RM -->|"The results behind a determination, on the same cases"| AP;
-    SS -->|"The solution a request serves"| MI;
-    CC -->|"The latest result of a solution's metric"| MI;
-    RC -->|"Whether that result is still current"| MI;
-    RM -->|"An offline reading of the metric"| MI;
-    MP -->|"The limits of an offline reading"| MI
-```
+> flowchart LR; n0["Provide measuring solutions"]; n1["Explore alternatives"]; n2["Test metrics with known-worse implementations"]; n3["Replay real use"]; n4["Refine metrics toward owner value"]; n5["Compare implementations by metric"]; n6["Weigh metric parts"]; n7["Set measure priorities from ideals"]; n8["Run metrics when they can change a decision"]; n9["Check result freshness"]; n10["Grade public evidence"]; n11["Hold intent specifications"]; n12["Confirm against the parent metric"]; n13["Promote the best implementation"]; n14["Work toward the next milestone"]; n15["Search specifications"]; n5 -->|"The comparison of alternative forms of a metric"| n4; n7 -->|"The priorities decided for each solution's metric"| n6; n9 -->|"Which results still describe what they measured"| n8; n10 -->|"Graded evidence that others measured"| n8; n5 -->|"The standings of one's own results"| n10; n11 -->|"Each solution, its implementations and its metric"| n5; n12 -->|"The result of the whole a part serves"| n5; n5 -->|"The implementation determined best and how certain its lead is"| n13; n15 -->|"The solution a request serves"| n14; n5 -->|"The latest result of a solution's metric"| n14; n9 -->|"Whether that result is still current"| n14; n8 -->|"The limits of an offline run"| n14
 
-<details><summary>Raw text</summary>
+### Definitions (optional)
 
-```text
-flowchart LR; MR["Metric refinement"]; AE["Alternative exploration"]; RM["Real measurement"]; DC["Discriminating cases"]; MP["Measurement policy"]; RC["Result currency"]; PE["Public evidence"]; CC["Cascading comparison"]; AP["Automatic promotion"]; MI["Measured improvement"]; IR["Intent registry"]; CS["Contextual selection"]; SS["Specification search"]; CC -->|"The scale on which an intent owner rates a metric"| MR; MR -->|"The intent owner's ratings of each metric"| CC; IR -->|"Each solution, its implementations and its metric"| CC; DC -->|"Whether the metric rated each worse implementation lower"| RM; MP -->|"Whether a run is worth its cost"| RM; RM -->|"Results kept with what produced them"| CC; RC -->|"Which results still describe what they measured"| MP; PE -->|"Graded evidence that others measured"| MP; CC -->|"The standings of one's own results"| PE; CC -->|"The implementation determined best and how certain its lead is"| AP; RM -->|"The results behind a determination, on the same cases"| AP; SS -->|"The solution a request serves"| MI; CC -->|"The latest result of a solution's metric"| MI; RC -->|"Whether that result is still current"| MI; RM -->|"An offline reading of the metric"| MI; MP -->|"The limits of an offline reading"| MI
-```
+_Prompt: As an intent implements design choices, it may bring in terms that the rest of its specs use. Definitions from parent intents are inherited automatically. Terms are ordered by when they first appear in the intent's fields, including its implementation fields and the specs directly contained by the intent (not implementations of its solutions). Name: The term. Intended meaning: What the term means for the intent. External definition: External definition of the same word(s) that most closely matches the intended meaning. For multi-word terms, prefer to match multiple words but matching on a single word may suffice. References: APA-formatted reference, including URL where available. This is a list, in case multiple definitions are used to cover multiple words or to capture all the intended meaning._
 
-</details>
+_(this example leaves it empty)_
 
 ### Description
 
@@ -561,43 +497,15 @@ Lesson: Advantages and disadvantages are about the implementation as a whole and
 
 _Prompt: What are references to the implementation's tangible existence in the real world? Note: Only optional when the implementation is at the idea consideration phase only or for the human writing of specifications. It is not always technical, however, such as a writing technique applied to different parts of an essay._
 
-> implementations/python/esoi/optimization/flow.py::OptimizationFlow | the entry that calls each tool in turn;implementations/python/esoi/optimization/ | the tools themselves, one folder per solution;$ esoi run | measures one implementation on a solution's cases;$ esoi leaderboard | ranks the implementations of each solution;$ esoi cascade | shows a metric's tiers and what to run next;$ esoi select | shows or switches the implementation in use;docs/how-to/ | how each tool is applied;`esoi.run("esoi-optimization", ".")` | the call from code that returns the report of each tool
+> implementations/python/esoi/optimization/flow.py::OptimizationFlow | the entry that calls each tool in turn;implementations/python/esoi/optimization/ | the tools themselves, one folder per solution;$ esoi run | measures one implementation on a solution's cases;$ esoi leaderboard | ranks the implementations of each solution;$ esoi cascade | shows a metric's tiers and what to run next;$ esoi select | shows or switches the implementation in use;docs/how-to/ | how each tool is applied;`esoi.run("optimize-intent", ".")` | the call from code that returns the report of each tool
 
-## Metric: Intent owner value efficiency (`metric-intent-owner-value-efficiency`)
+## Metric for Optimize intent (`metric-intent-owner-value-efficiency`)
 
-### Name
+<sub>Applies: Measure intent owner value efficiency</sub>
 
-_Prompt: What's a name that clarifies what is being measured?_
+### Cascading conditionals
 
-> Intent owner value efficiency
-
-### Purpose
-
-_Prompt: A statement of what the metric ensures, specifically and comprehensively yet simply stated. This statement does not need to enumerate its current implementation, rather it encapsulates an intention to measure. (When a metric is a solution, this is its solution purpose field) (One-liner: it is shown next to the name wherever specifications are listed. It is not always one sentence nor always more than one, as a mission or vision statement is sometimes more than one sentence; the specification quality metric decides.)_
-
-> Ensures an intent owner's contributions fulfill as much of their intent as possible, for the resources they spend, through ESOI's structure.
-
-<details><summary>What it replaced</summary>
-
-> Ensures an intent owner's contributions fulfill as much of their intent as possible through ESOI's structure.
-
-</details>
-
-### Record
-
-_Prompt: What is recorded as the metric to compare implementations?_
-
-> The average normalized increase in intent fulfilment divided by the normalized resources spent by the intent owner, over all intent owners evaluated (each intent owner represented as average of multiple intents where applicable).
-
-### Limitations (optional)
-
-_Prompt: What can the metric not see, or what could it reward wrongly?_
-
-> Value and contribution are estimates, so the metric inherits the judgement of whoever estimates them. A simulated owner contributes differently from a person. Value that arrives after the measured period is not seen.
-
-### Cascading conditionals (optional)
-
-_Prompt: If specified, this ordered list is used when running the authoritative metric and cheaper or prioritized metrics are earlier in the list to determine whether it's worth running subsequent metrics. Each item (conditional) in the list defines (1) the parameters of one of the solution's metrics (e.g. scale, or simulation vs real) and (2) the required value of the metric in order to move onto the next conditional, and optionally (3) other conditions required before it's worth running the metric for that stage of the list. If the metrics are reused with the same parameters across conditionals (each conditional may combine multiple metrics), then this metric is not rerun when executing the subsequent conditional._
+_Prompt: This ordered list is used when running the authoritative metric and cheaper or prioritized metrics are earlier in the list to determine whether it's worth running subsequent metrics. Each item (conditional) in the list defines (1) the parameters of one of the solution's metrics (e.g. scale, or simulation vs real) and (2) the required value of the metric in order to move onto the next conditional, and optionally (3) other conditions required before it's worth running the metric for that stage of the list. If the metrics are reused with the same parameters across conditionals (each conditional may combine multiple metrics), then this metric is not rerun when executing the subsequent conditional._
 
 - **idea** (kind=idea, scale=specification-quality, tier=1)
   - **Instruction**: Before anything is built, the intent owner, or an AI acting as them, reads the implementation's specification and answers how likely the implementation would let an intent owner's contributions fulfill as much of their intent as possible for the resources they spend, and how likely it would resolve each problem and bring about each ideal connected to the solution. Each answer is a level from Absent to Full.
@@ -627,48 +535,32 @@ _Prompt: If specified, this ordered list is used when running the authoritative 
   - **Rating**: Intent fulfilment is the intent owner's estimate, from none to complete, of how far the intent's ideals are reached. Resources are the owner's own time and attention. Both are normalized against the same owner's estimates for the best available baseline.
   - **When**: After seven people pass.
 
+### Formula
+
+_Prompt: What is recorded as the metric to compare implementations? Always between 0 and 1 with 1 higher. Format for a weighted sum: [<solution name>, <weight>), (<solution name>.<output name if multiple outputs>, <weight>), ...) with "-" directly in front of weight if it's intended to have negative impact. Note: ESOI provides a weighing measuring solution which standardizes what values within 0 and 1 represent, which ratings and the formula are expected to follow._
+
+> [(measure-intent-owner-value-efficiency, 1)]
+
 ### Expiration (optional)
 
 _Prompt: When do metrics need to be rerun? Never by default, and ESOI projects can have a default which individual metrics can override._
 
 > Results expire when the structure's standard changes how an intent owner contributes or how solutions are optimized; a tier's result otherwise stands.
 
-## Metric: Specification quality (`metric-specification-quality`)
+## Metric for Write specifications (`metric-specification-quality`)
 
-### Name
+<sub>Applies: Measure content representation</sub>
 
-_Prompt: What's a name that clarifies what is being measured?_
+### Cascading conditionals
 
-> Specification quality
-
-### Purpose
-
-_Prompt: A statement of what the metric ensures, specifically and comprehensively yet simply stated. This statement does not need to enumerate its current implementation, rather it encapsulates an intention to measure. (When a metric is a solution, this is its solution purpose field) (One-liner: it is shown next to the name wherever specifications are listed. It is not always one sentence nor always more than one, as a mission or vision statement is sometimes more than one sentence; the specification quality metric decides.)_
-
-> Ensures every specification represents its intent owner according to the role each field serves with the best wording possible, so that a delegated intent owner would act as the original.
-
-### Record
-
-_Prompt: What is recorded as the metric to compare implementations?_
-
-> The weighted average of the three ratings (half precision, half efficiency and clarity).
-
-### Limitations (optional)
-
-_Prompt: What can the metric not see, or what could it reward wrongly?_
-
-> It judges words against the owner's stated meaning, so an intent that is mistaken but clearly stated passes. Requires a blind rater to be objective, which may be costly. A rating is a judgement, so two raters can differ.
-
-### Cascading conditionals (optional)
-
-_Prompt: If specified, this ordered list is used when running the authoritative metric and cheaper or prioritized metrics are earlier in the list to determine whether it's worth running subsequent metrics. Each item (conditional) in the list defines (1) the parameters of one of the solution's metrics (e.g. scale, or simulation vs real) and (2) the required value of the metric in order to move onto the next conditional, and optionally (3) other conditions required before it's worth running the metric for that stage of the list. If the metrics are reused with the same parameters across conditionals (each conditional may combine multiple metrics), then this metric is not rerun when executing the subsequent conditional._
+_Prompt: This ordered list is used when running the authoritative metric and cheaper or prioritized metrics are earlier in the list to determine whether it's worth running subsequent metrics. Each item (conditional) in the list defines (1) the parameters of one of the solution's metrics (e.g. scale, or simulation vs real) and (2) the required value of the metric in order to move onto the next conditional, and optionally (3) other conditions required before it's worth running the metric for that stage of the list. If the metrics are reused with the same parameters across conditionals (each conditional may combine multiple metrics), then this metric is not rerun when executing the subsequent conditional._
 
 - **self-rating** (kind=idea, scale=specification-quality, tier=1, by=either)
   - **Instruction**: The writer rates the specification on the specification quality scale, with no blind rater. A whole intent is rated the same way, as all the specifications directly in the intent container; this is the most important measurement.
   - **Pass**: Sound or Full in all three areas.
   - **When**: Each time a specification is written or changed.
 - **review** (kind=idea, scale=specification-quality, tier=2, by=either)
-  - **Instruction**: A rater that did not write the specification rates it blind on the same scale.
+  - **Instruction**: A rater that did not write the specification rates it blind on the same scale, representing the intent owner's perspective: The rater is given the intent owner's previous feedback, which the knowledge of the relevant solutions holds, and context about the intent owner where possible.
   - **Pass**: Sound or Full in all three areas.
   - **When**: Only when improving the specification is the current task, or the specification is worth it as a foundation for other work expected.
 - **trial** (sample=full, real=yes, gate=all-pass, tier=3, by=either)
@@ -678,6 +570,12 @@ _Prompt: If specified, this ordered list is used when running the authoritative 
   - **When**: Whenever a delegate works from the specifications. No separate run is needed: The work is the trial.
 - **confirmation** (sample=full, real=yes, tier=final, by=human)
   - **Instruction**: Human intent owner ratings with optional feedback, or direct confirmation, in which case their words or the prompt they were given is used to translate the confirmation into the rating values. The human or a project-specific policy may also define a non-human intent owner delegate for confirmation.
+
+### Formula
+
+_Prompt: What is recorded as the metric to compare implementations? Always between 0 and 1 with 1 higher. Format for a weighted sum: [<solution name>, <weight>), (<solution name>.<output name if multiple outputs>, <weight>), ...) with "-" directly in front of weight if it's intended to have negative impact. Note: ESOI provides a weighing measuring solution which standardizes what values within 0 and 1 represent, which ratings and the formula are expected to follow._
+
+> [(content-representation, 1)]
 
 ### Expiration (optional)
 

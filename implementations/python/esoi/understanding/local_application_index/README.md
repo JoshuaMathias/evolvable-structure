@@ -19,6 +19,7 @@ Part of [Pragmatic Understanding](../README.md)
   - **[Duplicate solution](../../SPECS.md#prob-duplicate-solution):** A new solution is added that duplicates an existing one.
 - **Ideals:**
   - **[Known structure](SPECS.md#ideal-found-structure):** Structure that already exists can serve only where it is known to exist. Knowing where each intent is specified, and how intents relate, is what lets work begin from what exists.
+- **Uses:** [Evolve Python code](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code)
 - **Used by:** [Communicate intent](../../README.md)
 - **Entry call:** `esoi.run("local-application-index", '.')`
 - **Selected implementation:** **[Index Kept by the Person](SPECS.md#local-application-indexlive_index):** The person keeps an index of their own, outside every intent: one entry for each intent they work with, holding where it is kept, what to read first, where its specifications are and how it relates to others. A page for reading is generated from the entries, with the person's own notes kept apart from the generated part.
@@ -44,7 +45,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Index Kept by the Person](SPECS.md#local-application-indexlive_index)** | `local-application-index:live_index` | The person keeps an index of their own, outside every intent: one entry for each intent they work with, holding where it is kept, what to read first, where its specifications are and how it relates to others. A page for reading is generated from the entries, with the person's own notes kept apart from the generated part. | [`interface.py`](interface.py) | selected | none |
+| **[Index Kept by the Person](SPECS.md#local-application-indexlive_index)** | `local-application-index:live_index` | The person keeps an index of their own, outside every intent: one entry for each intent they work with, holding where it is kept, what to read first, where its specifications are and how it relates to others. A page for reading is generated from the entries, with the person's own notes kept apart from the generated part. | [`interface.py`](interface.py) | selected | [Evolve Python code](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) |
 | **[Routing Written into the Guidance](SPECS.md#local-application-indexskill_rows)** | `local-application-index:skill_rows` | The guidance that teaches the framework names particular intents itself: what to read first in each and which others it relates to. | [`skill_rows.py`](../../../evaluation/components/index_projects/impls/skill_rows.py) |  | none |
 | **[Each Intent's Own Specifications Only](SPECS.md#local-application-indexspecs_only)** | `local-application-index:specs_only` | From wherever work begins, the nearest intent that contains it is found and its own specifications are read. Nothing is kept beyond what each intent already holds. | [`specs_only.py`](../../../evaluation/components/index_projects/impls/specs_only.py) |  | none |
 

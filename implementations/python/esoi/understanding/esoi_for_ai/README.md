@@ -18,7 +18,7 @@ Part of [Pragmatic Understanding](../README.md)
   - **[AI behaviour drifts from principles](SPECS.md#prob-ai-behaviour-drifts-from-principles):** An AI given ESOI's principles applies them inconsistently in its own work, and whether a change to how it is given them made its behaviour better or worse is not known.
 - **Ideals:**
   - **[Principled behaviour](SPECS.md#ideal-principled-behaviour):** A principle exists to the degree that it is acted on. Work by an AI that acts by ESOI's principles, where they call for action and where they call for restraint, can be trusted without being read.
-- **Uses:** [Judge ESOI behaviour](esoi_behaviour_judge/README.md), [Distribute guidance](../../structure/skill_distribution/README.md)
+- **Uses:** [Judge ESOI behaviour](esoi_behaviour_judge/README.md), [Distribute guidance](../../structure/skill_distribution/README.md), [Evolve Python code](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code)
 - **Used by:** [Communicate intent](../../README.md)
 - **Entry call:** `esoi.run("esoi-for-ai", '.')`
 - **Selected implementation:** **[Standing Instructions](SPECS.md#esoi-for-aiskill-as-standing-instructions):** The principles are part of what the AI reads before every task, so they are present whether or not a task appears to call for them, and the AI closes its work with a short account of how it applied them.
@@ -66,7 +66,7 @@ The same in words:
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Standing Instructions](SPECS.md#esoi-for-aiskill-as-standing-instructions)** | `esoi-for-ai:skill-as-standing-instructions` | The principles are part of what the AI reads before every task, so they are present whether or not a task appears to call for them, and the AI closes its work with a short account of how it applied them. | [`interface.py`](interface.py) | selected | [Judge ESOI behaviour](esoi_behaviour_judge/README.md), [Distribute guidance](../../structure/skill_distribution/README.md) |
+| **[Standing Instructions](SPECS.md#esoi-for-aiskill-as-standing-instructions)** | `esoi-for-ai:skill-as-standing-instructions` | The principles are part of what the AI reads before every task, so they are present whether or not a task appears to call for them, and the AI closes its work with a short account of how it applied them. | [`interface.py`](interface.py) | selected | [Judge ESOI behaviour](esoi_behaviour_judge/README.md), [Distribute guidance](../../structure/skill_distribution/README.md), [Evolve Python code](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) |
 | **[Principles on Request](SPECS.md#esoi-for-aiskill-on-request)** | `esoi-for-ai:skill-on-request` | The AI sees only a short description of the principles and reads them in full when it judges that a task concerns design, reuse or how it should behave. | [`skill_on_request.py`](../../../evaluation/components/behave_by_esoi/impls/skill_on_request.py) |  | [Judge ESOI behaviour](esoi_behaviour_judge/README.md), [Distribute guidance](../../structure/skill_distribution/README.md) |
 | **[Principles Held by Reviewers](SPECS.md#esoi-for-aiperspective-review)** | `esoi-for-ai:perspective-review` | The principles are given to reviewers and not to the AI that drafts: its work is read from several named perspectives, each holding the principles with a different concern, and revised by what they find. | no code yet |  | none |
 

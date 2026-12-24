@@ -156,7 +156,7 @@ def solution(solution_id: str, scope: Optional[str] = None, *, kind: str = "", e
     ``event`` returns the output of ``entry`` for the input, an ``evaluate`` returns ``entry``'s feedback or score on the
     artifact passed as input, a ``store`` returns the ready handle (or, given an input, ``entry``'s answer to it). A function
     is its own entry (``kind`` defaults to ``event``). ``example`` is an input the entry accepts offline. ``keep`` says whether an answer may be reused for a
-    repeated identical call (Reuse unchanged outputs). It is usually left out, and then found from what the solution specializes, its tags and its code (see ``settings``): ``never`` for a solution whose result can vary for the same input (a model, the time, a web page) or that changes something. It is
+    repeated identical call (Reuse unchanged outputs). It is usually left out, and then found from what the solution specializes, the approaches its implementation applies, its tags and its code (see ``settings``): ``never`` for a solution whose result can vary for the same input (a model, the time, a web page) or that changes something. It is
     declared once, there: an answer of any solution that calls it is then not reused either, and a flow remembers the result only until that flow is done."""
     if keep not in ("", "always", "never"):
         raise ValueError(f"@solution({solution_id!r}): keep {keep!r} is not always or never")

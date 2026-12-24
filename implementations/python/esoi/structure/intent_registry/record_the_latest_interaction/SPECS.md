@@ -36,7 +36,7 @@
 
 ### record-the-latest-interaction
 
-<!-- esoi-base: name=f2d178b4 approach=f9be4f56 purpose=d59ce603 description=6cbc58eb out_of_scope=a85aab1b measures_of_success=ed12bb32 milestones=5d6aff57 parameters=1b160bc2 inputs=b8b4469b outputs=0f4f9d3d effects=9e174135 application_question=176c3b97 problem_ids=d2d03984 ideal_ids=357834a0 metric_ids=89c032a1 implementations=701ff57c authoritative_metric_id=89c032a1 milestones_sentence=b6e22eaa specializes=623144ea -->
+<!-- esoi-base: name=f2d178b4 approach=f9be4f56 purpose=d59ce603 description=6cbc58eb out_of_scope=a85aab1b measures_of_success=ed12bb32 milestones=5d6aff57 parameters=1b160bc2 inputs=b8b4469b outputs=0f4f9d3d effects=9e174135 application_question=176c3b97 problem_ids=d2d03984 ideal_ids=357834a0 metric_ids=89c032a1 implementations=701ff57c authoritative_metric_id=89c032a1 milestones_sentence=b6e22eaa -->
 
 > Chosen now: [File store](#record-the-latest-interactionfile-store) (it is the one selected).
 
@@ -89,17 +89,15 @@
 
 **Authoritative metric id:** [metric-latest-interaction](#metric-for-record-the-latest-interaction)
 
-**Specializes:** evolve-data-model
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Usage notes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Usage notes, Specializes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
 ### record-the-latest-interaction:file-store
 
-<!-- esoi-base: name=ec737c1d description=40afbea6 advantages=c8d247d7 disadvantages=ddb506e9 artifacts=73de2a26 solution_id=8b153c2e -->
+<!-- esoi-base: name=ec737c1d description=40afbea6 advantages=c8d247d7 disadvantages=ddb506e9 artifacts=73de2a26 solution_id=8b153c2e uses_solution_ids=623144ea -->
 
 **Name:** File store
 
@@ -114,7 +112,10 @@
 
 **Solution id:** [record-the-latest-interaction](#record-the-latest-interaction) (Record the latest interaction)
 
-> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids.
+**Uses solution ids:**
+- [evolve-data-model](../../provide_evolvable_approaches/evolvability/SPECS.md#evolve-data-model) (Evolve a data model)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
 ## Metrics
 

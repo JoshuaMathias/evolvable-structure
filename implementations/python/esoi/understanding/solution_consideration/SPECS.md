@@ -63,7 +63,7 @@
 
 ### solution-consideration
 
-<!-- esoi-base: name=10ef26b7 approach=4c353aa1 purpose=7f95bd4a description=9a4238f1 out_of_scope=ef4b98bb measures_of_success=384c1f25 milestones=95ac2615 knowledge=e08b332a parameters=cffa0a9a inputs=daaf45bf outputs=07d5d323 effects=a1b66ba3 usage_notes=9807d2cf application_question=cc2befc0 problem_ids=099e2742 ideal_ids=ac14523b metric_ids=5b7be2b8 interface_name=ef988755 implementations=16239721 selected=0f08a6b8 authoritative_metric_id=0a12fff7 ideal_ids_limitations=5f6a6478 milestones_sentence=0046a941 specializes=06474cab -->
+<!-- esoi-base: name=10ef26b7 approach=4c353aa1 purpose=baf8aa44 description=9a4238f1 out_of_scope=ef4b98bb measures_of_success=384c1f25 milestones=95ac2615 knowledge=e08b332a parameters=cffa0a9a inputs=daaf45bf outputs=07d5d323 effects=a1b66ba3 usage_notes=db4813f6 application_question=cc2befc0 problem_ids=099e2742 ideal_ids=ac14523b metric_ids=5b7be2b8 interface_name=ef988755 implementations=16239721 selected=0f08a6b8 authoritative_metric_id=0a12fff7 ideal_ids_limitations=5f6a6478 milestones_sentence=0046a941 -->
 
 > Chosen now: [Network by Closeness](#solution-considerationnetwork_tiered) (it is the one selected and it leads the metric, 22 of 22 cases).
 
@@ -71,7 +71,7 @@
 
 **Approach:** Prepare, for each solution a matter concerns, a briefing of what that solution has specified, measured and learned, placing what decides the judgement first within the attention available, and for each new solution list the existing and the more foundational candidates in order of the similarity of their problems and then their ideals.
 
-**Purpose:** Inform every judgement about a solution with what that solution has already learned.
+**Purpose:** Inform every judgement about a solution, and everyone who carries it out, with what that solution has already learned.
 
 **Description:** A judgement is only as good as what informs it, and what best informs a judgement about a solution is what that solution already knows. Each solution a matter concerns is considered on its own, from a briefing of what it has specified, measured and learned, with what decides the judgement first and whatever did not fit named. A parent is considered as a scope of its own, on how its children combine. A new solution, a measuring solution included, is considered the same way before it is written: the existing solutions and the more foundational ones that could exist, with more dependents than a solution in the intent it would join, are listed in order of the similarity of their problems first and then of their ideals, and the decision is recorded (a new solution, a measure applied with parameters, or a solution placed beneath a match). ESOI specifies no algorithm for that order; the repository adopts a ranking, and with none adopted the consideration says so instead of ordering by words. Because a briefing is drawn from the specifications themselves, it is as current as they are, and every solution has one.
 
@@ -104,7 +104,7 @@
 
 **Effects:** reads_only (It reads, and changes nothing)
 
-**Usage notes:** Use before judging any matter that concerns a solution, one solution at a time.
+**Usage notes:** Use before judging any matter that concerns a solution, one solution at a time. Also use before carrying a solution out: whoever operates it reads what is known about it, the problems and ideals it serves and how its result is measured. A solution whose operators need more specializes this one.
 
 **Application question:** What matter do you need to judge, what solution does it concern (or is it a new solution), and how much can the briefing hold?
 
@@ -134,17 +134,15 @@
 
 **Authoritative metric id:** [metric-solution-consideration](#metric-for-consider-existing-solutions)
 
-**Specializes:** evolve-python-code
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
 ### solution-consideration:network_tiered
 
-<!-- esoi-base: name=57f9053b description=c2b0b2a7 advantages=0688ce3e disadvantages=36a3afdb artifacts=d0f62e98 solution_id=f0784809 uses_solution_ids=6b704032 -->
+<!-- esoi-base: name=57f9053b description=c2b0b2a7 advantages=0688ce3e disadvantages=36a3afdb artifacts=d0f62e98 solution_id=f0784809 uses_solution_ids=8784ed2c -->
 
 **Name:** Network by Closeness
 
@@ -161,6 +159,7 @@
 
 **Uses solution ids:**
 - [solution-relevance](../solution_relevance/SPECS.md#solution-relevance) (Identify relevant solutions)
+- [evolve-python-code](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) (Evolve Python code)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Baseline.
 

@@ -8,7 +8,7 @@
 
 ### weighing-metric-parts
 
-<!-- esoi-base: name=50d3a2c0 approach=598c85cc purpose=930f803a description=6d08f091 out_of_scope=de15c7b7 measures_of_success=197caf5a milestones=0f1c610d limitations=30757c62 knowledge=630939c2 parameters=049926ac inputs=75b6f973 outputs=98eea5cc effects=e3f5e815 usage_notes=a3bfcc8c application_question=ff6b4f89 problem_ids=62237ad3 ideal_ids=b291b8f0 metric_ids=442ecabc interface_name=8fa8fa5c implementations=7a497214 selected=277a283f authoritative_metric_id=442ecabc milestones_sentence=184eef03 specializes=585c7005 -->
+<!-- esoi-base: name=50d3a2c0 approach=598c85cc purpose=930f803a description=6d08f091 out_of_scope=de15c7b7 measures_of_success=197caf5a milestones=0f1c610d limitations=30757c62 knowledge=630939c2 parameters=049926ac inputs=75b6f973 outputs=98eea5cc effects=e3f5e815 usage_notes=a3bfcc8c application_question=ff6b4f89 problem_ids=62237ad3 ideal_ids=b291b8f0 metric_ids=442ecabc interface_name=8fa8fa5c implementations=7a497214 selected=277a283f authoritative_metric_id=442ecabc milestones_sentence=184eef03 -->
 
 > Chosen now: [Priorities to Weights](#weighing-metric-partspriorities-to-weights) (it is the one selected). [Stated Pairwise Priorities](#weighing-metric-partsstated-priorities) is a challenger at form.
 
@@ -102,11 +102,9 @@
 
 **Authoritative metric id:** [metric-weighing](#metric-for-weigh-metric-parts)
 
-**Specializes:** measure-by-perspective
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
@@ -152,7 +150,7 @@
 
 ### weighing-metric-parts:priorities-to-weights
 
-<!-- esoi-base: name=411c879a description=c557c005 advantages=9095da9d disadvantages=90000b92 artifacts=3a42daca solution_id=c5671614 uses_solution_ids=f7a8c37e -->
+<!-- esoi-base: name=411c879a description=c557c005 advantages=9095da9d disadvantages=90000b92 artifacts=3a42daca solution_id=c5671614 uses_solution_ids=1baa635f -->
 
 **Name:** Priorities to Weights
 
@@ -170,6 +168,7 @@
 
 **Uses solution ids:**
 - [measurement-philosophy](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measurement_philosophy/SPECS.md#measurement-philosophy) (Set measure priorities from ideals)
+- [evolve-without-breaking-dependents](../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents) (Evolve without breaking dependents)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 

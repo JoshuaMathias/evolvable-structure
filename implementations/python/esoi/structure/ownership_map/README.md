@@ -21,7 +21,7 @@ Part of [Structure Tools](../README.md)
 - **Ideals:**
   - **[Evident purpose](../SPECS.md#ideal-purposeful-code):** Whatever exists in a structure exists to serve a solution, and its purpose stays evident for as long as it exists. What serves no solution takes attention that the rest deserves.
   - **[Understood intent](../../SPECS.md#ideal-explicit-intent):** An intention is fulfilled only to the degree that it is understood by those who carry it out, and it is understood only where its specification is precise, efficient and clear together.
-- **Uses:** [Hold intent specifications](../intent_registry/README.md)
+- **Uses:** [Hold intent specifications](../intent_registry/README.md), [Evolve Python code](../provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code)
 - **Used by:** [Check the structure rules](../structure_check/README.md), [Measure change quality](../../optimization/provide_measuring_solutions/measuring/change_quality/README.md), [Ensure structure](../../README.md)
 - **Entry call:** `esoi.run("ownership-map", '.')`
 - **Selected implementation:** **[Written List of Groups](SPECS.md#ownership-mapcomponent-rows):** One list names every group of parts as a component: the files it holds, by pattern, and the solutions it serves. On each change every file is matched to exactly one component, and a file matched by none or by two, a component that serves no solution, and a pattern that no file matches are each reported. An index of components is generated from the list for readers.
@@ -47,7 +47,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Written List of Groups](SPECS.md#ownership-mapcomponent-rows)** | `ownership-map:component-rows` | One list names every group of parts as a component: the files it holds, by pattern, and the solutions it serves. On each change every file is matched to exactly one component, and a file matched by none or by two, a component that serves no solution, and a pattern that no file matches are each reported. An index of components is generated from the list for readers. | [`interface.py`](interface.py) | selected | [Hold intent specifications](../intent_registry/README.md) |
+| **[Written List of Groups](SPECS.md#ownership-mapcomponent-rows)** | `ownership-map:component-rows` | One list names every group of parts as a component: the files it holds, by pattern, and the solutions it serves. On each change every file is matched to exactly one component, and a file matched by none or by two, a component that serves no solution, and a pattern that no file matches are each reported. An index of components is generated from the list for readers. | [`interface.py`](interface.py) | selected | [Hold intent specifications](../intent_registry/README.md), [Evolve Python code](../provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) |
 | **[Purpose Inferred from Dependence and Declarations](SPECS.md#ownership-mapinferred-from-imports)** | `ownership-map:inferred-from-imports` | The solution each part serves is inferred from what the part declares about itself and from what depends on it, and only the parts that nothing declares or depends on are assigned by hand. | no code yet |  | none |
 
 ## Metrics

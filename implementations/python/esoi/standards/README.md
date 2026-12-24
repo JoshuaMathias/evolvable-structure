@@ -79,7 +79,7 @@ steps_and_explanations = the_standard(author_words, newcomer, intent=intent, new
   - **[Framework bound to its author](the_standard/SPECS.md#prob-others-cannot-adopt):** ESOI is applied as its author intends only by those the author has taught, because what is written about it does not suffice alone.
 - **Ideals:**
   - **[Understood intent](../SPECS.md#ideal-explicit-intent):** An intention is fulfilled only to the degree that it is understood by those who carry it out, and it is understood only where its specification is precise, efficient and clear together.
-- **Uses:** [Reuse unchanged outputs](../runtime/reuse_outputs/README.md)
+- **Uses:** [Reuse unchanged outputs](../runtime/reuse_outputs/README.md), [Evolve a philosophy](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-philosophy)
 - **Used by:** [Weigh metric parts](../optimization/measurement_harness/weighing/README.md), [Design the framework](../README.md), [Provide measuring solutions](../optimization/provide_measuring_solutions/README.md)
 - **Entry call:** `esoi.run("apply-philosophy", ...)`
 - **Selected implementation:** **[Model Judge with the Framework in Its Prompt](apply_philosophy/SPECS.md#apply-philosophymodel-judge):** A cheap pinned model is given the interpretive framework of the call (or one passed in), the solution and the decision, and answers with a judgement and the assumptions it applies, each with how. Assumption ids the framework does not hold are dropped. The judgement is kept under the framework's fingerprint, the decision and the model, so it is not paid for again until an assumption changes. Its upstream operation walks a recorded judgement back through the assumptions applied (with their holders, sources and interpretations) to the framework, and writes the question for the owner, with no model call.
@@ -102,6 +102,7 @@ steps_and_explanations = the_standard(author_words, newcomer, intent=intent, new
   - **[Framework bound to its author](the_standard/SPECS.md#prob-others-cannot-adopt):** ESOI is applied as its author intends only by those the author has taught, because what is written about it does not suffice alone.
 - **Ideals:**
   - **[Understood intent](../SPECS.md#ideal-explicit-intent):** An intention is fulfilled only to the degree that it is understood by those who carry it out, and it is understood only where its specification is precise, efficient and clear together.
+- **Uses:** [Evolve documentation](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-documentation)
 - **Used by:** [Convey framework guidance](the_standard/README.md), [Design the framework](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[The Author's SKILL.md](instruct_as_author/SPECS.md#instruct-as-authorauthors-skill-file):** One file, SKILL.md of the author's skill folder, written by the author alone and superseding every AI-written instruction. Every other instruction file (principle files, guides, the public copy in this library, copies in projects) is written or improved by AI from it, and AI proposes changes to SKILL.md as exact wording for the author to accept.
@@ -126,7 +127,7 @@ steps_and_explanations = the_standard(author_words, newcomer, intent=intent, new
   - **[Framework bound to its author](the_standard/SPECS.md#prob-others-cannot-adopt):** ESOI is applied as its author intends only by those the author has taught, because what is written about it does not suffice alone.
 - **Ideals:**
   - **[Understood intent](../SPECS.md#ideal-explicit-intent):** An intention is fulfilled only to the degree that it is understood by those who carry it out, and it is understood only where its specification is precise, efficient and clear together.
-- **Uses:** [Reuse unchanged outputs](../runtime/reuse_outputs/README.md)
+- **Uses:** [Reuse unchanged outputs](../runtime/reuse_outputs/README.md), [Evolve a philosophy](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-philosophy)
 - **Used by:** [Design the framework](../README.md)
 - **Entry call:** `esoi.run("interpret-philosophy", {'person_layer': None})`
 - **Selected implementation:** **[Judged Merge of a Person's Layer](interpret_philosophy/SPECS.md#interpret-philosophyjudged-merge):** A person's or project's assumptions are laid over the author's. One call to claude-sonnet-5-5 (a foundational judgement: a layer is merged once, kept, and every judgement after it depends on it, so the model is a parameter in the cache key and not the cheapest tier) reads both lists and names which of the author's assumptions each of the person's contradicts. The author's assumption is kept wherever the person states nothing for it, and is dropped only where the person's contradicts it; every assumption of the person's is added with its source. With no layer it returns the author's framework without a call. The decision is kept under the base framework, the layer and the model, so the same layer is judged once.
@@ -151,7 +152,7 @@ steps_and_explanations = the_standard(author_words, newcomer, intent=intent, new
 - **Ideals:**
   - **[Rooted intention](../SPECS.md#ideal-adoptable-structure):** An intention is fulfilled through the structure beneath it. A foundation that is ready when an intention forms lets effort go to the intention itself, and where it is shared across intents it brings what was learned under the others.
   - **[Understood intent](../SPECS.md#ideal-explicit-intent):** An intention is fulfilled only to the degree that it is understood by those who carry it out, and it is understood only where its specification is precise, efficient and clear together.
-- **Uses:** [Follow application steps](../ui/the_steps/README.md), [Distribute guidance](../structure/skill_distribution/README.md), [Instruct as the author](instruct_as_author/README.md)
+- **Uses:** [Follow application steps](../ui/the_steps/README.md), [Distribute guidance](../structure/skill_distribution/README.md), [Instruct as the author](instruct_as_author/README.md), [Evolve documentation](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-documentation)
 - **Used by:** [Design the framework](../README.md)
 - **Entry call:** `esoi.run("the-standard", '.')`
 - **Selected implementation:** **[Documentation by Reader Need](the_standard/SPECS.md#the-standarddocumentation-folder):** Guidance is many short pages of four kinds, by what a reader needs at the moment: tutorials to learn by doing, how-to guides to complete a task, explanation to understand why, and reference to look up. The reference holds the definitions, the principles and the specification template of each type of specification, generated from the author's words whenever they change. A newcomer begins from a small worked example written into their own project, and the how-to guides follow the author's steps.

@@ -127,6 +127,9 @@ def load(config: Config) -> Registry:
     rows = join_metrics(fill_columns("solutions.csv", read_rows(config, "solutions.csv"), missing), metrics)
     implementations = read_rows(config, "implementations.csv")
     select_only_implementations(rows, implementations)
+    from esoi.structure.library_adoption import inheritance   # read here: it reads libraries with this module
+    inheritance.note_approaches(rows, implementations, config)
+    inheritance.complete(rows, config, implementations)
     adopted = [r for r in rows if adopts(r)]
     every = rows
     from esoi.structure.intent_registry import measuring

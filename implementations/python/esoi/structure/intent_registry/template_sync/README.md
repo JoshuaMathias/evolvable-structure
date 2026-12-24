@@ -19,6 +19,7 @@ Part of [intent_registry](../README.md)
   - **[Specifications stranded by a changed template](SPECS.md#prob-specs-lag-template-renames):** When a specification template changes, the specifications already written to the earlier template no longer fit it, and each must be brought across.
 - **Ideals:**
   - **[Living template](SPECS.md#ideal-living-template):** The specification templates evolve with their author's understanding, and a refinement is realized when everything written to the templates follows it. What was already written keeps its meaning through every change.
+- **Uses:** [Evolve a data model](../../provide_evolvable_approaches/evolvability/SPECS.md#evolve-data-model)
 - **Used by:** [Hold intent specifications](../README.md), [Check the structure rules](../../structure_check/README.md), [Brainstorm specifications](../../../understanding/brainstorm_specifications/README.md), [Ensure structure](../../../README.md), [Communicate intent](../../../README.md)
 - **Entry call:** `esoi.run("template-sync", '.')`
 - **Selected implementation:** **[Template Parser](SPECS.md#template-synctemplate-parser):** The templates' author writes them once, as prose for people, and a parser reads the types and fields of specification directly from that text. The list it reads is kept with the library, so every tool takes its fields from it, and a list that no longer matches the author's text is reported as stale. A refinement that renames or adds a field is stated once as data, and one command carries every existing specification across with each word kept, new fields empty, and nothing changed when it runs again.
@@ -44,7 +45,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Template Parser](SPECS.md#template-synctemplate-parser)** | `template-sync:template-parser` | The templates' author writes them once, as prose for people, and a parser reads the types and fields of specification directly from that text. The list it reads is kept with the library, so every tool takes its fields from it, and a list that no longer matches the author's text is reported as stale. A refinement that renames or adds a field is stated once as data, and one command carries every existing specification across with each word kept, new fields empty, and nothing changed when it runs again. | [`interface.py`](interface.py) | selected | none |
+| **[Template Parser](SPECS.md#template-synctemplate-parser)** | `template-sync:template-parser` | The templates' author writes them once, as prose for people, and a parser reads the types and fields of specification directly from that text. The list it reads is kept with the library, so every tool takes its fields from it, and a list that no longer matches the author's text is reported as stale. A refinement that renames or adds a field is stated once as data, and one command carries every existing specification across with each word kept, new fields empty, and nothing changed when it runs again. | [`interface.py`](interface.py) | selected | [Evolve a data model](../../provide_evolvable_approaches/evolvability/SPECS.md#evolve-data-model) |
 
 ## Metrics
 

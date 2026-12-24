@@ -5,4 +5,4 @@ why
 by","id
 field
 why","restored (the earlier text)
-record (who and why)","Writes the earlier text through the same row writer as `esoi specs set`, and records why as knowledge on the intent.",,"Which specification and field, and why back?",prob-change-cannot-be-undone,ideal-lasting-progress,metric-roll-back-a-change,,corrections-history,,,,,metric-roll-back-a-change,,,,"{""one-step-back"": ""One step back."", ""history-stepped"": ""History stepped.""}",,evolve-way-of-working
+record (who and why)","Writes the earlier text through the same row writer as `esoi specs set`, and records why as knowledge on the intent.",,"Which specification and field, and why back?",prob-change-cannot-be-undone,ideal-lasting-progress,metric-roll-back-a-change,,corrections-history,,,,,metric-roll-back-a-change,,,,"{""one-step-back"": ""One step back."", ""history-stepped"": ""History stepped.""}",,

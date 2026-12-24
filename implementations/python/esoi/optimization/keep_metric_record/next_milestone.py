@@ -31,6 +31,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from esoi.structure.intent_registry import milestones
 from esoi.structure.intent_registry.milestones import Milestone
+from esoi.structure.intent_registry.tables import inherited
 
 NO_TARGET = "no target completion time yet"
 FIELD_WIDTH = 19   # every label, with its colon, padded to this width before the value ("Next measurement:" is the longest)
@@ -225,7 +226,14 @@ def entry(config, loaded, solution: Dict[str, str], found: Milestone, position: 
     data = milestones.as_data(sid, [found])[0]
     return {**data, "solution_id": sid, "solution_name": solution.get("name", "") or sid, "position": position, "total": total, "structured": True,
             "target_text": found.target or NO_TARGET, "informs": informs, "intent_name": owning_intent_name(tree, solution) if tree is not None else "",
-            **work_fields(config, data["id"]), "act": act_for(config, loaded, solution, found, today)}
+            **work_fields(config, data["id"]), "act": act_for(config, loaded, solution, found, today), **operator_of(config, solution)}
+
+
+def operator_of(config, solution: Dict[str, str]) -> Dict[str, str]:
+    """Who normally carries the solution out, in words, and the command that shows what they should know first; nothing when its specification doesn't say."""
+    from esoi.structure.intent_registry import operators
+    said = operators.in_words(solution.get("operator", ""), config.operator_types if config is not None else ())
+    return {"operator": said, "operator_briefing": f"esoi spec prompt {solution.get('solution_id', '')}"} if said else {}
 
 
 def prose_entry(solution: Dict[str, str], tree=None, informs: bool = False) -> Optional[Dict[str, Any]]:
@@ -247,7 +255,8 @@ def next_of(config, loaded, solution: Dict[str, str], today: Optional[datetime.d
     """The next milestone of a solution (first unmet, unarchived) with its act, or None when it has none left."""
     found, _, structured = milestones.of_row(solution)
     if not structured:
-        return prose_entry(solution, tree, informs)
+        prose = prose_entry(solution, tree, informs)
+        return {**prose, **operator_of(config, solution)} if prose else None
     for position, m in enumerate(found, 1):
         if m.open:
             return entry(config, loaded, solution, m, position, len(found), today, tree, informs)
@@ -289,7 +298,7 @@ def descend(config, loaded, tree, solution_id: str, today: Optional[datetime.dat
     first; across several such intents, the one whose next comes first), then the same inside the solution that milestone belongs to, down to the lowest."""
     best: Optional[Tuple[Any, Dict[str, Any]]] = None
     for sub in sub_intents_of(tree, solution_id) if depth < 12 else []:
-        mine = order([e for e in (next_of(config, loaded, s, today, False, tree) for s in intent_solutions(loaded, sub.intent_id)) if e])
+        mine = order([e for e in (next_of(config, loaded, s, today, False, tree) for s in intent_solutions(loaded, sub.intent_id) if "milestones" not in inherited(s)) if e])
         if mine and (best is None or rank(mine[0]) < rank(best[1])):
             best = (sub, mine[0])
     if best is None:
@@ -303,7 +312,7 @@ def for_intent(config, loaded, intent, today: Optional[datetime.date] = None, al
     tree = tree if tree is not None else intents.discover(config)
     outer = containing_solution(config, intent, loaded)
     containing = next_of(config, loaded, outer, today, True, tree) if outer is not None else None
-    own = order([e for e in (next_of(config, loaded, s, today, False, tree) for s in intent_solutions(loaded, intent.intent_id)) if e])
+    own = order([e for e in (next_of(config, loaded, s, today, False, tree) for s in intent_solutions(loaded, intent.intent_id) if "milestones" not in inherited(s)) if e])   # an inherited milestone is offered once, at the solution it comes from
     down = descend(config, loaded, tree, own[0]["solution_id"], today) if own else []
     return {"kind": "intent", "intent_id": intent.intent_id, "intent_name": intent.row.get("name", "") or intent.intent_id,
             "containing": containing, "next": own if all_solutions else own[:1], "down": down}
@@ -333,11 +342,13 @@ def shipped_registry(solution_id: str):
     from types import SimpleNamespace
     import esoi
     from esoi.structure.intent_registry.tables import read_csv
+    from esoi.structure.library_adoption import applied, inheritance
     for path in sorted(Path(esoi.__file__).resolve().parent.rglob("solutions.csv")):
         rows = read_csv(path)
         if any(r.get("solution_id") == solution_id for r in rows):
-            beside = path.with_name("implementations.csv")
-            return SimpleNamespace(solutions=rows, every_solution=lambda: rows, implementations=read_csv(beside) if beside.is_file() else [])
+            built = read_csv(path.with_name("implementations.csv"))
+            inheritance.note_approaches([*rows, *applied.package_solutions().values()], built)
+            return SimpleNamespace(solutions=rows, every_solution=lambda: rows, implementations=built)
     return None
 
 
@@ -347,11 +358,11 @@ HOLDER_TEXT = " Holder: the person answers. A classifier (ESOI_CLASSIFIER), when
 def entry_act(loaded) -> Dict[str, Any]:
     """The act of a person with no intent: apply the entry solution, whose application question is read from its specification (never worded here). A prompt
     given with nothing else is the answer; with nothing, or an I don't know, the default entry (the solution its implementation uses) applies. The actor is not fixed."""
-    from esoi.structure.intent_registry.tables import ids
+    from esoi.structure.intent_registry.tables import calls
     loaded = library_registry(loaded, ENTRY_SOLUTION)
     row = solution_named(loaded, ENTRY_SOLUTION) or {}
     question = (row.get("application_question") or "").strip()
-    default = next((u for i in loaded.implementations if i.get("solution_id") == ENTRY_SOLUTION for u in ids(i.get("uses_solution_ids", ""))), "")
+    default = next((u for i in loaded.implementations if i.get("solution_id") == ENTRY_SOLUTION for u in calls(i)), "")
     name = row.get("name", "") or ENTRY_SOLUTION
     holder, perspective = (row.get("holder") or "").strip(), (row.get("perspective") or "").strip()   # the entry's own default when its specification names one; empty otherwise
     text = (f"no intent yet: apply {name} ({ENTRY_SOLUTION}). Its question: {question} As specified, a prompt given with nothing else is to be taken as the answer, "
@@ -872,6 +883,8 @@ def block(loaded, e: Dict[str, Any], heading: str, depth: int = 0) -> List[str]:
            put(fpad, "Milestone", e["sentence"] or "(no words yet)"),
            put(fpad, "Measured by", metric_text(loaded, e)),
            put(fpad, "Target time", e["target"] or "None set")]
+    if e.get("operator"):
+        out.append(put(fpad, "Normally done by", f"{e['operator']} (what to know first: `{e['operator_briefing']}`)"))
     if e.get("latest_work"):
         out.append(put(fpad, "Latest work", e["latest_work"]))
     entries = artifact_lines(e.get("latest_artifacts", ""))
@@ -1248,7 +1261,7 @@ def run_cli(config, argument: str = "", as_json: bool = False, all_solutions: bo
         tree = intents.discover(config)
         found = next_of(config, loaded, subject, today, False, tree)
         result = {"kind": "solution", "solution_id": subject.get("solution_id", ""), "milestone": found,
-                  "down": descend(config, loaded, tree, subject.get("solution_id", ""), today)}
+                  "down": descend(config, loaded, tree, subject.get("solution_id", ""), today), **operator_of(config, subject)}
         holder_intent = tree_by_id = next((i for i in tree if i.intent_id == subject.get("intent_id", "")), None)
         gone_act = unavailable_act(config, holder_intent, {i.intent_id: i for i in tree}) if holder_intent is not None else None   # away applies to every act of that owner's intent, a solution's too
         from esoi.optimization.leaderboard.selected_implementation import in_words, selected_implementation as chosen_now

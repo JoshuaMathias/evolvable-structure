@@ -19,6 +19,7 @@ Part of [intent_registry](../README.md)
   - **[Duplicate solution](../../../SPECS.md#prob-duplicate-solution):** A new solution is added that duplicates an existing one.
 - **Ideals:**
   - **[Leveraged structure](../../../SPECS.md#ideal-declared-once):** Effort that builds on existing structure compounds, and effort that duplicates it divides. This holds wherever the advantages of what exists outweigh its disadvantages for the purpose at hand.
+- **Uses:** [Evolve a way of working](../../provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working)
 - **Used by:** [Ensure structure](../../../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[Archive with Repointed Links](SPECS.md#retire-a-specificationarchive-and-repoint):** `esoi retire ID --why TEXT [--into TARGET] [--apply]` is a dry run first and prints each link it would repoint; a retired intent is no longer offered by `esoi focus` or counted as having no parent.
@@ -53,6 +54,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
   - **[Decision not the owner's](SPECS.md#prob-decision-not-owners):** The metric picks the implementation that runs, and the owner who knows something it does not has no way to choose another that is kept and explained, so the decision is not theirs.
 - **Ideals:**
   - **[Optimized human value](../../../SPECS.md#ideal-review-by-metric):** An intent owner's most practical value may be at any part of a structure, to optimize a system's intended outcomes. An optimized structure makes it more likely for the greatest value opportunities to be at the root metric.
+- **Uses:** [Evolve a way of working](../../provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working)
 - **Used by:** [Ensure structure](../../../README.md)
 - **Entry call:** `esoi next SOLUTION`
 - **Selected implementation:** **[Owner choice](SPECS.md#override-a-selectionowner-choice):** `esoi override SOLUTION --implementation NAME --why TEXT [--apply]` is a dry run first, a person only, and prints the command that keeps the choice from being promoted over.
@@ -77,8 +79,8 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Archive with Repointed Links](SPECS.md#retire-a-specificationarchive-and-repoint)** | `retire-a-specification:archive-and-repoint` | `esoi retire ID --why TEXT [--into TARGET] [--apply]` is a dry run first and prints each link it would repoint; a retired intent is no longer offered by `esoi focus` or counted as having no parent. | [`lifecycle.py`](lifecycle.py) | selected | none |
-| **[Owner choice](SPECS.md#override-a-selectionowner-choice)** | `override-a-selection:owner-choice` | `esoi override SOLUTION --implementation NAME --why TEXT [--apply]` is a dry run first, a person only, and prints the command that keeps the choice from being promoted over. | [`lifecycle.py`](lifecycle.py) | selected | none |
+| **[Archive with Repointed Links](SPECS.md#retire-a-specificationarchive-and-repoint)** | `retire-a-specification:archive-and-repoint` | `esoi retire ID --why TEXT [--into TARGET] [--apply]` is a dry run first and prints each link it would repoint; a retired intent is no longer offered by `esoi focus` or counted as having no parent. | [`lifecycle.py`](lifecycle.py) | selected | [Evolve a way of working](../../provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working) |
+| **[Owner choice](SPECS.md#override-a-selectionowner-choice)** | `override-a-selection:owner-choice` | `esoi override SOLUTION --implementation NAME --why TEXT [--apply]` is a dry run first, a person only, and prints the command that keeps the choice from being promoted over. | [`lifecycle.py`](lifecycle.py) | selected | [Evolve a way of working](../../provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working) |
 
 ## Metrics
 

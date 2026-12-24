@@ -62,7 +62,7 @@
 
 ### specify-from-code
 
-<!-- esoi-base: name=51d73482 approach=1b03bc89 purpose=0f3f68eb description=0c3824fb out_of_scope=26c0704b measures_of_success=d1072819 milestones=78bfe03f knowledge=abab9b78 parameters=dc535070 inputs=ccbae17e outputs=669d2602 effects=8f3d29bc usage_notes=02db12f0 application_question=4cf832af problem_ids=ac6f39ab ideal_ids=1ebe22d6 metric_ids=c6ddc9be interface_name=edfe7fa0 implementations=a9bdd71a selected=a9bdd71a authoritative_metric_id=c6ddc9be milestones_sentence=036c60cf specializes=06474cab -->
+<!-- esoi-base: name=51d73482 approach=1b03bc89 purpose=0f3f68eb description=0c3824fb out_of_scope=26c0704b measures_of_success=d1072819 milestones=78bfe03f knowledge=abab9b78 parameters=dc535070 inputs=ccbae17e outputs=669d2602 effects=8f3d29bc usage_notes=02db12f0 application_question=4cf832af problem_ids=ac6f39ab ideal_ids=1ebe22d6 metric_ids=c6ddc9be interface_name=edfe7fa0 implementations=a9bdd71a selected=a9bdd71a authoritative_metric_id=c6ddc9be milestones_sentence=036c60cf -->
 
 > Chosen now: [Declarations Derived into Specifications](#specify-from-codedeclarations-and-sync) (it is the one selected and it leads the metric, 14 of 14 cases).
 
@@ -123,17 +123,15 @@
 
 **Authoritative metric id:** [metric-declaration-sync](#metric-for-derive-facts-from-what-is-built)
 
-**Specializes:** evolve-python-code
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
 ### specify-from-code:declarations-and-sync
 
-<!-- esoi-base: name=6f1ea2ca description=007ef460 advantages=3dbcad72 disadvantages=991d2bec artifacts=255ee563 solution_id=65af4ab9 -->
+<!-- esoi-base: name=6f1ea2ca description=007ef460 advantages=3dbcad72 disadvantages=991d2bec artifacts=255ee563 solution_id=65af4ab9 uses_solution_ids=06474cab -->
 
 **Name:** Declarations Derived into Specifications
 
@@ -154,7 +152,10 @@
 
 **Solution id:** [specify-from-code](#specify-from-code) (Derive facts from what is built)
 
-> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids.
+**Uses solution ids:**
+- [evolve-python-code](../../provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) (Evolve Python code)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
 ## Metrics
 

@@ -2,7 +2,8 @@
 
 **A tag or a general solution?** Ask whether everything promised about the general one holds for this one too. Then it is a narrower case of it: write ``specializes``, which brings its
 interface, its measures and its improvements. When it is only true of the job, in jobs that are otherwise unrelated (it writes to people, it can't be undone), it is a tag. A tag never repeats
-what ``specializes`` says: what a general solution is tagged with holds for each narrower one, and is worked out each time.
+what ``specializes`` says: what a general solution is tagged with holds for each narrower one, what an approach is tagged
+with holds for each solution whose implementation applies it, and both are worked out each time.
 
 A tag can only add: a rule to hold, a measure, or a cautious setting. So a tag found wrongly costs attention and never allows anything."""
 from __future__ import annotations

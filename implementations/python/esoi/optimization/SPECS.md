@@ -12,7 +12,7 @@
 
 ### optimization
 
-<!-- esoi-base: name=cc035fd4 vision_statement=c8dca057 opportunities=0c47f29a solution_coherence=66158ba4 solution_diagram=b7774162 implements=990c65f7 description=33365f2d advantages=a40f638c disadvantages=9a220102 artifacts=0927e4bc uses_solution_ids=8bda1017 -->
+<!-- esoi-base: name=cc035fd4 vision_statement=c8dca057 opportunities=0c47f29a solution_coherence=66158ba4 solution_diagram=b7774162 implements=990c65f7 description=33365f2d advantages=a40f638c disadvantages=9a220102 artifacts=0927e4bc uses_solution_ids=b9e71d86 -->
 
 **Name [human]:** Pragmatic Optimization
 
@@ -46,6 +46,7 @@
 - [intent-registry](../structure/intent_registry/SPECS.md#intent-registry) (Hold intent specifications)
 - [implementation-selection](../runtime/implementation_selection/SPECS.md#implementation-selection) (Select implementations by context)
 - [spec-search](../understanding/spec_search/SPECS.md#spec-search) (Search specifications)
+- [evolve-way-of-working](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working) (Evolve a way of working)
 
 > Not filled in (add a line such as `**Definitions:** text` to fill one): Definitions.
 

@@ -19,6 +19,7 @@ from typing import Callable, Dict, List, Optional, Tuple
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.registry import Registry
 from esoi.structure.intent_registry.tables import ids, read_csv
+from esoi.structure.library_adoption import inheritance
 
 FILE = "ROOTS.md"
 DATA = "roots.csv"
@@ -54,7 +55,7 @@ def role_lines(role: str, cell: str, solutions: Dict[str, Dict[str, str]], targe
     link = target(sid)
     name = " ".join(row.get("name", "").split()) or sid
     shown = f"[{name}]({link})" if link else name
-    purpose = " ".join(row.get("purpose", "").split())
+    purpose = inheritance.with_source(row, " ".join(row.get("purpose", "").split()), "purpose")
     return [f"- **{role}**: {shown} (`{sid}`)" + (f": {purpose}" if purpose else "")], []
 
 

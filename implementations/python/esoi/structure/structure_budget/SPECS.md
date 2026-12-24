@@ -112,7 +112,7 @@
 
 ### structure-budget
 
-<!-- esoi-base: name=b67c5d6f approach=f5d8ef84 purpose=e37f5baf description=61ced4ab out_of_scope=3c0dee40 measures_of_success=9362e9a1 milestones=0955471e knowledge=0b63bb04 inputs=806925cd outputs=adb27d35 application_question=dc7451b9 problem_ids=2846c229 ideal_ids=1c76de9e metric_ids=2714b0ba interface_name=9fcbbb79 implementations=3af3e5bd selected=7d26866f authoritative_metric_id=2714b0ba milestones_sentence=936e34fa specializes=06474cab -->
+<!-- esoi-base: name=b67c5d6f approach=f5d8ef84 purpose=e37f5baf description=61ced4ab out_of_scope=3c0dee40 measures_of_success=9362e9a1 milestones=0955471e knowledge=0b63bb04 inputs=806925cd outputs=adb27d35 application_question=dc7451b9 problem_ids=2846c229 ideal_ids=1c76de9e metric_ids=2714b0ba interface_name=9fcbbb79 implementations=3af3e5bd selected=7d26866f authoritative_metric_id=2714b0ba milestones_sentence=936e34fa -->
 
 > Chosen now: [Written Weighing Rule](#structure-budgetwritten-weighing-rule) (it is the one selected).
 
@@ -174,17 +174,15 @@
 
 **Authoritative metric id:** [metric-structure-cost-against-catches](#metric-for-weigh-structure-against-its-cost)
 
-**Specializes:** evolve-python-code
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Parameters, Effects, Usage notes, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Parameters, Effects, Usage notes, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
 ### structure-budget:written-weighing-rule
 
-<!-- esoi-base: name=2caa5adc description=6681191c advantages=fd663111 disadvantages=061dbd34 artifacts=6aebb3bf solution_id=4df95d9c uses_solution_ids=a5ee610b -->
+<!-- esoi-base: name=2caa5adc description=6681191c advantages=fd663111 disadvantages=061dbd34 artifacts=6aebb3bf solution_id=4df95d9c uses_solution_ids=0e04f59a -->
 
 **Name:** Written Weighing Rule
 
@@ -203,6 +201,7 @@
 
 **Uses solution ids:**
 - [structure-check](../structure_check/SPECS.md#structure-check) (Check the structure rules)
+- [evolve-python-code](../provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) (Evolve Python code)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 

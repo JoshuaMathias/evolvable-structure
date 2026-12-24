@@ -292,7 +292,7 @@
 
 ### specification-writing
 
-<!-- esoi-base: name=7ac888fa approach=c8c239ec purpose=84e06a5f description=30a5fd3e out_of_scope=af0a825e measures_of_success=2be5d815 milestones=1e3ad0b6 limitations=3b25d006 knowledge=e2817468 tags=ec591713 parameters=52145e6f inputs=764cbb4d outputs=898ea82c effects=3253dac9 usage_notes=5894ecef application_question=c0acbc7e problem_ids=1fe79458 ideal_ids=c6c0f8e5 metric_ids=0681a33b interface_name=a9ca4842 implementations=0b0deedc selected=58276dcc parent_problem_ids=4013cee1 parent_ideal_ids=ade3d4a6 authoritative_metric_id=d7e91467 milestones_sentence=9acd41dc specializes=06474cab -->
+<!-- esoi-base: name=7ac888fa approach=c8c239ec purpose=84e06a5f description=30a5fd3e out_of_scope=af0a825e measures_of_success=2be5d815 milestones=1e3ad0b6 limitations=3b25d006 knowledge=e2817468 tags=ec591713 parameters=52145e6f inputs=764cbb4d outputs=898ea82c effects=3253dac9 usage_notes=5894ecef application_question=c0acbc7e problem_ids=1fe79458 ideal_ids=c6c0f8e5 metric_ids=0681a33b interface_name=a9ca4842 implementations=0b0deedc selected=58276dcc parent_problem_ids=4013cee1 parent_ideal_ids=ade3d4a6 authoritative_metric_id=d7e91467 milestones_sentence=9acd41dc -->
 
 > Chosen now: [Rated Writing Taught by Corrections](#specification-writingrate-and-rewrite) (it is the one selected).
 
@@ -403,17 +403,15 @@
 
 **Authoritative metric id:** [metric-specification-quality](#metric-for-write-specifications-specification-quality)
 
-**Specializes:** evolve-python-code
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Governs metric ids:** text` to fill one): Governs metric ids.
+> Not filled in (add a line such as `**Specializes:** text` to fill one): Specializes, Governs metric ids.
 
 ## Implementations
 
 ### specification-writing:rate-and-rewrite
 
-<!-- esoi-base: name=84f58e2c description=a952f8cc advantages=a21b0bbb disadvantages=3cc249f7 artifacts=0542cbe2 solution_id=78c76024 uses_solution_ids=306e12fa -->
+<!-- esoi-base: name=84f58e2c description=a952f8cc advantages=a21b0bbb disadvantages=3cc249f7 artifacts=0542cbe2 solution_id=78c76024 uses_solution_ids=079a73c1 -->
 
 **Name:** Rated Writing Taught by Corrections
 
@@ -439,6 +437,7 @@
 - [readable-specs](../readable_specs/SPECS.md#readable-specs) (Display specifications readably)
 - [skill-distribution](../../structure/skill_distribution/SPECS.md#skill-distribution) (Distribute guidance)
 - [brainstorm-specifications](../brainstorm_specifications/SPECS.md#brainstorm-specifications) (Brainstorm specifications)
+- [evolve-python-code](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) (Evolve Python code)
 
 > Not filled in (add a line such as `**Baseline:** text` to fill one): Baseline, Sub intent.
 

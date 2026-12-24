@@ -8,7 +8,7 @@
 
 ### scripted-check
 
-<!-- esoi-base: name=451d3ac4 approach=252bb520 purpose=02655969 description=8900d337 out_of_scope=7fa6a39b measures_of_success=e156dd9e milestones=aba11cd4 limitations=5880c6e0 knowledge=b32781cc parameters=468e04e8 inputs=9d117de6 outputs=2062589b application_question=682a54cf problem_ids=4ac3ed85 ideal_ids=d27fc6ad metric_ids=9e32f2d6 interface_name=954c798e implementations=5e475002 selected=5e475002 authoritative_metric_id=9e32f2d6 specializes=585c7005 -->
+<!-- esoi-base: name=451d3ac4 approach=252bb520 purpose=02655969 description=8900d337 out_of_scope=7fa6a39b measures_of_success=e156dd9e milestones=aba11cd4 limitations=5880c6e0 knowledge=b32781cc parameters=468e04e8 inputs=9d117de6 outputs=2062589b application_question=682a54cf specializes=585c7005 problem_ids=4ac3ed85 ideal_ids=d27fc6ad metric_ids=9e32f2d6 interface_name=954c798e implementations=5e475002 selected=5e475002 authoritative_metric_id=9e32f2d6 -->
 
 > Chosen now: [Case Expectations in expect.py](#scripted-checkexpect-checks) (it is the one selected).
 
@@ -41,6 +41,8 @@
 
 **Application question:** Which written promises must be checked by script?
 
+**Specializes:** measure-by-perspective
+
 **Problem ids:**
 - [prob-measurements-untrusted](../../SPECS.md#prob-measurements-untrusted) (Results untrusted)
 - [prob-metric-measures-a-stand-in](../../SPECS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
@@ -61,8 +63,6 @@
 
 **Authoritative metric id:** [metric-scripted-check](#metric-for-check-promises-with-scripts)
 
-**Specializes:** measure-by-perspective
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Effects, Usage notes, Parent problem ids, Parent ideal ids, Governs metric ids.
@@ -71,7 +71,7 @@
 
 ### scripted-check:expect-checks
 
-<!-- esoi-base: name=8491f7b3 description=85accf2b advantages=f46407a9 disadvantages=adf6d535 artifacts=3873794f solution_id=f9af250c -->
+<!-- esoi-base: name=8491f7b3 description=85accf2b advantages=f46407a9 disadvantages=adf6d535 artifacts=3873794f solution_id=f9af250c uses_solution_ids=cd5d3589 -->
 
 **Name:** Case Expectations in expect.py
 
@@ -87,7 +87,10 @@
 
 **Solution id:** [scripted-check](#scripted-check) (Check promises with scripts)
 
-> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids.
+**Uses solution ids:**
+- [evolve-without-breaking-dependents](../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents) (Evolve without breaking dependents)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
 ## Metrics
 

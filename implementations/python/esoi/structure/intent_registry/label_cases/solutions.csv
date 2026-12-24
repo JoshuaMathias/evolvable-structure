@@ -7,4 +7,4 @@ why (where the person's words are)
 by","component
 case
 value","sheet (each case, its label, whether a person looked)
-correction (a recorded person's label)",Writes a row to `case_corrections.csv` of the component; nothing else.,,"Which case, and is its label right?",prob-labels-unverified,ideal-review-by-metric,metric-label-cases,,review-sheet-and-corrections,,,,,metric-label-cases,,,,"{""review-sheet"": ""Review sheet."", ""corrections-counted"": ""Corrections counted.""}",,evolve-data-model
+correction (a recorded person's label)",Writes a row to `case_corrections.csv` of the component; nothing else.,,"Which case, and is its label right?",prob-labels-unverified,ideal-review-by-metric,metric-label-cases,,review-sheet-and-corrections,,,,,metric-label-cases,,,,"{""review-sheet"": ""Review sheet."", ""corrections-counted"": ""Corrections counted.""}",,

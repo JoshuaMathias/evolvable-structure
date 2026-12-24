@@ -8,7 +8,7 @@
 
 ### resource-metering
 
-<!-- esoi-base: name=c0b8726c approach=0aa55794 purpose=52f24358 description=2d792e51 out_of_scope=c3e599d3 measures_of_success=36d2a6a1 milestones=d896ed8e limitations=7a0d6fa4 knowledge=53f61299 parameters=8fbf4f93 inputs=07a9c556 outputs=8d46a2c1 application_question=12e03fe0 problem_ids=4ac3ed85 ideal_ids=d27fc6ad metric_ids=093c6887 interface_name=3ff50978 implementations=4919bc37 selected=4919bc37 authoritative_metric_id=093c6887 specializes=585c7005 -->
+<!-- esoi-base: name=c0b8726c approach=0aa55794 purpose=52f24358 description=2d792e51 out_of_scope=c3e599d3 measures_of_success=36d2a6a1 milestones=d896ed8e limitations=7a0d6fa4 knowledge=53f61299 parameters=8fbf4f93 inputs=07a9c556 outputs=8d46a2c1 application_question=12e03fe0 specializes=585c7005 problem_ids=4ac3ed85 ideal_ids=d27fc6ad metric_ids=093c6887 interface_name=3ff50978 implementations=4919bc37 selected=4919bc37 authoritative_metric_id=093c6887 -->
 
 > Chosen now: [Call Meter and Run Cost](#resource-meteringcall-meter-and-run-cost) (it is the one selected).
 
@@ -45,6 +45,8 @@
 
 **Application question:** What is the most seconds and the most dollars one case may cost, and how many runs and which prices should settle it?
 
+**Specializes:** measure-by-perspective
+
 **Problem ids:**
 - [prob-measurements-untrusted](../../SPECS.md#prob-measurements-untrusted) (Results untrusted)
 - [prob-metric-measures-a-stand-in](../../SPECS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
@@ -65,8 +67,6 @@
 
 **Authoritative metric id:** [metric-resource-metering](#metric-for-meter-case-resources)
 
-**Specializes:** measure-by-perspective
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Effects, Usage notes, Parent problem ids, Parent ideal ids, Governs metric ids.
@@ -75,7 +75,7 @@
 
 ### resource-metering:call-meter-and-run-cost
 
-<!-- esoi-base: name=1248d39f description=04f14dfa advantages=c963ab43 disadvantages=8c6b1440 artifacts=67fe069b solution_id=525be86f -->
+<!-- esoi-base: name=1248d39f description=04f14dfa advantages=c963ab43 disadvantages=8c6b1440 artifacts=67fe069b solution_id=525be86f uses_solution_ids=cd5d3589 -->
 
 **Name:** Call Meter and Run Cost
 
@@ -92,7 +92,10 @@
 
 **Solution id:** [resource-metering](#resource-metering) (Meter case resources)
 
-> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids.
+**Uses solution ids:**
+- [evolve-without-breaking-dependents](../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents) (Evolve without breaking dependents)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
 ## Metrics
 

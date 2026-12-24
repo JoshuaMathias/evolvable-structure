@@ -62,7 +62,7 @@
 
 ### measure-change-quality
 
-<!-- esoi-base: name=0cd5c1da approach=27822146 purpose=ebf50612 description=02e755eb out_of_scope=4c94f16c measures_of_success=05e9a380 milestones=31fd461c limitations=20b19a76 knowledge=bfd54f65 tags=5c7bc81a parameters=e38f3f24 inputs=c8da412e outputs=2b239bc7 effects=7b1553bf usage_notes=455f483e application_question=a1c18af2 problem_ids=6ab63935 ideal_ids=800cf909 metric_ids=ca68e54b interface_name=30665b30 implementations=9ce5ef29 selected=9ce5ef29 authoritative_metric_id=ca68e54b milestones_sentence=7764a9e7 specializes=585c7005 -->
+<!-- esoi-base: name=0cd5c1da approach=27822146 purpose=ebf50612 description=02e755eb out_of_scope=4c94f16c measures_of_success=05e9a380 milestones=31fd461c limitations=20b19a76 knowledge=bfd54f65 tags=5c7bc81a parameters=e38f3f24 inputs=c8da412e outputs=2b239bc7 effects=7b1553bf usage_notes=455f483e application_question=a1c18af2 specializes=585c7005 problem_ids=6ab63935 ideal_ids=800cf909 metric_ids=ca68e54b interface_name=30665b30 implementations=9ce5ef29 selected=9ce5ef29 authoritative_metric_id=ca68e54b milestones_sentence=7764a9e7 -->
 
 > Chosen now: [Each Rule, Then Together](#measure-change-qualityeach-rule-then-together) (it is the one selected).
 
@@ -114,6 +114,8 @@
 
 **Application question:** Which rules is your judge right about often enough to stop work with?
 
+**Specializes:** measure-by-perspective
+
 **Problem ids:**
 - [prob-rule-known-and-not-met](#prob-rule-known-and-not-met) (A rule that is written and not met)
 
@@ -132,8 +134,6 @@
 
 **Authoritative metric id:** [metric-change-quality](#metric-for-measure-change-quality)
 
-**Specializes:** measure-by-perspective
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Parent problem ids:** text` to fill one): Parent problem ids, Parent ideal ids, Governs metric ids, Perspective, Holder.
@@ -142,7 +142,7 @@
 
 ### measure-change-quality:each-rule-then-together
 
-<!-- esoi-base: name=57d20b47 description=27a36c7e advantages=6fa8466c disadvantages=e3b4ed6f artifacts=c774367d solution_id=4af3b866 uses_solution_ids=1e48dfdc -->
+<!-- esoi-base: name=57d20b47 description=27a36c7e advantages=6fa8466c disadvantages=e3b4ed6f artifacts=c774367d solution_id=4af3b866 uses_solution_ids=709df7ff -->
 
 **Name:** Each Rule, Then Together
 
@@ -163,6 +163,7 @@
 - [measure-structure-fit](../structure_fit/SPECS.md#measure-structure-fit) (Measure structure fit)
 - [measure-screen-quality](../screen_quality/SPECS.md#measure-screen-quality) (Measure screen quality)
 - [ownership-map](../../../../structure/ownership_map/SPECS.md#ownership-map) (Map parts to purposes)
+- [evolve-without-breaking-dependents](../../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents) (Evolve without breaking dependents)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 

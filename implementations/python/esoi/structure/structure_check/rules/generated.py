@@ -36,7 +36,7 @@ SUMMARIES = {
            "(a problem is not a task, every problem has a solution and an ideal, links agree both ways), and "
            "parent links resolve (in the legacy layout, to the overall network; in the intent layout, anywhere in the tree). "
            "A spec file carries no other column than the template's fields, technical columns (ids, links, file paths, "
-           "commands) and the fields the specification's owner approved under `[records] approved_fields` in esoi.toml (R7). `human_written_fields`, when present, names only real columns of its table (R8).",
+           "commands) and the fields the specification's owner approved under `[records] approved_fields` in esoi.toml (R7). `human_written_fields`, when present, names only real columns of its table (R8). A solution's `operator`, when it says one, is written so that it can be read (R9).",
     "S27": "The committed template copy equals the source it was parsed from (skipped when the source is not reachable).",
 }
 
@@ -112,7 +112,7 @@ def intent_spec_problems(ctx: Context, pending: set, adopted: set) -> List[str]:
     every = {entity: {r.get(key, "") for r in tree[entity]} - {""} for entity, key in KEYS.items()}
     return bad + [f"S26 {line}" for line in check_specs(
         config.structure, ctx.template, pending, overall=every, tables=tree, retired={"overall_solution_ids"}, scope="the intent tree",
-        require_parent=bool(config.option("S26", "require_parent", False)), approved=config.approved_fields, metric_command=config.metric_command, adopted=adopted,
+        require_parent=bool(config.option("S26", "require_parent", False)), operator_types=config.operator_types, approved=config.approved_fields, metric_command=config.metric_command, adopted=adopted,
         measure_ids={r.get("applied_id", "") for r in ctx.registry.applied if r.get("kind") == "measure"})]
 
 
@@ -127,12 +127,12 @@ def legacy_spec_problems(ctx: Context, pending: set, adopted: set) -> List[str]:
             overall = overall_ids(folder)
             bad += [f"S26 overall network {line}" for line in
                     check_specs(folder, ctx.template, interface_required=False, require_command=False,
-                                  approved=config.approved_fields, metric_command=config.metric_command)]
+                                  operator_types=config.operator_types, approved=config.approved_fields, metric_command=config.metric_command)]
         else:
             bad.append(f"S26 {config.overall}: overall network folder not found")
     return bad + [f"S26 {line}" for line in check_specs(
         config.structure, ctx.template, pending, overall=overall,
-        require_parent=bool(config.option("S26", "require_parent", False)), approved=config.approved_fields, metric_command=config.metric_command, adopted=adopted)]
+        require_parent=bool(config.option("S26", "require_parent", False)), operator_types=config.operator_types, approved=config.approved_fields, metric_command=config.metric_command, adopted=adopted)]
 
 
 def without_one_line(ctx: Context, bad: List[str]) -> List[str]:

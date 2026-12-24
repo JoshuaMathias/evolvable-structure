@@ -8,7 +8,7 @@
 
 ### ownership-map
 
-<!-- esoi-base: name=675a75dd approach=73d94c6d purpose=a5be1ece description=2165d197 out_of_scope=25bcd7b2 measures_of_success=998fe460 milestones=9a6a25a1 knowledge=20a2ccd1 tags=7f0bd032 parameters=03fd4fb5 inputs=f32353c0 outputs=894c7629 effects=903ea500 usage_notes=738526a4 application_question=9ba8c572 problem_ids=d205da22 ideal_ids=852df924 metric_ids=bb13f5e4 interface_name=db20f0bd implementations=f2a23e9f selected=53e3914f authoritative_metric_id=bb13f5e4 ideal_ids_limitations=77a57f11 milestones_sentence=e0a81534 specializes=06474cab -->
+<!-- esoi-base: name=675a75dd approach=73d94c6d purpose=a5be1ece description=2165d197 out_of_scope=25bcd7b2 measures_of_success=998fe460 milestones=9a6a25a1 knowledge=20a2ccd1 tags=7f0bd032 parameters=03fd4fb5 inputs=f32353c0 outputs=894c7629 effects=903ea500 usage_notes=738526a4 application_question=9ba8c572 problem_ids=d205da22 ideal_ids=852df924 metric_ids=bb13f5e4 interface_name=db20f0bd implementations=f2a23e9f selected=53e3914f authoritative_metric_id=bb13f5e4 ideal_ids_limitations=77a57f11 milestones_sentence=e0a81534 -->
 
 > Chosen now: [Written List of Groups](#ownership-mapcomponent-rows) (it is the one selected and the metric determines it best, 16 of 16 cases).
 
@@ -75,17 +75,15 @@
 
 **Authoritative metric id:** [metric-trace-completeness](#metric-for-map-parts-to-purposes)
 
-**Specializes:** evolve-python-code
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
 ### ownership-map:component-rows
 
-<!-- esoi-base: name=34f3d8c3 description=9332f81c advantages=f419670c disadvantages=f355523d artifacts=b60769ce solution_id=d453eae8 uses_solution_ids=841740c4 -->
+<!-- esoi-base: name=34f3d8c3 description=9332f81c advantages=f419670c disadvantages=f355523d artifacts=b60769ce solution_id=d453eae8 uses_solution_ids=91456e90 -->
 
 **Name:** Written List of Groups
 
@@ -105,6 +103,7 @@
 
 **Uses solution ids:**
 - [intent-registry](../intent_registry/SPECS.md#intent-registry) (Hold intent specifications)
+- [evolve-python-code](../provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) (Evolve Python code)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 

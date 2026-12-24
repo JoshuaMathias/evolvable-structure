@@ -8,7 +8,7 @@
 
 ### apply-solution
 
-<!-- esoi-base: name=23a505c9 approach=9ebc75c4 purpose=98bda3ea description=6ec8311b out_of_scope=9af9b1c0 measures_of_success=caba458b milestones=90ac1b90 inputs=cd73139d outputs=6bfd9e2e usage_notes=685d1b01 application_question=bb1bcc59 problem_ids=8e2ffc27 ideal_ids=6170bc12 metric_ids=d408b402 interface_name=d301a8d0 implementations=55791829 selected=3e2a3193 authoritative_metric_id=d408b402 milestones_sentence=1a0364c3 specializes=06474cab -->
+<!-- esoi-base: name=23a505c9 approach=9ebc75c4 purpose=98bda3ea description=6ec8311b out_of_scope=9af9b1c0 measures_of_success=caba458b milestones=90ac1b90 inputs=cd73139d outputs=6bfd9e2e usage_notes=685d1b01 application_question=bb1bcc59 problem_ids=8e2ffc27 ideal_ids=6170bc12 metric_ids=d408b402 interface_name=d301a8d0 implementations=55791829 selected=3e2a3193 authoritative_metric_id=d408b402 milestones_sentence=1a0364c3 -->
 
 > Chosen now: [Applied Row Read Through to Its Origin](#apply-solutionapplied-row) (it is the one selected).
 
@@ -56,17 +56,15 @@
 
 **Authoritative metric id:** [metric-apply-solution](#metric-for-apply-a-solution-to-an-intent)
 
-**Specializes:** evolve-python-code
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Parameters, Effects, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Parameters, Effects, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
 ### apply-solution:applied-row
 
-<!-- esoi-base: name=0a9b8c9f description=bf8b7e53 advantages=15c7cb2e disadvantages=ffbbbf25 artifacts=7f8f1476 solution_id=8f928627 -->
+<!-- esoi-base: name=0a9b8c9f description=bf8b7e53 advantages=15c7cb2e disadvantages=ffbbbf25 artifacts=7f8f1476 solution_id=8f928627 uses_solution_ids=06474cab -->
 
 **Name:** Applied Row Read Through to Its Origin
 
@@ -84,7 +82,10 @@
 
 **Solution id:** [apply-solution](#apply-solution) (Apply a solution to an intent)
 
-> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids, Baseline.
+**Uses solution ids:**
+- [evolve-python-code](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) (Evolve Python code)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Baseline.
 
 ## Baselines
 

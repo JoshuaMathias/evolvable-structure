@@ -20,7 +20,7 @@ Part of [Structure Tools](../README.md)
 - **Ideals:**
   - **[Proportionate structure](SPECS.md#ideal-proportionate-structure):** Structure is worth what it returns beyond what it costs, for the purpose and niche it serves. A small change carries a small cost, and less structure is better wherever more would not return its cost.
   - **[Justified rules](SPECS.md#ideal-rules-earn-their-place):** A rule is a cost paid on every change, and what justifies it is the mistake it prevents. A rule whose mistake can no longer happen has finished its work.
-- **Uses:** [Check the structure rules](../structure_check/README.md)
+- **Uses:** [Check the structure rules](../structure_check/README.md), [Evolve Python code](../provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code)
 - **Used by:** [Ensure structure](../../README.md)
 - **Entry call:** `esoi.run("structure-budget", '.')`
 - **Selected implementation:** **[Written Weighing Rule](SPECS.md#structure-budgetwritten-weighing-rule):** A written rule of judgement, applied by whoever proposes an element of structure: before a rule, a specification or a sub-intent is added, its cost to build and to keep is weighed against what it would prevent or open up before the next highest priority milestone, and it is weighed again at each milestone. A count of the rules and exceptions the structure carries, and how that count has moved, informs the judgement.
@@ -46,7 +46,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Written Weighing Rule](SPECS.md#structure-budgetwritten-weighing-rule)** | `structure-budget:written-weighing-rule` | A written rule of judgement, applied by whoever proposes an element of structure: before a rule, a specification or a sub-intent is added, its cost to build and to keep is weighed against what it would prevent or open up before the next highest priority milestone, and it is weighed again at each milestone. A count of the rules and exceptions the structure carries, and how that count has moved, informs the judgement. | [`interface.py`](interface.py) | selected | [Check the structure rules](../structure_check/README.md) |
+| **[Written Weighing Rule](SPECS.md#structure-budgetwritten-weighing-rule)** | `structure-budget:written-weighing-rule` | A written rule of judgement, applied by whoever proposes an element of structure: before a rule, a specification or a sub-intent is added, its cost to build and to keep is weighed against what it would prevent or open up before the next highest priority milestone, and it is weighed again at each milestone. A count of the rules and exceptions the structure carries, and how that count has moved, informs the judgement. | [`interface.py`](interface.py) | selected | [Check the structure rules](../structure_check/README.md), [Evolve Python code](../provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) |
 | **[Measured Cost and Prevention](SPECS.md#structure-budgetmeasured-cost-and-catches)** | `structure-budget:measured-cost-and-catches` | What the structure adds to each change, in time and in work, is noted as changes are made, together with each mistake an element of structure prevented. Elements that prevented no mistake over a chosen period are proposed for removal, with the evidence, to the intent owner. | no code yet |  | none |
 
 ## Metrics

@@ -65,7 +65,7 @@ beside_code = ["implementations/python/esoi", "implementations/python/esoi/*", "
 # Folders that hold only the code of an arm whose specification belongs to an intent elsewhere (measurement-quality holds second-reading).
 arm_folders = ["implementations/python/esoi/optimization/leaderboard/second_reading"]
 # The version of the intent template this repository's own specs follow (`esoi version --record`).
-template_version = 15
+template_version = 16
 # Every specification here is meant to be written, so what is missing fails `esoi check` (elsewhere it is counted as "to write").
 complete = true
 

@@ -2,8 +2,13 @@
 
 ## Unreleased
 
-Template version 15.
+Template version 16. To take it up: `esoi fields migrate --apply`, `esoi migrate approaches`, `esoi version --record`, `esoi check --write-docs`. Until the version is recorded, `esoi check` names it (S34), and everything runs as before.
 
+- **A solution can say who normally carries it out** (`operator`, written `Ana (human)`): pages and `esoi next` show it, `required` says that nobody else can, and a list or lists in a list say who is needed. Empty is always fine. A project adds its own types with `[records] operator_types`. See [Operator](docs/reference/operator.md).
+- **A solution inherits from the one it specializes**: every field it leaves empty, the metric when it states none, and the current best implementation until it selects its own. It specializes one solution. What is inherited is shown with where it comes from and never written into its files. See [A solution inherits from the one it specializes](docs/explanation/a-solution-inherits-from-the-one-it-specializes.md).
+- **Building with a solution is applying it, never specializing it.** An implementation names the approach that keeps it changeable, such as `evolve-python-code`, among its dependencies (`uses_solution_ids`). ESOI's docs taught to name it in the solution's `specializes`, which was a mistake. `esoi migrate approaches` moves yours (`--dry-run` shows how, `--keep ID` leaves one that is itself an approach). A solution counts as an approach when what it specializes leads to `evolve-without-breaking-dependents`, whatever its id is. Move yours before `esoi version --record`: once version 16 is recorded, a parent always is the general kind. Until then your project works as before, and `esoi check` says how many there are.
+- **The application question asks for parameters only.** In `next_focus`, an input marked `is_input` is asked and confirmed by itself, whatever the application question's answer is.
+- The prompt of one solution (`esoi spec prompt`) also serves whoever carries the solution out.
 - **What comes next is judged by the person it is for.** *Next focus* now asks how a proposal compares with the best other thing they could do now, on five levels: No, Later, Toss-up, I knew, I hadn't seen it. *Apply the framework* is measured by the same metric, because its output is that next step. Application effort stays beside it.
 - **Only the metric that decides needs a program.** `esoi check` no longer asks for the command of a metric that stands beside the authoritative one.
 - **A second implementation never breaks the callers.** `esoi specs sync` keeps the one that ran before selected. `esoi check` fails when a solution with several implementations has none selected, and names the command.
@@ -82,7 +87,7 @@ Template version 15.
 - **`evolve_data_model`**: readers get the same facts whichever shape they were stored in, and `disturbed()` shows any reader that would not.
 - `esoi evolvability` says for each solution whether its code carries the approach out or only names it, and puts the approach's questions for one that is only named.
 - Changed: ESOI's own `operate-esoi`, `implementation-selection`, `assemble-by-name` and `consumer-check` are functions (`review_runtime`, `choose_implementation`, `implementation_names`, `known_ids`) in place of the Protocol classes `RuntimeServing`, `ImplementationSelecting`, `AssemblingByName` and `ConsumerChecking`. `esoi.run(...)` with their ids answers as before.
-- **A solution may specialize several** (`a;b` in `specializes`), and its standards, settings and tags follow from each. A tool of your own that reads `specializes` as one id should call `esoi.structure.intent_registry.tables.nearest_first` first.
+- An older `specializes` cell that names several (`a;b`) is still followed for standards, settings and tags. A solution inherits fields only from one. A tool of your own that reads the cell should call `esoi.structure.intent_registry.tables.general_of` on a loaded row, which also gives the approaches its implementation applies.
 - **Risk tags do something.** Finding a tag (`find-risk-tags`) and applying it (`apply-risk-tags`) are two solutions with their own cases. A tag's row can say when it applies by itself (`applies_when`) and what it sets (`settings`), and a tag on a general solution reaches every solution that specializes it. `esoi check` names tags that change nothing or are written twice.
 - Fixed: the harness could not measure an implementation written as a class whose interface names an entry, so the weighing implementations could not be run.
 - Fixed: `structure-quality --compare` with a git reference could not find the libraries a project adopts from where the temporary folder is reached through a link (macOS).
@@ -95,7 +100,7 @@ Template version 15.
 - Fixed: the package did not start on Python 3.11, which it says it supports.
 - Fixed: `esoi flow new` (without `--data`) and `esoi run-flow --input` crashed. A test now takes a new project from `esoi init` to a finished flow through the command line only.
 - **`esoi check` reports a tag setting or measuring solution that does not exist** (rule S76), such as `kep=nevr`, which before did nothing without a word.
-- `esoi specs set` can set any column esoi knows, such as `specializes`, in a file that lacks it. What `esoi init` and `esoi new solution` write already specializes a general solution.
+- `esoi specs set` can set any column esoi knows, such as `specializes`, in a file that lacks it. The implementations that `esoi init` and `esoi new solution` write already apply an approach.
 - `run(id, input)` finds a solution by the module its specifications name, so one added with `esoi new solution` runs without being registered in `__init__.py`.
 - `esoi specs sync` says when the selected implementation is no longer in the code, and how to select another. `esoi run-flow --answer` refuses a step the flow does not have.
 - **Fixed: a flow could use an answer for a question nobody had been asked.** An answer is now taken only for the question that waits, and is kept for that question and what was shown with it, in flows written as functions and as data. An answer given before a question is asked, or one that isn't among the choices, is refused and not saved.
@@ -131,7 +136,7 @@ Template version 15.
 - S53 compares a solution with every library solution but the one it specializes. Before, naming any solution in `specializes` switched the comparison off.
 - A folder's page lists the files in that folder first when it lists what implements a solution.
 - `esoi.evolve_data_model`, `esoi.Shape` and `esoi.DataModel` are public names. A result of `run_with_and_without_esoi` records the times and not only the count of cases passed.
-- Every solution can name how it stays changeable: a new hierarchy of approaches (philosophy, design, data model, code, Python, documentation, way of working, research, measuring), each specializing `evolve-without-breaking-dependents`. A solution names one in `specializes`; `esoi evolvability` lists them, and the check counts them in one information line. Tracked, never required.
+- Every solution can name how it stays changeable: a new hierarchy of approaches (philosophy, design, data model, code, Python, documentation, way of working, research), each a narrower kind of `evolve-without-breaking-dependents`. An implementation names the one it applies among its dependencies; `esoi evolvability` lists them, and the check counts them in one information line. Tracked, never required.
 - `@esoi/<id>` in `specializes` and `adopts` resolves to the installed package with no configuration; a plain id in `specializes` that names no solution is an S53 finding.
 - Objects with parts: an interface item may name one part (`self.schedule`), and a flow reads it in any expression and writes it with `as` or `bind`, leaving the earlier object as it was.
 - Fixed: `python -m esoi` from this repository's root failed after an editable install; a `waivers.csv` without the `by` column was a problem; the wiki could not be generated; the tests failed on every run after the first, and one on macOS.

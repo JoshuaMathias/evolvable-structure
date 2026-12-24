@@ -45,7 +45,7 @@ def cell(project, solution, column):
 
 def test_a_new_solution_runs_by_its_id_and_a_renamed_implementation_is_named(project):
     esoi(project, "new", "solution", "order-goals", "--apply")
-    assert cell(project, "order-goals", "specializes") == "@esoi/evolve-python-code" and order(project) == "x"
+    assert cell(project, "order-goals", "specializes") == "" and "@esoi/evolve-python-code" in (project / "esoi/implementations.csv").read_text(encoding="utf-8") and order(project) == "x"
     code = project / "trial/order_goals.py"
     code.write_text(code.read_text().replace('"order-goals", "simple"', '"order-goals", "by-date"').replace("def simple", "def by_date"))
     assert "esoi specs set order-goals selected by-date" in esoi(project, "specs", "sync")

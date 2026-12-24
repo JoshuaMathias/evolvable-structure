@@ -9,7 +9,7 @@
 
 ### understanding
 
-<!-- esoi-base: name=b76cb1f6 vision_statement=cf3d13b0 opportunities=628a5c5d solution_coherence=0542a56b solution_diagram=c05dea68 implements=9a2b7a2e description=66d33125 advantages=b1cf4ec0 disadvantages=1fc6fd1c artifacts=35cf7e4d uses_solution_ids=385e13d0 -->
+<!-- esoi-base: name=b76cb1f6 vision_statement=cf3d13b0 opportunities=628a5c5d solution_coherence=0542a56b solution_diagram=c05dea68 implements=9a2b7a2e description=66d33125 advantages=b1cf4ec0 disadvantages=1fc6fd1c artifacts=35cf7e4d uses_solution_ids=65d6cbae -->
 
 **Name:** Pragmatic Understanding
 
@@ -44,6 +44,7 @@
 - [leaderboard](../optimization/leaderboard/SPECS.md#leaderboard) (Compare implementations by metric)
 - [measurement-harness](../optimization/measurement_harness/SPECS.md#measurement-harness) (Measure implementations on real cases)
 - [implementation-selection](../runtime/implementation_selection/SPECS.md#implementation-selection) (Select implementations by context)
+- [evolve-documentation](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-documentation) (Evolve documentation)
 
 > Not filled in (add a line such as `**Definitions:** text` to fill one): Definitions.
 
@@ -71,7 +72,7 @@ None yet.
 > - [readable-specs](readable_specs/SPECS.md#readable-specs): Generate, from the specifications, pages that give a reader first what they need first, and report any page that differs from its specifications. Chosen now: [At a Glance, Full Specification below](readable_specs/SPECS.md#readable-specsat_a_glance) (it is the one selected and the metric determines it best, 2 of 4 cases).
 > - [remote-copy-sync](remote_copy_sync/SPECS.md#remote-copy-sync): Keep a copy of an intent's specification in the system where people already work, and bring each correction made there to the source of truth, and each change at the source to the copy, with no text lost. Chosen now: [Two-Way Sync through an Adapter](remote_copy_sync/SPECS.md#remote-copy-syncadapter_sync) (it is the one selected).
 > - [review-tracker](review_tracker/SPECS.md#review-tracker): Bring each specification of an intent before its owner beside its latest result, where they already review, and keep what they note with the specification it concerns. Chosen now: [Spreadsheet of the Whole Network](review_tracker/SPECS.md#review-trackertracker-and-sheet) (it is the one selected and it leads the metric, 10 of 10 cases).
-> - [find-risk-tags](risk_tags/SPECS.md#find-risk-tags): Read the tags stated on the solution and on what it specializes, and add each tag whose condition a file or a word in it meets, naming what shows it. Chosen now: [Stated Tags and Conditions](risk_tags/SPECS.md#find-risk-tagsstated_and_conditions) (it is the one selected and the metric determines it best, 11 of 11 cases).
+> - [find-risk-tags](risk_tags/SPECS.md#find-risk-tags): Read the tags stated on the solution, on what it specializes and on the approaches its implementation applies, and add each tag whose condition a file or a word in it meets, naming what shows it. Chosen now: [Stated Tags and Conditions](risk_tags/SPECS.md#find-risk-tagsstated_and_conditions) (it is the one selected and the metric determines it best, 11 of 11 cases).
 > - [apply-risk-tags](risk_tags/SPECS.md#apply-risk-tags): Collect the rules, settings and measures that the tags of a solution call for, each with the tag and what showed it. Chosen now: [Tag Table](risk_tags/SPECS.md#apply-risk-tagsfrom_the_tag_table) (it is the one selected and the metric determines it best, 6 of 6 cases).
 > - [solution-consideration](solution_consideration/SPECS.md#solution-consideration): Prepare, for each solution a matter concerns, a briefing of what that solution has specified, measured and learned, placing what decides the judgement first within the attention available, and for each new solution list the existing and the more foundational candidates in order of the similarity of their problems and then their ideals. Chosen now: [Network by Closeness](solution_consideration/SPECS.md#solution-considerationnetwork_tiered) (it is the one selected and it leads the metric, 22 of 22 cases).
 > - [solution-placement](solution_placement/SPECS.md#solution-placement): Propose the implementing intent of a matching solution as the home of a new solution, naming the problems and ideals that made it match. Chosen now: [Implementing Intent of the Match](solution_placement/SPECS.md#solution-placementimplementing-intent-of-match) (it is the one selected).

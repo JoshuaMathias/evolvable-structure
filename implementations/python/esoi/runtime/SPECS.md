@@ -9,7 +9,7 @@
 
 ### runtime
 
-<!-- esoi-base: name=03967bc7 vision_statement=8a961aef opportunities=32d8cdbd solution_coherence=97492d9c solution_diagram=6287612b implements=0bff53ea description=962e448c advantages=39b14412 disadvantages=dc6c6a2a artifacts=7b2a756f uses_solution_ids=8a4cf1df -->
+<!-- esoi-base: name=03967bc7 vision_statement=8a961aef opportunities=32d8cdbd solution_coherence=97492d9c solution_diagram=6287612b implements=0bff53ea description=962e448c advantages=39b14412 disadvantages=dc6c6a2a artifacts=7b2a756f uses_solution_ids=f9064dec -->
 
 **Name:** ESOI Runtime
 
@@ -41,6 +41,7 @@
 - [intent-registry](../structure/intent_registry/SPECS.md#intent-registry) (Hold intent specifications)
 - [measurement-harness](../optimization/measurement_harness/SPECS.md#measurement-harness) (Measure implementations on real cases)
 - [leaderboard](../optimization/leaderboard/SPECS.md#leaderboard) (Compare implementations by metric)
+- [evolve-python-code](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) (Evolve Python code)
 
 > Not filled in (add a line such as `**Definitions:** text` to fill one): Definitions.
 

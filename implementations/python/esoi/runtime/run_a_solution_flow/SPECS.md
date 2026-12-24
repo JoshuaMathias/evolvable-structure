@@ -8,7 +8,7 @@
 
 ### run-a-solution-flow
 
-<!-- esoi-base: name=4450bfee approach=45be812e purpose=3ce8e5ba description=d03ccecb out_of_scope=2a0db1d1 measures_of_success=6d343f96 milestones=de118bd6 parameters=557cf091 inputs=fd51a336 outputs=250fae41 effects=9baf6ee3 usage_notes=647ae59a application_question=6fc27fce problem_ids=4d709241 ideal_ids=357834a0 metric_ids=f33631ae implementations=81e6cb28 selected=5cc333bb authoritative_metric_id=f33631ae milestones_sentence=38ac7aeb specializes=06474cab -->
+<!-- esoi-base: name=4450bfee approach=45be812e purpose=3ce8e5ba description=d03ccecb out_of_scope=2a0db1d1 measures_of_success=6d343f96 milestones=de118bd6 parameters=557cf091 inputs=fd51a336 outputs=250fae41 effects=9baf6ee3 usage_notes=647ae59a application_question=6fc27fce problem_ids=4d709241 ideal_ids=357834a0 metric_ids=f33631ae implementations=81e6cb28 selected=5cc333bb authoritative_metric_id=f33631ae milestones_sentence=38ac7aeb -->
 
 > Chosen now: [The Recorded Flow Function](#run-a-solution-flowrecorded-flow-function) (it is the one selected). [The flow.json runner](#run-a-solution-flowflow-json-runner) is a challenger at cases.
 
@@ -67,11 +67,9 @@
 
 **Authoritative metric id:** [metric-run-solution-flow](#metric-for-run-a-solution-flow)
 
-**Specializes:** evolve-python-code
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Interface name, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Specializes, Interface name, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
@@ -145,7 +143,7 @@
 
 ### run-a-solution-flow:recorded-flow-function
 
-<!-- esoi-base: name=1382e4a1 description=c8d7cb3f advantages=504651c0 disadvantages=462f259d artifacts=19ff3f62 solution_id=23e2afa1 -->
+<!-- esoi-base: name=1382e4a1 description=c8d7cb3f advantages=504651c0 disadvantages=462f259d artifacts=19ff3f62 solution_id=23e2afa1 uses_solution_ids=06474cab -->
 
 **Name:** The Recorded Flow Function
 
@@ -164,7 +162,10 @@
 
 **Solution id:** [run-a-solution-flow](#run-a-solution-flow) (Run a solution flow)
 
-> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids.
+**Uses solution ids:**
+- [evolve-python-code](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) (Evolve Python code)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
 ## Metrics
 

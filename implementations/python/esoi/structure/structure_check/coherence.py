@@ -71,8 +71,8 @@ from esoi.structure.intent_registry.template_sync.template import load_for
 from esoi.structure.structure_check.coherence_code_evidence import Code
 from esoi.structure.structure_check.coherence_diagram import diagram_agreement
 from esoi.structure.structure_check.coherence_paragraph import SOLUTION_NAMES, check_paragraph
-from esoi.structure.structure_check.coherence_specs import ids, selected_spec
-from esoi.structure.intent_registry.tables import read_csv
+from esoi.structure.structure_check.coherence_specs import selected_spec
+from esoi.structure.intent_registry.tables import calls, read_csv
 
 DEFAULTS = {"max_fan_out": 9, "max_depth": 4, "code_floor": 1.0, "coverage_floor": 0.0, "min_lift": 1.0}
 STRONG = ("E1", "E2", "E3", "E4", "E5")
@@ -119,6 +119,7 @@ def load_hierarchy(cfg) -> Hierarchy:
     every_impl: List[Dict[str, str]] = []
     home: Dict[str, str] = {}
     from esoi.structure.intent_registry.measuring import measuring_set
+    from esoi.structure.library_adoption.inheritance import note_approaches
     carried = measuring_set(m for _, folder in esoi_intents.folders(cfg) for m in read_csv(folder / "metrics.csv"))   # a measuring solution is tied to its metric's solution, not a part of the intent's coherence
     for intent_id, folder in esoi_intents.folders(cfg):
         for r in (r for r in read_csv(folder / "solutions.csv") if r.get("solution_id", "") not in carried):
@@ -126,10 +127,11 @@ def load_hierarchy(cfg) -> Hierarchy:
             home[r["solution_id"]] = intent_id
         every_impl += read_csv(folder / "implementations.csv")
     every_impl += esoi_sub_intents.implementation_rows(esoi_intents.discover(cfg), [dict(r, intent_id=home[k]) for k, r in every_solution.items()], load_for(cfg))
+    note_approaches(list(every_solution.values()), every_impl, cfg)
     SOLUTION_NAMES.clear()
     SOLUTION_NAMES.update({sid: r.get("name", "") for sid, r in every_solution.items()})
     selected = {sid: selected_spec(sid, r, every_impl) for sid, r in every_solution.items()}
-    uses = {sid: [t for t in ids(rec.get("uses_solution_ids", "")) if t != sid] for sid, rec in selected.items()}
+    uses = {sid: [t for t in calls(rec) if t != sid] for sid, rec in selected.items()}
     components = [r for _, folder in esoi_intents.folders(cfg) for r in read_csv(folder / "components.csv")]
     return Hierarchy(cfg, every_solution, every_impl, home, uses, Code(cfg, every_solution, every_impl, selected, components))
 
@@ -152,7 +154,7 @@ def host_of(h: Hierarchy, intent) -> Tuple[str, Set[str]]:
         return "", set()
     implements = intent.row.get("implements", "").strip()
     host = h.impl_by_id.get(implements) or h.impl_by_id.get(f"{implements}:{intent.intent_id}", {})
-    return host.get("solution_id", ""), set(ids(host.get("uses_solution_ids", "")))
+    return host.get("solution_id", ""), set(calls(host))
 
 
 def through_sub_intents(h: Hierarchy, found: list) -> Dict[str, Dict[Tuple[str, str], str]]:
@@ -221,7 +223,7 @@ def root_problems(h: Hierarchy, intent, mine: List[str], inner: Set[Tuple[str, s
 def diagram_problems(h: Hierarchy, intent, mine: List[str], problems: Dict[str, List[str]]) -> None:
     """M3 problems: an edge whose provider has no outputs label, and a diagram page that is not current."""
     all_edges = {(b, a) for r in h.every_impl if r.get("solution_id") in mine
-                 for a in [r["solution_id"]] for b in ids(r.get("uses_solution_ids", "")) if b in mine and b != a}
+                 for a in [r["solution_id"]] for b in calls(r) if b in mine and b != a}
     unlabelled = sorted({b for b, _ in all_edges if not (h.every_solution[b].get("outputs") or "").strip()})
     if unlabelled:
         problems["diagram"].append(f"edges with no label (the provider's outputs is empty): {', '.join(unlabelled)}")

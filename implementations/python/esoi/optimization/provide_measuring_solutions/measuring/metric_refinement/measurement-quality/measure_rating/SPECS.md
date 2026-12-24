@@ -8,9 +8,11 @@
 
 ### measure-rating
 
-<!-- esoi-base: name=2d668707 approach=cac26836 purpose=260b2d2b description=24267ce9 out_of_scope=3d5ee508 measures_of_success=0b8e3e14 milestones=2ad96221 knowledge=18ba6ccf parameters=faf82dec inputs=9dc1fbb5 outputs=f1b4a287 application_question=1f36b7eb problem_ids=265c1877 ideal_ids=ae9eb81c metric_ids=15b06dda interface_name=cde9a222 implementations=32b9f644 selected=678d10ef parent_problem_ids=afa12281 authoritative_metric_id=15b06dda specializes=585c7005 -->
+<!-- esoi-base: name=2d668707 approach=cac26836 purpose=260b2d2b description=24267ce9 out_of_scope=3d5ee508 measures_of_success=0b8e3e14 milestones=2ad96221 knowledge=18ba6ccf parameters=faf82dec inputs=9dc1fbb5 outputs=f1b4a287 application_question=1f36b7eb specializes=585c7005 problem_ids=265c1877 ideal_ids=ae9eb81c metric_ids=15b06dda interface_name=cde9a222 implementations=32b9f644 selected=678d10ef parent_problem_ids=afa12281 authoritative_metric_id=15b06dda -->
 
 > Chosen now: [Measurement-Quality Scale](#measure-ratingmeasurement-quality-scale) (it is the one selected).
+
+> Inherited, and not written here: limitations from measure-by-perspective.
 
 **Name:** Rate a measure's specification
 
@@ -38,6 +40,8 @@
 **Outputs:** area_ratings (A level and a reason in each area), computed_number (The computed number), passes (Whether it passes)
 
 **Application question:** What measure do you rely on, and what is it meant to measure?
+
+**Specializes:** measure-by-perspective
 
 **Problem ids:**
 - [prob-role-left-out](../SPECS.md#prob-role-left-out) (Role left out of the metric)
@@ -68,8 +72,6 @@
 
 **Authoritative metric id:** [metric-measurement-quality](#metric-for-rate-a-measures-specification)
 
-**Specializes:** measure-by-perspective
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Effects, Usage notes, Parent ideal ids, Governs metric ids.
@@ -78,7 +80,7 @@
 
 ### measure-rating:measurement-quality-scale
 
-<!-- esoi-base: name=09a1a9b1 description=10a0a3e0 advantages=ce9b6163 disadvantages=b7afcc87 artifacts=d91f4e56 solution_id=4cab97d8 uses_solution_ids=dfbceb5f -->
+<!-- esoi-base: name=09a1a9b1 description=10a0a3e0 advantages=ce9b6163 disadvantages=b7afcc87 artifacts=d91f4e56 solution_id=4cab97d8 uses_solution_ids=d61b9b28 -->
 
 **Name:** Measurement-Quality Scale
 
@@ -97,6 +99,7 @@
 - [rating-scales](../rating_scales/SPECS.md#rating-scales) (Define rating scales)
 - [second-reading](../second_reading/SPECS.md#second-reading) (Compare second readings)
 - [weighing-metric-parts](../../../../../measurement_harness/weighing/SPECS.md#weighing-metric-parts) (Weigh metric parts)
+- [evolve-without-breaking-dependents](../../../../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents) (Evolve without breaking dependents)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 

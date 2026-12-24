@@ -8,7 +8,7 @@
 
 ### review-the-impact-of-a-change
 
-<!-- esoi-base: name=ce4777be approach=b0b85cae purpose=41da53d4 description=0bd9a281 out_of_scope=03d58f44 measures_of_success=ea1095e0 milestones=3fc90efc parameters=0c5467d2 inputs=5baff6d2 outputs=044e70a3 effects=ae2da795 application_question=250c6917 problem_ids=1c890d80 ideal_ids=357834a0 metric_ids=580f354e implementations=3be59171 authoritative_metric_id=580f354e milestones_sentence=271dec79 specializes=5048992d -->
+<!-- esoi-base: name=ce4777be approach=b0b85cae purpose=41da53d4 description=0bd9a281 out_of_scope=03d58f44 measures_of_success=ea1095e0 milestones=3fc90efc parameters=0c5467d2 inputs=5baff6d2 outputs=044e70a3 effects=ae2da795 application_question=250c6917 problem_ids=1c890d80 ideal_ids=357834a0 metric_ids=580f354e implementations=3be59171 authoritative_metric_id=580f354e milestones_sentence=271dec79 -->
 
 > Chosen now: [Link walk with recorded reviews](#review-the-impact-of-a-changelink-walk) (it is the one selected).
 
@@ -61,17 +61,15 @@
 
 **Authoritative metric id:** [metric-review-the-impact-of-a-change](#metric-for-review-the-impact-of-a-change)
 
-**Specializes:** evolve-way-of-working
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Usage notes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Usage notes, Specializes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
 ### review-the-impact-of-a-change:link-walk
 
-<!-- esoi-base: name=09213d83 description=9ea71c85 advantages=9fe509dd disadvantages=a718936d artifacts=680ab517 solution_id=cc2c9d21 -->
+<!-- esoi-base: name=09213d83 description=9ea71c85 advantages=9fe509dd disadvantages=a718936d artifacts=680ab517 solution_id=cc2c9d21 uses_solution_ids=5048992d -->
 
 **Name:** Link walk with recorded reviews
 
@@ -86,7 +84,10 @@
 
 **Solution id:** [review-the-impact-of-a-change](#review-the-impact-of-a-change) (Review the impact of a change)
 
-> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids.
+**Uses solution ids:**
+- [evolve-way-of-working](../../provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working) (Evolve a way of working)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
 ## Metrics
 

@@ -2,7 +2,7 @@
 
 A row of ``solutions.csv`` whose ``adopts`` cell reads ``@<library>/<solution id>`` is an ADOPTED solution: the library defines it and
 the row holds only the reference, the repository's binding and the arms it adds. A row whose ``specializes`` cell reads the same way is a
-SPECIALIZED solution: a full specification of its own for the part of a library solution that needs this repository's data. Which repository
+SPECIALIZED solution: a narrower kind of the library's, which states what differs and inherits the rest (``inheritance``). Which repository
 ``<library>`` means is configuration: ``[adopts.<library>] repo = "../hub"`` (and optionally ``url``, where generated pages link). The
 library's specifications are read with the same loader as this repository's; nothing of them is copied. Standard library only.
 
@@ -22,7 +22,7 @@ from esoi.structure.intent_registry import config as config_module
 from esoi.structure.intent_registry import intents
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.registry import Registry, load as load_registry
-from esoi.structure.intent_registry.tables import HOLDING_SNAPSHOT, SNAPSHOT, ids, nearest_first
+from esoi.structure.intent_registry.tables import HOLDING_SNAPSHOT, SNAPSHOT, ids, nearest_first, stated
 
 REFERENCE = re.compile(r"^@([\w.-]+)/([\w.-]+)$")
 KINDS = ("adopts", "specializes")
@@ -197,8 +197,8 @@ def unresolved(config: Config, registry: Registry) -> List[str]:
     refs, malformed = references(config, registry)
     out = [f"{item} is not written @library/solution_id" for item in malformed]
     rows = {r.get("solution_id", ""): r for r in registry.every_solution()}
-    for sid, row in rows.items():
-        out += [f"{sid}: it specializes {base}, which is no solution here" for base in ids(row.get("specializes") or "") if not base.startswith("@") and base not in rows]
+    from esoi.structure.library_adoption import inheritance
+    out += inheritance.findings([stated(row) for row in rows.values()], config)
     for ref in refs:
         if ref.kind == "adopts" and ref.local_id in rows:
             found = follow(libraries, rows[ref.local_id])
@@ -213,7 +213,7 @@ def unresolved(config: Config, registry: Registry) -> List[str]:
     return out
 
 
-BASE_CLASS = "measure-by-perspective"   # the class every measuring solution specializes; its ``perspective`` is the default of the ``perspective`` parameter
+BASE_CLASS = "measure-by-perspective"   # what every measuring solution is a narrower kind of; its ``perspective`` is the default of the ``perspective`` parameter
 
 
 def class_value(registry: Registry, solution_id: str, column: str) -> str:

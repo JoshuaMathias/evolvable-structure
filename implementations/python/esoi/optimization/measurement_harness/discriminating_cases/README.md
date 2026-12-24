@@ -14,10 +14,13 @@ Part of [Measure implementations on real cases](../README.md)
 
 **Out of scope:** Whether a metric values what the intent owner values; a metric can tell worse from better and still reward the wrong thing. It's also not a source of alternatives: an implementation made worse on purpose is never considered for use.
 
+**Inherited:** limitations, parameters from measure-by-perspective
+
 - **Problems:**
   - **[Metric measures a stand-in](../../SPECS.md#prob-metric-measures-a-stand-in):** A metric's result does not move with what its intent owner values, so an implementation can score higher without serving the owner better.
 - **Ideals:**
   - **[Faithful measurement](../../SPECS.md#ideal-faithful-measurement):** The real thing, the problem solved in the wild, is what matters. A measurement has value to the degree that what it measures is what is truly used, in the conditions of its use, and that its result moves when the real outcome does.
+- **Uses:** [Evolve without breaking dependents](../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents)
 - **Used by:** [Measure implementations on real cases](../README.md), [Optimize intent](../../../README.md)
 - **Entry call:** `esoi.run("discriminating-cases", '.')`
 - **Selected implementation:** **[Naive Implementations Kept beside the Cases](SPECS.md#discriminating-casesbroken-baselines):** Beside the cases of each metric, the project keeps a few implementations that are wrong in the ways a first attempt would be, and a test at no cost shows that the metric fails each of them. They are written by whoever knows what the solution must not get wrong, and they stay as a lasting statement of what the metric is relied on to notice.
@@ -43,7 +46,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Naive Implementations Kept beside the Cases](SPECS.md#discriminating-casesbroken-baselines)** | `discriminating-cases:broken-baselines` | Beside the cases of each metric, the project keeps a few implementations that are wrong in the ways a first attempt would be, and a test at no cost shows that the metric fails each of them. They are written by whoever knows what the solution must not get wrong, and they stay as a lasting statement of what the metric is relied on to notice. | [`interface.py`](interface.py) | selected | none |
+| **[Naive Implementations Kept beside the Cases](SPECS.md#discriminating-casesbroken-baselines)** | `discriminating-cases:broken-baselines` | Beside the cases of each metric, the project keeps a few implementations that are wrong in the ways a first attempt would be, and a test at no cost shows that the metric fails each of them. They are written by whoever knows what the solution must not get wrong, and they stay as a lasting statement of what the metric is relied on to notice. | [`interface.py`](interface.py) | selected | [Evolve without breaking dependents](../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents) |
 | **[Automatic Small Changes](SPECS.md#discriminating-casesmutation-testing)** | `discriminating-cases:mutation-testing` | The selected implementation is changed automatically, one small change at a time, and the metric is run on each changed form. Changes are drawn from the kinds of mistake that matter for the solution, such as a dropped step or a reversed condition, and a change that leaves behaviour the same is set aside before it counts. The share the metric rates lower is its result, and each one it does not is a gap to examine. | no code yet |  | none |
 
 ## Metrics

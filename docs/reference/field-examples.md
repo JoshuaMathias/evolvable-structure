@@ -395,9 +395,15 @@ _(this example leaves it empty)_
 
 ### Application question (optional)
 
-_Prompt: What question would prompt the end user to choose values for the parameters and inputs of the solution's interface? (e.g. "What is your unifying technique?") The question should be direct, simple and unique to the particular solution, not a research question. This is how humans interacting with ESOI specify their choices and their uncertainties open to experimentation, and for technical solutions it translates to a function call. Consider the purpose and approach fields when answering. The below fields are not part of the solution's spec as there can be many answers; instead, end users of solutions may specify them per use of the solution:_
+_Prompt: What question would prompt the end user or intent owner to choose values for the parameters of the solution's interface? (e.g. "What is your unifying technique?") This is not for asking about inputs. The question should be direct, simple and unique to the particular solution, not a research question. This is how humans interacting with ESOI specify their choices and their uncertainties open to experimentation, and for technical solutions it translates to a function call. Consider the purpose and approach fields when answering. The below fields are not part of the solution's spec as there can be many answers; instead, end users of solutions may specify them per use of the solution:_
 
 > What intent do you want to make progress on, and who will own its progress?
+
+### Specializes (optional)
+
+_Prompt: A unique identifier to a solution from which this solution inherits all fields, metrics, and current best implementation except where anything different is specified by this specializing solution. It does not inherit its other connections. This is also known as subclassing._
+
+_(this example leaves it empty)_
 
 ## Implementation: Pragmatic Optimization (`optimization`)
 

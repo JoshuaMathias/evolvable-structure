@@ -150,21 +150,27 @@
   }
  },
  "apply-framework": {
+  "applies": "evolve-way-of-working",
   "default": "ui",
+  "evidence": {
+   "detail": "needs_first is better than least_certain_first (least_certain_first 0.467 (95% 0.30 to 0.64) against needs_first 1 (95% 0.89 to 1.00), difference -0.533; two-sided exact McNemar test, Holm-adjusted p=3.05e-05, 16 of 30 cases disagree)",
+   "p": 3.1e-05,
+   "verdict": "WIN"
+  },
   "modules": {
    "documents-only": "esoi.ui.apply_esoi",
    "ui": "esoi.ui.apply_esoi"
-  },
-  "specializes": "evolve-way-of-working"
+  }
  },
  "apply-philosophy": {
+  "applies": "evolve-philosophy",
   "default": "model-judge",
   "modules": {
    "model-judge": "esoi.standards.apply_philosophy.interface"
-  },
-  "specializes": "evolve-philosophy"
+  }
  },
  "apply-risk-tags": {
+  "applies": "evolve-python-code",
   "default": "from_the_tag_table",
   "evidence": {
    "detail": "no rival implementation was measured on the same cases",
@@ -173,24 +179,24 @@
   },
   "modules": {
    "from_the_tag_table": "esoi.understanding.risk_tags.interface"
-  },
-  "specializes": "evolve-python-code"
+  }
  },
  "apply-solution": {
+  "applies": "evolve-python-code",
   "default": "applied-row",
   "modules": {
    "applied-row": "esoi.understanding.apply_solution.interface"
-  },
-  "specializes": "evolve-python-code"
+  }
  },
  "approach-choice": {
+  "applies": "evolve-way-of-working",
   "default": "foundation-scales",
   "modules": {
    "foundation-scales": "esoi.optimization.leaderboard.rating_scale"
-  },
-  "specializes": "evolve-way-of-working"
+  }
  },
  "assemble-by-name": {
+  "applies": "evolve-python-code",
   "default": "assembled-calls",
   "evidence": {
    "detail": "no rival implementation was measured on the same cases",
@@ -200,24 +206,24 @@
   "modules": {
    "assembled-calls": "esoi.runtime.assemble_by_name.interface",
    "assembler": "esoi.runtime.assemble_by_name.assemble"
-  },
-  "specializes": "evolve-python-code"
+  }
  },
  "brainstorm-specifications": {
+  "applies": "evolve-way-of-working",
   "default": "propose-from-context",
   "modules": {
    "propose-from-context": "esoi.understanding.brainstorm_specifications.interface"
-  },
-  "specializes": "evolve-way-of-working"
+  }
  },
  "communicate-intent": {
+  "applies": "evolve-documentation",
   "default": "understanding",
   "modules": {
    "understanding": "esoi.understanding.flow"
-  },
-  "specializes": "evolve-documentation"
+  }
  },
  "consumer-check": {
+  "applies": "evolve-python-code",
   "default": "consumer-command",
   "evidence": {
    "detail": "no rival implementation was measured on the same cases",
@@ -226,17 +232,17 @@
   },
   "modules": {
    "consumer-command": "esoi.runtime.consumer_check.interface"
-  },
-  "specializes": "evolve-python-code"
+  }
  },
  "design-framework": {
+  "applies": "evolve-philosophy",
   "default": "standards",
   "modules": {
    "standards": "esoi.standards.flow"
-  },
-  "specializes": "evolve-philosophy"
+  }
  },
  "discriminating-cases": {
+  "applies": "evolve-without-breaking-dependents",
   "default": "broken-baselines",
   "modules": {
    "broken-baselines": "esoi.optimization.measurement_harness.discriminating_cases.interface"
@@ -244,6 +250,7 @@
   "specializes": "measure-by-perspective"
  },
  "ensure-structure": {
+  "applies": "evolve-python-code",
   "default": "structure",
   "evidence": {
    "detail": "the selected implementation has no recorded row",
@@ -252,10 +259,10 @@
   },
   "modules": {
    "structure": "esoi.structure.flow"
-  },
-  "specializes": "evolve-python-code"
+  }
  },
  "esoi-behaviour-judge": {
+  "applies": "evolve-python-code",
   "default": "model-judge-on-the-rubric",
   "evidence": {
    "detail": "the selected implementation has no recorded row; no arm has a result",
@@ -264,10 +271,10 @@
   },
   "modules": {
    "model-judge-on-the-rubric": "esoi.understanding.esoi_for_ai.esoi_behaviour_judge.interface"
-  },
-  "specializes": "evolve-python-code"
+  }
  },
  "esoi-for-ai": {
+  "applies": "evolve-python-code",
   "default": "skill-as-standing-instructions",
   "evidence": {
    "detail": "the selected implementation has no recorded row; no arm has a result",
@@ -276,15 +283,14 @@
   },
   "modules": {
    "skill-as-standing-instructions": "esoi.understanding.esoi_for_ai.interface"
-  },
-  "specializes": "evolve-python-code"
+  }
  },
  "evaluate-a-condition": {
+  "applies": "evolve-python-code",
   "default": "allowlisted-python-expression",
   "modules": {
    "allowlisted-python-expression": "esoi.runtime.evaluate_a_condition.conditions"
-  },
-  "specializes": "evolve-python-code"
+  }
  },
  "evolve-data-model": {
   "default": "facts-over-shapes",
@@ -301,6 +307,7 @@
   "specializes": "evolve-code"
  },
  "find-risk-tags": {
+  "applies": "evolve-python-code",
   "default": "stated_and_conditions",
   "evidence": {
    "detail": "stated_and_conditions leads stated_only (stated_only 0.455 (95% 0.21 to 0.72) against stated_and_conditions 1 (95% 0.74 to 1.00), difference -0.545; best guess, not yet significant, two-sided exact McNemar test, Holm-adjusted p=0.0312, 6 of 11 cases disagree)",
@@ -310,10 +317,10 @@
   "modules": {
    "stated_and_conditions": "esoi.understanding.risk_tags.interface",
    "stated_only": "esoi.understanding.risk_tags.interface"
-  },
-  "specializes": "evolve-python-code"
+  }
  },
  "ground-problems-in-context": {
+  "applies": "evolve-way-of-working",
   "default": "read-recorded-signals",
   "evidence": {
    "detail": "recorded_signals is better than count_the_items (count_the_items 0.444 (95% 0.25 to 0.66) against recorded_signals 1 (95% 0.82 to 1.00), difference -0.556; two-sided exact McNemar test, Holm-adjusted p=0.00195, 10 of 18 cases disagree)",
@@ -322,10 +329,10 @@
   },
   "modules": {
    "read-recorded-signals": "esoi.understanding.problem_context.interface"
-  },
-  "specializes": "evolve-way-of-working"
+  }
  },
  "implementation-selection": {
+  "applies": "evolve-python-code",
   "default": "declarations",
   "evidence": {
    "detail": "no rival implementation was measured on the same cases",
@@ -334,17 +341,17 @@
   },
   "modules": {
    "declarations": "esoi.runtime.implementation_selection.interface"
-  },
-  "specializes": "evolve-python-code"
+  }
  },
  "import-existing-material": {
+  "applies": "evolve-way-of-working",
   "default": "paragraphs-as-knowledge",
   "modules": {
    "paragraphs-as-knowledge": "esoi.structure.intent_registry.import_existing_material.import_material"
-  },
-  "specializes": "evolve-way-of-working"
+  }
  },
  "intent-registry": {
+  "applies": "evolve-data-model",
   "default": "beside_code",
   "evidence": {
    "detail": "beside_code is better than esoi_folder (esoi_folder 0 (95% 0.00 to 0.07) against beside_code 0.46 (95% 0.33 to 0.60), difference -0.46; two-sided exact McNemar test, Holm-adjusted p=2.38e-07, 23 of 50 cases disagree)",
@@ -355,32 +362,32 @@
    "beside_code": "esoi.structure.intent_registry.interface",
    "esoi_folder": "esoi.structure.intent_registry.interface",
    "intent-from-confirmed-answers": "esoi.structure.intent_registry.add_intent"
-  },
-  "specializes": "evolve-data-model"
+  }
  },
  "interpret-a-request": {
+  "applies": "evolve-python-code",
   "default": "question-with-commands",
   "modules": {
    "question-with-commands": "esoi.structure.intent_registry.interpret_a_request.interpret"
-  },
-  "specializes": "evolve-python-code"
+  }
  },
  "interpret-philosophy": {
+  "applies": "evolve-philosophy",
   "default": "judged-merge",
   "modules": {
    "author-layer": "esoi.standards.interpret_philosophy.interface",
    "judged-merge": "esoi.standards.interpret_philosophy.interface"
-  },
-  "specializes": "evolve-philosophy"
+  }
  },
  "judge-context-sufficiency": {
+  "applies": "evolve-way-of-working",
   "default": "ask-then-remember",
   "modules": {
    "ask-then-remember": "esoi.ui.the_steps.learn_esoi.learn"
-  },
-  "specializes": "evolve-way-of-working"
+  }
  },
  "keep-metric-record": {
+  "applies": "evolve-python-code",
   "default": "library-modules",
   "evidence": {
    "detail": "no rival implementation was measured on the same cases",
@@ -389,10 +396,10 @@
   },
   "modules": {
    "library-modules": "esoi.optimization.keep_metric_record.interface"
-  },
-  "specializes": "evolve-python-code"
+  }
  },
  "know-what-a-result-measures": {
+  "applies": "evolve-python-code",
   "default": "import_closure",
   "evidence": {
    "detail": "import_closure is better than component_paths (component_paths 0.618 (95% 0.49 to 0.73) against import_closure 0.836 (95% 0.72 to 0.91), difference -0.218; two-sided exact McNemar test, Holm-adjusted p=0.000488, 12 of 55 cases disagree); import_closure is better than repo_wide (repo_wide 0.218 (95% 0.13 to 0.34) against import_closure 0.836 (95% 0.72 to 0.91), difference -0.618; two-sided exact McNemar test, Holm-adjusted p=2.33e-10, 34 of 55 cases disagree)",
@@ -403,17 +410,17 @@
    "component_paths": "esoi.optimization.when_metrics_are_run.know_what_a_result_measures.staleness",
    "import_closure": "esoi.optimization.when_metrics_are_run.know_what_a_result_measures.staleness",
    "repo_wide": "esoi.optimization.when_metrics_are_run.know_what_a_result_measures.staleness"
-  },
-  "specializes": "evolve-python-code"
+  }
  },
  "label-cases": {
+  "applies": "evolve-data-model",
   "default": "review-sheet-and-corrections",
   "modules": {
    "review-sheet-and-corrections": "esoi.structure.intent_registry.label_cases.labels"
-  },
-  "specializes": "evolve-data-model"
+  }
  },
  "leaderboard": {
+  "applies": "evolve-python-code",
   "default": "margin-leaderboard",
   "evidence": {
    "detail": "no rival implementation was measured on the same cases",
@@ -422,17 +429,17 @@
   },
   "modules": {
    "margin-leaderboard": "esoi.optimization.leaderboard.interface"
-  },
-  "specializes": "evolve-python-code"
+  }
  },
  "library-adoption": {
+  "applies": "evolve-python-code",
   "default": "reference-column",
   "modules": {
    "reference-column": "esoi.structure.library_adoption.interface"
-  },
-  "specializes": "evolve-python-code"
+  }
  },
  "local-application-index": {
+  "applies": "evolve-python-code",
   "default": "live_index",
   "evidence": {
    "detail": "live_index leads skill_rows (skill_rows 0.6 (95% 0.31 to 0.83) against live_index 1 (95% 0.72 to 1.00), difference -0.4; best guess, not yet significant, two-sided exact McNemar test, Holm-adjusted p=0.125, 4 of 10 cases disagree); live_index leads specs_only (specs_only 0.3 (95% 0.11 to 0.60) against live_index 1 (95% 0.72 to 1.00), difference -0.7; best guess, not yet significant, two-sided exact McNemar test, Holm-adjusted p=0.0312, 7 of 10 cases disagree)",
@@ -441,10 +448,10 @@
   },
   "modules": {
    "live_index": "esoi.understanding.local_application_index.interface"
-  },
-  "specializes": "evolve-python-code"
+  }
  },
  "measure-change-quality": {
+  "applies": "evolve-without-breaking-dependents",
   "default": "each-rule-then-together",
   "modules": {
    "each-rule-then-together": "esoi.optimization.provide_measuring_solutions.measuring.change_quality.interface"
@@ -452,6 +459,7 @@
   "specializes": "measure-by-perspective"
  },
  "measure-screen-quality": {
+  "applies": "evolve-without-breaking-dependents",
   "default": "look-first-then-rate",
   "modules": {
    "look-first-then-rate": "esoi.optimization.provide_measuring_solutions.measuring.screen_quality.interface",
@@ -460,6 +468,7 @@
   "specializes": "measure-by-perspective"
  },
  "measure-structure-fit": {
+  "applies": "evolve-without-breaking-dependents",
   "default": "two-questions-one-call",
   "evidence": {
    "detail": "defined_levels is exactly equal to two_questions on the metric (defined_levels 0.875 (95% 0.69 to 0.96) against two_questions 0.875 (95% 0.69 to 0.96), difference +0), so two_questions stays; one_open_question is exactly equal to two_questions on the metric (one_open_question 0.875 (95% 0.69 to 0.96) against two_questions 0.875 (95% 0.69 to 0.96), difference +0), so two_questions stays",
@@ -473,6 +482,7 @@
   "specializes": "measure-by-perspective"
  },
  "measurement-harness": {
+  "applies": "evolve-python-code",
   "default": "component-harness",
   "evidence": {
    "detail": "no rival implementation was measured on the same cases",
@@ -481,31 +491,31 @@
   },
   "modules": {
    "component-harness": "esoi.optimization.measurement_harness.interface"
-  },
-  "specializes": "evolve-python-code"
+  }
  },
  "operate-esoi": {
+  "applies": "evolve-python-code",
   "default": "runtime",
   "modules": {
    "runtime": "esoi.runtime.flow"
-  },
-  "specializes": "evolve-python-code"
+  }
  },
  "optimize-intent": {
+  "applies": "evolve-way-of-working",
   "default": "optimization",
   "modules": {
    "optimization": "esoi.optimization.flow"
-  },
-  "specializes": "evolve-way-of-working"
+  }
  },
  "override-a-selection": {
+  "applies": "evolve-way-of-working",
   "default": "owner-choice",
   "modules": {
    "owner-choice": "esoi.structure.intent_registry.lifecycle.lifecycle"
-  },
-  "specializes": "evolve-way-of-working"
+  }
  },
  "ownership-map": {
+  "applies": "evolve-python-code",
   "default": "component-rows",
   "evidence": {
    "detail": "no rival implementation was measured on the same cases",
@@ -514,17 +524,17 @@
   },
   "modules": {
    "component-rows": "esoi.structure.ownership_map.interface"
-  },
-  "specializes": "evolve-python-code"
+  }
  },
  "parent-confirmation": {
+  "applies": "evolve-python-code",
   "default": "peer-floor",
   "modules": {
    "peer-floor": "esoi.optimization.leaderboard.parent_confirmation.interface"
-  },
-  "specializes": "evolve-python-code"
+  }
  },
  "promote-the-winner": {
+  "applies": "evolve-python-code",
   "default": "margin-promotion",
   "evidence": {
    "detail": "no rival implementation was measured on the same cases",
@@ -533,17 +543,17 @@
   },
   "modules": {
    "margin-promotion": "esoi.optimization.promote_the_winner.interface"
-  },
-  "specializes": "evolve-python-code"
+  }
  },
  "provide-evolvable-approaches": {
+  "applies": "evolve-way-of-working",
   "default": "approach-functions-with-report",
   "modules": {
    "approach-functions-with-report": "esoi.structure.provide_evolvable_approaches.evolvability.interface"
-  },
-  "specializes": "evolve-way-of-working"
+  }
  },
  "public-evidence": {
+  "applies": "evolve-research",
   "default": "graded",
   "evidence": {
    "detail": "no rival implementation was measured on the same cases",
@@ -552,10 +562,10 @@
   },
   "modules": {
    "graded": "esoi.optimization.when_metrics_are_run.public_evidence.evidence_grading"
-  },
-  "specializes": "evolve-research"
+  }
  },
  "readable-specs": {
+  "applies": "evolve-python-code",
   "default": "at_a_glance",
   "evidence": {
    "detail": "at_a_glance leads full_page (full_page 0 (95% 0.00 to 0.49) against at_a_glance 0.5 (95% 0.15 to 0.85), difference -0.5; best guess, not yet significant, two-sided exact McNemar test, Holm-adjusted p=1, 2 of 4 cases disagree); at_a_glance leads links_page (links_page 0 (95% 0.00 to 0.49) against at_a_glance 0.5 (95% 0.15 to 0.85), difference -0.5; best guess, not yet significant, two-sided exact McNemar test, Holm-adjusted p=1, 2 of 4 cases disagree)",
@@ -566,24 +576,24 @@
    "at_a_glance": "esoi.understanding.readable_specs.interface",
    "full_page": "esoi.understanding.readable_specs.interface",
    "links_page": "esoi.understanding.readable_specs.interface"
-  },
-  "specializes": "evolve-python-code"
+  }
  },
  "record-the-latest-interaction": {
+  "applies": "evolve-data-model",
   "default": "file-store",
   "modules": {
    "file-store": "esoi.structure.intent_registry.record_the_latest_interaction.interactions"
-  },
-  "specializes": "evolve-data-model"
+  }
  },
  "remote-copy-sync": {
+  "applies": "evolve-python-code",
   "default": "adapter_sync",
   "modules": {
    "adapter_sync": "esoi.understanding.remote_copy_sync.interface"
-  },
-  "specializes": "evolve-python-code"
+  }
  },
  "resource-metering": {
+  "applies": "evolve-without-breaking-dependents",
   "default": "call-meter-and-run-cost",
   "modules": {
    "call-meter-and-run-cost": "esoi.optimization.measurement_harness.resource_metering.interface"
@@ -591,34 +601,35 @@
   "specializes": "measure-by-perspective"
  },
  "retire-a-specification": {
+  "applies": "evolve-way-of-working",
   "default": "archive-and-repoint",
   "modules": {
    "archive-and-repoint": "esoi.structure.intent_registry.lifecycle.lifecycle"
-  },
-  "specializes": "evolve-way-of-working"
+  }
  },
  "retrofit-an-existing-project": {
+  "applies": "evolve-way-of-working",
   "default": "one-component-per-folder",
   "modules": {
    "one-component-per-folder": "esoi.structure.intent_registry.import_existing_material.import_material"
-  },
-  "specializes": "evolve-way-of-working"
+  }
  },
  "reuse-outputs": {
+  "applies": "evolve-python-code",
   "default": "json-file-store",
   "modules": {
    "json-file-store": "esoi.runtime.reuse_outputs.interface"
-  },
-  "specializes": "evolve-python-code"
+  }
  },
  "review-the-impact-of-a-change": {
+  "applies": "evolve-way-of-working",
   "default": "link-walk",
   "modules": {
    "link-walk": "esoi.structure.intent_registry.review_the_impact_of_a_change.trace"
-  },
-  "specializes": "evolve-way-of-working"
+  }
  },
  "review-tracker": {
+  "applies": "evolve-python-code",
   "default": "tracker-and-sheet",
   "evidence": {
    "detail": "no rival implementation was measured on the same cases",
@@ -627,17 +638,17 @@
   },
   "modules": {
    "tracker-and-sheet": "esoi.understanding.review_tracker.interface"
-  },
-  "specializes": "evolve-python-code"
+  }
  },
  "roll-back-a-change": {
+  "applies": "evolve-way-of-working",
   "default": "corrections-history",
   "modules": {
    "corrections-history": "esoi.structure.intent_registry.roll_back_a_change.rollback"
-  },
-  "specializes": "evolve-way-of-working"
+  }
  },
  "run-a-solution-flow": {
+  "applies": "evolve-python-code",
   "default": "recorded-flow-function",
   "evidence": {
    "detail": "flow_as_data is exactly equal to flow_as_function on the metric (flow_as_data 1 (95% 0.85 to 1.00) against flow_as_function 1 (95% 0.85 to 1.00), difference +0), so flow_as_function stays",
@@ -647,10 +658,10 @@
   "modules": {
    "flow-json-runner": "esoi.runtime.run_a_solution_flow.flow_run",
    "recorded-flow-function": "esoi.runtime.run_a_solution_flow.flow_function"
-  },
-  "specializes": "evolve-python-code"
+  }
  },
  "scripted-check": {
+  "applies": "evolve-without-breaking-dependents",
   "default": "expect-checks",
   "modules": {
    "expect-checks": "esoi.optimization.measurement_harness.scripted_check.interface"
@@ -658,6 +669,7 @@
   "specializes": "measure-by-perspective"
  },
  "second-reading": {
+  "applies": "evolve-without-breaking-dependents",
   "default": "kappa-bootstrap",
   "modules": {
    "kappa-bootstrap": "esoi.optimization.leaderboard.second_reading.interface"
@@ -665,6 +677,7 @@
   "specializes": "measure-by-perspective"
  },
  "skill-distribution": {
+  "applies": "evolve-documentation",
   "default": "generated-public-copy",
   "evidence": {
    "detail": "no rival implementation was measured on the same cases",
@@ -673,10 +686,10 @@
   },
   "modules": {
    "generated-public-copy": "esoi.structure.skill_distribution.interface"
-  },
-  "specializes": "evolve-documentation"
+  }
  },
  "solution-consideration": {
+  "applies": "evolve-python-code",
   "default": "network_tiered",
   "evidence": {
    "detail": "network_tiered is better than all_knowledge (all_knowledge 0.68 against network_tiered 0.999, difference -0.318; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.00391, 10 of 22 cases disagree); network_tiered is better than definition_only (definition_only 0.331 against network_tiered 0.999, difference -0.667; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=2.86e-06, 21 of 22 cases disagree); network_tiered is better than no_knowledge (no_knowledge 0.681 against network_tiered 0.999, difference -0.318; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.00391, 10 of 22 cases disagree)",
@@ -685,10 +698,10 @@
   },
   "modules": {
    "network_tiered": "esoi.understanding.solution_consideration.fan_out"
-  },
-  "specializes": "evolve-python-code"
+  }
  },
  "solution-relevance": {
+  "applies": "evolve-python-code",
   "default": "index_with_links",
   "evidence": {
    "detail": "index_with_links leads lexical_index (lexical_index 0.624 against index_with_links 0.629, difference -0.0055; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1, 4 of 86 cases disagree); index_with_links is better than lexical_then_model (lexical_then_model 0.503 against index_with_links 0.629, difference -0.126; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=8.16e-11, 86 of 86 cases disagree); index_with_links is better than model_classifier (model_classifier 0.458 against index_with_links 0.629, difference -0.171; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=8.16e-11, 86 of 86 cases disagree)",
@@ -698,10 +711,10 @@
   "modules": {
    "index_with_links": "esoi.understanding.solution_relevance.relevance",
    "lexical_index": "esoi.understanding.solution_relevance.relevance"
-  },
-  "specializes": "evolve-python-code"
+  }
  },
  "spec-search": {
+  "applies": "evolve-python-code",
   "default": "lexical-vector-gated",
   "evidence": {
    "detail": "lexical_only is exactly equal to gated on the metric (lexical_only 1 (95% 0.61 to 1.00) against gated 1 (95% 0.61 to 1.00), difference +0), so gated stays",
@@ -710,24 +723,24 @@
   },
   "modules": {
    "lexical-vector-gated": "esoi.understanding.spec_search.spec_search"
-  },
-  "specializes": "evolve-python-code"
+  }
  },
  "specification-correction": {
+  "applies": "evolve-python-code",
   "default": "specs_page",
   "modules": {
    "specs_page": "esoi.understanding.specification_correction.interface"
-  },
-  "specializes": "evolve-python-code"
+  }
  },
  "specification-writing": {
+  "applies": "evolve-python-code",
   "default": "rate-and-rewrite",
   "modules": {
    "rate-and-rewrite": "esoi.understanding.specification_writing.interface"
-  },
-  "specializes": "evolve-python-code"
+  }
  },
  "specify-from-code": {
+  "applies": "evolve-python-code",
   "default": "declarations-and-sync",
   "evidence": {
    "detail": "no rival implementation was measured on the same cases",
@@ -736,17 +749,17 @@
   },
   "modules": {
    "declarations-and-sync": "esoi.structure.intent_registry.specify_from_code.interface"
-  },
-  "specializes": "evolve-python-code"
+  }
  },
  "structure-budget": {
+  "applies": "evolve-python-code",
   "default": "written-weighing-rule",
   "modules": {
    "written-weighing-rule": "esoi.structure.structure_budget.interface"
-  },
-  "specializes": "evolve-python-code"
+  }
  },
  "structure-check": {
+  "applies": "evolve-python-code",
   "default": "rule-script",
   "evidence": {
    "detail": "no rival implementation was measured on the same cases",
@@ -755,10 +768,10 @@
   },
   "modules": {
    "rule-script": "esoi.structure.structure_check.interface"
-  },
-  "specializes": "evolve-python-code"
+  }
  },
  "structure-quality": {
+  "applies": "evolve-python-code",
   "default": "balanced_static",
   "evidence": {
    "detail": "balanced_static is better than file_size_only (file_size_only 0.441 against balanced_static 0.997, difference -0.555; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=3.11e-08, 43 of 49 cases disagree)",
@@ -769,10 +782,10 @@
    "balanced_static": "esoi.structure.structure_quality.interface",
    "expert_review": "esoi.structure.structure_quality.interface",
    "file_size_only": "esoi.structure.structure_quality.interface"
-  },
-  "specializes": "evolve-python-code"
+  }
  },
  "template-sync": {
+  "applies": "evolve-data-model",
   "default": "template-parser",
   "evidence": {
    "detail": "no rival implementation was measured on the same cases",
@@ -781,25 +794,25 @@
   },
   "modules": {
    "template-parser": "esoi.structure.intent_registry.template_sync.interface"
-  },
-  "specializes": "evolve-data-model"
+  }
  },
  "the-standard": {
+  "applies": "evolve-documentation",
   "default": "documentation-folder",
   "modules": {
    "documentation-folder": "esoi.standards.the_standard.interface",
    "standard-document": "esoi.standards.the_standard.interface"
-  },
-  "specializes": "evolve-documentation"
+  }
  },
  "the-steps": {
+  "applies": "evolve-way-of-working",
   "default": "esoi-steps",
   "modules": {
    "esoi-steps": "esoi.ui.the_steps.interface"
-  },
-  "specializes": "evolve-way-of-working"
+  }
  },
  "understand-next-focus": {
+  "applies": "evolve-python-code",
   "default": "needs-of-the-next-priority",
   "evidence": {
    "detail": "needs_first is better than least_certain_first (least_certain_first 0.467 (95% 0.30 to 0.64) against needs_first 1 (95% 0.89 to 1.00), difference -0.533; two-sided exact McNemar test, Holm-adjusted p=3.05e-05, 16 of 30 cases disagree)",
@@ -809,10 +822,10 @@
   "modules": {
    "esoi-next": "esoi.optimization.keep_metric_record.next_milestone",
    "needs-of-the-next-priority": "esoi.optimization.keep_metric_record.interface"
-  },
-  "specializes": "evolve-python-code"
+  }
  },
  "weighing-metric-parts": {
+  "applies": "evolve-without-breaking-dependents",
   "default": "priorities-to-weights",
   "evidence": {
    "detail": "beaten by stated-priorities: outcome-fitted is exactly equal to priorities-to-weights on the metric (outcome-fitted 0.889 (95% 0.57 to 0.98) against priorities-to-weights 0.889 (95% 0.57 to 0.98), difference +0), so priorities-to-weights stays; best guess, not yet significant: stated-priorities leads priorities-to-weights (stated-priorities 1 (95% 0.70 to 1.00) against priorities-to-weights 0.889 (95% 0.57 to 0.98), difference +0.111; two-sided exact McNemar test, Holm-adjusted p=1, 1 of 9 cases disagree); more cases would settle it",
@@ -824,10 +837,10 @@
    "outcome-fitted": "esoi.optimization.measurement_harness.weighing.interface",
    "priorities-to-weights": "esoi.optimization.measurement_harness.weighing.interface",
    "stated-priorities": "esoi.optimization.measurement_harness.weighing.interface"
-  },
-  "specializes": "measure-by-perspective"
+  }
  },
  "when-metrics-are-run": {
+  "applies": "evolve-python-code",
   "default": "on-a-decision",
   "evidence": {
    "detail": "no rival implementation was measured on the same cases",
@@ -836,7 +849,6 @@
   },
   "modules": {
    "on-a-decision": "esoi.optimization.when_metrics_are_run.interface"
-  },
-  "specializes": "evolve-python-code"
+  }
  }
 }

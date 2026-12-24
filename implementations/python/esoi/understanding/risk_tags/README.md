@@ -8,7 +8,7 @@ Part of [Pragmatic Understanding](../README.md)
 
 **Purpose:** Name every known risk that a solution or a change is exposed to, without its author having to think of it.
 
-**Approach:** Read the tags stated on the solution and on what it specializes, and add each tag whose condition a file or a word in it meets, naming what shows it.
+**Approach:** Read the tags stated on the solution, on what it specializes and on the approaches its implementation applies, and add each tag whose condition a file or a word in it meets, naming what shows it.
 
 **Application question:** Which circumstances of this job bring a risk that its kind does not already say?
 
@@ -20,6 +20,7 @@ Part of [Pragmatic Understanding](../README.md)
 - **Ideals:**
   - **[Prepared for known risks](SPECS.md#ideal-known-risk-met-prepared):** What one person learns from a mistake protects everyone who comes after, when it reaches them at the moment the same risk is present, and only then.
   - **[Structural integrity](../../structure/structure_check/SPECS.md#ideal-structural-integrity):** A structure gives its benefits only while it holds. A departure is least costly to mend at the moment it is made, and a structure known to be sound after every change can be built on without inspection.
+- **Uses:** [Evolve Python code](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code)
 - **Used by:** [Communicate intent](../../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[Stated Tags and Conditions](SPECS.md#find-risk-tagsstated_and_conditions):** The tags written on the specification, those of the general solutions it specializes, and each tag whose condition is met: a pattern the path of a file matches, or a word in the text being written. The conditions are written once, in the tag's row.
@@ -56,6 +57,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - **Ideals:**
   - **[Prepared for known risks](SPECS.md#ideal-known-risk-met-prepared):** What one person learns from a mistake protects everyone who comes after, when it reaches them at the moment the same risk is present, and only then.
   - **[Structural integrity](../../structure/structure_check/SPECS.md#ideal-structural-integrity):** A structure gives its benefits only while it holds. A departure is least costly to mend at the moment it is made, and a structure known to be sound after every change can be built on without inspection.
+- **Uses:** [Evolve Python code](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code)
 - **Used by:** [Communicate intent](../../README.md)
 - **Entry call:** `esoi check`
 - **Selected implementation:** **[Tag Table](SPECS.md#apply-risk-tagsfrom_the_tag_table):** The rules are the standards that have the tag. The settings and the solutions that judge the work are in the tag's row.
@@ -80,8 +82,8 @@ Result is the share of the metric's cases an implementation passes (its balanced
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
 | **[Stated Tags](SPECS.md#find-risk-tagsstated_only)** | `find-risk-tags:stated_only` | The tags written on the solution's own specification. | [`interface.py`](interface.py) |  | none |
-| **[Stated Tags and Conditions](SPECS.md#find-risk-tagsstated_and_conditions)** | `find-risk-tags:stated_and_conditions` | The tags written on the specification, those of the general solutions it specializes, and each tag whose condition is met: a pattern the path of a file matches, or a word in the text being written. The conditions are written once, in the tag's row. | [`interface.py`](interface.py) | selected | none |
-| **[Tag Table](SPECS.md#apply-risk-tagsfrom_the_tag_table)** | `apply-risk-tags:from_the_tag_table` | The rules are the standards that have the tag. The settings and the solutions that judge the work are in the tag's row. | [`interface.py`](interface.py) | selected | none |
+| **[Stated Tags and Conditions](SPECS.md#find-risk-tagsstated_and_conditions)** | `find-risk-tags:stated_and_conditions` | The tags written on the specification, those of the general solutions it specializes, and each tag whose condition is met: a pattern the path of a file matches, or a word in the text being written. The conditions are written once, in the tag's row. | [`interface.py`](interface.py) | selected | [Evolve Python code](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) |
+| **[Tag Table](SPECS.md#apply-risk-tagsfrom_the_tag_table)** | `apply-risk-tags:from_the_tag_table` | The rules are the standards that have the tag. The settings and the solutions that judge the work are in the tag's row. | [`interface.py`](interface.py) | selected | [Evolve Python code](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) |
 
 ## Metrics
 

@@ -11,6 +11,7 @@ from typing import List
 from esoi.structure.intent_registry import fields, intents
 from esoi.structure.intent_registry.specs import load_template
 from esoi.structure.intent_registry.template_sync.interface import bundled_stamp, describe_version, recorded_version, versions_since, template_version
+from esoi.structure.library_adoption.inheritance import applies_as_parent
 from esoi.structure.structure_check.rules.base import Context, RuleGroup
 
 SUMMARIES = {
@@ -36,10 +37,11 @@ def run(ctx: Context) -> List[str]:
            + describe_version(entry) for entry in versions_since(stamp, recorded)]
     folders = [folder for _, folder in intents.folders(ctx.config)] if ctx.config.intent_mode else []
     pending = fields.migrate_tree(folders, False)
+    applied = any(applies_as_parent(row) for row in ctx.registry.every_solution())
     renaming = fields.rename_tree(folders, load_template(), False)
     bad.append("S34 esoi.toml: " + ("run `esoi fields migrate --apply`, then " if pending else
                "run `esoi fields rename --apply`, then " if renaming else "update the specifications by hand where a "
-               "change above affects them, then ") + f"run `esoi version --record` to record version {current}")
+               "change above affects them, then ") + ("run `esoi migrate approaches`, then " if applied else "") + f"run `esoi version --record` to record version {current}")
     return bad
 
 

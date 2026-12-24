@@ -8,9 +8,11 @@
 
 ### metric-refinement
 
-<!-- esoi-base: name=0495c016 approach=1b2eaa2f purpose=e2ff2caf description=2ef85595 out_of_scope=2e52a72f measures_of_success=ca067e7a milestones=347c94a9 knowledge=c5d3de6d tags=5c7bc81a parameters=d88fc531 inputs=bb9ff0b4 outputs=5179e5f6 effects=44892515 usage_notes=4b7703cb application_question=fc868f2e problem_ids=e9fca717 ideal_ids=0bfa9c80 metric_ids=2d3a7ac8 implementations=3aba9753 selected=414b1b60 parent_problem_ids=aae851f8 authoritative_metric_id=2d3a7ac8 ideal_ids_limitations=49536f2a milestones_sentence=1004f7e7 specializes=585c7005 -->
+<!-- esoi-base: name=0495c016 approach=1b2eaa2f purpose=e2ff2caf description=2ef85595 out_of_scope=2e52a72f measures_of_success=ca067e7a milestones=347c94a9 knowledge=c5d3de6d tags=5c7bc81a parameters=d88fc531 inputs=bb9ff0b4 outputs=5179e5f6 effects=44892515 usage_notes=4b7703cb application_question=fc868f2e specializes=585c7005 problem_ids=e9fca717 ideal_ids=0bfa9c80 metric_ids=2d3a7ac8 implementations=3aba9753 selected=414b1b60 parent_problem_ids=aae851f8 authoritative_metric_id=2d3a7ac8 ideal_ids_limitations=49536f2a milestones_sentence=1004f7e7 -->
 
 > Chosen now: [Fit Rated by the Intent Owner](#metric-refinementowner-rated-fit) (it is the one selected).
+
+> Inherited, and not written here: limitations from measure-by-perspective.
 
 **Name:** Refine metrics toward owner value
 
@@ -55,6 +57,8 @@
 
 **Application question:** What metric should better reflect what you value, and on what scale will you rate how well it does?
 
+**Specializes:** measure-by-perspective
+
 **Problem ids:**
 - [prob-metric-measures-a-stand-in](../../../SPECS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
 - [prob-measure-restated-per-metric](../SPECS.md#prob-measure-restated-per-metric) (Measure restated per metric)
@@ -79,8 +83,6 @@
 
 **Authoritative metric id:** [metric-owner-representation](#metric-for-refine-metrics-toward-owner-value)
 
-**Specializes:** measure-by-perspective
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Interface name, Parent ideal ids, Governs metric ids.
@@ -89,7 +91,7 @@
 
 ### metric-refinement:owner-rated-fit
 
-<!-- esoi-base: name=a2e9d674 description=62144618 advantages=d0e09134 disadvantages=a2ae389f artifacts=8668d3c3 solution_id=9b20962d uses_solution_ids=6a86dd61 -->
+<!-- esoi-base: name=a2e9d674 description=62144618 advantages=d0e09134 disadvantages=a2ae389f artifacts=8668d3c3 solution_id=9b20962d uses_solution_ids=e06ffcb3 -->
 
 **Name:** Fit Rated by the Intent Owner
 
@@ -106,6 +108,7 @@
 
 **Uses solution ids:**
 - [leaderboard](../../../leaderboard/SPECS.md#leaderboard) (Compare implementations by metric)
+- [evolve-without-breaking-dependents](../../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents) (Evolve without breaking dependents)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 

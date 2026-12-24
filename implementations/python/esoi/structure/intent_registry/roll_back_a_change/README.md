@@ -18,6 +18,7 @@ Part of [intent_registry](../README.md)
   - **[Change cannot be undone](SPECS.md#prob-change-cannot-be-undone):** A change to a specification that turns out wrong cannot be put back by anyone except by reading the history of the files, so people avoid changing or lose what was right.
 - **Ideals:**
   - **[Lasting progress](../../../SPECS.md#ideal-lasting-progress):** Progress over time comes from iterating on the same things. What is changed in a way that is useful the next time accumulates, and what is done only for now is done again.
+- **Uses:** [Evolve a way of working](../../provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working)
 - **Used by:** [Ensure structure](../../../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[Recorded corrections history](SPECS.md#roll-back-a-changecorrections-history):** `esoi rollback ID [--field F] [--by person] [--force] --why TEXT [--apply]` reads corrections.csv, steps further back on each use, and prints git commands (never run) where nothing is recorded.
@@ -42,7 +43,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Recorded corrections history](SPECS.md#roll-back-a-changecorrections-history)** | `roll-back-a-change:corrections-history` | `esoi rollback ID [--field F] [--by person] [--force] --why TEXT [--apply]` reads corrections.csv, steps further back on each use, and prints git commands (never run) where nothing is recorded. | [`rollback.py`](rollback.py) | selected | none |
+| **[Recorded corrections history](SPECS.md#roll-back-a-changecorrections-history)** | `roll-back-a-change:corrections-history` | `esoi rollback ID [--field F] [--by person] [--force] --why TEXT [--apply]` reads corrections.csv, steps further back on each use, and prints git commands (never run) where nothing is recorded. | [`rollback.py`](rollback.py) | selected | [Evolve a way of working](../../provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working) |
 
 ## Metrics
 

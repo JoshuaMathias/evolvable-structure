@@ -55,9 +55,9 @@ Each solution as a function call: inputs by position, parameters by name, output
 area_ratings, number, passes = content_representation(content, stated_purpose, medium=medium, owner=owner, audience=audience, area_meanings=area_meanings)
 row_with_context = contextual_knowledge(claim, kind, source, knowledge_row=knowledge_row, context=context)
 data_bound, comparison, confidence, error_spent_per_look, switching_tier, finest_difference, pass_certainty, perspectives, context, share_reasons, bias_offsets = epistemology(intent, decision, stakes=stakes, override=override)
-measure_measurement_quality()
+measure_measurement_quality(perspective=perspective, holder=holder)
 area_ratings, computed_number, passes = measure_rating(measure_specification, recorded_runs, measure=measure, intended_measurement=intended_measurement, rater=rater)
-measure_rating_quality()
+measure_rating_quality(perspective=perspective, holder=holder)
 priorities, required_certainty = measurement_philosophy(solution, decision, evidence_standard, override=override, meanings=meanings)
 applied_scale = metric_application(application_text, applied_measure=applied_measure, object=object, owner=owner, audience=audience, area_meanings=area_meanings, tighter_pass=tighter_pass)
 form_problems, rating_quality = rating_scales(metric, scale=scale, rated_object=rated_object)
@@ -97,12 +97,15 @@ agreement, agreement_range, disagreed_cases, kappa, kappa_range = second_reading
 
 **Out of scope:** Reach and results of the content, which each channel measures.
 
+**Inherited:** limitations from measure-by-perspective
+
 - **Problems:**
   - **[Judgement defined per use](SPECS.md#prob-judgement-defined-per-use):** Each intent writes its own metric for a role another intent already measures (does this content convey what its owner means?), so the same role has levels that mean different likelihoods in each place, and a refinement made in one never reaches the others.
   - **[Metric measures a stand-in](../../../../SPECS.md#prob-metric-measures-a-stand-in):** A metric's result does not move with what its intent owner values, so an implementation can score higher without serving the owner better.
 - **Ideals:**
   - **[Defined once, applied everywhere](SPECS.md#ideal-defined-once-applied-everywhere):** A role is measured once and the measure applied wherever a solution plays that role, through its parameters, each application saying what every level means for its own role and ideals.
   - **[Role reflected](SPECS.md#ideal-role-reflected):** What a metric reports is the chance that the solution does the job its intent assigns it, and not a quantity that merely goes with it.
+- **Uses:** [Evolve without breaking dependents](../../../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[One Measure, Medium as a Parameter](content_representation/SPECS.md#content-representationone-measure-medium-parameter):** content-quality is the measure; writing-quality is its application for words, shared by its own applications (specification quality, site language, public pieces). Selected because: the simplest that serves every current use (principle 12); only words are rated today.
 - **Latest result:** not measured yet
@@ -128,6 +131,7 @@ agreement, agreement_range, disagreed_cases, kappa, kappa_range = second_reading
   - **[Results untrusted](../../../../SPECS.md#prob-measurements-untrusted):** A reported result cannot be relied on to describe the implementation it is used to judge, because what produced it is unknown, cannot be produced again, or differs from what it is compared with.
 - **Ideals:**
   - **[Whole evidence in context](SPECS.md#ideal-whole-evidence):** A judgement rests on as much of the reachable data as is reasonable, from every perspective that would judge differently, with each claim held in the context it was seen from.
+- **Uses:** [Evolve a data model](../../../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-data-model)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[A Context Column in knowledge.csv](contextual_knowledge/SPECS.md#contextual-knowledgecontext-field):** `perspective` and `context` columns read by the knowledge reader and shown in generated pages. Built (2026-12-15): the reader, the SPECS.md bullets, `esoi knowledge add --perspective/--context` and the library's knowledge template carry it; a row without it stays valid, with no finding yet. Selected because: the only implementation.
 - **Latest result:** not measured yet
@@ -154,6 +158,7 @@ agreement, agreement_range, disagreed_cases, kappa, kappa_range = second_reading
 - **Ideals:**
   - **[Whole evidence in context](SPECS.md#ideal-whole-evidence):** A judgement rests on as much of the reachable data as is reasonable, from every perspective that would judge differently, with each claim held in the context it was seen from.
   - **[Worthwhile measurement](../../../../when_metrics_are_run/SPECS.md#ideal-timely-affordable-evidence):** A measurement is worth making only where what may be learned from it provides more value than it costs. Improving an implementation comes before measuring it, and the cheapest evidence that can inform a decision comes before the most rigorous.
+- **Uses:** [Evolve a philosophy](../../../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-philosophy)
 - **Used by:** [Set measure priorities from ideals](measurement_philosophy/README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[Value of Information from the Four Values](epistemology/SPECS.md#epistemologyvalue-of-information):** Decides the evidence standard by rule from the intent. Data is enough when collecting more would cost more than the loss expected from deciding wrongly. That loss comes from the stakes: derived from the priority of the ideals the decision serves and from how far up the intent hierarchy the solution sits, marked as estimated until a person gives them, and replaced by an override. The comparison is a paired sequential test that stays valid however often it is looked at, at a confidence set by the stakes. The perspectives are those of each ideal's stakeholders plus one that would disagree, drafted by a model for a person to correct. The context is the cases and raters recorded with the result.
@@ -176,6 +181,8 @@ agreement, agreement_range, disagreed_cases, kappa, kappa_range = second_reading
 
 **Out of scope:** Judging a measure from the results of running it.
 
+**Inherited:** knowledge, parameters from measure-by-perspective
+
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
 - **Latest result:** not measured yet
@@ -190,6 +197,8 @@ agreement, agreement_range, disagreed_cases, kappa, kappa_range = second_reading
 
 **Out of scope:** Ranking the implementations the measure is for; that is the measure's own job.
 
+**Inherited:** limitations from measure-by-perspective
+
 - **Problems:**
   - **[Role left out of the metric](SPECS.md#prob-role-left-out):** A metric is written from what is easy to count rather than from the solution's role and the ideals that role serves, so its result can rise while the likelihood that the solution fulfills its role does not.
   - **[Measures not judged as measures](SPECS.md#prob-measure-quality-unjudged):** A metric or scale is used without anyone judging whether its result reflects how likely the measured solution fulfills its role toward its ideals, whether its results repeat, and whether its cost buys a distinction a decision needs.
@@ -200,7 +209,7 @@ agreement, agreement_range, disagreed_cases, kappa, kappa_range = second_reading
   - **[Checkable levels](SPECS.md#ideal-checkable-levels):** Every level of every scale states a degree of the likelihood that the rated thing fulfills its role, in terms a rater can see, so two raters with the same evidence reach the same level.
   - **[Role reflected](SPECS.md#ideal-role-reflected):** What a metric reports is the chance that the solution does the job its intent assigns it, and not a quantity that merely goes with it.
   - **[Whole evidence in context](SPECS.md#ideal-whole-evidence):** A judgement rests on as much of the reachable data as is reasonable, from every perspective that would judge differently, with each claim held in the context it was seen from.
-- **Uses:** [Define rating scales](rating_scales/README.md), [Compare second readings](second_reading/README.md), [Weigh metric parts](../../../../measurement_harness/weighing/README.md), [Calibrate likelihoods](likelihood_calibration/SPECS.md#likelihood-calibration), [Measure likelihood calibration](likelihood_calibration/SPECS.md#measure-likelihood-calibration), [Observe outcomes of results](likelihood_calibration/SPECS.md#outcome-observation)
+- **Uses:** [Define rating scales](rating_scales/README.md), [Compare second readings](second_reading/README.md), [Weigh metric parts](../../../../measurement_harness/weighing/README.md), [Evolve without breaking dependents](../../../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents), [Calibrate likelihoods](likelihood_calibration/SPECS.md#likelihood-calibration), [Measure likelihood calibration](likelihood_calibration/SPECS.md#measure-likelihood-calibration), [Observe outcomes of results](likelihood_calibration/SPECS.md#outcome-observation)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[Measurement-Quality Scale](measure_rating/SPECS.md#measure-ratingmeasurement-quality-scale):** The named scale measurement-quality (validity 0.5, reliability 0.25, economy 0.25; five levels; pass and floor Sound). Selected because: the only one with five defined levels in three areas.
 - **Latest result:** not measured yet
@@ -216,6 +225,8 @@ agreement, agreement_range, disagreed_cases, kappa, kappa_range = second_reading
 **Approach:** Improve a scale by rating its levels with a reason for each and checking them against how two raters rate the same items.
 
 **Application question:** Which rating scale do you want rated?
+
+**Inherited:** knowledge, parameters from measure-by-perspective
 
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
@@ -237,7 +248,7 @@ agreement, agreement_range, disagreed_cases, kappa, kappa_range = second_reading
 - **Ideals:**
   - **[Role reflected](SPECS.md#ideal-role-reflected):** What a metric reports is the chance that the solution does the job its intent assigns it, and not a quantity that merely goes with it.
   - **[Worthwhile measurement](../../../../when_metrics_are_run/SPECS.md#ideal-timely-affordable-evidence):** A measurement is worth making only where what may be learned from it provides more value than it costs. Improving an implementation comes before measuring it, and the cheapest evidence that can inform a decision comes before the most rigorous.
-- **Uses:** [Settle what counts as evidence](epistemology/README.md)
+- **Uses:** [Settle what counts as evidence](epistemology/README.md), [Evolve a philosophy](../../../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-philosophy)
 - **Used by:** [Weigh metric parts](../../../../measurement_harness/weighing/README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[Ideals-Derived Priorities with Certainty by Stage](measurement_philosophy/SPECS.md#measurement-philosophyideals-derived-priorities):** Each measure of success counts as strongly as the ideals it serves, in proportion to how much of each ideal it covers (read from the problem, ideal and solution links already specified), and a cost counts against the solution. Each stage of the cascade (an ordered check, cheapest first) requires more certainty than the one before, in step with its cost, and the last requires the certainty the evidence standard sets from the cost of a wrong result. When the ideals are too thin to rank the measures, the priorities are flat and the output says so.
@@ -268,6 +279,7 @@ agreement, agreement_range, disagreed_cases, kappa, kappa_range = second_reading
   - **[Checkable levels](SPECS.md#ideal-checkable-levels):** Every level of every scale states a degree of the likelihood that the rated thing fulfills its role, in terms a rater can see, so two raters with the same evidence reach the same level.
   - **[Defined once, applied everywhere](SPECS.md#ideal-defined-once-applied-everywhere):** A role is measured once and the measure applied wherever a solution plays that role, through its parameters, each application saying what every level means for its own role and ideals.
   - **[Role reflected](SPECS.md#ideal-role-reflected):** What a metric reports is the chance that the solution does the job its intent assigns it, and not a quantity that merely goes with it.
+- **Uses:** [Evolve without breaking dependents](../../../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents)
 - **Used by:** [Define rating scales](rating_scales/README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[Scale Adaptation in rating_scale.py](metric_application/SPECS.md#metric-applicationscale-adaptation):** A scale text or CSV that starts with a named measure (`writing-quality; ...`, or a `builds on` row) replaces that measure's parts; values fixed, pass only raised; commits 82da7c1, 66e9d3f. Selected because: the only implementation.
@@ -296,7 +308,7 @@ agreement, agreement_range, disagreed_cases, kappa, kappa_range = second_reading
 - **Ideals:**
   - **[Checkable levels](SPECS.md#ideal-checkable-levels):** Every level of every scale states a degree of the likelihood that the rated thing fulfills its role, in terms a rater can see, so two raters with the same evidence reach the same level.
   - **[Role reflected](SPECS.md#ideal-role-reflected):** What a metric reports is the chance that the solution does the job its intent assigns it, and not a quantity that merely goes with it.
-- **Uses:** [Apply a measure across intents](metric_application/README.md), [Compare second readings](second_reading/README.md)
+- **Uses:** [Apply a measure across intents](metric_application/README.md), [Compare second readings](second_reading/README.md), [Evolve without breaking dependents](../../../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents)
 - **Used by:** [Measure screen quality](../../screen_quality/README.md), [Measure structure fit](../../structure_fit/README.md), [Rate a measure's specification](measure_rating/README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[rating_scale.py Form Check and Rating-Quality](rating_scales/SPECS.md#rating-scalesdefined-levels-and-rating-quality):** Checks a scale's form in code (the parser refuses an undefined part, and problem() reports a missing area meaning) and leaves judgement to rating-quality, which applies measurement-quality to the scale, so rating effort goes only to what code cannot check. Selected because: the only implementation.
@@ -322,6 +334,7 @@ agreement, agreement_range, disagreed_cases, kappa, kappa_range = second_reading
 - **Ideals:**
   - **[Checkable levels](SPECS.md#ideal-checkable-levels):** Every level of every scale states a degree of the likelihood that the rated thing fulfills its role, in terms a rater can see, so two raters with the same evidence reach the same level.
   - **[Trustworthy evidence](../../../../SPECS.md#ideal-trustworthy-evidence):** A decision is only as sound as the evidence beneath it. Evidence is trustworthy when what produced it is known, when it can be produced again, and when it is compared only with what is comparable. A metric remains a limited approximation, so trustworthy evidence states its own uncertainty.
+- **Uses:** [Evolve without breaking dependents](../../../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents)
 - **Used by:** [Rate a measure's specification](measure_rating/README.md), [Define rating scales](rating_scales/README.md)
 - **Entry call:** `esoi.run("second-reading", ...)`
 - **Selected implementation:** **[Weighted Kappa with a Bootstrap Interval](second_reading/SPECS.md#second-readingkappa-bootstrap):** weighted_kappa measures agreement between two raters' levels on a scale, and bootstrap_interval gives its percentile bootstrap interval at stats.CONFIDENCE (95 percent, the one level every interval of the library shares) with a fixed seed, so it is the same every time.

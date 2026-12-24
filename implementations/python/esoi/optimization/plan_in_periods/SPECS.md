@@ -8,7 +8,7 @@
 
 ### plan-toward-a-milestone-in-periods
 
-<!-- esoi-base: name=155c3c55 approach=a7e5f54d purpose=5fbbdb34 description=2d6385ca out_of_scope=8b00fde7 measures_of_success=9664c8d7 milestones=38cc9a26 parameters=d2fc0bf5 inputs=dd6606cb outputs=035063d2 effects=dc937b59 usage_notes=3ed336a3 application_question=5d7c3c27 problem_ids=f4bd6eab ideal_ids=8c793225 metric_ids=c3cc166d interface_name=fb71c7a4 authoritative_metric_id=c3cc166d milestones_sentence=5484390d specializes=5048992d -->
+<!-- esoi-base: name=155c3c55 approach=a7e5f54d purpose=5fbbdb34 description=2d6385ca out_of_scope=8b00fde7 measures_of_success=9664c8d7 milestones=38cc9a26 parameters=d2fc0bf5 inputs=dd6606cb outputs=035063d2 effects=dc937b59 usage_notes=3ed336a3 application_question=5d7c3c27 problem_ids=f4bd6eab ideal_ids=8c793225 metric_ids=c3cc166d interface_name=fb71c7a4 authoritative_metric_id=c3cc166d milestones_sentence=5484390d -->
 
 > No implementation is selected yet.
 
@@ -57,8 +57,6 @@
 
 **Authoritative metric id:** [metric-period-goals-met-on-time](../SPECS.md#metric-for-plan-toward-a-milestone-in-periods)
 
-**Specializes:** evolve-way-of-working
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Specializes, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.

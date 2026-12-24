@@ -8,9 +8,11 @@
 
 ### content-representation
 
-<!-- esoi-base: name=5b291533 approach=b6f50c3f purpose=6079dc4c description=abd9e2ca out_of_scope=bc0db6b3 measures_of_success=cc4f5550 milestones=f3ae9779 knowledge=5fa01a1d parameters=1fe33268 inputs=05141893 outputs=16175421 application_question=35343038 problem_ids=f197b156 ideal_ids=82776a0b metric_ids=69771a1a interface_name=f7d36577 implementations=ef727053 selected=92b3d9f1 parent_problem_ids=afa12281 authoritative_metric_id=69771a1a specializes=585c7005 -->
+<!-- esoi-base: name=5b291533 approach=b6f50c3f purpose=6079dc4c description=abd9e2ca out_of_scope=bc0db6b3 measures_of_success=cc4f5550 milestones=f3ae9779 knowledge=5fa01a1d parameters=1fe33268 inputs=05141893 outputs=16175421 application_question=35343038 specializes=585c7005 problem_ids=f197b156 ideal_ids=82776a0b metric_ids=69771a1a interface_name=f7d36577 implementations=ef727053 selected=92b3d9f1 parent_problem_ids=afa12281 authoritative_metric_id=69771a1a -->
 
 > Chosen now: [One Measure, Medium as a Parameter](#content-representationone-measure-medium-parameter) (it is the one selected).
+
+> Inherited, and not written here: limitations from measure-by-perspective.
 
 **Name:** Measure content representation
 
@@ -38,6 +40,8 @@
 
 **Application question:** What content do you make, for whom, and what must it convey?
 
+**Specializes:** measure-by-perspective
+
 **Problem ids:**
 - [prob-judgement-defined-per-use](../SPECS.md#prob-judgement-defined-per-use) (Judgement defined per use)
 
@@ -62,8 +66,6 @@
 
 **Authoritative metric id:** [metric-content-representation](#metric-for-measure-content-representation)
 
-**Specializes:** measure-by-perspective
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Effects, Usage notes, Parent ideal ids, Governs metric ids.
@@ -72,7 +74,7 @@
 
 ### content-representation:one-measure-medium-parameter
 
-<!-- esoi-base: name=2f1ba448 description=201c12e7 advantages=2de6dc5e disadvantages=a7b3f0bf solution_id=130eea87 -->
+<!-- esoi-base: name=2f1ba448 description=201c12e7 advantages=2de6dc5e disadvantages=a7b3f0bf solution_id=130eea87 uses_solution_ids=cd5d3589 -->
 
 **Name:** One Measure, Medium as a Parameter
 
@@ -84,7 +86,10 @@
 
 **Solution id:** [content-representation](#content-representation) (Measure content representation)
 
-> Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Sub intent, Uses solution ids.
+**Uses solution ids:**
+- [evolve-without-breaking-dependents](../../../../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents) (Evolve without breaking dependents)
+
+> Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Sub intent.
 
 ### content-representation:measure-per-medium
 

@@ -63,7 +63,7 @@
 
 ### local-application-index
 
-<!-- esoi-base: name=8990fdba approach=e4840fa9 purpose=b1614836 description=e1e4b97d out_of_scope=513f9895 measures_of_success=6ab5d4e1 milestones=be849b54 knowledge=9a561310 parameters=903ea500 inputs=ce2cedc3 outputs=994c6c7c effects=979a4d99 usage_notes=d194a6dc application_question=01baf72a problem_ids=7b095c78 ideal_ids=62a48992 metric_ids=ba94b040 interface_name=4a2b9a1b implementations=e8d9d677 selected=e902e47e authoritative_metric_id=ba94b040 milestones_sentence=e7c6457b specializes=06474cab -->
+<!-- esoi-base: name=8990fdba approach=e4840fa9 purpose=b1614836 description=e1e4b97d out_of_scope=513f9895 measures_of_success=6ab5d4e1 milestones=be849b54 knowledge=9a561310 parameters=903ea500 inputs=ce2cedc3 outputs=994c6c7c effects=979a4d99 usage_notes=d194a6dc application_question=01baf72a problem_ids=7b095c78 ideal_ids=62a48992 metric_ids=ba94b040 interface_name=4a2b9a1b implementations=e8d9d677 selected=e902e47e authoritative_metric_id=ba94b040 milestones_sentence=e7c6457b -->
 
 > Chosen now: [Index Kept by the Person](#local-application-indexlive_index) (it is the one selected and the metric determines it best, 10 of 10 cases).
 
@@ -125,17 +125,15 @@
 
 **Authoritative metric id:** [metric-local-index-lookup](#metric-for-orient-to-where-intents-are-specified)
 
-**Specializes:** evolve-python-code
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
 ### local-application-index:live_index
 
-<!-- esoi-base: name=56b0f7a7 description=c37945fe advantages=55b8d741 disadvantages=4d996ae5 artifacts=2ea7efca solution_id=d1112797 -->
+<!-- esoi-base: name=56b0f7a7 description=c37945fe advantages=55b8d741 disadvantages=4d996ae5 artifacts=2ea7efca solution_id=d1112797 uses_solution_ids=06474cab -->
 
 **Name:** Index Kept by the Person
 
@@ -154,7 +152,10 @@
 
 **Solution id:** [local-application-index](#local-application-index) (Orient to where intents are specified)
 
-> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids, Baseline.
+**Uses solution ids:**
+- [evolve-python-code](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) (Evolve Python code)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Baseline.
 
 ### local-application-index:skill_rows
 

@@ -63,7 +63,7 @@
 
 ### approach-choice
 
-<!-- esoi-base: name=35a8e0a9 approach=29f4810b purpose=27bf3959 description=41f52852 out_of_scope=2f23c633 measures_of_success=10cea0ce milestones=aac57d78 limitations=485d2fa7 knowledge=2024c5b7 parameters=56af4866 inputs=f272cfec outputs=6595bd6c effects=bfef5465 usage_notes=85921bd1 application_question=085b63df problem_ids=e63712f9 ideal_ids=d91731aa metric_ids=05544357 implementations=8047af4f selected=8047af4f parent_problem_ids=aae851f8 authoritative_metric_id=05544357 milestones_sentence=0e6fd1b1 specializes=5048992d -->
+<!-- esoi-base: name=35a8e0a9 approach=29f4810b purpose=27bf3959 description=41f52852 out_of_scope=2f23c633 measures_of_success=10cea0ce milestones=aac57d78 limitations=485d2fa7 knowledge=2024c5b7 parameters=56af4866 inputs=f272cfec outputs=6595bd6c effects=bfef5465 usage_notes=85921bd1 application_question=085b63df problem_ids=e63712f9 ideal_ids=d91731aa metric_ids=05544357 implementations=8047af4f selected=8047af4f parent_problem_ids=aae851f8 authoritative_metric_id=05544357 milestones_sentence=0e6fd1b1 -->
 
 > Chosen now: [Foundation Scales and Forecast](#approach-choicefoundation-scales) (it is the one selected).
 
@@ -127,17 +127,15 @@
 
 **Authoritative metric id:** [metric-approach-choice](#metric-for-choose-approaches-by-likelihood)
 
-**Specializes:** evolve-way-of-working
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Interface name, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Specializes, Interface name, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
 ### approach-choice:foundation-scales
 
-<!-- esoi-base: name=dba25366 description=aff9ff69 advantages=b9390ee3 disadvantages=6db9db3a artifacts=a06ea373 solution_id=496cfc30 uses_solution_ids=6a86dd61 -->
+<!-- esoi-base: name=dba25366 description=aff9ff69 advantages=b9390ee3 disadvantages=6db9db3a artifacts=a06ea373 solution_id=496cfc30 uses_solution_ids=ea4e4518 -->
 
 **Name:** Foundation Scales and Forecast
 
@@ -155,6 +153,7 @@
 
 **Uses solution ids:**
 - [leaderboard](../../optimization/leaderboard/SPECS.md#leaderboard) (Compare implementations by metric)
+- [evolve-way-of-working](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working) (Evolve a way of working)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 

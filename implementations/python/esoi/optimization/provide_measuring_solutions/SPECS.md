@@ -8,7 +8,7 @@
 
 ### provide-measuring-solutions
 
-<!-- esoi-base: name=5d0c101c approach=2a0dbae9 purpose=f41e5f95 description=1d219ce9 out_of_scope=8a95883b measures_of_success=68eece66 milestones=1aed8b59 parameters=41166023 inputs=add697fc outputs=f54c45b8 usage_notes=d0d0cbd4 application_question=475a64fd problem_ids=601226eb ideal_ids=674989fe metric_ids=9a4e76f0 implementations=82226049 selected=82226049 authoritative_metric_id=9a4e76f0 milestones_sentence=793c23cf specializes=585c7005 -->
+<!-- esoi-base: name=5d0c101c approach=2a0dbae9 purpose=f41e5f95 description=1d219ce9 out_of_scope=8a95883b measures_of_success=68eece66 milestones=1aed8b59 parameters=41166023 inputs=add697fc outputs=f54c45b8 usage_notes=d0d0cbd4 application_question=475a64fd problem_ids=601226eb ideal_ids=674989fe metric_ids=9a4e76f0 implementations=82226049 selected=82226049 authoritative_metric_id=9a4e76f0 milestones_sentence=793c23cf -->
 
 > Chosen now: [Measuring Solutions](measuring/SPECS.md#measuring) (it is the one selected).
 
@@ -59,11 +59,9 @@
 
 **Authoritative metric id:** [metric-provide-measuring-solutions](#metric-for-provide-measuring-solutions)
 
-**Specializes:** measure-by-perspective
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Effects, Interface name, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Effects, Specializes, Interface name, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Metrics
 

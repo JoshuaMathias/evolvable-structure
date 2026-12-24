@@ -62,7 +62,7 @@
 
 ### measure-structure-fit
 
-<!-- esoi-base: name=d079957e approach=baa6b305 purpose=6adf1caf description=229e8c8f out_of_scope=845ad736 measures_of_success=a1bf7045 milestones=fdff8e6c limitations=83ed29ed knowledge=e2e0ff73 tags=5c7bc81a parameters=4943ef5d inputs=2282635f outputs=9b143464 effects=36c91fff usage_notes=31a36e43 application_question=3b45a69e problem_ids=03fe5d8b ideal_ids=9641941d metric_ids=0744fc4b interface_name=ed420222 implementations=e3ea6a6a selected=b040cd4e authoritative_metric_id=0744fc4b milestones_sentence=e6fd2316 specializes=585c7005 -->
+<!-- esoi-base: name=d079957e approach=baa6b305 purpose=6adf1caf description=229e8c8f out_of_scope=845ad736 measures_of_success=a1bf7045 milestones=fdff8e6c limitations=83ed29ed knowledge=e2e0ff73 tags=5c7bc81a parameters=4943ef5d inputs=2282635f outputs=9b143464 effects=36c91fff usage_notes=31a36e43 application_question=3b45a69e specializes=585c7005 problem_ids=03fe5d8b ideal_ids=9641941d metric_ids=0744fc4b interface_name=ed420222 implementations=e3ea6a6a selected=b040cd4e authoritative_metric_id=0744fc4b milestones_sentence=e6fd2316 -->
 
 > Chosen now: [Two Questions in One Reading](#measure-structure-fittwo-questions-one-call) (it is the one selected).
 
@@ -121,6 +121,8 @@
 
 **Application question:** What are the places a change can go in your project, and what is each one for?
 
+**Specializes:** measure-by-perspective
+
 **Problem ids:**
 - [prob-metric-blind-to-structure](#prob-metric-blind-to-structure) (Progress lost behind a good result)
 
@@ -141,8 +143,6 @@
 
 **Authoritative metric id:** [metric-structure-fit](#metric-for-measure-structure-fit)
 
-**Specializes:** measure-by-perspective
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Parent problem ids:** text` to fill one): Parent problem ids, Parent ideal ids, Governs metric ids, Perspective, Holder.
@@ -151,7 +151,7 @@
 
 ### measure-structure-fit:two-questions-one-call
 
-<!-- esoi-base: name=cfd07000 description=a6113b2b advantages=02879f21 disadvantages=605bdfec artifacts=411f9f96 solution_id=12ca0c7a uses_solution_ids=b3a3c879 -->
+<!-- esoi-base: name=cfd07000 description=a6113b2b advantages=02879f21 disadvantages=605bdfec artifacts=411f9f96 solution_id=12ca0c7a uses_solution_ids=2380fa8a -->
 
 **Name:** Two Questions in One Reading
 
@@ -171,6 +171,7 @@
 **Uses solution ids:**
 - [rating-scales](../metric_refinement/measurement-quality/rating_scales/SPECS.md#rating-scales) (Define rating scales)
 - [structure-check](../../../../structure/structure_check/SPECS.md#structure-check) (Check the structure rules)
+- [evolve-without-breaking-dependents](../../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents) (Evolve without breaking dependents)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 

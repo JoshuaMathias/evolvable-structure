@@ -62,7 +62,7 @@
 
 ### skill-distribution
 
-<!-- esoi-base: name=f48e8166 approach=d38f6574 purpose=b3af8ac7 description=d37a0800 out_of_scope=40d99e63 measures_of_success=5aa60cef milestones=3240a5a0 knowledge=29e9f93f parameters=9c1b1ff3 inputs=678a1269 outputs=1ec8fa4f effects=af0cbc50 usage_notes=bec97e74 application_question=d573b082 problem_ids=c6cfb0e8 ideal_ids=1ec47c26 metric_ids=5a3d4d4c interface_name=a7ec5b7c implementations=2143a6e7 selected=e6254072 authoritative_metric_id=5a3d4d4c ideal_ids_limitations=5b01a54b milestones_sentence=089e07d8 specializes=053ff53f -->
+<!-- esoi-base: name=f48e8166 approach=d38f6574 purpose=b3af8ac7 description=d37a0800 out_of_scope=40d99e63 measures_of_success=5aa60cef milestones=3240a5a0 knowledge=29e9f93f parameters=9c1b1ff3 inputs=678a1269 outputs=1ec8fa4f effects=af0cbc50 usage_notes=bec97e74 application_question=d573b082 problem_ids=c6cfb0e8 ideal_ids=1ec47c26 metric_ids=5a3d4d4c interface_name=a7ec5b7c implementations=2143a6e7 selected=e6254072 authoritative_metric_id=5a3d4d4c ideal_ids_limitations=5b01a54b milestones_sentence=089e07d8 -->
 
 > Chosen now: [Generated Public Copy](#skill-distributiongenerated-public-copy) (it is the one selected and the metric determines it best, 26 of 26 cases).
 
@@ -121,17 +121,15 @@
 
 **Authoritative metric id:** [metric-skill-copy-agreement](#metric-for-distribute-guidance)
 
-**Specializes:** evolve-documentation
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
 ### skill-distribution:generated-public-copy
 
-<!-- esoi-base: name=01155a30 description=5e7ab036 advantages=e838952f disadvantages=7c54c022 artifacts=295f59ea solution_id=d1dcadf0 -->
+<!-- esoi-base: name=01155a30 description=5e7ab036 advantages=e838952f disadvantages=7c54c022 artifacts=295f59ea solution_id=d1dcadf0 uses_solution_ids=053ff53f -->
 
 **Name:** Generated Public Copy
 
@@ -150,7 +148,10 @@
 
 **Solution id:** [skill-distribution](#skill-distribution) (Distribute guidance)
 
-> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids, Baseline.
+**Uses solution ids:**
+- [evolve-documentation](../provide_evolvable_approaches/evolvability/SPECS.md#evolve-documentation) (Evolve documentation)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Baseline.
 
 ## Baselines
 

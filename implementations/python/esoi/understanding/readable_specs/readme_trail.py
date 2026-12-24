@@ -9,6 +9,7 @@ from esoi.structure.intent_registry import one_liner
 from esoi.structure.intent_registry.intents import Intent
 from esoi.structure.intent_registry.registry import Registry
 from esoi.structure.intent_registry.tables import read_csv
+from esoi.structure.library_adoption import inheritance
 from esoi.understanding.readable_specs.readme_view import FILE, View, link, one_line
 
 Step = Tuple[str, Optional[Path]]   # (label, the folder whose README it links to; None for the page itself)
@@ -118,7 +119,7 @@ def solution_page_line(view: View, registry: Registry, base: Path, row: dict, fo
     sid = row.get("solution_id", "")
     purpose = one_line(row.get("purpose", "")) or one_line(row.get("description", ""))
     name = one_line(row.get("name", "")) or sid
-    tail = f": {purpose}" if purpose else ""
+    tail = f": {inheritance.with_source(row, purpose, 'purpose', 'description')}" if purpose else ""
     if folder is not None:
         return f"- **[{name}]({link(base, folder / FILE)})** ({kind_of(view, registry, folder)})" + tail
     from esoi.understanding.readable_specs import readme_links

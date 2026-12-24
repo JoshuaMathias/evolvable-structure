@@ -169,4 +169,6 @@ def lines(result: Dict[str, Any], subject: str, begun: bool) -> List[str]:
     """What is printed: the step, its command, and one line on what comes after and where the rest is."""
     step = step_of(result, subject, begun)
     everything = "`esoi next" + (f" {subject}" if subject else "") + " --all`"
-    return [step.says, f"  {step.command}", (f"After that: {step.after} (`esoi next`). " if step.after else "") + f"Everything else: {everything}."]
+    does = result.get("operator") or (result.get("milestone") or next(iter(result.get("next") or []), None) or {}).get("operator", "")
+    who = [f"Normally done by {does}."] if does else []
+    return [step.says, f"  {step.command}", *who, (f"After that: {step.after} (`esoi next`). " if step.after else "") + f"Everything else: {everything}."]

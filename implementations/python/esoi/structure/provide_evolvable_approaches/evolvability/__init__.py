@@ -1,1 +1,1 @@
-"""The approaches to staying changeable that a solution can specialize."""
+"""The approaches to staying changeable that an implementation can apply."""

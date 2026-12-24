@@ -36,7 +36,7 @@
 
 ### implementation-selection
 
-<!-- esoi-base: name=a80f0c01 approach=a1d9761a purpose=93bd9a69 description=853d1fec out_of_scope=bf8d7b54 measures_of_success=8371eaac milestones=576cfd87 knowledge=d562a1b3 tags=51a91ab8 parameters=3cfb2468 inputs=8fc88bf3 outputs=cb249815 effects=97e07308 usage_notes=ae0a011f application_question=de8a864b problem_ids=02919e31 ideal_ids=610210ab metric_ids=ce3ca848 interface_name=a739c209 implementations=452442cb selected=35e2c3de parent_problem_ids=6b2c3d7d parent_ideal_ids=31cf60cb authoritative_metric_id=fb8b3202 ideal_ids_limitations=0cc8048c milestones_sentence=1e879837 specializes=06474cab -->
+<!-- esoi-base: name=a80f0c01 approach=a1d9761a purpose=93bd9a69 description=853d1fec out_of_scope=bf8d7b54 measures_of_success=8371eaac milestones=576cfd87 knowledge=d562a1b3 tags=51a91ab8 parameters=3cfb2468 inputs=8fc88bf3 outputs=cb249815 effects=97e07308 usage_notes=ae0a011f application_question=de8a864b problem_ids=02919e31 ideal_ids=610210ab metric_ids=ce3ca848 interface_name=a739c209 implementations=452442cb selected=35e2c3de parent_problem_ids=6b2c3d7d parent_ideal_ids=31cf60cb authoritative_metric_id=fb8b3202 ideal_ids_limitations=0cc8048c milestones_sentence=1e879837 -->
 
 > Chosen now: [Declarations in Code](#implementation-selectiondeclarations) (it is the one selected and it leads the metric, 32 of 32 cases).
 
@@ -121,17 +121,15 @@
 
 **Authoritative metric id:** [metric-resolution-correctness](#metric-for-select-implementations-by-context-resolution-correctness)
 
-**Specializes:** evolve-python-code
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Specializes, Governs metric ids.
 
 ## Implementations
 
 ### implementation-selection:declarations
 
-<!-- esoi-base: name=34a62cca description=2b7fb588 advantages=70b3514f disadvantages=ff4d1b00 artifacts=70e17f07 solution_id=88d8e555 uses_solution_ids=9ef33d0f -->
+<!-- esoi-base: name=34a62cca description=2b7fb588 advantages=70b3514f disadvantages=ff4d1b00 artifacts=70e17f07 solution_id=88d8e555 uses_solution_ids=1db314c7 -->
 
 **Name:** Declarations in Code
 
@@ -155,6 +153,7 @@
 **Uses solution ids:**
 - [intent-registry](../../structure/intent_registry/SPECS.md#intent-registry) (Hold intent specifications)
 - [leaderboard](../../optimization/leaderboard/SPECS.md#leaderboard) (Compare implementations by metric)
+- [evolve-python-code](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) (Evolve Python code)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 

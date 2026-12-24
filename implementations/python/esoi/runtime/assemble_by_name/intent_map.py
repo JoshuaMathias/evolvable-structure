@@ -36,24 +36,26 @@ def tree(root: Path) -> Tuple[Dict[str, Any], Dict[str, Dict[str, str]], List[Di
     solutions: Dict[str, Dict[str, str]] = {}
     implementations: List[Dict[str, str]] = []
     from esoi.structure.intent_registry.measuring import measuring_set
+    from esoi.structure.library_adoption.inheritance import note_approaches
     carried = measuring_set(m for _, folder in intents_module.folders(cfg) for m in read_csv(folder / "metrics.csv"))   # a measuring solution is tied to its metric's solution: never an entry or a root
     for intent_id, folder in intents_module.folders(cfg):
         for row in (r for r in read_csv(folder / "solutions.csv") if r.get("solution_id", "") not in carried):
             solutions[row["solution_id"]] = dict(row, intent_id=intent_id)
         implementations += read_csv(folder / "implementations.csv")
     implementations += sub_intents.implementation_rows(list(found.values()), list(solutions.values()), load_for(cfg))
+    note_approaches(list(solutions.values()), implementations, cfg)
     return found, solutions, implementations
 
 
 def selected_uses(solutions: Mapping[str, Mapping[str, str]], implementations: Sequence[Mapping[str, str]]) -> Dict[str, List[str]]:
     from esoi.runtime.implementation_selection.select import default_name
-    from esoi.structure.intent_registry.tables import ids
+    from esoi.structure.intent_registry.tables import calls
     out: Dict[str, List[str]] = {}
     for sid, row in solutions.items():
         chosen = selection_registry.key(default_name(row, list(implementations)) or "")
         spec = next((r for r in implementations if r.get("solution_id") == sid
                        and selection_registry.key(r["implementation_id"].split(":", 1)[-1]) == chosen), {})
-        out[sid] = [t for t in ids(spec.get("uses_solution_ids", "")) if t != sid]
+        out[sid] = [t for t in calls(spec) if t != sid]
     return out
 
 

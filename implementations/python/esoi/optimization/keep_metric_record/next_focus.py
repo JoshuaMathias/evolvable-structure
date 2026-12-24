@@ -86,14 +86,16 @@ class Held:
 
 @dataclass(frozen=True)
 class Input:
-    """One parameter, input or the application question of a solution in use. ``leads``: it is the application question, whose answer stands for the others, so it is not asked over settings that were
-    given one by one, and confirming it is enough for the drafts of the rest. ``left_open``: its owner put it off, so it is asked whatever is held."""
+    """One parameter, input or the application question of a solution in use. ``leads``: it is the application question, whose answer stands for the parameters, so it is not asked over settings that
+    were given one by one, and confirming it is enough for the drafts of the rest. ``is_input``: it is an input, which the application question never asks about, so it is asked and confirmed by
+    itself. ``left_open``: its owner put it off, so it is asked whatever is held."""
     name: str
     question: str = ""
     held: Optional[Held] = None
     left_open: bool = False
     leads: bool = False
     required: bool = True
+    is_input: bool = False
 
 
 @dataclass(frozen=True)
@@ -119,6 +121,7 @@ class SolutionInUse:
     has_metric: bool = False
     has_last_milestone: bool = False
     carried_out: bool = False          # something other than planned work carries it out
+    operator: str = ""                 # who normally carries it out, as its specification writes it: "name (type)"
 
 
 @dataclass(frozen=True)
@@ -273,17 +276,18 @@ class Candidate:
     matched: Optional[Match] = None
     asks_unprompted: bool = True       # False while its intent is too new to be asked about
     set_aside: bool = False            # its owner put it aside for good
+    operator: str = ""                 # who normally carries out the solution applied, where that is said
 
 
 def gap_of(item: Input, solution: SolutionInUse, now: datetime.datetime) -> Optional[Dict[str, Any]]:
     """The kind of gap an input is, with how settled what is held is, or None when it is no question now."""
     held = item.held
-    others = [i for i in solution.inputs if i is not item]
+    others = [i for i in solution.inputs if i is not item and not i.is_input]
     if held is None or not held.text.strip():
         if not item.left_open and (not item.required or (item.leads and any(i.left_open or (i.held and i.held.text.strip()) for i in others))):
             return None
         return {"kind": ANSWER, "certainty": None, "age_days": 0.0, "changed": False}
-    if not item.leads and not item.left_open:
+    if not item.leads and not item.left_open and not (item.is_input and not held.by_owner):
         return None
     age = days_since(held.at, now)
     changed = any(m.met and held.at and moment(m.met) and moment(held.at) and moment(m.met) > moment(held.at) for m in solution.milestones)      # reached since: the answer describes an earlier stage
@@ -449,13 +453,16 @@ def next_focus(value: Any) -> NextFocus:
     first = next(((s, m) for s, m in offered(held) if m), None)
     if first and held.intents:       # one at a time: the next is offered once this one is taken on or passed over
         found.append(Candidate(f"take_on:{held.intents[0].intent_id}:{first[0].solution_id}", TAKE_ON, held.intents[0].intent_id, first[0].solution_id, first[0].solution_id, milestone=first[1].key, effort=3.0))
-    found = [dataclasses.replace(c, set_aside=True) if c.candidate_id in held.set_aside else c for c in found]
+    does = {s.solution_id: s.operator for s in (*held.offers, *(s for i in held.intents for s in i.solutions)) if s.operator}
+    found = [dataclasses.replace(c, set_aside=c.candidate_id in held.set_aside, operator=does.get(c.applies, "")) for c in found]
     return NextFocus(priority, tuple(c for c in in_order(standing(found, priority, held)) if not held.kinds or c.kind in held.kinds), is_work_due(held))
 
 
 def of_project(config: Any, intent_id: str = "", now: str = "") -> Situation:
     """The situation a project's own specifications describe: its intents (or one) with their types, solutions, metrics and milestones. Specifications hold no answers and no planned work."""
     from esoi.structure.intent_registry import milestones, registry
+    from esoi.structure.intent_registry.tables import inherited
+    from esoi.structure.library_adoption.inheritance import BEST
     loaded = registry.load(config)
     ids = list(dict.fromkeys(s.get("intent_id", "") for s in loaded.every_solution()))
     of = lambda rows, i: [r for r in rows if r.get("intent_id", "") == i]      # noqa: E731
@@ -463,9 +470,10 @@ def of_project(config: Any, intent_id: str = "", now: str = "") -> Situation:
     for i in [x for x in ids if not intent_id or x == intent_id]:
         solutions = []
         for row in of(loaded.every_solution(), i):
-            reaches = tuple(Reach(m.key, m.sentence, m.target, m.met or m.archived, bool(m.metrics)) for m in milestones.of_row(row)[0])
+            own = "milestones" not in inherited(row)      # those of the solution it specializes are that one's to reach, and offered there
+            reaches = tuple(Reach(m.key, m.sentence, m.target, m.met or m.archived, bool(m.metrics)) for m in milestones.of_row(row)[0] if own)
             solutions.append(SolutionInUse(row.get("solution_id", ""), row.get("name", ""), row.get("application_question", ""), milestones=reaches, has_metric=bool(row.get("metric_ids")),
-                                           has_last_milestone=bool(reaches), carried_out=bool(row.get("implementations"))))
+                                           has_last_milestone=bool(reaches) or not own, carried_out=bool(row.get("implementations") or row.get(BEST)), operator=row.get("operator", "")))
         held = {"problems": loaded.problems, "ideals": loaded.ideals, "solutions": solutions}
         intents.append(IntentHeld(i, i, tuple(t for t, _ in SPECIFICATION_TYPES if not (held[t] if t == "solutions" else of(held[t], i))), tuple(solutions)))
     return Situation(tuple(intents), now=now)
@@ -477,6 +485,7 @@ def run_cli(config: Any, intent_id: str = "", as_json: bool = False, say: Any = 
     if intent_id and not held.intents:
         say(f"esoi next: {intent_id} is not an intent with solutions of its own")
         return 2
+    from esoi.structure.intent_registry import operators
     found = next_focus(held)
     if as_json:
         say(json.dumps(dataclasses.asdict(found), indent=1, ensure_ascii=False))
@@ -484,5 +493,5 @@ def run_cli(config: Any, intent_id: str = "", as_json: bool = False, say: Any = 
     say(f"Next priority: {found.priority.text or found.priority.milestone} ({found.priority.solution_id})" if found.priority else "Next priority: none, no milestone is unmet")
     for c in found.candidates:
         what = f"{c.lack.replace('_', ' ')} missing" if c.kind == SPECIFY else c.kind.replace("_", " ")
-        say(f"- {what}: {c.solution_id or c.intent_id} (apply {c.applies}; {c.needed.replace('_', ' ')}, step {c.step})")
+        say(f"- {what}: {c.solution_id or c.intent_id} (apply {c.applies}; {c.needed.replace('_', ' ')}, step {c.step})" + (f"; normally done by {operators.in_words(c.operator, config.operator_types)}" if c.operator else ""))
     return 0

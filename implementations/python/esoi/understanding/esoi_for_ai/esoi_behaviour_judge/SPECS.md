@@ -64,7 +64,7 @@
 
 ### esoi-behaviour-judge
 
-<!-- esoi-base: name=d1f93939 approach=b2531b21 purpose=a2fe4556 description=8dd79dc2 out_of_scope=8bca5b8e measures_of_success=1cbe9322 milestones=ac96634d knowledge=551cd016 tags=5c7bc81a parameters=a78d4b3d inputs=e2aea5b0 outputs=86b1ba66 effects=ffa7f3c5 usage_notes=ca0021a7 application_question=136301a6 problem_ids=d879589e ideal_ids=4997ef1b metric_ids=93a4b7bb interface_name=7cea5237 implementations=08fb1ac6 selected=1536e069 authoritative_metric_id=93a4b7bb ideal_ids_limitations=76602ef3 milestones_sentence=e80037d5 specializes=06474cab -->
+<!-- esoi-base: name=d1f93939 approach=b2531b21 purpose=a2fe4556 description=8dd79dc2 out_of_scope=8bca5b8e measures_of_success=1cbe9322 milestones=ac96634d knowledge=551cd016 tags=5c7bc81a parameters=a78d4b3d inputs=e2aea5b0 outputs=86b1ba66 effects=ffa7f3c5 usage_notes=ca0021a7 application_question=136301a6 problem_ids=d879589e ideal_ids=4997ef1b metric_ids=93a4b7bb interface_name=7cea5237 implementations=08fb1ac6 selected=1536e069 authoritative_metric_id=93a4b7bb ideal_ids_limitations=76602ef3 milestones_sentence=e80037d5 -->
 
 > Chosen now: [AI Judge by Stated Criteria](#esoi-behaviour-judgemodel-judge-on-the-rubric) (it is the one selected). The metric's leader is [Fixed Patterns Only](#esoi-behaviour-judgeregex-checks-only).
 
@@ -128,17 +128,15 @@
 
 **Authoritative metric id:** [metric-esoi-judge-agreement](#metric-for-judge-esoi-behaviour)
 
-**Specializes:** evolve-python-code
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
 ### esoi-behaviour-judge:model-judge-on-the-rubric
 
-<!-- esoi-base: name=48838946 description=5a3d4de8 advantages=cf4efc3f disadvantages=82692426 artifacts=2edd27ae solution_id=2048ae6f -->
+<!-- esoi-base: name=48838946 description=5a3d4de8 advantages=cf4efc3f disadvantages=82692426 artifacts=2edd27ae solution_id=2048ae6f uses_solution_ids=06474cab -->
 
 **Name:** AI Judge by Stated Criteria
 
@@ -153,7 +151,10 @@
 
 **Solution id:** [esoi-behaviour-judge](#esoi-behaviour-judge) (Judge ESOI behaviour)
 
-> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids, Baseline.
+**Uses solution ids:**
+- [evolve-python-code](../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) (Evolve Python code)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Baseline.
 
 ## Baselines
 

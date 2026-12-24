@@ -37,7 +37,7 @@ def bread(tmp_path, capsys):
         code = main(["--config", str(tmp_path), *argv])
         said = capsys.readouterr()
         return code, said.out + said.err
-    (tmp_path / "esoi.toml").write_text("records.template_version = 15\n", encoding="utf-8")
+    (tmp_path / "esoi.toml").write_text("records.template_version = 16\n", encoding="utf-8")
     assert run("intent", "add", "bread", "--vision", "Neighbours buy my bread", "--apply")[0] == 0
     assert run("new", "solution", "find-buyers", "Find people who buy bread", "--apply")[0] == 0
     for words in ("Ask ten customers", "Tuesday market"):
@@ -420,7 +420,7 @@ def game(tmp_path, capsys):
         code = main(["--config", str(tmp_path), *argv])
         said = capsys.readouterr()
         return code, said.out + said.err
-    (tmp_path / "esoi.toml").write_text('package = "notedgame"\nrecords.template_version = 15\n', encoding="utf-8")
+    (tmp_path / "esoi.toml").write_text('package = "notedgame"\nrecords.template_version = 16\n', encoding="utf-8")
     (tmp_path / "notedgame").mkdir()
     (tmp_path / "notedgame" / "__init__.py").write_text("", encoding="utf-8")
     (tmp_path / "notedgame" / "jump.py").write_text(JUMP, encoding="utf-8")

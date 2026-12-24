@@ -12,6 +12,7 @@ from typing import Any, Dict, List, Mapping, Optional, Tuple
 from esoi.structure.intent_registry import artifacts
 from esoi.structure.intent_registry import config as config_module
 from esoi.structure.intent_registry import registry as registry_module
+from esoi.structure.library_adoption.inheritance import BEST
 from esoi.runtime.implementation_selection import call_context, variants
 from esoi.runtime.implementation_selection.select import Selector, import_ref, specs_defaults
 from esoi.runtime.implementation_selection.selection_registry import Choice, ENV_PREFIX, Entry, INSTALLED_FOLDERS, LAYERS, OVERRIDES, PROJECTS, Project, REGISTRY, ROOT_ENV, SNAPSHOT_ENV, SNAPSHOT_NAME, SelectionError, entry_of, key, locate
@@ -40,6 +41,11 @@ def load_project(root: Optional[Path]) -> Optional[Project]:
                 where = artifacts.code_of(row).strip().split("::")[0]
                 if where.endswith(".py") and name and not where.startswith(cfg.evaluation_dir + "/"):   # a harness wrapper is no runtime choice
                     project.paths[(sid, key(name))] = where
+            for row in loaded.every_solution():
+                if row.get(BEST):
+                    parent, _, name = row[BEST].rpartition(":")
+                    scope, _, parent = parent[1:].partition("/") if parent.startswith("@") else ("", "", parent)
+                    project.inherits[row["solution_id"]] = [scope, parent, key(name)]
             if cfg.selection_table:
                 project.selector = Selector.from_config(cfg)
             PROJECTS[tag] = project
@@ -93,7 +99,8 @@ def project_for(solution_id: str, environ: Mapping[str, str], scope: str = "") -
         root = origin.parent if origin else Path.cwd()
     project = load_project(root)
     if project is None:
-        project = Project(snapshot=read_snapshot(origin, environ))
+        found = read_snapshot(origin, environ)
+        project = Project(snapshot=found, inherits={sid: held["inherits"] for sid, held in found.items() if isinstance(held, dict) and held.get("inherits")})
     return project
 
 
@@ -120,6 +127,7 @@ def known_names(solution_id: str, project: Optional[Project], scope: str = "") -
     if project is not None:
         found |= {name for sid, name in project.paths if sid == solution_id}
         found |= set(project.snapshot.get(solution_id, {}).get("modules", {}))
+        found |= set(project.inherits.get(solution_id, [])[2:])
         if project.selector is not None and solution_id in project.selector.table:
             found |= set(project.selector.names(solution_id))
     return sorted(found)
@@ -140,7 +148,7 @@ def project_default(solution_id: str, project: Optional[Project]) -> str:
             return project.selector.default_name(solution_id)
         except ValueError:
             return ""
-    return project.defaults.get(solution_id) or project.snapshot.get(solution_id, {}).get("default", "")
+    return project.defaults.get(solution_id) or project.snapshot.get(solution_id, {}).get("default", "") or "".join(project.inherits.get(solution_id, [])[2:])
 
 
 def environment_choice(solution_id: str, scope: str, project: Optional[Project],
@@ -272,6 +280,9 @@ def fetch(solution_id: str, name: str, project: Optional[Project], scope: str = 
         return target
     if project is not None and project.selector is not None and solution_id in project.selector.table:
         return project.selector.resolve(solution_id, name)
+    if project is not None and project.inherits.get(solution_id, [])[2:] == [name]:    # the implementation of the solution it specializes, and maintained there
+        where, parent, _ = project.inherits[solution_id]
+        return fetch(parent, name, project_for(parent, {}, where) if where else project, where or scope)
     raise SelectionError(f"{solution_id!r} lists {name!r} but no declaration of that name was found: declare it with "
                          f"@implementation({solution_id!r}, {name!r}) in the module its specification's `filepath` names")
 
@@ -310,4 +321,6 @@ def snapshot(config: Any) -> Dict[str, Any]:
         entry = out.setdefault(sid, {"default": project.defaults.get(sid, ""), "modules": {}})
         entry["modules"][name] = module_for(project, project.paths[(sid, name)])
         entry.update(settings.kinds_of(project).get(sid, {}))
+    for sid, held in (project.inherits if project else {}).items():
+        out.setdefault(sid, {"default": "", "modules": {}, **settings.kinds_of(project).get(sid, {})})["inherits"] = held
     return out

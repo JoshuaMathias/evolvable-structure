@@ -20,7 +20,7 @@ Part of [Pragmatic Understanding](../README.md)
 - **Ideals:**
   - **[Relevant awareness](../solution_relevance/SPECS.md#ideal-no-solution-skipped):** Awareness of a solution is useful when a matter concerns it, and only then. Awareness that is absent omits what the solution knows, and awareness that is everywhere costs the attention it was meant to save.
   - **[Leveraged structure](../../SPECS.md#ideal-declared-once):** Effort that builds on existing structure compounds, and effort that duplicates it divides. This holds wherever the advantages of what exists outweigh its disadvantages for the purpose at hand.
-- **Uses:** [Consider existing solutions](../solution_consideration/README.md)
+- **Uses:** [Consider existing solutions](../solution_consideration/README.md), [Evolve a way of working](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working)
 - **Used by:** [Communicate intent](../../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[Implementing Intent of the Match](SPECS.md#solution-placementimplementing-intent-of-match):** The best-ranked candidate from Solution consideration that has an implementing sub-intent, and shares both a problem and an ideal with the new solution, is proposed as its home; when the candidates share only problems, or none has a sub-intent, no intent is proposed and the new solution stays beside its siblings.
@@ -45,7 +45,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Implementing Intent of the Match](SPECS.md#solution-placementimplementing-intent-of-match)** | `solution-placement:implementing-intent-of-match` | The best-ranked candidate from Solution consideration that has an implementing sub-intent, and shares both a problem and an ideal with the new solution, is proposed as its home; when the candidates share only problems, or none has a sub-intent, no intent is proposed and the new solution stays beside its siblings. | no code yet | selected | [Consider existing solutions](../solution_consideration/README.md) |
+| **[Implementing Intent of the Match](SPECS.md#solution-placementimplementing-intent-of-match)** | `solution-placement:implementing-intent-of-match` | The best-ranked candidate from Solution consideration that has an implementing sub-intent, and shares both a problem and an ideal with the new solution, is proposed as its home; when the candidates share only problems, or none has a sub-intent, no intent is proposed and the new solution stays beside its siblings. | no code yet | selected | [Consider existing solutions](../solution_consideration/README.md), [Evolve a way of working](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working) |
 
 ## Metrics
 

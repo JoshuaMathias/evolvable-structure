@@ -21,7 +21,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
-from esoi.structure.intent_registry.tables import ids, nearest_first
+from esoi.structure.intent_registry.tables import general_of, nearest_first, stated
 from esoi.understanding.risk_tags.interface import apply_tags, find_tags
 from esoi.understanding.spec_search import standards_nav
 
@@ -132,9 +132,9 @@ def owning(held: Records, path: str) -> Tuple[List[str], str]:
 
 
 def general(held: Records, solution: str) -> List[Mapping[str, str]]:
-    """The specification of a solution and of each solution of this repository it specializes, the nearest first; none for a file no solution owns."""
-    found = nearest_first(solution, lambda one: ids(held.solutions.get(one, {}).get("specializes") or ""))
-    return [held.solutions[one] for one in found if one in held.solutions]
+    """The specification of a solution and of each solution of this repository it specializes or applies as an approach, the nearest first; none for a file no solution owns."""
+    found = nearest_first(solution, lambda one: general_of(held.solutions.get(one, {})))
+    return [stated(held.solutions[one]) for one in found if one in held.solutions]    # as written, so that a tag is said to come from where it is
 
 
 def routes(text: str) -> List[Tuple[List[str], str]]:

@@ -63,7 +63,7 @@
 
 ### library-adoption
 
-<!-- esoi-base: name=681ae108 approach=16cb4933 purpose=867b48e6 description=c09a4d1d out_of_scope=c634f841 measures_of_success=5df8156d milestones=9c5546d5 knowledge=51de364b tags=6206ffff parameters=e3999653 inputs=cb0936c5 outputs=f871a42c effects=f0130fbd application_question=fe9eb228 problem_ids=0bc6552b ideal_ids=b86f12a5 metric_ids=aabbaefd interface_name=56dbb8dd implementations=d249c750 selected=d249c750 authoritative_metric_id=aabbaefd milestones_sentence=784ad0a0 specializes=06474cab -->
+<!-- esoi-base: name=681ae108 approach=16cb4933 purpose=867b48e6 description=c09a4d1d out_of_scope=c634f841 measures_of_success=5df8156d milestones=9c5546d5 knowledge=51de364b tags=6206ffff parameters=e3999653 inputs=cb0936c5 outputs=f871a42c effects=f0130fbd application_question=fe9eb228 problem_ids=0bc6552b ideal_ids=b86f12a5 metric_ids=aabbaefd interface_name=56dbb8dd implementations=d249c750 selected=d249c750 authoritative_metric_id=aabbaefd milestones_sentence=784ad0a0 -->
 
 > Chosen now: [Reference Kept on the Specification](#library-adoptionreference-column) (it is the one selected).
 
@@ -128,17 +128,15 @@
 
 **Authoritative metric id:** [metric-adoption-clarity](#metric-for-adopt-solutions-defined-elsewhere)
 
-**Specializes:** evolve-python-code
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Usage notes, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Usage notes, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
 ### library-adoption:reference-column
 
-<!-- esoi-base: name=ab791595 description=1cfeb578 advantages=c5104751 disadvantages=c7712b36 artifacts=23a86fd7 solution_id=98c14fb8 uses_solution_ids=841740c4 -->
+<!-- esoi-base: name=ab791595 description=1cfeb578 advantages=c5104751 disadvantages=c7712b36 artifacts=23a86fd7 solution_id=98c14fb8 uses_solution_ids=91456e90 -->
 
 **Name:** Reference Kept on the Specification
 
@@ -157,6 +155,7 @@
 
 **Uses solution ids:**
 - [intent-registry](../intent_registry/SPECS.md#intent-registry) (Hold intent specifications)
+- [evolve-python-code](../provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) (Evolve Python code)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 

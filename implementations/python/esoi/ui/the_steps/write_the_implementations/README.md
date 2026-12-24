@@ -20,6 +20,7 @@ Part of [Follow application steps](../README.md)
 - **Ideals:**
   - **[Alternatives compete](SPECS.md#ideal-alternatives-compete):** The way in use for each job is the best of those tried, and what the choice rests on can be read.
   - **[Evident next step](../SPECS.md#ideal-followable-process):** Work proceeds well when the next step is evident at every point, including the point to return to when something changes. What is evident is done, and what has to be remembered is what gets omitted.
+- **Uses:** [Evolve a way of working](../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working)
 - **Used by:** [Follow application steps](../README.md), [Apply the framework](../../../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[Planned Implementation and an Alternative](SPECS.md#write-implementationsplanned-plus-alternative):** The AI writes the planned implementation and at least one alternative, with a baseline such as do nothing where there is no second idea, each with its advantages and disadvantages.
@@ -45,7 +46,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Planned Implementation and an Alternative](SPECS.md#write-implementationsplanned-plus-alternative)** | `write-implementations:planned-plus-alternative` | The AI writes the planned implementation and at least one alternative, with a baseline such as do nothing where there is no second idea, each with its advantages and disadvantages. | no code yet | selected | none |
+| **[Planned Implementation and an Alternative](SPECS.md#write-implementationsplanned-plus-alternative)** | `write-implementations:planned-plus-alternative` | The AI writes the planned implementation and at least one alternative, with a baseline such as do nothing where there is no second idea, each with its advantages and disadvantages. | no code yet | selected | [Evolve a way of working](../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working) |
 | **[Planned Implementation Only](SPECS.md#write-implementationsplan-only)** | `write-implementations:plan-only` | Only the planned implementation is written. | no code yet |  | none |
 
 ## Metrics

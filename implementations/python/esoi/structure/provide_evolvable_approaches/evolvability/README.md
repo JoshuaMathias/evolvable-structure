@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../../../esoi/README.md) > [Structure Tools](../../RE
 
 This sub-intent is an implementation of the solution `provide-evolvable-approaches` of its parent intent [`structure`](../../README.md).
 
-**Opportunities:** An approach improved once could improve every solution that specializes it. An approach that works for one kind of material, such as reading stored data through an interface, could be tried on another that has none.
+**Opportunities:** An approach improved once could improve every implementation that applies it. An approach that works for one kind of material, such as reading stored data through an interface, could be tried on another that has none.
 
 **Owner:** Joshua Mathias
 
@@ -22,14 +22,14 @@ Each solution as a function call: inputs by position, parameters by name, output
 
 ```python
 evolve_without_breaking_dependents(stable_part=stable_part, changeable_part=changeable_part, binding=binding, change_path=change_path, evidence=evidence)
-evolve_philosophy()
-evolve_design()
-evolve_data_model()
-evolve_code()
-evolve_python_code()
-evolve_documentation()
-evolve_way_of_working()
-evolve_research()
+evolve_philosophy(stable_part=stable_part, changeable_part=changeable_part, binding=binding, change_path=change_path, evidence=evidence)
+evolve_design(stable_part=stable_part, changeable_part=changeable_part, binding=binding, change_path=change_path, evidence=evidence)
+evolve_data_model(stable_part=stable_part, changeable_part=changeable_part, binding=binding, change_path=change_path, evidence=evidence)
+evolve_code(stable_part=stable_part, changeable_part=changeable_part, binding=binding, change_path=change_path, evidence=evidence)
+evolve_python_code(stable_part=stable_part, changeable_part=changeable_part, binding=binding, change_path=change_path, evidence=evidence)
+evolve_documentation(stable_part=stable_part, changeable_part=changeable_part, binding=binding, change_path=change_path, evidence=evidence)
+evolve_way_of_working(stable_part=stable_part, changeable_part=changeable_part, binding=binding, change_path=change_path, evidence=evidence)
+evolve_research(stable_part=stable_part, changeable_part=changeable_part, binding=binding, change_path=change_path, evidence=evidence)
 ```
 
 ## Problems and ideals
@@ -56,7 +56,7 @@ evolve_research()
   - **[Change breaks dependents](SPECS.md#prob-change-breaks-dependents):** A solution is specified as something whose implementation may change, but what depends on it is bound to the implementation itself: to the columns of a table, the wording of a page, the layout of a screen or the order of a routine.
 - **Ideals:**
   - **[Change without disturbance](SPECS.md#ideal-change-reaches-no-dependent):** What others rely on stays still while everything beneath it is free to become better.
-- **Used by:** [Provide evolvable approaches](../README.md)
+- **Used by:** [Test metrics with known-worse implementations](../../../optimization/measurement_harness/discriminating_cases/README.md), [Check answers against labels](../../../optimization/measurement_harness/labelled_answer_check/README.md), [Prefer outputs pairwise](../../../optimization/measurement_harness/pairwise_preference/README.md), [Replay real use](../../../optimization/measurement_harness/real_use_replay/README.md), [Check returned sets against references](../../../optimization/measurement_harness/reference_set_check/README.md), [Meter case resources](../../../optimization/measurement_harness/resource_metering/README.md), [Check promises with scripts](../../../optimization/measurement_harness/scripted_check/README.md), [Weigh metric parts](../../../optimization/measurement_harness/weighing/README.md), [Measure change quality](../../../optimization/provide_measuring_solutions/measuring/change_quality/README.md), [Refine metrics toward owner value](../../../optimization/provide_measuring_solutions/measuring/metric_refinement/README.md), [Measure screen quality](../../../optimization/provide_measuring_solutions/measuring/screen_quality/README.md), [Measure structure fit](../../../optimization/provide_measuring_solutions/measuring/structure_fit/README.md), [Measure content representation](../../../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/content_representation/README.md), [Calibrate likelihoods](../../../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/likelihood_calibration/SPECS.md#likelihood-calibration), [Rate a measure's specification](../../../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating/README.md), [Apply a measure across intents](../../../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/metric_application/README.md), [Define rating scales](../../../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/rating_scales/README.md), [Compare second readings](../../../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/second_reading/README.md), [Provide measuring solutions](../../../optimization/provide_measuring_solutions/README.md), [Provide evolvable approaches](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
 - **Metric:** **[Measure evolvability](SPECS.md#metric-for-evolve-without-breaking-dependents):** Ensures a structure retains the benefits of its past as its intent changes, with as little human input as possible.
@@ -81,11 +81,13 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Application question:** Which assumption might change, and which judgements rest on it?
 
+**Inherited:** parameters from evolve-without-breaking-dependents
+
 - **Problems:**
   - **[Change breaks dependents](SPECS.md#prob-change-breaks-dependents):** A solution is specified as something whose implementation may change, but what depends on it is bound to the implementation itself: to the columns of a table, the wording of a page, the layout of a screen or the order of a routine.
 - **Ideals:**
   - **[Change without disturbance](SPECS.md#ideal-change-reaches-no-dependent):** What others rely on stays still while everything beneath it is free to become better.
-- **Used by:** [Provide evolvable approaches](../README.md)
+- **Used by:** [Apply philosophy](../../../standards/apply_philosophy/README.md), [Interpret philosophy](../../../standards/interpret_philosophy/README.md), [Settle what counts as evidence](../../../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/epistemology/README.md), [Set measure priorities from ideals](../../../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measurement_philosophy/README.md), [Design the framework](../../../README.md), [Provide evolvable approaches](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
 - **Metric:** **[Measure evolvability](SPECS.md#metric-for-evolve-without-breaking-dependents):** Ensures a structure retains the benefits of its past as its intent changes, with as little human input as possible.
@@ -109,6 +111,8 @@ Result is the share of the metric's cases an implementation passes (its balanced
 **Approach:** Name the role of each element and value, have every screen use the names and never the values, and change what a name stands for in one place.
 
 **Application question:** What have people learned to expect here, and which values and arrangements only fill that expectation?
+
+**Inherited:** parameters from evolve-without-breaking-dependents
 
 - **Problems:**
   - **[Change breaks dependents](SPECS.md#prob-change-breaks-dependents):** A solution is specified as something whose implementation may change, but what depends on it is bound to the implementation itself: to the columns of a table, the wording of a page, the layout of a screen or the order of a routine.
@@ -139,11 +143,13 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Application question:** Which questions are asked of this data and which facts are stated to it, whatever its stored shape?
 
+**Inherited:** parameters from evolve-without-breaking-dependents
+
 - **Problems:**
   - **[Change breaks dependents](SPECS.md#prob-change-breaks-dependents):** A solution is specified as something whose implementation may change, but what depends on it is bound to the implementation itself: to the columns of a table, the wording of a page, the layout of a screen or the order of a routine.
 - **Ideals:**
   - **[Change without disturbance](SPECS.md#ideal-change-reaches-no-dependent):** What others rely on stays still while everything beneath it is free to become better.
-- **Used by:** [Provide evolvable approaches](../README.md)
+- **Used by:** [Hold intent specifications](../../intent_registry/README.md), [Label cases](../../intent_registry/label_cases/README.md), [Record the latest interaction](../../intent_registry/record_the_latest_interaction/README.md), [Follow the specification template](../../intent_registry/template_sync/README.md), [Hold knowledge in context](../../../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/contextual_knowledge/README.md), [Observe outcomes of results](../../../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/likelihood_calibration/SPECS.md#outcome-observation), [Provide evolvable approaches](../README.md)
 - **Entry call:** `esoi.run("evolve-data-model")`
 - **Selected implementation:** **[Facts over Shapes](SPECS.md#evolve-data-modelfacts-over-shapes):** The facts are written once as a type that readers receive and writers fill in. Each way the facts have been stored is a shape that says how to recognise it and how to read facts from it, and the newest also says how to write them. A reader asks for the facts and gets the same ones whichever shape held them. Real stored examples, with the facts each one holds, show for every shape that readers get what they got before, and that moving old data to the newest shape loses nothing.
 - **Metric:** **[Measure evolvability](SPECS.md#metric-for-evolve-without-breaking-dependents):** Ensures a structure retains the benefits of its past as its intent changes, with as little human input as possible.
@@ -170,6 +176,8 @@ Result is the share of the metric's cases an implementation passes (its balanced
 **Approach:** Declare the interface apart from its implementations, have callers name only the interface, run every implementation on the same cases, and select one outside the code that calls it.
 
 **Application question:** What do callers need to know, and what could be different the next time it is written?
+
+**Inherited:** parameters from evolve-without-breaking-dependents
 
 - **Problems:**
   - **[Change breaks dependents](SPECS.md#prob-change-breaks-dependents):** A solution is specified as something whose implementation may change, but what depends on it is bound to the implementation itself: to the columns of a table, the wording of a page, the layout of a screen or the order of a routine.
@@ -200,11 +208,13 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Application question:** Which function or Protocol do callers use, and which implementations answer it?
 
+**Inherited:** parameters from evolve-without-breaking-dependents
+
 - **Problems:**
   - **[Change breaks dependents](SPECS.md#prob-change-breaks-dependents):** A solution is specified as something whose implementation may change, but what depends on it is bound to the implementation itself: to the columns of a table, the wording of a page, the layout of a screen or the order of a routine.
 - **Ideals:**
   - **[Change without disturbance](SPECS.md#ideal-change-reaches-no-dependent):** What others rely on stays still while everything beneath it is free to become better.
-- **Used by:** [Provide evolvable approaches](../README.md)
+- **Used by:** [Work toward the next milestone](../../../optimization/keep_metric_record/README.md), [Understand next focus](../../../optimization/keep_metric_record/README.md), [Compare implementations by metric](../../../optimization/leaderboard/README.md), [Measure implementations on real cases](../../../optimization/measurement_harness/README.md), [Promote the best implementation](../../../optimization/promote_the_winner/README.md), [Run metrics when they can change a decision](../../../optimization/when_metrics_are_run/README.md), [Assemble systems by interface](../../../runtime/assemble_by_name/README.md), [Verify dependent systems](../../../runtime/consumer_check/README.md), [Select implementations by context](../../../runtime/implementation_selection/README.md), [Reuse unchanged outputs](../../../runtime/reuse_outputs/README.md), [Run a solution flow](../../../runtime/run_a_solution_flow/README.md), [Evaluate a condition](../../intent_registry/README.md), [Adopt solutions defined elsewhere](../../library_adoption/README.md), [Map parts to purposes](../../ownership_map/README.md), [Weigh structure against its cost](../../structure_budget/README.md), [Check the structure rules](../../structure_check/README.md), [Assess how a structure divides work](../../structure_quality/README.md), [Apply a solution to an intent](../../../understanding/apply_solution/README.md), [Apply ESOI in AI behaviour](../../../understanding/esoi_for_ai/README.md), [Orient to where intents are specified](../../../understanding/local_application_index/README.md), [Display specifications readably](../../../understanding/readable_specs/README.md), [Sync remote copies](../../../understanding/remote_copy_sync/README.md), [Review intents with their results](../../../understanding/review_tracker/README.md), [Find the risk tags](../../../understanding/risk_tags/README.md), [Apply the risk tags](../../../understanding/risk_tags/README.md), [Consider existing solutions](../../../understanding/solution_consideration/README.md), [Identify relevant solutions](../../../understanding/solution_relevance/README.md), [Search specifications](../../../understanding/spec_search/README.md), [Correct specifications in place](../../../understanding/specification_correction/README.md), [Write specifications](../../../understanding/specification_writing/README.md), [Confirm against the parent metric](../../../optimization/leaderboard/parent_confirmation/README.md), [Check result freshness](../../../optimization/when_metrics_are_run/know_what_a_result_measures/README.md), [Interpret a request](../../intent_registry/interpret_a_request/README.md), [Derive facts from what is built](../../intent_registry/specify_from_code/README.md), [Judge ESOI behaviour](../../../understanding/esoi_for_ai/esoi_behaviour_judge/README.md), [Operate ESOI](../../../README.md), [Ensure structure](../../../README.md), [Provide evolvable approaches](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[Declared Interface](SPECS.md#evolve-python-codedeclared-interface):** The interface is a function that says what it takes and returns, marked with the solution it stands for. Each implementation is a function beside its own code, marked with the same solution and a name of its own. Callers call the interface, and the implementation that is selected runs. One that needs another solution calls that solution's interface in the same way, so its needs can be read from its code.
 - **Metric:** **[Measure evolvability](SPECS.md#metric-for-evolve-without-breaking-dependents):** Ensures a structure retains the benefits of its past as its intent changes, with as little human input as possible.
@@ -232,11 +242,13 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Application question:** Which question does this answer, who points to it, and which of its facts are stated elsewhere?
 
+**Inherited:** parameters from evolve-without-breaking-dependents
+
 - **Problems:**
   - **[Change breaks dependents](SPECS.md#prob-change-breaks-dependents):** A solution is specified as something whose implementation may change, but what depends on it is bound to the implementation itself: to the columns of a table, the wording of a page, the layout of a screen or the order of a routine.
 - **Ideals:**
   - **[Change without disturbance](SPECS.md#ideal-change-reaches-no-dependent):** What others rely on stays still while everything beneath it is free to become better.
-- **Used by:** [Provide evolvable approaches](../README.md)
+- **Used by:** [Instruct as the author](../../../standards/instruct_as_author/README.md), [Convey framework guidance](../../../standards/the_standard/README.md), [Distribute guidance](../../skill_distribution/README.md), [Communicate intent](../../../README.md), [Provide evolvable approaches](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
 - **Metric:** **[Measure evolvability](SPECS.md#metric-for-evolve-without-breaking-dependents):** Ensures a structure retains the benefits of its past as its intent changes, with as little human input as possible.
@@ -261,11 +273,13 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Application question:** What do people hand in, what do they count on getting back, and which steps between are only how it is done today?
 
+**Inherited:** parameters from evolve-without-breaking-dependents
+
 - **Problems:**
   - **[Change breaks dependents](SPECS.md#prob-change-breaks-dependents):** A solution is specified as something whose implementation may change, but what depends on it is bound to the implementation itself: to the columns of a table, the wording of a page, the layout of a screen or the order of a routine.
 - **Ideals:**
   - **[Change without disturbance](SPECS.md#ideal-change-reaches-no-dependent):** What others rely on stays still while everything beneath it is free to become better.
-- **Used by:** [Provide evolvable approaches](../README.md)
+- **Used by:** [Explore alternatives](../../../optimization/alternative_exploration/README.md), [Provide evolvable approaches](../README.md), [Start where the owner is](../../../ui/start_where_owner_is/README.md), [Specify an integrated self](../../../ui/start_where_owner_is/README.md), [Follow application steps](../../../ui/the_steps/README.md), [Choose approaches by likelihood](../../../understanding/approach_choice/README.md), [Brainstorm specifications](../../../understanding/brainstorm_specifications/README.md), [Ground problems in context](../../../understanding/problem_context/README.md), [Place a new solution](../../../understanding/solution_placement/README.md), [Import existing material](../../intent_registry/import_existing_material/README.md), [Retrofit an existing project](../../intent_registry/import_existing_material/README.md), [Retire a specification](../../intent_registry/lifecycle/README.md), [Override a selection](../../intent_registry/lifecycle/README.md), [Review the impact of a change](../../intent_registry/review_the_impact_of_a_change/README.md), [Roll back a change](../../intent_registry/roll_back_a_change/README.md), [Define the intent](../../../ui/the_steps/define_the_intent/README.md), [Learn ESOI](../../../ui/the_steps/learn_esoi/README.md), [Judge context sufficiency](../../../ui/the_steps/learn_esoi/README.md), [Write the implementations](../../../ui/the_steps/write_the_implementations/README.md), [Optimize intent](../../../README.md), [Apply the framework](../../../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
 - **Metric:** **[Measure evolvability](SPECS.md#metric-for-evolve-without-breaking-dependents):** Ensures a structure retains the benefits of its past as its intent changes, with as little human input as possible.
@@ -290,11 +304,13 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Application question:** Which question does the finding answer, and what was decided because of it?
 
+**Inherited:** parameters from evolve-without-breaking-dependents
+
 - **Problems:**
   - **[Change breaks dependents](SPECS.md#prob-change-breaks-dependents):** A solution is specified as something whose implementation may change, but what depends on it is bound to the implementation itself: to the columns of a table, the wording of a page, the layout of a screen or the order of a routine.
 - **Ideals:**
   - **[Change without disturbance](SPECS.md#ideal-change-reaches-no-dependent):** What others rely on stays still while everything beneath it is free to become better.
-- **Used by:** [Provide evolvable approaches](../README.md)
+- **Used by:** [Grade public evidence](../../../optimization/when_metrics_are_run/public_evidence/README.md), [Provide evolvable approaches](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
 - **Metric:** **[Measure evolvability](SPECS.md#metric-for-evolve-without-breaking-dependents):** Ensures a structure retains the benefits of its past as its intent changes, with as little human input as possible.

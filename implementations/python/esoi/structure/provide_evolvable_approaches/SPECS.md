@@ -8,17 +8,17 @@
 
 ### provide-evolvable-approaches
 
-<!-- esoi-base: name=beccee36 approach=d894417d purpose=5822cb46 description=4611af53 out_of_scope=b2edeb36 measures_of_success=3e5dbdbb milestones=e879878b parameters=5d4857c7 inputs=e25c0348 outputs=f9c5ca0a application_question=434d1cf2 problem_ids=ccecca51 ideal_ids=eef9597a metric_ids=fd2e0c76 implementations=9dcd4c7b selected=ade27077 authoritative_metric_id=fd2e0c76 milestones_sentence=ff6f3e4e specializes=5048992d -->
+<!-- esoi-base: name=beccee36 approach=15c8889a purpose=5822cb46 description=92fe36f4 out_of_scope=b2edeb36 measures_of_success=3e5dbdbb milestones=e879878b parameters=5d4857c7 inputs=e25c0348 outputs=01e57fa1 application_question=434d1cf2 problem_ids=ccecca51 ideal_ids=eef9597a metric_ids=fd2e0c76 implementations=9dcd4c7b selected=ade27077 authoritative_metric_id=fd2e0c76 milestones_sentence=ff6f3e4e -->
 
 > Chosen now: [Approach Functions with a Report](#provide-evolvable-approachesapproach-functions-with-report) (it is the one selected).
 
 **Name:** Provide evolvable approaches
 
-**Approach:** Hold each approach to staying changeable once, as a solution that others specialize, and show which solutions name one and which do not.
+**Approach:** Hold each approach to staying changeable once, as a solution that implementations apply, and show which solutions have an implementation that applies one and which do not.
 
 **Purpose:** Give every solution an approach that lets its implementations change without effort or risk for those who depend on it.
 
-**Description:** A solution promises that its implementations can change without effort or risk for whoever depends on it, and what keeps that promise differs with what the solution is made of: a function can be swapped behind its interface, while stored data, a design or a document has no interface unless one is given to it. Each approach is held once, in one hierarchy beneath this solution, and a solution names the one it takes up in `specializes`. A solution that finds no approach that fits shows that one is missing.
+**Description:** A solution promises that its implementations can change without effort or risk for whoever depends on it, and what keeps that promise differs with what the solution is made of: a function can be swapped behind its interface, while stored data, a design or a document has no interface unless one is given to it. Each approach is held once, in one hierarchy beneath this solution, and an implementation names the ones it applies among its dependencies. A solution that finds no approach that fits shows that one is missing.
 
 **Out of scope:** Requiring a solution to name an approach, and measuring how much of its benefit a structure keeps through a change, which Measure evolvability does.
 
@@ -32,7 +32,7 @@
 
 **Inputs:** material (what the solution is made of, such as code, stored data, a design, words or a way of working)
 
-**Outputs:** evolvable_approach (the id of the approach the solution specializes, or none when one is missing)
+**Outputs:** evolvable_approach (the id of the approach the solution's implementation applies, or none when one is missing)
 
 **Application question:** What is the solution made of, and what would break for those who depend on it if its implementation changed tomorrow?
 
@@ -57,11 +57,9 @@
 
 **Authoritative metric id:** [metric-provide-evolvable-approaches](#metric-for-provide-evolvable-approaches)
 
-**Specializes:** evolve-way-of-working
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Effects, Usage notes, Interface name, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Effects, Usage notes, Specializes, Interface name, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
@@ -99,11 +97,11 @@
 
 ### provide-evolvable-approaches:approach-functions
 
-<!-- esoi-base: name=a2a6a42d description=2cc80289 advantages=d676edca disadvantages=8bf48e9a solution_id=066b6e42 -->
+<!-- esoi-base: name=a2a6a42d description=48aa5cc5 advantages=d676edca disadvantages=8bf48e9a solution_id=066b6e42 -->
 
 **Name:** Approach Functions
 
-**Description:** An approach is itself a solution with an interface. Its parameters are the decisions it asks for, such as which questions readers ask of the data and which stored shapes exist, and what it returns is the changeable solution, ready to use. A solution specializes an approach by filling in its parameters, so the link is read from the code that makes it, and one approach's result can be handed to another. For a solution that isn't code, the same parameters are the questions put to whoever builds it, and the approach's checks are what their answers are held to.
+**Description:** An approach is itself a solution with an interface. Its parameters are the decisions it asks for, such as which questions readers ask of the data and which stored shapes exist, and what it returns is the changeable solution, ready to use. An implementation applies an approach by filling in its parameters, so the link is read from the code that makes it, and one approach's result can be handed to another. For a solution that isn't code, the same parameters are the questions put to whoever builds it, and the approach's checks are what their answers are held to.
 
 **Advantages:** Taking up an approach and carrying it out are the same act wherever the solution is code. Approaches combine without extending one another, and improving one improves every solution made with it.
 
@@ -115,11 +113,11 @@
 
 ### provide-evolvable-approaches:approach-functions-with-report
 
-<!-- esoi-base: name=1a3a1f55 description=62bcfb69 advantages=3819594c disadvantages=58c93e25 artifacts=369a9419 solution_id=066b6e42 -->
+<!-- esoi-base: name=1a3a1f55 description=98aca46e advantages=3819594c disadvantages=58c93e25 artifacts=369a9419 solution_id=066b6e42 uses_solution_ids=5048992d -->
 
 **Name:** Approach Functions with a Report
 
-**Description:** An approach is a solution with an interface, and all approaches specialize a common one that asks what stays stable, what may change, how dependents are bound to the stable part, how a change reaches them and what shows that they still work. An approach's parameters are its own form of those questions. Where the solution is code, the approach is a function: filling in its parameters returns the changeable solution, ready to use, and the link between the two is read from that code. Where it isn't code, or the approach isn't built yet, the solution names the approach in its specification, and the approach's questions are put to whoever builds it and its checks are applied to their answers. A solution made of several materials takes up several approaches. One report lists every solution with its approaches, whether each is carried out in code or only named, and the solutions that have none.
+**Description:** An approach is a solution with an interface, and all approaches specialize a common one that asks what stays stable, what may change, how dependents are bound to the stable part, how a change reaches them and what shows that they still work. An approach's parameters are its own form of those questions. Where the solution is code, the approach is a function: filling in its parameters returns the changeable solution, ready to use, and the link between the two is read from that code. Where it isn't code, or the approach isn't built yet, the implementation names the approach among its dependencies, and the approach's questions are put to whoever builds it and its checks are applied to their answers. An implementation made of several materials applies several approaches. One report lists every solution with its approaches, whether each is carried out in code or only named, and the solutions that have none.
 
 **Advantages:** Taking up an approach and carrying it out are the same act wherever the solution is code, and the report shows where it is so far only a name. It covers every kind of solution, and an approach can be used before it is built.
 
@@ -132,13 +130,16 @@
 
 **Solution id:** [provide-evolvable-approaches](#provide-evolvable-approaches) (Provide evolvable approaches)
 
-> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids.
+**Uses solution ids:**
+- [evolve-way-of-working](evolvability/SPECS.md#evolve-way-of-working) (Evolve a way of working)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
 ## Metrics
 
 ### Metric for Provide evolvable approaches
 
-<!-- esoi-base: cascading_conditionals=50523a15 formula=83c74dba expiration=5dd87620 solution_ids=066b6e42 measuring_solution_ids=f9af250c cascading_conditionals_instruction=90924216 cascading_conditionals_pass=419b9c49 cascading_conditionals_when=1ef6397c parameters=fd7112f2 -->
+<!-- esoi-base: cascading_conditionals=50523a15 formula=83c74dba expiration=5dd87620 solution_ids=066b6e42 measuring_solution_ids=f9af250c cascading_conditionals_instruction=f0748945 cascading_conditionals_pass=419b9c49 cascading_conditionals_when=1ef6397c parameters=fd7112f2 -->
 
 **Metric id:** metric-provide-evolvable-approaches · **Measures:** [provide-evolvable-approaches](#provide-evolvable-approaches)
 
@@ -154,7 +155,7 @@
   - **Pass:** Every answer is Sound or Full.
   - **When:** Before an implementation is built.
 - named [sample=full | real=no | gate=all-pass | tier=2]
-  - **Instruction:** `esoi evolvability` follows the `specializes` chain of every solution.
+  - **Instruction:** `esoi evolvability` follows every solution to the approach its implementation applies.
   - **Pass:** Every chain reaches Evolve without breaking dependents.
   - **When:** After the idea tier passes.
 

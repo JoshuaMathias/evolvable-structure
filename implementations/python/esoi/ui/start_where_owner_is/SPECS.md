@@ -8,7 +8,7 @@
 
 ### start-where-owner-is
 
-<!-- esoi-base: name=07712dec approach=188c756b purpose=04717c5f description=92238ecd out_of_scope=dcacf3f9 measures_of_success=1ad09d83 milestones=9eb593f7 parameters=49aecb9c inputs=a84ad0de outputs=103eed0d usage_notes=b4afd9d2 application_question=a931df98 problem_ids=38e35816 ideal_ids=82e33341 metric_ids=234fc041 implementations=8c6ed13d authoritative_metric_id=234fc041 milestones_sentence=fbfdbb3c specializes=5048992d -->
+<!-- esoi-base: name=07712dec approach=188c756b purpose=04717c5f description=92238ecd out_of_scope=dcacf3f9 measures_of_success=1ad09d83 milestones=9eb593f7 parameters=49aecb9c inputs=a84ad0de outputs=103eed0d usage_notes=b4afd9d2 application_question=a931df98 problem_ids=38e35816 ideal_ids=82e33341 metric_ids=234fc041 implementations=8c6ed13d authoritative_metric_id=234fc041 milestones_sentence=fbfdbb3c -->
 
 > Chosen now: [Product ESOI Integration](#start-where-owner-isproduct-esoi-integration) (it is the one selected).
 
@@ -56,15 +56,13 @@
 
 **Authoritative metric id:** [metric-start-where-owner-is](#metric-for-start-where-the-owner-is)
 
-**Specializes:** evolve-way-of-working
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Effects, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Effects, Specializes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ### specify-integrated-self
 
-<!-- esoi-base: name=6f0adb4a approach=3ec71f36 purpose=9f1f236c description=0cca5e9f out_of_scope=99cfd603 measures_of_success=8c1e4a79 milestones=837b1266 parameters=18ae572f inputs=69775804 outputs=c8b73acf effects=77601d63 usage_notes=e6fbbe46 application_question=70d13bf9 problem_ids=38e35816 ideal_ids=82e33341 metric_ids=176662c8 implementations=4926be7e authoritative_metric_id=176662c8 milestones_sentence=88d346c2 specializes=5048992d -->
+<!-- esoi-base: name=6f0adb4a approach=3ec71f36 purpose=9f1f236c description=0cca5e9f out_of_scope=99cfd603 measures_of_success=8c1e4a79 milestones=837b1266 parameters=18ae572f inputs=69775804 outputs=c8b73acf effects=77601d63 usage_notes=e6fbbe46 application_question=70d13bf9 problem_ids=38e35816 ideal_ids=82e33341 metric_ids=176662c8 implementations=4926be7e authoritative_metric_id=176662c8 milestones_sentence=88d346c2 -->
 
 > Chosen now: [Life design flow](#specify-integrated-selflife-design-flow) (it is the one selected).
 
@@ -119,17 +117,15 @@
 
 **Authoritative metric id:** [metric-specify-integrated-self](#metric-for-specify-an-integrated-self)
 
-**Specializes:** evolve-way-of-working
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Specializes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
 ### start-where-owner-is:product-esoi-integration
 
-<!-- esoi-base: name=75181a3c description=cee86bfc advantages=431c3596 disadvantages=3b25fe98 solution_id=0070cbff uses_solution_ids=3813a552 -->
+<!-- esoi-base: name=75181a3c description=cee86bfc advantages=431c3596 disadvantages=3b25fe98 solution_id=0070cbff uses_solution_ids=ba33a661 -->
 
 **Name:** Product ESOI Integration
 
@@ -143,12 +139,13 @@
 
 **Uses solution ids:**
 - [specify-integrated-self](#specify-integrated-self) (Specify an integrated self)
+- [evolve-way-of-working](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working) (Evolve a way of working)
 
 > Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Sub intent, Baseline.
 
 ### specify-integrated-self:life-design-flow
 
-<!-- esoi-base: name=bd13c9e1 description=0ae990a8 advantages=6bacc613 disadvantages=adc90d28 solution_id=3813a552 -->
+<!-- esoi-base: name=bd13c9e1 description=0ae990a8 advantages=6bacc613 disadvantages=adc90d28 solution_id=3813a552 uses_solution_ids=5048992d -->
 
 **Name:** Life design flow
 
@@ -160,7 +157,10 @@
 
 **Solution id:** [specify-integrated-self](#specify-integrated-self) (Specify an integrated self)
 
-> Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Sub intent, Uses solution ids, Baseline.
+**Uses solution ids:**
+- [evolve-way-of-working](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working) (Evolve a way of working)
+
+> Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Sub intent, Baseline.
 
 ## Metrics
 

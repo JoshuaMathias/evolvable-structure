@@ -9,12 +9,14 @@ mitigates, and here the risk is low quality code.
 
 Ask: can you do this job by itself?
 
-- **Yes: specialize it.** "Evolve a data model" is a job. A solution that specializes it keeps everything promised about it, and what follows from that
-  (its standards, its settings) arrives without a tag. A solution may specialize several, separated by `;`.
+- **Yes, and mine is a narrower kind of it: specialize it.** "Evolve our Postgres schema" is "Evolve a data model" for less. It keeps everything promised about
+  the general job, and what follows from that (its standards, its settings) arrives without a tag.
+- **Yes, and mine makes use of it to do a different job: apply it.** Name it among the dependencies of the implementation (`uses_solution_ids`). The tags and
+  settings of an approach to staying changeable (a solution that specializes `evolve-without-breaking-dependents`, directly or through others) arrive that way too.
 - **No, it is only true of the job: tag it.** "Personal data" or "cannot be undone" is a circumstance that many different jobs share.
 
 Never write a tag that says a solution specializes something: `specializes` already says it. A tag on a general solution also reaches every solution
-that specializes it, so it is written once. `esoi check` names a tag that is written again, and a tag that changes nothing.
+that specializes it, and a tag on an approach every solution whose implementation applies it, so it is written once. `esoi check` names a tag that is written again, and a tag that changes nothing.
 
 ## Write a standard so it can be found
 
@@ -40,7 +42,7 @@ Two solutions, so either can be changed without the other:
 
 | Solution | Answers | Selected implementation |
 |---|---|---|
-| Find the risk tags (`find-risk-tags`) | Which tags does this solution or file carry, and why? | what is written on the solution, on what it specializes, and what the tag's own conditions match |
+| Find the risk tags (`find-risk-tags`) | Which tags does this solution or file carry, and why? | what is written on the solution, on what it specializes, on the approaches its implementation applies, and what the tag's own conditions match |
 | Apply the risk tags (`apply-risk-tags`) | What does each tag call for? | what the tag's row and the standards say |
 
 A tag can bring three things: the standards that list it, the settings in its row, and the measuring solutions in its row. Another library can offer a

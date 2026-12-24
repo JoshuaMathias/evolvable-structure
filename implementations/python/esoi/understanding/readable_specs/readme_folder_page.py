@@ -101,7 +101,7 @@ def folder_heading(registry: Registry, view: View, owner: str, folder: Path, sol
         # intent.csv at or above the folder). That intent's vision, paragraph and diagram stay on its own page.
         if len(solutions) == 1:
             purpose = one_line(solutions[0].get("purpose", "")) or one_line(solutions[0].get("description", ""))
-            lines += [f"**Purpose:** {purpose}", ""] if purpose else []
+            lines += [f"**{solution_block.marked('Purpose', solutions[0], 'purpose', 'description')}:** {purpose}", ""] if purpose else []
     steps = readme_trail.folder_steps(view, registry, owner, folder)
     lines += [readme_trail.breadcrumb(folder, steps), ""]
     above = readme_trail.immediate_parent(steps)

@@ -458,11 +458,19 @@ def package_solutions() -> Dict[str, Dict[str, str]]:
     package's version. The first row of an id wins."""
     import esoi
     out: Dict[str, Dict[str, str]] = {}
-    for path in sorted(Path(esoi.__file__).resolve().parent.rglob("solutions.csv")):
+    package = Path(esoi.__file__).resolve().parent
+    for path in sorted(package.rglob("solutions.csv")):
         for row in read_csv(path):
             sid = (row.get("solution_id") or "").strip()
             if sid:
                 out.setdefault(sid, {**row, "version": esoi.__version__})
+    from esoi.structure.library_adoption import inheritance
+    built = [row for path in sorted(package.rglob("implementations.csv")) for row in read_csv(path)]
+    for path in sorted(package.rglob("intent.csv")):    # an intent is the implementation of the solution it is written for
+        built += [{"solution_id": row["implements"].partition(":")[0], "implementation_id": row["implements"] if ":" in row["implements"] else f"{row['implements']}:{row.get('intent_id', '')}",
+                   "uses_solution_ids": row.get("uses_solution_ids", "")} for row in read_csv(path) if (row.get("implements") or "").strip()]
+    inheritance.note_approaches(out.values(), built)
+    inheritance.complete(list(out.values()), None, built)
     return out
 
 

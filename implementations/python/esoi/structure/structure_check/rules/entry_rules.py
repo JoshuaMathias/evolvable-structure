@@ -41,7 +41,7 @@ from esoi.structure.intent_registry import one_liner
 from esoi.structure.intent_registry import project_code
 from esoi.structure.intent_registry import intents
 from esoi.runtime.implementation_selection.declare import KINDS
-from esoi.structure.intent_registry.tables import ids
+from esoi.structure.intent_registry.tables import calls, ids
 from esoi.structure.intent_registry.parsed_source import decorator_calls, nodes_of, tree_of
 from esoi.structure.structure_check.rules.base import Context, RuleGroup
 
@@ -160,7 +160,7 @@ def root_solutions(ctx: Context, solutions: Dict[str, Dict[str, str]]) -> List[s
         chosen = (default_name(row, implementations) or "").lower()
         spec_row = next((r for r in implementations if r.get("solution_id") == sid
                        and r["implementation_id"].split(":", 1)[-1].lower() == chosen), {})
-        uses[sid] = [t for t in ids(spec_row.get("uses_solution_ids", "")) if t in solutions and t != sid]
+        uses[sid] = [t for t in calls(spec_row) if t in solutions and t != sid]
     used = {t for v in uses.values() for t in v}
     return [s for s in solutions if s not in used]
 

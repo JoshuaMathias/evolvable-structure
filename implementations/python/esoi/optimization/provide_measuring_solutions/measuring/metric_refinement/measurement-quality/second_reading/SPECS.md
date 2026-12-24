@@ -8,7 +8,7 @@
 
 ### second-reading
 
-<!-- esoi-base: name=15b4f3a4 approach=5cd3a09f purpose=8ca3df3f description=981c405d out_of_scope=4b7e7f4e measures_of_success=92057c3d milestones=e771fb56 limitations=bd634d92 knowledge=ec353d7d parameters=9c6451d4 inputs=310eefe4 outputs=69d36eb0 application_question=79e97c7e problem_ids=fea6f6de ideal_ids=6f674623 metric_ids=a97becb3 interface_name=5abd6891 implementations=189481a4 selected=189481a4 authoritative_metric_id=a97becb3 specializes=585c7005 -->
+<!-- esoi-base: name=15b4f3a4 approach=5cd3a09f purpose=8ca3df3f description=981c405d out_of_scope=4b7e7f4e measures_of_success=92057c3d milestones=e771fb56 limitations=bd634d92 knowledge=ec353d7d parameters=9c6451d4 inputs=310eefe4 outputs=69d36eb0 application_question=79e97c7e specializes=585c7005 problem_ids=fea6f6de ideal_ids=6f674623 metric_ids=a97becb3 interface_name=5abd6891 implementations=189481a4 selected=189481a4 authoritative_metric_id=a97becb3 -->
 
 > Chosen now: [Weighted Kappa with a Bootstrap Interval](#second-readingkappa-bootstrap) (it is the one selected).
 
@@ -39,6 +39,8 @@
 
 **Application question:** Who will read these readings a second time?
 
+**Specializes:** measure-by-perspective
+
 **Problem ids:**
 - [prob-measure-quality-unjudged](../SPECS.md#prob-measure-quality-unjudged) (Measures not judged as measures)
 - [prob-measurements-untrusted](../../../../../SPECS.md#prob-measurements-untrusted) (Results untrusted)
@@ -59,8 +61,6 @@
 
 **Authoritative metric id:** [metric-second-reading](#metric-for-compare-second-readings)
 
-**Specializes:** measure-by-perspective
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Effects, Usage notes, Parent problem ids, Parent ideal ids, Governs metric ids.
@@ -69,7 +69,7 @@
 
 ### second-reading:kappa-bootstrap
 
-<!-- esoi-base: name=aabc91dd description=ebf2428e advantages=f12ce284 disadvantages=c4bf171b artifacts=127c4b4c solution_id=e3b121c9 -->
+<!-- esoi-base: name=aabc91dd description=ebf2428e advantages=f12ce284 disadvantages=c4bf171b artifacts=127c4b4c solution_id=e3b121c9 uses_solution_ids=cd5d3589 -->
 
 **Name:** Weighted Kappa with a Bootstrap Interval
 
@@ -86,7 +86,10 @@
 
 **Solution id:** [second-reading](#second-reading) (Compare second readings)
 
-> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids.
+**Uses solution ids:**
+- [evolve-without-breaking-dependents](../../../../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents) (Evolve without breaking dependents)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
 ## Metrics
 

@@ -8,7 +8,7 @@
 
 ### keep-metric-record
 
-<!-- esoi-base: name=6c31a664 approach=88d3e854 purpose=92f8f35f description=3d930e8e out_of_scope=d254737d measures_of_success=4f02f581 milestones=c2950ff5 knowledge=c02faef6 tags=5c7bc81a parameters=2f762bbc inputs=e517cb86 outputs=6ea8982e effects=b8050926 usage_notes=92bd7184 application_question=8bbd7f82 problem_ids=f4bd6eab ideal_ids=92916a86 metric_ids=c12fd2ba interface_name=1bc9c8ae implementations=976f0c60 selected=976f0c60 authoritative_metric_id=c12fd2ba ideal_ids_limitations=6ae5467c milestones_sentence=8d83373f specializes=06474cab -->
+<!-- esoi-base: name=6c31a664 approach=88d3e854 purpose=92f8f35f description=3d930e8e out_of_scope=d254737d measures_of_success=4f02f581 milestones=c2950ff5 knowledge=c02faef6 tags=5c7bc81a parameters=2f762bbc inputs=e517cb86 outputs=6ea8982e effects=b8050926 usage_notes=92bd7184 application_question=8bbd7f82 problem_ids=f4bd6eab ideal_ids=92916a86 metric_ids=c12fd2ba interface_name=1bc9c8ae implementations=976f0c60 selected=976f0c60 authoritative_metric_id=c12fd2ba ideal_ids_limitations=6ae5467c milestones_sentence=8d83373f -->
 
 > Chosen now: [Readings Taken by a Program](#keep-metric-recordlibrary-modules) (it is the one selected and it leads the metric, 67 of 67 cases).
 
@@ -74,15 +74,13 @@
 
 **Authoritative metric id:** [metric-keep-metric-record](#metric-for-work-toward-the-next-milestone)
 
-**Specializes:** evolve-python-code
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ### understand-next-focus
 
-<!-- esoi-base: name=ac3abcb3 approach=8b186c80 purpose=10b23abc description=55b8dfcc out_of_scope=24f6e30e measures_of_success=f895a465 milestones=ead9b0bd knowledge=1f626460 parameters=38f71004 inputs=754f6eae outputs=f08353dd effects=436e9d2b usage_notes=55ef668f problem_ids=de7c4411 ideal_ids=26a989c7 metric_ids=1d4e4bbe interface_name=a70d35ee implementations=58c36e0d selected=3dcd9d7a authoritative_metric_id=b1f8e4ae milestones_sentence=695a5fa1 specializes=06474cab -->
+<!-- esoi-base: name=ac3abcb3 approach=8b186c80 purpose=10b23abc description=55b8dfcc out_of_scope=24f6e30e measures_of_success=f895a465 milestones=ead9b0bd knowledge=1f626460 parameters=38f71004 inputs=754f6eae outputs=f08353dd effects=436e9d2b usage_notes=55ef668f problem_ids=de7c4411 ideal_ids=26a989c7 metric_ids=1d4e4bbe interface_name=a70d35ee implementations=58c36e0d selected=3dcd9d7a authoritative_metric_id=b1f8e4ae milestones_sentence=695a5fa1 -->
 
 > Chosen now: [Needs of the Next Priority](#understand-next-focusneeds-of-the-next-priority) (it is the one selected and the metric determines it best, 30 of 30 cases).
 
@@ -155,17 +153,15 @@
 
 **Authoritative metric id:** [metric-understand-next-focus](#metric-for-understand-next-focus)
 
-**Specializes:** evolve-python-code
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Application question, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Application question, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
 ### keep-metric-record:library-modules
 
-<!-- esoi-base: name=314a0f83 description=276b5062 advantages=91959ab5 disadvantages=26bc490e artifacts=c1d3d192 solution_id=afdb9271 uses_solution_ids=6db5c83e -->
+<!-- esoi-base: name=314a0f83 description=276b5062 advantages=91959ab5 disadvantages=26bc490e artifacts=c1d3d192 solution_id=afdb9271 uses_solution_ids=e7666ab5 -->
 
 **Name:** Readings Taken by a Program
 
@@ -187,6 +183,7 @@
 - [know-what-a-result-measures](../when_metrics_are_run/know_what_a_result_measures/SPECS.md#know-what-a-result-measures) (Check result freshness)
 - [measurement-harness](../measurement_harness/SPECS.md#measurement-harness) (Measure implementations on real cases)
 - [when-metrics-are-run](../when_metrics_are_run/SPECS.md#when-metrics-are-run) (Run metrics when they can change a decision)
+- [evolve-python-code](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) (Evolve Python code)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
@@ -216,7 +213,7 @@
 
 ### understand-next-focus:needs-of-the-next-priority
 
-<!-- esoi-base: name=010a0180 description=bdf0016c advantages=44292a90 disadvantages=1c33e6f9 artifacts=78186a94 solution_id=5bb54ed3 uses_solution_ids=06a73317 -->
+<!-- esoi-base: name=010a0180 description=bdf0016c advantages=44292a90 disadvantages=1c33e6f9 artifacts=78186a94 solution_id=5bb54ed3 uses_solution_ids=834d6614 -->
 
 **Name:** Needs of the Next Priority
 
@@ -236,6 +233,7 @@
 **Uses solution ids:**
 - [intent-registry](../../structure/intent_registry/SPECS.md#intent-registry) (Hold intent specifications)
 - [the-steps](../../ui/the_steps/SPECS.md#the-steps) (Follow application steps)
+- [evolve-python-code](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) (Evolve Python code)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 

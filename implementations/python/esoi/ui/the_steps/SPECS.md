@@ -64,7 +64,7 @@
 
 ### the-steps
 
-<!-- esoi-base: name=55b86b06 approach=c98bc988 purpose=c342a2b5 description=bb772742 out_of_scope=22f2d60d measures_of_success=c1949ea3 milestones=13bcffd4 knowledge=e00c0c64 parameters=7ebc3661 inputs=90664407 outputs=d6cb1b5b effects=93708b94 usage_notes=a849414b application_question=53a3aced problem_ids=ec698463 ideal_ids=c97a8476 metric_ids=847a20fa interface_name=ff63a2fe implementations=e3c582ba selected=bdc9407c authoritative_metric_id=847a20fa milestones_sentence=81ddfc06 specializes=5048992d -->
+<!-- esoi-base: name=55b86b06 approach=c98bc988 purpose=c342a2b5 description=bb772742 out_of_scope=22f2d60d measures_of_success=c1949ea3 milestones=13bcffd4 knowledge=e00c0c64 parameters=7ebc3661 inputs=90664407 outputs=d6cb1b5b effects=93708b94 usage_notes=a849414b application_question=53a3aced problem_ids=ec698463 ideal_ids=c97a8476 metric_ids=847a20fa interface_name=ff63a2fe implementations=e3c582ba selected=bdc9407c authoritative_metric_id=847a20fa milestones_sentence=81ddfc06 -->
 
 > Chosen now: [Complete Ordered Steps](#the-stepsesoi-steps) (it is the one selected).
 
@@ -126,17 +126,15 @@
 
 **Authoritative metric id:** [metric-steps-followed](#metric-for-follow-application-steps)
 
-**Specializes:** evolve-way-of-working
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
 ### the-steps:esoi-steps
 
-<!-- esoi-base: name=fc831a51 description=fbcaaed2 advantages=c7b95f6c disadvantages=a7b59785 artifacts=49587713 solution_id=3def7e2c uses_solution_ids=6d0753ed -->
+<!-- esoi-base: name=fc831a51 description=fbcaaed2 advantages=c7b95f6c disadvantages=a7b59785 artifacts=49587713 solution_id=3def7e2c uses_solution_ids=a922c463 -->
 
 **Name:** Complete Ordered Steps
 
@@ -162,6 +160,7 @@
 - [review-tracker](../../understanding/review_tracker/SPECS.md#review-tracker) (Review intents with their results)
 - [specification-correction](../../understanding/specification_correction/SPECS.md#specification-correction) (Correct specifications in place)
 - [write-implementations](write_the_implementations/SPECS.md#write-implementations) (Write the implementations)
+- [evolve-way-of-working](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working) (Evolve a way of working)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Baseline.
 

@@ -36,7 +36,7 @@
 
 ### roll-back-a-change
 
-<!-- esoi-base: name=c8bbba3c approach=56b72dd5 purpose=897aa430 description=2f69e814 out_of_scope=6ae9361e measures_of_success=cab93bf5 milestones=cb7fecc9 parameters=489550d9 inputs=6f45f1ff outputs=f58a5adf effects=5d80b1d7 application_question=b73f010d problem_ids=9e320e59 ideal_ids=357834a0 metric_ids=2c3587a8 implementations=e0a38a68 authoritative_metric_id=2c3587a8 milestones_sentence=fc9aad68 specializes=5048992d -->
+<!-- esoi-base: name=c8bbba3c approach=56b72dd5 purpose=897aa430 description=2f69e814 out_of_scope=6ae9361e measures_of_success=cab93bf5 milestones=cb7fecc9 parameters=489550d9 inputs=6f45f1ff outputs=f58a5adf effects=5d80b1d7 application_question=b73f010d problem_ids=9e320e59 ideal_ids=357834a0 metric_ids=2c3587a8 implementations=e0a38a68 authoritative_metric_id=2c3587a8 milestones_sentence=fc9aad68 -->
 
 > Chosen now: [Recorded corrections history](#roll-back-a-changecorrections-history) (it is the one selected).
 
@@ -91,17 +91,15 @@
 
 **Authoritative metric id:** [metric-roll-back-a-change](#metric-for-roll-back-a-change)
 
-**Specializes:** evolve-way-of-working
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Usage notes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Usage notes, Specializes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
 ### roll-back-a-change:corrections-history
 
-<!-- esoi-base: name=57460150 description=cb8a2dd7 advantages=f599820c disadvantages=97ab3b9e artifacts=3d761fd2 solution_id=ee900e9a -->
+<!-- esoi-base: name=57460150 description=cb8a2dd7 advantages=f599820c disadvantages=97ab3b9e artifacts=3d761fd2 solution_id=ee900e9a uses_solution_ids=5048992d -->
 
 **Name:** Recorded corrections history
 
@@ -116,7 +114,10 @@
 
 **Solution id:** [roll-back-a-change](#roll-back-a-change) (Roll back a change)
 
-> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids.
+**Uses solution ids:**
+- [evolve-way-of-working](../../provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working) (Evolve a way of working)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
 ## Metrics
 

@@ -58,7 +58,7 @@
 
 ### brainstorm-specifications
 
-<!-- esoi-base: name=c63d1bcd approach=5de201a1 purpose=ff35af23 description=96632c8c out_of_scope=ed8cb6c4 measures_of_success=625a0ac8 milestones=825a13ad limitations=b2b8e7da knowledge=a812e86c parameters=9ce9b6ac inputs=1cdcb7f9 outputs=fb89960c effects=6f9286ec usage_notes=429bafae application_question=6fec501d problem_ids=29c0f4cd ideal_ids=ba150141 metric_ids=782b00aa interface_name=482ae816 implementations=9f001192 selected=77035474 authoritative_metric_id=782b00aa milestones_sentence=688f2e19 specializes=5048992d -->
+<!-- esoi-base: name=c63d1bcd approach=5de201a1 purpose=ff35af23 description=96632c8c out_of_scope=ed8cb6c4 measures_of_success=625a0ac8 milestones=825a13ad limitations=b2b8e7da knowledge=a812e86c parameters=9ce9b6ac inputs=1cdcb7f9 outputs=fb89960c effects=6f9286ec usage_notes=429bafae application_question=6fec501d problem_ids=29c0f4cd ideal_ids=ba150141 metric_ids=782b00aa interface_name=482ae816 implementations=9f001192 selected=77035474 authoritative_metric_id=782b00aa milestones_sentence=688f2e19 -->
 
 > Chosen now: [Proposals for What a Search Leaves Uncovered](#brainstorm-specificationspropose-from-context) (it is the one selected).
 
@@ -121,17 +121,15 @@
 
 **Authoritative metric id:** [metric-brainstorm-specifications](#metric-for-brainstorm-specifications)
 
-**Specializes:** evolve-way-of-working
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
 ### brainstorm-specifications:propose-from-context
 
-<!-- esoi-base: name=14f934f4 description=360933ac advantages=ee018ad8 disadvantages=2cf47092 artifacts=2d736086 solution_id=79552eed uses_solution_ids=0fb0344c -->
+<!-- esoi-base: name=14f934f4 description=360933ac advantages=ee018ad8 disadvantages=2cf47092 artifacts=2d736086 solution_id=79552eed uses_solution_ids=0e95bbfc -->
 
 **Name:** Proposals for What a Search Leaves Uncovered
 
@@ -152,6 +150,7 @@
 - [find-applicable-solution](../find_applicable_solution/SPECS.md#find-applicable-solution) (Find an applicable solution)
 - [apply-solution](../apply_solution/SPECS.md#apply-solution) (Apply a solution to an intent)
 - [ground-problems-in-context](../problem_context/SPECS.md#ground-problems-in-context) (Ground problems in context)
+- [evolve-way-of-working](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working) (Evolve a way of working)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Baseline.
 
