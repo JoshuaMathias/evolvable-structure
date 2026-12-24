@@ -62,7 +62,7 @@
 
 ### measure-structure-fit
 
-<!-- esoi-base: name=d079957e approach=baa6b305 purpose=6adf1caf description=229e8c8f out_of_scope=845ad736 measures_of_success=a1bf7045 milestones=fdff8e6c limitations=83ed29ed knowledge=e2e0ff73 tags=5c7bc81a parameters=4943ef5d inputs=2282635f outputs=9b143464 effects=36c91fff usage_notes=31a36e43 application_question=3b45a69e problem_ids=03fe5d8b ideal_ids=9641941d metric_ids=0744fc4b interface_name=ed420222 implementations=e3ea6a6a selected=b040cd4e authoritative_metric_id=0744fc4b milestones_sentence=e6fd2316 -->
+<!-- esoi-base: name=d079957e approach=baa6b305 purpose=6adf1caf description=229e8c8f out_of_scope=845ad736 measures_of_success=a1bf7045 milestones=fdff8e6c limitations=83ed29ed knowledge=e2e0ff73 tags=5c7bc81a parameters=4943ef5d inputs=2282635f outputs=9b143464 effects=36c91fff usage_notes=31a36e43 application_question=3b45a69e problem_ids=03fe5d8b ideal_ids=9641941d metric_ids=0744fc4b interface_name=ed420222 implementations=e3ea6a6a selected=b040cd4e authoritative_metric_id=0744fc4b milestones_sentence=e6fd2316 specializes=585c7005 -->
 
 > Chosen now: [Two Questions in One Reading](#measure-structure-fittwo-questions-one-call) (it is the one selected).
 
@@ -141,9 +141,11 @@
 
 **Authoritative metric id:** [metric-structure-fit](#metric-for-measure-structure-fit)
 
+**Specializes:** measure-by-perspective
+
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Parent problem ids:** text` to fill one): Parent problem ids, Parent ideal ids, Governs metric ids, Specializes, Perspective, Holder.
+> Not filled in (add a line such as `**Parent problem ids:** text` to fill one): Parent problem ids, Parent ideal ids, Governs metric ids, Perspective, Holder.
 
 ## Implementations
 

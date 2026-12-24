@@ -10,15 +10,19 @@ from typing import List
 
 from esoi.optimization.leaderboard import tier_one
 from esoi.optimization.provide_measuring_solutions.measuring.structure_fit import interface
+from esoi.structure.intent_registry.tables import read_csv
 
 FOUND = 5   # how many of the search's candidates the brief names
 
 
 def places_of(config, given: str = "") -> str:
-    """The places a change can go, read from the one file the project states them in: ``[consider] places = "file"`` or ``"file#Heading"`` (that section alone); ``""`` when none is named."""
+    """The places a change can go, read from the one file the project states them in: ``[consider] places = "file"`` or ``"file#Heading"`` (that section alone); when none is named, the
+    parts the project lists (``components.csv``), else its package."""
     named = given or (getattr(config, "consider", {}) or {}).get("places", "")
     if not named:
-        return ""
+        parts = config.structure / "components.csv"
+        listed = [f"{row.get('path', '')}: {row.get('role', '')}" for row in (read_csv(parts) if parts.is_file() else []) if (row.get("role") or "").strip()]
+        return "\n".join(listed) or (f"{config.package_dir}: the code of the project" if config.package_dir else "")
     name, _, heading = named.partition("#")
     path = config.root / name
     if not path.is_file():

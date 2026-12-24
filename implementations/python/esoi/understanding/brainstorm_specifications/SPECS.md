@@ -58,9 +58,9 @@
 
 ### brainstorm-specifications
 
-<!-- esoi-base: name=c63d1bcd approach=5de201a1 purpose=ff35af23 description=96632c8c out_of_scope=ed8cb6c4 measures_of_success=625a0ac8 milestones=825a13ad limitations=b2b8e7da knowledge=a812e86c parameters=9ce9b6ac inputs=1cdcb7f9 outputs=fb89960c effects=6f9286ec usage_notes=429bafae application_question=6fec501d problem_ids=29c0f4cd ideal_ids=ba150141 metric_ids=782b00aa interface_name=482ae816 implementations=9f001192 selected=77035474 authoritative_metric_id=782b00aa milestones_sentence=688f2e19 -->
+<!-- esoi-base: name=c63d1bcd approach=5de201a1 purpose=ff35af23 description=96632c8c out_of_scope=ed8cb6c4 measures_of_success=625a0ac8 milestones=825a13ad limitations=b2b8e7da knowledge=a812e86c parameters=9ce9b6ac inputs=1cdcb7f9 outputs=fb89960c effects=6f9286ec usage_notes=429bafae application_question=6fec501d problem_ids=29c0f4cd ideal_ids=ba150141 metric_ids=782b00aa interface_name=482ae816 implementations=9f001192 selected=77035474 authoritative_metric_id=782b00aa milestones_sentence=688f2e19 specializes=5048992d -->
 
-> Chosen now: [Find, Apply, Then Propose What Is Uncovered](#brainstorm-specificationspropose-from-context) (it is the one selected).
+> Chosen now: [Proposals for What a Search Leaves Uncovered](#brainstorm-specificationspropose-from-context) (it is the one selected).
 
 **Name:** Brainstorm specifications
 
@@ -114,12 +114,14 @@
 **Interface name:** BrainstormSpecifications
 
 **Implementations:**
-- [propose-from-context](#brainstorm-specificationspropose-from-context) (Find, Apply, Then Propose What Is Uncovered)
-- [decide-among-what-was-named](#brainstorm-specificationsdecide-among-what-was-named) (Decide Among What Was Named)
+- [propose-from-context](#brainstorm-specificationspropose-from-context) (Proposals for What a Search Leaves Uncovered)
+- [decide-among-what-was-named](#brainstorm-specificationsdecide-among-what-was-named) (Choice among What Was Named)
 
-**Selected:** [propose-from-context](#brainstorm-specificationspropose-from-context) (Find, Apply, Then Propose What Is Uncovered)
+**Selected:** [propose-from-context](#brainstorm-specificationspropose-from-context) (Proposals for What a Search Leaves Uncovered)
 
 **Authoritative metric id:** [metric-brainstorm-specifications](#metric-for-brainstorm-specifications)
+
+**Specializes:** evolve-way-of-working
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -129,9 +131,9 @@
 
 ### brainstorm-specifications:propose-from-context
 
-<!-- esoi-base: name=737b61b5 description=360933ac advantages=ee018ad8 disadvantages=2cf47092 artifacts=2d736086 solution_id=79552eed uses_solution_ids=0fb0344c -->
+<!-- esoi-base: name=14f934f4 description=360933ac advantages=ee018ad8 disadvantages=2cf47092 artifacts=2d736086 solution_id=79552eed uses_solution_ids=0fb0344c -->
 
-**Name:** Find, Apply, Then Propose What Is Uncovered
+**Name:** Proposals for What a Search Leaves Uncovered
 
 **Description:** The AI first finds the existing specifications of the type that could apply: for solutions with Find an applicable solution, foundational and library solutions first, and for problems or ideals the reusable ones from the library, if any. For solutions only, it then applies each found candidate with Apply a solution to an intent and marks it applies, does not apply, or applies but needs a new one. It also breaks each solution's measures of success into purpose statements, finds a metric solution for each purpose with Find an applicable solution, applies it, or proposes a new metric solution from the purpose. Last it reads the question the type exists to answer from the template data by the parameter, reads the intent's vision, background, what is already specified and, for problems, the signals from Ground problems in context that no problem explains yet, and proposes many new candidates only for what is still uncovered, favouring coverage and surprise over correctness. Each candidate is a name and a sentence with what it draws on, marked reused or new, and the choice is left to the owner or to Write specifications.
 
@@ -157,9 +159,9 @@
 
 ### brainstorm-specifications:decide-among-what-was-named
 
-<!-- esoi-base: name=4928af4b description=5077b624 advantages=a750cc20 disadvantages=a82405fb solution_id=79552eed baseline=107dc261 -->
+<!-- esoi-base: name=f1075cb6 description=5077b624 advantages=a750cc20 disadvantages=a82405fb solution_id=79552eed baseline=107dc261 -->
 
-**Name:** Decide Among What Was Named
+**Name:** Choice among What Was Named
 
 **Description:** No candidates are generated: the set is decided among what the owner or writer has named.
 
@@ -187,7 +189,7 @@
 >
 > - **Measure exploration yield** ([measure-exploration-yield](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-exploration-yield)): Ensures the effort spent exploring brings a solution promising alternatives that its contributors had not considered.
 > - **Measure perspective coverage** ([measure-perspective-coverage](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-perspective-coverage)): Ensures a person can see how many of the perspectives that bear on a set of specifications, a metric or a result either contributed to it or were named as missing.
-> - **Intent owner value efficiency** ([measure-intent-owner-value-efficiency](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-owner-value-efficiency)): Ensures an intent owner's contributions fulfill as much of their intent as possible, for the resources they spend, through ESOI's structure.
+> - **Measure intent owner value efficiency** ([measure-intent-owner-value-efficiency](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-owner-value-efficiency)): Ensures an intent owner's contributions fulfill as much of their intent as possible, for the resources they spend, through ESOI's structure.
 > - **Measure the share of tries that turned out right** ([measure-success-share](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share)): Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
 **Cascading conditionals:**
@@ -218,7 +220,7 @@
 **Measuring solution ids:**
 - [measure-exploration-yield](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-exploration-yield) (Measure exploration yield)
 - [measure-perspective-coverage](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-perspective-coverage) (Measure perspective coverage)
-- [measure-intent-owner-value-efficiency](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-owner-value-efficiency) (Intent owner value efficiency)
+- [measure-intent-owner-value-efficiency](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-owner-value-efficiency) (Measure intent owner value efficiency)
 - [measure-success-share](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share) (Measure the share of tries that turned out right)
 
 **Run policy ids:**
@@ -232,7 +234,7 @@
 - **Measure perspective coverage** ([measure-perspective-coverage](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-perspective-coverage))
   - **Question:** What is being measured, and which perspectives bear on it?
   - **Answer:** Subject: the set of candidates. Perspectives: those that bear on the set, from the framework's judgement of what counts as known. Counted: a perspective that contributed a candidate or was named as missing.
-- **Intent owner value efficiency** ([measure-intent-owner-value-efficiency](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-owner-value-efficiency))
+- **Measure intent owner value efficiency** ([measure-intent-owner-value-efficiency](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-owner-value-efficiency))
   - **Question:** Which resources does the owner spend, and what is the fulfilment of the intent at the start and the end?
   - **Answer:** Owner: the intent owner. Contribution: the owner's time spent deciding the set. Fulfilment: how much of the intent the final set covers, rated by the owner.
 - **Measure the share of tries that turned out right** ([measure-success-share](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share))

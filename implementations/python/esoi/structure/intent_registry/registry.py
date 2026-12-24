@@ -68,9 +68,10 @@ def join_metrics(solutions: List[Dict[str, str]], metrics: List[Dict[str, str]])
 RULE_COLUMNS = {
     "components.csv": ["component_id", "layer", "path", "role", "solutions"],
     "solutions.csv": ["solution_id", "implementations", "selected"],
-    "waivers.csv": ["rule", "path", "reason", "by"],
+    "waivers.csv": ["rule", "path", "reason"],
 }
-OPTIONAL_COLUMNS = {"solutions.csv": ["interface_name"]}
+# ``by`` (who made an override) is written by `esoi override-finding` when one is recorded, so a waivers file without it is complete.
+OPTIONAL_COLUMNS = {"solutions.csv": ["interface_name"], "waivers.csv": ["by"]}
 
 
 def fill_columns(name: str, rows: List[Dict[str, str]], missing: List[Tuple[str, str]]) -> List[Dict[str, str]]:

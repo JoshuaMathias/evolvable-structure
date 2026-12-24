@@ -13,7 +13,7 @@ from esoi.structure.intent_registry.tables import read_csv, read_header, write_c
 
 def declared_needs(assembler: Any, implementations: Sequence[Mapping[str, str]]) -> Tuple[Dict[str, Set[str]], List[str]]:
     """``({implementation_id: {solution ids it needs}}, findings)`` read from the constructor parameters of each recorded
-    implementation. An arm that cannot be loaded (an optional dependency missing) is a finding, not an exception, and is
+    implementation and from the solutions its code calls. An arm that cannot be loaded (an optional dependency missing) is a finding, not an exception, and is
     left out of the first. A recorded alternative that names no code (an empty ``filepath``) and has no declaration is a described
     alternative ("no arm yet"): it has no needs, is left out of the first and is not a finding; its recorded
     ``uses_solution_ids`` is kept as written."""
@@ -23,7 +23,7 @@ def declared_needs(assembler: Any, implementations: Sequence[Mapping[str, str]])
         iid = row["implementation_id"]
         sid, name = iid.split(":", 1) if ":" in iid else (iid, "")
         try:
-            found[iid] = set(assembler.needs_of(assembler.load(sid, name)).values())
+            found[iid] = set(assembler.needed(assembler.load(sid, name), lazy=True))
         except AssemblyError as error:
             if not (artifacts.code_of(row)).strip():
                 continue    # a described alternative names no code and no declaration: it has no needs and nothing to load

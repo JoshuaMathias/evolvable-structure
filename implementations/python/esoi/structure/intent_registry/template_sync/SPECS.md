@@ -92,7 +92,7 @@
 
 ### template-sync
 
-<!-- esoi-base: name=ca2e1da1 approach=141d8767 purpose=88b0691a description=d223f165 out_of_scope=b49702eb measures_of_success=a0c31c05 milestones=bc6406b0 knowledge=35cc7c71 tags=7f0bd032 parameters=d02833fa inputs=0bc0b1af outputs=7864ab9d effects=46ddb2fc usage_notes=fe93db4d application_question=4c3ab741 problem_ids=4a24bb52 ideal_ids=04ee9e23 metric_ids=287cc078 interface_name=2780d2ff implementations=6d1f6316 selected=6d1f6316 authoritative_metric_id=287cc078 milestones_sentence=a5d89969 -->
+<!-- esoi-base: name=ca2e1da1 approach=141d8767 purpose=88b0691a description=d223f165 out_of_scope=b49702eb measures_of_success=a0c31c05 milestones=bc6406b0 knowledge=35cc7c71 tags=7f0bd032 parameters=d02833fa inputs=0bc0b1af outputs=7864ab9d effects=46ddb2fc usage_notes=fe93db4d application_question=4c3ab741 problem_ids=4a24bb52 ideal_ids=04ee9e23 metric_ids=287cc078 interface_name=2780d2ff implementations=6d1f6316 selected=6d1f6316 authoritative_metric_id=287cc078 milestones_sentence=a5d89969 specializes=623144ea -->
 
 > Chosen now: [Template Parser](#template-synctemplate-parser) (it is the one selected and it leads the metric, 17 of 17 cases).
 
@@ -159,6 +159,8 @@
 
 **Authoritative metric id:** [metric-template-agreement](#metric-for-follow-the-specification-template)
 
+**Specializes:** evolve-data-model
+
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Parent problem ids, Parent ideal ids, Governs metric ids.
@@ -193,13 +195,11 @@
 
 ### Metric for Follow the specification template
 
-<!-- esoi-base: purpose=4ee262a5 cascading_conditionals=ded6c160 expiration=f0261d15 solution_ids=289155a5 measuring_solution_ids=554efb0d parameters=f689bfb8 command=39f3e0d9 parent_metric_ids=3845908f run_policy_ids=a8083038 cascading_conditionals_instruction=826077fc cascading_conditionals_pass=b4dd3374 cascading_conditionals_when=275b2a3a -->
+<!-- esoi-base: purpose=4ee262a5 cascading_conditionals=ded6c160 formula=0099c5fa expiration=f0261d15 solution_ids=289155a5 measuring_solution_ids=554efb0d parameters=f689bfb8 command=39f3e0d9 parent_metric_ids=3845908f run_policy_ids=a8083038 cascading_conditionals_instruction=826077fc cascading_conditionals_pass=b4dd3374 cascading_conditionals_when=275b2a3a -->
 
 **Metric id:** metric-template-agreement · **Measures:** [template-sync](#template-sync)
 
-> **Formula:** The share of refinements to the templates after which the fields in use equal the author's and every existing word is kept, over all refinements evaluated.
-
-**Formula:**
+**Formula:** [(measurement-harness, 1)]
 
 > **Measured by:**
 >

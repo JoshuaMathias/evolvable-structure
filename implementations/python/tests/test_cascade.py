@@ -303,25 +303,27 @@ def test_an_empty_selected_gets_its_first_choice_from_the_metric_and_a_tie_names
     set_cascade(cfg, "whole [sample=full | real=no | gate=all-pass]")
     clear_selected(cfg)
     results, header = tables.read_csv(cfg.results_path), tables.read_header(cfg.results_path)
+    for r in results:   # a first choice is made only of an implementation a call can run, so the winner is a declared one
+        r["impl"] = "greet" if r["impl"] == "shout" else r["impl"]
     for r in results:   # one arm passes every case, the others one
-        r.update(passed="2", dev="2/2") if r["impl"] == "shout" else r.update(passed="1", dev="1/2")
+        r.update(passed="2", dev="2/2") if r["impl"] == "greet" else r.update(passed="1", dev="1/2")
     tables.write_csv(cfg.results_path, header, results)
     fresh_rows = lambda c, comp, row, strict: ""
     [proposal] = promote.propose(cfg, registry.load(cfg), stale=fresh_rows)
-    assert (proposal.status, proposal.winner, proposal.selected) == ("promote", "shout", "shout")   # an empty `promotion` is automatic
-    assert "selected" in proposal.selected_by and "shout 2/2" in proposal.selected_by
+    assert (proposal.status, proposal.winner, proposal.selected) == ("promote", "greet", "greet")   # an empty `promotion` is automatic
+    assert "selected" in proposal.selected_by and "greet 2/2" in proposal.selected_by
     for r in results:   # every arm passes every case: a tie, which the metric cannot break
         r.update(passed="2", dev="2/2")
     tables.write_csv(cfg.results_path, header, results)
     [tied] = promote.propose(cfg, registry.load(cfg), stale=fresh_rows)
-    assert tied.status == "blocked" and "a tie at whole" in tied.reason and "shout 2/2" in tied.reason
+    assert tied.status == "blocked" and "a tie at whole" in tied.reason and "greet 2/2" in tied.reason
     for r in results:   # one arm only
-        if r["impl"] != "shout":
+        if r["impl"] != "greet":
             r["impl"] = "other"
-    only = [r for r in results if r["impl"] == "shout"][:1]
+    only = [r for r in results if r["impl"] == "greet"][:1]
     tables.write_csv(cfg.results_path, header, only)
     [single] = promote.propose(cfg, registry.load(cfg), stale=fresh_rows)
-    assert single.status == "promote" and single.winner == "shout"
+    assert single.status == "promote" and single.winner == "greet"
 
 
 def test_s33_does_not_fail_because_the_cases_changed_after_the_run(cfg):

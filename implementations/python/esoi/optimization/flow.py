@@ -16,7 +16,7 @@ from esoi.optimization.keep_metric_record.interface import MetricRecordKeeping
 @implementation("optimize-intent", "optimization")
 @dataclass
 class OptimizationFlow:
-    """Hands the call to each part of Optimization in turn and gathers what each reports; the parts are typed needs, so each one can be
+    """Hands the call to each part of Optimization in turn and gathers what each reports, with ``best_implementations``: the one selected for each solution; the parts are typed needs, so each one can be
     replaced without changing this flow."""
 
     harness: Lazy[MeasurementHarnessing]
@@ -34,4 +34,8 @@ class OptimizationFlow:
                 "promote-the-winner": self.promotion.proposals(project),
                 "keep-metric-record": self.record.readings(project),
             }
+            from esoi.optimization.leaderboard.arm_selection import chosen_name
+            from esoi.structure.intent_registry.registry import load_project
+            loaded = load_project(project)[1]
+            report["best_implementations"] = {row["solution_id"]: chosen for row in loaded.every_solution() if (chosen := chosen_name(row, loaded))}
             return report

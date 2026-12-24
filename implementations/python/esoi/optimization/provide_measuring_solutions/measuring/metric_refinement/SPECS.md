@@ -8,7 +8,7 @@
 
 ### metric-refinement
 
-<!-- esoi-base: name=0495c016 approach=1b2eaa2f purpose=e2ff2caf description=2ef85595 out_of_scope=2e52a72f measures_of_success=ca067e7a milestones=347c94a9 knowledge=c5d3de6d tags=5c7bc81a parameters=d88fc531 inputs=bb9ff0b4 outputs=5179e5f6 effects=44892515 usage_notes=4b7703cb application_question=fc868f2e problem_ids=e9fca717 ideal_ids=0bfa9c80 metric_ids=2d3a7ac8 implementations=3aba9753 selected=414b1b60 parent_problem_ids=aae851f8 authoritative_metric_id=2d3a7ac8 ideal_ids_limitations=49536f2a milestones_sentence=1004f7e7 -->
+<!-- esoi-base: name=0495c016 approach=1b2eaa2f purpose=e2ff2caf description=2ef85595 out_of_scope=2e52a72f measures_of_success=ca067e7a milestones=347c94a9 knowledge=c5d3de6d tags=5c7bc81a parameters=d88fc531 inputs=bb9ff0b4 outputs=5179e5f6 effects=44892515 usage_notes=4b7703cb application_question=fc868f2e problem_ids=e9fca717 ideal_ids=0bfa9c80 metric_ids=2d3a7ac8 implementations=3aba9753 selected=414b1b60 parent_problem_ids=aae851f8 authoritative_metric_id=2d3a7ac8 ideal_ids_limitations=49536f2a milestones_sentence=1004f7e7 specializes=585c7005 -->
 
 > Chosen now: [Fit Rated by the Intent Owner](#metric-refinementowner-rated-fit) (it is the one selected).
 
@@ -79,6 +79,8 @@
 
 **Authoritative metric id:** [metric-owner-representation](#metric-for-refine-metrics-toward-owner-value)
 
+**Specializes:** measure-by-perspective
+
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Interface name, Parent ideal ids, Governs metric ids.
@@ -129,13 +131,11 @@
 
 ### Metric for Refine metrics toward owner value
 
-<!-- esoi-base: purpose=73083c49 cascading_conditionals=e741c2ba expiration=347b981a solution_ids=9b20962d measuring_solution_ids=e08f4705 parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=4e5a71b1 cascading_conditionals_pass=84a15c0f cascading_conditionals_when=6d052e4a parameters=84d69db7 -->
+<!-- esoi-base: purpose=73083c49 cascading_conditionals=e741c2ba formula=6027ae89 expiration=347b981a solution_ids=9b20962d measuring_solution_ids=e08f4705 parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=4e5a71b1 cascading_conditionals_pass=84a15c0f cascading_conditionals_when=6d052e4a parameters=84d69db7 -->
 
 **Metric id:** metric-owner-representation · **Measures:** [metric-refinement](#metric-refinement)
 
-> **Formula:** The share of pairs of implementations that a metric orders as its intent owner does when judging the two directly, over all pairs evaluated.
-
-**Formula:**
+**Formula:** [(pairwise-preference, 1)]
 
 > **Measured by:**
 >

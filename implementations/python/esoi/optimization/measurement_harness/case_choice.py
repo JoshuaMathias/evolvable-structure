@@ -9,9 +9,11 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Dict, List, Tuple
 
 from esoi.optimization.leaderboard import results_log
+from esoi.optimization.measurement_harness.arm_loading import arm_targets
 from esoi.optimization.measurement_harness.case_loading import sample_label
 from esoi.optimization.measurement_harness.run_arguments import Target, narrow_cases
 from esoi.optimization.measurement_harness.run_errors import NothingDue, RunError
+from esoi.optimization.measurement_harness.seen_inputs import Inputs
 from esoi.optimization.when_metrics_are_run.interface import paid_reason, run_log, tier_plan
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import VersionCheck, code_provenance
 from esoi.runtime.implementation_selection import variants
@@ -32,6 +34,7 @@ class Choice:
     queued: bool = False
     tier: str = ""
     notes: List[str] = field(default_factory=list)
+    inputs: Any = None   # what the arm's cases read besides their input (``seen_inputs.Inputs``)
 
     @property
     def to_run(self) -> Any:
@@ -72,7 +75,8 @@ def choose(request: Request) -> Choice:
     run_id = run_log.new_run_id()
     version = VersionCheck(target.config, target.component, target.impl, code_provenance.current_sha(target.config, target.component, target.impl), run_id)
     digests = {str(c["id"]): tier_plan.case_digest(c) for c in request.cases}
-    history = run_log.case_history(run_log.read(target.config.root / target.config.runs_log), target.component, target.impl, target.cases_sha, digests)
+    inputs = Inputs(target.config, arm_targets(target.config, target.component, target.impl))
+    history = run_log.case_history(run_log.read(target.config.root / target.config.runs_log), target.component, target.impl, target.cases_sha, digests, inputs.still_holds)
     spends = may_spend(target, args)
 
     def planned(cases: List[Case]) -> tier_plan.TierPlan:
@@ -82,16 +86,16 @@ def choose(request: Request) -> Choice:
         name, cases, sample, plan = tier_in_work(request, spends, planned)
         if plan.next_due():
             request.say(f"{name}: {plan.describe()}. It runs in that order and stops at the first failure, to be fixed")
-            return Choice(cases, sample, plan, version, run_id, spends, queued=True, tier=name)
+            return Choice(cases, sample, plan, version, run_id, spends, queued=True, tier=name, inputs=inputs)
         if plan.all_due():
             raise NothingDue(f"{name}: {plan.describe()}. The passes on earlier versions are rechecked once the code is committed, since a result on "
                              "uncommitted code cannot be told apart from the next edit")
         request.say(f"{name}: every case is settled on this version, so nothing is run again; `--record` writes the result from these runs")
-        return Choice(plan.ordered(), sample, plan, version, run_id, spends, tier=name)
+        return Choice(plan.ordered(), sample, plan, version, run_id, spends, tier=name, inputs=inputs)
     cases = narrow_cases(args, target.component, request.cases)
     plan = planned(cases)
     notes = whole_run_notes(args, plan, spends) if request.guards else []
-    return Choice(plan.ordered() if request.guards else cases, sample_label(args, cases, len(request.cases)), plan, version, run_id, spends, notes=notes)
+    return Choice(plan.ordered() if request.guards else cases, sample_label(args, cases, len(request.cases)), plan, version, run_id, spends, notes=notes, inputs=inputs)
 
 
 def tier_in_work(request: Request, spends: bool, planned: Callable[[List[Case]], tier_plan.TierPlan]) -> Tuple[str, List[Case], str, tier_plan.TierPlan]:

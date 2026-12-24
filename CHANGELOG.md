@@ -2,6 +2,140 @@
 
 ## Unreleased
 
+Template version 15.
+
+- **What comes next is judged by the person it is for.** *Next focus* now asks how a proposal compares with the best other thing they could do now, on five levels: No, Later, Toss-up, I knew, I hadn't seen it. *Apply the framework* is measured by the same metric, because its output is that next step. Application effort stays beside it.
+- **Only the metric that decides needs a program.** `esoi check` no longer asks for the command of a metric that stands beside the authoritative one.
+- **A second implementation never breaks the callers.** `esoi specs sync` keeps the one that ran before selected. `esoi check` fails when a solution with several implementations has none selected, and names the command.
+- **The first number asks which way is better and what it counts**, unless the metric is plainly pass or fail. Before, a bare 0 or 1 could be read as a failure or a success.
+- **Older hand-noted results are not averaged with new ones** after the vision, the purpose or the metric's words changed. `esoi attest` asks whether they still apply, and they are shown as from before.
+- **A crossed line can be taken back only by whoever raised it, or by all the owners** (`esoi attest --agreed-by`), and the names are shown.
+- **The first intent no longer becomes the owner over the others silently.** `esoi intent add --peer` adds an equal with no parent, `esoi place INTENT --solution none` makes one of an intent that is there, and without either the output says whose owner decides.
+- **What you answer to `esoi next --prompt` is saved at once**, and `esoi next` goes on from it: "You said: ...". When it can't be saved, it says so.
+- **With several intents and nothing written for one, `esoi next` asks what the others wait on and what gets worse if late**, and names one with your reason.
+- The entry calls of the top solutions return what their solutions declare: `ensure-structure` gives `esoi_status` and `next_priority`, `optimize-intent` gives `best_implementations`, `communicate-intent` gives `intent_specification`, and `apply-framework` gives `next_step` and `intent`. Where a declared output isn't returned, the page says so.
+- The page of an intent shows the latest result of each solution that a sub-intent carries out, or "not measured yet".
+- `esoi override` and `esoi select --promote` say that a program already running keeps what it loaded until it restarts.
+- **When two owners choose different ways, the last one doesn't win.** Both choices are shown with names and reasons, and it changes when they agree (`esoi override --agreed-by`) or when an owner of the intent above decides.
+- **`esoi next` no longer names the way you typed first as if it were advice.** While nobody has chosen, it says to try the ways in turn, which has fewer tries, and that which comes first is your choice. The day to look follows how often you can try it, or is the day you give. What can be done only once gets a cheap look first.
+- **Before it says to go, `esoi next` asks** who it is for and who decides, what must not happen to anyone, and how often it can be tried. Each can be skipped, and the answers are knowledge items of the solution. What must not happen stands beside the results.
+- **With `--where`, who leads at each place comes before any average**, and a place that goes the other way is named. A line crossed at one place asks whether it rules the way out there (`--only-there`) or everywhere.
+- **After a harm, it says that nobody knows whether another way would have prevented it.** After each note it asks whether anything happened that must not.
+- A floor passed on few cases says "not shown safe yet", with how high the true share that goes wrong could still be. `limit=0.5 each` holds for every single reading, and a metric that names a unit holds plain numbers from the first reading.
+- **`esoi select --promote` proposes nothing on hand-noted results that can't tell**, or when only one way has a result or is left: it says what each showed. It also says when every way loses.
+- `esoi attest SOLUTION --undo` takes back the last note, `--by` is accepted, and a changed total (12/16, then 12/12) asks whether anyone left. `esoi check` names hand-noted lines changed or removed since the last commit. A usage error prints only that command's usage.
+- `esoi next --prompt "I don't know what I want"` answers with what to notice and whom to ask.
+- **Your own ways can be compared without code.** Add alternatives in plain words (`esoi new implementation ID "WORDS" --apply`), note how each try went (`esoi attest ID ALTERNATIVE --result 8/10 --reason "..."`), and `esoi select --promote ID` says which is ahead and how sure that is.
+- **`esoi import` keeps every word.** Before, a paragraph was cut at 400 characters without a word. Now each list item and table row is one item, a long paragraph is split where a sentence ends, and headings stay with what they head. It takes documents of hundreds of pages and reads .docx. A PDF or another format is refused with how to convert it.
+- **Anyone affected can record a dissent** beside a field with `esoi disagree`: the page shows it, marked as not an owner's and not binding. One owner's `--confirm` no longer erases another's differing text: `--agreed-by` names the owners who agree, and a different answer stays visible until its owner does.
+- The docs say plainly that names given with `--by` are not verified, and that git is the audit trail (`SECURITY.md`).
+- `esoi knowledge add --solution ID` lists the item on the solution's page, and evidence that nobody can look up gets a remark. `esoi knowledge` without an action lists.
+- **In a project without code, `esoi next --all` and `esoi check` answer in plain words**, without rule numbers. `--rules` shows the rules' own lines, and `--json` is unchanged.
+- Generated diagrams have a title and a description for screen readers, and under each stands the same as a list: "A gives X to B".
+- Fixed: commands that `esoi import` and `esoi next` printed and that did not work.
+- The templates mark which questions are optional, and no longer ask to answer every one.
+- New page: [Show whether a whole project is worth using](docs/how-to/show-whether-a-project-is-worth-it.md), the two default measures for a project's top solution.
+- New page: [Choose what comes first](docs/how-to/choose-what-comes-first.md), for people who have too many things to do and not two ways to compare, which is what stopped many of the reviewers.
+- **Results noted by hand never choose by themselves**, however clear, also with `--apply` or `promotion=automatic`. `esoi select --promote` shows every result with its reason, says for each metric how sure it is ("can't tell yet" where that is so) and that the gap may come from when each way was used, and prints the command by which a named person decides.
+- **`esoi attest --crossed "one patient fell"`** says that the way caused what must not happen, and strikes it out. `--happened "..."` only shows what happened beside the result; repeating a note with it takes a crossing back. Results noted by hand also obey a metric's gates, its floors (`min-pass-rate`), limits in the unit of a plain number (`limit=`) and its `by=human` stages.
+- **A harm from the way in use comes first** in `esoi check` and `esoi next`, until a person stops the way or says why it may go on.
+- **Who chose, when and why is always kept** (`selected_by`) and shown on the page beside the choice, and who covers for an owner beside the owner. `esoi override` and `--lift` ask for an owner, or a stand-in allowed with `esoi away --may-choose`.
+- A bare 0 or 1 of something counted is a number, counts are shown as counts, and a percentage above 100 is refused. The number of further tries it suggests fits how the tries were paired. Before the first note, one line says where notes are kept.
+- **When cases were removed or changed since two implementations were last compared, `esoi select --promote` names them** with the earlier verdict, and leaves a switch that rests on it to a person.
+- **Fixed: `esoi run` could reuse a pass after a file, database or module outside `code_paths` had changed**, or in code that uses the clock. What each case read is now noted and compared. A data file that a component lists counts for staleness wherever it is.
+- Fixed: a name in a script other than Latin gave no id ("missing name"). It now gets one, with a short hash where letters can't be written plainly.
+- `esoi next`, once a solution that people carry out has two ways and a sign, says to go and try, which way, and when to look. Empty fields wait for `--all`.
+- `esoi new solution` and `esoi new metric` record an AI agent's words as an AI's (`--by`), and `esoi run` says when a solution has no metric yet, with the command that makes one.
+- **Lower or higher is better** is read from the metric's words when they are plain, else the first plain number asks for it. A share and a plain number for one metric are refused.
+- **`26/30` is kept as written** and counts as one try, or as thirty answers with `--each-separate`. `--where` records the condition, and like is compared with like. `12,000` and `€5,200` are read, and numbers print as people write them.
+- When a metric's words change, results noted by hand under the old words are set aside until `esoi attest ID ALTERNATIVE --reason "..."` confirms them.
+- **Changed: a person's `esoi override` holds until a person lifts it** (`--lift`), also for measured code; before, the next promotion switched back. An AI agent has to name the person who decided, and is never recorded as one.
+- The generated pages show results noted by hand, with their reasons, in place of "not measured".
+- **You can leave.** `esoi select --standalone FILE.py` writes the choices as plain functions that need no `esoi`; how: `docs/how-to/stop-using-esoi.md`.
+- **`esoi next` asks one question and gives one command**; `--all` or `--json` gives everything. `esoi check` counts text nobody has written yet as "to write" and passes. **Use `--strict`, or `[records] complete = true` in `esoi.toml`, where it should fail, such as in CI.**
+- `esoi init` writes two greetings that differ, so the first comparison shows something, and records no results. A lost specification file is named first, and `specs sync` refuses to begin again without `--start-over`.
+- **Fixed: promoting could go on running the old implementation** when both were in one file. A promotion now checks that a call runs the winner and is undone if not, and `run`, `select` and `leaderboard` say what a call runs now.
+- **Fixed: a run in which every case raised an error counted as wrong answers** and could promote the other implementation. It is no result now. A half-written row in the results log is skipped with a warning, and cases that can't be read are named with file and line.
+- **Comparisons are paired, corrected for how many are made, and count each case once** however often it was run. A lead is significant only if the cases favour it. `esoi leaderboard` shows 95% intervals, and stages judged by AI warn that their judges aren't independent.
+- `esoi new metric` writes a case that runs, and cases can expect plain values (`"expect": true`).
+- `esoi hygiene` knows more kinds of keys and tokens (`--shapes`), finds keys over several lines in history, and names files it didn't scan. `esoi check --no-code` checks a project without running its code; `SECURITY.md` lists what runs project code and what sends data.
+- **Two measuring solutions for any project**: `compare-with-alternatives`, a study with a research question, hypotheses and real alternatives, and `ask-skeptics-to-try-it`. ESOI applies both to itself (`metric-would-they-use-it`, `research/`).
+- **What an AI writes is marked as an AI's.** `specs set`, `specs apply`, `retire` and the other commands with `--by` see from the environment that an AI agent runs them (Claude Code, Codex, Cursor and others). `--by person` says that the words are a person's.
+- **`esoi new solution` leaves nothing for `esoi check` to call wrong**, also as the first solution of a project, below another intent, and beside an empty `metrics.csv`. Before, it could leave out links and components, name a layer the check refused, or stop the check with an error.
+- **Every problem of S12, S19, S20, S25, S26, S32 and S33 prints one step to take**, with the ids of the first one filled in.
+- A `### new` block on a specification page is linked from both sides by `esoi specs apply`.
+- **Fixed: `esoi run` could show an old failure after what caused it was mended**, such as a file the implementation reads. A failing case is now always run again.
+- `esoi init` says how to set its example aside later: `esoi retire greet-a-person --why "only the example" --apply`.
+- Fixed: cases checked with `scripted-check` were worked out again each time instead of being reused.
+- S25 no longer counts the file that measures an implementation as a second one to compare it with. An error about a missing choice names `using=`.
+- New pages: start with one team, stop using ESOI, and in "Write code that can keep improving" what to do when what is asked changes.
+- **Template 15.** A definition's meaning is now "Intended meaning", with an optional external definition and its references; an ideal gains the optional `doctrine` field. Definitions written before are read as they were.
+- **Solutions as functions that call each other.** An implementation that needs another solution calls its interface, and the assembler reads the need from the call (through helpers of the same package too), checks it before the start, and runs its own choice for every call beneath. `needs=(...)` on `@implementation` names a solution whose name is decided while running. Classes keep working, and are for what stays open between calls.
+- `run(id, input, arms=...)` now holds a choice for solutions called beneath a function solution; before, it was ignored there.
+- Fixed: `run` could return a kept answer after a solution beneath the one asked for had changed.
+- **A flow is a function.** Mark it `@flow("intent")` in the `flow.py` of the intent's folder; it calls solutions, `ask_person`, `ask_model` and `at_most(n)`. `esoi run-flow` shows its steps and draws them (`--diagram`) from the code that runs, keeps every call, and goes on after a stop without repeating finished work, also when the flow was edited meanwhile. `--input NAME=VALUE` gives inputs. `esoi flow new` writes one; `--data` still writes `flow.json`, which keeps working.
+- **`esoi parts`**: what every function and class is for, read from its docstring and code, and the few where more work is worth most.
+- **A call of a solution costs about 3 microseconds**, down from about 108: the choice of implementation is kept and only checked for change. A new metric, `run_with_and_without_esoi`, times one program with and without ESOI.
+- **Fixed: `esoi.run` could return an old answer after the files it was made from had changed.** An answer is now reused only for the same input, the same code and the same values that code reads from its modules (a constant, a table), and never when it reads an object that can't be compared. Whether it does is found from the solution's declaration, what it specializes, its tags (a `settings` column in `standards/tags.csv`) and its code, and it carries over to every solution that calls it.
+- **`keep(function, ...)`** in a flow runs what varies (the time, a random choice) once and remembers it until the flow is done. Dates, ids and decimals can be remembered, and something open can pass between calls.
+- **A failed call names the implementation that ran, its file and what chose it**, and `esoi select ID` shows the same.
+- **`evolve_data_model`**: readers get the same facts whichever shape they were stored in, and `disturbed()` shows any reader that would not.
+- `esoi evolvability` says for each solution whether its code carries the approach out or only names it, and puts the approach's questions for one that is only named.
+- Changed: ESOI's own `operate-esoi`, `implementation-selection`, `assemble-by-name` and `consumer-check` are functions (`review_runtime`, `choose_implementation`, `implementation_names`, `known_ids`) in place of the Protocol classes `RuntimeServing`, `ImplementationSelecting`, `AssemblingByName` and `ConsumerChecking`. `esoi.run(...)` with their ids answers as before.
+- **A solution may specialize several** (`a;b` in `specializes`), and its standards, settings and tags follow from each. A tool of your own that reads `specializes` as one id should call `esoi.structure.intent_registry.tables.nearest_first` first.
+- **Risk tags do something.** Finding a tag (`find-risk-tags`) and applying it (`apply-risk-tags`) are two solutions with their own cases. A tag's row can say when it applies by itself (`applies_when`) and what it sets (`settings`), and a tag on a general solution reaches every solution that specializes it. `esoi check` names tags that change nothing or are written twice.
+- Fixed: the harness could not measure an implementation written as a class whose interface names an entry, so the weighing implementations could not be run.
+- Fixed: `structure-quality --compare` with a git reference could not find the libraries a project adopts from where the temporary folder is reached through a link (macOS).
+- Fixed: a result of code in a new file that git doesn't hold yet was recorded as if the last commit had it. It is now marked `-dirty`.
+- Fixed: a choice made under a condition (`name@size=large`) lost the condition in `choice(...).when`.
+- A cascade tier whose `pass` text says `Gap: ...` no longer counts as a mistake. No result passes that tier until a bar is written.
+- `esoi check` asks for problem context only when no problem records any.
+- Structure quality judges an implementation written as a function against its interface's parameters, as it does a class.
+- The page that quotes the skill now has its Templates section.
+- Fixed: the package did not start on Python 3.11, which it says it supports.
+- Fixed: `esoi flow new` (without `--data`) and `esoi run-flow --input` crashed. A test now takes a new project from `esoi init` to a finished flow through the command line only.
+- **`esoi check` reports a tag setting or measuring solution that does not exist** (rule S76), such as `kep=nevr`, which before did nothing without a word.
+- `esoi specs set` can set any column esoi knows, such as `specializes`, in a file that lacks it. What `esoi init` and `esoi new solution` write already specializes a general solution.
+- `run(id, input)` finds a solution by the module its specifications name, so one added with `esoi new solution` runs without being registered in `__init__.py`.
+- `esoi specs sync` says when the selected implementation is no longer in the code, and how to select another. `esoi run-flow --answer` refuses a step the flow does not have.
+- **Fixed: a flow could use an answer for a question nobody had been asked.** An answer is now taken only for the question that waits, and is kept for that question and what was shown with it, in flows written as functions and as data. An answer given before a question is asked, or one that isn't among the choices, is refused and not saved.
+- **An answer is reused only when everything its code reaches is known to give the same each time.** Before, it was reused unless the code did one of a list of things, so mail was sent once for three calls and a file read through `configparser` was read once. Another package, printing, a name picked while running and code that can't be read now count as things that may differ. `esoi select ID` names the first one found, and `keep="always"` says you know better. Names are looked up as Python does, scope by scope.
+- **An approval covers only what was shown, and all of it is shown**: nothing is cut off, and `esoi pending` shows it too. It belongs to the person asked, and when nothing was shown to the flow's own code as well. A question that shows nothing is refused while the flow holds something that can't be compared, such as an open connection.
+- Flows written as data keep dates, tuples and dataclasses as they are, and show them.
+- **The only implementation of a solution runs** without being selected first.
+- **One line is enough for a small solution.** `esoi check` lists a solution that has only its purpose as advice, and asks for the rest once anything more of it is written.
+- The two ways of running a flow, a function and `flow.json`, now pass all 22 cases. How well each applies ESOI's structure settles such a tie (below).
+- **A tie between implementations is settled by how well each applies ESOI's structure, and says so.** The rule applied to every metric already, but when a rating was missing it gave up silently and the first name won. Now the implementation in use stays until the ratings exist, and `esoi run --record`, `esoi cascade` and `esoi check` name the tie and print the command that rates each one.
+- **An overall metric: does ESOI put attention where it matters?** `attention_where_it_matters` asks a hundred perspectives, from a bus driver to a statistician, each with a skeptical judge of its own that isn't told which help came from ESOI. The same AI without ESOI and a text that fits anyone are measured beside it. The new page `docs/how-to/help-someone-see-what-to-do-next.md` says how an AI applies ESOI to a person's situation.
+- **A recorded run can keep a Google Sheet current**: ratings colored, words beside them, and columns only a person writes, which no run overwrites (`[sheets.after_run.COMPONENT]`).
+- **An approval ends with the run it was given in.** Within a run the same question about the same thing isn't asked twice; the next run asks again before it pays or sends anything.
+- Fixed: a tag that sets something, such as `keep=never`, made ESOI's own search for tags part of a function flow, which then ran slowly and could not go on after its question.
+- Fixed: a kept answer came back as plain JSON, so a tuple became a list and `{1: "a"}` became `{"1": "a"}`. An answer is now the same the second time, also a named tuple, an enum, a duration, bytes or a time with its zone, and code that changes its input is never answered from what was kept.
+- A flow stops before its question when finished work can't be kept and would be done a second time, and says how to go on.
+- `singledispatch`, and the clock or a shared list reached by another name, count as things that may differ.
+- `esoi new solution ID "WHAT IT IS FOR"` starts a solution as one line with nothing to fix, and one that the code already declares isn't written twice. `esoi next` in a new project asks first what the project is for.
+- `esoi structure-fit` works in a new project: the parts it lists are the places a change can go. A rating is asked for only when it can decide a tie.
+- A question moved to someone else no longer waits for the first person, and a failing call through `run` names the implementation that ran.
+- Kept answers are one file each, so a call costs the same however many are kept, and those older than 30 days are removed.
+- The undo command that `esoi specs set` prints can be pasted as it is. A tag's `applies_when` can name a dotted word (`` `smtplib.SMTP` ``). `@flow("Shop")` in the flow of `shop` and `choices="yes"` are named as mistakes.
+- An answer also belongs to the choices that were offered and, when nothing was shown, to the run's inputs and all it had learned by then. An object that would show only its address in memory is refused. Going past a loop's limit is such an answer too.
+- A kept output is worked out again when a value changes however the code reaches it (a class attribute, a table on a class, a module under another name, `getattr`), and in a flow written as data or a `call("id")` as well.
+- **`run` answers from what it kept about five times faster**, in about a millisecond.
+- A tag found by its `applies_when` now sets what its `settings` say. Before, only a tag written on the solution did.
+- `esoi lock` covers solutions added with `esoi new solution`. `esoi specs set ID FIELD ""` empties a field.
+- Two projects in one process may declare the same solution id: a command uses the project it was started for.
+- `esoi run --differs` and `--force` are checked before anything else, so a mistyped one is always named.
+- `esoi lock` works in a project made by `esoi init`: a package that offers `run` needs no `assembler()`.
+- `esoi evolvability` and `esoi parts` read whose code it is from its `@solution` and `@implementation`, not from a component that several solutions share.
+- `esoi select` says when an answer isn't reused because of a solution beneath, and names it. `run(..., arms=...)` refuses an id that is no solution.
+- S53 compares a solution with every library solution but the one it specializes. Before, naming any solution in `specializes` switched the comparison off.
+- A folder's page lists the files in that folder first when it lists what implements a solution.
+- `esoi.evolve_data_model`, `esoi.Shape` and `esoi.DataModel` are public names. A result of `run_with_and_without_esoi` records the times and not only the count of cases passed.
+- Every solution can name how it stays changeable: a new hierarchy of approaches (philosophy, design, data model, code, Python, documentation, way of working, research, measuring), each specializing `evolve-without-breaking-dependents`. A solution names one in `specializes`; `esoi evolvability` lists them, and the check counts them in one information line. Tracked, never required.
+- `@esoi/<id>` in `specializes` and `adopts` resolves to the installed package with no configuration; a plain id in `specializes` that names no solution is an S53 finding.
+- Objects with parts: an interface item may name one part (`self.schedule`), and a flow reads it in any expression and writes it with `as` or `bind`, leaving the earlier object as it was.
+- Fixed: `python -m esoi` from this repository's root failed after an editable install; a `waivers.csv` without the `by` column was a problem; the wiki could not be generated; the tests failed on every run after the first, and one on macOS.
+
 ## 0.19.4 (2026-12-23)
 
 Template version 14.
@@ -62,7 +196,7 @@ Skill commit c188524, template version 12. The applied-solution record (Apply a 
 
 ## 0.17.0 (2026-12-17)
 
-Skill commit c188524, template version 12. Release cut by the release run so the hub and Quest AI Runner pin one esoi tag: the interpretive framework and Apply philosophy `provider` option, Find an applicable solution and Measure solution applicability (replacing the ranking hook), the measuring hierarchy, and the entries below.
+Skill commit c188524, template version 12. Release cut by the release run so the projects that apply it pin one esoi tag: the interpretive framework and Apply philosophy `provider` option, Find an applicable solution and Measure solution applicability (replacing the ranking hook), the measuring hierarchy, and the entries below.
 
 - **The interpretive framework is set in one place and every call carries it (Joshua: "Assumptions parameters set at one place should be able to influence everything else").** The author's philosophy and assumptions are data (`standards/interpret_philosophy/author_framework.json`: four kinds, each with what it asks and how a judgement follows, and eight sourced assumptions). Interpret philosophy is implemented as `author-layer` (no model) and `judged-merge` (claude-sonnet-5-5 decides which of the author's assumptions a person's contradict; the rest stay). The framework a call carries is the caller's layer, else `[philosophy] assumptions` in `esoi.toml`, else the author's (`call_context`, set by `esoi.run(..., framework=...)`). Apply philosophy is a model judge that names the assumptions it applies; Reuse unchanged outputs keeps each judgement under the implementation version, inputs and the framework's fingerprint, so a changed assumption recomputes what depended on it. Weighing gains the `framework-judged` arm: the model judges only the structure (which parts stand alone, which are grouped, which differences are known) and code shares weight equally among siblings at each node, so no weight is written by a model; D1 to D7 are recorded as Apply philosophy's outputs on claude-sonnet-5-5 (`derived_judgements.json`), with Joshua's own interpretation of the structure assumption; Contextual selection records the framework a call carries (`Choice.framework`); the framework gains Joshua's two answers of 2026-12-17 (the intent owner's perspective counts as knowing; metric values represent probabilities that the ideal is reached, relative to other options), Joshua's explicit-structure assumption and his decision of D4 (a known "A matters more" is written as A beside the rest, 0.5 for A) recorded as an owner-confirmed judgement over three corrected AI drafts, kept as a lesson Apply philosophy reads and as fidelity data on its metric; dependent root judgements are derived in dependency order and a confirmed one carries over to a person's framework unless the merge replaced an assumption it applied (then it is derived again and says which); and Apply philosophy's `upstream` operation walks a judgement back to its assumptions and framework and writes the question for the owner (the adopter delivers it); the tier 1 and specification-writing brief carries the framework. See [Set the interpretive framework once](docs/how-to/set-the-interpretive-framework.md).
 

@@ -269,7 +269,7 @@ def solutions_section(view: View, registry: Registry, intent: Intent) -> List[st
     for r in rows:
         sid, folder = r.get("solution_id", ""), held.get(r.get("solution_id", ""))
         own = not (sid in refined or (folder is not None and folder.resolve() != intent.folder.resolve()))
-        lines += solution_block.block(registry, view, intent.folder, r, "###", True, own, unmeasured)
+        lines += solution_block.block(registry, view, intent.folder, r, "###", True, own, unmeasured, not own)
     return lines + readme_top_implementations.unmeasured_note(unmeasured, "###")
 
 

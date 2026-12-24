@@ -22,7 +22,7 @@ Part of [Follow application steps](../README.md)
   - **[Evident next step](../SPECS.md#ideal-followable-process):** Work proceeds well when the next step is evident at every point, including the point to return to when something changes. What is evident is done, and what has to be remembered is what gets omitted.
 - **Used by:** [Follow application steps](../README.md), [Apply the framework](../../../README.md)
 - **Entry call:** No entry declared
-- **Selected implementation:** **[Write the Plan and an Alternative](SPECS.md#write-implementationsplanned-plus-alternative):** The AI writes the planned implementation and at least one alternative, with a baseline such as do nothing where there is no second idea, each with its advantages and disadvantages.
+- **Selected implementation:** **[Planned Implementation and an Alternative](SPECS.md#write-implementationsplanned-plus-alternative):** The AI writes the planned implementation and at least one alternative, with a baseline such as do nothing where there is no second idea, each with its advantages and disadvantages.
 - **Metric:** **[Rate a field against its definition](SPECS.md#metric-for-write-the-implementations):** Say how well a value meets its field's definition, part by part, and what to ask for each part that fails.
   - **Formula:** [(measure-field-rating, 0.5), (measure-success-share, 0.5)]
   - **Measured by:**
@@ -33,8 +33,8 @@ Part of [Follow application steps](../README.md)
 
 | Implementation | Result | In use |
 |---|---|---|
-| Write the Plan and an Alternative (`planned-plus-alternative`) | not measured | selected |
-| Write the Planned Implementation Only (`plan-only`) | not measured |  |
+| Planned Implementation and an Alternative (`planned-plus-alternative`) | not measured | selected |
+| Planned Implementation Only (`plan-only`) | not measured |  |
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
@@ -45,8 +45,8 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Write the Plan and an Alternative](SPECS.md#write-implementationsplanned-plus-alternative)** | `write-implementations:planned-plus-alternative` | The AI writes the planned implementation and at least one alternative, with a baseline such as do nothing where there is no second idea, each with its advantages and disadvantages. | no code yet | selected | none |
-| **[Write the Planned Implementation Only](SPECS.md#write-implementationsplan-only)** | `write-implementations:plan-only` | Only the planned implementation is written. | no code yet |  | none |
+| **[Planned Implementation and an Alternative](SPECS.md#write-implementationsplanned-plus-alternative)** | `write-implementations:planned-plus-alternative` | The AI writes the planned implementation and at least one alternative, with a baseline such as do nothing where there is no second idea, each with its advantages and disadvantages. | no code yet | selected | none |
+| **[Planned Implementation Only](SPECS.md#write-implementationsplan-only)** | `write-implementations:plan-only` | Only the planned implementation is written. | no code yet |  | none |
 
 ## Metrics
 

@@ -49,7 +49,7 @@ greet("Ada", using="plain")                  # or by name for one call
 ```
 
 ```bash
-esoi init                   # scaffold a small example repository that already passes
+esoi init                   # scaffold a small example repository; the check then lists only what you alone can write
 esoi check                  # every rule; --strict also rejects results recorded on uncommitted code
 esoi specs sync           # the specifications follow what the code declares
 esoi run greet_a_person --impl plain --record   # measure
@@ -111,3 +111,11 @@ python -m pytest implementations/python/tests          # from the repository roo
 
 `tests/test_components.py` runs this repository's own evaluation components, and `tests/test_self.py` checks the
 repository against its own structure.
+
+## License
+
+Apache-2.0. What you write with the templates (your own specifications and answers) is yours, and the license asks nothing of you for it. If you
+pass on the templates themselves, or other files of this project, changed or not, include a copy of the license and the
+[NOTICE](https://github.com/JoshuaMathias/evolvable-structure/blob/main/NOTICE) text, keep the copyright notices, and mark the files you changed.
+
+What the commands run and what can leave your computer: [SECURITY.md](https://github.com/JoshuaMathias/evolvable-structure/blob/main/SECURITY.md).

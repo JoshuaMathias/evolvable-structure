@@ -41,6 +41,16 @@ def test_without_per_case_rows_the_table_still_renders_and_names_the_best_guess(
     assert "(mean)" in table and "best guess" in table and "20/40" in table
 
 
+def test_the_text_under_the_table_follows_the_policy_in_force(tmp_path):
+    cfg, registry = project(tmp_path)
+    text = et.evidence_table(cfg, registry).splitlines()[-1]
+    assert "two-sided" in text and "one-sided" not in text and "wins whether or not its lead is significant" in text and "selected arm stays" not in text
+    strict = Config(root=tmp_path, switching={"s": {"require_significance": True, "alpha": 0.01, "min_cases": 30}})
+    text = et.evidence_table(strict, registry).splitlines()[-1]
+    assert "selected arm stays until a rival's lead is significant" in text and "alpha 0.01" in text and "at least 30 shared cases" in text
+    assert "wins whether or not" not in text
+
+
 def test_an_empty_project_says_so(tmp_path):
     cfg = Config(root=tmp_path)
     assert et.evidence_table(cfg, Registry(solutions=[])) == "No evaluated solution has a recorded run yet."
@@ -58,3 +68,13 @@ def test_the_table_is_written_between_the_markers_and_nowhere_else(tmp_path):
     with pytest.raises(ValueError):
         et.write_between(bare, et.BEGIN, et.END, "x")
     assert bare.read_text() == "no markers"
+
+
+def test_the_leaderboard_shows_the_interval_and_the_difference(tmp_path):
+    from esoi.optimization.leaderboard import board_report
+    cfg, registry = project(tmp_path)
+    said = []
+    board_report.board(cfg, registry, say=said.append)
+    text = "\n".join(said)
+    assert "20/40 (95% 0.35 to 0.65)" in text and "32/40 (95% 0.65 to 0.90)" in text
+    assert "b 0.8 (95% 0.65 to 0.90) against a 0.5 (95% 0.35 to 0.65), difference +0.3" in text

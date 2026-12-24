@@ -1,0 +1,327 @@
+[
+ {
+  "id": "TAGA-001",
+  "kind": "apply",
+  "area": "a tag brings its rules, its setting and its measure",
+  "description": "a tag brings its rules, its setting and its measure",
+  "args": {
+   "found": [
+    "writes-to-people"
+   ],
+   "table": {
+    "writes-to-people": {
+     "applies_when": [
+      "src/mail/**",
+      "`send_message`"
+     ],
+     "measures": [
+      "measure-message"
+     ],
+     "settings": [
+      "keep=never"
+     ]
+    },
+    "private-data": {
+     "applies_when": [
+      "`birth_date`"
+     ]
+    },
+    "idle": {}
+   },
+   "standards": {
+    "people": [
+     "writes-to-people"
+    ],
+    "both": [
+     "private-data",
+     "writes-to-people"
+    ],
+    "colors": [
+     "design"
+    ]
+   }
+  },
+  "expect": {
+   "eq": {
+    "rules": {
+     "people": "writes-to-people",
+     "both": "writes-to-people"
+    },
+    "settings": [
+     [
+      "writes-to-people",
+      "keep",
+      "never"
+     ]
+    ],
+    "measures": [
+     "measure-message"
+    ]
+   }
+  }
+ },
+ {
+  "id": "TAGA-002",
+  "kind": "apply",
+  "area": "a tag with only a rule",
+  "description": "a tag with only a rule",
+  "args": {
+   "found": [
+    "private-data"
+   ],
+   "table": {
+    "writes-to-people": {
+     "applies_when": [
+      "src/mail/**",
+      "`send_message`"
+     ],
+     "measures": [
+      "measure-message"
+     ],
+     "settings": [
+      "keep=never"
+     ]
+    },
+    "private-data": {
+     "applies_when": [
+      "`birth_date`"
+     ]
+    },
+    "idle": {}
+   },
+   "standards": {
+    "people": [
+     "writes-to-people"
+    ],
+    "both": [
+     "private-data",
+     "writes-to-people"
+    ],
+    "colors": [
+     "design"
+    ]
+   }
+  },
+  "expect": {
+   "eq": {
+    "rules": {
+     "both": "private-data"
+    },
+    "settings": [],
+    "measures": []
+   }
+  }
+ },
+ {
+  "id": "TAGA-003",
+  "kind": "apply",
+  "area": "a rule that two tags call for is given once",
+  "description": "a rule that two tags call for is given once",
+  "args": {
+   "found": [
+    "private-data",
+    "writes-to-people"
+   ],
+   "table": {
+    "writes-to-people": {
+     "applies_when": [
+      "src/mail/**",
+      "`send_message`"
+     ],
+     "measures": [
+      "measure-message"
+     ],
+     "settings": [
+      "keep=never"
+     ]
+    },
+    "private-data": {
+     "applies_when": [
+      "`birth_date`"
+     ]
+    },
+    "idle": {}
+   },
+   "standards": {
+    "people": [
+     "writes-to-people"
+    ],
+    "both": [
+     "private-data",
+     "writes-to-people"
+    ],
+    "colors": [
+     "design"
+    ]
+   }
+  },
+  "expect": {
+   "eq": {
+    "rules": {
+     "people": "writes-to-people",
+     "both": "private-data"
+    },
+    "settings": [
+     [
+      "writes-to-people",
+      "keep",
+      "never"
+     ]
+    ],
+    "measures": [
+     "measure-message"
+    ]
+   }
+  }
+ },
+ {
+  "id": "TAGA-004",
+  "kind": "apply",
+  "area": "a tag that calls for nothing",
+  "description": "a tag that calls for nothing",
+  "args": {
+   "found": [
+    "idle"
+   ],
+   "table": {
+    "writes-to-people": {
+     "applies_when": [
+      "src/mail/**",
+      "`send_message`"
+     ],
+     "measures": [
+      "measure-message"
+     ],
+     "settings": [
+      "keep=never"
+     ]
+    },
+    "private-data": {
+     "applies_when": [
+      "`birth_date`"
+     ]
+    },
+    "idle": {}
+   },
+   "standards": {
+    "people": [
+     "writes-to-people"
+    ],
+    "both": [
+     "private-data",
+     "writes-to-people"
+    ],
+    "colors": [
+     "design"
+    ]
+   }
+  },
+  "expect": {
+   "eq": {
+    "rules": {},
+    "settings": [],
+    "measures": []
+   }
+  }
+ },
+ {
+  "id": "TAGA-005",
+  "kind": "apply",
+  "area": "a tag that is not in the table still brings the rule that has it",
+  "description": "a tag that is not in the table still brings the rule that has it",
+  "args": {
+   "found": [
+    "design"
+   ],
+   "table": {
+    "writes-to-people": {
+     "applies_when": [
+      "src/mail/**",
+      "`send_message`"
+     ],
+     "measures": [
+      "measure-message"
+     ],
+     "settings": [
+      "keep=never"
+     ]
+    },
+    "private-data": {
+     "applies_when": [
+      "`birth_date`"
+     ]
+    },
+    "idle": {}
+   },
+   "standards": {
+    "people": [
+     "writes-to-people"
+    ],
+    "both": [
+     "private-data",
+     "writes-to-people"
+    ],
+    "colors": [
+     "design"
+    ]
+   }
+  },
+  "expect": {
+   "eq": {
+    "rules": {
+     "colors": "design"
+    },
+    "settings": [],
+    "measures": []
+   }
+  }
+ },
+ {
+  "id": "TAGA-006",
+  "kind": "apply",
+  "area": "no tag",
+  "description": "no tag",
+  "args": {
+   "found": [],
+   "table": {
+    "writes-to-people": {
+     "applies_when": [
+      "src/mail/**",
+      "`send_message`"
+     ],
+     "measures": [
+      "measure-message"
+     ],
+     "settings": [
+      "keep=never"
+     ]
+    },
+    "private-data": {
+     "applies_when": [
+      "`birth_date`"
+     ]
+    },
+    "idle": {}
+   },
+   "standards": {
+    "people": [
+     "writes-to-people"
+    ],
+    "both": [
+     "private-data",
+     "writes-to-people"
+    ],
+    "colors": [
+     "design"
+    ]
+   }
+  },
+  "expect": {
+   "eq": {
+    "rules": {},
+    "settings": [],
+    "measures": []
+   }
+  }
+ }
+]

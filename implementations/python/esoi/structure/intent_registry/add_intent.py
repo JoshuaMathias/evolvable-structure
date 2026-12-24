@@ -1,7 +1,8 @@
 """``esoi intent add NAME --vision TEXT [--owner NAME] [--under PATH]``: a further intent for a project that already has one, as its own folder with its own
 ``intent.csv`` (one row: an id derived from the name, the name, the vision statement and the owner) and the five specification files holding only their header
 lines. Nothing else is written: no example solution, no code, no ``esoi.toml``. An existing folder is never overwritten. Without ``apply`` it only reports what it
-would write. The new intent has no parent, so it is its own top-level intent; the link to a solution it serves is recorded later by the Specify loop."""
+would write. A further intent is placed below the first one, whose owner then decides what its owners can't agree on, and the output says so; with ``peer`` it is an equal with no parent
+(``intents.NO_PARENT``). The link to a solution it serves is recorded later by the Specify loop."""
 from __future__ import annotations
 
 import hashlib
@@ -45,7 +46,7 @@ def inside(path: Path, folder: Path) -> bool:
 
 
 def plan(config: Config, name: str, vision: str, owner: str = "", under: Optional[str] = None, apply: bool = False, given_id: str = "",
-         if_missing: bool = False, by: str = "owner", unplaced: bool = False, implements: str = "") -> Tuple[Path, List[str], str, str]:
+         if_missing: bool = False, by: str = "owner", unplaced: bool = False, implements: str = "", peer: bool = False) -> Tuple[Path, List[str], str, str]:
     """``(the new folder, the files written or to write, the id, a note)``; raises ``ValueError`` when the name, vision or place is not usable or the folder exists
     (with ``if_missing`` an intent already held is kept: nothing is written and the note says so)."""
     if not (name or "").strip():
@@ -60,6 +61,8 @@ def plan(config: Config, name: str, vision: str, owner: str = "", under: Optiona
     if unplaced and not held:
         raise ValueError("the holding intent for loose specifications sits under an intent: add the project's first intent before --unplaced")
     first = not held
+    if peer and (implements or unplaced or under):
+        raise ValueError("--peer is an equal of the other intents, with no parent: it goes without --under, --implements and --unplaced")
     parent_note = ""
     if implements:   # an area of a life: the intent is an implementation of a solution of its parent, so it sits in the parent's folder and is placed at once
         from esoi.structure.intent_registry import registry
@@ -100,7 +103,7 @@ def plan(config: Config, name: str, vision: str, owner: str = "", under: Optiona
     if apply:
         folder.mkdir(parents=True, exist_ok=first)
         written_by_person = "" if by == "ai" else ";".join(["name", "vision_statement"] + (["owner"] if (owner or "").strip() else []))
-        write_csv(folder / "intent.csv", columns, [declarations.blank(columns, intent_id=iid, name=name.strip(), vision_statement=vision.strip(), owner=(owner or "").strip(), implements=implements,
+        write_csv(folder / "intent.csv", columns, [declarations.blank(columns, intent_id=iid, name=name.strip(), vision_statement=vision.strip(), owner=(owner or "").strip(), implements=intents.NO_PARENT if peer and not first else implements,
                                                                       human_written_fields=written_by_person)])
         for file, key, entity in FILES:
             from esoi.structure.intent_registry import specs_edit
@@ -108,7 +111,7 @@ def plan(config: Config, name: str, vision: str, owner: str = "", under: Optiona
                 continue
             header = specs_edit.header_for(entity) if entity in specs_edit.TYPES else declarations.table_rows(folder, file, key, template, entity)[0]
             write_csv(folder / file, header, [])
-    placed = ("a holding intent for loose specifications: move them out with `esoi specs move ID --to INTENT`; it implements nothing and is tracked, not a failure" if unplaced and not first else parent_note if parent_note else f"the project's first intent, so its top intent" if first else f"placed in the folder of {top.intent_id if top else 'the structure folder'}, implements nothing yet")
+    placed = ("a holding intent for loose specifications: move them out with `esoi specs move ID --to INTENT`; it implements nothing and is tracked, not a failure" if unplaced and not first else parent_note if parent_note else f"the project's first intent, so its top intent" if first else "an equal of the others, with no parent" if peer else f"placed in the folder of {top.intent_id if top else 'the structure folder'}, implements nothing yet")
     who = ("recorded in human_written_fields: " + ("the words count as the AI's until the owner edits them (an edit by a person adds the field)" if by == "ai" else "the words are the owner's")
            if "human_written_fields" in columns else "this project's intent.csv has no human_written_fields column, so who chose the words is not recorded")
     return folder, written, iid, "; ".join(part for part in (how, placed, who) if part)
@@ -130,9 +133,21 @@ def register_implementation(config: Config, solution_id: str, child_id: str) -> 
     rowedit.write_changes(config, located, changes, "person")
 
 
-def run_cli(config: Config, name: str, vision: str, owner: str, under: Optional[str], apply: bool, say=print, given_id: str = "", if_missing: bool = False, by: str = "owner", unplaced: bool = False, implements: str = "") -> int:
+def below_whom(config: Config, iid: str, folder: Path, apply: bool) -> str:
+    """Whom an intent placed below another answers to, and how to make it an equal instead."""
+    from esoi.structure.intent_registry.place_intent import owners_of
+    above = max((i for i in intents.discover(config) if i.intent_id and i.intent_id != iid and i.folder.resolve() in folder.resolve().parents), key=lambda i: len(i.folder.parts), default=None)
+    if above is None:
+        return "it has no parent"
+    owners = ", ".join(owners_of(above))
+    equal = f"`esoi place {iid} --solution {intents.NO_PARENT} --apply`" if apply else "add --peer"
+    return (f"it is placed below {above.intent_id}: when its own owners can't agree, " + (f"the owner of {above.intent_id} decides ({owners})" if owners else f"an owner of {above.intent_id} would decide")
+            + f". If it is an equal of {above.intent_id} and nobody there should decide for it: {equal}")
+
+
+def run_cli(config: Config, name: str, vision: str, owner: str, under: Optional[str], apply: bool, say=print, given_id: str = "", if_missing: bool = False, by: str = "owner", unplaced: bool = False, implements: str = "", peer: bool = False) -> int:
     try:
-        folder, written, iid, note = plan(config, name or "", vision or "", owner or "", under, apply, given_id or "", if_missing, by, unplaced, implements or "")
+        folder, written, iid, note = plan(config, name or "", vision or "", owner or "", under, apply, given_id or "", if_missing, by, unplaced, implements or "", peer)
     except ValueError as exc:
         say(f"esoi: {exc}")
         return 2
@@ -144,6 +159,12 @@ def run_cli(config: Config, name: str, vision: str, owner: str, under: Optional[
     say(f"{'wrote' if apply else 'would write (add --apply to write)'} the intent {iid} in {folder} ({note}):")
     for line in written:
         say(f"  {line}")
-    if not implements and not unplaced:
+    if apply and str(folder.resolve()) == str(Path(config.structure).resolve()):   # the project's first intent: its pages are written with it, so a new project starts in step
+        from esoi.structure.structure_check.interface import write_docs
+        write_docs(config, say=lambda text: None)
+        say("  and the pages that show them (README.md, SPECS.md)")
+        say("next: `esoi next` asks what gets in the way")
+    elif not implements and not unplaced and not peer:
         say("its link to a solution it serves is recorded later by the Specify loop")
+        say(below_whom(config, iid, folder, apply))
     return 0

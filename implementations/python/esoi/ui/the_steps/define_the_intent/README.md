@@ -22,7 +22,7 @@ Part of [Follow application steps](../README.md)
   - **[Evident next step](../SPECS.md#ideal-followable-process):** Work proceeds well when the next step is evident at every point, including the point to return to when something changes. What is evident is done, and what has to be remembered is what gets omitted.
 - **Used by:** [Follow application steps](../README.md), [Apply the framework](../../../README.md)
 - **Entry call:** No entry declared
-- **Selected implementation:** **[Draft From the Owner's Words, Then Ask](SPECS.md#define-intentdraft-and-ask):** The AI drafts each field from the owner's words, checks the index for an existing intent, and asks the owner to confirm or change one field at a time at the level of the intent.
+- **Selected implementation:** **[Draft from the Owner's Words, with Questions](SPECS.md#define-intentdraft-and-ask):** The AI drafts each field from the owner's words, checks the index for an existing intent, and asks the owner to confirm or change one field at a time at the level of the intent.
 - **Metric:** **[Rate a field against its definition](SPECS.md#metric-for-define-the-intent):** Say how well a value meets its field's definition, part by part, and what to ask for each part that fails.
   - **Formula:** [(measure-field-rating, 0.5), (measure-success-share, 0.5)]
   - **Measured by:**
@@ -33,8 +33,8 @@ Part of [Follow application steps](../README.md)
 
 | Implementation | Result | In use |
 |---|---|---|
-| Draft From the Owner's Words, Then Ask (`draft-and-ask`) | not measured | selected |
-| Start Without a Stated Intent (`do-nothing`) | not measured |  |
+| Draft from the Owner's Words, with Questions (`draft-and-ask`) | not measured | selected |
+| Unstated Intent (`do-nothing`) | not measured |  |
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
@@ -45,8 +45,8 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Draft From the Owner's Words, Then Ask](SPECS.md#define-intentdraft-and-ask)** | `define-intent:draft-and-ask` | The AI drafts each field from the owner's words, checks the index for an existing intent, and asks the owner to confirm or change one field at a time at the level of the intent. | no code yet | selected | none |
-| **[Start Without a Stated Intent](SPECS.md#define-intentdo-nothing)** | `define-intent:do-nothing` | Begin work and let the intent emerge from what is built. | no code yet |  | none |
+| **[Draft from the Owner's Words, with Questions](SPECS.md#define-intentdraft-and-ask)** | `define-intent:draft-and-ask` | The AI drafts each field from the owner's words, checks the index for an existing intent, and asks the owner to confirm or change one field at a time at the level of the intent. | no code yet | selected | none |
+| **[Unstated Intent](SPECS.md#define-intentdo-nothing)** | `define-intent:do-nothing` | Begin work and let the intent emerge from what is built. | no code yet |  | none |
 
 ## Metrics
 

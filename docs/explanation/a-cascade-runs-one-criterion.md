@@ -44,7 +44,7 @@ Each stage was run, and each produced its own leaderboard, so the report had thr
   solution produces (a topic card, not a file entry), and whether a mistake that matters in production would move the number.
 - **No arm is excluded; the metric decides.** Every implementation competes on the one balanced metric and the selection rule (highest wins,
   labelled significant or best guess) applies to all of them. There is no baseline mark. If a trivial arm scores best, the metric lacks a
-  factor (cost, size, efficiency, accessibility): put it into the balanced score. `[balance.<component>.diagnostics.<column>]` lets the
+  factor (cost, size, efficiency, ease of use): put it into the balanced score. `[balance.<component>.diagnostics.<column>]` lets the
   metric declare what degenerate looks like (a `min` and `max` for a column of the result row, or a `name=number` in its details), and rule
   S45 informs when the arm that scores best crosses a bound. It informs; it never excludes.
 
@@ -73,6 +73,6 @@ How to write one: [write a cascade that stays one number](../how-to/write-a-casc
 2. Are the weights and budgets written down, and were they written before the first alternative was scored?
 3. Does every stage report that same number, estimated on more, or more real, cases?
 4. Is each kind of case a source in the one case set, mixed in proportion to real inputs, rather than a stage with a pass test?
-5. Is there a gate that is really a second criterion ("must not regress on X")? If X matters, it belongs in the number.
+5. Is there a gate that is really a second criterion ("must not regress on speed")? If speed matters, it belongs in the number. What must not happen to anyone (a harm, a person shut out, privacy broken) is the other way round: it is a gate and never a weight, because no speed makes up for it ([what a metric includes](what-a-metric-includes.md)).
 6. Do the cases look like the real inputs, and is the unit scored the thing the solution produces?
 7. If a trivial arm (one card per file) won, what factor is missing from the number, and is it declared in `diagnostics`?

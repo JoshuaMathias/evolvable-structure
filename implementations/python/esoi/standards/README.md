@@ -34,10 +34,16 @@ Each arrow points to a solution that uses the outputs of the one it comes from, 
 
 ```mermaid
 flowchart LR
+    accTitle: How the solutions of ESOI Standards connect
+    accDescr: 2 solutions and 1 arrow. Each arrow runs from a solution to one that uses what it gives. The list below the diagram says the same in words.
     s0["Instruct as the author<br/>(instruct-as-author)"]
     s1["Convey framework guidance<br/>(the-standard)"]
     s0 -->|"instruction"| s1
 ```
+
+The same in words:
+
+- Instruct as the author gives instruction to Convey framework guidance
 
 ## Code view
 
@@ -77,6 +83,7 @@ steps_and_explanations = the_standard(author_words, newcomer, intent=intent, new
 - **Used by:** [Weigh metric parts](../optimization/measurement_harness/weighing/README.md), [Design the framework](../README.md), [Provide measuring solutions](../optimization/provide_measuring_solutions/README.md)
 - **Entry call:** `esoi.run("apply-philosophy", ...)`
 - **Selected implementation:** **[Model Judge with the Framework in Its Prompt](apply_philosophy/SPECS.md#apply-philosophymodel-judge):** A cheap pinned model is given the interpretive framework of the call (or one passed in), the solution and the decision, and answers with a judgement and the assumptions it applies, each with how. Assumption ids the framework does not hold are dropped. The judgement is kept under the framework's fingerprint, the decision and the model, so it is not paid for again until an assumption changes. Its upstream operation walks a recorded judgement back through the assumptions applied (with their holders, sources and interpretations) to the framework, and writes the question for the owner, with no model call.
+- **Latest result:** not measured yet
 - **Metric:** **[Measure intent fidelity](apply_philosophy/SPECS.md#metric-for-apply-philosophy):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
   - **Formula:** [(measure-intent-fidelity, 1)]
   - **Measured by:**
@@ -98,6 +105,7 @@ steps_and_explanations = the_standard(author_words, newcomer, intent=intent, new
 - **Used by:** [Convey framework guidance](the_standard/README.md), [Design the framework](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[The Author's SKILL.md](instruct_as_author/SPECS.md#instruct-as-authorauthors-skill-file):** One file, SKILL.md of the author's skill folder, written by the author alone and superseding every AI-written instruction. Every other instruction file (principle files, guides, the public copy in this library, copies in projects) is written or improved by AI from it, and AI proposes changes to SKILL.md as exact wording for the author to accept.
+- **Latest result:** not measured yet
 - **Metric:** **[Measure intent fidelity](instruct_as_author/SPECS.md#metric-for-instruct-as-the-author):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
   - **Formula:** [(measure-intent-fidelity, 1)]
   - **Measured by:**
@@ -122,6 +130,7 @@ steps_and_explanations = the_standard(author_words, newcomer, intent=intent, new
 - **Used by:** [Design the framework](../README.md)
 - **Entry call:** `esoi.run("interpret-philosophy", {'person_layer': None})`
 - **Selected implementation:** **[Judged Merge of a Person's Layer](interpret_philosophy/SPECS.md#interpret-philosophyjudged-merge):** A person's or project's assumptions are laid over the author's. One call to claude-sonnet-5-5 (a foundational judgement: a layer is merged once, kept, and every judgement after it depends on it, so the model is a parameter in the cache key and not the cheapest tier) reads both lists and names which of the author's assumptions each of the person's contradicts. The author's assumption is kept wherever the person states nothing for it, and is dropped only where the person's contradicts it; every assumption of the person's is added with its source. With no layer it returns the author's framework without a call. The decision is kept under the base framework, the layer and the model, so the same layer is judged once.
+- **Latest result:** not measured yet
 - **Metric:** **[Measure intent fidelity](interpret_philosophy/SPECS.md#metric-for-interpret-philosophy):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
   - **Formula:** [(measure-intent-fidelity, 1)]
   - **Measured by:**
@@ -146,12 +155,13 @@ steps_and_explanations = the_standard(author_words, newcomer, intent=intent, new
 - **Used by:** [Design the framework](../README.md)
 - **Entry call:** `esoi.run("the-standard", '.')`
 - **Selected implementation:** **[Documentation by Reader Need](the_standard/SPECS.md#the-standarddocumentation-folder):** Guidance is many short pages of four kinds, by what a reader needs at the moment: tutorials to learn by doing, how-to guides to complete a task, explanation to understand why, and reference to look up. The reference holds the definitions, the principles and the specification template of each type of specification, generated from the author's words whenever they change. A newcomer begins from a small worked example written into their own project, and the how-to guides follow the author's steps.
+- **Latest result:** not measured yet
 - **Metric:** **[Measure application effort](../SPECS.md#metric-for-apply-the-framework):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
-  - **Formula:** No formula is written yet
+  - **Formula:** [(measure-adoption-effort, 1)]
   - **Measured by:**
     - **[Measure application effort](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-adoption-effort):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
 - **Metric:** **[Measure intent fidelity](the_standard/SPECS.md#metric-for-convey-framework-guidance):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
-  - **Formula:** No formula is written yet
+  - **Formula:** [(measure-intent-fidelity, 1)]
   - **Measured by:**
     - **[Measure intent fidelity](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
       - **Parameters:** Owner: the author of ESOI. Specification: the guidance alone, which is what a newcomer reads to begin. Decisions: each newcomer's application of ESOI to an intent, rated by the author on how closely it matches how the author would apply it, divided by the attention spent, each question asked counting as attention. Baseline: newcomers given the best available baseline guidance. Was the solution Guidance sufficiency (measure-docs-and-templates), now only these parameters. Purpose: Ensures a newcomer can apply ESOI as its author would from the guidance alone, with as little of their attention as possible. Approach: Have a newcomer apply the standard from its guidance alone, rate how closely the application matches how its author would apply it, and divide the rating by the attention spent, counting each question asked as attention. Measures of success: The average rating divided by attention over newcomers, above that of newcomers given the best available baseline guidance, and a second rater giving the same rating on a sample of applications. Limitations: A simulated newcomer misreads and asks differently from a person. Each rating is the judgement of ESOI's author or of a delegate, so the metric inherits what they notice. Whether an application goes on to benefit its intent is not seen.

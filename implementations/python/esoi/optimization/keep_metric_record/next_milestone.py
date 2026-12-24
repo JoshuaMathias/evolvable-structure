@@ -323,8 +323,22 @@ def library_registry(loaded, solution_id: str):
         from esoi.structure.intent_registry import config as config_module, registry as registry_module
         found = config_module.load(Path(esoi.__file__).resolve().parent)
         return registry_module.load(found[0] if isinstance(found, tuple) else found)
-    except Exception:   # a package shipped without its repository: the act still names the solution
-        return loaded
+    except Exception:   # an installed package comes without its repository, and carries the specifications of its solutions as files: read from there
+        return shipped_registry(solution_id) or loaded
+
+
+def shipped_registry(solution_id: str):
+    """The solutions the installed package carries beside its code (``solutions.csv`` in each solution's folder), as a registry of the folder that holds ``solution_id``; None when none does."""
+    from pathlib import Path
+    from types import SimpleNamespace
+    import esoi
+    from esoi.structure.intent_registry.tables import read_csv
+    for path in sorted(Path(esoi.__file__).resolve().parent.rglob("solutions.csv")):
+        rows = read_csv(path)
+        if any(r.get("solution_id") == solution_id for r in rows):
+            beside = path.with_name("implementations.csv")
+            return SimpleNamespace(solutions=rows, every_solution=lambda: rows, implementations=read_csv(beside) if beside.is_file() else [])
+    return None
 
 
 HOLDER_TEXT = " Holder: the person answers. A classifier (ESOI_CLASSIFIER), when one is set, only ranks free text into the candidates; ESOI reads none of the words."
@@ -382,6 +396,22 @@ def choose_intent_act(loaded, candidates) -> Dict[str, Any]:
 
 
 LATER = "None of these, I'll decide later"
+
+
+def several_intents_act(config, loaded, several) -> Tuple[Optional[Dict[str, Any]], Any, str]:
+    """``(the act, the intent, why it comes first)`` when nothing says which of several intents comes first: the act asks what the others wait on, then what gets worse if late; once a person
+    answered, no act and the intent they named with their reason. With neither, equals are asked about as before, and an intent with others below it goes on."""
+    from esoi.optimization.keep_metric_record import which_comes_first
+    given = which_comes_first.answers(config, several)
+    asked = which_comes_first.question(several, given)
+    if asked is None:
+        chosen, why = which_comes_first.first(several, given)
+        if chosen is not None or not all(i.is_top for i in several):
+            return None, chosen or several[0], why
+    act = choose_intent_act(loaded, several)
+    if asked:
+        act.update(asked, text=f"{asked['question']} `{asked['command']}` {act['text']}")
+    return act, None, ""
 
 
 def place_intent_act(loaded, intent, by_id: Dict[str, Any]) -> Dict[str, Any]:
@@ -459,9 +489,29 @@ def unavailable_act(config, intent, tree: Dict[str, Any]) -> Optional[Dict[str, 
                         (("override-selection", "Override the selection"), ("accept", "Accept where a run stands"))] if stand else [])}
 
 
+def ways_differ_act(config, intent) -> Optional[Dict[str, Any]]:
+    """The act when two owners of an intent chose different ways for one of its solutions with ``esoi override``: who chose what, and that they have to agree."""
+    from esoi.optimization.leaderboard.selected_implementation import differing, differing_in_words
+    from esoi.structure.intent_registry import rowedit
+    from esoi.structure.intent_registry.lifecycle import lifecycle
+    for sid, found in differing(config).items():
+        at = rowedit.locate(config, sid)
+        if at is None or lifecycle.holder_intent(config, at) != intent.intent_id:
+            continue
+        other, above = found["others"][0], lifecycle.deciders(config, intent.intent_id)[2]
+        asks = f"The owners of {intent.row.get('name') or intent.intent_id} chose different ways for {at.row.get('name') or sid}: {differing_in_words(found)}. They have to agree. What do they decide?"
+        change = f"esoi override {sid} --implementation {other['id']} --why TEXT --by {shlex.quote(other['by'])} --agreed-by {shlex.quote(found['holds']['by'])} --apply"
+        text = (f"{asks} `esoi override {sid} --implementation {other['id']} --why TEXT --by {shlex.quote(other['by'])} --agreed-by {shlex.quote(found['holds']['by'])} --apply` is for {other['id']}, "
+                f"`esoi override {sid} --implementation {found['holds']['id']} --by {shlex.quote(other['by'])} --apply` is to stay with {found['holds']['id']}."
+                + (f" If they can't agree, the owner of the intent above decides, with --by: {', '.join(above)}." if above else ""))
+        return {"kind": "owners-disagree", "scope": "way", "intent": intent.intent_id, "solution": sid, "answers": {o["by"]: o["id"] for o in [found["holds"], *found["others"]]},
+                "decider": {"intent": intent.parent, "owners": above}, "holder": {"type": "", "name": ""}, "question": asks, "command": change, "text": text}
+    return None
+
+
 def owners_disagree_act(config, intent, tree: Dict[str, Any]) -> Optional[Dict[str, Any]]:
-    """The act when two owners of an intent confirmed different solutions for it: it goes to the owner of the parent intent, or says there is none."""
-    from esoi.structure.intent_registry.place_intent import confirmations
+    """The act when two owners of an intent chose different ways (``ways_differ_act``) or confirmed different solutions for it: the latter goes to the owner of the parent intent, or says there is none."""
+    from esoi.structure.intent_registry.place_intent import confirmations, owners_of
     answers = dict(confirmations(config, intent.intent_id))
     placed = (intent.row.get("implements") or "").strip()
     if placed and answers and placed not in answers.values():
@@ -469,19 +519,18 @@ def owners_disagree_act(config, intent, tree: Dict[str, Any]) -> Optional[Dict[s
     from esoi.structure.intent_registry import owner_fields
     open_fields = owner_fields.pending(config, intent.intent_id)
     if len(set(answers.values())) < 2 and not open_fields:
-        return None
+        return ways_differ_act(config, intent)
     parent = tree.get(intent.parent)
     deciders = [o.strip() for o in ((parent.row.get("owner") if parent else "") or "").split(";") if o.strip()]
     if len(set(answers.values())) < 2 and open_fields:
         f = open_fields[0]
         who = ", ".join(f"{w}: {v}" for w, v in sorted(f["proposals"].items()))
-        text = (f"{f['written_by']} wrote {f['spec']}.{f['field']} and another owner proposes a different value ({who}); it goes to the owner of {intent.parent or 'the parent intent'}: "
+        text = (f"{f['written_by'] or 'Someone (no name was recorded)'} wrote {f['spec']}.{f['field']} and another owner proposes a different value ({who}); it goes to the owner of {intent.parent or 'the parent intent'}: "
                 f"{', '.join(deciders) if deciders else 'none is recorded, so the co-owners agree and one of them decides'}. Whoever decides runs "
-                f"`esoi specs set {f['spec']} {f['field']} \"VALUE\" --by NAME --confirm`.")
+                f"`esoi specs set {f['spec']} {f['field']} \"VALUE\" --by NAME --confirm`" + ("." if deciders else f", with `--agreed-by {','.join(owners_of(intent)) or 'NAME,NAME'}` once they agree."))
         return {"kind": "owners-disagree", "scope": "field", "intent": intent.intent_id, "fields": open_fields, "decider": {"intent": intent.parent, "owners": deciders},
                 "holder": {"type": "", "name": ""}, "text": text}
     lines = ", ".join(f"{who}: {sol}" for who, sol in sorted(answers.items()))
-    from esoi.structure.intent_registry.place_intent import owners_of
     owners_here = ", ".join(o for o in owners_of(intent)) if owners_of(intent) else "NAME,NAME"
     if deciders:   # one rule, printed once: the parent intent's owner resolves a recorded disagreement
         rule = (f"The rule: the owner of the parent intent ({parent.row.get('name') or parent.intent_id}: {', '.join(deciders)}) resolves it with "
@@ -496,8 +545,10 @@ def owners_disagree_act(config, intent, tree: Dict[str, Any]) -> Optional[Dict[s
 
 def existing_material(config, intent_id: str) -> List[str]:
     """What exists already for an intent (knowledge items attached to the intent before any solution exists), as the claims."""
+    from esoi.optimization.keep_metric_record.which_comes_first import ASKED
     from esoi.understanding.solution_consideration import knowledge
-    return [str(i.get("claim", "")) for i in knowledge.all_items(config) if intent_id in i.get("solution_ids", []) and not re.search(r" @ \d{4}-\d\d-\d\dT", str(i.get("claim", "")))]   # not the owners' records of placements and field proposals
+    order = tuple(f"{words}:" for words in ASKED.values())   # the answers to which intent comes first are no material of it
+    return [str(i.get("claim", "")) for i in knowledge.all_items(config) if intent_id in i.get("solution_ids", []) and not str(i.get("claim", "")).startswith(order) and not re.search(r" @ \d{4}-\d\d-\d\dT", str(i.get("claim", "")))]   # not the owners' records of placements and field proposals
 
 
 ROUTES = ({"id": "new-intention", "text": "a new intention: its own top-level intent with no parent (`esoi intent add NAME --vision TEXT --apply`)"},
@@ -506,10 +557,14 @@ ROUTES = ({"id": "new-intention", "text": "a new intention: its own top-level in
           {"id": "unmatched", "text": "anything else: one clarifying question, then an unplaced new intention"})
 
 
+NOT_KNOWN_YET = re.compile(r"\b(?:do not|don'?t|dont|not sure|no idea|unsure)\b(?: \w+){0,3}? what (?:(?:i|we)(?:'d)?(?: \w+){0,2} (?:want|wish|like)\b|to do (?:next|with my life)\b)")   # "I don't know what I want", and what follows it
+
+
 def prompt_act(loaded, text: str, config=None, person: str = "") -> Dict[str, Any]:
     """A free-text prompt bound to the entry question as the ``top_of_mind`` answer. Empty, "I don't know" and the like go straight to Life Design. Anything else becomes the ``interpret-request`` act: the
     candidates (the person's open acts, the intents and solutions, `esoi find`, `esoi learn`, a new intention), each with an id and its exact command, and the holder named: the classifier the caller configured
-    (ESOI_CLASSIFIER, refused when paid and not approved) or the person. Nothing here reads the words."""
+    (ESOI_CLASSIFIER, refused when paid and not approved) or the person. Nothing here reads the words, except that someone who says they don't know what they want is not asked to name it: they
+    are told what to notice and whom to ask (``notice-first``)."""
     import os
     entry = entry_act(loaded)
     said = " ".join((text or "").split())
@@ -518,6 +573,11 @@ def prompt_act(loaded, text: str, config=None, person: str = "") -> Dict[str, An
     if unknown:
         return {"kind": "entry-routed", "route": "life-design", **base, "holder": {"type": "", "name": ""}, "applies_next": entry["default"],
                 "text": f"your answer to \"{entry['question']}\" was empty or not known, so the route is Life Design: apply Specify an integrated self ({entry['default']})." + HOLDER_TEXT}
+    if NOT_KNOWN_YET.search(said.lower().replace("’", "'")):
+        command = 'esoi next --prompt "WHAT YOU NOTICED"'
+        question = ("That is fine, and nothing needs a name yet. For two weeks, write down each evening what you looked forward to and what you put off. Ask two people whose days draw you what an ordinary day is like, "
+                    "and what they gave up for it. Then try the smallest piece of it for a day. When a sentence about what you want comes by itself, come back with it.")
+        return {"kind": "entry-routed", "route": "notice-first", **base, "question": question, "command": command, "holder": {"type": "", "name": ""}, "text": f"{question} `{command}`"}
     classifier = os.environ.get("ESOI_CLASSIFIER", "").strip()
     holder = {"type": "ai", "name": classifier} if classifier else {"type": "human", "name": person or "the person asking"}
     choices: List[Dict[str, Any]] = []
@@ -677,18 +737,18 @@ def flow_outcome_act(config, intent_id: str) -> Optional[Dict[str, Any]]:
                 + ("Give the step an `estimate` and a solution that reports its usage, or drop the cap." if outcome == "budget-unmeasurable" else
                    f"If the spend is approved, run `esoi run-flow {intent_id} --apply --paid-ok`; otherwise lower the scope or ask the owner."))
         choices = [{"id": "approve-spend" if outcome == "paid-refused" else "fix-cap", "label": "Approve the spend" if outcome == "paid-refused" else "Fix the cap", "command": f"esoi run-flow {intent_id} --apply --paid-ok" if outcome == "paid-refused" else None},
-                   {"id": "ask-owner", "label": "Ask the owner", "command": f"esoi defer ACT_ID --person KEY --until YYYY-MM-DD --why \"asked the owner about {sid}\""}]
+                   {"id": "ask-owner", "label": "Ask the owner", "command": f"esoi defer ACT_ID --person KEY --until YYYY-MM-DD --why \"asked the owner about {intent_id}\""}]
     elif outcome == "budget-out":
         resume_cap = int(record.get("spent", {}).get("calls", 0) or 0) + max(len(left), 1)   # a number that finishes the remaining calls: what was spent plus what is left
         text = (f"the flow of {intent_id} stopped: budget out ({record.get('why')}). Done: {', '.join(done) or 'nothing'}; remaining: {', '.join(left) or 'nothing'}; spent: {spent}. "
                 f"Choose: raise the cap and resume (`esoi run-flow {intent_id} --apply --budget calls={resume_cap}`: it continues at the first call whose input changed, the calls done are not repeated), "
-                f"or lower the scope (edit the steps in flow.json, or run less), or ask the owner.")
+                f"or lower the scope (edit the steps of the flow, or run less), or ask the owner.")
         choices = [{"id": "resume", "label": "Raise the cap and resume", "command": f"esoi run-flow {intent_id} --apply --budget calls={resume_cap}"},
                    {"id": "lower-scope", "label": "Lower the scope", "command": f"esoi run-flow {intent_id}"}, {"id": "ask-owner", "label": "Ask the owner", "command": f"esoi next {intent_id}"}]
     else:
         loop = next((lp for lp in record.get("loops", []) if lp.get("stopped") == "limit-reached"), {})
         text = (f"the flow of {intent_id} stopped at a loop limit: `{loop.get('stopping_rule')}` was not met after {loop.get('iterations')} iteration(s). The owner decides: accept where it stands, "
-                f"raise the maximum in flow.json, or change the rule. Done: {', '.join(done) or 'nothing'}. To accept where it stands: `esoi accept {intent_id} --why TEXT --by NAME --apply`.")
+                f"raise the maximum in the flow, or change the rule. Done: {', '.join(done) or 'nothing'}. To accept where it stands: `esoi accept {intent_id} --why TEXT --by NAME --apply`.")
         step = (record.get("pause") or {}).get("step") or loop.get("step") or "STEP"
         choices = [{"id": "continue", "label": "Go on, up to twice the limit", "command": f"esoi run-flow {intent_id} --answer {step}=continue --apply"},
                    {"id": "stop", "label": "Accept where it stands and go on past the loop", "command": f"esoi run-flow {intent_id} --answer {step}=stop --apply"},
@@ -716,9 +776,10 @@ def resolve(config, argument: str) -> Tuple[str, Any, Any]:
     if not argument:
         from esoi.understanding.solution_consideration.knowledge import archived_ids
         retired = archived_ids(config)
-        parentless = [i for i in found if i.intent_id and i.is_top and i.intent_id not in retired and not (i.row.get("implements") or "").strip() and not (i.row.get("archived") or "").strip()]   # no folder parent and no solution it implements
-        if len(parentless) > 1:   # several intents with no parent: none is picked for the person
-            return "choose", parentless, loaded
+        from esoi.optimization.keep_metric_record import which_comes_first
+        several = which_comes_first.candidates(config, loaded, found, retired)
+        if len(several) > 1:   # several intents that nothing connects: none is picked for the person
+            return "choose", several, loaded
         top = next((i for i in found if i.is_top and i.intent_id), None) or next((i for i in found if i.intent_id), None)   # an empty top intent leaves its children as the intents there are
         return ("intent", top, loaded) if top else ("entry", None, loaded)
     metric = next((m for m in loaded.metrics if m.get("metric_id") == argument), None)
@@ -845,7 +906,7 @@ def render(loaded, result: Dict[str, Any]) -> List[str]:
     if result["kind"] in ("entry", "choose-intent", "entry-routed"):
         return [result["act"]["text"]]
     if result["kind"] == "solution":
-        if result.get("act") and (not result.get("milestone") or result["act"]["kind"] in ("form-metric", "recover", "advance-solution", "review-after-change", "write-code", "owner-unavailable", "specify-metric-field")):
+        if result.get("act") and (not result.get("milestone") or result["act"]["kind"] in ("form-metric", "recover", "advance-solution", "review-after-change", "write-code", "owner-unavailable", "specify-metric-field", "harm-in-use")):
             return [result["act"]["text"]]
         if not result.get("milestone"):
             return [f"{result['solution_id']}: no milestone left to work on (every one is met or archived, or none is written)"]
@@ -858,7 +919,7 @@ def render(loaded, result: Dict[str, Any]) -> List[str]:
         out.append("")
     elif result.get("has_container"):
         out += ["(the containing solution has no milestone left to inform priorities)", ""]
-    if result.get("act") and result["act"]["kind"] in ("place-intent", "owners-disagree", "specify-field", "specify-loop-complete", "recover", "resume-or-lower-scope", "limit-reached", "budget-unmeasurable", "paid-refused", "owner-unavailable", "advance-solution", "review-after-change", "write-code"):
+    if result.get("act") and result["act"]["kind"] in ("harm-in-use", "place-intent", "owners-disagree", "specify-field", "specify-loop-complete", "recover", "resume-or-lower-scope", "limit-reached", "budget-unmeasurable", "paid-refused", "owner-unavailable", "advance-solution", "review-after-change", "write-code"):
         return out + [f"Intent: {result['intent_name']}", "", result["act"]["text"]]
     if result.get("act"):
         return out + [f"Intent: {result['intent_name']}", "", f"Next act: {result['act']['text']}"] + unplaced_line(result)
@@ -933,11 +994,12 @@ def also_lines(config, loaded, ident: str, row: Optional[Dict[str, str]], person
             except Exception:
                 component = arm = ""
         from esoi.optimization.leaderboard.selected_implementation import selected_implementation as one_answer
-        official_id = (one_answer(config, ident, loaded) or {}).get("id", "")
+        now = one_answer(config, ident, loaded) or {}
+        measured_as = next((i for i in (now.get("id", ""), now.get("arm", "")) if i and i in results_log.all_results(config.results_path).get(component, {})), "")   # the selected one's own results, else those of the arm that measures it
         if component:
             latest = {i: rows[-1] for i, rows in results_log.all_results(config.results_path).get(component, {}).items()}
             if latest:
-                out.append({"id": "results", "text": f"recorded results of {component}: " + ", ".join(f"{i} {r.get('passed')}/{r.get('cases')}" + (" (selected)" if i == official_id else "") for i, r in sorted(latest.items())) + ";", "command": f"esoi leaderboard"})
+                out.append({"id": "results", "text": f"recorded results of {component}: " + ", ".join(f"{i} {r.get('passed')}/{r.get('cases')}" + (" (selected)" if i == measured_as else "") for i, r in sorted(latest.items())) + ";", "command": f"esoi leaderboard"})
         listed = [t for t in (row.get("implementations") or "").split(";") if t.strip()]
         owner = next((i for i in intents.discover(config) if i.intent_id == row.get("intent_id")), None)
         owners = owners_of(owner) if owner else []
@@ -948,16 +1010,16 @@ def also_lines(config, loaded, ident: str, row: Optional[Dict[str, str]], person
         if failing:   # a run just failed: recover first, and no advice to change the selection until it is understood
             out.append({"id": "recover-first", "text": f"{describe(official, ident) if official else ident}. The last run of {ident} failed ({failing[-1]['error'].splitlines()[0][:90]}); recover first, before any change of the selection: `esoi next {ident}` shows retry, see the failure and roll back"})
         if official and component and not failing:   # the selected implementation's own latest run failed cases: look at those first
-            mine = (results_log.all_results(config.results_path).get(component, {}).get(official["id"]) or [None])[-1]
+            mine = (results_log.all_results(config.results_path).get(component, {}).get(measured_as) or [None])[-1]
             if mine and int(mine.get("passed") or 0) < int(mine.get("cases") or 0):
                 failing = [{"error": f"{official['id']} passed {mine.get('passed')} of {mine.get('cases')} cases"}]
-                out.append({"id": "recover-first", "text": f"{describe(official, ident)}. Its latest run failed cases ({mine.get('passed')}/{mine.get('cases')}); look at those before changing the selection: `esoi run {component} --impl {official['id']} --failed`"})
+                out.append({"id": "recover-first", "text": f"{describe(official, ident)}. Its latest run failed cases ({mine.get('passed')}/{mine.get('cases')}); look at those before changing the selection: `esoi run {component} --impl {measured_as} --failed`"})
         if official and len(listed) >= 2:   # printed after the recover block, not hidden by it (only an away owner drops them)
             others = [n for n in [t.split("/")[-1].split(":")[-1].rsplit(".", 1)[0] for t in listed] if n != official["id"]]
             if official["source"] == "override":
                 out.append({"id": "override-selection", "text": describe(official, ident) + "; the owner can choose another, with why recorded (a dry run first):", "command": f"esoi override {ident} --implementation {others[0] if others else 'NAME'} --why TEXT --apply"})
             else:
-                default = (f"it is the metric's leader" if official["source"] == "metric" else "nothing is measured yet: measure first")
+                default = ("it is the metric's leader" if official["leads"] else f"{official['prefers']} is ahead in the results, and `esoi select --promote` says whether that is enough to switch" if official["prefers"] else "nothing is measured yet: measure first")
                 measure = f"`esoi run {component or 'COMPONENT'} --impl {others[0] if others else 'NAME'} --record`"
                 metric_name = (row.get("authoritative_metric_id") or (row.get("metric_ids") or "").split(";")[0] or "none yet").strip()
                 out.append({"id": "decide", "text": f"(solution: override-a-selection; metric: {metric_name}) {describe(official, ident)}. Recommended default: keep it ({default}). Or choose another with the reason recorded, or measure one more ({measure}):", "command": f"esoi override {ident} --implementation {others[0] if others else 'NAME'} --why TEXT --apply"})
@@ -988,24 +1050,23 @@ def also_lines(config, loaded, ident: str, row: Optional[Dict[str, str]], person
         family = [i for i in intents_module.discover(config) if i.intent_id and (i.intent_id == scope or i.parent == scope)]
         tree_all = {i.intent_id: i for i in intents_module.discover(config) if i.intent_id}
         acts_here = {i.intent_id: owners_disagree_act(config, i, tree_all) for i in family}
-        placement = [k for k, a in acts_here.items() if a and a.get("scope") != "field"]   # a line only for what actually disagrees, in the words of one rule
+        placement = [k for k, a in acts_here.items() if a and not a.get("scope")]   # a line only for what actually disagrees, in the words of one rule
         fields = [k for k, a in acts_here.items() if a and a.get("scope") == "field"]
         rule = "the owner of the parent intent resolves it (with no parent owner the co-owners agree and one of them decides)"
+        if ways := [a for a in acts_here.values() if a and a.get("scope") == "way"]:
+            out.append({"id": "way-conflict", "text": ways[0]["text"], "command": f"esoi next {ways[0]['intent']}"})
         if placement:
             out.append({"id": "owner-conflict", "text": f"the owners of {', '.join(placement)} answered a placement differently: `esoi next {placement[0]}` returns it; {rule} with `esoi place INTENT --solution ID --replace --by NAME --apply`; `esoi place INTENT --show` lists each owner's answer:", "command": f"esoi place {placement[0]} --show"})
         if fields:
             out.append({"id": "field-conflict", "text": f"the owners of {', '.join(fields)} answered a field differently: `esoi next {fields[0]}` returns it; {rule} with `esoi specs set ID FIELD TEXT --by NAME --confirm`; `esoi disagree ID` lists each answer:", "command": f"esoi next {fields[0]}"})
-        if not (held.folder / "flow.json").is_file():
-            out.append({"id": "flow-new", "text": f"a flow of steps with conditions and loops, pauses for a person and a model's judgments, is written as data: `esoi flow new {scope}` writes a valid starter flow.json (`--template loop` one with a conditional loop, `--template converge` the converge flow), `esoi learn flows` prints the grammar, `esoi run-flow {scope}` runs it:", "command": f"esoi flow new {scope}"})
-        if (held.folder / "flow.json").is_file():
-            try:   # N: the flow's own calls cap, else the number of steps that make a call
-                import json as _json
-                from esoi.runtime.run_a_solution_flow import flow_run as _flow_run
-                _flow = _json.loads((held.folder / "flow.json").read_text(encoding="utf-8"))
-                calls_n = int((_flow.get("budget") or {}).get("calls") or sum(1 for st in _flow_run.all_steps(_flow.get("steps", [])) if "call" in st or "ask_model" in st) or 1)
-            except Exception:
-                calls_n = 1
-            out.append({"id": "run-flow", "text": f"{scope} has a flow (flow.json); a run stops at its budget, and `--budget` replaces the flow's own cap for one run, and `--simulate-calls` shows where a cap would stop it with no model arm set:", "command": f"esoi run-flow {scope} --apply --budget calls={calls_n}"})
+        from esoi.runtime.run_a_solution_flow.flow_text import all_steps, flow_file, flow_of
+        written = flow_file(held.folder)
+        if written is None:
+            out.append({"id": "flow-new", "text": f"steps with conditions and loops, pauses for a person and a model's judgments, are a flow: `esoi flow new {scope}` writes a starter function in flow.py (`--template loop` one with a conditional loop, `--template converge` the converge flow), `esoi learn flows` explains how one is written, `esoi run-flow {scope}` runs it:", "command": f"esoi flow new {scope}"})
+        else:
+            flow = flow_of(config, scope)[0] or {}   # N: the flow's own calls cap, else the number of steps that make a call
+            calls_n = int((flow.get("budget") or {}).get("calls") or sum("call" in st or "ask_model" in st for st in all_steps(flow.get("steps", []))) or 1)
+            out.append({"id": "run-flow", "text": f"{scope} has a flow ({written.name}); a run stops at its budget, and `--budget` replaces the flow's own cap for one run, and `--simulate-calls` shows where a cap would stop it with no model arm set:", "command": f"esoi run-flow {scope} --apply --budget calls={calls_n}"})
     from esoi.structure.intent_registry import corrections
     from esoi.structure.intent_registry.review_the_impact_of_a_change import trace
     watched = [ident] + [t for col in ("problem_ids", "ideal_ids") for t in ((row or {}).get(col) or "").split(";") if t.strip()]
@@ -1063,8 +1124,62 @@ def say_also_id(config, ident: str, as_json: bool, say) -> None:
         say("(no component has cases here: `esoi specs add INTENT metric ...` scaffolds a cases file)")
 
 
+NOBODY_NAMED = "anonymous"   # whose record keeps the words when no --person is given; no caller can use it as a key
+
+
+def intents_there(config) -> List[str]:
+    from esoi.structure.intent_registry import intents
+    return sorted(i.intent_id for i in intents.discover(config) if i.intent_id)
+
+
+def keep_said(config, person: str, prompt: str) -> str:
+    """Save an answer to the first question at once, and say where, or say that it isn't saved."""
+    from esoi.structure.intent_registry.record_the_latest_interaction import interactions
+    said = " ".join(prompt.split())
+    if not said:
+        return ""
+    key = person if interactions.resolved(person) else NOBODY_NAMED
+    try:
+        store = interactions.store_for(config)
+        record = store.load(key)
+        record["said"] = {"text": said, "when": interactions.now(), "intents": intents_there(config)}
+        record["revision"] += 1
+        store.save(key, record)
+        return "Your words are saved" + (f" in {(store.folder / f'{key}.json').relative_to(config.root).as_posix()}." if isinstance(store, interactions.FileStore) else ".")
+    except (OSError, ValueError) as error:
+        return f"Your words are not saved ({error}), so keep them yourself."
+
+
+def said_and_open(config, person: str) -> str:
+    """What was answered to the first question and led to no intent yet; blank once an intent was added since."""
+    from esoi.structure.intent_registry.record_the_latest_interaction import interactions
+    try:
+        said = interactions.store_for(config).load(person if interactions.resolved(person) else NOBODY_NAMED).get("said") or {}
+    except (OSError, ValueError):
+        return ""
+    return said.get("text", "") if said and set(intents_there(config)) <= set(said.get("intents", [])) else ""
+
+
+def next_priority(config, argument: str = "") -> Dict[str, Any]:
+    """The answer of ``esoi next`` as data, for a caller in code: the next unmet milestone and the act toward it. Nothing is recorded for anyone."""
+    out: List[str] = []
+    run_cli(config, argument, True, say=out.append, keep=False, brief=True)   # the step itself: what else could be done is `esoi next --all`
+    try:
+        return json.loads(out[-1]) if out else {}
+    except ValueError:
+        return {"error": out[-1]}
+
+
 def run_cli(config, argument: str = "", as_json: bool = False, all_solutions: bool = False, today: Optional[datetime.date] = None, say=print,
-            prompt: Optional[str] = None, person: str = "", focus: str = "") -> int:
+            prompt: Optional[str] = None, person: str = "", focus: str = "", brief: bool = False, rules: bool = False, keep: bool = True) -> int:
+    """Print the full answer, or with ``brief`` only its one step in plain words (``next_step``). In a project without code the full answer is in plain words too, unless ``rules`` asks for the rest."""
+    from esoi.structure.intent_registry import lost_files
+    from esoi.optimization.keep_metric_record import specify_acts
+    if brief and (gone := lost_files.lost(config)):   # nothing else can be judged while a file is missing
+        say(f"{gone[0].path} is {'missing' if gone[0].missing else 'empty'}, and other files still refer to what it held. Bring it back first.")
+        say(f"  git restore {gone[0].path}")
+        say("Without version control: put back your last copy of the file. If there is none, `esoi specs sync --start-over` writes what the code still knows.")
+        return 0
     first_entry = False
     if focus and not argument:   # a focus scopes `next` to that solution or intent, whoever asks, and says so
         argument = focus
@@ -1075,7 +1190,7 @@ def run_cli(config, argument: str = "", as_json: bool = False, all_solutions: bo
         record = interactions.store_for(config).load(person)
         from esoi.structure.intent_registry import intents as intents_module
         from esoi.structure.intent_registry.place_intent import owners_of
-        owns = any(person in owners_of(i) for i in intents_module.discover(config))   # a person who already owns an intent has begun: no entry question
+        owns = any(i.intent_id and (not owners_of(i) or person in owners_of(i)) for i in intents_module.discover(config))   # a person who owns an intent, or finds one nobody else is named for, has begun: no entry question
         first_entry = not argument and not focus and not record.get("entry_asked") and prompt is None and not owns   # a person with nothing recorded is asked the entry question once
         argument = argument or focus or record.get("focus", "")
     if argument in ("label-cases", "results", "override-selection", "recheck-dependents"):   # the ids an `Also` line names: what each does, with the exact commands
@@ -1089,15 +1204,33 @@ def run_cli(config, argument: str = "", as_json: bool = False, all_solutions: bo
         record["entry_asked"] = interactions.now()
         record["revision"] += 1
         store.save(person, record)
+    said_before, saved = said_and_open(config, person), ""
+    if prompt is not None:   # what was typed is kept before anything is made of it
+        saved = keep_said(config, person, prompt)
+    elif kind == "entry" and said_before:   # they answered the first question already: go on from there
+        prompt = said_before
     if prompt is not None:   # a prompt sent with nothing else is the answer to the entry question
         result = {"kind": "entry-routed", "act": prompt_act(loaded, prompt, config, person)}
+        if brief:
+            from esoi.optimization.keep_metric_record import next_step
+            from esoi.structure.intent_registry import intents as intents_here
+            told = next_step.lines(result, "", any(i.intent_id for i in intents_here.discover(config)))
+            for line in told[:-1] + [f"{told[-1]} {saved}".rstrip()]:
+                say(line)
+            return 0
+        if saved:
+            result["saved"] = saved
         say(json.dumps(result, indent=1, ensure_ascii=False) if as_json else result["act"]["text"])
         return 0
     if kind == "error":
         say(f"esoi next: {subject}")
         return 0 if (" is a " in subject or " is an " in subject) and "`esoi next` takes" in subject else 2   # a problem or an ideal id is answered (what to run), not an error
+    comes_first = ""
     if kind == "choose":
-        result: Dict[str, Any] = {"kind": "choose-intent", "act": choose_intent_act(loaded, subject)}
+        asks, chosen_first, comes_first = several_intents_act(config, loaded, subject)
+        kind, subject = ("choose", subject) if asks else ("intent", chosen_first)
+    if kind == "choose":
+        result: Dict[str, Any] = {"kind": "choose-intent", "act": asks}
     elif kind == "entry":
         result = {"kind": "entry", "act": entry_act(loaded)}
         from esoi.structure.intent_registry.import_existing_material import import_material
@@ -1118,41 +1251,43 @@ def run_cli(config, argument: str = "", as_json: bool = False, all_solutions: bo
                   "down": descend(config, loaded, tree, subject.get("solution_id", ""), today)}
         holder_intent = tree_by_id = next((i for i in tree if i.intent_id == subject.get("intent_id", "")), None)
         gone_act = unavailable_act(config, holder_intent, {i.intent_id: i for i in tree}) if holder_intent is not None else None   # away applies to every act of that owner's intent, a solution's too
-        from esoi.optimization.leaderboard.selected_implementation import selected_implementation as chosen_now
+        from esoi.optimization.leaderboard.selected_implementation import in_words, selected_implementation as chosen_now
         pending = chosen_now(config, subject.get("solution_id", ""), loaded)
         if gone_act:
             result["act"] = gone_act
-        elif pending and pending["source"] == "override" and pending["note"] and pending["runs"] != pending["id"]:   # the owner chose an implementation nothing runs yet: writing it is the act
+        elif pending and pending["source"] == "override" and pending["note"] and pending["runs"] != pending["id"] and not in_words(config, subject.get("solution_id", ""), pending["id"], loaded):   # the owner chose an implementation nothing runs yet: writing it is the act
             result["act"] = {"kind": "write-code", "solution": subject.get("solution_id", ""), "implementation": pending["id"], "command": (f"edit {pending['stub']}" if pending.get("stub") else f"esoi new implementation {subject.get('solution_id', '')} {pending['id']} --apply"),
                              "holder": {"type": "", "name": ""},
-                             "text": (f"the owner selected {pending['id']} for {subject.get('solution_id', '')}; its code exists in {pending['arm_file']} as a measured arm, but the code does not declare it, so a call runs {pending['runs'] or 'nothing'}: "
+                             "text": (f"the owner selected {pending['id']} for {subject.get('solution_id', '')}; its code exists in {pending['arm_file']} as a measured arm, but the code does not declare it, so {'a call runs ' + pending['runs'] if pending['runs'] else 'a call fails'}: "
                                       f"declare it with `@implementation(\"{subject.get('solution_id', '')}\", \"{pending['id']}\")` where it lives, then `esoi specs sync` writes the specifications. A selection not yet declared is a pending build, not a contradiction."
                                       if pending.get("arm_file") else
-                                      f"the owner selected {pending['id']} for {subject.get('solution_id', '')}, and its code is only the stub in {pending['stub']} (the code runs {pending['runs'] or 'nothing'}): write the code there, then `esoi run COMPONENT --impl {pending['id']} --record`. A selection whose code is a stub is a pending build, not a contradiction."
+                                      f"the owner selected {pending['id']} for {subject.get('solution_id', '')}, and its code is only the stub in {pending['stub']} ({'a call runs ' + pending['runs'] if pending['runs'] else 'a call fails until then'}): write the code there, then `esoi run COMPONENT --impl {pending['id']} --record`. A selection whose code is a stub is a pending build, not a contradiction."
                                       if pending.get("stub") else
-                                      f"the owner selected {pending['id']} for {subject.get('solution_id', '')} and no code runs it yet (the code runs {pending['runs'] or 'nothing'}): write the code for {pending['id']}. "
+                                      f"the owner selected {pending['id']} for {subject.get('solution_id', '')} and no code runs it yet ({'a call runs ' + pending['runs'] if pending['runs'] else 'a call fails until then'}): write the code for {pending['id']}. "
                                       f"`esoi new implementation {subject.get('solution_id', '')} {pending['id']} --apply` scaffolds it (a dry run without --apply), then `esoi run COMPONENT --impl {pending['id']} --record`. A selection without code is a pending build, not a contradiction.")}
         elif recovery := recovery_act(config, loaded, [subject.get("solution_id", "")]):
             result["act"] = recovery
         elif review := review_act(config, subject.get("solution_id", "")):
             result["act"] = review
-        elif (found is None or found["act"].get("kind") in ("migrate", "translate")) and (problem_act := __import__("esoi.optimization.keep_metric_record.specify_acts", fromlist=["x"]).add_problem_act(loaded, subject)):
+        elif brief and not config.has_code and (tries := specify_acts.go_and_try_act(config, loaded, subject)):   # two ways and a sign: the empty fields wait for --all
+            result["act"] = tries
+        elif (found is None or found["act"].get("kind") in ("migrate", "translate")) and (problem_act := specify_acts.add_problem_act(loaded, subject)):
             result["act"] = problem_act
         elif (row_metric := (subject.get("purpose") or "").strip() and (subject.get("approach") or "").strip() and not (subject.get("metric_ids") or "").strip() and
-              __import__("esoi.optimization.keep_metric_record.specify_acts", fromlist=["x"]).form_metric_act(config, loaded, subject)):   # the fields it needs exist: the metric comes before the milestones
+              specify_acts.form_metric_act(config, loaded, subject)):   # the fields it needs exist: the metric comes before the milestones
             result["act"] = row_metric
         elif (metric_gap := not (subject.get("milestones") or "").strip() and (subject.get("purpose") or "").strip() and (subject.get("approach") or "").strip() and   # a new solution: milestones come after its metric
-              __import__("esoi.optimization.keep_metric_record.specify_acts", fromlist=["x"]).metric_field_act(config, loaded, subject)):   # its metric exists but is not filled in
+              specify_acts.metric_field_act(config, loaded, subject)):   # its metric exists but is not filled in
             result["act"] = metric_gap
-        elif found is not None and (advance := __import__("esoi.optimization.keep_metric_record.specify_acts", fromlist=["x"]).advance_act(config, loaded, subject, found.get("act"))):
+        elif found is not None and (advance := specify_acts.advance_act(config, loaded, subject, found.get("act"))):
             result["act"] = advance
         elif found is None or found["act"].get("kind") in ("migrate", "translate"):   # nothing actionable toward a milestone: what is missing comes first
-            from esoi.optimization.keep_metric_record import specify_acts
             if found is None and (gap := specify_acts.solution_gap_act(subject)):
                 result["act"] = gap
             elif metric_act := specify_acts.form_metric_act(config, loaded, subject):
                 result["act"] = metric_act
-        result["also"] = capped(also_for(config, loaded, subject.get("solution_id", ""), subject, person), subject.get("solution_id", ""), all_solutions)
+        if not brief:
+            result["also"] = capped(also_for(config, loaded, subject.get("solution_id", ""), subject, person), subject.get("solution_id", ""), all_solutions or as_json)
     elif kind == "milestone":
         result = milestone_result(config, loaded, subject, today)
     else:
@@ -1176,27 +1311,35 @@ def run_cli(config, argument: str = "", as_json: bool = False, all_solutions: bo
             result["act"] = review
         elif disagree:
             result["act"] = disagree
-        elif subject in unplaced or (subject.intent_id in tree and tree[subject.intent_id] in unplaced):
+        elif (subject in unplaced or (subject.intent_id in tree and tree[subject.intent_id] in unplaced)) and not (brief and not intent_solutions(loaded, subject.parent)):   # with nothing to connect it to yet, its own first line comes before
             result["act"] = place_intent_act(loaded, tree[subject.intent_id], tree)
         elif unplaced and subject.is_top:
             result["unplaced"] = [{"intent_id": i.intent_id, "name": i.row.get("name", "") or "(unnamed)"} for i in unplaced if i.parent == subject.intent_id]
         nexts = result.get("next") or []
         if "act" not in result and (not nexts or nexts[0]["act"].get("kind") in ("migrate", "translate")):
-            from esoi.optimization.keep_metric_record import specify_acts
-            if step := specify_acts.specify_field_act(config, subject):   # a specification of the intent still has something missing
+            if (step := specify_acts.first_draft_act(config, loaded, subject, brief)) and step["kind"] != "draft-types":   # one line of each first, the details after
+                result["act"] = step
+            elif step:
+                pass   # a type has no specification yet: said below, with what exists already
+            elif step := specify_acts.specify_field_act(config, subject):   # a specification of the intent still has something missing
                 result["act"] = step
             elif not first_missing_type(loaded, subject.intent_id)[0] and not (nexts and nexts[0]["act"].get("kind") not in ("migrate", "translate")):
                 result["act"] = specify_acts.loop_complete_act(config, subject)
-        result["also"] = also_for(config, loaded, subject.intent_id, None, person)
-        if subject.is_top:   # the findings of `esoi check` that have a correcting step: one fix-finding act per rule code
+        result["also"] = [] if brief else also_for(config, loaded, subject.intent_id, None, person)
+        if subject.is_top and not brief:   # the findings of `esoi check` that have a correcting step: one fix-finding act per rule code
             from esoi.structure.structure_check import check as check_module
             for item in check_module.fix_acts(config):
                 result["also"].append({"id": item["id"], "text": f"{item['text']} Or override it as the owner: `{item['override']}`.", "command": item["command"]})
-        result["also"] = capped(result["also"], subject.intent_id, all_solutions)
+        result["also"] = capped(result["also"], subject.intent_id, all_solutions or as_json)
         missing, have = first_missing_type(loaded, subject.intent_id)
         if "act" not in result and missing and (have == 0 or not result["next"]):   # with solutions that have milestones the next milestone is the act, as before
             result["act"] = specify_first_type_act(loaded, missing, have)
 
+    from esoi.optimization.leaderboard.noted_standing import harms_in_use
+    if isinstance(result, dict) and (harms := harms_in_use(config, loaded)):   # what hurt someone while the way in use was used comes before any other act
+        first_harm = harms[0]
+        result["act"] = {"kind": "harm-in-use", "solution": first_harm.solution_id, "question": first_harm.text, "command": first_harm.keep, "holder": {"type": "person", "name": first_harm.owners}, "text": "\n".join(h.text for h in harms),
+                         "choices": [{"id": "keep", "label": "Keep it, saying why", "command": first_harm.keep}, {"id": "another", "label": "Stop it and use another way", "command": first_harm.stop}]}
     if isinstance(result, dict) and kind == "solution":   # the top-level kind says what comes first: the act, or an open recovery, not only that a solution was asked about
         first = (result.get("act") or {}).get("kind") or ("recover-first" if any(i["id"].startswith("recover") for i in result.get("also", [])) else "")
         if first:
@@ -1215,18 +1358,19 @@ def run_cli(config, argument: str = "", as_json: bool = False, all_solutions: bo
         offered["act_id"], offered["choice_ids"] = entry["id"], interactions.choice_ids(offered)
         if isinstance(offered.get("text"), str):
             offered["text"] += f"\nAct {entry['id']}: answer with `esoi reply --person {shlex.quote(person)} --act {entry['id']} --choice ID --apply` (choices: {', '.join(offered['choice_ids'])})."
-    if not person and isinstance(result, dict) and (given := act_of(result)) and given.get("kind") == "owner-unavailable" and (given.get("holder") or {}).get("name"):   # the act goes to the stand-in: recorded for them, with its id
+    if keep and not person and isinstance(result, dict) and (given := act_of(result)) and given.get("kind") == "owner-unavailable" and (given.get("holder") or {}).get("name"):   # the act goes to the stand-in: recorded for them, with its id
         from esoi.structure.intent_registry.record_the_latest_interaction import interactions as _interactions
         scope_id = given.get("intent", "") or "overall"
         entry = _interactions.offer(config, given["holder"]["name"], scope_id, given)
         given["act_id"] = entry["id"]
         given["text"] += f" Act {entry['id']}: {given['holder']['name']} answers or defers it with `esoi defer {entry['id']} --person {shlex.quote(given['holder']['name'])} --until YYYY-MM-DD --why TEXT`; `esoi pending --person {shlex.quote(given['holder']['name'])}` lists it."
     if not person and isinstance(result, dict) and (shown := act_of(result)) and shown.get("kind") in ("waiting-for-person", "owners-disagree", "review-after-change", "owner-unavailable") and isinstance(shown.get("text"), str):
-        shown["text"] += " (Not recorded for anyone: `esoi next --person KEY` records it, lists it under `esoi pending --person KEY` and lets that person `esoi defer` it.)"
+        shown["text"] += " (Not recorded for anyone: `esoi next --person KEY` records it, lists it under `esoi pending --person KEY` and lets that person put it off with `esoi defer ACT --person KEY`.)"
     act = result.get("act") if isinstance(result, dict) else None
     if act and act.get("kind") in ("place-intent", "specify-first-type", "specify-next-type") and kind == "intent":
         if material := existing_material(config, subject.intent_id):   # what exists already, read by the entry
             act["existing_material"] = material
+            from esoi.runtime.run_a_solution_flow.flow_text import flow_file
             act["text"] += f"\nExisting material for this intent ({len(material)}): " + "; ".join(material[:5]) + "."
             if act["kind"] in ("specify-first-type", "specify-next-type"):   # material is there: the next step is to propose one-liners from it, and the act names who does that
                 singular = {"problems": "problem", "ideals": "ideal", "solutions": "solution"}.get(act["parameters"]["specification_type"], "problem")
@@ -1235,14 +1379,28 @@ def run_cli(config, argument: str = "", as_json: bool = False, all_solutions: bo
                 act["text"] = (f"{len(material)} imported paragraph(s) of material wait for this intent: " + "; ".join(m[:70].rstrip(".") for m in material[:5]) + (" ..." if len(material) > 5 else "") +
                                f". Propose the {singular} one-liners from them: whoever applies it (an AI or the owner) writes each with `esoi specs add {subject.intent_id} {singular} \"ONE-LINER\"` "
                                "(a dry run; add --apply to write), and the owner keeps, cuts or rewords them. Reading the paragraphs for meaning is a judgement for a model or the owner."
-                               + (f" This intent has a flow that converges many suggestions to the set to keep: `esoi run-flow {subject.intent_id} --apply` (each judgment waits for a person, or goes to the model arm ESOI_ASK_MODEL)." if any(i.intent_id == subject.intent_id and (i.folder / "flow.json").is_file() for i in __import__("esoi.structure.intent_registry.intents", fromlist=["x"]).discover(config)) else ""))
+                               + (f" This intent has a flow that converges many suggestions to the set to keep: `esoi run-flow {subject.intent_id} --apply` (each judgment waits for a person, or goes to the model arm ESOI_ASK_MODEL)." if any(i.intent_id == subject.intent_id and flow_file(i.folder) for i in __import__("esoi.structure.intent_registry.intents", fromlist=["x"]).discover(config)) else ""))
+    if comes_first:
+        result["comes_first"] = comes_first
+    if said_before:
+        result["said_and_open"] = said_before
+    if comes_first and not as_json:
+        say(comes_first)
     if as_json:
         say(json.dumps(result, indent=1, ensure_ascii=False))
+    elif (brief or not (config.has_code or rules)) and not result.get("error"):
+        from esoi.optimization.keep_metric_record import next_step
+        named = argument or (subject.intent_id if kind == "intent" else subject.get("solution_id", "") if kind == "solution" else "")
+        for line in (next_step.lines if brief else next_step.everything)(result, named, True):
+            say(line)
     else:
         for line in render(loaded, result):
             say(line)
         for item in result.get("also", []) if isinstance(result, dict) else []:
-            say(f"Also, {item['id']}: {item['text']}" + (f" `{item['command']}`" if item.get("command") else ""))
+            exact, _, remark = re.sub(r"\s+\(", "\n(", item.get("command") or "", count=1).partition("\n")   # a remark after a command is not part of it
+            say(f"Also, {item['id']}: {item['text']}" + (f" `{exact}`" if exact else "") + (f" {remark}" if remark else ""))
+    if said_before and not as_json and not argument:
+        say(f'Also open: you said: "{said_before}". To begin with that, give it a name: `esoi intent add "SHORT NAME" --vision "HOW IT IS ONCE IT GOES WELL" --apply`')
     return 1 if result.get("error") else 0
 
 

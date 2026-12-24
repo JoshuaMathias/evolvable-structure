@@ -70,3 +70,22 @@ def test_a_rule_the_reply_leaves_out_is_never_taken_to_hold(repo):
         quality.read(json.dumps({"plain-words": {"result": "holds", "where": ""}}), rules)
     with pytest.raises(ValueError):
         quality.read(json.dumps({r.id: {"result": "maybe"} for r in rules}), rules)
+
+
+def test_a_rule_reaches_every_file_of_a_solution_that_shares_its_tag(repo):
+    (repo / "docs/standards/people.md").write_text("# People\n\n**Tags:** writes-to-people\n**Paths:** nowhere/*\n**Rule:** Show the message before it is sent.\n")
+    assert "people" not in [r.id for r in selection.select(repo, ["src/cards/new.py"]).rules]
+    table = repo / "esoi/solutions.csv"
+    table.write_text(table.read_text().replace("usage_notes\n", "usage_notes,tags\n", 1).replace("Prices.,\n", "Prices.,,writes-to-people;idle\n", 1))
+    found = {r.id: r.because for r in selection.select(repo, ["src/cards/new.py", "src/Shop.tsx"]).rules}
+    assert found["people"] == "the tag writes-to-people: its specification says so"
+    assert "people" not in [r.id for r in selection.select(repo, ["src/other.py"]).rules]
+
+
+def test_a_tag_that_changes_nothing_is_named(repo):
+    from esoi.understanding.risk_tags import report
+    rows = [{"tags": "screen;idle"}, {"tags": '[{"tag": "asks-outside", "risk_ids": []}]'}]
+    assert report.without_effect(repo, rows) == ["asks-outside", "idle"]
+    with (repo / "docs/standards/tags.csv").open("a") as table:
+        table.write("asks-outside,p,Risk of b,web,measure-b\n")
+    assert report.without_effect(repo, rows) == ["idle"]

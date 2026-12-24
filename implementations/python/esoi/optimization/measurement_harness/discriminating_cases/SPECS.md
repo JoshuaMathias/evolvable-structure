@@ -8,7 +8,7 @@
 
 ### discriminating-cases
 
-<!-- esoi-base: name=16173d30 approach=4f8a5766 purpose=6d63973f description=bf13481e out_of_scope=e2d4349d measures_of_success=c69433fe milestones=1f0affaf knowledge=d14a647c tags=5c7bc81a inputs=4219574f outputs=315f258d usage_notes=5f575aec application_question=90a6f383 problem_ids=afa12281 ideal_ids=a7e324b5 metric_ids=5cfe2d79 interface_name=052a618e implementations=6cb03f96 selected=03b34d3d authoritative_metric_id=5cfe2d79 ideal_ids_limitations=d3a87e4d milestones_sentence=ac72f19e -->
+<!-- esoi-base: name=16173d30 approach=4f8a5766 purpose=6d63973f description=bf13481e out_of_scope=e2d4349d measures_of_success=c69433fe milestones=1f0affaf knowledge=d14a647c tags=5c7bc81a inputs=4219574f outputs=315f258d usage_notes=5f575aec application_question=90a6f383 problem_ids=afa12281 ideal_ids=a7e324b5 metric_ids=5cfe2d79 interface_name=052a618e implementations=6cb03f96 selected=03b34d3d authoritative_metric_id=5cfe2d79 ideal_ids_limitations=d3a87e4d milestones_sentence=ac72f19e specializes=585c7005 -->
 
 > Chosen now: [Naive Implementations Kept beside the Cases](#discriminating-casesbroken-baselines) (it is the one selected).
 
@@ -69,6 +69,8 @@
 
 **Authoritative metric id:** [metric-case-discrimination](#metric-for-test-metrics-with-known-worse-implementations)
 
+**Specializes:** measure-by-perspective
+
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Parameters, Effects, Parent problem ids, Parent ideal ids, Governs metric ids.
@@ -114,13 +116,11 @@
 
 ### Metric for Test metrics with known-worse implementations
 
-<!-- esoi-base: purpose=45a59a7f cascading_conditionals=9ae159ef expiration=4c69ba0d solution_ids=3cfab6e1 measuring_solution_ids=2a39cbde parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=cffcce8a cascading_conditionals_pass=5ea18262 cascading_conditionals_when=e2beb379 -->
+<!-- esoi-base: purpose=45a59a7f cascading_conditionals=9ae159ef formula=3206ccef expiration=4c69ba0d solution_ids=3cfab6e1 measuring_solution_ids=2a39cbde parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=cffcce8a cascading_conditionals_pass=5ea18262 cascading_conditionals_when=e2beb379 -->
 
 **Metric id:** metric-case-discrimination · **Measures:** [discriminating-cases](#discriminating-cases)
 
-> **Formula:** The average share of implementations known to be worse that a metric rates below the implementation in use, over all metrics relied on through the implementation being compared.
-
-**Formula:**
+**Formula:** [(measure-case-discrimination, 1)]
 
 > **Measured by:**
 >

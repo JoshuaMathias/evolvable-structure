@@ -4,13 +4,13 @@
 
 > A current state, challenge, difficulty, or description of how an ideal is not reached. Exists to answer: What problems motivated the intent to change from the current state, or what problems emerge from the intent's design choices? (Challenges inherent to the intent which motivate solutions, avoiding problems that depend on how a solution is implemented)
 
-Copy this file once per specification. Answer every question; leave none empty. Give the specification a short stable id (a few lowercase words joined by hyphens) so other specifications can link to it.
+Copy this file once per specification. Answer the questions; those marked optional can stay empty, and the others can be one line. Give the specification a short stable id (a few lowercase words joined by hyphens) so other specifications can link to it.
 
 ## Id
 
 <!-- the specification's id -->
 
-## Name
+## Name (optional)
 
 _What's a phrase that would remind you of this problem?_
 
@@ -34,25 +34,25 @@ _Why does this problem matter and what is the size or degree of impact?_
 
 <!-- your answer -->
 
-## Context
+## Context (optional)
 
 _What real world signals suggest that the problem is present, and when? This can be a list of many items, with time the context occurred, and may reference relevant text from the intent background._
 
 <!-- your answer -->
 
-## Impediment
+## Impediment (optional)
 
 _Why was the problem not already resolved?_
 
 <!-- your answer -->
 
-## Constraints
+## Constraints (optional)
 
 _What do solutions to this problem have to satisfy?_
 
 <!-- your answer -->
 
-## Workarounds
+## Workarounds (optional)
 
 _What solutions or workarounds already attempt to address the problem?_
 

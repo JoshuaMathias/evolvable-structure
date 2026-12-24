@@ -7,19 +7,26 @@ Three standard tools, each small enough to check by hand:
 * ``mcnemar_exact(only_a, only_b)``: the exact two-sided McNemar test for two arms scored on the same cases. Only the cases
   where they disagree carry information; under "neither arm is better" each disagreement goes either way with probability one
   half, so the p-value is a binomial tail on the disagreements.
-* ``sign_test_greater(wins, losses)``: the exact one-sided sign test, the question the leaderboard asks ("is this arm better?").
-  McNemar's test for pass or fail per case and the sign test on paired per-case score differences are the same binomial tail.
-* ``fisher_exact_greater(passed_a, cases_a, passed_b, cases_b)``: the exact one-sided Fisher test on two arms' aggregate pass counts, for
-  when only totals exist (unpaired, so weaker than the paired test, but still a test).
-* ``fisher_exact_two_sided``, ``spending_alpha``, ``in_heldout`` and ``split_cases``: the two-sided unpaired test for totals only, the
+  This two-sided p is what every verdict of the leaderboard and every required lead of a cascade uses: the direction is read from the
+  data, so it is not tested one-sided. The sign test on paired per-case score differences is the same calculation.
+* ``sign_test_greater(wins, losses)``: the exact one-sided sign test, for a direction fixed before the data is seen. No verdict uses it.
+* ``fisher_exact_greater(passed_a, cases_a, passed_b, cases_b)``: the exact one-sided Fisher test on two arms' aggregate pass counts, also
+  only for a direction fixed beforehand; no verdict uses it.
+* ``fisher_exact_two_sided``, ``spending_alpha``, ``in_heldout`` and ``split_cases``: the two-sided unpaired test verdicts use when only
+  totals exist (it cannot use the fact that both arms saw the same cases, so it is weaker than the paired test), the
   alpha the k-th look at the same pair may spend (valid however many looks are ever taken), and the deterministic selection and
   held-out parts of a case set (a hash of the case id, so a case never changes part when cases are added).
 * ``newcombe_difference(passed_a, cases_a, passed_b, cases_b)``: the Newcombe hybrid-score interval of the difference of two
   independent pass rates (Newcombe 1998, method 10), built from the two Wilson intervals, at the one shared ``CONFIDENCE``.
+* ``highest_share(seen, cases)``: how high the true share could still be after seeing it ``seen`` times in ``cases`` (the exact one-sided binomial bound, Clopper and Pearson
+  1934), for something rare that must not happen: none in 3 cases still allows 63%.
 * ``holm(p_values)``: Holm's correction, which keeps the chance of any false lead below the stated level when one arm is
   compared with several rivals.
 
-``paired_comparison`` joins them for two arms' per-case rows and ``describe`` turns the result into one plain sentence.
+All of them take the case as the unit and the cases as independent. Repeated runs of a case are one case (``rival_decisions.case_runs``
+aggregates them), and cases judged by AI models of one family share their mistakes, which no p-value here allows for.
+
+``paired_counts`` joins them for two arms' per-case rows and ``describe`` turns the result into one plain sentence.
 No model, no network, no third-party package.
 """
 from __future__ import annotations
@@ -50,6 +57,18 @@ def wilson_interval(passed: int, cases: int, confidence: float = CONFIDENCE) -> 
     centre = (p + z * z / (2 * cases)) / denominator
     half = z * ((p * (1 - p) / cases + z * z / (4 * cases * cases)) ** 0.5) / denominator
     return max(0.0, centre - half), min(1.0, centre + half)
+
+
+def highest_share(seen: int, cases: int, confidence: float = CONFIDENCE) -> float:
+    """The highest true share that still fits seeing something ``seen`` times in ``cases``: above it, so few would be seen less often than ``1 - confidence`` (exact, one-sided)."""
+    if cases <= 0 or seen >= cases:
+        return 1.0
+    low, high = seen / cases, 1.0
+    for _ in range(60):   # the chance of so few falls as the share rises, so halving finds where it meets the level
+        middle = (low + high) / 2
+        few = sum(math.comb(cases, k) * middle ** k * (1 - middle) ** (cases - k) for k in range(seen + 1))
+        low, high = (middle, high) if few > 1 - confidence else (low, middle)
+    return high
 
 
 def mcnemar_exact(only_a: int, only_b: int) -> float:

@@ -8,7 +8,7 @@
 
 ### prob-structure-rules-decay
 
-<!-- esoi-base: name=02979502 description=ecc95e9d who_has_it=716c7af3 significance=7692b5f2 impediment=e9509ee0 constraints=b37ab4be workarounds=6ebff1a2 solution_ids=a5ee610b ideal_ids=808eae03 parent_problem_ids=0b42a250 -->
+<!-- esoi-base: name=02979502 description=ecc95e9d who_has_it=716c7af3 significance=7692b5f2 impediment=e9509ee0 constraints=b37ab4be workarounds=6ebff1a2 solution_ids=0d3190ab ideal_ids=808eae03 parent_problem_ids=0b42a250 -->
 
 **Name:** Structure rules decay
 
@@ -26,6 +26,8 @@
 
 **Solution ids:**
 - [structure-check](#structure-check) (Check the structure rules)
+- [find-risk-tags](../../understanding/risk_tags/SPECS.md#find-risk-tags) (Find the risk tags)
+- [apply-risk-tags](../../understanding/risk_tags/SPECS.md#apply-risk-tags) (Apply the risk tags)
 
 **Ideal ids:**
 - [ideal-structural-integrity](#ideal-structural-integrity) (Structural integrity)
@@ -39,7 +41,7 @@
 
 ### ideal-structural-integrity
 
-<!-- esoi-base: name=d2c6bf2b principle=168571b9 state_description=adea1470 hints_of_measurement=025b68e8 problem_ids=ddb44d9a solution_ids=a5ee610b parent_ideal_ids=357834a0 -->
+<!-- esoi-base: name=d2c6bf2b principle=168571b9 state_description=adea1470 hints_of_measurement=025b68e8 problem_ids=ddb44d9a solution_ids=0d3190ab parent_ideal_ids=357834a0 -->
 
 **Name:** Structural integrity
 
@@ -54,6 +56,8 @@
 
 **Solution ids:**
 - [structure-check](#structure-check) (Check the structure rules)
+- [find-risk-tags](../../understanding/risk_tags/SPECS.md#find-risk-tags) (Find the risk tags)
+- [apply-risk-tags](../../understanding/risk_tags/SPECS.md#apply-risk-tags) (Apply the risk tags)
 
 **Parent ideal ids:**
 - [ideal-lasting-progress](../../SPECS.md#ideal-lasting-progress) (Lasting progress)
@@ -62,7 +66,7 @@
 
 ### structure-check
 
-<!-- esoi-base: name=020a5911 approach=7605f7ce purpose=2cc91701 description=85200474 out_of_scope=67c41789 measures_of_success=cd64c24b milestones=86100164 knowledge=b483e02c tags=7f0bd032 parameters=1c97d26a inputs=c5572986 outputs=3d0000b2 effects=9ee7bb4d usage_notes=2e1423bb application_question=9fb14689 problem_ids=7fe26150 ideal_ids=6f0d89f0 metric_ids=e6f92f59 interface_name=30f7f6a4 implementations=13dee203 selected=bf05a287 authoritative_metric_id=6954269e ideal_ids_limitations=cf3c41de metric_ids_limitations=34edbe1f milestones_sentence=12593aae -->
+<!-- esoi-base: name=020a5911 approach=7605f7ce purpose=2cc91701 description=85200474 out_of_scope=67c41789 measures_of_success=cd64c24b milestones=86100164 knowledge=b483e02c tags=7f0bd032 parameters=1c97d26a inputs=c5572986 outputs=3d0000b2 effects=9ee7bb4d usage_notes=2e1423bb application_question=9fb14689 problem_ids=7fe26150 ideal_ids=6f0d89f0 metric_ids=e6f92f59 interface_name=30f7f6a4 implementations=13dee203 selected=bf05a287 authoritative_metric_id=6954269e ideal_ids_limitations=cf3c41de metric_ids_limitations=34edbe1f milestones_sentence=12593aae specializes=06474cab -->
 
 > Chosen now: [Whole-Intent Rule Runner](#structure-checkrule-script) (it is the one selected and it leads the metric, 76 of 76 cases).
 
@@ -138,6 +142,8 @@
 **Selected:** [rule-script](#structure-checkrule-script) (Whole-Intent Rule Runner)
 
 **Authoritative metric id:** [metric-violation-detection](#metric-for-check-the-structure-rules-violation-detection)
+
+**Specializes:** evolve-python-code
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -220,13 +226,11 @@
 
 ### Metric for Check the structure rules (violation-detection)
 
-<!-- esoi-base: purpose=801997a9 cascading_conditionals=d6a5905c expiration=79712f6d solution_ids=a5ee610b measuring_solution_ids=554efb0d parameters=a088100d command=eb9687c0 parent_metric_ids=3845908f run_policy_ids=a8083038 cascading_conditionals_instruction=a1b96c15 cascading_conditionals_pass=af365341 cascading_conditionals_when=72c04b0a -->
+<!-- esoi-base: purpose=801997a9 cascading_conditionals=d6a5905c formula=0099c5fa expiration=79712f6d solution_ids=a5ee610b measuring_solution_ids=554efb0d parameters=a088100d command=eb9687c0 parent_metric_ids=3845908f run_policy_ids=a8083038 cascading_conditionals_instruction=a1b96c15 cascading_conditionals_pass=af365341 cascading_conditionals_when=72c04b0a -->
 
 **Metric id:** metric-violation-detection · **Measures:** [structure-check](#structure-check)
 
-> **Formula:** The share of cases judged rightly, over all cases evaluated: a departure reported under the right rule and place, a sound structure passed unreported, an outdated exception reported, and verificati...
-
-**Formula:**
+**Formula:** [(measurement-harness, 1)]
 
 > **Measured by:**
 >
@@ -283,13 +287,11 @@
 
 ### Metric for Check the structure rules (check-dependability)
 
-<!-- esoi-base: purpose=4ccfdaf3 cascading_conditionals=44430ddd expiration=79712f6d solution_ids=a5ee610b measuring_solution_ids=e79d7745 parameters=21d730d9 command=eb9687c0 parent_metric_ids=6954269e run_policy_ids=a8083038 cascading_conditionals_instruction=c9583565 cascading_conditionals_pass=eae26a54 cascading_conditionals_when=9e9e930a -->
+<!-- esoi-base: purpose=4ccfdaf3 cascading_conditionals=44430ddd formula=702936b7 expiration=79712f6d solution_ids=a5ee610b measuring_solution_ids=e79d7745 parameters=21d730d9 command=eb9687c0 parent_metric_ids=6954269e run_policy_ids=a8083038 cascading_conditionals_instruction=c9583565 cascading_conditionals_pass=eae26a54 cascading_conditionals_when=9e9e930a -->
 
 **Metric id:** metric-check-dependability · **Measures:** [structure-check](#structure-check)
 
-> **Formula:** The time verification of a structure of hundreds of parts takes, the longer of a first run and a repeated one.
-
-**Formula:**
+**Formula:** [(measurement-harness.Passed share, 1)]
 
 > **Measured by:**
 >

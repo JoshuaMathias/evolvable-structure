@@ -60,7 +60,7 @@ _Prompt: How are solutions connected in the intent's implementation, what is tra
 
 ### Definitions (optional)
 
-_Prompt: As an intent implements design choices, it may bring in terms that the rest of its specs use. Definitions from parent intents are inherited automatically. Terms are ordered by when they first appear in the intent's fields, including its implementation fields. Name: The term. Definition: What the term means for the intent._
+_Prompt: As an intent implements design choices, it may bring in terms that the rest of its specs use. Definitions from parent intents are inherited automatically. Terms are ordered by when they first appear in the intent's fields, including its implementation fields and the specs directly contained by the intent (not implementations of its solutions). Name: The term. Intended meaning: What the term means for the intent. External definition: External definition of the same word(s) that most closely matches the intended meaning. For multi-word terms, prefer to match multiple words but matching on a single word may suffice. References: APA-formatted reference, including URL where available. This is a list, in case multiple definitions are used to cover multiple words or to capture all the intended meaning._
 
 _(this example leaves it empty)_
 
@@ -441,7 +441,7 @@ _Prompt: How are solutions connected in the intent's implementation, what is tra
 
 ### Definitions (optional)
 
-_Prompt: As an intent implements design choices, it may bring in terms that the rest of its specs use. Definitions from parent intents are inherited automatically. Terms are ordered by when they first appear in the intent's fields, including its implementation fields. Name: The term. Definition: What the term means for the intent._
+_Prompt: As an intent implements design choices, it may bring in terms that the rest of its specs use. Definitions from parent intents are inherited automatically. Terms are ordered by when they first appear in the intent's fields, including its implementation fields and the specs directly contained by the intent (not implementations of its solutions). Name: The term. Intended meaning: What the term means for the intent. External definition: External definition of the same word(s) that most closely matches the intended meaning. For multi-word terms, prefer to match multiple words but matching on a single word may suffice. References: APA-formatted reference, including URL where available. This is a list, in case multiple definitions are used to cover multiple words or to capture all the intended meaning._
 
 _(this example leaves it empty)_
 
@@ -495,7 +495,7 @@ _Prompt: What are references to the implementation's tangible existence in the r
 
 ## Metric for Optimize intent (`metric-intent-owner-value-efficiency`)
 
-<sub>Applies: Intent owner value efficiency</sub>
+<sub>Applies: Measure intent owner value efficiency</sub>
 
 ### Cascading conditionals
 
@@ -533,7 +533,7 @@ _Prompt: This ordered list is used when running the authoritative metric and che
 
 _Prompt: What is recorded as the metric to compare implementations? Always between 0 and 1 with 1 higher. Format for a weighted sum: [<solution name>, <weight>), (<solution name>.<output name if multiple outputs>, <weight>), ...) with "-" directly in front of weight if it's intended to have negative impact. Note: ESOI provides a weighing measuring solution which standardizes what values within 0 and 1 represent, which ratings and the formula are expected to follow._
 
-_(this example leaves it empty)_
+> [(measure-intent-owner-value-efficiency, 1)]
 
 ### Expiration (optional)
 
@@ -569,7 +569,7 @@ _Prompt: This ordered list is used when running the authoritative metric and che
 
 _Prompt: What is recorded as the metric to compare implementations? Always between 0 and 1 with 1 higher. Format for a weighted sum: [<solution name>, <weight>), (<solution name>.<output name if multiple outputs>, <weight>), ...) with "-" directly in front of weight if it's intended to have negative impact. Note: ESOI provides a weighing measuring solution which standardizes what values within 0 and 1 represent, which ratings and the formula are expected to follow._
 
-_(this example leaves it empty)_
+> [(content-representation, 1)]
 
 ### Expiration (optional)
 

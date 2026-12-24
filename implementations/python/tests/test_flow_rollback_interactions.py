@@ -4,6 +4,8 @@ from pathlib import Path
 
 import pytest
 
+from shared_fixtures import measured_example
+
 from esoi.optimization.keep_metric_record import next_milestone
 from esoi.runtime.assemble_by_name import entry
 from esoi.runtime.run_a_solution_flow import flow_run
@@ -94,11 +96,12 @@ def test_the_kept_output_is_keyed_by_the_code_so_a_changed_implementation_runs_a
     monkeypatch.setenv("ESOI_REUSE_DIR", str(tmp_path / "kept"))
     monkeypatch.delenv("ESOI_REUSE", raising=False)
     esoi_run = __import__("esoi").run
-    first = esoi_run("esoi-behaviour-judge", str(ROOT))
-    assert esoi_run("esoi-behaviour-judge", str(ROOT)) == first and entry.LAST["reused"] is True
+    asked = {"out": {"n": 1}, "expect": {"eq": {"n": 1}}}   # its answer depends only on what it is given
+    first = esoi_run("scripted-check", asked)
+    assert esoi_run("scripted-check", asked) == first and entry.LAST["reused"] is True
     real = reuse.version_of
     monkeypatch.setattr(reuse, "version_of", lambda *objects: "another-version")   # the implementation's code changed
-    esoi_run("esoi-behaviour-judge", str(ROOT))
+    esoi_run("scripted-check", asked)
     assert entry.LAST["reused"] is False
     monkeypatch.setattr(reuse, "version_of", real)
 
@@ -128,7 +131,7 @@ def test_a_flow_that_calls_what_the_diagram_does_not_show_is_an_advisory(project
     write_flow(tmp, {"steps": [call("a", ROOT)]})
     (tmp / "esoi" / "diagram.md").write_text('flowchart LR; n0["My life"]\n', encoding="utf-8")
     lines = []
-    check.run_cli(cfg, False, False, say=lines.append, findings=True)
+    check.run_cli(cfg, False, False, say=lines.append, findings=True, rules=True)
     assert any(line.strip().startswith("S38 my-life: its flow.json calls esoi-behaviour-judge") for line in lines)
     assert not any(line.startswith("S38 my-life") for line in lines)   # advisory, never in the failures
 
@@ -176,8 +179,9 @@ def test_retire_and_merge_override_stand_in_and_the_advance_act(project):
     assert "still holds intents" in lifecycle.retire(cfg, "my-life", "x", "", "person", True)[1]
     assert lifecycle.retire(cfg, "body", "folded", "", "person", True)[1] is None and "body" not in {c["id"] for c in interactions.focus_candidates(cfg)}
     assert lifecycle.override_selection(cfg, "keep-fit", "walk", "gym closed", "ai", True)[1].startswith("an override of the metric's choice is a person's")
-    assert "would override" in lifecycle.override_selection(cfg, "keep-fit", "walk", "", "person", False)[0][0]
-    lifecycle.override_selection(cfg, "keep-fit", "walk", "gym closed", "person", True)
+    assert "would override" in lifecycle.override_selection(cfg, "keep-fit", "walk", "", "key-ann", False)[0][0]
+    assert "say who decides with --by NAME" in lifecycle.override_selection(cfg, "keep-fit", "walk", "gym closed", "person", True)[1]
+    lifecycle.override_selection(cfg, "keep-fit", "walk", "gym closed", "key-ann", True)
     assert read_csv(tmp / "esoi" / "solutions.csv")[0]["selected"] == "walk"
     assert lifecycle.override_finding(cfg, "S26", "x", "why", "ai", True)[1].startswith("an override of a finding is a person's")
     assert lifecycle.override_finding(cfg, "S26", "x", "deliberate", "Ann", True)[1].startswith("no open finding S26 names 'x'")   # only an open finding can be overridden
@@ -380,7 +384,7 @@ def test_the_design_seed_is_labelled_a_metric_that_traces_to_nothing_can_be_over
     esoi_cli(tmp_path, capsys, "specs", "add", "body", "problem", "Stiff joints", "--by", "person", "--apply")
     esoi_cli(tmp_path, capsys, "specs", "add", "body", "solution", "A morning stretch", "--by", "person", "--apply")
     esoi_cli(tmp_path, capsys, "specs", "add", "body", "metric", "Stretch minutes", "--solution", "a-morning-stretch", "--by", "person", "--apply")
-    code, text = esoi_cli(tmp_path, capsys, "check", "--findings")
+    code, text = esoi_cli(tmp_path, capsys, "check", "--findings", "--rules")
     assert "S72 metric-stretch-minutes: the metric traces back to no measuring solution" in text
     code, text = esoi_cli(tmp_path, capsys, "override-finding", "S72", "metric-stretch-minutes", "--why", "measured by hand", "--by", "Ann", "--apply")
     assert text.startswith("wrote S72 metric-stretch-minutes (by Ann): ")
@@ -388,7 +392,7 @@ def test_the_design_seed_is_labelled_a_metric_that_traces_to_nothing_can_be_over
     assert "1 finding(s) overridden by an owner" in text
     esoi_cli(tmp_path, capsys, "specs", "set", "prob-stiff-joints", "name", "Stiff", "--by", "person")
     esoi_cli(tmp_path, capsys, "specs", "set", "a-morning-stretch", "problem_ids", "prob-stiff-joints", "--by", "person")
-    code, text = esoi_cli(tmp_path, capsys, "next", "a-morning-stretch")
+    code, text = esoi_cli(tmp_path, capsys, "next", "a-morning-stretch", "--all", "--rules")
     assert "Also, recheck-dependents: prob-stiff-joints was changed by a person" in text
 
 
@@ -447,7 +451,7 @@ def test_the_third_walk_fixes_in_the_next_acts_find_new_solution_retire_and_comp
     assert code == 2 and "one of: run" in text
     code, text = esoi_cli(tmp_path, capsys, "components", "set", "tools", "path", "tools/**", "--apply")   # s11: a component is created by its path
     assert text.startswith("wrote component tools: path tools/**")
-    code, text = esoi_cli(tmp_path, capsys, "next", "label-cases")   # s18: an `Also` id names the components and the exact commands
+    code, text = esoi_cli(tmp_path, capsys, "next", "label-cases", "--all")   # s18: an `Also` id names the components and the exact commands
     assert text.startswith("Labelling the cases")
     code, text = esoi_cli(tmp_path, capsys, "knowledge", "add", "--intent", "keep-fit", "--claim", "Stretching helps.", "--source", "ann", "--kind", "lesson")   # defect: a dry run without --apply
     assert text.startswith("would add a lesson item on keep-fit") and "add --apply" in text
@@ -455,9 +459,9 @@ def test_the_third_walk_fixes_in_the_next_acts_find_new_solution_retire_and_comp
     (tmp_path / "mine").mkdir()
     code, text = esoi_cli(tmp_path, capsys, "new", "solution", "stretch-plan")   # s07: `esoi new solution` is a dry run by default
     assert "would write" in text and "a dry run: nothing was written" in text and not (tmp_path / "mine" / "stretch_plan.py").exists()
-    code, text = esoi_cli(tmp_path, capsys, "next", "prob-stiff-joints")
+    code, text = esoi_cli(tmp_path, capsys, "next", "prob-stiff-joints", "--all")
     assert "is a problem" in text
-    code, text = esoi_cli(tmp_path, capsys, "next", "ideal-flexible-joints")
+    code, text = esoi_cli(tmp_path, capsys, "next", "ideal-flexible-joints", "--all")
     assert "is an ideal" in text   # defect: the article
     code, text = esoi_cli(tmp_path, capsys, "override-finding", "S72", "m", "--why", "x", "--apply")
     assert code == 2 and "pass --by NAME" in text   # an override records who: refused without a name
@@ -480,15 +484,14 @@ def test_a_cycle_has_roots_a_rollback_names_the_git_handler_and_a_retire_lists_w
 
 def test_the_selection_line_is_the_same_in_select_leaderboard_and_cascade_an_override_must_be_runnable_and_the_budget_flag_wins(tmp_path, capsys, monkeypatch):
     monkeypatch.setenv("ESOI_REUSE_DIR", str(tmp_path / "cache"))
-    from esoi.__main__ import main
-    assert main(["init", str(tmp_path)]) == 0
+    assert measured_example.init(tmp_path, say=lambda text: None)
     capsys.readouterr()
     sid = "greet-a-person"
     code, text = sub_cli(tmp_path, "select", sid)
     line = next(l.strip() for l in text.splitlines() if l.strip().startswith("selected implementation of"))   # s04
     code, board = sub_cli(tmp_path, "leaderboard")
     code, cascade = sub_cli(tmp_path, "cascade", sid)
-    assert line in board and line in cascade and "runs: greet" in line
+    assert line in board and line in cascade and "a call runs greet now" in line
     code, text = sub_cli(tmp_path, "override", sid, "--implementation", "shout", "--why", "x", "--apply")   # s05
     assert code == 0 and "selected implementation of greet-a-person: shout" in text and "code declares" not in text   # a listed implementation is accepted, and the one answer is printed
     (tmp_path / "esoi" / "flow.json").write_text(json.dumps({"budget": {"calls": 0}, "inputs": {}, "steps": [{"id": "g", "call": sid, "input": "{'name': 'Ana'}"}]}), encoding="utf-8")
@@ -529,15 +532,16 @@ def test_a_flow_pauses_for_a_person_resumes_from_the_answer_and_asks_the_model_a
 
 
 def test_the_converge_flow_is_a_flow_of_judgment_steps_and_the_walk_metric_is_two_stage(tmp_path, capsys):   # H1 items 1 and 2
-    flow = json.loads((Path(__file__).parent.parent / "esoi" / "understanding" / "flow.json").read_text(encoding="utf-8"))
+    found = config_module.load(ROOT)
+    flow, error = flow_run.flow_of(found[0] if isinstance(found, tuple) else found, "understanding")
     ids = [s["id"] for s in flow["steps"]]
-    assert ids == ["trace", "grouped", "best", "extend", "coherence", "coverage", "ties", "owner"] and all(("ask_model" in s or "pause" in s or "call" in s) for s in flow["steps"])
+    assert not error and ids == ["traced", "grouped", "best", "survivors", "coherence", "measure-perspective-coverage", "settled", "decided"] and all(("ask_model" in s or "pause" in s or "call" in s) for s in flow["steps"])
     import sys
     sys.path.insert(0, str(Path(__file__).parent.parent / "evaluation" / "components"))
     from structure_completeness import score
     case = {"id": "s29", "start": "intent-only"}
     assert score.execute(case, [])[1].startswith("execution: the pass names no `checks`")
-    assert score.execute(case, [{"command": "esoi next", "expect": "My project"}])[0] is True
+    assert score.execute(case, [{"command": "esoi next --all", "expect": "My project"}])[0] is True
     ok, why = score.execute(case, [{"command": "esoi next", "expect": "text that is not printed"}])
     assert not ok and why.startswith("execution: `esoi next` did not print")
     import csv
@@ -601,8 +605,8 @@ def test_the_strict_walk_fixes_in_one_project(tmp_path, capsys):   # batch: A an
     cli("specs", "set", "prob-things-go-wrong", "solution_ids", "fix-things", "--by", "person")
     code, text = cli("specs", "move", "fix-things", "--to", "b", "--apply")   # B16: the solution carries the problem only it addresses
     assert "with it, because only fix-things addresses it" in text
-    code, text = cli("next", "fix-things")   # A1: every intent's `next` names the way to bring material in
-    assert "Also, import-material:" in text and "esoi import b --from FILE" in text
+    code, text = cli("next", "fix-things", "--all")   # A1: every intent's `next` names the way to bring material in
+    assert "To bring in a document you already have:" in text and "esoi import b --from FILE" in text
     cli("away", "Me", "--intent", "b", "--until", "2999-01-01", "--why", "trip", "--apply")
     cli("away", "Sam", "--intent", "b", "--until", "2999-01-01", "--why", "trip", "--apply")
     code, text = cli("next", "fix-things", "--json")   # B12: away applies to the act of a solution of that intent
@@ -610,7 +614,7 @@ def test_the_strict_walk_fixes_in_one_project(tmp_path, capsys):   # batch: A an
     cli("retire", "fix-things", "--why", "dup", "--apply")
     code, text = cli("check")   # B11: the archived kind passes S61
     assert "S61" not in text
-    code, text = cli("next", "fix-things")
+    code, text = cli("next", "fix-things", "--all")
     assert "was retired" in text   # B11: a retired solution is not served by next
     code, text = cli("find", "grow a garden of herbs on the balcony")   # A3: a poor match carries the create route
     assert "Or: a new solution" in text
@@ -630,12 +634,12 @@ def test_override_finding_suppresses_the_open_finding_a_stopped_flow_can_be_acce
     assert code == 0 and text.startswith("unchanged: the integrated self my-life is already written")
     code, text = cli("check", "--findings")
     key = next(l.split()[2].rstrip(":") for l in text.splitlines() if l.startswith("  S") or l.startswith("S2"))
-    code, text = cli("check")
+    code, text = cli("check", "--strict")
     open_before = text.count("S26 ")
     first = next(l for l in text.splitlines() if l.startswith("S26 "))
     ident = first.split()[2].rstrip(":")
     cli("override-finding", "S26", ident, "--why", "later", "--by", "Ann", "--apply")
-    code, text = cli("check")
+    code, text = cli("check", "--strict")
     assert text.count("S26 ") == open_before - 1 and "S9" not in text   # the override suppresses it, and the waiver is used
     (tmp_path / "esoi" / "my-life" if False else tmp_path / "esoi").mkdir(exist_ok=True)
     (tmp_path / "esoi" / "flow.json").write_text(json.dumps({"inputs": {"n": 0}, "steps": [{"id": "r", "repeat_until": "n > 5", "max": 2, "do": [{"id": "b", "bind": {"m": "n"}}]}]}), encoding="utf-8")
@@ -648,8 +652,7 @@ def test_override_finding_suppresses_the_open_finding_a_stopped_flow_can_be_acce
 
 def test_the_finder_matches_reworded_requests_the_selected_line_follows_an_override_and_unversioned_runs_are_not_stale(tmp_path, capsys, monkeypatch):   # A3, B8, B9
     monkeypatch.setenv("ESOI_REUSE_DIR", str(tmp_path / "cache"))
-    from esoi.__main__ import main
-    assert main(["init", str(tmp_path)]) == 0
+    assert measured_example.init(tmp_path, say=lambda text: None)
     capsys.readouterr()
     code, text = esoi_cli(tmp_path, capsys, "run", "greet_a_person", "--impl", "live", "--record")
     assert "recorded in" in text
@@ -704,7 +707,7 @@ def test_round_three_acts_and_commands(tmp_path, capsys, monkeypatch):
     cli("specs", "set", "probe-sol", "purpose", "A person's words.", "--by", "person")
     code, text = cli("specs", "write", "probe-sol", "purpose", "AI text", "--by", "ai", "--apply")
     assert code == 2 and "an AI does not overwrite it" in text   # item 14: a refusal is not exit 0
-    code, text = cli("next", "--focus", "probe-sol")   # item 11
+    code, text = cli("next", "--focus", "probe-sol", "--all")   # item 11
     assert text.startswith("focus: probe-sol")
     code, text = cli("place", "loose", "--solution", "probe-sol", "--apply", "--by", "Me")   # item 9: the owner of the parent intent may place
     assert code == 0 or "not an owner" not in text
@@ -723,8 +726,7 @@ def test_ask_model_counts_against_the_calls_cap(tmp_path, capsys, monkeypatch):
 
 def test_round_four_selection_away_flows_rollback_and_small_fixes(tmp_path, capsys, monkeypatch):
     monkeypatch.setenv("ESOI_REUSE_DIR", str(tmp_path / "cache"))
-    from esoi.__main__ import main
-    assert main(["init", str(tmp_path)]) == 0
+    assert measured_example.init(tmp_path, say=lambda text: None)
     capsys.readouterr()
     cli = lambda *a: esoi_cli(tmp_path, capsys, *a)
     from esoi.structure.intent_registry import config as config_module, intents
@@ -735,15 +737,15 @@ def test_round_four_selection_away_flows_rollback_and_small_fixes(tmp_path, caps
     import subprocess, sys
     ran = subprocess.run([sys.executable, "-m", "esoi", "--config", str(tmp_path), "select", "greet-a-person"], capture_output=True, text=True)   # a fresh process: the selection table is read once per process
     text = ran.stdout + ran.stderr
-    assert ran.returncode == 0 and "selected implementation of greet-a-person: shout" in text and "runs: greet" in text and "unknown" not in text   # item 1
-    code, text = cli("next", "greet-a-person")   # item 6: a default is recommended
+    assert ran.returncode == 0 and "selected implementation of greet-a-person: shout (a call fails now;" in text and "unknown" not in text   # item 1
+    code, text = cli("next", "greet-a-person", "--all")   # item 6: a default is recommended
     assert "Also, decide" not in text or "Recommended default:" in text
     code, text = cli("run-flow", top)   # item 8: no flow yet is plain
     (tmp_path / "esoi" / "flow.json").write_text(json.dumps({"steps": [{"id": "a", "if": "n > 1", "then": "oops"}, {"id": "z", "bind": ["x"]}]}), encoding="utf-8")
     code, text = cli("run-flow", top)
-    assert code == 2 and 'step a: "then" must be a list of steps' in text and "step z" in text and "A flow is data" in text
+    assert code == 2 and 'step a: "then" must be a list of steps' in text and "step z" in text and "As data, it is flow.json" in text
     code, text = cli("learn", "flows")
-    assert text.startswith("A flow is data") and '"pause"' in text
+    assert text.startswith("A flow is a function") and '"pause"' in text
     (tmp_path / "esoi" / "flow.json").write_text(json.dumps({"inputs": {}, "steps": [{"id": "a", "ask_model": "'x'"}, {"id": "b", "ask_model": "'y'"}, {"id": "c", "call": "greet-a-person", "input": "{'name': 'A'}"}]}), encoding="utf-8")
     code, text = cli("run-flow", top, "--budget", "calls=1")   # item 11: with no model arm a person answers: 0 calls, nothing for a cap to stop
     assert "person answers (0 calls)" in text
@@ -761,11 +763,11 @@ def test_round_four_selection_away_flows_rollback_and_small_fixes(tmp_path, caps
     code, text = cli("rollback", "prob-pain-here", "--why", "mistaken", "--apply")
     assert "archiving prob-pain-here" in text and "kept as a knowledge item of kind archived" in text
     code, text = cli("rollback", "prob-pain-here", "--by", "ai") if False else (0, "")
-    code, text = cli("next", "--prompt", "I have a project already under way in a folder")   # item 4
+    code, text = cli("next", "--prompt", "I have a project already under way in a folder", "--all")   # item 4
     assert "project-under-way" in text
     (tmp_path / "doc.md").write_text("Intro text for the document.\n\n- First bullet of the list\n- Second bullet of the list\n", encoding="utf-8")
     code, text = cli("import", top, "--from", str(tmp_path / "doc.md"))   # item 14: bullets are split
-    assert "3 paragraph(s)" in text
+    assert "1 paragraph(s), 2 list item(s)" in text
 
 
 def test_retrofit_accepts_a_folder_with_no_subfolders_and_a_stand_in_covers_an_away_owner(tmp_path, capsys):
@@ -783,15 +785,14 @@ def test_retrofit_accepts_a_folder_with_no_subfolders_and_a_stand_in_covers_an_a
     assert code == 2 and "--stand-in NAME" in text   # not an owner: who the owners are, and the way to name who covers
     code, text = cli("away", "Ann", "--intent", "esoi", "--until", "2999-01-01", "--why", "trip", "--stand-in", "Bob", "--apply")
     assert "Bob covers" in text
-    code, text = cli("next", "esoi")
+    code, text = cli("next", "esoi", "--all")
     assert "the stand-in recorded for it: Bob" in text
 
 
 def test_every_command_names_the_same_selection_after_an_override(tmp_path, capsys, monkeypatch):   # round 5, A
     monkeypatch.setenv("ESOI_REUSE_DIR", str(tmp_path / "cache"))
-    from esoi.__main__ import main
     import subprocess, sys
-    assert main(["init", str(tmp_path)]) == 0
+    assert measured_example.init(tmp_path, say=lambda text: None)
     capsys.readouterr()
     cli = lambda *a: esoi_cli(tmp_path, capsys, *a)
     cli("run", "greet_a_person", "--impl", "live", "--record")
@@ -800,10 +801,10 @@ def test_every_command_names_the_same_selection_after_an_override(tmp_path, caps
                            capture_output=True, text=True, env=dict(__import__("os").environ, ESOI_REUSE_DIR=str(tmp_path / "cache")))
     text = first.stdout + first.stderr
     assert first.returncode == 0 and "code declares" not in text and "not shout" not in text   # a listed implementation is accepted, full stop
-    want = "selected implementation of greet-a-person: shout (source: the owner's override (Ann: owner prefers it); runs: greet; shout is code in evaluation/components/greet_a_person/impls/shout.py (measured, not declared with `@implementation`), so a call to the solution runs greet instead; declare it to make it run)"
+    want = "selected implementation of greet-a-person: shout (a call fails now; source: the owner's override (Ann: owner prefers it); shout is code in evaluation/components/greet_a_person/impls/shout.py (measured, not declared with `@implementation`); declare it to make it run)"
     said = {}
     for name, argv in (("override", None), ("select", ("select", "greet-a-person")), ("leaderboard", ("leaderboard",)), ("cascade", ("cascade", "greet-a-person")),
-                       ("spec show", ("spec", "show", "greet-a-person", "--tier", "2")), ("next", ("next", "greet-a-person"))):
+                       ("spec show", ("spec", "show", "greet-a-person", "--tier", "2")), ("next", ("next", "greet-a-person", "--all"))):
         if argv is None:
             said[name] = want if want in text else ""
             continue
@@ -837,11 +838,11 @@ def test_find_reaches_the_command_for_a_restatement_flow_new_labels_and_init_con
     (tmp_path / "esoi.toml").write_text('records.template_version = 12\n', encoding="utf-8")
     cli = lambda *a: esoi_cli(tmp_path, capsys, *a)
     cli("intent", "add", "Top", "--vision", "t", "--owner", "Me", "--by", "person", "--apply")
-    code, text = cli("flow", "new", "top")
+    code, text = cli("flow", "new", "top", "--data")
     assert code == 0 and text.startswith("wrote esoi/flow.json: a valid starter")
-    code, text = cli("flow", "new", "top")
+    code, text = cli("flow", "new", "top", "--data")
     assert code == 2 and "exists" in text
-    code, text = cli("next", "top")
+    code, text = cli("next", "top", "--all", "--rules")
     assert "Also, run-flow:" in text or "Also, flow-new:" in text
     work = tmp_path / "work"
     work.mkdir()
@@ -867,12 +868,11 @@ def test_a_stand_in_covers_a_solution_the_scorer_is_never_reused_and_a_selected_
 
 def test_round_six_pending_build_stand_in_holder_loop_template_simulated_calls_and_failed_case_records(tmp_path, capsys, monkeypatch):
     monkeypatch.setenv("ESOI_REUSE_DIR", str(tmp_path / "cache"))
-    from esoi.__main__ import main
-    assert main(["init", str(tmp_path)]) == 0
+    assert measured_example.init(tmp_path, say=lambda text: None)
     capsys.readouterr()
     code, text = sub_cli(tmp_path, "override", "greet-a-person", "--implementation", "shout", "--why", "owner", "--by", "Ann", "--apply")   # item 1
     assert code == 0 and "recorded. Its code exists as the arm" in text and "@implementation" in text   # shout is code as a measured arm: declaring it makes a call run it
-    code, text = sub_cli(tmp_path, "next", "greet-a-person")
+    code, text = sub_cli(tmp_path, "next", "greet-a-person", "--all")
     assert text.startswith("the owner selected shout for greet-a-person; its code exists in") and "pending build, not a contradiction" in text
     code, text = sub_cli(tmp_path, "new", "implementation", "greet-a-person", "quiet")
     assert "would write evaluation/components/greet_a_person/impls/quiet.py" in text and "add --apply" in text
@@ -886,7 +886,7 @@ def test_round_six_pending_build_stand_in_holder_loop_template_simulated_calls_a
     code, text = cli("next", "proj", "--json")   # item 3: the holder and the act id
     act = json.loads(text)["act"]
     assert act["holder"] == {"type": "person", "name": "Bo"} and act["act_id"] and act["act_id"] in act["text"]
-    code, text = cli("flow", "new", "proj", "--template", "loop", "--max", "5")   # item 4
+    code, text = cli("flow", "new", "proj", "--data", "--template", "loop", "--max", "5")   # item 4
     assert code == 0
     code, text = cli("run-flow", "proj", "--apply")
     assert "outcome done" in text
@@ -899,7 +899,7 @@ def test_round_six_pending_build_stand_in_holder_loop_template_simulated_calls_a
     code, text = cli("run-flow", "proj", "--simulate-calls")   # item 6
     assert "simulated" in text and "outcome budget-out (b: the next call would pass the cap of 1 call(s))" in text
     assert record_path.read_text(encoding="utf-8") == before   # nothing was recorded
-    code, text = cli("next", "--prompt", "I want to start a garden")   # item 8
+    code, text = cli("next", "--prompt", "I want to start a garden", "--all")   # item 8
     assert "reads none" not in text and "I am ..." in text or "interpret the words" in text
 
 
@@ -923,14 +923,13 @@ def test_a_two_owner_disagreement_prints_one_rule_and_agreed_by_resolves_it_with
 
 def test_a_failed_case_is_a_failure_of_the_selected_solution_labels_take_a_metric_id_and_a_lead_is_said_not_to_be_significant(tmp_path, capsys, monkeypatch):
     monkeypatch.setenv("ESOI_REUSE_DIR", str(tmp_path / "cache"))
-    from esoi.__main__ import main
-    assert main(["init", str(tmp_path)]) == 0
+    assert measured_example.init(tmp_path, say=lambda text: None)
     capsys.readouterr()
     code, text = sub_cli(tmp_path, "run", "greet_a_person", "--impl", "live", "--record")
     live = tmp_path / "evaluation" / "components" / "greet_a_person" / "impls" / "live.py"
     live.write_text(live.read_text(encoding="utf-8").replace('return {"text": greet(args["name"])}', 'return {"text": greet(args["name"]).upper()}'), encoding="utf-8")
     sub_cli(tmp_path, "run", "greet_a_person", "--impl", "live", "--keep-going")   # item 7
-    code, text = sub_cli(tmp_path, "next", "greet-a-person")
+    code, text = sub_cli(tmp_path, "next", "greet-a-person", "--all")
     assert "greet-a-person (live) failed on" in text and "fix-the-code" in text and "esoi run greet_a_person --impl live --failed" in text
     code, text = sub_cli(tmp_path, "labels", "greeting-pass-rate")   # item 8
     assert "case(s) of greet_a_person" in text
@@ -938,15 +937,14 @@ def test_a_failed_case_is_a_failure_of_the_selected_solution_labels_take_a_metri
 
 def test_round_seven_one_selection_line_everywhere_away_owners_wait_a_switch_that_switches_and_accept_names_what_was_not_run(tmp_path, capsys, monkeypatch):
     monkeypatch.setenv("ESOI_REUSE_DIR", str(tmp_path / "cache"))
-    from esoi.__main__ import main
-    assert main(["init", str(tmp_path)]) == 0
+    assert measured_example.init(tmp_path, say=lambda text: None)
     capsys.readouterr()
     code, text = sub_cli(tmp_path, "run", "greet_a_person", "--impl", "live", "--record")
     code, text = sub_cli(tmp_path, "spec", "prompt", "greet-a-person", "--task", "x")   # item 1: the prompt's selection is the same line
     assert "selected implementation of greet-a-person:" in text and "Selected in the specifications" not in text
     code, text = sub_cli(tmp_path, "select", "greet-a-person")
     assert text.splitlines()[0].startswith("selected implementation of greet-a-person:") and "  code layer:" in text
-    code, text = sub_cli(tmp_path, "next", "greet-a-person")   # item 7: the decide line names its handler and metric
+    code, text = sub_cli(tmp_path, "next", "greet-a-person", "--all")   # item 7: the decide line names its handler and metric
     assert "(solution: override-a-selection; metric: greeting-pass-rate)" in text
     import subprocess, sys
     shown = subprocess.run([sys.executable, "-m", "esoi", "spec", "show", "override-a-selection", "--tier", "2"], capture_output=True, text=True, cwd=Path(__file__).resolve().parents[3]).stdout
@@ -954,14 +952,14 @@ def test_round_seven_one_selection_line_everywhere_away_owners_wait_a_switch_tha
     live = tmp_path / "evaluation" / "components" / "greet_a_person" / "impls" / "live.py"
     live.write_text(live.read_text(encoding="utf-8").replace('return {"text": greet(args["name"])}', 'return {"text": greet(args["name"]).upper()}'), encoding="utf-8")
     sub_cli(tmp_path, "run", "greet_a_person", "--impl", "live", "--keep-going")
-    code, text = sub_cli(tmp_path, "next", "greet-a-person")   # item 3: the switch is an override of a runnable implementation
+    code, text = sub_cli(tmp_path, "next", "greet-a-person", "--all")   # item 3: the switch is an override of a runnable implementation
     assert "esoi override greet-a-person --implementation shout --why" in text
     from esoi.structure.intent_registry import config as config_module, intents
     found = config_module.load(tmp_path)
     top = next(i.intent_id for i in intents.discover(found[0] if isinstance(found, tuple) else found) if i.is_top)
     sub_cli(tmp_path, "specs", "set", top, "owner", "Ann", "--by", "person")
     sub_cli(tmp_path, "away", "Ann", "--intent", top, "--until", "2999-01-01", "--why", "trip", "--apply")
-    code, text = sub_cli(tmp_path, "next", "greet-a-person")   # item 2: what needs the owner waits, said once
+    code, text = sub_cli(tmp_path, "next", "greet-a-person", "--all")   # item 2: what needs the owner waits, said once
     assert text.count("Also, waiting:") == 1 and "Also, decide" not in text
 
 
@@ -1011,8 +1009,7 @@ def test_round_eight_pending_acts_for_a_pause_and_a_loop_limit_a_stub_is_refused
 
 def test_a_stub_implementation_is_refused_by_run_without_impl_a_non_selected_failure_is_recorded_and_new_metric_writes_the_row(tmp_path, capsys, monkeypatch):
     monkeypatch.setenv("ESOI_REUSE_DIR", str(tmp_path / "cache"))
-    from esoi.__main__ import main
-    assert main(["init", str(tmp_path)]) == 0
+    assert measured_example.init(tmp_path, say=lambda text: None)
     capsys.readouterr()
     sub_cli(tmp_path, "new", "implementation", "greet-a-person", "quiet", "--apply")
     sub_cli(tmp_path, "override", "greet-a-person", "--implementation", "quiet", "--why", "owner", "--by", "Ann", "--apply")
@@ -1032,21 +1029,22 @@ def test_a_stub_implementation_is_refused_by_run_without_impl_a_non_selected_fai
     top = next(i.intent_id for i in intents.discover(found[0] if isinstance(found, tuple) else found) if i.is_top)
     sub_cli(tmp_path, "specs", "add", top, "solution", "Say bye", "--by", "person", "--apply")
     code, text = sub_cli(tmp_path, "new", "metric", "say-bye", "Share of goodbyes that keep the name", "--apply")   # item 5
-    assert "wrote metric metric-say-bye" in text and "esoi specs set metric-say-bye formula" in text
+    assert "wrote metric metric-say-bye" in text and 'esoi new implementation say-bye "WORDS" --apply' in text   # no code yet: its alternatives in words come first, not a formula
+    code, text = sub_cli(tmp_path, "new", "metric", "greet-a-person", "Share of greetings that suit the person", "--apply")
+    assert "wrote metric metric-greet-a-person" in text and "esoi specs set metric-greet-a-person formula" in text   # with code to measure, the formula is named
 
 
 def test_failing_cases_of_a_non_selected_implementation_are_a_result_an_error_is_a_failure_and_the_decide_line_stays(tmp_path, monkeypatch):
     monkeypatch.setenv("ESOI_REUSE_DIR", str(tmp_path / "cache"))
-    from esoi.__main__ import main
-    assert main(["init", str(tmp_path)]) == 0
+    assert measured_example.init(tmp_path, say=lambda text: None)
     sub_cli(tmp_path, "run", "greet_a_person", "--impl", "live", "--record")
     sub_cli(tmp_path, "run", "greet_a_person", "--impl", "shout", "--record", "--keep-going")   # 1 of 2 cases fail: an ordinary measurement
-    code, text = sub_cli(tmp_path, "next", "greet-a-person")
+    code, text = sub_cli(tmp_path, "next", "greet-a-person", "--all")
     assert "failed on" not in text and "Also, decide:" in text and "Recommended default: keep it" in text
     shout = tmp_path / "evaluation" / "components" / "greet_a_person" / "impls" / "shout.py"
     shout.write_text(shout.read_text(encoding="utf-8").replace("return {\"text\": f\"HELLO, {args['name'].upper()}!\"}", "raise RuntimeError('boom')"), encoding="utf-8")
     sub_cli(tmp_path, "run", "greet_a_person", "--impl", "shout", "--keep-going", "--fresh")   # an error in the code is a failure
-    code, text = sub_cli(tmp_path, "next", "greet-a-person")
+    code, text = sub_cli(tmp_path, "next", "greet-a-person", "--all")
     assert "greet-a-person (shout) failed on" in text and "Also, decide:" in text   # the decide line is printed after the recover block, not hidden
 
 
@@ -1067,7 +1065,7 @@ def test_round_nine_second_owner_answer_loop_max_recover_target_json_kind_and_ne
     assert "Alice answered run" in text and "Bob answered lift" in text and "--agreed-by Alice,Bob" in text
     code, text = cli("place", "body", "--solution", "lift", "--by", "Zed")
     assert code == 2 and "the parent intent lists no owner" in text and "(none listed)" not in text
-    code, text = cli("flow", "new", "top", "--template", "loop")   # item 2: the starter reaches its max
+    code, text = cli("flow", "new", "top", "--data", "--template", "loop")   # item 2: the starter reaches its max
     assert "stops after at most 2 iterations" in text
     code, text = cli("run-flow", "top", "--apply")
     assert "outcome limit-reached" in text
@@ -1090,8 +1088,7 @@ def test_round_nine_second_owner_answer_loop_max_recover_target_json_kind_and_ne
 
 def test_the_recover_option_names_the_leaderboards_best_with_code_and_the_json_kind_is_the_first_act(tmp_path, monkeypatch):
     monkeypatch.setenv("ESOI_REUSE_DIR", str(tmp_path / "cache"))
-    from esoi.__main__ import main
-    assert main(["init", str(tmp_path)]) == 0
+    assert measured_example.init(tmp_path, say=lambda text: None)
     sub_cli(tmp_path, "run", "greet_a_person", "--impl", "live", "--record")
     sub_cli(tmp_path, "run", "greet_a_person", "--impl", "shout", "--record", "--keep-going")
     shout = tmp_path / "evaluation" / "components" / "greet_a_person" / "impls" / "shout.py"
@@ -1121,11 +1118,11 @@ def test_round_ten_new_metric_defaults_the_one_solution_a_field_disagreement_bud
     code, text = cli("disagree", "prob-stiff", "description", "--answer", "Joints are tired.", "--by", "Bob", "--apply")   # item 3
     assert code == 0 and "held beside the written one, not written over it" in text
     code, text = cli("disagree", "prob-stiff")
-    assert "Bob answers: Joints are tired." in text
-    code, text = cli("next", "demo")
+    assert "Bob (an owner) answers differently, not decided yet: Joints are tired." in text
+    code, text = cli("next", "demo", "--all")
     assert "Alice wrote prob-stiff.description and another owner proposes a different value" in text and "the co-owners agree and one of them decides" in text
     code, text = cli("disagree", "prob-stiff", "description", "--answer", "x", "--by", "Zed")
-    assert code == 2 and "one of Alice, Bob" in text
+    assert code == 0 and "not an owner of demo (Alice, Bob), so it is not binding" in text   # anyone affected can say so
     (tmp_path / "esoi" / "flow.json").write_text(json.dumps({"inputs": {"n": 0}, "steps": [{"id": "again", "repeat_until": "n > 5", "max": 2, "do": [{"id": "b", "bind": {"m": "n"}}]}]}), encoding="utf-8")
     cli("run-flow", "demo", "--apply")
     code, text = cli("run-flow", "demo", "--answer", "again=maybe", "--apply")   # item 6: an answer that is not a choice
@@ -1135,18 +1132,17 @@ def test_round_ten_new_metric_defaults_the_one_solution_a_field_disagreement_bud
     (tmp_path / "esoi" / "flow.json").write_text(json.dumps({"budget": {"calls": 1}, "inputs": {"d": 1}, "steps": [{"id": "a", "ask_model": "'x'", "data": "d"}, {"id": "b", "ask_model": "'y'", "data": "d"}]}), encoding="utf-8")
     code, text = cli("run-flow", "demo", "--budget", "calls=1", "--simulate-calls")   # item 4
     assert "next: raise the cap: `esoi run-flow demo --budget calls=" in text and "or accept where it stands: `esoi accept demo --why TEXT --by NAME --apply`" in text
-    code, text = cli("flow", "new", "demo", "--template", "loop")
+    code, text = cli("flow", "new", "demo", "--data", "--template", "loop")
     assert code == 2 and "{args." not in text
     (tmp_path / "esoi" / "flow.json").unlink()
-    code, text = cli("flow", "new", "demo")
+    code, text = cli("flow", "new", "demo", "--data")
     assert "`esoi run-flow demo` shows the steps" in text and "{args." not in text
 
 
 def test_next_reads_the_metric_of_the_solution_when_a_milestone_names_none(tmp_path, monkeypatch):
     monkeypatch.setenv("ESOI_REUSE_DIR", str(tmp_path / "cache"))
-    from esoi.__main__ import main
-    assert main(["init", str(tmp_path)]) == 0
-    code, text = sub_cli(tmp_path, "next", "greet-a-person")   # item 2
+    assert measured_example.init(tmp_path, say=lambda text: None)
+    code, text = sub_cli(tmp_path, "next", "greet-a-person", "--all")   # item 2
     assert "Measured by:       none named on this milestone; the solution's metric Greeting pass rate (greeting-pass-rate), results in `esoi leaderboard`" in text
 
 
@@ -1158,8 +1154,11 @@ def test_final_batch_pause_choices_confirm_owners_metric_text_owner_only_choices
     cli("intent", "add", "Top", "--vision", "t", "--by", "person", "--apply")
     cli("intent", "add", "Body", "--vision", "b", "--owner", "Alice;Bob", "--by", "person", "--apply")
     (tmp_path / "esoi" / "body" / "flow.json").write_text(json.dumps({"steps": [{"id": "pick", "pause": "Ok?", "choices": [{"id": "yes"}, {"id": "no"}]}]}), encoding="utf-8")
-    code, text = cli("run-flow", "body", "--answer", "pick=maybe", "--apply")   # item 1
-    assert code == 2 and "'maybe' is not one of the choices: yes, no" in text
+    code, text = cli("run-flow", "body", "--answer", "pick=yes", "--apply")   # item 1: nothing has been asked yet
+    assert code == 2 and "no question of the flow of body waits" in text
+    cli("run-flow", "body", "--apply")
+    code, text = cli("run-flow", "body", "--answer", "pick=maybe", "--apply")
+    assert code == 2 and "'maybe' is not an answer to step pick; the choices are: yes, no" in text
     code, text = cli("run-flow", "body", "--answer", "pick=yes", "--apply")
     assert code == 0 and "outcome done" in text
     cli("specs", "add", "body", "problem", "Stiff", "--by", "person", "--apply")
@@ -1167,7 +1166,7 @@ def test_final_batch_pause_choices_confirm_owners_metric_text_owner_only_choices
     code, text = cli("specs", "set", "prob-stiff", "description", "Joints ache.", "--by", "Zed", "--confirm")   # item 2
     assert "'Zed' does not decide here" in text and "Alice, Bob" in text
     cli("disagree", "prob-stiff", "description", "--answer", "Joints tired.", "--by", "Bob", "--apply")
-    code, text = cli("next", "body")   # item 3: one rule, and only what disagrees is named
+    code, text = cli("next", "body", "--all")   # item 3: one rule, and only what disagrees is named
     assert "the co-owners agree and one of them decides" in text and "answered a field differently" in text and "answered a placement differently" not in text
     cli("specs", "add", "body", "solution", "Walk", "--by", "person", "--apply")
     cli("new", "solution", "walk", "--apply")
@@ -1177,15 +1176,11 @@ def test_final_batch_pause_choices_confirm_owners_metric_text_owner_only_choices
 
 def test_the_also_block_is_capped_and_a_stand_in_cannot_choose_for_the_owner(tmp_path, monkeypatch):
     monkeypatch.setenv("ESOI_REUSE_DIR", str(tmp_path / "cache"))
-    from esoi.__main__ import main
-    assert main(["init", str(tmp_path)]) == 0
+    assert measured_example.init(tmp_path, say=lambda text: None)
     sub_cli(tmp_path, "run", "greet_a_person", "--impl", "live", "--record")
-    code, text = sub_cli(tmp_path, "next", "greet-a-person")   # item 8
-    shown = [l for l in text.splitlines() if l.startswith("Also,")]
-    assert len([l for l in shown if not l.startswith("Also, more")]) <= 4
-    if any(l.startswith("Also, more") for l in shown):
-        code, full = sub_cli(tmp_path, "next", "greet-a-person", "--all")
-        assert len([l for l in full.splitlines() if l.startswith("Also,")]) > len(shown) - 1
+    code, text = sub_cli(tmp_path, "next", "greet-a-person")   # item 8: one step, and everything else behind --all
+    assert len(text.strip().splitlines()) == 3 and "Also," not in text
+    assert "Also," in sub_cli(tmp_path, "next", "greet-a-person", "--all")[1]
     sub_cli(tmp_path, "run", "greet_a_person", "--impl", "live", "--keep-going", "--fresh")
     shout = tmp_path / "evaluation" / "components" / "greet_a_person" / "impls" / "live.py"
     shout.write_text(shout.read_text(encoding="utf-8").replace('return {"text": greet(args["name"])}', 'raise RuntimeError("boom")'), encoding="utf-8")
@@ -1232,8 +1227,7 @@ def test_the_form_metric_act_and_find_name_the_compose_command(tmp_path, capsys)
 def failed_selection_project(tmp_path, monkeypatch):
     """A fresh project whose selected implementation has failed, with owners Ann and Bob, Ann away and Lee covering."""
     monkeypatch.setenv("ESOI_REUSE_DIR", str(tmp_path / "cache"))
-    from esoi.__main__ import main
-    assert main(["init", str(tmp_path)]) == 0
+    assert measured_example.init(tmp_path, say=lambda text: None)
     sub_cli(tmp_path, "run", "greet_a_person", "--impl", "live", "--record")
     live = tmp_path / "evaluation" / "components" / "greet_a_person" / "impls" / "live.py"
     live.write_text(live.read_text(encoding="utf-8").replace('return {"text": greet(args["name"])}', 'raise RuntimeError("boom")'), encoding="utf-8")
@@ -1245,7 +1239,7 @@ def failed_selection_project(tmp_path, monkeypatch):
 
 def offered_act_id(tmp_path, person):
     import re
-    code, text = sub_cli(tmp_path, "next", "greet-a-person", "--person", person)
+    code, text = sub_cli(tmp_path, "next", "greet-a-person", "--person", person, "--all")
     return re.search(r"Act (a-[0-9a-f]+)", text).group(1), text
 
 
@@ -1281,13 +1275,12 @@ def test_place_replace_is_refused_for_someone_who_owns_neither_the_child_nor_its
 
 def test_a_fallback_is_logged_counted_by_check_and_next_and_the_pending_build_comes_first(tmp_path, monkeypatch):
     monkeypatch.setenv("ESOI_REUSE_DIR", str(tmp_path / "cache"))
-    from esoi.__main__ import main
-    assert main(["init", str(tmp_path)]) == 0
+    assert measured_example.init(tmp_path, say=lambda text: None)
     sub_cli(tmp_path, "new", "implementation", "greet-a-person", "quiet", "--apply")
     sub_cli(tmp_path, "override", "greet-a-person", "--implementation", "quiet", "--why", "owner", "--by", "Ann", "--apply")
     code, text = sub_cli(tmp_path, "next", "greet-a-person", "--json")   # an override with no code: the build is the first act
     assert json.loads(text)["act"]["kind"] == "write-code"
-    code, text = sub_cli(tmp_path, "check")
+    code, text = sub_cli(tmp_path, "check", "--findings")
     assert "silent fallbacks: 0" in text and "target 0" in text
     code, text = sub_cli(tmp_path, "run", "greet_a_person")   # refused like the harness, nothing logged
     assert code == 2 and "--fallback" in text and not (tmp_path / "cache" / "fallbacks.json").exists()
@@ -1295,7 +1288,7 @@ def test_a_fallback_is_logged_counted_by_check_and_next_and_the_pending_build_co
     logged = json.loads((tmp_path / "cache" / "fallbacks.json").read_text(encoding="utf-8"))
     assert len(logged) == 1 and "quiet" in json.dumps(logged)
     assert "silent fallbacks: 1" in sub_cli(tmp_path, "check")[1]
-    code, text = sub_cli(tmp_path, "next", "greet-a-person")
+    code, text = sub_cli(tmp_path, "next", "greet-a-person", "--all")
     assert "silent fallbacks: 1" in text or "silent-fallbacks" in text or "fallback" in text
 
 
@@ -1333,8 +1326,7 @@ def test_the_claude_model_arm_uses_the_cli_with_no_real_call_and_fails_plainly(t
 
 
 def test_the_claude_model_arm_is_documented_in_run_flow_help_and_learn_flows(tmp_path):
-    from esoi.__main__ import main
-    assert main(["init", str(tmp_path)]) == 0
+    assert measured_example.init(tmp_path, say=lambda text: None)
     for argv in (("run-flow", "--help"), ("learn", "flows")):
         code, text = sub_cli(tmp_path, *argv)
         assert "ESOI_ASK_MODEL=esoi.ask_model_claude:ask" in text or "esoi.ask_model_claude:ask" in text, argv
@@ -1361,7 +1353,7 @@ def test_compose_writes_the_authoritative_metric_and_next_asks_nothing_of_its_co
     (tmp_path / "esoi.toml").write_text('records.template_version = 12\npackage = "keep_fit"\n', encoding="utf-8")
     cli = lambda *a: esoi_cli(tmp_path, capsys, *a)
     cli("intent", "add", "Keep fit", "--vision", "I am fit", "--owner", "Me", "--by", "person", "--apply")
-    cli("new", "solution", "keep-fit-by-walking", "Keep fit by walking", "--intent", "keep-fit", "--apply")
+    cli("new", "solution", "keep-fit-by-walking", "--intent", "keep-fit", "--apply")
     for text in ("Share of weeks with a walk", "Share of walks logged"):
         cli("specs", "add", "keep-fit", "metric", text, "--solution", "keep-fit-by-walking", "--by", "person", "--apply")
     sol = next(r for r in read_csv(tmp_path / "esoi" / "solutions.csv") if r["solution_id"] == "keep-fit-by-walking")

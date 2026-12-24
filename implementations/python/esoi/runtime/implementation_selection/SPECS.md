@@ -36,7 +36,7 @@
 
 ### implementation-selection
 
-<!-- esoi-base: name=a80f0c01 approach=a1d9761a purpose=93bd9a69 description=853d1fec out_of_scope=bf8d7b54 measures_of_success=8371eaac milestones=576cfd87 knowledge=d562a1b3 tags=51a91ab8 parameters=3cfb2468 inputs=8fc88bf3 outputs=cb249815 effects=97e07308 usage_notes=ae0a011f application_question=de8a864b problem_ids=02919e31 ideal_ids=610210ab metric_ids=fb8b3202 interface_name=d3d8c0f3 implementations=452442cb selected=35e2c3de parent_problem_ids=6b2c3d7d parent_ideal_ids=31cf60cb authoritative_metric_id=fb8b3202 ideal_ids_limitations=0cc8048c milestones_sentence=1e879837 -->
+<!-- esoi-base: name=a80f0c01 approach=a1d9761a purpose=93bd9a69 description=853d1fec out_of_scope=bf8d7b54 measures_of_success=8371eaac milestones=576cfd87 knowledge=d562a1b3 tags=51a91ab8 parameters=3cfb2468 inputs=8fc88bf3 outputs=cb249815 effects=97e07308 usage_notes=ae0a011f application_question=de8a864b problem_ids=02919e31 ideal_ids=610210ab metric_ids=ce3ca848 interface_name=a739c209 implementations=452442cb selected=35e2c3de parent_problem_ids=6b2c3d7d parent_ideal_ids=31cf60cb authoritative_metric_id=fb8b3202 ideal_ids_limitations=0cc8048c milestones_sentence=1e879837 specializes=06474cab -->
 
 > Chosen now: [Declarations in Code](#implementation-selectiondeclarations) (it is the one selected and it leads the metric, 32 of 32 cases).
 
@@ -101,9 +101,10 @@
   - **Limitations:** Whether the implementation decided for a context is the best available is seen only where the choice carries a result of the solution's metric for that context.
 
 **Metric ids:**
-- [metric-resolution-correctness](#metric-for-select-implementations-by-context)
+- [metric-resolution-correctness](#metric-for-select-implementations-by-context-resolution-correctness)
+- [metric-cost-of-running](#metric-for-select-implementations-by-context-cost-of-running)
 
-**Interface name:** ImplementationSelecting
+**Interface name:** choose_implementation
 
 **Implementations:**
 - [declarations](#implementation-selectiondeclarations) (Declarations in Code)
@@ -118,7 +119,9 @@
 **Parent ideal ids:**
 - [ideal-effortless-substitution](../../SPECS.md#ideal-effortless-substitution) (Scaled value)
 
-**Authoritative metric id:** [metric-resolution-correctness](#metric-for-select-implementations-by-context)
+**Authoritative metric id:** [metric-resolution-correctness](#metric-for-select-implementations-by-context-resolution-correctness)
+
+**Specializes:** evolve-python-code
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -128,7 +131,7 @@
 
 ### implementation-selection:declarations
 
-<!-- esoi-base: name=34a62cca description=2b7fb588 advantages=70b3514f disadvantages=ff4d1b00 artifacts=285455be solution_id=88d8e555 uses_solution_ids=9ef33d0f -->
+<!-- esoi-base: name=34a62cca description=2b7fb588 advantages=70b3514f disadvantages=ff4d1b00 artifacts=70e17f07 solution_id=88d8e555 uses_solution_ids=9ef33d0f -->
 
 **Name:** Declarations in Code
 
@@ -139,7 +142,7 @@
 **Disadvantages:** Reading the default at the moment of use requires the specifications, or a snapshot of them, to be shipped with the system. A pin holds a system still against improvements as well as against faults, until its owner moves it.
 
 **Artifacts:**
-- [implementations/python/esoi/runtime/implementation_selection/interface.py::Declarations](interface.py)
+- [implementations/python/esoi/runtime/implementation_selection/interface.py::declarations](interface.py)
 - [implementations/python/esoi/runtime/implementation_selection/declare.py](declare.py) | the declarations, and the layers that resolve a use
 - [implementations/python/esoi/runtime/implementation_selection/select.py](select.py) | the table of implementations by name, which also serves alone where a caller passes it the choice
 - $ esoi select SOLUTION | shows which implementation serves now and which layer chose it
@@ -189,15 +192,13 @@
 
 ## Metrics
 
-### Metric for Select implementations by context
+### Metric for Select implementations by context (resolution-correctness)
 
-<!-- esoi-base: purpose=296947ff cascading_conditionals=3fb7318f expiration=b9d36fbe solution_ids=88d8e555 measuring_solution_ids=554efb0d parameters=86f05a58 command=38a0e364 parent_metric_ids=91b1ec72 run_policy_ids=a8083038 cascading_conditionals_instruction=97f60105 cascading_conditionals_pass=a3d0eb5b cascading_conditionals_when=4153a703 -->
+<!-- esoi-base: purpose=296947ff cascading_conditionals=3fb7318f formula=0099c5fa expiration=b9d36fbe solution_ids=88d8e555 measuring_solution_ids=554efb0d parameters=86f05a58 command=38a0e364 parent_metric_ids=91b1ec72 run_policy_ids=a8083038 cascading_conditionals_instruction=97f60105 cascading_conditionals_pass=a3d0eb5b cascading_conditionals_when=4153a703 -->
 
 **Metric id:** metric-resolution-correctness · **Measures:** [implementation-selection](#implementation-selection)
 
-> **Formula:** The share of uses that are served by the implementation decided for their context or, where none can be, are refused with the valid choices; over all uses evaluated.
-
-**Formula:**
+**Formula:** [(measurement-harness, 1)]
 
 > **Measured by:**
 >
@@ -251,3 +252,50 @@
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 
 > Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations.
+
+### Metric for Select implementations by context (cost-of-running)
+
+<!-- esoi-base: purpose=cd8ef715 cascading_conditionals=844fd386 formula=0099c5fa expiration=bfac7cb1 solution_ids=88d8e555 measuring_solution_ids=554efb0d parameters=c0d87d06 command=6bfed96f run_policy_ids=a8083038 cascading_conditionals_instruction=bae5a79e cascading_conditionals_pass=3986d135 cascading_conditionals_when=64220d54 -->
+
+**Metric id:** metric-cost-of-running · **Measures:** [implementation-selection](#implementation-selection)
+
+**Formula:** [(measurement-harness, 1)]
+
+> **Measured by:**
+>
+> - **Measure implementations on real cases** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness)): Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+
+**Purpose:** What running a program as solutions adds to running the same program without ESOI, in time for each call, for the whole program and for its start.
+
+**Cascading conditionals:**
+- cases [sample=full | real=no | gate=all-pass | tier=2]
+  - **Instruction:** The program is timed in both forms in a process of its own, each time several times, and the shortest time of each is compared.
+  - **Pass:** All pass.
+  - **When:** When the way a call finds its implementation changes.
+- one-program [sample=sample:1 | real=yes | gate=all-pass | tier=3]
+  - **Instruction:** A real program is timed before and after its functions are made solutions.
+  - **Pass:** It takes at most a few percent longer.
+  - **When:** After the cases pass.
+
+**Expiration:** Results expire when the way a call finds its implementation changes; a tier's result otherwise stands.
+
+**Solution ids:**
+- [implementation-selection](#implementation-selection) (Select implementations by context)
+
+**Measuring solution ids:**
+- [measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness) (Measure implementations on real cases)
+
+**Parameters:**
+
+- **Measure implementations on real cases** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness))
+  - **Question:** Which kinds of case does your solution meet in real use, which of them must never fail, and how will you know the right outcome of each?
+  - **Answer:** Cases: one program, written as plain functions and as solutions, with functions that do no work, a tenth of a millisecond and a millisecond, called directly and inside an assembled system. Pass rule: the answers are the same, a call adds less than its ceiling, and a program whose functions do real work takes at most a few percent longer. Ensures: Ensures that a part can be made replaceable without its users paying for it in speed. Limits: It times one process on one computer; memory, and what is saved by outputs that are reused, are outside it.
+
+**Command:** esoi run run_with_and_without_esoi --impl settled_choice
+
+**Run policy ids:**
+- [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Run metrics when they can change a decision)
+
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
+
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Parent metric ids.

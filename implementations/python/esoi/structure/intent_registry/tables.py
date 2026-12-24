@@ -6,15 +6,41 @@ component's ``path`` cell means the same thing to every rule.
 from __future__ import annotations
 
 import csv
+import hashlib
 import io
 import os
 import re
 import subprocess
+import sys
+import unicodedata
 from contextlib import contextmanager
 from pathlib import Path
-from typing import Callable, Dict, List, TypeVar
+from typing import Callable, Dict, Iterator, List, Tuple, TypeVar
 
 SEP = ";"
+
+
+def id_of(text: str, words: int = 0) -> str:
+    """The id a name in any script gets: its words in plain Latin letters without accents, joined by hyphens (at most ``words`` of them), and, where letters can't be written that way, a short
+    hash of the whole name, so that a name is never reported as missing and two names never become one. Empty only for a text with no letter or digit."""
+    folded = unicodedata.normalize("NFKD", " ".join((text or "").split()).casefold())
+    plain = "".join(c for c in folded if not unicodedata.combining(c))
+    kept = "-".join(re.sub(r"[^0-9a-z]+", " ", plain).split()[:words or None])
+    lost = any(c.isalnum() and not c.isascii() for c in plain)
+    return "-".join(part for part in (kept, "name-" + hashlib.sha1(folded.encode("utf-8")).hexdigest()[:8] if lost else "") if part)
+
+
+def nearest_first(start, above):
+    """``start`` and everything ``above`` it leads to, the nearest first and in the order written, each once. ``above(one)`` gives what is directly above one. It is how
+    ``specializes`` is followed wherever it is read, since a solution may specialize several (``a;b``)."""
+    waiting, seen = [start], {start}
+    while waiting:
+        one = waiting.pop(0)
+        yield one
+        for other in above(one):
+            if other not in seen:
+                seen.add(other)
+                waiting.append(other)
 SKIP_DIRS = {".git", "__pycache__", ".venv", "venv", "node_modules", ".pytest_cache", "build", "dist", ".esoi_cache"}
 CACHE_PREFIX = ".esoi_cache/"
 
@@ -100,6 +126,72 @@ def overflow_rows(path: Path) -> List[str]:
         reader = csv.reader(handle)
         width = len(next(reader, []))
         return [f"line {reader.line_num} ({row[0]})" for row in reader if len(row) > width]
+
+
+SAID: set = set()   # the broken log lines already told of, so a command that reads a log many times says each once
+
+
+def broken_row(header: List[str], cells: List[str]) -> str:
+    """Why a line of a log is not one whole row: cells are missing, or left over because two rows ran together. Empty when it is whole; what a cell says is for its reader to judge."""
+    if len(cells) == len(header):
+        return ""
+    return f"it has {len(cells)} of {len(header)} cells" if len(cells) < len(header) else f"it has {len(cells)} cells for {len(header)} columns"
+
+
+def log_lines(path: Path) -> Iterator[Tuple[List[str], str]]:
+    """``(cells, why it is broken or an empty string)`` of each line of a log the tools append to, the header first. A run that is stopped while it writes leaves half a row, so
+    a broken line is told of once, with its file, its line and what to do, and the reader leaves it out."""
+    path = Path(path)
+    if not path.is_file():
+        return
+    with path.open(newline="", encoding="utf-8-sig", errors="replace") as handle:   # a character cut in half is part of a broken line, not a reason to stop
+        reader = csv.reader(handle)
+        header: List[str] = []
+        at = 0
+        try:
+            for cells in reader:
+                line, at = at + 1, reader.line_num
+                if not cells or cells == header:   # an empty line, or a header two writers both wrote
+                    continue
+                why = broken_row(header, cells) if header else ""
+                header = header or cells
+                if why:
+                    say_broken(path, line, why)
+                yield cells, why
+        except csv.Error as error:
+            say_broken(path, at + 1, str(error))
+
+
+def say_broken(path: Path, line: int, why: str) -> None:
+    if (str(path), line, why) not in SAID:
+        SAID.add((str(path), line, why))
+        print(f"esoi: {path}, line {line} is not a whole row ({why}), so it is skipped; a run was probably stopped while writing it. "
+              "Delete that line, or put it back from version control, and record that run again", file=sys.stderr)
+
+
+def read_log(path: Path) -> List[Dict[str, str]]:
+    """The whole rows of a log the tools append to (``log_lines``), as dicts."""
+    lines = log_lines(path)
+    header = next(lines, ([], ""))[0]
+    return [dict(zip(header, cells)) for cells, why in lines if not why]
+
+
+def append_log(path: Path, text: str) -> None:
+    """Add whole lines to a log in one write, so that two runs writing together don't mix. Half a line that an earlier run left is ended first, so the new row never joins it."""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    before = b""
+    if path.is_file() and path.stat().st_size:
+        with path.open("rb") as handle:
+            handle.seek(-1, os.SEEK_END)
+            if handle.read(1) != b"\n":
+                handle.seek(0)
+                before = b'"\n' if handle.read().count(b'"') % 2 else b"\n"   # a quote that was never closed would swallow the new row
+    fd = os.open(path, os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o644)
+    try:
+        os.write(fd, before + text.encode("utf-8"))
+    finally:
+        os.close(fd)
 
 
 def read_lines(path: Path) -> List[str]:

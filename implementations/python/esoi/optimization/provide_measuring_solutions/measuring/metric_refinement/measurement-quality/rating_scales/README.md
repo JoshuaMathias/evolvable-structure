@@ -27,7 +27,7 @@ Part of [Measurement Quality](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[rating_scale.py Form Check and Rating-Quality](SPECS.md#rating-scalesdefined-levels-and-rating-quality):** Checks a scale's form in code (the parser refuses an undefined part, and problem() reports a missing area meaning) and leaves judgement to rating-quality, which applies measurement-quality to the scale, so rating effort goes only to what code cannot check. Selected because: the only implementation.
 - **Metric:** **[Rate scale levels](SPECS.md#metric-for-define-rating-scales):** Give people who rely on a rating scale levels they can trust to guide their decisions.
-  - **Formula:** No formula is written yet
+  - **Formula:** [(measure-rating-quality, 1)]
   - **Measured by:**
     - **[Rate scale levels](../measure_rating_quality/README.md):** Give people who rely on a rating scale levels they can trust to guide their decisions.
 - Implemented by: [`implementations/python/esoi/optimization/leaderboard/screen_quality_scale.py`](../../../../../leaderboard/screen_quality_scale.py), [`implementations/python/esoi/optimization/leaderboard/structure_fit_scale.py`](../../../../../leaderboard/structure_fit_scale.py)

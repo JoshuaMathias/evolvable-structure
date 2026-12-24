@@ -22,7 +22,7 @@ Part of [Measure implementations on real cases](../README.md)
 - **Entry call:** `esoi.run("discriminating-cases", '.')`
 - **Selected implementation:** **[Naive Implementations Kept beside the Cases](SPECS.md#discriminating-casesbroken-baselines):** Beside the cases of each metric, the project keeps a few implementations that are wrong in the ways a first attempt would be, and a test at no cost shows that the metric fails each of them. They are written by whoever knows what the solution must not get wrong, and they stay as a lasting statement of what the metric is relied on to notice.
 - **Metric:** **[Measure metric discrimination](SPECS.md#metric-for-test-metrics-with-known-worse-implementations):** Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.
-  - **Formula:** No formula is written yet
+  - **Formula:** [(measure-case-discrimination, 1)]
   - **Measured by:**
     - **[Measure metric discrimination](../../provide_measuring_solutions/measuring/SPECS.md#measure-case-discrimination):** Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.
 - Implemented by: [`implementations/python/esoi/optimization/measurement_harness/discriminating_cases/interface.py`](interface.py)

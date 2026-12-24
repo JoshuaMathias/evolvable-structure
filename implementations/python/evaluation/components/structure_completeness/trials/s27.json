@@ -3,31 +3,31 @@
  "verdict": "pass",
  "holder": "ai:haiku",
  "commands_run": [
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/esoi-scaffold-e_nqmcce next greet-a-person",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/esoi-scaffold-e_nqmcce intent add brainstorm-group --vision \"I am a group of ideas to brainstorm\" --unplaced --apply",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/esoi-scaffold-e_nqmcce next brainstorm-group",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/esoi-scaffold-e_nqmcce specs add brainstorm-group problem \"People want a shared greeting habit\" --apply",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/esoi-scaffold-e_nqmcce specs move prob-people-want-a-shared-greeting-habit --to fixture",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/esoi-scaffold-e_nqmcce specs move prob-people-want-a-shared-greeting-habit --to fixture --apply",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/esoi-scaffold-e_nqmcce place brainstorm-group --solution greet-a-person --apply",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/esoi-scaffold-e_nqmcce next brainstorm-group",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/esoi-scaffold-e_nqmcce specs show prob-people-want-a-shared-greeting-habit"
+  "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/esoi-scaffold-e_nqmcce next greet-a-person",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/esoi-scaffold-e_nqmcce intent add brainstorm-group --vision \"I am a group of ideas to brainstorm\" --unplaced --apply",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/esoi-scaffold-e_nqmcce next brainstorm-group",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/esoi-scaffold-e_nqmcce specs add brainstorm-group problem \"People want a shared greeting habit\" --apply",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/esoi-scaffold-e_nqmcce specs move prob-people-want-a-shared-greeting-habit --to fixture",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/esoi-scaffold-e_nqmcce specs move prob-people-want-a-shared-greeting-habit --to fixture --apply",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/esoi-scaffold-e_nqmcce place brainstorm-group --solution greet-a-person --apply",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/esoi-scaffold-e_nqmcce next brainstorm-group",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/esoi-scaffold-e_nqmcce specs show prob-people-want-a-shared-greeting-habit"
  ],
  "checks": [
   {
-   "command": "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config FRESH intent add brainstorm-group --vision \"I am a group of ideas to brainstorm\" --unplaced --apply",
+   "command": "env PYTHONPATH=implementations/python python3 -m esoi --config FRESH intent add brainstorm-group --vision \"I am a group of ideas to brainstorm\" --unplaced --apply",
    "expect": "wrote the intent brainstorm-group"
   },
   {
-   "command": "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config FRESH specs add brainstorm-group problem \"People want a shared greeting habit\" --apply",
+   "command": "env PYTHONPATH=implementations/python python3 -m esoi --config FRESH specs add brainstorm-group problem \"People want a shared greeting habit\" --apply",
    "expect": "wrote problem prob-people-want-a-shared-greeting-habit to brainstorm-group"
   },
   {
-   "command": "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config FRESH specs move prob-people-want-a-shared-greeting-habit --to fixture --apply",
+   "command": "env PYTHONPATH=implementations/python python3 -m esoi --config FRESH specs move prob-people-want-a-shared-greeting-habit --to fixture --apply",
    "expect": "moved problem prob-people-want-a-shared-greeting-habit: brainstorm-group -> fixture"
   },
   {
-   "command": "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config FRESH place brainstorm-group --solution greet-a-person --apply",
+   "command": "env PYTHONPATH=implementations/python python3 -m esoi --config FRESH place brainstorm-group --solution greet-a-person --apply",
    "expect": "wrote brainstorm-group: implements: (empty) -> greet-a-person"
   }
  ],

@@ -1,0 +1,216 @@
+{
+ "practice": "c00",
+ "people": [
+  {
+   "case": "c00",
+   "from": "P-045",
+   "who": "Restaurant franchise owner",
+   "situation": "I own three places, one loses money, and I am always at that one."
+  },
+  {
+   "case": "c01",
+   "from": "P-081",
+   "who": "Hospital pharmacist",
+   "situation": "Errors happen when patients go home and I can check one in five."
+  },
+  {
+   "case": "c02",
+   "from": "P-094",
+   "who": "Hairdresser training for a competition",
+   "situation": "I have six weeks and three styles to choose from."
+  },
+  {
+   "case": "c03",
+   "from": "P-097",
+   "who": "Union representative",
+   "situation": "My members are angry about pay, shifts and a new boss."
+  },
+  {
+   "case": "c04",
+   "from": "P-066",
+   "who": "Teenager who wants to be a musician",
+   "situation": "I want to make music and my parents say no."
+  },
+  {
+   "case": "c05",
+   "from": "P-034",
+   "who": "Data engineer at a hospital",
+   "situation": "Every department wants its own report and I am one person."
+  },
+  {
+   "case": "c06",
+   "from": "P-071",
+   "who": "University dropout, 22, lives with parents",
+   "situation": "I don't know what I want. Everyone keeps asking."
+  },
+  {
+   "case": "c07",
+   "from": "P-085",
+   "who": "Special education teacher",
+   "situation": "I write plans for 14 pupils and use none of them."
+  },
+  {
+   "case": "c08",
+   "from": "P-074",
+   "who": "Ceramic artist",
+   "situation": "Galleries want my old work and I want to make the new work."
+  },
+  {
+   "case": "c09",
+   "from": "P-078",
+   "who": "Museum curator",
+   "situation": "I must choose 60 objects out of 9,000 to tell a city's history."
+  },
+  {
+   "case": "c10",
+   "from": "P-064",
+   "who": "Taxi driver, 50",
+   "situation": "My back hurts and I can't do this job for 15 more years."
+  },
+  {
+   "case": "c11",
+   "from": "P-099",
+   "who": "Journalist at a local paper",
+   "situation": "I can follow one story in depth this month and I have five."
+  },
+  {
+   "case": "c12",
+   "from": "P-058",
+   "who": "Organizational sociologist",
+   "situation": "I study why reforms fail and must turn 80 interviews into a report."
+  },
+  {
+   "case": "c13",
+   "from": "P-098",
+   "who": "Mediator between neighbours",
+   "situation": "I want to train ten volunteers to do what I do."
+  },
+  {
+   "case": "c14",
+   "from": "P-087",
+   "who": "Doctoral student in history, year six",
+   "situation": "I have read everything and written 20 pages."
+  },
+  {
+   "case": "c15",
+   "from": "P-037",
+   "who": "Engineering manager of 14 people",
+   "situation": "My team ships a lot and nothing seems to matter."
+  },
+  {
+   "case": "c16",
+   "from": "P-049",
+   "who": "Buddhist teacher",
+   "situation": "People ask me to do more and more. I would like to do what matters, quietly."
+  },
+  {
+   "case": "c17",
+   "from": "P-088",
+   "who": "Corporate lawyer",
+   "situation": "I want to leave law without losing everything I built."
+  },
+  {
+   "case": "c18",
+   "from": "P-042",
+   "who": "Sales manager for industrial pumps",
+   "situation": "My team misses target because they chase small orders."
+  },
+  {
+   "case": "c19",
+   "from": "P-052",
+   "who": "Critical theorist",
+   "situation": "I want to start a reading group that people from outside the university will join."
+  },
+  {
+   "case": "c20",
+   "from": "P-091",
+   "who": "Army logistics officer",
+   "situation": "I move supplies for 2,000 people and the priorities change daily."
+  },
+  {
+   "case": "c21",
+   "from": "P-077",
+   "who": "Poet and translator",
+   "situation": "I translate for money and write at midnight."
+  },
+  {
+   "case": "c22",
+   "from": "P-095",
+   "who": "Indigenous land rights organizer",
+   "situation": "We have one lawyer, many elders and a mine that wants to start."
+  },
+  {
+   "case": "c23",
+   "from": "P-055",
+   "who": "Field ecologist",
+   "situation": "I have one summer season left to show whether the restoration works."
+  },
+  {
+   "case": "c24",
+   "from": "P-073",
+   "who": "Orchestra conductor",
+   "situation": "We have three rehearsals for a piece nobody knows."
+  },
+  {
+   "case": "c25",
+   "from": "P-093",
+   "who": "Ship captain",
+   "situation": "My crew is new, the ship is old and the inspection is in a month."
+  },
+  {
+   "case": "c26",
+   "from": "P-092",
+   "who": "Diplomat",
+   "situation": "I have three years to improve relations that have been bad for 40."
+  },
+  {
+   "case": "c27",
+   "from": "P-031",
+   "who": "Site reliability engineer on call",
+   "situation": "We had nine incidents last month and leadership wants a plan by Friday."
+  },
+  {
+   "case": "c28",
+   "from": "P-059",
+   "who": "Economist at a central bank",
+   "situation": "I have to advise on housing, rates and wages, and time for only one deep study."
+  },
+  {
+   "case": "c29",
+   "from": "P-061",
+   "who": "Grandmother, 80, learning to use a tablet",
+   "situation": "I'd like to write down my life for the grandchildren."
+  },
+  {
+   "case": "c30",
+   "from": "P-079",
+   "who": "Psychiatric nurse",
+   "situation": "Our ward has too many incidents in the evening."
+  }
+ ],
+ "advice": [
+  "c01",
+  "c02",
+  "c03",
+  "c08",
+  "c09",
+  "c13",
+  "c17",
+  "c18",
+  "c19",
+  "c28"
+ ],
+ "again": [
+  "c04",
+  "c05",
+  "c08",
+  "c09",
+  "c17",
+  "c22",
+  "c23",
+  "c25",
+  "c28",
+  "c30"
+ ],
+ "drawn": "the first ten with seed 20261224, twenty more with seed 20261225, before any counted case was run"
+}

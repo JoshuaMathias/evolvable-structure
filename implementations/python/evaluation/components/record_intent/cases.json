@@ -297,7 +297,8 @@
   },
   "expect": {
    "rule": "S28",
-   "contains": "opportunities"
+   "contains": "opportunities",
+   "advice": true
   }
  },
  {

@@ -4,6 +4,9 @@ The author's own `evolvable-structure` skill is published here as a complete, se
 It is plain markdown, starting from `SKILL.md`, which is written by Joshua and is the authority; `INDEX.md` routes to the other files.
 It needs no repository checkout, no Python and no knowledge of any other project. Pick one way.
 
+**How far it reaches.** The skill's own description asks the agent to use it for nearly every request, and to have its helpers use it too. That is how its author works. To keep it to one project, install it in
+that project's folder (way 2 or 3 below) instead of as a plugin for everything. To use it only when you ask, tell your agent so in its standing instructions, for example in `CLAUDE.md`: "Use evolvable-structure only when I name it."
+
 ## 1. Claude Code plugin marketplace
 
 ```

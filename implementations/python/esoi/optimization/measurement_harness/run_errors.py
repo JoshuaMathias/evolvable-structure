@@ -6,6 +6,14 @@ class RunError(ValueError):
     """The run cannot start as asked (no such implementation, no case selected); the message says what to change."""
 
 
+class SetupError(RunError):
+    """A file the run reads, such as its cases, can't be read: nothing was measured, so it says nothing about the implementation."""
+
+
+class NoCases(SetupError, FileNotFoundError):
+    """The component has no file of cases in this project."""
+
+
 class PendingNetwork(RunError):
     """The arm declares a network requirement and ``ESOI_OFFLINE=1`` is set: it is pending, not failed, and nothing was started."""
 

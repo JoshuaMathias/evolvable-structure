@@ -23,7 +23,7 @@ Part of [Pragmatic Optimization](../README.md)
 - **Entry call:** `esoi admit SOLUTION NAME --why TEXT`
 - **Selected implementation:** **[Perspectives Taken in Turn](SPECS.md#alternative-explorationperspectives-in-turn):** A set of perspectives chosen for their difference (other fields that solve a like problem, other methods, those who depend on the solution, those who would choose differently) is taken up one at a time, and from each an alternative is proposed and specified as an idea.
 - **Metric:** **[Measure exploration yield](SPECS.md#metric-for-explore-alternatives):** Ensures the effort spent exploring brings a solution promising alternatives that its contributors had not considered.
-  - **Formula:** No formula is written yet
+  - **Formula:** [(measure-exploration-yield, 1)]
   - **Measured by:**
     - **[Measure exploration yield](../provide_measuring_solutions/measuring/SPECS.md#measure-exploration-yield):** Ensures the effort spent exploring brings a solution promising alternatives that its contributors had not considered.
 

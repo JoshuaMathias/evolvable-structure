@@ -8,7 +8,7 @@
 
 ### epistemology
 
-<!-- esoi-base: name=2da4048f approach=deccac29 purpose=0f792713 description=f3df9efd out_of_scope=2be3a2b9 measures_of_success=d5808763 milestones=7c80f3bf limitations=42ee7073 knowledge=3eec2c54 parameters=eb35a54e inputs=bc4565cd outputs=4c6717ff effects=0bfe5513 usage_notes=296d14da application_question=1fee3b35 problem_ids=50edb31b ideal_ids=1c5e88da metric_ids=a9032c15 interface_name=307339a2 implementations=23f20f7f selected=4f5dd5d6 authoritative_metric_id=a9032c15 milestones_sentence=6ec32f6f -->
+<!-- esoi-base: name=2da4048f approach=deccac29 purpose=0f792713 description=f3df9efd out_of_scope=2be3a2b9 measures_of_success=d5808763 milestones=7c80f3bf limitations=42ee7073 knowledge=3eec2c54 parameters=eb35a54e inputs=bc4565cd outputs=4c6717ff effects=0bfe5513 usage_notes=296d14da application_question=1fee3b35 problem_ids=50edb31b ideal_ids=1c5e88da metric_ids=a9032c15 interface_name=307339a2 implementations=23f20f7f selected=4f5dd5d6 authoritative_metric_id=a9032c15 milestones_sentence=36543b11 specializes=29492f16 -->
 
 > Chosen now: [Value of Information from the Four Values](#epistemologyvalue-of-information) (it is the one selected).
 
@@ -36,7 +36,7 @@
 - matches-owner-on-thirty
   - **Sentence:** The metric epistemology passes tier 4 (30 corrections): every correction matches, and more of them than a fixed 95 percent level and switching tier of 4 would match.
 - matches-owner-on-hundred
-  - **Sentence:** The metric epistemology passes tier 5 (100 decisions across ESOI, the hub and the Quest AI runner). Gap: no bar for tier 5 is decided by Weighing yet, so none is stated here.
+  - **Sentence:** The metric epistemology passes tier 5 (100 decisions across ESOI and two projects that apply it). Gap: no bar for tier 5 is decided by Weighing yet, so none is stated here.
 
 **Limitations:** The standard is only as sound as the intent's ideals and the owner's Background (their own account of themselves, including biases). With no recorded stakes, stakes are estimated from the ideals and marked as estimated. If the Background names no bias, no bias is offset. Naming the views that would disagree needs judgement, so a person may correct it.
 
@@ -83,6 +83,8 @@
 **Selected:** [value-of-information](#epistemologyvalue-of-information) (Value of Information from the Four Values)
 
 **Authoritative metric id:** [metric-epistemology](#metric-for-settle-what-counts-as-evidence)
+
+**Specializes:** evolve-philosophy
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -142,7 +144,7 @@
 
 ### Metric for Settle what counts as evidence
 
-<!-- esoi-base: purpose=474e2c49 cascading_conditionals=4bb71f71 formula=702936b7 expiration=3d5c1cf3 solution_ids=0d2d5972 measuring_solution_ids=cd4c6f6b parameters=99022363 parent_metric_ids=2d3a7ac8 run_policy_ids=a8083038 cascading_conditionals_instruction=b43444f6 cascading_conditionals_pass=bb6fa1be cascading_conditionals_when=9b49a3cb -->
+<!-- esoi-base: purpose=474e2c49 cascading_conditionals=4bb71f71 formula=702936b7 expiration=3d5c1cf3 solution_ids=0d2d5972 measuring_solution_ids=cd4c6f6b parameters=99022363 parent_metric_ids=2d3a7ac8 run_policy_ids=a8083038 cascading_conditionals_instruction=2d5e7af3 cascading_conditionals_pass=bb6fa1be cascading_conditionals_when=9b49a3cb -->
 
 **Metric id:** metric-epistemology · **Measures:** [epistemology](#epistemology)
 
@@ -173,7 +175,7 @@
   - **Pass:** Every correction matches.
   - **When:** After one correction matches, and only once the labelled fixture holds thirty real corrections of the owner (the milestone owner-corrections-fixture, which collects them).
 - hundred-decisions [sample=sample:100 | real=yes | tier=5]
-  - **Instruction:** One hundred decisions across the intents of ESOI, the hub and the Quest AI runner are each judged by their intent owner, a person, as the standard they would have chosen. The hundred include at least one for each kind of decision (a selection, a rating, a weight) and each level of stakes (low, medium, high), and more for the common ones.
+  - **Instruction:** One hundred decisions across the intents of ESOI and two projects that apply it are each judged by their intent owner, a person, as the standard they would have chosen. The hundred include at least one for each kind of decision (a selection, a rating, a weight) and each level of stakes (low, medium, high), and more for the common ones.
   - **Pass:** Gap: no bar for this tier is decided by Weighing yet, so none is stated; the share of matching decisions is recorded.
   - **When:** After thirty corrections match.
 - three-hundred-decisions [sample=sample:300 | real=yes | tier=6]

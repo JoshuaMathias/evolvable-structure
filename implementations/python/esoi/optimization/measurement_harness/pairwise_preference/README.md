@@ -24,7 +24,7 @@ Part of [Measure implementations on real cases](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[Each Pair Read in Both Orders](SPECS.md#pairwise-preferenceboth-orders):** Not yet built. A reader sees the two outputs for a case once in each order; an implementation wins the case only when it is preferred in both orders, and otherwise the case is a tie.
 - **Metric:** **[Measure measurement quality](SPECS.md#metric-for-prefer-outputs-pairwise):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
-  - **Formula:** No formula is written yet
+  - **Formula:** [(measure-measurement-quality, 1)]
   - **Measured by:**
     - **[Measure measurement quality](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/README.md):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
 

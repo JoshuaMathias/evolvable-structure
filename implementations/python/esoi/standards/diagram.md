@@ -8,7 +8,13 @@ Each arrow points to a solution that uses the outputs of the one it comes from, 
 
 ```mermaid
 flowchart LR
+    accTitle: How the solutions of ESOI Standards connect
+    accDescr: 2 solutions and 1 arrow. Each arrow runs from a solution to one that uses what it gives. The list below the diagram says the same in words.
     s0["Instruct as the author<br/>(instruct-as-author)"]
     s1["Convey framework guidance<br/>(the-standard)"]
     s0 -->|"instruction"| s1
 ```
+
+The same in words:
+
+- Instruct as the author gives instruction to Convey framework guidance

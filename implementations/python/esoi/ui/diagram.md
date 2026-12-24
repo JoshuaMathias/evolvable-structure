@@ -8,6 +8,8 @@ Each arrow points to a solution that uses the outputs of the one it comes from, 
 
 ```mermaid
 flowchart LR
+    accTitle: How the solutions of ESOI User Interface connect
+    accDescr: 6 solutions and 4 arrows. Each arrow runs from a solution to one that uses what it gives. The list below the diagram says the same in words.
     s0["Start where the owner is<br/>(start-where-owner-is)"]
     s1["Specify an integrated self<br/>(specify-integrated-self)"]
     s2["Follow application steps<br/>(the-steps)"]
@@ -19,3 +21,10 @@ flowchart LR
     s4 -->|"explanation"| s2
     s5 -->|"implementations, alternatives, ready_to_measure"| s2
 ```
+
+The same in words:
+
+- Specify an integrated self gives top intent to Start where the owner is
+- Define the intent gives intent, served, timeframe, index match to Follow application steps
+- Learn ESOI gives explanation to Follow application steps
+- Write the implementations gives implementations, alternatives, ready to measure to Follow application steps

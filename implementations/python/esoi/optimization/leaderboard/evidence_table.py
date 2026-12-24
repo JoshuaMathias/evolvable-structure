@@ -4,7 +4,8 @@
 cases it was scored on, its pass rate with the 95% Wilson interval, its cost per passing case, its seconds per case, and its
 standing against the selected arm with the rule that decided it and the p-value (``esoi.optimization.leaderboard.rival_decisions.decisions``). The last
 column shows what others measured for the arm (``esoi.optimization.when_metrics_are_run.public_evidence.evidence_grading``), graded and labelled public: it is shown beside our numbers and
-never mixed into them. A project with no per-case rows still gets a row for each arm, with the margin rule named as the rule.
+never mixed into them. A project with no per-case rows still gets a row for each arm, with the test or the best guess named as the rule. The text under the table is
+generated from the switching policy in force (``rule_text``).
 
 With ``--file`` the table is written between two marker lines in that file, so a README can embed it and refresh it by running the
 command again. The default markers are ``BEGIN`` and ``END`` below; a project may choose its own. Nothing here calls a model or the
@@ -85,7 +86,7 @@ def verdict_label(d: "rival_decisions.Decision") -> str:
     if not tested:
         number = "point estimates only, no per-case rows for both arms"
     else:
-        number = f"Holm-adjusted p = {d.p:.3g}" + ("" if "Fisher" in d.text else f", {d.disagree} of {d.shared} cases disagree")
+        number = f"Holm-adjusted p = {d.p:.3g}" + ("" if "unpaired" in d.text else f", {d.disagree} of {d.shared} cases disagree")
     return f"{standing}: {d.rule}, {number}"
 
 
@@ -181,6 +182,52 @@ def table_rows(config: Config, registry: Registry, today: Optional[datetime.date
     return out
 
 
+def policy_text(policy: switching_policy.Policy) -> str:
+    """What replaces the selected arm under one switching policy, in words."""
+    first = stats.spending_alpha(policy.alpha, 1)
+    text = (f"a lead is called significant when p is below the share of alpha {policy.alpha:g} its look may spend ({first:.3g} at the first look, less at each later one)"
+            + (f" on at least {policy.min_cases} shared cases" if policy.min_cases else ""))
+    if policy.require_significance:
+        text += "; the selected arm stays until a rival's lead is significant"
+    else:
+        text += "; the arm with the highest result wins whether or not its lead is significant, and a lead that is not is labelled a best guess"
+    if policy.holdout:
+        text += f"; the tests use only the held-out share ({policy.holdout:g}) of the cases"
+    if policy.require_stage:
+        text += f"; promoting also needs a result at stage {policy.require_stage}"
+    return text
+
+
+def lead_declared(config: Config, registry: Registry) -> List[str]:
+    """The solutions whose metric has a cascade stage that states its own lead requirement, which decides in place of the comparison in the table."""
+    from esoi.optimization.leaderboard import cascade_stages
+    from esoi.structure.intent_registry.tables import ids
+    found = set()
+    for metric in registry.metrics:
+        if any(s.requirement.declared for s in cascade_stages.load_stages(config, metric)[0]):
+            found.update(ids(metric.get("solution_ids", "")))
+    return sorted(found)
+
+
+def rule_text(config: Config, registry: Registry, rows: List[List[str]]) -> str:
+    """How to read the table, generated from the policy in force for each solution it shows."""
+    shown = [s["solution_id"] for s in registry.solutions if any(row[0] == solution_label(s) for row in rows)]
+    by_text: Dict[str, List[str]] = {}
+    for sid in shown:
+        by_text.setdefault(policy_text(switching_policy.policy_for(config, sid)), []).append(sid)
+    common = max(by_text, key=lambda text: len(by_text[text])) if by_text else policy_text(switching_policy.policy_for(config, ""))
+    rules = [common[0].upper() + common[1:] + "."]
+    rules += [f"For {', '.join(f'`{s}`' for s in sids)}: {text}." for text, sids in by_text.items() if text != common]
+    if declared := [s for s in lead_declared(config, registry) if s in shown]:
+        rules.append(f"For {', '.join(f'`{s}`' for s in declared)} a cascade stage states what lead is needed, and that decides instead of this comparison (`esoi cascade`).")
+    return ("Pass rates carry the 95% Wilson interval, whose width shows how little a small sample says. A verdict compares an arm with the selected arm on "
+            "identical cases by a two-sided exact test, Holm-adjusted across the rivals: paired by case (McNemar for pass or fail, a sign test on per-case scores) "
+            "where the outcomes of each case are kept for both arms, else Fisher's exact test on the pass counts, which is unpaired. "
+            + " ".join(rules) + " A figure with no case counts is compared on point estimates and labelled a best guess. "
+            "The p-values treat the cases as independent; where AI judges of one model family scored them, they are not. "
+            "Public evidence is what others measured, graded, and is never added to these numbers.")
+
+
 def evidence_table(config: Config, registry: Registry, today: Optional[datetime.date] = None, solution: str = "") -> str:
     """The Markdown table, or a one-line note when nothing has been recorded."""
     rows = table_rows(config, registry, today, solution)
@@ -189,11 +236,7 @@ def evidence_table(config: Config, registry: Registry, today: Optional[datetime.
     lines = ["| " + " | ".join(HEADER) + " |", "|" + "---|" * len(HEADER)]
     lines += ["| " + " | ".join(cell(c) for c in row) + " |" for row in rows]
     lines.append("")
-    lines.append("Pass rates carry the 95% Wilson interval. A verdict compares an arm with the selected arm on identical cases: it "
-                 "leads only when a one-sided exact paired test (McNemar for pass or fail per case, a sign test on per-case scores, Holm-adjusted across rivals) gives p below "
-                 "0.05; otherwise the selected arm stays. Without per-case rows, pass counts get Fisher's exact test; a figure with no case counts is compared on point estimates and labelled a best guess. "
-                 "The width of the interval shows how little a small sample says. Public evidence is what others measured, graded, and is never added "
-                 "to these numbers.")
+    lines.append(rule_text(config, registry, rows))
     return "\n".join(lines)
 
 

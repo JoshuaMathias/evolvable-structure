@@ -8,7 +8,7 @@
 
 ### pairwise-preference
 
-<!-- esoi-base: name=17fdfd37 approach=6675c37f purpose=13e5f290 description=ad30e376 out_of_scope=681b2444 measures_of_success=80f82362 milestones=ce29fc61 limitations=22dcf575 knowledge=543e0c65 parameters=bd262f7b inputs=52d2726a outputs=c11cfaf2 application_question=a7237010 problem_ids=4ac3ed85 ideal_ids=d27fc6ad metric_ids=06fa84db implementations=9a4f51e4 authoritative_metric_id=06fa84db -->
+<!-- esoi-base: name=17fdfd37 approach=6675c37f purpose=13e5f290 description=ad30e376 out_of_scope=681b2444 measures_of_success=80f82362 milestones=ce29fc61 limitations=22dcf575 knowledge=543e0c65 parameters=bd262f7b inputs=52d2726a outputs=c11cfaf2 application_question=a7237010 problem_ids=4ac3ed85 ideal_ids=d27fc6ad metric_ids=06fa84db implementations=9a4f51e4 authoritative_metric_id=06fa84db specializes=585c7005 -->
 
 > Chosen now: [Each Pair Read in Both Orders](#pairwise-preferenceboth-orders) (it is the one selected).
 
@@ -55,6 +55,8 @@
 
 **Authoritative metric id:** [metric-pairwise-preference](#metric-for-prefer-outputs-pairwise)
 
+**Specializes:** measure-by-perspective
+
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Effects, Usage notes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
@@ -81,13 +83,11 @@
 
 ### Metric for Prefer outputs pairwise
 
-<!-- esoi-base: purpose=c418932b cascading_conditionals=275d6f14 solution_ids=e08f4705 measuring_solution_ids=2b88aaea parent_metric_ids=15b06dda cascading_conditionals_instruction=276bd423 -->
+<!-- esoi-base: purpose=c418932b cascading_conditionals=275d6f14 formula=136ba1f4 solution_ids=e08f4705 measuring_solution_ids=2b88aaea parent_metric_ids=15b06dda cascading_conditionals_instruction=276bd423 -->
 
 **Metric id:** metric-pairwise-preference · **Measures:** [pairwise-preference](#pairwise-preference)
 
-> **Formula:** Per method: a level and reason for validity, reliability and economy on the measurement-quality scale; the weighted number and whether it passes.
-
-**Formula:**
+**Formula:** [(measure-measurement-quality, 1)]
 
 > **Measured by:**
 >

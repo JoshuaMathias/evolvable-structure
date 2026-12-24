@@ -148,6 +148,12 @@ def test_a_generated_line_is_never_read_as_an_edit_and_the_chosen_line_names_the
     assert sum(p.human for p in sync.plans(after, registry.load(after))) == 0
     rowedit.set_fields(after, "speak-a-greeting", {"selected": ""})
     sync.sync(after, lambda: registry.load(after), "write", say=SAY)
+    assert "> Chosen now: [By voice]" in page_of(after, folder).read_text()   # the only implementation is the chosen one without anyone saying so
+    from esoi.structure.intent_registry.tables import read_header, write_csv
+    path = folder / "implementations.csv"
+    rows, cols = read_csv(path), read_header(path)
+    write_csv(path, cols, rows + [dict(next(r for r in rows if r["solution_id"] == "speak-a-greeting"), implementation_id="speak-a-greeting:by-sign", name="By sign")])
+    sync.sync(after, lambda: registry.load(after), "write", say=SAY)
     assert "No implementation is selected yet." in page_of(after, folder).read_text()
 
 

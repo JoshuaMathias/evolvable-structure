@@ -23,7 +23,7 @@ Part of [Measurement Quality](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[A Context Column in knowledge.csv](SPECS.md#contextual-knowledgecontext-field):** `perspective` and `context` columns read by the knowledge reader and shown in generated pages. Built (2026-12-15): the reader, the SPECS.md bullets, `esoi knowledge add --perspective/--context` and the library's knowledge template carry it; a row without it stays valid, with no finding yet. Selected because: the only implementation.
 - **Metric:** **[Measure measurement quality](SPECS.md#metric-for-hold-knowledge-in-context):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
-  - **Formula:** No formula is written yet
+  - **Formula:** [(measure-measurement-quality, 1)]
   - **Measured by:**
     - **[Measure measurement quality](../measure_measurement_quality/README.md):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
       - **Parameters:** object: the knowledge rows of an intent, through their perspective and context fields

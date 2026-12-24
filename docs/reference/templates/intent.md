@@ -4,7 +4,7 @@
 
 > In ESOI, intents are meaningful containers of a set of specifications. For human understanding, they serve as a personal category of interest or relate to a tangible container such as a project or organization.
 
-Copy this file once per specification. Answer every question; leave none empty. Give the specification a short stable id (a few lowercase words joined by hyphens) so other specifications can link to it.
+Copy this file once per specification. Answer the questions; those marked optional can stay empty, and the others can be one line. Give the specification a short stable id (a few lowercase words joined by hyphens) so other specifications can link to it.
 
 ## Id
 
@@ -22,39 +22,39 @@ _What is this intent manifesting in present tense? e.g. "I am ..." or "The world
 
 <!-- your answer -->
 
-## Opportunities
+## Opportunities (optional)
 
 _What potential or creativity is inspired by this intent?_
 
 <!-- your answer -->
 
-## Owner
+## Owner (optional)
 
 _Who has the intent or is currently responsible for it?_
 
 <!-- your answer -->
 
-## Background
+## Background (optional)
 
 _What information about the intent's creator or current owner, could inform how this intent is specified?_
 
 <!-- your answer -->
 
-## Solution coherence
+## Solution coherence (optional)
 
 _What is a paragraph which describes how all the intent's solutions fit together to accomplish the intent's vision statement?_
 
 <!-- your answer -->
 
-## Solution diagram
+## Solution diagram (optional)
 
 _How are solutions connected in the intent's implementation, what is transferred in each edge, and in what direction?_
 
 <!-- your answer -->
 
-## Definitions
+## Definitions (optional)
 
-_As an intent implements design choices, it may bring in terms that the rest of its specs use. Definitions from parent intents are inherited automatically. Terms are ordered by when they first appear in the intent's fields, including its implementation fields. Name: The term. Definition: What the term means for the intent._
+_As an intent implements design choices, it may bring in terms that the rest of its specs use. Definitions from parent intents are inherited automatically. Terms are ordered by when they first appear in the intent's fields, including its implementation fields and the specs directly contained by the intent (not implementations of its solutions). Name: The term. Intended meaning: What the term means for the intent. External definition: External definition of the same word(s) that most closely matches the intended meaning. For multi-word terms, prefer to match multiple words but matching on a single word may suffice. References: APA-formatted reference, including URL where available. This is a list, in case multiple definitions are used to cover multiple words or to capture all the intended meaning._
 
 <!-- your answer -->
 

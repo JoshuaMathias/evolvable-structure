@@ -31,6 +31,13 @@ as the way the reference is written.
 | **Specialized** | A general solution that needs the application's data to do its job | A full specification with its own short vision, naming the library solution it specializes (`specializes`) | Its own, scoped to the one part the library cannot know |
 | **Own** | Nothing for this job | Full specifications: problems, ideals, role, metrics and code | Its own |
 
+A plain id in `specializes` names a solution of the same repository. Naming the approach that keeps a solution changeable is the most common use of it:
+[Every solution names how it stays changeable](every-solution-names-how-it-stays-changeable.md).
+
+A solution may specialize more than one, separated by `;`. The test is the same for each: everything promised about the general solution also holds for this
+one. If it is only true of the job, such as that it handles personal data, it is a tag:
+[Specialize or tag?](../how-to/navigate-standards-by-risk-tag.md#specialize-or-tag)
+
 ### The test for choosing
 
 Ask of the job in front of you: would a stranger's use of the library need this?

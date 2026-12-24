@@ -19,6 +19,8 @@ def test_an_edge_runs_from_the_solution_that_provides_to_the_one_that_builds_on_
     page = diagram.render(loaded, intents.discover(cfg)[0])
     assert "```mermaid" in page and "flowchart LR" in page and '-->|"A \'greeting\' line"|' in page
     drawing = page[page.index("```mermaid"):]   # the paragraph above it names the solutions in its own order
+    assert "    accTitle: How the solutions of " in drawing and "    accDescr: 3 solutions and 2 arrows." in drawing   # what a screen reader says of the picture
+    assert [line for line in drawing.splitlines() if " gives A 'greeting' line to " in line and line.startswith("- ")]   # the same arrow in words
     assert drawing.index("greet-a-person") < drawing.index("project-purpose")
 
 

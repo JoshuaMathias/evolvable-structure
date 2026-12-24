@@ -5,9 +5,21 @@ not applied. Tag each standard with the risk it mitigates and the paths it appli
 rules at the moment they edit, then check the commit against them. The skill's tags work this way: a tag names the risk it
 mitigates, and here the risk is low quality code.
 
+## Specialize or tag?
+
+Ask: can you do this job by itself?
+
+- **Yes: specialize it.** "Evolve a data model" is a job. A solution that specializes it keeps everything promised about it, and what follows from that
+  (its standards, its settings) arrives without a tag. A solution may specialize several, separated by `;`.
+- **No, it is only true of the job: tag it.** "Personal data" or "cannot be undone" is a circumstance that many different jobs share.
+
+Never write a tag that says a solution specializes something: `specializes` already says it. A tag on a general solution also reaches every solution
+that specializes it, so it is written once. `esoi check` names a tag that is written again, and a tag that changes nothing.
+
 ## Write a standard so it can be found
 
-One small file per standard in `docs/standards/`. These header lines make it take part:
+The standards folder is `esoi/standards/`, beside the other specifications, or `docs/standards/` when people already read the project's standards in
+`docs/`. When both exist, `docs/standards/` is read. Write one small file per standard. These header lines make it take part:
 
 ```
 **Tags:** request-path-cost, low-quality-code
@@ -19,8 +31,21 @@ One small file per standard in `docs/standards/`. These header lines make it tak
 ```
 
 A file without Tags, Paths and Rule is skipped, so a repository adopts the convention one standard at a time. Each tag is
-a row of `docs/standards/tags.csv` naming the problem in the repository's specifications it mitigates, so a tag is a handle on a
-risk and never a topic.
+a row of `tags.csv` in the same folder, naming the problem in the repository's specifications it mitigates, so a tag is a handle on a
+risk. A topic or a technology can be a tag too, as long as its row names the risk it brings.
+
+## How a tag is found and what it does
+
+Two solutions, so either can be changed without the other:
+
+| Solution | Answers | Selected implementation |
+|---|---|---|
+| Find the risk tags (`find-risk-tags`) | Which tags does this solution or file carry, and why? | what is written on the solution, on what it specializes, and what the tag's own conditions match |
+| Apply the risk tags (`apply-risk-tags`) | What does each tag call for? | what the tag's row and the standards say |
+
+A tag can bring three things: the standards that list it, the settings in its row, and the measuring solutions in its row. Another library can offer a
+finder that reads meaning with a model. It is one more implementation of `find-risk-tags`, compared on the same cases. Until a person or an author writes such a
+tag down, treat it as a reason for care and never as permission.
 
 ## Match reliably: path, content, then task words
 
@@ -34,15 +59,19 @@ Matching uses no model, so it is cheap, repeatable and measurable. Three signals
    scores each standard by the keywords of its tags (one point each) and by words found in its own rule (half a point), and
    shows nothing under one point, so a vague task gets silence and not a guess.
 
-The field that makes tag matching work is the tag's row in `docs/standards/tags.csv`:
+The field that makes tag matching work is the tag's row in `tags.csv`:
 
 | Column | Holds | Used for |
 |---|---|---|
 | `tag` | kebab-case name of the risk | the handle standards list under `Tags:` |
-| `mitigates` | id of the problem in the repository's specifications | keeps a tag a risk and never a topic |
+| `mitigates` | id of the problem in the repository's specifications | keeps a tag tied to a risk |
 | `meaning` | one sentence starting "Risk of ... because ..." | what the tag protects, in the words of the failure |
 | `keywords` | `;`-separated task-language words and synonyms | `for-task` matching before code exists |
+| `applies_when` | optional, `;`-separated path globs, or words of code in backticks | carrying the tag without anyone writing it |
+| `settings` | optional, `;`-separated `name=value`, such as `keep=never` | setting how a solution with this risk runs, with nobody choosing it |
 | `measuring_solution_ids` | optional, the measuring solutions a change with this risk is judged by | [judging a change](judge-a-change.md) |
+
+`esoi check` reports a setting or a measuring solution that does not exist (rule S76), since a misspelled `keep=never` would take the caution away without anyone knowing.
 
 Keep an umbrella tag (such as `low-quality-code`) to a keyword that rarely occurs, or it matches every task. When a standard
 is missed or shown in vain, the fix is a keyword, a `When:` regex or a path, and the miss becomes a labelled case (task or

@@ -1,0 +1,172 @@
+"""``esoi next`` as a person reads it: one plain question or step, one command, and what comes after it.
+
+The full answer (``next_milestone``) holds everything an agent may need: every act, choice, finding and way in. A person who asks what to do next needs one thing, so
+``step_of`` takes the act the full answer chose and says it in plain words, and ``lines`` prints it. Nothing is decided here and nothing is hidden: ``--all`` prints the whole answer.
+"""
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass
+from typing import Any, Dict, List
+
+#: The first draft of an intent, one line each: the question, and what the next one asks for.
+DRAFT = {"problem": ("What gets in the way of this now?", "how it is once this goes well"),
+         "ideal": ("How is it once this goes well? What would you notice?", "one way to get there"),
+         "solution": ("What is one way to get there?", "how you will tell that it works"),
+         "metric": ("How will you tell that it works? Name one thing you can notice or count.", "ways to do it, to compare")}
+ONE_OF = {"problems": "problem", "ideals": "ideal", "solutions": "solution"}
+ANSWER = "YOUR ANSWER"
+
+
+@dataclass(frozen=True)
+class Step:
+    """What to do now (``says``), the one command that does it, and what comes after it."""
+    says: str
+    command: str
+    after: str = ""
+
+
+def first_sentence(text: str) -> str:
+    """The first sentence of a longer text, without what stands in brackets."""
+    text = re.sub(r"\s*\([^()]*\)", "", " ".join((text or "").split()))
+    return re.split(r"(?<=[.?!:;])\s", text, maxsplit=1)[0].rstrip(":;")
+
+
+def draft_step(intent_id: str, kind: str, solution: str = "", material: int = 0) -> Step:
+    """One line of the first draft: the question and the command that writes the answer."""
+    question, after = DRAFT[kind]
+    known = f" (Something in the {material} passages you brought in may already say it.)" if material else ""
+    return Step(f"{question} One sentence is enough.{known}", f'esoi specs add {intent_id} {kind} "{ANSWER}"' + (f" --solution {solution}" if solution else "") + " --apply", after)
+
+
+def entry_step(act: Dict[str, Any]) -> Step:
+    return Step(act.get("question") or "What do you want to work on?", f'esoi next --prompt "{ANSWER}"', "a name for it")
+
+
+def prompt_step(act: Dict[str, Any], begun: bool) -> Step:
+    """After the entry question was answered: the closest thing that exists, when the words point at one, else something new."""
+    said = act.get("input", {}).get("top_of_mind", "")
+    if act.get("route") == "notice-first":   # they don't know what they want: what to notice and whom to ask, before anything is named
+        return Step(act["question"], act["command"], "")
+    if act["kind"] == "entry-routed":   # nothing came to mind: begin with the whole
+        return Step("That is fine. What are the main areas of your life, such as health, work and family?",
+                    'esoi intent design "MY LIFE" --vision "HOW IT IS WHEN IT GOES WELL" --areas "Health;Work;Family" --apply', "one area to begin with")
+    chosen = next((c for c in act.get("choices", []) if c["id"] == act.get("chosen")), None)
+    if chosen and chosen["id"] != "new-intention" and (begun or act.get("holder", {}).get("type") == "ai"):
+        return Step(f'You said: "{said}". The closest to it: {chosen["name"]}.', chosen["command"], "")
+    return Step(f'You said: "{said}". Next: give it a short name, and say how it is once it goes well.', 'esoi intent add "SHORT NAME" --vision "HOW IT IS ONCE IT GOES WELL" --apply', "what gets in the way")
+
+
+def field_step(act: Dict[str, Any], intent_id: str) -> Step:
+    """One empty field of a specification: the question its template asks."""
+    if act.get("spec_kind") == "intent":
+        return Step(f"What is {intent_id} for? Say it as something already true, in one sentence.", act["command"].replace("YOUR TEXT", ANSWER), "what gets in the way")
+    choices = act.get("candidates") or []
+    if choices:
+        kind = act["field"].removesuffix("_ids").replace("_", " ")
+        one = len(choices) == 1
+        return Step(f'The {act["spec_kind"]} "{act.get("spec_name") or act["spec_id"]}" goes with a {kind}.' + ("" if one else f" Which one: {', '.join(choices)}?"),
+                    act["command"].replace(" ID --by", f" {choices[0]} --by") if one else act["command"], remaining_of(act))
+    question = act.get("question", "").split(" Note:")[0]
+    return Step(f'About the {act["spec_kind"]} "{act.get("spec_name") or act["spec_id"]}": {question}', act["command"].replace("YOUR TEXT", ANSWER), remaining_of(act))
+
+
+def remaining_of(act: Dict[str, Any]) -> str:
+    left = int(act.get("remaining") or 1) - 1
+    return f"{left} more detail(s) of the same {act.get('spec_kind', 'solution')}, which can wait until they matter" if left > 0 else ""
+
+
+def milestone_step(entry: Dict[str, Any], subject: str) -> Step:
+    """A milestone and the next measurement toward it."""
+    act = entry["act"]
+    aim = (entry.get("sentence") or "no words yet").rstrip(".")
+    command = {"migrate": "esoi milestones migrate --apply", "mark-met": f"esoi next --met {entry.get('id') or 'MILESTONE_ID'} YYYY-MM-DD"}.get(act.get("kind"), "") or act.get("command") or f"esoi next {subject} --all".replace("  ", " ")
+    todo = {"migrate": "give its milestones ids, so progress can be kept", "mark-met": "note that it is reached", "translate": "say what would measure it",
+            "run": f"measure {act.get('implementation') or 'it'}", "rate": "rate how likely it is to work"}.get(act.get("kind"), "see how to measure it")
+    left = int(entry.get("total") or 0) - int(entry.get("position") or 0)
+    return Step(f"{entry.get('solution_name') or entry.get('solution_id')}, aim: {aim}. Now: {todo}.", command, f"{left} more aim(s) of the same solution" if left > 0 else "")
+
+
+def act_step(act: Dict[str, Any], subject: str, begun: bool) -> Step:
+    """The plain step of one act, whatever its kind: the known ones in their own words, any other by its first sentence and its first command."""
+    kind = act.get("kind", "")
+    intent_id = act.get("intent") or subject
+    if kind == "entry":
+        return entry_step(act)
+    if kind in ("interpret-request", "entry-routed"):
+        return prompt_step(act, begun)
+    if kind == "choose-intent" and act.get("asks"):
+        return Step(act["question"], act["command"], "what gets worse if it is late, then one of them with the reason" if act["asks"] == "wait" else "one of them, with the reason")
+    if kind == "choose-intent":
+        return Step(act["question"] + " " + ", ".join(f"{c['id']} ({c['name']})" for c in act["candidates"]), "esoi next ID", "")
+    if kind in ("specify-first-type", "specify-next-type", "propose-one-liners"):
+        return draft_step(subject, ONE_OF.get(act["parameters"]["specification_type"], "problem"), material=len(act.get("existing_material", [])))
+    if kind == "form-metric":
+        return draft_step(intent_id, "metric", act["solution"])
+    if kind == "add-alternative":
+        return Step(act["question"], act["command"], act["after"])
+    if kind == "specify-field":
+        return field_step(act, subject)
+    if kind == "specify-loop-complete":
+        rest = act.get("remaining", [])
+        return Step(f"Everything {subject} needs to begin is written." + (f" {rest[0]['solution']} still has no {rest[0]['missing']}." if rest else " Try it, and note how it goes."),
+                    rest[0]["command"] if rest else f"esoi next {subject} --all", "")
+    if kind == "place-intent" and act.get("choices"):
+        chosen = act["choices"][0] if len(act["choices"]) == 1 else None
+        return Step(act["question"] + ("" if chosen else " " + ", ".join(f"{c['id']} ({c['name']})" for c in act["choices"])),
+                    chosen["command"] if chosen else act["choices"][0]["command"].replace(act["choices"][0]["solution_id"], "SOLUTION_ID"), "")
+    choices = [c for c in act.get("choices", []) if isinstance(c, dict) and c.get("command")]
+    says = act.get("question") or first_sentence(act.get("text", ""))
+    command = act.get("command") or (choices[0]["command"] if choices else "") or (act.get("next_step") or {}).get("command", "")
+    return Step(says, command.replace("YOUR TEXT", ANSWER) or f"esoi next {subject} --all", "other choices, listed with `--all`" if len(choices) > 1 else "")
+
+
+def step_of(result: Dict[str, Any], subject: str, begun: bool) -> Step:
+    """The one step of a full answer: its act, else its next milestone, else that nothing is left."""
+    act = result.get("act")
+    found = result.get("milestone") or next(iter(result.get("next") or []), None)
+    if act and (result["kind"] != "intent" or not found or act.get("kind") not in ("specify-first-type", "specify-next-type")):
+        return act_step(act, subject, begun)
+    if isinstance(found, dict) and found.get("act"):
+        return milestone_step(found, subject)
+    return Step(f"Nothing is left to do for {subject}: every aim written for it is met.", f"esoi next {subject} --all", "")
+
+
+#: What else can be done, in the words of a person, by the id ``next_milestone`` gives each line. A line whose id is not here concerns ESOI's own tables: it is counted, and ``--rules`` shows it.
+ALSO = {"decide": "To choose another way yourself, and say why", "override-selection": "To choose another way yourself, and say why", "results": "To see the results so far",
+        "import-material": "To bring in a document you already have", "field-conflict": "Two owners answered differently; to see it", "way-conflict": "Two owners chose different ways; to see who chose what", "owner-conflict": "Two owners answered differently; to see each answer",
+        "recheck-dependents": "Something you changed has others that depend on it; to note that you looked at them", "label-cases": "To look through the cases and correct them",
+        "run-flow": "To go through the steps written for it", "command": "To carry it out", "fix-S8": "The pages are older than your last change; to write them again"}
+OWN_TEXT = ("waiting", "recover-first")   # what stops everything else, said as it is
+PLAIN_COMMANDS = {"fix-S8": "esoi check --write-docs"}
+
+
+def everything(result: Dict[str, Any], subject: str, begun: bool) -> List[str]:
+    """``--all`` in plain words, for a project that people carry out: the step, the other choices, the next aim of each solution, and what else can be done, each with its command."""
+    step = step_of(result, subject, begun)
+    act = result.get("act") or {}
+    says = act["text"] if act.get("kind") in ("owners-disagree", "owner-unavailable", "review-after-change", "waiting-for-person") and act.get("text") else step.says
+    out = [says] + ([f"  {step.command}"] if says == step.says else []) + ([f"After that: {step.after}."] if step.after and "--all" not in step.after else [])
+    for choice in act.get("choices", []):
+        if isinstance(choice, dict) and choice.get("command") and choice["command"] != step.command:
+            out += [f"Or: {choice.get('label') or choice.get('text') or choice.get('name') or choice.get('id')}", f"  {choice['command']}"]
+    aims = [milestone_step(e, subject) for e in result.get("next") or [] if isinstance(e, dict) and e.get("act")]
+    for aim in (a for a in aims if a.command != step.command):
+        out += [aim.says, f"  {aim.command}"]
+    also = [i for i in result.get("also") or [] if act.get("kind") != "owners-disagree" or i["id"] not in ("field-conflict", "owner-conflict", "way-conflict")]   # said above already
+    for item in also:
+        if item["id"] in ALSO:
+            out += [f"{ALSO[item['id']]}:", f"  {PLAIN_COMMANDS.get(item['id'], item['command'])}"]
+        elif item["id"] in OWN_TEXT:
+            out.append(item["text"])
+    hidden = sum(item["id"] not in ALSO and item["id"] not in OWN_TEXT for item in also)
+    if hidden:
+        out.append(f"{hidden} more note(s) about how the specifications fit together, none needed now: `esoi next{' ' + subject if subject else ''} --all --rules`.")
+    return out
+
+
+def lines(result: Dict[str, Any], subject: str, begun: bool) -> List[str]:
+    """What is printed: the step, its command, and one line on what comes after and where the rest is."""
+    step = step_of(result, subject, begun)
+    everything = "`esoi next" + (f" {subject}" if subject else "") + " --all`"
+    return [step.says, f"  {step.command}", (f"After that: {step.after} (`esoi next`). " if step.after else "") + f"Everything else: {everything}."]

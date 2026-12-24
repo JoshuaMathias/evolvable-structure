@@ -36,7 +36,7 @@
 
 ### roll-back-a-change
 
-<!-- esoi-base: name=c8bbba3c approach=56b72dd5 purpose=897aa430 description=2f69e814 out_of_scope=6ae9361e measures_of_success=cab93bf5 milestones=cb7fecc9 parameters=489550d9 inputs=6f45f1ff outputs=f58a5adf effects=5d80b1d7 application_question=b73f010d problem_ids=9e320e59 ideal_ids=357834a0 metric_ids=2c3587a8 implementations=e0a38a68 authoritative_metric_id=2c3587a8 milestones_sentence=fc9aad68 -->
+<!-- esoi-base: name=c8bbba3c approach=56b72dd5 purpose=897aa430 description=2f69e814 out_of_scope=6ae9361e measures_of_success=cab93bf5 milestones=cb7fecc9 parameters=489550d9 inputs=6f45f1ff outputs=f58a5adf effects=5d80b1d7 application_question=b73f010d problem_ids=9e320e59 ideal_ids=357834a0 metric_ids=2c3587a8 implementations=e0a38a68 authoritative_metric_id=2c3587a8 milestones_sentence=fc9aad68 specializes=5048992d -->
 
 > Chosen now: [Recorded corrections history](#roll-back-a-changecorrections-history) (it is the one selected).
 
@@ -90,6 +90,8 @@
 - [corrections-history](#roll-back-a-changecorrections-history) (Recorded corrections history)
 
 **Authoritative metric id:** [metric-roll-back-a-change](#metric-for-roll-back-a-change)
+
+**Specializes:** evolve-way-of-working
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 

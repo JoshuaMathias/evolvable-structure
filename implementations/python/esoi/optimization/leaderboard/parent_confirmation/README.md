@@ -24,10 +24,10 @@ Part of [Compare implementations by metric](../README.md)
 - **Entry call:** `esoi.run("parent-confirmation", ...)`
 - **Selected implementation:** **[A Stage That Requires the Parent at the Peer Floor](SPECS.md#parent-confirmationpeer-floor):** Holds an arm to the best arm on the parent's metric: an arm meets the stage unless its pooled pass rate on the parent is lower than that of the best arm and a two-sided exact Fisher test calls the difference significant. A stage of the part's cascade names the parent's component with the key that puts the part's implementation in place, as `requires=<component>@<key>:peer`. The parent result is taken as the part's result for the leaders: the decision lists, for the winner, the leader and every contender, the parent row it took (its name and counts), and an arm with no parent-level row is named as missing, is never counted as a pass, and is not selectable once any arm has a parent run (while none has, the requirement is skipped but each leader's missing row is still named).
 - **Metric:** **[Measure measurement quality](SPECS.md#metric-for-confirm-against-the-parent-metric):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
-  - **Formula:** No formula is written yet
+  - **Formula:** [(measure-measurement-quality, 1)]
   - **Measured by:**
     - **[Measure measurement quality](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/README.md):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
-- Implemented by: [`implementations/python/esoi/optimization/leaderboard/lead_requirement.py`](../lead_requirement.py), [`implementations/python/esoi/optimization/leaderboard/parent_confirmation/interface.py`](interface.py), [`implementations/python/esoi/optimization/leaderboard/parent_confirmation/peer_floor.py`](peer_floor.py)
+- Implemented by: [`implementations/python/esoi/optimization/leaderboard/parent_confirmation/interface.py`](interface.py), [`implementations/python/esoi/optimization/leaderboard/parent_confirmation/peer_floor.py`](peer_floor.py), [`implementations/python/esoi/optimization/leaderboard/lead_requirement.py`](../lead_requirement.py)
 
 ### Top implementations of Confirm against the parent metric
 

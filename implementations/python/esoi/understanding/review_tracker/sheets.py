@@ -158,10 +158,11 @@ def merge(csv_header: List[str], csv_rows: List[Row], sheet_header: List[str], s
 class SheetsApi:
     """The few Google Sheets calls the sync needs; replaced by a fake in tests."""
 
-    def __init__(self, sheet_id: str, credentials_file: str):
+    def __init__(self, sheet_id: str, credentials_file: str, subject: str = ""):
         from google.oauth2 import service_account
         from googleapiclient.discovery import build
         creds = service_account.Credentials.from_service_account_file(credentials_file, scopes=SCOPES)
+        creds = creds.with_subject(subject) if subject else creds    # the person the account acts for, where it may
         self.sheet_id = sheet_id
         self.api = build("sheets", "v4", credentials=creds, cache_discovery=False).spreadsheets()
 
@@ -204,6 +205,13 @@ class SheetsApi:
         self.api.values().clear(spreadsheetId=self.sheet_id, range=f"'{title}'").execute()
         self.api.values().update(spreadsheetId=self.sheet_id, range=f"'{title}'!A1", valueInputOption="RAW",
                                  body={"values": values}).execute()
+
+    def recolor(self, title: str, requests: List[dict]) -> None:
+        """Replace the tab's coloring rules by the ones given."""
+        tab = self.titles()[title]
+        found = self.api.get(spreadsheetId=self.sheet_id, fields="sheets(properties.sheetId,conditionalFormats)").execute()["sheets"]
+        old = next((s.get("conditionalFormats", []) for s in found if s["properties"]["sheetId"] == tab), [])
+        self.api.batchUpdate(spreadsheetId=self.sheet_id, body={"requests": [{"deleteConditionalFormatRule": {"sheetId": tab, "index": 0}} for _ in old] + requests}).execute()
 
     def format(self, titles: List[str], headers: Dict[str, List[str]]) -> None:
         """Frozen bold header row, wrapped text and a filter on each synced tab."""

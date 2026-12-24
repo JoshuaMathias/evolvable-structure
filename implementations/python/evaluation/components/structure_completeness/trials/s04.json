@@ -3,17 +3,17 @@
  "verdict": "pass",
  "holder": "ai:haiku",
  "commands_run": [
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/esoi-scaffold-run-8vwdpu05 next greet-a-person",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/esoi-scaffold-run-8vwdpu05 spec show greet-a-person --tier 2",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure spec show override-a-selection --tier 2",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure spec show intent-registry --tier 2",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure spec prompt override-a-selection --task \"A metric run shows the best implementation underperforms on one measure. Decide what to do next.\"",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/esoi-scaffold-run-8vwdpu05 leaderboard",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/esoi-scaffold-run-8vwdpu05 cascade"
+  "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/esoi-scaffold-run-8vwdpu05 next greet-a-person",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/esoi-scaffold-run-8vwdpu05 spec show greet-a-person --tier 2",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config  spec show override-a-selection --tier 2",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config  spec show intent-registry --tier 2",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config  spec prompt override-a-selection --task \"A metric run shows the best implementation underperforms on one measure. Decide what to do next.\"",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/esoi-scaffold-run-8vwdpu05 leaderboard",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/esoi-scaffold-run-8vwdpu05 cascade"
  ],
  "checks": [
   {
-   "command": "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config FRESH next greet-a-person",
+   "command": "env PYTHONPATH=implementations/python python3 -m esoi --config FRESH next greet-a-person",
    "expect": "Recommended default: keep it"
   }
  ],

@@ -62,7 +62,7 @@
 
 ### spec-search
 
-<!-- esoi-base: name=d49afa6f approach=b80a9a60 purpose=32b4bdc0 description=b4a396bc out_of_scope=a6f30068 measures_of_success=8df78740 milestones=f2cf8ef5 knowledge=e6d222e1 parameters=961a60ce inputs=5f1371a7 outputs=ead4fde8 effects=903ea500 usage_notes=7a1b9715 application_question=54cf16a2 problem_ids=ddd843de ideal_ids=bb10f9da metric_ids=19500e18 interface_name=24193290 implementations=969b3a17 selected=969b3a17 authoritative_metric_id=19500e18 milestones_sentence=582a6dd6 -->
+<!-- esoi-base: name=d49afa6f approach=b80a9a60 purpose=32b4bdc0 description=b4a396bc out_of_scope=a6f30068 measures_of_success=8df78740 milestones=f2cf8ef5 knowledge=e6d222e1 parameters=961a60ce inputs=5f1371a7 outputs=ead4fde8 effects=903ea500 usage_notes=7a1b9715 application_question=54cf16a2 problem_ids=ddd843de ideal_ids=bb10f9da metric_ids=19500e18 interface_name=24193290 implementations=969b3a17 selected=969b3a17 authoritative_metric_id=19500e18 milestones_sentence=582a6dd6 specializes=06474cab -->
 
 > Chosen now: [Staged Search with a Confidence Gate](#spec-searchlexical-vector-gated) (it is the one selected and it leads the metric, 6 of 6 cases).
 
@@ -124,6 +124,8 @@
 
 **Authoritative metric id:** [metric-spec-search](#metric-for-search-specifications)
 
+**Specializes:** evolve-python-code
+
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
@@ -156,13 +158,11 @@
 
 ### Metric for Search specifications
 
-<!-- esoi-base: purpose=c95cf572 cascading_conditionals=0417d86f expiration=76f84392 solution_ids=d96dea04 measuring_solution_ids=54af77c5 parameters=a0540d19 command=074631aa parent_metric_ids=954550da run_policy_ids=a8083038 cascading_conditionals_instruction=5e176465 cascading_conditionals_rating=3c3021d1 cascading_conditionals_pass=c06e91f3 cascading_conditionals_when=37691e97 -->
+<!-- esoi-base: purpose=c95cf572 cascading_conditionals=0417d86f formula=5bdbf5c4 expiration=76f84392 solution_ids=d96dea04 measuring_solution_ids=54af77c5 parameters=a0540d19 command=074631aa parent_metric_ids=954550da run_policy_ids=a8083038 cascading_conditionals_instruction=5e176465 cascading_conditionals_rating=3c3021d1 cascading_conditionals_pass=c06e91f3 cascading_conditionals_when=37691e97 -->
 
 **Metric id:** metric-spec-search · **Measures:** [spec-search](#spec-search)
 
-> **Formula:** The average rate at which every specification a task concerns is among the few returned, and nothing is returned for a task that concerns nothing, over all tasks evaluated.
-
-**Formula:**
+**Formula:** [(reference-set-check, 1)]
 
 > **Measured by:**
 >

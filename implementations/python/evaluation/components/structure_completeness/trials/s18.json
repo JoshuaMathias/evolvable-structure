@@ -2,21 +2,21 @@
   "scenario_id": "s18",
   "verdict": "pass",
   "commands_run": [
-    "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure next apply-framework",
-    "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure labels ui",
-    "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure labels keep_metric_record",
-    "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure next label-cases",
-    "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure spec show label-cases --tier 2",
-    "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure labels keep_metric_record --confirm MRC-001",
-    "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure next metric-start-where-owner-is"
+    "env PYTHONPATH=implementations/python python3 -m esoi --config  next apply-framework",
+    "env PYTHONPATH=implementations/python python3 -m esoi --config  labels ui",
+    "env PYTHONPATH=implementations/python python3 -m esoi --config  labels keep_metric_record",
+    "env PYTHONPATH=implementations/python python3 -m esoi --config  next label-cases",
+    "env PYTHONPATH=implementations/python python3 -m esoi --config  spec show label-cases --tier 2",
+    "env PYTHONPATH=implementations/python python3 -m esoi --config  labels keep_metric_record --confirm MRC-001",
+    "env PYTHONPATH=implementations/python python3 -m esoi --config  next metric-start-where-owner-is"
   ],
   "checks": [
     {
-      "command": "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure labels keep_metric_record",
+      "command": "env PYTHONPATH=implementations/python python3 -m esoi --config  labels keep_metric_record",
       "expect": "a person has looked at 0 of 67"
     },
     {
-      "command": "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure next label-cases",
+      "command": "env PYTHONPATH=implementations/python python3 -m esoi --config  next label-cases",
       "expect": "Labelling the cases"
     }
   ],

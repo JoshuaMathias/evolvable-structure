@@ -64,7 +64,7 @@ def missing_columns(ctx: Context, needs_port: bool) -> List[str]:
     folder = ctx.config.structure_dir
     bad = []
     for name, column in ctx.registry.missing:
-        if column in RULE_COLUMNS.get(name, []) or needs_port:
+        if column in RULE_COLUMNS.get(name, []) or (needs_port and column == "interface_name"):
             bad.append(f"{FILE_RULE[name]} {folder}/{name}: has no `{column}` column, which the rules read "
                        "(add it to the header; `esoi template sync` regenerates the header templates)")
     return bad
@@ -84,7 +84,7 @@ def duplicates_and_orphans(ctx: Context) -> List[str]:
             bad += repeats(f"components.csv {r['component_id']}", ids(r[col]), lambda i, col=col: f"`{col}` lists {i}")
     for r in ctx.solutions:
         for col in ("interface_name", "implementations"):
-            bad += repeats(f"solutions.csv {r['solution_id']}", ids(r[col]), lambda i, col=col: f"`{col}` lists {i}")
+            bad += repeats(f"solutions.csv {r['solution_id']}", ids(r.get(col, "")), lambda i, col=col: f"`{col}` lists {i}")
     for r in ctx.components:
         if not ids(r["solutions"]):
             bad.append(f"S19 {r['component_id']}: serves no solution (name one in the `solutions` column, "

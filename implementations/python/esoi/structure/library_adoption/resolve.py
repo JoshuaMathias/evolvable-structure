@@ -22,7 +22,7 @@ from esoi.structure.intent_registry import config as config_module
 from esoi.structure.intent_registry import intents
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.registry import Registry, load as load_registry
-from esoi.structure.intent_registry.tables import HOLDING_SNAPSHOT, SNAPSHOT
+from esoi.structure.intent_registry.tables import HOLDING_SNAPSHOT, SNAPSHOT, ids, nearest_first
 
 REFERENCE = re.compile(r"^@([\w.-]+)/([\w.-]+)$")
 KINDS = ("adopts", "specializes")
@@ -83,14 +83,14 @@ def references(config: Config, registry: Registry) -> Tuple[List[Reference], Lis
     rows = [r for r in registry.every_solution() if any((r.get(kind) or "").strip() for kind in KINDS)]
     for row in rows:
         for kind in KINDS:
-            cell = (row.get(kind) or "").strip()
-            if not cell or (kind == "specializes" and not cell.startswith("@")):   # a plain id names a class in this repository (see ``perspective_of``)
-                continue
-            parsed = parse(cell)
-            if parsed is None:
-                malformed.append(f"{row.get('solution_id', '')}: {kind} {cell!r}")
-            else:
-                out.append(Reference(kind, row.get("solution_id", ""), parsed[0], parsed[1]))
+            for cell in ids(row.get(kind) or ""):
+                if kind == "specializes" and not cell.startswith("@"):   # a plain id names a class in this repository (see ``perspective_of``)
+                    continue
+                parsed = parse(cell)
+                if parsed is None:
+                    malformed.append(f"{row.get('solution_id', '')}: {kind} {cell!r}")
+                else:
+                    out.append(Reference(kind, row.get("solution_id", ""), parsed[0], parsed[1]))
     return out, malformed
 
 
@@ -105,6 +105,8 @@ class Libraries:
 
     def of(self, library: Library) -> "Libraries":
         """The libraries a library itself names under ``[adopts]``, resolved from the library's own root (a chain's next hop)."""
+        if library.config is None:   # the installed package: its solutions adopt from no library
+            return self
         key = str(library.root)
         if key not in self.shared:
             self.shared[key] = Libraries(library.config, self.shared)
@@ -123,6 +125,9 @@ class Libraries:
 
     def read(self, name: str) -> Library:
         entry = (self.config.adopts or {}).get(name)
+        if entry is None and name == "esoi":   # ``@esoi/<id>`` needs no configuration: the installed package carries its own specifications
+            from esoi.structure.library_adoption import applied   # read here: that module reads this one
+            return Library(name, Path(applied.__file__).resolve().parents[2], indexed=applied.package_solutions())
         if not isinstance(entry, dict) or not str(entry.get("repo", "")).strip():
             return Library(name, error=f"no `[adopts.{name}] repo = ...` in the configuration says where the library {name} is")
         root = (self.config.root / str(entry["repo"])).resolve()
@@ -192,6 +197,8 @@ def unresolved(config: Config, registry: Registry) -> List[str]:
     refs, malformed = references(config, registry)
     out = [f"{item} is not written @library/solution_id" for item in malformed]
     rows = {r.get("solution_id", ""): r for r in registry.every_solution()}
+    for sid, row in rows.items():
+        out += [f"{sid}: it specializes {base}, which is no solution here" for base in ids(row.get("specializes") or "") if not base.startswith("@") and base not in rows]
     for ref in refs:
         if ref.kind == "adopts" and ref.local_id in rows:
             found = follow(libraries, rows[ref.local_id])
@@ -211,15 +218,11 @@ BASE_CLASS = "measure-by-perspective"   # the class every measuring solution spe
 
 def class_value(registry: Registry, solution_id: str, column: str) -> str:
     """The default of a base-class parameter (``perspective`` or ``holder``) for a measuring solution: the first solution on its ``specializes`` chain (plain solution
-    ids in this repository) that states one in ``column``, then the base class ``measure-by-perspective``; an empty string when none does. A chain stops at a repeat."""
+    ids in this repository) that states one in ``column``, the nearest first, then the base class ``measure-by-perspective``; an empty string when none does."""
     rows = {r.get("solution_id"): r for r in registry.every_solution()}
-    seen = set()
-    while solution_id in rows and solution_id not in seen:
-        seen.add(solution_id)
-        row = rows[solution_id]
-        if (row.get(column) or "").strip():
-            return row[column].strip()
-        solution_id = (row.get("specializes") or "").strip()
+    for sid in nearest_first(solution_id, lambda one: ids(rows.get(one, {}).get("specializes") or "")):
+        if (rows.get(sid, {}).get(column) or "").strip():
+            return rows[sid][column].strip()
     return (rows.get(BASE_CLASS, {}).get(column) or "").strip()
 
 

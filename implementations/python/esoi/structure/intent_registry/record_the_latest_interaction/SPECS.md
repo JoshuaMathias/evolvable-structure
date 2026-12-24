@@ -36,7 +36,7 @@
 
 ### record-the-latest-interaction
 
-<!-- esoi-base: name=f2d178b4 approach=f9be4f56 purpose=d59ce603 description=8679102c out_of_scope=a85aab1b measures_of_success=ed12bb32 milestones=5d6aff57 parameters=1b160bc2 inputs=b8b4469b outputs=0f4f9d3d effects=9e174135 application_question=176c3b97 problem_ids=d2d03984 ideal_ids=357834a0 metric_ids=89c032a1 implementations=701ff57c authoritative_metric_id=89c032a1 milestones_sentence=b6e22eaa -->
+<!-- esoi-base: name=f2d178b4 approach=f9be4f56 purpose=d59ce603 description=6cbc58eb out_of_scope=a85aab1b measures_of_success=ed12bb32 milestones=5d6aff57 parameters=1b160bc2 inputs=b8b4469b outputs=0f4f9d3d effects=9e174135 application_question=176c3b97 problem_ids=d2d03984 ideal_ids=357834a0 metric_ids=89c032a1 implementations=701ff57c authoritative_metric_id=89c032a1 milestones_sentence=b6e22eaa specializes=623144ea -->
 
 > Chosen now: [File store](#record-the-latest-interactionfile-store) (it is the one selected).
 
@@ -46,7 +46,7 @@
 
 **Purpose:** Keep what was last offered to a person, and what became of it, so nothing is asked twice and one authorized answer closes an act for everyone.
 
-**Description:** A person who is offered an act and answers it later, or in another place, should not be asked again, and an answer from one owner should close the act for the others. ESOI keeps, for each person key a caller supplies, the acts it offered, what they were offered against (the digest of the specifications), whether each is open, answered, deferred or stale, who answered and what. It does not talk to the person and does not read free text: a caller (a chat, QAR, a user interface) owns the conversation, and chooses a choice id of the act. The person is an opaque key; ESOI never resolves identity.
+**Description:** A person who is offered an act and answers it later, or in another place, should not be asked again, and an answer from one owner should close the act for the others. ESOI keeps, for each person key a caller supplies, the acts it offered, what they were offered against (the digest of the specifications), whether each is open, answered, deferred or stale, who answered and what. It does not talk to the person and does not read free text: a caller (a chat, a task runner, a user interface) owns the conversation, and chooses a choice id of the act. The person is an opaque key; ESOI never resolves identity.
 
 **Out of scope:** The conversation, the words, and who the person is (the caller's); interpreting free text.
 
@@ -88,6 +88,8 @@
 - [file-store](#record-the-latest-interactionfile-store) (File store)
 
 **Authoritative metric id:** [metric-latest-interaction](#metric-for-record-the-latest-interaction)
+
+**Specializes:** evolve-data-model
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 

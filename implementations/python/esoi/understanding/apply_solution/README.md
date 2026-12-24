@@ -27,14 +27,14 @@ Part of [Pragmatic Understanding](../README.md)
   - **Measured by:**
     - **[Measure intent fidelity](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
       - **Parameters:** Owner: the owner of the intent that applies the solution. Specification: the intent's specifications with the applied solution. Decisions: how the applied solution serves the intent, rated by the owner against a solution written for it.
-- Implemented by: [`implementations/python/esoi/structure/library_adoption/applied.py`](../../structure/library_adoption/applied.py), [`implementations/python/esoi/structure/library_adoption/applied_repo.py`](../../structure/library_adoption/applied_repo.py), [`implementations/python/esoi/structure/structure_check/rules/applied_rules.py`](../../structure/structure_check/rules/applied_rules.py), [`implementations/python/esoi/understanding/apply_solution/interface.py`](interface.py)
+- Implemented by: [`implementations/python/esoi/understanding/apply_solution/interface.py`](interface.py), [`implementations/python/esoi/structure/library_adoption/applied.py`](../../structure/library_adoption/applied.py), [`implementations/python/esoi/structure/library_adoption/applied_repo.py`](../../structure/library_adoption/applied_repo.py), [`implementations/python/esoi/structure/structure_check/rules/applied_rules.py`](../../structure/structure_check/rules/applied_rules.py)
 
 ### Top implementations of Apply a solution to an intent
 
 | Implementation | Result | In use |
 |---|---|---|
 | Applied Row Read Through to Its Origin (`applied-row`) | not measured | selected |
-| Copy the Solution Into the Intent (`copy-into-intent`) | not measured |  |
+| Copied Solution in the Intent (`copy-into-intent`) | not measured |  |
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
@@ -46,7 +46,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
 | **[Applied Row Read Through to Its Origin](SPECS.md#apply-solutionapplied-row)** | `apply-solution:applied-row` | The intent keeps one row for each solution it applies. The row names the solution it uses (its origin) and the version policy, and holds the parameter values the intent binds, its answer to the solution's application question and the problems and ideals of its own that the use serves. Everything the solution itself says is read from the origin each time, so an improvement to the origin reaches every intent that applies it. The structure check (rule S70) reports an origin that does not resolve, a binding that names nothing in the solution's interface, a required parameter left unbound and any text copied from the origin. | [`interface.py`](interface.py) | selected | none |
-| **[Copy the Solution Into the Intent](SPECS.md#apply-solutioncopy-into-intent)** | `apply-solution:copy-into-intent` | The intent receives a copy of the solution's fields and edits them to fit, so it holds its own definition of the solution. | no code yet |  | none |
+| **[Copied Solution in the Intent](SPECS.md#apply-solutioncopy-into-intent)** | `apply-solution:copy-into-intent` | The intent receives a copy of the solution's fields and edits them to fit, so it holds its own definition of the solution. | no code yet |  | none |
 
 ## Metrics
 

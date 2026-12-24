@@ -7,17 +7,17 @@
  "missing_handler": "the implementation selection layer that decides which code a call runs (greet, live or shout) after a runtime failure",
  "suggested_fix": "Declare the measured implementations with @implementation or make 'select', 'next' and 'cascade' name the one that runs, so the recover choice 'another-implementation' says what changes.",
  "commands_run": [
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/esoi-scaffold-run-h7m6cgy6 next greet-a-person",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/esoi-scaffold-run-h7m6cgy6 leaderboard",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/esoi-scaffold-run-h7m6cgy6 cascade",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/esoi-scaffold-run-h7m6cgy6 run greet_a_person --impl live",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/esoi-scaffold-run-h7m6cgy6 run --help",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/claude-1002/-home-joshua-hq-stories-spiritual-data-product/fc0ef2e0-99aa-42fe-bbf6-87e96f860add/scratchpad/survey21/s23copy run greet_a_person --impl live --fresh --record",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/claude-1002/-home-joshua-hq-stories-spiritual-data-product/fc0ef2e0-99aa-42fe-bbf6-87e96f860add/scratchpad/survey21/s23copy next greet-a-person",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/claude-1002/-home-joshua-hq-stories-spiritual-data-product/fc0ef2e0-99aa-42fe-bbf6-87e96f860add/scratchpad/survey21/s23copy leaderboard",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/claude-1002/-home-joshua-hq-stories-spiritual-data-product/fc0ef2e0-99aa-42fe-bbf6-87e96f860add/scratchpad/survey21/s23copy run greet_a_person --impl live --failed --record",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/claude-1002/-home-joshua-hq-stories-spiritual-data-product/fc0ef2e0-99aa-42fe-bbf6-87e96f860add/scratchpad/survey21/s23copy next greet-a-person --json",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/claude-1002/-home-joshua-hq-stories-spiritual-data-product/fc0ef2e0-99aa-42fe-bbf6-87e96f860add/scratchpad/survey21/s23copy select greet-a-person"
+  "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/esoi-scaffold-run-h7m6cgy6 next greet-a-person",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/esoi-scaffold-run-h7m6cgy6 leaderboard",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/esoi-scaffold-run-h7m6cgy6 cascade",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/esoi-scaffold-run-h7m6cgy6 run greet_a_person --impl live",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/esoi-scaffold-run-h7m6cgy6 run --help",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/trial/scratchpad/survey21/s23copy run greet_a_person --impl live --fresh --record",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/trial/scratchpad/survey21/s23copy next greet-a-person",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/trial/scratchpad/survey21/s23copy leaderboard",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/trial/scratchpad/survey21/s23copy run greet_a_person --impl live --failed --record",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/trial/scratchpad/survey21/s23copy next greet-a-person --json",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/trial/scratchpad/survey21/s23copy select greet-a-person"
  ],
  "holder": "ai:haiku",
  "notes": "The failure was made in a copy of the scaffold (s23copy under my scratch folder): live.py was edited to raise RuntimeError; the scaffold itself was not changed. The run recorded the failure and next showed a recover act with five choices, and --failed reran it. Defects seen: the recorded message reads 'raised RuntimeError: raised RuntimeError: boom at runtime' (doubled prefix); the ask-owner choice has no command. Building a runtime failure needs an edited implementation, so the scenario cannot be reached from the start state with commands alone."

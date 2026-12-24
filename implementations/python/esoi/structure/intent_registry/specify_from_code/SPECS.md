@@ -62,7 +62,7 @@
 
 ### specify-from-code
 
-<!-- esoi-base: name=51d73482 approach=1b03bc89 purpose=0f3f68eb description=0c3824fb out_of_scope=26c0704b measures_of_success=d1072819 milestones=78bfe03f knowledge=abab9b78 parameters=dc535070 inputs=ccbae17e outputs=669d2602 effects=8f3d29bc usage_notes=02db12f0 application_question=4cf832af problem_ids=ac6f39ab ideal_ids=1ebe22d6 metric_ids=c6ddc9be interface_name=edfe7fa0 implementations=a9bdd71a selected=a9bdd71a authoritative_metric_id=c6ddc9be milestones_sentence=036c60cf -->
+<!-- esoi-base: name=51d73482 approach=1b03bc89 purpose=0f3f68eb description=0c3824fb out_of_scope=26c0704b measures_of_success=d1072819 milestones=78bfe03f knowledge=abab9b78 parameters=dc535070 inputs=ccbae17e outputs=669d2602 effects=8f3d29bc usage_notes=02db12f0 application_question=4cf832af problem_ids=ac6f39ab ideal_ids=1ebe22d6 metric_ids=c6ddc9be interface_name=edfe7fa0 implementations=a9bdd71a selected=a9bdd71a authoritative_metric_id=c6ddc9be milestones_sentence=036c60cf specializes=06474cab -->
 
 > Chosen now: [Declarations Derived into Specifications](#specify-from-codedeclarations-and-sync) (it is the one selected and it leads the metric, 14 of 14 cases).
 
@@ -123,6 +123,8 @@
 
 **Authoritative metric id:** [metric-declaration-sync](#metric-for-derive-facts-from-what-is-built)
 
+**Specializes:** evolve-python-code
+
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
@@ -131,11 +133,11 @@
 
 ### specify-from-code:declarations-and-sync
 
-<!-- esoi-base: name=6f1ea2ca description=7b451691 advantages=3dbcad72 disadvantages=991d2bec artifacts=d8edaea8 solution_id=65af4ab9 -->
+<!-- esoi-base: name=6f1ea2ca description=007ef460 advantages=3dbcad72 disadvantages=991d2bec artifacts=255ee563 solution_id=65af4ab9 -->
 
 **Name:** Declarations Derived into Specifications
 
-**Description:** What is built declares, in the place where it is defined, which solution it belongs to and which implementation it is. The declarations are read as text, without running what is built; whatever is declared and not yet specified is reported, and one command writes the missing specifications with only what the declarations state. A new solution can be begun with its declarations already in place: one command writes its specification, the skeleton of its code and a place for its evaluation.
+**Description:** What is built declares, in the place where it is defined, which solution it belongs to and which implementation it is. The declarations are read as text, without running what is built; whatever is declared and not yet specified is reported, and one command writes the missing specifications with only what the declarations state. A new solution can be begun with its declarations already in place: one command writes its specification, the skeleton of its code and a place for its evaluation. A function or class that is no solution needs nothing written at all: the first sentence of its docstring is its one-line specification, the rest is read from the code, and a list names the few parts where more is worth most.
 
 **Advantages:** Because a declaration sits where the implementation is defined, adding an implementation and specifying it are one act, and an unspecified implementation cannot go unnoticed. Because declarations are read as text, nothing is run in order to learn what exists.
 
@@ -147,6 +149,8 @@
 - $ esoi new solution | begins a solution with its specification, code and evaluation together
 - The how-to page declare-a-solutions-interface | how what is built declares itself
 - $ esoi run specify_from_code --impl live_declarations | measures this implementation on its solution's metric
+- [implementations/python/esoi/structure/intent_registry/specify_from_code/parts.py](parts.py) | the specification of every function and class
+- $ esoi parts [FILE|SOLUTION|NAME] | what each part is for, and where more work is worth most
 
 **Solution id:** [specify-from-code](#specify-from-code) (Derive facts from what is built)
 
@@ -156,13 +160,11 @@
 
 ### Metric for Derive facts from what is built
 
-<!-- esoi-base: purpose=6fbd8250 cascading_conditionals=01faa2d0 expiration=18a4e226 solution_ids=65af4ab9 measuring_solution_ids=554efb0d parameters=0713ebbc command=433227f9 parent_metric_ids=3845908f run_policy_ids=a8083038 cascading_conditionals_instruction=4ad3b2e7 cascading_conditionals_pass=3ecdf54c cascading_conditionals_when=ff887d70 -->
+<!-- esoi-base: purpose=6fbd8250 cascading_conditionals=01faa2d0 formula=0099c5fa expiration=18a4e226 solution_ids=65af4ab9 measuring_solution_ids=554efb0d parameters=0713ebbc command=433227f9 parent_metric_ids=3845908f run_policy_ids=a8083038 cascading_conditionals_instruction=4ad3b2e7 cascading_conditionals_pass=3ecdf54c cascading_conditionals_when=ff887d70 -->
 
 **Metric id:** metric-declaration-sync · **Measures:** [specify-from-code](#specify-from-code)
 
-> **Formula:** The share of facts stated by what is built that are present and true in its specification, over all intents evaluated; a fact a person had to write, or a written word that was changed, counts as a...
-
-**Formula:**
+**Formula:** [(measurement-harness, 1)]
 
 > **Measured by:**
 >

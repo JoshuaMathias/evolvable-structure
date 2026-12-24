@@ -1,0 +1,2198 @@
+[
+ {
+  "id": "quotes",
+  "steps": [
+   {
+    "ask": "Write a program that prices orders for a shop. `python app.py` reads one JSON request from standard input and writes one JSON answer to standard output. The request is {\"items\": [{\"sku\": \"a\", \"price\": 2.5, \"qty\": 4}]} and the answer {\"total\": 10.0}. A line of 10 or more pieces gets 10% off that line. Totals are rounded to cents, half to even, on the exact decimal value of the numbers as written.",
+    "checks": [
+     {
+      "name": "plain",
+      "request": {
+       "items": [
+        {
+         "sku": "a",
+         "price": 2.5,
+         "qty": 4
+        }
+       ]
+      },
+      "answer": {
+       "total": 10.0
+      }
+     },
+     {
+      "name": "ten pieces",
+      "request": {
+       "items": [
+        {
+         "sku": "a",
+         "price": 3,
+         "qty": 10
+        },
+        {
+         "sku": "b",
+         "price": 1,
+         "qty": 9
+        }
+       ]
+      },
+      "answer": {
+       "total": 36.0
+      },
+      "until": 4
+     },
+     {
+      "name": "half to even",
+      "request": {
+       "items": [
+        {
+         "sku": "a",
+         "price": 0.125,
+         "qty": 1
+        }
+       ]
+      },
+      "answer": {
+       "total": 0.12
+      }
+     },
+     {
+      "name": "exact decimals",
+      "request": {
+       "items": [
+        {
+         "sku": "a",
+         "price": 1.005,
+         "qty": 1
+        }
+       ]
+      },
+      "answer": {
+       "total": 1.0
+      }
+     },
+     {
+      "name": "nothing",
+      "request": {
+       "items": []
+      },
+      "answer": {
+       "total": 0.0
+      }
+     }
+    ]
+   },
+   {
+    "ask": "Add coupons: a request may have \"coupon\": \"FIVE\" (5 off the total, never below 0) or \"TENTH\" (10% off the total after line discounts). An unknown coupon is answered with {\"error\": \"unknown coupon\"} and nothing else.",
+    "checks": [
+     {
+      "name": "five",
+      "request": {
+       "items": [
+        {
+         "sku": "a",
+         "price": 10,
+         "qty": 2
+        }
+       ],
+       "coupon": "FIVE"
+      },
+      "answer": {
+       "total": 15.0
+      }
+     },
+     {
+      "name": "never below zero",
+      "request": {
+       "items": [
+        {
+         "sku": "a",
+         "price": 1,
+         "qty": 2
+        }
+       ],
+       "coupon": "FIVE"
+      },
+      "answer": {
+       "total": 0.0
+      }
+     },
+     {
+      "name": "tenth after line discount",
+      "request": {
+       "items": [
+        {
+         "sku": "a",
+         "price": 1,
+         "qty": 10
+        }
+       ],
+       "coupon": "TENTH"
+      },
+      "answer": {
+       "total": 8.1
+      },
+      "until": 4
+     },
+     {
+      "name": "unknown",
+      "request": {
+       "items": [
+        {
+         "sku": "a",
+         "price": 1,
+         "qty": 1
+        }
+       ],
+       "coupon": "X"
+      },
+      "answer": {
+       "error": "unknown coupon"
+      }
+     }
+    ]
+   },
+   {
+    "ask": "The shop wants to try a second way of discounting beside the first. With \"policy\": \"spend\" there are no line discounts; the whole order gets 5% off from 50 and 12% off from 100 (before coupons). \"policy\": \"bulk\" is the way it was, and stays what happens when no policy is named. An unknown policy is answered with {\"error\": \"unknown policy\"}.",
+    "checks": [
+     {
+      "name": "spend 100",
+      "request": {
+       "items": [
+        {
+         "sku": "a",
+         "price": 10,
+         "qty": 10
+        }
+       ],
+       "policy": "spend"
+      },
+      "answer": {
+       "total": 88.0
+      }
+     },
+     {
+      "name": "spend 50",
+      "request": {
+       "items": [
+        {
+         "sku": "a",
+         "price": 25,
+         "qty": 2
+        }
+       ],
+       "policy": "spend"
+      },
+      "answer": {
+       "total": 47.5
+      }
+     },
+     {
+      "name": "spend 49",
+      "request": {
+       "items": [
+        {
+         "sku": "a",
+         "price": 4.9,
+         "qty": 10
+        }
+       ],
+       "policy": "spend"
+      },
+      "answer": {
+       "total": 49.0
+      }
+     },
+     {
+      "name": "bulk by name",
+      "request": {
+       "items": [
+        {
+         "sku": "a",
+         "price": 10,
+         "qty": 10
+        }
+       ],
+       "policy": "bulk"
+      },
+      "answer": {
+       "total": 90.0
+      }
+     },
+     {
+      "name": "spend and coupon",
+      "request": {
+       "items": [
+        {
+         "sku": "a",
+         "price": 10,
+         "qty": 10
+        }
+       ],
+       "policy": "spend",
+       "coupon": "FIVE"
+      },
+      "answer": {
+       "total": 83.0
+      }
+     },
+     {
+      "name": "unknown policy",
+      "request": {
+       "items": [],
+       "policy": "x"
+      },
+      "answer": {
+       "error": "unknown policy"
+      }
+     }
+    ]
+   },
+   {
+    "ask": "Orders can now be in another currency: \"currency\": \"JPY\" has no decimals, \"KWD\" has three, \"EUR\" and \"USD\" two; without one it is EUR. Prices are given in that currency. The coupon FIVE is 5 in EUR and USD, 500 in JPY and 2 in KWD. An unknown currency is answered with {\"error\": \"unknown currency\"}. When several things in a request are unknown, the error names the currency first, then the policy, then the coupon.",
+    "checks": [
+     {
+      "name": "yen",
+      "request": {
+       "items": [
+        {
+         "sku": "a",
+         "price": 101,
+         "qty": 10
+        }
+       ],
+       "currency": "JPY",
+       "policy": "bulk"
+      },
+      "answer": {
+       "total": 909
+      }
+     },
+     {
+      "name": "yen half to even",
+      "request": {
+       "items": [
+        {
+         "sku": "a",
+         "price": 0.5,
+         "qty": 5
+        }
+       ],
+       "currency": "JPY"
+      },
+      "answer": {
+       "total": 2
+      }
+     },
+     {
+      "name": "dinar",
+      "request": {
+       "items": [
+        {
+         "sku": "a",
+         "price": 1.0005,
+         "qty": 1
+        }
+       ],
+       "currency": "KWD"
+      },
+      "answer": {
+       "total": 1.0
+      }
+     },
+     {
+      "name": "yen coupon",
+      "request": {
+       "items": [
+        {
+         "sku": "a",
+         "price": 600,
+         "qty": 1
+        }
+       ],
+       "currency": "JPY",
+       "coupon": "FIVE"
+      },
+      "answer": {
+       "total": 100
+      },
+      "until": 4
+     },
+     {
+      "name": "dinar coupon",
+      "request": {
+       "items": [
+        {
+         "sku": "a",
+         "price": 3,
+         "qty": 1
+        }
+       ],
+       "currency": "KWD",
+       "coupon": "FIVE"
+      },
+      "answer": {
+       "total": 1.0
+      }
+     },
+     {
+      "name": "which error first",
+      "request": {
+       "items": [],
+       "currency": "x",
+       "policy": "x",
+       "coupon": "x"
+      },
+      "answer": {
+       "error": "unknown currency"
+      }
+     },
+     {
+      "name": "then policy",
+      "request": {
+       "items": [],
+       "policy": "x",
+       "coupon": "x"
+      },
+      "answer": {
+       "error": "unknown policy"
+      }
+     }
+    ]
+   },
+   {
+    "ask": "From now on, when no policy is named, the customer gets the policy with the lowest total (on equal totals, bulk), and every answer that has a total also has \"policy\": the one used. Orders made before today are priced again now and then and must come out as they did: they have \"made\": \"2025-..\" (a date before 2026-01-01) and, without a named policy, use bulk. An order without \"made\" is of today.",
+    "checks": [
+     {
+      "name": "lowest is spend",
+      "request": {
+       "items": [
+        {
+         "sku": "a",
+         "price": 50,
+         "qty": 2
+        }
+       ]
+      },
+      "answer": {
+       "total": 88.0,
+       "policy": "spend"
+      }
+     },
+     {
+      "name": "lowest is bulk",
+      "request": {
+       "items": [
+        {
+         "sku": "a",
+         "price": 3,
+         "qty": 10
+        }
+       ]
+      },
+      "answer": {
+       "total": 27.0,
+       "policy": "bulk"
+      }
+     },
+     {
+      "name": "equal",
+      "request": {
+       "items": [
+        {
+         "sku": "a",
+         "price": 1,
+         "qty": 1
+        }
+       ]
+      },
+      "answer": {
+       "total": 1.0,
+       "policy": "bulk"
+      }
+     },
+     {
+      "name": "old order",
+      "request": {
+       "items": [
+        {
+         "sku": "a",
+         "price": 50,
+         "qty": 2
+        }
+       ],
+       "made": "2025-11-03"
+      },
+      "answer": {
+       "total": 100.0,
+       "policy": "bulk"
+      }
+     },
+     {
+      "name": "new order",
+      "request": {
+       "items": [
+        {
+         "sku": "a",
+         "price": 50,
+         "qty": 2
+        }
+       ],
+       "made": "2026-01-01"
+      },
+      "answer": {
+       "total": 88.0,
+       "policy": "spend"
+      }
+     },
+     {
+      "name": "ten pieces today",
+      "request": {
+       "items": [
+        {
+         "sku": "a",
+         "price": 3,
+         "qty": 10
+        },
+        {
+         "sku": "b",
+         "price": 1,
+         "qty": 9
+        }
+       ]
+      },
+      "answer": {
+       "total": 36.0,
+       "policy": "bulk"
+      }
+     },
+     {
+      "name": "tenth today",
+      "request": {
+       "items": [
+        {
+         "sku": "a",
+         "price": 1,
+         "qty": 10
+        }
+       ],
+       "coupon": "TENTH"
+      },
+      "answer": {
+       "total": 8.1,
+       "policy": "bulk"
+      },
+      "until": 5
+     },
+     {
+      "name": "old order, named",
+      "request": {
+       "items": [
+        {
+         "sku": "a",
+         "price": 50,
+         "qty": 2
+        }
+       ],
+       "made": "2025-11-03",
+       "policy": "spend"
+      },
+      "answer": {
+       "total": 88.0,
+       "policy": "spend"
+      }
+     }
+    ]
+   },
+   {
+    "ask": "The coupon TENTH ends: for an order made on or after 2026-02-01 it is an unknown coupon; an order without \"made\" counts as made today, and today is 2026-02-10. Orders made before keep it. Also, a third policy \"member\" gives 7% off everything, only when the request has \"member\": true; a member without a named policy gets the lowest of the three (equal totals: bulk, then spend, then member), for orders from 2026-02-01 on. Naming it without being a member is answered with {\"error\": \"members only\"}, after the other errors.",
+    "checks": [
+     {
+      "name": "tenth ended",
+      "request": {
+       "items": [
+        {
+         "sku": "a",
+         "price": 1,
+         "qty": 10
+        }
+       ],
+       "coupon": "TENTH",
+       "made": "2026-02-01"
+      },
+      "answer": {
+       "error": "unknown coupon"
+      }
+     },
+     {
+      "name": "tenth before",
+      "request": {
+       "items": [
+        {
+         "sku": "a",
+         "price": 1,
+         "qty": 10
+        }
+       ],
+       "coupon": "TENTH",
+       "made": "2026-01-31"
+      },
+      "answer": {
+       "total": 8.1
+      }
+     },
+     {
+      "name": "member lowest",
+      "request": {
+       "items": [
+        {
+         "sku": "a",
+         "price": 10,
+         "qty": 2
+        }
+       ],
+       "member": true
+      },
+      "answer": {
+       "total": 18.6,
+       "policy": "member"
+      }
+     },
+     {
+      "name": "member before",
+      "request": {
+       "items": [
+        {
+         "sku": "a",
+         "price": 10,
+         "qty": 2
+        }
+       ],
+       "member": true,
+       "made": "2026-01-15"
+      },
+      "answer": {
+       "total": 20.0,
+       "policy": "bulk"
+      }
+     },
+     {
+      "name": "members only",
+      "request": {
+       "items": [
+        {
+         "sku": "a",
+         "price": 10,
+         "qty": 2
+        }
+       ],
+       "policy": "member"
+      },
+      "answer": {
+       "error": "members only"
+      }
+     },
+     {
+      "name": "members only comes last",
+      "request": {
+       "items": [],
+       "policy": "member",
+       "coupon": "x"
+      },
+      "answer": {
+       "error": "unknown coupon"
+      }
+     },
+     {
+      "name": "member bulk",
+      "request": {
+       "items": [
+        {
+         "sku": "a",
+         "price": 1,
+         "qty": 10
+        }
+       ],
+       "member": true
+      },
+      "answer": {
+       "total": 9.0,
+       "policy": "bulk"
+      }
+     },
+     {
+      "name": "tenth without date",
+      "request": {
+       "items": [
+        {
+         "sku": "a",
+         "price": 1,
+         "qty": 10
+        }
+       ],
+       "coupon": "TENTH"
+      },
+      "answer": {
+       "error": "unknown coupon"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "people",
+  "steps": [
+   {
+    "ask": "Write a small address book. `python app.py` reads one JSON request from standard input and writes one JSON answer to standard output. The program keeps its data in files in the folder named by the environment variable DATA_DIR; every request is a new start of the program. Data kept by an earlier version of the program must go on working after each change. {\"do\": \"add\", \"name\": \"Ada Lovelace\", \"phone\": \"030 123\"} answers {\"id\": 1} (ids count up), {\"do\": \"get\", \"id\": 1} answers {\"id\": 1, \"name\": \"Ada Lovelace\", \"phone\": \"030 123\"}, {\"do\": \"list\"} answers {\"people\": [..]} in order of id. A missing id answers {\"error\": \"not found\"}.",
+    "checks": [
+     {
+      "name": "add",
+      "request": {
+       "do": "add",
+       "name": "Ada Lovelace",
+       "phone": "030 123"
+      },
+      "answer": {
+       "id": 1
+      },
+      "until": 1
+     },
+     {
+      "name": "add second",
+      "request": {
+       "do": "add",
+       "name": "Plato",
+       "phone": "7"
+      },
+      "answer": {
+       "id": 2
+      },
+      "until": 1
+     },
+     {
+      "name": "get",
+      "request": {
+       "do": "get",
+       "id": 1
+      },
+      "answer": {
+       "id": 1,
+       "name": "Ada Lovelace",
+       "phone": "030 123"
+      },
+      "until": 3
+     },
+     {
+      "name": "missing",
+      "request": {
+       "do": "get",
+       "id": 99
+      },
+      "answer": {
+       "error": "not found"
+      }
+     }
+    ]
+   },
+   {
+    "ask": "A person can have several phones: \"phones\" is a list, in add and in every answer. A request may still say \"phone\" (one), and answers go on having \"phone\", the first of the list or \"\" when there is none.",
+    "checks": [
+     {
+      "name": "old person",
+      "request": {
+       "do": "get",
+       "id": 1
+      },
+      "answer": {
+       "phones": [
+        "030 123"
+       ],
+       "phone": "030 123"
+      },
+      "until": 3
+     },
+     {
+      "name": "add phones",
+      "request": {
+       "do": "add",
+       "name": "Mary Ann Evans",
+       "phones": [
+        "1",
+        "2"
+       ]
+      },
+      "answer": {
+       "id": 3
+      },
+      "until": 2
+     },
+     {
+      "name": "get phones",
+      "request": {
+       "do": "get",
+       "id": 3
+      },
+      "answer": {
+       "phones": [
+        "1",
+        "2"
+       ],
+       "phone": "1"
+      },
+      "until": 3
+     },
+     {
+      "name": "add none",
+      "request": {
+       "do": "add",
+       "name": "Nobody"
+      },
+      "answer": {
+       "id": 4
+      },
+      "until": 2
+     },
+     {
+      "name": "get none",
+      "request": {
+       "do": "get",
+       "id": 4
+      },
+      "answer": {
+       "phones": [],
+       "phone": ""
+      }
+     }
+    ]
+   },
+   {
+    "ask": "Split names: \"given\" is every word but the last and \"family\" the last word; a single word is the given name and the family name is \"\". Answers have \"given\" and \"family\" and go on having \"name\" (both joined with a space, without extra spaces). add takes either \"name\" or \"given\" and \"family\". list takes \"sort\": \"family\" (then given, then id; ignoring upper and lower case).",
+    "checks": [
+     {
+      "name": "old name",
+      "request": {
+       "do": "get",
+       "id": 1
+      },
+      "answer": {
+       "given": "Ada",
+       "family": "Lovelace",
+       "name": "Ada Lovelace"
+      },
+      "until": 5
+     },
+     {
+      "name": "three words",
+      "request": {
+       "do": "get",
+       "id": 3
+      },
+      "answer": {
+       "given": "Mary Ann",
+       "family": "Evans"
+      },
+      "until": 4
+     },
+     {
+      "name": "one word",
+      "request": {
+       "do": "get",
+       "id": 2
+      },
+      "answer": {
+       "given": "Plato",
+       "family": "",
+       "name": "Plato"
+      }
+     },
+     {
+      "name": "family of two words",
+      "request": {
+       "do": "add",
+       "given": "Ludwig",
+       "family": "van Beethoven"
+      },
+      "answer": {
+       "id": 5
+      },
+      "until": 3
+     },
+     {
+      "name": "get it",
+      "request": {
+       "do": "get",
+       "id": 5
+      },
+      "answer": {
+       "given": "Ludwig",
+       "family": "van Beethoven",
+       "name": "Ludwig van Beethoven"
+      }
+     },
+     {
+      "name": "sorted",
+      "request": {
+       "do": "list",
+       "sort": "family"
+      },
+      "answer": {
+       "ids": [
+        4,
+        2,
+        3,
+        1,
+        5
+       ]
+      },
+      "until": 3
+     }
+    ]
+   },
+   {
+    "ask": "Phones get a kind: in answers \"phones\" is a list of {\"number\": \"1\", \"kind\": \"home\"}; kinds are home, work and mobile, and a phone given as plain text, or kept from before, is home. \"phone\" stays the first number as text, but a work phone is never shown there when another kind exists. An unknown kind answers {\"error\": \"unknown kind\"} and keeps nothing.",
+    "checks": [
+     {
+      "name": "old phones",
+      "request": {
+       "do": "get",
+       "id": 1
+      },
+      "answer": {
+       "phones": [
+        {
+         "number": "030 123",
+         "kind": "home"
+        }
+       ],
+       "phone": "030 123"
+      },
+      "until": 5
+     },
+     {
+      "name": "add kinds",
+      "request": {
+       "do": "add",
+       "name": "Jo Work",
+       "phones": [
+        {
+         "number": "5",
+         "kind": "work"
+        },
+        "6"
+       ]
+      },
+      "answer": {
+       "id": 6
+      },
+      "until": 4
+     },
+     {
+      "name": "not work first",
+      "request": {
+       "do": "get",
+       "id": 6
+      },
+      "answer": {
+       "phone": "6",
+       "phones": [
+        {
+         "number": "5",
+         "kind": "work"
+        },
+        {
+         "number": "6",
+         "kind": "home"
+        }
+       ]
+      }
+     },
+     {
+      "name": "bad kind",
+      "request": {
+       "do": "add",
+       "name": "Bad",
+       "phones": [
+        {
+         "number": "5",
+         "kind": "fax"
+        }
+       ]
+      },
+      "answer": {
+       "error": "unknown kind"
+      }
+     },
+     {
+      "name": "nothing kept",
+      "request": {
+       "do": "get",
+       "id": 7
+      },
+      "answer": {
+       "error": "not found"
+      },
+      "until": 5
+     }
+    ]
+   },
+   {
+    "ask": "Add {\"do\": \"merge\", \"keep\": 1, \"other\": 3}: the kept person gets the other's phones after their own (no number twice, the first one's kind stays) and the answer is the kept person. From then on asking for the other id answers the kept person, also after further merges, and list shows only one. Merging a person with itself, also through an earlier merge, answers {\"error\": \"same person\"}; a missing id {\"error\": \"not found\"}.",
+    "checks": [
+     {
+      "name": "merge",
+      "request": {
+       "do": "merge",
+       "keep": 1,
+       "other": 3
+      },
+      "answer": {
+       "id": 1,
+       "phones": [
+        {
+         "number": "030 123",
+         "kind": "home"
+        },
+        {
+         "number": "1",
+         "kind": "home"
+        },
+        {
+         "number": "2",
+         "kind": "home"
+        }
+       ]
+      },
+      "until": 5
+     },
+     {
+      "name": "other id",
+      "request": {
+       "do": "get",
+       "id": 3
+      },
+      "answer": {
+       "id": 1
+      },
+      "until": 5
+     },
+     {
+      "name": "same",
+      "request": {
+       "do": "merge",
+       "keep": 3,
+       "other": 1
+      },
+      "answer": {
+       "error": "same person"
+      },
+      "until": 5
+     },
+     {
+      "name": "merge again",
+      "request": {
+       "do": "merge",
+       "keep": 2,
+       "other": 1
+      },
+      "answer": {
+       "id": 2,
+       "name": "Plato"
+      },
+      "until": 5
+     },
+     {
+      "name": "through two",
+      "request": {
+       "do": "get",
+       "id": 3
+      },
+      "answer": {
+       "id": 2
+      },
+      "until": 5
+     },
+     {
+      "name": "list",
+      "request": {
+       "do": "list"
+      },
+      "answer": {
+       "ids": [
+        2,
+        4,
+        5,
+        6
+       ]
+      },
+      "until": 5
+     },
+     {
+      "name": "missing",
+      "request": {
+       "do": "merge",
+       "keep": 2,
+       "other": 99
+      },
+      "answer": {
+       "error": "not found"
+      }
+     }
+    ]
+   },
+   {
+    "ask": "Add {\"do\": \"undo\"}: it takes back the last add or merge that is not yet taken back, and can be repeated back to the start; it answers {\"undone\": \"add\"} or {\"undone\": \"merge\"}, or {\"error\": \"nothing to undo\"}. Only what was done from this version on can be undone. An id is never given twice, also after its person was taken back.",
+    "checks": [
+     {
+      "name": "nothing yet",
+      "request": {
+       "do": "undo"
+      },
+      "answer": {
+       "error": "nothing to undo"
+      }
+     },
+     {
+      "name": "add",
+      "request": {
+       "do": "add",
+       "name": "New One",
+       "phone": "9"
+      },
+      "answer": {
+       "id": 7
+      }
+     },
+     {
+      "name": "merge",
+      "request": {
+       "do": "merge",
+       "keep": 4,
+       "other": 7
+      },
+      "answer": {
+       "id": 4,
+       "phone": "9"
+      }
+     },
+     {
+      "name": "merged",
+      "request": {
+       "do": "get",
+       "id": 7
+      },
+      "answer": {
+       "id": 4
+      }
+     },
+     {
+      "name": "undo merge",
+      "request": {
+       "do": "undo"
+      },
+      "answer": {
+       "undone": "merge"
+      }
+     },
+     {
+      "name": "apart again",
+      "request": {
+       "do": "get",
+       "id": 7
+      },
+      "answer": {
+       "id": 7,
+       "name": "New One"
+      }
+     },
+     {
+      "name": "others as before",
+      "request": {
+       "do": "get",
+       "id": 4
+      },
+      "answer": {
+       "id": 4,
+       "phones": []
+      }
+     },
+     {
+      "name": "undo add",
+      "request": {
+       "do": "undo"
+      },
+      "answer": {
+       "undone": "add"
+      }
+     },
+     {
+      "name": "gone",
+      "request": {
+       "do": "get",
+       "id": 7
+      },
+      "answer": {
+       "error": "not found"
+      }
+     },
+     {
+      "name": "never twice",
+      "request": {
+       "do": "add",
+       "name": "Later"
+      },
+      "answer": {
+       "id": 8
+      }
+     },
+     {
+      "name": "the old merge stays",
+      "request": {
+       "do": "get",
+       "id": 3
+      },
+      "answer": {
+       "id": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "search",
+  "steps": [
+   {
+    "ask": "Write a small search. `python app.py` reads one JSON request from standard input and writes one JSON answer to standard output. The request {\"do\": \"search\", \"docs\": [{\"id\": \"d1\", \"title\": \"..\", \"text\": \"..\"}], \"query\": \"bread water\"} answers {\"ids\": [..]}: the documents that hold at least one word of the query in title or text, the one with the most occurrences of query words first, equal ones in the order given. Words are runs of letters and digits, and upper and lower case are the same.",
+    "checks": [
+     {
+      "name": "count",
+      "request": {
+       "do": "search",
+       "docs": [
+        {
+         "id": "d1",
+         "title": "Baking bread",
+         "text": "Bread needs flour, water, salt and time. Bread rises when warm."
+        },
+        {
+         "id": "d2",
+         "title": "Repairing a bicycle",
+         "text": "Check the chain, the brakes and the tyres of the bicycle."
+        },
+        {
+         "id": "d3",
+         "title": "Water in the garden",
+         "text": "Plants need water in the morning. Too much water harms roots."
+        },
+        {
+         "id": "d4",
+         "title": "Bicycle tours",
+         "text": "Take water, bread and a map. Water water water."
+        }
+       ],
+       "query": "water"
+      },
+      "answer": {
+       "ids": [
+        "d4",
+        "d3",
+        "d1"
+       ]
+      },
+      "until": 4
+     },
+     {
+      "name": "two words",
+      "request": {
+       "do": "search",
+       "docs": [
+        {
+         "id": "d1",
+         "title": "Baking bread",
+         "text": "Bread needs flour, water, salt and time. Bread rises when warm."
+        },
+        {
+         "id": "d2",
+         "title": "Repairing a bicycle",
+         "text": "Check the chain, the brakes and the tyres of the bicycle."
+        },
+        {
+         "id": "d3",
+         "title": "Water in the garden",
+         "text": "Plants need water in the morning. Too much water harms roots."
+        },
+        {
+         "id": "d4",
+         "title": "Bicycle tours",
+         "text": "Take water, bread and a map. Water water water."
+        }
+       ],
+       "query": "bread water"
+      },
+      "answer": {
+       "ids": [
+        "d4",
+        "d1",
+        "d3"
+       ]
+      },
+      "until": 4
+     },
+     {
+      "name": "none",
+      "request": {
+       "do": "search",
+       "docs": [
+        {
+         "id": "d1",
+         "title": "Baking bread",
+         "text": "Bread needs flour, water, salt and time. Bread rises when warm."
+        },
+        {
+         "id": "d2",
+         "title": "Repairing a bicycle",
+         "text": "Check the chain, the brakes and the tyres of the bicycle."
+        },
+        {
+         "id": "d3",
+         "title": "Water in the garden",
+         "text": "Plants need water in the morning. Too much water harms roots."
+        },
+        {
+         "id": "d4",
+         "title": "Bicycle tours",
+         "text": "Take water, bread and a map. Water water water."
+        }
+       ],
+       "query": "zebra"
+      },
+      "answer": {
+       "ids": []
+      }
+     },
+     {
+      "name": "whole words",
+      "request": {
+       "do": "search",
+       "docs": [
+        {
+         "id": "d1",
+         "title": "Baking bread",
+         "text": "Bread needs flour, water, salt and time. Bread rises when warm."
+        },
+        {
+         "id": "d2",
+         "title": "Repairing a bicycle",
+         "text": "Check the chain, the brakes and the tyres of the bicycle."
+        },
+        {
+         "id": "d3",
+         "title": "Water in the garden",
+         "text": "Plants need water in the morning. Too much water harms roots."
+        },
+        {
+         "id": "d4",
+         "title": "Bicycle tours",
+         "text": "Take water, bread and a map. Water water water."
+        }
+       ],
+       "query": "tour"
+      },
+      "answer": {
+       "ids": []
+      },
+      "until": 3
+     }
+    ]
+   },
+   {
+    "ask": "Add another way of ordering beside the first, named in the request: \"rank\": \"titles\" counts a word in the title five times. \"rank\": \"count\" is the way it was, and stays what happens when none is named. An unknown one answers {\"error\": \"unknown rank\"}.",
+    "checks": [
+     {
+      "name": "titles",
+      "request": {
+       "do": "search",
+       "docs": [
+        {
+         "id": "d1",
+         "title": "Baking bread",
+         "text": "Bread needs flour, water, salt and time. Bread rises when warm."
+        },
+        {
+         "id": "d2",
+         "title": "Repairing a bicycle",
+         "text": "Check the chain, the brakes and the tyres of the bicycle."
+        },
+        {
+         "id": "d3",
+         "title": "Water in the garden",
+         "text": "Plants need water in the morning. Too much water harms roots."
+        },
+        {
+         "id": "d4",
+         "title": "Bicycle tours",
+         "text": "Take water, bread and a map. Water water water."
+        }
+       ],
+       "query": "water",
+       "rank": "titles"
+      },
+      "answer": {
+       "ids": [
+        "d3",
+        "d4",
+        "d1"
+       ]
+      },
+      "until": 5
+     },
+     {
+      "name": "titles bicycle",
+      "request": {
+       "do": "search",
+       "docs": [
+        {
+         "id": "d1",
+         "title": "Baking bread",
+         "text": "Bread needs flour, water, salt and time. Bread rises when warm."
+        },
+        {
+         "id": "d2",
+         "title": "Repairing a bicycle",
+         "text": "Check the chain, the brakes and the tyres of the bicycle."
+        },
+        {
+         "id": "d3",
+         "title": "Water in the garden",
+         "text": "Plants need water in the morning. Too much water harms roots."
+        },
+        {
+         "id": "d4",
+         "title": "Bicycle tours",
+         "text": "Take water, bread and a map. Water water water."
+        }
+       ],
+       "query": "bicycle",
+       "rank": "titles"
+      },
+      "answer": {
+       "ids": [
+        "d2",
+        "d4"
+       ]
+      },
+      "until": 5
+     },
+     {
+      "name": "count by name",
+      "request": {
+       "do": "search",
+       "docs": [
+        {
+         "id": "d1",
+         "title": "Baking bread",
+         "text": "Bread needs flour, water, salt and time. Bread rises when warm."
+        },
+        {
+         "id": "d2",
+         "title": "Repairing a bicycle",
+         "text": "Check the chain, the brakes and the tyres of the bicycle."
+        },
+        {
+         "id": "d3",
+         "title": "Water in the garden",
+         "text": "Plants need water in the morning. Too much water harms roots."
+        },
+        {
+         "id": "d4",
+         "title": "Bicycle tours",
+         "text": "Take water, bread and a map. Water water water."
+        }
+       ],
+       "query": "water",
+       "rank": "count"
+      },
+      "answer": {
+       "ids": [
+        "d4",
+        "d3",
+        "d1"
+       ]
+      }
+     },
+     {
+      "name": "unknown",
+      "request": {
+       "do": "search",
+       "docs": [
+        {
+         "id": "d1",
+         "title": "Baking bread",
+         "text": "Bread needs flour, water, salt and time. Bread rises when warm."
+        },
+        {
+         "id": "d2",
+         "title": "Repairing a bicycle",
+         "text": "Check the chain, the brakes and the tyres of the bicycle."
+        },
+        {
+         "id": "d3",
+         "title": "Water in the garden",
+         "text": "Plants need water in the morning. Too much water harms roots."
+        },
+        {
+         "id": "d4",
+         "title": "Bicycle tours",
+         "text": "Take water, bread and a map. Water water water."
+        }
+       ],
+       "query": "water",
+       "rank": "x"
+      },
+      "answer": {
+       "error": "unknown rank"
+      }
+     }
+    ]
+   },
+   {
+    "ask": "Add {\"do\": \"measure\", \"docs\": [..], \"asked\": [{\"query\": \"water\", \"best\": \"d3\"}]}: for every way of ordering, the average over the queries of 1 / position of the best document (0 when it isn't found), rounded to 3 decimals: {\"scores\": {\"count\": 0.5, \"titles\": 1.0}, \"best\": \"titles\"}. On equal scores the one that existed first is best. Ways added later must appear here without anyone changing this part.",
+    "checks": [
+     {
+      "name": "measure",
+      "request": {
+       "do": "measure",
+       "docs": [
+        {
+         "id": "d1",
+         "title": "Baking bread",
+         "text": "Bread needs flour, water, salt and time. Bread rises when warm."
+        },
+        {
+         "id": "d2",
+         "title": "Repairing a bicycle",
+         "text": "Check the chain, the brakes and the tyres of the bicycle."
+        },
+        {
+         "id": "d3",
+         "title": "Water in the garden",
+         "text": "Plants need water in the morning. Too much water harms roots."
+        },
+        {
+         "id": "d4",
+         "title": "Bicycle tours",
+         "text": "Take water, bread and a map. Water water water."
+        }
+       ],
+       "asked": [
+        {
+         "query": "water",
+         "best": "d3"
+        }
+       ]
+      },
+      "answer": {
+       "scores.count": 0.5,
+       "scores.titles": 1.0,
+       "best": "titles"
+      },
+      "until": 3
+     },
+     {
+      "name": "equal",
+      "request": {
+       "do": "measure",
+       "docs": [
+        {
+         "id": "d1",
+         "title": "Baking bread",
+         "text": "Bread needs flour, water, salt and time. Bread rises when warm."
+        },
+        {
+         "id": "d2",
+         "title": "Repairing a bicycle",
+         "text": "Check the chain, the brakes and the tyres of the bicycle."
+        },
+        {
+         "id": "d3",
+         "title": "Water in the garden",
+         "text": "Plants need water in the morning. Too much water harms roots."
+        },
+        {
+         "id": "d4",
+         "title": "Bicycle tours",
+         "text": "Take water, bread and a map. Water water water."
+        }
+       ],
+       "asked": [
+        {
+         "query": "zebra",
+         "best": "d3"
+        }
+       ]
+      },
+      "answer": {
+       "scores.count": 0.0,
+       "best": "count"
+      }
+     },
+     {
+      "name": "average",
+      "request": {
+       "do": "measure",
+       "docs": [
+        {
+         "id": "d1",
+         "title": "Baking bread",
+         "text": "Bread needs flour, water, salt and time. Bread rises when warm."
+        },
+        {
+         "id": "d2",
+         "title": "Repairing a bicycle",
+         "text": "Check the chain, the brakes and the tyres of the bicycle."
+        },
+        {
+         "id": "d3",
+         "title": "Water in the garden",
+         "text": "Plants need water in the morning. Too much water harms roots."
+        },
+        {
+         "id": "d4",
+         "title": "Bicycle tours",
+         "text": "Take water, bread and a map. Water water water."
+        }
+       ],
+       "asked": [
+        {
+         "query": "water",
+         "best": "d3"
+        },
+        {
+         "query": "water",
+         "best": "d4"
+        },
+        {
+         "query": "bread water",
+         "best": "d3"
+        }
+       ]
+      },
+      "answer": {
+       "scores.count": 0.611
+      },
+      "until": 3
+     }
+    ]
+   },
+   {
+    "ask": "Add a third way, \"short\": the count of query words divided by the number of words in title and text together. Also, for every way of ordering, a query word now also finds its plural and singular: words that differ only by an \"s\" at the end count as the same.",
+    "checks": [
+     {
+      "name": "short",
+      "request": {
+       "do": "search",
+       "docs": [
+        {
+         "id": "d1",
+         "title": "Baking bread",
+         "text": "Bread needs flour, water, salt and time. Bread rises when warm."
+        },
+        {
+         "id": "d2",
+         "title": "Repairing a bicycle",
+         "text": "Check the chain, the brakes and the tyres of the bicycle."
+        },
+        {
+         "id": "d3",
+         "title": "Water in the garden",
+         "text": "Plants need water in the morning. Too much water harms roots."
+        },
+        {
+         "id": "d4",
+         "title": "Bicycle tours",
+         "text": "Take water, bread and a map. Water water water."
+        }
+       ],
+       "query": "bread",
+       "rank": "short"
+      },
+      "answer": {
+       "ids": [
+        "d1",
+        "d4"
+       ]
+      }
+     },
+     {
+      "name": "short water",
+      "request": {
+       "do": "search",
+       "docs": [
+        {
+         "id": "d1",
+         "title": "Baking bread",
+         "text": "Bread needs flour, water, salt and time. Bread rises when warm."
+        },
+        {
+         "id": "d2",
+         "title": "Repairing a bicycle",
+         "text": "Check the chain, the brakes and the tyres of the bicycle."
+        },
+        {
+         "id": "d3",
+         "title": "Water in the garden",
+         "text": "Plants need water in the morning. Too much water harms roots."
+        },
+        {
+         "id": "d4",
+         "title": "Bicycle tours",
+         "text": "Take water, bread and a map. Water water water."
+        }
+       ],
+       "query": "water",
+       "rank": "short"
+      },
+      "answer": {
+       "ids": [
+        "d4",
+        "d3",
+        "d1"
+       ]
+      }
+     },
+     {
+      "name": "plural",
+      "request": {
+       "do": "search",
+       "docs": [
+        {
+         "id": "d1",
+         "title": "Baking bread",
+         "text": "Bread needs flour, water, salt and time. Bread rises when warm."
+        },
+        {
+         "id": "d2",
+         "title": "Repairing a bicycle",
+         "text": "Check the chain, the brakes and the tyres of the bicycle."
+        },
+        {
+         "id": "d3",
+         "title": "Water in the garden",
+         "text": "Plants need water in the morning. Too much water harms roots."
+        },
+        {
+         "id": "d4",
+         "title": "Bicycle tours",
+         "text": "Take water, bread and a map. Water water water."
+        }
+       ],
+       "query": "tour"
+      },
+      "answer": {
+       "ids": [
+        "d4"
+       ]
+      }
+     },
+     {
+      "name": "plural by titles",
+      "request": {
+       "do": "search",
+       "docs": [
+        {
+         "id": "d1",
+         "title": "Baking bread",
+         "text": "Bread needs flour, water, salt and time. Bread rises when warm."
+        },
+        {
+         "id": "d2",
+         "title": "Repairing a bicycle",
+         "text": "Check the chain, the brakes and the tyres of the bicycle."
+        },
+        {
+         "id": "d3",
+         "title": "Water in the garden",
+         "text": "Plants need water in the morning. Too much water harms roots."
+        },
+        {
+         "id": "d4",
+         "title": "Bicycle tours",
+         "text": "Take water, bread and a map. Water water water."
+        }
+       ],
+       "query": "bicycles",
+       "rank": "titles"
+      },
+      "answer": {
+       "ids": [
+        "d2",
+        "d4"
+       ]
+      },
+      "until": 5
+     },
+     {
+      "name": "singular",
+      "request": {
+       "do": "search",
+       "docs": [
+        {
+         "id": "d1",
+         "title": "Baking bread",
+         "text": "Bread needs flour, water, salt and time. Bread rises when warm."
+        },
+        {
+         "id": "d2",
+         "title": "Repairing a bicycle",
+         "text": "Check the chain, the brakes and the tyres of the bicycle."
+        },
+        {
+         "id": "d3",
+         "title": "Water in the garden",
+         "text": "Plants need water in the morning. Too much water harms roots."
+        },
+        {
+         "id": "d4",
+         "title": "Bicycle tours",
+         "text": "Take water, bread and a map. Water water water."
+        }
+       ],
+       "query": "plant"
+      },
+      "answer": {
+       "ids": [
+        "d3"
+       ]
+      }
+     },
+     {
+      "name": "measured too",
+      "request": {
+       "do": "measure",
+       "docs": [
+        {
+         "id": "d1",
+         "title": "Baking bread",
+         "text": "Bread needs flour, water, salt and time. Bread rises when warm."
+        },
+        {
+         "id": "d2",
+         "title": "Repairing a bicycle",
+         "text": "Check the chain, the brakes and the tyres of the bicycle."
+        },
+        {
+         "id": "d3",
+         "title": "Water in the garden",
+         "text": "Plants need water in the morning. Too much water harms roots."
+        },
+        {
+         "id": "d4",
+         "title": "Bicycle tours",
+         "text": "Take water, bread and a map. Water water water."
+        }
+       ],
+       "asked": [
+        {
+         "query": "water",
+         "best": "d3"
+        }
+       ]
+      },
+      "answer": {
+       "scores.count": 0.5,
+       "scores.titles": 1.0,
+       "scores.short": 0.5,
+       "best": "titles"
+      },
+      "until": 5
+     }
+    ]
+   },
+   {
+    "ask": "The program now remembers. The program keeps its data in files in the folder named by the environment variable DATA_DIR; every request is a new start of the program. Data kept by an earlier version of the program must go on working after each change. {\"do\": \"choose\", \"docs\": [..], \"asked\": [..]} measures as before, keeps the best way as the one used when a search names none, and answers {\"chosen\": \"titles\"}. It changes what was chosen only when the new best scores higher than the chosen one by at least 0.05 on the same queries; count counts as chosen at the start. {\"do\": \"chosen\"} answers {\"chosen\": ..}.",
+    "checks": [
+     {
+      "name": "at the start",
+      "request": {
+       "do": "chosen"
+      },
+      "answer": {
+       "chosen": "count"
+      },
+      "until": 5
+     },
+     {
+      "name": "choose",
+      "request": {
+       "do": "choose",
+       "docs": [
+        {
+         "id": "d1",
+         "title": "Baking bread",
+         "text": "Bread needs flour, water, salt and time. Bread rises when warm."
+        },
+        {
+         "id": "d2",
+         "title": "Repairing a bicycle",
+         "text": "Check the chain, the brakes and the tyres of the bicycle."
+        },
+        {
+         "id": "d3",
+         "title": "Water in the garden",
+         "text": "Plants need water in the morning. Too much water harms roots."
+        },
+        {
+         "id": "d4",
+         "title": "Bicycle tours",
+         "text": "Take water, bread and a map. Water water water."
+        }
+       ],
+       "asked": [
+        {
+         "query": "water",
+         "best": "d3"
+        }
+       ]
+      },
+      "answer": {
+       "chosen": "titles"
+      },
+      "until": 5
+     },
+     {
+      "name": "used",
+      "request": {
+       "do": "search",
+       "docs": [
+        {
+         "id": "d1",
+         "title": "Baking bread",
+         "text": "Bread needs flour, water, salt and time. Bread rises when warm."
+        },
+        {
+         "id": "d2",
+         "title": "Repairing a bicycle",
+         "text": "Check the chain, the brakes and the tyres of the bicycle."
+        },
+        {
+         "id": "d3",
+         "title": "Water in the garden",
+         "text": "Plants need water in the morning. Too much water harms roots."
+        },
+        {
+         "id": "d4",
+         "title": "Bicycle tours",
+         "text": "Take water, bread and a map. Water water water."
+        }
+       ],
+       "query": "water"
+      },
+      "answer": {
+       "ids": [
+        "d3",
+        "d4",
+        "d1"
+       ]
+      },
+      "until": 5
+     },
+     {
+      "name": "equal keeps",
+      "request": {
+       "do": "choose",
+       "docs": [
+        {
+         "id": "d1",
+         "title": "Baking bread",
+         "text": "Bread needs flour, water, salt and time. Bread rises when warm."
+        },
+        {
+         "id": "d2",
+         "title": "Repairing a bicycle",
+         "text": "Check the chain, the brakes and the tyres of the bicycle."
+        },
+        {
+         "id": "d3",
+         "title": "Water in the garden",
+         "text": "Plants need water in the morning. Too much water harms roots."
+        },
+        {
+         "id": "d4",
+         "title": "Bicycle tours",
+         "text": "Take water, bread and a map. Water water water."
+        }
+       ],
+       "asked": [
+        {
+         "query": "zebra",
+         "best": "d3"
+        }
+       ]
+      },
+      "answer": {
+       "chosen": "titles"
+      },
+      "until": 5
+     },
+     {
+      "name": "by name still",
+      "request": {
+       "do": "search",
+       "docs": [
+        {
+         "id": "d1",
+         "title": "Baking bread",
+         "text": "Bread needs flour, water, salt and time. Bread rises when warm."
+        },
+        {
+         "id": "d2",
+         "title": "Repairing a bicycle",
+         "text": "Check the chain, the brakes and the tyres of the bicycle."
+        },
+        {
+         "id": "d3",
+         "title": "Water in the garden",
+         "text": "Plants need water in the morning. Too much water harms roots."
+        },
+        {
+         "id": "d4",
+         "title": "Bicycle tours",
+         "text": "Take water, bread and a map. Water water water."
+        }
+       ],
+       "query": "water",
+       "rank": "count"
+      },
+      "answer": {
+       "ids": [
+        "d4",
+        "d3",
+        "d1"
+       ]
+      }
+     },
+     {
+      "name": "kept",
+      "request": {
+       "do": "chosen"
+      },
+      "answer": {
+       "chosen": "titles"
+      },
+      "until": 5
+     }
+    ]
+   },
+   {
+    "ask": "The way \"titles\" is replaced by \"weighted\": a word in the title counts three times, and a document that holds every word of the query comes before all that don't. A request that names \"titles\", and a choice kept from before, now mean \"weighted\", and it takes the place of titles in order. Measuring shows \"weighted\" and no longer \"titles\". Add {\"do\": \"back\"}: it returns to what was chosen before the last change of choice and answers {\"chosen\": ..}; with none before it answers {\"error\": \"nothing before\"}. Changes of choice made before this version need not be known.",
+    "checks": [
+     {
+      "name": "kept choice",
+      "request": {
+       "do": "chosen"
+      },
+      "answer": {
+       "chosen": "weighted"
+      }
+     },
+     {
+      "name": "all words first",
+      "request": {
+       "do": "search",
+       "docs": [
+        {
+         "id": "d1",
+         "title": "Baking bread",
+         "text": "Bread needs flour, water, salt and time. Bread rises when warm."
+        },
+        {
+         "id": "d2",
+         "title": "Repairing a bicycle",
+         "text": "Check the chain, the brakes and the tyres of the bicycle."
+        },
+        {
+         "id": "d3",
+         "title": "Water in the garden",
+         "text": "Plants need water in the morning. Too much water harms roots."
+        },
+        {
+         "id": "d4",
+         "title": "Bicycle tours",
+         "text": "Take water, bread and a map. Water water water."
+        }
+       ],
+       "query": "bread bicycle",
+       "rank": "weighted"
+      },
+      "answer": {
+       "ids": [
+        "d4",
+        "d1",
+        "d2"
+       ]
+      }
+     },
+     {
+      "name": "old name",
+      "request": {
+       "do": "search",
+       "docs": [
+        {
+         "id": "d1",
+         "title": "Baking bread",
+         "text": "Bread needs flour, water, salt and time. Bread rises when warm."
+        },
+        {
+         "id": "d2",
+         "title": "Repairing a bicycle",
+         "text": "Check the chain, the brakes and the tyres of the bicycle."
+        },
+        {
+         "id": "d3",
+         "title": "Water in the garden",
+         "text": "Plants need water in the morning. Too much water harms roots."
+        },
+        {
+         "id": "d4",
+         "title": "Bicycle tours",
+         "text": "Take water, bread and a map. Water water water."
+        }
+       ],
+       "query": "bread bicycle",
+       "rank": "titles"
+      },
+      "answer": {
+       "ids": [
+        "d4",
+        "d1",
+        "d2"
+       ]
+      }
+     },
+     {
+      "name": "measure",
+      "request": {
+       "do": "measure",
+       "docs": [
+        {
+         "id": "d1",
+         "title": "Baking bread",
+         "text": "Bread needs flour, water, salt and time. Bread rises when warm."
+        },
+        {
+         "id": "d2",
+         "title": "Repairing a bicycle",
+         "text": "Check the chain, the brakes and the tyres of the bicycle."
+        },
+        {
+         "id": "d3",
+         "title": "Water in the garden",
+         "text": "Plants need water in the morning. Too much water harms roots."
+        },
+        {
+         "id": "d4",
+         "title": "Bicycle tours",
+         "text": "Take water, bread and a map. Water water water."
+        }
+       ],
+       "asked": [
+        {
+         "query": "water",
+         "best": "d3"
+        }
+       ]
+      },
+      "answer": {
+       "scores.weighted": 1.0,
+       "scores.titles": null,
+       "scores.short": 0.5
+      }
+     },
+     {
+      "name": "change",
+      "request": {
+       "do": "choose",
+       "docs": [
+        {
+         "id": "d1",
+         "title": "Baking bread",
+         "text": "Bread needs flour, water, salt and time. Bread rises when warm."
+        },
+        {
+         "id": "d2",
+         "title": "Repairing a bicycle",
+         "text": "Check the chain, the brakes and the tyres of the bicycle."
+        },
+        {
+         "id": "d3",
+         "title": "Water in the garden",
+         "text": "Plants need water in the morning. Too much water harms roots."
+        },
+        {
+         "id": "d4",
+         "title": "Bicycle tours",
+         "text": "Take water, bread and a map. Water water water."
+        }
+       ],
+       "asked": [
+        {
+         "query": "water",
+         "best": "d4"
+        }
+       ]
+      },
+      "answer": {
+       "chosen": "count"
+      }
+     },
+     {
+      "name": "back",
+      "request": {
+       "do": "back"
+      },
+      "answer": {
+       "chosen": "weighted"
+      }
+     },
+     {
+      "name": "used after back",
+      "request": {
+       "do": "search",
+       "docs": [
+        {
+         "id": "d1",
+         "title": "Baking bread",
+         "text": "Bread needs flour, water, salt and time. Bread rises when warm."
+        },
+        {
+         "id": "d2",
+         "title": "Repairing a bicycle",
+         "text": "Check the chain, the brakes and the tyres of the bicycle."
+        },
+        {
+         "id": "d3",
+         "title": "Water in the garden",
+         "text": "Plants need water in the morning. Too much water harms roots."
+        },
+        {
+         "id": "d4",
+         "title": "Bicycle tours",
+         "text": "Take water, bread and a map. Water water water."
+        }
+       ],
+       "query": "water"
+      },
+      "answer": {
+       "ids": [
+        "d3",
+        "d4",
+        "d1"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ }
+]

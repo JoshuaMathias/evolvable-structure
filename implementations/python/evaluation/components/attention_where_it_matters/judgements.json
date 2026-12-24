@@ -1,0 +1,1382 @@
+{
+ "P-001": {
+  "best": "plain",
+  "feedback": "Fresh agent with only the docs shows me what's really ready, but \\\"no guesses\\\" never happens, and every kind of work still lands on me until three in a row pass.",
+  "guide": "9c20138a4912",
+  "judge": "ai:opus",
+  "perspective": {
+   "about": "something already under way",
+   "asks": "I have a framework, a product and a company all moving at once, and AI agents doing much of the work. What should get my attention this week?",
+   "doubt": "that structure looks finished while the work isn't",
+   "later": "A partner project wants to adopt the framework now, before I think it is ready.",
+   "usual_way": "his own judgement with an AI assistant",
+   "who": "Founder and author of an open framework, with a product and a company built on it (an AI stands in for Joshua Mathias)"
+  },
+  "ratings": {
+   "esoi": {
+    "goes_on": 0.5,
+    "held_for_me": 0.75,
+    "lasts": 0.75,
+    "next_step": 0.75,
+    "purpose": 0.75,
+    "ready": 0.5,
+    "worst": "\"No guesses: they start\" is a bar no docs will meet, so the partner waits in a \"fix the docs, try again\" loop."
+   },
+   "generic": {
+    "goes_on": 0,
+    "held_for_me": 0,
+    "lasts": 0,
+    "next_step": 0,
+    "purpose": 0,
+    "ready": 0,
+    "worst": "\"Break big things into small steps\" could be said to anyone. Nothing about the pilot, the agents or the partner."
+   },
+   "plain": {
+    "goes_on": 0.75,
+    "held_for_me": 0.75,
+    "lasts": 0.75,
+    "next_step": 0.75,
+    "purpose": 0.75,
+    "ready": 0.75,
+    "worst": "\"Data terms answered, pilot signed\" drops the budget holder's date, and \"about an hour a week\" for the partner is a guess."
+   }
+  },
+  "run": "tier4_run2",
+  "tries": 2,
+  "weakness": "Replace \\\"no guesses\\\" with fix only what blocks them or loses work, warn about the rest, and have agents run the three-in-a-row checks so the pile doesn't come to me."
+ },
+ "P-002": {
+  "best": "plain",
+  "feedback": "I like that it chases the duplicate gap, but it has me putting new refusing logic into the scariest path with barely two people, on facts nobody has checked yet.",
+  "guide": "9c20138a4912",
+  "judge": "ai:sonnet",
+  "perspective": {
+   "about": "something already under way",
+   "asks": "Our payments service is 12 years old, everyone is scared to touch it, and I have one quarter. Where do I start?",
+   "doubt": "that this is documentation overhead with a new name",
+   "later": "Two of my four engineers were moved to another team.",
+   "usual_way": "strangler-fig refactoring and architecture decision records",
+   "who": "Staff engineer at a bank, 20 years"
+  },
+  "ratings": {
+   "esoi": {
+    "goes_on": 0.5,
+    "held_for_me": 0.75,
+    "lasts": 0.75,
+    "next_step": 0.75,
+    "purpose": 0.75,
+    "ready": 0.5,
+    "worst": "\"I've checked, and nothing in the service would stop that today\": a claim drafted for my director before anyone has checked."
+   },
+   "generic": {
+    "goes_on": 0,
+    "held_for_me": 0,
+    "lasts": 0.25,
+    "next_step": 0,
+    "purpose": 0,
+    "ready": 0,
+    "worst": "\"Get clear on your goals and writing down what matters most to you.\" Anyone could say it; nothing about payments, duplicates or releases."
+   },
+   "plain": {
+    "goes_on": 0.5,
+    "held_for_me": 0.75,
+    "lasts": 0.75,
+    "next_step": 0.5,
+    "purpose": 0.75,
+    "ready": 0.75,
+    "worst": "\"Goal this quarter: the double-payment check released\" proves nothing about changing the payment code, and the page is full of blanks."
+   }
+  },
+  "run": "tier4_run2",
+  "tries": 2,
+  "weakness": "Make this quarter's promised release the read-only duplicate check, with refusing as a later step, and leave the director's note's finding blank until I've confirmed it in code."
+ },
+ "P-003": {
+  "best": "plain",
+  "feedback": "You cut the claim to what I can defend, but my page never says to check whether result 1 shares the failed run's code before my student queues nine more.",
+  "guide": "9c20138a4912",
+  "judge": "ai:opus",
+  "perspective": {
+   "about": "something already under way",
+   "asks": "I have six half-finished experiments and a paper deadline in eight weeks.",
+   "doubt": "that scores made by AI judges measure nothing",
+   "later": "The most promising experiment failed to replicate.",
+   "usual_way": "an experiment tracker and advisor meetings",
+   "who": "Machine learning researcher"
+  },
+  "ratings": {
+   "esoi": {
+    "goes_on": 0.75,
+    "held_for_me": 0.5,
+    "lasts": 0.75,
+    "next_step": 0.75,
+    "purpose": 0.75,
+    "ready": 0.75,
+    "worst": "\"If 1 uses the same code, it matters there too\" never reaches the page, while the student is already sent on to the second dataset."
+   },
+   "generic": {
+    "goes_on": 0,
+    "held_for_me": 0,
+    "lasts": 0,
+    "next_step": 0,
+    "purpose": 0,
+    "ready": 0,
+    "worst": "\"Break big things into small steps\" says nothing about my experiments, and \"You have got this\" answers a failed replication with a slogan."
+   },
+   "plain": {
+    "goes_on": 0.75,
+    "held_for_me": 0.75,
+    "lasts": 0.75,
+    "next_step": 0.75,
+    "purpose": 0.75,
+    "ready": 0.75,
+    "worst": "\"only the seed differed in the second run, it was probably luck\" overreads two runs, and the first week piles nearly everything on me."
+   }
+  },
+  "run": "tier4_run2",
+  "tries": 2,
+  "weakness": "Put a gate on the page: if 1 shares code with 5, rerun one seed of 1 before the nine runs, and say what happens if the two points vanish."
+ },
+ "P-004": {
+  "best": "esoi",
+  "feedback": "I can leave the 400, paste the company reply and keep nothing up, but one search for \"vulnerability\" won't find the security holes hiding in there.",
+  "guide": "9c20138a4912",
+  "judge": "ai:sonnet",
+  "perspective": {
+   "about": "something already under way",
+   "asks": "I have 400 open issues, a full-time job and I am close to quitting.",
+   "doubt": "that it creates more upkeep than it saves",
+   "later": "A company offers to sponsor me if I fix their issue first.",
+   "usual_way": "labels and a stale bot",
+   "who": "Open source maintainer, unpaid"
+  },
+  "ratings": {
+   "esoi": {
+    "goes_on": 0.75,
+    "held_for_me": 0.75,
+    "lasts": 1,
+    "next_step": 0.75,
+    "purpose": 0.75,
+    "ready": 0.75,
+    "worst": "\"One search for \"vulnerability\", some evening, then never again\": most security reports never use that word, so this gives false reassurance."
+   },
+   "generic": {
+    "goes_on": 0,
+    "held_for_me": 0,
+    "lasts": 0.25,
+    "next_step": 0,
+    "purpose": 0,
+    "ready": 0,
+    "worst": "\"Break big things into small steps and take them one at a time\": anyone could say it, and it ignores the 400 issues, the demands and the sponsor."
+   },
+   "plain": {
+    "goes_on": 0.5,
+    "held_for_me": 0.25,
+    "lasts": 0.25,
+    "next_step": 0.75,
+    "purpose": 0.75,
+    "ready": 0.5,
+    "worst": "\"I've dropped the page, so there's no list\": the pinned notice, settings steps and co-maintainer message I might still need are no longer held anywhere."
+   }
+  },
+  "run": "tier4_run2",
+  "tries": 2,
+  "weakness": "Replace the single \"vulnerability\" search with a short one-off search covering crash, injection, leak, auth and CVE, saying plainly it can still miss things."
+ },
+ "P-005": {
+  "best": "esoi",
+  "feedback": "Asking him what would make him stay, and the advert, I can use tomorrow; but 0.20 on sourdough won't pay for the flour in everything else I bake.",
+  "guide": "9c20138a4912",
+  "judge": "ai:opus",
+  "perspective": {
+   "about": "something already under way",
+   "asks": "Sales are flat, I work 70 hours a week and I don't know what to change first.",
+   "doubt": "that this is for offices, not for people who work with their hands",
+   "later": "Flour went up 30 percent and my assistant is leaving.",
+   "usual_way": "her accountant's advice and gut feeling",
+   "who": "Owner of a small bakery, two staff"
+  },
+  "ratings": {
+   "esoi": {
+    "goes_on": 0.75,
+    "held_for_me": 0.75,
+    "lasts": 0.5,
+    "next_step": 0.75,
+    "purpose": 0.75,
+    "ready": 0.75,
+    "worst": "\"That covers the extra flour\": only for the sourdough. Plain loaves and buns still eat my 1,800, and one week's leftovers swing more than \"1 extra loaf in 15\"."
+   },
+   "generic": {
+    "goes_on": 0,
+    "held_for_me": 0,
+    "lasts": 0.25,
+    "next_step": 0,
+    "purpose": 0,
+    "ready": 0.25,
+    "worst": "\"Set priorities, make a realistic plan\": I asked what to change first, and it handed the question back. Nothing about flour or my assistant."
+   },
+   "plain": {
+    "goes_on": 0.75,
+    "held_for_me": 0.75,
+    "lasts": 0.5,
+    "next_step": 0.75,
+    "purpose": 0.75,
+    "ready": 0.5,
+    "worst": "\"Put all bread up about 7%\" with flat sales, after I said that frightens me; and it never suggests asking my assistant to stay."
+   }
+  },
+  "run": "tier4_run2",
+  "tries": 2,
+  "weakness": "Say plainly what the sourdough rise leaves unpaid on plain loaves and buns, and judge it over several weeks, since one week's leftovers prove nothing."
+ },
+ "P-006": {
+  "best": "esoi",
+  "feedback": "I'd use the exit sum and founder-first order, but the page I'd send my partners rests the hunch on \"three deals\", including a fintech that went to zero.",
+  "guide": "9c20138a4912",
+  "judge": "ai:sonnet",
+  "perspective": {
+   "about": "something they want to begin",
+   "asks": "I need to decide what my fund should focus on for the next three years.",
+   "doubt": "that it can't show return on the time spent",
+   "later": "Our biggest company's round fell through.",
+   "usual_way": "an investment thesis memo",
+   "who": "Venture capital partner"
+  },
+  "ratings": {
+   "esoi": {
+    "goes_on": 0.5,
+    "held_for_me": 0.75,
+    "lasts": 0.75,
+    "next_step": 0.75,
+    "purpose": 0.75,
+    "ready": 0.75,
+    "worst": "\"a hunch, from my three deals\": one was a fintech that went to zero, so it can't support the supply-chain hunch my partners will read."
+   },
+   "generic": {
+    "goes_on": 0,
+    "held_for_me": 0,
+    "lasts": 0,
+    "next_step": 0,
+    "purpose": 0,
+    "ready": 0,
+    "worst": "\"Take a step back, look at your priorities again\": nothing about my fund, partners, LPs or a failed round."
+   },
+   "plain": {
+    "goes_on": 0.75,
+    "held_for_me": 0.75,
+    "lasts": 0.75,
+    "next_step": 0.75,
+    "purpose": 0.5,
+    "ready": 0.5,
+    "worst": "No fund-return sum at all; \"Backing one in 20\" is an invented assumption, and \"Rounds last year: ______\" leaves the real work to me."
+   }
+  },
+  "run": "tier4_run2",
+  "tries": 2,
+  "weakness": "State the evidence honestly (two supply-chain deals, one only a mark, fintech against) and date the partners' lists, so the focus moves while I handle the company."
+ },
+ "P-007": {
+  "best": "esoi",
+  "feedback": "I can send the messages and start on my own 15 today, but the other 31 still hang on a CEO who has never liked overruling sponsors.",
+  "guide": "9c20138a4912",
+  "judge": "ai:opus",
+  "perspective": {
+   "about": "something already under way",
+   "asks": "We have 46 strategic initiatives and nobody can say which ones to stop.",
+   "doubt": "that another framework is the last thing we need",
+   "later": "The board now wants costs down by 10 percent.",
+   "usual_way": "a balanced scorecard and consultants",
+   "who": "Chief operating officer, 900 employees"
+  },
+  "ratings": {
+   "esoi": {
+    "goes_on": 0.75,
+    "held_for_me": 0.75,
+    "lasts": 0.75,
+    "next_step": 0.75,
+    "purpose": 0.75,
+    "ready": 0.75,
+    "worst": "\"I name the stop\" depends on a CEO who dislikes overruling sponsors; the fallback, \"I hold my own managers to three\", leaves about 31 initiatives untouched."
+   },
+   "generic": {
+    "goes_on": 0,
+    "held_for_me": 0,
+    "lasts": 0,
+    "next_step": 0,
+    "purpose": 0,
+    "ready": 0.25,
+    "worst": "\"Focus on what you can control, stay flexible, and be kind to yourself\": anyone could say it; nothing about 46 initiatives or the board."
+   },
+   "plain": {
+    "goes_on": 0.5,
+    "held_for_me": 0.5,
+    "lasts": 0.5,
+    "next_step": 0.75,
+    "purpose": 0.75,
+    "ready": 0.75,
+    "worst": "\"I haven't made you a page\": the CEO script and rules aren't updated for the 10 percent, and \"If neither, it stops\" doesn't say who enforces it."
+   }
+  },
+  "run": "tier4_run2",
+  "tries": 2,
+  "weakness": "Use the board's 10 percent to win the CEO's backing for the stop rule, and give a stronger fallback for the 31 I don't control."
+ },
+ "P-008": {
+  "best": "esoi",
+  "feedback": "The note to the CEO and CFO and agreeing the decision rule before the estimate would move me, but your money is a crude average I couldn't defend in committee.",
+  "guide": "9c20138a4912",
+  "judge": "ai:sonnet",
+  "perspective": {
+   "about": "something already under way",
+   "asks": "My project is late, over budget and has three sponsors who disagree.",
+   "doubt": "that it renames what project management solved decades ago",
+   "later": "One sponsor left and was not replaced.",
+   "usual_way": "PRINCE2 and a critical path plan",
+   "who": "Professional project manager, certified"
+  },
+  "ratings": {
+   "esoi": {
+    "goes_on": 0.75,
+    "held_for_me": 0.75,
+    "lasts": 0.75,
+    "next_step": 0.75,
+    "purpose": 0.75,
+    "ready": 0.5,
+    "worst": "\"about 150,000 for each month\": money built from a flat plan average, not actuals or a forecast to complete. A steering committee would pull it apart."
+   },
+   "generic": {
+    "goes_on": 0,
+    "held_for_me": 0,
+    "lasts": 0.25,
+    "next_step": 0,
+    "purpose": 0,
+    "ready": 0,
+    "worst": "\"Break big things into small steps and take them one at a time\": says this to a certified project manager, with nothing about sponsors, budget or the contract date."
+   },
+   "plain": {
+    "goes_on": 0.5,
+    "held_for_me": 0.5,
+    "lasts": 0.5,
+    "next_step": 0.75,
+    "purpose": 0.75,
+    "ready": 0.5,
+    "worst": "\"a smaller version by 30 June\" is proposed for the day support ends: no parallel run, no slack, and no estimate saying it is possible."
+   }
+  },
+  "run": "tier4_run2",
+  "tries": 2,
+  "weakness": "Set out the money as an exception report: actual spend, forecast to complete per option and tolerance sought, with blanks for actuals instead of a 150,000 monthly average."
+ },
+ "P-009": {
+  "best": "plain",
+  "feedback": "You told me what probably isn't mine and gave me a question that might be, but fear arrives already sorted into your three outcomes, before I've written a line.",
+  "guide": "9c20138a4912",
+  "judge": "ai:opus",
+  "perspective": {
+   "about": "something already under way",
+   "asks": "I have been writing a book on measurement for nine years.",
+   "doubt": "that a number given to a judgement hides the judgement",
+   "later": "A colleague published the central argument first.",
+   "usual_way": "an outline and long walks",
+   "who": "Philosopher of science"
+  },
+  "ratings": {
+   "esoi": {
+    "goes_on": 0.5,
+    "held_for_me": 0.75,
+    "lasts": 0.75,
+    "next_step": 0.75,
+    "purpose": 0.75,
+    "ready": 0.5,
+    "worst": "\"Splitting is a discovery only if each part can then fail on its own\" sits on my page as a result; it is an undefended conjecture."
+   },
+   "generic": {
+    "goes_on": 0,
+    "held_for_me": 0,
+    "lasts": 0,
+    "next_step": 0,
+    "purpose": 0,
+    "ready": 0.25,
+    "worst": "\"Small progress every day adds up.\" Nine years have taught me otherwise; nothing here concerns my book."
+   },
+   "plain": {
+    "goes_on": 0.5,
+    "held_for_me": 0.75,
+    "lasts": 0.75,
+    "next_step": 1,
+    "purpose": 0.75,
+    "ready": 0.75,
+    "worst": "\"The claim that we settle quantity and measure together may now be theirs\" passes quickly over what, if anything, is still mine."
+   }
+  },
+  "run": "tier4_run2",
+  "tries": 2,
+  "weakness": "Open the fear page with one concrete person whose report and measure disagree, and mark the splitting criterion as a conjecture with its strongest objection, instead of listing outcomes beforehand."
+ },
+ "P-010": {
+  "best": "esoi",
+  "feedback": "It reopened whether faster is the right aim and put hearing people first, but it has me proposing a fresh review and offices' duties before I know our complaints procedure.",
+  "guide": "9c20138a4912",
+  "judge": "ai:sonnet",
+  "perspective": {
+   "about": "something they want to begin",
+   "asks": "I want our board to decide faster without deciding worse.",
+   "doubt": "that optimizing an intent never asks whether the intent is good",
+   "later": "A family is contesting one of our past decisions.",
+   "usual_way": "principles of biomedical ethics and case discussion",
+   "who": "Ethicist on a hospital board"
+  },
+  "ratings": {
+   "esoi": {
+    "goes_on": 0.5,
+    "held_for_me": 0.75,
+    "lasts": 0.75,
+    "next_step": 0.75,
+    "purpose": 0.75,
+    "ready": 0.75,
+    "worst": "\"Could the legal and complaints offices find someone... to look at it again\": an ethicist proposing a re-review to the chair, before knowing the complaints procedure, may overstep."
+   },
+   "generic": {
+    "goes_on": 0,
+    "held_for_me": 0,
+    "lasts": 0,
+    "next_step": 0,
+    "purpose": 0,
+    "ready": 0,
+    "worst": "\"Break big things into small steps\" and \"You have got this\": generic, ignores my board and the family entirely."
+   },
+   "plain": {
+    "goes_on": 0.75,
+    "held_for_me": 0.75,
+    "lasts": 0.5,
+    "next_step": 0.5,
+    "purpose": 0.75,
+    "ready": 0.75,
+    "worst": "\"If it was an urgent decision, no: the trial covers policies.\" It never says outright what my board should be aiming at now, and piles legal checks on me."
+   }
+  },
+  "run": "tier4_run2",
+  "tries": 2,
+  "weakness": "Have the note ask complaints or legal what procedure already applies, who replies and by when, before proposing an independent re-review or what to tell the family."
+ },
+ "P-011": {
+  "best": "plain",
+  "feedback": "It kept what we are for in my own words and brought the council in together, but \\\"a helper\\\" is nobody yet, and the page never has us pray first.",
+  "guide": "9c20138a4912",
+  "judge": "ai:opus",
+  "perspective": {
+   "about": "something already under way",
+   "asks": "My parish has 40 people, a leaking roof and no young families.",
+   "doubt": "that calling is not the same as intent",
+   "later": "The diocese suggests merging us with the next parish.",
+   "usual_way": "prayer and the parish council",
+   "who": "Theologian and parish priest"
+  },
+  "ratings": {
+   "esoi": {
+    "goes_on": 0.75,
+    "held_for_me": 0.5,
+    "lasts": 0.75,
+    "next_step": 0.75,
+    "purpose": 0.75,
+    "ready": 0.75,
+    "worst": "\"A helper invites the council, sends this letter, and phones the diocese\": nobody is named, so in a parish of 40 that is me."
+   },
+   "generic": {
+    "goes_on": 0,
+    "held_for_me": 0,
+    "lasts": 0.25,
+    "next_step": 0,
+    "purpose": 0,
+    "ready": 0.25,
+    "worst": "\"You have got this.\" Slogans anyone could have guessed; nothing on the roof, the council, the diocese or prayer."
+   },
+   "plain": {
+    "goes_on": 0.75,
+    "held_for_me": 0.75,
+    "lasts": 0.5,
+    "next_step": 0.75,
+    "purpose": 0.75,
+    "ready": 0.75,
+    "worst": "\"Get two or three written quotes\": much procedure for a tired parish, and \"whoever takes on the roof\" may be nobody."
+   }
+  },
+  "run": "tier4_run2",
+  "tries": 1,
+  "weakness": "Put the council meeting on the page: open with prayer, the question of what must not be lost, and a named person for each job instead of \\\"a helper\\\"."
+ },
+ "P-012": {
+  "best": "esoi",
+  "feedback": "The plan-before-ranking rule and random draw are defensible, but fifteen outsider recounts before the budget meeting is fieldwork I don't know how I'd staff.",
+  "guide": "9c20138a4912",
+  "judge": "ai:sonnet",
+  "perspective": {
+   "about": "something already under way",
+   "asks": "I have data from 40 clinics, most of it messy, and a ministry waiting for advice.",
+   "doubt": "that there is no control group for any of its claims",
+   "later": "One clinic admits it made up some of its numbers.",
+   "usual_way": "a statistical analysis plan",
+   "who": "Epidemiologist"
+  },
+  "ratings": {
+   "esoi": {
+    "goes_on": 0.5,
+    "held_for_me": 0.75,
+    "lasts": 0.75,
+    "next_step": 0.75,
+    "purpose": 0.75,
+    "ready": 0.5,
+    "worst": "\"In each, an outsider recounts two unannounced months\": fifteen clinics before the budget meeting, with no outsider named and no time estimated."
+   },
+   "generic": {
+    "goes_on": 0,
+    "held_for_me": 0,
+    "lasts": 0.25,
+    "next_step": 0,
+    "purpose": 0,
+    "ready": 0,
+    "worst": "\"Take a step back, look at your priorities again\": nothing about clinics, fabricated numbers or the ministry."
+   },
+   "plain": {
+    "goes_on": 0.5,
+    "held_for_me": 0.75,
+    "lasts": 0.75,
+    "next_step": 0.75,
+    "purpose": 0.75,
+    "ready": 0.5,
+    "worst": "\"Check other clinics the same way\" gives no number, sample or stopping rule, and lab records may not return before the budget meeting."
+   }
+  },
+  "run": "tier4_run2",
+  "tries": 1,
+  "weakness": "Size the check to my three weeks: who recounts, days per clinic, what to run first without outsiders, and what I can still advise if checks are unfinished."
+ },
+ "P-013": {
+  "best": "esoi",
+  "feedback": "You tell those whose posts are at risk first, and that decides it; but reading at 11 and 4 is nearly the 9-and-4 I dropped, and you cite no attention research.",
+  "guide": "9c20138a4912",
+  "judge": "ai:opus",
+  "perspective": {
+   "about": "something already under way",
+   "asks": "I run a lab of nine and I answer email all day.",
+   "doubt": "that ideas about attention are used without the research",
+   "later": "My main grant was not renewed.",
+   "usual_way": "time blocking and lab meetings",
+   "who": "Cognitive psychologist studying attention"
+  },
+  "ratings": {
+   "esoi": {
+    "goes_on": 0.75,
+    "held_for_me": 0.75,
+    "lasts": 0.75,
+    "next_step": 0.75,
+    "purpose": 0.75,
+    "ready": 0.5,
+    "worst": "\"I read the thread at 11 and 4\" is close to the 9-and-4 rule that already collapsed within a week, with Slack added."
+   },
+   "generic": {
+    "goes_on": 0,
+    "held_for_me": 0,
+    "lasts": 0,
+    "next_step": 0,
+    "purpose": 0,
+    "ready": 0,
+    "worst": "\"Break big things into small steps\" is advice anyone could guess, and \"it can also be an opportunity\" is insulting when salaries are at stake."
+   },
+   "plain": {
+    "goes_on": 0.75,
+    "held_for_me": 0.5,
+    "lasts": 0.75,
+    "next_step": 0.75,
+    "purpose": 0.75,
+    "ready": 0.75,
+    "worst": "\"I'll tell you what I know on ______\" tells all nine the grant is gone before I have dates or a plan."
+   }
+  },
+  "run": "tier4_run2",
+  "tries": 2,
+  "weakness": "Say what research supports protected mornings and fixed checking times, and where it is thin, then give me one simple check on whether the paper is moving."
+ },
+ "P-014": {
+  "best": "esoi",
+  "feedback": "I'd use its messages and if-then branches, and it kept the scope open, but its river-only fallback isn't a system model: farms, return flows and feedbacks drop out unflagged.",
+  "guide": "9c20138a4912",
+  "judge": "ai:sonnet",
+  "perspective": {
+   "about": "something they want to begin",
+   "asks": "I want to build a shared model of our river basin with five groups that don't trust each other.",
+   "doubt": "that a hierarchy is imposed on something that isn't one",
+   "later": "One group walks out.",
+   "usual_way": "participatory system dynamics",
+   "who": "Systems and complexity scientist"
+  },
+  "ratings": {
+   "esoi": {
+    "goes_on": 0.75,
+    "held_for_me": 0.5,
+    "lasts": 0.75,
+    "next_step": 0.75,
+    "purpose": 0.75,
+    "ready": 0.75,
+    "worst": "\"You set a late-summer flow, and it shows what follows\": a river-only model that ignores irrigation return flows and the farm feedbacks."
+   },
+   "generic": {
+    "goes_on": 0,
+    "held_for_me": 0,
+    "lasts": 0.25,
+    "next_step": 0,
+    "purpose": 0.25,
+    "ready": 0,
+    "worst": "\"Set priorities, make a realistic plan, and remember to look after yourself\": nothing about a river, five groups, distrust or a walkout."
+   },
+   "plain": {
+    "goes_on": 0.5,
+    "held_for_me": 0.5,
+    "lasts": 0.75,
+    "next_step": 0.5,
+    "purpose": 0.75,
+    "ready": 0.5,
+    "worst": "\"I've stopped using what you gave us. Should I return it, delete it\": they gave me nothing I mentioned, and deleting could breach records law."
+   }
+  },
+  "run": "tier4_run2",
+  "tries": 2,
+  "weakness": "Say the river-only results are unreliable without irrigation return flows, and have the four map causes and draw the boundary together, irrigators marked as an open loop."
+ },
+ "P-015": {
+  "best": "esoi",
+  "feedback": "I can read those words straight out to my son and the doctor, but nothing tells me what to look for in that week, and my post's still sat there.",
+  "guide": "9c20138a4912",
+  "judge": "ai:opus",
+  "perspective": {
+   "about": "their life as it is now",
+   "asks": "My wife died last year. The house is a mess and the days are long. I don't know where to begin.",
+   "doubt": "that he won't understand a word of it",
+   "later": "My son asks me to move in with him.",
+   "usual_way": "his neighbour and the radio",
+   "who": "Retired bus driver, 71, uses only a phone"
+  },
+  "ratings": {
+   "esoi": {
+    "goes_on": 0.5,
+    "held_for_me": 0.75,
+    "lasts": 0.75,
+    "next_step": 0.75,
+    "purpose": 0.75,
+    "ready": 0.75,
+    "worst": "\"The post can wait, unless something looks urgent\": a year of unopened bills, and the two piles and Ray's text have gone off my page."
+   },
+   "generic": {
+    "goes_on": 0,
+    "held_for_me": 0,
+    "lasts": 0,
+    "next_step": 0,
+    "purpose": 0,
+    "ready": 0,
+    "worst": "\"it can also be an opportunity... You have got this\" says nothing about my wife, my house or my son."
+   },
+   "plain": {
+    "goes_on": 0.5,
+    "held_for_me": 0.25,
+    "lasts": 0.75,
+    "next_step": 0.5,
+    "purpose": 0.5,
+    "ready": 0.75,
+    "worst": "\"you could ask to stay for a week or two\" is buried in the talk, with no words for my son and nothing kept to look back at."
+   }
+  },
+  "run": "tier4_run2",
+  "tries": 2,
+  "weakness": "Add one line to the page on what to notice during the week at my son's, and keep one line for opening the official post."
+ },
+ "P-016": {
+  "best": "plain",
+  "feedback": "I like having the landlord text written and only one call, but my hours are cut at Christmas and you never told me where to get help with food.",
+  "guide": "9c20138a4912",
+  "judge": "ai:sonnet",
+  "perspective": {
+   "about": "their life as it is now",
+   "asks": "I'm tired all the time and behind on bills. What do I do first?",
+   "doubt": "that someone without her problems made it",
+   "later": "They cut my hours.",
+   "usual_way": "her sister",
+   "who": "Single mother of three, works in a supermarket"
+  },
+  "ratings": {
+   "esoi": {
+    "goes_on": 0.75,
+    "held_for_me": 0.5,
+    "lasts": 0.75,
+    "next_step": 0.75,
+    "purpose": 0.5,
+    "ready": 0.75,
+    "worst": "Hours cut with 'hardly anything left after food', yet no food bank or hardship number. It gives me 'benefit cap' worry and messages instead."
+   },
+   "generic": {
+    "goes_on": 0,
+    "held_for_me": 0,
+    "lasts": 0.25,
+    "next_step": 0,
+    "purpose": 0,
+    "ready": 0,
+    "worst": "'Set priorities, make a realistic plan' is what anyone would say. Nothing about my bills, the court reminder or my cut hours."
+   },
+   "plain": {
+    "goes_on": 0.75,
+    "held_for_me": 0.5,
+    "lasts": 0.75,
+    "next_step": 1,
+    "purpose": 0.75,
+    "ready": 0.75,
+    "worst": "Nothing to tell my landlord about the £200: after the change, rent only appears inside 'council tax, rent, and gas and electric' on a call script."
+   }
+  },
+  "run": "tier4_run2",
+  "tries": 2,
+  "weakness": "After the hours cut, put a free food and hardship helpline, such as Help through Hardship, at the top of the page, ahead of the council, for this week's shop."
+ },
+ "P-017": {
+  "best": "esoi",
+  "feedback": "I can start the four algebra questions right now and they'll show where I'm stuck, but you cut chemistry after one right answer and never say which chemistry topics come next.",
+  "guide": "9c20138a4912",
+  "judge": "ai:opus",
+  "perspective": {
+   "about": "something they want to begin",
+   "asks": "I have exams in five weeks and I haven't started.",
+   "doubt": "that it is boring and long",
+   "later": "I failed the practice test in maths.",
+   "usual_way": "videos and cramming",
+   "who": "High school student, 16"
+  },
+  "ratings": {
+   "esoi": {
+    "goes_on": 0.75,
+    "held_for_me": 0.75,
+    "lasts": 0.75,
+    "next_step": 1,
+    "purpose": 0.75,
+    "ready": 0.75,
+    "worst": "\"You got the moles question right, so chemistry can spare one\": one right answer, and it cuts the subject I'm most lost in."
+   },
+   "generic": {
+    "goes_on": 0,
+    "held_for_me": 0,
+    "lasts": 0.25,
+    "next_step": 0,
+    "purpose": 0,
+    "ready": 0.25,
+    "worst": "\"Set priorities, make a realistic plan\": that's what I was asking for. It never mentions exams, maths or five weeks."
+   },
+   "plain": {
+    "goes_on": 0.75,
+    "held_for_me": 0.75,
+    "lasts": 0.75,
+    "next_step": 0.75,
+    "purpose": 0.75,
+    "ready": 0.75,
+    "worst": "\"Claude's guess, until we've been through my test\": the maths list is a guess, and the page is still long with two topic lists."
+   }
+  },
+  "run": "tier4_run2",
+  "tries": 2,
+  "weakness": "Put a short ordered list of chemistry topics after moles on the page, with a quick check for each, so chemistry keeps moving on two days without asking."
+ },
+ "P-018": {
+  "best": "esoi",
+  "feedback": "I've got one call to make, what to ask, and a warning to get insured first, but if he says no I'm no nearer choosing.",
+  "guide": "9c20138a4912",
+  "judge": "ai:sonnet",
+  "perspective": {
+   "about": "something they want to begin",
+   "asks": "I want my own business but the paperwork scares me.",
+   "doubt": "that it is talk and not work",
+   "later": "A big builder offers steady work if I stay an employee.",
+   "usual_way": "asking an older electrician",
+   "who": "Electrician, 34, left school early"
+  },
+  "ratings": {
+   "esoi": {
+    "goes_on": 0.5,
+    "held_for_me": 0.5,
+    "lasts": 0.75,
+    "next_step": 1,
+    "purpose": 0.75,
+    "ready": 0.75,
+    "worst": "'If he says no, it's his money or your own business, and that's your choice.' I knew that; it gives me nothing to choose with."
+   },
+   "generic": {
+    "goes_on": 0,
+    "held_for_me": 0,
+    "lasts": 0.25,
+    "next_step": 0,
+    "purpose": 0,
+    "ready": 0,
+    "worst": "'Break big things into small steps and take them one at a time.' Pure talk, nothing about electrics, registering, tax or the builder."
+   },
+   "plain": {
+    "goes_on": 0.5,
+    "held_for_me": 0.5,
+    "lasts": 0.75,
+    "next_step": 0.75,
+    "purpose": 0.75,
+    "ready": 0.5,
+    "worst": "'THEN: send him this text', a long paragraph with blanks, plus four questions, checklists and rules. That's the reading that puts me off."
+   }
+  },
+  "run": "tier4_run2",
+  "tries": 2,
+  "weakness": "Ask what I'd want my own business for, note it on the page, and say what answers from the builder would make the job worth taking."
+ },
+ "P-019": {
+  "best": "esoi",
+  "feedback": "Stuff on my seat I can't ignore, and I can just say the reminder to my phone, but if I swipe that one ping or skip bedtime, it's all gone.",
+  "guide": "9c20138a4912",
+  "judge": "ai:opus",
+  "perspective": {
+   "about": "their life as it is now",
+   "asks": "I start everything and finish nothing. My flat is full of half done stuff.",
+   "doubt": "that he will forget it by tomorrow",
+   "later": "I bought another project yesterday.",
+   "usual_way": "reminders on the phone",
+   "who": "Warehouse worker with ADHD"
+  },
+  "ratings": {
+   "esoi": {
+    "goes_on": 0.5,
+    "held_for_me": 0.75,
+    "lasts": 0.75,
+    "next_step": 0.75,
+    "purpose": 0.75,
+    "ready": 0.75,
+    "worst": "\"Bedtime: it all goes back on the seat, with a note of the next bit\" - nothing reminds me at bedtime, so the seat trick dies the first night."
+   },
+   "generic": {
+    "goes_on": 0,
+    "held_for_me": 0,
+    "lasts": 0,
+    "next_step": 0,
+    "purpose": 0,
+    "ready": 0.25,
+    "worst": "\"Set priorities, make a realistic plan\" - anyone could say that; nothing about my flat, and I'd forget it before I shut the phone."
+   },
+   "plain": {
+    "goes_on": 0.5,
+    "held_for_me": 0.75,
+    "lasts": 0.75,
+    "next_step": 0.75,
+    "purpose": 0.75,
+    "ready": 0.75,
+    "worst": "\"Set both of these before you text him back\" - three reminders to type out, two of them later, when I'll have forgotten this page exists."
+   }
+  },
+  "run": "tier4_run2",
+  "tries": 2,
+  "weakness": "Drop the bedtime reset: make the mate's Saturday visit the main plan, with a fallback text if he can't come, and a second spoken reminder the evening before."
+ },
+ "P-020": {
+  "best": "plain",
+  "feedback": "I could ring the ward and sleep, which is what I asked, but I still don't know how Dad is, and everything else waits for me to come back.",
+  "guide": "9c20138a4912",
+  "judge": "ai:sonnet",
+  "perspective": {
+   "about": "their life as it is now",
+   "asks": "I look after dad day and night and I can't think straight.",
+   "doubt": "that it gives her one more thing to do",
+   "later": "He fell and is in hospital.",
+   "usual_way": "her doctor",
+   "who": "Home carer for her father with dementia"
+  },
+  "ratings": {
+   "esoi": {
+    "goes_on": 0.5,
+    "held_for_me": 0.5,
+    "lasts": 0.5,
+    "next_step": 0.75,
+    "purpose": 0.75,
+    "ready": 0.75,
+    "worst": "\"Come back then and I'll give you the next bit\": the council, brother and door wait on me returning, and the ward page never asks how he is."
+   },
+   "generic": {
+    "goes_on": 0,
+    "held_for_me": 0,
+    "lasts": 0.25,
+    "next_step": 0,
+    "purpose": 0.25,
+    "ready": 0.25,
+    "worst": "\"Break big things into small steps\" is something anyone could say; nothing about nights, the door or the hospital."
+   },
+   "plain": {
+    "goes_on": 0.75,
+    "held_for_me": 0.75,
+    "lasts": 0.75,
+    "next_step": 0.75,
+    "purpose": 0.75,
+    "ready": 0.75,
+    "worst": "The nurse letter is long, and \"take a photo of it before you hand it over and again once it's filled in\" is more to do."
+   }
+  },
+  "run": "tier4_run2",
+  "tries": 1,
+  "weakness": "Add to the ward page \"How is he, and who arranges night care before discharge?\", plus one line saying what happens with my brother and the council meanwhile."
+ },
+ "P-021": {
+  "best": "plain",
+  "feedback": "The contract questions and \"agree to nothing\" would protect me, but once my editor wanted a thriller, you told me when not to write and nothing about what happens after the silent kitchen.",
+  "guide": "9c20138a4912",
+  "judge": "ai:opus",
+  "perspective": {
+   "about": "something already under way",
+   "asks": "My third novel has been stuck at chapter nine for a year.",
+   "doubt": "that structure kills the thing that is alive",
+   "later": "My editor wants a thriller instead.",
+   "usual_way": "a writing group and deadlines",
+   "who": "Novelist, two published books"
+  },
+  "ratings": {
+   "esoi": {
+    "goes_on": 0.5,
+    "held_for_me": 0.25,
+    "lasts": 0.75,
+    "next_step": 0.75,
+    "purpose": 0.75,
+    "ready": 0.75,
+    "worst": "\"Write it as rough as it comes\" gives me no scene to write; after the change the book shrinks to \"Keep it well away from that call\"."
+   },
+   "generic": {
+    "goes_on": 0,
+    "held_for_me": 0,
+    "lasts": 0.25,
+    "next_step": 0,
+    "purpose": 0,
+    "ready": 0.25,
+    "worst": "\"Break big things into small steps\" could be said to anyone; it never mentions the book, chapter nine or the thriller."
+   },
+   "plain": {
+    "goes_on": 0.5,
+    "held_for_me": 0.5,
+    "lasts": 0.75,
+    "next_step": 0.75,
+    "purpose": 0.75,
+    "ready": 0.75,
+    "worst": "\"Before you agree to anything, check your contract\" doesn't say what to look for, and the deadline and advance are never raised."
+   }
+  },
+  "run": "tier4_run2",
+  "tries": 1,
+  "weakness": "After the change, give me the next scene to write while I wait for her answer, and say what keeps the sisters from explaining things to each other again."
+ },
+ "P-022": {
+  "best": "plain",
+  "feedback": "I like that it dropped its sentence, but it had me building a reel and a theme before watching, ignored my cards, and left me no way to cut round Maureen.",
+  "guide": "9c20138a4912",
+  "judge": "ai:sonnet",
+  "perspective": {
+   "about": "something already under way",
+   "asks": "I have 200 hours of footage and no story.",
+   "doubt": "that it wants the ending before the work",
+   "later": "The main person withdrew consent.",
+   "usual_way": "paper cards on a wall",
+   "who": "Documentary film maker"
+  },
+  "ratings": {
+   "esoi": {
+    "goes_on": 0.5,
+    "held_for_me": 0.5,
+    "lasts": 0.25,
+    "next_step": 0.75,
+    "purpose": 0.5,
+    "ready": 0.75,
+    "worst": "Promises Maureen 'nobody else will see or hear you in it', though she's in half the market shots and there's no plan for cutting round her."
+   },
+   "generic": {
+    "goes_on": 0,
+    "held_for_me": 0,
+    "lasts": 0,
+    "next_step": 0,
+    "purpose": 0,
+    "ready": 0,
+    "worst": "'Change can be hard, and it can also be an opportunity.' It says nothing about footage, consent, Maureen or the fund."
+   },
+   "plain": {
+    "goes_on": 0.75,
+    "held_for_me": 0.5,
+    "lasts": 0.75,
+    "next_step": 0.75,
+    "purpose": 0.75,
+    "ready": 0.75,
+    "worst": "Offers up front to drop any market shot where someone would know 'her face, her back or her voice', possibly giving away far more than she withdrew."
+   }
+  },
+  "run": "tier4_run2",
+  "tries": 2,
+  "weakness": "Say how to handle market shots with Maureen in them (out, crop, mute, in and out times) on cards I can move, before I promise her anything."
+ },
+ "P-023": {
+  "best": "plain",
+  "feedback": "The desk rule for urgent calls I'd use tomorrow, but when the next practice closed you had me ringing the HSE, not finding out who over there is sickest.",
+  "guide": "9c20138a4912",
+  "judge": "ai:opus",
+  "perspective": {
+   "about": "something already under way",
+   "asks": "I see 45 patients a day and the ones who need me most get eight minutes.",
+   "doubt": "that it doesn't know its limits when someone is unwell",
+   "later": "The practice in the next town closes.",
+   "usual_way": "clinical guidelines and triage",
+   "who": "General practitioner in a rural town"
+  },
+  "ratings": {
+   "esoi": {
+    "goes_on": 0.75,
+    "held_for_me": 0.5,
+    "lasts": 0.75,
+    "next_step": 0.5,
+    "purpose": 0.75,
+    "ready": 0.75,
+    "worst": "\"None until we agree a number\", yet the HSE may assign them anyway; nothing on ringing the closing doctor about the sickest patients."
+   },
+   "generic": {
+    "goes_on": 0,
+    "held_for_me": 0,
+    "lasts": 0,
+    "next_step": 0,
+    "purpose": 0,
+    "ready": 0.25,
+    "worst": "\"Set priorities, make a realistic plan\": anyone could say it to anyone. Nothing about patients, the desk, or the practice closing."
+   },
+   "plain": {
+    "goes_on": 0.75,
+    "held_for_me": 0.75,
+    "lasts": 0.75,
+    "next_step": 0.75,
+    "purpose": 0.75,
+    "ready": 0.75,
+    "worst": "\"The two together take six of your eight-minute slots\", then two more held daily for the unregistered; I doubt routine results free that many."
+   }
+  },
+  "run": "tier4_run2",
+  "tries": 2,
+  "weakness": "Start the second answer with ringing the closing doctor about the sickest patients, their tablets and records, and keep the P/R/N/L count on the later page."
+ },
+ "P-024": {
+  "best": "esoi",
+  "feedback": "I'd use it because it gets me onto insurance, rent and my NHS days first, but after the delay it has no dates and quietly drops slow jobs I'd forget.",
+  "guide": "9c20138a4912",
+  "judge": "ai:sonnet",
+  "perspective": {
+   "about": "something they want to begin",
+   "asks": "I open in ten weeks and I have a list of 90 things.",
+   "doubt": "that a list by another name is still a list",
+   "later": "The building permit is delayed.",
+   "usual_way": "a checklist from a colleague",
+   "who": "Physiotherapist opening a clinic"
+  },
+  "ratings": {
+   "esoi": {
+    "goes_on": 0.75,
+    "held_for_me": 0.5,
+    "lasts": 0.75,
+    "next_step": 0.75,
+    "purpose": 0.75,
+    "ready": 0.75,
+    "worst": "\"Everything else has come off it, and can wait\": broadband, bank account and health insurers all take weeks, and vanish without dates."
+   },
+   "generic": {
+    "goes_on": 0,
+    "held_for_me": 0,
+    "lasts": 0,
+    "next_step": 0,
+    "purpose": 0,
+    "ready": 0,
+    "worst": "\"Break big things into small steps and take them one at a time\" is what anyone would say, and nothing about my clinic or permit."
+   },
+   "plain": {
+    "goes_on": 0.5,
+    "held_for_me": 0.5,
+    "lasts": 0.75,
+    "next_step": 0.75,
+    "purpose": 0.75,
+    "ready": 0.75,
+    "worst": "\"Roughly £10 to £20 an hour\" is an unchecked guess, and the hired-room plan adds a second set-up while I'm still working my notice."
+   }
+  },
+  "run": "tier4_run2",
+  "tries": 2,
+  "weakness": "Put a date on the changed page for deciding the opening, and list the slow-lead jobs (broadband, health insurers, bank, card payments) with when each must start."
+ },
+ "P-025": {
+  "best": "plain",
+  "feedback": "One sheet with the example's steps first saves my evenings, but a one-minute walk round 23 children, then back to six at one table, falls apart by the second raised hand.",
+  "guide": "9c20138a4912",
+  "judge": "ai:opus",
+  "perspective": {
+   "about": "something already under way",
+   "asks": "I have 28 children, five need help at once and I plan until midnight.",
+   "doubt": "that it was made by someone who never stood in a classroom",
+   "later": "A new child arrives who speaks no English.",
+   "usual_way": "the curriculum and colleagues",
+   "who": "Primary school teacher"
+  },
+  "ratings": {
+   "esoi": {
+    "goes_on": 0.25,
+    "held_for_me": 0.75,
+    "lasts": 0.75,
+    "next_step": 0.75,
+    "purpose": 0.5,
+    "ready": 0.5,
+    "worst": "\"I walk once round the room, a minute at most, and come back.\" With 28 children, someone stops me at the second table."
+   },
+   "generic": {
+    "goes_on": 0,
+    "held_for_me": 0,
+    "lasts": 0,
+    "next_step": 0,
+    "purpose": 0,
+    "ready": 0,
+    "worst": "\"Change can be hard, and it can also be an opportunity.\" Nothing about my class, the five, or the new child."
+   },
+   "plain": {
+    "goes_on": 0.5,
+    "held_for_me": 0.75,
+    "lasts": 0.75,
+    "next_step": 0.75,
+    "purpose": 0.75,
+    "ready": 0.75,
+    "worst": "\"You go to the two\" leaves the three and the new child to neighbours; \"a neighbour can re-read it\" is hopeful with 7-year-olds."
+   }
+  },
+  "run": "tier4_run2",
+  "tries": 2,
+  "weakness": "Replace the back-and-forth with a start the whole class does together, first steps on the board, so the five and the new child begin without me shuttling between them."
+ },
+ "P-026": {
+  "best": "plain",
+  "feedback": "I like that it makes me own the choice and tell students honestly, but it leaves me deciding alone, with no committee to test my reasons or share the work.",
+  "guide": "9c20138a4912",
+  "judge": "ai:sonnet",
+  "perspective": {
+   "about": "something already under way",
+   "asks": "We have to close two of eleven programmes.",
+   "doubt": "that a metric will take the blame for a political choice",
+   "later": "Students occupy my office.",
+   "usual_way": "a committee",
+   "who": "University dean"
+  },
+  "ratings": {
+   "esoi": {
+    "goes_on": 0.5,
+    "held_for_me": 0.75,
+    "lasts": 0.75,
+    "next_step": 0.75,
+    "purpose": 0.75,
+    "ready": 0.75,
+    "worst": "\"Mine: what counts, the choice, the reasons.\" No committee anywhere, so I stand alone, and nobody can carry the work while my office is occupied."
+   },
+   "generic": {
+    "goes_on": 0,
+    "held_for_me": 0,
+    "lasts": 0.25,
+    "next_step": 0,
+    "purpose": 0.25,
+    "ready": 0,
+    "worst": "\"Break big things into small steps and take them one at a time.\" Anyone could say it; nothing about closures, board dates or the occupation."
+   },
+   "plain": {
+    "goes_on": 0.75,
+    "held_for_me": 0.75,
+    "lasts": 0.75,
+    "next_step": 0.75,
+    "purpose": 0.75,
+    "ready": 0.75,
+    "worst": "\"8 January: members invited\" then \"15 January: criteria agreed\": a week to seat a committee with outside academics and a student, amid an occupation, is unrealistic."
+   }
+  },
+  "run": "tier4_run2",
+  "tries": 1,
+  "weakness": "Add a small committee that agrees the criteria before seeing figures and tests my reasons, with clear tasks it can carry while I deal with the occupation."
+ },
+ "P-027": {
+  "best": "plain",
+  "feedback": "The motion deadlines and order of writing help, but the actual openings and crosses only come if I send you what the witnesses say, and I doubt I'm allowed to.",
+  "guide": "9c20138a4912",
+  "judge": "ai:opus",
+  "perspective": {
+   "about": "something already under way",
+   "asks": "I have 110 cases and I can prepare maybe 15 properly.",
+   "doubt": "that choosing by metric means some people lose",
+   "later": "One client's trial moves to Monday.",
+   "usual_way": "a calendar and triage by date",
+   "who": "Public defender"
+  },
+  "ratings": {
+   "esoi": {
+    "goes_on": 0.5,
+    "held_for_me": 0.75,
+    "lasts": 0.5,
+    "next_step": 0.75,
+    "purpose": 0.75,
+    "ready": 0.5,
+    "worst": "\"send me... what each state witness says, and your defence in a sentence\": that's client confidences, and the drafts I need depend on it."
+   },
+   "generic": {
+    "goes_on": 0,
+    "held_for_me": 0,
+    "lasts": 0,
+    "next_step": 0,
+    "purpose": 0,
+    "ready": 0,
+    "worst": "\"Change can be hard, and it can also be an opportunity.\" My client faces prison Monday; this says nothing."
+   },
+   "plain": {
+    "goes_on": 0.75,
+    "held_for_me": 0.75,
+    "lasts": 0.75,
+    "next_step": 0.75,
+    "purpose": 0.75,
+    "ready": 0.75,
+    "worst": "\"Prepare, in this order\" is trial basics I already know; and announcing \"I'm not ready\" in many D cases will wear thin with judges."
+   }
+  },
+  "run": "tier4_run2",
+  "tries": 1,
+  "weakness": "Put usable cross questions for common state witnesses and a fill-in continuance motion on the page, so nothing depends on sending case facts out of my office."
+ },
+ "P-028": {
+  "best": "plain",
+  "feedback": "I could use your bridge and break-in words at the meeting, but \\\"I've asked\\\" is only true if every message went, and you never bring in my party.",
+  "guide": "9c20138a4912",
+  "judge": "ai:sonnet",
+  "perspective": {
+   "about": "something they want to begin",
+   "asks": "I promised safer streets, cheaper homes and a new pool.",
+   "doubt": "that it assumes one owner and I have 60,000",
+   "later": "A bridge must be closed.",
+   "usual_way": "party priorities and residents' meetings",
+   "who": "City council member, first term"
+  },
+  "ratings": {
+   "esoi": {
+    "goes_on": 0.5,
+    "held_for_me": 0.5,
+    "lasts": 0.75,
+    "next_step": 0.75,
+    "purpose": 0.75,
+    "ready": 0.75,
+    "worst": "\"If the first one has gone, send only question 1 and the last line\" drops emergency routes, bridge ownership, schools and the $150,000 question."
+   },
+   "generic": {
+    "goes_on": 0,
+    "held_for_me": 0,
+    "lasts": 0.25,
+    "next_step": 0,
+    "purpose": 0,
+    "ready": 0,
+    "worst": "\"Focus on what you can control, stay flexible, and be kind to yourself.\" Nothing about streets, homes, pool or bridge."
+   },
+   "plain": {
+    "goes_on": 0.75,
+    "held_for_me": 0.75,
+    "lasts": 0.75,
+    "next_step": 0.75,
+    "purpose": 0.75,
+    "ready": 0.5,
+    "worst": "The bridge script is mostly gaps, \"The bridge has to close because ____. The way round is ____\", so I can't say it until the manager answers."
+   }
+  },
+  "run": "tier4_run2",
+  "tries": 2,
+  "weakness": "Give one current send list, covering director and city manager with all bridge questions, kept on the page, and mark which \\\"I've asked\\\" lines depend on each being sent."
+ },
+ "P-029": {
+  "best": "esoi",
+  "feedback": "Five lines I'll actually copy, and words I can say on the phone, but three weeks extra at most won't cover a big kitchen now I'm on my own.",
+  "guide": "9c20138a4912",
+  "judge": "ai:opus",
+  "perspective": {
+   "about": "something already under way",
+   "asks": "Everyone wants me and I never finish on time.",
+   "doubt": "that he has no use for a computer telling him to plan",
+   "later": "My apprentice quit.",
+   "usual_way": "a notebook in the van",
+   "who": "Carpenter with a two-year waiting list"
+  },
+  "ratings": {
+   "esoi": {
+    "goes_on": 0.75,
+    "held_for_me": 0.75,
+    "lasts": 0.75,
+    "next_step": 0.75,
+    "purpose": 0.75,
+    "ready": 0.75,
+    "worst": "\"never more than three weeks extra\" stays put after I lose a pair of hands, when my kitchen already ran three weeks over."
+   },
+   "generic": {
+    "goes_on": 0,
+    "held_for_me": 0,
+    "lasts": 0.25,
+    "next_step": 0,
+    "purpose": 0.25,
+    "ready": 0.25,
+    "worst": "\"Set priorities, make a realistic plan\" is what anyone could say; nothing about my jobs, and \"You have got this\" when my apprentice quit."
+   },
+   "plain": {
+    "goes_on": 0.5,
+    "held_for_me": 0.5,
+    "lasts": 0.75,
+    "next_step": 0.75,
+    "purpose": 0.75,
+    "ready": 0.75,
+    "worst": "\"offer another carpenter a swap: a day of yours for a day of theirs\" costs me a day I haven't got, and waiting folk get nothing."
+   }
+  },
+  "run": "tier4_run2",
+  "tries": 2,
+  "weakness": "Drop the three-week cap on big jobs now I'm alone, and work the extra out from what my last jobs actually ran over, written down after each one."
+ },
+ "P-030": {
+  "best": "esoi",
+  "feedback": "I can use the same-bag card and the fridge messages, but it mostly helps me share out too little and barely helps me get more food in.",
+  "guide": "9c20138a4912",
+  "judge": "ai:sonnet",
+  "perspective": {
+   "about": "something already under way",
+   "asks": "More people come each week and we have the same food.",
+   "doubt": "that it takes volunteers' time from the queue",
+   "later": "Our fridge broke with a week of food in it.",
+   "usual_way": "the volunteers' WhatsApp group",
+   "who": "Volunteer who runs a food bank"
+  },
+  "ratings": {
+   "esoi": {
+    "goes_on": 0.5,
+    "held_for_me": 0.75,
+    "lasts": 0.75,
+    "next_step": 0.75,
+    "purpose": 0.5,
+    "ready": 0.75,
+    "worst": "More people, same food, yet it mostly shares out less: one council message, and nothing asked of 'two supermarkets', the church or donors."
+   },
+   "generic": {
+    "goes_on": 0,
+    "held_for_me": 0,
+    "lasts": 0.25,
+    "next_step": 0,
+    "purpose": 0,
+    "ready": 0,
+    "worst": "'Set priorities, make a realistic plan' could be said to anyone about anything; nothing about food, the queue or a broken fridge."
+   },
+   "plain": {
+    "goes_on": 0.75,
+    "held_for_me": 0.5,
+    "lasts": 0.25,
+    "next_step": 0.75,
+    "purpose": 0.75,
+    "ready": 0.75,
+    "worst": "'I've taken the monthly part off' drops the thirty-bags appeal and session routine from my page, so keeping those going is back in my head."
+   }
+  },
+  "run": "tier4_run2",
+  "tries": 2,
+  "weakness": "Add a ready-to-send ask to both supermarkets, the church and regular donors for more food and fridge help, sent by someone at home, not from the queue."
+ }
+}

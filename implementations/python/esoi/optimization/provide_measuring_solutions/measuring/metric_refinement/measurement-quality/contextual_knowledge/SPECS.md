@@ -8,7 +8,7 @@
 
 ### contextual-knowledge
 
-<!-- esoi-base: name=f6edec36 approach=e6464fb4 purpose=aa7c195b description=012d1c50 out_of_scope=1db87ea3 measures_of_success=a819c911 milestones=30bc208d knowledge=dfe8c8db parameters=eb942419 inputs=22b15ef5 outputs=57b22616 application_question=1fd9e232 problem_ids=af20471b ideal_ids=7260319a metric_ids=c633076f interface_name=e0f89587 implementations=da717c0c selected=da717c0c parent_problem_ids=97efeebd authoritative_metric_id=c633076f -->
+<!-- esoi-base: name=f6edec36 approach=e6464fb4 purpose=aa7c195b description=012d1c50 out_of_scope=1db87ea3 measures_of_success=a819c911 milestones=30bc208d knowledge=dfe8c8db parameters=eb942419 inputs=22b15ef5 outputs=57b22616 application_question=1fd9e232 problem_ids=af20471b ideal_ids=7260319a metric_ids=c633076f interface_name=e0f89587 implementations=da717c0c selected=da717c0c parent_problem_ids=97efeebd authoritative_metric_id=c633076f specializes=623144ea -->
 
 > Chosen now: [A Context Column in knowledge.csv](#contextual-knowledgecontext-field) (it is the one selected).
 
@@ -63,6 +63,8 @@
 
 **Authoritative metric id:** [metric-contextual-knowledge](#metric-for-hold-knowledge-in-context)
 
+**Specializes:** evolve-data-model
+
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Effects, Usage notes, Parent ideal ids, Governs metric ids.
@@ -89,13 +91,11 @@
 
 ### Metric for Hold knowledge in context
 
-<!-- esoi-base: purpose=d719a782 cascading_conditionals=275d6f14 solution_ids=0e0a0a4e measuring_solution_ids=2b88aaea parameters=7b22cf76 parent_metric_ids=2d3a7ac8 -->
+<!-- esoi-base: purpose=d719a782 cascading_conditionals=275d6f14 formula=136ba1f4 solution_ids=0e0a0a4e measuring_solution_ids=2b88aaea parameters=7b22cf76 parent_metric_ids=2d3a7ac8 -->
 
 **Metric id:** metric-contextual-knowledge · **Measures:** [contextual-knowledge](#contextual-knowledge)
 
-> **Formula:** Per intent: a level and reason for validity, reliability and economy on the measurement-quality scale for how well its knowledge rows' perspective and context let conflicting rows be weighed; the w...
-
-**Formula:**
+**Formula:** [(measure-measurement-quality, 1)]
 
 > **Measured by:**
 >

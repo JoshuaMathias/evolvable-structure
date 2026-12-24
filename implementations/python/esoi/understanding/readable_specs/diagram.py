@@ -72,8 +72,8 @@ def label_of(sid: str, name: str) -> str:
 
 
 def block(registry: Registry, intent: Intent) -> List[str]:
-    """The fenced Mermaid source of one intent's diagram, as lines ([] when no solution of it builds on another). The diagram page
-    and the intent's README both embed these lines, so the two cannot differ."""
+    """One intent's diagram, as lines ([] when no solution of it builds on another): the fenced Mermaid source, which gives a screen reader its title and
+    description, and the same arrows as a plain list. The diagram page and the intent's README both embed these lines, so the two cannot differ."""
     found = edges(registry, intent.intent_id)
     if not found:
         return []
@@ -81,11 +81,16 @@ def block(registry: Registry, intent: Intent) -> List[str]:
     order = [r.get("solution_id") for r in registry.every_solution()]
     used = sorted({s for pair in found for s in pair}, key=order.index)
     node = {sid: f"s{i}" for i, sid in enumerate(used)}
-    lines = ["```mermaid", "flowchart LR"]
+    plain = {sid: without_id_prefix(" ".join((names.get(sid) or "").split()), sid) or sid for sid in used}
+    title = clip(intent.row.get("name", "") or intent.intent_id)
+    lines = ["```mermaid", "flowchart LR", f"    accTitle: How the solutions of {title} connect",
+             f"    accDescr: {len(used)} solutions and {len(found)} arrow{'' if len(found) == 1 else 's'}. Each arrow runs from a solution to one that uses what it gives. The list below the diagram says the same in words."]
+    told = []
     lines += [f'    {node[sid]}["{label_of(sid, names.get(sid, ""))}"]' for sid in used]
     for (provider, user), label in sorted(found.items(), key=lambda kv: (used.index(kv[0][0]), used.index(kv[0][1]))):
         lines.append(f'    {node[provider]} -->|"{label}"| {node[user]}' if label else f"    {node[provider]} --> {node[user]}")
-    return lines + ["```"]
+        told.append(f"- {plain[provider]} gives {label.replace('_', ' ') or 'its result'} to {plain[user]}")
+    return lines + ["```", "", "The same in words:", ""] + told
 
 
 def render(registry: Registry, intent: Intent) -> str:

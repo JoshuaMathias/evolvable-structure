@@ -8,9 +8,9 @@
 
 ### weighing-metric-parts
 
-<!-- esoi-base: name=50d3a2c0 approach=598c85cc purpose=930f803a description=6d08f091 out_of_scope=de15c7b7 measures_of_success=197caf5a milestones=0f1c610d limitations=30757c62 knowledge=630939c2 parameters=049926ac inputs=75b6f973 outputs=98eea5cc effects=e3f5e815 usage_notes=a3bfcc8c application_question=ff6b4f89 problem_ids=62237ad3 ideal_ids=b291b8f0 metric_ids=442ecabc interface_name=8fa8fa5c implementations=7a497214 selected=277a283f authoritative_metric_id=442ecabc milestones_sentence=184eef03 -->
+<!-- esoi-base: name=50d3a2c0 approach=598c85cc purpose=930f803a description=6d08f091 out_of_scope=de15c7b7 measures_of_success=197caf5a milestones=0f1c610d limitations=30757c62 knowledge=630939c2 parameters=049926ac inputs=75b6f973 outputs=98eea5cc effects=e3f5e815 usage_notes=a3bfcc8c application_question=ff6b4f89 problem_ids=62237ad3 ideal_ids=b291b8f0 metric_ids=442ecabc interface_name=8fa8fa5c implementations=7a497214 selected=277a283f authoritative_metric_id=442ecabc milestones_sentence=184eef03 specializes=585c7005 -->
 
-> Chosen now: [Priorities to Weights](#weighing-metric-partspriorities-to-weights) (it is the one selected).
+> Chosen now: [Priorities to Weights](#weighing-metric-partspriorities-to-weights) (it is the one selected). [Stated Pairwise Priorities](#weighing-metric-partsstated-priorities) is a challenger at form.
 
 **Name:** Weigh metric parts
 
@@ -101,6 +101,8 @@
 **Selected:** [priorities-to-weights](#weighing-metric-partspriorities-to-weights) (Priorities to Weights)
 
 **Authoritative metric id:** [metric-weighing](#metric-for-weigh-metric-parts)
+
+**Specializes:** measure-by-perspective
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -199,7 +201,7 @@
 
 ### Metric for Weigh metric parts
 
-<!-- esoi-base: purpose=ab3d3501 cascading_conditionals=4bb71f71 formula=702936b7 expiration=58ce3a39 solution_ids=c5671614 measuring_solution_ids=cd4c6f6b parameters=7949f760 command=c497803d parent_metric_ids=f738990d run_policy_ids=a8083038 cascading_conditionals_instruction=4ef70de3 cascading_conditionals_pass=836c2752 cascading_conditionals_when=dc578192 -->
+<!-- esoi-base: purpose=ab3d3501 cascading_conditionals=4bb71f71 formula=702936b7 expiration=58ce3a39 solution_ids=c5671614 measuring_solution_ids=cd4c6f6b parameters=7949f760 command=c497803d parent_metric_ids=f738990d run_policy_ids=a8083038 cascading_conditionals_instruction=3da8e7b8 cascading_conditionals_pass=836c2752 cascading_conditionals_when=dc578192 -->
 
 **Metric id:** metric-weighing · **Measures:** [weighing-metric-parts](#weighing-metric-parts)
 
@@ -230,7 +232,7 @@
   - **Pass:** Every correction matches, and more of them than equal weights for every part would match.
   - **When:** After one correction matches, and only once the labelled fixture holds thirty real corrections of the owner.
 - hundred-decisions [sample=sample:100 | real=yes | tier=5]
-  - **Instruction:** One hundred decisions across the intents of ESOI, the hub and the Quest AI runner are each judged by their intent owner, a person, as the weights they would have chosen. The hundred include at least one for each kind of decision (a selection, a rating, a weight) and each level of stakes (low, medium, high), and more for the common ones.
+  - **Instruction:** One hundred decisions across the intents of ESOI and two projects that apply it are each judged by their intent owner, a person, as the weights they would have chosen. The hundred include at least one for each kind of decision (a selection, a rating, a weight) and each level of stakes (low, medium, high), and more for the common ones.
   - **Pass:** Gap: no bar for this tier is decided by Weighing yet, so none is stated; the share of matching decisions is recorded.
   - **When:** After thirty corrections match.
 - three-hundred-decisions [sample=sample:300 | real=yes | tier=6]

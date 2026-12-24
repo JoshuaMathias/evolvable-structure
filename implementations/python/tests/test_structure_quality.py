@@ -543,7 +543,10 @@ def checkouts_left():
     return sorted(p.name for p in Path(tempfile.gettempdir()).glob("esoi-sq-*"))
 
 
-def test_a_compare_leaves_no_temporary_checkout_behind_also_when_scoring_raises_or_the_reference_is_bad(tmp_path):
+def test_a_compare_leaves_no_temporary_checkout_behind_also_when_scoring_raises_or_the_reference_is_bad(tmp_path, monkeypatch):
+    import tempfile
+    (tmp_path / "temporary").mkdir()
+    monkeypatch.setattr(tempfile, "tempdir", str(tmp_path / "temporary"))    # its own, so another esoi running at the same time isn't counted
     def git(*args):
         subprocess.run(["git", "-C", str(tmp_path), "-c", "user.name=t", "-c", "user.email=t@example.org", *args], check=True, capture_output=True)
     git("init", "-q")

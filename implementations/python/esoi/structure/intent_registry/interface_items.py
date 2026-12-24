@@ -10,12 +10,12 @@ from dataclasses import dataclass
 from typing import Dict, List, Optional
 
 FIELDS = ("parameters", "inputs", "outputs", "effects")
-ITEM = re.compile(r"^([a-z][a-z0-9_]*)(?:\s*\((.*)\))?$", re.S)
+ITEM = re.compile(r"^([a-z][a-z0-9_]*(?:\.[a-z][a-z0-9_]*)*)(?:\s*\((.*)\))?$", re.S)   # ``self.energy`` names one part of an object
 
 
 @dataclass(frozen=True)
 class Item:
-    """One interface item: a snake_case name and its description (empty when the item is only a name)."""
+    """One interface item: a snake_case name, or a part of an object written ``object.part``, and its description (empty when the item is only a name)."""
     name: str
     description: str = ""
 
@@ -73,6 +73,16 @@ def names(text: str) -> List[str]:
 def snake(text: str) -> str:
     """A snake_case name from words."""
     return re.sub(r"[^a-z0-9]+", "_", text.lower()).strip("_")
+
+
+def returned_names(source: str) -> List[str]:
+    """The names a Python source gives to what it returns in a report: the keys of its dictionaries, written out or set one by one."""
+    import ast
+    found: List[str] = []
+    for node in ast.walk(ast.parse(source)):
+        keys = node.keys if isinstance(node, ast.Dict) else [node.slice] if isinstance(node, ast.Subscript) and isinstance(node.ctx, ast.Store) else []
+        found += [k.value for k in keys if isinstance(k, ast.Constant) and isinstance(k.value, str)]
+    return found
 
 
 def cells(row: Dict[str, str]) -> Dict[str, Optional[List[Item]]]:

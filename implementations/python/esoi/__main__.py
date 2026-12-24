@@ -1,6 +1,7 @@
 """The ``esoi`` command line. Each subcommand is a thin call into the module that owns the behaviour.
 
-    esoi init [DIR] [--package NAME]       scaffold a passing example repository
+    esoi init [DIR] [--package NAME]       start a project: a working example, and the words only you can write left empty
+    esoi next [ID] [--all | --json]        the one next step, as a question and the command that answers it; --all prints everything known about it
     esoi check [--strict] [--findings] [--for-decision] [--write-docs] [--full]   run every rule (esoi rules lists them)
     esoi rules [--markdown]                list the rules and what each one means
     esoi template sync|check               keep the parsed intent template in step with its source
@@ -34,12 +35,12 @@
     esoi intent migrate [--apply]          move a legacy overall layout to the intent layout (dry run without --apply)
     esoi place INTENT --solution ID [--apply] [--replace] [--by NAME]   connect an intent below another to the solution of its parent it implements (dry run without --apply)
     esoi specs add INTENT problem|ideal|solution "TEXT" [--apply] | move ID --to INTENT [--apply]   add or move one specification (dry run without --apply)
-    esoi run-flow INTENT [--apply] [--budget calls=N]   run an intent's flow (flow.json: steps, if, for each, repeat until with a limit); a dry run shows the steps; every stop is recorded as data
+    esoi run-flow INTENT [--apply] [--budget calls=N]   run an intent's flow (a function in flow.py, or steps in flow.json); a dry run shows the steps; every stop is recorded as data
     esoi rollback ID [--field F] [--why TEXT] [--apply]   put a field back to the text before a person's latest change (dry run without --apply)
     esoi next --person KEY [--focus ID]    the act, recorded as offered to the person (an opaque key the caller supplies)
     esoi reply --person KEY --act ID --choice CHOICE [--apply] | pending --person KEY | defer ACT --until DATE --why TEXT | focus   answer, list, put off, or list candidates as data (no free text is read)
     esoi retire ID --why TEXT [--into TARGET] [--apply]   retire a specification, or merge it into another (links repointed); dry run without --apply
-    esoi override SOLUTION --implementation NAME --why TEXT [--apply] | override-finding CODE KEY --why TEXT [--apply]   the owner's override of the metric's choice, or of a check finding, recorded
+    esoi override SOLUTION --implementation NAME --why TEXT [--apply] | override-finding CODE KEY --why TEXT [--apply]   the owner's override of the metric's choice (it holds until `--lift`), or of a check finding, recorded
     esoi away OWNER --intent ID --until DATE --why TEXT [--apply]   an owner is unavailable: the stand-in rule sends the act to the parent's owner, or it waits
     esoi specs write ID FIELD TEXT [--mode upsert|create|update|keep] [--by ai|person] [--apply]   keep one field current: create, revise, or write nothing; a person's text is never overwritten by an AI
     esoi why ID [--json] | affects ID [--why TEXT] [--apply] | reviewed ID --of CHANGED --why TEXT [--apply]   the trace up to what a specification rests on; what depends on it when it changes; close a review
@@ -57,11 +58,15 @@
     esoi consider TEXT [--solution ID] [--max N] [--list]   one generated prompt per solution a change or candidate concerns, and per parent level (JSON)
     esoi projects init|add|list|check|index|where   the local ESOI index (a folder named by ESOI_HOME, else ~/.esoi)
     esoi version [--record]                the package version, the skill it follows, the template version; --record writes the template version into esoi.toml
+    esoi parts [FILE|SOLUTION|NAME] [--json]  what every function and class is for, read from its docstring, and the few where more work is worth most
+    esoi evolvability [SOLUTION] [--json]  which solutions name the approach that keeps them changeable, and which name none (tracked, never required)
     esoi hygiene [--staged] [--history]    scan for secrets, machine paths and real addresses
     esoi requirements [--package P | --scope S] [--solution ID] [--check] [--json] [--env-template FILE] [--install-script FILE]   what the implementations need from their environment
     esoi install [--package P | --scope S] [--solution ID ...] [--assembly] [--yes]   install only what the solutions in use need (dry run without --yes)
     esoi lock [--package P | --scope S] [--file esoi.lock.json] [--update [--safe|--latest]] [--diff] [--status] [--solution ID ...] [--json]   pin the selected implementations; see and take newer ones on your schedule
     esoi attest COMPONENT IMPL --reason TEXT [--through SHA] [--author NAME]   record that an arm's own code changed but not what its result measures
+    esoi attest SOLUTION ALTERNATIVE --result RESULT [--reason TEXT] [--crossed WHAT] [--each-separate] [--where CONDITION]   note by hand how one try of an alternative went
+    esoi attest SOLUTION --undo           take back the last result noted by hand
     esoi docs check|wiki [--out DIR] [--repo-url URL] [--push WIKI_GIT_URL]   the four-category docs standard; generate the wiki from docs/
     esoi sheet-sync sync|push|pull|check   two-way sync of the tracker with a Google Sheet (esoi[sheets])
     esoi remote status|pull|push|sync [--intent ID]   keep one intent's specifications in step with a remote copy people edit elsewhere (adapter named in [remote])
@@ -103,7 +108,9 @@ def main(argv: Optional[List[str]] = None) -> int:
         args = build_parser().parse_args(argv[:position + 1])
         args.rest = argv[position + 1:]
     else:
-        args = build_parser().parse_args(argv)
+        args, unknown = build_parser().parse_known_args(argv)
+        if unknown:   # said with the usage of the command that was typed, not of every command
+            args.command_parser.error(f"unrecognized arguments: {' '.join(unknown)}")
     config = None
     needs = args.needs_config(args) if callable(args.needs_config) else args.needs_config
     if needs:
@@ -112,6 +119,8 @@ def main(argv: Optional[List[str]] = None) -> int:
             config = config_module.load(args.config)
         except config_module.ConfigError as exc:
             print(f"Error: {exc}", file=sys.stderr)
+            if getattr(args, "prompt", None):
+                print("Your words are not saved, because there is no project here yet. `esoi init --no-example` makes one; then give them again.", file=sys.stderr)
             return 2
     return args.handler(config, args)
 

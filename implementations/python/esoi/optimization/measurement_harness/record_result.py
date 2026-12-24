@@ -3,14 +3,16 @@ from __future__ import annotations
 
 import csv
 import datetime
+import io
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional
 
 from esoi.optimization.leaderboard import gate_cases
 from esoi.optimization.leaderboard.case_identity import cases_digest
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import code_shas, current_sha, external_code_paths
 from esoi.optimization.measurement_harness.resource_metering.interface import run_cost
 from esoi.structure.intent_registry.config import Config
+from esoi.structure.intent_registry.tables import append_log, log_lines
 
 
 RESULT_COLUMNS = ["date", "component", "impl", "cases", "passed", "dev", "heldout", "model_calls",
@@ -34,26 +36,22 @@ def record_result(summary: Dict[str, Any], config: Config, date: Optional[str] =
     return row
 
 
-def read_log(target: Path) -> Tuple[List[str], List[Dict[str, str]]]:
-    """``(header, rows)`` of the results log, empty when there is none yet."""
-    if not target.exists():
-        return [], []
-    with open(target, newline="", encoding="utf-8") as fh:
-        reader = csv.DictReader(fh)
-        return list(reader.fieldnames or []), list(reader)
-
-
 def append_row(target: Path, row: Dict[str, Any], with_code_shas: bool, extra: List[str] = ()) -> None:
     """Append ``row`` to the results log. The log gains a trailing ``code_shas`` column the first time a repository with
-    code in another repository records (older rows keep it blank)."""
-    target.parent.mkdir(parents=True, exist_ok=True)
-    header, old_rows = read_log(target)
+    code in another repository records (older rows keep it blank, and a broken line stays as it is, for a person to mend)."""
+    held = list(log_lines(target))
+    header = held[0][0] if held else []
     wanted = RESULT_COLUMNS + (["code_shas"] if with_code_shas else []) + [c for c in extra if c not in RESULT_COLUMNS]
-    columns = header + [c for c in wanted if c not in header] if header else wanted
+    columns = header + [c for c in wanted if c not in header]
     rewrite = not header or columns != header
-    with open(target, "w" if rewrite else "a", newline="", encoding="utf-8") as fh:
-        writer = csv.DictWriter(fh, fieldnames=columns, extrasaction="ignore", lineterminator="\n")
-        if rewrite:
-            writer.writeheader()
-            writer.writerows(old_rows)
-        writer.writerow(row)
+    out = io.StringIO()
+    if rewrite:
+        lines = csv.writer(out, lineterminator="\n")
+        lines.writerow(columns)
+        lines.writerows(cells if broken else cells + [""] * (len(columns) - len(cells)) for cells, broken in held[1:])
+    csv.DictWriter(out, fieldnames=columns, extrasaction="ignore", lineterminator="\n").writerow(row)
+    if rewrite:
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(out.getvalue(), encoding="utf-8")
+    else:
+        append_log(target, out.getvalue())

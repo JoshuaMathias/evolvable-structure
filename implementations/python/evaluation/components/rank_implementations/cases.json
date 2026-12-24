@@ -2490,7 +2490,7 @@
   "expect": {
    "eq": {
     "winner": "cheap",
-    "why": "lead 25/27 vs 24/27 not significant at 0.05; cheap cheaper per case",
+    "why": "lead 25/27 vs 24/27 not significant at 0.05 (difference +0.037; two-sided exact Fisher test on the pass counts (unpaired: per-case outcomes are not kept for both), Holm-adjusted p=1 against 0.0304 for this look); cheap cheaper per case",
     "contenders": [
      "lead",
      "cheap"

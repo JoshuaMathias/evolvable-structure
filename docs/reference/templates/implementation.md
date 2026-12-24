@@ -4,7 +4,7 @@
 
 > The built structure which carries out its associated solution. Exists to answer: What are alternative implementations of the solution?
 
-Copy this file once per specification. Answer every question; leave none empty. Give the specification a short stable id (a few lowercase words joined by hyphens) so other specifications can link to it.
+Copy this file once per specification. Answer the questions; those marked optional can stay empty, and the others can be one line. Give the specification a short stable id (a few lowercase words joined by hyphens) so other specifications can link to it.
 
 ## Id
 
@@ -34,13 +34,13 @@ _Disadvantages_
 
 <!-- your answer -->
 
-## Artifacts
+## Artifacts (optional)
 
 _What are references to the implementation's tangible existence in the real world? Note: Only optional when the implementation is at the idea consideration phase only or for the human writing of specifications. It is not always technical, however, such as a writing technique applied to different parts of an essay._
 
 <!-- your answer -->
 
-## Dependencies
+## Dependencies (optional)
 
 _Solutions that the implementation uses. Note: Ideally the ESOI framework used enables automatic dependency awareness._
 

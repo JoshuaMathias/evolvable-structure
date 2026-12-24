@@ -78,7 +78,7 @@ def set_cascade(cfg, text):
     rows, cols = tables.read_csv(path), tables.read_header(path)
     for r in rows:
         if r["metric_id"] == METRIC:
-            r["cascading_conditionals"] = text
+            r["cascading_conditionals"], r["cascading_conditionals_instruction"] = text, ""   # the example's stage text belongs to the stage it had
     tables.write_csv(path, cols, rows)
 
 

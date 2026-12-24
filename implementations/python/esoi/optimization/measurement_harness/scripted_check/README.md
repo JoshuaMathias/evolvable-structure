@@ -24,7 +24,7 @@ Part of [Measure implementations on real cases](../README.md)
 - **Entry call:** `esoi.run("scripted-check", {'out': {'n': 1}, 'expect': {'eq': {'n': 1}}})`
 - **Selected implementation:** **[Case Expectations in expect.py](SPECS.md#scripted-checkexpect-checks):** A case names a kind and its arguments and states what it expects as data (equality, contained and forbidden text, lists, tolerances, size and time budgets), and expect.check runs those expectations on the output with no model.
 - **Metric:** **[Measure measurement quality](SPECS.md#metric-for-check-promises-with-scripts):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
-  - **Formula:** No formula is written yet
+  - **Formula:** [(measure-measurement-quality, 1)]
   - **Measured by:**
     - **[Measure measurement quality](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/README.md):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
 - Implemented by: [`implementations/python/esoi/optimization/measurement_harness/scripted_check/expect.py`](expect.py), [`implementations/python/esoi/optimization/measurement_harness/scripted_check/interface.py`](interface.py)

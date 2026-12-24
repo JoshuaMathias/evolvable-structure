@@ -201,16 +201,16 @@ def add_column(cfg, name, column, value="text"):
 
 
 def test_a_human_readable_column_outside_the_template_needs_the_owners_approval(cfg):
-    add_column(cfg, "solutions.csv", "selected_by", "measured on the example cases")
+    add_column(cfg, "solutions.csv", "house_notes", "measured on the example cases")
     found = [p for p in check(cfg) if p.startswith("R7")]
-    assert len(found) == 1 and "`selected_by`" in found[0]
+    assert len(found) == 1 and "`house_notes`" in found[0]
     assert "person who owns the specification" in found[0] and "approved_fields" in found[0] and "SKILL.md" in found[0]
     assert "Joshua" not in found[0]
     # the owner approves it in the project's own configuration
-    assert not [p for p in check(cfg, approved={"solutions.csv": {"selected_by"}}) if p.startswith("R7")]
+    assert not [p for p in check(cfg, approved={"solutions.csv": {"house_notes"}}) if p.startswith("R7")]
     # approval of one file's column does not approve the same name in another file
-    add_column(cfg, "problems.csv", "selected_by", "x")
-    assert any(p.startswith("R7 problems.csv") for p in check(cfg, approved={"solutions.csv": {"selected_by"}}))
+    add_column(cfg, "problems.csv", "house_notes", "x")
+    assert any(p.startswith("R7 problems.csv") for p in check(cfg, approved={"solutions.csv": {"house_notes"}}))
 
 
 def test_ids_links_paths_commands_and_tracking_columns_are_technical(cfg):

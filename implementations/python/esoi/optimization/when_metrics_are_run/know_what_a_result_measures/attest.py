@@ -11,12 +11,19 @@ An attestation is refused when no reason is given, when the arm has no whole-run
 on uncommitted code, when nothing in the arm's own code changed (it is already current), and when the arm's own code changed
 outside the range (an uncommitted edit, or a commit after ``--through``): commit it, or attest through it, or re-run. Standard
 library only; nothing is run.
+
+``esoi attest <solution> <alternative> --result RESULT`` is the same statement by a person about something no program ran: how one try of an
+alternative went. It adds a row marked ``by hand`` to the results log (``note_result``; read by ``esoi.optimization.leaderboard.noted_by_hand``). When the metric's
+words, the intent's vision or the solution's purpose change, such results are set aside until ``esoi attest <solution> <alternative> --reason "..."`` confirms that they still count (``confirm_words``): an attestation
+whose range runs from the old words to the new ones.
 """
 from __future__ import annotations
 
 import csv
 import getpass
+import json
 import subprocess
+from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple
@@ -145,11 +152,229 @@ def attest(config: Config, component: str, impl: str, reason: str, through: str 
     return entry
 
 
-def run_cli(config: Config, component: str, impl: str, reason: str, through: str = "", author: str = "",
-            say: Callable[[str], None] = print) -> int:
-    """``esoi attest COMPONENT IMPL --reason TEXT [--through SHA] [--author NAME]``: 0 when recorded, 2 when refused."""
+def alternative_named(loaded: Any, solution_id: str, name: str) -> str:
+    """The key of the solution's alternative that ``name`` says, by its key or its words, or raise ``AttestError`` naming what there is."""
+    from esoi.structure.intent_registry.admit import alternative_key
+    if solution_id not in {r.get("solution_id") for r in loaded.every_solution()}:
+        known = ", ".join(r["solution_id"] for r in loaded.every_solution()[:12]) or "none yet"
+        raise AttestError(f"{solution_id!r} is not a solution here; the solutions are: {known}")
+    found = alternative_key(loaded, solution_id, name)
+    if not found:
+        held = [(r.get("implementation_id") or "").split(":", 1)[-1] for r in loaded.implementations if r.get("solution_id") == solution_id]
+        raise AttestError(f"{name!r} is not an alternative of {solution_id} yet (there: {', '.join(held) or 'none'}); add it with "
+                          f"`esoi new implementation {solution_id} \"{name}\" --apply`")
+    return found
+
+
+@dataclass(frozen=True)
+class NoteWords:
+    """What a person says about a noted result beside the result itself: the day, which way is better, whether ``26/30`` are separate answers, the line that was
+    crossed and whether it rules the way out only where it happened, what else happened while the way was used (which the person doesn't put down to it), the condition it was tried under and which of the solution's metrics it belongs to."""
+    on: str = ""
+    direction: str = ""
+    each: bool = False
+    crossed: str = ""
+    where: str = ""
+    metric: str = ""
+    happened: str = ""
+    only_there: bool = False
+    agreed_by: str = ""
+
+
+def metric_named(loaded: Any, solution_id: str, name: str) -> Row:
+    """The solution's metric that ``name`` says (its id, name or words), the deciding one when it is blank, or an empty row when the solution has none."""
+    from esoi.optimization.leaderboard import noted_by_hand, noted_standing
+    held = noted_standing.metrics_of(loaded, solution_id)
+    if not name:
+        return held[0] if held else {}
+    said = noted_by_hand.plain(name)
+    found = next((m for m in held if said in (m.get("metric_id", ""), noted_by_hand.plain(m.get("name", "")), noted_by_hand.plain(noted_by_hand.words_of(m)))), None)
+    if found is None:
+        raise AttestError(f"{name!r} is not a metric of {solution_id}; its metrics are: {', '.join(m['metric_id'] for m in held) or 'none yet'}")
+    return found
+
+
+def check_kind(result: Any, said: str, held: List[Any]) -> None:
+    """Refuse a result of another kind than the metric's others: a share and a plain number can't be averaged or compared."""
+    from esoi.optimization.leaderboard import noted_by_hand
+    other = next((t for t in held if t.result.kind and result.kind and t.result.kind != result.kind), None)
+    if other is not None:
+        kinds = {noted_by_hand.SHARE: "a share (pass, fail, 80% or 8/10)", noted_by_hand.NUMBER: "a plain number"}
+        raise AttestError(f"nothing noted: {said} is {kinds[result.kind]}, but {other.impl} was noted with {other.said}, {kinds[other.result.kind]}, for the same metric, and the two can't be "
+                          "compared. Say this one the same way, or give it a metric of its own")
+
+
+def total_changed(held: List[Any], impl: str, now: Any) -> str:
+    """What to ask when a result is out of another total than the last one of the same alternative (else of any): whoever left is not in the new share. Blank when the total is the same."""
+    counted = [t for t in held if t.result.of]
+    before = next((t for t in reversed(counted) if t.impl == impl), counted[-1] if counted else None)
+    if before is None or not now.of or now.of == before.result.of:
+        return ""
+    from esoi.optimization.leaderboard.noted_by_hand import figure
+    was, is_now = figure(before.result.of), figure(now.of)
+    if now.of > before.result.of:
+        return f"the total changed from {was} to {is_now}. Did anyone join? Then the two shares are not of the same people."
+    return f"the total changed from {was} to {is_now}. Did anyone leave, or was anyone not counted? If so the share looks better than it is: note it out of the {was} you had, {figure(now.count)}/{was}."
+
+
+def names_in(text: str) -> List[str]:
+    return [name.strip() for name in (text or "").replace(";", ",").split(",") if name.strip()]
+
+
+def check_lift(config: Config, solution_id: str, raised: Row, author: str, agreed_by: str) -> None:
+    """Refuse to take back a crossed line for anyone but whoever raised it or all the owners together. Names are compared, not verified."""
+    from esoi.optimization.leaderboard import noted_by_hand
+    from esoi.structure.intent_registry.record_the_latest_interaction.interactions import owners_for
+    owners, who = owners_for(config, solution_id)[1], (raised.get("by") or "").strip()
+    if noted_by_hand.may_lift(who, author, names_in(agreed_by), owners):
+        return
+    line = (raised.get("crossed") or "").removesuffix(noted_by_hand.ONLY_THERE)
+    together = f"all the owners together: --by {owners[0]}" + (f" --agreed-by {','.join(owners[1:])}" if owners[1:] else "") if owners else ""
+    raise AttestError(f"nothing changed: {who or 'someone who gave no name'} said on {raised.get('date')} that {raised.get('impl')} crossed a line (“{line}”). Only "
+                      + (f"{who} can take that back (--by {who})" + (f", or {together}" if together else ". No owner is recorded who could decide it otherwise") if who else f"{together} can take that back"))
+
+
+def undo_last(config: Config, solution_id: str, name: str = "", say: Callable[[str], None] = print, author: str = "", agreed_by: str = "") -> None:
+    """Take back the last result noted for a solution (of one alternative, when it is named): its line leaves the results log and every other line stays as it is."""
+    import io
+    from esoi.optimization.leaderboard import noted_by_hand, noted_standing
+    from esoi.structure.intent_registry import registry
+    loaded = registry.load(config)
+    impl = alternative_named(loaded, solution_id, name) if name else ""
+    component, path = noted_by_hand.component_of(solution_id), config.results_path
+    text = path.read_bytes().decode("utf-8") if path.is_file() else ""
+    lines, reader, header, last, start = text.splitlines(keepends=True), csv.reader(io.StringIO(text, newline="")), [], None, 0
+    for cells in reader:
+        row = dict(zip(header, cells))
+        header = header or [c.lstrip("\ufeff") for c in cells]
+        if row.get("component") == component and noted_by_hand.is_noted(row) and impl in ("", row.get("impl")):
+            last = (start, reader.line_num, row)
+        start = reader.line_num
+    if last is None:
+        raise AttestError(f"no result is noted by hand for {impl or solution_id}, so there is nothing to take back")
+    first, end, row = last
+    if row.get("crossed"):
+        check_lift(config, solution_id, row, author, agreed_by)
+    kept = any(noted_by_hand.key_of_row(row) == noted_by_hand.key_of_row(r) for r in noted_by_hand.committed_notes(config))
+    path.write_bytes("".join(lines[:first] + lines[end:]).encode("utf-8"))
+    say(f"taken back: {row.get('impl')}: {row.get('said') or row.get('passed')} on {row.get('date')}" + (f", {row['details']}" if row.get("details") else "")
+        + (". Git still holds it, because it was committed" if kept else ""))
+    for line in noted_standing.report(config, solution_id, loaded) or ["no result is noted by hand now"]:
+        say(line)
+
+
+def note_result(config: Config, solution_id: str, name: str, result: str, words: str = "", author: str = "", note: NoteWords = NoteWords(),
+                say: Callable[[str], None] = print) -> Row:
+    """Note how one try of an alternative went, then say how the alternatives stand; ``AttestError`` when something can't be read."""
+    from esoi.optimization.leaderboard import noted_by_hand, noted_standing
+    from esoi.optimization.measurement_harness.record_result import RESULT_COLUMNS, append_row
+    from esoi.structure.intent_registry import registry
+    loaded = registry.load(config)
+    impl = alternative_named(loaded, solution_id, name)
+    metric = metric_named(loaded, solution_id, note.metric)
     try:
-        attest(config, component, impl, reason, through, author, say)
+        read = noted_by_hand.read_result(result)
+    except ValueError as exc:
+        raise AttestError(str(exc)) from None
+    if note.each and not (read.of and read.count == int(read.count) and read.of == int(read.of)):
+        raise AttestError(f"--each-separate goes with whole counts such as 26/30, which says how many of how many; not {result!r}")
+    try:
+        day = date.fromisoformat(note.on) if note.on else date.today()
+    except ValueError:
+        raise AttestError(f"--on is the day it happened, as YYYY-MM-DD, not {note.on!r}") from None
+    if result.strip().endswith("%") and not 0 <= read.value <= 1:
+        raise AttestError(f"nothing noted: {result.strip()} is no share, which goes from 0% to 100%. If it is growth or a ratio, note it as a plain number, such as {result.strip().rstrip('%')}, and say the unit in the metric's words")
+    before = noted_standing.standing_of(config, solution_id, metric, [t for t in noted_by_hand.tries(config, solution_id) if t.metric_id in ("", metric.get("metric_id", ""))], loaded, noted_by_hand.visions_of(config))
+    held = [t for found in before.held.values() for t in found]
+    as_noted = noted_by_hand.Try(impl, day.isoformat(), read, result.strip(), direction=note.direction)
+    now = noted_standing.settled(before.words, held + [as_noted])
+    read = now[-1].result   # a bare 0 or 1 is a number, unless the metric is plainly pass or fail
+    check_kind(read, result.strip(), held)
+    either_way = not before.words and result.strip() in ("0", "1") and not held   # with no metric yet, nothing says what a bare 0 or 1 is
+    if not note.direction and (either_way or not noted_standing.direction_of(before.words, now)[0]):
+        about = f" for “{before.words}”" if before.words else ""
+        raise AttestError(f"nothing noted yet: is a bigger number better or worse{about}? Say it once, with this result: the same command with --higher-is-better (more is better) or "
+                          "--lower-is-better (less is better)" + (f". {result.strip()} is then kept as an amount or a count. If you meant that it went well or badly, write --result pass or --result fail"
+                          if noted_by_hand.bare(result) and 0 <= read.value <= 1 else ""))
+    if note.only_there and not (note.crossed.strip() and note.where.strip()):
+        raise AttestError("--only-there goes with --crossed and --where: it says that the crossed line rules the way out at that place and not everywhere")
+    said = " ".join(words.split()) + (f" ({author.strip()})" if author.strip() else "")
+    row = {**dict.fromkeys(RESULT_COLUMNS, ""), "date": day.isoformat(), "component": noted_by_hand.component_of(solution_id), "impl": impl, "cases": "1",
+           "passed": f"{read.value:.12g}", "git_sha": noted_by_hand.MARK, "cases_sha": noted_by_hand.MARK, "model": "none", "details": said.strip(),
+           "sample": {"lower": noted_by_hand.LOWER, "higher": noted_by_hand.HIGHER}.get(note.direction, noted_by_hand.MARK),
+           "metric_id": metric.get("metric_id", ""), **before.today, "said": result.strip(), "each_separate": "yes" if note.each else "",
+           "crossed": " ".join(note.crossed.split()) + (noted_by_hand.ONLY_THERE if note.only_there else ""), "condition": " ".join(note.where.split()), "happened": " ".join(note.happened.split())}
+    row["by"] = author.strip()
+    if raised := noted_by_hand.lifted(json.loads(noted_by_hand.joined(config, solution_id).get(impl, {}).get("tries") or "[]"), row):
+        check_lift(config, solution_id, raised, author, note.agreed_by)
+        row["agreed_by"] = ", ".join([author.strip(), *names_in(note.agreed_by)]) if names_in(note.agreed_by) else ""
+    if not noted_by_hand.any_noted(config):
+        say(f"before your first note: it is stored as plain text in {config.results} and copied into the generated pages, and git keeps it if you commit it")
+    append_row(config.results_path, row, False, noted_by_hand.COLUMNS)
+    say(f"noted {impl}: {result.strip()} on {day.isoformat()}" + (f", {said.strip()}" if said.strip() else "") + f". To take it back: `esoi attest {solution_id} --undo`")
+    if changed := total_changed(held, impl, read):
+        say(changed)
+    never = noted_by_hand.answers(config, solution_id).get("never", "")
+    if not note.crossed and not note.happened:
+        say(f"Did anything happen that must not{f' ({never})' if never else ''}? Repeat the command with --crossed \"WHAT\" if this way caused it, or --happened \"WHAT\" if you don't know.")
+    if note.crossed and not author.strip():
+        say("nobody is named as having raised this. Add --by NAME, and only that person, or all the owners together, can take it back")
+    if note.crossed and note.where:
+        place = " ".join(note.where.split())
+        say(f"this happened at {place}, and {impl} is ruled out {'only there' if note.only_there else 'everywhere for now'}. Is that right? To rule it out {'everywhere, repeat the command without' if note.only_there else f'only at {place}, repeat the command with'} --only-there")
+    if note.crossed:
+        say(f"{impl} is struck out{f' at {note.where.strip()}' if note.only_there else ''} for that. If {impl} didn't cause it and it only happened meanwhile, repeat the command with --happened in place of --crossed")
+    for line in noted_standing.report(config, solution_id, loaded):
+        say(line)
+    if len(noted_by_hand.joined(config, solution_id)) > 1:
+        say(f"choose: `esoi select --promote {solution_id}` shows them side by side; a person decides")
+    return row
+
+
+def confirm_words(config: Config, solution_id: str, name: str, reason: str, author: str = "", say: Callable[[str], None] = print) -> bool:
+    """Confirm that an alternative's results noted under the metric's older words still count under those of today. False when ``solution_id`` has no hand-noted results, so that
+    the attestation is one of code; ``AttestError`` when there is nothing to confirm or no reason."""
+    from esoi.optimization.leaderboard import noted_by_hand, noted_standing
+    from esoi.structure.intent_registry import registry
+    if not noted_by_hand.joined(config, solution_id):
+        return False
+    loaded = registry.load(config)
+    impl = alternative_named(loaded, solution_id, name)
+    if not reason.strip():
+        raise AttestError("say how it went with --result, or, to count results noted under the metric's older words, why they still count with --reason")
+    component, wrote = noted_by_hand.component_of(solution_id), 0
+    for one in noted_standing.comparison(config, solution_id, loaded).standings:
+        for what, old in dict.fromkeys(pair for t in one.aside if t.impl == impl for pair in noted_by_hand.changed_since(config, component, t, one.today).items()):
+            append_entry(path_of(config), {"date": date.today().isoformat(), "component": component, "impl": impl, "from_sha": covered_base(config, component, impl, noted_by_hand.digest(old)),
+                                           "through_sha": noted_by_hand.digest(one.today[what]), "author": (author or author_of(config)).strip(), "reason": " ".join(reason.split()), "files": ""})
+            wrote += 1
+            say(f"confirmed: the results of {impl} noted under “{old}” count under “{one.today[what]}”")
+    if not wrote:
+        raise AttestError(f"every result of {impl} already counts under the metric, vision and purpose of today; to note another, add --result")
+    for line in noted_standing.report(config, solution_id, loaded):
+        say(line)
+    return True
+
+
+def run_cli(config: Config, component: str, impl: str, reason: str, through: str = "", author: str = "", result: str = "", note: NoteWords = NoteWords(),
+            say: Callable[[str], None] = print, undo: bool = False) -> int:
+    """``esoi attest COMPONENT IMPL --reason TEXT [--through SHA] [--author NAME]``, or with ``--result`` how one try of an alternative went, or with ``--undo`` the last such note taken back: 0 when
+    recorded, 2 when refused."""
+    try:
+        if undo:
+            if result or reason or note != NoteWords(agreed_by=note.agreed_by):
+                raise AttestError("--undo takes back the last result noted for a solution; it goes with the solution, and at most one of its alternatives, and nothing else")
+            undo_last(config, component, impl, say, author, note.agreed_by)
+            return 0
+        if not impl:
+            raise AttestError("say which alternative it is about: `esoi attest SOLUTION ALTERNATIVE --result RESULT`")
+        if result:
+            note_result(config, component, impl, result, reason, author, note, say)
+            return 0
+        if note != NoteWords():
+            raise AttestError("--on, --crossed, --only-there, --happened, --each-separate, --where, --metric and which way is better go with --result, which says how it went")
+        if not confirm_words(config, component, impl, reason, author, say):
+            attest(config, component, impl, reason, through, author, say)
     except AttestError as exc:
         say(f"esoi attest: {exc}")
         return 2

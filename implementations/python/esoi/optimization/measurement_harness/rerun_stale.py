@@ -122,11 +122,14 @@ def run_arm(arm: StaleArm, why: str, policy: RerunPolicy, say: Callable[[str], N
         return "planned"
     score = importlib.import_module(f"{comp}.score")
     try:
-        run_component(comp, score.score_case, ["--impl", impl] + flags + (["--record"] if record else ["--keep-going"]), config,
+        summary, _ = run_component(comp, score.score_case, ["--impl", impl] + flags + (["--record"] if record else ["--keep-going"]), config,
                       lambda text: None, guards=False)
     except PendingNetwork as exc:   # offline: informs, records nothing, is not a failure
         say(f"{comp}/{impl}: {exc}")
         return "offline"
+        if run_guards.run_log.is_outage(summary):
+            say(f"{comp}/{impl}: ERROR, {summary['stopped']}: this looks like an outage, so it is no result; run it again")
+            return "failed"
     except RunError as exc:   # an arm that cannot start (an unknown variant key, a bad circumstance) fails once, loudly
         say(f"{comp}/{impl}: ERROR, {exc}")
         return "failed"

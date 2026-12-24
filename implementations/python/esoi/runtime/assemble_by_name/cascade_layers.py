@@ -26,6 +26,8 @@ def layers(assembler: Any, solution_id: str, name: Optional[str], cfg: AssemblyC
     if cfg.lock is not None:
         found += lock_layers(assembler, solution_id, available, cfg)
     found += default_layers(assembler, solution_id, available)
+    if not found and len(available) == 1:
+        found = [hierarchy.Layer("only implementation", available[0], "", "default", assembler.scope)]
     parent_default = next((layer.name for layer in found if layer.inherited), "")
     return hierarchy.Explanation(solution_id, tuple(found), parent_default)
 

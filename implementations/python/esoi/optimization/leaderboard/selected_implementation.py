@@ -1,9 +1,9 @@
 """The one answer to "which implementation is selected for this solution, and which one actually runs": ``selected_implementation(config, solution_id)``.
 
-Precedence, in this order: a recorded override of an owner (any implementation the specifications or the leaderboard list, with who and why), else the metric's leader (the recorded results), else the
-implementation the code declares (or the one the specifications record). ``runs`` is the implementation that executes when the solution is called: the selected one when the code declares it, else the
-first one the code declares, and ``note`` says so plainly. ``esoi select``, ``cascade``, ``leaderboard``, ``spec show``, ``next``, ``override`` and ``run`` all print what this returns and nothing else,
-so no two commands can name different selections."""
+``runs`` is what a call runs now, asked of the layers a call itself goes through (``what_a_call_runs``). ``id`` is what is selected: the specifications' ``selected`` (an owner's recorded override says
+who chose it and why), else what the code runs, else the arm the recorded results put first. The results never change the answer by themselves: an arm ahead of the selected one is ``prefers``, and
+``esoi select --promote`` makes it the selected one. ``arm`` is the measured arm that stands for the selected implementation in the results log. When a call can't run what is selected, ``note`` says why.
+``esoi select``, ``cascade``, ``leaderboard``, ``spec show``, ``next``, ``override`` and ``run`` all print what this returns, so no two commands can name different selections."""
 from __future__ import annotations
 
 import os
@@ -21,16 +21,84 @@ def code_names(config, solution_id: str) -> List[str]:
 
 
 def recorded_override(config, solution_id: str) -> Optional[Dict[str, str]]:
-    """The newest recorded override of the solution's selection: ``{id, by, why}``, or None."""
+    """The newest recorded override of the solution's selection that nobody lifted since: ``{id, by, why}``, or None."""
     from esoi.understanding.solution_consideration import knowledge
     found = None
     for item in sorted(knowledge.all_items(config), key=lambda i: str(i.get("claim", "")).rpartition(" @ ")[2]):
         kind, body = knowledge.event_of(item)
-        if kind == "override" and body.startswith(f"owner override on {solution_id}:"):
-            named = re.search(r"selected (\S+) over", body)
+        if kind == "override" and body.startswith(LIFTED.format(solution_id)):
+            found = None
+        elif kind == "override" and body.startswith(f"owner override on {solution_id}:"):
+            named = re.search(r"selected (\S+) over (?:the metric choice|\S+): (.*)", body)
             if named:
-                found = {"id": named.group(1), "by": str(item.get("perspective", "")), "why": body.rpartition(": ")[2].strip()}
+                found = {"id": named.group(1), "by": str(item.get("perspective", "")), "why": named.group(2).strip()}
     return found
+
+
+DIFFERS = "owner differs on"   # the record of an owner who chooses another way than the one a co-owner's override holds
+
+
+def differing(config, items: Optional[List[Any]] = None) -> Dict[str, Dict[str, Any]]:
+    """``{solution: {"holds": {id, by, why}, "others": [{id, by, why}]}}`` for each solution whose owners chose different ways and have not agreed. It ends when they choose the same way, when somebody
+    else than the one whose choice holds settles it with a new override, or when the override is lifted."""
+    from esoi.understanding.solution_consideration import knowledge
+    holds: Dict[str, Dict[str, str]] = {}
+    others: Dict[str, Dict[str, Dict[str, str]]] = {}
+    for item in sorted(knowledge.all_items(config) if items is None else items, key=lambda i: str(i.get("claim", "")).rpartition(" @ ")[2]):
+        kind, body = knowledge.event_of(item)
+        found = re.match(rf"(owner override on|{DIFFERS}) (\S+): selected (\S+) over (?:the metric choice|\S+): (.*)", body) if kind == "override" else None
+        by = str(item.get("perspective", "")).strip()
+        if kind == "override" and (lifted := re.match(LIFTED.format(r"(\S+)"), body)):
+            holds.pop(lifted.group(1), None)
+            others.pop(lifted.group(1), None)
+        elif found:
+            what, sid, chosen, why = found.groups()
+            said = {"id": chosen, "by": by, "why": why.strip()}
+            if what == DIFFERS:
+                others.setdefault(sid, {})[by.casefold()] = said
+                continue
+            if sid in holds and holds[sid]["by"].casefold() != by.casefold():
+                others.pop(sid, None)
+            holds[sid] = said
+    out = {}
+    for sid, found_here in others.items():
+        left = [o for o in found_here.values() if sid in holds and not same(o["id"], holds[sid]["id"]) and o["by"].casefold() != holds[sid]["by"].casefold()]
+        if left:
+            out[sid] = {"holds": holds[sid], "others": left}
+    return out
+
+
+def differing_in_words(found: Dict[str, Any]) -> str:
+    """Who chose what and why, in one line."""
+    held = found["holds"]
+    return "; ".join([f"{held['by']} chose {held['id']} (“{held['why']}”), which is in use"] + [f"{o['by']} chooses {o['id']} (“{o['why']}”)" for o in found["others"]])
+
+
+RESTART = "a program that is already running keeps what it loaded, so restart it to use this"   # each process settles its choices once (``selection_cascade``)
+
+LIFTED = "owner lifted the override on {}:"   # the record that ends an override: the results decide again
+
+
+def standing_override(config, solution_id: str, selected: str) -> Optional[Dict[str, str]]:
+    """The person's override that still holds: recorded, never lifted, and what the specifications select. Results only propose a switch while it does."""
+    found = recorded_override(config, solution_id)
+    return found if found and selected and same(found["id"], selected) and found["by"].strip().lower() != "ai" else None
+
+
+def same(one: str, other: str) -> bool:
+    """Whether two names mean one implementation: case, dashes and underscores don't count, as in a call."""
+    from esoi.runtime.implementation_selection.selection_registry import key
+    return key(one) == key(other)
+
+
+def what_a_call_runs(config, solution_id: str) -> Dict[str, str]:
+    """``{name, source, error}`` of a call of the solution made now, from the layers a call itself goes through: the implementation and what decided it, or why the call fails."""
+    from esoi.runtime.implementation_selection import selection_cascade, selection_registry
+    try:
+        found = selection_cascade.choose(solution_id, None, dict(os.environ, **{selection_registry.ROOT_ENV: str(config.root)}))
+        return {"name": found.name, "source": f"the {found.layer} layer: {found.source}", "error": ""}
+    except selection_registry.SelectionError as error:
+        return {"name": "", "source": "", "error": str(error)}
 
 
 def leader(config, row: Dict[str, str], loaded) -> Optional[str]:
@@ -39,10 +107,9 @@ def leader(config, row: Dict[str, str], loaded) -> Optional[str]:
         from esoi.optimization.leaderboard import results_log
         from esoi.structure.intent_registry.registry import harness_arms
         arms = harness_arms(config, row.get("metric_command", ""))
-        if not arms:
+        if not arms:   # no program measures it, and what people noted by hand is nobody's choice until a person makes it
             return None
-        component = arms[0][0]
-        latest = {i: rows[-1] for i, rows in results_log.all_results(config.results_path).get(component, {}).items()}
+        latest = {i: rows[-1] for i, rows in results_log.all_results(config.results_path).get(arms[0][0], {}).items()}
         share = {i: int(r.get("passed") or 0) / max(int(r.get("cases") or 1), 1) for i, r in latest.items()}
         if not share:
             return None
@@ -66,19 +133,24 @@ def selected_implementation(config, solution_id: str, loaded: Optional[Any] = No
     declared = code_names(config, solution_id)
     recorded = arm_selection.chosen_name(row, loaded)   # the name the specifications' `selected` cell stands for
     override = recorded_override(config, solution_id)
-    lead = leader(config, row, loaded)
+    arm = arm_selection.selected_arm(config, row, "", loaded)[1]   # the measured arm that stands for it in the results
+    lead = leader(config, row, loaded) or ""
+    ran = what_a_call_runs(config, solution_id) if declared else {"name": "", "source": "", "error": ""}
     by = why = ""
-    if override:
+    if override and (not recorded or same(recorded, override["id"])):   # a later promotion replaces an override
         chosen, source, by, why = override["id"], "override", override["by"], override["why"]
+    elif recorded:
+        chosen, source = recorded, "specifications"
+    elif ran["name"]:
+        chosen, source = ran["name"], "code"
     elif lead:
         chosen, source = lead, "metric"
-    elif len(declared) == 1:
-        chosen, source = declared[0], "code"
     else:
-        chosen, source = recorded or (declared[0] if declared else ""), "specifications" if recorded else "code"
-    runs = chosen if chosen in declared else (declared[0] if declared else "")
+        chosen, source = declared[0] if declared else "", "code"
+    runs = ran["name"]
+    prefers = lead if lead and not same(lead, chosen) and lead != arm else ""
     note, arm_file, stub = "", "", ""
-    if chosen and chosen != runs:
+    if chosen and not same(chosen, runs):
         from esoi.structure.intent_registry.registry import harness_arms
         arms = harness_arms(config, row.get("metric_command", ""))
         if arms:   # the code of a measured arm exists as a file even when the code does not declare it: never say there is no code for that
@@ -87,18 +159,37 @@ def selected_implementation(config, solution_id: str, loaded: Optional[Any] = No
             if arm_file and 'NotImplementedError("write the ' in candidate.read_text(encoding="utf-8"):   # the stub `esoi new implementation` wrote is not code yet
                 stub, arm_file = arm_file, ""
         if stub:
-            note = f"{chosen} has only a stub ({stub}), so the code runs {runs or 'nothing'} instead; write the stub's code"
+            note = f"{chosen} has only a stub ({stub}); write the stub's code"
+        elif arm_file and arm_selection.measures_the_package(config, arms[0][0], chosen):
+            note = f"{chosen} is the name the metric gives to measuring the package's own code"
         elif arm_file:
-            note = (f"{chosen} is code in {arm_file} (measured, not declared with `@implementation`), so a call to the solution runs {runs or 'nothing'} instead; declare it to make it run")
+            note = f"{chosen} is code in {arm_file} (measured, not declared with `@implementation`); declare it to make it run"
+        elif not declared and in_words(config, solution_id, chosen, loaded):
+            note = "described in words: people carry it out, so there is no code to run"
         else:
-            note = (f"{chosen} has no code declared, so the code runs {runs} instead" if runs else f"{chosen} has no code declared, so nothing runs; declare it with `@implementation` in the code")
-    return {"id": chosen, "source": source, "runs": runs, "note": note, "by": by, "why": why, "arm_file": arm_file, "stub": stub}
+            note = f"{chosen} has no code declared; declare it with `@implementation` in the code" if chosen not in declared else ""
+    return {"id": chosen, "source": source, "runs": runs, "note": note, "by": by, "why": why, "arm_file": arm_file, "stub": stub,
+            "arm": arm, "prefers": prefers, "leads": "yes" if lead and not prefers else "", "declared": declared[0] if declared else "", "decided": ran["source"], "error": ran["error"]}
+
+
+def in_words(config, solution_id: str, name: str, loaded) -> bool:
+    """Whether an alternative is something people do rather than code: it lists no code, and the project has none or its results are noted by hand."""
+    from esoi.optimization.leaderboard import noted_by_hand
+    from esoi.structure.intent_registry import artifacts
+    row = next((r for r in loaded.implementations if r.get("implementation_id") == f"{solution_id}:{name}"), None)
+    return row is not None and not artifacts.code_of(row).strip() and (not config.package_dir or bool(noted_by_hand.joined(config, solution_id)))
 
 
 def describe(found: Dict[str, str], solution_id: str) -> str:
     """The one line every command prints."""
     where = {"override": f"the owner's override ({found['by'] or 'a person'}: {found['why'] or 'reason not given'})", "metric": "the metric's leader", "code": "the code declares it", "specifications": "the specifications record it"}[found["source"]]
-    return (f"selected implementation of {solution_id}: {found['id'] or 'none'} (source: {where}; runs: {found['runs'] or 'nothing'}" + (f"; {found['note']}" if found["note"] else "") + ")")
+    if not found["id"]:
+        where = "nothing is chosen yet"
+    if found["runs"]:
+        now = f"a call runs {found['runs']} now" + (f", decided by {found['decided']}" if not same(found["runs"], found["id"]) else "")
+    else:
+        now = "a call fails now" if found["error"] else "no code to call"
+    return f"selected implementation of {solution_id}: {found['id'] or 'none'} ({now}; source: {where}" + (f"; {found['note']}" if found["note"] else "") + ")"
 
 
 def for_component(config, component: str, loaded: Optional[Any] = None) -> Optional[Dict[str, str]]:

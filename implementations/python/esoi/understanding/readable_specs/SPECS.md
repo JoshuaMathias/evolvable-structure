@@ -62,7 +62,7 @@
 
 ### readable-specs
 
-<!-- esoi-base: name=7f9386af approach=988d0dcd purpose=9c54bf6b description=7f090174 out_of_scope=7655b95d measures_of_success=8019a33d milestones=36ce09ed knowledge=3801c693 parameters=903ea500 inputs=41c40b0d outputs=2a7d337a effects=311cff84 usage_notes=ed760ffd application_question=8530b0dc problem_ids=cf013b23 ideal_ids=a138da57 metric_ids=4b757344 interface_name=47582fe0 implementations=035ba075 selected=d4c78d5b authoritative_metric_id=b174f121 milestones_sentence=24a8342d -->
+<!-- esoi-base: name=7f9386af approach=988d0dcd purpose=9c54bf6b description=7f090174 out_of_scope=7655b95d measures_of_success=8019a33d milestones=36ce09ed knowledge=3801c693 parameters=903ea500 inputs=41c40b0d outputs=2a7d337a effects=311cff84 usage_notes=ed760ffd application_question=8530b0dc problem_ids=cf013b23 ideal_ids=a138da57 metric_ids=4b757344 interface_name=47582fe0 implementations=035ba075 selected=d4c78d5b authoritative_metric_id=b174f121 milestones_sentence=24a8342d specializes=06474cab -->
 
 > Chosen now: [At a Glance, Full Specification below](#readable-specsat_a_glance) (it is the one selected and the metric determines it best, 2 of 4 cases).
 
@@ -127,6 +127,8 @@
 **Selected:** [at_a_glance](#readable-specsat_a_glance) (At a Glance, Full Specification below)
 
 **Authoritative metric id:** [metric-readme-glanceability](#metric-for-display-specifications-readably-readme-glanceability)
+
+**Specializes:** evolve-python-code
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -195,13 +197,11 @@
 
 ### Metric for Display specifications readably (readme-fidelity)
 
-<!-- esoi-base: purpose=f1684551 solution_ids=67269c86 measuring_solution_ids=554efb0d parameters=034c7773 command=608424bf parent_metric_ids=087b8f57 run_policy_ids=a8083038 -->
+<!-- esoi-base: purpose=f1684551 cascading_conditionals=44430ddd formula=0099c5fa solution_ids=67269c86 measuring_solution_ids=554efb0d parameters=034c7773 command=608424bf parent_metric_ids=087b8f57 run_policy_ids=a8083038 cascading_conditionals_instruction=c0aa9f1c -->
 
 **Metric id:** metric-readme-fidelity · **Measures:** [readable-specs](#readable-specs)
 
-> **Formula:** The share of cases passed: a case passes when a page equals what its specifications generate, or when a page made to differ is reported.
-
-**Formula:**
+**Formula:** [(measurement-harness, 1)]
 
 > **Measured by:**
 >
@@ -210,6 +210,10 @@
 **Purpose:** The share of cases passed: a case passes when a page equals what its specifications generate, or when a page made to differ is reported.
 
 **Cascading conditionals:**
+- idea [kind=idea | scale=specification-quality | tier=1]
+  - **Instruction:** Before anything is built, the intent owner, or an AI acting as them, reads the implementation's specification and answers how likely the implementation would keep every page equal to what its specifications generate, and how likely it would resolve each problem and bring about each ideal connected to the solution. Each answer is a level from Absent to Full.
+- cases [sample=full | real=no | gate=all-pass | tier=2]
+  - **Instruction:** A check with no cost in which pages generated from specifications, and pages made to differ from them, are compared with what the specifications generate now.
 
 **Solution ids:**
 - [readable-specs](#readable-specs) (Display specifications readably)
@@ -237,13 +241,11 @@
 
 ### Metric for Display specifications readably (readme-glanceability)
 
-<!-- esoi-base: purpose=2bfbf87c cascading_conditionals=9b0e1a89 expiration=7c69d389 solution_ids=67269c86 measuring_solution_ids=554efb0d parameters=8cd8c379 command=088e264f parent_metric_ids=14f44a54 run_policy_ids=a8083038 cascading_conditionals_instruction=9ff54e42 cascading_conditionals_rating=4003109a cascading_conditionals_pass=dbccbaa4 cascading_conditionals_when=064524ee -->
+<!-- esoi-base: purpose=2bfbf87c cascading_conditionals=9b0e1a89 formula=0099c5fa expiration=7c69d389 solution_ids=67269c86 measuring_solution_ids=554efb0d parameters=8cd8c379 command=088e264f parent_metric_ids=14f44a54 run_policy_ids=a8083038 cascading_conditionals_instruction=9ff54e42 cascading_conditionals_rating=4003109a cascading_conditionals_pass=dbccbaa4 cascading_conditionals_when=064524ee -->
 
 **Metric id:** metric-readme-glanceability · **Measures:** [readable-specs](#readable-specs)
 
-> **Formula:** The average, over all intents evaluated, of how much of what an intent is, how its solutions fit together and where to go next a first-time reader gains from its page at first sight.
-
-**Formula:**
+**Formula:** [(measurement-harness, 1)]
 
 > **Measured by:**
 >

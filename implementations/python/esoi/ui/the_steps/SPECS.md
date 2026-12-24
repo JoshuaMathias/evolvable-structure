@@ -64,7 +64,7 @@
 
 ### the-steps
 
-<!-- esoi-base: name=55b86b06 approach=c98bc988 purpose=c342a2b5 description=bb772742 out_of_scope=22f2d60d measures_of_success=c1949ea3 milestones=13bcffd4 knowledge=e00c0c64 parameters=7ebc3661 inputs=90664407 outputs=d6cb1b5b effects=93708b94 usage_notes=a849414b application_question=53a3aced problem_ids=ec698463 ideal_ids=c97a8476 metric_ids=847a20fa interface_name=ff63a2fe implementations=e3c582ba selected=bdc9407c authoritative_metric_id=847a20fa milestones_sentence=81ddfc06 -->
+<!-- esoi-base: name=55b86b06 approach=c98bc988 purpose=c342a2b5 description=bb772742 out_of_scope=22f2d60d measures_of_success=c1949ea3 milestones=13bcffd4 knowledge=e00c0c64 parameters=7ebc3661 inputs=90664407 outputs=d6cb1b5b effects=93708b94 usage_notes=a849414b application_question=53a3aced problem_ids=ec698463 ideal_ids=c97a8476 metric_ids=847a20fa interface_name=ff63a2fe implementations=e3c582ba selected=bdc9407c authoritative_metric_id=847a20fa milestones_sentence=81ddfc06 specializes=5048992d -->
 
 > Chosen now: [Complete Ordered Steps](#the-stepsesoi-steps) (it is the one selected).
 
@@ -125,6 +125,8 @@
 **Selected:** [esoi-steps](#the-stepsesoi-steps) (Complete Ordered Steps)
 
 **Authoritative metric id:** [metric-steps-followed](#metric-for-follow-application-steps)
+
+**Specializes:** evolve-way-of-working
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -206,13 +208,11 @@
 
 ### Metric for Follow application steps
 
-<!-- esoi-base: purpose=eb4a4c12 cascading_conditionals=d798e2e6 expiration=f3dd7954 solution_ids=3def7e2c measuring_solution_ids=07820649 parent_metric_ids=51b8749b cascading_conditionals_instruction=e84b9e72 cascading_conditionals_rating=a8799cf2 cascading_conditionals_pass=225f40f9 cascading_conditionals_when=9b4b6df6 -->
+<!-- esoi-base: purpose=eb4a4c12 cascading_conditionals=d798e2e6 formula=b520127e expiration=f3dd7954 solution_ids=3def7e2c measuring_solution_ids=07820649 parent_metric_ids=51b8749b cascading_conditionals_instruction=e84b9e72 cascading_conditionals_rating=a8799cf2 cascading_conditionals_pass=225f40f9 cascading_conditionals_when=9b4b6df6 -->
 
 **Metric id:** metric-steps-followed · **Measures:** [the-steps](#the-steps)
 
-> **Formula:** The average share of an order's steps that those applying ESOI complete without asking what comes next and without omitting one silently, over all trials evaluated.
-
-**Formula:**
+**Formula:** [(measure-steps-followed, 1)]
 
 > **Measured by:**
 >

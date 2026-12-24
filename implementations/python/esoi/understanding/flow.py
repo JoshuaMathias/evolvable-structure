@@ -1,10 +1,11 @@
-"""The flow of Understanding: how ESOI reaches the people and agents who apply it. It calls the one-line entry of each part in the order the work happens."""
+"""The flows of Understanding: how a set of specifications is settled with its owner (``esoi run-flow understanding``), and how ESOI reaches the people and agents who apply it. It calls the one-line entry of each part in the order the work happens."""
 from dataclasses import dataclass
 from typing import Any, Dict
 
 from esoi.runtime.assemble_by_name.lazy_need import Lazy
 from esoi.structure.intent_registry import intents
 from esoi.runtime.implementation_selection.declare import implementation
+from esoi.runtime.run_a_solution_flow.flow_function import ask_model, ask_person, call, flow
 from esoi.understanding.interface import Understanding
 from esoi.understanding.esoi_for_ai.interface import EsoiForAi
 from esoi.understanding.readable_specs.interface import ReadableSpecs
@@ -43,6 +44,7 @@ class UnderstandingFlow:
                 "specification-writing": self.specification_writing.describe(project),
                 "apply-solution": {"problems": len(self.apply_solution.problems(project))},
             }
+            report["intent_specification"] = report["readable-specs"]   # the specification as it stands, as a page to read
             from esoi.structure.intent_registry.registry import load_project
             from esoi.understanding.spec_search import spec_index, spec_search
             config, _ = load_project(project)
@@ -51,3 +53,23 @@ class UnderstandingFlow:
             from esoi.understanding.solution_consideration.fan_out import consider_solution
             report["solution-consideration"] = {"chars": consider_solution(project)["chars"]}
             return report
+
+
+@flow("understanding")
+def settle_specifications(suggestions=(), problems=(), source_material="", solution_coherence="", intent=""):
+    """From many suggestions to the set of specifications to keep. What a model judges, a person is asked when no model is set."""
+    traced = ask_model("For each suggestion, name the problem of the intent that it answers (by id). A suggestion that answers no problem is marked none and is cut.",
+                       {"suggestions": suggestions, "problems": problems})
+    grouped = ask_model("Group the suggestions that remain by purpose: one group for each thing they are for.", traced)
+    best = ask_model("Definition-of-best test for each group: say what 'best' means for each member. The same best means the members are merged into one; a different best means they "
+                     "stay separate.", grouped)
+    survivors = ask_model("Extend-before-adding test for each survivor, three parts: (1) it has a distinct purpose from every existing specification, (2) there are competing alternatives "
+                          "for how to carry it out, (3) it lasts beyond the present situation. A survivor that fails a part extends an existing specification instead of being added.", best)
+    coherence = ask_model("Lay the survivors against the intent's solution-coherence paragraph. A gap is a missing link between what the paragraph says and a survivor; a surplus is a "
+                          "survivor the paragraph does not reach.", {"survivors": survivors, "solution_coherence": solution_coherence})
+    coverage = call("measure-perspective-coverage", {"survivors": survivors, "intent": intent})
+    settled = ask_model("Settle every tie between a suggestion and the person's own words in the source material in favour of the person's own words, over AI suggestions.",
+                        {"survivors": survivors, "source_material": source_material, "coverage": coverage})
+    decided = ask_person("Keep, cut, merge or reword each survivor? The set is the owner's to decide.", show={"set": settled, "gaps_and_surplus": coherence},
+                         choices={"kept": "the set is right as shown", "revise": "change it, then run again"})
+    return {"set": settled, "decided": decided}

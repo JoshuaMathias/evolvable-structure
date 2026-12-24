@@ -29,7 +29,7 @@ Editing `circumstances.csv` makes the derived rows stale: the run's per-case row
 ## An example
 
 The first block makes a repository whose two arms are right on opposite halves of eight cases, with two circumstances on the size
-of a case. `live` is the baseline: nothing added.
+of a case. `plain` is the baseline: nothing added.
 
 ```python
 import csv
@@ -43,8 +43,9 @@ from esoi import config as config_module, harness, scaffold
 root = Path(tempfile.mkdtemp()) / "demo"
 scaffold.init(root, "demo_pkg", say=lambda text: None)
 component = root / "evaluation" / "components" / "greet_a_person"
+(component / "impls").mkdir(exist_ok=True)
 build = 'def build(meter, **params):\n    def run(kind, args):\n        n = args["n"]\n        return {"n": n if n %s params.get("cut", 5) else -1}\n    return run\n'
-(component / "impls" / "live.py").write_text('"""Nothing added, the harness as it is."""\n' + build % "<=")   # right for small n
+(component / "impls" / "plain.py").write_text('"""Nothing added, the harness as it is."""\n' + build % "<=")   # right for small n
 (component / "impls" / "alt.py").write_text(build % ">")     # right for large n
 (component / "cases.json").write_text(json.dumps([
     {"id": f"c{n}", "kind": "k", "size": n, "heldout": n in (3, 7), "args": {"n": n}, "expect": {"eq": {"n": n}}} for n in range(1, 9)]))
@@ -60,14 +61,14 @@ The second block measures both arms, once each. `alt@cut=5` is a variant: `alt` 
 one derived row per circumstance.
 
 ```python
-for arm in ("live", "alt@cut=5"):
+for arm in ("plain", "alt@cut=5"):
     harness.run_component("greet_a_person", score, ["--impl", arm, "--record"], config, lambda text: None)
 rows = [(r["impl"], r["sample"] or "full", f"{r['passed']}/{r['cases']}") for r in csv.DictReader(config.results_path.open())]
 print([row for row in rows if row[0] == "alt@cut=5"])
 # [('alt@cut=5', 'full', '3/8'), ('alt@cut=5', 'slice:big', '3/3'), ('alt@cut=5', 'slice:small', '0/5')]
 ```
 
-On the full set `live` (5/8) is ahead of `alt@cut=5` (3/8), a best guess that is not yet significant, and the slice rows stay out of that verdict (so does a run of named cases
+On the full set `plain` (5/8) is ahead of `alt@cut=5` (3/8), a best guess that is not yet significant, and the slice rows stay out of that verdict (so does a run of named cases
 recorded with `--only`; an arm recorded only on named cases is listed as `not comparable: named cases only`, never skipped).
 
 ## Reading a slice verdict
@@ -77,13 +78,13 @@ recorded with `--only`; an arm recorded only on named cases is listed as `not co
 ```python
 from esoi import leaderboard
 
-verdicts = leaderboard.slice_verdicts("greet_a_person", "live", leaderboard.slice_results(config.results_path))
+verdicts = leaderboard.slice_verdicts("greet_a_person", "plain", leaderboard.slice_results(config.results_path))
 print([(cid, label) for cid, label, _ in verdicts])
 # [('big', 'TIE'), ('small', 'WIN')]
 ```
 
 Read `big TIE` as a lead, not a result: in the big circumstance `alt@cut=5` passed 3 of 3 against 0 of 3, which an exact test
-puts at p = 0.05, not below it, so `live` stays and the verdict says more cases would settle it. A slice verdict is a PROPOSAL for a
+puts at p = 0.05, not below it, so `plain` stays and the verdict says more cases would settle it. A slice verdict is a PROPOSAL for a
 person, nothing is selected by it, and the test sees only the slice's cases, so a person weighs the slice's size, its held-out cases
 and how many circumstances were looked at.
 
@@ -92,7 +93,7 @@ and how many circumstances were looked at.
 An add-on is only justified by measured marginal value over the baseline "none: provider-native plus the harness as is" in the
 circumstance it serves. The baseline is the incumbent and ties go to it, and a gain must be significant on the slice's own cases.
 
-So pass the baseline arm as the incumbent to `slice_verdicts` (above, `live`): the add-on has to beat it inside the circumstance
+So pass the baseline arm as the incumbent to `slice_verdicts` (above, `plain`): the add-on has to beat it inside the circumstance
 it serves, under the same `run_filter`, and a TIE is the baseline keeping its place.
 
 ## Designed, not built

@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Dict, List, Tuple
 
 from esoi.optimization.leaderboard.results_log import Row
+from esoi.structure.intent_registry import project_code
 
 
 def cases_files(component: str, eval_dir: Path) -> List[Path]:
@@ -25,7 +26,7 @@ def publish_case_sources(component: str, eval_dir: Path) -> None:
     ``publish()``; without the call here only a run (which loads the cases) would publish, so a run recorded with the dataset
     and a check made without running would hash different cases for the same case set."""
     hook = Path(eval_dir) / component / "case_sources.py"
-    if not hook.is_file():
+    if not hook.is_file() or project_code.withhold(f"case_sources.py of {component}"):
         return
     entry = str(Path(eval_dir).resolve())
     if entry not in sys.path:

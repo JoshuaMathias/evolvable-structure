@@ -63,7 +63,7 @@
 
 ### approach-choice
 
-<!-- esoi-base: name=35a8e0a9 approach=29f4810b purpose=27bf3959 description=41f52852 out_of_scope=2f23c633 measures_of_success=10cea0ce milestones=aac57d78 limitations=485d2fa7 knowledge=2024c5b7 parameters=56af4866 inputs=f272cfec outputs=6595bd6c effects=bfef5465 usage_notes=85921bd1 application_question=085b63df problem_ids=e63712f9 ideal_ids=d91731aa metric_ids=05544357 implementations=8047af4f selected=8047af4f parent_problem_ids=aae851f8 authoritative_metric_id=05544357 milestones_sentence=0e6fd1b1 -->
+<!-- esoi-base: name=35a8e0a9 approach=29f4810b purpose=27bf3959 description=41f52852 out_of_scope=2f23c633 measures_of_success=10cea0ce milestones=aac57d78 limitations=485d2fa7 knowledge=2024c5b7 parameters=56af4866 inputs=f272cfec outputs=6595bd6c effects=bfef5465 usage_notes=85921bd1 application_question=085b63df problem_ids=e63712f9 ideal_ids=d91731aa metric_ids=05544357 implementations=8047af4f selected=8047af4f parent_problem_ids=aae851f8 authoritative_metric_id=05544357 milestones_sentence=0e6fd1b1 specializes=5048992d -->
 
 > Chosen now: [Foundation Scales and Forecast](#approach-choicefoundation-scales) (it is the one selected).
 
@@ -127,6 +127,8 @@
 
 **Authoritative metric id:** [metric-approach-choice](#metric-for-choose-approaches-by-likelihood)
 
+**Specializes:** evolve-way-of-working
+
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Interface name, Parent ideal ids, Governs metric ids.
@@ -160,13 +162,11 @@
 
 ### Metric for Choose approaches by likelihood
 
-<!-- esoi-base: purpose=9ec20e7d cascading_conditionals=ae19cc0e expiration=06b6c403 solution_ids=496cfc30 measuring_solution_ids=1b0fa851 cascading_conditionals_instruction=205e06ca cascading_conditionals_pass=9668256d cascading_conditionals_when=149b14c3 parameters=27eed191 -->
+<!-- esoi-base: purpose=9ec20e7d cascading_conditionals=ae19cc0e formula=06f42836 expiration=06b6c403 solution_ids=496cfc30 measuring_solution_ids=1b0fa851 cascading_conditionals_instruction=205e06ca cascading_conditionals_pass=9668256d cascading_conditionals_when=149b14c3 parameters=27eed191 -->
 
 **Metric id:** metric-approach-choice · **Measures:** [approach-choice](#approach-choice)
 
-> **Formula:** Before outcomes, the rating quality of the approach-choice scale and of each application's scale; once outcomes are recorded, calibration: the share fulfilled among approaches forecast at each leve...
-
-**Formula:**
+**Formula:** [(measure-rating-quality, 0.5), (measure-likelihood-calibration, 0.5)]
 
 > **Measured by:**
 >

@@ -4,13 +4,16 @@ The rule is pragmatic and statistical. The authoritative metric is the pass rate
 ``[balance.<component>]``. By default the arm with the highest result on it at the latest comparable stage wins, significant or
 not; the verdict states whether the lead is significant (McNemar for pass or fail per case, an exact sign test on paired balanced
 scores, Holm-adjusted across the rivals at ``alpha`` 0.05 spent by the look the claim is, ``stats.spending_alpha``) or "best guess, not yet significant".
-Without per-case rows, aggregate pass counts on the same cases and sample get Fisher's exact two-sided test. With
+The case is the unit of evidence: repeated runs of a case are aggregated within it and never add to the number of cases. Without per-case
+rows, aggregate pass counts on the same cases and sample get Fisher's exact two-sided test, and the verdict says it is unpaired. ``pair_tests`` is the one
+procedure, which the lead a cascade stage requires (``lead_requirement``) uses too. With
 ``[selection] holdout = F`` the leader is chosen on the selection part and every claim is computed on the held-out part alone.
 Exactly equal estimates keep the selected arm. A project (``[switching]``) or a solution (``[switching.<solution id>]``) may opt
 into a stricter policy (``esoi.optimization.leaderboard.switching_policy``)."""
 from __future__ import annotations
 
-from dataclasses import dataclass
+import json
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -69,18 +72,36 @@ def same_cases(a: Optional[Dict[str, Any]], b: Optional[Dict[str, Any]]) -> bool
     return a is not None and b is not None and a.keys() == b.keys()
 
 
+def case_runs(per_case: Optional[List[Row]], row: Row) -> Optional[Dict[str, str]]:
+    """``{case id: its outcomes, oldest first, "1" or "0" for each run}`` of a result, or ``None`` when they are not kept. The case is the unit of
+    evidence, so repeated runs of one case are kept together under it: a pool carries them (``case_runs``, from the log of runs, ``stage_standings.with_case_runs``);
+    any other result, and a pool whose earlier runs are not kept, has the one outcome per case of the run the per-case log holds."""
+    if row.get("case_runs"):
+        found = json.loads(row["case_runs"])
+        return {c: o for c, o in found.items() if stats.in_heldout(c, float(row.get("split") or 0)) == (part_of(row) == "heldout")} if part_of(row) else found
+    single = case_outcomes(per_case, row)
+    return None if single is None else {c: "1" if ok else "0" for c, ok in single.items()}
+
+
 def disagreements(per_case: Optional[List[Row]], own: Row, rival: Row) -> Optional[Tuple[int, int, int, str]]:
-    """``(cases the rival is ahead on, cases the selected arm is ahead on, shared cases, test name)`` from per-case rows of exactly
-    these two runs, or ``None``. Pass or fail per case uses McNemar's exact test; a balanced-score metric compares the scores of
-    each case with the exact sign test (cases with equal scores are left out)."""
-    balanced = uses_balanced(own, rival)
-    read = case_numbers if balanced else case_outcomes
-    a, b = read(per_case, own), read(per_case, rival)
+    """``(cases the rival is ahead on, cases the selected arm is ahead on, shared cases, test name)`` from the per-case outcomes of these two
+    results, or ``None``. Pass or fail per case uses McNemar's exact test; a balanced-score metric compares the scores of each case with the exact
+    sign test (cases with equal scores are left out). Repeated runs of a case are one case: its pass rates over the same number of runs of each arm (the
+    newest ones, since one run against several would favour an arm by the number of its runs) are compared, and each case counts once however often it was run."""
+    if uses_balanced(own, rival):
+        a, b = case_numbers(per_case, own), case_numbers(per_case, rival)
+        if not same_cases(a, b):
+            return None
+        return (sum(round(b[c] - a[c], 9) > 0 for c in a), sum(round(b[c] - a[c], 9) < 0 for c in a), len(a), "exact sign test on per-case balanced scores")
+    a, b = case_runs(per_case, own), case_runs(per_case, rival)
     if not same_cases(a, b):
         return None
-    if balanced:
-        return (sum(round(b[c] - a[c], 9) > 0 for c in a), sum(round(b[c] - a[c], 9) < 0 for c in a), len(a), "exact sign test on per-case balanced scores")
-    return (sum(b[c] and not a[c] for c in a), sum(a[c] and not b[c] for c in a), len(a), "exact McNemar test")
+    ahead = behind = most = 0
+    for case in a:
+        runs = min(len(a[case]), len(b[case]))
+        mine, theirs = a[case][-runs:].count("1"), b[case][-runs:].count("1")
+        ahead, behind, most = ahead + (theirs > mine), behind + (mine > theirs), max(most, runs)
+    return (ahead, behind, len(a), "exact McNemar test" if most < 2 else f"exact sign test on each case's pass rate over {most} runs")
 
 
 def has_balanced(own: Row, rival: Row) -> bool:
@@ -88,11 +109,50 @@ def has_balanced(own: Row, rival: Row) -> bool:
     return bool(str(own.get("balanced") or rival.get("balanced") or "").strip())
 
 
+def runs_of(row: Row) -> int:
+    """How many runs a result pools (1 for a single run)."""
+    return max(int(float(row.get("runs") or 1)), 1)
+
+
 def pass_counts(row: Row) -> Tuple[int, int]:
-    """``(passed, cases)`` of a row; a pool of repeated runs (``stage_standings.pooled_row``) counts every run's cases."""
-    if int(float(row.get("runs") or 0)) > 1:
-        return int(float(row["passed_total"])), int(float(row["cases_total"]))
+    """``(passed, cases)`` of a result, each case counted once: a pool of repeated runs (``stage_standings.pooled_row``) has the mean passes of a run, since
+    running the same cases again adds no case."""
+    if runs_of(row) > 1:
+        return round(int(float(row["passed_total"])) / runs_of(row)), round(int(float(row["cases_total"])) / runs_of(row))
     return int(float(row["passed"])), int(float(row["cases"]))
+
+
+def interval_label(row: Row) -> str:
+    """`` (95% 0.38 to 0.96)``: the Wilson interval of the pass rate, each case counted once, or blank when the row has no usable counts."""
+    try:
+        low, high = stats.wilson_interval(*pass_counts(row))
+    except (KeyError, ValueError):
+        return ""
+    return f" (95% {low:.2f} to {high:.2f})"
+
+
+def figures_of(first: Row, second: Row) -> str:
+    """Both results on the metric with the 95% Wilson interval of a pass rate (each case counted once), and their difference."""
+    def shown(row: Row) -> str:
+        return f"{row['impl']} {pass_rate(row):.3g}" + ("" if uses_balanced(row, row) else interval_label(row))
+    return f"{shown(first)} against {shown(second)}, difference {pass_rate(first) - pass_rate(second):+.3g}"
+
+
+@dataclass(frozen=True)
+class PairTest:
+    """The exact test of one pair of results on the same cases: the one procedure behind every significance claim (``pair_tests``)."""
+    p: float             # two-sided and Holm-adjusted across the pairs asked about together
+    alpha: float         # the share of the significance level this look may spend (``stats.spending_alpha``)
+    toward: int          # 1 when the cases favour the rival, -1 the selected arm, 0 neither
+    differ: int          # cases where the two differ (0 when the test is unpaired)
+    shared: int
+    test: str
+    counted: str
+    paired: bool
+
+    def shows(self, toward: int) -> bool:
+        """Whether the test shows the rival (1) or the selected arm (-1) better: the cases must favour that arm, not only differ."""
+        return self.p < self.alpha and self.toward == toward
 
 
 def aggregate_counts(own: Row, rival: Row) -> Optional[Tuple[int, int, int, int]]:
@@ -122,22 +182,28 @@ def decisions(rows: Rows, selected: str, eval_dir: Optional[Path] = None, histor
     pairs = rival_pairs(rows, selected, eval_dir, history)[0]
     if policy.holdout:   # claims rest on the held-out part alone; a pair with no per-case rows has no held-out part and is a best guess on its whole set
         pairs = [held_out_pair(per_case, own, rival, policy.holdout) for own, rival in pairs]
-    tested = [exact_test_of(per_case, own, rival, selected, policy) for own, rival in pairs]   # (own, rival, p rival better, p selected better, differ, shared, test, evidence)
-    better = iter(stats.holm([t[2] for t in tested if t[2] is not None]))
-    worse = iter(stats.holm([t[3] for t in tested if t[3] is not None]))
     out: List[Decision] = []
-    for own, rival, raw, _, differ, shared, test, counted in tested:
-        if raw is None:
-            out.append(untested_decision(own, rival, selected, policy))
-            continue
-        p, q = next(better), next(worse)
-        looks = looks_between(history, selected, rival["impl"], own.get("cases_sha", ""))
-        alpha = stats.spending_alpha(policy.alpha, looks)
-        if looks > 1:
-            counted += f"; look {looks}, alpha {alpha:.3g}"
-        decision = tested_decision(own, rival, selected, policy, (p, q, alpha), (differ, shared, test, counted))
-        decision.p_incumbent = q
+    for (own, rival), test in zip(pairs, pair_tests(pairs, per_case, history, policy)):
+        decision = untested_decision(own, rival, selected, policy) if test is None else tested_decision(own, rival, selected, policy, test)
+        decision.p_incumbent = None if test is None else test.p
         out.append(decision)
+    return out
+
+
+def pair_tests(pairs: List[Tuple[Row, Row]], per_case: Optional[List[Row]], history: Optional[Dict[str, List[Row]]], policy: Policy) -> List[Optional[PairTest]]:
+    """The test of each ``(selected row, rival row)`` pair, or ``None`` where none is possible. This is the one decision procedure: the leaderboard's verdicts
+    (``decisions``) and the lead a cascade stage requires (``lead_requirement``) both use it. Each p is two-sided and exact, paired by case where the
+    outcomes of both arms are kept, Holm-adjusted across the pairs, and compared with the share of alpha the pair's look may spend."""
+    found = [exact_test_of(per_case, own, rival, policy) for own, rival in pairs]
+    adjusted = iter(stats.holm([t.p for t in found if t is not None]))
+    out: List[Optional[PairTest]] = []
+    for (own, rival), test in zip(pairs, found):
+        if test is None:
+            out.append(None)
+            continue
+        looks = looks_between(history, own["impl"], rival["impl"], own.get("cases_sha", ""))
+        alpha = stats.spending_alpha(policy.alpha, looks)
+        out.append(replace(test, p=next(adjusted), alpha=alpha, counted=test.counted + (f"; look {looks}, alpha {alpha:.3g}" if looks > 1 else "")))
     return out
 
 
@@ -147,28 +213,31 @@ def held_out_pair(per_case: Optional[List[Row]], own: Row, rival: Row, holdout: 
     return (a, b) if a is not None and b is not None else (own, rival)
 
 
-def exact_test_of(per_case: Optional[List[Row]], own: Row, rival: Row, selected: str, policy: Policy) -> tuple:
-    """The exact test of one pair: paired when per-case rows exist, else Fisher on the pass counts, else no test (p values None)."""
-    pooled = int(float(own.get("runs") or 0)) > 1 or int(float(rival.get("runs") or 0)) > 1   # a pool has no one run's per-case rows to pair
-    found = disagreements(per_case, own, rival) if not pooled and (not policy.holdout or part_of(own)) else None
+def exact_test_of(per_case: Optional[List[Row]], own: Row, rival: Row, policy: Policy) -> Optional[PairTest]:
+    """The exact test of one pair before any correction: paired when the outcomes of the same cases are kept for both, else Fisher on the pass counts (which
+    says it is unpaired), else ``None``."""
+    found = disagreements(per_case, own, rival) if not policy.holdout or part_of(own) else None
     if found is not None:
         ahead, behind, shared, test = found
         two = stats.mcnemar_exact(ahead, behind)   # two-sided: a direction picked from the data is not tested one-sided
-        return (own, rival, two, two, ahead + behind, shared, test.replace("exact", "two-sided exact"), f"{ahead + behind} of {shared} cases disagree")
+        most = max(runs_of(own), runs_of(rival))
+        newest = f", counting the newest of up to {most} runs of a case" if most > 1 and "runs" not in test else ""
+        return PairTest(two, policy.alpha, (ahead > behind) - (ahead < behind), ahead + behind, shared, test.replace("exact", "two-sided exact"),
+                        f"{ahead + behind} of {shared} cases disagree{newest}", True)
     agg = aggregate_counts(own, rival) if not policy.holdout else None
     if agg is None:
-        return (own, rival, None, None, 0, 0, "", "")
+        return None
     xr, nr, xo, no = agg
-    two = stats.fisher_exact_two_sided(xr, nr, xo, no)
-    return (own, rival, two, two, 0, min(nr, no), "two-sided exact Fisher test on the pass counts (no per-case rows)",
-            f"{rival['impl']} passed {xr} of {nr}, {selected} {xo} of {no}")
+    return PairTest(stats.fisher_exact_two_sided(xr, nr, xo, no), policy.alpha, (xr * no > xo * nr) - (xr * no < xo * nr), 0, min(nr, no),
+                    "two-sided exact Fisher test on the pass counts (unpaired: per-case outcomes are not kept for both)",
+                    f"{rival['impl']} passed {xr} of {nr}, {own['impl']} {xo} of {no}", False)
 
 
 def untested_decision(own: Row, rival: Row, selected: str, policy: Policy) -> Decision:
     """No test is possible: the point estimates decide, labelled a best guess."""
     name = rival["impl"]
     mine, theirs = estimate(own), estimate(rival)
-    figures = f"{name} {pass_rate(rival):.3g} against {selected} {pass_rate(own):.3g}"
+    figures = figures_of(rival, own)
     note = f"best guess, not yet significant: {figures} on the point estimate; no case counts or per-case rows allow a test"
     if theirs > mine and policy.require_significance:
         return Decision(name, "rival", "best guess", note + f"; the {policy.source('require_significance')} requires significance, so {selected} stays", own, rival)
@@ -188,30 +257,27 @@ def lead_not_shown_reason(policy: Policy, enough: bool, shared: int, p: float) -
     return f"the {policy.source('require_significance')} requires a significant lead"
 
 
-def tested_decision(own: Row, rival: Row, selected: str, policy: Policy, levels: Tuple[float, float, float], detail: Tuple[int, int, str, str]) -> Decision:
-    """The decision for a pair that has a test: ``levels`` are (p rival better, p selected better, alpha), ``detail`` (differ, shared, test, evidence)."""
-    p, q, alpha = levels
-    differ, shared, test, counted = detail
+def tested_decision(own: Row, rival: Row, selected: str, policy: Policy, found: PairTest) -> Decision:
+    """The decision for a pair that has a test (``found``)."""
     name = rival["impl"]
     mine, theirs = estimate(own), estimate(rival)
-    figures = f"{name} {pass_rate(rival):.3g} against {selected} {pass_rate(own):.3g}"
-    args = (own, rival, p, differ, shared)
-    enough = shared >= policy.min_cases
-    if theirs > mine and p < alpha and enough:
-        return Decision(name, "rival", "significance", f"{name} is better than {selected} ({test}, Holm-adjusted p={p:.3g}, {counted})",
-                        *args, switch=True, significant=True)
+    figures = figures_of(rival, own)
+    tested = f"{found.test}, Holm-adjusted p={found.p:.3g}, {found.counted}"
+    args = (own, rival, found.p, found.differ, found.shared)
+    enough = found.shared >= policy.min_cases
+    if theirs > mine and found.shows(1) and enough:
+        return Decision(name, "rival", "significance", f"{name} is better than {selected} ({figures}; {tested})", *args, switch=True, significant=True)
     if theirs > mine and not policy.require_significance:
-        lead = f"{name} leads {selected} ({figures}; {test}, Holm-adjusted p={p:.3g}, {counted})"
-        why = f"; {policy.source('min_cases')} asks for {policy.min_cases} shared cases and there are {shared}" if not enough else ""
-        return Decision(name, "rival", "significance", f"best guess, not yet significant: {lead}; more cases would settle it{why}", *args, switch=True)
+        why = f"; {policy.source('min_cases')} asks for {policy.min_cases} shared cases and there are {found.shared}" if not enough else ""
+        return Decision(name, "rival", "significance", f"best guess, not yet significant: {name} leads {selected} ({figures}; {tested}); more cases would settle it{why}",
+                        *args, switch=True)
     if theirs > mine:
-        return Decision(name, "tie", "significance", f"{name} is not shown better than {selected} (p={p:.3g}, {counted}); more cases "
-                        f"would settle it: {lead_not_shown_reason(policy, enough, shared, p)}, so {selected} stays", *args)
-    if q < alpha:
-        return Decision(name, "incumbent", "significance", f"{selected} is better than {name} ({test}, Holm-adjusted p={q:.3g}, {counted})", *args, significant=True)
+        return Decision(name, "tie", "significance", f"{name} is not shown better than {selected} (p={found.p:.3g}, {found.counted}); more cases "
+                        f"would settle it: {lead_not_shown_reason(policy, enough, found.shared, found.p)}, so {selected} stays ({figures})", *args)
+    if mine > theirs and found.shows(-1):
+        return Decision(name, "incumbent", "significance", f"{selected} is better than {name} ({figures}; {tested})", *args, significant=True)
     if mine > theirs:
-        return Decision(name, "incumbent", "significance", f"{selected} leads {name} ({figures}; best guess, not yet significant, {test}, "
-                        f"Holm-adjusted p={q:.3g}, {counted})", *args)
+        return Decision(name, "incumbent", "significance", f"{selected} leads {name} ({figures}; best guess, not yet significant, {tested})", *args)
     return Decision(name, "tie", "significance", f"{name} is exactly equal to {selected} on the metric ({figures}), so {selected} stays", *args)
 
 

@@ -13,7 +13,7 @@ carries these lines (the rest of the file is read only by someone who needs the 
     **Check:** rated:evaluation/screens => A changed screen goes in with a current passing rating of its pictures.
 
 Tags name the risk a standard mitigates (the skill's R1 to R4 style risks, here the risk of low quality code), so a tag
-is a handle on a problem the repository's specifications define, never a topic. Navigation is by tag and path: ``for_file``
+is a handle on a problem the repository's specifications define. Navigation is by tag and path: ``for_file``
 returns only the rules whose paths match the file being edited, so an author sees three lines instead of a standards
 index. Running the ``Check:`` lines on a commit is ``esoi.understanding.spec_search.standards_check``; this module is
 the one command-line front for ``for-task``, ``for-file``, ``lint``, ``measure``, ``compare``, ``train``, ``check-staged``,
@@ -25,7 +25,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Dict, List, Optional, Set, Tuple
+from typing import Dict, List, Mapping, Optional, Sequence, Set, Tuple
 
 STANDARDS_DIRS = ("docs/standards", "esoi/standards")   # the first that exists in a repository
 WAIVER = "standards-waive:"   # the marker a check module honours; kept here so the format has one home
@@ -165,6 +165,8 @@ class Tag:
     meaning: str       # "Risk of X because Y", one sentence
     keywords: Tuple[str, ...]   # task-language words that suggest the risk, for matching before any code exists
     measures: Tuple[str, ...] = ()   # the measuring solutions a change with this risk is judged by
+    settings: Tuple[str, ...] = ()   # what a solution with this tag has set, such as keep=never
+    applies_when: Tuple[str, ...] = ()   # files (`src/mail/**`) or code words in backticks that show the risk, so the tag is found without anyone writing it
 
 
 def load_tags(root: Path) -> Dict[str, Tag]:
@@ -177,7 +179,7 @@ def load_tags(root: Path) -> Dict[str, Tag]:
         rows = list(csv.DictReader(handle))
     return {r["tag"]: Tag(r["tag"], r.get("mitigates", ""), r.get("meaning", ""),
                           tuple(w.strip().lower() for w in (r.get("keywords") or "").split(";") if w.strip()),
-                          listed(r.get("measuring_solution_ids") or "", ";")) for r in rows}
+                          listed(r.get("measuring_solution_ids") or "", ";"), listed(r.get("settings") or "", ";"), listed(r.get("applies_when") or "", ";")) for r in rows if r.get("tag")}
 
 
 WORD = re.compile(r"[a-z][a-z0-9-]+")

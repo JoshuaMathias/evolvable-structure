@@ -1140,5 +1140,256 @@
     ]
    }
   }
+ },
+ {
+  "area": "a call reaches the assembled part",
+  "description": "an assembled report runs through the index and the store it was built with",
+  "id": "ASM-044",
+  "kind": "assemble",
+  "args": {
+   "register": [
+    [
+     "toy-index",
+     "acme-index",
+     "consumer:StoreIndex",
+     false
+    ],
+    [
+     "toy-report",
+     "acme-report",
+     "consumer:IndexReport",
+     false
+    ],
+    [
+     "toy-report",
+     "loud-report",
+     "consumer:LoudReport",
+     false
+    ],
+    [
+     "toy-report",
+     "hidden-report",
+     "consumer:HiddenReport",
+     false
+    ],
+    [
+     "toy-store",
+     "mine",
+     "consumer:Mine",
+     false
+    ]
+   ],
+   "config": {
+    "solutions": [
+     "toy-report",
+     "toy-store"
+    ],
+    "selections": {
+     "toy-index": "acme-index",
+     "toy-report": "acme-report"
+    }
+   },
+   "report": true
+  },
+  "expect": {
+   "eq": {
+    "error": "",
+    "said": "report:one"
+   }
+  }
+ },
+ {
+  "area": "a need reached through a helper",
+  "description": "the need is found although a helper stands between the part and what it needs",
+  "id": "ASM-045",
+  "kind": "assemble",
+  "args": {
+   "register": [
+    [
+     "toy-index",
+     "acme-index",
+     "consumer:StoreIndex",
+     false
+    ],
+    [
+     "toy-report",
+     "acme-report",
+     "consumer:IndexReport",
+     false
+    ],
+    [
+     "toy-report",
+     "loud-report",
+     "consumer:LoudReport",
+     false
+    ],
+    [
+     "toy-report",
+     "hidden-report",
+     "consumer:HiddenReport",
+     false
+    ],
+    [
+     "toy-store",
+     "mine",
+     "consumer:Mine",
+     false
+    ]
+   ],
+   "config": {
+    "solutions": [
+     "toy-report",
+     "toy-store"
+    ],
+    "selections": {
+     "toy-index": "acme-index",
+     "toy-report": "loud-report"
+    }
+   },
+   "report": true
+  },
+  "expect": {
+   "eq": {
+    "error": "",
+    "said": "REPORT:one",
+    "order": [
+     "toy-store",
+     "toy-index",
+     "toy-report"
+    ]
+   }
+  }
+ },
+ {
+  "area": "options of a part beneath",
+  "description": "an option given for a part beneath reaches it when the part above runs",
+  "id": "ASM-046",
+  "kind": "assemble",
+  "args": {
+   "register": [
+    [
+     "toy-index",
+     "acme-index",
+     "consumer:StoreIndex",
+     false
+    ],
+    [
+     "toy-report",
+     "acme-report",
+     "consumer:IndexReport",
+     false
+    ],
+    [
+     "toy-report",
+     "loud-report",
+     "consumer:LoudReport",
+     false
+    ],
+    [
+     "toy-report",
+     "hidden-report",
+     "consumer:HiddenReport",
+     false
+    ],
+    [
+     "toy-store",
+     "mine",
+     "consumer:Mine",
+     false
+    ]
+   ],
+   "config": {
+    "solutions": [
+     "toy-report",
+     "toy-store"
+    ],
+    "selections": {
+     "toy-index": "acme-index",
+     "toy-report": "acme-report"
+    },
+    "options": {
+     "toy-index": {
+      "prefix": "x"
+     }
+    }
+   },
+   "report": true
+  },
+  "expect": {
+   "eq": {
+    "error": "KeyError"
+   }
+  }
+ },
+ {
+  "area": "two systems side by side",
+  "description": "two systems with different choices run in turn without either changing the other",
+  "id": "ASM-047",
+  "kind": "assemble",
+  "args": {
+   "register": [
+    [
+     "toy-index",
+     "acme-index",
+     "consumer:StoreIndex",
+     false
+    ],
+    [
+     "toy-report",
+     "acme-report",
+     "consumer:IndexReport",
+     false
+    ],
+    [
+     "toy-report",
+     "loud-report",
+     "consumer:LoudReport",
+     false
+    ],
+    [
+     "toy-report",
+     "hidden-report",
+     "consumer:HiddenReport",
+     false
+    ],
+    [
+     "toy-store",
+     "mine",
+     "consumer:Mine",
+     false
+    ]
+   ],
+   "config": {
+    "solutions": [
+     "toy-report",
+     "toy-store"
+    ],
+    "selections": {
+     "toy-index": "acme-index",
+     "toy-report": "acme-report"
+    }
+   },
+   "beside": {
+    "solutions": [
+     "toy-report",
+     "toy-store"
+    ],
+    "selections": {
+     "toy-index": "acme-index",
+     "toy-report": "loud-report",
+     "toy-store": "mine"
+    }
+   }
+  },
+  "expect": {
+   "eq": {
+    "error": "",
+    "said": [
+     "report:one",
+     "REPORT:two",
+     "report:one"
+    ]
+   }
+  }
  }
 ]

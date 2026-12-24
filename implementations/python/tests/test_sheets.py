@@ -118,3 +118,45 @@ def test_check_compares_ids(tmp_path):
     assert sheets.run_check(cfg, api, say=lambda text: None) is True
     api.tabs["Things"] = (["id", "v"], [dict(id="9", v="x")])
     assert sheets.run_check(cfg, api, say=lambda text: None) is False
+
+
+def test_a_result_sheet_keeps_what_a_person_wrote_and_colors_the_ratings(tmp_path):
+    from esoi.structure.intent_registry import config as config_module
+    from esoi.understanding.review_tracker import results_sheet
+
+    class Sheet:
+        held, colored = {}, []
+
+        def __init__(self, sheet, credentials, subject):
+            assert (sheet, subject) == ("s1", "")
+
+        def ensure_tabs(self, wanted):
+            for title in wanted:
+                self.held.setdefault(title, ([], []))
+
+        def titles(self):
+            return {"Latest": 7}
+
+        def read(self, title):
+            return self.held[title]
+
+        def write(self, title, header, rows):
+            self.held[title] = (header, rows)
+
+        def recolor(self, title, requests):
+            self.colored[:] = requests
+    (tmp_path / "esoi.toml").write_text('[sheets.after_run.c]\ncsv = "t.csv"\ntitle = "Latest"\nkey = "Id"\ncolors = ["Rating"]\nperson = ["Yours"]\n')
+    config = config_module.load(tmp_path)
+    config = config[0] if isinstance(config, tuple) else config
+    (tmp_path / "t.csv").write_text("Id,Who,Rating,Words,More\nP-1,a,0.8,yes,m\nP-2,b,,,\n")
+    assert results_sheet.after_run(config, "c", Sheet) == []                                  # no private values, no sheet
+    (tmp_path / ".esoi_sheets.env").write_text("ESOI_RESULTS_SHEET_ID=s1\nESOI_SHEETS_CREDENTIALS=k.json\n")
+    assert "2 rows" in results_sheet.after_run(config, "c", Sheet)[0]
+    header, rows = Sheet.held["Latest"]
+    assert header == ["Id", "Who", "Rating", "Words", "Yours", "More"] and rows[0]["Rating"] == 0.8 and rows[1]["Rating"] == ""
+    rows[1]["Yours"] = "ask about money"
+    (tmp_path / "t.csv").write_text("Id,Who,Rating,Words,More\nP-2,b,0.4,no,\nP-1,a,0.9,yes,m\n")
+    results_sheet.after_run(config, "c", Sheet)
+    assert [(row["Id"], row["Yours"]) for row in Sheet.held["Latest"][1]] == [("P-2", "ask about money"), ("P-1", "")]
+    assert sum("addConditionalFormatRule" in one for one in Sheet.colored) == 3
+    assert results_sheet.after_run(config, "other", Sheet) == []

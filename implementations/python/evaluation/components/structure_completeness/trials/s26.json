@@ -3,22 +3,22 @@
  "verdict": "pass",
  "holder": "ai:haiku",
  "commands_run": [
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/esoi-empty-r9wd8zpt next",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/claude-1002/-home-joshua-hq-stories-spiritual-data-product/fc0ef2e0-99aa-42fe-bbf6-87e96f860add/scratchpad/survey12/s26src retrofit /tmp/claude-1002/-home-joshua-hq-stories-spiritual-data-product/fc0ef2e0-99aa-42fe-bbf6-87e96f860add/scratchpad/survey12/s26src",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/claude-1002/-home-joshua-hq-stories-spiritual-data-product/fc0ef2e0-99aa-42fe-bbf6-87e96f860add/scratchpad/survey12/s26src retrofit /tmp/claude-1002/-home-joshua-hq-stories-spiritual-data-product/fc0ef2e0-99aa-42fe-bbf6-87e96f860add/scratchpad/survey12/s26src --apply",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/claude-1002/-home-joshua-hq-stories-spiritual-data-product/fc0ef2e0-99aa-42fe-bbf6-87e96f860add/scratchpad/survey12/s26src intent add \"Greeting project\" --vision \"I am a greeting project\" --owner Joshua --apply",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/claude-1002/-home-joshua-hq-stories-spiritual-data-product/fc0ef2e0-99aa-42fe-bbf6-87e96f860add/scratchpad/survey12/s26src components set app role \"Holds the greeting function\" --apply",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/claude-1002/-home-joshua-hq-stories-spiritual-data-product/fc0ef2e0-99aa-42fe-bbf6-87e96f860add/scratchpad/survey12/s26src next",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/esoi-empty-r9wd8zpt retrofit /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/examples",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/esoi-empty-r9wd8zpt retrofit /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations"
+  "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/esoi-empty-r9wd8zpt next",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/trial/scratchpad/survey12/s26src retrofit /tmp/trial/scratchpad/survey12/s26src",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/trial/scratchpad/survey12/s26src retrofit /tmp/trial/scratchpad/survey12/s26src --apply",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/trial/scratchpad/survey12/s26src intent add \"Greeting project\" --vision \"I am a greeting project\" --owner Joshua --apply",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/trial/scratchpad/survey12/s26src components set app role \"Holds the greeting function\" --apply",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/trial/scratchpad/survey12/s26src next",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/esoi-empty-r9wd8zpt retrofit examples",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/esoi-empty-r9wd8zpt retrofit implementations"
  ],
  "checks": [
   {
-   "command": "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config FRESH next",
+   "command": "env PYTHONPATH=implementations/python python3 -m esoi --config FRESH next",
    "expect": "no intent yet: apply Start where the owner is (start-where-owner-is)"
   },
   {
-   "command": "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config FRESH retrofit /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations",
+   "command": "env PYTHONPATH=implementations/python python3 -m esoi --config FRESH retrofit implementations",
    "expect": "would write (add --apply to write)"
   }
  ],

@@ -31,11 +31,12 @@ def code_cell(view: View, folder: Path, filepath: str) -> str:
 
 def implemented_line(registry: Registry, view: View, folder: Path, solution_id: str) -> List[str]:
     """``- Implemented by: ...``: the files that implement a solution as links from the folder's page, generated from the specifications, the
-    declarations and the ownership map (never hand-kept), at most ``implementedby.CAP`` of them."""
+    declarations and the ownership map (never hand-kept), those in the folder itself first, at most ``implementedby.CAP`` of them."""
     files = implemented_by(view.config, registry, solution_id, view.declared_all, view.files)
     if not files:
         return []
     root = view.config.root
+    files = sorted(files, key=lambda f: folder.resolve() not in (root / f).resolve().parents)
     shown = [f"[`{f}`]({link(folder, root / f)})" for f in files[:CAP]]
     rest = len(files) - len(shown)
     return ["- Implemented by: " + ", ".join(shown) + (f" and {rest} more" if rest > 0 else "")]

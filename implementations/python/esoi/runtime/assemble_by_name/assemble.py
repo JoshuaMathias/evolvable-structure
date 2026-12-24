@@ -72,6 +72,7 @@ from esoi.runtime.assemble_by_name.build_parts import assemble, assemble_default
 from esoi.runtime.assemble_by_name.closure import closure
 from esoi.runtime.assemble_by_name.declared_needs import declared_needs, sync_uses, uses_problems
 from esoi.runtime.assemble_by_name.lazy_need import Lazy
+from esoi.runtime.assemble_by_name.needs_by_call import needs_by_call
 from esoi.runtime.assemble_by_name.packaged_specs import Packaged, read_specs, read_snapshot
 from esoi.runtime.assemble_by_name.pending_needs import pending_needs
 from esoi.runtime.implementation_selection import declare
@@ -202,7 +203,14 @@ class Assembler:
 
     def known_solution(self, solution_id: str) -> bool:
         self.prepare()
-        return any(scope == one.scope and sid == solution_id for one in self.chain() for scope, sid in selection_registry.REGISTRY)
+        if any((one.scope, solution_id) in selection_registry.REGISTRY for one in self.chain()):
+            return True
+        from esoi.runtime.assemble_by_name.target_lookup import declared
+        return declared(self, solution_id) is not None    # one its specifications name, in a module nothing has imported yet
+
+    def specified(self) -> List[str]:
+        """Every solution id the scope or a parent declares, with those its specifications name code for that nothing has imported yet."""
+        return sorted({*self.visible(), *(sid for one in self.chain() for sid, _ in one.packaged().modules if self.known_solution(sid))})
 
     def check_solution(self, solution_id: str) -> str:
         check_name(solution_id, "solution id")
@@ -282,7 +290,7 @@ class Assembler:
             if layer.skipped.startswith("error: "):
                 raise AssemblyError(layer.skipped[len("error: "):])
             if not layer.skipped:
-                return selection_registry.Choice(layer.name, layer.layer, layer.source, layer.reasons, layer.when)
+                return selection_registry.Choice(layer.name, layer.layer, layer.source, layer.reasons, when=layer.when)
         return None
 
     def explain(self, solution_id: str, name: Optional[str] = None, config: Optional[AssemblyConfig] = None) -> hierarchy.Explanation:
@@ -414,6 +422,23 @@ class Assembler:
             return set()
         return {param for param, hint in hints.items() if typing.get_origin(hint) is Lazy}
 
+    def calls_of(self, target: Any) -> List[str]:
+        """The solution ids the code of ``target`` calls (see ``needs_by_call``): the needs of an implementation written as a function."""
+        self.prepare()
+        return needs_by_call(target, {one.scope: one for one in self.chain()})
+
+    def needed(self, target: Any, lazy: bool = False) -> List[str]:
+        """Every solution id ``target`` needs before it can run: the parts it is constructed with and the solutions it calls. ``lazy=True`` adds
+        the parts it builds on first use."""
+        later = set() if lazy else self.lazy_needs_of(target)
+        return list(dict.fromkeys([need for param, need in self.needs_of(target).items() if param not in later] + self.calls_of(target)))
+
+    def is_function(self, solution_id: str) -> bool:
+        """Whether the solution's interface is a function, so that an implementation is itself the part and takes the call's input."""
+        interface = next((e.interface for one in self.chain() if (e := selection_registry.REGISTRY.get((one.scope, solution_id))) is not None
+                          and e.interface is not None), None)
+        return inspect.isfunction(interface)
+
     def declared_needs(self, implementations: Sequence[Mapping[str, str]]) -> Tuple[Dict[str, Set[str]], List[str]]:
         """``({implementation_id: {solution ids it needs}}, findings)`` (see ``declared_needs.declared_needs``)."""
         return declared_needs(self, implementations)
@@ -434,9 +459,11 @@ class Assembler:
         self.check_solution(solution_id)
         protocol = next((e.interface for one in self.chain() if (e := selection_registry.REGISTRY.get((one.scope, solution_id))) is not None
                          and e.interface is not None), None)
+        if inspect.isfunction(protocol) and callable(obj):
+            return
         if not (inspect.isclass(protocol) and getattr(protocol, "_is_protocol", False)):
             raise AssemblyError(f"cannot check the object provided for {solution_id!r}: the solution declares no Protocol class; "
-                                "remedy: declare it with @solution on a typing.Protocol class")
+                                "remedy: provide a function for a solution declared as one, or declare it with @solution on a typing.Protocol class")
         missing = sorted(m for m in protocol_members(protocol) if not hasattr(obj, m))
         if missing:
             raise AssemblyError(f"the object provided for {solution_id!r} does not satisfy {protocol.__name__}: missing "
@@ -472,10 +499,10 @@ class Assembler:
 
 
 def package_assembler(name: str) -> Assembler:
-    """The Assembler a package offers through ``assembler()`` or ``ASSEMBLER``; ``ImportError`` when the package cannot be imported."""
+    """The Assembler a package offers through ``assembler()`` or ``ASSEMBLER``, else the one its ``run`` was made with (``entry.runner``); ``ImportError`` when the package cannot be imported."""
     module = importlib.import_module(name)
     found = getattr(module, "assembler", None) or getattr(module, "ASSEMBLER", None)
-    assembler = found() if callable(found) else found
+    assembler = found() if callable(found) else found if found is not None else getattr(getattr(module, "run", None), "assembler", None)
     if assembler is None:
-        raise ValueError(f"{name} has no assembler() or ASSEMBLER")
+        raise ValueError(f"{name} has no assembler(), no ASSEMBLER and no run made by esoi.entry.runner(...)")
     return assembler

@@ -8,7 +8,7 @@
 
 ### second-reading
 
-<!-- esoi-base: name=15b4f3a4 approach=5cd3a09f purpose=8ca3df3f description=981c405d out_of_scope=4b7e7f4e measures_of_success=92057c3d milestones=e771fb56 limitations=bd634d92 knowledge=ec353d7d parameters=9c6451d4 inputs=310eefe4 outputs=69d36eb0 application_question=79e97c7e problem_ids=fea6f6de ideal_ids=6f674623 metric_ids=a97becb3 interface_name=5abd6891 implementations=189481a4 selected=189481a4 authoritative_metric_id=a97becb3 -->
+<!-- esoi-base: name=15b4f3a4 approach=5cd3a09f purpose=8ca3df3f description=981c405d out_of_scope=4b7e7f4e measures_of_success=92057c3d milestones=e771fb56 limitations=bd634d92 knowledge=ec353d7d parameters=9c6451d4 inputs=310eefe4 outputs=69d36eb0 application_question=79e97c7e problem_ids=fea6f6de ideal_ids=6f674623 metric_ids=a97becb3 interface_name=5abd6891 implementations=189481a4 selected=189481a4 authoritative_metric_id=a97becb3 specializes=585c7005 -->
 
 > Chosen now: [Weighted Kappa with a Bootstrap Interval](#second-readingkappa-bootstrap) (it is the one selected).
 
@@ -59,6 +59,8 @@
 
 **Authoritative metric id:** [metric-second-reading](#metric-for-compare-second-readings)
 
+**Specializes:** measure-by-perspective
+
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Effects, Usage notes, Parent problem ids, Parent ideal ids, Governs metric ids.
@@ -90,13 +92,11 @@
 
 ### Metric for Compare second readings
 
-<!-- esoi-base: purpose=c418932b cascading_conditionals=275d6f14 solution_ids=e3b121c9 measuring_solution_ids=2b88aaea parameters=9bc1b08e parent_metric_ids=15b06dda cascading_conditionals_instruction=276bd423 -->
+<!-- esoi-base: purpose=c418932b cascading_conditionals=275d6f14 formula=136ba1f4 solution_ids=e3b121c9 measuring_solution_ids=2b88aaea parameters=9bc1b08e parent_metric_ids=15b06dda cascading_conditionals_instruction=276bd423 -->
 
 **Metric id:** metric-second-reading · **Measures:** [second-reading](#second-reading)
 
-> **Formula:** Per method: a level and reason for validity, reliability and economy on the measurement-quality scale; the weighted number and whether it passes.
-
-**Formula:**
+**Formula:** [(measure-measurement-quality, 1)]
 
 > **Measured by:**
 >

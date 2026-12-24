@@ -554,7 +554,7 @@
 
 ### design-framework
 
-<!-- esoi-base: name=974c2288 approach=440f5b63 purpose=fb852522 description=2a7ab249 out_of_scope=ee20659a measures_of_success=883f48f0 milestones=7243dc0c tags=7f0bd032 parameters=63648586 inputs=a21fef4e outputs=c89116aa application_question=0c00ac78 problem_ids=4013cee1 ideal_ids=ade3d4a6 metric_ids=e135ac0f interface_name=b9a13629 implementations=0b21aadd selected=0b21aadd authoritative_metric_id=e135ac0f milestones_sentence=9e071dfd -->
+<!-- esoi-base: name=974c2288 approach=440f5b63 purpose=fb852522 description=2a7ab249 out_of_scope=ee20659a measures_of_success=883f48f0 milestones=7243dc0c tags=7f0bd032 parameters=63648586 inputs=a21fef4e outputs=c89116aa application_question=0c00ac78 problem_ids=4013cee1 ideal_ids=ade3d4a6 metric_ids=e135ac0f interface_name=b9a13629 implementations=0b21aadd selected=0b21aadd authoritative_metric_id=e135ac0f milestones_sentence=9e071dfd specializes=29492f16 -->
 
 > Chosen now: [ESOI Standards](standards/SPECS.md#standards) (it is the one selected).
 
@@ -607,13 +607,15 @@
 
 **Authoritative metric id:** [metric-design-framework-fidelity](#metric-for-design-the-framework)
 
+**Specializes:** evolve-philosophy
+
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Effects, Usage notes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ### communicate-intent
 
-<!-- esoi-base: name=d7cd76b1 approach=b10eb300 purpose=2acd05aa description=2c4b02c0 out_of_scope=33cafa51 measures_of_success=103f3d59 milestones=583d7864 knowledge=99d1acf6 tags=d60c1c2c parameters=39093f1f inputs=108643a1 outputs=89308945 application_question=f287c05c problem_ids=64813caa ideal_ids=b3d4a189 metric_ids=3e7ef42c interface_name=6bec5244 implementations=04214cad selected=04214cad authoritative_metric_id=14f44a54 metric_ids_limitations=43a45c9f ideal_ids_limitations=45192cc7 milestones_sentence=a40a6048 -->
+<!-- esoi-base: name=d7cd76b1 approach=b10eb300 purpose=2acd05aa description=2c4b02c0 out_of_scope=33cafa51 measures_of_success=103f3d59 milestones=583d7864 knowledge=99d1acf6 tags=d60c1c2c parameters=39093f1f inputs=108643a1 outputs=89308945 application_question=f287c05c problem_ids=64813caa ideal_ids=b3d4a189 metric_ids=3e7ef42c interface_name=6bec5244 implementations=04214cad selected=04214cad authoritative_metric_id=14f44a54 metric_ids_limitations=43a45c9f ideal_ids_limitations=45192cc7 milestones_sentence=a40a6048 specializes=053ff53f -->
 
 > Chosen now: [Pragmatic Understanding](understanding/SPECS.md#understanding) (it is the one selected).
 
@@ -681,13 +683,15 @@
 
 **Authoritative metric id:** [metric-intent-fidelity](#metric-for-communicate-intent-intent-fidelity)
 
+**Specializes:** evolve-documentation
+
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Effects, Usage notes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ### ensure-structure
 
-<!-- esoi-base: name=e358d7c9 approach=def1789d purpose=5912cbbd description=9d26388c out_of_scope=da440186 measures_of_success=28eb7976 milestones=0568940c knowledge=b3178940 tags=7f0bd032 parameters=96579941 inputs=92937b53 outputs=22532d7a application_question=3d041612 problem_ids=080c9699 ideal_ids=d5f7596d metric_ids=59ef9aff interface_name=624b82ed implementations=9b55ede6 selected=520cdb56 authoritative_metric_id=3845908f metric_ids_limitations=c3982bc4 ideal_ids_limitations=48547ae2 milestones_sentence=04cb5fea -->
+<!-- esoi-base: name=e358d7c9 approach=def1789d purpose=5912cbbd description=9d26388c out_of_scope=da440186 measures_of_success=28eb7976 milestones=0568940c knowledge=b3178940 tags=7f0bd032 parameters=96579941 inputs=92937b53 outputs=22532d7a effects=be39aeb8 usage_notes=b616b423 application_question=3d041612 problem_ids=080c9699 ideal_ids=d5f7596d metric_ids=59ef9aff interface_name=624b82ed implementations=9b55ede6 selected=520cdb56 authoritative_metric_id=3845908f metric_ids_limitations=c3982bc4 ideal_ids_limitations=48547ae2 milestones_sentence=04cb5fea specializes=06474cab -->
 
 > Chosen now: [Structure Tools](structure/SPECS.md#structure) (it is the one selected).
 
@@ -731,6 +735,10 @@
 - esoi_status (the intent's specifications checked against the standards, with everything built tied to a solution)
 - next_priority (the next unmet milestone)
 
+**Effects:** Writes the pages generated from the specifications and the list of what comes next. A check changes no specification.
+
+**Usage notes:** Write the intent first, then its problems, ideals and solutions. After a change, run `esoi check` to see what does not hold and `esoi next` to see the work worth most.
+
 **Application question:** Where is your intent's work kept, and which version of the standards does it follow?
 
 **Problem ids:**
@@ -759,13 +767,15 @@
 
 **Authoritative metric id:** [metric-evolvability](#metric-for-ensure-structure-evolvability)
 
+**Specializes:** evolve-python-code
+
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Effects, Usage notes, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ### optimize-intent
 
-<!-- esoi-base: name=73221520 approach=1fb09786 purpose=9b4a516c description=6b0dfccd out_of_scope=f3cb85bb measures_of_success=020ca4fe milestones=a7fde76b knowledge=f50d8cb0 tags=5bcba984 parameters=6e268d11 inputs=96786f52 outputs=bce5ed14 effects=224033b9 application_question=ac7393a8 problem_ids=8db30cca ideal_ids=c43ff6c8 metric_ids=31632b05 interface_name=18cdfeaa implementations=be92e94a selected=be92e94a authoritative_metric_id=31632b05 milestones_sentence=11e424b3 -->
+<!-- esoi-base: name=73221520 approach=1fb09786 purpose=9b4a516c description=6b0dfccd out_of_scope=f3cb85bb measures_of_success=020ca4fe milestones=a7fde76b knowledge=f50d8cb0 tags=5bcba984 parameters=6e268d11 inputs=96786f52 outputs=bce5ed14 effects=224033b9 application_question=ac7393a8 problem_ids=8db30cca ideal_ids=c43ff6c8 metric_ids=31632b05 interface_name=18cdfeaa implementations=be92e94a selected=be92e94a authoritative_metric_id=31632b05 milestones_sentence=11e424b3 specializes=5048992d -->
 
 > Chosen now: [Pragmatic Optimization](optimization/SPECS.md#optimization) (it is the one selected).
 
@@ -833,13 +843,15 @@
 
 **Authoritative metric id:** [metric-intent-owner-value-efficiency](#metric-for-optimize-intent)
 
+**Specializes:** evolve-way-of-working
+
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Usage notes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ### operate-esoi
 
-<!-- esoi-base: name=195fdbe2 approach=f5d0a861 purpose=7b308d9c description=0bf15a8d out_of_scope=c38d7317 measures_of_success=b897bbdc milestones=42e98a9c knowledge=80a0fe05 tags=c48320b0 parameters=53239f58 inputs=1062ae85 outputs=f9a3db1d effects=770a1482 problem_ids=c96d5a96 ideal_ids=31cf60cb metric_ids=91b1ec72 interface_name=01cac221 implementations=d92c6a81 selected=d92c6a81 authoritative_metric_id=91b1ec72 metric_ids_limitations=852a942d ideal_ids_limitations=cfc3682d milestones_sentence=a98616e2 -->
+<!-- esoi-base: name=195fdbe2 approach=f5d0a861 purpose=7b308d9c description=0bf15a8d out_of_scope=c38d7317 measures_of_success=b897bbdc milestones=42e98a9c knowledge=80a0fe05 tags=c48320b0 parameters=53239f58 inputs=1062ae85 outputs=f9a3db1d effects=770a1482 problem_ids=c96d5a96 ideal_ids=31cf60cb metric_ids=91b1ec72 interface_name=b395bf01 implementations=d92c6a81 selected=d92c6a81 authoritative_metric_id=91b1ec72 metric_ids_limitations=852a942d ideal_ids_limitations=cfc3682d milestones_sentence=a98616e2 specializes=06474cab -->
 
 > Chosen now: [ESOI Runtime](runtime/SPECS.md#runtime) (it is the one selected).
 
@@ -896,7 +908,7 @@
 - [metric-contribution-reach](#metric-for-operate-esoi)
   - **Limitations:** Whether each context is served what is best for it is seen only where the systems evaluated have contexts whose best implementations differ.
 
-**Interface name:** RuntimeServing
+**Interface name:** review_runtime
 
 **Implementations:**
 - [runtime](runtime/SPECS.md#runtime) (ESOI Runtime)
@@ -905,13 +917,15 @@
 
 **Authoritative metric id:** [metric-contribution-reach](#metric-for-operate-esoi)
 
+**Specializes:** evolve-python-code
+
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Usage notes, Application question, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ### apply-framework
 
-<!-- esoi-base: name=3ce9e407 approach=db563e9e purpose=054b52b5 description=992b1a47 out_of_scope=ac6f6f53 measures_of_success=04b134e4 milestones=0b66a345 knowledge=5881d246 tags=7f0bd032 parameters=36ec7d7e inputs=d2fd3dc2 outputs=0ec22664 problem_ids=9631c403 ideal_ids=1d98189b metric_ids=954550da interface_name=77bca628 implementations=1a4e1548 selected=d3ef7de5 authoritative_metric_id=954550da metric_ids_limitations=6539bfd6 ideal_ids_limitations=ee6231cd milestones_sentence=fbfdbb3c -->
+<!-- esoi-base: name=3ce9e407 approach=db563e9e purpose=054b52b5 description=992b1a47 out_of_scope=ac6f6f53 measures_of_success=883b8ad4 milestones=cf15327b knowledge=5881d246 tags=7f0bd032 parameters=36ec7d7e inputs=d2fd3dc2 outputs=0ec22664 effects=723b0d0f usage_notes=c9e60486 problem_ids=9631c403 ideal_ids=1d98189b metric_ids=ecbae8f8 interface_name=77bca628 implementations=1a4e1548 selected=d3ef7de5 authoritative_metric_id=b1f8e4ae metric_ids_limitations=6539bfd6 ideal_ids_limitations=ee6231cd milestones_sentence=17095c13 specializes=5048992d -->
 
 > Chosen now: [ESOI User Interface](ui/SPECS.md#ui) (it is the one selected).
 
@@ -925,9 +939,11 @@
 
 **Out of scope:** Specifying more than the owner's next step needs.
 
-**Measures of success:** The time and attention an intent owner spends from first stating an intent until it's sufficiently specified and a later effort builds on it, compared to the best alternative path.
+**Measures of success:** How far intent owners agree that each next step is the best thing for them to do, decide or learn now. And the time and attention an intent owner spends from first stating an intent until it's sufficiently specified and a later effort builds on it, compared to the best alternative path.
 
 **Milestones:**
+- thirty-next-steps [metric=metric-understand-next-focus@tier-4]
+  - **Sentence:** Tier 4 of Next focus on 30 next steps, each judged by the person whose intent it is.
 - thirty-simulated-owners [metric=metric-adoption-effort@tier-4]
   - **Sentence:** Tier 4 of Application effort on 30 simulated intent owners.
 
@@ -949,6 +965,10 @@
 - next_step
 - intent (the intent the step starts or continues, framed as structure that prioritizes the long-term)
 
+**Effects:** Writes what the owner confirms into the specifications of their intent, and their answers beside it; changes nothing else.
+
+**Usage notes:** Use it whenever someone asks what to do next, or starts something. Say why the step comes next and what they get from it, open the selected implementation at the place where to begin, and ask one question. A step can be to do, decide or learn something. When nothing is selected yet, offer the best known way, say it is untried, and keep how it went as its first result.
+
 **Problem ids:**
 - [prob-structure-reinvented](#prob-structure-reinvented) (Missing root structure)
 - [prob-progress-waits-on-people](#prob-progress-waits-on-people) (Progress waits on people)
@@ -959,6 +979,7 @@
 - [ideal-lasting-progress](#ideal-lasting-progress) (Lasting progress)
 
 **Metric ids:**
+- [metric-understand-next-focus](optimization/keep_metric_record/SPECS.md#metric-for-understand-next-focus)
 - [metric-adoption-effort](#metric-for-apply-the-framework)
   - **Limitations:** It follows one later change, so starting over that a second or later change would require is not measured.
 
@@ -970,11 +991,13 @@
 
 **Selected:** [ui](ui/SPECS.md#ui) (ESOI User Interface)
 
-**Authoritative metric id:** [metric-adoption-effort](#metric-for-apply-the-framework)
+**Authoritative metric id:** [metric-understand-next-focus](optimization/keep_metric_record/SPECS.md#metric-for-understand-next-focus)
+
+**Specializes:** evolve-way-of-working
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Effects, Usage notes, Application question, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Application question, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
@@ -1025,13 +1048,11 @@
 
 ### Metric for Apply the framework
 
-<!-- esoi-base: purpose=4e65096f cascading_conditionals=23f25ecd expiration=32788479 solution_ids=2b482729 measuring_solution_ids=8e9649c6 cascading_conditionals_instruction=d9cc0fc6 cascading_conditionals_rating=b2a231ec cascading_conditionals_pass=e818a402 cascading_conditionals_when=08262f7f -->
+<!-- esoi-base: purpose=4e65096f cascading_conditionals=23f25ecd formula=731bf5b1 expiration=32788479 solution_ids=2b482729 measuring_solution_ids=8e9649c6 cascading_conditionals_instruction=d9cc0fc6 cascading_conditionals_rating=b2a231ec cascading_conditionals_pass=e818a402 cascading_conditionals_when=08262f7f -->
 
 **Metric id:** metric-adoption-effort · **Measures:** [apply-framework](#apply-framework)
 
-> **Formula:** The time and attention an intent owner spends from first stating an intent until ESOI is its root structure and one later change of the intent is carried through, divided by what the same owner spe...
-
-**Formula:**
+**Formula:** [(measure-adoption-effort, 1)]
 
 > **Measured by:**
 >
@@ -1083,13 +1104,11 @@
 
 ### Metric for Communicate intent (intent-fidelity)
 
-<!-- esoi-base: purpose=90cde0eb cascading_conditionals=73be1e1d expiration=066e22ec solution_ids=9a2b7a2e measuring_solution_ids=41a3f478 parent_metric_ids=954550da cascading_conditionals_instruction=74c5ca5c cascading_conditionals_rating=9574cbf5 cascading_conditionals_pass=637c230b cascading_conditionals_when=27b37b3a -->
+<!-- esoi-base: purpose=90cde0eb cascading_conditionals=73be1e1d formula=20e8c6a2 expiration=066e22ec solution_ids=9a2b7a2e measuring_solution_ids=41a3f478 parent_metric_ids=954550da cascading_conditionals_instruction=74c5ca5c cascading_conditionals_rating=9574cbf5 cascading_conditionals_pass=637c230b cascading_conditionals_when=27b37b3a -->
 
 **Metric id:** metric-intent-fidelity · **Measures:** [communicate-intent](#communicate-intent)
 
-> **Formula:** The average rate at which delegates' decisions match the intent owner's, divided by the normalized attention the owner and delegates spent to reach understanding, over all intents evaluated.
-
-**Formula:**
+**Formula:** [(measure-intent-fidelity, 1)]
 
 > **Measured by:**
 >
@@ -1140,13 +1159,11 @@
 
 ### Metric for Ensure structure (evolvability)
 
-<!-- esoi-base: purpose=1b3b1bc6 cascading_conditionals=4de74584 expiration=746bfcf6 solution_ids=664cb3d9 measuring_solution_ids=276845af parent_metric_ids=954550da cascading_conditionals_instruction=b62a4373 cascading_conditionals_rating=b30b1fe9 cascading_conditionals_pass=8e92e21c cascading_conditionals_when=1573f1c7 -->
+<!-- esoi-base: purpose=1b3b1bc6 cascading_conditionals=4de74584 formula=ec63cf01 expiration=746bfcf6 solution_ids=664cb3d9 measuring_solution_ids=276845af command=7af59b20 parent_metric_ids=954550da cascading_conditionals_instruction=b62a4373 cascading_conditionals_rating=b30b1fe9 cascading_conditionals_pass=8e92e21c cascading_conditionals_when=1573f1c7 -->
 
 **Metric id:** metric-evolvability · **Measures:** [ensure-structure](#ensure-structure)
 
-> **Formula:** The average share of prior benefit retained through a change of intent, divided by the normalized human input the change required, over all changes evaluated.
-
-**Formula:**
+**Formula:** [(measure-evolvability, 1)]
 
 > **Measured by:**
 >
@@ -1188,26 +1205,26 @@
 **Measuring solution ids:**
 - [measure-evolvability](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-evolvability) (Measure evolvability)
 
+**Command:** esoi check
+
 **Parent metric ids:**
 - [metric-adoption-effort](#metric-for-apply-the-framework)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Parameters, Command, Run policy ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Parameters, Run policy ids.
 
 ### Metric for Optimize intent
 
-<!-- esoi-base: purpose=fc993df2 cascading_conditionals=23f25ecd expiration=702e376a solution_ids=990c65f7 measuring_solution_ids=49ce2692 parent_metric_ids=954550da cascading_conditionals_instruction=d6de6e82 cascading_conditionals_rating=0e6b8af6 cascading_conditionals_pass=a9549e45 cascading_conditionals_when=be32b227 -->
+<!-- esoi-base: purpose=fc993df2 cascading_conditionals=23f25ecd formula=54b6cb9c expiration=702e376a solution_ids=990c65f7 measuring_solution_ids=49ce2692 parent_metric_ids=954550da cascading_conditionals_instruction=d6de6e82 cascading_conditionals_rating=0e6b8af6 cascading_conditionals_pass=a9549e45 cascading_conditionals_when=be32b227 -->
 
 **Metric id:** metric-intent-owner-value-efficiency · **Measures:** [optimize-intent](#optimize-intent)
 
-> **Formula:** The average normalized increase in intent fulfilment divided by the normalized resources spent by the intent owner, over all intent owners evaluated (each intent owner represented as average of mul...
-
-**Formula:**
+**Formula:** [(measure-intent-owner-value-efficiency, 1)]
 
 > **Measured by:**
 >
-> - **Intent owner value efficiency** ([measure-intent-owner-value-efficiency](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-owner-value-efficiency)): Ensures an intent owner's contributions fulfill as much of their intent as possible, for the resources they spend, through ESOI's structure.
+> - **Measure intent owner value efficiency** ([measure-intent-owner-value-efficiency](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-owner-value-efficiency)): Ensures an intent owner's contributions fulfill as much of their intent as possible, for the resources they spend, through ESOI's structure.
 
 **Purpose [human]:** The average normalized increase in intent fulfilment divided by the normalized resources spent by the intent owner, over all intent owners evaluated (each intent owner represented as average of multiple intents where applicable).
 
@@ -1246,7 +1263,7 @@
 - [optimize-intent](#optimize-intent) (Optimize intent)
 
 **Measuring solution ids:**
-- [measure-intent-owner-value-efficiency](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-owner-value-efficiency) (Intent owner value efficiency)
+- [measure-intent-owner-value-efficiency](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-owner-value-efficiency) (Measure intent owner value efficiency)
 
 **Parent metric ids:**
 - [metric-adoption-effort](#metric-for-apply-the-framework)
@@ -1257,13 +1274,11 @@
 
 ### Metric for Operate ESOI
 
-<!-- esoi-base: purpose=f2c829f2 cascading_conditionals=7f729d0b expiration=4fc6fcec solution_ids=0bff53ea measuring_solution_ids=63f816a1 parent_metric_ids=954550da cascading_conditionals_instruction=1bc9de6c cascading_conditionals_rating=31dc5a7c cascading_conditionals_pass=5f0b8147 cascading_conditionals_when=72922c40 -->
+<!-- esoi-base: purpose=f2c829f2 cascading_conditionals=7f729d0b formula=a0edaf43 expiration=4fc6fcec solution_ids=0bff53ea measuring_solution_ids=63f816a1 parent_metric_ids=954550da cascading_conditionals_instruction=1bc9de6c cascading_conditionals_rating=31dc5a7c cascading_conditionals_pass=5f0b8147 cascading_conditionals_when=72922c40 -->
 
 **Metric id:** metric-contribution-reach · **Measures:** [operate-esoi](#operate-esoi)
 
-> **Formula:** The share of a solution's known dependents that benefit from an improvement to it without changing themselves, minus the share that fail because of it, averaged over all improvements evaluated.
-
-**Formula:**
+**Formula:** [(measure-contribution-reach, 1)]
 
 > **Measured by:**
 >
@@ -1314,13 +1329,11 @@
 
 ### Metric for Communicate intent (solution-coherence)
 
-<!-- esoi-base: purpose=a2354019 cascading_conditionals=33780c5d expiration=aba6bcd9 solution_ids=9a2b7a2e measuring_solution_ids=f9af250c parameters=ac44f4e6 command=3c4131ac parent_metric_ids=14f44a54 cascading_conditionals_instruction=6bd50301 cascading_conditionals_pass=db0094c2 cascading_conditionals_when=6c7a24d3 -->
+<!-- esoi-base: purpose=a2354019 cascading_conditionals=33780c5d formula=83c74dba expiration=aba6bcd9 solution_ids=9a2b7a2e measuring_solution_ids=f9af250c parameters=ac44f4e6 command=3c4131ac parent_metric_ids=14f44a54 cascading_conditionals_instruction=6bd50301 cascading_conditionals_pass=db0094c2 cascading_conditionals_when=6c7a24d3 -->
 
 **Metric id:** metric-solution-coherence · **Measures:** [communicate-intent](#communicate-intent)
 
-> **Formula:** The share of intents whose solution coherence and solution diagram state every connection their solutions declare, and no connection they do not.
-
-**Formula:**
+**Formula:** [(scripted-check, 1)]
 
 > **Measured by:**
 >

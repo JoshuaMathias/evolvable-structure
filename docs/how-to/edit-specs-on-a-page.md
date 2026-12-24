@@ -57,7 +57,22 @@ Empty means the AI wrote every field. It is library metadata, not a template fie
   records the before and after pair as before. Links (ids, lists of ids, places) are never listed and never protected, because links need no approval.
 - **The refusal rule.** An AI write (`--by ai`) to a listed field is refused with a message naming the field. Pass `--replace-human` to replace it
   anyway: the field then leaves the list (it is the AI's text now). `esoi check` (rule R8) rejects a name in the column that is not a column of its table.
+- **Names are not verified.** `--by NAME` is what the command was told, and `ai` or `person` is read from the environment when `--by` is left out. Anyone who can write
+  the files can give any name, or edit a CSV file directly, and ESOI can't tell. So `[human]`, an owner's answer and `--agreed-by` are statements, not proof. Git is the audit
+  trail: `git log -p` and `git blame` on the CSV files show which commit changed a field, and signed commits and a required review are what make that trustworthy.
 - **Remote copies.** An adapter receives the same fact per field, `{field: "person" | "ai"}`, as the optional `authors` argument (see [Remote sync](../reference/remote-sync.md)).
+
+## When someone sees a field differently
+
+`esoi disagree ID FIELD --answer "TEXT" --by NAME --apply` keeps a different answer beside the written one. The written text stays as it is, and the page shows the answer in a line under the field.
+
+- **From an owner of the intent** it asks for a decision, and `esoi next` returns it. The owner of the parent intent decides with `esoi specs set ID FIELD "TEXT" --by NAME --confirm`.
+  When the parent intent has no owner, the co-owners agree and one of them writes it, naming all of them: `--confirm --agreed-by Ana,Ben`. One owner's `--confirm` alone is refused while another's text differs.
+- **From anyone else affected** (an interviewee, a neighbour, someone who will live with it) it is a dissent. The page marks it as not an owner's and not binding, and nothing waits for it. The name can be a
+  word such as "interviewee 12" when the person should not be named.
+
+A different answer stays visible, also after a decision, until the one who gave it agrees: the same command with the written text as `--answer`, or an owner's name in `--agreed-by`.
+`esoi disagree ID` lists the answers on each field.
 
 ## Write for what should be, and do what the change implies
 

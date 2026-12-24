@@ -66,7 +66,7 @@
 
 ### consumer-check
 
-<!-- esoi-base: name=626a00a3 approach=44259ccb purpose=77ef3881 description=928966e3 out_of_scope=1ee74472 measures_of_success=7d50c492 milestones=f4ae29ef knowledge=3889b6c7 tags=6206ffff parameters=e71b5291 inputs=4179d79d outputs=ae62e427 effects=1257b455 usage_notes=c6cf8133 application_question=fa93eb60 problem_ids=d11d776f ideal_ids=bd4ef76c metric_ids=9c675ef7 interface_name=448921cc implementations=0e9b2eac selected=ea7013f2 parent_problem_ids=c96d5a96 parent_ideal_ids=31cf60cb authoritative_metric_id=9c675ef7 ideal_ids_limitations=73c291a0 milestones_sentence=499fe05b -->
+<!-- esoi-base: name=626a00a3 approach=44259ccb purpose=77ef3881 description=928966e3 out_of_scope=1ee74472 measures_of_success=7d50c492 milestones=f4ae29ef knowledge=3889b6c7 tags=6206ffff parameters=e71b5291 inputs=4179d79d outputs=ae62e427 effects=1257b455 usage_notes=c6cf8133 application_question=fa93eb60 problem_ids=d11d776f ideal_ids=bd4ef76c metric_ids=9c675ef7 interface_name=22c6b1a9 implementations=0e9b2eac selected=ea7013f2 parent_problem_ids=c96d5a96 parent_ideal_ids=31cf60cb authoritative_metric_id=9c675ef7 ideal_ids_limitations=73c291a0 milestones_sentence=499fe05b specializes=06474cab -->
 
 > Chosen now: [Declared List, Verified by Command](#consumer-checkconsumer-command) (it is the one selected and the metric determines it best, 22 of 22 cases).
 
@@ -128,7 +128,7 @@
 **Metric ids:**
 - [metric-consumer-soundness](#metric-for-verify-dependent-systems)
 
-**Interface name:** ConsumerChecking
+**Interface name:** known_ids
 
 **Implementations:**
 - [consumer-command](#consumer-checkconsumer-command) (Declared List, Verified by Command)
@@ -145,6 +145,8 @@
 
 **Authoritative metric id:** [metric-consumer-soundness](#metric-for-verify-dependent-systems)
 
+**Specializes:** evolve-python-code
+
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Governs metric ids.
@@ -153,7 +155,7 @@
 
 ### consumer-check:consumer-command
 
-<!-- esoi-base: name=8d1f4e40 description=13c8ff94 advantages=fddc3cf0 disadvantages=4b374ea8 artifacts=eaef648b solution_id=fa09114c uses_solution_ids=ed2c6df7 -->
+<!-- esoi-base: name=8d1f4e40 description=13c8ff94 advantages=fddc3cf0 disadvantages=4b374ea8 artifacts=a9c0ea31 solution_id=fa09114c uses_solution_ids=ed2c6df7 -->
 
 **Name:** Declared List, Verified by Command
 
@@ -164,7 +166,7 @@
 **Disadvantages:** The list is kept by hand, so a point of dependence nobody listed is never verified. The dependent system has to keep its list and results in the form the command reads. Being behind is measured in changes to the source, which says how far and not how much it matters.
 
 **Artifacts:**
-- [implementations/python/esoi/runtime/consumer_check/interface.py::ConsumerCommand](interface.py)
+- [implementations/python/esoi/runtime/consumer_check/interface.py::ids_from_specifications](interface.py)
 - $ esoi consumer check --registry CSV | verifies a dependent system's list of its points of dependence
 - $ esoi follow | compares the selections of the system it builds on with those the dependent system holds, judged by the dependent system's metric
 - [docs/how-to/](../../../../../docs/how-to) | how a dependent system is kept current (keep-a-consumer-current-with-an-ai-agent), and how improvements offered are judged and taken (follow-a-parent-repositorys-selections)
@@ -200,13 +202,11 @@
 
 ### Metric for Verify dependent systems
 
-<!-- esoi-base: purpose=2f36230a cascading_conditionals=3fb7318f expiration=b0bd820a solution_ids=fa09114c measuring_solution_ids=554efb0d parameters=123d4bc6 command=70fa7d9d parent_metric_ids=91b1ec72 run_policy_ids=a8083038 cascading_conditionals_instruction=4e8ff634 cascading_conditionals_pass=c0a8dc2b cascading_conditionals_when=4153a703 -->
+<!-- esoi-base: purpose=2f36230a cascading_conditionals=3fb7318f formula=0099c5fa expiration=b0bd820a solution_ids=fa09114c measuring_solution_ids=554efb0d parameters=123d4bc6 command=70fa7d9d parent_metric_ids=91b1ec72 run_policy_ids=a8083038 cascading_conditionals_instruction=4e8ff634 cascading_conditionals_pass=c0a8dc2b cascading_conditionals_when=4153a703 -->
 
 **Metric id:** metric-consumer-soundness · **Measures:** [consumer-check](#consumer-check)
 
-> **Formula:** The share of points of dependence whose state the implementation reports as it truly is, sound or unsound with what is wrong, counted together over all dependent systems evaluated; a point the impl...
-
-**Formula:**
+**Formula:** [(measurement-harness, 1)]
 
 > **Measured by:**
 >

@@ -113,10 +113,16 @@ def unmet_one(name: str, floor: Union[float, str, None], runs: int, impl: str, r
     return below_peer(component, key, impl, found, have, alpha, reading) if floor == reading.peer else ""
 
 
+def per_run(counts: Tuple[int, int], runs: int) -> Tuple[int, int]:
+    """The mean ``(passed, cases)`` of one run of a pool: running the same cases again adds no case to a test."""
+    return round(counts[0] / runs), round(counts[1] / runs)
+
+
 def below_peer(component: str, key: str, impl: str, found: Tuple[int, int], have: Dict[str, Row], alpha: float, reading: Reading) -> str:
     """Why the arm's pooled counts ``found`` in ``component`` are significantly lower than the best arm's, or an empty string. With ``key`` the arms are the
     variant values of that key, else the rows' names; ties for best go to the name that sorts first."""
-    peers = {}
+    peers: Dict[str, Tuple[str, Tuple[int, int]]] = {}
+    runs: Dict[str, int] = {}
     for name, row in have.items():
         arm = name
         if key:
@@ -129,13 +135,13 @@ def below_peer(component: str, key: str, impl: str, found: Tuple[int, int], have
             arm = variants.spell(given[key])
         theirs = reading.counts(row)
         if theirs is not None and (arm not in peers or theirs[1] > peers[arm][1][1]):
-            peers[arm] = (arm, theirs)
+            peers[arm], runs[arm] = (arm, theirs), max(int(float(row.get("runs") or 1)), 1)
     if not peers:
         return ""
     best, top = min(peers.values(), key=lambda p: (-p[1][0] / p[1][1], p[0]))
     if best == impl or found[0] * top[1] >= top[0] * found[1]:
         return ""
-    p = reading.p_value(found[0], found[1], top[0], top[1])
+    p = reading.p_value(*per_run(found, runs.get(impl, 1)), *per_run(top, runs[best]))   # each case counts once, however often it was run
     if p >= alpha:
         return ""
     return f"{component} pass rate {found[0] / found[1]:.2f} is significantly below {best}'s {top[0] / top[1]:.2f} (Fisher p={p:.1g})"

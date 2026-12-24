@@ -8,7 +8,7 @@
 
 ### ownership-map
 
-<!-- esoi-base: name=675a75dd approach=73d94c6d purpose=a5be1ece description=2165d197 out_of_scope=25bcd7b2 measures_of_success=998fe460 milestones=9a6a25a1 knowledge=20a2ccd1 tags=7f0bd032 parameters=03fd4fb5 inputs=f32353c0 outputs=894c7629 effects=903ea500 usage_notes=738526a4 application_question=9ba8c572 problem_ids=d205da22 ideal_ids=852df924 metric_ids=bb13f5e4 interface_name=db20f0bd implementations=f2a23e9f selected=53e3914f authoritative_metric_id=bb13f5e4 ideal_ids_limitations=77a57f11 milestones_sentence=e0a81534 -->
+<!-- esoi-base: name=675a75dd approach=73d94c6d purpose=a5be1ece description=2165d197 out_of_scope=25bcd7b2 measures_of_success=998fe460 milestones=9a6a25a1 knowledge=20a2ccd1 tags=7f0bd032 parameters=03fd4fb5 inputs=f32353c0 outputs=894c7629 effects=903ea500 usage_notes=738526a4 application_question=9ba8c572 problem_ids=d205da22 ideal_ids=852df924 metric_ids=bb13f5e4 interface_name=db20f0bd implementations=f2a23e9f selected=53e3914f authoritative_metric_id=bb13f5e4 ideal_ids_limitations=77a57f11 milestones_sentence=e0a81534 specializes=06474cab -->
 
 > Chosen now: [Written List of Groups](#ownership-mapcomponent-rows) (it is the one selected and the metric determines it best, 16 of 16 cases).
 
@@ -75,6 +75,8 @@
 
 **Authoritative metric id:** [metric-trace-completeness](#metric-for-map-parts-to-purposes)
 
+**Specializes:** evolve-python-code
+
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Parent problem ids, Parent ideal ids, Governs metric ids.
@@ -126,13 +128,11 @@
 
 ### Metric for Map parts to purposes
 
-<!-- esoi-base: purpose=299a02a5 cascading_conditionals=9cfb2e13 expiration=fdf6e9ea solution_ids=d453eae8 measuring_solution_ids=554efb0d parameters=4d9a12b0 command=a583cd0a parent_metric_ids=3845908f run_policy_ids=a8083038 cascading_conditionals_instruction=193f0e62 cascading_conditionals_pass=8ec5dc8c cascading_conditionals_when=2c3bec19 -->
+<!-- esoi-base: purpose=299a02a5 cascading_conditionals=9cfb2e13 formula=0099c5fa expiration=fdf6e9ea solution_ids=d453eae8 measuring_solution_ids=554efb0d parameters=4d9a12b0 command=a583cd0a parent_metric_ids=3845908f run_policy_ids=a8083038 cascading_conditionals_instruction=193f0e62 cascading_conditionals_pass=8ec5dc8c cascading_conditionals_when=2c3bec19 -->
 
 **Metric id:** metric-trace-completeness · **Measures:** [ownership-map](#ownership-map)
 
-> **Formula:** The share of the parts of what is built that are traced, through a solution they serve, to a problem and an ideal, averaged over all intents evaluated.
-
-**Formula:**
+**Formula:** [(measurement-harness, 1)]
 
 > **Measured by:**
 >

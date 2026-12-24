@@ -23,11 +23,11 @@ Part of [Pragmatic Understanding](../README.md)
 - **Entry call:** `esoi.run("esoi-for-ai", '.')`
 - **Selected implementation:** **[Standing Instructions](SPECS.md#esoi-for-aiskill-as-standing-instructions):** The principles are part of what the AI reads before every task, so they are present whether or not a task appears to call for them, and the AI closes its work with a short account of how it applied them.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-apply-esoi-in-ai-behaviour):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** No formula is written yet
+  - **Formula:** [(measurement-harness, 1)]
   - **Measured by:**
     - **[Measure implementations on real cases](../../optimization/measurement_harness/README.md):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
       - **Parameters:** Cases: situations, each testing one principle, including situations that call for restraint, with work that acts by the principle as the reference. Pass rule: a situation passes when an AI's work acts by the principle it tests; the shares per principle and for situations that call for restraint are kept beside the value. Ensures: Ensures an AI's work acts by ESOI's principles, in restraint as much as in action,. Limits: The situations are written by the author of the principles, so behaviour the author did not anticipate is not tested. Where a judge decides whether work acts by a principle, the result inherits how far that judge agrees with the author. A situation is one exchange, so behaviour across long work is not seen.
-- Implemented by: [`.claude-plugin/marketplace.json`](../../../../../.claude-plugin/marketplace.json), [`implementations/python/esoi/data/skill/evolvable-structure/INDEX.md`](../../data/skill/evolvable-structure/INDEX.md), [`implementations/python/esoi/data/skill/evolvable-structure/SKILL.md`](../../data/skill/evolvable-structure/SKILL.md), [`implementations/python/esoi/data/skill/evolvable-structure/coding.md`](../../data/skill/evolvable-structure/coding.md), [`implementations/python/esoi/data/skill/evolvable-structure/coding/components.md`](../../data/skill/evolvable-structure/coding/components.md), [`implementations/python/esoi/data/skill/evolvable-structure/coding/concept_ai_quest_qar.md`](../../data/skill/evolvable-structure/coding/concept_ai_quest_qar.md), [`implementations/python/esoi/data/skill/evolvable-structure/coding/pipelines_and_experiments.md`](../../data/skill/evolvable-structure/coding/pipelines_and_experiments.md), [`implementations/python/esoi/data/skill/evolvable-structure/coding/registry_and_templates.md`](../../data/skill/evolvable-structure/coding/registry_and_templates.md) and 109 more
+- Implemented by: [`implementations/python/esoi/understanding/esoi_for_ai/behaviour.py`](behaviour.py), [`implementations/python/esoi/understanding/esoi_for_ai/command_provider.py`](command_provider.py), [`implementations/python/esoi/understanding/esoi_for_ai/esoi_behaviour_judge/behaviour_judge.py`](esoi_behaviour_judge/behaviour_judge.py), [`implementations/python/esoi/understanding/esoi_for_ai/esoi_behaviour_judge/interface.py`](esoi_behaviour_judge/interface.py), [`implementations/python/esoi/understanding/esoi_for_ai/interface.py`](interface.py), [`.claude-plugin/marketplace.json`](../../../../../.claude-plugin/marketplace.json), [`implementations/python/esoi/data/skill/evolvable-structure/INDEX.md`](../../data/skill/evolvable-structure/INDEX.md), [`implementations/python/esoi/data/skill/evolvable-structure/SKILL.md`](../../data/skill/evolvable-structure/SKILL.md) and 113 more
 
 ### Top implementations of Apply ESOI in AI behaviour
 
@@ -51,10 +51,16 @@ Each arrow points to a solution that uses the outputs of the one it comes from, 
 
 ```mermaid
 flowchart LR
+    accTitle: How the solutions of understanding connect
+    accDescr: 2 solutions and 1 arrow. Each arrow runs from a solution to one that uses what it gives. The list below the diagram says the same in words.
     s0["Apply ESOI in AI behaviour<br/>(esoi-for-ai)"]
     s1["Judge ESOI behaviour<br/>(esoi-behaviour-judge)"]
     s1 -->|"verdict"| s0
 ```
+
+The same in words:
+
+- Judge ESOI behaviour gives verdict to Apply ESOI in AI behaviour
 
 ## Implementations
 

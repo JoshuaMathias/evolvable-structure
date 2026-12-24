@@ -62,7 +62,7 @@
 
 ### measure-change-quality
 
-<!-- esoi-base: name=0cd5c1da approach=27822146 purpose=ebf50612 description=02e755eb out_of_scope=4c94f16c measures_of_success=05e9a380 milestones=31fd461c limitations=20b19a76 knowledge=bfd54f65 tags=5c7bc81a parameters=e38f3f24 inputs=c8da412e outputs=2b239bc7 effects=7b1553bf usage_notes=455f483e application_question=a1c18af2 problem_ids=6ab63935 ideal_ids=800cf909 metric_ids=ca68e54b interface_name=30665b30 implementations=9ce5ef29 selected=9ce5ef29 authoritative_metric_id=ca68e54b milestones_sentence=7764a9e7 -->
+<!-- esoi-base: name=0cd5c1da approach=27822146 purpose=ebf50612 description=02e755eb out_of_scope=4c94f16c measures_of_success=05e9a380 milestones=31fd461c limitations=20b19a76 knowledge=bfd54f65 tags=5c7bc81a parameters=e38f3f24 inputs=c8da412e outputs=2b239bc7 effects=7b1553bf usage_notes=455f483e application_question=a1c18af2 problem_ids=6ab63935 ideal_ids=800cf909 metric_ids=ca68e54b interface_name=30665b30 implementations=9ce5ef29 selected=9ce5ef29 authoritative_metric_id=ca68e54b milestones_sentence=7764a9e7 specializes=585c7005 -->
 
 > Chosen now: [Each Rule, Then Together](#measure-change-qualityeach-rule-then-together) (it is the one selected).
 
@@ -132,9 +132,11 @@
 
 **Authoritative metric id:** [metric-change-quality](#metric-for-measure-change-quality)
 
+**Specializes:** measure-by-perspective
+
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Parent problem ids:** text` to fill one): Parent problem ids, Parent ideal ids, Governs metric ids, Specializes, Perspective, Holder.
+> Not filled in (add a line such as `**Parent problem ids:** text` to fill one): Parent problem ids, Parent ideal ids, Governs metric ids, Perspective, Holder.
 
 ## Implementations
 

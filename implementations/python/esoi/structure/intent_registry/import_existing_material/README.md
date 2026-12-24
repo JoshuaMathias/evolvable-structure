@@ -8,7 +8,7 @@ Part of [intent_registry](../README.md)
 
 **Purpose:** Bring what already exists into an intent as material to specify from, without writing specifications for the owner.
 
-**Approach:** Split the document at blank lines, keep each paragraph as knowledge on the intent with its source, and write no specification.
+**Approach:** Divide the document by its structure (blank lines, list marks, table rows, headings), split a long paragraph only where a sentence ends, keep each item whole as knowledge on the intent with its source, and write no specification.
 
 **Application question:** Which document, for which intent?
 
@@ -21,7 +21,7 @@ Part of [intent_registry](../README.md)
   - **[Rooted intention](../../../SPECS.md#ideal-adoptable-structure):** An intention is fulfilled through the structure beneath it. A foundation that is ready when an intention forms lets effort go to the intention itself, and where it is shared across intents it brings what was learned under the others.
 - **Used by:** [Understand next focus](../../../optimization/keep_metric_record/README.md), [Ensure structure](../../../README.md)
 - **Entry call:** No entry declared
-- **Selected implementation:** **[Paragraphs as knowledge](SPECS.md#import-existing-materialparagraphs-as-knowledge):** `esoi import INTENT --from FILE [--apply]` is a dry run first and shows the paragraphs and the digest; `esoi next INTENT` then shows the material.
+- **Selected implementation:** **[Paragraphs as knowledge](SPECS.md#import-existing-materialparagraphs-as-knowledge):** `esoi import INTENT --from FILE [--apply]` is a dry run first and shows the items and the digest; it reads text, Markdown and .docx, and says how to convert anything else; `esoi next INTENT` then shows the material.
 - **Metric:** **[Measure application effort](SPECS.md#metric-for-import-existing-material):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
   - **Formula:** [(measure-adoption-effort, 1)]
   - **Measured by:**
@@ -78,7 +78,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Paragraphs as knowledge](SPECS.md#import-existing-materialparagraphs-as-knowledge)** | `import-existing-material:paragraphs-as-knowledge` | `esoi import INTENT --from FILE [--apply]` is a dry run first and shows the paragraphs and the digest; `esoi next INTENT` then shows the material. | [`import_material.py`](import_material.py) | selected | none |
+| **[Paragraphs as knowledge](SPECS.md#import-existing-materialparagraphs-as-knowledge)** | `import-existing-material:paragraphs-as-knowledge` | `esoi import INTENT --from FILE [--apply]` is a dry run first and shows the items and the digest; it reads text, Markdown and .docx, and says how to convert anything else; `esoi next INTENT` then shows the material. | [`import_material.py`](import_material.py) | selected | none |
 | **[One component per folder](SPECS.md#retrofit-an-existing-projectone-component-per-folder)** | `retrofit-an-existing-project:one-component-per-folder` | `esoi retrofit PATH [--intent ID] [--apply]` is a dry run first and lists the components it would write; the next steps are `esoi intent add` and the owner's roles. | [`import_material.py`](import_material.py) | selected | none |
 
 ## Metrics

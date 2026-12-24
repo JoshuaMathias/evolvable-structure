@@ -58,9 +58,9 @@
 
 ### define-intent
 
-<!-- esoi-base: name=3ebda020 approach=a23c0ebe purpose=75c41869 description=b39e72ca out_of_scope=bf310aa1 measures_of_success=4c127133 milestones=b5d018b8 limitations=8958c925 knowledge=5896dce3 parameters=57c0748c inputs=ebfdd014 outputs=bd44d81c effects=0f3e2f97 usage_notes=2027affa application_question=511ad915 problem_ids=f03524ae ideal_ids=2de8f34e metric_ids=03022591 implementations=91132d71 selected=17a8786c parent_problem_ids=ec698463 parent_ideal_ids=c97a8476 authoritative_metric_id=03022591 milestones_sentence=9f396194 -->
+<!-- esoi-base: name=3ebda020 approach=a23c0ebe purpose=75c41869 description=b39e72ca out_of_scope=bf310aa1 measures_of_success=4c127133 milestones=b5d018b8 limitations=8958c925 knowledge=5896dce3 parameters=57c0748c inputs=ebfdd014 outputs=bd44d81c effects=0f3e2f97 usage_notes=2027affa application_question=511ad915 problem_ids=f03524ae ideal_ids=2de8f34e metric_ids=03022591 implementations=91132d71 selected=17a8786c parent_problem_ids=ec698463 parent_ideal_ids=c97a8476 authoritative_metric_id=03022591 milestones_sentence=9f396194 specializes=5048992d -->
 
-> Chosen now: [Draft From the Owner's Words, Then Ask](#define-intentdraft-and-ask) (it is the one selected).
+> Chosen now: [Draft from the Owner's Words, with Questions](#define-intentdraft-and-ask) (it is the one selected).
 
 **Name:** Define the intent
 
@@ -112,10 +112,10 @@
 - [metric-define-intent](#metric-for-define-the-intent)
 
 **Implementations:**
-- [draft-and-ask](#define-intentdraft-and-ask) (Draft From the Owner's Words, Then Ask)
-- [do-nothing](#define-intentdo-nothing) (Start Without a Stated Intent)
+- [draft-and-ask](#define-intentdraft-and-ask) (Draft from the Owner's Words, with Questions)
+- [do-nothing](#define-intentdo-nothing) (Unstated Intent)
 
-**Selected:** [draft-and-ask](#define-intentdraft-and-ask) (Draft From the Owner's Words, Then Ask)
+**Selected:** [draft-and-ask](#define-intentdraft-and-ask) (Draft from the Owner's Words, with Questions)
 
 **Parent problem ids:**
 - [prob-no-order-to-follow](../SPECS.md#prob-no-order-to-follow) (No order to follow)
@@ -125,6 +125,8 @@
 
 **Authoritative metric id:** [metric-define-intent](#metric-for-define-the-intent)
 
+**Specializes:** evolve-way-of-working
+
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Interface name, Governs metric ids.
@@ -133,9 +135,9 @@
 
 ### define-intent:draft-and-ask
 
-<!-- esoi-base: name=598bae45 description=6290c531 advantages=9793a437 disadvantages=64d68538 artifacts=96115d01 solution_id=f55184a4 -->
+<!-- esoi-base: name=b24ae8c0 description=6290c531 advantages=9793a437 disadvantages=64d68538 artifacts=96115d01 solution_id=f55184a4 -->
 
-**Name:** Draft From the Owner's Words, Then Ask
+**Name:** Draft from the Owner's Words, with Questions
 
 **Description:** The AI drafts each field from the owner's words, checks the index for an existing intent, and asks the owner to confirm or change one field at a time at the level of the intent.
 
@@ -154,9 +156,9 @@
 
 ### define-intent:do-nothing
 
-<!-- esoi-base: name=2017a736 description=d7c33971 advantages=d4ea7ead disadvantages=661045d9 solution_id=f55184a4 baseline=3d1fc46a -->
+<!-- esoi-base: name=3a5d01df description=d7c33971 advantages=d4ea7ead disadvantages=661045d9 solution_id=f55184a4 baseline=3d1fc46a -->
 
-**Name:** Start Without a Stated Intent
+**Name:** Unstated Intent
 
 **Description:** Begin work and let the intent emerge from what is built.
 

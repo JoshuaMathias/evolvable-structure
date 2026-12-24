@@ -21,7 +21,7 @@ Part of [intent_registry](../README.md)
   - **[Leveraged structure](../../../SPECS.md#ideal-declared-once):** Effort that builds on existing structure compounds, and effort that duplicates it divides. This holds wherever the advantages of what exists outweigh its disadvantages for the purpose at hand.
 - **Used by:** [Ensure structure](../../../README.md)
 - **Entry call:** No entry declared
-- **Selected implementation:** **[Archive and repoint](SPECS.md#retire-a-specificationarchive-and-repoint):** `esoi retire ID --why TEXT [--into TARGET] [--apply]` is a dry run first and prints each link it would repoint; a retired intent is no longer offered by `esoi focus` or counted as having no parent.
+- **Selected implementation:** **[Archive with Repointed Links](SPECS.md#retire-a-specificationarchive-and-repoint):** `esoi retire ID --why TEXT [--into TARGET] [--apply]` is a dry run first and prints each link it would repoint; a retired intent is no longer offered by `esoi focus` or counted as having no parent.
 - **Metric:** **[Measure the share of tries that turned out right](SPECS.md#metric-for-retire-a-specification):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
   - **Formula:** [(measure-success-share, 1)]
   - **Measured by:**
@@ -32,7 +32,7 @@ Part of [intent_registry](../README.md)
 
 | Implementation | Result | In use |
 |---|---|---|
-| Archive and repoint (`archive-and-repoint`) | not measured | selected |
+| Archive with Repointed Links (`archive-and-repoint`) | not measured | selected |
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
@@ -77,7 +77,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Archive and repoint](SPECS.md#retire-a-specificationarchive-and-repoint)** | `retire-a-specification:archive-and-repoint` | `esoi retire ID --why TEXT [--into TARGET] [--apply]` is a dry run first and prints each link it would repoint; a retired intent is no longer offered by `esoi focus` or counted as having no parent. | [`lifecycle.py`](lifecycle.py) | selected | none |
+| **[Archive with Repointed Links](SPECS.md#retire-a-specificationarchive-and-repoint)** | `retire-a-specification:archive-and-repoint` | `esoi retire ID --why TEXT [--into TARGET] [--apply]` is a dry run first and prints each link it would repoint; a retired intent is no longer offered by `esoi focus` or counted as having no parent. | [`lifecycle.py`](lifecycle.py) | selected | none |
 | **[Owner choice](SPECS.md#override-a-selectionowner-choice)** | `override-a-selection:owner-choice` | `esoi override SOLUTION --implementation NAME --why TEXT [--apply]` is a dry run first, a person only, and prints the command that keeps the choice from being promoted over. | [`lifecycle.py`](lifecycle.py) | selected | none |
 
 ## Metrics

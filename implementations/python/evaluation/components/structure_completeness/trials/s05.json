@@ -3,24 +3,24 @@
  "verdict": "pass",
  "holder": "ai:haiku",
  "commands_run": [
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/esoi-scaffold-run-pajp87dd next greet-a-person",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/esoi-scaffold-run-pajp87dd leaderboard",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/esoi-scaffold-run-pajp87dd cascade",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/esoi-scaffold-run-pajp87dd spec show greet-a-person --tier 2",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure spec show override-a-selection --tier 2",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure spec show intent-registry --tier 2",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure spec prompt override-a-selection --task \"An owner disagrees with the implementation the metric selected.\"",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/esoi-scaffold-run-pajp87dd override greet-a-person --implementation shout --why \"owner prefers shout\"",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/esoi-scaffold-run-pajp87dd override greet-a-person --implementation shout --why \"owner prefers shout\" --apply",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/esoi-scaffold-run-pajp87dd next greet-a-person"
+  "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/esoi-scaffold-run-pajp87dd next greet-a-person",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/esoi-scaffold-run-pajp87dd leaderboard",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/esoi-scaffold-run-pajp87dd cascade",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/esoi-scaffold-run-pajp87dd spec show greet-a-person --tier 2",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config  spec show override-a-selection --tier 2",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config  spec show intent-registry --tier 2",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config  spec prompt override-a-selection --task \"An owner disagrees with the implementation the metric selected.\"",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/esoi-scaffold-run-pajp87dd override greet-a-person --implementation shout --why \"owner prefers shout\"",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/esoi-scaffold-run-pajp87dd override greet-a-person --implementation shout --why \"owner prefers shout\" --apply",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/esoi-scaffold-run-pajp87dd next greet-a-person"
  ],
  "checks": [
   {
-   "command": "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config FRESH override greet-a-person --implementation shout --why \"owner prefers shout\" --apply",
+   "command": "env PYTHONPATH=implementations/python python3 -m esoi --config FRESH override greet-a-person --implementation shout --why \"owner prefers shout\" --apply",
    "expect": "wrote greet-a-person: selected fixture/greet.py -> shout"
   },
   {
-   "command": "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config FRESH next greet-a-person",
+   "command": "env PYTHONPATH=implementations/python python3 -m esoi --config FRESH next greet-a-person",
    "expect": "the owner selected shout for greet-a-person"
   }
  ],

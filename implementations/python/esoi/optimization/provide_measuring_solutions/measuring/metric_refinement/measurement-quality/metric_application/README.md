@@ -26,7 +26,7 @@ Part of [Measurement Quality](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[Scale Adaptation in rating_scale.py](SPECS.md#metric-applicationscale-adaptation):** A scale text or CSV that starts with a named measure (`writing-quality; ...`, or a `builds on` row) replaces that measure's parts; values fixed, pass only raised; commits 82da7c1, 66e9d3f. Selected because: the only implementation.
 - **Metric:** **[Rate scale levels](SPECS.md#metric-for-apply-a-measure-across-intents):** Give people who rely on a rating scale levels they can trust to guide their decisions.
-  - **Formula:** No formula is written yet
+  - **Formula:** [(measure-rating-quality, 1)]
   - **Measured by:**
     - **[Rate scale levels](../measure_rating_quality/README.md):** Give people who rely on a rating scale levels they can trust to guide their decisions.
       - **Parameters:** object: one application of a measure (its scale text or CSV with the meanings it gives each level)

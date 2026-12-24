@@ -113,6 +113,7 @@ REVIEW_FILES = ("intent.csv", "problems.csv", "ideals.csv", "solutions.csv", "im
 OVERALL_COLUMN = "overall_solution_id"
 TECHNICAL_COLUMNS = {
     "solutions.csv": {"interface_name", "implementations", "selected",
+                      "selected_by",   # who or what chose `selected`, when and why: written with every choice (promote, override)
                       "milestones_sentence", "milestones_end_condition",   # the owner's words per milestone key (milestones.py), edge columns of `milestones`
                       "adopts", "specializes",   # @library/solution: the library solution this row adopts (a reference only) or specializes; a plain id: the class in this repository it specializes
                       "perspective", "holder", "promotion"},   # promotion: `proposal` keeps a person's choice from being switched back by the metric. holder: ai, human or code, optionally :name, who applies it by default. perspective: kind or kind:name (automated, or any kind a class states): the perspective a measuring solution is applied from by default; read by `esoi next` through the specializes chain
@@ -154,6 +155,14 @@ BASELINE_COLUMN = "baseline"
 #: measurable as an arm (`esoi run`) and comparable in the cascade and leaderboard reports, labelled baseline; it is never chosen or `selected`
 #: (S33), never counted as an alternative implementation of the solution (S20, S36), and exempt from the checks that hold an implementation to
 #: the solution's approach (S12).
+
+
+WORTH_MORE = ("approach", "problem_ids", "ideal_ids", "metric_ids", "measures_of_success", "milestones")
+
+
+def is_one_line(row: Dict[str, str]) -> bool:
+    """Whether a solution has only what its code says of it, its purpose: enough for a small part, until someone starts to improve it on purpose and writes more."""
+    return bool(row.get("purpose", "").strip()) and not any(row.get(name, "").strip() for name in WORTH_MORE)
 
 
 def is_baseline(row: Optional[Dict[str, str]]) -> bool:
@@ -335,6 +344,8 @@ def check_headers(folder: Path, template: Template, interface_required: bool = T
         if not path.is_file():
             continue
         header = read_header(path)
+        if not header:   # an empty file holds nothing yet; its first specification writes the header
+            continue
         bad += [f"R1 {label or folder}/{name}: {row} has more cells than the header, so its later cells are read under the "
                 "wrong columns; quote any cell that contains a comma" for row in overflow_rows(path)]
         need = needed_columns(check, entity, key, read_csv(path))
@@ -375,12 +386,13 @@ class SpecSet:
         return False
 
     def specification_only(self, entity: str, row: Dict[str, str]) -> bool:
-        """True for a solution that is a specification, and for a metric that measures only specifications."""
+        """True for a solution that is a specification, and for a metric that decides for no solution in use: it measures only specifications, or stands beside the authoritative metric of what it measures and has no program yet."""
         if entity == "solution":
             return row.get("solution_id") in self.specified
         if entity == "metric":
             owners = ids(row.get("solution_ids", ""))
-            return bool(owners) and all(s in self.specified for s in owners)
+            decides_elsewhere = {s for s in owners if self.index["solution"].get(s, {}).get("authoritative_metric_id", "").strip() not in ("", row.get("metric_id"))}
+            return bool(owners) and all(s in self.specified or s in decides_elsewhere for s in owners)
         return False
 
     def unknown(self, owner: str, column: str, targets: Iterable[str], where: Dict[str, Dict[str, str]]) -> None:

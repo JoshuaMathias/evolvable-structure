@@ -28,8 +28,7 @@ def adopt(repo, reference=f"@hub/{LIBRARY_SOLUTION}", **more):
         handle.write('\n[adopts.hub]\nrepo = "../hub"\n')
     path = repo / "esoi" / "solutions.csv"
     cols, rows = tables.read_header(path), tables.read_csv(path)
-    if "adopts" not in cols:
-        cols = cols + ["adopts", "specializes"]
+    cols = cols + [c for c in ("adopts", "specializes") if c not in cols]
     blank = {col: "" for col in cols}
     rows = [{**blank, **r} for r in rows]
     rows.append({**blank, "solution_id": "greet-people", "name": "Greet people", "adopts": reference, **more})

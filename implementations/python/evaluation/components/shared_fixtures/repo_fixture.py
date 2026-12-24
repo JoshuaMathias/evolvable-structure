@@ -1,6 +1,7 @@
 """Synthetic fixture repositories for the structure evaluations (no real data, public-repo safe).
 
-``baseline_repo(dest)`` writes a small repository that follows every rule: ``esoi init``'s example, plus a port with
+``baseline_repo(dest)`` writes a small repository that follows every rule: ``esoi init``'s example once measured
+(``measured_example``), plus a port with
 a selection table, an adapters layer, an overall network and generated docs. ``apply_edits(root, edits)`` injects one
 known violation as a few declarative edits. ``fresh_repo(edits)`` copies the clean baseline (built once per process)
 and applies the edits, so cases never see each other's damage. ``report(root)`` runs the live checker over a
@@ -19,7 +20,7 @@ from typing import Dict, List
 
 from esoi.structure.structure_check.interface import check_report, write_docs
 from esoi.structure.intent_registry import config
-from esoi.standards.the_standard.interface import init
+from shared_fixtures.measured_example import init
 
 PORTS = ('"""The fixture port."""\nfrom typing import Protocol\n\n\nclass Greeter(Protocol):\n'
          '    """Says hello."""\n\n    def greet(self, name: str) -> str: ...\n')
@@ -69,7 +70,7 @@ def set_cell(root: Path, rel: str, key_col: str, key: str, col: str, value: str)
 
 
 def baseline_repo(dest: Path) -> Path:
-    """The clean fixture: ``esoi init`` plus a port, a selection table, an adapters layer, then generated docs."""
+    """The clean fixture: ``esoi init``'s example once measured, plus a port, a selection table, an adapters layer, then generated docs."""
     root = Path(dest)
     root.mkdir(parents=True, exist_ok=True)
     init(root, "demo", say=lambda text: None)
@@ -79,7 +80,7 @@ def baseline_repo(dest: Path) -> Path:
              "Greetings could be spoken, translated and personalised without changing how names are kept.")
     set_cell(root, "esoi/intent.csv", "intent_id", "demo", "solution_coherence",
              "Greetings sent (project-purpose) is the purpose, greet-a-person does the greeting, and project-structure records how.")
-    # the scaffold also leaves its top solution to the project: write the stand-in project's own
+    # the example also leaves its top solution to the project: write the stand-in project's own
     for column, value in dict(name="Greetings sent", description="Every greeting the project sends is the one it meant to send.",
         purpose="Greet people for this project.", approach="Send each greeting through the one greeting function.",
         out_of_scope="Anything that is not a greeting.", tags='[{"tag": "greetings", "risk_ids": ["greeting-by-hand"]}]',
@@ -94,7 +95,8 @@ def baseline_repo(dest: Path) -> Path:
     path = root / "esoi/metrics.csv"
     rows, cols = read_rows(path), read_header(path)
     rows.append({**{col: "" for col in cols}, "metric_id": "purpose-met", "measuring_solution_ids": "measure-purpose-met",
-                 "record": "Reviewed by hand; no run measures it yet.", "solution_ids": "project-purpose"})
+                 "formula": "[(Purpose met, 1)]", "cascading_conditionals": "whole [sample=full | real=yes | gate=all-pass | tier=1]",
+                 "cascading_conditionals_instruction": '{"whole": "A reviewer reads the greetings the project sends."}', "solution_ids": "project-purpose"})
     path.write_text(csv_text(cols, rows))
     spath = root / "esoi/solutions.csv"   # a metric is carried out by a solution, which holds its name, purpose and limitations
     srows, scols = read_rows(spath), read_header(spath)

@@ -4,7 +4,7 @@
 
 > A piece of knowledge that informs a solution's definition or implementations: a chosen assumption, a best guess, evidence, a theory, a perspective or a lesson, with where it comes from and where it holds. Each item holds one perspective, a person's or a domain's: similar claims from distinct perspectives are separate items, each worded from its own perspective, never merged into one. Defined by the ESOI library, not by the template in the author's SKILL.md.
 
-Copy this file once per specification. Answer every question; leave none empty. Give the specification a short stable id (a few lowercase words joined by hyphens) so other specifications can link to it.
+Copy this file once per specification. Answer the questions; those marked optional can stay empty, and the others can be one line. Give the specification a short stable id (a few lowercase words joined by hyphens) so other specifications can link to it.
 
 ## Id
 
@@ -28,13 +28,13 @@ _Where does it come from: a measured result, public evidence with its grade, a p
 
 <!-- your answer -->
 
-## Perspective
+## Perspective (optional)
 
 _From whose perspective does it hold: a person's, or a domain's (a field of study or tradition)?_
 
 <!-- your answer -->
 
-## Context
+## Context (optional)
 
 _In what context (population, conditions, time) does it hold?_
 
@@ -46,7 +46,7 @@ _Does it still hold, or has it been superseded, contradicted or expired, and by 
 
 <!-- your answer -->
 
-## Expiration
+## Expiration (optional)
 
 _When must it be confirmed again?_
 

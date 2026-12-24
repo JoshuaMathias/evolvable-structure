@@ -13,7 +13,7 @@ from pathlib import Path
 
 import pytest
 
-from esoi.standards.the_standard import scaffold
+from shared_fixtures import measured_example as scaffold
 from esoi.optimization.keep_metric_record.metric_meter import (
     AFTER,
     BEFORE,

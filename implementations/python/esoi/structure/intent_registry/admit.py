@@ -3,7 +3,8 @@
 Two moves, both written to the specifications and never to the code:
 
 * ``esoi admit <solution> <name> --why TEXT [--uses <solution>]... [--artifact REFERENCE]`` registers the technology as an
-  implementation of a solution that already exists. With no code yet it is a rival with no arm: the row has no artifacts,
+  implementation of a solution that already exists. An alternative that is something people do stays in words, and
+  ``esoi attest <solution> <name> --result pass`` notes how a try of it went. With no code yet it is a rival with no arm: the row has no artifacts,
   nothing runs, and the leaderboard lists it as not measured so the gap stays visible. When its code is declared
   (``@implementation``), ``esoi specs sync`` adds the code to its artifacts and the row becomes an arm. ``--uses`` names the solutions a
   composite arm is built over (a reranker as a stage of a search arm).
@@ -25,11 +26,21 @@ from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.specs import TEMPLATE_DATA, load_template
 from esoi.structure.intent_registry.registry import Registry
 from esoi.structure.intent_registry.rowedit import add_row, edit_row
-from esoi.structure.intent_registry.tables import ids
+from esoi.structure.intent_registry.tables import id_of, ids, write_csv
 
 
 def slug(text: str) -> str:
-    return re.sub(r"[^0-9a-z]+", "-", text.lower()).strip("-")
+    return id_of(text)
+
+
+def alternative_key(registry: Registry, solution_id: str, name: str) -> str:
+    """The key of the solution's recorded alternative that ``name`` says, by its key or by its words (``Tuesday market``), or ``""``."""
+    wanted = slug(name)
+    for row in registry.implementations:
+        key = (row.get("implementation_id") or "").split(":", 1)[-1]
+        if wanted and row.get("solution_id") == solution_id and wanted in (slug(key), slug(row.get("name") or "")):
+            return key
+    return ""
 
 
 def solution_folder(config: Config, registry: Registry, solution_id: str) -> Path:
@@ -65,11 +76,12 @@ def admit(config: Config, registry: Registry, solution_id: str, name: str, why: 
         raise ValueError(f"{impl_id} is already recorded")
     impl_folder = folder
     template = load_template(TEMPLATE_DATA)
-    columns, _ = declarations.table_rows(impl_folder, "implementations.csv", "implementation_id", template, "implementation")
+    columns, held = declarations.table_rows(impl_folder, "implementations.csv", "implementation_id", template, "implementation")
+    write_csv(impl_folder / "implementations.csv", columns, held)
     add_row(impl_folder, "implementations.csv", columns, declarations.blank(
         columns, implementation_id=impl_id, solution_id=solution_id, artifacts=artifact, name=name.strip(),
         description=why.strip(), uses_solution_ids=";".join(uses)))
-    done = [f"implementations.csv: add {impl_id}" + ("" if artifact else " (no arm yet: not measured until its code is declared)")]
+    done = [f"implementations.csv: add {impl_id}" + ("" if artifact else " (no result yet)")]
     _, sol_rows = declarations.table_rows(folder, "solutions.csv", "solution_id", template, "solution")
     row = next(r for r in sol_rows if r.get("solution_id") == solution_id)
     if "implementations" in row and key not in ids(row["implementations"]):
@@ -94,19 +106,19 @@ def record_change(config: Config, registry: Registry, solution_id: str, what: st
     return [f"solutions.csv: record the change in the knowledge of {solution_id}"]
 
 
-def run_cli(config: Config, registry: Registry, solution_id: str, name: str, why: str, uses: Sequence[str], artifact: str,
+def run_cli(config: Config, registry: Registry, solution_id: str, name: str, why: Optional[str], uses: Sequence[str], artifact: str,
             changed: str, say=print) -> int:
     try:
         if changed:
-            done = record_change(config, registry, solution_id, changed, why)
+            done = record_change(config, registry, solution_id, changed, why or "")
         else:
-            done = admit(config, registry, solution_id, name, why, uses, artifact)
+            done = admit(config, registry, solution_id, name, name if why is None else why, uses, artifact)   # the words that name it are enough to start
     except ValueError as exc:
         say(f"esoi: {exc}")
         return 2
     for line in done:
         say(line)
     if not changed:
-        say("next: fill the advantages and disadvantages, declare the code with `@implementation` when there is some, then "
-            "`esoi specs sync`, `esoi run`, `esoi leaderboard`")
+        say(f"next: try it, and note how it went: `esoi attest {solution_id} {slug(name)} --result pass --reason \"WHAT HAPPENED\"`. If it is code, declare it with "
+            "`@implementation`, then `esoi specs sync`, `esoi run`, `esoi leaderboard`")
     return 0

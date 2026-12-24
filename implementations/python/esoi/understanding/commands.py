@@ -21,11 +21,13 @@ def run_init(config, args: argparse.Namespace) -> int:
     if args.no_example:
         from esoi.standards.the_standard.scaffold import init_bare
         init_bare(Path(args.dir), args.force)
-        print("next: add the first intent with `esoi intent add NAME --vision TEXT --apply`, then `esoi next`")
+        print("next: `esoi next` asks one question at a time, starting with what is on your mind")
         return 0
     init(Path(args.dir), args.package, args.force)
-    print("next: write the top intent (the name and vision statement in intent.csv say why your project exists), "
-          "git init && git add . && git commit, then `esoi run greet_a_person --impl live --record` and `esoi check --strict`")
+    print("next: git init && git add . && git commit -m Start, so a result can name the code it measured; then measure both ways of greeting:\n"
+          "  esoi run greet_a_person --impl plain --record\n  esoi run greet_a_person --impl greet --record\n  esoi select --promote\n"
+          "your own project: `esoi next` asks what it is for\n"
+          "to set the example aside, now or later: `esoi retire greet-a-person --why \"only the example\" --apply` (its code and cases stay in place until you delete them)")
     return 0
 
 
@@ -227,10 +229,13 @@ def run_knowledge(config, args: argparse.Namespace) -> int:
         print("applied" if args.apply else "dry run: add --apply to write")
         return 0
     if args.action == "add":
+        remark = knowledge.unchecked_evidence(args.kind, args.source)
         if not args.apply:   # a dry run, like every other command that writes a specification
             where = args.solution or args.intent
             word = args.kind or "knowledge"
             print(f"would add {'an' if word[0] in 'aeiou' else 'a'} {word} item" + (f" on {where}" if where else "") + f": {args.claim!r} (source: {args.source or 'none'}); add --apply to write it")
+            if remark:
+                print(f"note: {remark}")
             return 0
         try:
             found, created = knowledge.add(config, {"claim": args.claim, "kind": args.kind, "source": args.source,
@@ -240,6 +245,10 @@ def run_knowledge(config, args: argparse.Namespace) -> int:
             print(f"esoi: {exc}", file=sys.stderr)
             return 2
         print(f"{'added' if created else 'already held'} {found}")
+        if args.solution and (args.kind or "best guess").strip().lower() in knowledge.KINDS:
+            print(knowledge.link(config, args.solution, found) or f"listed under {args.solution}; its page (SPECS.md) shows it after `esoi check --write-docs`")
+        if remark:
+            print(f"note: {remark}")
         return 0
     for item in knowledge.all_items(config):
         if not (args.solution or args.intent) or (args.solution or args.intent) in item["solution_ids"]:
@@ -440,7 +449,7 @@ def run_projects(config, args: argparse.Namespace) -> int:
 
 
 TABLE = """
-init | needs_config=False | scaffold a passing example repository
+init | needs_config=False | start a project: a working example, and the words only you can write left empty
     dir | nargs=? default=. |
     --no-example | action=store_true | for a project that is not software: write only esoi.toml and an empty esoi/intent.csv (no example solution, code or evaluation folder)
     --package | default= | the package name (default: the folder name)
@@ -516,12 +525,12 @@ find | | candidate solutions of this project for a job in its own words, best fi
     -k | dest=k type=int default=5 | how many candidates at most
     --json | action=store_true | the candidates and the act as data
 knowledge | | knowledge specifications: one row per piece of knowledge, linked to solutions (knowledge.csv beside problems.csv)
-    action | choices=list,add,migrate,cards |
-    --solution | default= | list, add: the solution; cards: the solution whose cards to export
+    action | nargs=? default=list choices=list,add,migrate,cards | what to do (default: list)
+    --solution | default= | list: only this solution's; add: the solution it is known about, whose page then lists it; cards: the solution whose cards to export
     --intent | default= | add: attach the item to an intent instead (what exists already for a project under way, before any solution exists); list: only this intent's
     --claim | default= | add: what is known, in one sentence
     --kind | default= | add: a chosen assumption, a best guess (the default), evidence, a theory, a perspective or a lesson
-    --source | default= | add: where it comes from, written result:<component>/<arm>@<date>, url:<address> grade <A-D>, person:<who>, <date>: "<words>", or mistake:<id>
+    --source | default= | add: where it comes from, so another person can check it, written result:<component>/<arm>@<date>, url:<address> grade <A-D>, person:<who>, <date>: "<words>", or mistake:<id>
     --perspective | default= | add: from whose perspective it holds (optional)
     --context | default= | add: in what context (population, conditions, time) it holds (optional)
     --expiration | default= | add: the date it must be re-confirmed by (YYYY-MM-DD)

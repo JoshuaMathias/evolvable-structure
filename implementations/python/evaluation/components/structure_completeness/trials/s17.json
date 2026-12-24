@@ -3,26 +3,26 @@
  "verdict": "pass",
  "holder": "ai:haiku",
  "commands_run": [
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure next apply-framework",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure spec show apply-framework --tier 2",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure spec prompt apply-framework --task \"A flow condition changes value, and a loop reaches its maximum iterations.\"",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config <scratch copy of esoi.toml and esoi/> flow new esoi --template loop --max 3 --limit 5",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config <scratch copy> run-flow esoi --apply",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config <scratch copy> run-flow esoi --answer again=continue --apply",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config <scratch copy> pending --person 'Joshua Mathias'"
+  "env PYTHONPATH=implementations/python python3 -m esoi --config  next apply-framework",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config  spec show apply-framework --tier 2",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config  spec prompt apply-framework --task \"A flow condition changes value, and a loop reaches its maximum iterations.\"",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config <scratch copy of esoi.toml and esoi/> flow new esoi --template loop --max 3 --limit 5",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config <scratch copy> run-flow esoi --apply",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config <scratch copy> run-flow esoi --answer again=continue --apply",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config <scratch copy> pending --person 'Joshua Mathias'"
  ],
  "notes": "Checks were run in a scratch copy of the esoi.toml and esoi/ folder of this repository (not a copy of the whole repo). The pending listing with the key printed by run-flow fails (exit 2), so it is not in the checks; the answer command works.",
  "checks": [
   {
-   "command": "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config FRESH flow new esoi --template loop --max 3 --limit 5",
+   "command": "env PYTHONPATH=implementations/python python3 -m esoi --config FRESH flow new esoi --template loop --max 3 --limit 5",
    "expect": "wrote esoi/flow.json"
   },
   {
-   "command": "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config FRESH run-flow esoi --apply",
+   "command": "env PYTHONPATH=implementations/python python3 -m esoi --config FRESH run-flow esoi --apply",
    "expect": "outcome limit-reached"
   },
   {
-   "command": "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config FRESH run-flow esoi --answer again=continue --apply",
+   "command": "env PYTHONPATH=implementations/python python3 -m esoi --config FRESH run-flow esoi --answer again=continue --apply",
    "expect": "outcome done"
   }
  ]

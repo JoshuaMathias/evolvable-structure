@@ -3,14 +3,15 @@
 A person reading a solution's folder wants to know which alternatives compete, which one wins and by how much, and what the score means. The table
 is generated from the metric specifications and the results log the leader line uses, so it cannot disagree with them: alternatives are ranked best first
 by ``ranking.rank`` (pass rate or balanced score, then cost), the top ``TOP`` are shown with the selected one always included, and a short note says
-what the metric measures (its ``purpose``). A solution whose metric has no recorded result says so instead of showing an empty table.
+what the metric measures (its ``purpose``). Results that people noted by hand are shown with what was said about each, marked as such (``noted_table``). A solution whose
+metric has no recorded result says so instead of showing an empty table.
 """
 from __future__ import annotations
 
 from pathlib import Path
 from typing import Dict, List, Optional
 
-from esoi.optimization.leaderboard import ranking
+from esoi.optimization.leaderboard import noted_standing, ranking
 from esoi.structure.intent_registry.registry import Registry, harness_arms
 from esoi.understanding.readable_specs.readme_view import View, first_sentence, impl_row, one_line
 
@@ -75,6 +76,10 @@ def section(registry: Registry, view: View, solution: Dict[str, str], unmeasured
         rows = view.results.get(arms[0][0], {}) if arms else {}
         ranked = ranking.rank(rows) if rows else []
         lines += [f"{level} Top implementations of {one_line(solution.get('name', '')) or sid}", ""]
+        noted = noted_standing.comparison(view.config, sid, registry) if view.config is not None and not arms else None
+        if noted is not None:
+            lines += noted_table(registry, sid, picked, noted) + [""]
+            continue
         if not ranked:
             lines += unmeasured_table(registry, sid, picked)
         if ranked:
@@ -98,6 +103,23 @@ def section(registry: Registry, view: View, solution: Dict[str, str], unmeasured
                   "Result is the share of the metric's cases an implementation passes (its balanced score when it has one); "
                   "cost per pass is dollars per passing case.", ""]
     return lines
+
+
+def noted_table(registry: Registry, sid: str, picked: str, found: noted_standing.Comparison) -> List[str]:
+    """The alternatives with the results people noted by hand and what was said about each, a crossed line named first, and how sure the comparison is."""
+    lines = [f"**{impl_name(registry, sid, impl)} crossed a line:** {one_line('; '.join(t.crossed for t in held))}.  " for impl, held in sorted(found.crossed.items())]
+    lines += [""] if lines else []
+    names = [(r.get("implementation_id") or "").partition(":")[2] for r in registry.implementations if r.get("solution_id") == sid]
+    for one in found.standings:
+        better = f"{one.direction} counts as better" if one.direction else "which way is better isn't known yet"
+        lines += [f"*Noted by hand* for \"{one_line(one.words) or 'how it went'}\" ({better}):", "", "| Implementation | Result, noted by hand | What was said | In use |", "|---|---|---|---|"]
+        for impl in sorted(names, key=lambda n: (n != picked, n not in one.held, n)):
+            held = one.held.get(impl, [])
+            said = "<br>".join(one_line(noted_standing.told(t)) for t in held[-noted_standing.SHOWN:])
+            lines.append(f"| {impl_name(registry, sid, impl)} | {one_line(noted_standing.in_words(held, one.unit, one.direction)) if held else 'no result yet'} | {said} | {'selected' if impl == picked else ''} |")
+        lines += ["", *([f"{len(one.aside)} older result(s), noted under other words, are set aside.", ""] if one.aside else [])]
+    picked_by = next((one_line(r.get("selected_by", "")) for r in registry.every_solution() if r.get("solution_id") == sid), "")
+    return lines + ([f"**Who chose it:** {picked_by}", ""] if picked and picked_by else []) + [f"{one_line('H' + '; '.join(line.strip() for line in found.how_sure())[1:])} Note: {noted_standing.CAUTION}."]
 
 
 def unmeasured_table(registry: Registry, sid: str, picked: str) -> List[str]:

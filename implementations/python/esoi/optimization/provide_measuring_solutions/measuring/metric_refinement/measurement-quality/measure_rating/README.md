@@ -28,7 +28,7 @@ Part of [Measurement Quality](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[Measurement-Quality Scale](SPECS.md#measure-ratingmeasurement-quality-scale):** The named scale measurement-quality (validity 0.5, reliability 0.25, economy 0.25; five levels; pass and floor Sound). Selected because: the only one with five defined levels in three areas.
 - **Metric:** **[Measure measurement quality](SPECS.md#metric-for-rate-a-measures-specification):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
-  - **Formula:** No formula is written yet
+  - **Formula:** [(measure-measurement-quality, 1)]
   - **Measured by:**
     - **[Measure measurement quality](../measure_measurement_quality/README.md):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
 

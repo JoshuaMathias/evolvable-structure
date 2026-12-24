@@ -59,17 +59,21 @@ def lines(cfg, rule):
     return [line for line in check.check(cfg) if line.startswith(rule)]
 
 
+def advised(cfg, rule):
+    return [line for line in check.check_all(cfg)[1] if line.startswith(rule)]
+
+
 def test_the_scaffold_leaves_the_top_intent_and_the_top_solution_to_the_project(tmp_path):
     from esoi.standards.the_standard import scaffold
     scaffold.init(tmp_path, "mine", say=lambda text: None)
     problems = check.check(config.load(tmp_path))
     assert any(line.startswith("S28") and "name, vision_statement" in line for line in problems)
     assert any(line.startswith("S26 R2 project-purpose:") for line in problems) and any("project-purpose: addresses no problem" in line for line in problems)
-    assert all("project-purpose" in line or line.startswith("S28") for line in problems)   # nothing else is left to the project
+    assert all("project-purpose" in line or line.startswith(("S28", "S24")) for line in problems)   # nothing else is left to the project but to measure its example
     for name in ("intent.csv", "solutions.csv", "implementations.csv"):
         assert "ESOI" not in (tmp_path / "esoi" / name).read_text()
     fill_top_intent(tmp_path)
-    assert check.check(config.load(tmp_path)) == []
+    assert {line[:3] for line in check.check(config.load(tmp_path))} == {"S24"}
 
 
 def test_the_scaffold_has_a_top_solution_whose_implementation_builds_on_the_others(cfg):
@@ -111,7 +115,7 @@ def test_a_top_intent_may_leave_opportunities_empty(cfg):
 
 def test_a_sub_intent_needs_an_opportunity(cfg):
     add_sub_intent(cfg, opportunities="")
-    assert any("opportunities" in line for line in lines(cfg, "S28"))
+    assert any("opportunities" in line for line in advised(cfg, "S28"))   # tracked with its fix, not a failure
 
 
 def test_a_sub_intent_carries_dependencies_and_every_implementation_field(cfg):
@@ -128,7 +132,7 @@ def test_a_sub_intent_states_the_implementation_fields_a_top_intent_need_not(cfg
     assert not any("is the implementation" in line for line in lines(cfg, "S28"))
     rewrite(sub / "intent.csv", lambda rows, cols: [r.update(implements="greet-a-person", advantages="") for r in rows])
     rewrite(cfg.structure / "implementations.csv", lambda rows, cols: [r.update(sub_intent="") for r in rows])
-    assert any("its advantages state that implementation" in line for line in lines(cfg, "S28"))
+    assert any("its advantages state that implementation" in line for line in advised(cfg, "S28"))
 
 
 def test_a_sub_intent_must_implement_an_implementation_that_names_it_back(cfg):

@@ -24,11 +24,11 @@ Part of [Pragmatic Optimization](../README.md)
 - **Entry call:** `esoi.run("keep-metric-record", '.')`
 - **Selected implementation:** **[Readings Taken by a Program](SPECS.md#keep-metric-recordlibrary-modules):** A program reads the metric before and after each piece of work and calls no model. Before the work, it finds in the intent specification the solution the request serves and that solution's next milestone, and reads the solution's metric from its latest current result or from an offline run within a time limit. After the work, it reads the metric again, writes both readings to a ledger of its own, and sets them beside what the worker reported. The source of the specification, the means of reading and the ledger are each given to it, so each can be replaced alone.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-work-toward-the-next-milestone):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** No formula is written yet
+  - **Formula:** [(measurement-harness, 1)]
   - **Measured by:**
     - **[Measure implementations on real cases](../measurement_harness/README.md):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
       - **Parameters:** Cases: pieces of work, each with the solution and next priority it belongs to and the value its metric truly had before and after. Pass rule: a piece of work passes when it was given the right solution and next priority and the readings kept before and after it are the values the metric truly had. Ensures: Ensures every piece of work is directed to its solution's next priority, and that its effect on the solution's metric is known independently of whoever did the work. Limits: It sees whether the right metric was read rightly, not whether the work was worth doing. A metric too costly to read at once leaves a piece of work with one reading or none, which counts against the share although nothing went wrong. A difference between two readings may have a cause other than the work.
-- Implemented by: [`implementations/python/esoi/optimization/keep_metric_record/interface.py`](interface.py), [`implementations/python/esoi/optimization/keep_metric_record/iteration.py`](iteration.py), [`implementations/python/esoi/optimization/keep_metric_record/metric_meter.py`](metric_meter.py), [`implementations/python/esoi/optimization/keep_metric_record/metric_results.py`](metric_results.py), [`implementations/python/esoi/optimization/keep_metric_record/next_focus.py`](next_focus.py), [`implementations/python/esoi/optimization/keep_metric_record/next_milestone.py`](next_milestone.py), [`implementations/python/esoi/optimization/keep_metric_record/spec_slice.py`](spec_slice.py), [`implementations/python/esoi/optimization/keep_metric_record/specify_acts.py`](specify_acts.py) and 8 more
+- Implemented by: [`implementations/python/esoi/optimization/keep_metric_record/interface.py`](interface.py), [`implementations/python/esoi/optimization/keep_metric_record/iteration.py`](iteration.py), [`implementations/python/esoi/optimization/keep_metric_record/metric_meter.py`](metric_meter.py), [`implementations/python/esoi/optimization/keep_metric_record/metric_results.py`](metric_results.py), [`implementations/python/esoi/optimization/keep_metric_record/next_focus.py`](next_focus.py), [`implementations/python/esoi/optimization/keep_metric_record/next_milestone.py`](next_milestone.py), [`implementations/python/esoi/optimization/keep_metric_record/next_step.py`](next_step.py), [`implementations/python/esoi/optimization/keep_metric_record/spec_slice.py`](spec_slice.py) and 10 more
 
 ### Top implementations of Work toward the next milestone
 
@@ -60,11 +60,19 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - **Used by:** [Optimize intent](../../README.md)
 - **Entry call:** `esoi.run("understand-next-focus", ...)`
 - **Selected implementation:** **[Needs of the Next Priority](SPECS.md#understand-next-focusneeds-of-the-next-priority):** Reads a situation stated as plain data: the intents in their owner's order, their solutions, what is held for each, their milestones and the work planned. It finds the next priority, then every candidate (work to carry on, answers that are missing, unconfirmed or aged, milestones to look back at, solutions to take on, and gaps in the specification, each with the solution of this library that fills it), and orders them by three rules one after the other: what the next priority needs, the step of applying ESOI, the least certain. It says when the rules leave a tie and which candidates may ask for attention unasked: a gap in a specification may only when the next priority cannot go on without it, or serves it and no work is left.
-- **Metric:** **[Measure intent fidelity](SPECS.md#metric-for-understand-next-focus):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
-  - **Formula:** [(measure-intent-fidelity, 1)]
+- **Metric:** **[Measure from a perspective](SPECS.md#metric-for-understand-next-focus):** Ensures everyone who applies a measuring solution is told from which perspective and by whom.
+  - **Formula:** [(measure-by-perspective, 1)]
   - **Measured by:**
-    - **[Measure intent fidelity](../provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
-- Implemented by: [`implementations/python/esoi/optimization/keep_metric_record/interface.py`](interface.py), [`implementations/python/esoi/optimization/keep_metric_record/next_focus.py`](next_focus.py), [`implementations/python/esoi/optimization/keep_metric_record/next_milestone.py`](next_milestone.py), [`implementations/python/esoi/optimization/keep_metric_record/specify_acts.py`](specify_acts.py), [`implementations/python/evaluation/components/next_focus/__init__.py`](../../../evaluation/components/next_focus/__init__.py), [`implementations/python/evaluation/components/next_focus/broken/__init__.py`](../../../evaluation/components/next_focus/broken/__init__.py), [`implementations/python/evaluation/components/next_focus/broken/specifies_before_doing.py`](../../../evaluation/components/next_focus/broken/specifies_before_doing.py), [`implementations/python/evaluation/components/next_focus/cases.json`](../../../evaluation/components/next_focus/cases.json) and 5 more
+    - **[Measure from a perspective](../provide_measuring_solutions/measuring/SPECS.md#measure-by-perspective):** Ensures everyone who applies a measuring solution is told from which perspective and by whom.
+- **Metric:** **[Measure from a perspective](SPECS.md#metric-for-understand-next-focus-attention-where-it-matters):** Ensures everyone who applies a measuring solution is told from which perspective and by whom.
+  - **Formula:** [(measure-by-perspective, 1)]
+  - **Measured by:**
+    - **[Measure from a perspective](../provide_measuring_solutions/measuring/SPECS.md#measure-by-perspective):** Ensures everyone who applies a measuring solution is told from which perspective and by whom.
+- **Metric:** **[Ask skeptics to try it](SPECS.md#metric-for-understand-next-focus-would-they-use-it):** Ensures what would stop people from using a project is found and solved before they meet it.
+  - **Formula:** [(ask-skeptics-to-try-it, 1)]
+  - **Measured by:**
+    - **[Ask skeptics to try it](../provide_measuring_solutions/measuring/SPECS.md#ask-skeptics-to-try-it):** Ensures what would stop people from using a project is found and solved before they meet it.
+- Implemented by: [`implementations/python/esoi/optimization/keep_metric_record/interface.py`](interface.py), [`implementations/python/esoi/optimization/keep_metric_record/next_focus.py`](next_focus.py), [`implementations/python/esoi/optimization/keep_metric_record/next_milestone.py`](next_milestone.py), [`implementations/python/esoi/optimization/keep_metric_record/next_step.py`](next_step.py), [`implementations/python/esoi/optimization/keep_metric_record/specify_acts.py`](specify_acts.py), [`implementations/python/esoi/optimization/keep_metric_record/which_comes_first.py`](which_comes_first.py), [`implementations/python/evaluation/components/attention_where_it_matters/__init__.py`](../../../evaluation/components/attention_where_it_matters/__init__.py), [`implementations/python/evaluation/components/attention_where_it_matters/answers.json`](../../../evaluation/components/attention_where_it_matters/answers.json) and 34 more
 
 ### Top implementations of Understand next focus
 
@@ -75,7 +83,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 The one in use is chosen at the deciding stage of the cascade (see the leaderboard), which can differ from the latest run ranked here.
 
-**How it is scored:** **[Measure intent fidelity](SPECS.md#metric-for-understand-next-focus)**. Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
+**How it is scored:** **[Measure from a perspective](SPECS.md#metric-for-understand-next-focus)**. Ensures everyone who applies a measuring solution is told from which perspective and by whom.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -89,7 +97,9 @@ Result is the share of the metric's cases an implementation passes (its balanced
 ## Metrics
 
 - **[Measure implementations on real cases](SPECS.md#metric-for-work-toward-the-next-milestone):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `live_record`, 67 of 67 cases)
-- **[Measure intent fidelity](SPECS.md#metric-for-understand-next-focus):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either. (leader `needs_first`, 30 of 30 cases)
+- **[Measure from a perspective](SPECS.md#metric-for-understand-next-focus):** Ensures everyone who applies a measuring solution is told from which perspective and by whom. (leader `needs_first`, 30 of 30 cases)
+- **[Measure from a perspective](SPECS.md#metric-for-understand-next-focus-attention-where-it-matters):** Ensures everyone who applies a measuring solution is told from which perspective and by whom. (leader `same_ai_alone`, 9 of 30 cases)
+- **[Ask skeptics to try it](SPECS.md#metric-for-understand-next-focus-would-they-use-it):** Ensures what would stop people from using a project is found and solved before they meet it. (leader `their_usual_way`, 11 of 30 cases)
 
 ## Where to go next
 

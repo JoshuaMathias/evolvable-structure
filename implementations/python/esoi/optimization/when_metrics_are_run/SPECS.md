@@ -66,7 +66,7 @@
 
 ### when-metrics-are-run
 
-<!-- esoi-base: name=06cde165 approach=ff9507e4 purpose=2416773e description=fbf05e92 out_of_scope=65b31619 measures_of_success=47ad37f1 milestones=136d3202 limitations=3eb31c37 knowledge=c9718cbb tags=5c7bc81a parameters=c7cedab4 inputs=e2bcf4c0 outputs=eae4d183 effects=e929d05c usage_notes=1a250314 application_question=bace939b problem_ids=f645e307 ideal_ids=9ec1141a metric_ids=67538bb8 interface_name=875dd501 implementations=19cea44a selected=0dac98b8 governs_metric_ids=068b32c8 authoritative_metric_id=67538bb8 milestones_sentence=28a9c3b4 -->
+<!-- esoi-base: name=06cde165 approach=ff9507e4 purpose=2416773e description=fbf05e92 out_of_scope=65b31619 measures_of_success=47ad37f1 milestones=136d3202 limitations=3eb31c37 knowledge=c9718cbb tags=5c7bc81a parameters=c7cedab4 inputs=e2bcf4c0 outputs=eae4d183 effects=e929d05c usage_notes=1a250314 application_question=bace939b problem_ids=f645e307 ideal_ids=9ec1141a metric_ids=67538bb8 interface_name=875dd501 implementations=19cea44a selected=0dac98b8 governs_metric_ids=a051f45e authoritative_metric_id=67538bb8 milestones_sentence=28a9c3b4 specializes=06474cab -->
 
 > Chosen now: [When a Decision Depends on It](#when-metrics-are-runon-a-decision) (it is the one selected and it leads the metric, 27 of 27 cases).
 
@@ -149,7 +149,7 @@
 - [metric-decisions-backed-by-current-results](#metric-for-run-metrics-when-they-can-change-a-decision)
 - [metric-skill-copy-agreement](../../structure/skill_distribution/SPECS.md#metric-for-distribute-guidance)
 - [metric-spec-completeness](../../structure/intent_registry/SPECS.md#metric-for-hold-intent-specifications-spec-completeness)
-- [metric-resolution-correctness](../../runtime/implementation_selection/SPECS.md#metric-for-select-implementations-by-context)
+- [metric-resolution-correctness](../../runtime/implementation_selection/SPECS.md#metric-for-select-implementations-by-context-resolution-correctness)
 - [metric-declaration-sync](../../structure/intent_registry/specify_from_code/SPECS.md#metric-for-derive-facts-from-what-is-built)
 - [metric-readme-fidelity](../../understanding/readable_specs/SPECS.md#metric-for-display-specifications-readably-readme-fidelity)
 - [metric-promotion-correctness](../promote_the_winner/SPECS.md#metric-for-promote-the-best-implementation)
@@ -183,8 +183,13 @@
 - [metric-structure-fit](../provide_measuring_solutions/measuring/structure_fit/SPECS.md#metric-for-measure-structure-fit)
 - [metric-screen-quality](../provide_measuring_solutions/measuring/screen_quality/SPECS.md#metric-for-measure-screen-quality)
 - [metric-change-quality](../provide_measuring_solutions/measuring/change_quality/SPECS.md#metric-for-measure-change-quality)
+- [metric-cost-of-running](../../runtime/implementation_selection/SPECS.md#metric-for-select-implementations-by-context-cost-of-running)
+- [metric-risk-tags-found](../../understanding/risk_tags/SPECS.md#metric-for-find-the-risk-tags)
+- [metric-risk-tags-applied](../../understanding/risk_tags/SPECS.md#metric-for-apply-the-risk-tags)
 
 **Authoritative metric id:** [metric-decisions-backed-by-current-results](#metric-for-run-metrics-when-they-can-change-a-decision)
+
+**Specializes:** evolve-python-code
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -237,13 +242,11 @@
 
 ### Metric for Run metrics when they can change a decision
 
-<!-- esoi-base: purpose=6bd632df cascading_conditionals=9ff03423 expiration=dd5909de solution_ids=a8083038 measuring_solution_ids=554efb0d parameters=450ba192 command=cc609541 parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=08965205 cascading_conditionals_pass=f726df39 cascading_conditionals_when=6c809deb -->
+<!-- esoi-base: purpose=6bd632df cascading_conditionals=9ff03423 formula=0099c5fa expiration=dd5909de solution_ids=a8083038 measuring_solution_ids=554efb0d parameters=450ba192 command=cc609541 parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=08965205 cascading_conditionals_pass=f726df39 cascading_conditionals_when=6c809deb -->
 
 **Metric id:** metric-decisions-backed-by-current-results · **Measures:** [when-metrics-are-run](#when-metrics-are-run)
 
-> **Formula:** The share of occasions decided rightly, over all occasions evaluated: an occasion is a moment when a metric could be run or a result relied on, and it is decided rightly when a measurement worth it...
-
-**Formula:**
+**Formula:** [(measurement-harness, 1)]
 
 > **Measured by:**
 >

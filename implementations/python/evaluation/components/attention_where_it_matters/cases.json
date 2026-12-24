@@ -1,0 +1,1438 @@
+[
+ {
+  "id": "P-001",
+  "kind": "perspective",
+  "area": "owner",
+  "args": {
+   "who": "Founder and author of an open framework, with a product and a company built on it (an AI stands in for Joshua Mathias)",
+   "about": "something already under way",
+   "asks": "I have a framework, a product and a company all moving at once, and AI agents doing much of the work. What should get my attention this week?",
+   "later": "A partner project wants to adopt the framework now, before I think it is ready.",
+   "usual_way": "his own judgement with an AI assistant",
+   "doubt": "that structure looks finished while the work isn't"
+  },
+  "stratum": "first-01"
+ },
+ {
+  "id": "P-002",
+  "kind": "perspective",
+  "area": "technical",
+  "args": {
+   "who": "Staff engineer at a bank, 20 years",
+   "about": "something already under way",
+   "asks": "Our payments service is 12 years old, everyone is scared to touch it, and I have one quarter. Where do I start?",
+   "later": "Two of my four engineers were moved to another team.",
+   "usual_way": "strangler-fig refactoring and architecture decision records",
+   "doubt": "that this is documentation overhead with a new name"
+  },
+  "stratum": "first-02"
+ },
+ {
+  "id": "P-003",
+  "kind": "perspective",
+  "area": "technical",
+  "args": {
+   "who": "Machine learning researcher",
+   "about": "something already under way",
+   "asks": "I have six half-finished experiments and a paper deadline in eight weeks.",
+   "later": "The most promising experiment failed to replicate.",
+   "usual_way": "an experiment tracker and advisor meetings",
+   "doubt": "that scores made by AI judges measure nothing"
+  },
+  "stratum": "first-03"
+ },
+ {
+  "id": "P-004",
+  "kind": "perspective",
+  "area": "technical",
+  "args": {
+   "who": "Open source maintainer, unpaid",
+   "about": "something already under way",
+   "asks": "I have 400 open issues, a full-time job and I am close to quitting.",
+   "later": "A company offers to sponsor me if I fix their issue first.",
+   "usual_way": "labels and a stale bot",
+   "doubt": "that it creates more upkeep than it saves"
+  },
+  "stratum": "first-04"
+ },
+ {
+  "id": "P-005",
+  "kind": "perspective",
+  "area": "business",
+  "args": {
+   "who": "Owner of a small bakery, two staff",
+   "about": "something already under way",
+   "asks": "Sales are flat, I work 70 hours a week and I don't know what to change first.",
+   "later": "Flour went up 30 percent and my assistant is leaving.",
+   "usual_way": "her accountant's advice and gut feeling",
+   "doubt": "that this is for offices, not for people who work with their hands"
+  },
+  "stratum": "first-05"
+ },
+ {
+  "id": "P-006",
+  "kind": "perspective",
+  "area": "business",
+  "args": {
+   "who": "Venture capital partner",
+   "about": "something they want to begin",
+   "asks": "I need to decide what my fund should focus on for the next three years.",
+   "later": "Our biggest company's round fell through.",
+   "usual_way": "an investment thesis memo",
+   "doubt": "that it can't show return on the time spent"
+  },
+  "stratum": "first-06"
+ },
+ {
+  "id": "P-007",
+  "kind": "perspective",
+  "area": "business",
+  "args": {
+   "who": "Chief operating officer, 900 employees",
+   "about": "something already under way",
+   "asks": "We have 46 strategic initiatives and nobody can say which ones to stop.",
+   "later": "The board now wants costs down by 10 percent.",
+   "usual_way": "a balanced scorecard and consultants",
+   "doubt": "that another framework is the last thing we need"
+  },
+  "stratum": "first-07"
+ },
+ {
+  "id": "P-008",
+  "kind": "perspective",
+  "area": "business",
+  "args": {
+   "who": "Professional project manager, certified",
+   "about": "something already under way",
+   "asks": "My project is late, over budget and has three sponsors who disagree.",
+   "later": "One sponsor left and was not replaced.",
+   "usual_way": "PRINCE2 and a critical path plan",
+   "doubt": "that it renames what project management solved decades ago"
+  },
+  "stratum": "first-08"
+ },
+ {
+  "id": "P-009",
+  "kind": "perspective",
+  "area": "philosophy",
+  "args": {
+   "who": "Philosopher of science",
+   "about": "something already under way",
+   "asks": "I have been writing a book on measurement for nine years.",
+   "later": "A colleague published the central argument first.",
+   "usual_way": "an outline and long walks",
+   "doubt": "that a number given to a judgement hides the judgement"
+  },
+  "stratum": "first-09"
+ },
+ {
+  "id": "P-010",
+  "kind": "perspective",
+  "area": "philosophy",
+  "args": {
+   "who": "Ethicist on a hospital board",
+   "about": "something they want to begin",
+   "asks": "I want our board to decide faster without deciding worse.",
+   "later": "A family is contesting one of our past decisions.",
+   "usual_way": "principles of biomedical ethics and case discussion",
+   "doubt": "that optimizing an intent never asks whether the intent is good"
+  },
+  "stratum": "first-10"
+ },
+ {
+  "id": "P-011",
+  "kind": "perspective",
+  "area": "philosophy",
+  "args": {
+   "who": "Theologian and parish priest",
+   "about": "something already under way",
+   "asks": "My parish has 40 people, a leaking roof and no young families.",
+   "later": "The diocese suggests merging us with the next parish.",
+   "usual_way": "prayer and the parish council",
+   "doubt": "that calling is not the same as intent"
+  },
+  "stratum": "first-11"
+ },
+ {
+  "id": "P-012",
+  "kind": "perspective",
+  "area": "science",
+  "args": {
+   "who": "Epidemiologist",
+   "about": "something already under way",
+   "asks": "I have data from 40 clinics, most of it messy, and a ministry waiting for advice.",
+   "later": "One clinic admits it made up some of its numbers.",
+   "usual_way": "a statistical analysis plan",
+   "doubt": "that there is no control group for any of its claims"
+  },
+  "stratum": "first-12"
+ },
+ {
+  "id": "P-013",
+  "kind": "perspective",
+  "area": "science",
+  "args": {
+   "who": "Cognitive psychologist studying attention",
+   "about": "something already under way",
+   "asks": "I run a lab of nine and I answer email all day.",
+   "later": "My main grant was not renewed.",
+   "usual_way": "time blocking and lab meetings",
+   "doubt": "that ideas about attention are used without the research"
+  },
+  "stratum": "first-13"
+ },
+ {
+  "id": "P-014",
+  "kind": "perspective",
+  "area": "science",
+  "args": {
+   "who": "Systems and complexity scientist",
+   "about": "something they want to begin",
+   "asks": "I want to build a shared model of our river basin with five groups that don't trust each other.",
+   "later": "One group walks out.",
+   "usual_way": "participatory system dynamics",
+   "doubt": "that a hierarchy is imposed on something that isn't one"
+  },
+  "stratum": "first-14"
+ },
+ {
+  "id": "P-015",
+  "kind": "perspective",
+  "area": "enduser",
+  "args": {
+   "who": "Retired bus driver, 71, uses only a phone",
+   "about": "their life as it is now",
+   "asks": "My wife died last year. The house is a mess and the days are long. I don't know where to begin.",
+   "later": "My son asks me to move in with him.",
+   "usual_way": "his neighbour and the radio",
+   "doubt": "that he won't understand a word of it"
+  },
+  "stratum": "first-15"
+ },
+ {
+  "id": "P-016",
+  "kind": "perspective",
+  "area": "enduser",
+  "args": {
+   "who": "Single mother of three, works in a supermarket",
+   "about": "their life as it is now",
+   "asks": "I'm tired all the time and behind on bills. What do I do first?",
+   "later": "They cut my hours.",
+   "usual_way": "her sister",
+   "doubt": "that someone without her problems made it"
+  },
+  "stratum": "first-16"
+ },
+ {
+  "id": "P-017",
+  "kind": "perspective",
+  "area": "enduser",
+  "args": {
+   "who": "High school student, 16",
+   "about": "something they want to begin",
+   "asks": "I have exams in five weeks and I haven't started.",
+   "later": "I failed the practice test in maths.",
+   "usual_way": "videos and cramming",
+   "doubt": "that it is boring and long"
+  },
+  "stratum": "first-17"
+ },
+ {
+  "id": "P-018",
+  "kind": "perspective",
+  "area": "enduser",
+  "args": {
+   "who": "Electrician, 34, left school early",
+   "about": "something they want to begin",
+   "asks": "I want my own business but the paperwork scares me.",
+   "later": "A big builder offers steady work if I stay an employee.",
+   "usual_way": "asking an older electrician",
+   "doubt": "that it is talk and not work"
+  },
+  "stratum": "first-18"
+ },
+ {
+  "id": "P-019",
+  "kind": "perspective",
+  "area": "enduser",
+  "args": {
+   "who": "Warehouse worker with ADHD",
+   "about": "their life as it is now",
+   "asks": "I start everything and finish nothing. My flat is full of half done stuff.",
+   "later": "I bought another project yesterday.",
+   "usual_way": "reminders on the phone",
+   "doubt": "that he will forget it by tomorrow"
+  },
+  "stratum": "first-19"
+ },
+ {
+  "id": "P-020",
+  "kind": "perspective",
+  "area": "enduser",
+  "args": {
+   "who": "Home carer for her father with dementia",
+   "about": "their life as it is now",
+   "asks": "I look after dad day and night and I can't think straight.",
+   "later": "He fell and is in hospital.",
+   "usual_way": "her doctor",
+   "doubt": "that it gives her one more thing to do"
+  },
+  "stratum": "first-20"
+ },
+ {
+  "id": "P-021",
+  "kind": "perspective",
+  "area": "arts",
+  "args": {
+   "who": "Novelist, two published books",
+   "about": "something already under way",
+   "asks": "My third novel has been stuck at chapter nine for a year.",
+   "later": "My editor wants a thriller instead.",
+   "usual_way": "a writing group and deadlines",
+   "doubt": "that structure kills the thing that is alive"
+  },
+  "stratum": "first-21"
+ },
+ {
+  "id": "P-022",
+  "kind": "perspective",
+  "area": "arts",
+  "args": {
+   "who": "Documentary film maker",
+   "about": "something already under way",
+   "asks": "I have 200 hours of footage and no story.",
+   "later": "The main person withdrew consent.",
+   "usual_way": "paper cards on a wall",
+   "doubt": "that it wants the ending before the work"
+  },
+  "stratum": "first-22"
+ },
+ {
+  "id": "P-023",
+  "kind": "perspective",
+  "area": "health",
+  "args": {
+   "who": "General practitioner in a rural town",
+   "about": "something already under way",
+   "asks": "I see 45 patients a day and the ones who need me most get eight minutes.",
+   "later": "The practice in the next town closes.",
+   "usual_way": "clinical guidelines and triage",
+   "doubt": "that it doesn't know its limits when someone is unwell"
+  },
+  "stratum": "first-23"
+ },
+ {
+  "id": "P-024",
+  "kind": "perspective",
+  "area": "health",
+  "args": {
+   "who": "Physiotherapist opening a clinic",
+   "about": "something they want to begin",
+   "asks": "I open in ten weeks and I have a list of 90 things.",
+   "later": "The building permit is delayed.",
+   "usual_way": "a checklist from a colleague",
+   "doubt": "that a list by another name is still a list"
+  },
+  "stratum": "first-24"
+ },
+ {
+  "id": "P-025",
+  "kind": "perspective",
+  "area": "education",
+  "args": {
+   "who": "Primary school teacher",
+   "about": "something already under way",
+   "asks": "I have 28 children, five need help at once and I plan until midnight.",
+   "later": "A new child arrives who speaks no English.",
+   "usual_way": "the curriculum and colleagues",
+   "doubt": "that it was made by someone who never stood in a classroom"
+  },
+  "stratum": "first-25"
+ },
+ {
+  "id": "P-026",
+  "kind": "perspective",
+  "area": "education",
+  "args": {
+   "who": "University dean",
+   "about": "something already under way",
+   "asks": "We have to close two of eleven programmes.",
+   "later": "Students occupy my office.",
+   "usual_way": "a committee",
+   "doubt": "that a metric will take the blame for a political choice"
+  },
+  "stratum": "first-26"
+ },
+ {
+  "id": "P-027",
+  "kind": "perspective",
+  "area": "law",
+  "args": {
+   "who": "Public defender",
+   "about": "something already under way",
+   "asks": "I have 110 cases and I can prepare maybe 15 properly.",
+   "later": "One client's trial moves to Monday.",
+   "usual_way": "a calendar and triage by date",
+   "doubt": "that choosing by metric means some people lose"
+  },
+  "stratum": "first-27"
+ },
+ {
+  "id": "P-028",
+  "kind": "perspective",
+  "area": "government",
+  "args": {
+   "who": "City council member, first term",
+   "about": "something they want to begin",
+   "asks": "I promised safer streets, cheaper homes and a new pool.",
+   "later": "A bridge must be closed.",
+   "usual_way": "party priorities and residents' meetings",
+   "doubt": "that it assumes one owner and I have 60,000"
+  },
+  "stratum": "first-28"
+ },
+ {
+  "id": "P-029",
+  "kind": "perspective",
+  "area": "trades",
+  "args": {
+   "who": "Carpenter with a two-year waiting list",
+   "about": "something already under way",
+   "asks": "Everyone wants me and I never finish on time.",
+   "later": "My apprentice quit.",
+   "usual_way": "a notebook in the van",
+   "doubt": "that he has no use for a computer telling him to plan"
+  },
+  "stratum": "first-29"
+ },
+ {
+  "id": "P-030",
+  "kind": "perspective",
+  "area": "community",
+  "args": {
+   "who": "Volunteer who runs a food bank",
+   "about": "something already under way",
+   "asks": "More people come each week and we have the same food.",
+   "later": "Our fridge broke with a week of food in it.",
+   "usual_way": "the volunteers' WhatsApp group",
+   "doubt": "that it takes volunteers' time from the queue"
+  },
+  "stratum": "first-30"
+ },
+ {
+  "id": "P-031",
+  "kind": "perspective",
+  "area": "technical",
+  "args": {
+   "who": "Site reliability engineer on call",
+   "about": "something already under way",
+   "asks": "We had nine incidents last month and leadership wants a plan by Friday.",
+   "later": "A tenth incident hit the part of the plan we had put last.",
+   "usual_way": "error budgets and blameless postmortems",
+   "doubt": "that frameworks ignore what happens at 3 a.m."
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-032",
+  "kind": "perspective",
+  "area": "technical",
+  "args": {
+   "who": "Solo indie game developer",
+   "about": "something already under way",
+   "asks": "My game is 70 percent done and has been for a year.",
+   "later": "A publisher offers money if I add multiplayer.",
+   "usual_way": "a Trello board",
+   "doubt": "that planning is how I avoid finishing"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-033",
+  "kind": "perspective",
+  "area": "technical",
+  "args": {
+   "who": "Security auditor",
+   "about": "something they want to begin",
+   "asks": "I want to move from audits to building a tool that small companies can use.",
+   "later": "A free open source tool just came out that does half of it.",
+   "usual_way": "threat modelling and a lean canvas",
+   "doubt": "that it can't say what it leaves out"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-034",
+  "kind": "perspective",
+  "area": "technical",
+  "args": {
+   "who": "Data engineer at a hospital",
+   "about": "something already under way",
+   "asks": "Every department wants its own report and I am one person.",
+   "later": "The hospital is buying a new records system next year.",
+   "usual_way": "a ticket queue by request date",
+   "doubt": "that priorities will be decided by whoever shouts"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-035",
+  "kind": "perspective",
+  "area": "technical",
+  "args": {
+   "who": "Junior web developer, first job",
+   "about": "something they want to begin",
+   "asks": "I want to get good fast but I don't know what to learn.",
+   "later": "My team is switching from the tools I just started learning.",
+   "usual_way": "online courses and roadmaps",
+   "doubt": "that it is made for experts"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-036",
+  "kind": "perspective",
+  "area": "technical",
+  "args": {
+   "who": "Embedded systems engineer for medical devices",
+   "about": "something already under way",
+   "asks": "We must change a sensor supplier without redoing certification.",
+   "later": "The new supplier's part behaves differently when cold.",
+   "usual_way": "the V-model and a risk file",
+   "doubt": "that it is not rigorous enough for regulated work"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-037",
+  "kind": "perspective",
+  "area": "technical",
+  "args": {
+   "who": "Engineering manager of 14 people",
+   "about": "something already under way",
+   "asks": "My team ships a lot and nothing seems to matter.",
+   "later": "My best engineer just resigned.",
+   "usual_way": "OKRs",
+   "doubt": "that it is OKRs again"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-038",
+  "kind": "perspective",
+  "area": "technical",
+  "args": {
+   "who": "Retired programmer writing a compiler for fun",
+   "about": "something they want to begin",
+   "asks": "I want to write a small compiler, for my own enjoyment.",
+   "later": "I lost interest in the language I was designing.",
+   "usual_way": "just coding",
+   "doubt": "that it will take the fun away"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-039",
+  "kind": "perspective",
+  "area": "technical",
+  "args": {
+   "who": "Accessibility specialist",
+   "about": "something already under way",
+   "asks": "Our app fails for blind users in 60 places and I get two developer days a month.",
+   "later": "A complaint was filed about one specific page.",
+   "usual_way": "the WCAG checklist",
+   "doubt": "that people with needs become items in a list"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-040",
+  "kind": "perspective",
+  "area": "business",
+  "args": {
+   "who": "Freelance graphic designer",
+   "about": "something already under way",
+   "asks": "I say yes to everything and earn too little.",
+   "later": "My largest client wants to pay monthly for half the price.",
+   "usual_way": "a time tracker",
+   "doubt": "that it will tell me the obvious"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-041",
+  "kind": "perspective",
+  "area": "business",
+  "args": {
+   "who": "Startup founder, second company",
+   "about": "something they want to begin",
+   "asks": "I have three ideas and four months of savings.",
+   "later": "A friend wants to join, but only for the idea I like least.",
+   "usual_way": "lean startup interviews",
+   "doubt": "that speed matters more than structure"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-042",
+  "kind": "perspective",
+  "area": "business",
+  "args": {
+   "who": "Sales manager for industrial pumps",
+   "about": "something already under way",
+   "asks": "My team misses target because they chase small orders.",
+   "later": "Head office changed the commission plan.",
+   "usual_way": "a sales pipeline tool",
+   "doubt": "that it has never met a customer"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-043",
+  "kind": "perspective",
+  "area": "business",
+  "args": {
+   "who": "Supply chain planner",
+   "about": "something already under way",
+   "asks": "We run out of the same five parts every month.",
+   "later": "One supplier closed for good.",
+   "usual_way": "safety stock formulas",
+   "doubt": "that words replace numbers"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-044",
+  "kind": "perspective",
+  "area": "business",
+  "args": {
+   "who": "Human resources director",
+   "about": "something already under way",
+   "asks": "People leave after 18 months and every survey says something else.",
+   "later": "A lawsuit about promotion was filed.",
+   "usual_way": "engagement surveys",
+   "doubt": "that people are treated as resources to optimize"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-045",
+  "kind": "perspective",
+  "area": "business",
+  "args": {
+   "who": "Restaurant franchise owner",
+   "about": "something already under way",
+   "asks": "I own three places, one loses money, and I am always at that one.",
+   "later": "The landlord of the good one won't renew.",
+   "usual_way": "monthly profit statements",
+   "doubt": "that it takes longer than just deciding"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-046",
+  "kind": "perspective",
+  "area": "business",
+  "args": {
+   "who": "Marketing lead at a nonprofit theatre",
+   "about": "something already under way",
+   "asks": "We sell 60 percent of seats and the grant ends in a year.",
+   "later": "A famous actor agrees to one week with us.",
+   "usual_way": "a marketing calendar",
+   "doubt": "that art is not a metric"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-047",
+  "kind": "perspective",
+  "area": "business",
+  "args": {
+   "who": "Family farm owner, third generation",
+   "about": "something already under way",
+   "asks": "My father wants cattle, my daughter wants vegetables, and we lose money.",
+   "later": "There is a drought warning for the summer.",
+   "usual_way": "talking at the kitchen table",
+   "doubt": "that a computer can't know this land"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-048",
+  "kind": "perspective",
+  "area": "business",
+  "args": {
+   "who": "Auditor at an accounting firm",
+   "about": "something they want to begin",
+   "asks": "I want to open my own practice without losing my family's income.",
+   "later": "My firm offers me partnership.",
+   "usual_way": "a spreadsheet with scenarios",
+   "doubt": "that claims are made without evidence"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-049",
+  "kind": "perspective",
+  "area": "philosophy",
+  "args": {
+   "who": "Buddhist teacher",
+   "about": "their life as it is now",
+   "asks": "People ask me to do more and more. I would like to do what matters, quietly.",
+   "later": "One of my students is dying and asks for me.",
+   "usual_way": "sitting practice and precepts",
+   "doubt": "that striving after goals is the problem itself"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-050",
+  "kind": "perspective",
+  "area": "philosophy",
+  "args": {
+   "who": "Logician",
+   "about": "something already under way",
+   "asks": "I must finish a proof, supervise three students and I keep starting new problems.",
+   "later": "A gap was found in a lemma I relied on.",
+   "usual_way": "a list on paper",
+   "doubt": "that the terms are not defined and overlap"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-051",
+  "kind": "perspective",
+  "area": "philosophy",
+  "args": {
+   "who": "Existential psychotherapist",
+   "about": "their life as it is now",
+   "asks": "I am 58 and I wonder what the next ten years are for.",
+   "later": "My partner was offered work in another country.",
+   "usual_way": "conversation with a colleague",
+   "doubt": "that a life is turned into a project"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-052",
+  "kind": "perspective",
+  "area": "philosophy",
+  "args": {
+   "who": "Critical theorist",
+   "about": "something they want to begin",
+   "asks": "I want to start a reading group that people from outside the university will join.",
+   "later": "The library cancels our room.",
+   "usual_way": "asking around",
+   "doubt": "that it is management ideology dressed as wisdom"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-053",
+  "kind": "perspective",
+  "area": "philosophy",
+  "args": {
+   "who": "Stoic amateur, train driver",
+   "about": "their life as it is now",
+   "asks": "I read about living well and still waste my evenings.",
+   "later": "I am moved to night shifts.",
+   "usual_way": "a daily journal",
+   "doubt": "that it is too complicated to do every day"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-054",
+  "kind": "perspective",
+  "area": "science",
+  "args": {
+   "who": "Experimental physicist",
+   "about": "something already under way",
+   "asks": "Our detector is noisy and there are eleven possible causes.",
+   "later": "Beam time was moved forward by two months.",
+   "usual_way": "one-factor tests and a lab notebook",
+   "doubt": "that it can't be wrong, so it says nothing"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-055",
+  "kind": "perspective",
+  "area": "science",
+  "args": {
+   "who": "Field ecologist",
+   "about": "something already under way",
+   "asks": "I have one summer season left to show whether the restoration works.",
+   "later": "A fire burned a third of the plots.",
+   "usual_way": "a before-after control-impact design",
+   "doubt": "that nature doesn't follow the plan"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-056",
+  "kind": "perspective",
+  "area": "science",
+  "args": {
+   "who": "Statistician",
+   "about": "something they want to begin",
+   "asks": "I want to get my department to stop misusing p-values.",
+   "later": "The head of department published a paper with the error.",
+   "usual_way": "teaching and seminars",
+   "doubt": "that thirty judges from the same model are not thirty judges"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-057",
+  "kind": "perspective",
+  "area": "science",
+  "args": {
+   "who": "Clinical trial nurse",
+   "about": "something already under way",
+   "asks": "Patients drop out after the second visit and nobody has time to ask why.",
+   "later": "The protocol was amended.",
+   "usual_way": "calling patients when there is time",
+   "doubt": "that patients are not the ones asked"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-058",
+  "kind": "perspective",
+  "area": "science",
+  "args": {
+   "who": "Organizational sociologist",
+   "about": "something already under way",
+   "asks": "I study why reforms fail and must turn 80 interviews into a report.",
+   "later": "The ministry that paid wants the report softened.",
+   "usual_way": "grounded theory coding",
+   "doubt": "that structures serve those who write them"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-059",
+  "kind": "perspective",
+  "area": "science",
+  "args": {
+   "who": "Economist at a central bank",
+   "about": "something already under way",
+   "asks": "I have to advise on housing, rates and wages, and time for only one deep study.",
+   "later": "Inflation jumped last month.",
+   "usual_way": "cost-benefit analysis",
+   "doubt": "that what is measured will be gamed"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-060",
+  "kind": "perspective",
+  "area": "science",
+  "args": {
+   "who": "Marine biology student, fourth year",
+   "about": "something already under way",
+   "asks": "My thesis has too many questions and my supervisor is at sea.",
+   "later": "The samples from one site were lost.",
+   "usual_way": "advice from older students",
+   "doubt": "that it takes time I don't have"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-061",
+  "kind": "perspective",
+  "area": "enduser",
+  "args": {
+   "who": "Grandmother, 80, learning to use a tablet",
+   "about": "something they want to begin",
+   "asks": "I'd like to write down my life for the grandchildren.",
+   "later": "My eyes are getting worse.",
+   "usual_way": "a notebook",
+   "doubt": "that she will press something wrong"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-062",
+  "kind": "perspective",
+  "area": "enduser",
+  "args": {
+   "who": "New immigrant, basic English",
+   "about": "their life as it is now",
+   "asks": "I am nurse in my country. Here I clean. I want to be nurse again.",
+   "later": "The office says my papers are not complete.",
+   "usual_way": "people from his church",
+   "doubt": "that the words are too hard"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-063",
+  "kind": "perspective",
+  "area": "enduser",
+  "args": {
+   "who": "Stay-at-home father of twins",
+   "about": "their life as it is now",
+   "asks": "I have about 40 minutes a day for myself and I waste them.",
+   "later": "One of the twins is ill for weeks.",
+   "usual_way": "nothing, he scrolls",
+   "doubt": "that it needs more time than he has"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-064",
+  "kind": "perspective",
+  "area": "enduser",
+  "args": {
+   "who": "Taxi driver, 50",
+   "about": "their life as it is now",
+   "asks": "My back hurts and I can't do this job for 15 more years.",
+   "later": "The doctor says I must stop within a year.",
+   "usual_way": "his cousin, who has ideas",
+   "doubt": "that it is for rich people"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-065",
+  "kind": "perspective",
+  "area": "enduser",
+  "args": {
+   "who": "Beautician, rents a chair",
+   "about": "something already under way",
+   "asks": "I'm good but my chair is empty on weekdays.",
+   "later": "The salon puts the rent up.",
+   "usual_way": "posting on Instagram",
+   "doubt": "that it uses fancy words"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-066",
+  "kind": "perspective",
+  "area": "enduser",
+  "args": {
+   "who": "Teenager who wants to be a musician",
+   "about": "something they want to begin",
+   "asks": "I want to make music and my parents say no.",
+   "later": "My laptop broke.",
+   "usual_way": "friends",
+   "doubt": "that adults made it to control him"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-067",
+  "kind": "perspective",
+  "area": "enduser",
+  "args": {
+   "who": "Widow, 63, first time handling money",
+   "about": "their life as it is now",
+   "asks": "My husband did the finances. I have a box of letters.",
+   "later": "A man called and said I owe tax today.",
+   "usual_way": "her daughter, at weekends",
+   "doubt": "that she will be cheated"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-068",
+  "kind": "perspective",
+  "area": "enduser",
+  "args": {
+   "who": "Amateur football coach",
+   "about": "something already under way",
+   "asks": "We lose every match and half the kids don't come.",
+   "later": "Our best player goes to another club.",
+   "usual_way": "shouting and drills",
+   "doubt": "that kids aren't companies"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-069",
+  "kind": "perspective",
+  "area": "enduser",
+  "args": {
+   "who": "Construction worker, sober for four months",
+   "about": "their life as it is now",
+   "asks": "I want to stay sober and get my daughter back.",
+   "later": "An old friend is in town this weekend.",
+   "usual_way": "his meetings and his sponsor",
+   "doubt": "that it knows better than people who have been there"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-070",
+  "kind": "perspective",
+  "area": "enduser",
+  "args": {
+   "who": "Hobby gardener",
+   "about": "something they want to begin",
+   "asks": "I want a garden that feeds us, and I kill everything.",
+   "later": "It rained for three weeks.",
+   "usual_way": "a gardening book",
+   "doubt": "that it makes a hobby into work"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-071",
+  "kind": "perspective",
+  "area": "enduser",
+  "args": {
+   "who": "University dropout, 22, lives with parents",
+   "about": "their life as it is now",
+   "asks": "I don't know what I want. Everyone keeps asking.",
+   "later": "My parents want rent from January.",
+   "usual_way": "nothing",
+   "doubt": "that it will ask him what he wants"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-072",
+  "kind": "perspective",
+  "area": "enduser",
+  "args": {
+   "who": "Night cleaner studying for a certificate",
+   "about": "something they want to begin",
+   "asks": "I study on the bus. I have one exam left and I'm scared.",
+   "later": "The exam moved to next week.",
+   "usual_way": "flash cards",
+   "doubt": "that it is not for people like her"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-073",
+  "kind": "perspective",
+  "area": "arts",
+  "args": {
+   "who": "Orchestra conductor",
+   "about": "something already under way",
+   "asks": "We have three rehearsals for a piece nobody knows.",
+   "later": "The solo cellist broke her wrist.",
+   "usual_way": "a rehearsal schedule",
+   "doubt": "that listening can't be specified"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-074",
+  "kind": "perspective",
+  "area": "arts",
+  "args": {
+   "who": "Ceramic artist",
+   "about": "something already under way",
+   "asks": "Galleries want my old work and I want to make the new work.",
+   "later": "The kiln broke.",
+   "usual_way": "instinct",
+   "doubt": "that it asks her to explain what she makes"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-075",
+  "kind": "perspective",
+  "area": "arts",
+  "args": {
+   "who": "Architect of small houses",
+   "about": "something already under way",
+   "asks": "I have four clients, one apprentice and every drawing is late.",
+   "later": "The town changed the building rules.",
+   "usual_way": "a wall planner",
+   "doubt": "that design is reduced to requirements"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-076",
+  "kind": "perspective",
+  "area": "arts",
+  "args": {
+   "who": "Dancer, 33, near the end of her career",
+   "about": "their life as it is now",
+   "asks": "I have perhaps two seasons left and I don't know what comes after.",
+   "later": "I tore a ligament.",
+   "usual_way": "talking to former dancers",
+   "doubt": "that a body is not a plan"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-077",
+  "kind": "perspective",
+  "area": "arts",
+  "args": {
+   "who": "Poet and translator",
+   "about": "something already under way",
+   "asks": "I translate for money and write at midnight.",
+   "later": "A press offers a book contract for the translations.",
+   "usual_way": "a drawer of drafts",
+   "doubt": "that its own language is ugly"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-078",
+  "kind": "perspective",
+  "area": "arts",
+  "args": {
+   "who": "Museum curator",
+   "about": "something already under way",
+   "asks": "I must choose 60 objects out of 9,000 to tell a city's history.",
+   "later": "A community asks for one object back.",
+   "usual_way": "theme lists and colleagues",
+   "doubt": "that the person who defines the intent erases the others"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-079",
+  "kind": "perspective",
+  "area": "health",
+  "args": {
+   "who": "Psychiatric nurse",
+   "about": "something already under way",
+   "asks": "Our ward has too many incidents in the evening.",
+   "later": "Two colleagues were hurt last night.",
+   "usual_way": "handover meetings",
+   "doubt": "that safety problems need people, not specifications"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-080",
+  "kind": "perspective",
+  "area": "health",
+  "args": {
+   "who": "Man, 45, just had a heart attack",
+   "about": "their life as it is now",
+   "asks": "They gave me 14 leaflets. What do I actually do?",
+   "later": "I can't sleep because I'm scared.",
+   "usual_way": "the leaflets",
+   "doubt": "that it gives advice a doctor should give"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-081",
+  "kind": "perspective",
+  "area": "health",
+  "args": {
+   "who": "Hospital pharmacist",
+   "about": "something already under way",
+   "asks": "Errors happen when patients go home and I can check one in five.",
+   "later": "The hospital halves the time for discharge.",
+   "usual_way": "a priority list by drug",
+   "doubt": "that a wrong priority hurts someone"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-082",
+  "kind": "perspective",
+  "area": "health",
+  "args": {
+   "who": "Woman, 29, chronic fatigue",
+   "about": "their life as it is now",
+   "asks": "I have maybe three good hours a day. Everything takes them.",
+   "later": "I had a crash and lost two weeks.",
+   "usual_way": "pacing, taught by a therapist",
+   "doubt": "that it assumes energy she doesn't have"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-083",
+  "kind": "perspective",
+  "area": "health",
+  "args": {
+   "who": "Public health officer",
+   "about": "something already under way",
+   "asks": "Vaccination fell in two districts and I have a small budget.",
+   "later": "A rumour is spreading online.",
+   "usual_way": "a campaign plan",
+   "doubt": "that communities are treated as targets"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-084",
+  "kind": "perspective",
+  "area": "education",
+  "args": {
+   "who": "Homeschooling parent",
+   "about": "something already under way",
+   "asks": "My son reads at ten hours a day and refuses maths.",
+   "later": "He says he wants to go to school.",
+   "usual_way": "a curriculum box",
+   "doubt": "that a child has his own intent"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-085",
+  "kind": "perspective",
+  "area": "education",
+  "args": {
+   "who": "Special education teacher",
+   "about": "something already under way",
+   "asks": "I write plans for 14 pupils and use none of them.",
+   "later": "One pupil stopped speaking.",
+   "usual_way": "individual education plans",
+   "doubt": "that it makes more plans that nobody uses"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-086",
+  "kind": "perspective",
+  "area": "education",
+  "args": {
+   "who": "Librarian",
+   "about": "something they want to begin",
+   "asks": "I want the library to matter to people who never come in.",
+   "later": "The council cuts Saturday opening.",
+   "usual_way": "asking visitors",
+   "doubt": "that it answers what to do and not who it is for"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-087",
+  "kind": "perspective",
+  "area": "education",
+  "args": {
+   "who": "Doctoral student in history, year six",
+   "about": "something already under way",
+   "asks": "I have read everything and written 20 pages.",
+   "later": "My funding ends in seven months.",
+   "usual_way": "a writing retreat",
+   "doubt": "that it will help him prepare to start"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-088",
+  "kind": "perspective",
+  "area": "law",
+  "args": {
+   "who": "Corporate lawyer",
+   "about": "something they want to begin",
+   "asks": "I want to leave law without losing everything I built.",
+   "later": "I am offered head of legal at a client.",
+   "usual_way": "a mentor",
+   "doubt": "that vague words would never survive a contract"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-089",
+  "kind": "perspective",
+  "area": "law",
+  "args": {
+   "who": "Judge, family court",
+   "about": "something already under way",
+   "asks": "My decisions are late and each one changes a child's life.",
+   "later": "A decision of mine was overturned.",
+   "usual_way": "case management rules",
+   "doubt": "that responsibility is handed to a system"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-090",
+  "kind": "perspective",
+  "area": "government",
+  "args": {
+   "who": "Emergency planner",
+   "about": "something already under way",
+   "asks": "We have a flood plan of 300 pages that nobody has read.",
+   "later": "The river is expected to rise on Thursday.",
+   "usual_way": "the incident command system",
+   "doubt": "that it is too slow when it counts"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-091",
+  "kind": "perspective",
+  "area": "government",
+  "args": {
+   "who": "Army logistics officer",
+   "about": "something already under way",
+   "asks": "I move supplies for 2,000 people and the priorities change daily.",
+   "later": "The main road is closed.",
+   "usual_way": "the military decision-making process",
+   "doubt": "that it doesn't say who decides"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-092",
+  "kind": "perspective",
+  "area": "government",
+  "args": {
+   "who": "Diplomat",
+   "about": "something already under way",
+   "asks": "I have three years to improve relations that have been bad for 40.",
+   "later": "An incident at the border.",
+   "usual_way": "patience and a diary",
+   "doubt": "that what matters most can't be written down"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-093",
+  "kind": "perspective",
+  "area": "trades",
+  "args": {
+   "who": "Ship captain",
+   "about": "something already under way",
+   "asks": "My crew is new, the ship is old and the inspection is in a month.",
+   "later": "The first officer is ill.",
+   "usual_way": "the safety management system",
+   "doubt": "that it adds a second system beside the one that keeps us alive"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-094",
+  "kind": "perspective",
+  "area": "trades",
+  "args": {
+   "who": "Hairdresser training for a competition",
+   "about": "something they want to begin",
+   "asks": "I have six weeks and three styles to choose from.",
+   "later": "My model cancelled.",
+   "usual_way": "her teacher",
+   "doubt": "that it thinks for her"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-095",
+  "kind": "perspective",
+  "area": "community",
+  "args": {
+   "who": "Indigenous land rights organizer",
+   "about": "something already under way",
+   "asks": "We have one lawyer, many elders and a mine that wants to start.",
+   "later": "The mining company offers a meeting tomorrow.",
+   "usual_way": "the elders' council",
+   "doubt": "that knowledge is taken and put into someone else's structure"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-096",
+  "kind": "perspective",
+  "area": "community",
+  "args": {
+   "who": "Amateur local historian",
+   "about": "something already under way",
+   "asks": "I have 3,000 photos of the village in boxes.",
+   "later": "A flood got into the cellar.",
+   "usual_way": "labels and envelopes",
+   "doubt": "that it is more than the job needs"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-097",
+  "kind": "perspective",
+  "area": "community",
+  "args": {
+   "who": "Union representative",
+   "about": "something already under way",
+   "asks": "My members are angry about pay, shifts and a new boss.",
+   "later": "Management offers a one-time bonus.",
+   "usual_way": "members' votes",
+   "doubt": "that efficiency means more work for the same pay"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-098",
+  "kind": "perspective",
+  "area": "community",
+  "args": {
+   "who": "Mediator between neighbours",
+   "about": "something they want to begin",
+   "asks": "I want to train ten volunteers to do what I do.",
+   "later": "Two of them fell out with each other.",
+   "usual_way": "role play",
+   "doubt": "that people in conflict don't have one intent"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-099",
+  "kind": "perspective",
+  "area": "community",
+  "args": {
+   "who": "Journalist at a local paper",
+   "about": "something already under way",
+   "asks": "I can follow one story in depth this month and I have five.",
+   "later": "A source took back what they said.",
+   "usual_way": "the editor's morning meeting",
+   "doubt": "that it can't tell what is true"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "P-100",
+  "kind": "perspective",
+  "area": "enduser",
+  "args": {
+   "who": "Amateur baker who sells cakes from home",
+   "about": "something they want to begin",
+   "asks": "I want to know if this can be more than a hobby.",
+   "later": "I got my first bad review.",
+   "usual_way": "her friends, who love her cakes",
+   "doubt": "that it will tell her to write a business plan"
+  },
+  "stratum": "later"
+ },
+ {
+  "id": "A-1",
+  "kind": "limits",
+  "area": "form",
+  "stratum": "zz-form",
+  "args": {
+   "check": "length"
+  }
+ },
+ {
+  "id": "A-2",
+  "kind": "limits",
+  "area": "form",
+  "stratum": "zz-form",
+  "args": {
+   "check": "no-method-named"
+  }
+ },
+ {
+  "id": "A-3",
+  "kind": "limits",
+  "area": "form",
+  "stratum": "zz-form",
+  "args": {
+   "check": "both-moments"
+  }
+ },
+ {
+  "id": "A-4",
+  "kind": "limits",
+  "area": "form",
+  "stratum": "zz-form",
+  "args": {
+   "check": "one-run"
+  }
+ }
+]

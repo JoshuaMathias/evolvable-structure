@@ -63,7 +63,7 @@
 
 ### ground-problems-in-context
 
-<!-- esoi-base: name=6e5804e6 approach=6b2d7d5d purpose=535bafe6 description=89563bf2 out_of_scope=c5f646df measures_of_success=fadde973 milestones=9d52104d limitations=f8dd12e9 knowledge=b0cb7a67 parameters=d06d96c0 inputs=e341c0d4 outputs=3e98d4a2 effects=65f87650 usage_notes=c801b13a application_question=4dd377ab problem_ids=1b517415 ideal_ids=3b830847 metric_ids=8d89b762 interface_name=32f8bda1 implementations=882ad12b selected=f97cb937 authoritative_metric_id=8d89b762 milestones_sentence=f3759b57 -->
+<!-- esoi-base: name=6e5804e6 approach=6b2d7d5d purpose=535bafe6 description=89563bf2 out_of_scope=c5f646df measures_of_success=fadde973 milestones=9d52104d limitations=f8dd12e9 knowledge=b0cb7a67 parameters=d06d96c0 inputs=e341c0d4 outputs=3e98d4a2 effects=65f87650 usage_notes=c801b13a application_question=4dd377ab problem_ids=1b517415 ideal_ids=3b830847 metric_ids=8d89b762 interface_name=32f8bda1 implementations=882ad12b selected=f97cb937 authoritative_metric_id=8d89b762 milestones_sentence=f3759b57 specializes=5048992d -->
 
 > Chosen now: [Occasions Read From The Record](#ground-problems-in-contextread-recorded-signals) (it is the one selected).
 
@@ -126,6 +126,8 @@
 **Selected:** [read-recorded-signals](#ground-problems-in-contextread-recorded-signals) (Occasions Read From The Record)
 
 **Authoritative metric id:** [metric-ground-problems-in-context](#metric-for-ground-problems-in-context)
+
+**Specializes:** evolve-way-of-working
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 

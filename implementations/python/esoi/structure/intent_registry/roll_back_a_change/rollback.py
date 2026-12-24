@@ -54,7 +54,7 @@ def plan(config: Config, ident: str, field: str = "", why: str = "", apply: bool
             more, error = move_spec(config, ident, last["before"], apply)
             return lines + more, error
         if last["field"] == "(retired)":
-            return [f"{ident} was retired by `esoi retire`; a retirement is lifted by a person writing the knowledge item's status: `esoi knowledge --intent {ident}` lists it"], None
+            return [f"{ident} was retired by `esoi retire`; a retirement is lifted by a person writing the knowledge item's status: `esoi knowledge list --intent {ident}` lists it"], None
     changed = [r for r in allrows if (not field or r["field"] == field) and not r["field"].startswith("(")]
     if not changed:
         return git_help(config, found, field), None

@@ -34,7 +34,7 @@ Edit the CSV, never this file. The rules are listed by `esoi rules`.
 | Review Tracker Builder | `tracker` | tools | Building the review tracker tabs and syncing them with a sheet. | review-tracker |
 | Integration Registry Check | `consumer` | tools | Checking a consuming repository's integration registry. | consumer-check |
 | Public Hygiene Scan | `hygiene` | tools | Scanning a public repository for secrets and private data. | structure-check |
-| Example Repository Scaffold | `scaffold` | tools | Writing the passing example repository that the init command produces. | structure-check |
+| Example Repository Scaffold | `scaffold` | tools | Writing the starting project that the init command produces. | structure-check |
 | Command Line | `command-line` | cli | The esoi command, a thin call into the module that owns each behaviour. | structure-check, measurement-harness, leaderboard, review-tracker, consumer-check, template-sync, specify-from-code, promote-the-winner, implementation-selection |
 | Python Tests | `python-tests` | tests | Offline tests that pin each module. | structure-check |
 | Structure Check Cases | `eval-check-the-structure` | evaluation | Mutation cases for the whole check. | structure-check |
@@ -137,6 +137,7 @@ Edit the CSV, never this file. The rules are listed by `esoi rules`.
 | Structure Quality Scorer | `structure-quality` | tools | Reading a project's code and specs, scoring seven dimensions of how well it divides the work, mining co-change from git history, and folding them into one balanced number with the worst offenders named. | structure-quality |
 | Interface of Division quality | `interface-structure-quality` | tools | The Protocol declared with @solution for Division quality and its three arms. | structure-quality |
 | Structure Quality Rules | `rules-structure-quality` | tools | The advisory rules S54 to S59, one per dimension of Structure Quality: scope, size, coupling, reuse, public surface and behavior preserved. | structure-check, structure-quality |
+| Tag Rule | `rules-tags` | tools | The rule S76: what a row of the tag table calls for exists, so a misspelled setting is reported instead of doing nothing. | structure-check, apply-risk-tags |
 | Structure Quality Cases | `eval-score-structure-quality` | evaluation | Cases for the structure-quality scorer: small projects of generic incident shapes and clean exemplars, scored by what each arm flags and by comparison with the project cut into tiny files. | structure-quality |
 | Solution Consideration | `solution-consideration` | core | The prompt for one solution's own consideration, formed from its network of specs by tier within a budget, the fan-out of one prompt per relevant solution and parent, and the finding files a repository declares. | solution-consideration |
 | Solution Relevance | `solution-relevance` | core | Which solutions a change, a candidate or a request concerns, its arms, and the cases and scorer every repository's relevance metric shares. | solution-relevance |
@@ -186,9 +187,19 @@ Edit the CSV, never this file. The rules are listed by `esoi rules`.
 | Problem Context Rule | `rules-problem-context` | tools | The advisory rule S74: a problem's context holds real signals a reader can trace,  an empty context is never asked about problem by problem. | structure-check, ground-problems-in-context |
 | Problem Context Cases | `eval-ground-problems` | evaluation | Cases for reading a set of problems against its signals. | ground-problems-in-context |
 | Next Focus Cases | `eval-next-focus` | evaluation | Written situations with the order and the interruptions they should give. | understand-next-focus |
+| Attention Perspectives | `eval-attention-where-it-matters` | evaluation | A hundred perspectives, what their judges said of the help, and how both are made again. | understand-next-focus |
 | Structure Fit | `structure-fit` | tools | How each principle is applied by a metric, the two questions of the structure-fit scale asked in one call of the caller's model, and the settling of a near tie. | measure-structure-fit |
 | Structure Fit Scale | `structure-fit-scale` | core | The wording of the structure-fit scale, kept in one place. | measure-structure-fit, rating-scales |
 | Structure Fit Cases | `eval-measure-structure-fit` | evaluation | Mistakes of structure, the changes that mended them and sound changes, each as a brief. | measure-structure-fit |
 | Screen Quality | `screen-quality` | tools | The three questions asked of a screen's pictures, and the record that says whether a changed screen has a current passing rating. | measure-screen-quality |
 | Screen Quality Scale | `screen-quality-scale` | core | The wording of the screen-quality scale, kept in one place. | measure-screen-quality, rating-scales |
 | Change Quality | `change-quality` | tools | Whether a change holds the rules that apply to it, with the measures its tags call for. | measure-change-quality |
+| Evolvability | `evolvability` | tools | Which solutions name the approach that keeps them changeable: the `specializes` chain of each, followed to the root approach, listed by `esoi evolvability` and counted by the check in one information line,  and the approaches that are functions. | provide-evolvable-approaches, library-adoption, evolve-data-model, evolve-python-code |
+| Flow Cases | `eval-run-a-solution-flow` | evaluation | Cases for running a flow: done, waiting for a person, a limit, a budget, a failure and changes under way, for flows written as data and as functions. | run-a-solution-flow |
+| Cost of Running Cases | `eval-run-with-and-without-esoi` | evaluation | The same program timed as plain functions and as solutions. | implementation-selection |
+| Risk Tags | `risk-tags` | tools | Finding which tagged risks a solution or change is exposed to and bringing the rules and settings and measures they call for. | find-risk-tags, apply-risk-tags |
+| Finding Tags Cases | `eval-find-risk-tags` | evaluation | Solutions and files with the tags each is exposed to. | find-risk-tags |
+| Applying Tags Cases | `eval-apply-risk-tags` | evaluation | Found tags with what has to follow from them. | apply-risk-tags |
+| Planning in Periods Cases | `eval-plan-in-periods` | evaluation | Where milestones with the goals planned toward them are collected as cases. | plan-toward-a-milestone-in-periods |
+| Reviews by a Hundred Skeptics | `eval-would-they-use-it` | evaluation | A hundred perspectives, what each found when they looked at the repository with an AI of their own, and how they are asked again. | understand-next-focus |
+| Studies of ESOI | `research` | evaluation | Studies that set ESOI beside its alternatives: the protocol written first, what runs it, the reviews and the report. | evolve-without-breaking-dependents |

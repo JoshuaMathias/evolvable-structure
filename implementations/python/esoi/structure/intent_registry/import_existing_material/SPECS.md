@@ -8,17 +8,17 @@
 
 ### import-existing-material
 
-<!-- esoi-base: name=731ae7fd approach=1b83b26d purpose=31bb4503 description=c7bebd25 out_of_scope=35efb41f measures_of_success=f4e9df29 milestones=34e2e9ad parameters=937cbfe0 inputs=d5e82ac2 outputs=583c4550 effects=588f34b6 application_question=f5859ac5 problem_ids=85ff9960 ideal_ids=82e33341 metric_ids=81dcf83a implementations=6312ebba authoritative_metric_id=81dcf83a milestones_sentence=abab0063 -->
+<!-- esoi-base: name=731ae7fd approach=9102681d purpose=31bb4503 description=83e81c97 out_of_scope=35efb41f measures_of_success=f4e9df29 milestones=34e2e9ad parameters=937cbfe0 inputs=d5e82ac2 outputs=583c4550 effects=588f34b6 application_question=f5859ac5 problem_ids=85ff9960 ideal_ids=82e33341 metric_ids=81dcf83a implementations=6312ebba authoritative_metric_id=81dcf83a milestones_sentence=abab0063 specializes=5048992d -->
 
 > Chosen now: [Paragraphs as knowledge](#import-existing-materialparagraphs-as-knowledge) (it is the one selected).
 
 **Name:** Import existing material
 
-**Approach:** Split the document at blank lines, keep each paragraph as knowledge on the intent with its source, and write no specification.
+**Approach:** Divide the document by its structure (blank lines, list marks, table rows, headings), split a long paragraph only where a sentence ends, keep each item whole as knowledge on the intent with its source, and write no specification.
 
 **Purpose:** Bring what already exists into an intent as material to specify from, without writing specifications for the owner.
 
-**Description:** An owner often has a document that already says what they want. Importing keeps its paragraphs as knowledge attached to the intent, each with the file, a digest and the paragraph number, so the Specify loop can read them when it proposes the first one-liners; it reads nothing for meaning, writes no specification and never overwrites held text.
+**Description:** An owner often has a document that already says what they want. Importing keeps every word of it as knowledge attached to the intent: each paragraph, list item and table row is one item with the file, a digest, its number and the headings it stands under, so the Specify loop can read them when it proposes the first one-liners. It reads nothing for meaning, writes no specification, never overwrites held text, and refuses what it can't read as text.
 
 **Out of scope:** Proposing problems, ideals or solutions from the material (a model or the owner), and importing code (retrofit).
 
@@ -59,13 +59,15 @@
 
 **Authoritative metric id:** [metric-import-existing-material](#metric-for-import-existing-material)
 
+**Specializes:** evolve-way-of-working
+
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Usage notes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ### retrofit-an-existing-project
 
-<!-- esoi-base: name=bc2cd0d6 approach=aa458c68 purpose=0a7b3424 description=53777011 out_of_scope=de0ae63c measures_of_success=1a7c30ee milestones=a2ca2ac8 parameters=255f88cc inputs=4b934cad outputs=aa6d43ce effects=6cba7665 application_question=3cd1c839 problem_ids=85ff9960 ideal_ids=82e33341 metric_ids=9e264fb7 implementations=e6322d89 authoritative_metric_id=9e264fb7 milestones_sentence=29de742d -->
+<!-- esoi-base: name=bc2cd0d6 approach=aa458c68 purpose=0a7b3424 description=53777011 out_of_scope=de0ae63c measures_of_success=1a7c30ee milestones=a2ca2ac8 parameters=255f88cc inputs=4b934cad outputs=aa6d43ce effects=6cba7665 application_question=3cd1c839 problem_ids=85ff9960 ideal_ids=82e33341 metric_ids=9e264fb7 implementations=e6322d89 authoritative_metric_id=9e264fb7 milestones_sentence=29de742d specializes=5048992d -->
 
 > Chosen now: [One component per folder](#retrofit-an-existing-projectone-component-per-folder) (it is the one selected).
 
@@ -118,6 +120,8 @@
 
 **Authoritative metric id:** [metric-retrofit-an-existing-project](#metric-for-retrofit-an-existing-project)
 
+**Specializes:** evolve-way-of-working
+
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Usage notes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
@@ -126,11 +130,11 @@
 
 ### import-existing-material:paragraphs-as-knowledge
 
-<!-- esoi-base: name=db11e1a3 description=d187749b advantages=1e17554f disadvantages=6f0ca848 artifacts=9d07c482 solution_id=f7f41436 -->
+<!-- esoi-base: name=db11e1a3 description=623a9465 advantages=1e17554f disadvantages=6f0ca848 artifacts=9d07c482 solution_id=f7f41436 -->
 
 **Name:** Paragraphs as knowledge
 
-**Description:** `esoi import INTENT --from FILE [--apply]` is a dry run first and shows the paragraphs and the digest; `esoi next INTENT` then shows the material.
+**Description:** `esoi import INTENT --from FILE [--apply]` is a dry run first and shows the items and the digest; it reads text, Markdown and .docx, and says how to convert anything else; `esoi next INTENT` then shows the material.
 
 **Advantages:** It needs no reading of the words and keeps the owner's own text with its source.
 

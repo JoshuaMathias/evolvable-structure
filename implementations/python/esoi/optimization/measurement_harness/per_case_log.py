@@ -10,6 +10,7 @@ from typing import Dict, List
 from esoi.optimization.leaderboard import results_log
 from esoi.optimization.measurement_harness.run_errors import RunError
 from esoi.structure.intent_registry.config import Config
+from esoi.structure.intent_registry.tables import append_log, read_log
 
 
 PER_CASE_COLUMNS = ["component", "impl", "cases_sha", "circumstances_sha", "sample", "case_id", "heldout", "ok", "calls",
@@ -42,9 +43,8 @@ def upgrade_per_case_header(path: Path) -> None:
         header = next(csv.reader(fh), [])
         if header == PER_CASE_COLUMNS:
             return
-        fh.seek(0)
-        rows = [r for r in csv.DictReader(fh) if r.get("component") != "component"]
     reject_unknown_columns(path, header)
+    rows = [r for r in read_log(path) if r.get("component") != "component"]
     temporary = path.with_suffix(path.suffix + ".upgrade")
     with open(temporary, "w", newline="", encoding="utf-8") as fh:
         writer = csv.DictWriter(fh, PER_CASE_COLUMNS, lineterminator="\n")
@@ -59,18 +59,13 @@ def write_per_case(config: Config, new: List[Dict[str, str]]) -> None:
     temporary file and moved over the log in one step. A row lost to a compaction that overlapped an append is re-derived:
     the arm is stale (``circumstances_stale``) until its rows are back."""
     path = config.root / config.per_case
-    path.parent.mkdir(parents=True, exist_ok=True)
     upgrade_per_case_header(path)
     out = io.StringIO()
     writer = csv.DictWriter(out, PER_CASE_COLUMNS, lineterminator="\n")
     if not path.is_file() or path.stat().st_size == 0:
         writer.writeheader()
     writer.writerows(new)
-    fd = os.open(path, os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o644)
-    try:
-        os.write(fd, out.getvalue().encode("utf-8"))
-    finally:
-        os.close(fd)
+    append_log(path, out.getvalue())
     arm = {(r["component"], r["impl"]) for r in new}
     keep = [r for r in read_per_case(config) if (r["component"], r["impl"]) not in arm or r["cases_sha"] == new[0]["cases_sha"]]
     if len(keep) != len(read_per_case(config, every=True)):   # superseded rows, rows of older cases or a repeated header

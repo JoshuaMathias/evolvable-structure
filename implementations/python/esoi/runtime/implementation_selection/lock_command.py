@@ -12,6 +12,8 @@ def find_assembler(config, args: argparse.Namespace):
     name = args.package or args.scope or config.package
     if not name:
         raise ValueError("name a package with --package (or --scope), or set `package` in the configuration")
+    if str(config.root) not in sys.path:    # the project itself need not be installed
+        sys.path.insert(0, str(config.root))
     return package_assembler(name)
 
 

@@ -1,0 +1,155 @@
+[
+ {
+  "id": "COST-001",
+  "kind": "program",
+  "area": "a call of a function that does almost nothing",
+  "description": "a call of a function that does almost nothing",
+  "args": {
+   "calls": 2000,
+   "work": 0,
+   "how": "called"
+  },
+  "expect": {
+   "eq": {
+    "same_answer": true
+   },
+   "at_most": {
+    "added_microseconds": 15
+   }
+  }
+ },
+ {
+  "id": "COST-002",
+  "kind": "program",
+  "area": "the same call inside an assembled system",
+  "description": "the same call inside an assembled system",
+  "args": {
+   "calls": 2000,
+   "work": 0,
+   "how": "assembled"
+  },
+  "expect": {
+   "eq": {
+    "same_answer": true
+   },
+   "at_most": {
+    "added_microseconds": 8
+   }
+  }
+ },
+ {
+  "id": "COST-003",
+  "kind": "program",
+  "area": "a program whose functions do a tenth of a millisecond of work each",
+  "description": "a program whose functions do a tenth of a millisecond of work each",
+  "args": {
+   "calls": 200,
+   "work": 100,
+   "how": "called"
+  },
+  "expect": {
+   "eq": {
+    "same_answer": true
+   },
+   "at_most": {
+    "times_as_long": 1.25
+   }
+  }
+ },
+ {
+  "id": "COST-004",
+  "kind": "program",
+  "area": "the same program assembled",
+  "description": "the same program assembled",
+  "args": {
+   "calls": 200,
+   "work": 100,
+   "how": "assembled"
+  },
+  "expect": {
+   "eq": {
+    "same_answer": true
+   },
+   "at_most": {
+    "times_as_long": 1.2
+   }
+  }
+ },
+ {
+  "id": "COST-005",
+  "kind": "program",
+  "area": "a program whose functions do a millisecond of work each",
+  "description": "a program whose functions do a millisecond of work each",
+  "args": {
+   "calls": 50,
+   "work": 1000,
+   "how": "called"
+  },
+  "expect": {
+   "eq": {
+    "same_answer": true
+   },
+   "at_most": {
+    "times_as_long": 1.1
+   }
+  }
+ },
+ {
+  "id": "COST-006",
+  "kind": "program",
+  "area": "importing ESOI at the start",
+  "description": "importing ESOI at the start",
+  "args": {
+   "calls": 1,
+   "work": 0,
+   "how": "called"
+  },
+  "expect": {
+   "eq": {
+    "same_answer": true
+   },
+   "at_most": {
+    "start_milliseconds": 250
+   }
+  }
+ },
+ {
+  "id": "COST-007",
+  "kind": "program",
+  "area": "calling by id through run",
+  "description": "run(\"next-number\", 1), whose answer is kept from the call before",
+  "args": {
+   "calls": 20,
+   "work": 0,
+   "how": "run"
+  },
+  "expect": {
+   "eq": {
+    "same_answer": true
+   },
+   "at_most": {
+    "added_microseconds": 5000
+   }
+  }
+ },
+ {
+  "id": "COST-008",
+  "kind": "program",
+  "area": "calling by id through run when thousands of answers are kept",
+  "description": "the same as COST-007 beside 4,000 kept answers of another solution",
+  "args": {
+   "calls": 20,
+   "work": 0,
+   "how": "run",
+   "kept": 4000
+  },
+  "expect": {
+   "eq": {
+    "same_answer": true
+   },
+   "at_most": {
+    "added_microseconds": 5000
+   }
+  }
+ }
+]

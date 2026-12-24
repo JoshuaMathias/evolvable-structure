@@ -39,7 +39,7 @@
 
 ### alternative-exploration
 
-<!-- esoi-base: name=40ce0302 approach=c61ffd3b purpose=aa0dfffc description=a2f57682 out_of_scope=e056fcd2 measures_of_success=8a960405 milestones=6616269a knowledge=1880c82d parameters=26b160d8 inputs=f9f968d9 outputs=7af073d1 effects=d2467104 usage_notes=914c74ab application_question=daf50465 problem_ids=15ff88ec ideal_ids=161e6357 metric_ids=50d2e734 implementations=eba57543 selected=fad6827e parent_problem_ids=aae851f8 authoritative_metric_id=50d2e734 milestones_sentence=8d96f6b5 -->
+<!-- esoi-base: name=40ce0302 approach=c61ffd3b purpose=aa0dfffc description=a2f57682 out_of_scope=e056fcd2 measures_of_success=8a960405 milestones=6616269a knowledge=1880c82d parameters=26b160d8 inputs=f9f968d9 outputs=7af073d1 effects=d2467104 usage_notes=914c74ab application_question=daf50465 problem_ids=15ff88ec ideal_ids=161e6357 metric_ids=50d2e734 implementations=eba57543 selected=fad6827e parent_problem_ids=aae851f8 authoritative_metric_id=50d2e734 milestones_sentence=8d96f6b5 specializes=5048992d -->
 
 > Chosen now: [Perspectives Taken in Turn](#alternative-explorationperspectives-in-turn) (it is the one selected).
 
@@ -100,6 +100,8 @@
 
 **Authoritative metric id:** [metric-exploration-yield](#metric-for-explore-alternatives)
 
+**Specializes:** evolve-way-of-working
+
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Interface name, Parent ideal ids, Governs metric ids.
@@ -142,13 +144,11 @@
 
 ### Metric for Explore alternatives
 
-<!-- esoi-base: purpose=c586c792 cascading_conditionals=f339bfda expiration=8da02f3d solution_ids=5ac77110 measuring_solution_ids=63ca14df parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=b9be6461 cascading_conditionals_rating=50204f85 cascading_conditionals_pass=17f11b29 cascading_conditionals_when=faeca759 -->
+<!-- esoi-base: purpose=c586c792 cascading_conditionals=f339bfda formula=01626067 expiration=8da02f3d solution_ids=5ac77110 measuring_solution_ids=63ca14df parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=b9be6461 cascading_conditionals_rating=50204f85 cascading_conditionals_pass=17f11b29 cascading_conditionals_when=faeca759 -->
 
 **Metric id:** metric-exploration-yield · **Measures:** [alternative-exploration](#alternative-exploration)
 
-> **Formula:** The number of alternatives proposed that were not already among the solution's implementations and that pass the first tier of the solution's metric, divided by the effort spent exploring.
-
-**Formula:**
+**Formula:** [(measure-exploration-yield, 1)]
 
 > **Measured by:**
 >

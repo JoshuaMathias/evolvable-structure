@@ -24,7 +24,7 @@ def describe(row: Optional[Row]) -> str:
     if row is None:
         return "not run"
     if int(float(row.get("runs") or 0)) > 1:
-        return f"{row.get('passed_total', '?')}/{row.get('cases_total', '?')} over {row['runs']} runs, newest {row.get('date', '?')}"
+        return f"{row.get('passed_total', '?')}/{row.get('cases_total', '?')} over {row['runs']} runs of the same {row.get('cases', '?')} cases, newest {row.get('date', '?')}"
     return f"{row.get('passed', '?')}/{row.get('cases', '?')} on {row.get('date', '?')}"
 
 

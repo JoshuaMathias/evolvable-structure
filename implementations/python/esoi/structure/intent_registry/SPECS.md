@@ -91,7 +91,7 @@
 
 ### intent-registry
 
-<!-- esoi-base: name=a4ec719f approach=ef1b680e purpose=0a35a751 description=a6b7cb01 out_of_scope=d465f61e measures_of_success=09d9ed0a milestones=02d2f765 knowledge=e39650d1 tags=2cb0e73a parameters=8b3ff609 inputs=d67dea8a outputs=3f950f0c effects=287afa53 usage_notes=c00d6536 application_question=2e180c6b problem_ids=3e2c385b ideal_ids=a7085812 metric_ids=afbdf2e0 interface_name=e4b76294 implementations=3524bbdb selected=5c2cfa6e authoritative_metric_id=6d4135ee ideal_ids_limitations=10647df9 metric_ids_limitations=2b5d54de milestones_sentence=0582a4fc -->
+<!-- esoi-base: name=a4ec719f approach=ef1b680e purpose=0a35a751 description=a6b7cb01 out_of_scope=d465f61e measures_of_success=09d9ed0a milestones=02d2f765 knowledge=e39650d1 tags=2cb0e73a parameters=8b3ff609 inputs=d67dea8a outputs=3f950f0c effects=287afa53 usage_notes=c00d6536 application_question=2e180c6b problem_ids=3e2c385b ideal_ids=a7085812 metric_ids=afbdf2e0 interface_name=e4b76294 implementations=3524bbdb selected=5c2cfa6e authoritative_metric_id=6d4135ee ideal_ids_limitations=10647df9 metric_ids_limitations=2b5d54de milestones_sentence=0582a4fc specializes=623144ea -->
 
 > Chosen now: [Specifications beside What Is Built](#intent-registrybeside_code) (it is the one selected and it leads the metric, 23 of 50 cases).
 
@@ -169,13 +169,15 @@
 
 **Authoritative metric id:** [metric-navigable-records](#metric-for-hold-intent-specifications-navigable-records)
 
+**Specializes:** evolve-data-model
+
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ### evaluate-a-condition
 
-<!-- esoi-base: name=734c2368 approach=e0738926 purpose=7dc643ec description=da889677 out_of_scope=f6280765 measures_of_success=f65f3fa5 milestones=889025bc parameters=25568368 inputs=083ef848 outputs=01c7685d effects=2df657a8 application_question=425ffe93 problem_ids=b0f89d35 ideal_ids=6170bc12 metric_ids=d3d4b1c6 implementations=1a501a19 authoritative_metric_id=d3d4b1c6 milestones_sentence=ea748ad0 -->
+<!-- esoi-base: name=734c2368 approach=e0738926 purpose=7dc643ec description=da889677 out_of_scope=f6280765 measures_of_success=f65f3fa5 milestones=889025bc parameters=25568368 inputs=083ef848 outputs=01c7685d effects=2df657a8 application_question=425ffe93 problem_ids=b0f89d35 ideal_ids=6170bc12 metric_ids=d3d4b1c6 implementations=1a501a19 authoritative_metric_id=d3d4b1c6 milestones_sentence=ea748ad0 specializes=06474cab -->
 
 > Chosen now: [Allowlisted Python expression](#evaluate-a-conditionallowlisted-python-expression) (it is the one selected).
 
@@ -226,6 +228,8 @@
 - [allowlisted-python-expression](#evaluate-a-conditionallowlisted-python-expression) (Allowlisted Python expression)
 
 **Authoritative metric id:** [metric-evaluate-a-condition](#metric-for-evaluate-a-condition)
+
+**Specializes:** evolve-python-code
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -342,13 +346,11 @@
 
 ### Metric for Hold intent specifications (spec-completeness)
 
-<!-- esoi-base: purpose=a609fdf8 cascading_conditionals=44430ddd expiration=09776922 solution_ids=841740c4 measuring_solution_ids=554efb0d parameters=c39153d7 command=fd09896f parent_metric_ids=6d4135ee run_policy_ids=a8083038 cascading_conditionals_instruction=3978598f cascading_conditionals_pass=35c7e7ba cascading_conditionals_when=9e9e930a -->
+<!-- esoi-base: purpose=a609fdf8 cascading_conditionals=44430ddd formula=0099c5fa expiration=09776922 solution_ids=841740c4 measuring_solution_ids=554efb0d parameters=c39153d7 command=fd09896f parent_metric_ids=6d4135ee run_policy_ids=a8083038 cascading_conditionals_instruction=3978598f cascading_conditionals_pass=35c7e7ba cascading_conditionals_when=9e9e930a -->
 
 **Metric id:** metric-spec-completeness · **Measures:** [intent-registry](#intent-registry)
 
-> **Formula:** The share of sample networks, each whole or with one known gap, in which exactly the gap present is reported.
-
-**Formula:**
+**Formula:** [(measurement-harness, 1)]
 
 > **Measured by:**
 >
@@ -394,13 +396,11 @@
 
 ### Metric for Hold intent specifications (navigable-records)
 
-<!-- esoi-base: purpose=9ab19384 cascading_conditionals=9eb4db12 expiration=e590c795 solution_ids=841740c4 measuring_solution_ids=554efb0d parameters=62d19ab9 command=541f4496 parent_metric_ids=3845908f run_policy_ids=a8083038 cascading_conditionals_instruction=5108bc10 cascading_conditionals_pass=c91f3911 cascading_conditionals_when=d77da898 -->
+<!-- esoi-base: purpose=9ab19384 cascading_conditionals=9eb4db12 formula=0099c5fa expiration=e590c795 solution_ids=841740c4 measuring_solution_ids=554efb0d parameters=62d19ab9 command=541f4496 parent_metric_ids=3845908f run_policy_ids=a8083038 cascading_conditionals_instruction=5108bc10 cascading_conditionals_pass=c91f3911 cascading_conditionals_when=d77da898 -->
 
 **Metric id:** metric-navigable-records · **Measures:** [intent-registry](#intent-registry)
 
-> **Formula:** The share of an intent's solutions whose specification is found within the steps allowed, from what is built and from the intent's entry, and is kept in one place only, over all intents evaluated.
-
-**Formula:**
+**Formula:** [(measurement-harness, 1)]
 
 > **Measured by:**
 >

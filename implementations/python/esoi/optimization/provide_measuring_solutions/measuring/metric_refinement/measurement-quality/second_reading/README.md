@@ -24,7 +24,7 @@ Part of [Measurement Quality](../README.md)
 - **Entry call:** `esoi.run("second-reading", ...)`
 - **Selected implementation:** **[Weighted Kappa with a Bootstrap Interval](SPECS.md#second-readingkappa-bootstrap):** weighted_kappa measures agreement between two raters' levels on a scale, and bootstrap_interval gives its percentile bootstrap interval at stats.CONFIDENCE (95 percent, the one level every interval of the library shares) with a fixed seed, so it is the same every time.
 - **Metric:** **[Measure measurement quality](SPECS.md#metric-for-compare-second-readings):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
-  - **Formula:** No formula is written yet
+  - **Formula:** [(measure-measurement-quality, 1)]
   - **Measured by:**
     - **[Measure measurement quality](../measure_measurement_quality/README.md):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
       - **Parameters:** object: the Second reading method as specified

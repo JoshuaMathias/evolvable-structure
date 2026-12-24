@@ -24,7 +24,7 @@ from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.specs import HUMAN_COLUMN
 from esoi.understanding.specification_correction import spec_page_metric as metric_view
 from esoi.structure.intent_registry.registry import Registry
-from esoi.structure.intent_registry.rowedit import KINDS, Located, add_row, edit_row, new_id, write_changes
+from esoi.structure.intent_registry.rowedit import KINDS, Located, add_row, edit_row, link_back, link_new, new_id, write_changes
 from esoi.structure.intent_registry.specify_from_code import declarations
 from esoi.structure.intent_registry.template_sync.template import load_for
 from esoi.structure.intent_registry.tables import ids, read_csv
@@ -171,9 +171,12 @@ def apply_plan(config: Config, plan: PagePlan, pages: List[rp.PageData], templat
             say(f"  {exc}")
             continue
         count += len(edits) if wrote else 0
+        if wrote and section.kind == "solution":
+            link_back(config, ident, {c: (section.row.get(c, ""), v) for c, v in edits.items()})
         for column, cell in edits.items():
             say(f"  {ident}: {rf.label_of(column)} changed from the page")
     taken = {s.ident for page in pages for s in page.sections}
+    added: List[Tuple[str, str, Dict[str, str]]] = []
     for p in plan.new:
         kind = p.kind
         name, key = keys[kind]
@@ -196,7 +199,11 @@ def apply_plan(config: Config, plan: PagePlan, pages: List[rp.PageData], templat
         if kind == "implementation":
             link_to_solution(config, row)
         say(f"  new {kind} {row[key]}")
+        added.append((kind, row[key], row))
         count += 1
+    for kind, ident, row in added:   # once all are written, so new ones may name each other
+        for line in link_new(config, kind, ident, row):
+            say(f"  {line}")
     return count
 
 

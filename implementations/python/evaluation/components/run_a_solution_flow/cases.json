@@ -1,0 +1,661 @@
+[
+ {
+  "id": "FLW-001",
+  "kind": "flow",
+  "area": "a flow with nothing in its way is done, and what ran is what was shown",
+  "description": "a flow with nothing in its way is done, and what ran is what was shown",
+  "args": {
+   "flow": "prepare-each",
+   "acts": [
+    {
+     "run": null
+    }
+   ]
+  },
+  "expect": {
+   "eq": {
+    "outcomes": [
+     "done"
+    ],
+    "worked": [
+     "prepare write",
+     "prepare rest",
+     "plan-week"
+    ],
+    "result": "rest, write",
+    "unshown": []
+   }
+  }
+ },
+ {
+  "id": "FLW-002",
+  "kind": "flow",
+  "area": "showing a flow runs nothing",
+  "description": "showing a flow runs nothing",
+  "args": {
+   "flow": "prepare-each",
+   "acts": [
+    {
+     "show": true
+    }
+   ]
+  },
+  "expect": {
+   "eq": {
+    "outcomes": [],
+    "worked": [],
+    "shown": [
+     "plan-week",
+     "prepare"
+    ]
+   }
+  }
+ },
+ {
+  "id": "FLW-003",
+  "kind": "flow",
+  "area": "an unchanged flow run again does no work again",
+  "description": "an unchanged flow run again does no work again",
+  "args": {
+   "flow": "prepare-each",
+   "acts": [
+    {
+     "run": null
+    },
+    {
+     "run": null
+    }
+   ]
+  },
+  "expect": {
+   "eq": {
+    "outcomes": [
+     "done",
+     "done"
+    ],
+    "worked": [
+     "prepare write",
+     "prepare rest",
+     "plan-week"
+    ],
+    "result": "rest, write"
+   }
+  }
+ },
+ {
+  "id": "FLW-004",
+  "kind": "flow",
+  "area": "a flow waits for a person with what they need to answer",
+  "description": "a flow waits for a person with what they need to answer",
+  "args": {
+   "flow": "plan-and-ask",
+   "acts": [
+    {
+     "run": null
+    }
+   ]
+  },
+  "expect": {
+   "eq": {
+    "outcomes": [
+     "waiting-for-person"
+    ],
+    "worked": [
+     "plan-week"
+    ],
+    "question": [
+     "Is this week right?",
+     "rest, write"
+    ]
+   }
+  }
+ },
+ {
+  "id": "FLW-005",
+  "kind": "flow",
+  "area": "after the answer it goes on without doing the work before it again",
+  "description": "after the answer it goes on without doing the work before it again",
+  "args": {
+   "flow": "plan-and-ask",
+   "acts": [
+    {
+     "run": null
+    },
+    {
+     "answer": "yes"
+    }
+   ]
+  },
+  "expect": {
+   "eq": {
+    "outcomes": [
+     "waiting-for-person",
+     "done"
+    ],
+    "worked": [
+     "plan-week"
+    ],
+    "result": "rest, write"
+   }
+  }
+ },
+ {
+  "id": "FLW-006",
+  "kind": "flow",
+  "area": "a loop that ends by its rule",
+  "description": "a loop that ends by its rule",
+  "args": {
+   "flow": "until-right",
+   "acts": [
+    {
+     "run": null
+    },
+    {
+     "answer": "yes"
+    }
+   ]
+  },
+  "expect": {
+   "eq": {
+    "outcomes": [
+     "waiting-for-person",
+     "done"
+    ],
+    "result": "rest, write"
+   }
+  }
+ },
+ {
+  "id": "FLW-007",
+  "kind": "flow",
+  "area": "a changed input runs again what depends on it, and nothing else",
+  "description": "a changed input runs again what depends on it, and nothing else",
+  "args": {
+   "flow": "prepare-each",
+   "acts": [
+    {
+     "run": null
+    },
+    {
+     "goals": [
+      "write",
+      "walk"
+     ]
+    },
+    {
+     "run": null
+    }
+   ]
+  },
+  "expect": {
+   "eq": {
+    "outcomes": [
+     "done",
+     "done"
+    ],
+    "worked": [
+     "prepare write",
+     "prepare rest",
+     "plan-week",
+     "prepare walk",
+     "plan-week"
+    ],
+    "result": "walk, write"
+   }
+  }
+ },
+ {
+  "id": "FLW-008",
+  "kind": "flow",
+  "area": "items in another order are the same finished work",
+  "description": "items in another order are the same finished work",
+  "args": {
+   "flow": "prepare-each",
+   "acts": [
+    {
+     "run": null
+    },
+    {
+     "goals": [
+      "rest",
+      "write"
+     ]
+    },
+    {
+     "run": null
+    }
+   ]
+  },
+  "expect": {
+   "eq": {
+    "outcomes": [
+     "done",
+     "done"
+    ],
+    "worked": [
+     "prepare write",
+     "prepare rest",
+     "plan-week",
+     "plan-week"
+    ]
+   }
+  }
+ },
+ {
+  "id": "FLW-009",
+  "kind": "flow",
+  "area": "a step put in front does not undo the finished work behind it",
+  "description": "a step put in front does not undo the finished work behind it",
+  "args": {
+   "flow": "plan-and-ask",
+   "acts": [
+    {
+     "run": null
+    },
+    {
+     "edit": "prepare-first"
+    },
+    {
+     "run": null
+    }
+   ]
+  },
+  "expect": {
+   "eq": {
+    "outcomes": [
+     "waiting-for-person",
+     "waiting-for-person"
+    ],
+    "worked": [
+     "plan-week",
+     "prepare write",
+     "prepare rest"
+    ]
+   }
+  }
+ },
+ {
+  "id": "FLW-010",
+  "kind": "flow",
+  "area": "the budget ends the run before the call that would pass it",
+  "description": "the budget ends the run before the call that would pass it",
+  "args": {
+   "flow": "prepare-each",
+   "acts": [
+    {
+     "run": {
+      "calls": 2
+     }
+    }
+   ]
+  },
+  "expect": {
+   "eq": {
+    "outcomes": [
+     "budget-out"
+    ],
+    "worked": [
+     "prepare write",
+     "prepare rest"
+    ]
+   }
+  }
+ },
+ {
+  "id": "FLW-011",
+  "kind": "flow",
+  "area": "with a new budget the run goes on from there",
+  "description": "with a new budget the run goes on from there",
+  "args": {
+   "flow": "prepare-each",
+   "acts": [
+    {
+     "run": {
+      "calls": 2
+     }
+    },
+    {
+     "run": {
+      "calls": 2
+     }
+    }
+   ]
+  },
+  "expect": {
+   "eq": {
+    "outcomes": [
+     "budget-out",
+     "done"
+    ],
+    "worked": [
+     "prepare write",
+     "prepare rest",
+     "plan-week"
+    ],
+    "result": "rest, write"
+   }
+  }
+ },
+ {
+  "id": "FLW-012",
+  "kind": "flow",
+  "area": "a failed call is an outcome, and the work before it is kept",
+  "description": "a failed call is an outcome, and the work before it is kept",
+  "args": {
+   "flow": "plan-then-fail",
+   "acts": [
+    {
+     "run": null
+    },
+    {
+     "replace": {
+      "BROKEN": "False"
+     }
+    },
+    {
+     "run": null
+    }
+   ]
+  },
+  "expect": {
+   "eq": {
+    "outcomes": [
+     "failed",
+     "done"
+    ],
+    "result": "fine"
+   }
+  }
+ },
+ {
+  "id": "FLW-013",
+  "kind": "flow",
+  "area": "a solution whose own code changed runs again",
+  "description": "a solution whose own code changed runs again",
+  "args": {
+   "flow": "prepare-each",
+   "acts": [
+    {
+     "run": null
+    },
+    {
+     "replace": {
+      "ready\"": "packed\""
+     }
+    },
+    {
+     "run": null
+    }
+   ]
+  },
+  "expect": {
+   "eq": {
+    "outcomes": [
+     "done",
+     "done"
+    ],
+    "worked": [
+     "prepare write",
+     "prepare rest",
+     "plan-week",
+     "prepare write",
+     "prepare rest",
+     "plan-week"
+    ]
+   }
+  }
+ },
+ {
+  "id": "FLW-014",
+  "kind": "flow",
+  "area": "a solution runs again when one it calls has changed",
+  "description": "a solution runs again when one it calls has changed",
+  "args": {
+   "flow": "prepare-each",
+   "acts": [
+    {
+     "run": null
+    },
+    {
+     "replace": {
+      "REVERSED": "True"
+     }
+    },
+    {
+     "run": null
+    }
+   ]
+  },
+  "expect": {
+   "eq": {
+    "outcomes": [
+     "done",
+     "done"
+    ],
+    "result": "write, rest"
+   }
+  }
+ },
+ {
+  "id": "FLW-015",
+  "kind": "flow",
+  "area": "an answer given to one plan is not taken for an answer to another",
+  "description": "an answer given to one plan is not taken for an answer to another",
+  "args": {
+   "flow": "plan-and-ask",
+   "acts": [
+    {
+     "run": null
+    },
+    {
+     "answer": "yes"
+    },
+    {
+     "goals": [
+      "write",
+      "walk"
+     ]
+    },
+    {
+     "run": null
+    }
+   ]
+  },
+  "expect": {
+   "eq": {
+    "outcomes": [
+     "waiting-for-person",
+     "done",
+     "waiting-for-person"
+    ],
+    "question": [
+     "Is this week right?",
+     "walk, write"
+    ]
+   }
+  }
+ },
+ {
+  "id": "FLW-016",
+  "kind": "flow",
+  "area": "an object with parts is the same object after a wait",
+  "description": "an object with parts is the same object after a wait",
+  "args": {
+   "flow": "typed",
+   "acts": [
+    {
+     "run": null
+    },
+    {
+     "answer": "yes"
+    }
+   ]
+  },
+  "expect": {
+   "eq": {
+    "outcomes": [
+     "waiting-for-person",
+     "done"
+    ],
+    "worked": [
+     "typed-week",
+     "first-day"
+    ],
+    "result": "write"
+   }
+  }
+ },
+ {
+  "id": "FLW-017",
+  "kind": "flow",
+  "area": "a condition that does not hold asks nobody",
+  "description": "a condition that does not hold asks nobody",
+  "args": {
+   "flow": "ask-only-when-many",
+   "acts": [
+    {
+     "run": null
+    }
+   ]
+  },
+  "expect": {
+   "eq": {
+    "outcomes": [
+     "done"
+    ],
+    "question": []
+   }
+  }
+ },
+ {
+  "id": "FLW-018",
+  "kind": "flow",
+  "area": "a condition that holds asks",
+  "description": "a condition that holds asks",
+  "args": {
+   "flow": "ask-only-when-many",
+   "goals": [
+    "write",
+    "rest",
+    "walk"
+   ],
+   "acts": [
+    {
+     "run": null
+    }
+   ]
+  },
+  "expect": {
+   "eq": {
+    "outcomes": [
+     "waiting-for-person"
+    ]
+   }
+  }
+ },
+ {
+  "id": "FLW-019",
+  "kind": "flow",
+  "area": "a value that varies is the same after a wait",
+  "description": "a value that varies is the same after a wait",
+  "args": {
+   "flow": "ask-with-a-code",
+   "acts": [
+    {
+     "run": null
+    },
+    {
+     "answer": "yes"
+    }
+   ]
+  },
+  "expect": {
+   "eq": {
+    "outcomes": [
+     "waiting-for-person",
+     "done"
+    ],
+    "result": "finished"
+   }
+  }
+ },
+ {
+  "id": "FLW-020",
+  "kind": "flow",
+  "area": "something open can pass between calls, and is opened again after a wait",
+  "description": "something open can pass between calls, and is opened again after a wait",
+  "args": {
+   "flow": "open-then-ask",
+   "acts": [
+    {
+     "run": null
+    },
+    {
+     "answer": "yes"
+    }
+   ]
+  },
+  "expect": {
+   "eq": {
+    "outcomes": [
+     "waiting-for-person",
+     "done"
+    ],
+    "result": "free",
+    "worked": [
+     "open-calendar",
+     "open-calendar"
+    ]
+   }
+  }
+ },
+ {
+  "id": "FLW-021",
+  "kind": "flow",
+  "area": "a result that can vary beneath a call is the same after a wait and asked again by the next run",
+  "description": "a result that can vary beneath a call is the same after a wait and asked again by the next run",
+  "args": {
+   "flow": "plan-by-weather",
+   "acts": [
+    {
+     "run": null
+    },
+    {
+     "answer": "yes"
+    },
+    {
+     "run": null
+    }
+   ]
+  },
+  "expect": {
+   "eq": {
+    "worked": [
+     "read-weather",
+     "read-weather"
+    ]
+   }
+  }
+ },
+ {
+  "id": "FLW-022",
+  "kind": "flow",
+  "area": "a question that shows nothing is refused while the flow holds what can't be compared",
+  "description": "a question that shows nothing is refused while the flow holds what can't be compared",
+  "args": {
+   "flow": "open-then-ask-blindly",
+   "acts": [
+    {
+     "run": null
+    }
+   ]
+  },
+  "expect": {
+   "eq": {
+    "outcomes": [
+     "failed"
+    ]
+   }
+  }
+ }
+]

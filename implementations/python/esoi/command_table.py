@@ -9,7 +9,7 @@ A table is text. A line that starts at the left edge is a command, ``name | opti
   ``REMAINDER`` or a whole number), ``metavar`` (a comma pair makes a tuple), ``dest``, ``required`` (``True`` or ``False``), and ``group=NAME`` to put arguments in one
   mutually exclusive group;
 * ``default`` is the text after the ``=`` (empty for the empty string, so ``default=8`` is ``"8"`` and ``type=int`` makes ``argparse`` turn it into 8), except the two words
-  ``None`` and ``[]``, which are those values;
+  ``None`` and ``[]``, which are those values, and ``person-or-ai``, which is ``ai`` when an AI agent runs the command and ``person`` otherwise (``who_writes``);
 * a command takes ``add_help`` and ``needs_config`` (``True`` or ``False``), and ``aliases`` (a comma list of old spellings that run the same command and are not shown in the help).
 
 A key, a value or a handler the table does not allow stops the build with a ``TableError`` that names the line. The handler of a command is the
@@ -64,6 +64,9 @@ def metavar_of(text: str, options: Dict[str, Any]) -> Any:
 
 
 def default_of(text: str, options: Dict[str, Any]) -> Any:
+    if text == "person-or-ai":
+        from esoi.structure.intent_registry.who_writes import who_writes
+        return who_writes()
     return DEFAULT_WORDS.get(text, text)
 
 
@@ -122,7 +125,7 @@ def add_command(sub, line: str, handlers: Dict[str, Callable], extra: Optional[D
     parser = sub.add_parser(name, help=help_text, description=help_text, add_help=options.pop("add_help", True))   # the whole text of the command is in its own `--help`
     for alias in aliases:
         sub.choices[alias] = parser   # runs the same command; added after the help entry, so the help shows the new spelling only
-    parser.set_defaults(handler=handler, **options, **(extra or {}).get(name, {}))
+    parser.set_defaults(handler=handler, command_parser=parser, **options, **(extra or {}).get(name, {}))
     return parser
 
 

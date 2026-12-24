@@ -8,7 +8,7 @@
 
 ### interpret-philosophy
 
-<!-- esoi-base: name=6fc70c44 approach=03cb4b82 purpose=277129b9 description=c5fd3bfa out_of_scope=dc1916d1 measures_of_success=16e08d90 milestones=f902e29d limitations=309f0afb knowledge=75e53218 parameters=917bf3a9 inputs=0e23c2e9 outputs=ec5e95c9 usage_notes=def7aa87 application_question=4ebe8c90 problem_ids=9658c47c ideal_ids=ade3d4a6 metric_ids=de43a1b2 interface_name=10b126d2 implementations=e489bcf5 selected=29416795 authoritative_metric_id=de43a1b2 milestones_sentence=1a9bc668 -->
+<!-- esoi-base: name=6fc70c44 approach=03cb4b82 purpose=277129b9 description=c5fd3bfa out_of_scope=dc1916d1 measures_of_success=16e08d90 milestones=f902e29d limitations=309f0afb knowledge=75e53218 parameters=917bf3a9 inputs=0e23c2e9 outputs=ec5e95c9 usage_notes=def7aa87 application_question=4ebe8c90 problem_ids=9658c47c ideal_ids=ade3d4a6 metric_ids=de43a1b2 interface_name=10b126d2 implementations=e489bcf5 selected=29416795 authoritative_metric_id=de43a1b2 milestones_sentence=1a9bc668 specializes=29492f16 -->
 
 > Chosen now: [Judged Merge of a Person's Layer](#interpret-philosophyjudged-merge) (it is the one selected).
 
@@ -67,6 +67,8 @@
 **Selected:** [judged-merge](#interpret-philosophyjudged-merge) (Judged Merge of a Person's Layer)
 
 **Authoritative metric id:** [metric-interpret-philosophy](#metric-for-interpret-philosophy)
+
+**Specializes:** evolve-philosophy
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 

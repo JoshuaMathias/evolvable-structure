@@ -12,6 +12,7 @@ from typing import List, Optional
 
 from esoi.structure.intent_registry import artifacts, authorship
 from esoi.structure.intent_registry.intents import Intent
+from esoi.structure.intent_registry.lifecycle import lifecycle
 from esoi.structure.intent_registry.specs import HUMAN_COLUMN, load_template
 from esoi.structure.intent_registry.template_sync.template import load_for
 from esoi.understanding.readable_specs import spec_fields as rf
@@ -39,11 +40,14 @@ def artifact_links(view: View, folder: Path, cell: str) -> str:
 def lines(view: View, intent: Intent) -> List[str]:
     """``**Label:** text`` for each filled field of the intent, a blank line after each (nothing when it has none)."""
     human = authorship.listed(intent.row.get(HUMAN_COLUMN))
+    away = lifecycle.absences(view.config, intent.intent_id) if view.config is not None and (intent.row.get("owner") or "").strip() else {}
     out: List[str] = []
     for key in keys(view):
         text = (intent.row.get(key) or "").strip()
         if not text:
             continue
         shown = artifact_links(view, intent.folder, text) if key == "artifacts" else one_line(text)
+        if key == "owner" and away:   # who covers and until when, beside the owner; the date is said, so the page stays true when it has passed
+            shown += " (" + "; ".join(f"{who} is {lifecycle.cover_in_words(found)}" for who, found in away.items()) + ")"
         out += [f"**{rf.label_of(key)}{' ' + rf.HUMAN_MARK if key in human else ''}:** {shown}", ""]
     return out

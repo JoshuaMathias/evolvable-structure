@@ -2,8 +2,12 @@
 returns a dict; the case's ``expect`` is a small set of checks on that dict, so no scorer holds a per-case
 branch and a new case is data only.
 
+A solution that returns a plain value (true or false, a number, text, a list) is expected as that value: ``"expect": true``,
+``"expect": 4.2``, ``"expect": "Hello"``. Values are compared as themselves: ``true`` is not the text ``"True"``. The checks below read
+a plain value under the key ``value`` (and its text under ``text``), so ``{"approx": {"value": [4.2, 0.1]}}`` allows a tolerance.
+
 ``expect`` keys (all optional):
-  eq            {key: value}   output[key] must equal value exactly
+  eq            {key: value}   output[key] must equal value exactly (or ``eq: value``, the whole answer)
   has           {key: [item]}  output[key] (a list) must contain every item
   any_of        {key: [[item]]} output[key] (a list) must hold at least one item of every group (several records are
                                equally right for one need, e.g. a problem and its ideal)
@@ -16,7 +20,45 @@ branch and a new case is data only.
 """
 from __future__ import annotations
 
+import json
 from typing import Any, Callable, Dict, List
+
+
+KEYS = ("eq", "has", "any_of", "contains", "not_contains", "max_len", "min_len", "approx", "at_most")
+#: What a value is called to a person, by the name of its type: plain text, so a kept answer can be compared with this table (a type itself can't be).
+KINDS = {"bool": "true or false", "int": "a number", "float": "a number", "str": "text", "list": "a list", "dict": "an object", "NoneType": "nothing"}
+
+
+def plain(value: Any) -> Any:
+    """A value as a case file can hold it: a tuple is a list."""
+    if isinstance(value, (list, tuple)):
+        return [plain(v) for v in value]
+    return {k: plain(v) for k, v in value.items()} if isinstance(value, dict) else value
+
+
+def same(got: Any, want: Any) -> bool:
+    """Whether an answer equals what the case expects, each as itself: true is neither 1 nor the text "True"."""
+    got, want = plain(got), plain(want)
+    if isinstance(got, list) and isinstance(want, list):
+        return len(got) == len(want) and all(same(a, b) for a, b in zip(got, want))
+    if isinstance(got, dict) and isinstance(want, dict):
+        return got.keys() == want.keys() and all(same(got[k], want[k]) for k in want)
+    return isinstance(got, bool) == isinstance(want, bool) and got == want
+
+
+def value_problems(got: Any, want: Any) -> List[str]:
+    """The problem with a whole answer, saying what kind each is and how the case is written."""
+    if same(got, want):
+        return []
+    said = f"expected {want!r}, got {got!r}"
+    returned, wanted = KINDS.get(type(plain(got)).__name__, type(got).__name__), KINDS.get(type(want).__name__, "another kind")
+    if returned != wanted:
+        said += f" ({wanted} expected, {returned} returned)"
+        try:
+            said += f'; if the answer is right, write "expect": {json.dumps({"eq": plain(got)} if isinstance(got, dict) else plain(got))}'
+        except (TypeError, ValueError):
+            said += "; return a value a case file can hold: true or false, a number, text, a list or an object"
+    return [said]
 
 
 def collection_problems(out: Dict[str, Any], expect: Dict[str, Any]) -> List[str]:
@@ -63,20 +105,34 @@ def number_problems(out: Dict[str, Any], expect: Dict[str, Any]) -> List[str]:
 
 def check(out: Any, expect: Dict[str, Any]) -> List[str]:
     """The list of problems (empty means the case passed)."""
-    out = out if isinstance(out, dict) else {"text": str(out)}
+    if not isinstance(expect, dict):   # the answer itself: "expect": true
+        return value_problems(out, expect)
+    if expect and not any(k in expect for k in KEYS):   # nothing here would be checked, so a wrong answer would pass
+        return [f"the case's expect holds no check ({', '.join(map(str, expect))}); write the answer itself, such as \"expect\": true, or one of: {', '.join(KEYS)}"]
+    if "eq" in expect and not isinstance(expect["eq"], dict):
+        return value_problems(out, expect["eq"]) + check(out, {k: v for k, v in expect.items() if k != "eq"})
+    if not isinstance(out, dict):   # a plain value: read under `value`, and as text under `text`
+        eq = dict(expect.get("eq") or {})
+        whole = [eq.pop(k) for k in ("value", "text") if k in eq and not (k == "text" and same(str(out), eq[k]))]
+        eq.pop("text", None)
+        unknown = [f'{k}: the function returned {out!r}, which has no part named {k!r}; write "expect": {json.dumps(v, default=str)}' for k, v in eq.items()]
+        rest = {k: v for k, v in expect.items() if k != "eq"}
+        return [p for want in whole for p in value_problems(out, want)] + unknown + (check({"text": str(out), "value": out}, rest) if rest else [])
+    if not expect.get("eq") and "eq" in expect:   # `eq: {}`: the whole answer is an empty object, or no part is named
+        expect = {k: v for k, v in expect.items() if k != "eq"}
     return collection_problems(out, expect) + text_problems(str(out.get("text", "")), expect) + number_problems(out, expect)
 
 
 def score_kind_case(fn: Callable[[str, dict], Any], case: Dict[str, Any]) -> Dict[str, Any]:
     """Run ``fn(kind, args)`` for one case and compare to ``expect``. Used by every case-driven scorer."""
     try:
-        out = fn(case["kind"], case["args"])
+        out = fn(case.get("kind", "run"), case["args"])
     except Exception as exc:  # a solution that raises where the contract says "degrade" fails the case
         if type(exc).__name__ == "BudgetExceeded":  # the call budget aborts the run; it is not a failed case
             raise
-        return dict(ok=False, got=case["kind"], note=f"raised {type(exc).__name__}: {exc}")
-    problems = check(out, case["expect"])
-    return dict(ok=not problems, got=case["kind"], note="ok" if not problems else "; ".join(problems))
+        return dict(ok=False, got=case.get("kind", "run"), note=f"raised {type(exc).__name__}: {exc}")
+    problems = check(out, case["expect"]) if "expect" in case else [f'the case has no "expect": write the answer it should give; it returned {out!r}']
+    return dict(ok=not problems, got=case.get("kind", "run"), note="ok" if not problems else "; ".join(problems))
 
 
 def pass_counts(rows: List[Dict[str, Any]], missing: Any = None) -> Dict[Any, tuple]:

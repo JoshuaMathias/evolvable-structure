@@ -168,6 +168,32 @@ def mismatch(want: ast.AST, have: ast.AST) -> str:
     return f"requires keyword parameter {extra_keywords[0]}" if extra_keywords else ""
 
 
+def function_problems(want: ast.AST, have: ast.AST, handed: Set[str]) -> List[str]:
+    """What an implementation written as a function lacks of its solution's interface function: a body that does something, and parameters that match.
+    A parameter typed with a name in ``handed`` (a solution's Protocol) is a part the assembler gives it, not one its callers pass."""
+    if is_stub(have):
+        return [f"{want.name}: a stub that implements nothing"]
+    args = have.args
+    given = {a.arg for a in [*args.posonlyargs, *args.args, *args.kwonlyargs] if a.annotation is not None
+             and {n.id for n in ast.walk(a.annotation) if isinstance(n, ast.Name)} & handed}
+    why = mismatch(want, without_parameters(have, given))
+    return [f"{want.name}: {why}"] if why else []
+
+
+def without_parameters(function: ast.AST, names: Set[str]) -> ast.AST:
+    """The function's signature with the named parameters (and their defaults) left out."""
+    if not names:
+        return function
+    args = function.args
+    every = [*args.posonlyargs, *args.args]
+    paired = list(zip(every, [None] * (len(every) - len(args.defaults)) + list(args.defaults)))
+    kept = [(a, d) for a, d in paired if a.arg not in names]
+    keywords = [(a, d) for a, d in zip(args.kwonlyargs, args.kw_defaults) if a.arg not in names]
+    bare = ast.arguments(posonlyargs=[], args=[a for a, _ in kept], vararg=args.vararg, kwonlyargs=[a for a, _ in keywords],
+                         kw_defaults=[d for _, d in keywords], kwarg=args.kwarg, defaults=[d for _, d in kept if d is not None])
+    return type(function)(name=function.name, args=bare, body=function.body, decorator_list=[])
+
+
 def declared_solutions(projects: List[Project], protocols: Set[str]) -> Set[str]:
     """Solution ids the project and the libraries it adopts from declare: every ``@solution`` and every id column of a ``solutions.csv``."""
     found = set(protocols)

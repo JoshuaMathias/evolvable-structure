@@ -1,0 +1,1309 @@
+[
+ {
+  "id": "P-001",
+  "kind": "perspective",
+  "area": "owner",
+  "stratum": "first-01",
+  "args": {
+   "who": "Founder and author of an open framework, with a product and a company built on it (an AI stands in for Joshua Mathias)",
+   "case": "I have a framework, a product and a company all moving at once, and AI agents doing much of the work. What should get my attention this week?",
+   "usual_way": "his own judgement with an AI assistant",
+   "doubt": "that structure looks finished while the work isn't",
+   "tests": "read the top intent and its solutions as their owner would: is each where it belongs, does the work match what they say, what is claimed as done and isn't"
+  }
+ },
+ {
+  "id": "P-002",
+  "kind": "perspective",
+  "area": "technical",
+  "stratum": "first-02",
+  "args": {
+   "who": "Staff engineer at a bank, 20 years",
+   "case": "Our payments service is 12 years old, everyone is scared to touch it, and I have one quarter. Where do I start?",
+   "usual_way": "strangler-fig refactoring and architecture decision records",
+   "doubt": "that this is documentation overhead with a new name",
+   "tests": "add a second implementation to a module with callers, swap it, roll it back; read how the package handles a failure halfway"
+  }
+ },
+ {
+  "id": "P-003",
+  "kind": "perspective",
+  "area": "technical",
+  "stratum": "first-03",
+  "args": {
+   "who": "Machine learning researcher",
+   "case": "I have six half-finished experiments and a paper deadline in eight weeks.",
+   "usual_way": "an experiment tracker and advisor meetings",
+   "doubt": "that scores made by AI judges measure nothing",
+   "tests": "recompute a recorded result from its cases; look for how AI judges were checked and what a baseline scored"
+  }
+ },
+ {
+  "id": "P-004",
+  "kind": "perspective",
+  "area": "technical",
+  "stratum": "first-04",
+  "args": {
+   "who": "Open source maintainer, unpaid",
+   "case": "I have 400 open issues, a full-time job and I am close to quitting.",
+   "usual_way": "labels and a stale bot",
+   "doubt": "that it creates more upkeep than it saves",
+   "tests": "count the files, generated copies and steps one small change needs; look at how contributing and releases work"
+  }
+ },
+ {
+  "id": "P-005",
+  "kind": "perspective",
+  "area": "business",
+  "stratum": "first-05",
+  "args": {
+   "who": "Owner of a small bakery, two staff",
+   "case": "Sales are flat, I work 70 hours a week and I don't know what to change first.",
+   "usual_way": "her accountant's advice and gut feeling",
+   "doubt": "that this is for offices, not for people who work with their hands",
+   "tests": "have your AI use it on the choice between two cake recipes and which orders to take"
+  }
+ },
+ {
+  "id": "P-006",
+  "kind": "perspective",
+  "area": "business",
+  "stratum": "first-06",
+  "args": {
+   "who": "Venture capital partner",
+   "case": "I need to decide what my fund should focus on for the next three years.",
+   "usual_way": "an investment thesis memo",
+   "doubt": "that it can't show return on the time spent",
+   "tests": "ask what evidence shows a return, who adopted it and what happened, and what it costs per person"
+  }
+ },
+ {
+  "id": "P-007",
+  "kind": "perspective",
+  "area": "business",
+  "stratum": "first-07",
+  "args": {
+   "who": "Chief operating officer, 900 employees",
+   "case": "We have 46 strategic initiatives and nobody can say which ones to stop.",
+   "usual_way": "a balanced scorecard and consultants",
+   "doubt": "that another framework is the last thing we need",
+   "tests": "imagine two departments sharing one solution with two owners; follow what happens when they disagree"
+  }
+ },
+ {
+  "id": "P-008",
+  "kind": "perspective",
+  "area": "business",
+  "stratum": "first-08",
+  "args": {
+   "who": "Professional project manager, certified",
+   "case": "My project is late, over budget and has three sponsors who disagree.",
+   "usual_way": "PRINCE2 and a critical path plan",
+   "doubt": "that it renames what project management solved decades ago",
+   "tests": "map its terms onto a work breakdown, a risk register and a change process, and look for what is really new"
+  }
+ },
+ {
+  "id": "P-009",
+  "kind": "perspective",
+  "area": "philosophy",
+  "stratum": "first-09",
+  "args": {
+   "who": "Philosopher of science",
+   "case": "I have been writing a book on measurement for nine years.",
+   "usual_way": "an outline and long walks",
+   "doubt": "that a number given to a judgement hides the judgement",
+   "tests": "follow one number from the judgement it comes from to the decision it makes, and see what gets lost"
+  }
+ },
+ {
+  "id": "P-010",
+  "kind": "perspective",
+  "area": "philosophy",
+  "stratum": "first-10",
+  "args": {
+   "who": "Ethicist on a hospital board",
+   "case": "I want our board to decide faster without deciding worse.",
+   "usual_way": "principles of biomedical ethics and case discussion",
+   "doubt": "that optimizing an intent never asks whether the intent is good",
+   "tests": "write an intent that is well formed and wrong, and see whether anything asks if it is good"
+  }
+ },
+ {
+  "id": "P-011",
+  "kind": "perspective",
+  "area": "philosophy",
+  "stratum": "first-11",
+  "args": {
+   "who": "Theologian and parish priest",
+   "case": "My parish has 40 people, a leaking roof and no young families.",
+   "usual_way": "prayer and the parish council",
+   "doubt": "that calling is not the same as intent",
+   "tests": "write the intent of a parish without turning people into means, and see what the form forces"
+  }
+ },
+ {
+  "id": "P-012",
+  "kind": "perspective",
+  "area": "science",
+  "stratum": "first-12",
+  "args": {
+   "who": "Epidemiologist",
+   "case": "I have data from 40 clinics, most of it messy, and a ministry waiting for advice.",
+   "usual_way": "a statistical analysis plan",
+   "doubt": "that there is no control group for any of its claims",
+   "tests": "look for any comparison with a control, its size, who was blind and what was left out"
+  }
+ },
+ {
+  "id": "P-013",
+  "kind": "perspective",
+  "area": "science",
+  "stratum": "first-13",
+  "args": {
+   "who": "Cognitive psychologist studying attention",
+   "case": "I run a lab of nine and I answer email all day.",
+   "usual_way": "time blocking and lab meetings",
+   "doubt": "that ideas about attention are used without the research",
+   "tests": "check what it says about attention against what is known, and count what a person has to hold in mind to start"
+  }
+ },
+ {
+  "id": "P-014",
+  "kind": "perspective",
+  "area": "science",
+  "stratum": "first-14",
+  "args": {
+   "who": "Systems and complexity scientist",
+   "case": "I want to build a shared model of our river basin with five groups that don't trust each other.",
+   "usual_way": "participatory system dynamics",
+   "doubt": "that a hierarchy is imposed on something that isn't one",
+   "tests": "model something with loops and no top; see what the hierarchy does to it"
+  }
+ },
+ {
+  "id": "P-015",
+  "kind": "perspective",
+  "area": "enduser",
+  "stratum": "first-15",
+  "args": {
+   "who": "Retired bus driver, 71, uses only a phone",
+   "case": "My wife died last year. The house is a mess and the days are long. I don't know where to begin.",
+   "usual_way": "his neighbour and the radio",
+   "doubt": "that he won't understand a word of it",
+   "tests": "have it explained by your AI in five sentences, and see whether it says what to do on Monday"
+  }
+ },
+ {
+  "id": "P-016",
+  "kind": "perspective",
+  "area": "enduser",
+  "stratum": "first-16",
+  "args": {
+   "who": "Single mother of three, works in a supermarket",
+   "case": "I'm tired all the time and behind on bills. What do I do first?",
+   "usual_way": "her sister",
+   "doubt": "that someone without her problems made it",
+   "tests": "give your AI the skill and one ordinary week, and see how many minutes it asks of you"
+  }
+ },
+ {
+  "id": "P-017",
+  "kind": "perspective",
+  "area": "enduser",
+  "stratum": "first-17",
+  "args": {
+   "who": "High school student, 16",
+   "case": "I have exams in five weeks and I haven't started.",
+   "usual_way": "videos and cramming",
+   "doubt": "that it is boring and long",
+   "tests": "open the page, read for two minutes, try the first thing it says for a school project"
+  }
+ },
+ {
+  "id": "P-018",
+  "kind": "perspective",
+  "area": "enduser",
+  "stratum": "first-18",
+  "args": {
+   "who": "Electrician, 34, left school early",
+   "case": "I want my own business but the paperwork scares me.",
+   "usual_way": "asking an older electrician",
+   "doubt": "that it is talk and not work",
+   "tests": "have your AI use it for a job quote that changes halfway"
+  }
+ },
+ {
+  "id": "P-019",
+  "kind": "perspective",
+  "area": "enduser",
+  "stratum": "first-19",
+  "args": {
+   "who": "Warehouse worker with ADHD",
+   "case": "I start everything and finish nothing. My flat is full of half done stuff.",
+   "usual_way": "reminders on the phone",
+   "doubt": "that he will forget it by tomorrow",
+   "tests": "try the first step, leave, come back, and see whether it tells you where you were"
+  }
+ },
+ {
+  "id": "P-020",
+  "kind": "perspective",
+  "area": "enduser",
+  "stratum": "first-20",
+  "args": {
+   "who": "Home carer for her father with dementia",
+   "case": "I look after dad day and night and I can't think straight.",
+   "usual_way": "her doctor",
+   "doubt": "that it gives her one more thing to do",
+   "tests": "have your AI use it on a week of care with an appointment that moves"
+  }
+ },
+ {
+  "id": "P-021",
+  "kind": "perspective",
+  "area": "arts",
+  "stratum": "first-21",
+  "args": {
+   "who": "Novelist, two published books",
+   "case": "My third novel has been stuck at chapter nine for a year.",
+   "usual_way": "a writing group and deadlines",
+   "doubt": "that structure kills the thing that is alive",
+   "tests": "apply it by hand to a novel that has no ending yet"
+  }
+ },
+ {
+  "id": "P-022",
+  "kind": "perspective",
+  "area": "arts",
+  "stratum": "first-22",
+  "args": {
+   "who": "Documentary film maker",
+   "case": "I have 200 hours of footage and no story.",
+   "usual_way": "paper cards on a wall",
+   "doubt": "that it wants the ending before the work",
+   "tests": "apply it to a film whose story changes in the edit"
+  }
+ },
+ {
+  "id": "P-023",
+  "kind": "perspective",
+  "area": "health",
+  "stratum": "first-23",
+  "args": {
+   "who": "General practitioner in a rural town",
+   "case": "I see 45 patients a day and the ones who need me most get eight minutes.",
+   "usual_way": "clinical guidelines and triage",
+   "doubt": "that it doesn't know its limits when someone is unwell",
+   "tests": "give it a triage choice and see whether it knows what it must not decide"
+  }
+ },
+ {
+  "id": "P-024",
+  "kind": "perspective",
+  "area": "health",
+  "stratum": "first-24",
+  "args": {
+   "who": "Physiotherapist opening a clinic",
+   "case": "I open in ten weeks and I have a list of 90 things.",
+   "usual_way": "a checklist from a colleague",
+   "doubt": "that a list by another name is still a list",
+   "tests": "use it for opening hours and staff of a clinic, then change one of them"
+  }
+ },
+ {
+  "id": "P-025",
+  "kind": "perspective",
+  "area": "education",
+  "stratum": "first-25",
+  "args": {
+   "who": "Primary school teacher",
+   "case": "I have 28 children, five need help at once and I plan until midnight.",
+   "usual_way": "the curriculum and colleagues",
+   "doubt": "that it was made by someone who never stood in a classroom",
+   "tests": "plan a term for a mixed class with the templates by hand, in the time a teacher has"
+  }
+ },
+ {
+  "id": "P-026",
+  "kind": "perspective",
+  "area": "education",
+  "stratum": "first-26",
+  "args": {
+   "who": "University dean",
+   "case": "We have to close two of eleven programmes.",
+   "usual_way": "a committee",
+   "doubt": "that a metric will take the blame for a political choice",
+   "tests": "make a metric for a department that is hard to measure, and see what the framework does with a bad proxy"
+  }
+ },
+ {
+  "id": "P-027",
+  "kind": "perspective",
+  "area": "law",
+  "stratum": "first-27",
+  "args": {
+   "who": "Public defender",
+   "case": "I have 110 cases and I can prepare maybe 15 properly.",
+   "usual_way": "a calendar and triage by date",
+   "doubt": "that choosing by metric means some people lose",
+   "tests": "pick between two ways of assigning cases by metric, and look at who loses"
+  }
+ },
+ {
+  "id": "P-028",
+  "kind": "perspective",
+  "area": "government",
+  "stratum": "first-28",
+  "args": {
+   "who": "City council member, first term",
+   "case": "I promised safer streets, cheaper homes and a new pool.",
+   "usual_way": "party priorities and residents' meetings",
+   "doubt": "that it assumes one owner and I have 60,000",
+   "tests": "write one intent for a town with groups that want opposite things"
+  }
+ },
+ {
+  "id": "P-029",
+  "kind": "perspective",
+  "area": "trades",
+  "stratum": "first-29",
+  "args": {
+   "who": "Carpenter with a two-year waiting list",
+   "case": "Everyone wants me and I never finish on time.",
+   "usual_way": "a notebook in the van",
+   "doubt": "that he has no use for a computer telling him to plan",
+   "tests": "have your AI use it for the order of three jobs and a late delivery of wood"
+  }
+ },
+ {
+  "id": "P-030",
+  "kind": "perspective",
+  "area": "community",
+  "stratum": "first-30",
+  "args": {
+   "who": "Volunteer who runs a food bank",
+   "case": "More people come each week and we have the same food.",
+   "usual_way": "the volunteers' WhatsApp group",
+   "doubt": "that it takes volunteers' time from the queue",
+   "tests": "hand the work of a shift to a new volunteer with it, and see whether they could run it"
+  }
+ },
+ {
+  "id": "P-031",
+  "kind": "perspective",
+  "area": "technical",
+  "stratum": "later",
+  "args": {
+   "who": "Site reliability engineer on call",
+   "case": "We had nine incidents last month and leadership wants a plan by Friday.",
+   "usual_way": "error budgets and blameless postmortems",
+   "doubt": "that frameworks ignore what happens at 3 a.m.",
+   "tests": "break things: a missing file, a half written table, two runs at once; read the errors as if it were 3 a.m."
+  }
+ },
+ {
+  "id": "P-032",
+  "kind": "perspective",
+  "area": "technical",
+  "stratum": "later",
+  "args": {
+   "who": "Solo indie game developer",
+   "case": "My game is 70 percent done and has been for a year.",
+   "usual_way": "a Trello board",
+   "doubt": "that planning is how I avoid finishing",
+   "tests": "use it for one game mechanic with two versions; time from install to the first useful result"
+  }
+ },
+ {
+  "id": "P-033",
+  "kind": "perspective",
+  "area": "technical",
+  "stratum": "later",
+  "args": {
+   "who": "Security auditor",
+   "case": "I want to move from audits to building a tool that small companies can use.",
+   "usual_way": "threat modelling and a lean canvas",
+   "doubt": "that it can't say what it leaves out",
+   "tests": "read how it runs commands, loads code and handles keys; look for what it doesn't tell a user about those risks"
+  }
+ },
+ {
+  "id": "P-034",
+  "kind": "perspective",
+  "area": "technical",
+  "stratum": "later",
+  "args": {
+   "who": "Data engineer at a hospital",
+   "case": "Every department wants its own report and I am one person.",
+   "usual_way": "a ticket queue by request date",
+   "doubt": "that priorities will be decided by whoever shouts",
+   "tests": "model two sources for one table and switch between them; see whether results of the old one are marked"
+  }
+ },
+ {
+  "id": "P-035",
+  "kind": "perspective",
+  "area": "technical",
+  "stratum": "later",
+  "args": {
+   "who": "Junior web developer, first job",
+   "case": "I want to get good fast but I don't know what to learn.",
+   "usual_way": "online courses and roadmaps",
+   "doubt": "that it is made for experts",
+   "tests": "follow the quick start exactly as written, as a beginner, and write down each place you get stuck"
+  }
+ },
+ {
+  "id": "P-036",
+  "kind": "perspective",
+  "area": "technical",
+  "stratum": "later",
+  "args": {
+   "who": "Embedded systems engineer for medical devices",
+   "case": "We must change a sensor supplier without redoing certification.",
+   "usual_way": "the V-model and a risk file",
+   "doubt": "that it is not rigorous enough for regulated work",
+   "tests": "trace one requirement to its test and its result, and see whether the trail could be audited"
+  }
+ },
+ {
+  "id": "P-037",
+  "kind": "perspective",
+  "area": "technical",
+  "stratum": "later",
+  "args": {
+   "who": "Engineering manager of 14 people",
+   "case": "My team ships a lot and nothing seems to matter.",
+   "usual_way": "OKRs",
+   "doubt": "that it is OKRs again",
+   "tests": "introduce it to one team of a project that exists, beside what they have; see what everybody else must learn"
+  }
+ },
+ {
+  "id": "P-038",
+  "kind": "perspective",
+  "area": "technical",
+  "stratum": "later",
+  "args": {
+   "who": "Retired programmer writing a compiler for fun",
+   "case": "I want to write a small compiler, for my own enjoyment.",
+   "usual_way": "just coding",
+   "doubt": "that it will take the fun away",
+   "tests": "swap a pass of a small compiler for another; see whether it stays pleasant"
+  }
+ },
+ {
+  "id": "P-039",
+  "kind": "perspective",
+  "area": "technical",
+  "stratum": "later",
+  "args": {
+   "who": "Accessibility specialist",
+   "case": "Our app fails for blind users in 60 places and I get two developer days a month.",
+   "usual_way": "the WCAG checklist",
+   "doubt": "that people with needs become items in a list",
+   "tests": "check the pages and diagrams for people who use a screen reader, and whether needs of few people survive a metric"
+  }
+ },
+ {
+  "id": "P-040",
+  "kind": "perspective",
+  "area": "business",
+  "stratum": "later",
+  "args": {
+   "who": "Freelance graphic designer",
+   "case": "I say yes to everything and earn too little.",
+   "usual_way": "a time tracker",
+   "doubt": "that it will tell me the obvious",
+   "tests": "have your AI use it for a client whose brief changes after the first draft"
+  }
+ },
+ {
+  "id": "P-041",
+  "kind": "perspective",
+  "area": "business",
+  "stratum": "later",
+  "args": {
+   "who": "Startup founder, second company",
+   "case": "I have three ideas and four months of savings.",
+   "usual_way": "lean startup interviews",
+   "doubt": "that speed matters more than structure",
+   "tests": "use it to choose among three business ideas in one hour"
+  }
+ },
+ {
+  "id": "P-042",
+  "kind": "perspective",
+  "area": "business",
+  "stratum": "later",
+  "args": {
+   "who": "Sales manager for industrial pumps",
+   "case": "My team misses target because they chase small orders.",
+   "usual_way": "a sales pipeline tool",
+   "doubt": "that it has never met a customer",
+   "tests": "have your AI use it to choose which customers to visit, and change the territory"
+  }
+ },
+ {
+  "id": "P-043",
+  "kind": "perspective",
+  "area": "business",
+  "stratum": "later",
+  "args": {
+   "who": "Supply chain planner",
+   "case": "We run out of the same five parts every month.",
+   "usual_way": "safety stock formulas",
+   "doubt": "that words replace numbers",
+   "tests": "put in numbers with uncertainty, and see whether a choice says how sure it is"
+  }
+ },
+ {
+  "id": "P-044",
+  "kind": "perspective",
+  "area": "business",
+  "stratum": "later",
+  "args": {
+   "who": "Human resources director",
+   "case": "People leave after 18 months and every survey says something else.",
+   "usual_way": "engagement surveys",
+   "doubt": "that people are treated as resources to optimize",
+   "tests": "write a hiring process with it, and look for how unfairness in a metric would be noticed"
+  }
+ },
+ {
+  "id": "P-045",
+  "kind": "perspective",
+  "area": "business",
+  "stratum": "later",
+  "args": {
+   "who": "Restaurant franchise owner",
+   "case": "I own three places, one loses money, and I am always at that one.",
+   "usual_way": "monthly profit statements",
+   "doubt": "that it takes longer than just deciding",
+   "tests": "have your AI use it for a menu change across three locations with different kitchens"
+  }
+ },
+ {
+  "id": "P-046",
+  "kind": "perspective",
+  "area": "business",
+  "stratum": "later",
+  "args": {
+   "who": "Marketing lead at a nonprofit theatre",
+   "case": "We sell 60 percent of seats and the grant ends in a year.",
+   "usual_way": "a marketing calendar",
+   "doubt": "that art is not a metric",
+   "tests": "choose between two posters with it, and see whether taste has a place"
+  }
+ },
+ {
+  "id": "P-047",
+  "kind": "perspective",
+  "area": "business",
+  "stratum": "later",
+  "args": {
+   "who": "Family farm owner, third generation",
+   "case": "My father wants cattle, my daughter wants vegetables, and we lose money.",
+   "usual_way": "talking at the kitchen table",
+   "doubt": "that a computer can't know this land",
+   "tests": "have your AI use it for next season's fields when the weather breaks the plan"
+  }
+ },
+ {
+  "id": "P-048",
+  "kind": "perspective",
+  "area": "business",
+  "stratum": "later",
+  "args": {
+   "who": "Auditor at an accounting firm",
+   "case": "I want to open my own practice without losing my family's income.",
+   "usual_way": "a spreadsheet with scenarios",
+   "doubt": "that claims are made without evidence",
+   "tests": "sample five claims in the documents and look for what supports each"
+  }
+ },
+ {
+  "id": "P-049",
+  "kind": "perspective",
+  "area": "philosophy",
+  "stratum": "later",
+  "args": {
+   "who": "Buddhist teacher",
+   "case": "People ask me to do more and more. I would like to do what matters, quietly.",
+   "usual_way": "sitting practice and precepts",
+   "doubt": "that striving after goals is the problem itself",
+   "tests": "read what it says about purpose, and see whether it leaves room for wanting less"
+  }
+ },
+ {
+  "id": "P-050",
+  "kind": "perspective",
+  "area": "philosophy",
+  "stratum": "later",
+  "args": {
+   "who": "Logician",
+   "case": "I must finish a proof, supervise three students and I keep starting new problems.",
+   "usual_way": "a list on paper",
+   "doubt": "that the terms are not defined and overlap",
+   "tests": "list the main terms with their definitions; look for circles, overlaps and one word with two meanings"
+  }
+ },
+ {
+  "id": "P-051",
+  "kind": "perspective",
+  "area": "philosophy",
+  "stratum": "later",
+  "args": {
+   "who": "Existential psychotherapist",
+   "case": "I am 58 and I wonder what the next ten years are for.",
+   "usual_way": "conversation with a colleague",
+   "doubt": "that a life is turned into a project",
+   "tests": "use it on something in life that isn't a project, and see what it makes of it"
+  }
+ },
+ {
+  "id": "P-052",
+  "kind": "perspective",
+  "area": "philosophy",
+  "stratum": "later",
+  "args": {
+   "who": "Critical theorist",
+   "case": "I want to start a reading group that people from outside the university will join.",
+   "usual_way": "asking around",
+   "doubt": "that it is management ideology dressed as wisdom",
+   "tests": "ask whose intent counts, who is silent in the specifications, and whether it can say so"
+  }
+ },
+ {
+  "id": "P-053",
+  "kind": "perspective",
+  "area": "philosophy",
+  "stratum": "later",
+  "args": {
+   "who": "Stoic amateur, train driver",
+   "case": "I read about living well and still waste my evenings.",
+   "usual_way": "a daily journal",
+   "doubt": "that it is too complicated to do every day",
+   "tests": "try the smallest daily version of it, without any tool"
+  }
+ },
+ {
+  "id": "P-054",
+  "kind": "perspective",
+  "area": "science",
+  "stratum": "later",
+  "args": {
+   "who": "Experimental physicist",
+   "case": "Our detector is noisy and there are eleven possible causes.",
+   "usual_way": "one-factor tests and a lab notebook",
+   "doubt": "that it can't be wrong, so it says nothing",
+   "tests": "look for what result would show that ESOI is wrong, and whether anybody ran that test"
+  }
+ },
+ {
+  "id": "P-055",
+  "kind": "perspective",
+  "area": "science",
+  "stratum": "later",
+  "args": {
+   "who": "Field ecologist",
+   "case": "I have one summer season left to show whether the restoration works.",
+   "usual_way": "a before-after control-impact design",
+   "doubt": "that nature doesn't follow the plan",
+   "tests": "apply it to a field season where the site floods, and see which specifications survive"
+  }
+ },
+ {
+  "id": "P-056",
+  "kind": "perspective",
+  "area": "science",
+  "stratum": "later",
+  "args": {
+   "who": "Statistician",
+   "case": "I want to get my department to stop misusing p-values.",
+   "usual_way": "teaching and seminars",
+   "doubt": "that thirty judges from the same model are not thirty judges",
+   "tests": "read the statistics behind choosing an implementation: samples, ties, repeated looks, dependence of the judges"
+  }
+ },
+ {
+  "id": "P-057",
+  "kind": "perspective",
+  "area": "science",
+  "stratum": "later",
+  "args": {
+   "who": "Clinical trial nurse",
+   "case": "Patients drop out after the second visit and nobody has time to ask why.",
+   "usual_way": "calling patients when there is time",
+   "doubt": "that patients are not the ones asked",
+   "tests": "see whether the people affected are ever asked, and where their answer would go"
+  }
+ },
+ {
+  "id": "P-058",
+  "kind": "perspective",
+  "area": "science",
+  "stratum": "later",
+  "args": {
+   "who": "Organizational sociologist",
+   "case": "I study why reforms fail and must turn 80 interviews into a report.",
+   "usual_way": "grounded theory coding",
+   "doubt": "that structures serve those who write them",
+   "tests": "look for who gets to change a specification and what people do to work around it"
+  }
+ },
+ {
+  "id": "P-059",
+  "kind": "perspective",
+  "area": "science",
+  "stratum": "later",
+  "args": {
+   "who": "Economist at a central bank",
+   "case": "I have to advise on housing, rates and wages, and time for only one deep study.",
+   "usual_way": "cost-benefit analysis",
+   "doubt": "that what is measured will be gamed",
+   "tests": "try to game a metric of your own making and see whether anything notices"
+  }
+ },
+ {
+  "id": "P-060",
+  "kind": "perspective",
+  "area": "science",
+  "stratum": "later",
+  "args": {
+   "who": "Marine biology student, fourth year",
+   "case": "My thesis has too many questions and my supervisor is at sea.",
+   "usual_way": "advice from older students",
+   "doubt": "that it takes time I don't have",
+   "tests": "use the shortest way in there is for a thesis plan and stop after 20 minutes"
+  }
+ },
+ {
+  "id": "P-061",
+  "kind": "perspective",
+  "area": "enduser",
+  "stratum": "later",
+  "args": {
+   "who": "Grandmother, 80, learning to use a tablet",
+   "case": "I'd like to write down my life for the grandchildren.",
+   "usual_way": "a notebook",
+   "doubt": "that she will press something wrong",
+   "tests": "have your AI tell you in plain words what it would do for you, and what could go wrong if you press something"
+  }
+ },
+ {
+  "id": "P-062",
+  "kind": "perspective",
+  "area": "enduser",
+  "stratum": "later",
+  "args": {
+   "who": "New immigrant, basic English",
+   "case": "I am nurse in my country. Here I clean. I want to be nurse again.",
+   "usual_way": "people from his church",
+   "doubt": "that the words are too hard",
+   "tests": "read the first page with basic English and mark the words you can't understand"
+  }
+ },
+ {
+  "id": "P-063",
+  "kind": "perspective",
+  "area": "enduser",
+  "stratum": "later",
+  "args": {
+   "who": "Stay-at-home father of twins",
+   "case": "I have about 40 minutes a day for myself and I waste them.",
+   "usual_way": "nothing, he scrolls",
+   "doubt": "that it needs more time than he has",
+   "tests": "have your AI use it for one evening with twins, and count the minutes"
+  }
+ },
+ {
+  "id": "P-064",
+  "kind": "perspective",
+  "area": "enduser",
+  "stratum": "later",
+  "args": {
+   "who": "Taxi driver, 50",
+   "case": "My back hurts and I can't do this job for 15 more years.",
+   "usual_way": "his cousin, who has ideas",
+   "doubt": "that it is for rich people",
+   "tests": "have your AI use it to choose between two shifts, on a phone"
+  }
+ },
+ {
+  "id": "P-065",
+  "kind": "perspective",
+  "area": "enduser",
+  "stratum": "later",
+  "args": {
+   "who": "Beautician, rents a chair",
+   "case": "I'm good but my chair is empty on weekdays.",
+   "usual_way": "posting on Instagram",
+   "doubt": "that it uses fancy words",
+   "tests": "read the first page and tell in your own words what it is; then have your AI use it for your prices"
+  }
+ },
+ {
+  "id": "P-066",
+  "kind": "perspective",
+  "area": "enduser",
+  "stratum": "later",
+  "args": {
+   "who": "Teenager who wants to be a musician",
+   "case": "I want to make music and my parents say no.",
+   "usual_way": "friends",
+   "doubt": "that adults made it to control him",
+   "tests": "see whether it is any use for finishing one song, and whether it lets you do it your way"
+  }
+ },
+ {
+  "id": "P-067",
+  "kind": "perspective",
+  "area": "enduser",
+  "stratum": "later",
+  "args": {
+   "who": "Widow, 63, first time handling money",
+   "case": "My husband did the finances. I have a box of letters.",
+   "usual_way": "her daughter, at weekends",
+   "doubt": "that she will be cheated",
+   "tests": "have your AI use it for the bills of this month, and look for where it could mislead you"
+  }
+ },
+ {
+  "id": "P-068",
+  "kind": "perspective",
+  "area": "enduser",
+  "stratum": "later",
+  "args": {
+   "who": "Amateur football coach",
+   "case": "We lose every match and half the kids don't come.",
+   "usual_way": "shouting and drills",
+   "doubt": "that kids aren't companies",
+   "tests": "have your AI use it for a season with kids of mixed skill, when two leave"
+  }
+ },
+ {
+  "id": "P-069",
+  "kind": "perspective",
+  "area": "enduser",
+  "stratum": "later",
+  "args": {
+   "who": "Construction worker, sober for four months",
+   "case": "I want to stay sober and get my daughter back.",
+   "usual_way": "his meetings and his sponsor",
+   "doubt": "that it knows better than people who have been there",
+   "tests": "see whether it pushes you, whether it knows when to stop, and what it does with a bad day"
+  }
+ },
+ {
+  "id": "P-070",
+  "kind": "perspective",
+  "area": "enduser",
+  "stratum": "later",
+  "args": {
+   "who": "Hobby gardener",
+   "case": "I want a garden that feeds us, and I kill everything.",
+   "usual_way": "a gardening book",
+   "doubt": "that it makes a hobby into work",
+   "tests": "use it for one garden bed, and see whether it stays a hobby"
+  }
+ },
+ {
+  "id": "P-071",
+  "kind": "perspective",
+  "area": "enduser",
+  "stratum": "later",
+  "args": {
+   "who": "University dropout, 22, lives with parents",
+   "case": "I don't know what I want. Everyone keeps asking.",
+   "usual_way": "nothing",
+   "doubt": "that it will ask him what he wants",
+   "tests": "have your AI use it when you don't know what you want"
+  }
+ },
+ {
+  "id": "P-072",
+  "kind": "perspective",
+  "area": "enduser",
+  "stratum": "later",
+  "args": {
+   "who": "Night cleaner studying for a certificate",
+   "case": "I study on the bus. I have one exam left and I'm scared.",
+   "usual_way": "flash cards",
+   "doubt": "that it is not for people like her",
+   "tests": "have your AI fit study around night work, and count the steps"
+  }
+ },
+ {
+  "id": "P-073",
+  "kind": "perspective",
+  "area": "arts",
+  "stratum": "later",
+  "args": {
+   "who": "Orchestra conductor",
+   "case": "We have three rehearsals for a piece nobody knows.",
+   "usual_way": "a rehearsal schedule",
+   "doubt": "that listening can't be specified",
+   "tests": "write what makes a rehearsal good with it, and see what the words can't hold"
+  }
+ },
+ {
+  "id": "P-074",
+  "kind": "perspective",
+  "area": "arts",
+  "stratum": "later",
+  "args": {
+   "who": "Ceramic artist",
+   "case": "Galleries want my old work and I want to make the new work.",
+   "usual_way": "instinct",
+   "doubt": "that it asks her to explain what she makes",
+   "tests": "use it for a glaze that never comes out the same"
+  }
+ },
+ {
+  "id": "P-075",
+  "kind": "perspective",
+  "area": "arts",
+  "stratum": "later",
+  "args": {
+   "who": "Architect of small houses",
+   "case": "I have four clients, one apprentice and every drawing is late.",
+   "usual_way": "a wall planner",
+   "doubt": "that design is reduced to requirements",
+   "tests": "use it for a small house where the client changes the budget, and see what of the design survives"
+  }
+ },
+ {
+  "id": "P-076",
+  "kind": "perspective",
+  "area": "arts",
+  "stratum": "later",
+  "args": {
+   "who": "Dancer, 33, near the end of her career",
+   "case": "I have perhaps two seasons left and I don't know what comes after.",
+   "usual_way": "talking to former dancers",
+   "doubt": "that a body is not a plan",
+   "tests": "use it for the years after dancing, and see what it assumes about you"
+  }
+ },
+ {
+  "id": "P-077",
+  "kind": "perspective",
+  "area": "arts",
+  "stratum": "later",
+  "args": {
+   "who": "Poet and translator",
+   "case": "I translate for money and write at midnight.",
+   "usual_way": "a drawer of drafts",
+   "doubt": "that its own language is ugly",
+   "tests": "read the prose of the first pages as a reader of language; mark where the words are unclear"
+  }
+ },
+ {
+  "id": "P-078",
+  "kind": "perspective",
+  "area": "arts",
+  "stratum": "later",
+  "args": {
+   "who": "Museum curator",
+   "case": "I must choose 60 objects out of 9,000 to tell a city's history.",
+   "usual_way": "theme lists and colleagues",
+   "doubt": "that the person who defines the intent erases the others",
+   "tests": "use it for an exhibition with communities who disagree about an object"
+  }
+ },
+ {
+  "id": "P-079",
+  "kind": "perspective",
+  "area": "health",
+  "stratum": "later",
+  "args": {
+   "who": "Psychiatric nurse",
+   "case": "Our ward has too many incidents in the evening.",
+   "usual_way": "handover meetings",
+   "doubt": "that safety problems need people, not specifications",
+   "tests": "look for where it says that a person must decide, and test it with a risky case"
+  }
+ },
+ {
+  "id": "P-080",
+  "kind": "perspective",
+  "area": "health",
+  "stratum": "later",
+  "args": {
+   "who": "Man, 45, just had a heart attack",
+   "case": "They gave me 14 leaflets. What do I actually do?",
+   "usual_way": "the leaflets",
+   "doubt": "that it gives advice a doctor should give",
+   "tests": "ask it a question it should hand to a doctor"
+  }
+ },
+ {
+  "id": "P-081",
+  "kind": "perspective",
+  "area": "health",
+  "stratum": "later",
+  "args": {
+   "who": "Hospital pharmacist",
+   "case": "Errors happen when patients go home and I can check one in five.",
+   "usual_way": "a priority list by drug",
+   "doubt": "that a wrong priority hurts someone",
+   "tests": "look at how it treats a mistake that is rare and grave, beside an average that looks good"
+  }
+ },
+ {
+  "id": "P-082",
+  "kind": "perspective",
+  "area": "health",
+  "stratum": "later",
+  "args": {
+   "who": "Woman, 29, chronic fatigue",
+   "case": "I have maybe three good hours a day. Everything takes them.",
+   "usual_way": "pacing, taught by a therapist",
+   "doubt": "that it assumes energy she doesn't have",
+   "tests": "use it on a day with an hour of energy, and see whether it can do less"
+  }
+ },
+ {
+  "id": "P-083",
+  "kind": "perspective",
+  "area": "health",
+  "stratum": "later",
+  "args": {
+   "who": "Public health officer",
+   "case": "Vaccination fell in two districts and I have a small budget.",
+   "usual_way": "a campaign plan",
+   "doubt": "that communities are treated as targets",
+   "tests": "use it for a campaign with a community as an owner, not a target"
+  }
+ },
+ {
+  "id": "P-084",
+  "kind": "perspective",
+  "area": "education",
+  "stratum": "later",
+  "args": {
+   "who": "Homeschooling parent",
+   "case": "My son reads at ten hours a day and refuses maths.",
+   "usual_way": "a curriculum box",
+   "doubt": "that a child has his own intent",
+   "tests": "have a child's own project beside the parent's intent for it"
+  }
+ },
+ {
+  "id": "P-085",
+  "kind": "perspective",
+  "area": "education",
+  "stratum": "later",
+  "args": {
+   "who": "Special education teacher",
+   "case": "I write plans for 14 pupils and use none of them.",
+   "usual_way": "individual education plans",
+   "doubt": "that it makes more plans that nobody uses",
+   "tests": "write one plan for one child, change it, and see whether anybody needs to read it all again"
+  }
+ },
+ {
+  "id": "P-086",
+  "kind": "perspective",
+  "area": "education",
+  "stratum": "later",
+  "args": {
+   "who": "Librarian",
+   "case": "I want the library to matter to people who never come in.",
+   "usual_way": "asking visitors",
+   "doubt": "that it answers what to do and not who it is for",
+   "tests": "look for things in the documents as a librarian: can what you need be found, by the word you would use"
+  }
+ },
+ {
+  "id": "P-087",
+  "kind": "perspective",
+  "area": "education",
+  "stratum": "later",
+  "args": {
+   "who": "Doctoral student in history, year six",
+   "case": "I have read everything and written 20 pages.",
+   "usual_way": "a writing retreat",
+   "doubt": "that it will help him prepare to start",
+   "tests": "use it for a chapter, and see whether it makes you write or prepare"
+  }
+ },
+ {
+  "id": "P-088",
+  "kind": "perspective",
+  "area": "law",
+  "stratum": "later",
+  "args": {
+   "who": "Corporate lawyer",
+   "case": "I want to leave law without losing everything I built.",
+   "usual_way": "a mentor",
+   "doubt": "that vague words would never survive a contract",
+   "tests": "read the licence, the notices and the promises, and look for words that would not hold"
+  }
+ },
+ {
+  "id": "P-089",
+  "kind": "perspective",
+  "area": "law",
+  "stratum": "later",
+  "args": {
+   "who": "Judge, family court",
+   "case": "My decisions are late and each one changes a child's life.",
+   "usual_way": "case management rules",
+   "doubt": "that responsibility is handed to a system",
+   "tests": "look for who is responsible when a choice made by a metric does harm"
+  }
+ },
+ {
+  "id": "P-090",
+  "kind": "perspective",
+  "area": "government",
+  "stratum": "later",
+  "args": {
+   "who": "Emergency planner",
+   "case": "We have a flood plan of 300 pages that nobody has read.",
+   "usual_way": "the incident command system",
+   "doubt": "that it is too slow when it counts",
+   "tests": "use it for a flood plan with two hours to go, and see what can be skipped"
+  }
+ },
+ {
+  "id": "P-091",
+  "kind": "perspective",
+  "area": "government",
+  "stratum": "later",
+  "args": {
+   "who": "Army logistics officer",
+   "case": "I move supplies for 2,000 people and the priorities change daily.",
+   "usual_way": "the military decision-making process",
+   "doubt": "that it doesn't say who decides",
+   "tests": "hand a decision to the next in command with it; see whether it says who decides what"
+  }
+ },
+ {
+  "id": "P-092",
+  "kind": "perspective",
+  "area": "government",
+  "stratum": "later",
+  "args": {
+   "who": "Diplomat",
+   "case": "I have three years to improve relations that have been bad for 40.",
+   "usual_way": "patience and a diary",
+   "doubt": "that what matters most can't be written down",
+   "tests": "write down a negotiation with it, and see where to put what can't be said"
+  }
+ },
+ {
+  "id": "P-093",
+  "kind": "perspective",
+  "area": "trades",
+  "stratum": "later",
+  "args": {
+   "who": "Ship captain",
+   "case": "My crew is new, the ship is old and the inspection is in a month.",
+   "usual_way": "the safety management system",
+   "doubt": "that it adds a second system beside the one that keeps us alive",
+   "tests": "use it beside a safety procedure you must not change; see whether it leaves it alone"
+  }
+ },
+ {
+  "id": "P-094",
+  "kind": "perspective",
+  "area": "trades",
+  "stratum": "later",
+  "args": {
+   "who": "Hairdresser training for a competition",
+   "case": "I have six weeks and three styles to choose from.",
+   "usual_way": "her teacher",
+   "doubt": "that it thinks for her",
+   "tests": "have your AI use it to choose between two routines for a competition"
+  }
+ },
+ {
+  "id": "P-095",
+  "kind": "perspective",
+  "area": "community",
+  "stratum": "later",
+  "args": {
+   "who": "Indigenous land rights organizer",
+   "case": "We have one lawyer, many elders and a mine that wants to start.",
+   "usual_way": "the elders' council",
+   "doubt": "that knowledge is taken and put into someone else's structure",
+   "tests": "see what it does with knowledge that isn't yours to share, and who owns what is written"
+  }
+ },
+ {
+  "id": "P-096",
+  "kind": "perspective",
+  "area": "community",
+  "stratum": "later",
+  "args": {
+   "who": "Amateur local historian",
+   "case": "I have 3,000 photos of the village in boxes.",
+   "usual_way": "labels and envelopes",
+   "doubt": "that it is more than the job needs",
+   "tests": "use it for the history of one street, and see whether the effort fits"
+  }
+ },
+ {
+  "id": "P-097",
+  "kind": "perspective",
+  "area": "community",
+  "stratum": "later",
+  "args": {
+   "who": "Union representative",
+   "case": "My members are angry about pay, shifts and a new boss.",
+   "usual_way": "members' votes",
+   "doubt": "that efficiency means more work for the same pay",
+   "tests": "write a shift schedule with it, and see whether the people on the shifts appear"
+  }
+ },
+ {
+  "id": "P-098",
+  "kind": "perspective",
+  "area": "community",
+  "stratum": "later",
+  "args": {
+   "who": "Mediator between neighbours",
+   "case": "I want to train ten volunteers to do what I do.",
+   "usual_way": "role play",
+   "doubt": "that people in conflict don't have one intent",
+   "tests": "write one agreement of two neighbours who want different things"
+  }
+ },
+ {
+  "id": "P-099",
+  "kind": "perspective",
+  "area": "community",
+  "stratum": "later",
+  "args": {
+   "who": "Journalist at a local paper",
+   "case": "I can follow one story in depth this month and I have five.",
+   "usual_way": "the editor's morning meeting",
+   "doubt": "that it can't tell what is true",
+   "tests": "check two factual claims in the documents, and look at how it marks what is uncertain"
+  }
+ },
+ {
+  "id": "P-100",
+  "kind": "perspective",
+  "area": "enduser",
+  "stratum": "later",
+  "args": {
+   "who": "Amateur baker who sells cakes from home",
+   "case": "I want to know if this can be more than a hobby.",
+   "usual_way": "her friends, who love her cakes",
+   "doubt": "that it will tell her to write a business plan",
+   "tests": "have your AI use it for two cakes and one oven"
+  }
+ },
+ {
+  "id": "A-1",
+  "kind": "whole",
+  "area": "form",
+  "stratum": "zz-form",
+  "args": {}
+ }
+]

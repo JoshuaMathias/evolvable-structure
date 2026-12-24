@@ -39,7 +39,7 @@
 
 ### remote-copy-sync
 
-<!-- esoi-base: name=e2881532 approach=e84c1824 purpose=77070e14 description=7af0495d out_of_scope=b66993af measures_of_success=5fc50f5c milestones=53ee01ae knowledge=09438018 parameters=69d43f9f inputs=83f38b81 outputs=1832e4b3 effects=1d756bb9 usage_notes=d82c1b28 application_question=27b9764f problem_ids=73ea429b ideal_ids=af071723 metric_ids=1022579e interface_name=b96231a7 implementations=98f24463 selected=dc9996e6 authoritative_metric_id=1022579e milestones_sentence=8044610a -->
+<!-- esoi-base: name=e2881532 approach=e84c1824 purpose=77070e14 description=7af0495d out_of_scope=b66993af measures_of_success=5fc50f5c milestones=53ee01ae knowledge=09438018 parameters=69d43f9f inputs=83f38b81 outputs=1832e4b3 effects=1d756bb9 usage_notes=d82c1b28 application_question=27b9764f problem_ids=73ea429b ideal_ids=af071723 metric_ids=1022579e interface_name=b96231a7 implementations=98f24463 selected=dc9996e6 authoritative_metric_id=1022579e milestones_sentence=8044610a specializes=06474cab -->
 
 > Chosen now: [Two-Way Sync through an Adapter](#remote-copy-syncadapter_sync) (it is the one selected).
 
@@ -99,6 +99,8 @@
 
 **Authoritative metric id:** [metric-remote-sync-fidelity](#metric-for-sync-remote-copies)
 
+**Specializes:** evolve-python-code
+
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
@@ -155,13 +157,11 @@
 
 ### Metric for Sync remote copies
 
-<!-- esoi-base: purpose=da8dbe2d cascading_conditionals=7b2d0037 expiration=e25bd58f solution_ids=c1105401 measuring_solution_ids=f9af250c parameters=99a8d3c4 command=cd95b00f parent_metric_ids=f8b4b66b run_policy_ids=a8083038 cascading_conditionals_instruction=9adde805 cascading_conditionals_rating=44136fa3 cascading_conditionals_pass=01d8f1f9 cascading_conditionals_when=fbbe038c -->
+<!-- esoi-base: purpose=da8dbe2d cascading_conditionals=7b2d0037 formula=83c74dba expiration=e25bd58f solution_ids=c1105401 measuring_solution_ids=f9af250c parameters=99a8d3c4 command=cd95b00f parent_metric_ids=f8b4b66b run_policy_ids=a8083038 cascading_conditionals_instruction=9adde805 cascading_conditionals_rating=44136fa3 cascading_conditionals_pass=01d8f1f9 cascading_conditionals_when=fbbe038c -->
 
 **Metric id:** metric-remote-sync-fidelity · **Measures:** [remote-copy-sync](#remote-copy-sync)
 
-> **Formula:** The share of situations in which every change reaches the other side whole and no text is lost, over all situations evaluated: a change on one side, changes to different fields on each side, the sa...
-
-**Formula:**
+**Formula:** [(scripted-check, 1)]
 
 > **Measured by:**
 >

@@ -1,0 +1,11 @@
+# Research on ESOI
+
+Each study has its question, method and analysis written down before its results can be known, and is published whichever way it goes. The people and reviewers in it are played by AI unless it says otherwise.
+
+| Study | Question, in short | State on 24 December 2026 |
+|---|---|---|
+| [Open-ended progress](open-ended-progress/protocol.md) | Do AI agents that are told to keep using ESOI do better work over many sessions than with a good instructions file? | Frozen and running. [What happened so far](open-ended-progress/what-happened.md) |
+| [The same instruction](carrying-an-instruction/protocol.md) | Given the same instruction from a person, does ESOI lead to work that is worth more later, to better choices of what to do next, and to less correcting? Does the structure last? | Fifth draft, being tried on a practice case |
+| [Changing requirements](changing-requirements/protocol.md) | Does ESOI help when what is asked keeps changing? | Draft with a small pilot that proves nothing |
+
+Beside these, [AI skeptics try ESOI and decide whether they would use it](../implementations/python/evaluation/components/would_they_use_it/). How to do the same for your own project: [Show whether a project is worth using](../docs/how-to/show-whether-a-project-is-worth-it.md).

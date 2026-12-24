@@ -6,10 +6,26 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "evaluation" / "components"))
 from esoi.structure.intent_registry import config
-from esoi.standards.the_standard import scaffold
+from shared_fixtures import measured_example as scaffold
 
 TEMPLATE_REPO = {}
+
+
+@pytest.fixture(autouse=True)
+def own_output_store(tmp_path_factory, monkeypatch):
+    """Each test keeps its outputs in a store of its own, never the ``.esoi_cache`` of the folder pytest runs in: a kept output there answers the next run
+    without calling the part, so a test that counts calls would pass once and fail ever after."""
+    monkeypatch.setenv("ESOI_REUSE_DIR", str(tmp_path_factory.mktemp("outputs")))
+
+
+@pytest.fixture(autouse=True)
+def run_by_a_person(monkeypatch):
+    """The tests say the same whether a person or an AI agent runs them: the variables an agent sets are taken away, and a test of them sets its own."""
+    from esoi.structure.intent_registry.who_writes import AGENT_VARIABLES
+    for name in AGENT_VARIABLES:
+        monkeypatch.delenv(name, raising=False)
 
 
 @pytest.fixture(autouse=True)
@@ -33,7 +49,7 @@ def fill_top_intent(root):
             change(row)
         tables.write_csv(folder / name, cols + [k for k in (rows[0] if rows else {}) if k not in cols], rows)   # a column the change adds
 
-    edit("intent.csv", lambda r: r.update(name="Consistent greetings", vision_statement="Every person is greeted by their own name.",
+    edit("intent.csv", lambda r: r.update(name="Consistent greetings", vision_statement="Every person is greeted by their own name.", implements="@life-design/greet-people",
                                          solution_coherence="Greetings sent (project-purpose) is the purpose, greet-a-person does the greeting, and project-structure records how."))
     edit("solutions.csv", lambda r: r["solution_id"] == "project-purpose" and r.update(
         name="Greetings sent", description="Every greeting the project sends is the one it meant to send.",
@@ -45,7 +61,8 @@ def fill_top_intent(root):
     edit("implementations.csv", lambda r: r["implementation_id"] == "project-purpose:the-project" and r.update(
         name="The project", description="The greeting function and the structure that records and checks it.",
         advantages="One place to start.", disadvantages="Nothing rival has been compared."))
-    edit("problems.csv", lambda r: r["problem_id"] == "greeting-by-hand" and r.update(solution_ids=r["solution_ids"] + ";project-purpose"))
+    edit("problems.csv", lambda r: r["problem_id"] == "greeting-by-hand" and r.update(
+        solution_ids=r["solution_ids"] + ";project-purpose", context="2026-12-01 (a person greeted): \"My name was spelled wrong in the greeting.\""))
     path = folder / "metrics.csv"
     rows, cols = tables.read_csv(path), tables.read_header(path)
     if not any(r["metric_id"] == "purpose-met" for r in rows):
@@ -91,6 +108,7 @@ def forget_demo_package(root):
     for name, module in list(sys.modules.items()):
         if (name == "demo" or name.startswith("demo.")) and str(getattr(module, "__file__", "") or "").startswith(str(root)):
             sys.modules.pop(name)
+    sys.path[:] = [entry for entry in sys.path if not str(entry).startswith(str(root))]    # or the next copy would import this one's code
     for key in [k for k in selection_registry.REGISTRY if k[0] == "demo"]:
         selection_registry.REGISTRY.pop(key)
     selection_registry.PROJECTS.clear()

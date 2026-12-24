@@ -73,19 +73,22 @@ def edit_row(folder: Path, name: str, key: str, ident: str, changes: Dict[str, s
 def add_row(folder: Path, name: str, header_if_new: List[str], row: Row, after: Optional[str] = None, key: str = "") -> None:
     """Append ``row`` to ``folder/name`` (created with ``header_if_new`` when absent). With ``after`` (an id under ``key``) the row goes right after that one."""
     path = Path(folder) / name
-    header, rows = (read_header(path), read_csv(path)) if path.is_file() else (list(header_if_new), [])
+    header, rows = (read_header(path) or list(header_if_new), read_csv(path)) if path.is_file() else (list(header_if_new), [])
     at = next((i + 1 for i, r in enumerate(rows) if after and r.get(key) == after), len(rows))
     rows.insert(at, {c: row.get(c, "") for c in header})
     write_csv(path, header, rows)
 
 
 def valid_fields(found: Located, template=None) -> List[str]:
-    """The fields of a specification that may be set: every column of its file but the id, and (with the template) the edge columns of its link columns."""
+    """The fields of a specification that may be set: every column of its file but the id, and (with the template) the edge columns of its link columns and the
+    columns esoi itself knows for that file, such as ``specializes``, which are added when first set."""
     from esoi.structure.intent_registry import edges
+    from esoi.structure.intent_registry.specs import TECHNICAL_COLUMNS
     columns = [c for c in found.header if c not in (found.key, HUMAN_COLUMN)]
     if template is None:
         return columns
-    return columns + [c for c in edges.columns_of(template, found.kind) if edges.split_column(c)[0] in found.header and c not in columns]
+    columns += [c for c in edges.columns_of(template, found.kind) if edges.split_column(c)[0] in found.header and c not in columns]
+    return columns + sorted(TECHNICAL_COLUMNS.get(found.name, set()) - {*columns, found.key, HUMAN_COLUMN})
 
 
 def cell_of(value) -> str:
@@ -127,6 +130,8 @@ def set_fields(config: Config, ident: str, changes: Dict[str, object], by: str =
     new = {field: cell_of(value) for field, value in changes.items()}
     done = {field: (found.row.get(field, ""), text) for field, text in new.items() if found.row.get(field, "") != text}
     if done:
+        if done.get("selected", ("", ""))[1] and "selected_by" not in new:   # a selection is never without who made it and when
+            new["selected_by"] = f"set {datetime.date.today().isoformat()} by {by or 'esoi specs set'} (esoi specs set)"
         write_changes(config, found, new, by, "records set", replace_human)
         if found.kind == "solution":
             link_back(config, found.ident, done)
@@ -150,8 +155,27 @@ def link_back(config: Config, solution: str, done: Dict[str, Tuple[str, str]]) -
             have = list_cell(there.row.get("solution_ids", ""))
             want = have + [solution] if add and solution not in have else [h for h in have if h != solution] if not add else have
             if want != have:
-                write_changes(config, there, {"solution_ids": cell_of(want)}, "person", "records set")
+                write_changes(config, there, {"solution_ids": cell_of(want)}, "", "records set")   # a link that follows is nobody's wording
                 said.append(f"{target}.solution_ids {'lists' if add else 'no longer lists'} {solution}")
+    return said
+
+
+#: The links that each side lists: a kind of specification, its column, the kind it names and the column there that names it back.
+BOTH_WAYS = (("problem", "solution_ids", "solution", "problem_ids"), ("problem", "ideal_ids", "ideal", "problem_ids"), ("ideal", "solution_ids", "solution", "ideal_ids"),
+             ("metric", "solution_ids", "solution", "metric_ids"))
+
+
+def link_new(config: Config, kind: str, ident: str, row: Row) -> List[str]:
+    """After a specification is added, list it in each one it names, so both sides agree (R3); returns a line for each link written."""
+    said: List[str] = []
+    ways = [(here, there, back) for a, here, there, back in BOTH_WAYS if a == kind] + [(back, a, here) for a, here, there, back in BOTH_WAYS if there == kind]
+    for column, other, back in ways:
+        for target in list_cell(row.get(column, "")):
+            found = locate(config, target)
+            if found is None or found.kind != other or back not in found.header or ident in list_cell(found.row.get(back, "")):
+                continue
+            write_changes(config, found, {back: cell_of(list_cell(found.row.get(back, "")) + [ident])}, "", "records set")
+            said.append(f"{target}: {back} lists {ident}")
     return said
 
 

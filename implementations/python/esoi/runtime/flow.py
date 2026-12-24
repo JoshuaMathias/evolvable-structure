@@ -1,31 +1,18 @@
-"""The flow of RuntimeServing: how a better measurement changes what runs inside other people's programs. It calls the one-line entry of each part in the order the work happens."""
-from dataclasses import dataclass
+"""The flow of Runtime: how a better measurement changes what runs inside other people's programs. Each line is a call of a solution, in the order the work happens."""
 from typing import Any, Dict
 
-from esoi.runtime.assemble_by_name.lazy_need import Lazy
-from esoi.structure.intent_registry import intents
+from esoi.runtime.assemble_by_name.interface import implementation_names
+from esoi.runtime.consumer_check.interface import known_ids
 from esoi.runtime.implementation_selection.declare import implementation
-from esoi.runtime.interface import RuntimeServing
-from esoi.runtime.implementation_selection.interface import ImplementationSelecting
-from esoi.runtime.assemble_by_name.interface import AssemblingByName
-from esoi.runtime.consumer_check.interface import ConsumerChecking
+from esoi.runtime.implementation_selection.interface import choose_implementation
+from esoi.structure.intent_registry import intents
 
 
 @implementation("operate-esoi", "runtime")
-@dataclass
-class RuntimeFlow:
-    """Hands the call to each part of Runtime in turn and gathers what each reports; the parts are typed needs, so each one can be
-    replaced without changing this flow."""
-
-    selection: Lazy[ImplementationSelecting]
-    assembly: Lazy[AssemblingByName]
-    consumer: Lazy[ConsumerChecking]
-
-    def review(self, solution_id: str = "structure-check") -> Dict[str, Any]:
-        with intents.session():    # the specification folders are found once for the whole review
-            report: Dict[str, Any] = {
-                "implementation-selection": self.selection.choose(solution_id),
-                "assemble-by-name": self.assembly.names(solution_id),
-                "consumer-check": self.consumer.known_ids("esoi"),
-            }
-            return report
+def runtime_flow(solution_id: str = "structure-check") -> Dict[str, Any]:
+    with intents.session():    # the specification folders are found once for the whole review
+        return {
+            "implementation-selection": choose_implementation(solution_id),
+            "assemble-by-name": implementation_names(solution_id),
+            "consumer-check": known_ids("esoi"),
+        }

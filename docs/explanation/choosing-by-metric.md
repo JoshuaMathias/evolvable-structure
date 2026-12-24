@@ -57,25 +57,40 @@ wins and is selected, significant or not.** A new solution with no end users yet
 should a solution whose lead is measured at a cheap stage because the costly stages have not been reached. Exactly equal results
 keep the selected arm. What changes with the evidence is the wording of the verdict, never the choice:
 
-- **Significant lead.** "b is better than a (exact McNemar test, Holm-adjusted p=0.004, 12 of 40 cases disagree)".
-- **Best guess.** "best guess, not yet significant: b leads a (b 0.7 against a 0.55; exact McNemar test, Holm-adjusted p=0.0625,
-  4 of 30 cases disagree); more cases would settle it".
+- **Significant lead.** "b is better than a (b 0.75 (95% 0.60 to 0.86) against a 0.5 (95% 0.35 to 0.65), difference +0.25; two-sided
+  exact McNemar test, Holm-adjusted p=0.00635, 12 of 40 cases disagree)". Here b alone passes 11 of the 12 and a alone passes 1.
+- **Best guess.** "best guess, not yet significant: b leads a (b 0.7 (95% 0.52 to 0.83) against a 0.567 (95% 0.39 to 0.73),
+  difference +0.133; two-sided exact McNemar test, Holm-adjusted p=0.125, 4 of 30 cases disagree); more cases would settle it". Here b alone
+  passes all 4.
 
 When both arms have per-case results on the same cases (`esoi run --record` keeps them in `per_case.csv`), the leaderboard asks
 the question a scientist would:
 
 1. **Look only at the cases where the two arms differ.** A case both handle the same way says nothing about which is better.
-2. **Does the leader win those cases more often than a fair coin would?** For pass or fail per case this is the exact paired
-   McNemar test. For a metric that is a score per case (the balanced score), it is the exact sign test on the paired scores. The
-   test is one-sided: the question is only "is the challenger better?". With several rivals, Holm's correction raises the
-   p-values so that looking at many rivals does not manufacture a significant lead. The default significance level is 0.05.
+2. **Is the split of those cases one that a fair coin would rarely give?** For pass or fail per case this is the exact paired McNemar test. For a
+   metric that is a score per case (the balanced score), it is the exact sign test on the paired scores. The test is two-sided: the arm that leads
+   is read from the same data, so the p-value allows for a lead either way (4 cases to 0 gives p=0.125, not 0.0625). With several rivals,
+   Holm's correction raises the p-values so that looking at many rivals does not manufacture a significant lead. Looking again at another
+   sample size of the same cases also costs: the significance level, 0.05 by default, is shared among the looks, and p must be below
+   0.0304 at the first look, 0.0076 at the second and 0.00338 at the third.
 3. **Only totals?** If per-case rows are missing but both arms have pass counts on the same cases and sample, Fisher's exact
-   one-sided test on the two totals is used instead. It is weaker than the paired test (it cannot use the fact that both arms
-   saw the same cases), so it needs a bigger gap, but it is still a test. The verdict names the test it used.
+   two-sided test on the two totals is used instead. It is unpaired: it cannot use the fact that both arms saw the same cases, so it usually
+   needs a bigger gap. The verdict names the test it used and says that it is unpaired.
 4. **No test possible?** A figure with no case counts (a balanced score recorded as one number, a public figure, one judgement) is
    compared on the point estimate and labelled a best guess.
 
-Every pass rate is shown with its 95% Wilson interval, which shows how little a small sample says.
+**The case is the unit of evidence.** Running the same five cases three times gives five cases, not fifteen. Repeats steady the estimate of each case, so
+they are averaged within the case and the test still counts each case once. They are compared over the same number of runs of both arms; when the log no longer
+holds every run of a case, its newest outcome is used. A run that only replays earlier results is no new run and is not counted at all. To
+learn more, add cases.
+
+**The cases are taken as independent.** The p-value cannot see that they are not. When AI judges of one model family score the cases, they share blind spots, so thirty
+judgements carry less than thirty independent people would, and p is too small. A cascade stage marked `by=ai` or `by=both` with a `lead=significant` requirement says so in its
+verdict; for any other metric judged by an AI, read p with that in mind and check the judges against people.
+
+One procedure decides everywhere: a cascade stage that asks for `lead=significant:0.05` uses the same test, with the same corrections, as `esoi leaderboard`.
+
+Every pass rate is shown with its 95% Wilson interval, and every verdict with the difference between the two arms, which shows how little a small sample says.
 
 ### Size the highest stage so a difference can reach significance
 
@@ -100,7 +115,7 @@ require_stage = "whole"       # a cascade stage the winner must have a result at
 ```
 
 `require_significance = true` is the opt-in: with it, a lead that is not significant is a TIE and the verdict says so ("b is not
-shown better than a (p=0.0625, 4 of 30 cases disagree); more cases would settle it"). `alpha` and `min_cases` set what counts as
+shown better than a (p=0.125, 4 of 30 cases disagree); more cases would settle it"). `alpha` and `min_cases` set what counts as
 significant, so by themselves they only change the wording of a verdict; with `require_significance` they decide whether the
 selected arm stays. A value looser than the library default is read as the default. The verdict names the requirement that kept the
 selected arm, for example "it is significant at alpha 0.05 but the solution requires alpha 0.01". `best_guess_switch = false` from
@@ -132,7 +147,7 @@ A slice verdict for one circumstance (see [measure per circumstance](../how-to/m
 significance, because an add-on must show its marginal value over the baseline.
 
 `esoi select --promote` follows the same verdict. `esoi evidence-table --file README.md` writes a table of every arm (interval,
-cost per passing case and seconds for information, the verdict and its p-value) between two marker lines
+cost per passing case and seconds for information, the verdict and its p-value, and below it the rule in force, written from your `[switching]` settings) between two marker lines
 (`<!-- esoi:evidence-table:begin -->` and `<!-- esoi:evidence-table:end -->`), with what others measured beside it and never
 added to it. The mathematics is in `esoi/optimization/leaderboard/stats.py`, standard library only.
 
@@ -156,6 +171,10 @@ A LOSS is a decision, and `esoi select --promote` makes it from the evidence: it
 command and the reason, or, where the solution's `promotion` cell says `proposal`, prints exactly that for a person (empty means the metric decides). It only acts on rows with a
 `cases_sha`, scored on the same cases and sample, whose results are current. See
 [declare, call, measure, promote](graceful-selection.md).
+
+A person's override comes first: what someone chose with `esoi override` stays selected until a person lifts it (`esoi override ID --lift
+--why TEXT --apply`), and results that disagree only propose a switch, with the recorded reason. Results that people noted by hand
+never select by themselves; a person decides with them in view ([when the results choose](../reference/attest.md#when-the-results-choose-and-when-a-person-does)).
 
 ## Stand-ins
 
@@ -416,10 +435,10 @@ whole [sample=full | real=yes | lead=significant:0.05 | lead-on=code:margin:0.1 
 
 | Key | Value | Meaning |
 |---|---|---|
-| `lead` | `any` (default), `margin:<x>`, `significant:<alpha>`, joined by `+` when all must hold | What the arm with the highest result needs over another arm to beat it. `margin:<x>` is an absolute difference in the stage's score (the balanced score, else the pass rate). `significant:<alpha>` needs a higher pass rate and a two-sided exact Fisher test on the pooled pass and fail counts below `alpha`; the counts are the sums over the arm's repeated runs of the same cases and commit, so repeats add evidence. Standard library only. |
-| `lead-on` | `<part>:<requirement>`, several joined by `,` | The same requirement scoped to a part of the cases, which must also hold. A part is a circumstance of the project (`circumstances.csv`: a filter on a case's kind, tag or any other field of a case), whose derived rows the harness already records for every run, so a part's counts are pooled the same way. An arm with no recorded rows for the part has not shown its lead there. Rule S32 reports a part that is not a circumstance of the component. |
+| `lead` | `any` (default), `margin:<x>`, `significant:<alpha>`, joined by `+` when all must hold | What the arm with the highest result needs over another arm to beat it. `margin:<x>` is an absolute difference in the stage's score (the balanced score, else the pass rate). `significant:<alpha>` needs a higher result that is significant at `alpha` by the leaderboard's own test ([above](#who-beats-whom-the-highest-result-wins-and-the-verdict-says-how-sure-we-are)): two-sided, paired by case, corrected for the other arms and for earlier looks. Repeated runs of a case count as one case and replayed runs count for nothing. Without per-case results the test is unpaired, and the output says so. |
+| `lead-on` | `<part>:<requirement>`, several joined by `,` | The same requirement scoped to a part of the cases, which must also hold. A part is a circumstance of the project (`circumstances.csv`: a filter on a case's kind, tag or any other field of a case), whose derived rows the harness already records for every run, so a part is tested the same way, on its own cases. An arm with no recorded rows for the part has not shown its lead there. Rule S32 reports a part that is not a circumstance of the component. |
 | `tie-break` | `<field>:<low\|high>`, several joined by `,` | Used when the leader's lead is not shown over some arms. The leader and those arms are contenders, and the one best on the first field per case wins, then the next. A field is `cost_usd`, `seconds`, `model_calls`, `tokens_in` or `tokens_out`, divided by the cases of a run; a figure the row does not record is never read as zero and sorts last. With no tie-break the selected arm stays when it is a contender (the conservative choice), else the leader is chosen. |
-| `requires` | `<component>[@<key>][:<floor>[:<runs>]]` (floor a pass rate or `peer`), several joined by `,` | Gates the stage on other components' recorded rows (another metric's cases, or this one's). An arm is selectable only with a counting result of each named component that has at least `runs` repeated runs and a pooled pass rate of at least `floor` (a blank floor asks for runs only). With `@<key>` the arm is judged by the component's run made with it as a variant (`base@key=arm`), which is how a child solution's arm is held to its parent's whole result. While no arm has the runs yet the requirement is skipped, so a measurement nobody has made yet blocks nobody. With the floor `peer` (`<component>[@<key>]:peer[:<runs>]`) the arm needs no number: it is selectable unless its pooled pass rate is significantly lower than the best arm's with a counting result there (two-sided exact Fisher test on the pooled pass counts, at the stage's `lead=significant:<alpha>` alpha, else 0.05); a single arm with a result meets it, and the blocked message names both rates and p. Prefer `peer` to an absolute floor: a floor set at a target no arm has reached blocks every arm, so the metric chooses nothing and a hand-set default stays. |
+| `requires` | `<component>[@<key>][:<floor>[:<runs>]]` (floor a pass rate or `peer`), several joined by `,` | Gates the stage on other components' recorded rows (another metric's cases, or this one's). An arm is selectable only with a counting result of each named component that has at least `runs` repeated runs and a pooled pass rate of at least `floor` (a blank floor asks for runs only). With `@<key>` the arm is judged by the component's run made with it as a variant (`base@key=arm`), which is how a child solution's arm is held to its parent's whole result. While no arm has the runs yet the requirement is skipped, so a measurement nobody has made yet blocks nobody. With the floor `peer` (`<component>[@<key>]:peer[:<runs>]`) the arm needs no number: it is selectable unless its pooled pass rate is significantly lower than the best arm's with a counting result there (two-sided exact Fisher test on the pass counts of one run, averaged over its repeats, so each case counts once; it is unpaired and not corrected for several arms; at the stage's `lead=significant:<alpha>` alpha, else 0.05); a single arm with a result meets it, and the blocked message names both rates and p. Prefer `peer` to an absolute floor: a floor set at a target no arm has reached blocks every arm, so the metric chooses nothing and a hand-set default stays. |
 
 The metric as a whole is judged by its deciding stage, the latest stage that has a counting result, so the requirement on that
 stage is the one that applies. One function (`stage_standings.decide`, reached through `decision_for`) makes the choice for rule

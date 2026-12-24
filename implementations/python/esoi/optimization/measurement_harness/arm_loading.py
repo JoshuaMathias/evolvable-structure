@@ -14,19 +14,30 @@ from esoi.structure.intent_registry.config import Config
 
 
 def declared_target(config: Config, component: str, name: str) -> Any:
-    """The implementation of that name the code declares (``esoi.runtime.implementation_selection.declare``) for the solution this component measures, or None.
-    Nothing is imported unless a solution measured by the component lists the name."""
+    """The implementation of that name the code declares for the solution this component measures, or None."""
+    return declared_targets(config, component).get(name.strip().lower())
+
+
+def declared_targets(config: Config, component: str) -> Dict[str, Any]:
+    """``{name: implementation}`` the code declares (``esoi.runtime.implementation_selection.declare``) for the solutions this component measures. Nothing else is imported."""
     from esoi.runtime.implementation_selection import selection_cascade
     from esoi.runtime.implementation_selection import selection_registry
     from esoi.structure.intent_registry.registry import harness_arms, load
-    found = {}
+    found: Dict[str, Any] = {}
     for row in load(config).solutions:
         if any(comp == component for comp, _ in harness_arms(config, row.get("metric_command", ""))):
             try:
                 found.update(selection_cascade.load_declared(config, row["solution_id"]))
             except selection_registry.SelectionError:
                 continue
-    return found.get(name.strip().lower())
+    return found
+
+
+def answering(target: Any, build: Callable) -> Callable:
+    """What answers a case: a function as it is, or the entry (such as ``weigh``) of an instance when the implementation is a class of an interface that names one."""
+    from esoi.runtime.implementation_selection.selection_registry import REGISTRY
+    entry = next((e.entry for e in REGISTRY.values() if inspect.isclass(e.interface) and e.entry and any(i is target for i in e.implementations.values())), "")
+    return getattr(build(), entry) if entry and inspect.isclass(target) else build
 
 
 def declared_build(config: Config, component: str, name: str) -> Optional[Callable]:
@@ -39,6 +50,7 @@ def declared_build(config: Config, component: str, name: str) -> Optional[Callab
 
     def build(meter: CallMeter, **params: Any) -> Callable:
         bound = functools.partial(check_parameters(target, params, name), **params) if params else target   # esoi.runtime.implementation_selection.variants
+        bound = answering(target, bound)
         if hasattr(score, "adapt"):
             return score.adapt(bound, meter)
         return lambda kind, args: bound(**args)
@@ -75,6 +87,17 @@ def check_parameters(fn: Callable, params: Dict[str, Any], name: str) -> Callabl
     return fn
 
 
+def without_a_metric(config: Config, component: str) -> str:
+    """What to do when the component stands for a solution that no metric measures yet, so that no implementation of it can be found; empty otherwise."""
+    from esoi.structure.intent_registry import registry
+    from esoi.structure.intent_registry.registry import harness_arms
+    rows = registry.load(config).every_solution()
+    if any(component in [c for c, _ in harness_arms(config, r.get("metric_command", ""))] for r in rows):
+        return ""
+    sid = next((r["solution_id"] for r in rows if (r.get("solution_id") or "").replace("-", "_") == component.replace("-", "_")), "")
+    return f"{sid} has no metric yet, so nothing says how to measure its implementations: `esoi new metric {sid} \"WHAT IT MEASURES\" --apply` writes one with its cases, then run this again" if sid else ""
+
+
 def load_impl(spec: str, component: str, config: Optional[Config] = None) -> Callable:
     """``--impl name`` -> ``<component>/impls/name.py``'s ``build``, else the implementation of that name the code
     declares (needs ``config``); ``module:function`` is also accepted. A variant (``name@key=value``, see ``esoi.runtime.implementation_selection.variants``)
@@ -98,5 +121,9 @@ def load_impl(spec: str, component: str, config: Optional[Config] = None) -> Cal
             known = sorted(m.name for m in pkgutil.iter_modules(importlib.import_module(f"{component}.impls").__path__))
         except ModuleNotFoundError:
             known = []
+        if config is not None:
+            known += sorted(name for name in declared_targets(config, component) if name not in known)
+        if config is not None and (missing := without_a_metric(config, component)):
+            raise RunError(missing) from exc
         raise RunError(f"{component} has no implementation {spec!r}; known: {', '.join(known) or 'none'} (an implementation "
                        "declared with @implementation is found through the specifications: `esoi specs sync` writes them)") from exc

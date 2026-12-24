@@ -8,6 +8,7 @@ from pathlib import Path
 from types import ModuleType
 from typing import Dict, List
 
+from esoi.structure.intent_registry import project_code
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.structure_check.rules import (
     adoption_rules,
@@ -33,12 +34,13 @@ from esoi.structure.structure_check.rules import (
     registry_rules,
     structure_quality_rules,
     structure_fit_rules,
+    tag_rules,
     version_rules,
     wording,
 )
 from esoi.structure.structure_check.rules.base import Context, RuleGroup
 
-BUILTIN: List[RuleGroup] = [layout.GROUP, registry_rules.GROUP, measurement.GROUP, generated.GROUP, intents.GROUP, declarations.GROUP, cascade_rules.GROUP, hierarchy_rules.GROUP, version_rules.GROUP, entry_rules.GROUP, beside_rules.GROUP, one_criterion.GROUP, foundation_rules.GROUP, wording.GROUP, adoption_rules.GROUP, applied_rules.GROUP, structure_quality_rules.GROUP, consideration_rules.GROUP, artifact_rules.GROUP, milestone_rules.GROUP, milestone_work_rules.GROUP, measuring_rules.GROUP, top_list_rules.GROUP, problem_context_rules.GROUP, structure_fit_rules.GROUP]
+BUILTIN: List[RuleGroup] = [layout.GROUP, registry_rules.GROUP, measurement.GROUP, generated.GROUP, intents.GROUP, declarations.GROUP, cascade_rules.GROUP, hierarchy_rules.GROUP, version_rules.GROUP, entry_rules.GROUP, beside_rules.GROUP, one_criterion.GROUP, foundation_rules.GROUP, wording.GROUP, adoption_rules.GROUP, applied_rules.GROUP, structure_quality_rules.GROUP, consideration_rules.GROUP, artifact_rules.GROUP, milestone_rules.GROUP, milestone_work_rules.GROUP, measuring_rules.GROUP, top_list_rules.GROUP, problem_context_rules.GROUP, structure_fit_rules.GROUP, tag_rules.GROUP]
 
 
 def load_plugin(spec: str, root: Path) -> ModuleType:
@@ -62,7 +64,8 @@ def load_plugin(spec: str, root: Path) -> ModuleType:
 
 
 def plugins(config: Config) -> List[ModuleType]:
-    return [load_plugin(spec, config.root) for spec in config.plugins]
+    """The project's own rule modules, which are its code: none while it is withheld (``esoi check --no-code``)."""
+    return [load_plugin(spec, config.root) for spec in config.plugins if not project_code.withhold(f"the rule plugin {spec}")]
 
 
 def all_groups(config: Config) -> List[RuleGroup]:

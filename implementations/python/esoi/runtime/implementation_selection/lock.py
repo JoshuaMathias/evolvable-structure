@@ -86,7 +86,7 @@ def latest(assembler: Assembler, config: Optional[AssemblyConfig] = None, soluti
     base = neutral(config)
     assembler.prepare()
     chain = [one.scope for one in assembler.chain()]
-    wanted = list(solutions or base.solutions or assembler.visible())
+    wanted = list(solutions or base.solutions or assembler.specified())
     out: Dict[str, Selected] = {}
     for sid in wanted:
         assembler.check_solution(sid)

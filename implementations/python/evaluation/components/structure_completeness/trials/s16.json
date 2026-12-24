@@ -2,19 +2,19 @@
   "scenario_id": "s16",
   "verdict": "pass",
   "commands_run": [
-    "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure next apply-framework",
-    "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure spec show start-where-owner-is --tier 2",
-    "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure spec show intent-registry --tier 2",
-    "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure spec prompt start-where-owner-is --task \"The same request is reworded slightly in natural language.\"",
-    "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure leaderboard",
-    "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure cascade ensure-structure",
-    "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure next --prompt \"The same request is reworded slightly in natural language.\"",
-    "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/claude-1002/-home-joshua-hq-stories-spiritual-data-product/fc0ef2e0-99aa-42fe-bbf6-87e96f860add/scratchpad/survey16/fx16 init /tmp/claude-1002/-home-joshua-hq-stories-spiritual-data-product/fc0ef2e0-99aa-42fe-bbf6-87e96f860add/scratchpad/survey16/fx16",
-    "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/claude-1002/-home-joshua-hq-stories-spiritual-data-product/fc0ef2e0-99aa-42fe-bbf6-87e96f860add/scratchpad/survey16/fx16 next --prompt \"The same request is reworded slightly in natural language.\""
+    "env PYTHONPATH=implementations/python python3 -m esoi --config  next apply-framework",
+    "env PYTHONPATH=implementations/python python3 -m esoi --config  spec show start-where-owner-is --tier 2",
+    "env PYTHONPATH=implementations/python python3 -m esoi --config  spec show intent-registry --tier 2",
+    "env PYTHONPATH=implementations/python python3 -m esoi --config  spec prompt start-where-owner-is --task \"The same request is reworded slightly in natural language.\"",
+    "env PYTHONPATH=implementations/python python3 -m esoi --config  leaderboard",
+    "env PYTHONPATH=implementations/python python3 -m esoi --config  cascade ensure-structure",
+    "env PYTHONPATH=implementations/python python3 -m esoi --config  next --prompt \"The same request is reworded slightly in natural language.\"",
+    "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/trial/scratchpad/survey16/fx16 init /tmp/trial/scratchpad/survey16/fx16",
+    "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/trial/scratchpad/survey16/fx16 next --prompt \"The same request is reworded slightly in natural language.\""
   ],
   "checks": [
     {
-      "command": "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure next --prompt \"The same request is reworded slightly in natural language.\"",
+      "command": "env PYTHONPATH=implementations/python python3 -m esoi --config  next --prompt \"The same request is reworded slightly in natural language.\"",
       "expect": "Which of these do you mean"
     }
   ],

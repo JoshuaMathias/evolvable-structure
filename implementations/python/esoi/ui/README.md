@@ -6,9 +6,9 @@ Breadcrumb: [Top](../../../../esoi/README.md) > ESOI User Interface
 
 This sub-intent is an implementation of the solution `apply-framework` of its parent intent [`esoi`](../../../../esoi/README.md).
 
-**Opportunities:** Each intent owner could meet the framework through the entry that fits where they are now, and a wealth of solutions fitted automatically to that moment could replace one fixed path for everyone. Each integration of the framework into another system, such as Quest or AHOHS, could improve the path for every owner that system serves.
+**Opportunities:** Each intent owner could meet the framework through the entry that fits where they are now, and a wealth of solutions fitted automatically to that moment could replace one fixed path for everyone. Each integration of the framework into another system could improve the path for every owner that system serves.
 
-**Description:** The intent is specified from its owner's own words through the framework's guidance and specification templates, each part first in its simplest form, and the open-source ESOI library then carries out what can be automated in each part. It displays and searches specifications, verifies that they stay connected to each other and to what is built, runs metrics by their cascading tiers, selects the best implementation, and serves that selection wherever the solution is used. Quest and AHOHS integrate ESOI as solutions in this sub-intent. Life Design and Quest creation are the interfaces to the starting point: Life Design is recommended first, after which Quest creation starts each new intention underneath the top intention it serves.
+**Description:** The intent is specified from its owner's own words through the framework's guidance and specification templates, each part first in its simplest form, and the open-source ESOI library then carries out what can be automated in each part. It displays and searches specifications, verifies that they stay connected to each other and to what is built, runs metrics by their cascading tiers, selects the best implementation, and serves that selection wherever the solution is used. Products that integrate ESOI are solutions in this sub-intent. Life Design and the creation of a new intention are the interfaces to the starting point: Life Design is recommended first, after which each new intention starts underneath the top intention it serves.
 
 **Advantages:** Because verification and selection are automated, specifications stay consistent as the intent grows and the best implementation is used without anyone attending to it. Because AI can run the library's tools continually, progress continues with little human input. Because the library reads specifications written from the templates alone, an intent can be established before the library is taken up.
 
@@ -26,6 +26,8 @@ Each arrow points to a solution that uses the outputs of the one it comes from, 
 
 ```mermaid
 flowchart LR
+    accTitle: How the solutions of ESOI User Interface connect
+    accDescr: 6 solutions and 4 arrows. Each arrow runs from a solution to one that uses what it gives. The list below the diagram says the same in words.
     s0["Start where the owner is<br/>(start-where-owner-is)"]
     s1["Specify an integrated self<br/>(specify-integrated-self)"]
     s2["Follow application steps<br/>(the-steps)"]
@@ -37,6 +39,13 @@ flowchart LR
     s4 -->|"explanation"| s2
     s5 -->|"implementations, alternatives, ready_to_measure"| s2
 ```
+
+The same in words:
+
+- Specify an integrated self gives top intent to Start where the owner is
+- Define the intent gives intent, served, timeframe, index match to Follow application steps
+- Learn ESOI gives explanation to Follow application steps
+- Write the implementations gives implementations, alternatives, ready to measure to Follow application steps
 
 ## Code view
 
@@ -88,7 +97,8 @@ implementations, alternatives, ready_to_measure = write_implementations(solution
 - **Uses:** [Specify an integrated self](start_where_owner_is/README.md)
 - **Used by:** [Apply the framework](../README.md)
 - **Entry call:** `esoi next --prompt "WORDS"`
-- **Selected implementation:** **[Quest ESOI Integration](start_where_owner_is/SPECS.md#start-where-owner-isquest-esoi-integration):** Quest, a product that applies ESOI, is where the owner enters. It asks the one entry question of the solution, and when the owner does not know or does not say, Life Design comes first, where the owner's top intentions are specified once through Specify an integrated self. A new intention is created as its own top-level intent with no parent. Both are interfaces of Quest over the framework's solutions, so each improves as the solutions beneath it improve.
+- **Selected implementation:** **[Product ESOI Integration](start_where_owner_is/SPECS.md#start-where-owner-isproduct-esoi-integration):** A product that applies ESOI is where the owner enters. It asks the one entry question of the solution, and when the owner does not know or does not say, Life Design comes first, where the owner's top intentions are specified once through Specify an integrated self. A new intention is created as its own top-level intent with no parent. Both are interfaces of the product over the framework's solutions, so each improves as the solutions beneath it improve.
+- **Latest result:** not measured yet
 - **Metric:** **[Measure application effort](start_where_owner_is/SPECS.md#metric-for-start-where-the-owner-is):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
   - **Formula:** [(measure-adoption-effort, 1)]
   - **Measured by:**
@@ -112,11 +122,12 @@ implementations, alternatives, ready_to_measure = write_implementations(solution
 - **Used by:** [Start where the owner is](start_where_owner_is/README.md), [Apply the framework](../README.md)
 - **Entry call:** `implements`
 - **Selected implementation:** **[Life design flow](start_where_owner_is/SPECS.md#specify-integrated-selflife-design-flow):** Translated from the life design flow of a product that applies ESOI: one answer from the end of life, one list of everything wanted and needed, a proposal of about four top-level intents, reshaping by the person with the AI rewriting only the intents that need it, and one batch that creates the confirmed intents. The answers are kept so a changed answer resumes at the first changed step.
+- **Latest result:** not measured yet
 - **Metric:** **[Measure intent fidelity](start_where_owner_is/SPECS.md#metric-for-specify-an-integrated-self):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
   - **Formula:** [(measure-intent-fidelity, 1), (measure-intent-owner-value-efficiency, 1), (measure-adoption-effort, 1)]
   - **Measured by:**
     - **[Measure intent fidelity](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
-    - **[Intent owner value efficiency](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-owner-value-efficiency):** Ensures an intent owner's contributions fulfill as much of their intent as possible, for the resources they spend, through ESOI's structure.
+    - **[Measure intent owner value efficiency](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-owner-value-efficiency):** Ensures an intent owner's contributions fulfill as much of their intent as possible, for the resources they spend, through ESOI's structure.
     - **[Measure application effort](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-adoption-effort):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
 
 ### [Follow application steps](the_steps/README.md) ([`the-steps`](the_steps/SPECS.md#the-steps))
@@ -137,8 +148,9 @@ implementations, alternatives, ready_to_measure = write_implementations(solution
 - **Used by:** [Understand next focus](../optimization/keep_metric_record/README.md), [Convey framework guidance](../standards/the_standard/README.md), [Apply the framework](../README.md)
 - **Entry call:** `esoi.run("the-steps", '.')`
 - **Selected implementation:** **[Complete Ordered Steps](the_steps/SPECS.md#the-stepsesoi-steps):** Every principle of the framework is carried out by at least one step, in one order from purpose to selection by metric and on to continued improvement. The steps where a person is needed are marked, each step says how to size it to the work, a map names the step to return to for each kind of change, and the steps are applied to themselves. A short first pass takes a newcomer through the whole order once, briefly, and ends in a measured choice. The order is composed of solutions whose inputs and outputs connect, and the specifying is a loop and not a fixed sequence. Learn ESOI runs when a topic is needed and the context-sufficiency judge says the person lacks it, with that topic as its input and a short explanation of it as its output. For each intent, Define the intent gives the intent that the Specify loop reads. Each iteration of the loop first decides what is next to specify from the current state (no existing solution does this, since Work toward the next milestone directs work to a solution's next milestone and not what to specify next, so the composition does it). It then does only that step: Brainstorm specifications gives one-liners for a type, marking each reused, applied or new, and for solutions the one-line purposes of their measures; or Write specifications gives full fields, only for the one-liners the owner kept and only for the new ones, and links them. Last, the owner gives feedback on just that output, through Review intents with their results and Correct specifications in place. The next iteration starts from what the owner said. What reuse finds, such as an existing solution's own problems and ideals or a need already met, can send the work back to an earlier type, and specifications the owner already wrote are skipped. The loop ends when the owner confirms the whole set. Perspectives enter through the metrics, by applying Measure perspective coverage, and not as a step. For the solutions, Brainstorm specifications also breaks each solution's measures of success into purposes and finds, applies or creates a metric solution for each, and Write specifications combines them into the solution's metric. Write the implementations then runs for the intent's next milestone across all its solutions, reading each solution and its metric; it is not part of the loop that writes the specifications. The steps are the readable form of those solutions.
+- **Latest result:** not measured yet
 - **Metric:** **[Measure steps followed](the_steps/SPECS.md#metric-for-follow-application-steps):** Ensures anyone applying ESOI knows their next step at every point, and arrives at a correct application without help.
-  - **Formula:** No formula is written yet
+  - **Formula:** [(measure-steps-followed, 1)]
   - **Measured by:**
     - **[Measure steps followed](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-steps-followed):** Ensures anyone applying ESOI knows their next step at every point, and arrives at a correct application without help.
 
@@ -160,7 +172,8 @@ implementations, alternatives, ready_to_measure = write_implementations(solution
   - **[Evident next step](the_steps/SPECS.md#ideal-followable-process):** Work proceeds well when the next step is evident at every point, including the point to return to when something changes. What is evident is done, and what has to be remembered is what gets omitted.
 - **Used by:** [Follow application steps](the_steps/README.md), [Apply the framework](../README.md)
 - **Entry call:** No entry declared
-- **Selected implementation:** **[Draft From the Owner's Words, Then Ask](the_steps/define_the_intent/SPECS.md#define-intentdraft-and-ask):** The AI drafts each field from the owner's words, checks the index for an existing intent, and asks the owner to confirm or change one field at a time at the level of the intent.
+- **Selected implementation:** **[Draft from the Owner's Words, with Questions](the_steps/define_the_intent/SPECS.md#define-intentdraft-and-ask):** The AI drafts each field from the owner's words, checks the index for an existing intent, and asks the owner to confirm or change one field at a time at the level of the intent.
+- **Latest result:** not measured yet
 - **Metric:** **[Rate a field against its definition](the_steps/define_the_intent/SPECS.md#metric-for-define-the-intent):** Say how well a value meets its field's definition, part by part, and what to ask for each part that fails.
   - **Formula:** [(measure-field-rating, 0.5), (measure-success-share, 0.5)]
   - **Measured by:**
@@ -185,7 +198,8 @@ implementations, alternatives, ready_to_measure = write_implementations(solution
   - **[Evident next step](the_steps/SPECS.md#ideal-followable-process):** Work proceeds well when the next step is evident at every point, including the point to return to when something changes. What is evident is done, and what has to be remembered is what gets omitted.
 - **Used by:** [Follow application steps](the_steps/README.md), [Apply the framework](../README.md)
 - **Entry call:** No entry declared
-- **Selected implementation:** **[Explain Just the Topic From ESOI's Text](the_steps/learn_esoi/SPECS.md#learn-esoiexplain-the-topic):** The topic is matched to the passages of ESOI's explanation text and templates that bear on it, and those are condensed into a short explanation of what the topic is, what it is not and what it connects to. It is shown only when the context-sufficiency judge says the person lacks what the topic needs.
+- **Selected implementation:** **[The Topic's Part of ESOI's Text](the_steps/learn_esoi/SPECS.md#learn-esoiexplain-the-topic):** The topic is matched to the passages of ESOI's explanation text and templates that bear on it, and those are condensed into a short explanation of what the topic is, what it is not and what it connects to. It is shown only when the context-sufficiency judge says the person lacks what the topic needs.
+- **Latest result:** not measured yet
 - **Metric:** **[Measure the share of tries that turned out right](the_steps/learn_esoi/SPECS.md#metric-for-learn-esoi):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
   - **Formula:** [(measure-success-share, 0.5), (measure-adoption-effort, 0.5)]
   - **Measured by:**
@@ -208,7 +222,8 @@ implementations, alternatives, ready_to_measure = write_implementations(solution
   - **[Correct first application](the_steps/learn_esoi/SPECS.md#ideal-newcomer-applies-correctly):** Whoever applies a part of ESOI for the first time applies it correctly, so what they build on is sound from the start.
 - **Used by:** [Apply the framework](../README.md)
 - **Entry call:** No entry declared
-- **Selected implementation:** **[Ask once, then remember](the_steps/learn_esoi/SPECS.md#judge-context-sufficiencyask-then-remember):** `esoi learn TOPIC --person KEY` asks the one question, `--known --apply` records the answer in the person's record, and ESOI_JUDGE (paid unless the caller approves it) replaces the question.
+- **Selected implementation:** **[Remembered First Answer](the_steps/learn_esoi/SPECS.md#judge-context-sufficiencyask-then-remember):** `esoi learn TOPIC --person KEY` asks the one question, `--known --apply` records the answer in the person's record, and ESOI_JUDGE (paid unless the caller approves it) replaces the question.
+- **Latest result:** not measured yet
 - **Metric:** **[Measure the share of tries that turned out right](the_steps/learn_esoi/SPECS.md#metric-for-judge-context-sufficiency):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
   - **Formula:** [(measure-success-share, 1)]
   - **Measured by:**
@@ -232,7 +247,8 @@ implementations, alternatives, ready_to_measure = write_implementations(solution
   - **[Evident next step](the_steps/SPECS.md#ideal-followable-process):** Work proceeds well when the next step is evident at every point, including the point to return to when something changes. What is evident is done, and what has to be remembered is what gets omitted.
 - **Used by:** [Follow application steps](the_steps/README.md), [Apply the framework](../README.md)
 - **Entry call:** No entry declared
-- **Selected implementation:** **[Write the Plan and an Alternative](the_steps/write_the_implementations/SPECS.md#write-implementationsplanned-plus-alternative):** The AI writes the planned implementation and at least one alternative, with a baseline such as do nothing where there is no second idea, each with its advantages and disadvantages.
+- **Selected implementation:** **[Planned Implementation and an Alternative](the_steps/write_the_implementations/SPECS.md#write-implementationsplanned-plus-alternative):** The AI writes the planned implementation and at least one alternative, with a baseline such as do nothing where there is no second idea, each with its advantages and disadvantages.
+- **Latest result:** not measured yet
 - **Metric:** **[Rate a field against its definition](the_steps/write_the_implementations/SPECS.md#metric-for-write-the-implementations):** Say how well a value meets its field's definition, part by part, and what to ask for each part that fails.
   - **Formula:** [(measure-field-rating, 0.5), (measure-success-share, 0.5)]
   - **Measured by:**

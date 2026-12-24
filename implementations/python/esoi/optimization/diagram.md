@@ -8,6 +8,8 @@ Each arrow points to a solution that uses the outputs of the one it comes from, 
 
 ```mermaid
 flowchart LR
+    accTitle: How the solutions of Pragmatic Optimization connect
+    accDescr: 15 solutions and 19 arrows. Each arrow runs from a solution to one that uses what it gives. The list below the diagram says the same in words.
     s0["Work toward the next milestone<br/>(keep-metric-record)"]
     s1["Compare implementations by metric<br/>(leaderboard)"]
     s2["Measure implementations on real cases<br/>(measurement-harness)"]
@@ -43,3 +45,25 @@ flowchart LR
     s13 -->|"result_status, change_reason, irrelevant_changes"| s4
     s14 -->|"grade, concerns, settling_measurement, admitted_results, source_weight"| s4
 ```
+
+The same in words:
+
+- Compare implementations by metric gives standings to Work toward the next milestone
+- Compare implementations by metric gives standings to Measure implementations on real cases
+- Compare implementations by metric gives standings to Promote the best implementation
+- Compare implementations by metric gives standings to Grade public evidence
+- Measure implementations on real cases gives result, case outcomes, passed share, passed range, balanced score, held out passed share, kind shares, repeat agreement, gate failures to Work toward the next milestone
+- Measure implementations on real cases gives result, case outcomes, passed share, passed range, balanced score, held out passed share, kind shares, repeat agreement, gate failures to Promote the best implementation
+- Run metrics when they can change a decision gives may proceed, reason declined, stale results, worth renewing, continue, stop reason, selection confidence to Work toward the next milestone
+- Run metrics when they can change a decision gives may proceed, reason declined, stale results, worth renewing, continue, stop reason, selection confidence to Measure implementations on real cases
+- Confirm against the parent metric gives parent result, parent passed share, confirmed, confirmed reason, rank agreement to Compare implementations by metric
+- Test metrics with known-worse implementations gives rated lower to Measure implementations on real cases
+- Check answers against labels gives case answers, accepted share, confusions to Measure implementations on real cases
+- Prefer outputs pairwise gives case preferences, win share, order agreement to Measure implementations on real cases
+- Replay real use gives verdicts, tag agreement, model agreement with a person to Measure implementations on real cases
+- Check returned sets against references gives case verdicts, passed share, missed items, forbidden items returned, share of needed items returned, share of returned items that were needed, lists agreement to Measure implementations on real cases
+- Meter case resources gives seconds, model calls, money, time kept, cost kept, within bounds share, cases over a bound, unstable cases to Measure implementations on real cases
+- Check promises with scripts gives script results, passed share, clause coverage, unscripted clauses, regressions, disagreeing scripts to Measure implementations on real cases
+- Check result freshness gives result status, change reason, irrelevant changes to Work toward the next milestone
+- Check result freshness gives result status, change reason, irrelevant changes to Run metrics when they can change a decision
+- Grade public evidence gives grade, concerns, settling measurement, admitted results, source weight to Run metrics when they can change a decision

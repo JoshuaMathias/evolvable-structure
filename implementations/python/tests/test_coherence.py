@@ -408,17 +408,17 @@ def test_document_targets_read_only_real_links():
 def test_a_paragraph_in_display_names_names_every_solution(project):
     path = project / "esoi" / "solutions.csv"
     rows = list(csv.DictReader(open(path, newline="", encoding="utf-8")))
-    for row, name in zip(rows, ("Greeting function", "Project structure", "Project purpose")):
+    for row, name in zip(rows, ("Greet a person", "Check the project structure", "Project purpose")):
         row["name"] = name
     with open(path, "w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
-    found = paragraph_problems(project, "Project purpose greets each person through the Greeting function and keeps its intent "
-                                        "checked in one place through Project structure.")
+    found = paragraph_problems(project, "Project purpose greets each person through Greet a person and keeps its intent "
+                                        "checked in one place through Check the project structure.")
     assert found == []
-    shouted = paragraph_problems(project, "PROJECT PURPOSE greets each person through the greeting FUNCTION and keeps its intent "
-                                          "checked in one place through project structure.")
+    shouted = paragraph_problems(project, "PROJECT PURPOSE greets each person through GREET a person and keeps its intent "
+                                          "checked in one place through check the project STRUCTURE.")
     assert shouted == []                                                     # case-insensitive, whole phrase
 
 
@@ -468,7 +468,7 @@ def diagram_problems(root: Path, diagram: str, paragraph: str = PARAGRAPH):
             if "solution_diagram" in line or "solution_coherence" in line]
 
 
-DRAWN = ('flowchart LR; G["Greeting function"]; S["Project structure"]; P["project-purpose"]; '
+DRAWN = ('flowchart LR; G["Greet a person"]; S["Check the project structure"]; P["project-purpose"]; '
          'G -->|"A greeting as text"| P; S -->|"The checked specifications"| P')
 
 
@@ -477,7 +477,7 @@ def test_a_diagram_that_draws_the_paragraphs_edges_reports_nothing(project):
 
 
 def test_an_edge_the_paragraph_states_and_the_diagram_lacks_is_reported(project):
-    found = diagram_problems(project, 'flowchart LR; G["Greeting function"]; P["project-purpose"]; G -->|"A greeting"| P; S["Project structure"]')
+    found = diagram_problems(project, 'flowchart LR; G["Greet a person"]; P["project-purpose"]; G -->|"A greeting"| P; S["Check the project structure"]')
     assert any("states edges the solution_diagram does not draw: project-purpose->project-structure" in line for line in found)
 
 
@@ -487,7 +487,7 @@ def test_an_edge_the_diagram_draws_and_the_paragraph_lacks_is_reported(project):
 
 
 def test_an_arrow_the_wrong_way_round_is_reported_as_the_opposite_direction(project):
-    found = diagram_problems(project, 'flowchart LR; G["Greeting function"]; S["Project structure"]; P["project-purpose"]; '
+    found = diagram_problems(project, 'flowchart LR; G["Greet a person"]; S["Check the project structure"]; P["project-purpose"]; '
                                       'P -->|"A greeting"| G; S -->|"Specifications"| P')
     assert any("opposite direction" in line and "project-purpose->greet-a-person" in line for line in found)
 

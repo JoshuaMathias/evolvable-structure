@@ -2,18 +2,18 @@
   "scenario_id": "s22",
   "verdict": "pass",
   "commands_run": [
-    "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/esoi-empty-kvvf1gri next",
-    "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/esoi-empty-kvvf1gri next --prompt \"I want to learn ESOI\"",
-    "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure learn",
-    "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure learn \"ESOI\""
+    "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/esoi-empty-kvvf1gri next",
+    "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/esoi-empty-kvvf1gri next --prompt \"I want to learn ESOI\"",
+    "env PYTHONPATH=implementations/python python3 -m esoi --config  learn",
+    "env PYTHONPATH=implementations/python python3 -m esoi --config  learn \"ESOI\""
   ],
   "checks": [
     {
-      "command": "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure next --prompt \"I want to learn ESOI\"",
+      "command": "env PYTHONPATH=implementations/python python3 -m esoi --config  next --prompt \"I want to learn ESOI\"",
       "expect": "esoi learn"
     },
     {
-      "command": "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure learn",
+      "command": "env PYTHONPATH=implementations/python python3 -m esoi --config  learn",
       "expect": "Topics ESOI can explain"
     }
   ],

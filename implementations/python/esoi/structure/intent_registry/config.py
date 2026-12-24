@@ -145,6 +145,11 @@ class Config:
         return {str(k): str(v) for k, v in self.selection.items() if k not in ("table", "holdout")}
 
     @property
+    def has_code(self) -> bool:
+        """Whether the project is software (it names a package or the paths of its code). One that is not is never told about code."""
+        return bool(self.package or self.package_dir or self.code_paths)
+
+    @property
     def structure(self) -> Path:
         return self.root / self.structure_dir
 
@@ -190,7 +195,7 @@ class Config:
 
     @property
     def component_layers(self) -> set:
-        return set(self.layer_names) | set(self.other_layers)
+        return set(self.layer_names or ["core"]) | set(self.other_layers)   # a project that orders no layers has one, `core`: its code
 
     def module_path(self, module: str) -> str:
         """The repository-relative file of a dotted module name inside the package (``pkg.a.b`` -> ``pkg/a/b.py``)."""
@@ -269,7 +274,7 @@ def find(start: Path) -> Optional[Path]:
         pyproject = folder / "pyproject.toml"
         if pyproject.is_file():
             try:
-                if "esoi" in tomllib.loads(pyproject.read_text(encoding="utf-8")).get("tool", {}):
+                if "esoi" in parsed_toml(pyproject).get("tool", {}):
                     return pyproject
             except tomllib.TOMLDecodeError:
                 continue

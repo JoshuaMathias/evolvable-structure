@@ -13,7 +13,7 @@ from typing import Callable, Dict, List, Optional
 from esoi.structure.intent_registry import artifacts
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.registry import Registry
-from esoi.optimization.leaderboard import gate_cases
+from esoi.optimization.leaderboard import gate_cases, noted_by_hand, noted_standing
 from esoi.optimization.leaderboard.arm_kinds import arm_kind, invariant_reason
 from esoi.optimization.leaderboard.held_out_parts import held_out_gap
 from esoi.optimization.leaderboard.declared_choice import declared_decision
@@ -21,7 +21,7 @@ from esoi.optimization.leaderboard.arm_selection import selected_impls
 from esoi.optimization.leaderboard.case_identity import describe_cases, unverified
 from esoi.optimization.leaderboard.ranking import cost_known, rank, tokens_label
 from esoi.optimization.leaderboard.results_log import Row, Rows, all_results, latest_by_impl, per_case_rows
-from esoi.optimization.leaderboard.rival_decisions import best_guess, challengers
+from esoi.optimization.leaderboard.rival_decisions import best_guess, challengers, interval_label
 from esoi.optimization.leaderboard.rival_pairing import incomparable_rivals, rival_pairs, stale_rivals
 from esoi.optimization.leaderboard.switching_policy import policies
 from esoi.optimization.leaderboard.verdict_labels import solution_verdicts, verdict
@@ -34,7 +34,7 @@ def format_rows(rows: Rows, sel: Optional[str], eval_dir: Optional[Path] = None)
         flag = "  [unverified: no cases_sha, recorded before provenance]" if unverified(r) else ""
         kind = arm_kind(r, eval_dir)
         tag = f"  [{kind.upper()}]" if kind else ""
-        lines.append(f"  {mark} {r['impl']:<20} {r['passed']}/{r['cases']} (held-out {r.get('heldout', '')}) "
+        lines.append(f"  {mark} {r['impl']:<20} {r['passed']}/{r['cases']}{interval_label(r)} (held-out {r.get('heldout', '')}) "
                      f"calls={r.get('model_calls', '')} tokens={tokens_label(r)} "
                      f"cost={'$%.4f' % float(r['cost_usd']) if cost_known(r) else 'unknown'}  "
                      f"{r.get('date', '')}{tag}{flag}")
@@ -62,8 +62,8 @@ def unmeasured_candidates(registry: Registry, history: Dict[str, Dict[str, List[
     found = [f"  NOT MEASURED  {row.get('solution_id', '')}: {row.get('name') or row.get('implementation_id', '').split(':', 1)[-1]} "
              f"({row.get('implementation_id', '')}) has no arm yet, so no result"
              for row in registry.implementations if not has_arm_or_result(row, measured)]
-    return (["\nCandidates with no arm yet (recorded, so they are not forgotten; `esoi admit` registers one, declaring its code and "
-             "`esoi specs sync` make it an arm)"] + found) if found else []
+    return (["\nCandidates with no arm yet (recorded, so they are not forgotten; note how one went with `esoi attest SOLUTION NAME --result pass`, "
+             "or, if it is code, declare it and run `esoi specs sync`)"] + found) if found else []
 
 
 @dataclass(frozen=True)
@@ -113,7 +113,7 @@ def say_component(report: Report, comp: Component) -> int:
     shown = official["id"] if official and official["id"] else (sel or "none recorded")
     if label == "WIN" and "not yet significant" in detail:   # a lead that is not yet shown to be real is said as that
         label = "WIN (leads, not yet significant)"
-    say(f"component {comp.name} (selected: {shown}{'; compared as ' + sel if sel and shown != sel else ''}) {label}: {detail}")
+    say(f"component {comp.name} (selected: {shown}{'; measured as ' + sel if sel and shown != sel else ''}) {label}: {detail}")
     for line in format_rows(rows, sel, config.evaluation):
         say(line)
     if report.stale and report.attested:
@@ -178,17 +178,22 @@ def say_flags(report: Report, comp: Component) -> int:
 
 def say_solutions(config: Config, registry: Registry, results: Dict, history: Dict, per_case: List[Row], say: Callable[[str], None]) -> None:
     """Print the verdict of each solution, by name and id."""
+    if not registry.solutions:   # no program measures anything here: what people noted is already said above
+        return
     say("\nBy solution, as Name (id); commands take the id (WIN = shown, or guessed, better than every rival; TIE = no rival is shown better, so it stays; "
         "UNMEASURED = no rival was compared; a rival that should replace the selected arm is flagged with `!` above)")
     called = {r.get("solution_id", ""): " ".join((r.get("name") or "").split()) for r in registry.every_solution()}
+    from esoi.optimization.leaderboard import selection_line
+    prefers = selection_line.preferences(config, registry)
     for sid, v in sorted(solution_verdicts(config, registry.solutions, results, history, registry, per_case).items()):
         reason = f"  kept because: {v['selected_by']}" if v["verdict"] == "TIE" else ""
         title = f"{called[sid]} ({sid})" if called.get(sid) and called[sid].lower() != sid.lower() else sid
         shown_verdict = "WIN (leads, not yet significant)" if v["verdict"] == "WIN" and "not yet significant" in str(v["detail"]) else v["verdict"]
         say(f"  {shown_verdict:<10} {title}: {v['detail']}{reason}")
-        from esoi.optimization.leaderboard import selection_line
         if chosen_line := selection_line.line(config, sid, registry):
             say(f"             {chosen_line}")
+            if sid in prefers:
+                say(f"             {prefers[sid]}")
 
 
 def say_complementary(config: Config, apart: Dict[str, Dict[str, Row]], selected: Dict[str, str], say: Callable[[str], None]) -> None:
@@ -216,8 +221,13 @@ def board(config: Config, registry: Registry, strict: bool = False, say: Callabl
     apart = {c: rows for c, rows in results.items() if invariant_reason(c, config.evaluation)}
     report = Report(config, strict, say, stale, attested, registry)
     flagged = 0
+    by_hand = {noted_by_hand.component_of(r.get("solution_id", "")): r.get("solution_id", "") for r in registry.every_solution()}
     for component, rows in sorted(results.items()):
-        if component not in apart:
+        if component in by_hand and all(noted_by_hand.is_noted(r) for r in rows.values()):   # its own plain comparison: no calls, tokens or commits stand behind it
+            from esoi.optimization.leaderboard import selection_line
+            for line in noted_standing.report(config, by_hand[component], registry) + [f"  {selection_line.line(config, by_hand[component], registry)}"]:
+                say(line)
+        elif component not in apart:
             flagged += say_component(report, Component(component, rows, selected.get(component), history[component], per_case, chosen.get(component)))
     say_solutions(config, registry, results, history, per_case, say)
     for line in unmeasured_candidates(registry, history):

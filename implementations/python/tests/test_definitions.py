@@ -21,9 +21,10 @@ LEAF = "Voice: What a greeting is spoken with.\nEvolvable: Changeable by the lea
 
 
 def test_a_cell_gives_each_line_as_a_term_and_its_definition_in_the_order_written():
-    assert definitions.parse("Evolvable Structure: Structure that balances: longevity.\n\nno colon here\n: nameless\nAdaptable:   Changeable  now.") == [
+    found = definitions.parse("Evolvable Structure: Structure that balances: longevity.\n\nno colon here\n: nameless\nAdaptable:   Changeable  now.")
+    assert [(d.term, d.intended_meaning) for d in found] == [
         ("Evolvable Structure", "Structure that balances: longevity."), ("Adaptable", "Changeable now.")]
-    assert definitions.parse("") == []
+    assert definitions.parse("") == ()
 
 
 def test_an_intent_with_no_definitions_has_none_of_its_own_and_inherits_its_parents():
@@ -104,3 +105,13 @@ def test_a_specs_page_shows_the_inherited_definitions_as_a_generated_quote_besid
     assert "> - **Evolvable** ([defined in Consistent greetings](" in sub
     assert "Voice" not in sub.split("> **Definitions inherited", 1)[1].split("\n\n", 1)[0]
     assert "Definitions inherited" not in texts[after.structure]
+
+
+def test_no_reader_is_disturbed_by_a_shape_the_definitions_have_been_stored_in():
+    assert definitions.stored_definitions().disturbed() == []
+
+
+def test_a_page_shows_the_external_definition_and_each_reference_beneath_its_term():
+    line = "- **Structure**: Something stable.\n  - External definition: The arrangement of parts.\n  - Reference: A. (2020). B.\n  - Reference: C. (2021). D."
+    from esoi.understanding.readable_specs import readme_definitions
+    assert readme_definitions.entry_line(definitions.own("top", "Structure: Something stable.\n    External definition: The arrangement of parts.\n    Reference: A. (2020). B.\n    Reference: C. (2021). D.")[0], "top") == line

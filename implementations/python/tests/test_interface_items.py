@@ -21,6 +21,7 @@ def test_free_text_is_accepted_unchanged_and_none_is_an_empty_list():
 
 def test_the_code_view_calls_each_solution_with_inputs_by_position_and_parameters_by_name():
     class Registry:
+        applied = []
         def every_solution(self):
             return [{"solution_id": "make-greeting", "intent_id": "x", "parameters": "style (formal or casual)", "inputs": "person, mood", "outputs": "greeting, tone"},
                     {"solution_id": "send", "intent_id": "x", "inputs": "greeting", "outputs": "", "parameters": "None."},

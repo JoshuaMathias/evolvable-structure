@@ -15,3 +15,4 @@ Kinds and the dict an implementation returns:
           -> {"applied": bool, "selected": the `selected` cell afterwards, "command": the metric command afterwards,
               "evidence": bool (selected_by names the date, the commit and the cases hash)}
 An implementation module in ``impls/`` exposes ``build(meter) -> promote``. No implementation here calls a model.
+"""

@@ -1,0 +1,14 @@
+# frozen 2026-12-24T15:50:16Z, for the second time, before the first counted session
+c74a80c405308c7396371b8478238098273db646ff7df9159a38f75b62600e1b  protocol.md
+bbaa0077a59028b3003c7c666e3fd9c056d23fcc2e26ae904c87a7ff2d75fcb4  INSTRUCTIONS.md
+0c60b5075ee4a17e523ab0503c1e4da976a893a2b690b0849fbbde3d87c50063  problems.json
+78993cfec07af6e89b29cda049c1484194ffc997b7d8d7d53f76d6b06076c533  run_arms.py
+9b92be20c71415f794a58daf7f9690c53c092bb536f5fae9fd6bd250889feba7  run_session.py
+1d5d7fa0d6b092b11cb54bae8c4071a6314f6a46d41d66f7b47697779710f8ef  score_program.py
+0a21ab718edab0307817fa6c18d9370997f3f645b8cafe38515b9e20c9dad3fd  analyse.py
+89cdbd1ee0c0d4d5a4c760b227e2a5d15f00e6f23c5638295b0417fc3f11d5f6  include/bits/stdc++.h
+57a1f75dacae2182  ESOI as used: skill and docs
+cfe0a4ff4e00088f  ESOI as used: python package
+# 2026-12-24T16:05:56Z: two programs corrected after four counted sessions and before any scoring (see what-happened.md); the rest is as frozen above
+eff3c77b3439acc90ca7ff5170e176103a60de586e0602f3794983399cd580b8  run_arms.py
+56be735ccee88826d9c7ad825efd0154183725237cf9f32376bb780fa6adfa99  run_session.py

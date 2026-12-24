@@ -8,7 +8,7 @@
 
 ### measure-rating
 
-<!-- esoi-base: name=2d668707 approach=cac26836 purpose=260b2d2b description=24267ce9 out_of_scope=3d5ee508 measures_of_success=0b8e3e14 milestones=2ad96221 knowledge=18ba6ccf parameters=faf82dec inputs=9dc1fbb5 outputs=f1b4a287 application_question=1f36b7eb problem_ids=265c1877 ideal_ids=ae9eb81c metric_ids=15b06dda interface_name=cde9a222 implementations=32b9f644 selected=678d10ef parent_problem_ids=afa12281 authoritative_metric_id=15b06dda -->
+<!-- esoi-base: name=2d668707 approach=cac26836 purpose=260b2d2b description=24267ce9 out_of_scope=3d5ee508 measures_of_success=0b8e3e14 milestones=2ad96221 knowledge=18ba6ccf parameters=faf82dec inputs=9dc1fbb5 outputs=f1b4a287 application_question=1f36b7eb problem_ids=265c1877 ideal_ids=ae9eb81c metric_ids=15b06dda interface_name=cde9a222 implementations=32b9f644 selected=678d10ef parent_problem_ids=afa12281 authoritative_metric_id=15b06dda specializes=585c7005 -->
 
 > Chosen now: [Measurement-Quality Scale](#measure-ratingmeasurement-quality-scale) (it is the one selected).
 
@@ -67,6 +67,8 @@
 - [prob-metric-measures-a-stand-in](../../../../../SPECS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
 
 **Authoritative metric id:** [metric-measurement-quality](#metric-for-rate-a-measures-specification)
+
+**Specializes:** measure-by-perspective
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -134,13 +136,11 @@
 
 ### Metric for Rate a measure's specification
 
-<!-- esoi-base: purpose=1cc3cdd7 cascading_conditionals=275d6f14 solution_ids=4cab97d8 measuring_solution_ids=2b88aaea parent_metric_ids=2d3a7ac8 -->
+<!-- esoi-base: purpose=1cc3cdd7 cascading_conditionals=275d6f14 formula=136ba1f4 solution_ids=4cab97d8 measuring_solution_ids=2b88aaea parent_metric_ids=2d3a7ac8 -->
 
 **Metric id:** metric-measurement-quality · **Measures:** [measure-rating](#measure-rating)
 
-> **Formula:** Per measure: a level and reason for validity, reliability and economy on the measurement-quality scale; the weighted number and whether it passes.
-
-**Formula:**
+**Formula:** [(measure-measurement-quality, 1)]
 
 > **Measured by:**
 >

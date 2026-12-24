@@ -8,7 +8,7 @@
 
 ### rating-scales
 
-<!-- esoi-base: name=0d9cfb84 approach=65e57e2a purpose=37e481c1 description=683359e7 out_of_scope=a2a0a6af measures_of_success=4a802974 milestones=d8facbf6 parameters=95689037 inputs=8626cff9 outputs=96454810 application_question=34d99b4b problem_ids=7876da2d ideal_ids=b7b0a040 metric_ids=24648696 interface_name=f7d36577 implementations=a8f07ade selected=a8f07ade parent_problem_ids=afa12281 authoritative_metric_id=24648696 -->
+<!-- esoi-base: name=0d9cfb84 approach=65e57e2a purpose=37e481c1 description=683359e7 out_of_scope=a2a0a6af measures_of_success=4a802974 milestones=d8facbf6 parameters=95689037 inputs=8626cff9 outputs=96454810 application_question=34d99b4b problem_ids=7876da2d ideal_ids=b7b0a040 metric_ids=24648696 interface_name=f7d36577 implementations=a8f07ade selected=a8f07ade parent_problem_ids=afa12281 authoritative_metric_id=24648696 specializes=585c7005 -->
 
 > Chosen now: [rating_scale.py Form Check and Rating-Quality](#rating-scalesdefined-levels-and-rating-quality) (it is the one selected).
 
@@ -60,6 +60,8 @@
 
 **Authoritative metric id:** [metric-rating-quality](#metric-for-define-rating-scales)
 
+**Specializes:** measure-by-perspective
+
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Effects, Usage notes, Parent ideal ids, Governs metric ids.
@@ -93,13 +95,11 @@
 
 ### Metric for Define rating scales
 
-<!-- esoi-base: purpose=6fb083fa cascading_conditionals=bbb72a52 solution_ids=732bf004 measuring_solution_ids=2e3a8cb2 parent_metric_ids=15b06dda -->
+<!-- esoi-base: purpose=6fb083fa cascading_conditionals=bbb72a52 formula=a9a2d0f9 solution_ids=732bf004 measuring_solution_ids=2e3a8cb2 parent_metric_ids=15b06dda -->
 
 **Metric id:** metric-rating-quality · **Measures:** [rating-scales](#rating-scales)
 
-> **Formula:** Per scale: a level and reason for validity, reliability and economy on the rating-quality scale (an application of measurement-quality); the number and whether it passes.
-
-**Formula:**
+**Formula:** [(measure-rating-quality, 1)]
 
 > **Measured by:**
 >

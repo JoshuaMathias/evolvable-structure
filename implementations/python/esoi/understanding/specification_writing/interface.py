@@ -1,5 +1,5 @@
 """The interface of Specification Writing: a Protocol declared with ``@solution``, and the arm this solution ships beside it. Importing this module runs nothing."""
-from typing import Any, Dict, List, Protocol, Sequence, Tuple, runtime_checkable
+from typing import Any, Callable, Dict, List, Protocol, Sequence, Tuple, runtime_checkable
 
 from esoi.runtime.implementation_selection.declare import implementation, solution
 from esoi.understanding.specification_writing import learning
@@ -23,7 +23,8 @@ def describe(project: str) -> Dict[str, Any]:
     from esoi.structure.intent_registry.registry import load_project
     config, _ = load_project(project)
     rated = sorted({r.get("impl", "") for r in tier_one.read_ratings(config) if r.get("metric_id") == METRIC_ID})
-    return {"rated": len(rated), "passing": sum(1 for spec_id in rated if passes(config, spec_id)[0])}
+    judge = judging(config)    # the results are read once for all of them
+    return {"rated": len(rated), "passing": sum(1 for spec_id in rated if judge(spec_id)[0])}
 
 
 def brief(config: Any, spec_id: str, owner_words: str = "", perspective: str = "", field: str = "") -> str:
@@ -42,14 +43,19 @@ def rate(config: Any, spec_id: str, given: Sequence[Tuple[object, str]], judge: 
     return tier_one.record(config, METRIC_ID, spec_id, given, judge=judge, role=role, by=by, blind=blind, perspective=perspective, **more)
 
 
-def passes(config: Any, spec_id: str) -> Tuple[bool, str]:
-    """Whether the judgement that counts passes the scale (or is the owner's choice), and why not."""
+def judging(config: Any) -> Callable[[str], Tuple[bool, str]]:
+    """What says of a specification whether the judgement that counts passes the scale (or is the owner's choice), and why not."""
     from esoi.optimization.leaderboard import tiers
     cascade, why = tiers.load_cascade(config, "specification-writing", None)
     if cascade is None:
-        return False, why
+        return lambda spec_id: (False, why)
     index = next(i for i, stage in enumerate(cascade.stages) if stage.idea)
-    return tiers.tier_one_passed(cascade, spec_id, index)
+    return lambda spec_id: tiers.tier_one_passed(cascade, spec_id, index)
+
+
+def passes(config: Any, spec_id: str) -> Tuple[bool, str]:
+    """Whether the judgement that counts passes the scale (or is the owner's choice), and why not."""
+    return judging(config)(spec_id)
 
 
 @implementation("specification-writing", "rate-and-rewrite")

@@ -2,22 +2,22 @@
  "scenario_id": "s15",
  "verdict": "pass",
  "commands_run": [
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure next apply-framework",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure next apply-framework",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure spec show apply-framework --tier 2",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure spec prompt apply-framework --task \"The identical request is run twice with nothing changed.\"",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure leaderboard",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure cascade ensure-structure",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/claude-1002/-home-joshua-hq-stories-spiritual-data-product/fc0ef2e0-99aa-42fe-bbf6-87e96f860add/scratchpad/survey13/s15b/f intent design life --vision \"Live well\" --areas \"Health;Work\" --apply",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/claude-1002/-home-joshua-hq-stories-spiritual-data-product/fc0ef2e0-99aa-42fe-bbf6-87e96f860add/scratchpad/survey13/s15b/f intent design life --vision \"Live well\" --areas \"Health;Work\" --apply"
+  "env PYTHONPATH=implementations/python python3 -m esoi --config  next apply-framework",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config  next apply-framework",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config  spec show apply-framework --tier 2",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config  spec prompt apply-framework --task \"The identical request is run twice with nothing changed.\"",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config  leaderboard",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config  cascade ensure-structure",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/trial/scratchpad/survey13/s15b/f intent design life --vision \"Live well\" --areas \"Health;Work\" --apply",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/trial/scratchpad/survey13/s15b/f intent design life --vision \"Live well\" --areas \"Health;Work\" --apply"
  ],
  "checks": [
   {
-   "command": "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config FRESH next apply-framework",
+   "command": "env PYTHONPATH=implementations/python python3 -m esoi --config FRESH next apply-framework",
    "expect": "Next milestone (1 of 1) of solution \"Apply the framework\" (apply-framework)"
   },
   {
-   "command": "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config FRESH next apply-framework",
+   "command": "env PYTHONPATH=implementations/python python3 -m esoi --config FRESH next apply-framework",
    "expect": "Intent: Evolvable Structure that Optimizes Intent (ESOI)"
   }
  ],

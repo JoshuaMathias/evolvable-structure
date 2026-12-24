@@ -9,7 +9,7 @@ from typing import List, Optional, Tuple
 
 from esoi.structure.intent_registry import authorship, intents, rowedit
 from esoi.structure.intent_registry.config import Config
-from esoi.structure.intent_registry.tables import ids, read_csv, read_header, write_csv
+from esoi.structure.intent_registry.tables import id_of, ids, read_csv, read_header, write_csv
 
 TYPES = {"problem": ("problems.csv", "problem_id", "prob"), "ideal": ("ideals.csv", "ideal_id", "ideal"), "solution": ("solutions.csv", "solution_id", ""),
          "metric": ("metrics.csv", "metric_id", "metric")}
@@ -18,6 +18,8 @@ TYPES = {"problem": ("problems.csv", "problem_id", "prob"), "ideal": ("ideals.cs
 LINK_COLUMNS = {"problem": ["solution_ids", "ideal_ids"], "ideal": ["problem_ids", "solution_ids"],
                 "solution": ["problem_ids", "ideal_ids", "metric_ids", "implementations", "selected"],
                 "metric": ["purpose", "solution_ids", "measuring_solution_ids", "command"]}   # the columns the rules read, beside the template's fields
+#: The field that holds the whole one-line text of each type, as its template has it (an ideal has no description: it says how things are once it is reached).
+TEXT_FIELD = {"problem": "description", "ideal": "state_description", "solution": "description", "metric": "purpose"}
 KEYS = {"problem": "problem_id", "ideal": "ideal_id", "solution": "solution_id", "metric": "metric_id"}
 
 
@@ -32,7 +34,7 @@ def header_for(kind: str) -> List[str]:
 
 def slug(text: str, limit: int = 8) -> str:
     """An id from the first words of the text, cut at a word and never inside one."""
-    return "-".join(re.sub(r"[^0-9a-z]+", " ", text.lower()).split()[:limit])
+    return id_of(text, limit)
 
 
 def short(text: str, limit: int = 110) -> str:
@@ -49,9 +51,18 @@ def short(text: str, limit: int = 110) -> str:
 
 
 def cases_scaffold(config: Config, solution_id: str) -> Path:
-    """Where the first cases of a solution's metric go: ``<evaluation folder>/<solution id with underscores>/cases.csv``, with the header only (the cases are the actor's to write)."""
+    """The cases file of a solution's metric: ``<evaluation folder>/<solution id with underscores>/cases.json``, or the ``cases.csv`` (a sheet) that is there already."""
     folder = config.evaluation / solution_id.replace("-", "_")
-    return folder / "cases.json" if (folder / "cases.json").exists() and not (folder / "cases.csv").exists() else folder / "cases.csv"   # one cases file: the one `esoi new solution` wrote, else a sheet
+    return folder / "cases.csv" if (folder / "cases.csv").exists() and not (folder / "cases.json").exists() else folder / "cases.json"
+
+
+def is_coded(config: Config, solution_id: str) -> str:
+    """The implementation of a solution its metric runs first: the selected one when the code declares it, else the first the code declares; empty when there is no code."""
+    from esoi.structure.intent_registry.specify_from_code import declarations
+    declared = sorted(name for sid, name in declarations.scan(config).implementations if sid == solution_id)
+    located = rowedit.locate(config, solution_id)
+    chosen = ((located.row if located else {}).get("selected") or "").split(":", 1)[-1]
+    return chosen if chosen in declared else next(iter(declared), "")
 
 
 def add(config: Config, intent_id: str, kind: str, text: str, by: str = "person", apply: bool = False, ident: str = "", name: str = "",
@@ -73,6 +84,8 @@ def add(config: Config, intent_id: str, kind: str, text: str, by: str = "person"
     wanted = header_for(kind)
     path = folder / file
     held = read_header(path) if path.is_file() else []
+    if kind == "ideal" and held and "solution_ids" not in held and read_csv(path):   # these ideals are linked from their solutions; an empty column here would contradict every one of them
+        wanted = [c for c in wanted if c != "solution_ids"]
     header = held + [c for c in wanted if c not in held]
     if apply and held and header != held:   # a file written with only a header gets the columns the rules read
         write_csv(path, header, read_csv(path))
@@ -92,21 +105,27 @@ def add(config: Config, intent_id: str, kind: str, text: str, by: str = "person"
             if elsewhere:   # the solution exists, in another intent: the metric is added to that intent
                 where = elsewhere[0][0]
                 return [], f"{solution} is a solution of the intent {where}, not of {intent_id}; a metric is added to the intent of the solution it measures: `esoi specs add {where} metric \"TEXT\" --solution {solution} --apply`"
-            return [], (f"a metric measures a solution of {intent_id}: pass --solution ID (one of: {', '.join(mine) or 'none yet; add one first with `esoi specs add ' + intent_id + ' solution \"TEXT\" --apply`'})")
+            listed = ", ".join(mine) or f'none yet; add one first with `esoi specs add {intent_id} solution "TEXT" --apply`'
+            return [], f"a metric measures a solution of {intent_id}: pass --solution ID (one of: {listed})"
         row.update({key: new_id, "purpose": text.strip(), "solution_ids": solution})
     else:
-        row.update({key: new_id, "name": name or short(text), "description": text.strip()})
+        row.update({key: new_id, "name": name or short(text), TEXT_FIELD[kind]: text.strip()})
     if "human_written_fields" in header and by == "person":
-        row["human_written_fields"] = "purpose" if kind == "metric" else "name;description"
+        row["human_written_fields"] = ";".join(c for c in ("name", TEXT_FIELD[kind]) if c in header and row.get(c))   # only the columns this table has and this row fills
     if apply:
         from esoi.structure.intent_registry import corrections as corrections_module
         corrections_module.event(config, new_id, kind, "(added)", "", intent_id, by, "specs add")   # kept, so `esoi rollback` can undo the add
     lines = [f"{'wrote' if apply else 'would add (add --apply to write)'} {kind} {new_id} to {intent_id}: {short(text, 90)}"]
     if not ident and len(re.sub(r"[^0-9a-z]+", " ", text.lower()).split()) > 8:   # the id keeps the first eight words: say so, so the id is not a surprise
-        lines.append(f"  the id {new_id} keeps the first 8 words of the text; the whole text is the description")
+        lines.append(f"  the id {new_id} keeps the first 8 words of the text; the whole text is its {TEXT_FIELD[kind].replace('_', ' ')}")
     if kind == "metric":
         cases = cases_scaffold(config, solution)
-        lines.append((f"the cases file {cases.relative_to(config.root)} already exists (nothing is written over it)" if cases.exists() else f"{'wrote' if apply else 'would write'} the cases file {cases.relative_to(config.root)} (header only: the cases are yours to write)") + f" and link {solution} to {new_id}")
+        coded = is_coded(config, solution)
+        lines.append((f"the cases file {cases.relative_to(config.root)} already exists (nothing is written over it)" if cases.exists() else
+                      f"{'wrote' if apply else 'would write'} one example case in {cases.relative_to(config.root)}, for you to replace with real ones, and its scorer" if coded else
+                      f"no program measures {solution}, so there is no code to write: note how each try went with `esoi attest {solution} ALTERNATIVE --result pass`")
+                     + f"; {solution} is linked to {new_id}")
+        row["command"] = f"esoi run {solution.replace('-', '_')} --impl {coded}" if coded else f"esoi attest {solution} ALTERNATIVE --result RESULT"
     if apply:
         rowedit.add_row(folder, file, header, row, key=key)
         if kind == "metric":
@@ -115,11 +134,10 @@ def add(config: Config, intent_id: str, kind: str, text: str, by: str = "person"
             if not (located.row.get("authoritative_metric_id") or "").strip():
                 own = f"metric-{solution}"
                 changes["authoritative_metric_id"] = own if own in ids(located.row.get("metric_ids", "")) else new_id   # the solution's own metric (made with it) decides; a metric added later is a component or a case source
-            rowedit.write_changes(config, located, changes, "person")
-            cases = cases_scaffold(config, solution)
-            if not cases.exists():
-                cases.parent.mkdir(parents=True, exist_ok=True)
-                cases.write_text("id,area,scenario,expected,heldout\n", encoding="utf-8")
+            rowedit.write_changes(config, located, changes, by)
+            if coded:
+                from esoi.structure.intent_registry.specify_from_code import newsolution
+                newsolution.scaffold_cases(config, solution)
     return lines, None
 
 

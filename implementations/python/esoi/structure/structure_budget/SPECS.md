@@ -112,7 +112,7 @@
 
 ### structure-budget
 
-<!-- esoi-base: name=b67c5d6f approach=f5d8ef84 purpose=e37f5baf description=61ced4ab out_of_scope=3c0dee40 measures_of_success=9362e9a1 milestones=0955471e knowledge=0b63bb04 inputs=806925cd outputs=adb27d35 application_question=dc7451b9 problem_ids=2846c229 ideal_ids=1c76de9e metric_ids=2714b0ba interface_name=9fcbbb79 implementations=3af3e5bd selected=7d26866f authoritative_metric_id=2714b0ba milestones_sentence=936e34fa -->
+<!-- esoi-base: name=b67c5d6f approach=f5d8ef84 purpose=e37f5baf description=61ced4ab out_of_scope=3c0dee40 measures_of_success=9362e9a1 milestones=0955471e knowledge=0b63bb04 inputs=806925cd outputs=adb27d35 application_question=dc7451b9 problem_ids=2846c229 ideal_ids=1c76de9e metric_ids=2714b0ba interface_name=9fcbbb79 implementations=3af3e5bd selected=7d26866f authoritative_metric_id=2714b0ba milestones_sentence=936e34fa specializes=06474cab -->
 
 > Chosen now: [Written Weighing Rule](#structure-budgetwritten-weighing-rule) (it is the one selected).
 
@@ -174,6 +174,8 @@
 
 **Authoritative metric id:** [metric-structure-cost-against-catches](#metric-for-weigh-structure-against-its-cost)
 
+**Specializes:** evolve-python-code
+
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Parameters, Effects, Usage notes, Parent problem ids, Parent ideal ids, Governs metric ids.
@@ -224,13 +226,11 @@
 
 ### Metric for Weigh structure against its cost
 
-<!-- esoi-base: purpose=c99b9d20 cascading_conditionals=2f788a5b expiration=e30ca70f solution_ids=4df95d9c measuring_solution_ids=aea2e8aa parent_metric_ids=3845908f cascading_conditionals_instruction=da0b4a5f cascading_conditionals_pass=07a95f78 cascading_conditionals_when=cf21df2a -->
+<!-- esoi-base: purpose=c99b9d20 cascading_conditionals=2f788a5b formula=8aac6d70 expiration=e30ca70f solution_ids=4df95d9c measuring_solution_ids=aea2e8aa parent_metric_ids=3845908f cascading_conditionals_instruction=da0b4a5f cascading_conditionals_pass=07a95f78 cascading_conditionals_when=cf21df2a -->
 
 **Metric id:** metric-structure-cost-against-catches · **Measures:** [structure-budget](#structure-budget)
 
-> **Formula:** The intent owner's estimate of what the mistakes a structure prevented would have cost and what the opportunities it opened were worth, divided by what the structure added to the changes made over...
-
-**Formula:**
+**Formula:** [(measure-structure-cost-against-catches, 1)]
 
 > **Measured by:**
 >

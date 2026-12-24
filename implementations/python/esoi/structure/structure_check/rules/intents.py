@@ -131,6 +131,8 @@ def intent_problems(ctx: Context, intent, template: List[str], by_id: Dict[str, 
     """S28 for one intent folder: one specification, an id used once, the template filled, `implements` and `opportunities` as its level needs."""
     bad: List[str] = []
     where = str(intent.folder.relative_to(ctx.config.root)) + "/intent.csv"
+    if not intent.rows:
+        return [f"S28 {where}: holds 0 rows; an intent has exactly one specification"]
     if intent.rows != 1:
         bad.append(f"S28 {where}: holds {intent.rows} rows; an intent has exactly one specification")
     if not intent.intent_id:
@@ -276,8 +278,14 @@ TOP_UNLINKED_FIX = ("Fix: write `implements` on {name}'s top intent as @life-des
                     "as the repository id of the intent (until then it is tracked, not a failure)")
 
 
+def has_life_design(ctx: Context, found: list) -> bool:
+    """Whether this project belongs to a life design or a parent library: it says so (``[rules.S28] life_design = true``), it names a parent (``[parent]``), or one of its top
+    intents already carries out a solution of another project. Nobody else is asked about one: a project stands on its own until its owner says otherwise."""
+    return bool(ctx.config.option("S28", "life_design", False) or ctx.config.parent or any(i.is_top and i.row.get("implements", "").strip().startswith("@") for i in found))
+
+
 def untraced_top_findings(found: list) -> List[str]:
-    """S28 (advisory): a project's top intent whose ``implements`` is empty is not traced to a solution of the owner's life design, so nobody can follow the project up to
+    """S28 (advisory, only where ``has_life_design``): a project's top intent whose ``implements`` is empty is not traced to a solution of the owner's life design, so nobody can follow the project up to
     the intent it serves. The connection is one id, the project's own intent id, plus the life design solution it carries out."""
     return [f"S28 {i.intent_id}: the top intent implements no solution of the owner's life design, so the project cannot be traced up to the intent it serves. "
             + TOP_UNLINKED_FIX.format(id=i.intent_id, name=i.row.get("name", "") or i.intent_id)
@@ -333,7 +341,8 @@ def run(ctx: Context) -> List[str]:
     ctx.advisory.extend(old_form_findings(found, spec_rows))
     bad = unplaced_to_advisory(ctx, found, bad)
     ctx.advisory.extend(flow_diagram_findings(ctx, found))
-    ctx.advisory.extend(untraced_top_findings(found))
+    if has_life_design(ctx, found):
+        ctx.advisory.extend(untraced_top_findings(found))
     bad += shared_id_problems(ctx, by_id)
     bad += uses_problems(ctx, spec_rows)
     if not config.is_disabled("S46"):

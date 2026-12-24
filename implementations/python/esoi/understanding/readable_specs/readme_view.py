@@ -136,6 +136,7 @@ class View:
     files: Optional[List[str]] = None   # the repository's files (git's list), for the ownership map's globs
     declared_all: Any = None   # every declaration the code makes (solutions and implementations), for the files that implement a solution
     beside: List[Tuple[str, Path]] = field(default_factory=list)   # (owning intent id, folder) of each solution folder kept beside the code
+    differing: Any = None   # the solutions whose owners chose different ways (``readme_solution_block`` reads them once)
     links: Any = None   # the links to every specification (``readme_links.links_of`` builds it on first use)
 
     def intent(self, intent_id: str) -> Optional[Intent]:

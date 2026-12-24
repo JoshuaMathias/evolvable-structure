@@ -62,7 +62,7 @@
 
 ### esoi-for-ai
 
-<!-- esoi-base: name=28ef848f approach=fd52577e purpose=414333ba description=c0869e8f out_of_scope=21353b99 measures_of_success=f18baf0e milestones=ea0d9fad knowledge=c1ffb0e0 tags=ec591713 parameters=b983b1e9 inputs=f420560b outputs=872657da effects=8b7b71c8 usage_notes=a5dfe7aa application_question=123e25c0 problem_ids=6b00eeac ideal_ids=863dc3c8 metric_ids=b07ac045 interface_name=1baf294b implementations=36281a62 selected=61ef0f43 authoritative_metric_id=b07ac045 ideal_ids_limitations=2a05bb67 milestones_sentence=e7add099 -->
+<!-- esoi-base: name=28ef848f approach=fd52577e purpose=414333ba description=c0869e8f out_of_scope=21353b99 measures_of_success=f18baf0e milestones=ea0d9fad knowledge=c1ffb0e0 tags=ec591713 parameters=b983b1e9 inputs=f420560b outputs=872657da effects=8b7b71c8 usage_notes=a5dfe7aa application_question=123e25c0 problem_ids=6b00eeac ideal_ids=863dc3c8 metric_ids=b07ac045 interface_name=1baf294b implementations=36281a62 selected=61ef0f43 authoritative_metric_id=b07ac045 ideal_ids_limitations=2a05bb67 milestones_sentence=e7add099 specializes=06474cab -->
 
 > Chosen now: [Standing Instructions](#esoi-for-aiskill-as-standing-instructions) (it is the one selected).
 
@@ -126,6 +126,8 @@
 **Selected:** [skill-as-standing-instructions](#esoi-for-aiskill-as-standing-instructions) (Standing Instructions)
 
 **Authoritative metric id:** [metric-esoi-behaviour-adherence](#metric-for-apply-esoi-in-ai-behaviour)
+
+**Specializes:** evolve-python-code
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -199,13 +201,11 @@
 
 ### Metric for Apply ESOI in AI behaviour
 
-<!-- esoi-base: purpose=06837da8 cascading_conditionals=0d835550 expiration=4a970e8a solution_ids=a2ccf46f measuring_solution_ids=554efb0d parameters=e549bdba command=af8d6d67 parent_metric_ids=14f44a54 run_policy_ids=a8083038 cascading_conditionals_instruction=7afa347b cascading_conditionals_pass=6deacfab cascading_conditionals_when=7d2cde00 -->
+<!-- esoi-base: purpose=06837da8 cascading_conditionals=0d835550 formula=0099c5fa expiration=4a970e8a solution_ids=a2ccf46f measuring_solution_ids=554efb0d parameters=e549bdba command=af8d6d67 parent_metric_ids=14f44a54 run_policy_ids=a8083038 cascading_conditionals_instruction=7afa347b cascading_conditionals_pass=6deacfab cascading_conditionals_when=7d2cde00 -->
 
 **Metric id:** metric-esoi-behaviour-adherence · **Measures:** [esoi-for-ai](#esoi-for-ai)
 
-> **Formula:** The share of situations in which an AI's work acts by the principle the situation tests; the shares per principle and for situations that call for restraint are kept beside it.
-
-**Formula:**
+**Formula:** [(measurement-harness, 1)]
 
 > **Measured by:**
 >

@@ -1,6 +1,6 @@
 """Reuse unchanged outputs: a kept output is returned only for the same solution, inputs, parameters and implementation version.
 
-The store is one JSON file (``.esoi_cache/outputs.json`` under the project, or the folder ``ESOI_REUSE_DIR`` names). An entry is keyed by the
+The store is a folder with one JSON file per output (``.esoi_cache/outputs`` under the project, or in the folder ``ESOI_REUSE_DIR`` names), so a call costs the same however many are kept. An entry is keyed by the
 solution name, the call's inputs and the call's parameters, and holds the implementation version that produced it. A lookup with another
 version finds the entry stale and returns nothing; recording the new output replaces it and tells the dependents registered for the solution.
 The interpretive framework is a parameter of every judging call, so changing one assumption changes the key and the dependent outputs are
@@ -20,25 +20,9 @@ from typing import Any, Callable, Dict, List, Mapping, Optional
 
 KEEP = ("never", "always", "until expiration")
 STORE_ENV = "ESOI_REUSE_DIR"
-STORE_FILE = "outputs.json"
+STORE = "outputs"
+KEPT_DAYS = 30
 DEPENDENTS: Dict[str, List[Callable[[str, str, str], None]]] = {}   # solution name -> callbacks (solution, old version, new version)
-
-
-WRITING = threading.Lock()
-
-
-@contextlib.contextmanager
-def alone(path: Path):
-    """One writer of the store at a time, among the threads of this process and, where the system has file locks, among processes: two writers would each put back a file without the other's output."""
-    try:
-        import fcntl
-    except ImportError:
-        fcntl = None      # type: ignore[assignment]
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with WRITING, open(path.with_suffix(".lock"), "w", encoding="utf-8") as handle:
-        if fcntl is not None:
-            fcntl.flock(handle, fcntl.LOCK_EX)
-        yield
 
 
 def digest(*parts: Any) -> str:
@@ -47,10 +31,15 @@ def digest(*parts: Any) -> str:
 
 def version_of(*objects: Any) -> str:
     """The implementation version: a digest of the source of each module the given implementations (classes or functions) live in."""
-    texts = []
+    texts: List[str] = []
+    seen = set()
     for each in objects:
         try:
-            texts.append(Path(inspect.getsourcefile(each) or "").read_text(encoding="utf-8"))
+            path = inspect.getsourcefile(each) or ""
+            if path in seen:
+                continue
+            texts.append(Path(path).read_text(encoding="utf-8"))
+            seen.add(path)
         except (OSError, TypeError):
             texts.append(repr(each))
     return digest(*texts)[:12]
@@ -58,14 +47,27 @@ def version_of(*objects: Any) -> str:
 
 def store_path(directory: str = "", environ: Optional[Mapping[str, str]] = None) -> Path:
     env = os.environ if environ is None else environ
-    return Path(directory or env.get(STORE_ENV, "") or ".esoi_cache") / STORE_FILE
+    return Path(directory or env.get(STORE_ENV, "") or ".esoi_cache") / STORE
 
 
-def read_store(path: Path) -> Dict[str, Any]:
+def read_entry(path: Path) -> Dict[str, Any]:
     try:
         return json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return {}
+
+
+def read_store(path: Path) -> Dict[str, Any]:
+    """Every kept output, by its key."""
+    return {one.stem: entry for one in sorted(path.glob("*.json")) if (entry := read_entry(one))}
+
+
+def forget_old(path: Path, now: float) -> None:
+    """Remove the outputs kept longer than ``KEPT_DAYS``: they would be worked out again if ever asked for, and without this the folder would only grow."""
+    for one in path.glob("*.json"):
+        with contextlib.suppress(OSError):    # another process removed it first
+            if now - one.stat().st_mtime > KEPT_DAYS * 86400:
+                one.unlink()
 
 
 def lookup(solution_name: str, call_inputs: Any, call_parameters: Any, implementation_version: str, keep: str = "always",
@@ -77,7 +79,7 @@ def lookup(solution_name: str, call_inputs: Any, call_parameters: Any, implement
     miss = {"outputs": None, "reused": False, "produced_by": ""}
     if keep == "never":
         return miss
-    entry = read_store(store_path(directory)).get(digest(solution_name, call_inputs, call_parameters))
+    entry = read_entry(store_path(directory) / f"{digest(solution_name, call_inputs, call_parameters)}.json")
     if not entry or entry["implementation_version"] != implementation_version:
         return miss
     expires = entry.get("expiration")
@@ -92,15 +94,15 @@ def record(solution_name: str, call_inputs: Any, call_parameters: Any, implement
     path = store_path(directory)
     key = digest(solution_name, call_inputs, call_parameters)
     stamp = datetime.datetime.now(datetime.timezone.utc)
-    with alone(path):
-        held = read_store(path)
-        old = held.get(key)
-        held[key] = {"solution": solution_name, "implementation_version": implementation_version, "outputs": outputs,
-                     "recorded": stamp.isoformat(timespec="seconds"),
-                     "expiration": (stamp + datetime.timedelta(days=expiration_days)).isoformat(timespec="seconds") if expiration_days else None}
-        fresh = path.with_suffix(f".{os.getpid()}.tmp")
-        fresh.write_text(json.dumps(held, indent=1, sort_keys=True, ensure_ascii=False), encoding="utf-8")
-        os.replace(fresh, path)      # a reader sees the old file or the new one, never half of one
+    path.mkdir(parents=True, exist_ok=True)
+    old = read_entry(path / f"{key}.json")
+    entry = {"solution": solution_name, "implementation_version": implementation_version, "outputs": outputs, "recorded": stamp.isoformat(timespec="seconds"),
+             "expiration": (stamp + datetime.timedelta(days=expiration_days)).isoformat(timespec="seconds") if expiration_days else None}
+    fresh = path / f"{key}.{os.getpid()}.{threading.get_ident()}.tmp"
+    fresh.write_text(json.dumps(entry, sort_keys=True, ensure_ascii=False), encoding="utf-8")
+    os.replace(fresh, path / f"{key}.json")      # a reader sees the old file or the new one, never half of one
+    if key.startswith("00"):      # now and then, about once in 256 new outputs
+        forget_old(path, stamp.timestamp())
     if old and old["implementation_version"] != implementation_version:
         for tell in DEPENDENTS.get(solution_name, []):
             tell(solution_name, old["implementation_version"], implementation_version)

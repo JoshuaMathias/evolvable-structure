@@ -19,11 +19,18 @@ def capped_reason(config: Config, component: str, impl: str, sample: str) -> str
     return ceiling_reason(config, component, impl, sample, paid, stale_reason)
 
 
+def written_reasons(args: argparse.Namespace) -> tuple:
+    """``(forced, differs)``; one that is not written as it has to be is a ``RunError``."""
+    try:
+        return force_reason(args.force), check_differs(args.differs) if args.differs is not None else ""
+    except ValueError as exc:
+        raise RunError(str(exc)) from exc
+
+
 def guard_findings(config: Config, component: str, impl: str, sample: str, args: argparse.Namespace) -> tuple:
     """``(forced, differs, ceiling reason, public reason, public lines)``; an unreadable flag is a ``RunError``."""
+    forced, differs = written_reasons(args)
     try:
-        forced = force_reason(args.force)
-        differs = check_differs(args.differs) if args.differs is not None else ""
         capped = capped_reason(config, component, impl, sample)
         public, lines = public_reason(config, component, impl)
     except ValueError as exc:

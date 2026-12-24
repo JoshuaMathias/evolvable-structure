@@ -96,6 +96,7 @@ One spreadsheet tab per intent type, so a person can review problems, ideals, so
 | `principle` | generated |
 | `state_description` | generated |
 | `hints_of_measurement` | generated |
+| `doctrine` | generated |
 | `problem_ids` | generated |
 | `solution_ids` | generated |
 | `metric_ids` | generated |

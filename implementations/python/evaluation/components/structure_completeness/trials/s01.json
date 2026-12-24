@@ -3,26 +3,26 @@
  "verdict": "pass",
  "holder": "ai:haiku",
  "commands_run": [
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/esoi-empty-35os44xc next",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure spec show start-where-owner-is --tier 2",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure spec show specify-integrated-self --tier 2",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure spec related start-where-owner-is",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/claude-1002/-home-joshua-hq-stories-spiritual-data-product/fc0ef2e0-99aa-42fe-bbf6-87e96f860add/scratchpad/survey15/w/s01 intent design LIFE --vision \"Live well\" --areas \"Work;Family\"",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/claude-1002/-home-joshua-hq-stories-spiritual-data-product/fc0ef2e0-99aa-42fe-bbf6-87e96f860add/scratchpad/survey15/w/s01 intent design LIFE --vision \"Live well\" --areas \"Work;Family\" --apply",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/claude-1002/-home-joshua-hq-stories-spiritual-data-product/fc0ef2e0-99aa-42fe-bbf6-87e96f860add/scratchpad/survey15/w/s01 next",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/claude-1002/-home-joshua-hq-stories-spiritual-data-product/fc0ef2e0-99aa-42fe-bbf6-87e96f860add/scratchpad/survey15/w/s01b intent add PROJ --vision \"Ship thing\" --apply",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/claude-1002/-home-joshua-hq-stories-spiritual-data-product/fc0ef2e0-99aa-42fe-bbf6-87e96f860add/scratchpad/survey15/w/s01b next proj",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/claude-1002/-home-joshua-hq-stories-spiritual-data-product/fc0ef2e0-99aa-42fe-bbf6-87e96f860add/scratchpad/survey15/w/s01b import proj --from /tmp/claude-1002/-home-joshua-hq-stories-spiritual-data-product/fc0ef2e0-99aa-42fe-bbf6-87e96f860add/scratchpad/survey15/w/plan.md",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/claude-1002/-home-joshua-hq-stories-spiritual-data-product/fc0ef2e0-99aa-42fe-bbf6-87e96f860add/scratchpad/survey15/w/s01b import proj --from /tmp/claude-1002/-home-joshua-hq-stories-spiritual-data-product/fc0ef2e0-99aa-42fe-bbf6-87e96f860add/scratchpad/survey15/w/plan.md --apply",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/claude-1002/-home-joshua-hq-stories-spiritual-data-product/fc0ef2e0-99aa-42fe-bbf6-87e96f860add/scratchpad/survey15/w/s01b next proj"
+  "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/esoi-empty-35os44xc next",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config  spec show start-where-owner-is --tier 2",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config  spec show specify-integrated-self --tier 2",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config  spec related start-where-owner-is",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/trial/scratchpad/survey15/w/s01 intent design LIFE --vision \"Live well\" --areas \"Work;Family\"",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/trial/scratchpad/survey15/w/s01 intent design LIFE --vision \"Live well\" --areas \"Work;Family\" --apply",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/trial/scratchpad/survey15/w/s01 next",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/trial/scratchpad/survey15/w/s01b intent add PROJ --vision \"Ship thing\" --apply",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/trial/scratchpad/survey15/w/s01b next proj",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/trial/scratchpad/survey15/w/s01b import proj --from /tmp/trial/scratchpad/survey15/w/plan.md",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/trial/scratchpad/survey15/w/s01b import proj --from /tmp/trial/scratchpad/survey15/w/plan.md --apply",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/trial/scratchpad/survey15/w/s01b next proj"
  ],
  "checks": [
   {
-   "command": "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config FRESH next",
+   "command": "env PYTHONPATH=implementations/python python3 -m esoi --config FRESH next",
    "expect": "no intent yet: apply Start where the owner is"
   },
   {
-   "command": "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config FRESH intent design LIFE --vision \"Live well\" --areas \"Work;Family\" --apply",
+   "command": "env PYTHONPATH=implementations/python python3 -m esoi --config FRESH intent design LIFE --vision \"Live well\" --areas \"Work;Family\" --apply",
    "expect": "wrote the integrated self life with 2 area(s): Work, Family"
   }
  ],

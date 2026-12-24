@@ -24,12 +24,14 @@ LIVE = {"check_the_structure": "live_checker", "own_every_file": "live_checker",
         "review_tracker": "live_tracker", "check_a_consumer": "live_consumer_check", "know_stale_results": "live_checker",
         "sync_the_skill": "live_skill", "index_projects": "live_index", "specify_from_code": "live_declarations",
         "readable_specs": "live_readme", "promote_the_winner": "live_promote", "assemble_by_name": "live_assembler", "keep_metric_record": "live_record", "behave_by_esoi": "reference_good", "judge_esoi_behaviour": "regex_only", "spec_search": "gated", "public_evidence": "graded",
-        "score_structure_quality": "balanced_static"}
+        "score_structure_quality": "balanced_static", "run_a_solution_flow": "flow_as_function", "run_with_and_without_esoi": "settled_choice", "find_risk_tags": "stated_and_conditions", "apply_risk_tags": "from_the_tag_table",
+        "ground_problems": "recorded_signals", "next_focus": "needs_first"}
 # Graded accuracy metrics: no pass-every-case bar, no broken/ baseline; the selected arm must beat the naive arm instead.
 GRADED = {"solution_consideration": ("network_tiered", "no_knowledge")}
 # Chosen by recorded results this test cannot redo offline: by the balanced score (accuracy with cost and time) of recorded runs, or by paid
 # arms that call a model. Here every free arm listed must score every case, and the cases must load; the ranking is the metric's, in the log.
-RECORDED = {"solution_relevance": ("index_with_links", "lexical_index"), "consideration_verdicts": ()}
+RECORDED = {"solution_relevance": ("index_with_links", "lexical_index"), "consideration_verdicts": (), "structure_completeness": (), "measure_structure_fit": (), "weigh_metric_parts": (),
+            "attention_where_it_matters": (), "would_they_use_it": ()}   # answered by reviewers, each from a perspective of their own: a case nobody has reviewed is an error, never a zero
 # Measured over repositories that are not part of this one (ESOI_GLANCE_ADOPTERS names them): here only the cases this repository can
 # read count, and the arm the measurement selected must pass them while the page-less baseline and the spec-tables-only arm do not.
 LOCAL = {"readme_at_a_glance": ("at_a_glance", ("full_page", "links_page", "readme_at_a_glance.broken.no_readme:build"))}

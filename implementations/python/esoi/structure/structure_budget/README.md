@@ -25,7 +25,7 @@ Part of [Structure Tools](../README.md)
 - **Entry call:** `esoi.run("structure-budget", '.')`
 - **Selected implementation:** **[Written Weighing Rule](SPECS.md#structure-budgetwritten-weighing-rule):** A written rule of judgement, applied by whoever proposes an element of structure: before a rule, a specification or a sub-intent is added, its cost to build and to keep is weighed against what it would prevent or open up before the next highest priority milestone, and it is weighed again at each milestone. A count of the rules and exceptions the structure carries, and how that count has moved, informs the judgement.
 - **Metric:** **[Measure structure return for cost](SPECS.md#metric-for-weigh-structure-against-its-cost):** Ensures a structure returns more to those who contribute to an intent than it costs them on each change.
-  - **Formula:** No formula is written yet
+  - **Formula:** [(measure-structure-cost-against-catches, 1)]
   - **Measured by:**
     - **[Measure structure return for cost](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-structure-cost-against-catches):** Ensures a structure returns more to those who contribute to an intent than it costs them on each change.
 - Implemented by: [`implementations/python/esoi/structure/structure_budget/interface.py`](interface.py)

@@ -5,9 +5,60 @@ import. A configuration file, a database row or an environment variable can then
 or circular need fails when the program starts, and nothing is loaded that nobody vouched for. Why it is built this way is in
 [Depend on other solutions by name](../explanation/cross-dependency-by-name.md).
 
-## Declare the solutions once
+## Write solutions as functions
 
-A solution is a Protocol class declared with `@solution`. Importing it runs nothing. Put the solutions of a package in one module.
+Start here. A solution is a function that says what it takes and returns. An implementation that needs another solution calls it, like any function.
+
+```python
+# mylib/week.py
+from esoi import implementation, solution
+
+@solution("plan-week")
+def plan_week(goals: list) -> list: ...
+
+@solution("coach")
+def coach(goals: list) -> str: ...
+
+@implementation("plan-week", "in-order")
+def in_order(goals):
+    return list(goals)
+
+@implementation("plan-week", "shortest-first")
+def shortest_first(goals):
+    return sorted(goals, key=len)
+
+@implementation("coach", "first-step")
+def first_step(goals):
+    week = plan_week(goals)            # runs whichever implementation of plan-week this system chose
+    return f"Start with {week[0]}."
+```
+
+```python
+from pathlib import Path
+from esoi.runtime.assemble_by_name.interface import Assembler, AssemblyConfig
+
+weeks = Assembler("mylib", Path(__file__).parent, modules=("mylib.week",))
+
+def coach_with(plan):
+    return weeks.assemble(AssemblyConfig(solutions=("coach",), selections={"coach": "first-step", "plan-week": plan}))["coach"]
+
+assert coach_with("in-order")(["write a book", "rest"]) == "Start with write a book."
+assert coach_with("shortest-first")(["write a book", "rest"]) == "Start with rest."
+```
+
+- **The need is read from the call.** `coach` needs `plan-week` because its code calls `plan_week`, also when a helper of the same package makes the
+  call. Nothing is declared a second time, so the two can't disagree. A circle, or a need nothing meets, is refused before anything runs.
+- **A choice holds for everything beneath it.** Two systems with different choices can run side by side.
+- **A solution whose name is decided while running** can't be read from the code. Name it beside the implementation:
+  `@implementation("coach", "any-plan", needs=("plan-week",))`. Left out, it is built when it is reached, from the same system's choices, with a warning.
+- **A thread starts outside the system.** Give it the caller's context: `contextvars.copy_context().run(...)`.
+
+Use a class, as below, only for something that has to stay open between calls, such as a connection. A function takes one as a parameter typed with its
+Protocol, and the assembler hands it over.
+
+## Declare a part that stays open
+
+Such a solution is a Protocol class declared with `@solution`. Importing it runs nothing. Put the solutions of a package in one module.
 
 ```python
 # mylib/solutions.py
@@ -71,8 +122,8 @@ print(*system.reasons, sep="\n")                     # store -> memory (layer: c
   (`parts.names("store")`). Dots and colons are refused so that a name can never be read as an import path; a dotted model name
   such as `gpt-4.1` is data for `options`, or an arm named `gpt-4-1`.
 - A consumer can hand over a ready object: `parts.assemble(config, provided={"store": my_store})`. It must have every method
-  and attribute the solution's Protocol names (presence by name, not signatures, with or without `@runtime_checkable`). A
-  solution declared without a Protocol class cannot be checked, so providing for it is an error.
+  and attribute the solution's Protocol names (presence by name, not signatures, with or without `@runtime_checkable`). For a
+  solution declared as a function, provide a function.
 - Leave a solution out of `selections` and the package default decides: the `selected` cell of the solution's specification (from the
   `records` folder you give the Assembler, or the `esoi_selection.json` beside the package when it is installed).
 - The cascade is: explicit name, the consumer's `selections`, `selection_environ`, then the package default. A name a layer

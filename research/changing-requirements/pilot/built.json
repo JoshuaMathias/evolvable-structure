@@ -1,0 +1,226 @@
+{
+ "reference": {
+  "people": [
+   {
+    "added": 55,
+    "failed": {
+     "earlier": [],
+     "new": []
+    },
+    "files_changed": 0,
+    "lines": 55,
+    "of": 4,
+    "rewritten": 0,
+    "step": 0
+   },
+   {
+    "added": 0,
+    "failed": {
+     "earlier": [],
+     "new": []
+    },
+    "files_changed": 0,
+    "lines": 55,
+    "of": 7,
+    "rewritten": 0,
+    "step": 1
+   },
+   {
+    "added": 0,
+    "failed": {
+     "earlier": [],
+     "new": []
+    },
+    "files_changed": 0,
+    "lines": 55,
+    "of": 11,
+    "rewritten": 0,
+    "step": 2
+   },
+   {
+    "added": 0,
+    "failed": {
+     "earlier": [],
+     "new": []
+    },
+    "files_changed": 0,
+    "lines": 55,
+    "of": 11,
+    "rewritten": 0,
+    "step": 3
+   },
+   {
+    "added": 0,
+    "failed": {
+     "earlier": [],
+     "new": []
+    },
+    "files_changed": 0,
+    "lines": 55,
+    "of": 16,
+    "rewritten": 0,
+    "step": 4
+   },
+   {
+    "added": 0,
+    "failed": {
+     "earlier": [],
+     "new": []
+    },
+    "files_changed": 0,
+    "lines": 55,
+    "of": 18,
+    "rewritten": 0,
+    "step": 5
+   }
+  ],
+  "quotes": [
+   {
+    "added": 29,
+    "failed": {
+     "earlier": [],
+     "new": []
+    },
+    "files_changed": 0,
+    "lines": 29,
+    "of": 5,
+    "rewritten": 0,
+    "step": 0
+   },
+   {
+    "added": 0,
+    "failed": {
+     "earlier": [],
+     "new": []
+    },
+    "files_changed": 0,
+    "lines": 29,
+    "of": 9,
+    "rewritten": 0,
+    "step": 1
+   },
+   {
+    "added": 0,
+    "failed": {
+     "earlier": [],
+     "new": []
+    },
+    "files_changed": 0,
+    "lines": 29,
+    "of": 15,
+    "rewritten": 0,
+    "step": 2
+   },
+   {
+    "added": 0,
+    "failed": {
+     "earlier": [],
+     "new": []
+    },
+    "files_changed": 0,
+    "lines": 29,
+    "of": 22,
+    "rewritten": 0,
+    "step": 3
+   },
+   {
+    "added": 0,
+    "failed": {
+     "earlier": [],
+     "new": []
+    },
+    "files_changed": 0,
+    "lines": 29,
+    "of": 27,
+    "rewritten": 0,
+    "step": 4
+   },
+   {
+    "added": 0,
+    "failed": {
+     "earlier": [],
+     "new": []
+    },
+    "files_changed": 0,
+    "lines": 29,
+    "of": 34,
+    "rewritten": 0,
+    "step": 5
+   }
+  ],
+  "search": [
+   {
+    "added": 36,
+    "failed": {
+     "earlier": [],
+     "new": []
+    },
+    "files_changed": 0,
+    "lines": 36,
+    "of": 4,
+    "rewritten": 0,
+    "step": 0
+   },
+   {
+    "added": 0,
+    "failed": {
+     "earlier": [],
+     "new": []
+    },
+    "files_changed": 0,
+    "lines": 36,
+    "of": 8,
+    "rewritten": 0,
+    "step": 1
+   },
+   {
+    "added": 0,
+    "failed": {
+     "earlier": [],
+     "new": []
+    },
+    "files_changed": 0,
+    "lines": 36,
+    "of": 11,
+    "rewritten": 0,
+    "step": 2
+   },
+   {
+    "added": 0,
+    "failed": {
+     "earlier": [],
+     "new": []
+    },
+    "files_changed": 0,
+    "lines": 36,
+    "of": 14,
+    "rewritten": 0,
+    "step": 3
+   },
+   {
+    "added": 0,
+    "failed": {
+     "earlier": [],
+     "new": []
+    },
+    "files_changed": 0,
+    "lines": 36,
+    "of": 18,
+    "rewritten": 0,
+    "step": 4
+   },
+   {
+    "added": 0,
+    "failed": {
+     "earlier": [],
+     "new": []
+    },
+    "files_changed": 0,
+    "lines": 36,
+    "of": 16,
+    "rewritten": 0,
+    "step": 5
+   }
+  ]
+ }
+}

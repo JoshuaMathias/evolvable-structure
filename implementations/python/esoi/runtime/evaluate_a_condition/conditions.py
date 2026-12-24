@@ -19,6 +19,26 @@ ALLOWED = (ast.Expression, ast.BoolOp, ast.BinOp, ast.UnaryOp, ast.Compare, ast.
 SIZE_LIMIT = 2000   # characters of an expression
 
 
+PART = "part of"   # the evaluator's own name for ``part_of``: it holds a space, so no expression can write it
+
+
+def part_of(held: Any, name: str) -> Any:
+    """One part of an object: the value under ``name`` when the object is a mapping (what a flow's inputs and outputs are), else its attribute."""
+    if isinstance(held, Mapping):
+        if name not in held:
+            raise KeyError(f"the object has no part {name!r}; it has {', '.join(sorted(map(str, held))) or 'none'}")
+        return held[name]
+    return getattr(held, name)
+
+
+class ReadParts(ast.NodeTransformer):
+    """``self.energy`` read through ``part_of``, after the allowlist has passed the expression."""
+
+    def visit_Attribute(self, node: ast.Attribute) -> ast.AST:
+        self.generic_visit(node)
+        return ast.copy_location(ast.Call(ast.Name(PART, ast.Load()), [node.value, ast.Constant(node.attr)], []), node)
+
+
 def findings_of(expression: str, bound: Mapping[str, Any]) -> tuple:
     """``(tree or None, names read, findings)``: the static check, run before anything is evaluated."""
     if len(expression) > SIZE_LIMIT:
@@ -54,7 +74,8 @@ def evaluate(expression: str, values: Mapping[str, Any]) -> Dict[str, Any]:
     if found or tree is None:
         return {"result": None, "names_read": read, "findings": found}
     try:
-        result = eval(compile(tree, "<condition>", "eval"), {"__builtins__": {}, **PURE}, dict(values))   # the AST allowlist above is what makes this safe to run
+        ready = ast.fix_missing_locations(ReadParts().visit(tree))
+        result = eval(compile(ready, "<condition>", "eval"), {"__builtins__": {}, **PURE, PART: part_of}, dict(values))   # the AST allowlist above is what makes this safe to run
     except Exception as error:   # a value of the wrong kind: a finding, not a crash
         return {"result": None, "names_read": read, "findings": [f"{type(error).__name__}: {error}"]}
     return {"result": result, "names_read": read, "findings": []}

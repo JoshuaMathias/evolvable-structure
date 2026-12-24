@@ -208,6 +208,10 @@ def test_s12_an_implementation_must_be_live_or_say_it_is_an_alternative(cfg):
     assert any(line.startswith("S12") and "odd.py" in line for line in check.check(cfg))
     odd.write_text('"""ALTERNATIVE: a rival."""\n')
     assert not any(line.startswith("S12") for line in check.check(cfg))
+    odd.write_text('"""The live arm under another setting."""\nfrom greet_a_person.impls.live import build\n')
+    assert not any(line.startswith("S12") for line in check.check(cfg))
+    odd.write_text('"""Built on itself."""\nfrom greet_a_person.impls.odd import build\n')
+    assert any(line.startswith("S12") for line in check.check(cfg))
 
 
 def test_s12_exempts_the_measured_arm_when_its_record_is_a_baseline(cfg):

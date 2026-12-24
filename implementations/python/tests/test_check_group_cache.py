@@ -38,7 +38,7 @@ def test_every_builtin_group_declares_what_it_reads_or_runs_always():
     for group in rules.BUILTIN:
         assert group.reads is None or set(group.reads) <= set(group_cache.KINDS), group.summaries
     always = {group_cache.group_name(g) for g in rules.BUILTIN if g.reads is None}
-    assert len(always) == 3   # hierarchy, foundation and adoption read outside the repository
+    assert always == {"S35", "S47", "S53", "S70", "S74", "S76"}   # hierarchy, foundation and adoption read outside the repository, two read today's date, and one reads the tag table
 
 
 def test_a_second_run_with_no_change_reuses_every_cacheable_group(project):

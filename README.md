@@ -4,6 +4,10 @@ ESOI is a design framework for pragmatic understanding. It ensures every aspect 
 
 The same specifications (problems, ideals, solutions, implementations, metrics) work for code, business, and life.
 
+In plain words: say what you want and what gets in the way, write down at least two ways to do it, try them on the same examples, keep the one that did better, and be able to swap it later without redoing the rest.
+
+**Not a programmer?** You need no code and nothing to install: [Apply ESOI by hand](docs/how-to/apply-by-hand.md) starts with seven lines on paper. **Too much to do?** [Choose what comes first](docs/how-to/choose-what-comes-first.md) takes fifteen minutes. **Deciding whether to use it?** Read [what is shown so far, and what isn't](docs/explanation/what-is-esoi.md), and [how to stop](docs/how-to/stop-using-esoi.md). In short: thirty AI skeptics, each with a case of their own, tried it on 24 December 2026, and none would yet choose it over their usual way; seven would try it on something small.
+
 ![ESOI at a glance: an intent holds a problem, an ideal, a solution, its implementations and the metric that picks the best one](docs/assets/esoi-structure.svg)
 
 # Quick Start
@@ -15,31 +19,48 @@ Install the skill in Claude Code, so your AI agent applies the principles (other
 /plugin install evolvable-structure@esoi
 ```
 
+Once installed, your agent may use it in most of its work and not only when you ask. [Install the skill](docs/how-to/install-the-skill.md) says how to limit or remove it.
+
 Install the latest `esoi` Python package:
 
 ```bash
 pip install esoi
 ```
 
-Declare a solution and one implementation beside its code:
+Start a project with a small example to run and change, in a new folder:
+
+```bash
+esoi init                                       # your own project without the example: esoi init --no-example
+git init && git add . && git commit -m Start    # so a result can name the code it measured
+```
+
+It declares a solution and two implementations beside their code, like this:
 
 ```python
 from esoi import implementation, solution
 
-@solution("greet-a-person", kind="event", entry="greet", example="Ada")   # the interface
-def greet(name: str) -> str: ...
+@solution("greet-a-person")                   # the interface: what others call
+def greet(name: str) -> str:
+    """Greet one person by name in plain text."""
 
-@implementation("greet-a-person", "plain")                                # one implementation, beside its code
+@implementation("greet-a-person", "plain")    # one way to do it
 def plain(name: str) -> str:
     return f"Hello, {name}!"
+
+@implementation("greet-a-person", "greet")    # another
+def standard_greeting(name: str) -> str:
+    return f"Hello, {' '.join(name.split()).title()}!"
+
+greet("Ada", using="plain")                   # one call by name; in a project, greet("Ada") runs the selected one
 ```
 
-Measure, select and pin the best implementation:
+Measure both on the same cases, and let the better one be used:
 
 ```bash
-esoi run greet_a_person --impl plain --record   # measure each implementation on the same cases
-esoi select --promote                           # make the measured leader the default
-esoi lock                                       # pin it
+esoi run greet_a_person --impl plain --record    # 2 of 5 cases pass
+esoi run greet_a_person --impl greet --record    # 5 of 5
+esoi select --promote                            # everything that calls it now gets `greet`, and it says how sure that is
+esoi next                                        # one question at a time, for a project of your own
 ```
 
 ## One call for any solution or intent
@@ -61,8 +82,8 @@ Run any solution or intent by its id from a Python session:
 1. **[What ESOI is](https://github.com/JoshuaMathias/evolvable-structure/wiki/What-ESOI-is)**: The idea in five minutes.
 2. **[The ESOI steps](https://github.com/JoshuaMathias/evolvable-structure/wiki/The-ESOI-steps)**: What to do, in order,
    from your purpose to choosing by a measurement.
-3. **[Apply ESOI by hand](https://github.com/JoshuaMathias/evolvable-structure/wiki/Apply-ESOI-by-hand)**: A first pass
-   in about an hour, with fill-in templates and no tools.
+3. **[Apply ESOI by hand](https://github.com/JoshuaMathias/evolvable-structure/wiki/Apply-ESOI-by-hand)**: Seven lines
+   in ten minutes, then fill-in templates if you want more; no tools.
 4. **[The order of building with structure](https://github.com/JoshuaMathias/evolvable-structure/wiki/The-order-of-building-with-structure)**: The whole
    sequence from the hierarchy and vision statements to the loop of continual improvement.
 5. **[Code quality is structure quality](https://github.com/JoshuaMathias/evolvable-structure/wiki/Code-quality-is-structure-quality)**: one balanced
@@ -78,45 +99,26 @@ download or with `esoi`.
 
 ## Check, measure and select with Python
 
-Install the package, scaffold a small passing example repository, and check it:
+`esoi check` runs every structural rule. In a new project it lists only what is still to write, which isn't an error; use `esoi check --strict` where it should be one, such as in CI.
 
-```bash
-pip install esoi
-esoi init            # scaffold a small example repository that already passes (its specifications are in esoi/)
-esoi check           # run every structural rule
-```
-
-The graceful path: declare once where the code is, call, measure, promote. Declare the interface and an alternative, then call it:
-
-```python
-from esoi import implementation, solution
-
-@solution("greet-a-person")                  # declare: the interface
-def greet(name: str) -> str: ...
-
-@implementation("greet-a-person", "plain")   # declare: an alternative, beside its code
-def plain(name: str) -> str:
-    return f"Hello, {name}!"
-
-greet("Ada")                                 # call: runs the project default (the specifications' "selected")
-greet("Ada", using="plain")                  # or by name for one call; `with override(...)` for a block
-```
-
-Sync the specifications, measure the implementation and promote the winner:
-
-```bash
-esoi specs sync                                # the specifications follow your declaration
-esoi run greet_a_person --impl plain --record    # measure it beside the others
-esoi select --promote                            # promote the winner of its own metric (or print the proposal)
-```
+In your own code: declare the interface and its implementations as above, call the interface like any function, or name an implementation for one call with `greet("Ada", using="plain")`. Then `esoi specs sync` writes the specifications that follow from the declaration.
 
 Every folder that holds specifications also has a generated `SPECS.md`: each specification as a page with links to the specifications it connects to. Edit a field there
 (on GitHub or locally), run `esoi specs apply`, and the change is written into the CSV file; `esoi check` reports an edit not yet applied. Find any
 specification with `esoi specs where ID`. See [Edit the specifications where you work](docs/explanation/edit-the-specs-where-you-work.md).
 
+Say in what order an intent's solutions run with a flow, a plain function whose drawing is made from what it runs:
+
+```bash
+esoi flow new INTENT                             # write a starter flow in flow.py, for you to change
+esoi run-flow INTENT --diagram                   # draw it; without --diagram it lists the steps, with --apply it runs them
+```
+
+How to write the code itself, so every part can be replaced without its callers noticing: [Write code that can keep improving](docs/how-to/write-code-that-can-keep-improving.md).
+
 The selection table is the advanced layer underneath, for a project that wants every choice as data.
 
-More in [Apply ESOI with the Python tools](https://github.com/JoshuaMathias/evolvable-structure/wiki/Apply-ESOI-with-the-Python-tools)
+More in [Apply ESOI with the Python tools](https://github.com/JoshuaMathias/evolvable-structure/wiki/Apply-ESOI-with-the-Python-tools),
 [Declare, call, measure, promote](docs/explanation/graceful-selection.md) and [the package's README](implementations/python/README.md). When one solution needs another, see [Assemble the parts of a program by name](docs/how-to/assemble-by-name.md) and [what belongs in the library and what in an application](docs/explanation/what-belongs-where.md). It needs Python 3.11 or later and has no dependencies in
 its core; Google Sheets sync is an optional extra (`esoi[sheets]`).
 

@@ -20,3 +20,4 @@ Kinds and the dict an implementation returns:
         -> {"files": [...], "text_only": bool (every remaining finding is a field only a person can write, or the first recorded run),
             "valid": bool (the module compiles and cases.json parses), "refused": bool (a second create is refused)}
 An implementation module in ``impls/`` exposes ``build(meter) -> specify``. No implementation here calls a model.
+"""

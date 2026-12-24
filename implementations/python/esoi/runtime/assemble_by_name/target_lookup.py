@@ -40,11 +40,21 @@ def locate(assembler: Any, target: str) -> Target:
 
 
 def declared(assembler: Any, solution_id: str) -> Optional[selection_registry.Entry]:
+    """The declaration of a solution's interface: from the modules already imported, else from those its specifications name, so a new solution needs no registering."""
     for one in assembler.chain():
-        found = selection_registry.REGISTRY.get((one.scope, solution_id))
-        if found is not None and found.interface is not None:
+        if found := with_interface(one, solution_id):
             return found
+        for module in dict.fromkeys(module for (sid, _), module in one.packaged().modules.items() if sid == solution_id and module):
+            one.import_arm(module)
+            one.seal()
+            if found := with_interface(one, solution_id):
+                return found
     return None
+
+
+def with_interface(one: Any, solution_id: str) -> Optional[selection_registry.Entry]:
+    found = selection_registry.REGISTRY.get((one.scope, solution_id))
+    return found if found is not None and found.interface is not None else None
 
 
 def solution_of(assembler: Any, interface: Any) -> str:

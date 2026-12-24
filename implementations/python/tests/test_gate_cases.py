@@ -25,7 +25,8 @@ def make(tmp_path, name, cases):
 
 
 def case(cid, n, ok=True, gate=False):
-    return f'{{"id": "{cid}", "kind": "k", "args": {{"n": {n}}}, "expect": {{"eq": {{"n": {n if ok else n + 1}}}}}{", \"gate\": true" if gate else ""}}}'
+    gated = ', "gate": true' if gate else ""
+    return f'{{"id": "{cid}", "kind": "k", "args": {{"n": {n}}}, "expect": {{"eq": {{"n": {n if ok else n + 1}}}}}{gated}}}'
 
 
 def run(tmp_path, name, cases, extra=()):

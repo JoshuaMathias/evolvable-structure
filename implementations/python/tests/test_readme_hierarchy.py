@@ -50,7 +50,7 @@ def test_a_leaf_solution_page_has_its_implementations_and_no_children_and_does_n
 
 def test_every_page_has_a_breadcrumb_with_links_to_each_ancestor_and_a_leaf_names_its_immediate_parent(cfg):
     after, loaded, pages, root_leaf, voices, leaf = hierarchy(cfg)
-    assert "Breadcrumb: [Top](../../../esoi/README.md) > [Voices](../README.md) > Project structure\n" in pages[leaf / "README.md"]
+    assert "Breadcrumb: [Top](../../../esoi/README.md) > [Voices](../README.md) > Check the project structure\n" in pages[leaf / "README.md"]
     assert "Part of [Voices](../README.md)" in pages[leaf / "README.md"]
     assert "Breadcrumb: [Top](../../esoi/README.md) > Voices\n" in pages[voices / "README.md"]
     assert "Breadcrumb: Top\n" in pages[after.structure / "README.md"]

@@ -8,7 +8,7 @@ alternatives, measured like any other (the ``staleness_precision`` component):
 * ``component_paths``: only the files the arm's solution and implementation own in the ownership map (``components.csv`` path
   globs mapped to solutions, the implementation specifications' files, the beside-code folder of a solution whose code is alone in it,
   the component's evaluation folder and the fixtures shared by all of them). A file of ``code_paths`` that no component owns
-  counts for every arm (never silently fresh). A component with no ownership entry falls back to ``repo_wide``.
+  counts for every arm (never silently fresh). A data file outside ``code_paths`` counts for the solutions of the components that list it (``data_of``). A component with no ownership entry falls back to ``repo_wide``.
 * ``import_closure``: a result goes stale only when the arm's OWN code changes. For a Python arm that is its implementation
   module (the wrapper in ``impls/`` or the file its specification names) and the helper code it imports, transitively, found by reading
   the source (no execution), that belongs to no implementation of any solution and that no other implementation's closure imports
@@ -35,6 +35,7 @@ from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.tables import once_per_snapshot
 from esoi.runtime.implementation_selection.declare import implementation, solution
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.stale_scope import judge, scope_for
+from esoi.optimization.when_metrics_are_run.know_what_a_result_measures import ownership_index
 
 
 def measured_paths(config: Config) -> List[str]:
@@ -54,7 +55,13 @@ def changed_files_of(config: Config, sha: str, until: str) -> Optional[List[str]
     base = sha.removesuffix("-dirty")
     done = subprocess.run(["git", "diff", "--name-only", "--no-renames", base, *([until] if until else []), "--", *measured_paths(config)],
                           cwd=config.root, capture_output=True, text=True)
-    return [p for p in done.stdout.split("\n") if p] if done.returncode == 0 else None
+    if done.returncode:
+        return None
+    found = [p for p in done.stdout.split("\n") if p]
+    if ownership_index.data_patterns(config):   # a file a component lists for its solutions counts wherever it is kept
+        whole = subprocess.run(["git", "diff", "--name-only", "--no-renames", base, *([until] if until else []), "--"], cwd=config.root, capture_output=True, text=True)
+        found += [p for p in whole.stdout.split("\n") if p and p not in found and ownership_index.data_of(config, p)]
+    return found
 
 
 def code_without_prose(text: str) -> Optional[str]:
@@ -114,10 +121,11 @@ def explain(config: Config, component: str, impl: str, sha: str, rule: Optional[
 
 
 def dirty_counts(config: Config, component: str, impl: str) -> bool:
-    """Whether uncommitted tracked changes touch what the arm measures (the ``-dirty`` mark of a recorded row)."""
-    done = subprocess.run(["git", "diff", "--name-only", "--no-renames", "HEAD", "--", *measured_paths(config)],
-                          cwd=config.root, capture_output=True, text=True)
-    paths = [p for p in done.stdout.split("\n") if p]
+    """Whether uncommitted changes touch what the arm measures (the ``-dirty`` mark of a recorded row). A new file git does not hold yet counts: no commit has its code."""
+    asked = (["diff", "--name-only", "--no-renames", "HEAD"], ["ls-files", "--others", "--exclude-standard"])
+    paths = [p for words in asked for p in subprocess.run(["git", *words, "--", *measured_paths(config)], cwd=config.root, capture_output=True, text=True).stdout.split("\n") if p]
+    if ownership_index.data_patterns(config):
+        paths += [p for words in asked for p in subprocess.run(["git", *words], cwd=config.root, capture_output=True, text=True).stdout.split("\n") if p and ownership_index.data_of(config, p)]
     if not paths:
         return False
     scope = scope_for(config, component, impl)

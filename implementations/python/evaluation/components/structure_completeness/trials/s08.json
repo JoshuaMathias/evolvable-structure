@@ -3,22 +3,22 @@
  "verdict": "pass",
  "holder": "ai:haiku",
  "commands_run": [
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure next apply-framework --prompt \"I want to learn to sail on weekends\"",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure spec show find-applicable-solution --tier 2",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure find 'I want to learn to sail on weekends'",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure find 'sailing boat lessons'",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure specs add esoi solution \"I want to learn to sail on weekends\"",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/claude-1002/-home-joshua-hq-stories-spiritual-data-product/fc0ef2e0-99aa-42fe-bbf6-87e96f860add/scratchpad/survey15/w/s08 specs add fixture solution \"I want to learn to sail on weekends\" --apply",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/claude-1002/-home-joshua-hq-stories-spiritual-data-product/fc0ef2e0-99aa-42fe-bbf6-87e96f860add/scratchpad/survey15/w/s08 next i-want-to-learn-to-sail-on-weekends",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/claude-1002/-home-joshua-hq-stories-spiritual-data-product/fc0ef2e0-99aa-42fe-bbf6-87e96f860add/scratchpad/survey15/w/s08 specs show i-want-to-learn-to-sail-on-weekends"
+  "env PYTHONPATH=implementations/python python3 -m esoi --config  next apply-framework --prompt \"I want to learn to sail on weekends\"",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config  spec show find-applicable-solution --tier 2",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config  find 'I want to learn to sail on weekends'",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config  find 'sailing boat lessons'",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config  specs add esoi solution \"I want to learn to sail on weekends\"",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/trial/scratchpad/survey15/w/s08 specs add fixture solution \"I want to learn to sail on weekends\" --apply",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/trial/scratchpad/survey15/w/s08 next i-want-to-learn-to-sail-on-weekends",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/trial/scratchpad/survey15/w/s08 specs show i-want-to-learn-to-sail-on-weekends"
  ],
  "checks": [
   {
-   "command": "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config FRESH find 'I want to learn to sail on weekends'",
+   "command": "env PYTHONPATH=implementations/python python3 -m esoi --config FRESH find 'I want to learn to sail on weekends'",
    "expect": "no solution of this project does this yet"
   },
   {
-   "command": "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config FRESH specs add esoi solution \"I want to learn to sail on weekends\"",
+   "command": "env PYTHONPATH=implementations/python python3 -m esoi --config FRESH specs add esoi solution \"I want to learn to sail on weekends\"",
    "expect": "would add (add --apply to write) solution i-want-to-learn-to-sail-on-weekends to esoi"
   }
  ],

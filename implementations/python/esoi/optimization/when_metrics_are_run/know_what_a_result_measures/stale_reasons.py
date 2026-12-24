@@ -7,6 +7,7 @@ from typing import Dict, Optional
 
 from esoi.structure.intent_registry.interface import digest, for_component
 from esoi.optimization.leaderboard.case_identity import cases_digest
+from esoi.optimization.leaderboard.noted_by_hand import is_noted
 from esoi.optimization.leaderboard.results_log import is_partial, per_case_rows
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures import builds_on
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.code_changed import code_changed_reason
@@ -67,6 +68,8 @@ def stale_reason(config: Config, component: str, row: Optional[Dict[str, str]], 
     measured code, in this repository or in another one named by ``code_paths``, has changed since its commit."""
     if row is None:
         return "it has no recorded result"
+    if is_noted(row):   # a person saw it happen: no code or case file can change under it (its metric's expiration still can pass)
+        return ""
     from esoi.structure.intent_registry.tables import once_per_snapshot
     return once_per_snapshot(("stale_reason", str(config.root), component, strict, tuple(sorted(row.items()))),
                              lambda: worked_out_reason(config, component, row, strict))

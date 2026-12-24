@@ -24,6 +24,7 @@ INDEXES: Dict[str, Tuple[tuple, "Index"]] = {}
 class Index:
     """The ownership map of one repository as the stale rules read it."""
     components: List[Tuple[str, List[re.Pattern], Set[str]]] = field(default_factory=list)   # (id, path patterns, solution ids)
+    data: List[Tuple[re.Pattern, str]] = field(default_factory=list)   # (path pattern, component id) of what components with a solution list outside the measured code
     solutions: List[Dict[str, str]] = field(default_factory=list)
     implementations: List[Dict[str, str]] = field(default_factory=list)
     selected: str = ""
@@ -65,6 +66,26 @@ def signature(config: Config) -> tuple:
     return tuple(found)
 
 
+NOT_DATA = ("docs", "tests", "evaluation", "examples", "project")   # layers whose files an implementation doesn't read to answer
+
+
+def inside_measured(config: Config, path: str) -> bool:
+    """Whether a path or glob lies in a folder of ``code_paths``, in the evaluation folder or in the specifications' own folder, all of which are judged elsewhere."""
+    held = [p.rstrip("/") for p in [*config.code_paths, config.evaluation_dir, config.structure_dir] if p and not p.startswith(":(")]
+    return any(p == "." or path == p or path.startswith(p + "/") for p in held)
+
+
+def data_patterns(config: Config) -> List[Tuple[re.Pattern, str]]:
+    return index_of(config).data
+
+
+def data_of(config: Config, path: str) -> List[str]:
+    """The components that list a data file kept outside the measured code for one of their solutions; empty for a page, a test and any other file."""
+    if not path.strip() or inside_measured(config, path) or path.endswith(".md"):
+        return []
+    return [cid for pattern, cid in data_patterns(config) if pattern.match(path)]
+
+
 def index_of(config: Config) -> Index:
     """The ownership map, read once per state of the specifications."""
     from esoi.structure.intent_registry.registry import load
@@ -77,6 +98,8 @@ def index_of(config: Config) -> Index:
     for row in registry.components:
         patterns = [glob_pattern(p) for p in cells(row.get("path", ""))]
         found.components.append((row.get("component_id", ""), patterns, set(cells(row.get("solutions", "")))))
+        if cells(row.get("solutions", "")) and (row.get("layer") or "").strip() not in NOT_DATA:
+            found.data += [(glob_pattern(p), row.get("component_id", "")) for p in cells(row.get("path", "")) if not inside_measured(config, p)]
     for row in found.solutions:
         if row.get("solution_id") == SOLUTION_ID:
             found.selected = normal(row.get("selected", ""))

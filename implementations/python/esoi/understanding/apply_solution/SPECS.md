@@ -8,7 +8,7 @@
 
 ### apply-solution
 
-<!-- esoi-base: name=23a505c9 approach=9ebc75c4 purpose=98bda3ea description=6ec8311b out_of_scope=9af9b1c0 measures_of_success=caba458b milestones=90ac1b90 inputs=cd73139d outputs=6bfd9e2e usage_notes=685d1b01 application_question=bb1bcc59 problem_ids=8e2ffc27 ideal_ids=6170bc12 metric_ids=d408b402 interface_name=d301a8d0 implementations=55791829 selected=3e2a3193 authoritative_metric_id=d408b402 milestones_sentence=1a0364c3 -->
+<!-- esoi-base: name=23a505c9 approach=9ebc75c4 purpose=98bda3ea description=6ec8311b out_of_scope=9af9b1c0 measures_of_success=caba458b milestones=90ac1b90 inputs=cd73139d outputs=6bfd9e2e usage_notes=685d1b01 application_question=bb1bcc59 problem_ids=8e2ffc27 ideal_ids=6170bc12 metric_ids=d408b402 interface_name=d301a8d0 implementations=55791829 selected=3e2a3193 authoritative_metric_id=d408b402 milestones_sentence=1a0364c3 specializes=06474cab -->
 
 > Chosen now: [Applied Row Read Through to Its Origin](#apply-solutionapplied-row) (it is the one selected).
 
@@ -50,11 +50,13 @@
 
 **Implementations:**
 - [applied-row](#apply-solutionapplied-row) (Applied Row Read Through to Its Origin)
-- [copy-into-intent](#apply-solutioncopy-into-intent) (Copy the Solution Into the Intent)
+- [copy-into-intent](#apply-solutioncopy-into-intent) (Copied Solution in the Intent)
 
 **Selected:** [applied-row](#apply-solutionapplied-row) (Applied Row Read Through to Its Origin)
 
 **Authoritative metric id:** [metric-apply-solution](#metric-for-apply-a-solution-to-an-intent)
+
+**Specializes:** evolve-python-code
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -88,9 +90,9 @@
 
 ### apply-solution:copy-into-intent
 
-<!-- esoi-base: name=039a7c84 description=dedc0e22 advantages=11c2a540 disadvantages=06b79c31 solution_id=8f928627 baseline=f24b5ea5 -->
+<!-- esoi-base: name=82eb9df1 description=dedc0e22 advantages=11c2a540 disadvantages=06b79c31 solution_id=8f928627 baseline=f24b5ea5 -->
 
-**Name:** Copy the Solution Into the Intent
+**Name:** Copied Solution in the Intent
 
 **Description:** The intent receives a copy of the solution's fields and edits them to fit, so it holds its own definition of the solution.
 

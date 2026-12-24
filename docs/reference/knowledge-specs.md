@@ -48,11 +48,17 @@ The comment holds the id of the item's row, so editing the claim, the kind or th
 (`k-<solution id>-<n>`), and a bullet taken away is unlinked from the solution (the row stays, for other solutions and for history).
 See [the specs page](specs-page.md).
 
+An item added with `--solution ID` is listed in that solution's `knowledge` cell, so its page shows it after `esoi check --write-docs`. When the cell still holds free text the page shows only that, and
+`esoi knowledge migrate --apply` turns the text into items beside the others.
+
+A claim of kind `evidence` needs a source someone else can look up: a result, an address, a file or a recorded mistake, or at least a named person's words. With any other source the command adds it and
+remarks on it. ESOI does not check whether a claim is true.
+
 ## Commands
 
 ```bash
 esoi knowledge add --apply --solution cards-from-files --kind lesson --claim "A card per file is an index, not a card set." --source "mistake:M-12" [--perspective "..."] [--context "..."]
-esoi knowledge list --solution cards-from-files
+esoi knowledge list --solution cards-from-files    # `list` is what it does when you name no action
 esoi knowledge migrate            # dry run: the items each free-text Knowledge cell holds
 esoi knowledge migrate --apply    # write the rows and leave each cell as their ids
 esoi knowledge cards --solution cards-from-files   # the stable part as a managed card and each item as a card, as JSON

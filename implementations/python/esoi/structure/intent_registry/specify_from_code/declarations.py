@@ -9,16 +9,19 @@ instead of asking for a second copy:
 * ``drift`` reports what the code declares and the specifications lack (rule S30), so a new alternative cannot ship unrecorded;
 * ``sync`` writes the missing rows, filling only what the code knows (the id, the file, the signature as the solution's
   parameters and outputs, the docstring as its purpose) and never overwriting a cell a person wrote. The text only a
-  person can write stays empty, and ``esoi check`` names it.
+  person can write stays empty, and ``esoi check`` names it. Where several implementations are declared and nothing is
+  selected, it selects the one that ran before (``ran_before``), so adding an alternative never breaks the callers;
+  ``drift`` fails while nothing is.
 """
 from __future__ import annotations
 
 import ast
+import subprocess
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-from esoi.structure.intent_registry import artifacts, intents
+from esoi.structure.intent_registry import artifacts, intents, lost_files
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.parsed_source import nodes_of, tree_of
 from esoi.structure.intent_registry.specs import TEMPLATE_DATA, fields, load_template
@@ -239,7 +242,49 @@ def drift(config: Config, registry: Registry, declared: Declared) -> List[str]:
                        "(`esoi specs sync` writes it)")
     for (sid, name), decl in sorted(declared.implementations.items()):
         bad += implementation_drift(decl, sid, name, spec_rows, solutions, declared)
+    for sid, names in unselected(config, registry, declared).items():
+        bad.append(f"S30 {sid}: nothing is selected and the code declares {len(names)} implementations ({', '.join(names)}), so a call of it can't know which to run and fails; "
+                   f"`esoi specs sync` selects the one that ran before, and `esoi specs set {sid} selected NAME --by person` the one you name")
     return bad
+
+
+def unselected(config: Config, registry: Registry, declared: Declared) -> Dict[str, List[str]]:
+    """``{solution: its declared implementations}`` for each solution the code declares with several implementations while nothing says which one a call runs."""
+    if config.selection_table:   # an older table in the code chooses
+        return {}
+    out: Dict[str, List[str]] = {}
+    for row in registry.every_solution():
+        sid = row.get("solution_id", "")
+        names = [name for solution, name in declared.implementations if solution == sid]
+        if sid in declared.solutions and len(names) > 1 and not (row.get("selected") or "").strip() and not config.selection_choices.get(sid):
+            out[sid] = sorted(names)
+    return out
+
+
+def declared_at_last_commit(config: Config, sid: str, declared: Declared) -> List[str]:
+    """The implementations of a solution that its files declared at the last commit; none without version control."""
+    then = Declared()
+    for rel in sorted({d.file for (s, _), d in declared.implementations.items() if s == sid}):
+        try:
+            done = subprocess.run(["git", "show", f"HEAD:./{rel}"], cwd=config.root, capture_output=True)
+        except OSError:
+            return []
+        if done.returncode == 0:
+            scan_file(rel, done.stdout.decode("utf-8", errors="replace"), then)
+    return [name for s, name in then.implementations if s == sid]
+
+
+def ran_before(config: Config, sid: str, names: List[str], registry: Registry, declared: Declared) -> Tuple[str, str]:
+    """``(the implementation to keep running, how that is known)`` when several are declared and none is selected: a call runs the only one there is, so it is the only one the
+    specifications had, else the only one the last commit had. When neither tells, it is the one the code declares first."""
+    recorded = [r.get("implementation_id", "").split(":", 1)[-1] for r in registry.implementations if r.get("solution_id") == sid]
+    for found, how in ((recorded, "the only one recorded before"), (declared_at_last_commit(config, sid, declared), "the only one at the last commit")):
+        kept = [name for name in names if name in found]
+        if len(kept) == 1:
+            return kept[0], how
+    home = declared.solutions[sid].file if sid in declared.solutions else ""
+    first = min(names, key=lambda name: ((d := declared.implementations[(sid, name)]).file != home, d.file, d.line))
+    return first, "the one the code declares first, because nothing says which ran before"
 
 
 def intent_folder(config: Config, intent_id: Optional[str]) -> Path:
@@ -253,11 +298,14 @@ def intent_folder(config: Config, intent_id: Optional[str]) -> Path:
 
 def table_rows(folder: Path, name: str, key: str, template: Dict[str, List[Dict[str, str]]], entity: str):
     path = folder / name
-    if path.is_file():
-        return read_header(path), read_csv(path)
-    extra = {"implementation": ["sub_intent", "uses_solution_ids"]}.get(entity, [])
-    columns = [key] + fields(template, entity, True) + extra
-    return columns, []
+    needed = ["solution_id"] if entity == "implementation" else []   # an implementation always says whose it is, also in a file that began as only a header
+    if path.is_file() and (header := read_header(path)):
+        return header + [c for c in needed if c not in header], read_csv(path)
+    from esoi.structure.intent_registry.specs_edit import LINK_COLUMNS
+    extra = ["sub_intent", "uses_solution_ids"] if entity == "implementation" else LINK_COLUMNS.get(entity, [])
+    columns = [key] + fields(template, entity, True)
+    columns += [c for c in extra if c not in columns]   # without its links a specification would name what does not name it back
+    return columns + [c for c in needed if c not in columns], []
 
 
 def blank(columns: List[str], **given: str) -> Dict[str, str]:
@@ -309,7 +357,7 @@ def add_solution(config: Config, default: Path, tables: HeldTables, sid: str, de
     t = tables.of(code_home(config, default, decl.file))
     row = blank(t["sc"], solution_id=sid, name=title(decl.name or sid), purpose=decl.purpose,
                 parameters=decl.parameters, outputs=decl.outputs, interface_name=decl.port, implementations=";".join(names),
-                selected=names[0] if len(names) == 1 else "")
+                selected=names[0] if len(names) == 1 else "")   # with several, `keep_running` selects
     t["sr"].append(row)
     t["changed"] = True
     return f"solutions.csv: add {sid} (from {decl.file}:{decl.line})"
@@ -345,13 +393,45 @@ def list_in_solution(config: Config, default: Path, tables: HeldTables, sid: str
     return []
 
 
+def keep_running(config: Config, default: Path, tables: HeldTables, sid: str, registry: Registry, declared: Declared) -> List[str]:
+    """Select what a call ran before, when several implementations are declared and nothing is selected."""
+    names = sorted(name for solution, name in declared.implementations if solution == sid)
+    tables.of(holder(config, default, "solutions.csv", "solution_id", sid))   # read, unless it was added just now
+    t, row = next(((held, r) for held in tables.held.values() for r in held["sr"] if r.get("solution_id") == sid), (None, None))
+    if row is None or (row.get("selected") or "").strip():
+        return []
+    t["sc"] += [] if "selected" in t["sc"] else ["selected"]
+    row["selected"], how = ran_before(config, sid, names, registry, declared)
+    t["changed"] = True
+    others = [name for name in names if name != row["selected"]]
+    return [f"solutions.csv: select {row['selected']} for {sid} ({how}), so its callers go on as before; to use another: `esoi specs set {sid} selected {others[0]} --by person`"]
+
+
+def selected_but_gone(registry: Registry, declared: Declared) -> List[str]:
+    """A line for each solution whose selected implementation its code no longer declares, such as after a rename, with the command that selects another."""
+    out: List[str] = []
+    for row in registry.every_solution():
+        sid, selected = row.get("solution_id", ""), (row.get("selected") or "").strip()
+        there = {name: decl.file for (solution, name), decl in declared.implementations.items() if solution == sid}
+        spec = next((r for r in registry.implementations if r.get("implementation_id") == f"{sid}:{selected}"), {})
+        if selected and there and selected not in there and set(ids(spec.get("artifacts", ""))) & set(there.values()):
+            out.append(f"{sid}: {selected!r} is selected but the code no longer declares it, so a call fails; select another with `esoi specs set {sid} selected {sorted(there)[0]} --by person`"
+                       + (f" (declared: {', '.join(sorted(there))})" if len(there) > 1 else ""))
+    return out
+
+
 def sync(config: Config, registry: Registry, declared: Declared, intent_id: Optional[str] = None,
-         apply: bool = True) -> List[str]:
+         apply: bool = True, start_over: bool = False) -> List[str]:
     """Write the solution rows and implementation specifications the code declares and the specifications lack, into the folder of
     ``intent_id`` (default the top intent), or beside the code when the specifications are kept there (each new row goes to the nearest
     folder beside the declaring file). Only cells the code knows are filled; a cell with text is never touched. A row that
     already exists is completed in the folder that holds it. Returns what changed, one line each (and writes nothing when
-    ``apply`` is false)."""
+    ``apply`` is false). Raises ``ValueError`` when a specification file is gone while others still name its rows, unless ``start_over``."""
+    if not start_over and (gone := lost_files.lost(config)):
+        raise ValueError("nothing is written, because rows taken from the code would lose what the file said: "
+                         + "; ".join(found.line for found in gone)
+                         + ". Then run this again. If it cannot be restored, `esoi specs sync --start-over` writes only what the code knows (ids, files, signatures); "
+                           "the problems, metrics and selection are then yours to write again")
     default = intent_folder(config, intent_id)
     tables = HeldTables(load_template(TEMPLATE_DATA))
     known_solutions = {r.get("solution_id", "") for r in registry.every_solution()}
@@ -363,6 +443,9 @@ def sync(config: Config, registry: Registry, declared: Declared, intent_id: Opti
     for (sid, name), decl in sorted(declared.implementations.items()):
         done += sync_implementation(config, default, tables, sid, decl, known_specs)
         done += list_in_solution(config, default, tables, sid, name, decl)
+    for sid in sorted(declared.solutions):
+        if sum(solution == sid for solution, _ in declared.implementations) > 1 and not config.selection_table and not config.selection_choices.get(sid):
+            done += keep_running(config, default, tables, sid, registry, declared)
     if apply:
         tables.write()
     return done

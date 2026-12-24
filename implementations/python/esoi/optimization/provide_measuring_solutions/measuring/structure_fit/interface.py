@@ -162,6 +162,9 @@ def settle(contenders: Sequence[Contender], in_use: str, variation: Optional[flo
     unrated = sorted(c.name for c in contenders if c.fit is None)
     chosen = max(top, key=lambda c: (structure(c), c.name == in_use))
     why = f"{chosen.name} has the highest result"
+    if len(top) > 1:
+        equal = [c for c in top if structure(c) == structure(chosen)]
+        why = f"equal results, and {chosen.name} " + ("has the better structure" if len(equal) == 1 else "stays, since structure is equal too" if chosen.name == in_use else "comes first, since structure is equal too")
     if unrated:
         chosen = next((c for c in top if c.name == in_use), top[0])
         why = f"{chosen.name} has the highest result; structure could not be applied: not rated for structure fit: {', '.join(unrated)}"

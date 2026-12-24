@@ -63,7 +63,7 @@
 
 ### library-adoption
 
-<!-- esoi-base: name=681ae108 approach=16cb4933 purpose=867b48e6 description=c09a4d1d out_of_scope=c634f841 measures_of_success=5df8156d milestones=9c5546d5 knowledge=51de364b tags=6206ffff parameters=e3999653 inputs=cb0936c5 outputs=f871a42c effects=f0130fbd application_question=fe9eb228 problem_ids=0bc6552b ideal_ids=b86f12a5 metric_ids=aabbaefd interface_name=56dbb8dd implementations=d249c750 selected=d249c750 authoritative_metric_id=aabbaefd milestones_sentence=784ad0a0 -->
+<!-- esoi-base: name=681ae108 approach=16cb4933 purpose=867b48e6 description=c09a4d1d out_of_scope=c634f841 measures_of_success=5df8156d milestones=9c5546d5 knowledge=51de364b tags=6206ffff parameters=e3999653 inputs=cb0936c5 outputs=f871a42c effects=f0130fbd application_question=fe9eb228 problem_ids=0bc6552b ideal_ids=b86f12a5 metric_ids=aabbaefd interface_name=56dbb8dd implementations=d249c750 selected=d249c750 authoritative_metric_id=aabbaefd milestones_sentence=784ad0a0 specializes=06474cab -->
 
 > Chosen now: [Reference Kept on the Specification](#library-adoptionreference-column) (it is the one selected).
 
@@ -128,6 +128,8 @@
 
 **Authoritative metric id:** [metric-adoption-clarity](#metric-for-adopt-solutions-defined-elsewhere)
 
+**Specializes:** evolve-python-code
+
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Usage notes, Parent problem ids, Parent ideal ids, Governs metric ids.
@@ -162,13 +164,11 @@
 
 ### Metric for Adopt solutions defined elsewhere
 
-<!-- esoi-base: purpose=e7f2f3a9 cascading_conditionals=a5cd9898 expiration=67d1a85c solution_ids=98c14fb8 measuring_solution_ids=06a1716c parameters=56c4529f parent_metric_ids=3845908f cascading_conditionals_instruction=fc3cd2c9 cascading_conditionals_pass=784e8ef4 cascading_conditionals_when=abd0da4c -->
+<!-- esoi-base: purpose=e7f2f3a9 cascading_conditionals=a5cd9898 formula=6d3b68c5 expiration=67d1a85c solution_ids=98c14fb8 measuring_solution_ids=06a1716c parameters=56c4529f parent_metric_ids=3845908f cascading_conditionals_instruction=fc3cd2c9 cascading_conditionals_pass=784e8ef4 cascading_conditionals_when=abd0da4c -->
 
 **Metric id:** metric-adoption-clarity · **Measures:** [library-adoption](#library-adoption)
 
-> **Formula:** The share of an intent's solutions whose kind a reader names correctly and that are not restated, averaged over all intents evaluated.
-
-**Formula:**
+**Formula:** [(labelled-answer-check, 1)]
 
 > **Measured by:**
 >

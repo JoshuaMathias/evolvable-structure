@@ -59,6 +59,7 @@ class Module:
 
 @dataclass
 class Project:
+    """The code, tests and specifications of the repository being judged, read once."""
     root: Path
     modules: Dict[str, Module]
     tests: Dict[str, str]

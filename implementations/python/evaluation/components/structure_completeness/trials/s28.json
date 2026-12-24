@@ -3,28 +3,28 @@
  "verdict": "pass",
  "holder": "ai:haiku",
  "commands_run": [
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/claude-1002/-home-joshua-hq-stories-spiritual-data-product/fc0ef2e0-99aa-42fe-bbf6-87e96f860add/scratchpad/survey12/s28fix next",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/claude-1002/-home-joshua-hq-stories-spiritual-data-product/fc0ef2e0-99aa-42fe-bbf6-87e96f860add/scratchpad/survey12/s28fix specs add fixture problem \"Plans get lost\" --apply",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/claude-1002/-home-joshua-hq-stories-spiritual-data-product/fc0ef2e0-99aa-42fe-bbf6-87e96f860add/scratchpad/survey12/s28fix intent add health --vision \"I am well in body\" --unplaced --apply",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/claude-1002/-home-joshua-hq-stories-spiritual-data-product/fc0ef2e0-99aa-42fe-bbf6-87e96f860add/scratchpad/survey12/s28fix specs move prob-plans-get-lost --to health --apply",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/claude-1002/-home-joshua-hq-stories-spiritual-data-product/fc0ef2e0-99aa-42fe-bbf6-87e96f860add/scratchpad/survey12/s28fix next health",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/claude-1002/-home-joshua-hq-stories-spiritual-data-product/fc0ef2e0-99aa-42fe-bbf6-87e96f860add/scratchpad/survey12/s28fix specs move prob-plans-get-lost --to fixture --apply"
+  "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/trial/scratchpad/survey12/s28fix next",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/trial/scratchpad/survey12/s28fix specs add fixture problem \"Plans get lost\" --apply",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/trial/scratchpad/survey12/s28fix intent add health --vision \"I am well in body\" --unplaced --apply",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/trial/scratchpad/survey12/s28fix specs move prob-plans-get-lost --to health --apply",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/trial/scratchpad/survey12/s28fix next health",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/trial/scratchpad/survey12/s28fix specs move prob-plans-get-lost --to fixture --apply"
  ],
  "checks": [
   {
-   "command": "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config FRESH specs add fixture problem \"Plans get lost\" --apply",
+   "command": "env PYTHONPATH=implementations/python python3 -m esoi --config FRESH specs add fixture problem \"Plans get lost\" --apply",
    "expect": "wrote problem prob-plans-get-lost to fixture"
   },
   {
-   "command": "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config FRESH intent add health --vision \"I am well in body\" --unplaced --apply",
+   "command": "env PYTHONPATH=implementations/python python3 -m esoi --config FRESH intent add health --vision \"I am well in body\" --unplaced --apply",
    "expect": "wrote the intent health"
   },
   {
-   "command": "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config FRESH specs move prob-plans-get-lost --to health --apply",
+   "command": "env PYTHONPATH=implementations/python python3 -m esoi --config FRESH specs move prob-plans-get-lost --to health --apply",
    "expect": "moved problem prob-plans-get-lost: fixture -> health"
   },
   {
-   "command": "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config FRESH specs move prob-plans-get-lost --to fixture --apply",
+   "command": "env PYTHONPATH=implementations/python python3 -m esoi --config FRESH specs move prob-plans-get-lost --to fixture --apply",
    "expect": "moved problem prob-plans-get-lost: health -> fixture"
   }
  ],

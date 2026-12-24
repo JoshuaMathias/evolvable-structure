@@ -4,7 +4,7 @@
 
 > A way to measure the distance between the implementations of a solution and an ideal which the solution was defined to achieve. Alternative implementations are compared via metrics. Consequently, every solution has only one authoritative metric, which can be a combination of multiple metrics or factors with weights that reflect the solution's ideals and purpose. Exists to answer: What metrics ensure that all decision-making factors are taken into account when choosing the best implementation of the solution? Note: Metrics are carried out by solutions, as metrics themselves may be refined over time with alternative implementations (including dataset versions); a metric is a specification that's tied to a particular solution, and the metric's solution may be under a different intent hierarchy or the same intent. This encourages reusability of metrics through the use of parameters and inputs, instead of building a metric from scratch for every solution. Especially for metrics that cost resources to run, it's recommended to define multiple cascading conditionals.
 
-Copy this file once per specification. Answer every question; leave none empty. Give the specification a short stable id (a few lowercase words joined by hyphens) so other specifications can link to it.
+Copy this file once per specification. Answer the questions; those marked optional can stay empty, and the others can be one line. Give the specification a short stable id (a few lowercase words joined by hyphens) so other specifications can link to it.
 
 ## Id
 
@@ -22,13 +22,13 @@ _What is recorded as the metric to compare implementations? Always between 0 and
 
 <!-- your answer -->
 
-## Switching tier
+## Switching tier (optional)
 
 _What is the first cascading conditional at which it's worth switching to the best implementation before it's compared with the incumbent at the highest tier? Tier 4 by default (only relevant if any implementation has been run on a higher tier)_
 
 <!-- your answer -->
 
-## Expiration
+## Expiration (optional)
 
 _When do metrics need to be rerun? Never by default, and ESOI projects can have a default which individual metrics can override._
 

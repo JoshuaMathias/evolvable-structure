@@ -8,7 +8,7 @@
 
 ### solution-placement
 
-<!-- esoi-base: name=512ddaed approach=8eec36da purpose=7177274d description=256c2015 out_of_scope=6d0dd850 measures_of_success=f1306726 milestones=e2e3f15c parameters=69ee5e83 inputs=a530d08a outputs=59b744bf application_question=794bc6fa problem_ids=fc1ea85a ideal_ids=d485be77 metric_ids=3884b950 implementations=df9f05bc selected=df9f05bc authoritative_metric_id=3884b950 milestones_sentence=7553df78 -->
+<!-- esoi-base: name=512ddaed approach=8eec36da purpose=7177274d description=256c2015 out_of_scope=6d0dd850 measures_of_success=f1306726 milestones=e2e3f15c parameters=69ee5e83 inputs=a530d08a outputs=59b744bf application_question=794bc6fa problem_ids=fc1ea85a ideal_ids=d485be77 metric_ids=3884b950 implementations=df9f05bc selected=df9f05bc authoritative_metric_id=3884b950 milestones_sentence=7553df78 specializes=5048992d -->
 
 > Chosen now: [Implementing Intent of the Match](#solution-placementimplementing-intent-of-match) (it is the one selected).
 
@@ -57,6 +57,8 @@
 **Selected:** [implementing-intent-of-match](#solution-placementimplementing-intent-of-match) (Implementing Intent of the Match)
 
 **Authoritative metric id:** [metric-solution-placement](#metric-for-place-a-new-solution)
+
+**Specializes:** evolve-way-of-working
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 

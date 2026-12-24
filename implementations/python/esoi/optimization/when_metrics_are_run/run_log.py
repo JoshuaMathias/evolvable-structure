@@ -36,6 +36,7 @@ from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional
 
 from esoi.optimization.when_metrics_are_run.tier_plan import History, Outcome
+from esoi.structure.intent_registry.tables import append_log, read_log
 
 COLUMNS = ["run_id", "kind", "date", "component", "impl", "cases_sha", "git_sha", "sample", "recorded", "case_id", "ok",
            "calls", "tokens_in", "tokens_out", "cost_usd", "seconds", "status", "row"]
@@ -47,28 +48,20 @@ def new_run_id() -> str:
 
 
 def read(path: Path) -> List[Entry]:
-    """Every entry in file order; a repeated header line or a half-written line is not an entry."""
-    if not Path(path).is_file():
-        return []
-    with open(path, newline="", encoding="utf-8") as fh:
-        return [r for r in csv.DictReader(fh) if r.get("run_id") and r.get("run_id") != "run_id"]
+    """Every entry in file order; a repeated header line or a half-written line (which is told of) is not an entry."""
+    return [r for r in read_log(path) if r.get("run_id") and r.get("run_id") != "run_id"]
 
 
 def append(path: Path, entry: Dict[str, Any]) -> None:
     """Add one entry with a single ``O_APPEND`` write, so two runs logging together do not interleave inside a line."""
     path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
     fresh = not path.is_file() or path.stat().st_size == 0
     out = io.StringIO()
     writer = csv.DictWriter(out, COLUMNS, lineterminator="\n")
     if fresh:
         writer.writeheader()
     writer.writerow({name: "" if entry.get(name) is None else entry.get(name) for name in COLUMNS})
-    fd = os.open(path, os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o644)
-    try:
-        os.write(fd, out.getvalue().encode("utf-8"))
-    finally:
-        os.close(fd)
+    append_log(path, out.getvalue())
 
 
 class RunLog:
@@ -85,7 +78,8 @@ class RunLog:
     def begin(self, status: str = "") -> None:
         self.put("start", status=status)
 
-    def case(self, row: Dict[str, Any], cost: float = 0.0, reused: bool = False) -> None:
+    def case(self, row: Dict[str, Any], cost: float = 0.0, reused: bool = False, inputs: Optional[Dict[str, Any]] = None) -> None:
+        row = {**row, **(inputs or {})}   # what the case read besides its input (``seen_inputs``), kept only in this log
         stamped = dict(row, version=self.version, case_sha=self.digests.get(str(row["id"]), "")) if self.version else row
         self.put("case", case_id=row["id"], ok="1" if row.get("ok") else "0", calls=row.get("calls", 0),
                  tokens_in=row.get("tokens_in", 0), tokens_out=row.get("tokens_out", 0), cost_usd=round(cost, 6),
@@ -119,6 +113,19 @@ def unsolved_failures(path: Path, component: str, impl: str, cases_sha: str) -> 
             if e["ok"] != "1" and not (e["recorded"] == "yes" and not e["sample"] and e["run_id"] in done)]
 
 
+def raised(row: Dict[str, Any]) -> str:
+    """The error a case stopped on (``TimeoutError: db down``), or an empty string when the implementation answered, rightly or wrongly."""
+    note = str(row.get("note") or "")
+    return note[len("raised "):] if not row.get("ok") and note.startswith("raised ") else ""
+
+
+EVERY_CASE_RAISED = "every case raised an error"   # how the ``stopped`` cell begins of a run that measured nothing because of errors
+
+
+def is_outage(row: Dict[str, Any]) -> bool:
+    return str(row.get("stopped") or "").startswith(EVERY_CASE_RAISED)
+
+
 def stored_row(entry: Entry) -> Dict[str, Any]:
     """The scorer's row as it was logged, or an empty one when it cannot be read."""
     try:
@@ -133,16 +140,20 @@ def same_case(entry: Entry, stored: Dict[str, Any], cases_sha: str, digests: Dic
     return stored["case_sha"] == digests.get(entry["case_id"]) if stored.get("case_sha") else entry["cases_sha"] == cases_sha
 
 
-def case_history(entries: List[Entry], component: str, impl: str, cases_sha: str, digests: Dict[str, str]) -> History:
-    """{case id: its outcomes, oldest first} for the arm, over every version of it. A reused entry only repeats an earlier outcome and is skipped."""
+def case_history(entries: List[Entry], component: str, impl: str, cases_sha: str, digests: Dict[str, str],
+                 holds: Callable[[Dict[str, Any]], bool] = lambda row: True) -> History:
+    """{case id: its outcomes, oldest first} for the arm, over every version of it. An outcome whose inputs changed since (``holds`` says no) is of another version, whatever the commit. A reused entry only repeats an earlier outcome and is skipped."""
     out: History = {}
     for at, e in enumerate(entries, 1):
         if e["kind"] != "case" or e["component"] != component or e["impl"] != impl or e.get("status") == "reused" or e["case_id"] not in digests:
             continue
         stored = stored_row(e)
         if same_case(e, stored, cases_sha, digests):
-            out.setdefault(e["case_id"], []).append(Outcome(e["ok"] == "1", str(stored.get("version") or e["git_sha"]), at))
+            out.setdefault(e["case_id"], []).append(Outcome(e["ok"] == "1", str(stored.get("version") or e["git_sha"]) + ("" if holds(stored) else OTHER_INPUTS), at))
     return out
+
+
+OTHER_INPUTS = "#other-inputs"   # the end of a version whose case read something that changed since, or that can change without a sign: no version of today equals it
 
 
 def latest_of_cases(entries: List[Entry], component: str, impl: str, cases_sha: str, digests: Dict[str, str]) -> Dict[str, Entry]:
@@ -151,10 +162,10 @@ def latest_of_cases(entries: List[Entry], component: str, impl: str, cases_sha: 
 
 
 def reusable(path: Path, component: str, impl: str, cases_sha: str, git_sha: str,
-             is_current: Optional[Callable[[str], bool]] = None, digests: Optional[Dict[str, str]] = None) -> Dict[str, Dict[str, Any]]:
+             is_current: Optional[Callable[[str], bool]] = None, digests: Optional[Dict[str, str]] = None, holds: Callable[[Dict[str, Any]], bool] = lambda row: True) -> Dict[str, Dict[str, Any]]:
     """{case id: scorer row, with ``cost`` added} of cases already run for this arm, these cases and this code: the same commit, or with
     ``is_current`` any version it says is unchanged; the same case file, or with ``digests`` the same case as written. Nothing is reused for code of no known version (``git_sha`` blank) or with uncommitted
-    changes (``-dirty``): it may differ from the run."""
+    changes (``-dirty``): it may differ from the run. A case that raised gave no answer, so it is run again."""
     if not git_sha or git_sha.endswith("-dirty"):
         return {}
     out: Dict[str, Dict[str, Any]] = {}
@@ -163,6 +174,10 @@ def reusable(path: Path, component: str, impl: str, cases_sha: str, git_sha: str
         row = stored_row(e)
         version = str(row.pop("version", "") or e["git_sha"])
         row.pop("case_sha", None)
+        fits = holds(row)
+        row.pop("inputs", None), row.pop("varies", None)
+        if raised(row) or not fits:   # no answer to reuse: what stopped it may have passed
+            continue
         if not row or not (is_current(version) if is_current else e["git_sha"] == git_sha):
             continue
         row["cost"] = float(e.get("cost_usd") or 0)

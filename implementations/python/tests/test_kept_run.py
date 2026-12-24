@@ -10,9 +10,18 @@ ROOT = Path(__file__).resolve().parents[3]
 def test_a_second_identical_run_is_kept_and_a_changed_input_runs_again(tmp_path, monkeypatch):
     monkeypatch.setenv("ESOI_REUSE_DIR", str(tmp_path / "kept"))
     monkeypatch.delenv("ESOI_REUSE", raising=False)
-    first = esoi.run("esoi-behaviour-judge", str(ROOT))
+    asked = {"out": {"n": 1}, "expect": {"eq": {"n": 1}}}   # its answer depends only on what it is given
+    first = esoi.run("scripted-check", asked)
     assert entry.LAST["reused"] is False
-    assert esoi.run("esoi-behaviour-judge", str(ROOT)) == first and entry.LAST["reused"] is True
+    assert esoi.run("scripted-check", asked) == first and entry.LAST["reused"] is True
+    assert esoi.run("scripted-check", {**asked, "out": {"n": 2}}) != first and entry.LAST["reused"] is False
+
+
+def test_an_answer_that_rests_on_files_is_worked_out_each_time(tmp_path, monkeypatch):
+    monkeypatch.setenv("ESOI_REUSE_DIR", str(tmp_path / "kept"))
+    monkeypatch.delenv("ESOI_REUSE", raising=False)
+    first = esoi.run("esoi-behaviour-judge", str(ROOT))
+    assert esoi.run("esoi-behaviour-judge", str(ROOT)) == first and entry.LAST["reused"] is False
     other = tmp_path / "project"
     (other / "evaluation" / "components" / "judge_esoi_behaviour").mkdir(parents=True)
     (other / "esoi.toml").write_text('package = "x"\nevaluation_dir = "evaluation/components"\n', encoding="utf-8")

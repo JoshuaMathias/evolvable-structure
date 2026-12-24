@@ -64,7 +64,7 @@ meant for a solution that is technology).
 | `background` | no | What information about the intent's creator or current owner, could inform how this intent is specified? |
 | `solution_coherence` | no | What is a paragraph which describes how all the intent's solutions fit together to accomplish the intent's vision statement? |
 | `solution_diagram` | no | How are solutions connected in the intent's implementation, what is transferred in each edge, and in what direction? |
-| `definitions` | no | As an intent implements design choices, it may bring in terms that the rest of its specs use. Definitions from parent intents are inherited automatically. Terms are ordered by when they first appear in the intent's fields, including its implementation fields. Name: The term. Definition: What the term means for the intent. |
+| `definitions` | no | As an intent implements design choices, it may bring in terms that the rest of its specs use. Definitions from parent intents are inherited automatically. Terms are ordered by when they first appear in the intent's fields, including its implementation fields and the specs directly contained by the intent (not implementations of its solutions). Name: The term. Intended meaning: What the term means for the intent. External definition: External definition of the same word(s) that most closely matches the intended meaning. For multi-word terms, prefer to match multiple words but matching on a single word may suffice. References: APA-formatted reference, including URL where available. This is a list, in case multiple definitions are used to cover multiple words or to capture all the intended meaning. |
 
 What it is not: A general category like "parenting" or "career." An intent is also not an organization itself, rather the container of specification that clarifies why the organization exists (as a solution and implementation within an intent). In this example, different versions of the same organization can be documented as separate alternative implementations.
 
@@ -93,6 +93,7 @@ Connects to: Ideals that oppose at least one aspect of the problem Solutions tha
 | `principle` | yes | What foundational assumed truth or value does this ideal establish? This is a descriptive principle (not a command). (One-liner: it is shown next to the name wherever specifications are listed. It is not always one sentence nor always more than one, as a mission or vision statement is sometimes more than one sentence; the specification quality metric decides.) |
 | `state_description` | yes | Use descriptive language to capture what the intent owner notices once the ideal is reached, with their feelings implied by word choice so the reader can step inside the experience. This is embodied writing. |
 | `hints_of_measurement` | yes | How would you know this ideal is reached? Note: These inform metrics of solutions, but a solution's scope does not necessarily fulfill everything within the scope of the ideal. |
+| `doctrine` | no | What references or quotations inspire or articulate the ideal? |
 
 What it is not: A practical metric or solution, or technology.
 

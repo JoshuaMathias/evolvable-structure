@@ -197,6 +197,13 @@ def run(ctx: Context) -> list:
         recorded = decision_for(ctx.config, component, stages, ctx.history[component], lambda row, c=component: defect_reason(ctx.config, c, row),
                                 today, incumbent, lambda c: (lambda row: defect_reason(ctx.config, c, row)),
                                 sufficient=sufficient)[1]   # every well-formed row, whatever changed since
+        rivals = [arm for arm in ctx.history[component] if owner and not arm_selection.implementation_of_arm(ctx.registry.implementations, owner, component, arm.split("@")[0])]
+        if rivals and len(ctx.history[component]) > 1 and not ctx.waived("S75", owner):
+            ctx.advisory.append(f"S75 {owner}: no specification has the name of these measured implementations, so no rating reaches them: {', '.join(rivals)}; next: add "
+                                f"`esoi run {component} --impl NAME` to the artifacts of the implementation each one measures")
+        if (current.unrated or current.unnamed) and not ctx.waived("S75", owner):
+            from esoi.optimization.leaderboard.structure_tie import what_to_rate
+            ctx.advisory.append(f"S75 {owner or mid}: {what_to_rate(current)}")
         found, advice = disagreement_lines(ctx, metric, component, selected, Cascade(stages, current, recorded))
         bad += found
         ctx.advisory.extend(advice)

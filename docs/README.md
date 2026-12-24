@@ -8,7 +8,9 @@ things improve, and it changes with you when your intent does.
 Both AI and humans tend to not be very good at applying structure. With ESOI, AI and humans complement each other in a way that keeps getting better over time.
 
 It works for any conscious intention with more than one way to serve it: a product, code, a course, a coaching program,
-a team process, or a personal schedule. See [What ESOI is](explanation/what-is-esoi.md).
+a team process, or a personal schedule. See [What ESOI is](explanation/what-is-esoi.md), with what is shown so far and what isn't.
+
+Not a programmer? Begin with [seven lines by hand](how-to/apply-by-hand.md).
 
 ![ESOI at a glance: an intent holds a problem, an ideal, a solution, its implementations and the metric that picks the best one](assets/esoi-structure.svg)
 
@@ -23,7 +25,11 @@ Learn by doing; each one ends with something working.
 
 Steps for a task you already know you want to do.
 
-- [Apply ESOI by hand](how-to/apply-by-hand.md): a first pass in about an hour, with no tools.
+- [Write code that can keep improving](how-to/write-code-that-can-keep-improving.md): the coding practices for a project that applies ESOI, and where not to use them, and the settings ESOI works out by itself.
+- [Choose what comes first](how-to/choose-what-comes-first.md) when there is too much to do: fifteen minutes on paper, or one message to paste to an AI, with two worked examples.
+- [Apply ESOI by hand](how-to/apply-by-hand.md): seven lines in ten minutes with no tools, an example from a life, and the longer form.
+- [Start with one team](how-to/start-with-one-team.md): try it on one thing beside what the team already does, without anyone having to learn it.
+- [Help someone see what to do next](how-to/help-someone-see-what-to-do-next.md): use ESOI on someone else's behalf, without them having to know it.
 - [Apply ESOI with the Python tools](how-to/apply-with-tools.md)
 - [Measure structure quality](how-to/measure-structure-quality.md): `esoi structure-quality` at stage one and two, comparing two structures, how to read the report, the rules S54 to S59, and tightening budgets.
 - [Judge whether a change enables progress over time](how-to/judge-structure-fit.md): how the thirteen principles became free checks and two questions, the brief, the levels, and settling a near tie.
@@ -44,10 +50,12 @@ Steps for a task you already know you want to do.
 - [Declare what an implementation needs from its environment](how-to/declare-environment-needs.md): variables, API keys, packages, binaries, services; generate the `.env` template and install script.
 - [Install only what your solutions need](how-to/install-only-what-you-need.md): the closure, the plan, the resolution ladder, coherence in CI.
 - [Build on another package's defaults and say why you differ](how-to/hierarchical-defaults.md): a parent's defaults, one `explain`, reasons for each override, rule S35.
+- [Stop using ESOI](how-to/stop-using-esoi.md): what goes on working without it, and one command that turns the choices into plain code.
 - [Pin selections for production and update on your schedule](how-to/pin-selections-for-production.md): when pip pinning is enough, when a lock helps, `esoi lock` and its diff.
 - [Follow a parent repository's selections](how-to/follow-a-parent-repositorys-selections.md): `esoi follow` judges the parent's current arm on your own metric and says whether to adopt, keep or drop an override.
 - [Iterate on an LLM arm without repeating model calls](how-to/iterate-on-an-llm-arm-without-repeating-model-calls.md): record model calls in a cassette, replay unchanged prompts for free, prove a variant costs nothing with `--cassette-only`.
 - [Keep a consumer current with an AI agent](how-to/keep-a-consumer-current-with-an-ai-agent.md): run `esoi lock --status` on a schedule, resolve blockers, apply, verify.
+- [Show whether a whole project is worth using](how-to/show-whether-a-project-is-worth-it.md): ask skeptics to try it, and compare it with what people would use otherwise.
 - [Keep a metric's value before and after a piece of work](how-to/measure-before-and-after.md): find the slice of the specification, read the metric twice, keep the rows.
 - [Fit public benchmarks into one generic metric](how-to/fit-public-benchmarks-into-one-generic-metric.md): define the metric by what matters, add one adapter per benchmark, fix each share before scoring, reuse public results for public arms.
 - [Write a cascade that stays one number](how-to/write-a-cascade-that-stays-one-number.md): one balanced score at every stage, kinds of cases as case sources, floors marked, then `esoi check --findings`.
@@ -75,6 +83,7 @@ Why it is built this way. Start with the idea, then the pieces.
   measurement.
 - [The order of building with structure](explanation/the-order-of-building.md): hierarchy and visions, then interfaces with the paragraph, diagram, metrics, which implementations to build, implementing, running metrics, and the loop of improvement.
 - [Extend before adding a solution](explanation/extend-before-adding-a-solution.md): cases, metric stages, arms and flow steps first; the three-part test for a genuinely missing solution.
+- [Specify small parts in one line](explanation/specify-small-parts-in-one-line.md): the first sentence of a docstring is the specification of a function or class, and when to write more.
 - [Breadth of cases, depth through the hierarchy](explanation/breadth-of-cases-depth-of-solutions.md): every level covers diverse representative cases of its own scope, and depth comes from the hierarchy; the loop for fast, low-cost progress.
 - [Intents and the five specification types](explanation/intent-types.md): an intent as the container; problems, ideals,
   solutions, implementations and metrics.
@@ -100,6 +109,7 @@ Why it is built this way. Start with the idea, then the pieces.
 - [Depend on other solutions by name](explanation/cross-dependency-by-name.md): why one solution needs another by name, not by import.
 - [Declare environment needs beside the arm](explanation/environment-needs.md): why an arm states its variables, API keys and packages, and how assembly reports them.
 - [Override only what differs, and say why](explanation/override-only-what-differs.md): why defaults are hierarchical and an override cites its own specifications.
+- [Every solution names how it stays changeable](explanation/every-solution-names-how-it-stays-changeable.md): the approach for each kind of solution (data, design, code, documents and more), `esoi evolvability`, and objects with parts.
 - [Adopting solutions from a library](explanation/adopting-solutions-from-a-library.md): adopted, specialized and own solutions, and why an application refers to a library's jobs instead of copying them.
 - [What belongs in the library and what stays in an application](explanation/what-belongs-where.md): the test, with a table.
 - [How a solution is applied, from start to finish](explanation/how-a-solution-is-applied-from-start-to-finish.md): the solution flow for the next interface with the specification writing flow nested in it, what is built, and the decisions waiting for the author.
@@ -107,12 +117,12 @@ Why it is built this way. Start with the idea, then the pieces.
 - [Where each part of esoi lives](explanation/layout-of-esoi.md): the four containers, the rule for a solution folder, and where each old module went.
 - [Applying ESOI beyond code](explanation/beyond-code.md)
 - [ESOI applied to AI behaviour](explanation/esoi-for-ai.md)
-- [The definitions and principles, in Joshua Mathias's words](explanation/from-the-skill.md)
+- [The definitions, templates and principles, in Joshua Mathias's words](explanation/from-the-skill.md)
 - [Where the template came from](explanation/project-documentation-board.md)
 - [Related frameworks and designs](explanation/related-work.md)
 - [A metric builds on its foundation](explanation/a-metric-builds-on-its-foundation.md): a consumer's metric reuses its library's recorded results and adds only its own cases.
 - [Follow the parent, check with your own metric](explanation/follow-the-parent-check-with-your-own-metric.md): how a child repository follows its parent's selection and verifies it.
-- [Glossary](explanation/glossary.md): the words ESOI uses, in Joshua's definitions.
+- [Glossary](explanation/glossary.md): each term once with what it is not, then the software words beside ESOI's.
 - [Why prose is not evidence that code uses a solution](explanation/why-prose-is-not-code-evidence.md): what a check may and may not conclude from text.
 
 ## Reference
@@ -139,7 +149,7 @@ Facts to look up.
 - [Remote sync](reference/remote-sync.md): `esoi remote`, the `[remote]` table, the adapter contract, the state file and the merge rules.
 - [The roots page](reference/roots-page.md): `esoi/ROOTS.md`, what a root is, the `roots.csv` that names each type's creating and applying root, and the gaps it shows.
 - [The README of an intent folder](reference/intent-readme.md): the layout every generated page follows, and how it is measured.
-- [How a solution is applied: detail for AI and for checking](reference/how-a-solution-is-applied-ai-detail.md): the companion of the short page, with the solution flow beside its code, the proposals and what the code can run automatically.
+- [Detail for AI on how a solution is applied, for checking](reference/how-a-solution-is-applied-ai-detail.md): the companion of the short page, with the solution flow beside its code, the proposals and what the code can run automatically.
 - [Docs commands](reference/docs-commands.md): `esoi docs check` and `esoi docs wiki`.
 - [Consideration commands](reference/consider-commands.md): `esoi consider` and its options.
 - [Knowledge specifications](reference/knowledge-specs.md): one row per piece of knowledge a solution rests on, in `knowledge.csv`.
@@ -157,7 +167,7 @@ Facts to look up.
 
 The author's own words (the definitions, the principles and the intent template) are quoted from the
 evolvable-structure skill's `SKILL.md` and regenerated whenever it changes, in
-[the definitions and principles](explanation/from-the-skill.md) and [the templates](reference/templates/README.md). To change a
+[the definitions, templates and principles](explanation/from-the-skill.md) and [the pages to fill in](reference/templates/README.md). To change a
 question, change `SKILL.md`, then run `esoi template sync`. The repository's wiki is generated from this folder, so
 edit pages here, not on the wiki. Every page sits in exactly one of the four folders (tutorials, how-to, explanation, reference),
 following the Diataxis framework; `esoi docs check` enforces it.

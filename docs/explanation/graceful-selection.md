@@ -102,7 +102,8 @@ the solution's `selected`, the metric's command and the evidence in `selected_by
 cases hash, the pass counts), or, for a solution that opted out, prints that exact proposal for a person. Which it does is the solution's `promotion` cell:
 empty or `automatic` (the default) lets the metric decide; `proposal` (or any other value) opts out and asks a person. It never promotes on a row without a `cases_sha`, on
 rows of different cases, on a stale result, on a solution that is not an evaluated one, or while a selection table still holds
-its own default. `--dry-run` prints without writing.
+its own default. When the cases changed since the two were last compared, it names the cases removed, changed and added and what the earlier ones
+said, and a switch that holds only without the removed or changed cases is left to a person. Results noted by hand never switch anything: they are shown for a person to decide. While a person's `esoi override` holds, it only proposes a switch, with the recorded reason. `--dry-run` prints without writing.
 
 ## The table, underneath
 

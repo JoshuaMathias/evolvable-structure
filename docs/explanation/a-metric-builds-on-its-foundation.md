@@ -43,6 +43,12 @@ A consumer may add a gate beside `inherits`, and it TIGHTENS: `all-pass` where t
 never loosen: the foundation's gate is always checked first, and rule S47 reports a consumer gate that is looser than the one it inherits. A
 consumer that needs a looser gate has a different purpose than its foundation and needs a metric of its own.
 
+## Inside one project: the containing solution uses the metric of what it rests on
+
+The same holds between a solution and the solutions it is made of. When what a containing solution gives people is the output of one of its parts, it uses that part's metric, and doesn't invent another word for the same quality. One metric row names both in its `solution_ids`. What only the containing solution can show, such as the effort of the whole path, stays a second metric of its own.
+
+*Apply the framework* gives someone their next step, and *Understand next focus* chooses that step. Both are therefore judged by the same question, put to the person whose intent it is: compared with the best other thing you could do now, was this the best? Improving the choice or its presentation improves the number of both, and nobody has to explain why two numbers for one thing differ.
+
 ## Reading source systems: cost and risk
 
 Reading from source systems (a server's records, local files) has a cost and a risk of its own, and both are written where the balance is, as

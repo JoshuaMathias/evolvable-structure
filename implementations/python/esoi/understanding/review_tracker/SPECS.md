@@ -39,7 +39,7 @@
 
 ### review-tracker
 
-<!-- esoi-base: name=5ac7d3e0 approach=eebb3ed1 purpose=8d65c1c5 description=60f83785 out_of_scope=8ea333e8 measures_of_success=cfb5870e milestones=0d9b149d knowledge=3bb3daae parameters=5270485e inputs=a1fa8012 outputs=f593e252 effects=6a2d37f2 usage_notes=05cb41dd application_question=8d3a2a5f problem_ids=1e2748a9 ideal_ids=a7913531 metric_ids=e224f0fc interface_name=5ee84c19 implementations=ba094735 selected=4e9f6192 authoritative_metric_id=e224f0fc ideal_ids_limitations=2a93fe08 milestones_sentence=7837a11e -->
+<!-- esoi-base: name=5ac7d3e0 approach=eebb3ed1 purpose=8d65c1c5 description=60f83785 out_of_scope=8ea333e8 measures_of_success=cfb5870e milestones=0d9b149d knowledge=3bb3daae parameters=5270485e inputs=a1fa8012 outputs=f593e252 effects=6a2d37f2 usage_notes=05cb41dd application_question=8d3a2a5f problem_ids=1e2748a9 ideal_ids=a7913531 metric_ids=e224f0fc interface_name=5ee84c19 implementations=ba094735 selected=4e9f6192 authoritative_metric_id=e224f0fc ideal_ids_limitations=2a93fe08 milestones_sentence=7837a11e specializes=06474cab -->
 
 > Chosen now: [Spreadsheet of the Whole Network](#review-trackertracker-and-sheet) (it is the one selected and it leads the metric, 10 of 10 cases).
 
@@ -100,6 +100,8 @@
 
 **Authoritative metric id:** [metric-review-coverage](#metric-for-review-intents-with-their-results)
 
+**Specializes:** evolve-python-code
+
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
@@ -152,13 +154,11 @@
 
 ### Metric for Review intents with their results
 
-<!-- esoi-base: purpose=86132f8a cascading_conditionals=18d09a4d expiration=c1cd49b7 solution_ids=c6305e42 measuring_solution_ids=554efb0d parameters=483080d6 command=c86e0960 parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=52be0e83 cascading_conditionals_rating=44136fa3 cascading_conditionals_pass=3d0ec76a cascading_conditionals_when=828adb61 -->
+<!-- esoi-base: purpose=86132f8a cascading_conditionals=18d09a4d formula=0099c5fa expiration=c1cd49b7 solution_ids=c6305e42 measuring_solution_ids=554efb0d parameters=483080d6 command=c86e0960 parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=52be0e83 cascading_conditionals_rating=44136fa3 cascading_conditionals_pass=3d0ec76a cascading_conditionals_when=828adb61 -->
 
 **Metric id:** metric-review-coverage · **Measures:** [review-tracker](#review-tracker)
 
-> **Formula:** The share of review decisions made from what is shown alone, with the note on each kept, over all decisions evaluated.
-
-**Formula:**
+**Formula:** [(measurement-harness, 1)]
 
 > **Measured by:**
 >

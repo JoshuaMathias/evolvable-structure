@@ -138,20 +138,89 @@ class IndexNeedsReport:
     def __init__(self, report: Report):
         self.report = report
 '''
+# The same world with every solution that keeps nothing open written as a function that calls the others (the store holds rows, so it stays constructed).
+FUNCTION_SOLUTIONS = SOLUTIONS.split('@solution("toy-index")')[0] + '''
+@solution("toy-index")
+def find(key: str) -> str: ...
+
+
+@solution("toy-report")
+def render() -> str: ...
+
+
+@solution("toy-plain")''' + SOLUTIONS.split('@solution("toy-plain")')[1]
+FUNCTION_CONSUMER = CONSUMER.split("class StoreIndex:")[0].replace("Index, Report, Store", "Store, find, render") + '''
+def StoreIndex(key, store: Store, prefix=""):
+    return store.get(prefix + key)
+
+
+def IndexReport():
+    return "report:" + find("k")
+
+
+def LoopA(key):
+    return render()
+
+
+def LoopB():
+    return find("k")
+
+
+def ReportNeedsStore(store: Store):
+    return store.get("k")
+
+
+class StoreNeedsIndex:
+    def put(self, key, value): ...
+
+    def get(self, key):
+        return find(key)
+
+
+def IndexNeedsReport(key):
+    return render()
+
+
+def LoudReport():
+    return "REPORT:" + through_a_helper("k")
+
+
+def through_a_helper(key):
+    return find(key)
+
+
+def HiddenReport():
+    return globals()["fi" + "nd"]("k")
+'''
+CONSUMER += '''
+
+class LoudReport:
+    def __init__(self, index: Index):
+        self.index = index
+
+    def render(self):
+        return "REPORT:" + self.index.find("k")
+
+
+class HiddenReport:
+    def render(self):
+        from esoi.runtime.implementation_selection import declare
+        return "hidden:" + declare.resolve("toy-" + "index", scope="PKG")().find("k")
+'''
 STORE, INDEX, REPORT = "toy-store", "toy-index", "toy-report"
 
 
-def write_package(site: Path, pkg: str = "esoitoy", module: Optional[str] = None, marker: str = "") -> None:
+def write_package(site: Path, pkg: str = "esoitoy", module: Optional[str] = None, marker: str = "", functions: bool = False) -> None:
     """The package folder (``module`` is what the snapshot names for the default arm) and its consumer module."""
     package = site / pkg
     package.mkdir(parents=True)
     (package / "__init__.py").write_text("")
-    (package / "solutions.py").write_text(textwrap.dedent(SOLUTIONS))
+    (package / "solutions.py").write_text(textwrap.dedent(FUNCTION_SOLUTIONS if functions else SOLUTIONS))
     line = f"open({marker!r}, 'a').write('x')\n" if marker else ""
     (package / "arms.py").write_text(textwrap.dedent(ARMS).replace("{marker}", line).replace("{{", "{").replace("}}", "}"))
     snapshot = {STORE: {"default": "memory", "modules": {"memory": module or f"{pkg}.arms"}}}
     (package / "esoi_selection.json").write_text(json.dumps(snapshot))
-    (site / f"{pkg}consumer.py").write_text(textwrap.dedent(CONSUMER).replace("PKG", pkg))
+    (site / f"{pkg}consumer.py").write_text(textwrap.dedent(FUNCTION_CONSUMER if functions else CONSUMER).replace("PKG", pkg))
 
 
 # The examples of the docs: run in a fresh interpreter on a package named mylib, so they cannot rot.
@@ -246,7 +315,7 @@ def write_case_files(site: Path, pkg: str, marker: Path, args: Dict[str, Any]) -
             (where / relative).write_text(substitute(text, pkg, marker))
 
 
-def package_case(args: Dict[str, Any], strategy: Callable[[str, Path, Any, Dict[str, Any]], Dict[str, Any]]) -> Dict[str, Any]:
+def package_case(args: Dict[str, Any], strategy: Callable[[str, Path, Any, Dict[str, Any]], Dict[str, Any]], functions: bool = False) -> Dict[str, Any]:
     """Run ``strategy(pkg, site, consumer, args)`` on a fresh package and report ``error`` (the exception class, '' for none),
     ``text`` (its message), the strategy's own keys, and three facts about the world afterwards: ``executed`` (a hostile file
     wrote its marker), ``path_same`` (``sys.path`` is as the case found it) and ``arm_imports`` (how often the default arm's
@@ -257,7 +326,7 @@ def package_case(args: Dict[str, Any], strategy: Callable[[str, Path, Any, Dict[
         root = Path(tmp)
         site, marker, arms = root / "site", root / "marker", root / "arms"
         module = substitute(args["snapshot_module"], pkg, marker) if args.get("snapshot_module") else None
-        write_package(site, pkg, module, marker=str(arms) if args.get("count_arm_imports") else "")
+        write_package(site, pkg, module, marker=str(arms) if args.get("count_arm_imports") else "", functions=functions)
         write_case_files(site, pkg, marker, args)
         sys.path.insert(0, str(site))
         before = list(sys.path)
@@ -298,10 +367,10 @@ def provided_instances(args: Dict[str, Any], consumer: Any) -> Dict[str, Any]:
     return {sid: (object() if ref == "object" else getattr(consumer, ref.split(":")[1])()) for sid, ref in args.get("provided", {}).items()}
 
 
-def arm_builder(strategy: Callable[[str, Path, Any, Dict[str, Any]], Dict[str, Any]]) -> Callable:
+def arm_builder(strategy: Callable[[str, Path, Any, Dict[str, Any]], Dict[str, Any]], functions: bool = False) -> Callable:
     """The ``build(meter)`` of an assembly arm that assembles with ``strategy``: a case of kind ``docs`` runs the documentation examples, any other builds a package."""
     def build(meter):
         def assemble(kind, args):
-            return docs_case(args) if kind == "docs" else package_case(args, strategy)
+            return docs_case(args) if kind == "docs" else package_case(args, strategy, functions)
         return assemble
     return build

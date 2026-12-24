@@ -33,7 +33,7 @@ The graceful layer on top of this table (decorators, a per-call ``using=``, a ca
 """
 from __future__ import annotations
 
-from esoi.structure.intent_registry import artifacts
+from esoi.structure.intent_registry import artifacts, project_code
 
 import importlib
 import importlib.util
@@ -50,7 +50,10 @@ def import_ref(ref: str) -> Any:
 
 
 def load_table(spec: str, root: Optional[Path] = None) -> Table:
-    """Load a table named ``path/to/file.py:ATTR`` (loaded by path, so nothing else imports) or ``pkg.module:ATTR``."""
+    """Load a table named ``path/to/file.py:ATTR`` (loaded by path, so nothing else imports) or ``pkg.module:ATTR``. A table
+    is the project's code, so it is empty while that code is withheld (``esoi check --no-code``)."""
+    if project_code.withhold(f"the selection table {spec}"):
+        return {}
     where, _, attr = spec.partition(":")
     attr = attr or "SELECTION"
     if where.endswith(".py"):

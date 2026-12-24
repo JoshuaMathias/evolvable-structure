@@ -24,7 +24,7 @@ Part of [Measure implementations on real cases](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[Needed and Forbidden Items Listed per Case](SPECS.md#reference-set-checklisted-items):** Not yet built. Each case lists its needed and forbidden items, and a returned set passes only when it holds every needed item, no forbidden item and no more than the cap.
 - **Metric:** **[Measure measurement quality](SPECS.md#metric-for-check-returned-sets-against-references):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
-  - **Formula:** No formula is written yet
+  - **Formula:** [(measure-measurement-quality, 1)]
   - **Measured by:**
     - **[Measure measurement quality](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/README.md):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
 

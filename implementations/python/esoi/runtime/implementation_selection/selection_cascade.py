@@ -16,18 +16,26 @@ from esoi.runtime.implementation_selection import call_context, variants
 from esoi.runtime.implementation_selection.select import Selector, import_ref, specs_defaults
 from esoi.runtime.implementation_selection.selection_registry import Choice, ENV_PREFIX, Entry, INSTALLED_FOLDERS, LAYERS, OVERRIDES, PROJECTS, Project, REGISTRY, ROOT_ENV, SNAPSHOT_ENV, SNAPSHOT_NAME, SelectionError, entry_of, key, locate
 
+FOUND: Dict[Path, Path] = {}   # a folder -> the configuration it belongs to
+
+
 def load_project(root: Optional[Path]) -> Optional[Project]:
     if root is None:
         return None
-    found = config_module.find(root)
-    if found is None:
-        return None
+    found = FOUND.get(root)
+    if found is None or not found.is_file():
+        found = config_module.find(root)
+        if found is None:
+            return None
+        FOUND[root] = found
     tag = str(found)
     if tag not in PROJECTS:
         try:
             cfg = config_module.load(found)
             project = Project(config=cfg, defaults=specs_defaults(cfg))
-            for row in registry_module.load(cfg).implementations:
+            loaded = registry_module.load(cfg)
+            project.specifications = loaded
+            for row in loaded.implementations:
                 sid, _, name = row.get("implementation_id", "").partition(":")
                 where = artifacts.code_of(row).strip().split("::")[0]
                 if where.endswith(".py") and name and not where.startswith(cfg.evaluation_dir + "/"):   # a harness wrapper is no runtime choice
@@ -38,6 +46,13 @@ def load_project(root: Optional[Path]) -> Optional[Project]:
         except Exception:
             PROJECTS[tag] = None   # specifications that cannot load fall through to the snapshot, then a loud error
     return PROJECTS[tag]
+
+
+def forget(root: Path) -> None:
+    """Let the next call in this process read a project's specifications again, once they were changed."""
+    for tag, project in list(PROJECTS.items()):
+        if project is None or (project.config is not None and Path(project.config.root) == Path(root)):
+            PROJECTS.pop(tag)
 
 
 def read_snapshot(origin: Optional[Path], environ: Mapping[str, str]) -> Dict[str, Any]:
@@ -82,6 +97,17 @@ def project_for(solution_id: str, environ: Mapping[str, str], scope: str = "") -
     return project
 
 
+def scope_in(solution_id: str, scope: Optional[str], environ: Mapping[str, str]) -> str:
+    """The scope a call reaches: the package of the project ``environ`` names, when that project's specifications hold the solution (another project loaded beside it may declare the same id),
+    else the only package that declares it."""
+    root = environ.get(ROOT_ENV, "").strip()
+    if not scope and root and any(sid == solution_id for _, sid in REGISTRY):
+        project = load_project(Path(root).expanduser())
+        if project is not None and project.config.package and any(sid == solution_id for sid, _ in project.paths):
+            return project.config.package
+    return locate(solution_id, scope)
+
+
 def env_name(solution_id: str, scope: str = "") -> str:
     def part(text: str) -> str:
         return re.sub(r"[^0-9A-Za-z]+", "_", text).upper()
@@ -102,7 +128,7 @@ def known_names(solution_id: str, project: Optional[Project], scope: str = "") -
 def names(solution_id: str, environ: Optional[Mapping[str, str]] = None, scope: Optional[str] = None) -> List[str]:
     """Every implementation name that can be chosen for a solution: declared, recorded, or in the legacy table."""
     env = os.environ if environ is None else environ
-    where = locate(solution_id, scope)
+    where = scope_in(solution_id, scope, env)
     return known_names(solution_id, project_for(solution_id, env, where), where)
 
 
@@ -141,14 +167,21 @@ def layer_values(solution_id: str, using: Optional[str], project: Optional[Proje
               ("deployment", key(project.config.selection_choices.get(solution_id, "")) if project and project.config else "",
                "[selection] in esoi.toml"),
               ("project", key(project_default(solution_id, project)), "the specifications")]
-    return [(layer, name, source) for layer, name, source in values if name]
+    named = [(layer, name, source) for layer, name, source in values if name]
+    if named:
+        return named
+    known = known_names(solution_id, project, scope)
+    if len(known) == 1:
+        return [("only", known[0], "the only implementation there is")]
+    recorded = sorted({name for sid, name in project.paths if sid == solution_id} | set(project.snapshot.get(solution_id, {}).get("modules", {}))) if project else []
+    return [("only", recorded[0], "the only one recorded; `esoi specs sync` records the others")] if len(recorded) == 1 else []   # one just added never breaks the callers of the one there was
 
 
 def explain(solution_id: str, using: Optional[str] = None, environ: Optional[Mapping[str, str]] = None,
             scope: Optional[str] = None) -> List[Tuple[str, str, str]]:
     """Every layer that names an implementation for the solution, innermost first: the first one decides."""
     env = os.environ if environ is None else environ
-    where = locate(solution_id, scope)
+    where = scope_in(solution_id, scope, env)
     return layer_values(solution_id, using, project_for(solution_id, env, where), env, where)
 
 
@@ -156,17 +189,20 @@ def nothing_selected(solution_id: str, project: Optional[Project], where: str, k
     """The error for a solution no layer of the cascade names an implementation for."""
     solutions = sorted({sid for scoped, sid in REGISTRY if scoped == where} | {sid for sid, _ in (project.paths if project else {})})
     return SelectionError(f"no implementation is selected for {solution_id!r}: no layer of the cascade "
-                          f"({', '.join(LAYERS)}) names one" + (f"; choices: {', '.join(known)}" if known else
+                          f"({', '.join(LAYERS)}) names one" + (f"; choices: {', '.join(known)} (`esoi specs sync` selects the one that ran before; for one call: using={known[0]!r})" if known else
                           " and none is declared or recorded (declare one with @implementation, or find the specifications "
                           f"with {ROOT_ENV})" + (f"; solutions that have implementations: {', '.join(solutions)}"
-                                                 if solutions else "")))
+                                                 if solutions else ""))
+                          + ("" if project is not None and project.config is not None else f". No specifications (the esoi/ folder and esoi.toml) were found here. To ship a build without them, run "
+                             f"`esoi select --snapshot YOUR_PACKAGE/{SNAPSHOT_NAME}` where they are and ship that file inside the package; to stop using ESOI, "
+                             "`esoi select --standalone FILE.py` writes a small file to import from instead"))
 
 
 def choose(solution_id: str, using: Optional[str] = None, environ: Optional[Mapping[str, str]] = None,
            scope: Optional[str] = None) -> Choice:
     """The implementation that runs for the solution now, and the layer that chose it."""
     env = os.environ if environ is None else environ
-    where = locate(solution_id, scope)
+    where = scope_in(solution_id, scope, env)
     project = project_for(solution_id, env, where)
     layers = layer_values(solution_id, using, project, env, where)
     known = known_names(solution_id, project, where)
@@ -267,9 +303,11 @@ def load_declared(config: Any, solution_id: str) -> Dict[str, Any]:
 def snapshot(config: Any) -> Dict[str, Any]:
     """``{solution_id: {"default": name, "modules": {name: dotted module}}}`` from the specifications, for a package that ships
     without them (``esoi select --snapshot``). ``esoi.runtime.assemble_by_name.entry.snapshot`` adds the intent map."""
+    from esoi.runtime.implementation_selection import settings
     project = load_project(config.root)
     out: Dict[str, Any] = {}
     for sid, name in sorted(project.paths if project else {}):
         entry = out.setdefault(sid, {"default": project.defaults.get(sid, ""), "modules": {}})
         entry["modules"][name] = module_for(project, project.paths[(sid, name)])
+        entry.update(settings.kinds_of(project).get(sid, {}))
     return out

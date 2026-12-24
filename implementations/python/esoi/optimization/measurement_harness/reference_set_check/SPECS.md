@@ -8,7 +8,7 @@
 
 ### reference-set-check
 
-<!-- esoi-base: name=5f27ba12 approach=1fe5db70 purpose=cd0cf394 description=e07ca233 out_of_scope=d66e335a measures_of_success=953c3088 milestones=b706628f limitations=cb97fd02 knowledge=e5ca2615 parameters=c98314a7 inputs=e1810fea outputs=657db1f0 application_question=ea874b9e problem_ids=4ac3ed85 ideal_ids=d27fc6ad metric_ids=76dfcd70 implementations=7b0501a3 authoritative_metric_id=76dfcd70 -->
+<!-- esoi-base: name=5f27ba12 approach=1fe5db70 purpose=cd0cf394 description=e07ca233 out_of_scope=d66e335a measures_of_success=953c3088 milestones=b706628f limitations=cb97fd02 knowledge=e5ca2615 parameters=c98314a7 inputs=e1810fea outputs=657db1f0 application_question=ea874b9e problem_ids=4ac3ed85 ideal_ids=d27fc6ad metric_ids=76dfcd70 implementations=7b0501a3 authoritative_metric_id=76dfcd70 specializes=585c7005 -->
 
 > Chosen now: [Needed and Forbidden Items Listed per Case](#reference-set-checklisted-items) (it is the one selected).
 
@@ -55,6 +55,8 @@
 
 **Authoritative metric id:** [metric-reference-set-check](#metric-for-check-returned-sets-against-references)
 
+**Specializes:** measure-by-perspective
+
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Effects, Usage notes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
@@ -81,13 +83,11 @@
 
 ### Metric for Check returned sets against references
 
-<!-- esoi-base: purpose=c418932b cascading_conditionals=275d6f14 solution_ids=86d2c9a8 measuring_solution_ids=2b88aaea parent_metric_ids=15b06dda cascading_conditionals_instruction=276bd423 -->
+<!-- esoi-base: purpose=c418932b cascading_conditionals=275d6f14 formula=136ba1f4 solution_ids=86d2c9a8 measuring_solution_ids=2b88aaea parent_metric_ids=15b06dda cascading_conditionals_instruction=276bd423 -->
 
 **Metric id:** metric-reference-set-check · **Measures:** [reference-set-check](#reference-set-check)
 
-> **Formula:** Per method: a level and reason for validity, reliability and economy on the measurement-quality scale; the weighted number and whether it passes.
-
-**Formula:**
+**Formula:** [(measure-measurement-quality, 1)]
 
 > **Measured by:**
 >

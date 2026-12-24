@@ -37,14 +37,29 @@ def record_confirmation(config: Config, child: str, solution: str, by: str) -> N
                            "solution_ids": [child], "perspective": by})
 
 
+def stand_alone(config: Config, intent, apply: bool, by: str) -> Tuple[List[str], Optional[str]]:
+    """``esoi place CHILD --solution none``: an equal with no parent, so that the owner of the intent whose folder it lies in decides nothing for it. Its own owners say so."""
+    if intent.is_top:
+        return [f"{intent.intent_id} has no parent already; nothing to change"], None
+    owners = owners_of(intent)
+    if owners and by not in owners:
+        return [], f"whether {intent.intent_id} stands on its own is for its owners to say: --by {' or --by '.join(owners)}"
+    if apply:
+        rowedit.write_changes(config, rowedit.locate(config, intent.intent_id), {"implements": intents.NO_PARENT}, "person")
+    return [f"{'wrote' if apply else 'would change (add --apply to write)'} {intent.intent_id}: an equal of {intent.parent}, with no parent; its own owners decide ({', '.join(owners) or 'none is listed'})"], None
+
+
 def plan(config: Config, child: str, solution: str, apply: bool = False, replace: bool = False, by: str = "", agreed_by: str = "") -> Tuple[List[str], Optional[str]]:
     """``(the lines to print, the error or None)``; with ``apply`` the row is written."""
     found = {i.intent_id: i for i in intents.discover(config) if i.intent_id}
     intent = found.get(child)
     if intent is None:
         return [], f"{child!r} is not an intent here; known: {', '.join(sorted(found)) or 'none'}"
+    if solution == intents.NO_PARENT:
+        return stand_alone(config, intent, apply, by)
     if intent.is_top:
-        return [], f"{child} has no parent intent, so there is nothing for it to implement; `esoi place` is for an intent in a folder below another"
+        return [], f"{child} has no parent intent, so there is nothing for it to implement; `esoi place` is for an intent in a folder below another" + (
+            f" (an equal is put back below the other with `esoi specs set {child} implements \"\" --by person`)" if intent.folder != config.structure else "")
     owners = owners_of(intent)
     parent_owners = owners_of(found[intent.parent]) if intent.parent in found else []   # the owner of the parent decides a disagreement among the child's owners, so `next` names them and `place` accepts them
     if by and owners and by not in owners and by not in parent_owners:
@@ -110,6 +125,8 @@ def show(config: Config, child: str):
     given = confirmations(config, child)
     placed = (intent.row.get("implements") or "").strip()
     parent = found.get(intent.parent)
+    if intent.is_top:
+        return [f"{child}: no parent, so nobody above it decides; owners: {', '.join(owners_of(intent)) or 'none listed'}, and what they can't agree on they settle together"], None
     lines = [f"{child}: implements {placed or '(nothing yet)'} in the specifications; owners: {', '.join(owners_of(intent)) or 'none listed'}"]
     lines += [f"  {who} answered {sol}" for who, sol in sorted(given.items())] or ["  no owner has answered through `esoi place --by NAME` yet"]
     if len(set(given.values())) > 1:

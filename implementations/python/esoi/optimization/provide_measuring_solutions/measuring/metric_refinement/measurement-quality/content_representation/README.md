@@ -23,7 +23,7 @@ Part of [Measurement Quality](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[One Measure, Medium as a Parameter](SPECS.md#content-representationone-measure-medium-parameter):** content-quality is the measure; writing-quality is its application for words, shared by its own applications (specification quality, site language, public pieces). Selected because: the simplest that serves every current use (principle 12); only words are rated today.
 - **Metric:** **[Measure measurement quality](SPECS.md#metric-for-measure-content-representation):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
-  - **Formula:** No formula is written yet
+  - **Formula:** [(measure-measurement-quality, 1)]
   - **Measured by:**
     - **[Measure measurement quality](../measure_measurement_quality/README.md):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
       - **Parameters:** object: the content-quality measure and its applications (writing-quality, specification-quality, site language)

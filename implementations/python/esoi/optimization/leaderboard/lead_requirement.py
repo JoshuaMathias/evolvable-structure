@@ -7,12 +7,13 @@ record field is added::
 
 * ``lead=<requirement>``: the lead the arm ranked highest at the stage needs over another arm for the other arm to be beaten. ``any`` (the default,
   and what every record without the key means) is today's behaviour: the highest result wins. ``margin:<x>`` needs the stage's score (the balanced
-  score, else the pass rate) to be at least ``x`` higher. ``significant:<alpha>`` needs a higher pass rate that a two-sided exact Fisher test
-  on the pooled pass counts calls significant at ``alpha`` (``stats.fisher_exact_two_sided``; the counts are the sums over the arm's repeated
-  runs of the same cases, ``stage_standings.pooled_row``). Requirements joined by ``+`` must all hold (``margin:0.05+significant:0.05``).
+  score, else the pass rate) to be at least ``x`` higher. ``significant:<alpha>`` needs a higher result that the leaderboard's own test calls significant
+  at ``alpha`` (``rival_decisions.pair_tests``, the one procedure of both): two-sided and exact, paired by case, Holm-adjusted across the arms the leader is
+  compared with, at the share of ``alpha`` this look may spend. Repeated runs of a case count as that one case. Where the per-case outcomes are not kept the
+  test is unpaired and the phrase says so. Requirements joined by ``+`` must all hold (``margin:0.05+significant:0.05``).
 * ``lead-on=<part>:<requirement>[,<part>:<requirement>]``: the same requirement scoped to a part of the cases, so the lead must also show there. A
   part is a circumstance of the project (``circumstances.csv``: a filter on the fields of a case, such as its kind or a tag), which the harness already
-  records as derived rows of every run (``sample`` is ``slice:<id>``), so a part's pooled counts come from the same repeated runs. An arm with no recorded
+  records as derived rows of every run (``sample`` is ``slice:<id>``), so a part's results come from the same runs. An arm with no recorded
   rows for the part has not shown its lead there.
 * ``tie-break=<field>:<low|high>[,<field>:<low|high>]``: when the leader's lead is not shown over some arms, those arms and the leader are
   contenders, and the one best on the first field per case (then the next field) wins. ``field`` is a recorded figure (``TIE_FIELDS``), divided by the
@@ -23,10 +24,10 @@ record field is added::
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Dict, List, Optional, Tuple, Union
 
-from esoi.optimization.leaderboard import ranking, stats
+from esoi.optimization.leaderboard import ranking, rival_decisions, switching_policy
 from esoi.runtime.implementation_selection import variants
 from esoi.optimization.leaderboard.results_log import Row
 
@@ -60,6 +61,10 @@ class Requirement:
     @property
     def declared(self) -> bool:
         return bool(self.whole or self.parts or self.requires)
+
+    @property
+    def tests_significance(self) -> bool:
+        return any(l.kind == SIGNIFICANT for leads in (self.whole, *(ls for _, ls in self.parts)) for l in leads)
 
     @property
     def alpha(self) -> float:
@@ -175,7 +180,8 @@ def build_requirement(values: Dict[str, str]) -> Tuple[Requirement, List[str]]:
 
 
 def counts(row: Row) -> Optional[Tuple[int, int]]:
-    """``(passed, cases)`` of a row, a pool of repeated runs counting every run's cases; ``None`` when the row has no usable counts."""
+    """``(passed, cases)`` of a row, a pool of repeated runs counting every run's cases; ``None`` when the row has no usable counts. It gives a rate over
+    the runs, never the size of a test (``rival_decisions.pass_counts`` counts each case once)."""
     try:
         if int(float(row.get("runs") or 0)) > 1:
             found = int(float(row["passed_total"])), int(float(row["cases_total"]))
@@ -186,28 +192,71 @@ def counts(row: Row) -> Optional[Tuple[int, int]]:
     return found if found[1] > 0 and 0 <= found[0] <= found[1] else None
 
 
-def lead_over(lead: Lead, ahead: Row, behind: Row) -> Tuple[bool, str]:
-    """``(shown, phrase)``: whether ``ahead`` has the lead over ``behind`` that one requirement asks for, in a short phrase."""
+@dataclass(frozen=True)
+class Evidence:
+    """What a lead is tested on beyond the results themselves: the per-case log, which pairs two arms by case, and the arms' histories, which count the looks."""
+    per_case: Optional[List[Row]] = None
+    history: Optional[Dict[str, List[Row]]] = None
+
+    def of_part(self, name: str) -> "Evidence":
+        """The evidence on the cases of one part (the circumstance the per-case log names on each of its cases)."""
+        return replace(self, per_case=[r for r in self.per_case or [] if name in (r.get("circumstances") or "").split(";")])
+
+
+Tests = Dict[str, Optional[rival_decisions.PairTest]]
+
+
+def lead_tests(alpha: float, ahead: Row, others: List[Row], evidence: Evidence = Evidence()) -> Tests:
+    """The leaderboard's test of ``ahead`` against each other arm, by arm name, corrected for all of them together (``rival_decisions.pair_tests``)."""
+    found = rival_decisions.pair_tests([(ahead, r) for r in others], evidence.per_case, evidence.history, switching_policy.Policy(alpha=alpha))
+    return {r["impl"]: test for r, test in zip(others, found)}
+
+
+def lead_over(lead: Lead, ahead: Row, behind: Row, tests: Optional[Tests] = None) -> Tuple[bool, str]:
+    """``(shown, phrase)``: whether ``ahead`` has the lead over ``behind`` that one requirement asks for, in a short phrase. ``tests`` holds the tests of every
+    arm ``ahead`` is compared with (``lead_tests``); without it the two are tested alone on what their rows hold."""
+    gap = ranking.pass_rate(ahead) - ranking.pass_rate(behind)
     if lead.kind == MARGIN:
-        gap = ranking.pass_rate(ahead) - ranking.pass_rate(behind)
         shown = gap >= lead.value - NO_LEAD
         return shown, f"lead {gap:.3g} {'meets' if shown else 'is below'} the margin {lead.value:g}"
-    a, b = counts(ahead), counts(behind)
-    if a is None or b is None:
+    balanced = ranking.uses_balanced(ahead, behind)
+    if balanced:
+        figures = f"lead {ranking.pass_rate(ahead):.3g} vs {ranking.pass_rate(behind):.3g}"
+    elif counts(ahead) is None or counts(behind) is None:
         return False, "no pass counts to test the lead"
-    figures = f"lead {a[0]}/{a[1]} vs {b[0]}/{b[1]}"
-    if a[0] * b[1] <= b[0] * a[1]:
-        return False, f"{figures} is not a higher pass rate"
-    shown = stats.fisher_exact_two_sided(a[0], a[1], b[0], b[1]) < lead.value
-    return shown, f"{figures} {'significant' if shown else 'not significant'} at {lead.value:g}"
+    else:
+        a, b = rival_decisions.pass_counts(ahead), rival_decisions.pass_counts(behind)
+        figures = f"lead {a[0]}/{a[1]} vs {b[0]}/{b[1]}"
+    if ranking.estimate(ahead) <= ranking.estimate(behind):
+        return False, f"{figures} is not a higher {'balanced score' if balanced else 'pass rate'}"
+    test = (lead_tests(lead.value, ahead, [behind]) if tests is None else tests).get(behind["impl"])
+    if test is None:
+        return False, f"{figures} cannot be tested: neither per-case scores nor pass counts allow it"
+    shown = test.shows(-1)   # the leader stands where the leaderboard puts the selected arm
+    counted = f", {test.counted}" if test.paired else ""
+    return shown, (f"{figures} {'significant' if shown else 'not significant'} at {lead.value:g} (difference {gap:+.3g}; {test.test}, "
+                   f"Holm-adjusted p={test.p:.3g} against {test.alpha:.3g} for this look{counted})")
 
 
-def shown_over(req: Requirement, ahead: str, behind: str, rows: Dict[str, Row], parts: Dict[str, Dict[str, Row]]) -> Tuple[bool, str]:
+def required_tests(req: Requirement, ahead: str, rows: Dict[str, Row], parts: Dict[str, Dict[str, Row]], evidence: Evidence) -> Dict[Tuple[str, float], Tests]:
+    """The tests behind every ``significant`` requirement of the stage, by part (blank for the whole metric) and alpha."""
+    found: Dict[Tuple[str, float], Tests] = {}
+    for name, leads in (("", req.whole),) + req.parts:
+        have = parts.get(name, {}) if name else rows
+        for lead in leads:
+            if lead.kind == SIGNIFICANT and ahead in have:
+                others = [r for impl, r in have.items() if impl != ahead and impl in rows]
+                found[(name, lead.value)] = lead_tests(lead.value, have[ahead], others, evidence.of_part(name) if name else evidence)
+    return found
+
+
+def shown_over(req: Requirement, ahead: str, behind: str, rows: Dict[str, Row], parts: Dict[str, Dict[str, Row]],
+               tests: Dict[Tuple[str, float], Tests]) -> Tuple[bool, str]:
     """``(shown, phrase)``: whether ``ahead`` has every lead the requirement asks for over ``behind`` (the whole metric, then each part), and the
-    phrase of the first lead that is not shown (of the last one that is, when all are)."""
+    phrase of the first lead that is not shown (of the last one that is, when all are). ``tests`` is ``required_tests``."""
     phrase = ""
     for lead in req.whole:
-        shown, phrase = lead_over(lead, rows[ahead], rows[behind])
+        shown, phrase = lead_over(lead, rows[ahead], rows[behind], tests.get(("", lead.value)))
         if not shown:
             return False, phrase
     for name, leads in req.parts:
@@ -215,7 +264,7 @@ def shown_over(req: Requirement, ahead: str, behind: str, rows: Dict[str, Row], 
         if ahead not in found or behind not in found:
             return False, f"on {name}: no recorded rows for {ahead if ahead not in found else behind}"
         for lead in leads:
-            shown, phrase = lead_over(lead, found[ahead], found[behind])
+            shown, phrase = lead_over(lead, found[ahead], found[behind], tests.get((name, lead.value)))
             phrase = f"on {name}: {phrase}"
             if not shown:
                 return False, phrase
@@ -256,17 +305,20 @@ class Choice:
     contenders: List[str] = field(default_factory=list)
 
 
-def choose(req: Requirement, rows: Dict[str, Row], leader: str, incumbent: str = "", parts: Optional[Dict[str, Dict[str, Row]]] = None) -> Choice:
+def choose(req: Requirement, rows: Dict[str, Row], leader: str, incumbent: str = "", parts: Optional[Dict[str, Dict[str, Row]]] = None,
+           evidence: Evidence = Evidence()) -> Choice:
     """The arm a stage's requirement picks among ``rows`` (each arm's result at the stage, scored on the same cases), where ``leader`` is the arm with
     the highest result. The leader wins when its lead is shown over every other arm. Otherwise the arms it has no shown lead over, and it, are
-    contenders: the tie-break picks among them, and with none the selected arm (``incumbent``) stays when it is one of them, else the leader wins."""
+    contenders: the tie-break picks among them, and with none the selected arm (``incumbent``) stays when it is one of them, else the leader wins.
+    ``evidence`` is what the leads are tested on."""
     parts = parts or {}
+    tests = required_tests(req, leader, rows, parts, evidence)
     others = [i for i in (r["impl"] for r in ranking.rank(rows)) if i != leader]
-    unshown = [(i, why) for i in others if not (found := shown_over(req, leader, i, rows, parts))[0] for why in [found[1]]]
+    unshown = [(i, why) for i in others if not (found := shown_over(req, leader, i, rows, parts, tests))[0] for why in [found[1]]]
     if not unshown:
         if not others:
             return Choice(leader)
-        last = shown_over(req, leader, others[-1], rows, parts)[1]
+        last = shown_over(req, leader, others[-1], rows, parts, tests)[1]
         return Choice(leader, f"{leader} has the required lead ({req.text()}) over every other arm; weakest: {last}")
     pool = [leader] + [i for i, _ in unshown]
     reason = unshown[0][1]

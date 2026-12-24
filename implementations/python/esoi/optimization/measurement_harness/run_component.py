@@ -46,7 +46,7 @@ from esoi.optimization.measurement_harness.arm_loading import load_impl
 from esoi.optimization.measurement_harness.resource_metering.interface import CallMeter
 from esoi.optimization.measurement_harness.case_choice import SPEND_STOP, Choice, Request, choose
 from esoi.optimization.measurement_harness.case_loading import load_cases
-from esoi.optimization.measurement_harness.check_guards import check_guards
+from esoi.optimization.measurement_harness.check_guards import check_guards, written_reasons
 from esoi.optimization.measurement_harness.offline_guard import OfflineGuard, refuse_offline_network
 from esoi.optimization.measurement_harness.per_case_log import write_per_case
 from esoi.optimization.measurement_harness.record_result import record_result
@@ -221,6 +221,22 @@ def record_run(run: Run, summary: Dict[str, Any], rows: list, parts: list) -> No
             write_per_case(config, joined)
 
 
+def tell_raised(run: Run, summary: Dict[str, Any], rows: List[Dict[str, Any]], stopped: str) -> List[str]:
+    """Tell the cases that stopped on an error from those that answered wrongly: the note a recorded row keeps. A run in which every case did so measured nothing: it is marked as stopped,
+    so it is kept in the log and never counts as a result, and no other implementation is chosen because of it."""
+    errors = [error for row in rows if (error := run_log.raised(row))]
+    if not errors:
+        return []
+    kind = f"{errors[0]}"[:160]
+    if len(errors) < len(rows) or (stopped and not run.args.record):
+        run.say(f"note: {len(errors)} of {len(rows)} case(s) raised an error instead of answering (first: {kind})")
+        return [f"{len(errors)} of {len(rows)} case(s) raised an error, not a wrong answer (first: {kind})"]
+    summary["stopped"] = f"{run_log.EVERY_CASE_RAISED} (first: {kind})"
+    run.say(f"{run_log.EVERY_CASE_RAISED} (first: {kind}). This looks like an outage, not wrong answers: it is no result of {run.impl}, and no other implementation is chosen because of it. "
+            "Run again once what stopped it is back (or mend the code, if the error is the code's own)")
+    return []   # the `stopped` cell says it
+
+
 def finish_run(run: Run, summary: Dict[str, Any], rows: list, notes: list, stopped: str) -> None:
     """Fold the notes into the details, write ``--out`` and say how a stopped run is continued."""
     args, config, say = run.args, run.config, run.say
@@ -231,11 +247,11 @@ def finish_run(run: Run, summary: Dict[str, Any], rows: list, notes: list, stopp
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps(dict(summary=summary, rows=rows), indent=1), encoding="utf-8")
         say(f"results: {out}")
-    if stopped and args.record:
+    if stopped and args.record and not summary.get("stopped"):
         summary["stopped"] = f"{stopped} after {len(rows)} of {len(run.cases)} case(s), by {run.stop_why}"
         say(f"{stopped}, by {run.stop_why}: recorded as a stopped run, which is never a stage's result (its stage is not passed); fix it "
             "and run without --record, which takes the failing case first")
-    elif stopped:
+    elif stopped and not args.record:
         say(f"{stopped}: fix it, then run the same command again, which takes the failing case first; every case run is saved in {config.runs_log}")
     elif run.choice and run.choice.queued:
         say(f"{run.choice.tier}: {run.choice.plan.describe()}. Run the same command for what is next, or add --record to write the result of a settled tier")
@@ -244,6 +260,7 @@ def finish_run(run: Run, summary: Dict[str, Any], rows: list, notes: list, stopp
 def open_run(component: str, argv: List[str], config: Config, say: Callable[[str], None], guards: bool):
     """Read the command line and choose the cases: ``(args, choice, circumstances, implementation, cases digest)``."""
     args = build_parser(component).parse_args(argv)
+    written_reasons(args)    # a mistyped flag is said before anything is decided or read
     cases = load_cases(component, config)
     try:
         circs = circumstances.for_component(config, component)   # an unreadable circumstance fails here, before any model call
@@ -336,7 +353,7 @@ def run_component(component: str, scorer: Callable, argv: List[str], config: Con
     started = time.time()
     stops, stop_why = stop_rule(config, component, impl, args, choice, guards, score)
     run = Run(config, component, impl, args, say, choice.sample, builds, circs, choice.cases, stops, stop_why, choice)
-    tools = Tools(scorer, fn, score, meter, guard, log, reuse, choice.plan.heard if choice.queued else (lambda row: None))
+    tools = Tools(scorer, fn, score, meter, guard, log, reuse, choice.plan.heard if choice.queued else (lambda row: None), choice.inputs)
     rows, reused, stopped, own_at, parts = measure_run(run, tools)
     run = replace(run, cases=choice.ran(rows))
     log.end("done" if not stopped else stopped.replace("stopped at", "stopped: at"))
@@ -344,23 +361,29 @@ def run_component(component: str, scorer: Callable, argv: List[str], config: Con
     totals = score_summary(run, summary, parts, rows)
     say_totals(run, summary, totals, parts)
     add_component_headline(summary, score, rows, component, say)
+    notes += tell_raised(run, summary, rows, stopped)
     if args.record:
         notes += solved_on_this_version(choice, rows)
     finish_run(run, summary, rows, notes + run_notes(meter, reused, parts, builds), stopped)
     if args.record:
         record_run(run, summary, rows, parts)
+        if not summary.get("stopped"):
+            from esoi.optimization.promote_the_winner.interface import after_run
+            from esoi.understanding.review_tracker import results_sheet
+            for line in after_run(config, component) + results_sheet.after_run(config, component):
+                say(line)
     return summary, rows
 
 
 def rows_to_reuse(config: Config, component: str, impl: str, cases_sha: str, args: argparse.Namespace, choice: Choice, score: Any) -> Dict[str, Dict[str, Any]]:
     """The rows this version already has for the cases, so they are not run again: none for ``--fresh``, for named cases (asked for by name to be
-    run), in the plain command (it takes only cases that are due) or for a scorer that reads stored results (``NO_REUSE``). A run that may
-    spend runs again a case that still needs a pass, whatever its latest result."""
+    run), in the plain command (it takes only cases that are due) or for a scorer that reads stored results (``NO_REUSE``). A case that
+    still needs a pass is always run again: what made it fail may have been mended where no version shows it, such as in a file the implementation reads."""
     survey = args.keep_going is not None and choice.spends
     if args.fresh or choice.queued or getattr(score, "NO_REUSE", False) or (args.only and "*" not in args.only and not survey):
         return {}
     version = choice.version
     digests = {str(c["id"]): tier_plan.case_digest(c) for c in choice.cases}
-    found = run_log.reusable(config.root / config.runs_log, component, impl, cases_sha, version.current.split(";")[0].split("#")[0], version.is_current, digests)
+    found = run_log.reusable(config.root / config.runs_log, component, impl, cases_sha, version.current.split(";")[0].split("#")[0], version.is_current, digests, choice.inputs.still_holds)
     settled = set(choice.plan.settled())
-    return {cid: row for cid, row in found.items() if cid in settled or not choice.spends}
+    return {cid: row for cid, row in found.items() if cid in settled}

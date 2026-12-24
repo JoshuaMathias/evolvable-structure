@@ -6,13 +6,17 @@ test where per-case rows exist for both arms, else a best guess where the soluti
 
 * switches the solution's ``selected`` in the specifications to the winner (the metric's command lists the arms to measure and is never
   rewritten: the choice lives in ``selected``), and writes the
-  evidence into ``selected_by`` where the project has that approved column, else prints it (the date of each results row,
+  evidence into ``selected_by``, a column added when it is missing (the date of each results row,
   the commit, the cases hash, the pass counts), when the
   solution's ``promotion`` cell is empty or says ``automatic`` (selection follows the metric: no person decides); or
 * (a solution with no `selected` yet gets its first choice the same way: the arm with the highest result on the latest stage
   that has one, or a blocked proposal naming the arms when the best are tied)
 * prints the exact proposal (the same edits) for a person to apply, only when the solution opted out by naming another value
   in the cell (``proposal`` is the word; ``--apply`` then applies it).
+
+Two things leave the choice to a person whatever ``promotion`` says. An implementation a person chose (``esoi override``) stays until a person lifts that: a rival is
+only proposed, with the recorded reason. And results noted by hand never select, however clear they are: the proposal shows them, says how sure they are, that the gap may come from when
+each way was used (``leaderboard.noted_standing``), and the one command by which a named person decides (``Proposal.decide``), which ``--apply`` does not stand in for.
 
 Humans need only review metrics: the proposal and the evidence are the metric's, not an implementation to read. It never
 promotes on a row without a ``cases_sha``, on rows of different cases, on a result that is stale (uncommitted code, or
@@ -23,13 +27,14 @@ from __future__ import annotations
 
 import datetime
 import dataclasses
+import os
 from dataclasses import dataclass, field
-from pathlib import Path
 from typing import Callable, Dict, List, Optional
 
 from esoi.structure.intent_registry import artifacts
-from esoi.optimization.leaderboard import arm_selection, case_identity, gate_cases, ranking, results_log, rival_decisions, switching_policy, cascade_stages
+from esoi.optimization.leaderboard import arm_selection, case_identity, gate_cases, noted_by_hand, noted_standing, ranking, results_log, rival_decisions, structure_tie, switching_policy, cascade_stages
 from esoi.optimization.leaderboard import tiers
+from esoi.optimization.promote_the_winner import changed_cases
 from esoi.optimization.leaderboard.interface import held_out_parts, rival_pairing, stage_standings
 from esoi.structure.intent_registry import intents
 from esoi.structure.intent_registry.config import Config
@@ -38,7 +43,8 @@ from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interfac
 from esoi.structure.intent_registry.registry import Registry
 from esoi.runtime.implementation_selection.select import load_table
 from esoi.structure.intent_registry.rowedit import edit_row
-from esoi.structure.intent_registry.tables import ids, read_csv, read_header
+from esoi.structure.intent_registry.who_writes import agent_variable
+from esoi.structure.intent_registry.tables import ids, read_csv
 
 AUTOMATIC = "automatic"
 PROPOSAL = "proposal"   # the value a solution names in `promotion` to opt out: its winner is only proposed to a person
@@ -55,13 +61,17 @@ def is_automatic(solution: Row) -> bool:
 class Proposal:
     """One solution's promotion: what would change, why, and whether it may be applied without a person."""
     solution_id: str
-    status: str                      # promote | propose | blocked
+    status: str                      # promote | propose | blocked | held (asked for with ``explain``: ahead, but not by a result or a lead that counts yet)
     current: str = ""
     winner: str = ""
     reason: str = ""
     selected: str = ""               # the new `selected` cell
     selected_by: str = ""            # the evidence written beside it
     edits: List[str] = field(default_factory=list)
+    name: str = ""                   # the winning implementation's name in the specifications
+    decide: str = ""                 # the command by which a person decides, when only a person may: ``--apply`` then writes nothing
+    showed: str = ""   # what each alternative showed, when results noted by hand can propose none
+    shown: List[str] = field(default_factory=list)   # the results noted by hand that it rests on, as lines to print
 
 
 @dataclass(frozen=True)
@@ -95,16 +105,24 @@ def spec_name(implementations: List[Row], sid: str, winner: str) -> str:
     return winner
 
 
+def chosen_name(subject: Subject, arm: str) -> str:
+    """The name of the implementation that a measured arm is: the one whose name it has or whose artifacts list its run command, else the arm's own."""
+    rows, sid = subject.registry.implementations, subject.solution["solution_id"]
+    return arm_selection.implementation_of_arm(rows, sid, subject.component, arm) or spec_name(rows, sid, arm)
+
+
 def new_selected(subject: Subject, winner: str) -> str:
     """The ``selected`` cell for the winner, in the style the old one is written in (a path, ``solution:name``, a name), named as the
-    specifications name it."""
+    specifications name it. A path is kept only when it says which implementation is meant: for a file that holds several of the solution's, the name is written."""
     config, registry, component = subject.config, subject.registry, subject.component
     old = (subject.solution.get("selected") or "").strip()
     sid = subject.solution["solution_id"]
-    arm, winner = winner, spec_name(registry.implementations, sid, winner)
+    arm, winner = winner, chosen_name(subject, winner)
     if "/" in old.split("::")[0]:
         spec = next((r for r in registry.implementations if r.get("implementation_id") == f"{sid}:{winner}"), {})
         path = (artifacts.code_of(spec)).strip()
+        if path and sum(artifacts.code_of(r).strip().split("::")[0] == path.split("::")[0] for r in registry.implementations if r.get("solution_id") == sid) > 1:
+            return winner
         guess = f"{config.evaluation_dir}/{component}/impls/{arm}.py"
         return path or (guess if (config.root / guess).is_file() else "")
     return f"{sid}:{winner}" if old.startswith(f"{sid}:") else winner
@@ -182,7 +200,7 @@ def first_selection(subject: Subject, proposal: Proposal, leader: Row, ranked: L
     solution, today = subject.solution, subject.today
     sid = solution["solution_id"]
     proposal.winner, proposal.status = leader["impl"], "propose"
-    proposal.selected = new_selected(subject, proposal.winner)
+    proposal.selected, proposal.name = new_selected(subject, proposal.winner), chosen_name(subject, proposal.winner)
     others = ", ".join(f"{r['impl']} {r.get('passed', '')}/{r.get('cases', '')}" for r in ranked[1:]) or "no other arm has a result"
     proposal.selected_by = (f"selected {today} by esoi select --promote as a best guess (no incumbent to test against) on the solution's metric: {proposal.winner} "
                             f"{leader.get('passed', '')}/{leader.get('cases', '')} at {where} (cases_sha {leader.get('cases_sha', '')}, "
@@ -271,7 +289,7 @@ def block_reason(subject: Subject, choice: Choice, own: Row, rival: Row) -> str:
     why = next((f"{name}: {text}" for name, row in ((subject.current, own), (winner, rival))
                 if (text := "its row has no cases_sha" if case_identity.unverified(row) else subject.stale_reason(row))), "")
     if why:
-        return f"a result does not count ({why}); re-run `esoi run --stale` on committed code"
+        return f"a result does not count ({why}). {measure_again(subject, winner)}"
     if unconfirmed := gate_cases.why_unconfirmed(rival):   # a failed gate case blocks whatever the pass rate; a gate not run is not shown to hold
         return f"{winner} cannot be promoted: {unconfirmed}"
     need = policy.require_stage
@@ -282,6 +300,44 @@ def block_reason(subject: Subject, choice: Choice, own: Row, rival: Row) -> str:
         return ("its selection table entry holds its own default; delete that `default` so the specifications' "
                 "`selected` is the only copy, then promote")
     return ""
+
+
+def measure_again(subject: Subject, winner: str) -> str:
+    """What to do when a result of the two doesn't count yet, with the commands to paste."""
+    runs = " and ".join(f"`esoi run {subject.component} --impl {impl} --record`" for impl in (subject.current, winner) if impl)
+    return f"Next: commit the code, then {runs}, then `esoi select --promote {subject.solution['solution_id']}`"
+
+
+def not_callable(subject: Subject, winner: str) -> str:
+    """Why a call could not run the winner, or an empty string. A solution whose code declares implementations runs only those; one with no code has no call to serve."""
+    from esoi.runtime.implementation_selection import selection_cascade, selection_registry, variants
+    config, sid = subject.config, subject.solution["solution_id"]
+    name = selection_registry.key(variants.base_of(chosen_name(subject, winner)))
+    if name in selection_cascade.names(sid, here(config)):   # the specifications list its code, so the project's code needn't be loaded to know
+        return ""
+    declared = declared_names(config, sid)
+    if not declared or name in declared:
+        return ""
+    if arm_selection.measures_the_package(config, subject.component, winner):
+        return (f"{winner} measures whatever a call runs at the time, so it is no implementation to switch to. "
+                f"Next: measure each by its own name, `esoi run {subject.component} --impl NAME --record` (declared: {', '.join(sorted(declared))})")
+    return (f"a call can't run {winner}: the code declares {', '.join(sorted(declared))} and not {winner}, which is only measured. "
+            f"Next: put `@implementation(\"{sid}\", \"{name}\")` on its code in the package, then `esoi specs sync`, then `esoi select --promote {sid}`")
+
+
+def here(config: Config) -> Dict[str, str]:
+    """The environment of a call made in this project."""
+    from esoi.runtime.implementation_selection.selection_registry import ROOT_ENV
+    return dict(os.environ, **{ROOT_ENV: str(config.root)})
+
+
+def declared_names(config: Config, solution_id: str) -> List[str]:
+    """The implementations the project's code declares for the solution, none when it has no code that can be loaded."""
+    from esoi.runtime.implementation_selection import selection_cascade
+    try:
+        return list(selection_cascade.load_declared(config, solution_id))
+    except Exception:   # the project's own code runs on import: what it raises means only that nothing is declared here
+        return []
 
 
 def chosen_on_text(own: Row, rival: Row, current: str, winner: str, fraction: float) -> str:
@@ -324,11 +380,25 @@ def judge_choice(subject: Subject, choice: Choice) -> Proposal:
     if not selected:
         proposal.reason = f"no implementation specification or impls file of {winner} to point `selected` at"
         return proposal
-    proposal.selected = selected
+    proposal.selected, proposal.name = selected, chosen_name(subject, winner)
     own, rival, reason = claim_evidence(subject, choice, own, rival, chosen_on)
     reason = "; ".join(x for x in (reason, choice.why) if x)
     proposal.selected_by = (cascade_evidence if choice.via_cascade else evidence)(own, rival, current, winner, today, reason)
-    return finish_switch(proposal, solution, selected)
+    return left_by_changed_cases(subject, finish_switch(proposal, solution, selected), rival)
+
+
+def left_by_changed_cases(subject: Subject, proposal: Proposal, rival: Row) -> Proposal:
+    """The proposal with what changed in its cases since the two were last compared: which cases went and came, and what the earlier ones said. A switch that only holds because
+    cases were taken out or changed is a person's to make, since whoever changes the cases could otherwise choose the winner."""
+    found = changed_cases.since_last(subject.config, subject.component, proposal.current, proposal.winner, rival.get("cases_sha", ""))
+    if found is None:
+        return proposal
+    proposal.selected_by += f"; {found.words}"
+    proposal.edits[-1] = f"evidence: {proposal.selected_by}"
+    if found.rests_on_removed:
+        proposal.status, proposal.decide = "propose", override_command(proposal.solution_id, proposal.name or proposal.winner)
+        proposal.reason = f"{found.words}. {proposal.winner} is ahead only without the cases that were taken out or changed, so a person decides whether that was right"
+    return proposal
 
 
 def finish_switch(proposal: Proposal, solution: Row, selected: str) -> Proposal:
@@ -341,9 +411,76 @@ def finish_switch(proposal: Proposal, solution: Row, selected: str) -> Proposal:
     return proposal
 
 
+BY_HAND = "results noted by hand never choose by themselves"
+
+
+def override_command(solution_id: str, implementation: str) -> str:
+    """The command by which a named person chooses an implementation."""
+    return f'esoi override {solution_id} --implementation {implementation} --why "YOUR REASON" --by NAME --apply'
+
+
+def lift_command(solution_id: str) -> str:
+    """The command by which a named person ends an override."""
+    return f'esoi override {solution_id} --lift --why "YOUR REASON" --by NAME --apply'
+
+
+def noted_choice(subject: Subject, found: noted_standing.Comparison) -> Proposal:
+    """What the results noted by hand lead to: a proposal for a person with everything to weigh, or (``held``) why nothing changes. They never select: which way was used when is a person's to know."""
+    sid, current = subject.solution["solution_id"], subject.current
+    ways = [(r.get("implementation_id") or "").split(":", 1)[-1] for r in subject.registry.implementations if r.get("solution_id") == sid]
+    proposal = Proposal(sid, "held", current, found.proposed, shown=found.lines(current, reasons=True), showed=found.showed(ways))
+    reasons = "; ".join(found.reasons)
+    if found.ahead and found.ahead == current:
+        proposal.reason = f"{current} stays selected"
+        return proposal
+    if not found.proposed and current and current not in found.crossed and current not in found.short:
+        proposal.reason = f"{current} stays selected: {found.verdict.text}"
+        return proposal
+    if found.proposed:
+        proposal.name = chosen_name(subject, found.proposed)
+    proposal.status, proposal.decide = "propose", override_command(sid, proposal.name or "NAME")
+    proposal.reason = reasons or (BY_HAND if found.proposed else found.verdict.text)
+    return proposal
+
+
+def held_by_a_person(config: Config, registry: Registry, solution: Row, proposal: Proposal) -> Proposal:
+    """The proposal with a person's override respected: while it holds, a rival is only proposed, with the recorded reason."""
+    from esoi.optimization.leaderboard.selected_implementation import standing_override
+    sid = solution["solution_id"]
+    held = standing_override(config, sid, arm_selection.chosen_name(solution, registry)) if proposal.current and proposal.winner and proposal.winner != proposal.current else None
+    if held is None or proposal.status not in ("promote", "propose"):
+        return proposal
+    who = "a person" if held["by"] in ("", "person") else held["by"]
+    chosen = f"{who} chose {proposal.current} (“{held['why']}”), and that holds until a person lifts it"
+    proposal.reason = chosen + (f"; also: {proposal.reason}" if proposal.decide else "")
+    proposal.status, proposal.decide = "propose", override_command(sid, proposal.name or proposal.winner)
+    return proposal
+
+
+def held_back(subject: Subject, policy: switching_policy.Policy) -> Optional[Proposal]:
+    """The implementation that is ahead without being promoted, and why: its results don't count yet (uncommitted or changed code), the lead isn't what the project asks for, or a near
+    tie waits for ratings. None when nothing is ahead."""
+    sid = subject.solution["solution_id"]
+    seen = dataclasses.replace(subject, stale=lambda config, component, row, strict: subject.stale(config, component, row, False))   # every result as if its code were committed
+    if (choice := pick_winner(seen, policy)) is not None:
+        rows = choice.pair or tuple(rs[-1] for impl, rs in subject.arms.items() if impl in (subject.current, choice.winner))
+        why = "; ".join(f"{row.get('impl', '')}: {text}" for row in rows if (text := subject.stale_reason(row))) or "the results of the code as it was last committed don't show it"
+        return Proposal(sid, "held", subject.current, choice.winner, f"a result does not count yet ({why}). {measure_again(subject, choice.winner)}")
+    asks_less = dataclasses.replace(policy, alpha=switching_policy.ALPHA, min_cases=0, require_significance=False)
+    if (choice := pick_winner(seen, asks_less)) is not None:
+        rows = {impl: rs[-1] for impl, rs in subject.arms.items() if rs}
+        found = next((d.text for d in rival_decisions.decisions(rows, subject.current, subject.config.evaluation, subject.arms, subject.per_case, policy) if d.rival == choice.winner), "")
+        return Proposal(sid, "held", subject.current, choice.winner, f"{found or 'its lead is smaller than the project asks for'}. Next: record both on more cases, or change what `[switching]` in esoi.toml asks for")
+    via = stage_standings.solution_choice(subject.config, subject.registry, subject.solution, subject.component, subject.current, subject.arms, seen.stale)
+    waits = structure_tie.what_to_rate(via[2]) if via is not None else ""
+    return Proposal(sid, "held", subject.current, "", waits) if waits else None
+
+
 def propose(config: Config, registry: Registry, today: Optional[str] = None,
-            stale: Callable = stale_reason) -> List[Proposal]:
-    """A proposal for each evaluated solution a rival clearly beats, in specification order."""
+            stale: Callable = stale_reason, explain: bool = False, component: str = "", solution: str = "") -> List[Proposal]:
+    """A proposal for each evaluated solution a rival clearly beats, in specification order; only ``solution``, or those measured by ``component``, when given. With ``explain`` also what is ahead and
+    held back (status ``held``), with why. Every command that speaks of a promotion asks here, so none announces what another refuses."""
+    asked, asked_solution = component, solution
     today = today or datetime.date.today().isoformat()
     history = results_log.all_results(config.results_path)
     per_case = results_log.per_case_rows(config)
@@ -353,40 +490,115 @@ def propose(config: Config, registry: Registry, today: Optional[str] = None,
         table = load_table(config.selection_table, config.root) if config.selection_table else {}
     except Exception:
         table = {}
-    for solution in registry.solutions:
+    for solution in registry.solutions + [r for r in registry.specifications if noted_by_hand.joined(config, r.get("solution_id", ""))]:   # a solution no program measures follows what people noted
         component, current = arm_selection.selected_arm(config, solution, "", registry)
-        if not component:
+        if not component or (asked and component != asked) or (asked_solution and solution["solution_id"] != asked_solution):
             continue
-        arms = stage_standings.pooled_history(history.get(component, {}), tiers.remembered(lambda row: stale(config, component, row, True), config, component))
+        arms = stage_standings.pooled_history(history.get(component, {}), tiers.remembered(lambda row: stale(config, component, row, True), config, component), config)
         subject = Subject(config, registry, solution, component, current, arms, per_case, stale, today, table)
+        noted = noted_standing.comparison(config, solution["solution_id"], registry) if component == noted_by_hand.component_of(solution["solution_id"]) else None
+        if noted is not None:   # what people noted: the numbers choose only where they can, else a person does
+            found = held_by_a_person(config, registry, solution, noted_choice(subject, noted))
+            if found.status in ("promote", "propose") and found.winner and (why := not_callable(subject, found.winner)):
+                found.status, found.reason, found.decide = "blocked", why, ""
+            if found.status != "held" or explain:
+                out.append(found)
+            continue
         if not (solution.get("selected") or "").strip():   # nothing selected yet: the metric makes the first choice, or names a tie
             out.append(first_choice(subject))
+            if out[-1].winner and (why := not_callable(subject, out[-1].winner)):
+                out[-1].status, out[-1].reason = "blocked", why
             continue
         policy = chosen.get(component) or switching_policy.Policy()
         choice = pick_winner(subject, policy)
         if choice is not None:
-            out.append(judge_choice(subject, choice))
+            out.append(held_by_a_person(config, registry, solution, judge_choice(subject, choice)))
+            if out[-1].status in ("promote", "propose") and (why := not_callable(subject, choice.winner)):
+                out[-1].status, out[-1].reason, out[-1].decide = "blocked", why, ""
+        elif explain and (held := held_back(subject, policy)) is not None:
+            out.append(held)
     return out
+
+
+def after_run(config: Config, component: str) -> List[str]:
+    """What the metric of ``component`` says once a run is recorded: a near tie to rate, a promotion to make with its command, or why the one ahead is held back."""
+    from esoi.structure.intent_registry import registry as registry_module
+    lines = structure_tie.after_run(config, component)
+    for p in propose(config, registry_module.load(config), explain=True, component=component):
+        if p.status in ("promote", "propose"):
+            over = f" to {p.current}, which is in use" if p.current else ""
+            lines.append(f"{p.solution_id}: the metric prefers {p.winner}{over}. " + (f"{p.reason}. To switch anyway, a person runs `{p.decide}`" if p.decide else
+                                                                                       f"Next: `esoi select --promote {p.solution_id}{' --apply' if p.status == 'propose' else ''}`"))
+        elif p.winner and p.current:
+            lines.append(f"{p.solution_id}: {p.winner} is ahead of {p.current}, and is not promoted yet: {p.reason}")
+    return lines
 
 
 def apply(config: Config, registry: Registry, proposal: Proposal) -> None:
     """Write a proposal's edits to the specifications of the intent folders that hold the rows."""
-    solution = next(r for r in registry.solutions if r["solution_id"] == proposal.solution_id)
+    solution = next(r for r in registry.solutions + registry.specifications if r["solution_id"] == proposal.solution_id)
     folder = next((f for _, f in intents.folders(config) if any(r.get("solution_id") == proposal.solution_id
                                                                  for r in read_csv(f / "solutions.csv"))),
                   intent_folder(config, solution.get("intent_id") or None))
-    changes = {"selected": proposal.selected}
-    if "selected_by" in read_header(folder / "solutions.csv"):   # the evidence is stored only where the project approved that column
-        changes["selected_by"] = proposal.selected_by
-    edit_row(folder, "solutions.csv", "solution_id", proposal.solution_id, changes)
+    edit_row(folder, "solutions.csv", "solution_id", proposal.solution_id, {"selected": proposal.selected, "selected_by": proposal.selected_by})   # who or what chose, when and why, always beside the choice
+
+
+def call_runs(config: Config, solution_id: str):
+    """The choice a new call of the solution makes now, with its code loaded; raises when the call could not run."""
+    from esoi.runtime.implementation_selection import declare, selection_cascade
+    selection_cascade.forget(config.root)
+    found = selection_cascade.choose(solution_id, None, here(config))
+    declare.resolve(solution_id, None, here(config))
+    return found
+
+
+def confirm(config: Config, registry: Registry, p: Proposal, say: Callable[[str], None]) -> bool:
+    """Check that a call runs the implementation just selected, and say so. When it can't, the selection is put back as it was and nothing is promoted."""
+    from esoi.runtime.implementation_selection import selection_cascade
+    from esoi.runtime.implementation_selection.selection_registry import key
+    if not declared_names(config, p.solution_id):
+        return True   # no code declares it, so there is no call to check
+    before = next(r for r in registry.solutions + registry.specifications if r["solution_id"] == p.solution_id)
+    wanted = key(p.name or p.winner)
+    try:
+        found = call_runs(config, p.solution_id)
+        if found.name == wanted:
+            say(f"  checked: a call of {p.solution_id} now runs {found.name}")
+            from esoi.optimization.leaderboard.selected_implementation import RESTART
+            say(f"  {RESTART}")
+            return True
+        if found.layer != "project":
+            say(f"  note: a call still runs {found.name} here, because the {found.layer} layer ({found.source}) comes before the specifications; change it there to run {wanted}")
+            return True
+        why = f"a call would still run {found.name}"
+    except Exception as error:   # the project's own code is loaded here, and any error it raises means a call can't run it
+        why = f"a call can't run {wanted} ({type(error).__name__}: {error})"
+    apply(config, registry, dataclasses.replace(p, selected=before.get("selected", ""), selected_by=before.get("selected_by", "")))
+    selection_cascade.forget(config.root)
+    say(f"  not promoted: {why}, so `selected` is put back to {before.get('selected', '') or '(empty)'}")
+    return False
 
 
 def show_and_apply(config: Config, registry: Registry, p: Proposal, dry_run: bool, apply_proposals: bool, say: Callable[[str], None]) -> int:
     """Print a proposal's edits and apply it when the policy (or ``--apply``) allows; returns 1 when applied, else 0."""
+    if p.decide:
+        say(f"  not selected: {p.reason}")
+        say(f"  a person decides: `{p.decide}`")
+        if "until a person lifts it" in p.reason:
+            say(f"  or let the results decide again: `{lift_command(p.solution_id)}`")
+        return 0
     for edit in p.edits:
         say(f"  {edit}")
+    if apply_proposals and p.status == "propose" and not dry_run and agent_variable():   # `promotion` leaves this to a person, and an AI agent isn't one
+        say(f"  not applied: `promotion` leaves this to a person, and an AI agent runs this command. A person decides: `{override_command(p.solution_id, p.name or p.winner)}`")
+        return 0
     if (p.status == "promote" or (apply_proposals and p.status == "propose")) and not dry_run:
         apply(config, registry, p)
+        if not confirm(config, registry, p, say):
+            return 0
+        if p.current:   # the failed cases of the one it replaces are answered by replacing it, so `esoi next` doesn't ask to recover from them
+            from esoi.runtime.run_a_solution_flow import run_records
+            run_records.resolve_failures(p.solution_id, config.root, p.current)
         say(f"  {'promoted' if p.status == 'promote' else 'applied'} ({p.reason})")
         return 1
     say(f"  proposal only ({'dry run' if dry_run else p.reason})")
@@ -394,18 +606,35 @@ def show_and_apply(config: Config, registry: Registry, p: Proposal, dry_run: boo
 
 
 def run_cli(config: Config, solution_id: str = "", dry_run: bool = False, apply_proposals: bool = False, say: Callable[[str], None] = print) -> int:
-    """Print each proposal; apply those the policy allows. Exit 1 when a rival wins and nothing could be applied."""
+    """Print each proposal; apply those the policy allows, and say why what is ahead is not promoted and what to do. Exit 1 when a rival wins and nothing could be applied, except
+    that a choice which hand-noted results leave to a person is an answer, not a failure (exit 0)."""
     from esoi.structure.intent_registry import registry as registry_module
     from esoi.understanding.review_tracker.interface import tracker
     registry = registry_module.load(config)
-    proposals = [p for p in propose(config, registry) if not solution_id or p.solution_id == solution_id]
+    proposals = [p for p in propose(config, registry, explain=True) if not solution_id or p.solution_id == solution_id]
     if not proposals:
         say("no rival clearly beats a selected implementation: nothing to promote")
         return 0
+    if not solution_id and all(p.shown and p.status == "held" for p in proposals):
+        say("nothing to promote: what is selected is ahead on the results noted by hand, or they can't tell")
+        return 0
     applied = 0
+    for p in (p for p in proposals if p.status == "held"):
+        if p.shown:
+            if solution_id:   # asked for by name: show the comparison although nothing changes
+                for line in p.shown + [f"  {p.reason}"]:
+                    say(line)
+            continue
+        say(f"{p.solution_id}: {p.winner} is ahead of the selected {p.current}\n  not promoted: {p.reason}" if p.winner else f"{p.solution_id}: {p.reason}")
+    proposals = [p for p in proposals if p.status != "held"]
     for p in proposals:
-        say(f"{p.solution_id}: {p.winner} beats the selected {p.current}" if p.current else
-            f"{p.solution_id}: first selection" + (f" {p.winner}" if p.winner else ""))
+        for line in p.shown:
+            say(line)
+        if p.shown:
+            say(f"{p.solution_id}: " + (f"proposed: {p.winner}" + (f" in place of {p.current}" if p.current else "") if p.winner else f"nothing is proposed. What each showed: {p.showed}"))
+        else:
+            say(f"{p.solution_id}: {p.winner} beats the selected {p.current}" if p.current else
+                f"{p.solution_id}: first selection" + (f" {p.winner}" if p.winner else ""))
         if p.status == "blocked":
             say(f"  not promoted: {p.reason}")
             continue
@@ -414,4 +643,4 @@ def run_cli(config: Config, solution_id: str = "", dry_run: bool = False, apply_
         loaded = registry_module.load(config)
         tracker.write(config, loaded, say=lambda text: None)
         say("rebuilt the review tracker; commit the specifications, then `esoi run --stale` so the new selection has a current row")
-    return 0 if applied == len(proposals) else 1
+    return 0 if applied == len([p for p in proposals if not (p.shown and p.decide)]) else 1

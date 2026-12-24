@@ -23,11 +23,11 @@ Part of [Pragmatic Optimization](../README.md)
 - **Entry call:** `esoi.run("when-metrics-are-run", '.')`
 - **Selected implementation:** **[When a Decision Depends on It](SPECS.md#when-metrics-are-runon-a-decision):** A metric is run when a choice depends on its result: a new alternative, a change of selection, a suspected decline, or a release. Between such moments a change to an implementation only informs: the results that no longer describe it are listed, and none is renewed for its own sake. A run that may spend money begins with a small sample inside a limit set beforehand, with the approval the project's policy names, and a run whose outcome is already known is declined with the reason.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-run-metrics-when-they-can-change-a-decision):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** No formula is written yet
+  - **Formula:** [(measurement-harness, 1)]
   - **Measured by:**
     - **[Measure implementations on real cases](../measurement_harness/README.md):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
       - **Parameters:** Cases: occasions when a metric could be run or a result relied on, each with the decision that is right for it. Pass rule: an occasion passes when a measurement worth its cost is run, one not worth its cost is declined, and a result that no longer describes its implementation is reported before anything rests on it. Ensures: Ensures measurement is run where what it teaches is worth its cost, and that no decision rests on a result that no longer describes what was decided between. Limits: Whether a measurement was worth its cost is known only afterwards, and only for those that were run; the worth of a declined measurement is an estimate. A case made for the metric has a right outcome by construction. Each occasion weighs the same, though one costly mistake can outweigh many small ones.
-- Implemented by: [`implementations/python/esoi/optimization/when_metrics_are_run/interface.py`](interface.py), [`implementations/python/evaluation/components/know_stale_results/__init__.py`](../../../evaluation/components/know_stale_results/__init__.py), [`implementations/python/evaluation/components/know_stale_results/broken/__init__.py`](../../../evaluation/components/know_stale_results/broken/__init__.py), [`implementations/python/evaluation/components/know_stale_results/broken/never_stale.py`](../../../evaluation/components/know_stale_results/broken/never_stale.py), [`implementations/python/evaluation/components/know_stale_results/cases.json`](../../../evaluation/components/know_stale_results/cases.json), [`implementations/python/evaluation/components/know_stale_results/impls/__init__.py`](../../../evaluation/components/know_stale_results/impls/__init__.py), [`implementations/python/evaluation/components/know_stale_results/impls/live_checker.py`](../../../evaluation/components/know_stale_results/impls/live_checker.py), [`implementations/python/evaluation/components/know_stale_results/interface.py`](../../../evaluation/components/know_stale_results/interface.py) and 21 more
+- Implemented by: [`implementations/python/esoi/optimization/when_metrics_are_run/interface.py`](interface.py), [`implementations/python/evaluation/components/know_stale_results/__init__.py`](../../../evaluation/components/know_stale_results/__init__.py), [`implementations/python/evaluation/components/know_stale_results/broken/__init__.py`](../../../evaluation/components/know_stale_results/broken/__init__.py), [`implementations/python/evaluation/components/know_stale_results/broken/never_stale.py`](../../../evaluation/components/know_stale_results/broken/never_stale.py), [`implementations/python/evaluation/components/know_stale_results/cases.json`](../../../evaluation/components/know_stale_results/cases.json), [`implementations/python/evaluation/components/know_stale_results/impls/__init__.py`](../../../evaluation/components/know_stale_results/impls/__init__.py), [`implementations/python/evaluation/components/know_stale_results/impls/live_checker.py`](../../../evaluation/components/know_stale_results/impls/live_checker.py), [`implementations/python/evaluation/components/know_stale_results/interface.py`](../../../evaluation/components/know_stale_results/interface.py) and 25 more
 
 ### Top implementations of Run metrics when they can change a decision
 
@@ -51,12 +51,19 @@ Each arrow points to a solution that uses the outputs of the one it comes from, 
 
 ```mermaid
 flowchart LR
+    accTitle: How the solutions of optimization connect
+    accDescr: 3 solutions and 2 arrows. Each arrow runs from a solution to one that uses what it gives. The list below the diagram says the same in words.
     s0["Run metrics when they can change a decision<br/>(when-metrics-are-run)"]
     s1["Check result freshness<br/>(know-what-a-result-measures)"]
     s2["Grade public evidence<br/>(public-evidence)"]
     s1 -->|"result_status, change_reason, irrelevant_changes"| s0
     s2 -->|"grade, concerns, settling_measurement, admitted_results, source_weight"| s0
 ```
+
+The same in words:
+
+- Check result freshness gives result status, change reason, irrelevant changes to Run metrics when they can change a decision
+- Grade public evidence gives grade, concerns, settling measurement, admitted results, source weight to Run metrics when they can change a decision
 
 ## Implementations
 

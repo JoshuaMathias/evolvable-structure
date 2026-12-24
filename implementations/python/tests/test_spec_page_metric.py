@@ -33,7 +33,7 @@ def test_a_metric_is_headed_by_the_solution_it_measures_then_its_id_and_link_the
     answers = json.dumps({"real-measurement": "The tagged requests, held out. Better is a larger share.", "resource-metering": "Calls per request."})
     folder, after = with_metrics(cfg, [["metric-speak-a-greeting", "The share right, from 0 to 1; higher is better.", "speak-a-greeting", "real-measurement;resource-metering", answers]])
     written(after)
-    body = section(page_of(after, folder).read_text(encoding="utf-8"), "Metric for Project structure")
+    body = section(page_of(after, folder).read_text(encoding="utf-8"), "Metric for Check the project structure")
     lines = [ln for ln in body.splitlines() if ln.strip() and not ln.startswith("<!--")]
     assert lines[1] == "**Metric id:** metric-speak-a-greeting · **Measures:** [speak-a-greeting](#speak-a-greeting)"
     assert body.index("**Metric id:**") < body.index("**Formula:**") < body.index("**Record:**") < body.index("**Measured by:**")
@@ -89,7 +89,7 @@ def test_show_prints_the_section_of_a_metric_by_its_id_and_edit_reads_it_back(cf
     written(after)
     from esoi.understanding.specification_correction import spec_page_commands as commands
     doc = commands.document(after, "metric-speak-a-greeting")
-    assert doc.startswith("## Metrics\n\n### Metric for Project structure") and "Held out." in doc
+    assert doc.startswith("## Metrics\n\n### Metric for Check the project structure") and "Held out." in doc
     out = []
     assert commands.edit_text(after, "metric-speak-a-greeting", doc.replace("The share right.", "The share right, higher is better."), "", "person", lambda: [], out.append) == 0
     assert next(m for m in registry.load(after).metrics if m["metric_id"] == "metric-speak-a-greeting")["record"] == "The share right, higher is better."
@@ -104,7 +104,7 @@ def test_one_line_is_the_first_sentence_clipped_and_an_id_adds_its_distinguishin
 def test_a_metric_without_any_formula_or_legacy_text_says_so_and_still_lists_who_measures_it(cfg):
     folder, after = with_metrics(cfg, [["metric-speak-a-greeting", "", "speak-a-greeting", "real-measurement", ""]])
     written(after)
-    body = section(page_of(after, folder).read_text(encoding="utf-8"), "Metric for Project structure")
+    body = section(page_of(after, folder).read_text(encoding="utf-8"), "Metric for Check the project structure")
     assert "> **Formula:** No formula is written yet" in body
     assert body.index("**Formula:**") < body.index("**Measured by:**")
     assert "> - **Real measurement** ([real-measurement](#real-measurement)): Purpose of Real measurement." in body

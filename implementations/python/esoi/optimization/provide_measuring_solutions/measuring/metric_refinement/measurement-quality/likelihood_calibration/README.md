@@ -26,10 +26,16 @@ Each arrow points to a solution that uses the outputs of the one it comes from, 
 
 ```mermaid
 flowchart LR
+    accTitle: How the solutions of Calibrated Likelihood connect
+    accDescr: 2 solutions and 1 arrow. Each arrow runs from a solution to one that uses what it gives. The list below the diagram says the same in words.
     s0["Calibrate likelihoods<br/>(likelihood-calibration)"]
     s1["Observe outcomes of results<br/>(outcome-observation)"]
     s1 -->|"outcome_class, share_replaced, amount_added"| s0
 ```
+
+The same in words:
+
+- Observe outcomes of results gives outcome class, share replaced, amount added to Calibrate likelihoods
 
 ## Code view
 
@@ -74,7 +80,7 @@ outcome_class, share_replaced, amount_added = outcome_observation(results, later
 - **Entry call:** No entry declared
 - **Selected implementation:** **[Stated Prior, Updated on Evidence](SPECS.md#likelihood-calibrationprior-and-update):** Each level of a scale states the probability it stands for and where that comes from (a base rate, public evidence, or the owner's judgement), and the probability is updated as results and outcomes are recorded (a Beta-binomial update per level), with an interval. Selected because: it works from the first rating, when outcomes are still few.
 - **Metric:** **[Measure likelihood calibration](SPECS.md#metric-for-calibrate-likelihoods):** Ensures a metric's results are probabilities that match how often the solutions measured fulfill their role, each with its uncertainty.
-  - **Formula:** No formula is written yet
+  - **Formula:** [(measure-likelihood-calibration, 1)]
   - **Measured by:**
     - **[Measure likelihood calibration](SPECS.md#measure-likelihood-calibration):** Ensures a metric's results are probabilities that match how often the solutions measured fulfill their role, each with its uncertainty.
 
@@ -121,7 +127,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - **Entry call:** No entry declared
 - **Selected implementation:** **[Later Actions Linked to Each Result](SPECS.md#outcome-observationlinked-actions):** Not yet built. Each result is linked to the person's next actions on it within the metric's window and classified as kept, edited, undone or asked again; the outcomes feed likelihood calibration.
 - **Metric:** **[Measure measurement quality](SPECS.md#metric-for-observe-outcomes-of-results):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
-  - **Formula:** No formula is written yet
+  - **Formula:** [(measure-measurement-quality, 1)]
   - **Measured by:**
     - **[Measure measurement quality](../measure_measurement_quality/README.md):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
       - **Parameters:** object: the Outcome observation method as specified

@@ -82,7 +82,7 @@ def node_is_live(node: ast.AST, live_imports: set, live_calls: set) -> bool:
     return isinstance(node, ast.Attribute) and isinstance(node.value, ast.Name) and f"{node.value.id}.{node.attr}" in live_calls
 
 
-def impl_kind(ctx: Context, path: Path) -> str:
+def impl_kind(ctx: Context, path: Path, seen: tuple = ()) -> str:
     """Classify an evaluation implementation file: ``alternative`` (declares itself an alternative),
     ``live`` (imports or drives package code) or ``unclear`` (neither)."""
     tree = tree_of(path)
@@ -90,7 +90,13 @@ def impl_kind(ctx: Context, path: Path) -> str:
         return "unclear"
     if declares_alternative(tree):
         return "alternative"
-    return "live" if drives_live_code(ctx, tree) else "unclear"
+    return "live" if drives_live_code(ctx, tree) or any(impl_kind(ctx, other, (*seen, path)) == "live" for other in arms_built_on(ctx, tree) if other not in (*seen, path)) else "unclear"
+
+
+def arms_built_on(ctx: Context, tree: ast.Module) -> List[Path]:
+    """The other evaluation implementations this one imports, such as the live arm it runs under another setting."""
+    named = [node.module for node in nodes_of(tree) if isinstance(node, ast.ImportFrom) and ".impls." in (node.module or "")]
+    return [found for found in (ctx.config.evaluation / (module.replace(".", "/") + ".py") for module in named) if found.is_file()]
 
 
 # A milestone is a value of a metric, so its target value is the one number a specification field may carry.
@@ -188,7 +194,7 @@ def rival_problems(ctx: Context, r: Dict[str, str], per_case, chosen) -> List[st
     from esoi.optimization.leaderboard.archived import component_baseline, without_archived
     baseline = component_baseline(config, comp)   # a baseline is a workaround kept to measure against, never a rival to adopt (S10, like S33)
     history = {impl: rs for impl, rs in without_archived(config, ctx.history.get(comp, {}), sel, comp).items() if impl not in baseline or impl == sel}
-    pooled = stage_standings.pooled_history(history, lambda row: stale_reason(config, comp, row, False))   # repeats of one arm are one result; S10 reads every row, so only a defective row or other cases keep one out
+    pooled = stage_standings.pooled_history(history, lambda row: stale_reason(config, comp, row, False), config)   # repeats of one arm are one result; S10 reads every row, so only a defective row or other cases keep one out
     declared = declared_choice.declared_decision(config, ctx.registry, comp, ctx.history.get(comp, {}), sel, lambda row: stale_reason(config, comp, row, False))
     if declared is not None:   # the metric's stage declares what lead a challenger needs (lead=, tie-break=): that decision, not the plain comparison, says who beats the selected arm
         beaten = [declared.winner] if declared.winner != sel else []
@@ -224,7 +230,8 @@ def check_naive_baselines(ctx: Context) -> List[str]:
         if not arms:
             continue
         own = [f for f in (evaluation / arms[0][0] / "impls").glob("*.py") if f.name != "__init__.py"]
-        if len(own) != 1:
+        in_code = [i for i in ids(r.get("implementations", "")) if not i.startswith(f"{ctx.config.evaluation_dir}/")]   # an arm only calls one of these, so it is no second alternative
+        if len(own) != 1 or len(in_code) > 1:   # another alternative lives in the code: there is something to compare it with
             continue
         broken = evaluation / arms[0][0] / "broken"
         baselines = [f for f in broken.glob("*.py") if f.name != "__init__.py"] if broken.is_dir() else []
@@ -272,7 +279,7 @@ def check_evaluation_folders(ctx: Context) -> List[str]:
     return [f"S21 {config.evaluation_dir}/{folder.name}: no solutions.csv metric_command or declared arm names this "
             "folder; make it a solution's metric or delete it"
             for folder in sorted(p for p in evaluation.iterdir() if p.is_dir())
-            if folder.name not in config.shared_eval_dirs and folder.name not in named
+            if folder.name not in config.shared_eval_dirs and folder.name not in named and not ctx.waived("S21", f"{config.evaluation_dir}/{folder.name}")
             and not re.search(re.escape(config.evaluation_dir) + rf"/{re.escape(folder.name)}\b", metric_text)]
 
 
@@ -294,9 +301,9 @@ def check_numbers_in_prose(ctx: Context) -> List[str]:
 def empty_solution_fields(ctx: Context, r: Dict[str, str]) -> List[str]:
     """S20 lines for each field a solution needs and leaves empty, and for a solution that lists no implementation (a baseline, kept only to
     measure against, does not count: ``records.is_baseline``)."""
-    from esoi.structure.intent_registry.specs import is_baseline
+    from esoi.structure.intent_registry.specs import is_baseline, is_one_line
     sid = r["solution_id"]
-    needed = ("selected",) if ctx.waived("S26", sid) else ("metric_ids", "selected") if adopts(r) \
+    needed = ("selected",) if ctx.waived("S26", sid) or is_one_line(r) else ("metric_ids", "selected") if adopts(r) \
         else ("problem_ids", "ideal_ids", "metric_ids", "selected")   # an adopted solution's problems and ideals are the library's
     bad: List[str] = []
     for col in needed:

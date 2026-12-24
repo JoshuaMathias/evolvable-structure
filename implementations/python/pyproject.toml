@@ -35,11 +35,16 @@ esoi = "esoi.__main__:main"
 Homepage = "https://github.com/JoshuaMathias/evolvable-structure"
 Issues = "https://github.com/JoshuaMathias/evolvable-structure/issues"
 
+# An editable install then puts this folder itself on the path, so `python -m esoi` run from the repository root finds the package and not
+# the root's own `esoi/` folder (its specifications, which Python would otherwise read as an empty package).
+[tool.setuptools]
+package-dir = { "" = "." }
+
 [tool.setuptools.packages.find]
 include = ["esoi*"]
 
 [tool.setuptools.package-data]
-esoi = ["esoi_selection.json", "data/*.csv", "data/*.md", "data/*.json", "**/*.json", "data/skill/**/*", "**/solutions.csv"]
+esoi = ["esoi_selection.json", "data/*.csv", "data/*.md", "data/*.json", "**/*.json", "data/skill/**/*", "**/solutions.csv", "ui/start_where_owner_is/implementations.csv"]
 
 [tool.pytest.ini_options]
 markers = ["no_finder: run with no implementation of Find an applicable solution adopted (ESOI ships none), to test the hook itself"]

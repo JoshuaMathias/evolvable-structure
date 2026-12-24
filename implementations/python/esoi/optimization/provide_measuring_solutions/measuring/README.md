@@ -22,12 +22,19 @@ Each arrow points to a solution that uses the outputs of the one it comes from, 
 
 ```mermaid
 flowchart LR
+    accTitle: How the solutions of Measuring Solutions connect
+    accDescr: 3 solutions and 2 arrows. Each arrow runs from a solution to one that uses what it gives. The list below the diagram says the same in words.
     s0["Measure change quality<br/>(measure-change-quality)"]
     s1["Measure screen quality<br/>(measure-screen-quality)"]
     s2["Measure structure fit<br/>(measure-structure-fit)"]
     s1 -->|"understood, arranged, worded, passed, says, mend"| s0
     s2 -->|"belongs, builds, score, passed"| s0
 ```
+
+The same in words:
+
+- Measure screen quality gives understood, arranged, worded, passed, says, mend to Measure change quality
+- Measure structure fit gives belongs, builds, score, passed to Measure change quality
 
 ## Code view
 
@@ -54,6 +61,8 @@ share, perspectives_missing = measure_perspective_coverage(subject, perspectives
 measure_structure_completeness()
 measure_by_agent_trial()
 measure_by_perspective(perspective=perspective, holder=holder)
+compare_with_alternatives(containing_solution=containing_solution, research_question=research_question, hypotheses=hypotheses, audience=audience, alternatives=alternatives, benchmark=benchmark, deciding_measure=deciding_measure, held_constant=held_constant)
+ask_skeptics_to_try_it(containing_solution=containing_solution, perspectives=perspectives, statements=statements, bar=bar)
 passed, refused_by, owed, advice = measure_change_quality(selection, shown, made, deciding=deciding)
 owner_rating, ordering_disagreements = metric_refinement(metric_specification, solution_specification, ordered_implementations, metric=metric, rating_scale=rating_scale)
 understood, arranged, worded, passed, says, mend = measure_screen_quality(person, purpose, opened_by, frames, rules=rules, model=model, draws=draws, redraws=redraws)
@@ -146,11 +155,11 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 
 **Application question:** Which change of the intent is carried through, and what is the benefit its owner counts as retained?
 
-- **Used by:** [Provide measuring solutions](../README.md)
+- **Used by:** [Provide measuring solutions](../README.md), [Provide evolvable approaches](../../../structure/provide_evolvable_approaches/README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
 
-### [Intent owner value efficiency](SPECS.md#measure-intent-owner-value-efficiency) ([`measure-intent-owner-value-efficiency`](SPECS.md#measure-intent-owner-value-efficiency))
+### [Measure intent owner value efficiency](SPECS.md#measure-intent-owner-value-efficiency) ([`measure-intent-owner-value-efficiency`](SPECS.md#measure-intent-owner-value-efficiency))
 
 **Purpose:** Ensures an intent owner's contributions fulfill as much of their intent as possible, for the resources they spend, through ESOI's structure.
 
@@ -343,6 +352,42 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
 
+### [Compare with alternatives](SPECS.md#compare-with-alternatives) ([`compare-with-alternatives`](SPECS.md#compare-with-alternatives))
+
+**Purpose:** Ensures people deciding whether to use something can see what it does better or worse than their alternatives, on work like theirs.
+
+**Approach:** Write the protocol first: question, alternatives, tasks, one deciding measure, analysis and limits. Try the setup on tasks that are never counted, freeze what is measured, run every alternative on the same tasks, analyse as written, have reviewers who weren't involved look for faults, and publish a report and one chart.
+
+**Application question:** Whose decision to use which project or solution should this inform, which alternatives would they otherwise use, and on which tasks that resemble theirs would one number settle it?
+
+**Out of scope:** Choosing between implementations inside a solution day to day, which the solution's own metric does; finding what puts people off, which is `ask-skeptics-to-try-it`.
+
+- **Problems:**
+  - **[Measure restated per metric](SPECS.md#prob-measure-restated-per-metric):** A metric that needs a measure writes one of its own, so the same measure exists several times with fixed parameters and each copy is improved alone.
+- **Ideals:**
+  - **[Measure defined once](SPECS.md#ideal-measure-defined-once):** A way of measuring has one definition wherever it is used, and each metric that uses it gives only its own parameters.
+- **Used by:** [Provide measuring solutions](../README.md)
+- **Entry call:** No entry declared
+- **Selected implementation:** None selected
+
+### [Ask skeptics to try it](SPECS.md#ask-skeptics-to-try-it) ([`ask-skeptics-to-try-it`](SPECS.md#ask-skeptics-to-try-it))
+
+**Purpose:** Ensures what would stop people from using a project is found and solved before they meet it.
+
+**Approach:** Choose perspectives that differ in expertise, need and patience, including people who won't understand it. Give each its own copy and no word of what others said. Solve what serves the project's purpose, and say plainly what it isn't for. Keep some perspectives unasked for the round that counts.
+
+**Application question:** Which project or solution should people be able to decide on, who would be the hardest to convince and why, and what would each of them try first?
+
+**Out of scope:** Showing that a project does better than an alternative, which is `compare-with-alternatives`.
+
+- **Problems:**
+  - **[Measure restated per metric](SPECS.md#prob-measure-restated-per-metric):** A metric that needs a measure writes one of its own, so the same measure exists several times with fixed parameters and each copy is improved alone.
+- **Ideals:**
+  - **[Measure defined once](SPECS.md#ideal-measure-defined-once):** A way of measuring has one definition wherever it is used, and each metric that uses it gives only its own parameters.
+- **Used by:** [Provide measuring solutions](../README.md)
+- **Entry call:** No entry declared
+- **Selected implementation:** None selected
+
 ### [Measure change quality](change_quality/README.md) ([`measure-change-quality`](change_quality/SPECS.md#measure-change-quality))
 
 **Purpose:** Ensures a change holds the rules that apply to it, and that whoever makes it knows them first.
@@ -361,6 +406,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 - **Used by:** [Provide measuring solutions](../README.md)
 - **Entry call:** `esoi.run("measure-change-quality")`
 - **Selected implementation:** **[Each Rule, Then Together](change_quality/SPECS.md#measure-change-qualityeach-rule-then-together):** A model reads the rules in one call and says of each whether it holds, is broken, or cannot be seen, naming the words that break it. Code then makes one result with the measures already made.
+- **Latest result:** not measured yet
 - **Metric:** **[Check answers against labels](change_quality/SPECS.md#metric-for-measure-change-quality):** Show the people who rely on an implementation's answers how well it does on cases it has not seen.
   - **Formula:** [(labelled-answer-check, 1)]
   - **Measured by:**
@@ -389,8 +435,9 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 - **Used by:** [Provide measuring solutions](../README.md)
 - **Entry call:** `esoi.record_tier_one`
 - **Selected implementation:** **[Fit Rated by the Intent Owner](metric_refinement/SPECS.md#metric-refinementowner-rated-fit):** The intent owner, or an AI acting as them whom a person can override, rates each metric on a scale whose every value is defined: how fully it covers the solution's purpose, how well it resists being satisfied without serving that purpose, and how representative its cases are. Where a solution has alternative metrics, the ratings say which is used. The ratings are held by a metric of the metric, which names the metrics it rates, and rating stops there: that metric has no metric of its own.
+- **Latest result:** not measured yet
 - **Metric:** **[Prefer outputs pairwise](metric_refinement/SPECS.md#metric-for-refine-metrics-toward-owner-value):** Decide which of two implementations' outputs a reader prefers when outputs have no pass or fail.
-  - **Formula:** No formula is written yet
+  - **Formula:** [(pairwise-preference, 1)]
   - **Measured by:**
     - **[Prefer outputs pairwise](../../measurement_harness/pairwise_preference/README.md):** Decide which of two implementations' outputs a reader prefers when outputs have no pass or fail.
       - **Parameters:** Criterion: which implementation the intent owner values more. Cases: pairs of implementations of one solution. Reader: the intent owner, judging each pair directly. Repeat sample: pairs the owner judges again, to count their agreement with themselves. The share of pairs the metric orders as the owner did is the result. Was the solution Owner representation (measure-owner-representation), now only these parameters. Purpose: Ensures a metric orders implementations as its intent owner would, so that what is optimized is what the owner values. Approach: Have the intent owner judge pairs of implementations directly, and count the pairs the metric orders as the owner did. Measures of success: The share of pairs the metric orders as the owner does, over all pairs judged, and the agreement of the owner with themselves when they judge the same pair again. Limitations: The owner's direct judgement is limited by what they can observe of an implementation, so a metric can be right where the owner is mistaken. Direct judgement costs the owner's attention, so only a sample of pairs is ever judged. A value the owner holds goes unseen where no two compared implementations differ in it.
@@ -412,7 +459,8 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 - **Uses:** [Define rating scales](metric_refinement/measurement-quality/rating_scales/README.md)
 - **Used by:** [Measure change quality](change_quality/README.md), [Provide measuring solutions](../README.md)
 - **Entry call:** `esoi.run("measure-screen-quality", ...)`
-- **Selected implementation:** **[Look First, Then Rate](screen_quality/SPECS.md#measure-screen-qualitylook-first-then-rate):** One call to a strong model that can see. It first answers as the person, from the pictures, and lists what it could not explain and what is said more than once. Then it rates the three questions with every level defined, told that small faults are normal and that a failing level needs a fault most people would trip on.
+- **Selected implementation:** **[Rating after a First Look](screen_quality/SPECS.md#measure-screen-qualitylook-first-then-rate):** One call to a strong model that can see. It first answers as the person, from the pictures, and lists what it could not explain and what is said more than once. Then it rates the three questions with every level defined, told that small faults are normal and that a failing level needs a fault most people would trip on.
+- **Latest result:** not measured yet
 - **Metric:** **[Check answers against labels](screen_quality/SPECS.md#metric-for-measure-screen-quality):** Show the people who rely on an implementation's answers how well it does on cases it has not seen.
   - **Formula:** [(labelled-answer-check, 1)]
   - **Measured by:**
@@ -437,6 +485,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 - **Used by:** [Measure change quality](change_quality/README.md), [Provide measuring solutions](../README.md)
 - **Entry call:** `esoi.run("measure-structure-fit", ...)`
 - **Selected implementation:** **[Two Questions in One Reading](structure_fit/SPECS.md#measure-structure-fittwo-questions-one-call):** A table says how each of the thirteen principles is applied: by rules the structure check already runs, by the ratings of metrics and specifications that already exist, or by one of two questions, Belongs and Builds. Free checks come first and a brief that lacks a part is not rated. Both questions are asked in one short prompt that says what each level means in a few words. The number orders by Belongs, and by Builds only among equals.
+- **Latest result:** `refuses_everything`, 58% (15 of 26 cases), 2026-12-22
 - **Metric:** **[Check answers against labels](structure_fit/SPECS.md#metric-for-measure-structure-fit):** Show the people who rely on an implementation's answers how well it does on cases it has not seen.
   - **Formula:** [(labelled-answer-check, 1)]
   - **Measured by:**
@@ -454,7 +503,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - **[Measure application effort](SPECS.md#measure-adoption-effort)**: Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
 - **[Measure intent fidelity](SPECS.md#measure-intent-fidelity)**: Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
 - **[Measure evolvability](SPECS.md#measure-evolvability)**: Ensures a structure retains the benefits of its past as its intent changes, with as little human input as possible.
-- **[Intent owner value efficiency](SPECS.md#measure-intent-owner-value-efficiency)**: Ensures an intent owner's contributions fulfill as much of their intent as possible, for the resources they spend, through ESOI's structure.
+- **[Measure intent owner value efficiency](SPECS.md#measure-intent-owner-value-efficiency)**: Ensures an intent owner's contributions fulfill as much of their intent as possible, for the resources they spend, through ESOI's structure.
 - **[Measure contribution reach](SPECS.md#measure-contribution-reach)**: Ensures an improvement to a solution benefits all who depend on it, without them changing.
 - **[Measure structure return for cost](SPECS.md#measure-structure-cost-against-catches)**: Ensures a structure returns more to those who contribute to an intent than it costs them on each change.
 - **[Measure steps followed](SPECS.md#measure-steps-followed)**: Ensures anyone applying ESOI knows their next step at every point, and arrives at a correct application without help.
@@ -468,6 +517,8 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - **[Measure structure completeness](SPECS.md#measure-structure-completeness)**: Ensures everything people can do through a structure has a named handler at every step, with nothing ambiguous or contradictory.
 - **[Measure by an agent trial](SPECS.md#measure-by-agent-trial)**: Ensures a trial that an AI can carry out is handed to one, with a fixed result form that is validated.
 - **[Measure from a perspective](SPECS.md#measure-by-perspective)**: Ensures everyone who applies a measuring solution is told from which perspective and by whom.
+- **[Compare with alternatives](SPECS.md#compare-with-alternatives)**: Ensures people deciding whether to use something can see what it does better or worse than their alternatives, on work like theirs.
+- **[Ask skeptics to try it](SPECS.md#ask-skeptics-to-try-it)**: Ensures what would stop people from using a project is found and solved before they meet it.
 - **[Measure change quality](change_quality/README.md)** (solution with implementations): Ensures a change holds the rules that apply to it, and that whoever makes it knows them first.
 - **[Measure screen quality](screen_quality/README.md)** (solution with implementations): Ensures a screen makes sense to the person who meets it before its owner or anyone else is shown it.
 - **[Measure structure fit](structure_fit/README.md)** (solution with implementations): Ensures a metric prefers the work that later progress can build on.

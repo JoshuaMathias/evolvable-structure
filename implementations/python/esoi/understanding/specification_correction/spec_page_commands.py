@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import os
 import re
+import shlex
 import subprocess
 import sys
 import tempfile
@@ -121,7 +122,9 @@ def set_field(config: Config, ident: str, field: str, value: str, from_file: str
         say(f"esoi: {exc}")
         return 2
     for name, (old, new) in done.items():
-        say(f"{ident}: {rf.label_of(name)} changed in {found.path.relative_to(config.root)} (`esoi specs set` writes at once)\n  was: {old[:100]}\n  now: {new[:100]}\n  to undo: `esoi specs set {ident} {name} \"{old[:60]}\" --by person`" + ("" if not old.strip() else f", or `esoi rollback {ident} --field {name} --why TEXT --apply`"))
+        ways = [f"`esoi specs set {ident} {name} {shlex.quote(old)} --by person`"] if len(old) <= 300 else []    # as it can be pasted; a long text is put back by its history
+        ways += [f"`esoi rollback {ident} --field {name} --why TEXT --apply`"] if old.strip() else []
+        say(f"{ident}: {rf.label_of(name)} changed in {found.path.relative_to(config.root)} (`esoi specs set` writes at once)\n  was: {old[:100]}\n  now: {new[:100]}\n  to undo: " + " or ".join(ways))
         if (name.endswith("_ids") or ";" in old or ";" in new) and old.strip():   # a list is written whole: say so, so an entry is not lost unseen
             say(f"  note: a list is replaced whole, not added to; to add an entry, write the old entries too ({old[:100]})")
     if not done:

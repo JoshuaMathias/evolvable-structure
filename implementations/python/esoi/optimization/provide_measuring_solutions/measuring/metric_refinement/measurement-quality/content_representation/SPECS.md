@@ -8,7 +8,7 @@
 
 ### content-representation
 
-<!-- esoi-base: name=5b291533 approach=b6f50c3f purpose=6079dc4c description=abd9e2ca out_of_scope=bc0db6b3 measures_of_success=cc4f5550 milestones=f3ae9779 knowledge=5fa01a1d parameters=1fe33268 inputs=05141893 outputs=16175421 application_question=35343038 problem_ids=f197b156 ideal_ids=82776a0b metric_ids=69771a1a interface_name=f7d36577 implementations=ef727053 selected=92b3d9f1 parent_problem_ids=afa12281 authoritative_metric_id=69771a1a -->
+<!-- esoi-base: name=5b291533 approach=b6f50c3f purpose=6079dc4c description=abd9e2ca out_of_scope=bc0db6b3 measures_of_success=cc4f5550 milestones=f3ae9779 knowledge=5fa01a1d parameters=1fe33268 inputs=05141893 outputs=16175421 application_question=35343038 problem_ids=f197b156 ideal_ids=82776a0b metric_ids=69771a1a interface_name=f7d36577 implementations=ef727053 selected=92b3d9f1 parent_problem_ids=afa12281 authoritative_metric_id=69771a1a specializes=585c7005 -->
 
 > Chosen now: [One Measure, Medium as a Parameter](#content-representationone-measure-medium-parameter) (it is the one selected).
 
@@ -61,6 +61,8 @@
 - [prob-metric-measures-a-stand-in](../../../../../SPECS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
 
 **Authoritative metric id:** [metric-content-representation](#metric-for-measure-content-representation)
+
+**Specializes:** measure-by-perspective
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -120,13 +122,11 @@
 
 ### Metric for Measure content representation
 
-<!-- esoi-base: purpose=8ab2bb6f cascading_conditionals=275d6f14 solution_ids=130eea87 measuring_solution_ids=2b88aaea parameters=3ff42c83 parent_metric_ids=2d3a7ac8 -->
+<!-- esoi-base: purpose=8ab2bb6f cascading_conditionals=275d6f14 formula=136ba1f4 solution_ids=130eea87 measuring_solution_ids=2b88aaea parameters=3ff42c83 parent_metric_ids=2d3a7ac8 -->
 
 **Metric id:** metric-content-representation · **Measures:** [content-representation](#content-representation)
 
-> **Formula:** Per application of the content-quality measure: a level and reason for validity, reliability and economy on the measurement-quality scale; the weighted number and whether it passes.
-
-**Formula:**
+**Formula:** [(measure-measurement-quality, 1)]
 
 > **Measured by:**
 >

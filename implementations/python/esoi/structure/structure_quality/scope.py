@@ -1,6 +1,7 @@
 """Dimension 1, scope: one job per solution.
 
-Three parts, each a share of items in good order: every arm (a class decorated ``@implementation``) implements every member of the Protocol its
+Three parts, each a share of items in good order. An interface is a function or a Protocol class, and both count: an implementation written as a function
+matches the parameters of its solution's interface function and does something, held as strictly as a method is. Every arm (a class decorated ``@implementation``) implements every member of the Protocol its
 solution declares (scored by the share of members lacking, on a cubic curve) with matching parameters and a body that is more than a stub, under a solution id that exists, and does work of its own instead
 of passing each call on to another object unchanged (``conformance.py``; a merge once left a whole family of arms off their interface, and a solution
 split finer than its job is a chain of pass-through arms); a unit declares no more groups of Protocols than its budget (several unrelated Protocols in one
@@ -15,7 +16,7 @@ from collections import defaultdict
 from typing import Dict, List, Optional, Tuple
 
 from esoi.structure.structure_quality.adopted import adopted_projects, installed_classes
-from esoi.structure.structure_quality.conformance import (arm_problems, declared_solutions, decorator_id, inherited_members, is_protocol, passes_through,
+from esoi.structure.structure_quality.conformance import (arm_problems, declared_solutions, decorator_id, function_problems, inherited_members, is_protocol, passes_through,
                                                          protocol_members, protocol_problems)
 from esoi.structure.structure_quality.balance import Budgets, Dimension, from_parts, share
 from esoi.structure.structure_quality.overlap import ARMS_SHARE_LITTLE, mean_overlap
@@ -31,6 +32,31 @@ def classes(project: Project):
         for node in module.walk():
             if isinstance(node, ast.ClassDef):
                 yield module, node
+
+
+FUNCTIONS = (ast.FunctionDef, ast.AsyncFunctionDef)
+
+
+def functions(project: Project):
+    """Each function defined at the top of a module of the project."""
+    for module in project.modules.values():
+        for node in (module.tree.body if module.tree is not None else ()):
+            if isinstance(node, FUNCTIONS):
+                yield module, node
+
+
+def function_interfaces(projects: list) -> Dict[str, ast.AST]:
+    """The interface function of each solution declared as one, the last project winning."""
+    return {sid: node for source in projects for _, node in functions(source) if (sid := decorator_id(node, "solution"))}
+
+
+def function_arm_rows(project: Project, libraries: list) -> List[tuple]:
+    """The rows of ``arm_rows`` for implementations written as functions of a solution whose interface is a function. A function that builds an object
+    for a Protocol is left out, as before: what it returns can't be read from the code."""
+    interfaces = function_interfaces([*libraries, project])
+    handed = {node.name for source in [*libraries, project] for _, node in classes(source) if is_protocol(node)}
+    return [(module.path, node.name, sid, function_problems(interfaces[sid], node, handed), 1)
+            for module, node in functions(project) if (sid := decorator_id(node, "implementation")) in interfaces]
 
 
 def collect_classes(project: Project, libraries: list):
@@ -79,7 +105,7 @@ def arm_rows(project: Project) -> List[tuple]:
         else:
             problems, members = ["its solution declares no Protocol" if sid in known else "its solution id names no solution the project declares"], 0
         rows.append((module.path, node.name, sid, problems, members))
-    return rows
+    return rows + function_arm_rows(project, libraries)
 
 
 def base_index(arm: ast.ClassDef, module, index: Dict[str, object], adopted_index: Dict[str, object]) -> Dict[str, object]:
@@ -200,7 +226,11 @@ def protocols_per_unit(project: Project) -> Dict[str, List[str]]:
     """Per folder, one name for each group of Protocols that are one job (see ``protocol_groups.py``): layered Protocols used by the same arms or
     chained by delegation or extending one another count once, Protocols that different arms implement count apart."""
     protocols, arms, extends = collect(classes(project))
-    return {unit: [members[0] for members in group_protocols(found, arms, extends)] for unit, found in protocols.items()}
+    out = {unit: [members[0] for members in group_protocols(found, arms, extends)] for unit, found in protocols.items()}
+    for module, node in functions(project):    # a solution declared as a function is one interface of its folder
+        if decorator_id(node, "solution"):
+            out.setdefault(module.unit, []).append(node.name)
+    return out
 
 
 def arm_purposes(project: Project) -> Dict[str, List[str]]:

@@ -105,11 +105,22 @@ def library_solutions_csv(source_root: Path) -> Path:
     return source_root / config_module.DEFAULT_STRUCTURE_DIR / "solutions.csv"
 
 
+def own_specifications(package: Path) -> List[Dict[str, str]]:
+    """Every solution a library's checkout specifies, wherever its configuration keeps them; empty when the checkout is not this library's own."""
+    root = config_module.find(package)
+    config = config_module.load(root) if root is not None else None
+    if config is None or not config.package_dir or (config.root / config.package_dir).resolve() != package.resolve():
+        return []    # an installed copy: the configuration above it belongs to whoever installed it
+    from esoi.structure.intent_registry import registry
+    return registry.load(config).every_solution()
+
+
 def known_solution_ids(options: Options) -> Tuple[set, bool]:
     """Solution ids the library defines, and whether the full ``solutions.csv`` was found. A source checkout has
     the registry; a wheel install does not, and then the ids come from the selection table."""
     csv_path = Path(options.solutions_csv) if options.solutions_csv else library_solutions_csv(library_dir(options).parent)
-    rows = intents.read_tree(csv_path.parent, csv_path.name)   # the whole tree: specifications kept beside the code are read too
+    rows = own_specifications(library_dir(options)) if not options.solutions_csv else []   # as the library itself reads them, specifications beside its code included
+    rows = rows or intents.read_tree(csv_path.parent, csv_path.name)
     if rows:
         return {row["solution_id"] for row in rows}, True
     if options.selection.endswith(".json"):

@@ -5,7 +5,8 @@ It is asked twice with the same function, so nobody keeps a list: before writing
 **Whose solution.** The closest record that names the file wins: an implementation whose ``artifacts`` list it, else the specifications kept beside it, else the component whose ``path`` covers it. A component
 that serves more than ``NARROW`` solutions says which area a file is in and not whose it is, so the file counts as unowned.
 
-**Which rules.** The standards whose ``Paths`` and ``When`` match the file (``standards_nav``). A standard can stand for many rules that are solutions of their own: its table has a ``Solution id`` and an
+**Which rules.** The standards whose ``Paths`` and ``When`` match the file (``standards_nav``), and those that a tag calls for (``understanding/risk_tags``): a rule that holds in many places, such as one of
+a design or for whatever writes to people, is written once and reaches every file of each solution that has the tag. A standard can stand for many rules that are solutions of their own: its table has a ``Solution id`` and an
 ``Applies when`` column, and the rule is that solution's approach. ``Applies when`` holds ``always``, or code words in backticks, one of which the lines being written have to contain (the folder and file names count). Lines and not files: a long file
 holds nearly every word, and a rule about something nobody touched is noise.
 
@@ -20,6 +21,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
+from esoi.structure.intent_registry.tables import ids, nearest_first
+from esoi.understanding.risk_tags.interface import apply_tags, find_tags
 from esoi.understanding.spec_search import standards_nav
 
 Read = Callable[[str], str]
@@ -128,6 +131,12 @@ def owning(held: Records, path: str) -> Tuple[List[str], str]:
     return [], f"only the area {narrow[0][0]} covers it" if narrow else "no record names it"
 
 
+def general(held: Records, solution: str) -> List[Mapping[str, str]]:
+    """The specification of a solution and of each solution of this repository it specializes, the nearest first; none for a file no solution owns."""
+    found = nearest_first(solution, lambda one: ids(held.solutions.get(one, {}).get("specializes") or ""))
+    return [held.solutions[one] for one in found if one in held.solutions]
+
+
 def routes(text: str) -> List[Tuple[List[str], str]]:
     """The rows of a standard's routing table as ``(solution ids, applies when)``: the table whose header has ``Solution id`` and ``Applies when``."""
     out: List[Tuple[List[str], str]] = []
@@ -190,7 +199,10 @@ def select(root: Path, files: Sequence[str], read: Optional[Read] = None) -> Sel
             unowned.append(path)
         content = read(path)
         words = set(CODE_WORD.findall(content)) | set(re.split(r"[/.]", path))
-        for standard in (s for s in standards if standards_nav.applies(s, path, content, None)):
+        called = apply_tags([one for solution in solutions or [""] for one in find_tags(general(held, solution), {path: content}, tags)], tags, standards)
+        measures.update(dict.fromkeys(called.measures))
+        by_tag = {standard.id: because for standard, because in called.rules}
+        for standard in (s for s in standards if s.id in by_tag or standards_nav.applies(s, path, content, None)):
             for tag in standard.tags:
                 measures.update(dict.fromkeys(tags[tag].measures if tag in tags else ()))
             routed = routes((root / standard.file).read_text(encoding="utf-8"))
@@ -199,5 +211,5 @@ def select(root: Path, files: Sequence[str], read: Optional[Read] = None) -> Sel
                 if rule:
                     rules.setdefault(rule.id, rule)
             if not routed:
-                rules.setdefault(standard.id, Rule(standard.id, standard.rule, "", "its path", standard.file))
+                rules.setdefault(standard.id, Rule(standard.id, standard.rule, "", by_tag.get(standard.id, "its path"), standard.file))
     return Selection(tuple(files), tuple(owners.values()), tuple(unowned), tuple(rules.values()), tuple(measures))

@@ -20,7 +20,7 @@ from esoi.structure.structure_budget.interface import StructureBudgeting
 @implementation("ensure-structure", "structure")
 @dataclass
 class StructureFlow:
-    """Hands the call to each part of Structure in turn and gathers what each reports; the parts are typed needs, so each one can be
+    """Hands the call to each part of Structure in turn and gathers what each reports, with the two outputs the solution declares, ``esoi_status`` and ``next_priority``; the parts are typed needs, so each one can be
     replaced without changing this flow."""
 
     registry: Lazy[IntentRegistering]
@@ -47,6 +47,7 @@ class StructureFlow:
                 "library-adoption": self.adoption.unresolved(project),
                 "skill-distribution": self.copies_of(project),
             }
+            report["esoi_status"], report["next_priority"] = {}, {}
             if os.environ.get("ESOI_IN_ENTRY_CHECK"):    # the entry check (rule S37) calls this flow from inside a structure check: it does not start another
                 report["structure-check"] = {"skipped": "inside an entry check"}
                 report["coherence_passed"] = None
@@ -58,4 +59,8 @@ class StructureFlow:
                 report["coherence_passed"] = coherence_check(Path(project))["summary"]["passed"]
             except ImportError:
                 report["coherence_passed"] = None
+            from esoi.optimization.keep_metric_record.next_milestone import next_priority
+            from esoi.structure.intent_registry.config import load
+            report["esoi_status"] = {"passes": not problems, "problems": problems, "files_of_no_solution": report["ownership-map"]}
+            report["next_priority"] = next_priority(load(Path(project)))   # the same answer as `esoi next`
             return report

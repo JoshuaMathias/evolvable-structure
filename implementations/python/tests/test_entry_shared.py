@@ -1,6 +1,7 @@
 """One entry check shares an entry call between a composite and its part (rule S37): the part runs once, outside a check nothing is shared, and workers give the rows of one process."""
 import json
 import os
+import shutil
 import subprocess
 import sys
 import typing
@@ -147,6 +148,6 @@ def test_one_worker_and_several_workers_give_the_same_rows(repo, monkeypatch):
 
 def test_a_crashing_worker_gives_fail_rows_and_no_hang(repo, monkeypatch):
     monkeypatch.setenv("ESOI_IN_ENTRY_CHECK", "1")
-    monkeypatch.setattr(entry_check.sys, "executable", "/bin/false")
+    monkeypatch.setattr(entry_check.sys, "executable", shutil.which("false"))   # /bin/false on Linux, /usr/bin/false on macOS
     rows = entry_check.check_entries(repo, workers=2)
     assert rows and all(r["outcome"] == "fail" and "worker exited" in r["detail"] for r in rows)

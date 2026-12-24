@@ -8,9 +8,9 @@
 
 ### assemble-by-name
 
-<!-- esoi-base: name=9d9bd01f approach=c14e9fc7 purpose=52e1b46f description=69e9d8bc out_of_scope=149c33d2 measures_of_success=24c82c5c milestones=c51aa893 knowledge=5a8802e6 tags=4999fd2f parameters=9f3b00cc inputs=3b535ec1 outputs=4279e5f5 effects=dead5dee usage_notes=816e8a45 application_question=c22b26f6 problem_ids=40b1b61d ideal_ids=73d04e33 metric_ids=089bbfe0 interface_name=a04c6ad1 implementations=5fa2ead3 selected=1ca89e86 parent_problem_ids=6b2c3d7d parent_ideal_ids=31cf60cb authoritative_metric_id=089bbfe0 ideal_ids_limitations=6d1f171f milestones_sentence=9545e247 -->
+<!-- esoi-base: name=9d9bd01f approach=c14e9fc7 purpose=52e1b46f description=69e9d8bc out_of_scope=149c33d2 measures_of_success=24c82c5c milestones=c51aa893 knowledge=5a8802e6 tags=4999fd2f parameters=9f3b00cc inputs=3b535ec1 outputs=4279e5f5 effects=dead5dee usage_notes=816e8a45 application_question=c22b26f6 problem_ids=40b1b61d ideal_ids=73d04e33 metric_ids=089bbfe0 interface_name=a2aef82b implementations=54729a6f selected=50141c21 parent_problem_ids=6b2c3d7d parent_ideal_ids=31cf60cb authoritative_metric_id=089bbfe0 ideal_ids_limitations=6d1f171f milestones_sentence=9545e247 specializes=06474cab -->
 
-> Chosen now: [Dependency-Ordered Assembler](#assemble-by-nameassembler) (it is the one selected and the metric determines it best, 43 of 43 cases).
+> Chosen now: [Assembled Calls](#assemble-by-nameassembled-calls) (it is the one selected).
 
 **Name:** Assemble systems by interface
 
@@ -73,13 +73,16 @@
 **Metric ids:**
 - [metric-assemble-by-name](#metric-for-assemble-systems-by-interface)
 
-**Interface name:** AssemblingByName
+**Interface name:** implementation_names
 
 **Implementations:**
 - [assembler](#assemble-by-nameassembler) (Dependency-Ordered Assembler)
 - [injection-container](#assemble-by-nameinjection-container) (Established Dependency Container)
+- [calls-to-interfaces](#assemble-by-namecalls-to-interfaces) (Calls to Interfaces)
+- [needs-as-arguments](#assemble-by-nameneeds-as-arguments) (Needs as Arguments)
+- [assembled-calls](#assemble-by-nameassembled-calls) (Assembled Calls)
 
-**Selected:** [assembler](#assemble-by-nameassembler) (Dependency-Ordered Assembler)
+**Selected:** [assembled-calls](#assemble-by-nameassembled-calls) (Assembled Calls)
 
 **Parent problem ids:**
 - [prob-switching-means-editing-code](../../SPECS.md#prob-switching-means-editing-code) (Contributions stay local)
@@ -89,6 +92,8 @@
 
 **Authoritative metric id:** [metric-assemble-by-name](#metric-for-assemble-systems-by-interface)
 
+**Specializes:** evolve-python-code
+
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Governs metric ids.
@@ -97,7 +102,7 @@
 
 ### assemble-by-name:assembler
 
-<!-- esoi-base: name=8566815e description=06365127 advantages=ae4baec4 disadvantages=2f985664 artifacts=92f575ba solution_id=ebae0942 uses_solution_ids=80c4f2f2 -->
+<!-- esoi-base: name=8566815e description=06365127 advantages=ae4baec4 disadvantages=2f985664 artifacts=8dbe24e1 solution_id=ebae0942 uses_solution_ids=80c4f2f2 -->
 
 **Name:** Dependency-Ordered Assembler
 
@@ -108,12 +113,7 @@
 **Disadvantages:** A choice set in the environment applies only where the system passes that environment on, which surprises those who expect such a setting to apply by itself. A need built on first use moves its failure from start to that first use. It serves only what is written in Python, and the specifications, or a snapshot of them, have to be shipped with the system.
 
 **Artifacts:**
-- [implementations/python/esoi/runtime/assemble_by_name/interface.py::AssemblerByName](interface.py)
-- [implementations/python/esoi/runtime/assemble_by_name/assemble.py](assemble.py) | the assembler: needs read from the code, parts built in order
-- $ esoi requirements --check | verifies what the parts in use need from their environment
-- $ esoi install | installs only what the parts in use need
-- [docs/how-to/](../../../../../docs/how-to) | how a system assembles its parts (assemble-by-name), holds only its differences from the system it builds on (hierarchical-defaults), and declares what a part needs from its environment (declare-environment-needs)
-- $ esoi run assemble_by_name --impl live_assembler | measures this implementation on its solution's metric
+- [implementations/python/esoi/runtime/assemble_by_name/assemble.py](assemble.py)
 
 **Solution id:** [assemble-by-name](#assemble-by-name) (Assemble systems by interface)
 
@@ -139,17 +139,70 @@
 
 > Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
+### assemble-by-name:calls-to-interfaces
+
+<!-- esoi-base: name=717d781f description=bf3451c7 advantages=887b46ca disadvantages=548ed4c5 solution_id=ebae0942 -->
+
+**Name:** Calls to Interfaces
+
+**Description:** A solution is declared as a function that says what it takes and returns, and each implementation is a function of the same form. An implementation that needs another solution calls that solution as it would call any function, and the call runs the implementation chosen for the context. What an implementation needs is read from the calls in its own code, so the needs are never stated apart from their use; a circle of needs, or a need nothing meets, is found by reading them before anything runs. A choice made for one run holds for every call beneath it.
+
+**Advantages:** What is recorded as needed is what is used, because both are the same line of code. An implementation is written, read and called like ordinary code, with nothing to construct first. One call can be given a different implementation without changing the rest.
+
+**Disadvantages:** A need reached indirectly, through a name decided while running, isn't found by reading. An implementation can't be handed a substitute as an argument, so a test replaces what it calls by a choice in the surrounding context. Something that must be kept open between calls, such as a connection, has to be passed along or held elsewhere.
+
+**Solution id:** [assemble-by-name](#assemble-by-name) (Assemble systems by interface)
+
+> Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Sub intent, Uses solution ids.
+
+### assemble-by-name:needs-as-arguments
+
+<!-- esoi-base: name=c87b4866 description=fc3d653c advantages=17b4e8be disadvantages=57b5084e solution_id=ebae0942 -->
+
+**Name:** Needs as Arguments
+
+**Description:** A solution is declared as a function, and an implementation takes each solution it needs as a further argument, itself a function, typed by the interface it stands for. Before the first call, an assembler reads those arguments and binds each to the implementation chosen for the context, in the order the needs require, so what the caller receives takes only the inputs of the solution. Nothing is reached that was not handed over.
+
+**Advantages:** Every need shows in the implementation's own first line. The same inputs and needs always give the same behavior, and a test hands over a substitute directly. A need nothing meets refuses the start.
+
+**Disadvantages:** A need can be declared and never used. An implementation that passes through several others carries a long list of arguments, and calling one directly, without the assembler, means supplying them all.
+
+**Solution id:** [assemble-by-name](#assemble-by-name) (Assemble systems by interface)
+
+> Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Sub intent, Uses solution ids.
+
+### assemble-by-name:assembled-calls
+
+<!-- esoi-base: name=e3892a43 description=5c0c6976 advantages=4e8febbc disadvantages=115dcccf artifacts=931e685b solution_id=ebae0942 -->
+
+**Name:** Assembled Calls
+
+**Description:** A solution is declared as a function that says what it takes and returns, and an implementation that needs another solution calls that function like any other. One assembler for each system stands beneath those calls. Before anything runs it reads the calls in the code of every implementation the system would use, and refuses the start, with the chain that led there, when a need is met by nothing, forms a circle, names an implementation no specification lists, or requires something the environment doesn't have. A call then runs the implementation the assembler chose for the context, and a choice made for one run holds for every call beneath it. A system built on another inherits its choices and states only where it differs. A need whose name is decided while running is declared beside the implementation. Only a part that must stay open between calls, such as a connection, is constructed; the assembler builds it once and hands it over.
+
+**Advantages:** What is recorded as needed is what is used, because both are the same line of code. Implementations are written, read and called as ordinary functions, and the checks before the start are kept.
+
+**Disadvantages:** Reading the needs depends on the language of the code, so another language needs a reader of its own. A need decided while running and left undeclared is found only when it is reached. Two forms remain, the function and the constructed part, and whoever writes a part has to know which it is.
+
+**Artifacts:**
+- [implementations/python/esoi/runtime/assemble_by_name/interface.py::names_from_the_assembler](interface.py)
+- [implementations/python/esoi/runtime/assemble_by_name/assemble.py](assemble.py)
+- [implementations/python/esoi/runtime/assemble_by_name/needs_by_call.py](needs_by_call.py) | reads the needs from the calls
+- [implementations/python/esoi/runtime/assemble_by_name/wiring.py](wiring.py)
+- [implementations/python/esoi/runtime/implementation_selection/running_system.py](../implementation_selection/running_system.py)
+
+**Solution id:** [assemble-by-name](#assemble-by-name) (Assemble systems by interface)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids.
+
 ## Metrics
 
 ### Metric for Assemble systems by interface
 
-<!-- esoi-base: purpose=2a57940e cascading_conditionals=3fb7318f expiration=fc959ce1 solution_ids=ebae0942 measuring_solution_ids=554efb0d parameters=98a40af9 command=fbe7e356 parent_metric_ids=91b1ec72 run_policy_ids=a8083038 cascading_conditionals_instruction=40ff947c cascading_conditionals_pass=10863706 cascading_conditionals_when=4153a703 -->
+<!-- esoi-base: purpose=2a57940e cascading_conditionals=928235d6 formula=0099c5fa expiration=fc959ce1 solution_ids=ebae0942 measuring_solution_ids=554efb0d parameters=98a40af9 command=fbe7e356 parent_metric_ids=91b1ec72 run_policy_ids=a8083038 cascading_conditionals_instruction=40ff947c cascading_conditionals_pass=10863706 cascading_conditionals_when=4153a703 -->
 
 **Metric id:** metric-assemble-by-name · **Measures:** [assemble-by-name](#assemble-by-name)
 
-> **Formula:** The share of assemblies that either build every part with its needs met through interfaces or are refused before anything runs, naming what cannot be met; over all assemblies evaluated.
-
-**Formula:**
+**Formula:** [(measurement-harness, 1)]
 
 > **Measured by:**
 >
@@ -158,7 +211,7 @@
 **Purpose:** The share of assemblies that either build every part with its needs met through interfaces or are refused before anything runs, naming what cannot be met; over all assemblies evaluated.
 
 **Cascading conditionals:**
-- idea [kind=idea | scale=specification-quality | tier=1]
+- idea [kind=idea | scale=default | tier=1]
   - **Instruction:** Before anything is built, the intent owner, or an AI acting as them, reads the implementation's specification and answers how likely the implementation would ensure that a system is composed only of parts that meet each other's needs through interfaces, and never starts with a need unmet, and how likely it would resolve each problem and bring about each ideal connected to Assembly by interface. Each answer is a level from Absent to Full.
   - **Pass:** Every answer is Sound or Full.
   - **When:** Before an implementation is built.

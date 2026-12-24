@@ -161,7 +161,7 @@ class CrossEncoder:
     assert run(base, "admit", "search", "BM25 then rerank", "--uses", "rerank", "--why", "orders the top hits by relevance") == 0
     assert run(base, "admit", "search", "--changed", "add the solution rerank that search arms may build on",
                "--why", "ordering the hits has its own definition of best, precision at the top") == 0
-    assert "no arm yet" in capsys.readouterr().out
+    assert "no result yet" in capsys.readouterr().out
     row = next(r for r in rows(base, "implementations.csv") if r["implementation_id"] == "search:bm25-then-rerank")
     assert row["uses_solution_ids"] == "rerank" and row["artifacts"] == ""
     note = next(r for r in rows(base, "solutions.csv") if r["solution_id"] == "search")["knowledge"]

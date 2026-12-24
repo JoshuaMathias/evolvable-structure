@@ -71,22 +71,43 @@ def test_a_near_tie_is_settled_by_structure_only_within_measured_noise_and_only_
     assert kept.winner == first and "never measured" in kept.why                               # the higher score wins
 
 
+def test_equal_results_wait_for_ratings_and_say_so_then_structure_decides(cfg, pair, monkeypatch):
+    first, second = (p.rsplit(":", 1)[-1] for p in pair)
+    for in_use in (first, second):                                                            # whichever is in use stays, never the first name
+        waits = decide(cfg, monkeypatch, standing_of({first: 18, second: 18}), in_use)
+        assert waits.winner == in_use and sorted(waits.unrated) == sorted(pair)
+        assert all(f"`esoi structure-fit {one}`" in structure_tie.what_to_rate(waits) for one in pair)
+    rate(cfg, pair[0], 0.75)
+    rate(cfg, pair[1], 1)
+    settled = decide(cfg, monkeypatch, standing_of({first: 18, second: 18}), first)
+    assert settled.winner == second and not settled.unrated
+
+
+def test_a_recorded_run_that_ends_in_a_tie_says_what_to_rate(cfg, pair, monkeypatch):
+    monkeypatch.setattr(stage_standings, "decision_for", lambda *a, **k: ({}, stage_standings.Decision(pair[0], unrated=pair)))
+    lines = structure_tie.after_run(cfg, "greet_a_person")
+    assert lines and "esoi structure-fit" in lines[0]
+
+
 def test_one_command_goes_from_a_change_to_a_rating_and_the_advisory_lists_the_unrated(cfg, pair, capsys):
     root = cfg.root
+    log = root / "evaluation/components/results.csv"
+    log.write_text(log.read_text().replace("shout,2,1,1/2", "shout,2,2,2/2"))                     # the two arms measure the same, so a rating decides
     (root / "places.md").write_text("# Doc\n\n## Where\nlibrary: general rules\n\n## Other\nnot this\n")
     command = ["--config", str(root / "esoi.toml"), "structure-fit", pair[0], "--places", "places.md#Where", "--next", "greet everyone"]
     assert main(command) == 0
     shown = capsys.readouterr().out
     assert "library: general rules" in shown and "not this" not in shown and "Belongs" in shown
     assert not tier_one.read_ratings(cfg)
-    assert not [line for line in check.check_all(cfg)[1] if line.startswith("S75")]            # a project with no ratings sees nothing
-    tied = structure_tie.unrated(cfg)                                                        # the arms of the example's near tie, to be rated
-    assert tied
+    def tied():
+        return [line for line in check.check_all(cfg)[1] if line.startswith("S75") and "near tie" in line]
+    assert tied()                                                                             # a tie is named even before the project keeps any rating
     reply = json.dumps({area: {"reason": "r", "level": 1} for area in ("Belongs", "Builds")})
     assert main(command + ["--answer", reply]) == 0
     assert tier_one.structure_rating(cfg, pair[0], registry.load(cfg)).passed
-    rate(cfg, tied[0], 1)
-    assert tied[0] not in structure_tie.unrated(cfg)
+    waiting = [one.split("`")[0] for one in tied()[0].split("`esoi structure-fit ")[1:]]
+    rate(cfg, waiting[0], 1)
+    assert not [line for line in tied() if f"`esoi structure-fit {waiting[0]}`" in line]        # rated, so no longer asked for
     edit_implementation(cfg, pair[0].rsplit(":", 1)[-1], description="another thing")           # its rating stops counting
     listed = [line for line in check.check_all(cfg)[1] if line.startswith("S75")]           # opted in: listed though the solution carries no structure tag
     assert [line for line in listed if line.startswith(f"S75 {SOLUTION}:")]
@@ -103,3 +124,9 @@ def test_a_brief_names_neither_the_rated_implementation_nor_its_alternatives_as_
     words = rate_implementation.brief_for(cfg, loaded, pair[1]).change
     elsewhere = rate_implementation.exists_of(cfg, words, "another-solution")                 # the same words under a different solution: still named
     assert f"{pair[1]}: " in elsewhere, elsewhere
+
+
+def test_a_tie_between_names_no_specification_has_says_so_instead_of_passing_in_silence(cfg, monkeypatch):
+    waits = decide(cfg, monkeypatch, standing_of({"measured_one": 18, "measured_two": 18}), "measured_two")
+    assert waits.winner == "measured_two" and len(waits.unnamed) == 2
+    assert "add `esoi run greet_a_person --impl measured_one` to the artifacts" in structure_tie.what_to_rate(waits)

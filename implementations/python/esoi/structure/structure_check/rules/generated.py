@@ -14,7 +14,7 @@ from esoi.structure.intent_registry.template_sync import template as template_mo
 from esoi.understanding.review_tracker.interface import build, columns, extras, tracker_stale
 from esoi.structure.intent_registry import intents
 from esoi.understanding.readable_specs.interface import readme_pages
-from esoi.structure.intent_registry.specs import check_headers, check_specs, overall_ids, tables_of
+from esoi.structure.intent_registry.specs import check_headers, check_specs, is_one_line, overall_ids, tables_of
 from esoi.structure.structure_check.rules.base import Context, RuleGroup
 
 TRACKER_DUPLICATE_HINT = {
@@ -135,12 +135,24 @@ def legacy_spec_problems(ctx: Context, pending: set, adopted: set) -> List[str]:
         require_parent=bool(config.option("S26", "require_parent", False)), approved=config.approved_fields, metric_command=config.metric_command, adopted=adopted)]
 
 
+def without_one_line(ctx: Context, bad: List[str]) -> List[str]:
+    """The lines but those that ask a one-line solution for more: it is listed once as advice instead."""
+    brief = [r["solution_id"] for r in ctx.every_solution() if is_one_line(r)]
+    for sid in brief:
+        asks = [line for line in bad if line.startswith((f"S26 R2 {sid}:", f"S26 R3 {sid}:"))]
+        if asks:
+            ctx.advisory.append(f"S26 {sid}: specified in one line, which is enough for a small part; when it is worth improving on purpose, say what problem it answers, its ideal and its metric")
+            bad = [line for line in bad if line not in asks]
+    return bad
+
+
 def run(ctx: Context) -> List[str]:
     config = ctx.config
     bad = generated_page_problems(ctx) + tracker_problems(ctx)
     pending = {r["solution_id"] for r in ctx.every_solution() if ctx.waived("S26", r["solution_id"])}
     adopted = {r.get("solution_id", "") for r in ctx.registry.adopted}
     bad += intent_spec_problems(ctx, pending, adopted) if config.intent_mode else legacy_spec_problems(ctx, pending, adopted)
+    bad = without_one_line(ctx, bad)
     if template_module.stale_against_source(config):
         bad.append(f"S27 {config.structure_dir}/esoi_template.csv: stale against its source "
                    "(run `esoi template sync`, then fill the columns it adds)")

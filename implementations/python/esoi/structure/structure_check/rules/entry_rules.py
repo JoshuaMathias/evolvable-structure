@@ -38,6 +38,7 @@ from typing import Dict, List, Optional, Set, Tuple
 
 from esoi.structure.intent_registry import artifacts
 from esoi.structure.intent_registry import one_liner
+from esoi.structure.intent_registry import project_code
 from esoi.structure.intent_registry import intents
 from esoi.runtime.implementation_selection.declare import KINDS
 from esoi.structure.intent_registry.tables import ids
@@ -278,8 +279,9 @@ def interface_finding(row: Dict[str, str], sid: str, filepath: str, found: Optio
 
 
 def child_json(ctx: Context, args: List[str]) -> object:
-    """Run ``python3 -m <args>`` in the project root in a child process with the project's python path; parse its JSON."""
-    env = dict(os.environ)
+    """Run ``python3 -m <args>`` in the project root in a child process with the project's python path; parse its JSON.
+    The child runs the project's code, so it gets the environment without the variables that look like a credential."""
+    env = project_code.without_credentials(os.environ)
     paths = [str(ctx.root / p) for p in (ctx.config.python_path or ["."])] + [str(Path(__file__).resolve().parents[4])]
     env["PYTHONPATH"] = os.pathsep.join(paths + [env.get("PYTHONPATH", "")])
     print("esoi check: running the entry examples of every solution in a child process (S37); this takes a while on a large project, and the answer is kept until the code or the specifications change", file=sys.stderr, flush=True)
@@ -300,8 +302,9 @@ NEXT = {"needs-option": "give its default arm what it needs so the line runs wit
 
 
 def skip_inside(ctx: Context, rule: str) -> bool:
-    """Inside an entry check the rule is not run (it would start the check again); its waivers count as used, not stale."""
-    if not os.environ.get(INSIDE):
+    """Inside an entry check the rule is not run (it would start the check again), nor while the project's code is withheld; its
+    waivers count as used, not stale."""
+    if not os.environ.get(INSIDE) and not project_code.withhold(f"the entry examples and the README example (rule {rule})"):
         return False
     ctx.mark_used((rule, w["path"]) for w in ctx.registry.waivers if w["rule"] == rule)
     return True
@@ -397,7 +400,7 @@ def readme(ctx: Context) -> List[str]:
 def start_background(ctx: Context) -> None:
     """Start the two S37 child-process checks (every id's one line, and the README example) before the other rules run. Each waits on a child
     process that does its own reading, so they run beside the rules that read this process's files, and ``run`` collects them in their order."""
-    if not ctx.config.intent_mode or not ctx.config.enabled("S37") or os.environ.get(INSIDE):
+    if not ctx.config.intent_mode or not ctx.config.enabled("S37") or os.environ.get(INSIDE) or project_code.active():
         return
     pool = ThreadPoolExecutor(max_workers=2)
     ctx.background = {"entries": pool.submit(recorded(entries), ctx), "readme": pool.submit(recorded(readme), ctx)}

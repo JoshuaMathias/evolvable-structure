@@ -8,6 +8,8 @@ Each arrow points to a solution that uses the outputs of the one it comes from, 
 
 ```mermaid
 flowchart LR
+    accTitle: How the solutions of Evolvable Structure that Optimizes Intent (ESOI) connect
+    accDescr: 6 solutions and 5 arrows. Each arrow runs from a solution to one that uses what it gives. The list below the diagram says the same in words.
     s0["Design the framework<br/>(design-framework)"]
     s1["Communicate intent<br/>(communicate-intent)"]
     s2["Ensure structure<br/>(ensure-structure)"]
@@ -20,3 +22,11 @@ flowchart LR
     s3 -->|"best_implementations"| s5
     s4 -->|"outputs"| s5
 ```
+
+The same in words:
+
+- Design the framework gives philosophy, assumptions, instruction to Apply the framework
+- Communicate intent gives intent specification to Apply the framework
+- Ensure structure gives esoi status, next priority to Apply the framework
+- Optimize intent gives best implementations to Apply the framework
+- Operate ESOI gives outputs to Apply the framework

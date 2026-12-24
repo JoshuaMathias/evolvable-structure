@@ -13,7 +13,9 @@ from esoi.runtime.assemble_by_name.assembly_config import AssemblyConfig
 from esoi.structure.intent_registry.interface import AssemblyError
 from esoi.runtime.assemble_by_name.environ_options import environ_fill
 from esoi.runtime.assemble_by_name.lazy_need import LazyNeed
+from esoi.runtime.assemble_by_name.wiring import Wiring, enter_on_call
 from esoi.runtime.implementation_selection import variants
+from esoi.runtime.implementation_selection.running_system import bound, inside
 
 log = logging.getLogger("esoi.runtime.assemble_by_name.assemble")
 
@@ -76,7 +78,7 @@ def reachable(assembler: Any, cfg: AssemblyConfig, sid: str) -> List[str]:
         if one in seen or picked is None:
             continue
         seen.append(one)
-        todo.extend(assembler.needs_of(assembler.load(one, variants.split(picked.name)[0])).values())
+        todo.extend(assembler.needed(assembler.load(one, variants.split(picked.name)[0]), lazy=True))
     return sorted(seen)
 
 
@@ -119,9 +121,12 @@ def required(par: inspect.Parameter) -> bool:
     return par.default is par.empty and par.kind not in (par.VAR_POSITIONAL, par.VAR_KEYWORD)
 
 
-def construct(assembler: Any, cfg: AssemblyConfig, sid: str, picked: Any, chain: List[Tuple[str, str]], build: Any) -> Tuple[Any, Any, str]:
+def construct(assembler: Any, cfg: AssemblyConfig, sid: str, picked: Any, chain: List[Tuple[str, str]], build: Any,
+              wiring: Wiring) -> Tuple[Any, Any, str]:
     """``(target, object, reason)`` for one picked arm: its options filled from the variant and the environment, its needs built
-    (lazily where declared) and injected, a class or factory called, anything else taken as the instance."""
+    (lazily where declared) and injected, a class or factory called, anything else taken as the instance. The solutions its code calls are
+    built first, so an unmet one is refused here. An implementation of a function solution is the part itself: its options and the parts it is
+    handed are fixed, and it runs inside the system."""
     base, variant_options = variants.split(picked.name)    # a selected variant (arm@option=value) is its base arm with options
     target = assembler.load(sid, base)
     options = {**variant_options, **dict(cfg.options.get(sid, {}))}
@@ -131,9 +136,17 @@ def construct(assembler: Any, cfg: AssemblyConfig, sid: str, picked: Any, chain:
     below = chain + [(sid, picked.name)]
     kwargs = {param: (LazyNeed(need, lambda need=need, below=below: build(need, below)) if param in lazy else build(need, below))
               for param, need in assembler.needs_of(target).items()}
-    if inspect.isclass(target) or inspect.isfunction(target):   # a class or factory is built; anything else is an instance
+    calls = assembler.calls_of(target)
+    for need in calls:
+        build(need, below)
+    if assembler.is_function(sid) and callable(target):
+        reject_unknown(sid, picked.name, inspect.signature(target).parameters, kwargs, options)
+        obj = bound(functools.partial(target, **kwargs, **options) if kwargs or options else target, wiring)
+    elif inspect.isclass(target) or inspect.isfunction(target):   # a class or factory is built; anything else is an instance
         check_arguments(sid, picked.name, target, kwargs, options, chain)
-        obj = target(**kwargs, **options)
+        with inside(wiring):
+            obj = target(**kwargs, **options)
+        obj = enter_on_call(obj, wiring) if calls else obj
     else:
         obj = target
     if cfg.share_entries:
@@ -166,10 +179,8 @@ def refuse_unmet_requirements(assembler: Any, cfg: AssemblyConfig, given: Mappin
         if remedy:
             raise AssemblyError(f"{sid} ({picked.name}) has an unmet requirement of the environment (chain: "
                                 f"{' -> '.join([p for p, a in chain] + [sid])}); remedy: {remedy}")
-        lazy = assembler.lazy_needs_of(target)
-        for param, need in assembler.needs_of(target).items():
-            if param not in lazy:
-                visit(need, chain + [(sid, picked.name)])
+        for need in assembler.needed(target):
+            visit(need, chain + [(sid, picked.name)])
 
     for sid in roots:
         visit(sid, [])
@@ -203,6 +214,7 @@ def assemble(assembler: Any, config: Optional[AssemblyConfig] = None, provided: 
     for sid, obj in given.items():
         assembler.check_provided(sid, obj)
     built: Dict[str, Tuple[Any, str, Any, Any]] = {}
+    wiring = Wiring(assembler)
 
     def need_error(chain: List[Tuple[str, str]], sid: str) -> AssemblyError:
         remedy = f"remedy: pass provided={{{sid!r}: ...}} or register an arm for it"
@@ -222,14 +234,17 @@ def assemble(assembler: Any, config: Optional[AssemblyConfig] = None, provided: 
             reason = (f"{sid} -> {type(given[sid]).__name__} (layer: consumer provided, package version "
                       f"{package_version(given[sid])}, config hash {config_hash({})})")
             built[sid] = (given[sid], reason, None, None)
+            wiring.parts[sid] = given[sid]
             return given[sid]
         picked = assembler.pick(sid, None, cfg)
         if picked is None:
             raise need_error(chain, sid)
-        target, obj, reason = construct(assembler, cfg, sid, picked, chain, lambda need, below: build(need, below))
+        target, obj, reason = construct(assembler, cfg, sid, picked, chain, lambda need, below: build(need, below), wiring)
         built[sid] = (obj, reason, picked, target)
+        wiring.parts[sid] = obj
         return obj
 
+    wiring.build = lambda sid: build(sid, [])    # for a need only found while running
     roots = list(cfg.solutions) or sorted(set(given) | set(assembler.with_a_default(cfg)))
     for sid in roots:
         assembler.check_solution(sid)

@@ -39,9 +39,9 @@
 
 ### measurement-harness
 
-<!-- esoi-base: name=0c32e95e approach=2b8179d1 purpose=3a3812a9 description=564d16af out_of_scope=b06900b7 measures_of_success=ffc988c0 milestones=af0a9909 limitations=759054fe knowledge=5493b786 parameters=e1aa0503 inputs=8ff9ac4b outputs=08ad866c effects=92dccb3a usage_notes=7ab11ead application_question=4ead02c1 problem_ids=a78d7da6 ideal_ids=d27fc6ad metric_ids=c6bc4732 interface_name=6d89a6dd implementations=734ece10 selected=6b0e5d51 authoritative_metric_id=c6bc4732 ideal_ids_limitations=77793832 milestones_sentence=bfaae6e1 -->
+<!-- esoi-base: name=0c32e95e approach=2b8179d1 purpose=3a3812a9 description=564d16af out_of_scope=b06900b7 measures_of_success=ffc988c0 milestones=af0a9909 limitations=759054fe knowledge=5493b786 parameters=e1aa0503 inputs=8ff9ac4b outputs=08ad866c effects=92dccb3a usage_notes=5ea0f3a2 application_question=4ead02c1 problem_ids=a78d7da6 ideal_ids=d27fc6ad metric_ids=c6bc4732 interface_name=6d89a6dd implementations=734ece10 selected=6b0e5d51 authoritative_metric_id=c6bc4732 ideal_ids_limitations=77793832 milestones_sentence=bfaae6e1 specializes=06474cab -->
 
-> Chosen now: [Cases Kept beside the Implementation](#measurement-harnesscomponent-harness) (it is the one selected and it leads the metric, 29 of 29 cases).
+> Chosen now: [Cases Kept beside the Implementation](#measurement-harnesscomponent-harness) (it is the one selected and the metric determines it best, 33 of 33 cases).
 
 **Name:** Measure implementations on real cases
 
@@ -90,7 +90,7 @@
 
 **Effects:** spends_within_limit (A run that calls a model spends within its limit), offline_refusal (A run declared offline is refused any call to a model or connection to a network), keeps_result (Keeping a result adds it to the project's results)
 
-**Usage notes:** Measure an implementation on all its cases, or on a small sample first, or only on the cases that last failed. A result is kept only when the code measured is committed. If every implementation is out by a gate, the one with the lowest share of breaching cases is used, and its breaches are reported as the first work to do. Mark a case that must never fail as a gate case: when it fails, the run says so and names it, the result records it, the leaderboard shows it, and the implementation cannot be selected or promoted whatever its pass rate. A sampled run scores only the gate cases it draws and says how many (such as 1 of 3), so an implementation is promoted only on a run that scored every gate case.
+**Usage notes:** Measure an implementation on all its cases, or on a small sample first, or only on the cases that last failed. A result is kept only when the code measured is committed. If every implementation is out by a gate, the one with the lowest share of breaching cases is used, and its breaches are reported as the first work to do. Mark a case that must never fail as a gate case: when it fails, the run says so and names it, the result records it, the leaderboard shows it, and the implementation cannot be selected or promoted whatever its pass rate. A sampled run scores only the gate cases it draws and says how many, so an implementation is promoted only on a run that scored every gate case.
 
 **Application question:** Which kinds of case does your solution meet in real use, which of them must never fail, and how will you know the right outcome of each?
 
@@ -118,6 +118,8 @@
 **Selected:** [component-harness](#measurement-harnesscomponent-harness) (Cases Kept beside the Implementation)
 
 **Authoritative metric id:** [metric-provenance-completeness](#metric-for-measure-implementations-on-real-cases)
+
+**Specializes:** evolve-python-code
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -179,13 +181,11 @@
 
 ### Metric for Measure implementations on real cases
 
-<!-- esoi-base: purpose=e7dac70f cascading_conditionals=9f040e3b expiration=3d1dc4cb solution_ids=554efb0d measuring_solution_ids=e0b96d9c command=a9ab6b5b parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=47e1c753 cascading_conditionals_pass=e897629d cascading_conditionals_when=021646d5 -->
+<!-- esoi-base: purpose=e7dac70f cascading_conditionals=9f040e3b formula=3417ea82 expiration=3d1dc4cb solution_ids=554efb0d measuring_solution_ids=e0b96d9c command=a9ab6b5b parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=47e1c753 cascading_conditionals_pass=e897629d cascading_conditionals_when=021646d5 -->
 
 **Metric id:** metric-provenance-completeness · **Measures:** [measurement-harness](#measurement-harness)
 
-> **Formula:** The share of results that are confirmed, over all results evaluated: a result is confirmed when it was produced from the implementation in use, can be produced again from what is kept with it, and...
-
-**Formula:**
+**Formula:** [(measure-provenance-completeness, 1)]
 
 > **Measured by:**
 >

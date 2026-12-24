@@ -70,6 +70,9 @@ PUBLIC: Dict[str, Tuple[str, str]] = {
     "Registry": ("esoi.structure.intent_registry.registry", "Registry"),
     "RepoSliceSource": ("esoi.optimization.keep_metric_record.spec_slice", "RepoSliceSource"),
     "RequirementEntry": ("esoi.runtime.assemble_by_name.environment_needs.declarations", "Entry"),
+    "DataModel": ("esoi.structure.provide_evolvable_approaches.evolvability.data_model", "DataModel"),
+    "Shape": ("esoi.structure.provide_evolvable_approaches.evolvability.data_model", "Shape"),
+    "evolve_data_model": ("esoi.structure.provide_evolvable_approaches.evolvability.interface", "evolve_data_model"),
     "RuleContext": ("esoi.structure.structure_check.rules.base", "Context"),
     "RuleGroup": ("esoi.structure.structure_check.rules.base", "RuleGroup"),
     "RunError": ("esoi.optimization.measurement_harness.run_errors", "RunError"),
@@ -202,7 +205,7 @@ NAMESPACES: Dict[str, Dict[str, Tuple[str, ...]]] = {
         "esoi.optimization.measurement_harness.hermetic": ('from_config',),
     },
     "hygiene": {
-        "esoi.structure.structure_check.hygiene": ('repo_files', 'scan_repo', 'scan_text'),
+        "esoi.structure.structure_check.hygiene": ('checked_shapes', 'repo_files', 'scan_repo', 'scan_text'),
     },
     "sub_intents": {
         "esoi.structure.intent_registry.sub_intents": ('derived_implementations', 'read_implementations'),

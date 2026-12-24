@@ -63,7 +63,7 @@
 
 ### solution-consideration
 
-<!-- esoi-base: name=10ef26b7 approach=4c353aa1 purpose=7f95bd4a description=9a4238f1 out_of_scope=ef4b98bb measures_of_success=384c1f25 milestones=95ac2615 knowledge=e08b332a parameters=cffa0a9a inputs=daaf45bf outputs=07d5d323 effects=a1b66ba3 usage_notes=9807d2cf application_question=cc2befc0 problem_ids=099e2742 ideal_ids=ac14523b metric_ids=5b7be2b8 interface_name=ef988755 implementations=16239721 selected=0f08a6b8 authoritative_metric_id=0a12fff7 ideal_ids_limitations=5f6a6478 milestones_sentence=0046a941 -->
+<!-- esoi-base: name=10ef26b7 approach=4c353aa1 purpose=7f95bd4a description=9a4238f1 out_of_scope=ef4b98bb measures_of_success=384c1f25 milestones=95ac2615 knowledge=e08b332a parameters=cffa0a9a inputs=daaf45bf outputs=07d5d323 effects=a1b66ba3 usage_notes=9807d2cf application_question=cc2befc0 problem_ids=099e2742 ideal_ids=ac14523b metric_ids=5b7be2b8 interface_name=ef988755 implementations=16239721 selected=0f08a6b8 authoritative_metric_id=0a12fff7 ideal_ids_limitations=5f6a6478 milestones_sentence=0046a941 specializes=06474cab -->
 
 > Chosen now: [Network by Closeness](#solution-considerationnetwork_tiered) (it is the one selected and it leads the metric, 22 of 22 cases).
 
@@ -133,6 +133,8 @@
 **Selected:** [network_tiered](#solution-considerationnetwork_tiered) (Network by Closeness)
 
 **Authoritative metric id:** [metric-solution-consideration](#metric-for-consider-existing-solutions)
+
+**Specializes:** evolve-python-code
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -227,13 +229,11 @@
 
 ### Metric for Consider existing solutions
 
-<!-- esoi-base: purpose=10dbcfc7 cascading_conditionals=a0f15fc3 expiration=e00eb3c9 solution_ids=f0784809 measuring_solution_ids=554efb0d parameters=083a052d command=c227a198 parent_metric_ids=19500e18 run_policy_ids=a8083038 cascading_conditionals_instruction=bc062603 cascading_conditionals_pass=67d6bc41 cascading_conditionals_when=4251a02c -->
+<!-- esoi-base: purpose=10dbcfc7 cascading_conditionals=a0f15fc3 formula=0099c5fa expiration=e00eb3c9 solution_ids=f0784809 measuring_solution_ids=554efb0d parameters=083a052d command=c227a198 parent_metric_ids=19500e18 run_policy_ids=a8083038 cascading_conditionals_instruction=bc062603 cascading_conditionals_pass=67d6bc41 cascading_conditionals_when=4251a02c -->
 
 **Metric id:** metric-solution-consideration · **Measures:** [solution-consideration](#solution-consideration)
 
-> **Formula:** The balanced score of an implementation over all cases: the share of cases in which the briefing holds the facts the supported verdict depends on and leaves out what the case says to leave out (whe...
-
-**Formula:**
+**Formula:** [(measurement-harness, 1)]
 
 > **Measured by:**
 >
@@ -290,13 +290,11 @@
 
 ### Metric for Consider existing solutions (fit)
 
-<!-- esoi-base: purpose=ff259f30 cascading_conditionals=2f544929 expiration=dc7d225a solution_ids=05e2b5f9 measuring_solution_ids=4cab97d8 parameters=f7dbb7d5 parent_metric_ids=d7e91467 measures_metric_ids=4a72db84 cascading_conditionals_instruction=132df637 cascading_conditionals_rating=901ce246 cascading_conditionals_pass=5e8bdae7 cascading_conditionals_when=71cb5a39 -->
+<!-- esoi-base: purpose=ff259f30 cascading_conditionals=2f544929 formula=acf0d50a expiration=dc7d225a solution_ids=05e2b5f9 measuring_solution_ids=4cab97d8 parameters=f7dbb7d5 parent_metric_ids=d7e91467 measures_metric_ids=4a72db84 cascading_conditionals_instruction=132df637 cascading_conditionals_rating=901ce246 cascading_conditionals_pass=5e8bdae7 cascading_conditionals_when=71cb5a39 -->
 
 **Metric id:** metric-solution-consideration-fit · **Measures:** [solution-consideration](#solution-consideration)
 
-> **Formula:** The intent owner's rating of one metric on one question of validity, a level from 0 to 1.
-
-**Formula:**
+**Formula:** [(measure-rating, 1)]
 
 > **Measured by:**
 >

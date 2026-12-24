@@ -57,11 +57,22 @@ import functools
 import inspect
 import os
 from contextlib import contextmanager
-from typing import Any, Iterator, List, Mapping, Optional
-from esoi.runtime.implementation_selection import variants
+from typing import Any, Iterator, List, Mapping, Optional, Sequence
+from esoi.runtime.implementation_selection import running_system, settled_choice, variants
 from esoi.runtime.implementation_selection.call_context import framework, using_framework  # noqa: F401  (the interpretive framework a call carries, read like the override context)
 from esoi.runtime.implementation_selection import selection_registry
 from esoi.runtime.implementation_selection import selection_cascade
+
+
+def place_of(target: Any) -> str:
+    """``file:line`` of the code of a function, a class or an object, relative to the working folder where it lies in it."""
+    target = inspect.unwrap(getattr(target, "func", target))
+    target = target if inspect.isroutine(target) or inspect.isclass(target) else type(target)
+    try:
+        file, line = inspect.getsourcefile(target) or "", inspect.getsourcelines(target)[1]
+    except (OSError, TypeError):
+        return "code that has no file"
+    return f"{os.path.relpath(file) if file.startswith(os.getcwd() + os.sep) else file}:{line}"
 
 
 class Solution:
@@ -71,6 +82,7 @@ class Solution:
         self.solution_id = solution_id
         self.interface = interface
         self.scope = selection_registry.scope_of(interface)
+        self.settled: Optional[settled_choice.Settled] = None
         functools.update_wrapper(self, interface)
 
     def reached(self) -> str:
@@ -78,7 +90,47 @@ class Solution:
         return selection_registry.locate(self.solution_id, None, self.scope)
 
     def __call__(self, *args: Any, using: Optional[str] = None, **kwargs: Any) -> Any:
-        return resolve(self.solution_id, using, scope=self.reached())(*args, **kwargs)
+        recorder = running_system.RECORDER.get()
+        if recorder is not None:    # a step of a flow that is being recorded
+            return recorder.of_solution(self, args, kwargs, using, lambda: self.run(*args, using=using, **kwargs))
+        return self.run(*args, using=using, **kwargs)
+
+    def run(self, *args: Any, using: Optional[str] = None, **kwargs: Any) -> Any:
+        try:
+            return self.run_selected(*args, using=using, **kwargs)
+        except Exception as error:    # costs nothing unless a call fails; then the error says which implementation ran and why
+            note = self.where(using)
+            if note not in getattr(error, "__notes__", ()):
+                error.add_note(note)
+            raise
+
+    def where(self, using: Optional[str] = None) -> str:
+        """In one line: the implementation a call runs now, where its code is, and what chose it."""
+        system = running_system.RUNNING.get()
+        try:
+            if system is not None and using is None and self.solution_id in system.parts:
+                target, name, why = system.parts[self.solution_id], "", "the part of the running assembled system"
+            else:
+                choice = self.chosen(using)
+                target, name, why = self.implementation(using), choice.name, f"chosen by {choice.layer}" + (f" ({choice.source})" if choice.source else "")
+        except Exception as error:    # nothing can be chosen, which the failed call already says
+            return f"{self.solution_id}: no implementation could be chosen ({type(error).__name__})"
+        return f"{self.solution_id} runs {name or getattr(target, '__name__', type(target).__name__)} at {place_of(target)}, {why}"
+
+    def run_selected(self, *args: Any, using: Optional[str] = None, **kwargs: Any) -> Any:
+        system = running_system.RUNNING.get()
+        if system is not None and using is None and self.solution_id in system.parts:    # inside an assembled system: the part it was built with
+            return system.parts[self.solution_id](*args, **kwargs)
+        settled = self.settled if using is None and self.settled is not None and self.settled.holds() else None
+        scope = settled.scope if settled else self.reached()
+        part = running_system.part_for(scope, self.solution_id) if using is None else None
+        if part is not None:    # a part the system built just now
+            return part(*args, **kwargs)
+        if settled:
+            return settled.target(*args, **kwargs)
+        target = resolve(self.solution_id, using, scope=scope)
+        self.settled = settled_choice.settle(self.solution_id, scope, target) if using is None else self.settled
+        return target(*args, **kwargs)
 
     def chosen(self, using: Optional[str] = None) -> selection_registry.Choice:
         """The implementation a call would run now, and which layer of the cascade chose it."""
@@ -95,7 +147,7 @@ class Solution:
 KINDS = ("event", "evaluate", "store")
 
 
-def solution(solution_id: str, scope: Optional[str] = None, *, kind: str = "", entry: str = "", example: Any = None, keep: str = "always"):
+def solution(solution_id: str, scope: Optional[str] = None, *, kind: str = "", entry: str = "", example: Any = None, keep: str = ""):
     """Declare the interface of a solution. On a function the result is callable and runs the selected implementation;
     a class (a Protocol) is returned unchanged and reached with ``resolve(solution_id)``. The scope is the declaring
     package unless given.
@@ -103,10 +155,10 @@ def solution(solution_id: str, scope: Optional[str] = None, *, kind: str = "", e
     ``kind`` and ``entry`` make the solution reachable by the one-line entry ``esoi.runtime.assemble_by_name.entry.run(solution_id, input)``: an
     ``event`` returns the output of ``entry`` for the input, an ``evaluate`` returns ``entry``'s feedback or score on the
     artifact passed as input, a ``store`` returns the ready handle (or, given an input, ``entry``'s answer to it). A function
-    is its own entry (``kind`` defaults to ``event``). ``example`` is an input the entry accepts offline. ``keep`` says whether ``run`` may answer a repeated identical call from
-    the kept output (Reuse unchanged outputs): ``never`` for a solution that changes something or reads what changes by itself, since its kept answer would say a change was made that
-    was not."""
-    if keep not in ("always", "never"):
+    is its own entry (``kind`` defaults to ``event``). ``example`` is an input the entry accepts offline. ``keep`` says whether an answer may be reused for a
+    repeated identical call (Reuse unchanged outputs). It is usually left out, and then found from what the solution specializes, its tags and its code (see ``settings``): ``never`` for a solution whose result can vary for the same input (a model, the time, a web page) or that changes something. It is
+    declared once, there: an answer of any solution that calls it is then not reused either, and a flow remembers the result only until that flow is done."""
+    if keep not in ("", "always", "never"):
         raise ValueError(f"@solution({solution_id!r}): keep {keep!r} is not always or never")
     if kind and kind not in KINDS:
         raise ValueError(f"@solution({solution_id!r}): kind {kind!r} is not one of {', '.join(KINDS)}")
@@ -128,10 +180,15 @@ def solution(solution_id: str, scope: Optional[str] = None, *, kind: str = "", e
     return declare
 
 
-def implementation(solution_id: str, name: Optional[str] = None, scope: Optional[str] = None):
+def implementation(solution_id: str, name: Optional[str] = None, scope: Optional[str] = None, needs: Sequence[str] = ()):
     """Declare one alternative of a solution beside its code; the name defaults to the function or class name. The scope
-    is the declaring package unless given, so an implementation in one package can serve another package's solution."""
+    is the declaring package unless given, so an implementation in one package can serve another package's solution.
+
+    An implementation that uses another solution calls its interface, and the need is read from that call. ``needs`` lists only the ids of
+    solutions whose names are decided while running, which can't be read from the code."""
     def declare(obj: Any) -> Any:
+        if needs:
+            obj.esoi_needs = tuple(needs)
         selection_registry.add(solution_id, name or getattr(obj, "__name__", ""), obj, selection_registry.origin_of(obj), selection_registry.scope_of(obj) if scope is None else scope)
         return obj
     return declare
@@ -166,7 +223,7 @@ def resolve(solution_id: str, using: Optional[str] = None, environ: Optional[Map
     """The chosen implementation object of a solution (a class is not instantiated). For a variant, the object with its
     parameters bound as keyword arguments."""
     env = os.environ if environ is None else environ
-    where = selection_registry.locate(solution_id, scope)
+    where = selection_cascade.scope_in(solution_id, scope, env)
     picked = selection_cascade.choose(solution_id, using, env, where)
     base, params = variants.split(picked.name)
     found = selection_cascade.fetch(solution_id, base, selection_cascade.project_for(solution_id, env, where), where)

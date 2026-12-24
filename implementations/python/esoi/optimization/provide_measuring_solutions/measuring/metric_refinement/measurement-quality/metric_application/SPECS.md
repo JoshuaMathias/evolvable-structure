@@ -8,7 +8,7 @@
 
 ### metric-application
 
-<!-- esoi-base: name=dd52edcc approach=696c4129 purpose=a371d563 description=65b02ce3 out_of_scope=22c8dab6 measures_of_success=28763dd5 milestones=4bfb499e knowledge=0f7c234f parameters=db79ef2e inputs=48464944 outputs=d57a5d9f application_question=d4ab2462 problem_ids=079044e6 ideal_ids=de4adef8 metric_ids=6dbdeb0c interface_name=f7d36577 implementations=4855ff6c selected=4855ff6c parent_problem_ids=afa12281 authoritative_metric_id=6dbdeb0c -->
+<!-- esoi-base: name=dd52edcc approach=696c4129 purpose=a371d563 description=65b02ce3 out_of_scope=22c8dab6 measures_of_success=28763dd5 milestones=4bfb499e knowledge=0f7c234f parameters=db79ef2e inputs=48464944 outputs=d57a5d9f application_question=d4ab2462 problem_ids=079044e6 ideal_ids=de4adef8 metric_ids=6dbdeb0c interface_name=f7d36577 implementations=4855ff6c selected=4855ff6c parent_problem_ids=afa12281 authoritative_metric_id=6dbdeb0c specializes=585c7005 -->
 
 > Chosen now: [Scale Adaptation in rating_scale.py](#metric-applicationscale-adaptation) (it is the one selected).
 
@@ -62,6 +62,8 @@
 
 **Authoritative metric id:** [metric-metric-application](#metric-for-apply-a-measure-across-intents)
 
+**Specializes:** measure-by-perspective
+
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Effects, Usage notes, Parent ideal ids, Governs metric ids.
@@ -88,13 +90,11 @@
 
 ### Metric for Apply a measure across intents
 
-<!-- esoi-base: purpose=834e00ad cascading_conditionals=bbb72a52 solution_ids=18e3400a measuring_solution_ids=2e3a8cb2 parameters=0802e848 parent_metric_ids=15b06dda -->
+<!-- esoi-base: purpose=834e00ad cascading_conditionals=bbb72a52 formula=a9a2d0f9 solution_ids=18e3400a measuring_solution_ids=2e3a8cb2 parameters=0802e848 parent_metric_ids=15b06dda -->
 
 **Metric id:** metric-metric-application · **Measures:** [metric-application](#metric-application)
 
-> **Formula:** Per application: a level and reason for validity, reliability and economy on the rating-quality scale; the number and whether it passes.
-
-**Formula:**
+**Formula:** [(measure-rating-quality, 1)]
 
 > **Measured by:**
 >

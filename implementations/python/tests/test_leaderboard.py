@@ -254,6 +254,7 @@ def test_require_significance_keeps_the_selected_arm_until_the_lead_is_significa
     strict = switching_policy.Policy(require_significance=True)
     label, detail = verdict_labels.verdict(data, "a", per_case=log, policy=strict)
     assert label == "TIE" and "is not shown better than a (p=0.125, 4 of 30 cases disagree); more cases would settle it" in detail
+    assert "b 0.7 (95% 0.52 to 0.83) against a 0.567 (95% 0.39 to 0.73), difference +0.133" in detail
     assert rival_decisions.challengers(data, "a", per_case=log, policy=strict) == []
 
 

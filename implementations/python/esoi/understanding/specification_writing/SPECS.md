@@ -292,7 +292,7 @@
 
 ### specification-writing
 
-<!-- esoi-base: name=7ac888fa approach=c8c239ec purpose=84e06a5f description=30a5fd3e out_of_scope=af0a825e measures_of_success=2be5d815 milestones=1e3ad0b6 limitations=3b25d006 knowledge=e2817468 tags=ec591713 parameters=52145e6f inputs=764cbb4d outputs=898ea82c effects=3253dac9 usage_notes=5894ecef application_question=c0acbc7e problem_ids=1fe79458 ideal_ids=c6c0f8e5 metric_ids=0681a33b interface_name=a9ca4842 implementations=0b0deedc selected=58276dcc parent_problem_ids=4013cee1 parent_ideal_ids=ade3d4a6 authoritative_metric_id=d7e91467 milestones_sentence=9acd41dc -->
+<!-- esoi-base: name=7ac888fa approach=c8c239ec purpose=84e06a5f description=30a5fd3e out_of_scope=af0a825e measures_of_success=2be5d815 milestones=1e3ad0b6 limitations=3b25d006 knowledge=e2817468 tags=ec591713 parameters=52145e6f inputs=764cbb4d outputs=898ea82c effects=3253dac9 usage_notes=5894ecef application_question=c0acbc7e problem_ids=1fe79458 ideal_ids=c6c0f8e5 metric_ids=0681a33b interface_name=a9ca4842 implementations=0b0deedc selected=58276dcc parent_problem_ids=4013cee1 parent_ideal_ids=ade3d4a6 authoritative_metric_id=d7e91467 milestones_sentence=9acd41dc specializes=06474cab -->
 
 > Chosen now: [Rated Writing Taught by Corrections](#specification-writingrate-and-rewrite) (it is the one selected).
 
@@ -391,7 +391,7 @@
 **Implementations:**
 - [rate-and-rewrite](#specification-writingrate-and-rewrite) (Rated Writing Taught by Corrections)
 - [owner-reads-every-spec](#specification-writingowner-reads-every-spec) (Owner Reading and Teaching)
-- [write-once-in-order](#specification-writingwrite-once-in-order) (Write Each Type Once, in Order)
+- [write-once-in-order](#specification-writingwrite-once-in-order) (Each Type Written Once, in Order)
 
 **Selected:** [rate-and-rewrite](#specification-writingrate-and-rewrite) (Rated Writing Taught by Corrections)
 
@@ -402,6 +402,8 @@
 - [ideal-explicit-intent](../../SPECS.md#ideal-explicit-intent) (Understood intent)
 
 **Authoritative metric id:** [metric-specification-quality](#metric-for-write-specifications-specification-quality)
+
+**Specializes:** evolve-python-code
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -460,9 +462,9 @@
 
 ### specification-writing:write-once-in-order
 
-<!-- esoi-base: name=2a5aa49b description=4acbb1d4 advantages=790bb3b9 disadvantages=35ca9bd0 solution_id=78c76024 baseline=c6c7b5ef -->
+<!-- esoi-base: name=f4ec64ce description=4acbb1d4 advantages=790bb3b9 disadvantages=35ca9bd0 solution_id=78c76024 baseline=c6c7b5ef -->
 
-**Name:** Write Each Type Once, in Order
+**Name:** Each Type Written Once, in Order
 
 **Description:** The AI writes the problems, then the ideals, then the solutions once each from the owner's words, without generating candidates, checking that every critical problem is opposed, looking for an existing solution or returning to an earlier type.
 
@@ -480,13 +482,11 @@
 
 ### Metric for Write specifications (specification-quality)
 
-<!-- esoi-base: purpose=e439558d cascading_conditionals=6a1b5b28 expiration=a42bf60b solution_ids=78c76024 measuring_solution_ids=130eea87 cascading_conditionals_instruction=04487549 cascading_conditionals_rating=a4aeebff cascading_conditionals_pass=b7886a2f cascading_conditionals_when=0953d3a2 parameters=7f610865 -->
+<!-- esoi-base: purpose=e439558d cascading_conditionals=6a1b5b28 formula=f212feb6 expiration=a42bf60b solution_ids=78c76024 measuring_solution_ids=130eea87 cascading_conditionals_instruction=04487549 cascading_conditionals_rating=a4aeebff cascading_conditionals_pass=b7886a2f cascading_conditionals_when=0953d3a2 parameters=7f610865 -->
 
 **Metric id:** metric-specification-quality · **Measures:** [specification-writing](#specification-writing)
 
-> **Formula:** The weighted average of the three ratings (half precision, half efficiency and clarity).
-
-**Formula:**
+**Formula:** [(content-representation, 1)]
 
 > **Measured by:**
 >

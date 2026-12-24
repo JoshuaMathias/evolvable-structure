@@ -18,7 +18,7 @@ from esoi.structure.intent_registry import milestones
 from esoi.structure.intent_registry.specs import HUMAN_COLUMN, REVIEW_COLUMN, is_link_or_tracking
 from esoi.structure.intent_registry.tables import SEP
 
-LINK_COLUMNS = frozenset({"implementations", "selected", "sub_intent", "implements", "knowledge", "interface_name", "tags", "dependencies", REVIEW_COLUMN, HUMAN_COLUMN})
+LINK_COLUMNS = frozenset({"implementations", "selected", "selected_by", "sub_intent", "implements", "knowledge", "interface_name", "tags", "dependencies", REVIEW_COLUMN, HUMAN_COLUMN})
 FLAG = "--replace-human"
 
 
@@ -62,7 +62,7 @@ def stamp(row: Mapping[str, str], changes: Mapping[str, str], by: str, replace_h
         hit = [c for c in moved if c in current]
         if hit and not replace_human:
             raise HumanFieldProtected(f"{ident or 'this specification'}: {', '.join(hit)} {'was' if len(hit) == 1 else 'were'} written by a person; an AI write is refused. "
-                                      f"To replace it anyway pass {FLAG} (the field then counts as AI-written).")
+                                      f"If the new words are a person's, pass --by person; to replace it with an AI's anyway pass {FLAG} (the field then counts as AI-written).")
         new = [c for c in current if c not in hit]
     return {HUMAN_COLUMN: SEP.join(new)} if new != current else {}
 

@@ -8,7 +8,7 @@
 
 ### public-evidence
 
-<!-- esoi-base: name=c511bd34 approach=63adc676 purpose=bd82f7b1 description=36e61c53 out_of_scope=bee21e82 measures_of_success=23df0232 milestones=409847af limitations=86e2227f knowledge=36db4faf parameters=f95170a1 inputs=e424956c outputs=f8fc539f effects=14dd1bae usage_notes=4a2a31fa application_question=1bbd65cc problem_ids=39e7585b ideal_ids=a3c5646b metric_ids=06a0ddb1 interface_name=1a6bd499 implementations=575a51ef selected=a20f6f94 authoritative_metric_id=06a0ddb1 ideal_ids_limitations=e4c305d0 milestones_sentence=506b47f8 -->
+<!-- esoi-base: name=c511bd34 approach=63adc676 purpose=bd82f7b1 description=36e61c53 out_of_scope=bee21e82 measures_of_success=23df0232 milestones=409847af limitations=86e2227f knowledge=36db4faf parameters=f95170a1 inputs=e424956c outputs=f8fc539f effects=14dd1bae usage_notes=4a2a31fa application_question=1bbd65cc problem_ids=39e7585b ideal_ids=a3c5646b metric_ids=06a0ddb1 interface_name=1a6bd499 implementations=575a51ef selected=a20f6f94 authoritative_metric_id=06a0ddb1 ideal_ids_limitations=e4c305d0 milestones_sentence=506b47f8 specializes=d823598b -->
 
 > Chosen now: [Grades by Visible Weights](#public-evidencegraded) (it is the one selected and the metric determines it best, 11 of 11 cases).
 
@@ -80,6 +80,8 @@
 
 **Authoritative metric id:** [metric-public-evidence](#metric-for-grade-public-evidence)
 
+**Specializes:** evolve-research
+
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
@@ -145,13 +147,11 @@
 
 ### Metric for Grade public evidence
 
-<!-- esoi-base: purpose=04097fe6 cascading_conditionals=cd963457 expiration=2581c5fc solution_ids=19f78287 measuring_solution_ids=554efb0d parameters=98f37bb1 command=9409680c parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=57ad1afb cascading_conditionals_pass=7045eb32 cascading_conditionals_when=fdf4674b -->
+<!-- esoi-base: purpose=04097fe6 cascading_conditionals=cd963457 formula=0099c5fa expiration=2581c5fc solution_ids=19f78287 measuring_solution_ids=554efb0d parameters=98f37bb1 command=9409680c parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=57ad1afb cascading_conditionals_pass=7045eb32 cascading_conditionals_when=fdf4674b -->
 
 **Metric id:** metric-public-evidence · **Measures:** [public-evidence](#public-evidence)
 
-> **Formula:** The share of graded conclusions that hold, over all conclusions evaluated: a conclusion that outside evidence settles a question holds when one's own later measurement agrees with that evidence, an...
-
-**Formula:**
+**Formula:** [(measurement-harness, 1)]
 
 > **Measured by:**
 >

@@ -63,7 +63,7 @@
 
 ### local-application-index
 
-<!-- esoi-base: name=8990fdba approach=e4840fa9 purpose=b1614836 description=e1e4b97d out_of_scope=513f9895 measures_of_success=6ab5d4e1 milestones=be849b54 knowledge=9a561310 parameters=903ea500 inputs=ce2cedc3 outputs=994c6c7c effects=979a4d99 usage_notes=d194a6dc application_question=01baf72a problem_ids=7b095c78 ideal_ids=62a48992 metric_ids=ba94b040 interface_name=4a2b9a1b implementations=e8d9d677 selected=e902e47e authoritative_metric_id=ba94b040 milestones_sentence=e7c6457b -->
+<!-- esoi-base: name=8990fdba approach=e4840fa9 purpose=b1614836 description=e1e4b97d out_of_scope=513f9895 measures_of_success=6ab5d4e1 milestones=be849b54 knowledge=9a561310 parameters=903ea500 inputs=ce2cedc3 outputs=994c6c7c effects=979a4d99 usage_notes=d194a6dc application_question=01baf72a problem_ids=7b095c78 ideal_ids=62a48992 metric_ids=ba94b040 interface_name=4a2b9a1b implementations=e8d9d677 selected=e902e47e authoritative_metric_id=ba94b040 milestones_sentence=e7c6457b specializes=06474cab -->
 
 > Chosen now: [Index Kept by the Person](#local-application-indexlive_index) (it is the one selected and the metric determines it best, 10 of 10 cases).
 
@@ -124,6 +124,8 @@
 **Selected:** [live_index](#local-application-indexlive_index) (Index Kept by the Person)
 
 **Authoritative metric id:** [metric-local-index-lookup](#metric-for-orient-to-where-intents-are-specified)
+
+**Specializes:** evolve-python-code
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -200,13 +202,11 @@
 
 ### Metric for Orient to where intents are specified
 
-<!-- esoi-base: purpose=16a9373d cascading_conditionals=c3e6a8de expiration=43b9367b solution_ids=d1112797 measuring_solution_ids=554efb0d parameters=f1c006e7 command=4b8ff71d parent_metric_ids=954550da run_policy_ids=a8083038 cascading_conditionals_instruction=bda1388c cascading_conditionals_rating=44136fa3 cascading_conditionals_pass=9a40a394 cascading_conditionals_when=80f13f91 -->
+<!-- esoi-base: purpose=16a9373d cascading_conditionals=c3e6a8de formula=0099c5fa expiration=43b9367b solution_ids=d1112797 measuring_solution_ids=554efb0d parameters=f1c006e7 command=4b8ff71d parent_metric_ids=954550da run_policy_ids=a8083038 cascading_conditionals_instruction=bda1388c cascading_conditionals_rating=44136fa3 cascading_conditionals_pass=9a40a394 cascading_conditionals_when=80f13f91 -->
 
 **Metric id:** metric-local-index-lookup · **Measures:** [local-application-index](#local-application-index)
 
-> **Formula:** The share of starts of work in which whoever begins is pointed correctly to every intent the work concerns, with less attention spent before the first relevant specification is read than with the b...
-
-**Formula:**
+**Formula:** [(measurement-harness, 1)]
 
 > **Measured by:**
 >

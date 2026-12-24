@@ -33,6 +33,7 @@ from esoi.structure.intent_registry.fields import upgrade_rows
 from esoi.structure.intent_registry.tables import read_csv, read_header, remembering
 
 INTENT_FILE = "intent.csv"
+NO_PARENT = "none"   # in an intent's `implements`: it carries out no solution of the intent whose folder it lies in, and is an equal with no parent, so nobody's owner decides for it
 SKIPPED_FOLDERS = {"__pycache__"}   # the configured tracker folder is skipped too (Config.tracker_dir)
 Row = Dict[str, str]
 
@@ -139,6 +140,8 @@ def discover_in_structure(config: Config) -> List[Intent]:
         if (folder / INTENT_FILE).is_file():
             spec_rows = read_csv(folder / INTENT_FILE)
             row = spec_rows[0] if spec_rows else {}
+            if (row.get("implements") or "").strip().lower() == NO_PARENT:
+                row, parent = {**row, "implements": ""}, ""
             found.append(Intent(row.get("intent_id", "").strip(), folder, parent, row, len(spec_rows)))
             here = row.get("intent_id", "").strip() or f"<{folder.name}>"
         for child in sorted(p for p in folder.iterdir() if p.is_dir()):
@@ -148,6 +151,12 @@ def discover_in_structure(config: Config) -> List[Intent]:
 
     visit(top, "")
     return found
+
+
+def unknown(config: Config, ident: str) -> str:
+    """The words for an intent id nobody has written, with the ones there are."""
+    known = ", ".join(sorted(i.intent_id for i in discover(config) if i.intent_id))
+    return f"{ident!r} is not an intent here; " + (f"known: {known}" if known else 'there is none yet (`esoi intent add NAME --vision "TEXT" --apply` adds the first)')
 
 
 def discover(config: Config) -> List[Intent]:

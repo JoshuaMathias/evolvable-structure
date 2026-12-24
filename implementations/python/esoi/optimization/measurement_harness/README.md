@@ -28,16 +28,16 @@ Part of [Pragmatic Optimization](../README.md)
 - **Entry call:** `esoi.run("measurement-harness", '.')`
 - **Selected implementation:** **[Cases Kept beside the Implementation](SPECS.md#measurement-harnesscomponent-harness):** Each solution's metric is kept in the same repository as its implementations: its cases, its scorer, and for each implementation the call by which its dependents use it. Because cases and implementation are versioned together, a result is tied to the exact form of both. What a run spends is counted as it runs and enters the one number by the weights written beforehand. A run declared offline is refused any call to a model or connection to a network, and a model's earlier answers can be replayed, so measuring again need not spend again. People's corrections to cases are kept apart from what AI wrote.
 - **Metric:** **[Reproduce results from kept records](SPECS.md#metric-for-measure-implementations-on-real-cases):** Ensures a result describes the implementation as those who depend on the solution experience it, and can be produced again by anyone.
-  - **Formula:** No formula is written yet
+  - **Formula:** [(measure-provenance-completeness, 1)]
   - **Measured by:**
     - **[Reproduce results from kept records](../provide_measuring_solutions/measuring/SPECS.md#measure-provenance-completeness):** Ensures a result describes the implementation as those who depend on the solution experience it, and can be produced again by anyone.
-- Implemented by: [`implementations/python/esoi/__main__.py`](../../__main__.py), [`implementations/python/esoi/command_table.py`](../../command_table.py), [`implementations/python/esoi/optimization/leaderboard/inherited_gate.py`](../leaderboard/inherited_gate.py), [`implementations/python/esoi/optimization/measurement_harness/agent_trial.py`](agent_trial.py), [`implementations/python/esoi/optimization/measurement_harness/arm_loading.py`](arm_loading.py), [`implementations/python/esoi/optimization/measurement_harness/balance.py`](balance.py), [`implementations/python/esoi/optimization/measurement_harness/case_choice.py`](case_choice.py), [`implementations/python/esoi/optimization/measurement_harness/case_corrections.py`](case_corrections.py) and 57 more
+- Implemented by: [`implementations/python/esoi/optimization/measurement_harness/agent_trial.py`](agent_trial.py), [`implementations/python/esoi/optimization/measurement_harness/arm_loading.py`](arm_loading.py), [`implementations/python/esoi/optimization/measurement_harness/balance.py`](balance.py), [`implementations/python/esoi/optimization/measurement_harness/case_choice.py`](case_choice.py), [`implementations/python/esoi/optimization/measurement_harness/case_corrections.py`](case_corrections.py), [`implementations/python/esoi/optimization/measurement_harness/case_count.py`](case_count.py), [`implementations/python/esoi/optimization/measurement_harness/case_loading.py`](case_loading.py), [`implementations/python/esoi/optimization/measurement_harness/check_guards.py`](check_guards.py) and 62 more
 
 ### Top implementations of Measure implementations on real cases
 
 | # | Implementation | Result | Cost per pass | In use |
 |---|---|---|---|---|
-| 1 | `live_harness` | 100% (29 of 29 cases) | free |  |
+| 1 | `live_harness` | 100% (33 of 33 cases) | free |  |
 
 The one in use is chosen at the deciding stage of the cascade (see the leaderboard), which can differ from the latest run ranked here.
 
@@ -61,6 +61,8 @@ Each arrow points to a solution that uses the outputs of the one it comes from, 
 
 ```mermaid
 flowchart LR
+    accTitle: How the solutions of optimization connect
+    accDescr: 8 solutions and 7 arrows. Each arrow runs from a solution to one that uses what it gives. The list below the diagram says the same in words.
     s0["Measure implementations on real cases<br/>(measurement-harness)"]
     s1["Test metrics with known-worse implementations<br/>(discriminating-cases)"]
     s2["Check answers against labels<br/>(labelled-answer-check)"]
@@ -78,6 +80,16 @@ flowchart LR
     s7 -->|"script_results, passed_share, clause_coverage, unscripted_clauses, regressions, disagreeing_scripts"| s0
 ```
 
+The same in words:
+
+- Test metrics with known-worse implementations gives rated lower to Measure implementations on real cases
+- Check answers against labels gives case answers, accepted share, confusions to Measure implementations on real cases
+- Prefer outputs pairwise gives case preferences, win share, order agreement to Measure implementations on real cases
+- Replay real use gives verdicts, tag agreement, model agreement with a person to Measure implementations on real cases
+- Check returned sets against references gives case verdicts, passed share, missed items, forbidden items returned, share of needed items returned, share of returned items that were needed, lists agreement to Measure implementations on real cases
+- Meter case resources gives seconds, model calls, money, time kept, cost kept, within bounds share, cases over a bound, unstable cases to Measure implementations on real cases
+- Check promises with scripts gives script results, passed share, clause coverage, unscripted clauses, regressions, disagreeing scripts to Measure implementations on real cases
+
 ## Implementations
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
@@ -87,7 +99,7 @@ flowchart LR
 
 ## Metrics
 
-- **[Reproduce results from kept records](SPECS.md#metric-for-measure-implementations-on-real-cases):** Ensures a result describes the implementation as those who depend on the solution experience it, and can be produced again by anyone. (leader `live_harness`, 29 of 29 cases)
+- **[Reproduce results from kept records](SPECS.md#metric-for-measure-implementations-on-real-cases):** Ensures a result describes the implementation as those who depend on the solution experience it, and can be produced again by anyone. (leader `live_harness`, 33 of 33 cases)
 
 ## Problems
 

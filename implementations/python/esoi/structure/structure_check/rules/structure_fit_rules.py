@@ -6,7 +6,7 @@ from typing import List
 from esoi.structure.structure_check.rules.base import Context, RuleGroup
 
 SUMMARIES = {
-    "S75": "Advisory: the selected implementation of every solution, whatever its metric, has a structure fit rating of its specification as it is now "
+    "S75": "Advisory: a near tie between implementations is settled by how well each applies ESOI's structure, so every implementation in one is rated (always listed). And the selected implementation of every solution, whatever its metric, has a structure fit rating of its specification as it is now "
            "(`esoi structure-fit <solution>:<name>`). Listed once a project keeps any structure fit rating; it never fails the check. A solution that does not apply "
            "structure fit says why in a waiver (waive as the solution id).",
 }

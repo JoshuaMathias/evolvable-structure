@@ -41,7 +41,7 @@
 
 ### promote-the-winner
 
-<!-- esoi-base: name=fd3cdfa6 approach=9c8bb915 purpose=ae927d59 description=3a007725 out_of_scope=3ee3664b measures_of_success=1fe872b7 milestones=65435a63 knowledge=3c1b7d97 tags=51a91ab8 parameters=df4a5391 inputs=59062a1c outputs=317157c6 effects=ed4bc88f usage_notes=189e339b application_question=1042af26 problem_ids=643faeaf ideal_ids=5f333583 metric_ids=c7c271f1 interface_name=00cb2f49 implementations=cf30fb10 selected=cf30fb10 authoritative_metric_id=c7c271f1 ideal_ids_limitations=c5cc3798 milestones_sentence=c0d58283 -->
+<!-- esoi-base: name=fd3cdfa6 approach=9c8bb915 purpose=ae927d59 description=3a007725 out_of_scope=3ee3664b measures_of_success=1fe872b7 milestones=65435a63 knowledge=3c1b7d97 tags=51a91ab8 parameters=df4a5391 inputs=59062a1c outputs=317157c6 effects=ed4bc88f usage_notes=189e339b application_question=1042af26 problem_ids=643faeaf ideal_ids=5f333583 metric_ids=c7c271f1 interface_name=00cb2f49 implementations=cf30fb10 selected=cf30fb10 authoritative_metric_id=c7c271f1 ideal_ids_limitations=c5cc3798 milestones_sentence=c0d58283 specializes=06474cab -->
 
 > Chosen now: [Promotion Written into the Specification](#promote-the-winnermargin-promotion) (it is the one selected and it leads the metric, 17 of 17 cases).
 
@@ -107,6 +107,8 @@
 
 **Authoritative metric id:** [metric-promotion-correctness](#metric-for-promote-the-best-implementation)
 
+**Specializes:** evolve-python-code
+
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Parent problem ids, Parent ideal ids, Governs metric ids.
@@ -144,13 +146,11 @@
 
 ### Metric for Promote the best implementation
 
-<!-- esoi-base: purpose=b3152198 cascading_conditionals=aeb07f84 expiration=4a09166a solution_ids=541c80e4 measuring_solution_ids=554efb0d parameters=d6f63288 command=2c6beaf0 parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=71186292 cascading_conditionals_pass=c26efde6 cascading_conditionals_when=6b6f39ab -->
+<!-- esoi-base: purpose=b3152198 cascading_conditionals=aeb07f84 formula=0099c5fa expiration=4a09166a solution_ids=541c80e4 measuring_solution_ids=554efb0d parameters=d6f63288 command=2c6beaf0 parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=71186292 cascading_conditionals_pass=c26efde6 cascading_conditionals_when=6b6f39ab -->
 
 **Metric id:** metric-promotion-correctness · **Measures:** [promote-the-winner](#promote-the-winner)
 
-> **Formula:** The share of occasions on which the selection ends as it should, over all occasions evaluated: an occasion is a moment when a determination could change a solution's selection, and the selection en...
-
-**Formula:**
+**Formula:** [(measurement-harness, 1)]
 
 > **Measured by:**
 >

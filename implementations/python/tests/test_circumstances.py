@@ -116,7 +116,7 @@ PLAIN = 'def build(meter):\n    def run(kind, args):\n        return {"n": args[
 def scenario(repo, circs=BIG_SMALL):
     """The scaffolded repository with eight numbered cases and arms that are right on opposite halves of them."""
     comp = repo / "evaluation" / "components" / "greet_a_person"
-    for name, text in (("live", LIVE), ("alt", ALT), ("plain", PLAIN)):
+    for name, text in (("live", LIVE), ("alt", ALT), ("plain", PLAIN), ("shout", PLAIN)):   # an arm that raised on every case would have no result
         (comp / "impls" / f"{name}.py").write_text(text)
     (comp / "cases.json").write_text(json.dumps([
         {"id": f"c{n}", "kind": "k", "size": n, "heldout": n in (3, 7), "args": {"n": n}, "expect": {"eq": {"n": n}}}

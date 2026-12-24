@@ -56,7 +56,7 @@ def layout(label: str, arm: str, fresh: bool = False) -> Tuple[Path, str]:
             shutil.rmtree(CACHE[(label, arm)][0], ignore_errors=True)
         scratch = tempfile.TemporaryDirectory(prefix="navigable-")
         KEEPERS.append(scratch)   # removed when the process exits, so no laid-out tree is left in the temporary folder
-        target = Path(scratch.name)
+        target = Path(scratch.name).resolve()   # macOS gives a linked path, and the pages are written under the real one
         final, digest = lay_out(cfg, arm, target)
         CACHE[(label, arm)] = (target, digest)
         RECORDS[(label, arm)] = final.records

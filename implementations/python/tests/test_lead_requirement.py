@@ -2,7 +2,7 @@
 import datetime
 from math import comb
 
-from esoi.optimization.leaderboard import cascade_stages, lead_requirement, stage_standings, stats
+from esoi.optimization.leaderboard import cascade_stages, lead_requirement, rival_decisions, stage_standings, stats, switching_policy
 from esoi.optimization.leaderboard.parent_confirmation.interface import peer_floor
 from esoi.optimization.leaderboard.stage_standings import PEER_READING
 
@@ -78,16 +78,99 @@ def test_fisher_9_of_9_against_3_of_9_is_168_over_18564():
 def test_a_significant_lead_needs_a_higher_pass_rate_and_a_p_below_alpha():
     lead = lead_requirement.Lead("significant", 0.05)
     shown, text = lead_requirement.lead_over(lead, result("a", 25, 27), result("b", 24, 27))
-    assert (shown, text) == (False, "lead 25/27 vs 24/27 not significant at 0.05")
+    assert not shown and text.startswith("lead 25/27 vs 24/27 not significant at 0.05 (difference +0.037; two-sided exact Fisher test") and "unpaired" in text
     assert lead_requirement.lead_over(lead, result("a", 9, 9), result("b", 3, 9))[0] is True
     assert lead_requirement.lead_over(lead, result("a", 3, 9), result("b", 9, 9)) == (False, "lead 3/9 vs 9/9 is not a higher pass rate")
 
 
-def test_a_pool_counts_every_run_in_the_test():
-    pool = result("a", 27, 9, runs=3)   # 27 of 27 pooled
-    other = result("b", 18, 9, runs=3)  # 18 of 27 pooled
-    assert lead_requirement.counts(pool) == (27, 27)
-    assert lead_requirement.lead_over(lead_requirement.Lead("significant", 0.05), pool, other)[0] is True
+def test_a_pool_counts_each_case_once_in_the_test():
+    pool = result("a", 27, 9, runs=3)   # 27 of 27 over three runs of nine cases
+    other = result("b", 18, 9, runs=3)  # 18 of 27: six of the nine cases a run
+    assert lead_requirement.counts(pool) == (27, 27)                       # the rate reads every run
+    shown, text = lead_requirement.lead_over(lead_requirement.Lead("significant", 0.05), pool, other)
+    assert not shown and text.startswith("lead 9/9 vs 6/9 not significant")   # nine cases, never twenty-seven
+
+
+def outcomes(impl, passed, sha="x", **more):
+    return [dict(component="c", impl=impl, cases_sha=sha, sample="", case_id=f"k{i}", ok="1" if ok else "0", score="", **more) for i, ok in enumerate(passed)]
+
+
+REUSED = "reused 5 case(s) already run for this implementation version"
+
+
+def test_replayed_runs_are_never_new_evidence_and_the_lead_is_tested_by_case():
+    """Five cases, 4 of 5 against 1 of 5, recorded three times of which two are replays: it was once '12/15 vs 3/15 significant'."""
+    stages = stage("lead=significant:0.05")
+    history = {impl: [result(impl, n, 5), dict(result(impl, n, 5), details=REUSED), dict(result(impl, n, 5), details=REUSED)] for impl, n in (("a", 4), ("b", 1))}
+    standing = stage_standings.standings(stages, history, TODAY, fresh)
+    assert all("runs" not in s.rows[0] for s in standing.values())
+    log = outcomes("a", [1, 1, 1, 1, 0]) + outcomes("b", [1, 0, 0, 0, 0])
+    found = stage_standings.decide(stages, standing, None, "b", evidence=lead_requirement.Evidence(log, history))
+    assert found.winner == "b" and "lead 4/5 vs 1/5 not significant" in found.why
+    assert "McNemar" in found.why and "p=0.25 " in found.why and "3 of 5 cases disagree" in found.why and "unpaired" not in found.why
+
+
+def test_a_replay_of_a_run_that_was_never_recorded_is_kept_once():
+    only = [dict(result("a", 4, 5), details=REUSED, date=f"2026-11-0{d}") for d in (1, 2)]
+    assert stage_standings.without_replays(only) == only[:1]
+    other = result("a", 3, 5)
+    assert stage_standings.without_replays([other] + only) == [other, only[0]]
+    partly = dict(result("a", 4, 5), details="reused 2 case(s) already run for this implementation version")
+    assert not stage_standings.is_replay(partly) and stage_standings.is_replay(dict(result("a", 4, 5), model_calls="0", details="replayed 5 model call(s) from the cassette"))
+
+
+def test_repeated_runs_of_a_case_are_aggregated_within_it_over_as_many_runs_of_each_arm():
+    a = dict(result("a", 14, 5, runs=3), case_runs='{"k0": "111", "k1": "111", "k2": "111", "k3": "111", "k4": "110"}')
+    b = dict(result("b", 4, 5, runs=3), case_runs='{"k0": "111", "k1": "100", "k2": "000", "k3": "000", "k4": "000"}')
+    test = rival_decisions.pair_tests([(a, b)], None, None, switching_policy.Policy())[0]
+    assert (test.shared, test.differ, test.toward, test.paired) == (5, 4, -1, True) and test.p == 2 / 16 and "over 3 runs" in test.test
+    single = rival_decisions.pair_tests([(a, result("b", 1, 5))], outcomes("b", [1, 0, 0, 0, 0]), None, switching_policy.Policy())[0]
+    assert single.differ == 3 and "McNemar" in single.test and "newest" in single.counted      # one run of b is set against one run of a
+
+
+def test_a_required_lead_is_corrected_for_the_rivals_and_the_looks_like_the_leaderboard():
+    ahead, rivals = [1] * 40, {name: [0] * 7 + [1] * 33 for name in ("b", "c")}      # two-sided p = 1/64 against each alone
+    log = outcomes("a", ahead) + [r for name, ok in rivals.items() for r in outcomes(name, ok)]
+    one, two = [result("a", 40, 40), result("b", 33, 40)], [result("a", 40, 40), result("b", 33, 40), result("c", 33, 40)]
+
+    def winner(rows, history=None):
+        stages = stage("lead=significant:0.05")
+        standing = stage_standings.standings(stages, {r["impl"]: [r] for r in rows}, TODAY, fresh)
+        return stage_standings.decide(stages, standing, None, "b", evidence=lead_requirement.Evidence(log, history))
+    assert winner(one).winner == "a"
+    both = winner(two)
+    assert both.winner == "b" and "p=0.0312 " in both.why                               # doubled by Holm, over the 0.0304 of a first look
+    looks = {r["impl"]: [dict(r, sample="sample:3"), r] for r in one}
+    assert winner(one, looks).winner == "b" and "look 2" in winner(one, looks).why
+    board = rival_decisions.decisions({r["impl"]: r for r in two}, "a", per_case=log)
+    assert [d.p for d in board] == [2 / 64, 2 / 64] and not any(d.significant for d in board)   # the leaderboard says the same
+
+
+def test_a_part_is_paired_on_the_cases_of_the_part():
+    log = [dict(r, circumstances="code" if int(r["case_id"][1:]) < 8 else "") for r in outcomes("a", [1] * 10) + outcomes("b", [0] * 8 + [1] * 2)]
+    lead = lead_requirement.Evidence(log).of_part("code")
+    test = lead_requirement.lead_tests(0.05, result("a", 8, 8), [result("b", 0, 8)], lead)["b"]
+    assert test.paired and (test.differ, test.shared) == (8, 8)
+
+
+def test_a_significant_p_in_the_other_direction_is_not_a_shown_lead():
+    a, b = dict(result("a", 10, 10), balanced="0.9"), dict(result("b", 10, 10), balanced="0.8")   # ahead on average, behind on every case but one
+    scores = [dict(r, score="0.5" if r["case_id"] != "k0" else "0.9") for r in outcomes("a", [1] * 10)] + [dict(r, score="0.6" if r["case_id"] != "k0" else "0.1") for r in outcomes("b", [1] * 10)]
+    assert lead_requirement.lead_over(lead_requirement.Lead("significant", 0.05), a, b, lead_requirement.lead_tests(0.05, a, [b], lead_requirement.Evidence(scores)))[0] is False
+    assert not rival_decisions.decisions({"a": a, "b": b}, "b", per_case=scores)[0].significant
+
+
+def test_a_stage_judged_by_ai_says_its_p_counts_the_judges_as_independent():
+    rows = [result("a", 9, 9), result("b", 3, 9)]
+    assert "one model family are not" in decide("lead=significant:0.05 | by=ai", rows, incumbent="b").why
+    assert "one model family" not in decide("lead=significant:0.05 | by=human", rows, incumbent="b").why
+    assert "one model family" not in decide("lead=margin:0.1 | by=ai", rows, incumbent="b").why
+
+
+def test_the_peer_floor_counts_each_case_once():
+    req = stage("requires=end_to_end:peer")[0].requirement
+    run = {"a": result("a", 12, 5, runs=3), "b": result("b", 3, 5, runs=3)}     # 4 of 5 against 1 of 5, three times
+    assert peer_floor.unmet(req.requires, "b", {"end_to_end": run}, lead_requirement.PEER_ALPHA, PEER_READING) == ""
 
 
 def test_a_margin_is_an_absolute_difference_in_the_score():
@@ -111,7 +194,7 @@ def test_a_lead_that_is_shown_lets_the_leader_win():
 def test_without_the_lead_the_cheaper_arm_per_case_wins_and_says_why():
     found = decide("lead=significant:0.05 | tie-break=cost_usd:low", [result("a", 25, 27, cost="5"), result("b", 24, 27, cost="1")], incumbent="a")
     assert found.winner == "b"
-    assert found.why == "lead 25/27 vs 24/27 not significant at 0.05; b cheaper per case"
+    assert found.why.startswith("lead 25/27 vs 24/27 not significant at 0.05 (") and found.why.endswith("; b cheaper per case")
     assert found.contenders == ["a", "b"] and found.leader == "a"
 
 
@@ -126,7 +209,7 @@ def test_tie_break_is_per_case_and_an_unknown_figure_comes_last():
 def test_without_a_tie_break_the_selected_arm_stays_when_the_lead_is_not_shown():
     rows = [result("a", 25, 27), result("b", 24, 27)]
     kept = decide("lead=significant:0.05", rows, incumbent="b")
-    assert kept.winner == "b" and kept.why == "lead 25/27 vs 24/27 not significant at 0.05; b stays as the selected arm"
+    assert kept.winner == "b" and kept.why.startswith("lead 25/27 vs 24/27 not significant at 0.05 (") and kept.why.endswith("; b stays as the selected arm")
     assert decide("lead=significant:0.05", rows, incumbent="").winner == "a"          # no incumbent among the contenders: the leader
     assert decide("lead=significant:0.05", rows, incumbent="z").winner == "a"
 
@@ -297,3 +380,19 @@ def test_decide_reports_each_leaders_parent_result_and_names_a_missing_one_even_
     alone = stage_standings.decide(stages, standing, None, "", None, {"end_to_end": {}})   # no parent run by any arm: skipped, but the leaders' missing result is named
     assert alone.winner == "good" and all("parent result is missing" in t for texts in alone.parent_results.values() for t in texts)
     assert any(n.startswith("good: no counting end_to_end run with route_arm=good") for n in alone.notes)
+
+
+def test_the_outcomes_of_repeated_runs_are_read_from_the_log_of_runs_and_only_when_it_holds_exactly_those_runs(tmp_path):
+    from esoi.optimization.when_metrics_are_run import run_log
+    from esoi.structure.intent_registry.config import Config
+    cfg = Config(root=tmp_path)
+    for number, passed in enumerate(([1, 1, 0], [1, 0, 0], [1, 1, 0])):
+        log = run_log.RunLog(cfg.root / cfg.runs_log, dict(component="c", impl="a", cases_sha="x", git_sha="s1", sample="", recorded="yes"), f"r{number}")
+        for i, ok in enumerate(passed):
+            log.case(dict(id=f"k{i}", ok=bool(ok)), reused=number == 2)      # the third run only replays the first
+        log.end("done")
+    history = {"a": [result("a", 2, 3), result("a", 1, 3), dict(result("a", 2, 3), details="reused 3 case(s) already run for this implementation version")]}
+    pool = stage_standings.pooled_history(history, fresh, cfg)["a"][-1]
+    assert (pool["runs"], pool["passed_total"]) == ("2", "3") and rival_decisions.case_runs(None, pool) == {"k0": "11", "k1": "10", "k2": "00"}
+    other = {k: v for k, v in pool.items() if k != "case_runs"}
+    assert "case_runs" not in stage_standings.with_case_runs(cfg, "c", dict(other, passed_total="4"))

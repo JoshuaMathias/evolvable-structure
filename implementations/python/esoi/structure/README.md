@@ -18,7 +18,7 @@ This sub-intent is an implementation of the solution `ensure-structure` of its p
 
 ## How the solutions fit together
 
-An intent keeps the benefit of what is built on it when one network says what stays, what may change and what comes next, and when that network is known to be sound after every change. Hold intent specifications holds the network, in which each solution's specification stays stable for those who depend on it, its implementations may change, and its milestones give the next priority. It takes the fields of every specification from the author's templates through Follow the specification template, so a refinement of the templates reaches everything written to them. It leaves what is built to state its own facts through Derive facts from what is built, so no one specifies them a second time. Adopt solutions defined elsewhere lets an intent build on solutions defined under another intent, and resolves each reference against the specifications in Hold intent specifications. Map parts to purposes gives every part of what is built a solution it serves, which it reads from Hold intent specifications, so a change of intent shows the parts it touches. Check the structure rules verifies on every change that the whole is still sound. It reads the network from Hold intent specifications, the fields a specification must have from Follow the specification template, and the solution each part serves from Map parts to purposes. It then reports where the work is divided worst, which it learns from Assess how a structure divides work, without stopping a change for it. It verifies that the pages people read and correct, and the tables they review, still say what the specifications say, through Display specifications readably, Correct specifications in place and Review intents with their results. It verifies each metric's tiers through Compare implementations by metric, and each selected implementation through Select implementations by context. Distribute guidance delivers the author's current guidance, whole and safe to share, to every project that adopts the library's standards, so a project benefits from the standards without copying them. Weigh structure against its cost keeps all of this worth its cost by weighing each rule that Check the structure rules runs against the mistakes the rule prevents.
+An intent keeps the benefit of what is built on it when one network says what stays, what may change and what comes next, and when that network is known to be sound after every change. Hold intent specifications holds the network, in which each solution's specification stays stable for those who depend on it, its implementations may change, and its milestones give the next priority. It takes the fields of every specification from the author's templates through Follow the specification template, so a refinement of the templates reaches everything written to them. It leaves what is built to state its own facts through Derive facts from what is built, so no one specifies them a second time. Adopt solutions defined elsewhere lets an intent build on solutions defined under another intent, and resolves each reference against the specifications in Hold intent specifications. Map parts to purposes gives every part of what is built a solution it serves, which it reads from Hold intent specifications, so a change of intent shows the parts it touches. Check the structure rules verifies on every change that the whole is still sound. It reads the network from Hold intent specifications, the fields a specification must have from Follow the specification template, and the solution each part serves from Map parts to purposes. It then reports where the work is divided worst, which it learns from Assess how a structure divides work, without stopping a change for it. It verifies that the pages people read and correct, and the tables they review, still say what the specifications say, through Display specifications readably, Correct specifications in place and Review intents with their results. It verifies each metric's tiers through Compare implementations by metric, and each selected implementation through Select implementations by context. Distribute guidance delivers the author's current guidance, whole and safe to share, to every project that adopts the library's standards, so a project benefits from the standards without copying them. Weigh structure against its cost keeps all of this worth its cost by weighing each rule that Check the structure rules runs against the mistakes the rule prevents. Provide evolvable approaches gives each solution an approach that lets its implementations change without disturbing those who depend on it, and Adopt solutions defined elsewhere follows each solution to the approach it names.
 
 ## Diagram
 
@@ -26,24 +26,41 @@ Each arrow points to a solution that uses the outputs of the one it comes from, 
 
 ```mermaid
 flowchart LR
+    accTitle: How the solutions of Structure Tools connect
+    accDescr: 9 solutions and 10 arrows. Each arrow runs from a solution to one that uses what it gives. The list below the diagram says the same in words.
     s0["Hold intent specifications<br/>(intent-registry)"]
     s1["Adopt solutions defined elsewhere<br/>(library-adoption)"]
     s2["Map parts to purposes<br/>(ownership-map)"]
-    s3["Weigh structure against its cost<br/>(structure-budget)"]
-    s4["Check the structure rules<br/>(structure-check)"]
-    s5["Assess how a structure divides work<br/>(structure-quality)"]
-    s6["Derive facts from what is built<br/>(specify-from-code)"]
-    s7["Follow the specification template<br/>(template-sync)"]
+    s3["Provide evolvable approaches<br/>(provide-evolvable-approaches)"]
+    s4["Weigh structure against its cost<br/>(structure-budget)"]
+    s5["Check the structure rules<br/>(structure-check)"]
+    s6["Assess how a structure divides work<br/>(structure-quality)"]
+    s7["Derive facts from what is built<br/>(specify-from-code)"]
+    s8["Follow the specification template<br/>(template-sync)"]
     s0 -->|"specification_network"| s1
     s0 -->|"specification_network"| s2
-    s0 -->|"specification_network"| s4
-    s2 -->|"part_ownership, solution_parts"| s4
-    s4 -->|"departures"| s3
-    s5 -->|"quality_number, quality_scores, flagged_qualities, worst_places"| s4
-    s6 -->|"unspecified_facts, written_specifications"| s0
-    s7 -->|"field_lists, mismatch_report"| s0
-    s7 -->|"field_lists, mismatch_report"| s4
+    s0 -->|"specification_network"| s5
+    s1 -->|"unresolved_references, root_descriptions"| s3
+    s2 -->|"part_ownership, solution_parts"| s5
+    s5 -->|"departures"| s4
+    s6 -->|"quality_number, quality_scores, flagged_qualities, worst_places"| s5
+    s7 -->|"unspecified_facts, written_specifications"| s0
+    s8 -->|"field_lists, mismatch_report"| s0
+    s8 -->|"field_lists, mismatch_report"| s5
 ```
+
+The same in words:
+
+- Hold intent specifications gives specification network to Adopt solutions defined elsewhere
+- Hold intent specifications gives specification network to Map parts to purposes
+- Hold intent specifications gives specification network to Check the structure rules
+- Adopt solutions defined elsewhere gives unresolved references, root descriptions to Provide evolvable approaches
+- Map parts to purposes gives part ownership, solution parts to Check the structure rules
+- Check the structure rules gives departures to Weigh structure against its cost
+- Assess how a structure divides work gives quality number, quality scores, flagged qualities, worst places to Check the structure rules
+- Derive facts from what is built gives unspecified facts, written specifications to Hold intent specifications
+- Follow the specification template gives field lists, mismatch report to Hold intent specifications
+- Follow the specification template gives field lists, mismatch report to Check the structure rules
 
 ## Code view
 
@@ -54,6 +71,7 @@ specification_network = intent_registry(intent, specifications, specification_lo
 result, names_read, findings = evaluate_a_condition(expression, values, ...)
 unresolved_references, root_descriptions = library_adoption(adopting_solutions, library_specifications, libraries=libraries, library_locations=library_locations)
 part_ownership, solution_parts = ownership_map(parts, groups, built_parts=built_parts)
+evolvable_approach = provide_evolvable_approaches(material, solution=solution)
 shared_copies, installed_copy = skill_distribution(author_guidance, maintenance_location, source=source, shared_files=shared_files, private_content=private_content)
 cost_returned, unreturning_elements = structure_budget(elements, change_costs, prevented_mistakes)
 departures = structure_check(intent, rules=rules, rule_settings=rule_settings)
@@ -124,13 +142,14 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
 - **Used by:** [Understand next focus](../optimization/keep_metric_record/README.md), [Compare implementations by metric](../optimization/leaderboard/README.md), [Promote the best implementation](../optimization/promote_the_winner/README.md), [Assemble systems by interface](../runtime/assemble_by_name/README.md), [Select implementations by context](../runtime/implementation_selection/README.md), [Adopt solutions defined elsewhere](library_adoption/README.md), [Map parts to purposes](ownership_map/README.md), [Check the structure rules](structure_check/README.md), [Ground problems in context](../understanding/problem_context/README.md), [Sync remote copies](../understanding/remote_copy_sync/README.md), [Correct specifications in place](../understanding/specification_correction/README.md), [Write specifications](../understanding/specification_writing/README.md), [Optimize intent](../README.md), [Operate ESOI](../README.md), [Ensure structure](../README.md), [Communicate intent](../README.md)
 - **Entry call:** `esoi.run("intent-registry", '.')`
 - **Selected implementation:** **[Specifications beside What Is Built](intent_registry/SPECS.md#intent-registrybeside_code):** Each solution's specifications are kept once, in the folder that holds what is built from them; where a solution's implementations are spread over several folders, in the nearest folder that contains them all. The intent names which folders may hold specifications, and all of them are read as one network. A sub-intent is a folder that carries its own intent beside what it builds, so folders within folders show the hierarchy of intents as the work itself is organized. Each such folder gets a generated page that says what it is for.
+- **Latest result:** `live_checker`, 100% (14 of 14 cases), 2026-12-14
 - **Metric:** **[Measure implementations on real cases](intent_registry/SPECS.md#metric-for-hold-intent-specifications-spec-completeness):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** No formula is written yet
+  - **Formula:** [(measurement-harness, 1)]
   - **Measured by:**
     - **[Measure implementations on real cases](../optimization/measurement_harness/README.md):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
       - **Parameters:** Cases: sample networks of an intent's specifications, each whole or holding exactly one known gap. Pass rule: a network passes when exactly the gap present is reported, and a whole network is reported as whole. Ensures: Ensures a gap in the network an intent registry holds is reported, and a whole network is reported as whole. Limits: It sees that a field is answered and a connection held, not that either is right. A connection that should exist and was never made is not seen. The sample networks hold only the gaps foreseen.
 - **Metric:** **[Measure implementations on real cases](intent_registry/SPECS.md#metric-for-hold-intent-specifications-navigable-records):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** No formula is written yet
+  - **Formula:** [(measurement-harness, 1)]
   - **Measured by:**
     - **[Measure implementations on real cases](../optimization/measurement_harness/README.md):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
       - **Parameters:** Cases: an intent's solutions with the two places a person starts from, what is built and the intent's entry, and the number of steps allowed. Pass rule: a solution passes when its specification is found within the steps allowed from both starts and is kept in one place only; arrangements compete on the share passed. Ensures: Ensures anyone working on a part of an intent reaches the specification of that part, and from any specification reaches what fulfills it. Limits: At the offline tier it reads only what an arrangement shows, so whether a person finds a specification sooner, and whether they can tell whose words it holds, are seen only in the tiers where readers look. A specification can be reached and still be wrong.
@@ -153,6 +172,7 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
 - **Used by:** [Ensure structure](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[Allowlisted Python expression](intent_registry/SPECS.md#evaluate-a-conditionallowlisted-python-expression):** `conditions.evaluate(expression, values)` parses the expression, refuses any syntax or call outside the allowlist and any name not bound, evaluates the rest with no builtins but the pure ones, and returns the result, the names read and the findings; `evaluate_circumstance` answers the existing circumstances grammar in the same shape.
+- **Latest result:** not measured yet
 - **Metric:** **[Measure the share of tries that turned out right](intent_registry/SPECS.md#metric-for-evaluate-a-condition):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
   - **Formula:** [(measure-success-share, 1)]
   - **Measured by:**
@@ -176,11 +196,12 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
   - **[Clear provenance](library_adoption/SPECS.md#ideal-own-specs-only):** An intent's specification is most valuable when it says what only that intent contributes, and names the source of everything it builds on. What is defined once at its source improves for all who build on it.
   - **[Leveraged structure](../SPECS.md#ideal-declared-once):** Effort that builds on existing structure compounds, and effort that duplicates it divides. This holds wherever the advantages of what exists outweigh its disadvantages for the purpose at hand.
 - **Uses:** [Hold intent specifications](intent_registry/README.md)
-- **Used by:** [Ensure structure](../README.md)
+- **Used by:** [Ensure structure](../README.md), [Provide evolvable approaches](provide_evolvable_approaches/README.md)
 - **Entry call:** `esoi.run("library-adoption", '.')`
 - **Selected implementation:** **[Reference Kept on the Specification](library_adoption/SPECS.md#library-adoptionreference-column):** Each solution an intent adopts or specializes names the solution it refers to and the library that defines it. The intent states once where each library is found. Adopted solutions are kept apart from the intent's own wherever its solutions are listed, each reference is resolved against the library's specifications, and an adopted solution that restates its source is reported. A library's solution may itself adopt from another library: the reference is followed hop by hop, each read in the configuration of the library it lives in, to the root row that owns the words, and every reader of an adopted solution's words takes them from that root. A chain that cycles, has a missing link or runs past a documented depth bound is reported with the chain named. Where specifications are displayed, an adopted solution links to its page at the source.
+- **Latest result:** not measured yet
 - **Metric:** **[Check answers against labels](library_adoption/SPECS.md#metric-for-adopt-solutions-defined-elsewhere):** Show the people who rely on an implementation's answers how well it does on cases it has not seen.
-  - **Formula:** No formula is written yet
+  - **Formula:** [(labelled-answer-check, 1)]
   - **Measured by:**
     - **[Check answers against labels](../optimization/measurement_harness/labelled_answer_check/README.md):** Show the people who rely on an implementation's answers how well it does on cases it has not seen.
       - **Parameters:** Each intent's solutions labelled by the intent owner as adopted, specialised or its own, with the names a reader may give for each, and any solution restated from a source marked; fixed before any reader answers, and no implementation learns from them. Ensures: Ensures a reader of an intent knows which solutions it adopts, which it specializes and which are its own, and that each adopted solution is defined only at its source. Limits: Whether two solutions are truly the same is the intent owner's judgement, so a restatement in different words, made without a reference, is not seen. The sample intents cover the kinds of reference foreseen, not what real intents will invent. It does not see whether the library's solution suits the intent that adopts it.
@@ -206,11 +227,38 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
 - **Used by:** [Check the structure rules](structure_check/README.md), [Measure change quality](../optimization/provide_measuring_solutions/measuring/change_quality/README.md), [Ensure structure](../README.md)
 - **Entry call:** `esoi.run("ownership-map", '.')`
 - **Selected implementation:** **[Written List of Groups](ownership_map/SPECS.md#ownership-mapcomponent-rows):** One list names every group of parts as a component: the files it holds, by pattern, and the solutions it serves. On each change every file is matched to exactly one component, and a file matched by none or by two, a component that serves no solution, and a pattern that no file matches are each reported. An index of components is generated from the list for readers.
+- **Latest result:** `live_checker`, 100% (16 of 16 cases), 2026-11-06
 - **Metric:** **[Measure implementations on real cases](ownership_map/SPECS.md#metric-for-map-parts-to-purposes):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** No formula is written yet
+  - **Formula:** [(measurement-harness, 1)]
   - **Measured by:**
     - **[Measure implementations on real cases](../optimization/measurement_harness/README.md):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
       - **Parameters:** Cases: intents with the parts of what is built, some parts traced to a problem and an ideal through a solution they serve and some not. Pass rule: a part passes when it is traced, through a solution it serves, to a problem and an ideal; the value is the share of parts traced, averaged over intents. Ensures: Ensures everything built under an intent is traced to the problem and ideal it serves, so that what serves no solution is evident. Limits: It sees that a part is assigned, not that the assignment is true: a part can be traced to a solution it does not serve. A purpose that was never specified cannot be traced to. It weighs every part equally, however much each matters.
+
+### [Provide evolvable approaches](provide_evolvable_approaches/README.md) ([`provide-evolvable-approaches`](provide_evolvable_approaches/SPECS.md#provide-evolvable-approaches))
+
+**Purpose:** Give every solution an approach that lets its implementations change without effort or risk for those who depend on it.
+
+**Approach:** Hold each approach to staying changeable once, as a solution that others specialize, and show which solutions name one and which do not.
+
+**Application question:** What is the solution made of, and what would break for those who depend on it if its implementation changed tomorrow?
+
+**Out of scope:** Requiring a solution to name an approach, and measuring how much of its benefit a structure keeps through a change, which Measure evolvability does.
+
+- **Problems:**
+  - **[Reach of a change unknown](SPECS.md#prob-change-reach-unknown):** When an intent changes, what the change touches among everything specified and built is not known.
+  - **[Change breaks dependents](provide_evolvable_approaches/evolvability/SPECS.md#prob-change-breaks-dependents):** A solution is specified as something whose implementation may change, but what depends on it is bound to the implementation itself: to the columns of a table, the wording of a page, the layout of a screen or the order of a routine.
+- **Ideals:**
+  - **[Change without disturbance](provide_evolvable_approaches/evolvability/SPECS.md#ideal-change-reaches-no-dependent):** What others rely on stays still while everything beneath it is free to become better.
+- **Uses:** [Adopt solutions defined elsewhere](library_adoption/README.md), [Measure evolvability](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-evolvability), [Evolve without breaking dependents](provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents), [Evolve a philosophy](provide_evolvable_approaches/evolvability/SPECS.md#evolve-philosophy), [Evolve a design](provide_evolvable_approaches/evolvability/SPECS.md#evolve-design), [Evolve a data model](provide_evolvable_approaches/evolvability/SPECS.md#evolve-data-model), [Evolve code](provide_evolvable_approaches/evolvability/SPECS.md#evolve-code), [Evolve Python code](provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code), [Evolve documentation](provide_evolvable_approaches/evolvability/SPECS.md#evolve-documentation), [Evolve a way of working](provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working), [Evolve research](provide_evolvable_approaches/evolvability/SPECS.md#evolve-research)
+- **Used by:** [Ensure structure](../README.md)
+- **Entry call:** No entry declared
+- **Selected implementation:** **[Approach Functions with a Report](provide_evolvable_approaches/SPECS.md#provide-evolvable-approachesapproach-functions-with-report):** An approach is a solution with an interface, and all approaches specialize a common one that asks what stays stable, what may change, how dependents are bound to the stable part, how a change reaches them and what shows that they still work. An approach's parameters are its own form of those questions. Where the solution is code, the approach is a function: filling in its parameters returns the changeable solution, ready to use, and the link between the two is read from that code. Where it isn't code, or the approach isn't built yet, the solution names the approach in its specification, and the approach's questions are put to whoever builds it and its checks are applied to their answers. A solution made of several materials takes up several approaches. One report lists every solution with its approaches, whether each is carried out in code or only named, and the solutions that have none.
+- **Latest result:** not measured yet
+- **Metric:** **[Check promises with scripts](provide_evolvable_approaches/SPECS.md#metric-for-provide-evolvable-approaches):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+  - **Formula:** [(scripted-check, 1)]
+  - **Measured by:**
+    - **[Check promises with scripts](../optimization/measurement_harness/scripted_check/README.md):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+      - **Parameters:** Promises: every solution names an approach that exists; every approach reaches Evolve without breaking dependents. Scripts: `esoi evolvability`. A solution that names none lowers the share and fails no check.
 
 ### [Distribute guidance](skill_distribution/README.md) ([`skill-distribution`](skill_distribution/SPECS.md#skill-distribution))
 
@@ -229,8 +277,9 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
 - **Used by:** [Convey framework guidance](../standards/the_standard/README.md), [Follow application steps](../ui/the_steps/README.md), [Apply ESOI in AI behaviour](../understanding/esoi_for_ai/README.md), [Write specifications](../understanding/specification_writing/README.md), [Design the framework](../README.md), [Ensure structure](../README.md), [Apply the framework](../README.md)
 - **Entry call:** `esoi.run("skill-distribution", '.')`
 - **Selected implementation:** **[Generated Public Copy](skill_distribution/SPECS.md#skill-distributiongenerated-public-copy):** The author lists which files of the source are meant for others and marks any private passage within them. The shared copies are generated from that list, and a verification compares each copy with what the source would generate now and searches it for private terms, paths and addresses before anything is published. The copy is packaged so that receiving it takes one step.
+- **Latest result:** `live_skill`, 100% (26 of 26 cases), 2026-11-06
 - **Metric:** **[Measure implementations on real cases](skill_distribution/SPECS.md#metric-for-distribute-guidance):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** No formula is written yet
+  - **Formula:** [(measurement-harness, 1)]
   - **Measured by:**
     - **[Measure implementations on real cases](../optimization/measurement_harness/README.md):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
       - **Parameters:** Cases: copies of an author's guidance: sound, stale, differing from another copy, holding planted private content, and a fresh installation beside the published copy. Pass rule: a case passes when verification answers correctly: a sound copy passes, a copy that is stale, differs or holds private content is caught, and a fresh installation equals the published copy. Ensures: Ensures a copy of an author's guidance is shared only when it holds what the author says now, whole, with nothing private in it. Limits: It sees only the kinds of difference and of private content its cases plant, so private content of a kind the author did not name is not seen. A copy already in someone's hands that has since fallen behind is not seen.
@@ -255,8 +304,9 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
 - **Used by:** [Ensure structure](../README.md)
 - **Entry call:** `esoi.run("structure-budget", '.')`
 - **Selected implementation:** **[Written Weighing Rule](structure_budget/SPECS.md#structure-budgetwritten-weighing-rule):** A written rule of judgement, applied by whoever proposes an element of structure: before a rule, a specification or a sub-intent is added, its cost to build and to keep is weighed against what it would prevent or open up before the next highest priority milestone, and it is weighed again at each milestone. A count of the rules and exceptions the structure carries, and how that count has moved, informs the judgement.
+- **Latest result:** not measured yet
 - **Metric:** **[Measure structure return for cost](structure_budget/SPECS.md#metric-for-weigh-structure-against-its-cost):** Ensures a structure returns more to those who contribute to an intent than it costs them on each change.
-  - **Formula:** No formula is written yet
+  - **Formula:** [(measure-structure-cost-against-catches, 1)]
   - **Measured by:**
     - **[Measure structure return for cost](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-structure-cost-against-catches):** Ensures a structure returns more to those who contribute to an intent than it costs them on each change.
 
@@ -284,13 +334,14 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
 - **Used by:** [Weigh structure against its cost](structure_budget/README.md), [Measure structure fit](../optimization/provide_measuring_solutions/measuring/structure_fit/README.md), [Ensure structure](../README.md)
 - **Entry call:** `esoi.run("structure-check", '.')`
 - **Selected implementation:** **[Whole-Intent Rule Runner](structure_check/SPECS.md#structure-checkrule-script):** One runner applies every rule, each written as an independent numbered rule to a common interface, to the whole of an intent at once: its files, its specifications, its recorded results and its granted exceptions. Each finding is led by its rule and place and states the next action. Rules whose inputs have not changed since the last run are not run again, so the whole check stays quick enough to run on every change. An intent disables rules, sets their limits and adds rules of its own, and an exception that no longer applies is itself reported.
+- **Latest result:** `live_checker`, 100% (76 of 76 cases), 2026-11-07
 - **Metric:** **[Measure implementations on real cases](structure_check/SPECS.md#metric-for-check-the-structure-rules-violation-detection):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** No formula is written yet
+  - **Formula:** [(measurement-harness, 1)]
   - **Measured by:**
     - **[Measure implementations on real cases](../optimization/measurement_harness/README.md):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
       - **Parameters:** Cases: structures each holding one injected departure from a rule, sound structures, outdated exceptions, and a structure of hundreds of parts timed. Pass rule: a case passes when a departure is reported under the right rule and place, a sound structure is passed unreported, an outdated exception is reported, and verification finishes within the time a change allows. Ensures: Ensures a departure from a structure's rules is noticed when it is made, nothing sound is reported, and verification stays affordable on every change. Limits: At its first tiers it sees only the kinds of departure someone foresaw and injected, so how often real work departs in ways no rule names is not seen. It does not see whether a rule deserves to exist. Whether a report tells its reader what to do next is seen only when people are asked.
 - **Metric:** **[Measure implementations on real cases](structure_check/SPECS.md#metric-for-check-the-structure-rules-check-dependability):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** No formula is written yet
+  - **Formula:** [(measurement-harness.Passed share, 1)]
   - **Measured by:**
     - **[Measure implementations on real cases](../optimization/measurement_harness/README.md):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
       - **Parameters:** Cases: a structure of hundreds of parts, verified on a first run and on a repeated one. Pass rule: the result is the longer of the two times, and the case fails when it exceeds the bound. Ensures: Ensures verifying a structure stays quick enough that it is run on every change. Limits: A sample structure is smaller and simpler than a real one, so verification can take longer in real work. It does not see how often verification is skipped.
@@ -314,15 +365,16 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
 - **Used by:** [Check the structure rules](structure_check/README.md), [Ensure structure](../README.md)
 - **Entry call:** `esoi.run("structure-quality", 'docs')`
 - **Selected implementation:** **[Balanced Read-Only Scorer](structure_quality/SPECS.md#structure-qualitybalanced_static):** The structure is read as it stands, without running it and without AI. Seven measures of its division are taken: scope (one purpose for each part), size, coupling (what parts depend on beyond what is declared), reuse (repetition between parts), flow (whether parts call each other as the specifications say), public surface (whether what a part offers to others is used) and kept behavior. Each is scored against limits fixed beforehand, graded by how far a part exceeds its limit, and folded into one number by weights fixed before any structure was scored, so that no single measure can win it. A second stage adds what the history of changes shows: parts that change together without declaring a connection. Each measure comes with its worst places named, and one that cannot be taken is reported as not measured, never as perfect.
+- **Latest result:** Balanced Read-Only Scorer (`balanced_static`), score 1.00 (49 of 49 cases), 2026-11-07
 - **Metric:** **[Measure implementations on real cases](structure_quality/SPECS.md#metric-for-assess-how-a-structure-divides-work):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** No formula is written yet
+  - **Formula:** [(measurement-harness.Passed share, 1)]
   - **Measured by:**
     - **[Measure implementations on real cases](../optimization/measurement_harness/README.md):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
       - **Parameters:** Cases: structures of known quality, sound and faulty, from samples read statically, from history and from experts' reading. Pass rule: a structure passes when the scorer judges it as its known quality; a scorer's result is the share passed, combined with its cost and time by the weights fixed before any scorer was run (rightness 0.7, cost 0.15, time 0.15). Ensures: Ensures a measure of how well a structure divides its work agrees with what is known of structures, sound and faulty, and cannot be raised by improving one quality at the expense of another. Limits: The sample structures show that a scorer sees each known kind of fault, not how often real structures have it. Reading a structure cannot show behavior that was removed; only running what depends on it can. The samples hold faults of form, so a division that is well formed and wrong for its subject is first met in the restructurings their owners judged.
     - **[Check answers against labels](../optimization/measurement_harness/labelled_answer_check/README.md):** Show the people who rely on an implementation's answers how well it does on cases it has not seen.
       - **Parameters:** The structures and the known quality of each, labelled before any scorer is run, with each restructuring from history labelled by its owner's judgement; a scorer that learns is scored only on structures it did not learn from.
 - **Metric:** **[Rate a measure's specification](../understanding/solution_consideration/SPECS.md#metric-for-consider-existing-solutions-fit):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
-  - **Formula:** No formula is written yet
+  - **Formula:** [(measure-rating, 1)]
   - **Measured by:**
     - **[Rate a measure's specification](../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating/README.md):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
       - **Parameters:** Measure: the metric of a solution whose implementations may call an AI, one at a time (the metrics named under Measures metric ids). Role: what its solution needs. Rater: the intent owner. Scale: the metric-fit scale (the measure-rating arm metric-fit), one question of validity, a level from 0 to 1. Was the solution Metric fit (measure-solution-consideration-fit), now only these parameters. Purpose: Ensures the metric of a solution whose implementations may call an AI measures what that solution needs, as its intent owner judges it. Approach: Rate one metric at a time on one question of validity, from the intent owner's judgement of its design and of what its runs have covered, as a level from 0 to 1. Measures of success: The share of the listed metrics rated by their intent owner, and the agreement of a second rater with the owner on the level given to a sample of them. Limitations: It is one judgement at one time, of the metric's design and of what its runs have covered. It runs no case itself, so a fault that shows only when implementations are scored is not seen.
@@ -331,7 +383,7 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
 
 **Purpose:** Bring what already exists into an intent as material to specify from, without writing specifications for the owner.
 
-**Approach:** Split the document at blank lines, keep each paragraph as knowledge on the intent with its source, and write no specification.
+**Approach:** Divide the document by its structure (blank lines, list marks, table rows, headings), split a long paragraph only where a sentence ends, keep each item whole as knowledge on the intent with its source, and write no specification.
 
 **Application question:** Which document, for which intent?
 
@@ -344,7 +396,8 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
   - **[Rooted intention](../SPECS.md#ideal-adoptable-structure):** An intention is fulfilled through the structure beneath it. A foundation that is ready when an intention forms lets effort go to the intention itself, and where it is shared across intents it brings what was learned under the others.
 - **Used by:** [Understand next focus](../optimization/keep_metric_record/README.md), [Ensure structure](../README.md)
 - **Entry call:** No entry declared
-- **Selected implementation:** **[Paragraphs as knowledge](intent_registry/import_existing_material/SPECS.md#import-existing-materialparagraphs-as-knowledge):** `esoi import INTENT --from FILE [--apply]` is a dry run first and shows the paragraphs and the digest; `esoi next INTENT` then shows the material.
+- **Selected implementation:** **[Paragraphs as knowledge](intent_registry/import_existing_material/SPECS.md#import-existing-materialparagraphs-as-knowledge):** `esoi import INTENT --from FILE [--apply]` is a dry run first and shows the items and the digest; it reads text, Markdown and .docx, and says how to convert anything else; `esoi next INTENT` then shows the material.
+- **Latest result:** not measured yet
 - **Metric:** **[Measure application effort](intent_registry/import_existing_material/SPECS.md#metric-for-import-existing-material):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
   - **Formula:** [(measure-adoption-effort, 1)]
   - **Measured by:**
@@ -368,6 +421,7 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
 - **Used by:** [Ensure structure](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[One component per folder](intent_registry/import_existing_material/SPECS.md#retrofit-an-existing-projectone-component-per-folder):** `esoi retrofit PATH [--intent ID] [--apply]` is a dry run first and lists the components it would write; the next steps are `esoi intent add` and the owner's roles.
+- **Latest result:** not measured yet
 - **Metric:** **[Measure application effort](intent_registry/import_existing_material/SPECS.md#metric-for-retrofit-an-existing-project):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
   - **Formula:** [(measure-adoption-effort, 1)]
   - **Measured by:**
@@ -391,6 +445,7 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
 - **Used by:** [Understand next focus](../optimization/keep_metric_record/README.md), [Ensure structure](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[One question with the candidates as commands](intent_registry/interpret_a_request/SPECS.md#interpret-a-requestquestion-with-commands):** `esoi interpret --person KEY TEXT` builds the candidates from the person's open acts and `esoi focus`, calls the classifier named by ESOI_CLASSIFIER when there is one and it is allowed, and otherwise prints the question and a numbered list of exact commands.
+- **Latest result:** not measured yet
 - **Metric:** **[Measure the share of tries that turned out right](intent_registry/interpret_a_request/SPECS.md#metric-for-interpret-a-request):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
   - **Formula:** [(measure-success-share, 1)]
   - **Measured by:**
@@ -413,6 +468,7 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
 - **Used by:** [Ensure structure](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[Review sheet and corrections](intent_registry/label_cases/SPECS.md#label-casesreview-sheet-and-corrections):** `esoi labels COMPONENT` prints the sheet, and `--correct CASE --field F --value V --why WHERE --by NAME [--apply]` or `--confirm CASE` records a person's judgement; a rerun uses it.
+- **Latest result:** not measured yet
 - **Metric:** **[Measure the share of tries that turned out right](intent_registry/label_cases/SPECS.md#metric-for-label-cases):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
   - **Formula:** [(measure-success-share, 1)]
   - **Measured by:**
@@ -435,7 +491,8 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
   - **[Leveraged structure](../SPECS.md#ideal-declared-once):** Effort that builds on existing structure compounds, and effort that duplicates it divides. This holds wherever the advantages of what exists outweigh its disadvantages for the purpose at hand.
 - **Used by:** [Ensure structure](../README.md)
 - **Entry call:** No entry declared
-- **Selected implementation:** **[Archive and repoint](intent_registry/lifecycle/SPECS.md#retire-a-specificationarchive-and-repoint):** `esoi retire ID --why TEXT [--into TARGET] [--apply]` is a dry run first and prints each link it would repoint; a retired intent is no longer offered by `esoi focus` or counted as having no parent.
+- **Selected implementation:** **[Archive with Repointed Links](intent_registry/lifecycle/SPECS.md#retire-a-specificationarchive-and-repoint):** `esoi retire ID --why TEXT [--into TARGET] [--apply]` is a dry run first and prints each link it would repoint; a retired intent is no longer offered by `esoi focus` or counted as having no parent.
+- **Latest result:** not measured yet
 - **Metric:** **[Measure the share of tries that turned out right](intent_registry/lifecycle/SPECS.md#metric-for-retire-a-specification):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
   - **Formula:** [(measure-success-share, 1)]
   - **Measured by:**
@@ -458,6 +515,7 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
 - **Used by:** [Ensure structure](../README.md)
 - **Entry call:** `esoi next SOLUTION`
 - **Selected implementation:** **[Owner choice](intent_registry/lifecycle/SPECS.md#override-a-selectionowner-choice):** `esoi override SOLUTION --implementation NAME --why TEXT [--apply]` is a dry run first, a person only, and prints the command that keeps the choice from being promoted over.
+- **Latest result:** not measured yet
 - **Metric:** **[Reproduce results from kept records](intent_registry/lifecycle/SPECS.md#metric-for-override-a-selection):** Ensures a result describes the implementation as those who depend on the solution experience it, and can be produced again by anyone.
   - **Formula:** [(measure-provenance-completeness, 1)]
   - **Measured by:**
@@ -480,6 +538,7 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
 - **Used by:** [Ensure structure](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[File store](intent_registry/record_the_latest_interaction/SPECS.md#record-the-latest-interactionfile-store):** One JSON file per person key in `esoi/interactions/`, beside the specifications and committed-optional, read and written through a small store interface (`load`, `save`, `keys`) so a deployment can name a durable store with ESOI_INTERACTION_STORE.
+- **Latest result:** not measured yet
 - **Metric:** **[Measure the share of tries that turned out right](intent_registry/record_the_latest_interaction/SPECS.md#metric-for-record-the-latest-interaction):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
   - **Formula:** [(measure-success-share, 1)]
   - **Measured by:**
@@ -503,6 +562,7 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
 - **Used by:** [Understand next focus](../optimization/keep_metric_record/README.md), [Ensure structure](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[Link walk with recorded reviews](intent_registry/review_the_impact_of_a_change/SPECS.md#review-the-impact-of-a-changelink-walk):** `esoi affects ID [--why TEXT --apply]` follows the link columns outward to four steps, `esoi reviewed ID --of CHANGED --why TEXT --apply` closes a review, and `esoi next` returns the open review as an act.
+- **Latest result:** not measured yet
 - **Metric:** **[Measure the share of tries that turned out right](intent_registry/review_the_impact_of_a_change/SPECS.md#metric-for-review-the-impact-of-a-change):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
   - **Formula:** [(measure-success-share, 1)]
   - **Measured by:**
@@ -525,6 +585,7 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
 - **Used by:** [Ensure structure](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[Recorded corrections history](intent_registry/roll_back_a_change/SPECS.md#roll-back-a-changecorrections-history):** `esoi rollback ID [--field F] [--by person] [--force] --why TEXT [--apply]` reads corrections.csv, steps further back on each use, and prints git commands (never run) where nothing is recorded.
+- **Latest result:** not measured yet
 - **Metric:** **[Reproduce results from kept records](intent_registry/roll_back_a_change/SPECS.md#metric-for-roll-back-a-change):** Ensures a result describes the implementation as those who depend on the solution experience it, and can be produced again by anyone.
   - **Formula:** [(measure-provenance-completeness, 1)]
   - **Measured by:**
@@ -546,9 +607,10 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
   - **[Consistent facts](intent_registry/specify_from_code/SPECS.md#ideal-single-statement):** A fact has one place where it is first true, and every other statement of it is either derived from that place or a chance to disagree with it. Attention spent restating what is already stated is taken from what only a person can say.
 - **Used by:** [Hold intent specifications](intent_registry/README.md), [Ensure structure](../README.md)
 - **Entry call:** `esoi.run("specify-from-code", '.')`
-- **Selected implementation:** **[Declarations Derived into Specifications](intent_registry/specify_from_code/SPECS.md#specify-from-codedeclarations-and-sync):** What is built declares, in the place where it is defined, which solution it belongs to and which implementation it is. The declarations are read as text, without running what is built; whatever is declared and not yet specified is reported, and one command writes the missing specifications with only what the declarations state. A new solution can be begun with its declarations already in place: one command writes its specification, the skeleton of its code and a place for its evaluation.
+- **Selected implementation:** **[Declarations Derived into Specifications](intent_registry/specify_from_code/SPECS.md#specify-from-codedeclarations-and-sync):** What is built declares, in the place where it is defined, which solution it belongs to and which implementation it is. The declarations are read as text, without running what is built; whatever is declared and not yet specified is reported, and one command writes the missing specifications with only what the declarations state. A new solution can be begun with its declarations already in place: one command writes its specification, the skeleton of its code and a place for its evaluation. A function or class that is no solution needs nothing written at all: the first sentence of its docstring is its one-line specification, the rest is read from the code, and a list names the few parts where more is worth most.
+- **Latest result:** `live_declarations`, 100% (14 of 14 cases), 2026-11-06
 - **Metric:** **[Measure implementations on real cases](intent_registry/specify_from_code/SPECS.md#metric-for-derive-facts-from-what-is-built):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** No formula is written yet
+  - **Formula:** [(measurement-harness, 1)]
   - **Measured by:**
     - **[Measure implementations on real cases](../optimization/measurement_harness/README.md):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
       - **Parameters:** Cases: facts stated by what is built, each with the specification before and after the facts are carried over. Pass rule: a fact passes when it is present and true in the specification without a person writing it; a fact a person had to write, or a written word that was changed, fails. Ensures: Ensures what is built and its specification never disagree on a fact that what is built already states, and that no written word is lost in keeping them agreed. Limits: It sees only what is declared in a way it can read, so a fact stated otherwise is not seen. It cannot tell whether a declaration is itself true of what is built. The meaning a person must still write is outside it.
@@ -571,8 +633,9 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
 - **Used by:** [Hold intent specifications](intent_registry/README.md), [Check the structure rules](structure_check/README.md), [Brainstorm specifications](../understanding/brainstorm_specifications/README.md), [Ensure structure](../README.md), [Communicate intent](../README.md)
 - **Entry call:** `esoi.run("template-sync", '.')`
 - **Selected implementation:** **[Template Parser](intent_registry/template_sync/SPECS.md#template-synctemplate-parser):** The templates' author writes them once, as prose for people, and a parser reads the types and fields of specification directly from that text. The list it reads is kept with the library, so every tool takes its fields from it, and a list that no longer matches the author's text is reported as stale. A refinement that renames or adds a field is stated once as data, and one command carries every existing specification across with each word kept, new fields empty, and nothing changed when it runs again.
+- **Latest result:** `live_parser`, 100% (17 of 17 cases), 2026-12-14
 - **Metric:** **[Measure implementations on real cases](intent_registry/template_sync/SPECS.md#metric-for-follow-the-specification-template):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** No formula is written yet
+  - **Formula:** [(measurement-harness, 1)]
   - **Measured by:**
     - **[Measure implementations on real cases](../optimization/measurement_harness/README.md):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
       - **Parameters:** Cases: refinements to the specification templates, each applied to specifications that hold written words. Pass rule: a refinement passes when the fields in use equal the author's afterwards and every existing word is kept. Ensures: Ensures every specification follows the specification templates as their author has them now, and that nothing already written is lost when they change. Limits: The refinements evaluated first are those foreseen, so a change of a kind no one imagined is not seen until it happens. The cases tier reads sample templates only, so words kept in existing specifications are observed in constructed specifications from the cases tier on, and in real ones first at the one-refinement tier. It sees that a field follows the templates, not that what is written in it answers the field's prompt.
@@ -581,6 +644,7 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
 
 This intent is implemented by the sub-intents and solutions below it; each shows whether it goes deeper.
 
+- **[Evolvable Approaches](provide_evolvable_approaches/evolvability/README.md)** (sub-intent): Anything a solution is made of can change without its dependents noticing.
 - **[Hold intent specifications](intent_registry/README.md)** (solution with implementations and parts below it): Hold an intent's specifications as one source of truth for all who work on it.
 - **[Evaluate a condition](intent_registry/README.md)** (solution with implementations and parts below it): Let a flow, a cascade and a milestone state a condition once and get the same exact answer everywhere.
 - **[Adopt solutions defined elsewhere](library_adoption/README.md)** (solution with implementations): Let an intent build on solutions defined elsewhere while specifying only what is its own.
@@ -592,7 +656,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ## Specification files
 
-- Specifications beside the code: [implementations/python/esoi/structure/intent_registry](intent_registry/README.md), [implementations/python/esoi/structure/library_adoption](library_adoption/README.md), [implementations/python/esoi/structure/ownership_map](ownership_map/README.md), [implementations/python/esoi/structure/skill_distribution](skill_distribution/README.md), [implementations/python/esoi/structure/structure_budget](structure_budget/README.md), [implementations/python/esoi/structure/structure_check](structure_check/README.md), [implementations/python/esoi/structure/structure_quality](structure_quality/README.md), [implementations/python/esoi/structure/intent_registry/import_existing_material](intent_registry/import_existing_material/README.md), [implementations/python/esoi/structure/intent_registry/interpret_a_request](intent_registry/interpret_a_request/README.md), [implementations/python/esoi/structure/intent_registry/label_cases](intent_registry/label_cases/README.md), [implementations/python/esoi/structure/intent_registry/lifecycle](intent_registry/lifecycle/README.md), [implementations/python/esoi/structure/intent_registry/record_the_latest_interaction](intent_registry/record_the_latest_interaction/README.md), [implementations/python/esoi/structure/intent_registry/review_the_impact_of_a_change](intent_registry/review_the_impact_of_a_change/README.md), [implementations/python/esoi/structure/intent_registry/roll_back_a_change](intent_registry/roll_back_a_change/README.md), [implementations/python/esoi/structure/intent_registry/specify_from_code](intent_registry/specify_from_code/README.md), [implementations/python/esoi/structure/intent_registry/template_sync](intent_registry/template_sync/README.md)
+- Specifications beside the code: [implementations/python/esoi/structure/intent_registry](intent_registry/README.md), [implementations/python/esoi/structure/library_adoption](library_adoption/README.md), [implementations/python/esoi/structure/ownership_map](ownership_map/README.md), [implementations/python/esoi/structure/provide_evolvable_approaches](provide_evolvable_approaches/README.md), [implementations/python/esoi/structure/skill_distribution](skill_distribution/README.md), [implementations/python/esoi/structure/structure_budget](structure_budget/README.md), [implementations/python/esoi/structure/structure_check](structure_check/README.md), [implementations/python/esoi/structure/structure_quality](structure_quality/README.md), [implementations/python/esoi/structure/intent_registry/import_existing_material](intent_registry/import_existing_material/README.md), [implementations/python/esoi/structure/intent_registry/interpret_a_request](intent_registry/interpret_a_request/README.md), [implementations/python/esoi/structure/intent_registry/label_cases](intent_registry/label_cases/README.md), [implementations/python/esoi/structure/intent_registry/lifecycle](intent_registry/lifecycle/README.md), [implementations/python/esoi/structure/intent_registry/record_the_latest_interaction](intent_registry/record_the_latest_interaction/README.md), [implementations/python/esoi/structure/intent_registry/review_the_impact_of_a_change](intent_registry/review_the_impact_of_a_change/README.md), [implementations/python/esoi/structure/intent_registry/roll_back_a_change](intent_registry/roll_back_a_change/README.md), [implementations/python/esoi/structure/intent_registry/specify_from_code](intent_registry/specify_from_code/README.md), [implementations/python/esoi/structure/intent_registry/template_sync](intent_registry/template_sync/README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 - Specifications: [intent.csv](intent.csv), [problems.csv](problems.csv), [ideals.csv](ideals.csv)
 - This intent's solutions, problems and ideals are kept in the folders beside the code listed above; `esoi specs where ID` names the file of any specification

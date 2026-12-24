@@ -10,7 +10,7 @@ the CSV files, then run the command. A person's own prose about the network stay
 |---|---|---|
 | 1 | the intent's name | `**Vision statement:** <the statement>` directly under the title, the breadcrumb line (`Top > Container > ... > this page`, each ancestor linked to its README), and, for a sub-intent, the implementation of the parent intent it arises from (linked to the parent); the opportunities are a line of their own |
 | 2 | How the solutions fit together | The solution coherence paragraph |
-| 3 | Diagram | The Mermaid diagram of the solutions' connections, the same source as `diagram.md` |
+| 3 | Diagram | The Mermaid diagram of the solutions' connections, the same source as `diagram.md`, with a title and description for screen readers, and the same arrows as a plain list ("A gives X to B") |
 | 3a | Code view | One line for each solution, `outputs = solution_id(inputs, parameter=parameter)`: inputs by position, parameters by name, from the names of the solution's interface items |
 | 3b | One level below | Each child with a link and its kind, so a reader sees before clicking whether it goes deeper: a sub-intent with its vision statement; a solution with its own page (`solution with implementations`, or `... and parts below it` when it has folders below) with its purpose; a solution with no page of its own with its purpose and a note that its implementations are in this intent's specs |
 | 4 | Solutions at a glance | One row per solution: its one-line entry call (`package.run("id", example)`, or "no entry declared"), its selected implementation and its metrics |

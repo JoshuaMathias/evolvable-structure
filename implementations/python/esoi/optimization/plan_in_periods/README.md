@@ -25,6 +25,7 @@ Part of [Pragmatic Optimization](../README.md)
   - **Formula:** [(measure-success-share.share, 1)]
   - **Measured by:**
     - **[Measure the share of tries that turned out right](../provide_measuring_solutions/measuring/SPECS.md#measure-success-share):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+- Implemented by: [`implementations/python/evaluation/components/plan_toward_a_milestone_in_periods/cases.csv`](../../../evaluation/components/plan_toward_a_milestone_in_periods/cases.csv)
 
 ### Top implementations of Plan toward a milestone in periods
 

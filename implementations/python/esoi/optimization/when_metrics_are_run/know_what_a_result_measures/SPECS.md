@@ -62,7 +62,7 @@
 
 ### know-what-a-result-measures
 
-<!-- esoi-base: name=371d83a8 approach=f95b584a purpose=d87981da description=29a42f9f out_of_scope=0e812c68 measures_of_success=f26df842 milestones=1c110986 knowledge=df498a2c tags=5c7bc81a parameters=0910cded inputs=675bbe0e outputs=cfc83806 effects=d41dbbaa usage_notes=2c40ddb2 application_question=b0a4a24d problem_ids=e6124c11 ideal_ids=d0848c23 metric_ids=96ebea17 interface_name=7d9e08a6 implementations=d62a5e2e selected=0ad2cdc0 authoritative_metric_id=96ebea17 milestones_sentence=486bed72 -->
+<!-- esoi-base: name=371d83a8 approach=f95b584a purpose=d87981da description=29a42f9f out_of_scope=0e812c68 measures_of_success=f26df842 milestones=1c110986 knowledge=df498a2c tags=5c7bc81a parameters=0910cded inputs=675bbe0e outputs=cfc83806 effects=d41dbbaa usage_notes=2c40ddb2 application_question=b0a4a24d problem_ids=e6124c11 ideal_ids=d0848c23 metric_ids=96ebea17 interface_name=7d9e08a6 implementations=d62a5e2e selected=0ad2cdc0 authoritative_metric_id=96ebea17 milestones_sentence=486bed72 specializes=06474cab -->
 
 > Chosen now: [Changes within What Is Truly Used](#know-what-a-result-measuresimport_closure) (it is the one selected and it leads the metric, 46 of 55 cases).
 
@@ -128,6 +128,8 @@
 **Selected:** [import_closure](#know-what-a-result-measuresimport_closure) (Changes within What Is Truly Used)
 
 **Authoritative metric id:** [metric-staleness-precision](#metric-for-check-result-freshness)
+
+**Specializes:** evolve-python-code
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -200,13 +202,11 @@
 
 ### Metric for Check result freshness
 
-<!-- esoi-base: purpose=79609e6c cascading_conditionals=d719c095 expiration=bbc00856 solution_ids=46599b51 measuring_solution_ids=554efb0d parameters=df8f6df3 command=dfa0e5d8 parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=3e0d9178 cascading_conditionals_pass=830f03d1 cascading_conditionals_when=ea783c0b -->
+<!-- esoi-base: purpose=79609e6c cascading_conditionals=d719c095 formula=0099c5fa expiration=bbc00856 solution_ids=46599b51 measuring_solution_ids=554efb0d parameters=df8f6df3 command=dfa0e5d8 parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=3e0d9178 cascading_conditionals_pass=830f03d1 cascading_conditionals_when=ea783c0b -->
 
 **Metric id:** metric-staleness-precision · **Measures:** [know-what-a-result-measures](#know-what-a-result-measures)
 
-> **Formula:** The share of results judged rightly, over all results evaluated across a set of changes: a result is judged rightly when it is kept as current and nothing it measured changed, or reported as overta...
-
-**Formula:**
+**Formula:** [(measurement-harness, 1)]
 
 > **Measured by:**
 >

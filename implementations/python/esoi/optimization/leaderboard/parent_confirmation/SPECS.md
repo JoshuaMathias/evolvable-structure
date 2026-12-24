@@ -8,7 +8,7 @@
 
 ### parent-confirmation
 
-<!-- esoi-base: name=b482598b approach=2a952fa2 purpose=2ea953b9 description=96d6ec31 out_of_scope=0fa7ced2 measures_of_success=a61b4605 milestones=97161cc3 limitations=fd84d493 knowledge=0f1d8c7f parameters=4e844b20 inputs=1f3cb895 outputs=d6d0939b application_question=e0157d48 problem_ids=9d6cdbbe ideal_ids=92916a86 metric_ids=d92db3c1 interface_name=b62dfae7 implementations=32560a65 selected=32560a65 authoritative_metric_id=d92db3c1 milestones_sentence=71a2776c -->
+<!-- esoi-base: name=b482598b approach=2a952fa2 purpose=2ea953b9 description=96d6ec31 out_of_scope=0fa7ced2 measures_of_success=a61b4605 milestones=97161cc3 limitations=fd84d493 knowledge=0f1d8c7f parameters=4e844b20 inputs=1f3cb895 outputs=d6d0939b application_question=e0157d48 problem_ids=9d6cdbbe ideal_ids=92916a86 metric_ids=d92db3c1 interface_name=b62dfae7 implementations=32560a65 selected=32560a65 authoritative_metric_id=d92db3c1 milestones_sentence=71a2776c specializes=06474cab -->
 
 > Chosen now: [A Stage That Requires the Parent at the Peer Floor](#parent-confirmationpeer-floor) (it is the one selected).
 
@@ -63,6 +63,8 @@
 
 **Authoritative metric id:** [metric-parent-confirmation](#metric-for-confirm-against-the-parent-metric)
 
+**Specializes:** evolve-python-code
+
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Effects, Usage notes, Parent problem ids, Parent ideal ids, Governs metric ids.
@@ -95,13 +97,11 @@
 
 ### Metric for Confirm against the parent metric
 
-<!-- esoi-base: purpose=c418932b cascading_conditionals=275d6f14 solution_ids=9b0c4cba measuring_solution_ids=2b88aaea parent_metric_ids=15b06dda cascading_conditionals_instruction=276bd423 -->
+<!-- esoi-base: purpose=c418932b cascading_conditionals=275d6f14 formula=136ba1f4 solution_ids=9b0c4cba measuring_solution_ids=2b88aaea parent_metric_ids=15b06dda cascading_conditionals_instruction=276bd423 -->
 
 **Metric id:** metric-parent-confirmation · **Measures:** [parent-confirmation](#parent-confirmation)
 
-> **Formula:** Per method: a level and reason for validity, reliability and economy on the measurement-quality scale; the weighted number and whether it passes.
-
-**Formula:**
+**Formula:** [(measure-measurement-quality, 1)]
 
 > **Measured by:**
 >

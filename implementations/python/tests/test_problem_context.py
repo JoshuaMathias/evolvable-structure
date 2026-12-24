@@ -3,6 +3,8 @@ from datetime import date
 
 import pytest
 
+from esoi.structure.intent_registry.tables import read_csv, read_header, write_csv
+
 from conftest import fill_top_intent  # noqa: F401  (the cfg fixture fills the top intent)
 from esoi.structure.intent_registry.template_sync.template import load_for
 from esoi.structure.structure_check import check
@@ -43,6 +45,9 @@ def test_a_gathered_file_is_read_and_a_wrong_one_is_refused(tmp_path):
 
 
 def test_the_rule_informs_once_for_an_unused_field_and_never_fails(cfg):
+    assert not [line for line in check.check_all(cfg)[1] if line.startswith("S74")]   # one problem records its signal and the foreseen one has none yet: nothing to do
+    path = cfg.structure / "problems.csv"
+    write_csv(path, read_header(path), [dict(row, context="") for row in read_csv(path)])
     problems, advisory = check.check_all(cfg)
     assert not [p for p in problems if p.startswith("S74")]
     lines = [line for line in advisory if line.startswith("S74")]

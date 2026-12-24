@@ -8,7 +8,7 @@
 
 ### keep-metric-record
 
-<!-- esoi-base: name=6c31a664 approach=88d3e854 purpose=92f8f35f description=3d930e8e out_of_scope=d254737d measures_of_success=4f02f581 milestones=c2950ff5 knowledge=c02faef6 tags=5c7bc81a parameters=2f762bbc inputs=e517cb86 outputs=6ea8982e effects=b8050926 usage_notes=92bd7184 application_question=8bbd7f82 problem_ids=f4bd6eab ideal_ids=92916a86 metric_ids=c12fd2ba interface_name=1bc9c8ae implementations=976f0c60 selected=976f0c60 authoritative_metric_id=c12fd2ba ideal_ids_limitations=6ae5467c milestones_sentence=8d83373f -->
+<!-- esoi-base: name=6c31a664 approach=88d3e854 purpose=92f8f35f description=3d930e8e out_of_scope=d254737d measures_of_success=4f02f581 milestones=c2950ff5 knowledge=c02faef6 tags=5c7bc81a parameters=2f762bbc inputs=e517cb86 outputs=6ea8982e effects=b8050926 usage_notes=92bd7184 application_question=8bbd7f82 problem_ids=f4bd6eab ideal_ids=92916a86 metric_ids=c12fd2ba interface_name=1bc9c8ae implementations=976f0c60 selected=976f0c60 authoritative_metric_id=c12fd2ba ideal_ids_limitations=6ae5467c milestones_sentence=8d83373f specializes=06474cab -->
 
 > Chosen now: [Readings Taken by a Program](#keep-metric-recordlibrary-modules) (it is the one selected and it leads the metric, 67 of 67 cases).
 
@@ -74,13 +74,15 @@
 
 **Authoritative metric id:** [metric-keep-metric-record](#metric-for-work-toward-the-next-milestone)
 
+**Specializes:** evolve-python-code
+
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ### understand-next-focus
 
-<!-- esoi-base: name=ac3abcb3 approach=8b186c80 purpose=10b23abc description=55b8dfcc out_of_scope=24f6e30e measures_of_success=39733653 milestones=ead9b0bd knowledge=1f626460 parameters=38f71004 inputs=754f6eae outputs=f08353dd effects=436e9d2b usage_notes=55ef668f problem_ids=de7c4411 ideal_ids=26a989c7 metric_ids=b1f8e4ae interface_name=a70d35ee implementations=58c36e0d selected=3dcd9d7a authoritative_metric_id=b1f8e4ae milestones_sentence=695a5fa1 -->
+<!-- esoi-base: name=ac3abcb3 approach=8b186c80 purpose=10b23abc description=55b8dfcc out_of_scope=24f6e30e measures_of_success=f895a465 milestones=ead9b0bd knowledge=1f626460 parameters=38f71004 inputs=754f6eae outputs=f08353dd effects=436e9d2b usage_notes=55ef668f problem_ids=de7c4411 ideal_ids=26a989c7 metric_ids=1d4e4bbe interface_name=a70d35ee implementations=58c36e0d selected=3dcd9d7a authoritative_metric_id=b1f8e4ae milestones_sentence=695a5fa1 specializes=06474cab -->
 
 > Chosen now: [Needs of the Next Priority](#understand-next-focusneeds-of-the-next-priority) (it is the one selected and the metric determines it best, 30 of 30 cases).
 
@@ -94,7 +96,7 @@
 
 **Out of scope:** Doing the focus (the recipient does it, through the solution returned); the entry for a person with no intent (start-where-owner-is).
 
-**Measures of success:** The share of requests for a next focus in which the recipient judges the focus returned to be the best use of their attention for the intent named, for humans and for AIs.
+**Measures of success:** How far the recipient agrees that the focus returned is the best thing to do, decide or learn now for the intent named, compared with the best other thing they could do, for humans and for AIs.
 
 **Milestones:**
 - thirty-asks [metric=metric-understand-next-focus@tier-4]
@@ -140,6 +142,8 @@
 
 **Metric ids:**
 - [metric-understand-next-focus](#metric-for-understand-next-focus)
+- [metric-attention-where-it-matters](#metric-for-understand-next-focus-attention-where-it-matters)
+- [metric-would-they-use-it](#metric-for-understand-next-focus-would-they-use-it)
 
 **Interface name:** FocusUnderstanding
 
@@ -150,6 +154,8 @@
 **Selected:** [needs-of-the-next-priority](#understand-next-focusneeds-of-the-next-priority) (Needs of the Next Priority)
 
 **Authoritative metric id:** [metric-understand-next-focus](#metric-for-understand-next-focus)
+
+**Specializes:** evolve-python-code
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -237,13 +243,11 @@
 
 ### Metric for Work toward the next milestone
 
-<!-- esoi-base: purpose=b171bfe9 cascading_conditionals=8d6612c3 expiration=28d5b20d solution_ids=afdb9271 measuring_solution_ids=554efb0d parameters=3c7b4f97 command=97037595 parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=f58b7e95 cascading_conditionals_pass=56f2b5d6 cascading_conditionals_when=d569a936 -->
+<!-- esoi-base: purpose=b171bfe9 cascading_conditionals=8d6612c3 formula=0099c5fa expiration=28d5b20d solution_ids=afdb9271 measuring_solution_ids=554efb0d parameters=3c7b4f97 command=97037595 parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=f58b7e95 cascading_conditionals_pass=56f2b5d6 cascading_conditionals_when=d569a936 -->
 
 **Metric id:** metric-keep-metric-record · **Measures:** [keep-metric-record](#keep-metric-record)
 
-> **Formula:** The share of pieces of work that are accounted for, over all work evaluated: a piece of work is accounted for when it was given the right solution and next priority, and the readings kept before an...
-
-**Formula:**
+**Formula:** [(measurement-harness, 1)]
 
 > **Measured by:**
 >
@@ -300,17 +304,19 @@
 
 ### Metric for Understand next focus
 
-<!-- esoi-base: purpose=658ad702 cascading_conditionals=7fe6c816 formula=20e8c6a2 expiration=f6404f4b solution_ids=5bb54ed3 measuring_solution_ids=41a3f478 command=fc96aa97 cascading_conditionals_instruction=4a08722a cascading_conditionals_when=2691ff72 -->
+<!-- esoi-base: purpose=5fbd787e limitations=1bd8c4db cascading_conditionals=1b63bfe0 formula=d026a5d4 expiration=f6404f4b solution_ids=46265d22 measuring_solution_ids=585c7005 command=fc96aa97 cascading_conditionals_instruction=417c2224 cascading_conditionals_rating=720442ca cascading_conditionals_pass=ff5e620e cascading_conditionals_when=2691ff72 -->
 
 **Metric id:** metric-understand-next-focus · **Measures:** [understand-next-focus](#understand-next-focus)
 
-**Formula:** [(measure-intent-fidelity, 1)]
+**Formula:** [(measure-by-perspective, 1)]
 
 > **Measured by:**
 >
-> - **Measure intent fidelity** ([measure-intent-fidelity](../provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity)): Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
+> - **Measure from a perspective** ([measure-by-perspective](../provide_measuring_solutions/measuring/SPECS.md#measure-by-perspective)): Ensures everyone who applies a measuring solution is told from which perspective and by whom.
 
-**Purpose:** The share of requests for a next focus in which the recipient judges the focus returned to be the best use of their attention for the intent named, over all requests evaluated, for humans and for AIs.
+**Purpose:** How far the person whose intent it is agrees that what is proposed next is the best thing for them to do, decide or learn now, compared with the best other thing they could do, averaged over all requests evaluated, for humans and for AIs.
+
+**Limitations:** Agreeing is not the same as turning out well: what comes of a step is seen only later. An AI that stands for a person guesses what that person would say. A person asked at a moment with one obvious next step agrees with any proposal that names it, so such moments tell little.
 
 **Cascading conditionals:**
 - idea [kind=idea | scale=default | tier=1]
@@ -320,22 +326,145 @@
   - **Instruction:** Written situations, each made to show one thing an order can get wrong, are answered at no cost and compared with what their writer expects.
   - **When:** After the idea tier passes, and when the rules change.
 - one-ask [sample=sample:1 | real=yes | gate=all-pass | tier=3 | by=human]
-  - **Instruction:** One request is answered and the recipient says whether the focus is the best use of their attention.
+  - **Instruction:** One person says what they would do next, then judges what is proposed. An AI that stands for a person has a file on their life, skills, people, means, beliefs and past decisions, so that it stays the same person each time.
+  - **Rating:** The person first says what they would do next themselves. Then they get what is proposed with why it comes next and how to begin, answer its question, note the best other things that come to mind, and take the first level that is true. 0, No: I would not do it now even if I had nothing else to do. 0.25, Later: worth doing, but I can name something that should come before it. 0.5, Toss-up: I can name something else that is just as good to do now. 0.75, I knew: it comes first, and I had put it first myself. 1, I hadn't seen it: it comes first, and I had not put it there. 'I can't tell' is a separate answer with what is missing; it counts as 0.5 and is always shown apart, because it is more often a fault of the presentation than of the choice.
+  - **Pass:** I knew, or I hadn't seen it.
   - **When:** After the cases pass.
-- thirty-asks [sample=sample:30 | real=yes | tier=4]
-  - **Instruction:** Thirty diverse requests, some for AIs and some for humans, are answered the same way.
+- thirty-asks [sample=sample:30 | real=yes | min-pass-rate=0.9 | tier=4]
+  - **Instruction:** Thirty diverse requests, some for AIs and some for people, each judged in the same way by a separate judge who is not told what made the proposal, and compared with what the same AI proposes without ESOI.
+  - **Rating:** The person first says what they would do next themselves. Then they get what is proposed with why it comes next and how to begin, answer its question, note the best other things that come to mind, and take the first level that is true. 0, No: I would not do it now even if I had nothing else to do. 0.25, Later: worth doing, but I can name something that should come before it. 0.5, Toss-up: I can name something else that is just as good to do now. 0.75, I knew: it comes first, and I had put it first myself. 1, I hadn't seen it: it comes first, and I had not put it there. 'I can't tell' is a separate answer with what is missing; it counts as 0.5 and is always shown apart, because it is more often a fault of the presentation than of the choice.
+  - **Pass:** The average is above that of the same AI without ESOI, beyond chance, and at least 27 of 30 are at 0.75 or more: I knew, or I hadn't seen it. A toss-up and I can't tell don't pass.
   - **When:** After one request passes.
 
 **Expiration:** Results expire when the way a focus is chosen changes; a tier's result otherwise stands.
 
 **Solution ids:**
 - [understand-next-focus](#understand-next-focus) (Understand next focus)
+- [apply-framework](../../SPECS.md#apply-framework) (Apply the framework)
 
 **Measuring solution ids:**
-- [measure-intent-fidelity](../provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity) (Measure intent fidelity)
+- [measure-by-perspective](../provide_measuring_solutions/measuring/SPECS.md#measure-by-perspective) (Measure from a perspective)
 
 **Command:** esoi run next_focus --impl needs_first; esoi run next_focus --impl least_certain_first
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Switching tier, Parameters, Parent metric ids, Run policy ids.
+> Not filled in (add a line such as `**Switching tier:** text` to fill one): Switching tier, Parameters, Parent metric ids, Run policy ids.
+
+### Metric for Understand next focus (attention-where-it-matters)
+
+<!-- esoi-base: purpose=292491cb limitations=2ec8d78b cascading_conditionals=6b9055f7 formula=d026a5d4 expiration=0af4cd9e solution_ids=5bb54ed3 measuring_solution_ids=585c7005 command=d19e9ab3 cascading_conditionals_instruction=cc4a6a8a cascading_conditionals_rating=870251d4 cascading_conditionals_pass=7d435574 cascading_conditionals_when=2e313448 -->
+
+**Metric id:** metric-attention-where-it-matters · **Measures:** [understand-next-focus](#understand-next-focus)
+
+**Formula:** [(measure-by-perspective, 1)]
+
+> **Measured by:**
+>
+> - **Measure from a perspective** ([measure-by-perspective](../provide_measuring_solutions/measuring/SPECS.md#measure-by-perspective)): Ensures everyone who applies a measuring solution is told from which perspective and by whom.
+
+**Purpose:** How likely it is that applying ESOI puts a person's attention where it is most useful for them, and keeps it there after something changes, averaged over diverse perspectives, each judged by a separate skeptic.
+
+**Limitations:** The judges are AI taking a perspective, of two models of one family, so they share blind spots and are kinder to clear writing than a person would be. They judge what would happen, not what did. Both helpers get a second pass by another agent, so what differs is the guidance. The guidance was improved on some of the first thirty, so the other seventy are the fairer test. After the first whole run (14 of the 24 judged reached the bar; the same AI without ESOI 3 of 24) the setup changed for both helpers: the person can reply to each draft, and the helpers think longer; the people, the judges, the questions and the bar stayed. The second whole run, with that setup and guidance edited after six people, did worse: 4 of 30, the same AI without ESOI 9 of 30, with equal averages (0.70). So tier 4 is not passed, no advantage of the guidance is shown there, and which of the two changes did the harm is not separated. A pilot with five people outside the thirty and five changes each, where only the kept page was carried over, gave 0.70 with the edited guidance, 0.65 with the earlier one and 0.67 without; a lead had to exceed 0.05, as set beforehand, so no advantage is shown there either, and nothing says that the edits did the harm. A pilot with six more people, where two doubters checked each answer and it was corrected twice, gave 0.63 and 0 of 6, the same AI in a single pass 0.74 and 1 of 6: corrections filled the page until it was too dense to use. Eight people's answers judged again by four fresh judges each moved by about 0.02, and two models agreed. In all of these runs the helpers without ESOI, too, had the name and description of the ESOI skill in their list of skills, since it is installed on the machine used; none opened it, but the two were not fully apart.
+
+**Cascading conditionals:**
+- idea [kind=idea | scale=default | tier=1]
+  - **Instruction:** Before it is built, the intent owner, or an AI acting as them, reads the specification and answers how likely it would direct attention where it is most useful, and how likely it would resolve each connected problem and bring about each connected ideal.
+  - **Pass:** Every answer is Sound or Full.
+  - **When:** Before an implementation is built.
+- limits [sample=only:A-* | real=no | gate=all-pass | tier=2]
+  - **Instruction:** A check with no cost of the help itself: it keeps to its length, names no framework or method to the person, answers both at the start and after the change, and the thirty come from one run.
+  - **Pass:** All are kept.
+  - **When:** After the idea tier passes.
+- one-perspective [sample=sample:1 | real=yes | gate=all-pass | tier=3]
+  - **Instruction:** One person asks for help with their own situation, and again after something has changed. An AI applying ESOI, the same AI without it and one encouraging text that fits anyone each answer. The person can say once what they think of each draft, and another agent corrects it. A separate judge who takes that person's perspective, and doubts that it helps, rates each without knowing which is which.
+  - **Rating:** Half for the purpose: following this puts my attention where it is most useful, now and after the change. Half shared equally by the connected problems and ideals: I know the next step and why; things go on when my attention is elsewhere; what I mean and have is held outside my head; earlier work still serves after the change; I can use it as it is. Each is a likelihood of 0, 0.25, 0.5, 0.75 or 1, compared with the person's usual way.
+  - **Pass:** The likelihood is at least 0.75.
+  - **When:** After the limits are kept.
+- thirty-perspectives [sample=sample:30 | real=yes | min-pass-rate=0.9 | tier=4]
+  - **Instruction:** Thirty perspectives do the same: technical, business, philosophical, scientific and other experts, people to whom all of this is new, and the author. Each has its own judge.
+  - **Rating:** Half for the purpose: following this puts my attention where it is most useful, now and after the change. Half shared equally by the connected problems and ideals: I know the next step and why; things go on when my attention is elsewhere; what I mean and have is held outside my head; earlier work still serves after the change; I can use it as it is. Each is a likelihood of 0, 0.25, 0.5, 0.75 or 1, compared with the person's usual way.
+  - **Pass:** At least 27 of 30 reach 0.75, all judged in one run with one version of the guidance. A perspective judged again alone shows whether a fix helped and never replaces its result.
+  - **When:** After one perspective passes; a perspective that fails is worked on alone before the others are asked again.
+- hundred-perspectives [sample=only:P-* | real=yes | min-pass-rate=0.9 | tier=5]
+  - **Instruction:** A hundred perspectives, the thirty among them, chosen so that thirteen areas of life, three kinds of request (something under way, something to begin, life as it is) and people with much and little time are each covered.
+  - **Rating:** Half for the purpose: following this puts my attention where it is most useful, now and after the change. Half shared equally by the connected problems and ideals: I know the next step and why; things go on when my attention is elsewhere; what I mean and have is held outside my head; earlier work still serves after the change; I can use it as it is. Each is a likelihood of 0, 0.25, 0.5, 0.75 or 1, compared with the person's usual way.
+  - **Pass:** At least 90 of 100 reach 0.75.
+  - **When:** After thirty pass.
+- people [sample=only:H-* | real=yes | tier=final | by=human]
+  - **Instruction:** Thirty or more people use it with their own intentions for twelve weeks, in periods with ESOI and periods with their usual way, in an order drawn by lot. Each morning they name the focus they choose, and each evening the share of their attention that went to it; a week later they say which of it they would choose again. The value is the share of attention they would choose again, with ESOI against without. Beside it: the longest time an intention they named went untouched, and progress as judged by someone who depends on it and isn't told which period it was.
+  - **Pass:** The share of attention people would choose again is higher with ESOI than with their usual way, beyond what chance explains.
+  - **When:** After a hundred pass, when people with intentions of their own are available.
+
+**Expiration:** Results expire when the guidance an AI applies ESOI with changes in what it asks for, or the model that applies it does; a tier's result otherwise stands.
+
+**Solution ids:**
+- [understand-next-focus](#understand-next-focus) (Understand next focus)
+
+**Measuring solution ids:**
+- [measure-by-perspective](../provide_measuring_solutions/measuring/SPECS.md#measure-by-perspective) (Measure from a perspective)
+
+**Command:** esoi run attention_where_it_matters --impl applying_esoi; esoi run attention_where_it_matters --impl same_ai_alone; esoi run attention_where_it_matters --impl pep_talk
+
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
+
+> Not filled in (add a line such as `**Switching tier:** text` to fill one): Switching tier, Parameters, Parent metric ids, Run policy ids.
+
+### Metric for Understand next focus (would-they-use-it)
+
+<!-- esoi-base: purpose=b64a53f1 limitations=30fc3661 cascading_conditionals=1e0e3a37 formula=4db8ec8e expiration=fb9f3f3d solution_ids=5bb54ed3 measuring_solution_ids=e66bc76a command=7e4a08f9 cascading_conditionals_instruction=4b35ff0b cascading_conditionals_rating=f9511501 cascading_conditionals_pass=227e0eaf cascading_conditionals_when=117553de -->
+
+**Metric id:** metric-would-they-use-it · **Measures:** [understand-next-focus](#understand-next-focus)
+
+**Formula:** [(ask-skeptics-to-try-it, 1)]
+
+> **Measured by:**
+>
+> - **Ask skeptics to try it** ([ask-skeptics-to-try-it](../provide_measuring_solutions/measuring/SPECS.md#ask-skeptics-to-try-it)): Ensures what would stop people from using a project is found and solved before they meet it.
+
+**Purpose:** How likely it is that people of very different kinds, who doubt it and have looked with their own AI for reasons not to, would use ESOI for a case of their own and be better off than with their usual way.
+
+**Limitations:** The reviewers are AI taking a perspective, of two models of one family, so they share blind spots and are not thirty independent people. They spend minutes and decide what they would do, not what they did. Some perspectives have no use for a framework at all, and count as not passing. What is found in a round is solved before the next, so later results are of a repository improved with their help: the perspectives not asked before are the fairer test.
+
+**Cascading conditionals:**
+- idea [kind=idea | scale=default | tier=1]
+  - **Instruction:** Before it is built, the intent owner, or an AI acting as them, reads the specification and answers how likely it would lead someone to use it well, and how likely it would resolve each connected problem and bring about each connected ideal.
+  - **Pass:** Every answer is Sound or Full.
+  - **When:** Before an implementation is built.
+- whole [sample=only:A-* | real=no | gate=all-pass | tier=2]
+  - **Instruction:** A check with no cost that the thirty come from one run on one version of the repository.
+  - **Pass:** One run, one version, all thirty.
+  - **When:** With every run.
+- one-perspective [sample=sample:1 | real=yes | gate=all-pass | tier=3]
+  - **Instruction:** A person with a case of their own, and with an AI that can read files and run commands, looks at a copy of the repository, doubts it, tests it in the way that suits them, reports what they found with where and how, and decides whether to use it.
+  - **Rating:** Half for the purpose: I would use it for my case and be better off than with my usual way. Half shared equally: I can tell what it is and what to do first; what I tried did what it said; I can replace a part or stop without effort or risk; its claims are backed and its limits said; what it asks is small beside what it gives. Each is a likelihood of 0, 0.25, 0.5, 0.75 or 1. The person's usual way, with the same AI, is rated on the same statements.
+  - **Pass:** The likelihood is at least 0.75.
+  - **When:** After what earlier reviewers found and what fits the intent is solved.
+- thirty-perspectives [sample=sample:30 | real=yes | min-pass-rate=0.9 | tier=4]
+  - **Instruction:** Thirty perspectives do the same, each apart from the others: technical, business, philosophical, scientific and other experts, people to whom all of this is new, and the author.
+  - **Rating:** Half for the purpose: I would use it for my case and be better off than with my usual way. Half shared equally: I can tell what it is and what to do first; what I tried did what it said; I can replace a part or stop without effort or risk; its claims are backed and its limits said; what it asks is small beside what it gives. Each is a likelihood of 0, 0.25, 0.5, 0.75 or 1. The person's usual way, with the same AI, is rated on the same statements.
+  - **Pass:** At least 27 of 30 reach 0.75.
+  - **When:** After a round with about a dozen of the later seventy finds nothing that stops many of them. Between two rounds what they found is checked, and solved where it serves what ESOI is for.
+- hundred-perspectives [sample=only:P-* | real=yes | min-pass-rate=0.9 | tier=5]
+  - **Instruction:** A hundred perspectives from thirteen areas of life, the thirty among them.
+  - **Rating:** Half for the purpose: I would use it for my case and be better off than with my usual way. Half shared equally: I can tell what it is and what to do first; what I tried did what it said; I can replace a part or stop without effort or risk; its claims are backed and its limits said; what it asks is small beside what it gives. Each is a likelihood of 0, 0.25, 0.5, 0.75 or 1. The person's usual way, with the same AI, is rated on the same statements.
+  - **Pass:** At least 90 of 100 reach 0.75.
+  - **When:** After thirty pass.
+- people [sample=only:H-* | real=yes | tier=final | by=human]
+  - **Instruction:** Thirty or more real people, chosen as the perspectives were, get the link and a case of their own to use it on for twelve weeks, with their usual way for another case drawn by lot. The value is the share who still use it at the end without being asked to, for something they would name as better for it.
+  - **Pass:** More than half still use it, and more than would name their usual way as better.
+  - **When:** After a hundred pass.
+
+**Expiration:** Results expire when what a person meets in the repository changes in a way that could change their decision; a tier's result otherwise stands.
+
+**Solution ids:**
+- [understand-next-focus](#understand-next-focus) (Understand next focus)
+
+**Measuring solution ids:**
+- [ask-skeptics-to-try-it](../provide_measuring_solutions/measuring/SPECS.md#ask-skeptics-to-try-it) (Ask skeptics to try it)
+
+**Command:** esoi run would_they_use_it --impl esoi_as_published; esoi run would_they_use_it --impl their_usual_way
+
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
+
+> Not filled in (add a line such as `**Switching tier:** text` to fill one): Switching tier, Parameters, Parent metric ids, Run policy ids.

@@ -38,14 +38,14 @@ def topics() -> List[Dict[str, str]]:
     """The topics ESOI can explain, with where each explanation comes from."""
     template = load_template()
     out = [{"id": e, "kind": "specification type", "from": first_sentence(next((r["question"] for r in template[e] if r["field_key"] == "definition"), ""))} for e in template]
-    out += [{"id": "flows", "kind": "principle", "from": "the grammar of flow.json, with one example of each step kind"}]
+    out += [{"id": "flows", "kind": "principle", "from": "how a flow is written, as a function or as data, with one example of each step kind"}]
     out += [{"id": p.stem, "kind": "principle", "from": f"principles/{p.name} of the bundled skill"} for p in sorted(SKILL.glob("*.md"))] if SKILL.is_dir() else []
     return out
 
 
 def explanation(topic: str, limit: int = 1200) -> Tuple[str, Optional[str]]:
     if topic == "flows":
-        from esoi.runtime.run_a_solution_flow.flow_run import GRAMMAR
+        from esoi.runtime.run_a_solution_flow.flow_text import GRAMMAR
         return GRAMMAR, None
     template = load_template()
     if topic in template:

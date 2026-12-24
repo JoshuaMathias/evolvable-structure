@@ -68,10 +68,9 @@ def seat_reasons(assembler: Any, sid: str, cfg: Any, line: str) -> List[Reason]:
     if environ_lacking(target, given, cfg.consumer_environ):
         out.append(Reason(sid, picked.name, "key", line))
     out += [reason_of(sid, picked.name, one) for one in unmet_checks(target, cfg.consumer_environ, given)]
-    if not out and lacks_option(target, needs, given):
+    if not out and not assembler.is_function(sid) and lacks_option(target, needs, given):
         out.append(Reason(sid, picked.name, "option", line))
-    lazy = assembler.lazy_needs_of(target)     # a Lazy need is built on first use, so the seat does not wait on it
-    return out or [Reason(sid, picked.name, "needs", line, tuple(need for param, need in needs.items() if param not in lazy))]
+    return out or [Reason(sid, picked.name, "needs", line, tuple(assembler.needed(target)))]
 
 
 def blockers(assembler: Any, cfg: Any, pending: Mapping[str, str], sid: str, given: Mapping[str, Any]) -> Tuple[List[str], List[Reason]]:

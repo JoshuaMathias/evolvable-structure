@@ -12,3 +12,4 @@ Kinds and the dict an implementation returns:
   check   args {edits: [fixture edits]}
           -> {"stale": how many README.md files the check reports out of date, "text": the findings}
 An implementation module in ``impls/`` exposes ``build(meter) -> readable``. No implementation here calls a model.
+"""

@@ -24,6 +24,8 @@ from __future__ import annotations
 
 from typing import Dict, Iterable, Tuple
 
+from esoi.structure.intent_registry import project_code
+
 JUDGES = ("ai", "human")
 ROLES = ("owner", "rater")
 LEGACY = {"owner": ("human", "owner")}   # judge=owner, from before role existed
@@ -69,6 +71,8 @@ def verifier(config):
     name = str((getattr(config, "tier_one", None) or {}).get("verifier") or "").strip()
     if not name:
         return None
+    if project_code.withhold(f"the verifier {name}"):
+        return lambda config, row: (False, "the project's verifier is not run with --no-code")
     module, _, function = name.partition(":")
     try:
         found = getattr(importlib.import_module(module), function)

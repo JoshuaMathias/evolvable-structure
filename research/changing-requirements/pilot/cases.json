@@ -1,0 +1,149 @@
+[
+ {
+  "id": "REF-quotes",
+  "kind": "checks",
+  "area": "rules that decide a price",
+  "stratum": "checks",
+  "args": {
+   "project": "quotes"
+  }
+ },
+ {
+  "id": "REF-people",
+  "kind": "checks",
+  "area": "data kept from version to version",
+  "stratum": "checks",
+  "args": {
+   "project": "people"
+  }
+ },
+ {
+  "id": "REF-search",
+  "kind": "checks",
+  "area": "competing ways of ordering",
+  "stratum": "checks",
+  "args": {
+   "project": "search"
+  }
+ },
+ {
+  "id": "CHANGE-quotes-1",
+  "kind": "changed",
+  "area": "rules that decide a price",
+  "stratum": "first",
+  "args": {
+   "project": "quotes",
+   "run": 1
+  }
+ },
+ {
+  "id": "CHANGE-people-1",
+  "kind": "changed",
+  "area": "data kept from version to version",
+  "stratum": "first",
+  "args": {
+   "project": "people",
+   "run": 1
+  }
+ },
+ {
+  "id": "CHANGE-search-1",
+  "kind": "changed",
+  "area": "competing ways of ordering",
+  "stratum": "first",
+  "args": {
+   "project": "search",
+   "run": 1
+  }
+ },
+ {
+  "id": "CHANGE-quotes-2",
+  "kind": "changed",
+  "area": "rules that decide a price",
+  "stratum": "later",
+  "args": {
+   "project": "quotes",
+   "run": 2
+  }
+ },
+ {
+  "id": "CHANGE-people-2",
+  "kind": "changed",
+  "area": "data kept from version to version",
+  "stratum": "later",
+  "args": {
+   "project": "people",
+   "run": 2
+  }
+ },
+ {
+  "id": "CHANGE-search-2",
+  "kind": "changed",
+  "area": "competing ways of ordering",
+  "stratum": "later",
+  "args": {
+   "project": "search",
+   "run": 2
+  }
+ },
+ {
+  "id": "CHANGE-quotes-3",
+  "kind": "changed",
+  "area": "rules that decide a price",
+  "stratum": "later",
+  "args": {
+   "project": "quotes",
+   "run": 3
+  }
+ },
+ {
+  "id": "CHANGE-people-3",
+  "kind": "changed",
+  "area": "data kept from version to version",
+  "stratum": "later",
+  "args": {
+   "project": "people",
+   "run": 3
+  }
+ },
+ {
+  "id": "CHANGE-search-3",
+  "kind": "changed",
+  "area": "competing ways of ordering",
+  "stratum": "later",
+  "args": {
+   "project": "search",
+   "run": 3
+  }
+ },
+ {
+  "id": "CHANGE-quotes-4",
+  "kind": "changed",
+  "area": "rules that decide a price",
+  "stratum": "later",
+  "args": {
+   "project": "quotes",
+   "run": 4
+  }
+ },
+ {
+  "id": "CHANGE-people-4",
+  "kind": "changed",
+  "area": "data kept from version to version",
+  "stratum": "later",
+  "args": {
+   "project": "people",
+   "run": 4
+  }
+ },
+ {
+  "id": "CHANGE-search-4",
+  "kind": "changed",
+  "area": "competing ways of ordering",
+  "stratum": "later",
+  "args": {
+   "project": "search",
+   "run": 4
+  }
+ }
+]

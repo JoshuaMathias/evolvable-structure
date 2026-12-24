@@ -4,7 +4,7 @@
 
 > A strategic definition of how one or more problems can be addressed to fulfill the intent. Applies the definitions of the intent where applicable. Exists to answer: What solutions to the intent's problems inspired the intent and create a path from problems to ideals?
 
-Copy this file once per specification. Answer every question; leave none empty. Give the specification a short stable id (a few lowercase words joined by hyphens) so other specifications can link to it.
+Copy this file once per specification. Answer the questions; those marked optional can stay empty, and the others can be one line. Give the specification a short stable id (a few lowercase words joined by hyphens) so other specifications can link to it.
 
 ## Id
 
@@ -34,7 +34,7 @@ _What is the solution's unique value proposition, which justifies its existence?
 
 <!-- your answer -->
 
-## Out of scope
+## Out of scope (optional)
 
 _What type of use cases is the solution intentionally avoiding, which exclusions aren't otherwise apparent or typical? (Don't explicitly name other solutions that aren't in scope)_
 
@@ -52,19 +52,19 @@ _What are the solution's priorities in order? Every solution specifies at least 
 
 <!-- your answer -->
 
-## Limitations
+## Limitations (optional)
 
 _What are inherent limitations of the solution's approach to achieve its purpose?_
 
 <!-- your answer -->
 
-## Knowledge
+## Knowledge (optional)
 
 _What knowledge informs the solution's definition or implementations? This can be a list of many items, including chosen assumptions, best guesses, evidence, theories, or perspectives which inform the solution or its implementations. This includes feedback associated with specific versions of implementations._
 
 <!-- your answer -->
 
-## Tags
+## Tags (optional)
 
 _What classifications may be necessary to avoid risk? Risk Addressed: Every tag should name what risk it mitigates, which are linked problems, whether from the same intent as the solution or from other intents (such as R1-R4 below which are problems defined for ESOI). Tags are not problems themselves; they help mitigate structural problems such as through tagging topics or types of technology used. Note: Possible risks (structural problems): R1 (duplication): Adding a new solution that duplicates an existing one. R2 (opportunity): Not leveraging the benefits of an existing solution, such as partial overlap of purpose. R3 (dependency): Not being aware of solutions that need to change definition or implementation due to something else changing. R4 (mistake): Using a solution when it should not be for the particular use case._
 
@@ -102,7 +102,7 @@ _Other information on when and how to use the solution_
 
 <!-- your answer -->
 
-## Application question
+## Application question (optional)
 
 _What question would prompt the end user to choose values for the parameters and inputs of the solution's interface? (e.g. "What is your unifying technique?") The question should be direct, simple and unique to the particular solution, not a research question. This is how humans interacting with ESOI specify their choices and their uncertainties open to experimentation, and for technical solutions it translates to a function call. Consider the purpose and approach fields when answering. The below fields are not part of the solution's spec as there can be many answers; instead, end users of solutions may specify them per use of the solution:_
 

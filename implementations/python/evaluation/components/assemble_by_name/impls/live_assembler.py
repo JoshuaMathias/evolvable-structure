@@ -15,6 +15,18 @@ def configure(pkg, raw):
                           options=raw.get("options", {}), selection_environ=environ, consumer_environ=raw.get("consumer_environ", {}))
 
 
+def kind_of(part):
+    """The name of the implementation a part came from: its own name for a function, its class's name for an object."""
+    return part.__name__ if hasattr(part, "__name__") else type(part).__name__
+
+
+def reported(system, value):
+    """What the assembled report says once the assembled store holds ``value``."""
+    system[world.STORE].put("k", value)
+    part = system[world.REPORT]
+    return part.render() if hasattr(part, "render") else part()
+
+
 def strategy(pkg, site, consumer, args):
     parts = Assembler(pkg, site / pkg, (f"{pkg}.solutions",))
     parts.prepare()
@@ -32,7 +44,13 @@ def strategy(pkg, site, consumer, args):
         if args.get("threads"):
             return threaded(parts, config, provided, args["threads"])
         system = parts.assemble(config, provided)
-    return {"built": {sid: type(system[sid]).__name__ for sid in system.solutions()}, "order": system.solutions()}
+    out = {"built": {sid: kind_of(system[sid]) for sid in system.solutions()}, "order": system.solutions()}
+    if args.get("report"):
+        out["said"] = reported(system, "one")
+    if args.get("beside"):    # a second system with other choices, used in between the calls of the first
+        other = parts.assemble(configure(pkg, args["beside"]), provided)
+        out["said"] = [reported(system, "one"), reported(other, "two"), reported(system, "one")]
+    return out
 
 
 def threaded(parts, config, provided, count):
@@ -42,7 +60,7 @@ def threaded(parts, config, provided, count):
         barrier.wait()
         try:
             system = parts.assemble(config, provided)
-            results.append({sid: type(system[sid]).__name__ for sid in system.solutions()})
+            results.append({sid: kind_of(system[sid]) for sid in system.solutions()})
         except Exception as error:
             errors.append(repr(error))
     threads = [threading.Thread(target=work) for _ in range(count)]

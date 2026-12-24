@@ -24,7 +24,7 @@ Part of [Measure implementations on real cases](../README.md)
 - **Entry call:** `esoi.run("resource-metering", ...)`
 - **Selected implementation:** **[Call Meter and Run Cost](SPECS.md#resource-meteringcall-meter-and-run-cost):** CallMeter counts the model calls, tokens and source reads of a run and replays calls from a cassette (recorded model answers replayed, so a run makes no paid call); run_cost gives the dollar cost to record, from what the provider reported or else tokens times the configured price, and never a zero that reads as free when the cost is unknown.
 - **Metric:** **[Measure measurement quality](SPECS.md#metric-for-meter-case-resources):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
-  - **Formula:** No formula is written yet
+  - **Formula:** [(measure-measurement-quality, 1)]
   - **Measured by:**
     - **[Measure measurement quality](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/README.md):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
 - Implemented by: [`implementations/python/esoi/optimization/measurement_harness/resource_metering/call_meter.py`](call_meter.py), [`implementations/python/esoi/optimization/measurement_harness/resource_metering/interface.py`](interface.py), [`implementations/python/esoi/optimization/measurement_harness/resource_metering/run_cost.py`](run_cost.py)

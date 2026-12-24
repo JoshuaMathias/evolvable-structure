@@ -32,23 +32,21 @@
  {
   "id": "RDM-003",
   "kind": "readme",
-  "area": "the page lists the problems, ideals, solutions, implementations and metrics by id",
-  "description": "the page lists the problems, ideals, solutions, implementations and metrics by id",
+  "area": "the page lists the problems, ideals and solutions by name, each linked to its specification, with how to call the solution, what runs and its metric",
+  "description": "the page lists the problems, ideals and solutions by name, each linked to its specification, with how to call the solution, what runs and its metric",
   "args": {
    "edits": []
   },
   "expect": {
    "contains": [
-    "## Problems",
-    "`greeting-by-hand`",
-    "## Ideals",
+    "## Problems and ideals",
+    "(SPECS.md#greeting-by-hand)",
+    "(SPECS.md#consistent-greeting)",
     "## Solutions",
     "`greet-a-person`",
-    "## Implementations",
-    "`greet-a-person:greet`",
-    "## Metrics",
-    "`greeting-pass-rate`",
-    "esoi run greet_a_person --impl live"
+    "**Entry call:** `demo.run(\"greet-a-person\"",
+    "**Selected implementation:** `plain`",
+    "(SPECS.md#metric-for-greet-a-person)"
    ]
   }
  },
@@ -111,7 +109,7 @@
   },
   "expect": {
    "contains": [
-    "[voices](voices/README.md)"
+    "**[Greeting voices](voices/README.md)** (sub-intent)"
    ]
   }
  },

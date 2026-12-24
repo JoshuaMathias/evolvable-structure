@@ -29,7 +29,6 @@ Joshua's exceptional expertise is framed here as evolvable structure. He's had a
 - **Intent:** A conceptualization within consciousness which motivates a future state. Useful context can be lost when translating consciousness into the physical world. Consequently, ESOI specifies intent as Problems, Solutions, Implementations, Ideals, and Metrics. An intent brings insights on risks, uncertainties, and opportunities. Risks are addressed by considering disadvantages of Implementations and Metrics, uncertainties are addressed by Metrics, and opportunities are addressed by Solutions.
     - Note: Downstream automation may create intents without consciousness, but any automated system originated as a conscious intent at some point. Intents of consciousness should be prioritized over non-conscious intents.
 
-
 ## Templates
 The adjective before every specification template clarifies the role it serves within the specification system.
 
@@ -44,9 +43,11 @@ Intent specification template:
         - Implementation fields (linked): Description, Advantages, Disadvantages, etc. Intents implement solutions of parent intents.
         - Solution Coherence (optional): What is a paragraph which describes how all the intent's solutions fit together to accomplish the intent's vision statement?
         - Solution Diagram (optional): How are solutions connected in the intent's implementation, what is transferred in each edge, and in what direction?
-        - Definitions (optional): As an intent implements design choices, it may bring in terms that the rest of its specs use. Definitions from parent intents are inherited automatically. Terms are ordered by when they first appear in the intent's fields, including its implementation fields.
+        - Definitions (optional): As an intent implements design choices, it may bring in terms that the rest of its specs use. Definitions from parent intents are inherited automatically. Terms are ordered by when they first appear in the intent's fields, including its implementation fields and the specs directly contained by the intent (not implementations of its solutions).
             - Name: The term.
-            - Definition: What the term means for the intent.
+            - Intended meaning: What the term means for the intent.
+            - External definition: External definition of the same word(s) that most closely matches the intended meaning. For multi-word terms, prefer to match multiple words but matching on a single word may suffice.
+            - References: APA-formatted reference, including URL where available. This is a list, in case multiple definitions are used to cover multiple words or to capture all the intended meaning.
     - What it's not: A general category like "parenting" or "career." An intent is also not an organization itself, rather the container of specification that clarifies why the organization exists (as a solution and implementation within an intent). In this example, different versions of the same organization can be documented as separate alternative implementations.
 
 The five specification templates within an intent (each intent can have multiple of the below items, which relate to each other in a network):
@@ -73,6 +74,7 @@ The five specification templates within an intent (each intent can have multiple
         - State Description: Use descriptive language to capture what the intent owner notices once the ideal is reached, with their feelings implied by word choice so the reader can step inside the experience. This is embodied writing.
         - Hints of Measurement: How would you know this ideal is reached?
             - Note: These inform metrics of solutions, but a solution's scope does not necessarily fulfill everything within the scope of the ideal.
+        - Doctrine (optional): What references or quotations inspire or articulate the ideal?
     - What it's not: A practical metric or solution, or technology.
     - Connects to:
         - **Problems** the ideal opposes
@@ -187,7 +189,7 @@ The below principles are ordered such that conflict can be effectively resolved 
     - By default, cascading conditionals are expected to follow the following standard tiers:
         - Tier 1 (Idea Quality): A metric which does not require implementation, such as answering qualitative questions about the implementation's fields and converting the answers into a number through ratings or weights (the meaning of every rating value must be specified), and enables evaluating ideas before implementation. This tier also represents preference of the human or intent owner, which is overridden only through higher tiers. ESOI provides a default for this with wording that can be used by any metric given the implementation's specification:
             - 50% of weight: "How likely would the implementation achieve the purpose of this metric through implementing the solution?"
-            - 50% of weight divided by related specification: For each ideal and problem specification connected to the solution, "How likely would the implementation <solve this problem>, <bring about this ideal>?"
+            - 50% of weight divided by related specification: For each ideal and problem specification connected to the solution, "How likely would the implementation (solve this problem OR bring about this ideal)?"
         - Tier 2 (Artifact Review): A metric on the implementation which can be run with no cost such as a formal review, unit test, syntax check, or policy which the metric represents. "How likely is it that the implementation correctly implements its specification?"
         - Tier 3 (Happy Path): A metric on a real single case or end-to-end testing which avoids mocking anything relevant to the solution's purpose and approach. "How likely is it that the implementation works as intended?"
         - Tier 4 (Diverse Perspectives): Evaluation on a diverse set of 30 representative cases (for non-deterministic solutions) OR reasonably sufficient edge case coverage for deterministic solutions. By default when there is only one implementation prioritized, tier 4 metric runs stop on failure cases. "How likely does the implementation correctly handle a diverse set of cases?"

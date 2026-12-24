@@ -6,8 +6,19 @@ nothing else.
 
 ## Declare it
 
-Put `kind`, `entry` and `example` on the `@solution` decorator, not on the Protocol, so they do not become methods every
-implementation must carry.
+Write the interface as a function when each call stands on its own, which is most of the time. It is its own entry, so only `example` is needed:
+
+```python
+# mylib/seats.py
+from esoi import solution
+
+@solution("plan-week", example=["write", "rest"])
+def plan_week(goals: list) -> list:
+    """The goals in the order to work on them."""
+```
+
+Use a Protocol class when something stays open between calls, such as a store. Put `kind`, `entry` and `example` on the `@solution` decorator, not on the
+Protocol, so they do not become methods every implementation must carry.
 
 ```python
 # mylib/seats.py

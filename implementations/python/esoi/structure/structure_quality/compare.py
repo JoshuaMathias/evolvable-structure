@@ -44,7 +44,7 @@ def link_adopted_libraries(folder: Path, repo: Path) -> None:
     for entry in adopts.values() if isinstance(adopts, dict) else []:
         relative = str(entry.get("repo", "")) if isinstance(entry, dict) else ""
         real, link = (repo / relative).resolve(), (folder / relative).resolve()
-        if relative and real.is_dir() and link.parent == folder.parent and not link.exists():
+        if relative and real.is_dir() and link.parent == folder.parent.resolve() and not link.exists():
             link.symlink_to(real, target_is_directory=True)
 
 

@@ -62,7 +62,7 @@
 
 ### structure-quality
 
-<!-- esoi-base: name=9d2f244d approach=903f3e5d purpose=9f5d6ccb description=a04ed0bd out_of_scope=d1234aeb measures_of_success=78967d9b milestones=e67d14b0 knowledge=4c1c5660 tags=f1cb5154 parameters=07e35dff inputs=6521e568 outputs=4e9dfe95 effects=338efaf3 usage_notes=4097fd92 application_question=1d814cee problem_ids=ea1250b0 ideal_ids=432dc490 metric_ids=72b3ed85 interface_name=4cd5d9c6 implementations=6213ef4d selected=60fb4dd1 authoritative_metric_id=624bf955 milestones_sentence=1abf0c9c -->
+<!-- esoi-base: name=9d2f244d approach=903f3e5d purpose=9f5d6ccb description=a04ed0bd out_of_scope=d1234aeb measures_of_success=78967d9b milestones=e67d14b0 knowledge=4c1c5660 tags=f1cb5154 parameters=07e35dff inputs=6521e568 outputs=4e9dfe95 effects=338efaf3 usage_notes=4097fd92 application_question=1d814cee problem_ids=ea1250b0 ideal_ids=432dc490 metric_ids=72b3ed85 interface_name=4cd5d9c6 implementations=6213ef4d selected=60fb4dd1 authoritative_metric_id=624bf955 milestones_sentence=1abf0c9c specializes=06474cab -->
 
 > Chosen now: [Balanced Read-Only Scorer](#structure-qualitybalanced_static) (it is the one selected and it leads the metric, 49 of 49 cases).
 
@@ -131,6 +131,8 @@
 **Selected:** [balanced_static](#structure-qualitybalanced_static) (Balanced Read-Only Scorer)
 
 **Authoritative metric id:** [metric-structure-quality-agreement](#metric-for-assess-how-a-structure-divides-work)
+
+**Specializes:** evolve-python-code
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -206,13 +208,11 @@
 
 ### Metric for Assess how a structure divides work
 
-<!-- esoi-base: purpose=e356d90e cascading_conditionals=ae6f84c4 expiration=deefce9d solution_ids=528efada measuring_solution_ids=cd4c6f6b parameters=75f5a38c command=d2d52acc parent_metric_ids=3845908f run_policy_ids=a8083038 cascading_conditionals_instruction=aeb6d96f cascading_conditionals_rating=44c7934f cascading_conditionals_pass=1c284b18 cascading_conditionals_when=2c1fb1ca -->
+<!-- esoi-base: purpose=e356d90e cascading_conditionals=ae6f84c4 formula=702936b7 expiration=deefce9d solution_ids=528efada measuring_solution_ids=cd4c6f6b parameters=75f5a38c command=d2d52acc parent_metric_ids=3845908f run_policy_ids=a8083038 cascading_conditionals_instruction=aeb6d96f cascading_conditionals_rating=44c7934f cascading_conditionals_pass=1c284b18 cascading_conditionals_when=2c1fb1ca -->
 
 **Metric id:** metric-structure-quality-agreement · **Measures:** [structure-quality](#structure-quality)
 
-> **Formula:** A scorer's score: the share of structures of known quality it judges rightly, combined with the cost and time of scoring by weights fixed before any scorer was run (rightness 0.7, cost 0.15, time 0...
-
-**Formula:**
+**Formula:** [(measurement-harness.Passed share, 1)]
 
 > **Measured by:**
 >

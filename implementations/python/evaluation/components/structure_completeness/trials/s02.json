@@ -3,21 +3,21 @@
  "verdict": "pass",
  "holder": "ai:haiku",
  "commands_run": [
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/esoi-scaffold-hc_mlzgh next greet-a-person",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/esoi-scaffold-hc_mlzgh specs add fixture problem \"A person is greeted with no name given\"",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/esoi-scaffold-hc_mlzgh specs add fixture problem \"A person is greeted with no name given\" --apply",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/esoi-scaffold-hc_mlzgh next fixture",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /tmp/esoi-scaffold-hc_mlzgh specs set prob-a-person-is-greeted-with-no-name-given who_has_it \"A person who has no name\" --by person --apply",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure spec show intent-registry --tier 2",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure spec show specification-writing --tier 2"
+  "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/esoi-scaffold-hc_mlzgh next greet-a-person",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/esoi-scaffold-hc_mlzgh specs add fixture problem \"A person is greeted with no name given\"",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/esoi-scaffold-hc_mlzgh specs add fixture problem \"A person is greeted with no name given\" --apply",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/esoi-scaffold-hc_mlzgh next fixture",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config /tmp/esoi-scaffold-hc_mlzgh specs set prob-a-person-is-greeted-with-no-name-given who_has_it \"A person who has no name\" --by person --apply",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config  spec show intent-registry --tier 2",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config  spec show specification-writing --tier 2"
  ],
  "checks": [
   {
-   "command": "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config FRESH specs add fixture problem \"A person is greeted with no name given\" --apply",
+   "command": "env PYTHONPATH=implementations/python python3 -m esoi --config FRESH specs add fixture problem \"A person is greeted with no name given\" --apply",
    "expect": "wrote problem prob-a-person-is-greeted-with-no-name-given to fixture"
   },
   {
-   "command": "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config FRESH next fixture",
+   "command": "env PYTHONPATH=implementations/python python3 -m esoi --config FRESH next fixture",
    "expect": "the problem prob-a-person-is-greeted-with-no-name-given is not complete (4 step(s) left). Next: who_has_it"
   }
  ],

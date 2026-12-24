@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -9,10 +10,12 @@ from esoi import command_table
 
 
 def run_check(config, args: argparse.Namespace) -> int:
-    from esoi.structure.structure_check.interface import check_run_cli
+    from esoi.structure.structure_check.interface import check_run_cli, check_run_cli_without_code
     from esoi.structure.intent_registry import intents
     with intents.session():
-        return check_run_cli(config, args.strict, args.write_docs, findings=args.findings, for_decision=args.for_decision, full=args.full, as_json=args.json)
+        if args.no_code:
+            return check_run_cli_without_code(config, args.strict, args.write_docs, findings=args.findings, for_decision=args.for_decision, as_json=args.json, rules=args.rules)
+        return check_run_cli(config, args.strict, args.write_docs, findings=args.findings, for_decision=args.for_decision, full=args.full, as_json=args.json, rules=args.rules)
 
 
 def run_rules(config, args: argparse.Namespace) -> int:
@@ -93,6 +96,7 @@ def run_migrate(config, args: argparse.Namespace) -> int:
 
 
 def print_lines(lines, error) -> int:
+    """Print what a command has to say, or its error, and return the exit code (2 for an error)."""
     if error:
         print(f"esoi: {error}", file=sys.stderr)
         return 2
@@ -173,28 +177,46 @@ def run_retire(config, args: argparse.Namespace) -> int:
 
 def run_override(config, args: argparse.Namespace) -> int:
     from esoi.structure.intent_registry.lifecycle import lifecycle
-    return print_lines(*lifecycle.override_selection(config, args.solution, args.implementation, args.why, args.by, args.apply))
+    if args.lift:
+        return print_lines(*lifecycle.lift_override(config, args.solution, args.why, args.by, args.apply, args.agreed_by))
+    return print_lines(*lifecycle.override_selection(config, args.solution, args.implementation, args.why, args.by, args.apply, args.agreed_by))
+
+
+def new_flow_function(config, found, args: argparse.Namespace) -> int:
+    """Write a starter flow function in the flow.py of an intent's folder."""
+    from esoi.runtime.run_a_solution_flow import flow_starters
+    target = found.folder / "flow.py"
+    if existing := next((p for p in (target, found.folder / "flow.json") if p.exists()), None):
+        print(f"esoi: {existing.relative_to(config.root)} exists; edit it, then `esoi run-flow {args.intent_id}` shows the steps", file=sys.stderr)
+        return 2
+    if args.template not in flow_starters.STARTERS:
+        print(f"esoi: no template {args.template!r}; the templates are: {', '.join(t for t in flow_starters.STARTERS if t)}", file=sys.stderr)
+        return 2
+    target.write_text(flow_starters.starter(args.template, args.intent_id, found.row.get("name") or args.intent_id, args.max), encoding="utf-8")
+    print(f"wrote {target.relative_to(config.root)}: a function to change. `esoi run-flow {args.intent_id}` shows its steps, `--diagram` draws them, `--apply` runs them; `esoi learn flows` says how a flow is written")
+    return 0
 
 
 def run_flow(config, args: argparse.Namespace) -> int:
-    """``esoi flow new INTENT [--template converge]``: write a valid starter flow.json in the intent's folder (never over an existing one)."""
+    """``esoi flow new INTENT [--template converge] [--data]``: write a starter flow in the intent's folder, a function in flow.py or, with ``--data``, flow.json (never over an existing one)."""
     import json
     from pathlib import Path
     from esoi.structure.intent_registry import intents
     from esoi.runtime.run_a_solution_flow import flow_run
     found = next((i for i in intents.discover(config) if i.intent_id == args.intent_id), None)
     if found is None:
-        print(f"esoi: {args.intent_id!r} is not an intent here", file=sys.stderr)
+        print(f"esoi: {intents.unknown(config, args.intent_id)}", file=sys.stderr)
         return 2
+    if not args.data:
+        return new_flow_function(config, found, args)
     target = found.folder / "flow.json"
     if target.exists():
         print(f"esoi: {target.relative_to(config.root)} exists; edit it, then `esoi run-flow {args.intent_id}` shows the steps", file=sys.stderr)
         return 2
     if args.template == "converge":
-        import esoi
-        source = Path(esoi.__file__).resolve().parent / "understanding" / "flow.json"
-        flow = json.loads(source.read_text(encoding="utf-8"))
-    elif args.template == "loop":
+        print("esoi: the converge flow is a function: leave out --data", file=sys.stderr)
+        return 2
+    if args.template == "loop":
         flow = {"inputs": {"level": 0, "limit": args.limit}, "steps": [
             {"id": "start", "bind": {"level": "level"}},
             {"id": "again", "repeat_until": "level >= limit", "max": args.max, "do": [{"id": "raise", "bind": {"level": "level + 1"}}]},
@@ -291,7 +313,7 @@ def run_override_finding(config, args: argparse.Namespace) -> int:
 
 def run_away(config, args: argparse.Namespace) -> int:
     from esoi.structure.intent_registry.lifecycle import lifecycle
-    return print_lines(*lifecycle.away(config, args.owner, args.intent, args.until, args.why, args.apply, args.stand_in))
+    return print_lines(*lifecycle.away(config, args.owner, args.intent, args.until, args.why, args.apply, args.stand_in, args.may_choose))
 
 
 def run_reply(config, args: argparse.Namespace) -> int:
@@ -310,6 +332,8 @@ def run_pending(config, args: argparse.Namespace) -> int:
         print(json.dumps(held, indent=1, ensure_ascii=False))
     for a in ([] if args.json else held):
         print(f"{a['id']}  {a['status']}  {a['scope']}: {a['act'].get('question') or a['act'].get('text', '')[:100]}  (choices: {', '.join(interactions.choice_ids(a['act']))})")
+        if a["act"].get("shown") is not None:
+            print(f"  shown: {json.dumps(a['act']['shown'], ensure_ascii=False)}")
     if not held and not args.json:
         print("nothing is open for this person")
     return 0
@@ -355,7 +379,18 @@ def run_run_flow(config, args: argparse.Namespace) -> int:
             print(f"esoi: --answer is STEP=ANSWER (the step id the pause shows), not {part!r}", file=sys.stderr)
             return 2
         answers[step.strip()] = value
-    return flow_run.run_flow(config, args.intent_id, args.apply or args.simulate_calls, budget, paid_ok=args.paid_ok, answers=answers, simulate=args.simulate_calls, max_iterations=args.max_iterations)
+    inputs = {}
+    for part in args.input or []:
+        name, _, value = part.partition("=")
+        if not name.strip() or not _:
+            print(f"esoi: --input is NAME=VALUE (JSON, or plain text), not {part!r}", file=sys.stderr)
+            return 2
+        try:
+            inputs[name.strip()] = json.loads(value)
+        except ValueError:
+            inputs[name.strip()] = value
+    return flow_run.run_flow(config, args.intent_id, args.apply or args.simulate_calls, budget, paid_ok=args.paid_ok, answers=answers, simulate=args.simulate_calls, max_iterations=args.max_iterations,
+                             inputs=inputs, draw=args.diagram)
 
 
 def run_place(config, args: argparse.Namespace) -> int:
@@ -385,7 +420,7 @@ def run_intent(config, args: argparse.Namespace) -> int:
             name = name or "Unplaced"
             vision = vision or "Specifications that have no intent yet are held here until they are moved to the intent they belong to."
         return add_intent.run_cli(config, name, vision, args.owner, args.under, args.apply, given_id=args.id or ("unplaced" if args.unplaced and name == "Unplaced" else ""),
-                                  if_missing=args.if_missing, by=args.by, unplaced=args.unplaced, implements=args.implements)
+                                  if_missing=args.if_missing, by=args.by, unplaced=args.unplaced, implements=args.implements, peer=args.peer)
     from esoi.structure.intent_registry.interface import migrate_run_cli
     return migrate_run_cli(config, args.apply)
 
@@ -394,11 +429,13 @@ def specs_sync(config, args: argparse.Namespace) -> int:
     from esoi.structure.intent_registry.specify_from_code import declarations
     from esoi.structure.intent_registry import registry
     try:
-        done = declarations.sync(config, registry.load(config), declarations.scan(config), args.intent, not args.dry_run)
+        done = declarations.sync(config, registry.load(config), declarations.scan(config), args.intent, not args.dry_run, args.start_over)
     except ValueError as exc:
         print(f"esoi: {exc}", file=sys.stderr)
         return 2
     for line in done:
+        print(line)
+    for line in declarations.selected_but_gone(registry.load(config), declarations.scan(config)):
         print(line)
     print("esoi specs sync: " + (f"{len(done)} change(s)" + (" (dry run)" if args.dry_run else ", now fill the text only a person can write; `esoi check` names it") if done else "specifications already match the declarations"))
     return 0
@@ -430,10 +467,14 @@ def flat_specs_problems(config) -> list:
 
 
 def specs_check(config, args: argparse.Namespace) -> int:
+    from esoi.structure.structure_check import to_write
     problems = intent_tree_problems(config) if config.intent_mode else flat_specs_problems(config)
-    for line in problems:
-        print(line)
-    return 1 if problems else 0
+    wrong, waiting, _ = to_write.divided([f"S26 {line}" for line in problems], to_write.is_complete(config))
+    for line in wrong:
+        print(line.removeprefix("S26 "))
+    if waiting:
+        print(f"to write: {len(waiting)} (not wrong, only not written yet; `esoi check --findings` lists them)")
+    return 1 if wrong else 0
 
 
 def run_specs(config, args: argparse.Namespace) -> int:
@@ -517,19 +558,22 @@ def run_spec_pages(config, args: argparse.Namespace) -> int:
                     print(f"\nHolds {name[:-4]}: " + ", ".join(r.get(key, "") for r in rows))
         return code
     if args.action == "set":
-        if not args.field or not (args.value or args.from_file):
-            print("esoi: records set needs ID FIELD VALUE (or --from-file FILE)", file=sys.stderr)
+        if not args.field or (args.value is None and not args.from_file):
+            print("esoi: specs set needs ID FIELD VALUE (or --from-file FILE)", file=sys.stderr)
             return 2
         from esoi.structure.intent_registry import owner_fields
         named = args.by if args.by not in ("person", "ai") else ""   # a name: an owner of the intent writes as a person and is recorded
         by = "person" if named else args.by
-        text = args.value if args.value else open(args.from_file, encoding="utf-8").read()
+        text = args.value if args.value is not None else open(args.from_file, encoding="utf-8").read()
+        if args.agreed_by and not (named and args.confirm):
+            print("esoi: --agreed-by goes with --confirm and --by NAME", file=sys.stderr)
+            return 2
         if named:
-            write, message = owner_fields.before_set(config, args.target, args.field, text, named, args.confirm)
+            write, message = owner_fields.before_set(config, args.target, args.field, text, named, args.confirm, args.agreed_by)
             if message:
                 print(message)
             if not write:
-                return 0 if "proposal" in message else 2
+                return 0 if "is held as a proposal" in message else 2
         code = commands.set_field(config, args.target, args.field, args.value, args.from_file, by, problems, replace_human=args.replace_human)
         if code == 0:
             from esoi.structure.intent_registry.review_the_impact_of_a_change import trace
@@ -537,7 +581,7 @@ def run_spec_pages(config, args: argparse.Namespace) -> int:
             if found:
                 print(f"{len(found)} specification(s) depend on {args.target}: review with `esoi affects {args.target} --why TEXT --apply`")
         if named and code == 0:
-            owner_fields.after_set(config, args.target, args.field, text, named, args.confirm)
+            owner_fields.after_set(config, args.target, args.field, text, named, args.confirm, args.agreed_by)
         return code
     if args.action == "edit":
         return commands.edit(config, args.target, args.file, args.prefer, args.by, problems, replace_human=args.replace_human)
@@ -560,11 +604,19 @@ def run_new(config, args: argparse.Namespace) -> int:
         if not (args.name or "").strip() and " " in args.id:   # `esoi new metric "WHAT IT MEASURES"`: the one solution of the project is the one meant
             args.name, args.id = args.id, (every[0]["solution_id"] if len(every) == 1 else "")
             if not args.id:
-                print(f'esoi: say which solution: `esoi new metric SOLUTION_ID "WHAT IT MEASURES" --apply`; the solutions are: {", ".join(r["solution_id"] for r in every[:12]) or "none yet (esoi specs add INTENT solution \"TEXT\" --apply)"}', file=sys.stderr)
+                listed = ", ".join(r["solution_id"] for r in every[:12]) or 'none yet (esoi specs add INTENT solution "TEXT" --apply)'
+                print(f'esoi: say which solution: `esoi new metric SOLUTION_ID "WHAT IT MEASURES" --apply`; the solutions are: {listed}', file=sys.stderr)
                 return 2
         row = next((r for r in every if r.get("solution_id") == args.id), None)
         if row is not None and any(m.get("metric_id") == f"metric-{args.id}" for m in registry_module.load(config).metrics):   # `esoi new solution` made it already
-            print(f"metric-{args.id} exists (created by `esoi new solution`): set its text with `esoi specs set metric-{args.id} purpose \"{(args.name or 'WHAT IT MEASURES')}\" --by person`, then `esoi next {args.id}` names the formula and the cases; to combine other metrics: `esoi metric compose {args.id} --use METRIC_A:0.6,METRIC_B:0.4 --apply`")
+            from esoi.structure.intent_registry.specify_from_code import newsolution
+            if args.apply and (wrote := newsolution.scaffold_cases(config, args.id)):   # its cases or scorer were never written: completed here
+                coded, where = specs_edit.is_coded(config, args.id), specs_edit.rowedit.locate(config, f"metric-{args.id}")
+                if not (where.row.get("command") or "").startswith("esoi run "):
+                    specs_edit.rowedit.write_changes(config, where, {"command": f"esoi run {args.id.replace('-', '_')} --impl {coded}"}, "ai")
+                print("\n".join(f"wrote {rel}" for rel in wrote) + f"\nnext: put a real input and the answer you expect in the example case, then `esoi run {args.id.replace('-', '_')} --impl {coded}`")
+                return 0
+            print(f"metric-{args.id} exists (created by `esoi new solution`): set its text with `esoi specs set metric-{args.id} purpose \"{(args.name or 'WHAT IT MEASURES')}\" --by person`, then `esoi next {args.id}` names the formula and the cases; to combine other metrics: `esoi metric compose {args.id} --use METRIC_A:0.6,METRIC_B:0.4 --apply`; when someone else wants something else, give it a metric of its own: `esoi specs add {row.get('intent_id') or 'INTENT'} metric \"WHAT THEY WANT\" --solution {args.id} --apply`")
             return 0
         if row is None:
             print(f"esoi: {args.id!r} is not a solution here; `esoi new metric SOLUTION_ID \"WHAT IT MEASURES\" [--apply]`", file=sys.stderr)
@@ -578,13 +630,18 @@ def run_new(config, args: argparse.Namespace) -> int:
         if not (holder or row.get("intent_id")):
             print(f'esoi: {args.id} belongs to no intent yet (this project has none): `esoi intent add NAME --vision "WHAT THE PROJECT IS FOR" --apply` writes the first, then `esoi new metric {args.id} "WHAT IT MEASURES" --apply`', file=sys.stderr)
             return 2
-        lines, error = specs_edit.add(config, holder or row.get("intent_id", ""), "metric", args.name, "person", args.apply, ident=f"metric-{args.id}", solution=args.id)
+        lines, error = specs_edit.add(config, holder or row.get("intent_id", ""), "metric", args.name, args.by, args.apply, ident=f"metric-{args.id}", solution=args.id)
         if error:
             print(f"esoi: {error}", file=sys.stderr)
             return 2
         for line in lines:
             print(line)
-        print(f"next: fill what only the owner knows: `esoi specs set metric-{args.id} formula \"[(MEASURING_SOLUTION_ID, 1.0)]\" --by person` ({__import__('esoi.optimization.keep_metric_record.specify_acts', fromlist=['x']).FORMULA_WORDS}), and the cases in the cases file; `esoi next {args.id}` names each empty field" + ("" if args.apply else "; add --apply to write"))
+        if not specs_edit.is_coded(config, args.id):
+            print(f"next: add the alternatives in words, `esoi new implementation {args.id} \"WORDS\" --apply`, and note how each try goes" + ("" if args.apply else "; add --apply to write"))
+            return 0
+        if args.apply:
+            print(f"next: put a real input and the answer you expect in the example case, then `esoi run {args.id.replace('-', '_')} --impl {specs_edit.is_coded(config, args.id)}`")
+        print(f"when you improve it on purpose: `esoi specs set metric-{args.id} formula \"[(MEASURING_SOLUTION_ID, 1.0)]\" --by person` ({__import__('esoi.optimization.keep_metric_record.specify_acts', fromlist=['x']).FORMULA_WORDS}), and the cases in the cases file; `esoi next {args.id}` names each empty field" + ("" if args.apply else "; add --apply to write"))
         return 0
     if args.what == "implementation":
         from esoi.structure.intent_registry.specify_from_code import newsolution
@@ -595,18 +652,28 @@ def run_new(config, args: argparse.Namespace) -> int:
             return 2
     from esoi.structure.intent_registry.specify_from_code.interface import create
     try:
-        written = create(config, args.id, args.intent, apply=args.apply)
+        written = create(config, args.id, args.intent, apply=args.apply, purpose=args.name or "", by=args.by)
     except ValueError as exc:
         print(f"esoi: {exc}", file=sys.stderr)
         if "configured package" in str(exc):
             top = next((i.intent_id for i in __import__("esoi.structure.intent_registry.intents", fromlist=["x"]).discover(config) if i.is_top and i.intent_id), "") or "mine"
             name = top.replace("-", "_")
+            print(f"esoi: not code? Say in words what it is for, and nothing else is needed: `esoi new solution {args.id} \"WHAT IT IS FOR\" --apply`", file=sys.stderr)
             print(f"esoi: a solution's code lives in a package: add one with `echo 'package = \"{name}\"' >> esoi.toml` and `mkdir {name}`, then run `esoi new solution {args.id}` again", file=sys.stderr)
         return 2
     for rel in written:
         print(f"{'wrote' if args.apply else 'would write'} {rel}")
     if not args.apply:
-        print(f"a dry run: nothing was written. `esoi new solution {args.id} --apply` writes these files" + (f" into intent {args.intent}" if args.intent else ""))
+        said = f' "{args.name}"' if args.name else ""
+        print(f"a dry run: nothing was written. `esoi new solution {args.id}{said} --apply` writes these files" + (f" into intent {args.intent}" if args.intent else "")
+              + ("" if said else f". For a small part, say what it is for and it starts as one line: `esoi new solution {args.id} \"WHAT IT IS FOR\" --apply`"))
+        return 0
+    if args.name and not config.package_dir:
+        print(f"next: add at least two ways to do it, in words: `esoi new implementation {args.id} \"WORDS\" --apply`; what to look at, now or later: `esoi new metric {args.id} \"WHAT TELLS YOU IT WORKS\" --apply`")
+        return 0
+    if args.name:
+        print(f"next: write its code, then `esoi check --write-docs`. One line is enough for a small part. When you want to improve it on purpose: "
+              f"`esoi new metric {args.id} \"WHAT IT MEASURES\" --apply` starts its cases, and `esoi next {args.id}` names the rest")
         return 0
     comp = args.id.replace("-", "_")
     print(f"next: what only you can fill in: the problem it answers (`esoi next` names each empty field with its command), the metric's formula and cascading conditionals "
@@ -641,9 +708,21 @@ def run_version(config, args: argparse.Namespace) -> int:
     return 0
 
 
+def run_parts(config, args: argparse.Namespace) -> int:
+    from esoi.structure.intent_registry.registry import load as load_registry
+    from esoi.structure.intent_registry.specify_from_code import parts
+    return parts.run_cli(config, load_registry(config), args.about, args.json)
+
+
+def run_evolvability(config, args: argparse.Namespace) -> int:
+    from esoi.structure.intent_registry.registry import load as load_registry
+    from esoi.structure.library_adoption import evolvability
+    return evolvability.run_cli(config, load_registry(config), args.solution, args.json)
+
+
 def run_hygiene(config, args: argparse.Namespace) -> int:
     from esoi.structure.intent_registry import config as config_module
-    from esoi.structure.structure_check.interface import HygieneError, allowances_from, hygiene_run_cli
+    from esoi.structure.structure_check.interface import HygieneError, allowances_from, hygiene_run_cli, hygiene_say_shapes
     table = {}
     try:
         table = config_module.load(args.config, Path(args.root)).hygiene
@@ -657,16 +736,20 @@ def run_hygiene(config, args: argparse.Namespace) -> int:
     except HygieneError as exc:
         print(f"esoi hygiene: {exc}", file=sys.stderr)
         return 2
+    if args.shapes:
+        return hygiene_say_shapes(allow)
     return hygiene_run_cli(Path(args.root), args.staged, args.history, allow)
 
 
 TABLE = """
 check | | run every rule
-    --strict | action=store_true | also reject results recorded on uncommitted code
+    --strict | action=store_true | for CI: also fail on what is only not written yet, and on results recorded on uncommitted code (`complete = true` under [records] in esoi.toml says the first always)
     --for-decision | action=store_true | a decision or release depends on the recorded results now: a result that describes older code is then a to-do
     --findings | action=store_true | list every finding of the opt-in rules S36 to S39 with a count per rule (exit 0; they never fail the check)
+    --rules | action=store_true | in a project without code: also the rule numbers and the notes about how the specifications fit together (a project with code always shows them)
     --write-docs | action=store_true | regenerate the generated files first
     --json | action=store_true | print the problems, the advisory findings and each fix with its exact command as JSON (for an AI)
+    --no-code | action=store_true | for a project you do not trust: run nothing of its code (rule plugins, selection table, case_sources.py, verifier, entry examples) and say what was left out
     --full | action=store_true | run every rule group again (the check otherwise replays a group whose inputs have not changed since the last check) and refresh what is remembered
 rules | | list the rules
     --markdown | action=store_true |
@@ -682,13 +765,14 @@ specs | aliases=records | check, sync, move, find, show, change or edit specific
     action | nargs=? default=check choices=check,sync,place,gather,where,show,set,edit,pages,apply,corrections,add,move,write,group | check (default), sync, place, gather; corrections ID: the owner's before and after text of a specification's fields, read from git (--since REV) and recorded, or listed (no --since), and --calibrate: the offline calibration check; where ID: the file and page holding a specification; show ID: it as a document; set ID FIELD VALUE: change one field; edit ID: change it in your editor or from --file; pages: write the SPECS.md pages; apply: write a person's page edits into the CSV files
     target | nargs=? default= | where, show, set, edit: the id of the specification (an intent id too)
     field | nargs=? default= | set: the field to change (its column name, or its name on the page)
-    value | nargs=? default= | set: the new text (a list takes `;` between entries)
+    value | nargs=? default=None | set: the new text, `""` to empty the field (a list takes `;` between entries)
     --from-file | default= | set: take the new text from this file
     --out | default= | show: write the document to this file
     --file | default= | edit: read the changed document from this file instead of opening an editor
     --prefer | choices=page,records default= | edit, apply: when a field changed on the page and in the specifications, keep the page's or the specifications' text (default: leave it and list it)
-    --by | default=person | set, edit, apply: person, ai, or the name of an owner of the intent (it is recorded, and a different owner's value is held as a proposal); written to the file's reviewed_by column when it has one
-    --confirm | action=store_true | set: the owner of the parent intent decides (with no parent owner, the co-owners agree and one of them decides): write this value over the one a different owner wrote, and close the proposals
+    --by | default=person-or-ai | set, edit, apply: person, ai, or the name of an owner of the intent (it is recorded, and a different owner's value is held as a proposal); written to the file's reviewed_by column when it has one (left out: ai when an AI agent runs the command, else person)
+    --confirm | action=store_true | set: the owner of the parent intent decides (with no parent owner, the co-owners agree and one of them decides): write this value over the one a different owner wrote. Another owner's different text stays visible until they agree
+    --agreed-by | default= | set: with --confirm, when the parent intent has no owner: the co-owners who agree with this text, NAME,NAME (all of the intent's owners)
     --replace-human | action=store_true | set, edit, apply with --by ai: replace a field a person wrote (listed in human_written_fields); without it such a write is refused
     --check | action=store_true | pages: list the pages that are out of date or hold unapplied edits, writing nothing
     --solution | default= | add metric: the solution of the intent that the metric measures
@@ -698,21 +782,23 @@ specs | aliases=records | check, sync, move, find, show, change or edit specific
     --apply | action=store_true | place, gather, add, move: write the change (a dry run without it)
     --intent | default=None | sync: the intent whose folder receives new rows (default: the top intent)
     --dry-run | action=store_true | sync: list the rows without writing them
+    --start-over | action=store_true | sync: a specification file is gone and cannot be restored, so write again only what the code knows
     --since | default= | corrections: the revision that holds the text before the person's change
     --until | default= | corrections: the revision that holds the text after (default: the working copy)
     --calibrate | action=store_true | corrections: check the recorded pairs offline against the brief and the stored ratings (no model call)
 admit | | take a newly found technology into the structure, or record a justified change to it
     solution | |
     name | nargs=? default= | the technology (an implementation of the solution)
-    --why | required=True | why it is worth measuring, or why the specification changes
+    --why | default=None | why it is worth measuring (left out: the name says it), or why the specification changes
     --uses | action=append default=[] metavar=SOLUTION | a solution a composite arm is built over (repeatable)
     --artifact,--filepath | default= | where the implementation exists (a code file or `file::Symbol`, a document, a URL; `--filepath` is the old name), when it does
     --changed | default= | record a change to the specification (interface, merge, split, hierarchy) in the solution's knowledge
 new | | create something new from one command
     what | choices=solution,implementation,metric |
     id | | the solution id (for `implementation` and `metric`: the solution it belongs to)
-    name | nargs=? default= | implementation: the name of the new implementation; metric: what it measures, as a share or a count
+    name | nargs=? default= | solution: what it is for; implementation: its name, or in words what people do (such as "ask ten customers"); metric: what it measures, as a share or a count
     --intent | default=None | the intent whose folder receives the specifications (default: the top intent)
+    --by | choices=person,ai default=person-or-ai | whose words these are (left out: an AI agent's when one runs the command, else a person's); an AI adds --by person only for words a person gave
     --apply | action=store_true | write the files (a dry run without it)
 components | | change one field of a component's row in components.csv (a dry run without --apply): for example the role the owner says a folder has
     action | choices=set |
@@ -726,13 +812,13 @@ why | | why a specification is as it is: the trace up through its problems, idea
 affects | | what must be looked at when a specification changes: the dependents, nearest first, each with the command that reviews it (a dry run; --apply --why records a review on each)
     id | |
     --why | default= | why it changed (recorded on each dependent)
-    --by | choices=person,ai default=person | who records it
+    --by | choices=person,ai default=person-or-ai | who records it (left out: ai when an AI agent runs the command, else person)
     --apply | action=store_true | record it
 reviewed | | close the review of a dependent after a change, with what was decided
     id | |
     --of | required=True | the specification that changed
     --why | default= | what was decided (recorded)
-    --by | choices=person,ai default=person | who reviewed
+    --by | choices=person,ai default=person-or-ai | who reviewed (left out: ai when an AI agent runs the command, else person)
     --apply | action=store_true | write it
 interpret | | hand a request in the person's own words, with the open acts and the candidates, to the classifier the caller names (ESOI_CLASSIFIER); with none, ask one question with every candidate as an exact command. ESOI reads none of the words; the arm that answered is recorded
     text | |
@@ -746,12 +832,12 @@ learn | | explain one topic of ESOI from its own text, only when the person lack
     --known | action=store_true | record that the person knows the topic
     --paid-ok | action=store_true | a judge declared PAID = True is refused without this
     --apply | action=store_true | write the record
-import | | bring a document's paragraphs into an intent as knowledge with their source (a dry run without --apply; nothing is read for meaning, no specification is written, nothing is overwritten)
+import | | bring a document's paragraphs, list items and table rows, whole, into an intent as knowledge with their source; text, Markdown, .csv and .docx are read, a PDF or other format is refused with how to convert it (a dry run without --apply; nothing is read for meaning, no specification is written, nothing is overwritten)
     intent_id | |
     --from | dest=source required=True | the document
-    --items | action=store_true | one knowledge item per list item (a line starting `- `) instead of per paragraph
+    --items | action=store_true | only the list items (lines that start with a mark or a number), not the rest of the document
     --marker | default= | with --items, only the items that hold this text (for example the checkbox of an open suggestion)
-    --by | default=person | who imports it
+    --by | default=person-or-ai | who imports it (left out: ai when an AI agent runs the command, else person)
     --apply | action=store_true | write it
 retrofit | needs_config=False | for a project already built: a clean esoi.toml, an empty intent file and one component row per top-level folder, nothing overwritten (a dry run without --apply)
     path | nargs=? default=. |
@@ -775,13 +861,15 @@ retire | | retire a specification (archived, with a reason), or merge it into an
     id | |
     --into | default= | merge: the specification that takes its place
     --why | default= | why (recorded)
-    --by | choices=person,ai default=person | who retires it
+    --by | choices=person,ai default=person-or-ai | who retires it (left out: ai when an AI agent runs the command, else person)
     --apply | action=store_true | write it
-override | | the owner chooses an implementation the metric did not select, with why recorded (a dry run without --apply)
+override | | the owner chooses an implementation the metric did not select, with why recorded; it holds until a person lifts it, and later results only propose a switch (a dry run without --apply)
     solution | |
-    --implementation | required=True | the implementation the owner chooses
+    --implementation | default= | the implementation the owner chooses
+    --lift | action=store_true | end the override that holds, so that the results decide again
     --why | default= | why (recorded)
-    --by | default=person | a person only
+    --by | default=person-or-ai | the name of the person who decides: an owner of the intent, or a stand-in the owner let choose (`esoi away --may-choose`); an AI agent that runs the command has to name them, and is never recorded as a person
+    --agreed-by | default= | the co-owner whose choice holds now and who agreed to this change; without it a different choice is recorded beside theirs and nothing changes
     --apply | action=store_true | write it
 override-finding | | the owner overrides a check finding (a waiver recorded as an override: who, when, why; a person only); `esoi check` counts the overridden findings
     code | | the rule, such as S26
@@ -789,17 +877,18 @@ override-finding | | the owner overrides a check finding (a waiver recorded as a
     --why | default= | why (recorded)
     --by | default= | the person's name who overrides (required; never ai)
     --apply | action=store_true | write it
-flow | | write a starter flow.json for an intent: `esoi flow new INTENT [--template converge]` (never over an existing one); the grammar is in `esoi learn flows`
+flow | | write a starter flow for an intent, a function in flow.py: `esoi flow new INTENT [--template loop|converge]` (never over an existing one); how a flow is written is in `esoi learn flows`
+    --data | action=store_true | write the flow as data (flow.json) instead, for one that a program writes or that is edited without code
     action | choices=new |
     intent_id | |
     --max | type=int default=2 | loop template: the most iterations the repeat_until step may take before it stops and asks the owner
     --limit | type=int default=3 | loop template: the level the loop is trying to reach (a limit above --max reaches the stop)
     --template | default= | converge: the converge flow of the understanding intent; loop: a bind, a repeat_until with a max, and an if; none: a small starter (a bind, a for_each with a pause, an ask_model)
-disagree | | a second owner's different answer on a field of a specification (not a placement: that is `esoi place`): held beside the written one, never written over it; the owner of the parent intent decides with `esoi specs set ID FIELD TEXT --by NAME --confirm`. `esoi disagree ID` lists each field's answers (a dry run without --apply)
+disagree | | a different answer on a field of a specification (not a placement: that is `esoi place`), held beside the written one, never written over it. From an owner it asks for a decision: the owner of the parent intent decides with `esoi specs set ID FIELD TEXT --by NAME --confirm`. From anyone else it is a dissent: shown on the page, marked as not an owner's, and not binding. `esoi disagree ID` lists each field's answers (a dry run without --apply)
     id | | the specification
     field | nargs=? default= | the field the owner answers differently
     --answer | default= | the different answer
-    --by | default= | the owner who gives it (required)
+    --by | default= | who gives it (required): an owner, or anyone affected; names are not verified
     --show | action=store_true | list the answers recorded for the specification, nothing is written
     --apply | action=store_true | write it
 metric | | compose the weights of a solution's metric from other metrics: `esoi metric compose SOLUTION_ID --use METRIC_A:0.6,METRIC_B:0.4 [--apply]` writes them into the metric's `formula` as [(METRIC_A, 0.6), (METRIC_B, 0.4)] (ids must exist; weights that do not sum to 1 are normalised and printed; a dry run without --apply)
@@ -816,6 +905,7 @@ accept | | the owner accepts where a stopped flow stands (a loop limit reached o
 away | | an owner of an intent is unavailable until a date. The acts for that owner go to the stand-in named with --stand-in (who need not be an owner) until the date; with no stand-in they go to the owner of the parent intent, or wait until the owner is back. If every owner is away the intent's decisions wait, said once in `esoi next`
     owner | |
     --stand-in | default= | who covers while the owner is away: `esoi next` then sends the act to this person
+    --may-choose | action=store_true | with --stand-in: this person may also choose which way is used (`esoi override`), which otherwise waits for the owner
     --intent | required=True | the intent
     --until | required=True | the date, YYYY-MM-DD
     --why | default= | why (recorded)
@@ -845,9 +935,11 @@ rollback | | put a specification's field one step back, to the text before the l
     --by | choices=person default=person | a person rolls it back; an AI does not, until an AI rollback exists (the ruling: a person answers)
     --force | action=store_true | roll back although the field changed since the last recorded change (needs --why)
     --apply | action=store_true | write it
-run-flow | | run an intent's flow (flow.json in its folder), a dry run without --apply. Steps (each has an id and one of): bind {"bind": {"n": "n + 1"}}; if {"if": "n > 2", "then": [..], "else": [..]}; for_each {"for_each": "items", "as": "item", "do": [..]}; repeat_until {"repeat_until": "n > 5", "max": 3, "do": [..]}; pause {"pause": "Keep it?", "show": "item", "choices": [{"id": "yes"}], "role": "owner"} (role: who is asked, the intent's owner by default, or a person key); ask_model {"ask_model": "'Group'", "data": "items"}; call {"call": "solution-id", "input": "{'name': who}", "as": "out"}. `esoi learn flows` prints the grammar. Model for ask_model steps: ESOI_ASK_MODEL=esoi.ask_model_claude:ask (Claude Code CLI, no API key; one call each, 120 s limit); for free words ESOI_CLASSIFIER=esoi.ask_model_claude:classify
+run-flow | | run an intent's flow, a dry run without --apply. A flow is a function marked @flow in flow.py of the intent's folder (`esoi flow new INTENT` writes a starter), or data in flow.json. In flow.json, steps (each has an id and one of): bind {"bind": {"n": "n + 1"}}; if {"if": "n > 2", "then": [..], "else": [..]}; for_each {"for_each": "items", "as": "item", "do": [..]}; repeat_until {"repeat_until": "n > 5", "max": 3, "do": [..]}; pause {"pause": "Keep it?", "show": "item", "choices": [{"id": "yes"}], "role": "owner"} (role: who is asked, the intent's owner by default, or a person key); ask_model {"ask_model": "'Group'", "data": "items"}; call {"call": "solution-id", "input": "{'name': who}", "as": "out"}. `esoi learn flows` prints the grammar. Model for ask_model steps: ESOI_ASK_MODEL=esoi.ask_model_claude:ask (Claude Code CLI, no API key; one call each, 120 s limit); for free words ESOI_CLASSIFIER=esoi.ask_model_claude:classify
     intent_id | |
     --budget | default= | for this run: calls=N, tokens=N, cost=N or seconds=N, joined by commas; it overrides the flow's own cap, higher or lower
+    --input | action=append metavar=NAME=VALUE | an input of the flow for this run (JSON, or plain text); a run that is continued keeps its inputs
+    --diagram | action=store_true | print the flow as a Mermaid diagram, with the calls that only a recorded run shows marked as observed
     --max-iterations | type=int default=0 | for this run, replace the `max` of every repeat_until step (a loop that reaches it stops and asks the owner)
     --simulate-calls | action=store_true | run the flow with a free placeholder in place of the model, writing nothing, to see where --budget stops it (prints `simulated`)
     --explain-budget | action=store_true | list the calls of each step against the calls cap and where a run would stop; nothing is run or written (what a dry run prints too)
@@ -856,7 +948,7 @@ run-flow | | run an intent's flow (flow.json in its folder), a dry run without -
     --apply | action=store_true | run it and record the outcome
 place | | connect an intent in a folder below another to the solution of its parent that it helps carry out (a dry run without --apply)
     intent_id | | the intent to place
-    --solution | default= | the solution of its parent intent that it implements (required unless --show)
+    --solution | default= | the solution of its parent intent that it implements, or none for an equal with no parent, for which no other intent's owner decides (required unless --show)
     --agreed-by | default= | with --replace, when the parent intent has no owner: the co-owners who agree, NAME,NAME (all of the intent's owners)
     --show | action=store_true | list each owner's answer about the placement and who decides a disagreement; nothing is written
     --apply | action=store_true | write the change (without it, only show before and after)
@@ -868,9 +960,10 @@ intent | | the intent layout, and a further intent for a project
     --vision | default= | add: its vision statement, one line in the present tense
     --owner | default= | add: who has the intent
     --under | default=None | add: the folder to put it in, relative to the config root (the folder of esoi.toml; default: the structure folder)
-    --by | choices=person,ai,owner default=person | add, design: who chose the words (`owner` is the old word for `person` and still works, with a note): ai when the name and vision came from an AI proposal (they count as the AI's until the owner edits them), owner when the owner wrote or confirmed them
+    --by | choices=person,ai,owner default=person-or-ai | add, design: who chose the words (`owner` is the old word for `person` and still works, with a note): ai when the name and vision came from an AI proposal (they count as the AI's until the owner edits them), owner when the owner wrote or confirmed them (left out: ai when an AI agent runs the command, else person)
     --areas | default= | design: the areas of life proposed from what the person gathered, `Name` or `Name=vision` joined by `;` (with none, `--seed` uses a labelled seed)
     --implements | default= | add: the solution (of an intent of the project) this intent implements; it is written into the intent's folder below that intent and is placed at once
+    --peer | action=store_true | add: an equal of the intents there are, with no parent: no other intent's owner decides for it (left out: it is placed below the first intent)
     --unplaced | action=store_true | add: the holding intent for loose specifications (named Unplaced, with a vision, when you give neither); they are moved out with `esoi specs move ID --to INTENT`; it needs an intent to sit under
     --id | default= | add: the id, when the one derived from the name is not wanted (lower case ASCII words joined by hyphens); a name with no ASCII words gets a hash id otherwise
     --if-missing | action=store_true | add: an intent that already exists is reported as kept (exit 0) and nothing is written, so a repeated batch resumes
@@ -887,10 +980,17 @@ milestones | | structured milestones: `migrate` converts each prose milestones c
     --apply | action=store_true | migrate: write the files (without it, only report the plan and what could not be parsed)
 version | needs_config=False | the package, skill and template versions
     --record | action=store_true | record the library's template version under [records] in esoi.toml
-hygiene | needs_config=False | scan for secrets and private data
+evolvability | | which solutions name the approach that keeps them changeable (`specializes`), and which name none (tracked, never required)
+    solution | nargs=? default= | one solution: its chain
+    --json | action=store_true |
+parts | | what every function and class is for, read from its docstring and code, and the few where more work is worth most
+    about | nargs=? default= | a file, a solution or a name: its parts
+    --json | action=store_true |
+hygiene | needs_config=False | scan for secrets and private data of known shapes; a clean scan is no proof (a dedicated scanner such as gitleaks knows many more)
+    --shapes | action=store_true | list the shapes that are looked for, and scan nothing
     --root | default=. |
     --staged | action=store_true |
-    --history | action=store_true | also scan every line ever added in git history
+    --history | action=store_true | also scan everything ever added in git history, file by file in each commit
 """
 
 

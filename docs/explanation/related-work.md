@@ -8,6 +8,19 @@ could verify, covers all of them together with the structure itself evolving. Th
 authority ([from-the-skill.md](from-the-skill.md)). The research specification, with quotes and what we could not verify, is
 [kept with the skill](../../skill/evolvable-structure/sources/agentic_frameworks.md).
 
+## Goal setting and project management
+
+**OKRs** name an objective and a few key results for a quarter. **Project management** plans work in parts, dates, risks and owners. **Lean startup** tests a guess with the smallest thing that could prove it wrong.
+
+| | The same | What ESOI adds | What it lacks |
+|---|---|---|---|
+| OKRs | An objective is close to an ideal, and a key result to a metric | The *ways* of getting there are kept side by side and compared, and what was learned stays when the quarter ends | A rhythm for a whole company, and a way to agree across teams |
+| Project management | A scope is close to a solution, and a risk to a problem | A plan is one way among others, so it can be replaced without redoing what depends on it | Schedules, budgets, contracts |
+| Lean startup | A test decides, not an opinion | The test and the problem outlive the idea that was tested | Advice on finding customers |
+
+So keep what you have. If your OKRs work, one key result can serve as the metric of one solution, and ESOI is only used where there are two ways to reach it and nobody knows which is better. Where there is one obvious way, or the decision is
+cheap to undo, just decide.
+
 ## Layered models of trustworthy agents
 
 **The Agentic Integrity Stack** ([Sarah Payne](https://www.sarahpayne.ai/the-agentic-integrity-stack)) is a design

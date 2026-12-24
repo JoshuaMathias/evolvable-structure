@@ -4,12 +4,15 @@ from __future__ import annotations
 import argparse
 import csv
 import importlib
+import io
 import json
+from pathlib import Path
 from typing import Dict, List, Optional
 
 from esoi.optimization.leaderboard import gate_cases
 from esoi.optimization.leaderboard.case_identity import cases_digest
 from esoi.optimization.measurement_harness.component_folder import prepare_path
+from esoi.optimization.measurement_harness.run_errors import NoCases, SetupError
 from esoi.structure.intent_registry.config import Config
 
 
@@ -89,17 +92,56 @@ def load_cases(component: str, config: Config) -> List[dict]:
     return case_corrections.apply(written_cases(component, config), rows, config, stage_requires_person(config, component))
 
 
+def case_rows(path: Path, shown: str) -> List[dict]:
+    """The cases of a file. One that can't be read is a ``SetupError`` that names the file as ``shown``, the line and what is wrong there."""
+    def unreadable(line: int, why: str) -> SetupError:
+        return SetupError(f"{shown}, line {line} can't be read: {why}. Mend that line and run again; nothing was measured, so this says nothing about the implementation")
+    data = path.read_bytes()
+    try:
+        text = data.decode("utf-8-sig")
+    except UnicodeDecodeError as error:
+        raise unreadable(data[:error.start].count(b"\n") + 1, "it is not UTF-8 text") from error
+    if path.suffix == ".json":
+        try:
+            cases = json.loads(text)
+        except json.JSONDecodeError as error:
+            raise unreadable(error.lineno, f"{error.msg} (column {error.colno})") from error
+        if not isinstance(cases, list):
+            raise unreadable(1, "the file must hold a list of cases")
+        for at, case in enumerate(cases, 1):
+            if not isinstance(case, dict) or "id" not in case:
+                raise SetupError(f"{shown}: case {at} of {len(cases)} has no \"id\". Give it one and run again; nothing was measured")
+        return cases
+    reader = csv.DictReader(io.StringIO(text, newline=""), strict=True)
+    try:
+        cases = []
+        for case in reader:
+            if not any(value for value in case.values()):   # an empty row of a sheet
+                continue
+            if not case.get("id"):
+                raise unreadable(reader.line_num, "the case has no id" if "id" in (reader.fieldnames or ()) else "the header has no `id` column")
+            cases.append(case)
+        return cases
+    except csv.Error as error:
+        raise unreadable(reader.line_num, str(error)) from error
+
+
 def written_cases(component: str, config: Config) -> List[dict]:
     """The cases as their files or the score module give them, before people's corrections (``case_corrections``)."""
     prepare_path(config)
     score = importlib.import_module(f"{component}.score")
     if hasattr(score, "load_cases"):
-        return score.load_cases()
+        try:
+            return score.load_cases()
+        except (json.JSONDecodeError, UnicodeDecodeError, csv.Error) as error:
+            raise SetupError(f"the cases of {component} can't be read by load_cases in {component}/score.py: {error}. Mend the file it reads and run again; nothing was measured") from error
     folder = config.evaluation / component
-    if (folder / "cases.json").exists():
-        return json.loads((folder / "cases.json").read_text(encoding="utf-8"))
-    with (folder / "cases.csv").open(newline="", encoding="utf-8") as fh:
-        cases = list(csv.DictReader(fh))
+    path = next((folder / name for name in ("cases.json", "cases.csv") if (folder / name).exists()), None)
+    if path is None:
+        raise NoCases(f"{component} has no cases: add {config.evaluation_dir}/{component}/cases.json (or cases.csv)")
+    cases = case_rows(path, f"{config.evaluation_dir}/{component}/{path.name}")
+    if path.name == "cases.json":
+        return cases
     for case in cases:
         case["heldout"] = (case.get("heldout") or "").strip().lower() == "yes"
         case["gate"] = gate_cases.is_gate(case)

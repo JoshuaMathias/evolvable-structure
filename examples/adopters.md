@@ -1,7 +1,8 @@
 # Adopters
 
-Short notes from repositories that applied ESOI. They are examples and testimonials, not part of the method, and nothing in
-this repository depends on them.
+Short notes from repositories that applied ESOI. They are examples, not part of the method, and nothing in
+this repository depends on them. All of them belong to the author's own work or grew beside it, some are private, and none has a measured before and after yet. So they show
+that it can be done, and don't show independently that it helps.
 
 ## quest-ai-runner
 

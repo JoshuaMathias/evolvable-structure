@@ -62,9 +62,9 @@
 
 ### retire-a-specification
 
-<!-- esoi-base: name=45f12618 approach=c4080b30 purpose=3184a994 description=fd626c1b out_of_scope=cae449a4 measures_of_success=b98ce69f milestones=ff7c0f02 parameters=043fe584 inputs=55e08ea7 outputs=478930ca effects=a65bcbca application_question=ea6d0bce problem_ids=93bfc067 ideal_ids=6170bc12 metric_ids=c77fce21 implementations=348adbb7 authoritative_metric_id=c77fce21 milestones_sentence=7f2559c7 -->
+<!-- esoi-base: name=45f12618 approach=c4080b30 purpose=3184a994 description=fd626c1b out_of_scope=cae449a4 measures_of_success=b98ce69f milestones=ff7c0f02 parameters=043fe584 inputs=55e08ea7 outputs=478930ca effects=a65bcbca application_question=ea6d0bce problem_ids=93bfc067 ideal_ids=6170bc12 metric_ids=c77fce21 implementations=348adbb7 authoritative_metric_id=c77fce21 milestones_sentence=7f2559c7 specializes=5048992d -->
 
-> Chosen now: [Archive and repoint](#retire-a-specificationarchive-and-repoint) (it is the one selected).
+> Chosen now: [Archive with Repointed Links](#retire-a-specificationarchive-and-repoint) (it is the one selected).
 
 **Name:** Retire a specification
 
@@ -113,9 +113,11 @@
 - [metric-retire-a-specification](#metric-for-retire-a-specification)
 
 **Implementations:**
-- [archive-and-repoint](#retire-a-specificationarchive-and-repoint) (Archive and repoint)
+- [archive-and-repoint](#retire-a-specificationarchive-and-repoint) (Archive with Repointed Links)
 
 **Authoritative metric id:** [metric-retire-a-specification](#metric-for-retire-a-specification)
+
+**Specializes:** evolve-way-of-working
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -123,7 +125,7 @@
 
 ### override-a-selection
 
-<!-- esoi-base: name=c014a8c1 approach=67a648aa purpose=1d6cb505 description=9474ec35 out_of_scope=301a0202 measures_of_success=39780fbe milestones=29f9d0c8 parameters=a091a274 inputs=a091a274 outputs=19ffb222 effects=a9bfa0db usage_notes=d365b1cd application_question=f4bf7a04 problem_ids=90919047 ideal_ids=a7913531 metric_ids=4f2e3148 implementations=fee7b371 authoritative_metric_id=4f2e3148 milestones_sentence=707a9597 -->
+<!-- esoi-base: name=c014a8c1 approach=67a648aa purpose=1d6cb505 description=9474ec35 out_of_scope=301a0202 measures_of_success=39780fbe milestones=29f9d0c8 parameters=a091a274 inputs=a091a274 outputs=19ffb222 effects=a9bfa0db usage_notes=d365b1cd application_question=f4bf7a04 problem_ids=90919047 ideal_ids=a7913531 metric_ids=4f2e3148 implementations=fee7b371 authoritative_metric_id=4f2e3148 milestones_sentence=707a9597 specializes=5048992d -->
 
 > Chosen now: [Owner choice](#override-a-selectionowner-choice) (it is the one selected).
 
@@ -179,6 +181,8 @@
 
 **Authoritative metric id:** [metric-override-a-selection](#metric-for-override-a-selection)
 
+**Specializes:** evolve-way-of-working
+
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
@@ -187,9 +191,9 @@
 
 ### retire-a-specification:archive-and-repoint
 
-<!-- esoi-base: name=b49eca2a description=aca1aa64 advantages=ad357e01 disadvantages=15d72402 artifacts=5ab4a2de solution_id=d439854e -->
+<!-- esoi-base: name=13760ce4 description=aca1aa64 advantages=ad357e01 disadvantages=15d72402 artifacts=5ab4a2de solution_id=d439854e -->
 
-**Name:** Archive and repoint
+**Name:** Archive with Repointed Links
 
 **Description:** `esoi retire ID --why TEXT [--into TARGET] [--apply]` is a dry run first and prints each link it would repoint; a retired intent is no longer offered by `esoi focus` or counted as having no parent.
 

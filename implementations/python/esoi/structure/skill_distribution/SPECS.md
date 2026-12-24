@@ -62,7 +62,7 @@
 
 ### skill-distribution
 
-<!-- esoi-base: name=f48e8166 approach=d38f6574 purpose=b3af8ac7 description=d37a0800 out_of_scope=40d99e63 measures_of_success=5aa60cef milestones=3240a5a0 knowledge=29e9f93f parameters=9c1b1ff3 inputs=678a1269 outputs=1ec8fa4f effects=af0cbc50 usage_notes=bec97e74 application_question=d573b082 problem_ids=c6cfb0e8 ideal_ids=1ec47c26 metric_ids=5a3d4d4c interface_name=a7ec5b7c implementations=2143a6e7 selected=e6254072 authoritative_metric_id=5a3d4d4c ideal_ids_limitations=5b01a54b milestones_sentence=089e07d8 -->
+<!-- esoi-base: name=f48e8166 approach=d38f6574 purpose=b3af8ac7 description=d37a0800 out_of_scope=40d99e63 measures_of_success=5aa60cef milestones=3240a5a0 knowledge=29e9f93f parameters=9c1b1ff3 inputs=678a1269 outputs=1ec8fa4f effects=af0cbc50 usage_notes=bec97e74 application_question=d573b082 problem_ids=c6cfb0e8 ideal_ids=1ec47c26 metric_ids=5a3d4d4c interface_name=a7ec5b7c implementations=2143a6e7 selected=e6254072 authoritative_metric_id=5a3d4d4c ideal_ids_limitations=5b01a54b milestones_sentence=089e07d8 specializes=053ff53f -->
 
 > Chosen now: [Generated Public Copy](#skill-distributiongenerated-public-copy) (it is the one selected and the metric determines it best, 26 of 26 cases).
 
@@ -121,6 +121,8 @@
 
 **Authoritative metric id:** [metric-skill-copy-agreement](#metric-for-distribute-guidance)
 
+**Specializes:** evolve-documentation
+
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
@@ -174,13 +176,11 @@
 
 ### Metric for Distribute guidance
 
-<!-- esoi-base: purpose=cefa8f54 cascading_conditionals=ea2a24f4 expiration=b85d8404 solution_ids=d1dcadf0 measuring_solution_ids=554efb0d parameters=368bfa52 command=6e8856f8 parent_metric_ids=51b8749b run_policy_ids=a8083038 cascading_conditionals_instruction=17bb0e7d cascading_conditionals_pass=f076262a cascading_conditionals_when=e6e38bc8 -->
+<!-- esoi-base: purpose=cefa8f54 cascading_conditionals=ea2a24f4 formula=0099c5fa expiration=b85d8404 solution_ids=d1dcadf0 measuring_solution_ids=554efb0d parameters=368bfa52 command=6e8856f8 parent_metric_ids=51b8749b run_policy_ids=a8083038 cascading_conditionals_instruction=17bb0e7d cascading_conditionals_pass=f076262a cascading_conditionals_when=e6e38bc8 -->
 
 **Metric id:** metric-skill-copy-agreement · **Measures:** [skill-distribution](#skill-distribution)
 
-> **Formula:** The share of cases in which the verification answers correctly: a sound copy passes, and a copy that is stale, differs from another copy, or holds planted private content is caught, and a fresh ins...
-
-**Formula:**
+**Formula:** [(measurement-harness, 1)]
 
 > **Measured by:**
 >

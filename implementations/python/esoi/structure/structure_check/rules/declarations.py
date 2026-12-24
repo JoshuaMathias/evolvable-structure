@@ -12,7 +12,7 @@ from esoi.structure.structure_check.rules.base import Context, RuleGroup
 SUMMARIES = {
     "S30": "Every solution and implementation declared in the measured code (@solution, @implementation, register) has "
            "its solutions.csv row and implementations.csv specification, and the specification's filepath is the declaring file; "
-           "`esoi specs sync` writes the missing rows.",
+           "`esoi specs sync` writes the missing rows. A solution declared with several implementations has one selected, or every call of it fails.",
 }
 
 

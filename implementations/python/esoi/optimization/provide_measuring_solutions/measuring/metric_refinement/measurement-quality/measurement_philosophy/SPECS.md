@@ -8,7 +8,7 @@
 
 ### measurement-philosophy
 
-<!-- esoi-base: name=06ade322 approach=8429cc4d purpose=146055f5 description=243f80ac out_of_scope=d85eda5a measures_of_success=fba44a05 milestones=0904551b limitations=93ac9e11 knowledge=d249cf1a parameters=4c3b368a inputs=315e9ace outputs=72c5de1d effects=92d46394 usage_notes=641da216 application_question=0f03fcde problem_ids=8ee73612 ideal_ids=55edc935 metric_ids=c234f9d6 interface_name=2d892954 implementations=6e4d118a selected=5b8874f5 authoritative_metric_id=c234f9d6 milestones_sentence=3efa02f7 -->
+<!-- esoi-base: name=06ade322 approach=8429cc4d purpose=146055f5 description=243f80ac out_of_scope=d85eda5a measures_of_success=fba44a05 milestones=0904551b limitations=93ac9e11 knowledge=d249cf1a parameters=4c3b368a inputs=315e9ace outputs=72c5de1d effects=92d46394 usage_notes=641da216 application_question=0f03fcde problem_ids=8ee73612 ideal_ids=55edc935 metric_ids=c234f9d6 interface_name=2d892954 implementations=6e4d118a selected=5b8874f5 authoritative_metric_id=c234f9d6 milestones_sentence=3efa02f7 specializes=29492f16 -->
 
 > Chosen now: [Ideals-Derived Priorities with Certainty by Stage](#measurement-philosophyideals-derived-priorities) (it is the one selected).
 
@@ -89,6 +89,8 @@
 
 **Authoritative metric id:** [metric-measurement-philosophy](#metric-for-set-measure-priorities-from-ideals)
 
+**Specializes:** evolve-philosophy
+
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
@@ -156,7 +158,7 @@
 
 ### Metric for Set measure priorities from ideals
 
-<!-- esoi-base: purpose=ab3d3501 cascading_conditionals=4bb71f71 formula=702936b7 expiration=461cc20d solution_ids=f7a8c37e measuring_solution_ids=cd4c6f6b parameters=ab7c2432 parent_metric_ids=a9032c15 run_policy_ids=a8083038 cascading_conditionals_instruction=86aa58b0 cascading_conditionals_pass=3bd55b86 cascading_conditionals_when=dc578192 -->
+<!-- esoi-base: purpose=ab3d3501 cascading_conditionals=4bb71f71 formula=702936b7 expiration=461cc20d solution_ids=f7a8c37e measuring_solution_ids=cd4c6f6b parameters=ab7c2432 parent_metric_ids=a9032c15 run_policy_ids=a8083038 cascading_conditionals_instruction=d65d8578 cascading_conditionals_pass=3bd55b86 cascading_conditionals_when=dc578192 -->
 
 **Metric id:** metric-measurement-philosophy · **Measures:** [measurement-philosophy](#measurement-philosophy)
 
@@ -187,7 +189,7 @@
   - **Pass:** Every correction matches, and more of them than equal priorities for every measure would match.
   - **When:** After one correction matches, and only once the labelled fixture holds thirty real corrections of the owner.
 - hundred-decisions [sample=sample:100 | real=yes | tier=5]
-  - **Instruction:** One hundred decisions across the intents of ESOI, the hub and the Quest AI runner are each judged by their intent owner, a person, as the priorities they would have chosen. The hundred include at least one for each kind of decision (a selection, a rating, a weight) and each level of stakes (low, medium, high), and more for the common ones.
+  - **Instruction:** One hundred decisions across the intents of ESOI and two projects that apply it are each judged by their intent owner, a person, as the priorities they would have chosen. The hundred include at least one for each kind of decision (a selection, a rating, a weight) and each level of stakes (low, medium, high), and more for the common ones.
   - **Pass:** Gap: no bar for this tier is decided by Weighing yet, so none is stated; the share of matching decisions is recorded.
   - **When:** After thirty corrections match.
 - three-hundred-decisions [sample=sample:300 | real=yes | tier=6]

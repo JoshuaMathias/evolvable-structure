@@ -11,7 +11,7 @@ from esoi.structure.interface import Structuring
 from esoi.structure.intent_registry import intents
 from esoi.ui.the_steps.interface import TheSteps
 from esoi.understanding.interface import Understanding
-from esoi.runtime.interface import RuntimeServing
+from esoi.runtime.interface import review_runtime
 
 
 # The four statements that make ESOI the root structure of an intent (the rating of Application effort, tiers 2 and 3), each with the
@@ -90,6 +90,17 @@ def root_structure(project: str, parts: Mapping[str, Any]) -> Dict[str, Any]:
     return {"statements": out, "form": form}
 
 
+def step_and_intent(priority: Dict[str, Any]) -> Dict[str, Any]:
+    """The two outputs the solution declares, from the next priority: ``next_step`` in plain words with its command, and the ``intent`` it belongs to."""
+    if not priority or priority.get("error"):
+        return {"next_step": {}, "intent": ""}
+    from esoi.optimization.keep_metric_record import next_step
+    act = priority.get("act") or {}
+    intent = str(act.get("intent") or priority.get("intent") or "")
+    step = next_step.step_of(priority, str(priority.get("solution_id") or intent), True)
+    return {"next_step": {"says": step.says, "command": step.command}, "intent": intent}
+
+
 @solution("apply-framework", kind="evaluate", entry="review", example=".")
 @runtime_checkable
 class ApplyingEsoi(Protocol):
@@ -104,16 +115,16 @@ class EsoiUserInterface:
     """Standards, then Understanding, then Structure, then Optimization, then Runtime, each called through its entry."""
 
     def __init__(self, standards: Lazy[Standards], understanding: Lazy[Understanding], structure: Lazy[Structuring], optimization: Lazy[Optimizing],
-                 runtime: Lazy[RuntimeServing], steps: Lazy[TheSteps]):
+                 steps: Lazy[TheSteps]):
         self.steps = steps
-        self.standards, self.understanding, self.structure, self.optimization, self.runtime = standards, understanding, structure, optimization, runtime
+        self.standards, self.understanding, self.structure, self.optimization = standards, understanding, structure, optimization
 
     def review(self, project: str) -> Dict[str, Any]:
         with intents.session():    # the specification folders are found once for the whole review
             parts = {"standards": self.standards.review(project), "understanding": self.understanding.review(project), "structure": self.structure.review(project),
-                     "optimization": self.optimization.review(project), "runtime": self.runtime.review(),
+                     "optimization": self.optimization.review(project), "runtime": review_runtime(),
                      "ui": {"the-steps": self.steps.describe(project)}}
-            return {**parts, "root_structure": root_structure(project, parts)}
+            return {**parts, "root_structure": root_structure(project, parts), **step_and_intent(parts["structure"]["next_priority"])}
 
 
 @implementation("apply-framework", "documents-only")
@@ -125,4 +136,7 @@ class DocumentsOnly:
 
     def review(self, project: str) -> Dict[str, Any]:
         parts = {"understanding": self.understanding.review(project)}
-        return {**parts, "root_structure": root_structure(project, parts)}
+        from esoi.optimization.keep_metric_record.next_milestone import next_priority
+        from pathlib import Path
+        from esoi.structure.intent_registry.config import load
+        return {**parts, "root_structure": root_structure(project, parts), **step_and_intent(next_priority(load(Path(project))))}

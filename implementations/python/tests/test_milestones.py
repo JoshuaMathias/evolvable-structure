@@ -8,7 +8,7 @@ from conftest import fill_top_intent  # noqa: F401  (the cfg fixture fills the t
 from esoi.optimization.keep_metric_record import next_milestone
 from esoi.structure.intent_registry import edges, milestone_migration as migration, milestone_work, milestones, registry, rowedit
 from esoi.structure.intent_registry.milestones import MetricRef, Milestone
-from esoi.structure.intent_registry.tables import read_csv
+from esoi.structure.intent_registry.tables import read_csv, write_csv
 from esoi.structure.structure_check import check
 from esoi.understanding.readable_specs import spec_fields as rf
 from esoi.understanding.remote_copy_sync import remote_values
@@ -63,8 +63,8 @@ def test_a_page_shows_each_milestone_and_a_person_s_edit_reaches_the_file_and_th
     put(cfg)
     sync.sync(cfg, lambda: registry.load(cfg), "write", say=SAY)
     page = (cfg.structure / "SPECS.md").read_text(encoding="utf-8")
-    assert "- second [metric=purpose-met@tier-final | target=2027-02-01T09:30]\n  - **Sentence**: People confirm it." in page
-    assert "  - **End condition**: When the product ends." in page
+    assert "- second [metric=purpose-met@tier-final | target=2027-02-01T09:30]\n  - **Sentence:** People confirm it." in page
+    assert "  - **End condition:** When the product ends." in page
     assert sync.problems_of(sync.plans(cfg, registry.load(cfg)), cfg) == []   # reads back without a change
     path = cfg.structure / "SPECS.md"
     path.write_text(page.replace("People confirm it.", "People confirm it, in their words.").replace("- third\n", "- third [target=2027-03-01]\n"), encoding="utf-8")
@@ -72,7 +72,7 @@ def test_a_page_shows_each_milestone_and_a_person_s_edit_reaches_the_file_and_th
     row = next(r for r in read_csv(cfg.structure / "solutions.csv") if r["solution_id"] == "project-purpose")
     assert edges.read(row["milestones_sentence"])["second"] == "People confirm it, in their words."
     assert row["milestones"].endswith("third [target=2027-03-01]") and "milestones" in row["human_written_fields"].split(";")
-    assert "**Milestones [human]**" in commands.document(cfg, "project-purpose")
+    assert "**Milestones [human]:**" in commands.document(cfg, "project-purpose")
 
 
 def test_an_ai_may_translate_and_date_but_not_reword_a_persons_milestones(cfg):
@@ -91,7 +91,13 @@ def test_an_ai_may_translate_and_date_but_not_reword_a_persons_milestones(cfg):
 def test_the_check_reads_the_list_and_each_metric_and_tier_it_names(cfg):
     put(cfg)
     lines = [line for line in check.check(cfg) if line.startswith("S66")]
-    assert lines == []   # purpose-met is a metric of the solution, with no cascade to hold a tier against
+    assert len(lines) == 2 and "purpose-met has no tier 2" in lines[0]   # its cascade has a first tier only
+    metrics = read_csv(cfg.structure / "metrics.csv")
+    for row in metrics:
+        if row["metric_id"] == "purpose-met":
+            row["cascading_conditionals"] = "whole [sample=full | real=no | gate=all-pass | tier=2] > people [sample=full | real=yes | gate=all-pass | tier=final]"
+    write_csv(cfg.structure / "metrics.csv", list(metrics[0]), metrics)
+    assert [line for line in check.check(cfg) if line.startswith("S66")] == []
     put(cfg, cell="first [metric=nope@tier-1] > first", words={"sentence": {"first": "x"}})
     text = "\n".join(check.check(cfg))
     assert "S66" in text and "used twice" in text
@@ -365,7 +371,12 @@ def test_choose_intent_lists_candidates_and_a_subfolder_intent_is_not_parentless
         assert add_intent.run_cli(cfg, name, "A vision.", "", None, True, say=out.append) == 0
     result = []
     assert next_milestone.run_cli(cfg, "", True, say=result.append) == 0
-    assert json.loads(result[0])["act"]["kind"] == "specify-first-type"   # subfolder intents are not parent-less: the top intent continues
+    act = json.loads(result[0])["act"]   # nothing connects the three yet, so what comes first is asked before anything is written for one of them
+    assert act["kind"] == "choose-intent" and [c["id"] for c in act["candidates"]] == ["my-life", "body", "work"] and "others wait on" in act["question"]
+    (tmp_path / "esoi" / "problems.csv").write_text("problem_id,intent_id,name,description\np1,my-life,A,B\n", encoding="utf-8")
+    result.clear()
+    assert next_milestone.run_cli(cfg, "", True, say=result.append) == 0
+    assert json.loads(result[0])["act"]["kind"] == "specify-next-type"   # one that has begun goes on: subfolder intents are not parent-less
     assert any("placed in the folder of my-life, implements nothing yet" in line for line in out)
     act = next_milestone.choose_intent_act(registry.load(cfg), [SimpleNamespace(intent_id="a", row={"name": ""}), SimpleNamespace(intent_id="b", row={"name": "B"})])
     assert act["kind"] == "choose-intent" and act["candidates"] == [{"id": "a", "name": "(unnamed)"}, {"id": "b", "name": "B"}] and "Which of these is this about, or is it something new?" in act["text"]
@@ -381,7 +392,7 @@ def test_a_partly_specified_intent_asks_for_the_first_type_it_lacks(tmp_path):
     result = []
     assert next_milestone.run_cli(cfg, "my-life", True, say=result.append) == 0
     act = json.loads(result[0])["act"]
-    assert act["kind"] == "specify-field" and act["spec_id"] == "p1"   # the problem is incomplete: its missing fields come before the next type
+    assert act["kind"] == "specify-next-type" and act["parameters"]["specification_type"] == "ideals"   # one line of each type first: the problem's other fields can wait
 
 
 def test_intent_add_options_id_fallback_if_missing_under(tmp_path):
@@ -587,7 +598,8 @@ def test_the_default_finder_the_metric_writer_and_the_loop_complete_act(tmp_path
     act = specify_acts.form_metric_act(cfg, None, row)
     assert act["kind"] == "form-metric" and act["dry_run"].endswith("--solution mulch-the-beds") and "formula" in act["fills_next"]
     specs_edit.add(cfg, "garden", "metric", "Share of clear beds", "person", True, solution="mulch-the-beds")
-    assert (tmp_path / "evaluation" / "components" / "mulch_the_beds" / "cases.csv").read_text(encoding="utf-8") == "id,area,scenario,expected,heldout\n"
+    assert not (tmp_path / "evaluation").exists()   # no program measures it, so no code is scaffolded: how each try went is noted by hand
+    assert read_csv(tmp_path / "esoi" / "metrics.csv")[0]["command"].startswith("esoi attest mulch-the-beds ")
     assert read_csv(tmp_path / "esoi" / "solutions.csv")[0]["metric_ids"] == "metric-share-of-clear-beds"
     garden = next(i for i in intents.discover(cfg) if i.intent_id == "garden")
     assert specify_acts.specify_field_act(cfg, garden)["spec_kind"] in ("solution", "metric")

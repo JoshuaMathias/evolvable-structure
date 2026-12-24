@@ -1,15 +1,16 @@
-"""``esoi init``: write a small repository as a starting point, passing every rule except the two cells only you can write.
+"""``esoi init``: write a small repository as a starting point: a working example, and the words only you can write left empty.
 
 The example is a top intent holding three solutions: ``project-purpose``, the single solution at the top whose
 implementation builds on the other two; ``project-structure``, the evolvable structure the project applies, whose
 implementation uses esoi (``@esoi/structure-check`` names a solution of another project); and a stand-in for the
-project's own work, ``greet-a-person``, declared in code (``@solution`` on the interface, ``@implementation`` on the
-package function: calling ``greet`` runs the one the specifications select) with a shouting baseline, one ideal, one problem, a metric (``esoi run greet_a_person --impl live``), the component rows that own every file and a
-recorded run.
+project's own work, ``greet-a-person``, declared in code (``@solution`` on the interface, ``@implementation`` on each of its
+two implementations, ``plain`` and ``greet``: calling the interface runs the one the specifications select), one ideal, one
+problem, a metric and the component rows that own every file. Nothing is measured yet, so the results log is empty; ``plain``
+is selected and fails some of the cases, so measuring both and promoting the winner visibly changes what a call answers.
 
 The top intent is why your project exists, in your own words, and the top solution is how it is carried out, so
-``intent.csv`` and the ``project-purpose`` specifications are written empty and ``esoi check`` reports them until you fill
-them; nothing is filled with text about ESOI. There is no sub-intent: one needs an opportunity that a person names.
+``intent.csv`` and the ``project-purpose`` specifications are written empty and ``esoi check`` counts them as still to write
+until you fill them (with ``--strict`` it fails on them); nothing is filled with text about ESOI. There is no sub-intent: one needs an opportunity that a person names.
 Rename the parts, replace the example text with your own, and keep running ``esoi check``.
 
 The specifications carry every field of the shipped intent template. A field the template has that this module has no
@@ -22,10 +23,10 @@ import re
 from pathlib import Path
 from typing import Dict, List
 
+from esoi.optimization.measurement_harness.record_result import RESULT_COLUMNS
 from esoi.structure.structure_check.interface import write_docs
-from esoi.optimization.leaderboard import case_identity
 from esoi.structure.intent_registry.template_sync.interface import bundled_stamp, template_version
-from esoi.structure.intent_registry.config import DEFAULT_STRUCTURE_DIR, Config, from_mapping
+from esoi.structure.intent_registry.config import DEFAULT_STRUCTURE_DIR, from_mapping, load
 from esoi.structure.intent_registry.fields import format_tags
 from esoi.structure.intent_registry.specs import FILES, TEMPLATE_DATA, fields, load_template
 from esoi.structure.intent_registry.tables import render_csv
@@ -47,7 +48,7 @@ SAMPLE: Dict[str, Dict[str, str]] = {
         "state_description": "Anyone reading a greeting sees their name, spelled as given, in the same warm form.",
         "hints_of_measurement": "Every sample name comes back inside the greeting, and the form never varies."},
     "solution": {
-        "name": "Greeting function",
+        "name": "Greet a person",
         "description": "Gives every greeting the same standard form, so a person always sees their own name in it.",
         "purpose": "Greet one person by name in plain text.",
         "approach": "Format the given name into the house greeting.",
@@ -92,12 +93,10 @@ MEASURING = {
         "application_question": "Which solutions does the structure build on, and which run counts as their recorded run?"},
 }
 IMPLEMENTATIONS = {
-    "greet": ("Package function", "Formats the name into the standard greeting.", "Simple and matches the house style.",
-              "Only one language."),
-    "live": ("Live arm", "Calls the package function through the harness so the measured code is the shipped code.",
-             "Measures what ships.", "Adds nothing of its own."),
-    "shout": ("Shouting baseline", "Upper-cases the whole greeting, a floor someone might plausibly ship.",
-              "Trivial to write.", "Breaks the standard form."),
+    "plain": ("Name as typed", "Puts the name into the greeting exactly as it was typed.", "The simplest thing that could work.",
+              "A name typed in small letters or with stray spaces is greeted that way."),
+    "greet": ("Tidied name", "Tidies the name first: no stray spaces, and a capital letter for a name typed in small letters.",
+              "Right for a name typed in a hurry.", "Changes a name whose owner writes it in small letters."),
 }
 # The top intent is why THIS project exists, in its own words, so the scaffold leaves it empty: `esoi check` reports the
 # name and the vision statement until the project fills them. The sample below is a stand-in project (greetings) only to
@@ -119,7 +118,7 @@ STRUCTURE = {
         "state_description": "Opening any specification, you can follow it up to the project's purpose.",
         "hints_of_measurement": "Every solution is reached from the top solution, through the solutions its implementation builds on."},
     "solution": {
-        "name": "Project structure",
+        "name": "Check the project structure",
         "description": "Keeps the project's intent, alternatives and measurements in one checked place.",
         "purpose": "Record the project's intent, measure alternatives and select the best by metric.",
         "approach": "Build on the esoi solutions and hold whatever is specific to this project beside them.",
@@ -171,10 +170,17 @@ def greet(name: str) -> str:
     """Greet one person by name in plain text."""
 
 
+@implementation("greet-a-person", "plain")
+def plain(name: str) -> str:
+    """The simplest way: the name exactly as it was typed."""
+    return f"Hello, {name}!"
+
+
 @implementation("greet-a-person", "greet")
 def standard_greeting(name: str) -> str:
-    """The standard greeting. The project default is the solution's `selected` in the specifications, not a copy here."""
-    return f"Hello, {name}!"
+    """Tidy the name first: no stray spaces, and a capital letter for a name typed in small letters."""
+    words = [word.capitalize() if name.islower() else word for word in name.split()]
+    return f"Hello, {' '.join(words)}!"
 '''
 INIT = '''"""{package}: replace this docstring with what the package is for."""
 from pathlib import Path
@@ -204,25 +210,11 @@ from esoi import expect
 def score_case(fn, case):
     return expect.score_kind_case(fn, case)
 '''
-LIVE = '''"""CURRENT: the live greeting function, called through the harness."""
-from {package}.greet import greet
-
-
-def build(meter):
-    def run(kind, args):
-        return {{"text": greet(args["name"])}}
-    return run
-'''
-SHOUT = '''"""ALTERNATIVE: shouts the greeting in capitals, a rival the live function is measured against."""
-
-
-def build(meter):
-    def run(kind, args):
-        return {"text": f"HELLO, {args['name'].upper()}!"}
-    return run
-'''
-CASES = ('[{"id": "G-1", "kind": "greet", "area": "form", "args": {"name": "Ada"}, "expect": {"max_len": 20}},\n'
-         ' {"id": "G-2", "kind": "greet", "area": "form", "args": {"name": "Grace"}, "expect": {"eq": {"text": "Hello, Grace!"}}}]\n')
+CASES = ('[{"id": "G-1", "kind": "greet", "area": "as typed", "args": {"name": "Ada"}, "expect": {"eq": {"text": "Hello, Ada!"}}},\n'
+         ' {"id": "G-2", "kind": "greet", "area": "as typed", "args": {"name": "Ludwig van Beethoven"}, "expect": {"eq": {"text": "Hello, Ludwig van Beethoven!"}}},\n'
+         ' {"id": "G-3", "kind": "greet", "area": "in a hurry", "args": {"name": "grace"}, "expect": {"eq": {"text": "Hello, Grace!"}}},\n'
+         ' {"id": "G-4", "kind": "greet", "area": "in a hurry", "args": {"name": "  Alan "}, "expect": {"eq": {"text": "Hello, Alan!"}}},\n'
+         ' {"id": "G-5", "kind": "greet", "area": "in a hurry", "args": {"name": "mary jackson"}, "expect": {"eq": {"text": "Hello, Mary Jackson!"}}}]\n')
 TEST = '''"""Pins the example greeting."""
 from {package}.greet import greet
 
@@ -230,8 +222,6 @@ from {package}.greet import greet
 def test_greet_uses_the_name():
     assert greet("Ada") == "Hello, Ada!"
 '''
-RESULT_COLUMNS = ["date", "component", "impl", "cases", "passed", "dev", "heldout", "model_calls", "tokens_in",
-                  "tokens_out", "cost_usd", "seconds", "git_sha", "cases_sha", "model", "details"]
 
 
 def python_name(text: str) -> str:
@@ -247,9 +237,7 @@ def record(entity: str, template, sample: Dict[str, str], **fixed: str) -> Dict[
 
 def files_for(package: str, template) -> Dict[str, str]:
     """Every file of the example repository, by relative path."""
-    greet_paths = [f"{package}/greet.py", f"evaluation/components/{COMPONENT}/impls/live.py",
-                   f"evaluation/components/{COMPONENT}/impls/shout.py"]
-    command = f"esoi run {COMPONENT} --impl live"
+    command = "; ".join(f"esoi run {COMPONENT} --impl {name}" for name in IMPLEMENTATIONS)
     structure = DEFAULT_STRUCTURE_DIR
 
     def sol_cols(extra: List[str]) -> List[str]:
@@ -257,10 +245,10 @@ def files_for(package: str, template) -> Dict[str, str]:
 
     solution = record("solution", template, SAMPLE["solution"], solution_id=SOLUTION, problem_ids="greeting-by-hand",
                       ideal_ids="consistent-greeting", metric_ids="greeting-pass-rate", interface_name="greet",
-                      implementations=";".join(greet_paths), selected=greet_paths[0])
+                      implementations=";".join(IMPLEMENTATIONS), selected=next(iter(IMPLEMENTATIONS)), specializes="@esoi/evolve-python-code")
     structure_solution = record("solution", template, STRUCTURE["solution"], solution_id="project-structure",
                                 problem_ids="purpose-unrecorded", ideal_ids="explicit-purpose", metric_ids="structure-coverage",
-                                implementations="esoi-specs", selected="esoi-specs")
+                                implementations="esoi-specs", selected="esoi-specs", specializes="@esoi/evolve-way-of-working")
     # A metric is carried out by a solution: its name, purpose and limitations are the measuring solution's (the template's metric note), the metric keeps the rest.
     def measuring_solution(metric_id: str, measured: str, sample: Dict[str, str]) -> Dict[str, str]:
         mid = "measure-" + metric_id
@@ -269,19 +257,17 @@ def files_for(package: str, template) -> Dict[str, str]:
                                               "description": words["description"], "approach": words["approach"],
                                               "measures_of_success": words["measures_of_success"], "milestones": words["milestone"],
                                               "application_question": words["application_question"]},
-                      solution_id=mid, milestones_sentence=json.dumps({words["milestone"]: words["sentence"]}))
+                      solution_id=mid, specializes="@esoi/measure-by-perspective", milestones_sentence=json.dumps({words["milestone"]: words["sentence"]}))
 
     measuring_rows = [measuring_solution("greeting-pass-rate", SOLUTION, SAMPLE["metric"]), measuring_solution("structure-coverage", "project-structure", STRUCTURE["metric"])]
     # The single solution at the top: why the project exists is the project's own, so every cell is left for it to write
     # and `esoi check` reports each one. Its implementation builds on the project's other solutions.
     purpose_solution = record("solution", template, {}, solution_id=PURPOSE, implementations="the-project;by-hand",
-                              selected="the-project", interface_name="purpose")
+                              selected="the-project", interface_name="purpose", specializes="@esoi/evolve-without-breaking-dependents")
     impl_rows = []
-    for path in greet_paths:
-        stem = path.rsplit("/", 1)[-1][:-3]
-        name, description, advantages, disadvantages = IMPLEMENTATIONS[stem]
+    for ident, (name, description, advantages, disadvantages) in IMPLEMENTATIONS.items():
         impl_rows.append(record("implementation", template, dict(name=name, description=description, advantages=advantages,
-                                disadvantages=disadvantages), implementation_id=f"{SOLUTION}:{stem}", solution_id=SOLUTION, artifacts=path))
+                                disadvantages=disadvantages), implementation_id=f"{SOLUTION}:{ident}", solution_id=SOLUTION, artifacts=f"{package}/greet.py"))
     impl_rows.append(record("implementation", template, dict(name="Specifications and checks with esoi", description="The project's intent specifications, checked and selected by metric with esoi, plus the solutions of this project.",
                                                              advantages="Reuses the generic esoi solutions instead of building them again.",
                                                              disadvantages="Depends on esoi; no rival has been compared yet.", artifacts="The intent specifications of this project and the checks that read them"),
@@ -307,7 +293,7 @@ def files_for(package: str, template) -> Dict[str, str]:
         [record("ideal", template, SAMPLE["ideal"], ideal_id="consistent-greeting", problem_ids="greeting-by-hand"),
          record("ideal", template, STRUCTURE["ideal"], ideal_id="explicit-purpose", problem_ids="purpose-unrecorded")])
     out[f"{structure}/solutions.csv"] = render_csv(
-        sol_cols(["problem_ids", "ideal_ids", "metric_ids", "interface_name", "implementations", "selected",
+        sol_cols(["problem_ids", "ideal_ids", "metric_ids", "interface_name", "implementations", "selected", "specializes",
                   "authoritative_metric_id", "parent_problem_ids", "parent_ideal_ids", "milestones_sentence"]),
         [solution, structure_solution, purpose_solution] + measuring_rows)
     out[f"{structure}/implementations.csv"] = render_csv(
@@ -334,6 +320,11 @@ def files_for(package: str, template) -> Dict[str, str]:
          for c in components])
     out[f"{structure}/waivers.csv"] = render_csv(["rule", "path", "reason"], [])
     out[f"{structure}/esoi_template.csv"] = TEMPLATE_DATA.read_text(encoding="utf-8")
+    out[f"{structure}/standards/tags.csv"] = render_csv(["tag", "mitigates", "meaning", "keywords", "applies_when", "settings", "measuring_solution_ids"], [
+        {"tag": "text", "mitigates": "greeting-by-hand", "meaning": "Risk of a greeting that gets a name wrong because it was written by hand", "keywords": "greeting;greet;name",
+         "applies_when": f"{package}/greet.py", "measuring_solution_ids": "measure-greeting-pass-rate"},
+        {"tag": "records", "mitigates": "purpose-unrecorded", "meaning": "Risk of work that serves no purpose because the purpose is not written where the work is done",
+         "keywords": "purpose;intent;specification", "applies_when": f"{structure}/*.csv", "measuring_solution_ids": "measure-structure-coverage"}])
     out["esoi.toml"] = CONFIG.format(package=package, version=max(template_version(bundled_stamp()), 1))
     out[".gitignore"] = "__pycache__/\n.esoi_cache/\n"
     out[f"{package}/__init__.py"] = INIT.format(package=package)
@@ -344,17 +335,8 @@ def files_for(package: str, template) -> Dict[str, str]:
     out[f"{base}/__init__.py"] = ""
     out[f"{base}/score.py"] = SCORE
     out[f"{base}/cases.json"] = CASES
-    out[f"{base}/impls/__init__.py"] = ""
-    out[f"{base}/impls/live.py"] = LIVE.format(package=package)
-    out[f"{base}/impls/shout.py"] = SHOUT
+    out["evaluation/components/results.csv"] = render_csv(RESULT_COLUMNS, [])   # nothing has run yet, so nothing is recorded
     return out
-
-
-def result_rows(root: Path) -> str:
-    sha = case_identity.cases_digest(COMPONENT, root / "evaluation" / "components")
-    base = dict(date="2026-01-01", component=COMPONENT, heldout="0/0", model_calls="0", tokens_in="0", tokens_out="0",
-                cost_usd="0.0", seconds="0.0", git_sha="scaffold", cases_sha=sha, model="none", details="", cases="2")
-    return render_csv(RESULT_COLUMNS, [dict(base, impl="live", passed="2", dev="2/2"), dict(base, impl="shout", passed="1", dev="1/2")])
 
 
 BARE_CONFIG = """# esoi configuration for a project that is not software: its intents and specifications, and no code. Every key is optional.
@@ -376,6 +358,7 @@ def init_bare(root: Path, force: bool = False, say=print) -> List[str]:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8")
         written.append(rel)
+    write_docs(load(root), say=lambda text: None)   # the pages that show the specifications, so a new project starts in step with them
     say(f"wrote {len(written)} file(s) under {root}")
     return written
 
@@ -396,10 +379,6 @@ def init(root: Path, package: str = "", force: bool = False, say=print) -> List[
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8")
         written.append(rel)
-    results = root / "evaluation" / "components" / "results.csv"
-    if not results.exists() or force:
-        results.write_text(result_rows(root), encoding="utf-8")
-        written.append("evaluation/components/results.csv")
     config = from_mapping({"package": package, "layers": ["core"], "structure_dir": DEFAULT_STRUCTURE_DIR}, root)
     write_docs(config, say=lambda text: None)
     for rel in skipped:

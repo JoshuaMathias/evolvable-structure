@@ -13,9 +13,11 @@ from esoi.understanding.readable_specs.readme_view import FILE, View, link, one_
 
 
 def entry_line(d: definitions.Definition, here: str, origin_name: str = "", origin_link: str = "") -> str:
-    """One term as a bullet: ``**Term** ([defined in Intent name](link)): definition``; a term the intent here defines has no origin."""
+    """One term as a bullet: ``**Term** ([defined in Intent name](link)): intended meaning``, with its external definition and references beneath; a term the intent here
+    defines has no origin."""
     where = f" ([defined in {origin_name or d.intent_id}]({origin_link}))" if d.intent_id != here and origin_link else ""
-    return f"- **{d.term}**{where}: {one_line(d.text)}"
+    beneath = ([f"  - External definition: {d.external_definition}"] if d.external_definition else []) + [f"  - Reference: {r}" for r in d.references]
+    return "\n".join([f"- **{d.term}**{where}: {one_line(d.intended_meaning)}", *beneath])
 
 
 def lines(view: View, from_folder: Path, intent_id: str, level: str = "##") -> List[str]:

@@ -1,4 +1,4 @@
-"""The latest-interaction record: what ESOI offered a person last, and what became of it. ESOI is not a chatbot: it owns the schema and the interface; a caller (a chat, QAR, a UI) owns the
+"""The latest-interaction record: what ESOI offered a person last, and what became of it. ESOI is not a chatbot: it owns the schema and the interface; a caller (a chat, an agent runner, a UI) owns the
 conversation and the words, and decides who the person is. The person is an OPAQUE KEY the caller supplies; ESOI never resolves identity and writes no real name.
 
 Schema, one record per person key: ``{"person", "revision", "focus", "acts": [{"id", "scope", "act", "spec_digest", "status", "offered", "reoffer_at", "answered_by", "answer", "answered"}]}``.
@@ -20,6 +20,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 from esoi.structure.intent_registry.config import Config
+from esoi.structure.intent_registry.lifecycle.lifecycle import not_theirs
 
 KEY = re.compile(r"^[A-Za-z0-9_.-]+( [A-Za-z0-9_.-]+)*$")   # a name with single spaces is a key too (the file is named after it); no path characters
 OWNER_ONLY_CHOICES = {"another-implementation", "accept", "ask-owner", "continue", "stop", "accept-risk", "override", "override-selection"}   # the choices that are the owner's to make (see next_milestone.OWNER_ONLY)
@@ -186,7 +187,7 @@ def reply(config: Config, person: str, ident: str, choice: str, answer: str = ""
                         scope = other.get("scope", "")
                         break
             held, listed = owners_for(config, scope)
-            if not listed or person not in listed:
+            if (not listed or person not in listed) and not (listed and choice == "override-selection" and not not_theirs(config, held, person)):
                 say(f"esoi: that choice is the owner's: {', '.join(listed) or 'the owner of ' + (scope or 'the intent')} (owner only); {person} may answer the other choices of the act")
                 return 2
         if entry is None:
@@ -214,7 +215,7 @@ def reply(config: Config, person: str, ident: str, choice: str, answer: str = ""
     picked = next((c for c in act.get("choices", []) if isinstance(c, dict) and c.get("id") == choice), {})
     if picked.get("owner_only") and not as_ai:   # a choice only the owner makes: a stand-in or anyone else is refused, with the owner named
         held, listed = owners_for(config, act.get("intent") or "", entry["scope"], act.get("solution") or "")
-        if listed and person not in listed:
+        if listed and person not in listed and not (choice == "override-selection" and not not_theirs(config, held, person)):
             say(f"esoi: that choice is the owner's: {', '.join(listed)} (owner only); {person} may answer the other choices of the act")
             return 2
     if entry["spec_digest"] != spec_digest(config, entry["scope"]):   # what was offered may no longer be right: do not apply it, offer it again

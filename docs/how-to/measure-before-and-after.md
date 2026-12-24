@@ -13,17 +13,22 @@ one is an argument.
 | `esoi.optimization.keep_metric_record.metric_results` | One row of the record, the ledger that keeps rows per run, and the rules that fold them into what a consumer shows |
 | `esoi.optimization.keep_metric_record.iteration` | `MetricIteration`: the three above, wired for one piece of work |
 
-The examples below are run by a test, so they stay true. The first block makes a small repository with specifications to read.
+The examples below are run by a test, so they stay true. The first block makes a small repository with specifications to read, and
+records one run in it, since a new project holds no result.
 
 ```python
 import os
+import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
 from esoi import scaffold
 
 root = Path(tempfile.mkdtemp()) / "demo"
-scaffold.init(root, "demo_pkg", say=lambda text: None)   # a repository with ESOI specifications and one recorded run
+scaffold.init(root, "demo_pkg", say=lambda text: None)   # a repository with ESOI specifications
+run = [sys.executable, "-P", "-m", "esoi", "run", "greet_a_person", "--impl", "plain", "--record"]
+subprocess.run(run, cwd=root, check=True, capture_output=True)   # a recorded run: 2 of 5 cases pass
 request = "make the greeting function greet a person by name in the standard form"
 ```
 
@@ -56,7 +61,7 @@ from esoi.optimization.keep_metric_record.metric_meter import AFTER, BEFORE, met
 meters = meters_from_names("recorded_row,offline_arm", environ=os.environ)
 before = read_value(meters, found, str(root), when=BEFORE, budget_seconds=30)
 print(before.value, before.meter)
-# 1.0 recorded_row
+# 0.4 recorded_row
 ```
 
 Two meters ship. `recorded_row` reads the latest row of the repository's results log, and only while that row is current; it can
@@ -79,12 +84,14 @@ from esoi.optimization.keep_metric_record.metric_results import SOURCE_RECORDED,
 ledger = FileMetricLedger(str(root / "ledger"))
 work = MetricIteration(ledger, "run-1", source=RepoSliceSource(), meters=meters, request=request, working_dir=str(root))
 block = work.begin()          # reads the metric BEFORE and returns the NEXT PRIORITY block for the brief
-# ... the work happens; the worker may add its own rows to the same ledger under the same run id ...
+code = root / "demo_pkg" / "greet.py"   # the work: the greeting tidies the name it is given
+code.write_text(code.read_text().replace('return f"Hello, {name}!"', 'return standard_greeting(name)'))
+# the worker may add its own rows to the same ledger under the same run id
 ledger.record(MetricResult(source=SOURCE_RECORDED, run_id="run-1", metric_id=found.metric_id,
-                          name=found.metric_name, before=1.0, after=1.0))
+                          name=found.metric_name, before=0.4, after=1.0))
 done = work.finish()          # reads the metric AFTER and reconciles the rows
 print(render_line([r.to_dict() for r in done.results]))
-# Metric: Greeting pass rate 1 -> 1 (measured); Greeting pass rate 1 -> 1 (recorded)
+# Metric: Greeting pass rate 0.4 -> 1 (measured); Greeting pass rate 0.4 -> 1 (recorded)
 ```
 
 `MetricIteration` has three settings that stand for three ways to run. With no `source` it adds nothing. With a `source` and

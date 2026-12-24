@@ -8,7 +8,7 @@
 
 ### resource-metering
 
-<!-- esoi-base: name=c0b8726c approach=0aa55794 purpose=52f24358 description=2d792e51 out_of_scope=c3e599d3 measures_of_success=36d2a6a1 milestones=d896ed8e limitations=7a0d6fa4 knowledge=53f61299 parameters=8fbf4f93 inputs=07a9c556 outputs=8d46a2c1 application_question=12e03fe0 problem_ids=4ac3ed85 ideal_ids=d27fc6ad metric_ids=093c6887 interface_name=3ff50978 implementations=4919bc37 selected=4919bc37 authoritative_metric_id=093c6887 -->
+<!-- esoi-base: name=c0b8726c approach=0aa55794 purpose=52f24358 description=2d792e51 out_of_scope=c3e599d3 measures_of_success=36d2a6a1 milestones=d896ed8e limitations=7a0d6fa4 knowledge=53f61299 parameters=8fbf4f93 inputs=07a9c556 outputs=8d46a2c1 application_question=12e03fe0 problem_ids=4ac3ed85 ideal_ids=d27fc6ad metric_ids=093c6887 interface_name=3ff50978 implementations=4919bc37 selected=4919bc37 authoritative_metric_id=093c6887 specializes=585c7005 -->
 
 > Chosen now: [Call Meter and Run Cost](#resource-meteringcall-meter-and-run-cost) (it is the one selected).
 
@@ -65,6 +65,8 @@
 
 **Authoritative metric id:** [metric-resource-metering](#metric-for-meter-case-resources)
 
+**Specializes:** measure-by-perspective
+
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Effects, Usage notes, Parent problem ids, Parent ideal ids, Governs metric ids.
@@ -96,13 +98,11 @@
 
 ### Metric for Meter case resources
 
-<!-- esoi-base: purpose=c418932b cascading_conditionals=275d6f14 solution_ids=525be86f measuring_solution_ids=2b88aaea parent_metric_ids=15b06dda cascading_conditionals_instruction=276bd423 -->
+<!-- esoi-base: purpose=c418932b cascading_conditionals=275d6f14 formula=136ba1f4 solution_ids=525be86f measuring_solution_ids=2b88aaea parent_metric_ids=15b06dda cascading_conditionals_instruction=276bd423 -->
 
 **Metric id:** metric-resource-metering · **Measures:** [resource-metering](#resource-metering)
 
-> **Formula:** Per method: a level and reason for validity, reliability and economy on the measurement-quality scale; the weighted number and whether it passes.
-
-**Formula:**
+**Formula:** [(measure-measurement-quality, 1)]
 
 > **Measured by:**
 >

@@ -214,6 +214,7 @@ def ratings_path(config) -> Path:
 
 
 def read_ratings(config) -> List[Dict[str, str]]:
+    """Every rating of an implementation before it was built, oldest first."""
     path = ratings_path(config)
     if not path.exists():
         return []
@@ -231,6 +232,7 @@ def read_ratings(config) -> List[Dict[str, str]]:
 
 
 def metric_row(loaded, metric_id: str) -> Dict[str, str]:
+    """The specification of one metric; an error when there is none."""
     found = next((m for m in loaded.metrics if m.get("metric_id") == metric_id), None)
     if found is None:
         raise ValueError(f"no metric {metric_id!r} in the specifications")

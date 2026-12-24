@@ -1,0 +1,2 @@
+knowledge_id,claim,kind,source,solution_ids,status,status_by,recorded,expiration
+k-risk-tags-1,"Solutions that share a tag are changed together little more often than any two solutions, while solutions linked by an id are changed together far more often, so a tag is not a way to find what a change affects; it earns its place by bringing a standard, a setting or a measuring solution.",evidence,"The change history of this repository and of two that use ESOI, compared by shared tag and by link, 2026-12-23",find-risk-tags;apply-risk-tags,active,,2026-12-23,

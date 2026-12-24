@@ -60,9 +60,9 @@
 
 ### learn-esoi
 
-<!-- esoi-base: name=23a2c39b approach=49d1bf16 purpose=e967a867 description=adf38c6a out_of_scope=da56ad2b measures_of_success=1c9012f2 milestones=0118db74 limitations=b8d7f1b6 knowledge=792d24ec inputs=b907aa22 outputs=9a3f835e effects=7eddb207 usage_notes=507f5a36 application_question=f2b90435 problem_ids=488d36db ideal_ids=9559d5f8 metric_ids=27b03c7b implementations=8bebc5ca selected=9446f4cc parent_problem_ids=ec698463 parent_ideal_ids=c97a8476 authoritative_metric_id=27b03c7b milestones_sentence=1e3368cc -->
+<!-- esoi-base: name=23a2c39b approach=49d1bf16 purpose=e967a867 description=adf38c6a out_of_scope=da56ad2b measures_of_success=1c9012f2 milestones=0118db74 limitations=b8d7f1b6 knowledge=792d24ec inputs=b907aa22 outputs=9a3f835e effects=7eddb207 usage_notes=507f5a36 application_question=f2b90435 problem_ids=488d36db ideal_ids=9559d5f8 metric_ids=27b03c7b implementations=8bebc5ca selected=9446f4cc parent_problem_ids=ec698463 parent_ideal_ids=c97a8476 authoritative_metric_id=27b03c7b milestones_sentence=1e3368cc specializes=5048992d -->
 
-> Chosen now: [Explain Just the Topic From ESOI's Text](#learn-esoiexplain-the-topic) (it is the one selected).
+> Chosen now: [The Topic's Part of ESOI's Text](#learn-esoiexplain-the-topic) (it is the one selected).
 
 **Name:** Learn ESOI
 
@@ -108,10 +108,10 @@
 - [metric-learn-esoi](#metric-for-learn-esoi)
 
 **Implementations:**
-- [explain-the-topic](#learn-esoiexplain-the-topic) (Explain Just the Topic From ESOI's Text)
-- [show-all-templates](#learn-esoishow-all-templates) (Show Every Template Up Front)
+- [explain-the-topic](#learn-esoiexplain-the-topic) (The Topic's Part of ESOI's Text)
+- [show-all-templates](#learn-esoishow-all-templates) (Every Template Up Front)
 
-**Selected:** [explain-the-topic](#learn-esoiexplain-the-topic) (Explain Just the Topic From ESOI's Text)
+**Selected:** [explain-the-topic](#learn-esoiexplain-the-topic) (The Topic's Part of ESOI's Text)
 
 **Parent problem ids:**
 - [prob-no-order-to-follow](../SPECS.md#prob-no-order-to-follow) (No order to follow)
@@ -121,15 +121,17 @@
 
 **Authoritative metric id:** [metric-learn-esoi](#metric-for-learn-esoi)
 
+**Specializes:** evolve-way-of-working
+
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Parameters, Interface name, Governs metric ids.
 
 ### judge-context-sufficiency
 
-<!-- esoi-base: name=2cb09dc8 approach=b90c2acd purpose=7a235795 description=11bab4b6 out_of_scope=475c10e9 measures_of_success=8726cb35 milestones=629884ab parameters=a0fd9ab0 inputs=8465384d outputs=ceefe8e5 effects=5664dc8c application_question=8f66c170 problem_ids=488d36db ideal_ids=9559d5f8 metric_ids=6bcad297 implementations=ce61683a authoritative_metric_id=6bcad297 milestones_sentence=52f2b238 -->
+<!-- esoi-base: name=2cb09dc8 approach=b90c2acd purpose=7a235795 description=11bab4b6 out_of_scope=475c10e9 measures_of_success=8726cb35 milestones=629884ab parameters=a0fd9ab0 inputs=8465384d outputs=ceefe8e5 effects=5664dc8c application_question=8f66c170 problem_ids=488d36db ideal_ids=9559d5f8 metric_ids=6bcad297 implementations=ce61683a authoritative_metric_id=6bcad297 milestones_sentence=52f2b238 specializes=5048992d -->
 
-> Chosen now: [Ask once, then remember](#judge-context-sufficiencyask-then-remember) (it is the one selected).
+> Chosen now: [Remembered First Answer](#judge-context-sufficiencyask-then-remember) (it is the one selected).
 
 **Name:** Judge context sufficiency
 
@@ -175,9 +177,11 @@
 - [metric-judge-context-sufficiency](#metric-for-judge-context-sufficiency)
 
 **Implementations:**
-- [ask-then-remember](#judge-context-sufficiencyask-then-remember) (Ask once, then remember)
+- [ask-then-remember](#judge-context-sufficiencyask-then-remember) (Remembered First Answer)
 
 **Authoritative metric id:** [metric-judge-context-sufficiency](#metric-for-judge-context-sufficiency)
+
+**Specializes:** evolve-way-of-working
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -187,9 +191,9 @@
 
 ### learn-esoi:explain-the-topic
 
-<!-- esoi-base: name=52dbb207 description=592d8f25 advantages=75e3f9f3 disadvantages=36a67751 artifacts=d6a483e1 solution_id=b98c2d17 -->
+<!-- esoi-base: name=4c7ad57c description=592d8f25 advantages=75e3f9f3 disadvantages=36a67751 artifacts=d6a483e1 solution_id=b98c2d17 -->
 
-**Name:** Explain Just the Topic From ESOI's Text
+**Name:** The Topic's Part of ESOI's Text
 
 **Description:** The topic is matched to the passages of ESOI's explanation text and templates that bear on it, and those are condensed into a short explanation of what the topic is, what it is not and what it connects to. It is shown only when the context-sufficiency judge says the person lacks what the topic needs.
 
@@ -206,9 +210,9 @@
 
 ### judge-context-sufficiency:ask-then-remember
 
-<!-- esoi-base: name=39eada11 description=1680b81c advantages=893305c3 disadvantages=9280d6ae artifacts=d7f43684 solution_id=4cdcafbd -->
+<!-- esoi-base: name=440ea664 description=1680b81c advantages=893305c3 disadvantages=9280d6ae artifacts=d7f43684 solution_id=4cdcafbd -->
 
-**Name:** Ask once, then remember
+**Name:** Remembered First Answer
 
 **Description:** `esoi learn TOPIC --person KEY` asks the one question, `--known --apply` records the answer in the person's record, and ESOI_JUDGE (paid unless the caller approves it) replaces the question.
 
@@ -227,9 +231,9 @@
 
 ### learn-esoi:show-all-templates
 
-<!-- esoi-base: name=fcb51ed7 description=8171a3bb advantages=b4bb2830 disadvantages=b681c08b solution_id=b98c2d17 baseline=bf47169d -->
+<!-- esoi-base: name=db5456ee description=8171a3bb advantages=b4bb2830 disadvantages=b681c08b solution_id=b98c2d17 baseline=bf47169d -->
 
-**Name:** Show Every Template Up Front
+**Name:** Every Template Up Front
 
 **Description:** Every specification template and principle is given to the person to read before they begin, whatever topic they are about to apply and whatever they already know.
 

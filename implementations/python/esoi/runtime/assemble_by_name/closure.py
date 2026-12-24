@@ -29,14 +29,13 @@ def closure(assembler: Any, config: Optional[AssemblyConfig] = None, provided: O
             seen.add((sid, one))
             try:
                 target = assembler.load(sid, one)
-                needs = assembler.needs_of(target)
+                needs = assembler.needed(target)    # a Lazy need is built on first use: asked for then, not up front
             except Exception:
                 continue
             members.append(Member(f"{sid}:{one}", target, reason))
             if not every_arm:
-                lazy = assembler.lazy_needs_of(target)
-                for param, need in needs.items():
-                    picked = None if param in lazy else filled_by(need)   # a Lazy need is built on first use: asked for then, not up front
+                for need in needs:
+                    picked = filled_by(need)
                     if picked is not None:
                         visit(need, picked.name, f"needed by {sid}:{one}")
 

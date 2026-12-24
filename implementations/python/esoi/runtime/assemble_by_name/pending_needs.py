@@ -70,10 +70,9 @@ def pending_line(assembler: Any, config: AssemblyConfig, sid: str, arm: str, che
     except Exception as error:
         return f"{sid} ({arm}): cannot be loaded ({error}); install what it needs or pass provided={{{sid!r}: ...}}"
     options = {**config.options.get(sid, {}), **environ_fill(target, config.options.get(sid, {}), config.consumer_environ)}
-    lazy = assembler.lazy_needs_of(target)
     return blocked_line(sid, arm, (environ_lacking(target, config.options.get(sid, {}), config.consumer_environ),
-                                   unmet_requirement_remedy(target, config, sid), missing_arguments(target, needs, options),
-                                   [need for param, need in needs.items() if param not in lazy and not check(need)]))
+                                   unmet_requirement_remedy(target, config, sid), [] if assembler.is_function(sid) else missing_arguments(target, needs, options),
+                                   [need for need in assembler.needed(target) if not check(need)]))
 
 
 def blocked_line(sid: str, arm: str, found: tuple) -> str:

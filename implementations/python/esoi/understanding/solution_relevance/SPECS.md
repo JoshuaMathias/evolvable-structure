@@ -65,7 +65,7 @@
 
 ### solution-relevance
 
-<!-- esoi-base: name=f875fff6 approach=e5218609 purpose=d67e8734 description=8d4a6018 out_of_scope=e4671e26 measures_of_success=85fe4677 milestones=04407aa6 knowledge=f1d9fbbc parameters=c7b8834a inputs=0c80b12b outputs=b384175a effects=903ea500 usage_notes=b966bbc0 application_question=dbbbaa78 problem_ids=477ee40b ideal_ids=d485be77 metric_ids=e8207d39 interface_name=74e97341 implementations=b3f2fef7 selected=43e55c70 authoritative_metric_id=0b22358e ideal_ids_limitations=6d9028b3 milestones_sentence=b3c37dc1 -->
+<!-- esoi-base: name=f875fff6 approach=e5218609 purpose=d67e8734 description=8d4a6018 out_of_scope=e4671e26 measures_of_success=85fe4677 milestones=04407aa6 knowledge=f1d9fbbc parameters=c7b8834a inputs=0c80b12b outputs=b384175a effects=903ea500 usage_notes=b966bbc0 application_question=dbbbaa78 problem_ids=477ee40b ideal_ids=d485be77 metric_ids=e8207d39 interface_name=74e97341 implementations=b3f2fef7 selected=43e55c70 authoritative_metric_id=0b22358e ideal_ids_limitations=6d9028b3 milestones_sentence=b3c37dc1 specializes=06474cab -->
 
 > Chosen now: [Word Matches Weighted by Connections](#solution-relevanceindex_with_links) (it is the one selected and it leads the metric, 53 of 86 cases).
 
@@ -133,6 +133,8 @@
 **Selected:** [index_with_links](#solution-relevanceindex_with_links) (Word Matches Weighted by Connections)
 
 **Authoritative metric id:** [metric-solution-relevance](#metric-for-identify-relevant-solutions)
+
+**Specializes:** evolve-python-code
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -232,13 +234,11 @@
 
 ### Metric for Identify relevant solutions
 
-<!-- esoi-base: purpose=7b305eff cascading_conditionals=c102641e expiration=7dabd088 solution_ids=6b704032 measuring_solution_ids=cd4c6f6b parameters=03539337 command=e03daa36 parent_metric_ids=19500e18 run_policy_ids=a8083038 cascading_conditionals_instruction=1c3eaa43 cascading_conditionals_pass=9c868d07 cascading_conditionals_when=35c27cb4 -->
+<!-- esoi-base: purpose=7b305eff cascading_conditionals=c102641e formula=702936b7 expiration=7dabd088 solution_ids=6b704032 measuring_solution_ids=cd4c6f6b parameters=03539337 command=e03daa36 parent_metric_ids=19500e18 run_policy_ids=a8083038 cascading_conditionals_instruction=1c3eaa43 cascading_conditionals_pass=9c868d07 cascading_conditionals_when=35c27cb4 -->
 
 **Metric id:** metric-solution-relevance · **Measures:** [solution-relevance](#solution-relevance)
 
-> **Formula:** The balanced score of an implementation over all cases: the average over cases of an F-score in which recall weighs four times precision, balanced with cost and time by weights fixed before any imp...
-
-**Formula:**
+**Formula:** [(measurement-harness.Passed share, 1)]
 
 > **Measured by:**
 >

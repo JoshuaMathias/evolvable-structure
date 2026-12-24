@@ -86,8 +86,10 @@ def test_only_and_max_calls(tmp_path):
     score = importlib.import_module("comp_flags.score").score_case
     summary, _ = run_component.run_component("comp_flags", score, ["--impl", "live", "--only", "A"], cfg, lambda text: None)
     assert summary["cases"] == 1
+    fresh = make(tmp_path / "fresh", "comp_budget")   # a case already run is not run again, so the budget is met by cases nothing has run
+    component_folder.prepare_path(fresh)
     with pytest.raises(paid_gating.BudgetExceeded):
-        run_component.run_component("comp_flags", score, ["--impl", "live", "--max-calls", "1"], cfg, lambda text: None)
+        run_component.run_component("comp_budget", importlib.import_module("comp_budget.score").score_case, ["--impl", "live", "--max-calls", "1"], fresh, lambda text: None)
 
 
 def test_run_cli_lists_components_when_the_name_is_wrong(tmp_path):
@@ -106,9 +108,9 @@ def test_stratified_cases_csv_marks_heldout(tmp_path):
     assert [c["heldout"] for c in cases] == [True, False]
 
 
-def test_current_sha_is_empty_outside_git_and_dirty_marks_code(tmp_path):
+def test_current_sha_outside_git_is_a_digest_of_the_code_and_dirty_marks_code(tmp_path):
     cfg = Config(root=tmp_path, package="pkg")
-    assert code_provenance.current_sha(cfg) == ""
+    assert code_provenance.current_sha(cfg).startswith("unversioned:")   # no git here: the code is known by its digest
 
 
 def git(root, *args):
@@ -234,6 +236,21 @@ def paid_repo(repo):
     cases.write_text(cases.read_text() + " ")
     git(repo, "commit", "-q", "-am", "cases changed")
     return cfg
+
+
+def test_a_new_file_git_does_not_hold_yet_marks_the_result_as_uncommitted(repo):
+    cfg = paid_repo(repo)
+    assert not code_provenance.current_sha(cfg, "greet_a_person", "shout").endswith("-dirty")
+    new = cfg.evaluation / "greet_a_person" / "impls" / "whisper.py"
+    new.write_text((new.parent / "shout.py").read_text())
+    assert code_provenance.current_sha(cfg, "greet_a_person", "whisper").endswith("-dirty")   # no commit holds the code that ran
+
+
+def test_a_class_whose_interface_names_an_entry_answers_a_case_through_it():
+    from esoi.optimization.measurement_harness import arm_loading
+    from esoi.optimization.measurement_harness.weighing import interface
+    weigh = arm_loading.answering(interface.StatedPriorities, interface.StatedPriorities)
+    assert weigh.__name__ == "weigh" and arm_loading.answering(len, len) is len   # a function answers as it is
 
 
 def test_rerun_stale_skips_a_paid_arm_unless_asked(repo):

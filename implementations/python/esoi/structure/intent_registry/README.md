@@ -27,16 +27,16 @@ Part of [Structure Tools](../README.md)
 - **Entry call:** `esoi.run("intent-registry", '.')`
 - **Selected implementation:** **[Specifications beside What Is Built](SPECS.md#intent-registrybeside_code):** Each solution's specifications are kept once, in the folder that holds what is built from them; where a solution's implementations are spread over several folders, in the nearest folder that contains them all. The intent names which folders may hold specifications, and all of them are read as one network. A sub-intent is a folder that carries its own intent beside what it builds, so folders within folders show the hierarchy of intents as the work itself is organized. Each such folder gets a generated page that says what it is for.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-hold-intent-specifications-spec-completeness):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** No formula is written yet
+  - **Formula:** [(measurement-harness, 1)]
   - **Measured by:**
     - **[Measure implementations on real cases](../../optimization/measurement_harness/README.md):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
       - **Parameters:** Cases: sample networks of an intent's specifications, each whole or holding exactly one known gap. Pass rule: a network passes when exactly the gap present is reported, and a whole network is reported as whole. Ensures: Ensures a gap in the network an intent registry holds is reported, and a whole network is reported as whole. Limits: It sees that a field is answered and a connection held, not that either is right. A connection that should exist and was never made is not seen. The sample networks hold only the gaps foreseen.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-hold-intent-specifications-navigable-records):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** No formula is written yet
+  - **Formula:** [(measurement-harness, 1)]
   - **Measured by:**
     - **[Measure implementations on real cases](../../optimization/measurement_harness/README.md):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
       - **Parameters:** Cases: an intent's solutions with the two places a person starts from, what is built and the intent's entry, and the number of steps allowed. Pass rule: a solution passes when its specification is found within the steps allowed from both starts and is kept in one place only; arrangements compete on the share passed. Ensures: Ensures anyone working on a part of an intent reaches the specification of that part, and from any specification reaches what fulfills it. Limits: At the offline tier it reads only what an arrangement shows, so whether a person finds a specification sooner, and whether they can tell whose words it holds, are seen only in the tiers where readers look. A specification can be reached and still be wrong.
-- Implemented by: [`esoi/COMPONENTS.md`](../../../../../esoi/COMPONENTS.md), [`esoi/ROOTS.md`](../../../../../esoi/ROOTS.md), [`esoi/components.csv`](../../../../../esoi/components.csv), [`esoi/considerations.csv`](../../../../../esoi/considerations.csv), [`esoi/esoi_template.csv`](../../../../../esoi/esoi_template.csv), [`esoi/metric-run-policy.md`](../../../../../esoi/metric-run-policy.md), [`esoi/network.md`](../../../../../esoi/network.md), [`esoi/roots.csv`](../../../../../esoi/roots.csv) and 140 more
+- Implemented by: [`implementations/python/esoi/structure/intent_registry/add_intent.py`](add_intent.py), [`implementations/python/esoi/structure/intent_registry/artifacts.py`](artifacts.py), [`implementations/python/esoi/structure/intent_registry/authorship.py`](authorship.py), [`implementations/python/esoi/structure/intent_registry/besidecode.py`](besidecode.py), [`implementations/python/esoi/structure/intent_registry/components_edit.py`](components_edit.py), [`implementations/python/esoi/structure/intent_registry/config.py`](config.py), [`implementations/python/esoi/structure/intent_registry/corrections.py`](corrections.py), [`implementations/python/esoi/structure/intent_registry/definitions.py`](definitions.py) and 145 more
 
 ### Top implementations of Hold intent specifications
 
@@ -104,12 +104,19 @@ Each arrow points to a solution that uses the outputs of the one it comes from, 
 
 ```mermaid
 flowchart LR
+    accTitle: How the solutions of structure connect
+    accDescr: 3 solutions and 2 arrows. Each arrow runs from a solution to one that uses what it gives. The list below the diagram says the same in words.
     s0["Hold intent specifications<br/>(intent-registry)"]
     s1["Derive facts from what is built<br/>(specify-from-code)"]
     s2["Follow the specification template<br/>(template-sync)"]
     s1 -->|"unspecified_facts, written_specifications"| s0
     s2 -->|"field_lists, mismatch_report"| s0
 ```
+
+The same in words:
+
+- Derive facts from what is built gives unspecified facts, written specifications to Hold intent specifications
+- Follow the specification template gives field lists, mismatch report to Hold intent specifications
 
 ## Implementations
 

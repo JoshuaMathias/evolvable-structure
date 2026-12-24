@@ -8,7 +8,7 @@
 
 ### labelled-answer-check
 
-<!-- esoi-base: name=66eafac8 approach=c42793fb purpose=15a254d1 description=ea6af5a4 out_of_scope=05c13723 measures_of_success=40e93fc7 milestones=75c8d91a limitations=e45a37c3 knowledge=f2fcb33d parameters=1410af6f inputs=00dd3f06 outputs=509f08fc application_question=247bef62 problem_ids=4ac3ed85 ideal_ids=d27fc6ad metric_ids=eb8e1cbd implementations=63e2a7e2 authoritative_metric_id=eb8e1cbd -->
+<!-- esoi-base: name=66eafac8 approach=c42793fb purpose=15a254d1 description=ea6af5a4 out_of_scope=05c13723 measures_of_success=40e93fc7 milestones=75c8d91a limitations=e45a37c3 knowledge=f2fcb33d parameters=1410af6f inputs=00dd3f06 outputs=509f08fc application_question=247bef62 problem_ids=4ac3ed85 ideal_ids=d27fc6ad metric_ids=eb8e1cbd implementations=63e2a7e2 authoritative_metric_id=eb8e1cbd specializes=585c7005 -->
 
 > Chosen now: [Labelled Cases Scored against Accepted Answers](#labelled-answer-checklabelled-cases) (it is the one selected).
 
@@ -55,6 +55,8 @@
 
 **Authoritative metric id:** [metric-labelled-answer-check](#metric-for-check-answers-against-labels)
 
+**Specializes:** measure-by-perspective
+
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Effects, Usage notes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
@@ -81,13 +83,11 @@
 
 ### Metric for Check answers against labels
 
-<!-- esoi-base: purpose=c418932b cascading_conditionals=275d6f14 solution_ids=06a1716c measuring_solution_ids=2b88aaea parent_metric_ids=15b06dda cascading_conditionals_instruction=276bd423 -->
+<!-- esoi-base: purpose=c418932b cascading_conditionals=275d6f14 formula=136ba1f4 solution_ids=06a1716c measuring_solution_ids=2b88aaea parent_metric_ids=15b06dda cascading_conditionals_instruction=276bd423 -->
 
 **Metric id:** metric-labelled-answer-check · **Measures:** [labelled-answer-check](#labelled-answer-check)
 
-> **Formula:** Per method: a level and reason for validity, reliability and economy on the measurement-quality scale; the weighted number and whether it passes.
-
-**Formula:**
+**Formula:** [(measure-measurement-quality, 1)]
 
 > **Measured by:**
 >

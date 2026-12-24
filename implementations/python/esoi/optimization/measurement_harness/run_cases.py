@@ -3,11 +3,12 @@ from __future__ import annotations
 
 import time
 from dataclasses import dataclass
-from typing import Any, Callable, Dict, Iterable, List, Tuple
+from typing import Any, Callable, Dict, Iterable, List, Optional, Tuple
 
 from esoi.optimization.measurement_harness.resource_metering.interface import access
 from esoi.optimization.measurement_harness.resource_metering.interface import CallMeter
-from esoi.optimization.when_metrics_are_run.interface import BudgetExceeded
+from esoi.optimization.measurement_harness.seen_inputs import Inputs, watching
+from esoi.optimization.when_metrics_are_run.interface import BudgetExceeded, run_log
 
 
 def new_reused() -> Dict[str, Any]:
@@ -34,7 +35,7 @@ def score_one(scorer: Callable, fn: Callable, case: Dict[str, Any], meter: CallM
     except BudgetExceeded:
         raise
     except Exception as exc:
-        row = dict(ok=False, note=f"{type(exc).__name__}: {exc}")
+        row = dict(ok=False, note=f"raised {type(exc).__name__}: {exc}")   # the words by which `run_log.raised` tells an error from a wrong answer
     row.update(id=case["id"], area=case.get("area"), calls=meter.calls - before, seconds=round(time.time() - t0, 1),
                tokens_in=meter.tokens_in - in0, tokens_out=meter.tokens_out - out0)
     if meter.access and (bad := access.violation(meter.reads.minus(reads0), meter.access)):   # a read gate: the request fails
@@ -56,6 +57,7 @@ class Tools:
     log: Any
     reuse: Dict[str, Any]
     heard: Callable[[Dict[str, Any]], None] = lambda row: None
+    inputs: Optional[Inputs] = None
 
 
 def run_cases(cases: Iterable[Dict[str, Any]], tools: Tools, say: Callable[[str], None], stop_at_fail) -> Tuple[List[Dict[str, Any]], Dict[str, Any], str]:
@@ -72,12 +74,13 @@ def run_cases(cases: Iterable[Dict[str, Any]], tools: Tools, say: Callable[[str]
             spent = take_reused(row, reused)
             rows.append(row)
             log.case(row, spent, reused=True)
-            say(f"[{row['id']:9}] {'PASS' if row['ok'] else 'FAIL'} reused from an earlier run of this implementation version")
+            say(f"[{row['id']:9}] {'PASS' if row['ok'] else 'FAIL'} reused from an earlier run of this implementation version, which read the same")
             continue
-        row, spent = score_one(tools.scorer, tools.fn, case, tools.meter)
+        with watching() as seen:
+            row, spent = score_one(tools.scorer, tools.fn, case, tools.meter)
         rows.append(row)
-        log.case(row, spent)
-        say(f"[{row['id']:9}] {'PASS' if row['ok'] else 'FAIL'} calls={row['calls']} {row.get('got', '')} | {row.get('note', '')}")
+        log.case(row, spent, inputs=tools.inputs.noted(seen) if tools.inputs else None)
+        say(f"[{row['id']:9}] {'PASS' if row['ok'] else 'ERROR' if run_log.raised(row) else 'FAIL'} calls={row['calls']} {row.get('got', '')} | {row.get('note', '')}")
         tools.heard(row)
         failed += not row["ok"]
         if limit and failed >= limit:

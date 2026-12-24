@@ -101,7 +101,7 @@
 
 ### likelihood-calibration
 
-<!-- esoi-base: name=14299b97 approach=53eaea15 purpose=19e5f52b description=0b90d69a out_of_scope=a6b336b8 measures_of_success=951c4cd4 milestones=204f4c43 knowledge=a4d9c9d0 parameters=35cfcaed inputs=3f7dd4bc outputs=99929678 application_question=d6e8c005 problem_ids=511123ad ideal_ids=fe66f66c metric_ids=60f64720 interface_name=c6f1858c implementations=cd4111f8 selected=9dda9f3b parent_problem_ids=ddb7fa8e authoritative_metric_id=60f64720 -->
+<!-- esoi-base: name=14299b97 approach=53eaea15 purpose=19e5f52b description=0b90d69a out_of_scope=a6b336b8 measures_of_success=951c4cd4 milestones=204f4c43 knowledge=a4d9c9d0 parameters=35cfcaed inputs=3f7dd4bc outputs=99929678 application_question=d6e8c005 problem_ids=511123ad ideal_ids=fe66f66c metric_ids=60f64720 interface_name=c6f1858c implementations=cd4111f8 selected=9dda9f3b parent_problem_ids=ddb7fa8e authoritative_metric_id=60f64720 specializes=585c7005 -->
 
 > Chosen now: [Stated Prior, Updated on Evidence](#likelihood-calibrationprior-and-update) (it is the one selected).
 
@@ -156,13 +156,15 @@
 
 **Authoritative metric id:** [metric-likelihood-calibration](#metric-for-calibrate-likelihoods)
 
+**Specializes:** measure-by-perspective
+
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Effects, Usage notes, Parent ideal ids, Governs metric ids.
 
 ### measure-likelihood-calibration
 
-<!-- esoi-base: name=f479a0e5 approach=1be7ea91 purpose=225d3823 description=a276e4eb measures_of_success=7c4ab93d milestones=e643c3dd limitations=e8950b9b application_question=68b677ec milestones_sentence=2274610b -->
+<!-- esoi-base: name=f479a0e5 approach=1be7ea91 purpose=225d3823 description=a276e4eb measures_of_success=7c4ab93d milestones=e643c3dd limitations=e8950b9b application_question=68b677ec milestones_sentence=2274610b specializes=585c7005 -->
 
 > No implementation is selected yet.
 
@@ -188,13 +190,15 @@
 
 **Application question:** Which outcome shows, later, that the solution fulfilled its role, and how many outcomes are recorded beside the results?
 
+**Specializes:** measure-by-perspective
+
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
 
 ### outcome-observation
 
-<!-- esoi-base: name=57c4d212 approach=f4cf95f4 purpose=bfa49b72 description=7f0b8d35 out_of_scope=6db0691e measures_of_success=71f7f270 milestones=df8369bd limitations=65fae254 knowledge=ec353d7d parameters=86715cbd inputs=e8a42a2d outputs=8d5945e0 application_question=e15d1af6 problem_ids=511123ad ideal_ids=fe66f66c metric_ids=3fe819ba implementations=d14c45b5 authoritative_metric_id=3fe819ba -->
+<!-- esoi-base: name=57c4d212 approach=f4cf95f4 purpose=bfa49b72 description=7f0b8d35 out_of_scope=6db0691e measures_of_success=71f7f270 milestones=df8369bd limitations=65fae254 knowledge=ec353d7d parameters=86715cbd inputs=e8a42a2d outputs=8d5945e0 application_question=e15d1af6 problem_ids=511123ad ideal_ids=fe66f66c metric_ids=3fe819ba implementations=d14c45b5 authoritative_metric_id=3fe819ba specializes=623144ea -->
 
 > Chosen now: [Later Actions Linked to Each Result](#outcome-observationlinked-actions) (it is the one selected).
 
@@ -239,6 +243,8 @@
 - [linked-actions](#outcome-observationlinked-actions) (Later Actions Linked to Each Result)
 
 **Authoritative metric id:** [metric-outcome-observation](#metric-for-observe-outcomes-of-results)
+
+**Specializes:** evolve-data-model
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -304,13 +310,11 @@
 
 ### Metric for Calibrate likelihoods
 
-<!-- esoi-base: purpose=3b8c0bcf cascading_conditionals=a7cc3f8a solution_ids=85355e49 measuring_solution_ids=f918669e parent_metric_ids=15b06dda cascading_conditionals_instruction=839a6d17 -->
+<!-- esoi-base: purpose=3b8c0bcf cascading_conditionals=a7cc3f8a formula=bcde57f6 solution_ids=85355e49 measuring_solution_ids=f918669e parent_metric_ids=15b06dda cascading_conditionals_instruction=839a6d17 -->
 
 **Metric id:** metric-likelihood-calibration · **Measures:** [likelihood-calibration](#likelihood-calibration)
 
-> **Formula:** Per metric: Brier score and calibration error of its results against recorded outcomes, interval coverage, and the share of results reported with an interval; before outcomes exist, whether every l...
-
-**Formula:**
+**Formula:** [(measure-likelihood-calibration, 1)]
 
 > **Measured by:**
 >
@@ -338,13 +342,11 @@
 
 ### Metric for Observe outcomes of results
 
-<!-- esoi-base: purpose=c418932b cascading_conditionals=275d6f14 solution_ids=60f0b309 measuring_solution_ids=2b88aaea parameters=51b3ccea parent_metric_ids=15b06dda cascading_conditionals_instruction=276bd423 -->
+<!-- esoi-base: purpose=c418932b cascading_conditionals=275d6f14 formula=136ba1f4 solution_ids=60f0b309 measuring_solution_ids=2b88aaea parameters=51b3ccea parent_metric_ids=15b06dda cascading_conditionals_instruction=276bd423 -->
 
 **Metric id:** metric-outcome-observation · **Measures:** [outcome-observation](#outcome-observation)
 
-> **Formula:** Per method: a level and reason for validity, reliability and economy on the measurement-quality scale; the weighted number and whether it passes.
-
-**Formula:**
+**Formula:** [(measure-measurement-quality, 1)]
 
 > **Measured by:**
 >

@@ -62,9 +62,9 @@
 
 ### measure-screen-quality
 
-<!-- esoi-base: name=ff422059 approach=3433118d purpose=a9549b9f description=b4757b43 out_of_scope=09f4ab6a measures_of_success=0f469937 milestones=1ed25b7f limitations=86160322 knowledge=fd916610 tags=5c7bc81a parameters=790a3e6f inputs=5ee83312 outputs=5ad400de effects=725a1880 usage_notes=22a31904 application_question=909dd8db problem_ids=429347b5 ideal_ids=f2b7b9f8 metric_ids=ad15fd20 interface_name=cdecf307 implementations=c5483b03 selected=69f184b6 authoritative_metric_id=ad15fd20 milestones_sentence=c825439f -->
+<!-- esoi-base: name=ff422059 approach=3433118d purpose=a9549b9f description=b4757b43 out_of_scope=09f4ab6a measures_of_success=0f469937 milestones=1ed25b7f limitations=86160322 knowledge=fd916610 tags=5c7bc81a parameters=790a3e6f inputs=5ee83312 outputs=5ad400de effects=725a1880 usage_notes=22a31904 application_question=909dd8db problem_ids=429347b5 ideal_ids=f2b7b9f8 metric_ids=ad15fd20 interface_name=cdecf307 implementations=c5483b03 selected=69f184b6 authoritative_metric_id=ad15fd20 milestones_sentence=c825439f specializes=585c7005 -->
 
-> Chosen now: [Look First, Then Rate](#measure-screen-qualitylook-first-then-rate) (it is the one selected).
+> Chosen now: [Rating after a First Look](#measure-screen-qualitylook-first-then-rate) (it is the one selected).
 
 **Name:** Measure screen quality
 
@@ -134,24 +134,26 @@
 **Interface name:** ScreenQualityMeasuring
 
 **Implementations:**
-- [look-first-then-rate](#measure-screen-qualitylook-first-then-rate) (Look First, Then Rate)
+- [look-first-then-rate](#measure-screen-qualitylook-first-then-rate) (Rating after a First Look)
 - [rating-only](#measure-screen-qualityrating-only) (Rating Only)
 
-**Selected:** [look-first-then-rate](#measure-screen-qualitylook-first-then-rate) (Look First, Then Rate)
+**Selected:** [look-first-then-rate](#measure-screen-qualitylook-first-then-rate) (Rating after a First Look)
 
 **Authoritative metric id:** [metric-screen-quality](#metric-for-measure-screen-quality)
 
+**Specializes:** measure-by-perspective
+
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Parent problem ids:** text` to fill one): Parent problem ids, Parent ideal ids, Governs metric ids, Specializes, Perspective, Holder.
+> Not filled in (add a line such as `**Parent problem ids:** text` to fill one): Parent problem ids, Parent ideal ids, Governs metric ids, Perspective, Holder.
 
 ## Implementations
 
 ### measure-screen-quality:look-first-then-rate
 
-<!-- esoi-base: name=152014b2 description=f08f4eee advantages=c40eb619 disadvantages=0b8ccc52 artifacts=21e0fab9 solution_id=3b218340 uses_solution_ids=732bf004 -->
+<!-- esoi-base: name=d3c576d5 description=f08f4eee advantages=c40eb619 disadvantages=0b8ccc52 artifacts=21e0fab9 solution_id=3b218340 uses_solution_ids=732bf004 -->
 
-**Name:** Look First, Then Rate
+**Name:** Rating after a First Look
 
 **Description:** One call to a strong model that can see. It first answers as the person, from the pictures, and lists what it could not explain and what is said more than once. Then it rates the three questions with every level defined, told that small faults are normal and that a failing level needs a fault most people would trip on.
 

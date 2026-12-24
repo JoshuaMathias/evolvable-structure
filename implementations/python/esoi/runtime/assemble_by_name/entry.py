@@ -25,7 +25,6 @@ set raises ``Pending``, whose lines (and structured ``reasons``) name exactly wh
 from __future__ import annotations
 
 import inspect
-import json
 import os
 from dataclasses import replace
 from pathlib import Path
@@ -33,10 +32,11 @@ from typing import Any, Callable, List, Mapping, Optional, Tuple, Type, TypeVar,
 
 from esoi.runtime.assemble_by_name.entry_types import EntryError, Pending
 from esoi.runtime.assemble_by_name.intent_map import intent_target, library_only, packaged_map, specs_root, tree
+from esoi.runtime.assemble_by_name.needs_by_call import code_used, values_used
 from esoi.runtime.assemble_by_name.seat_blockers import blockers
 from esoi.runtime.assemble_by_name.target_lookup import declared, locate, solution_of
 from esoi.runtime.implementation_selection import call_context, declare
-from esoi.runtime.implementation_selection import selection_registry
+from esoi.runtime.implementation_selection import selection_cascade, selection_registry, settings
 
 __all__ = ["Runner", "call_entry", "describe", "run", "runner", "targets"]
 
@@ -59,6 +59,8 @@ def prepare(assembler: Any, target: str, environ: Optional[Mapping[str, str]], a
     env = process_environment() if environ is None else environ
     where = locate(assembler, target)
     chosen = dict(arms or {})
+    if unknown := sorted(sid for sid in chosen if not assembler.known_solution(sid) and not any((one.scope, sid) in selection_registry.REGISTRY for one in assembler.chain())):
+        raise EntryError(f"arms names {', '.join(map(repr, unknown))}, which is no solution of {assembler.scope}" + "".join(f" or {one.scope}" for one in assembler.chain()[1:]))
     if where.arm:
         chosen.setdefault(where.solution_id, where.arm)
     return env, where.solution_id, chosen
@@ -101,8 +103,22 @@ def run(target: Any, input: Any = None, *, assembler: Any, environ: Optional[Map
             from esoi.runtime.run_a_solution_flow import run_records
             if not isinstance(error, (EntryError, Pending)) and not os.environ.get("ESOI_IN_ENTRY_CHECK"):   # the entry check runs every example to see whether it answers: its failures are findings (S37), not failures of a person's run
                 run_records.record_failure(sid, chosen.get(sid, ""), input, error, where="esoi.run")
+                say_where(error, assembler, sid, env, chosen)
             raise
     return run_one(assembler, sid, env, chosen, input, options, provided, lock, handle_only)
+
+
+def say_where(error: Exception, assembler: Any, sid: str, env: Mapping[str, str], chosen: Mapping[str, str]) -> None:
+    """Add to a failed run's error which implementation ran, where its code is and what chose it, as a direct call does (``declare.Solution.where``)."""
+    entry = declared(assembler, sid)
+    scope = next((one.scope for one in assembler.chain() if selection_registry.REGISTRY.get((one.scope, sid)) is entry), "")
+    try:
+        choice = selection_cascade.choose(sid, chosen.get(sid), env, scope)
+        place = declare.place_of(declare.resolve(sid, chosen.get(sid), environ=env, scope=scope))
+    except Exception:    # nothing could be chosen, which the error already says
+        return
+    if not any(note.startswith(f"{sid} runs ") for note in getattr(error, "__notes__", ())):
+        error.add_note(f"{sid} runs {choice.name} at {place}, chosen by {choice.layer}" + (f" ({choice.source})" if choice.source else ""))
 
 
 def run_one(assembler: Any, sid: str, env: Mapping[str, str], chosen: Mapping[str, str], input: Any, options: Optional[Mapping[str, Any]], provided: Optional[Mapping[str, Any]],
@@ -117,46 +133,87 @@ def run_one(assembler: Any, sid: str, env: Mapping[str, str], chosen: Mapping[st
     if not inspect.isclass(entry.interface):     # a function solution is its own entry
         scope = next(one.scope for one in assembler.chain() if selection_registry.REGISTRY.get((one.scope, sid)) is entry)
         return kept_answer(sid, entry, input, chosen, options, env, lambda: declare.resolve(sid, chosen.get(sid), environ=env, scope=scope),
-                           lambda: run_function(assembler, sid, entry, env, chosen, input))
+                           lambda: run_function(assembler, sid, entry, env, chosen, input, (options, provided, lock)),
+                           lambda: implementations_beneath(assembler, sid, chosen, options, provided, lock))
     handle = interface_handle(assembler, sid, entry, env, chosen, (options, provided, lock))
     if entry.kind == "store" and input is None:
         return handle
-    return kept_answer(sid, entry, input, chosen, options, env, lambda: getattr(handle, entry.entry), lambda: entry_answer(sid, entry, handle, input))
+    return kept_answer(sid, entry, input, chosen, options, env, lambda: getattr(handle, entry.entry), lambda: entry_answer(sid, entry, handle, input),
+                       lambda: implementations_beneath(assembler, sid, chosen, options, provided, lock))
+
+
+def implementations_beneath(assembler: Any, sid: str, chosen: Mapping[str, str], options: Optional[Mapping[str, Any]], provided: Optional[Mapping[str, Any]],
+                            lock: Any) -> List[Tuple[str, List[Any], List[Any]]]:
+    """``(solution:implementation, the code it uses, the values that code reads from its modules)`` for everything a run of ``sid`` would use, helpers included, so that a kept answer is
+    replaced when any of it changes."""
+    from esoi.runtime.assemble_by_name.assembly_config import AssemblyConfig
+    if provided:
+        raise Varies(f"{', '.join(sorted(provided))}: an object that was passed in, whose code isn't read")
+    cfg = AssemblyConfig(selections=dict(chosen), options=dict(options or {}), lock=lock)
+    members = sorted(assembler.closure(cfg, dict(provided or {}), solutions=(sid,)), key=lambda one: one.label)
+    if reuse_setting(assembler, sid).value != "always" or reuse_setting(assembler, sid).why != "declared":
+        for one in members:
+            found = reuse_setting(assembler, one.label.partition(":")[0], one.target)
+            if found.value == "never":
+                raise Varies(f"{one.label}: {found.why}")
+    from esoi.runtime.run_a_solution_flow import kept_values
+    return [(one.label, code_used(one.target) or [one.target], [[place, kept_values.identity(value)] for place, value in values_used(one.target)]) for one in members]
+
+
+def reuse_setting(assembler: Any, sid: str, target: Any = None) -> settings.Setting:
+    """Whether an answer of the solution may be reused, and what says so (``settings.setting``)."""
+    scope = next((one.scope for one in assembler.chain() if (one.scope, sid) in selection_registry.REGISTRY), assembler.scope)
+    return settings.setting("keep", sid, scope, target)
+
+
+class Varies(ValueError):
+    """An answer that is not kept, because something it rests on can answer differently the next time."""
 
 
 LAST: dict = {"reused": False}   # whether the latest ``run`` was served from a kept output (read it right after the call)
 
 
 def kept_answer(sid: str, entry: Any, input: Any, chosen: Mapping[str, str], options: Optional[Mapping[str, Any]], env: Mapping[str, str],
-                implementation: Callable[[], Any], compute: Callable[[], Any]) -> Any:
+                implementation: Callable[[], Any], compute: Callable[[], Any], beneath: Callable[[], List[Tuple[str, List[Any], List[Any]]]] = lambda: []) -> Any:
     """The answer of an ``event`` or ``evaluate`` solution, kept: the same solution, implementation version, input and parameters (the arms chosen, the
     options and the interpretive framework) are answered from the kept output (``esoi.runtime.reuse_outputs.reuse``); a changed input, parameter or implementation computes
-    again and replaces it. ``ESOI_REUSE=never`` turns it off, and so does ``keep="never"`` on the solution's declaration, for one that changes something. An answer that is not JSON data
-    is returned without being kept, and so is every answer to a call whose input or options hold something that is not data (a client, a function): such a thing can only be named by
+    again and replaces it. ``ESOI_REUSE=never`` turns it off, and so does ``keep="never"`` on the declaration of the solution, or of any
+    solution a run of it calls, for one whose result can vary or that changes something. An answer that can't be written
+    down and read back as it was (``kept_values``) is returned without being kept, and so is one of code that changed its input, and every answer to a call whose input or options hold something that is not data (a client, a function): such a thing can only be named by
     its address in memory, which another object may have later, and the kept answer would then be given to a different call."""
     from esoi.runtime.reuse_outputs import reuse
+    from esoi.runtime.run_a_solution_flow import kept_values
     LAST["reused"] = False
     if entry.kind not in ("event", "evaluate") or entry.keep == "never" or (env.get("ESOI_REUSE", "") or "").strip().lower() == "never":
         return compute()
     try:
-        json.dumps([input, dict(options or {})])      # a TypeError here means the call holds something that is not data, so nothing names it reliably
+        asked, given = kept_values.encode(input), kept_values.encode(dict(options or {}))      # NotKept here means the call holds something that is not data, so nothing names it reliably
         method = implementation()
         owner = getattr(method, "__self__", None)
         arm = f"{type(owner).__module__}.{type(owner).__qualname__}" if owner is not None else f"{getattr(method, '__module__', '')}.{getattr(method, '__qualname__', '')}"
-        parameters = {"arms": dict(chosen), "arm": arm, "options": dict(options or {}), "framework": repr(call_context.framework())}   # the arm that runs is part of the key
-        version = reuse.version_of(method, type(owner) if owner is not None else method)   # and so is the code of its module (and of its class's module)
-        found = reuse.lookup(sid, input, parameters, version, "always")
+        parameters = {"arms": dict(chosen), "arm": arm, "options": given, "framework": repr(call_context.framework())}   # the arm that runs is part of the key
+        used = beneath()
+        version = reuse.version_of(method, type(owner) if owner is not None else method, *(each for _, code, _ in used for each in code))   # and so is the code of its module, and of every implementation beneath it
+        parameters["beneath"] = [[label, values] for label, _, values in used]
+        found = reuse.lookup(sid, asked, parameters, version, "always")
     except (TypeError, ValueError):
+        found = None
+    if found is None:    # outside the handler, so an error of the solution doesn't open with why its answer isn't kept
         return compute()
     if found["reused"]:
-        LAST["reused"] = True
-        return found["outputs"]
+        try:
+            answer = kept_values.decode(found["outputs"])
+            LAST["reused"] = True
+            return answer
+        except (KeyError, AttributeError, TypeError, ValueError):    # a class it was made of has gone or changed: it is worked out again
+            pass
     outputs = compute()
     try:
-        json.dumps(outputs)
+        held, changed = kept_values.encode(outputs), kept_values.encode([input, dict(options or {})]) != [asked, given]
     except (TypeError, ValueError):
         return outputs
-    reuse.record(sid, input, parameters, version, outputs)
+    if not changed:    # code that changes its input does something for its caller that a kept answer would leave out
+        reuse.record(sid, asked, parameters, version, held)
     return outputs
 
 
@@ -176,12 +233,15 @@ def entry_answer(sid: str, entry: Any, handle: Any, input: Any) -> Any:
     return call_entry(getattr(handle, entry.entry), input)
 
 
-def run_function(assembler: Any, sid: str, entry: Any, env: Mapping[str, str], chosen: Mapping[str, str], input: Any) -> Any:
-    """Run a solution that is a function: it is its own entry, resolved from the scope that registered it."""
+def run_function(assembler: Any, sid: str, entry: Any, env: Mapping[str, str], chosen: Mapping[str, str], input: Any,
+                 rest: tuple = (None, None, None)) -> Any:
+    """Run a solution that is a function, its own entry, as a system: a choice made for this run holds for every solution called beneath it."""
     scope = next(one.scope for one in assembler.chain() if selection_registry.REGISTRY.get((one.scope, sid)) is entry)
     if input is None and entry.example is None:
         raise EntryError(f"{sid} takes an input")
-    return call_entry(declare.resolve(sid, chosen.get(sid), environ=env, scope=scope), input)
+    options, provided, lock = rest
+    top = {} if lock is not None else {sid: selection_cascade.choose(sid, chosen.get(sid), env, scope).name}
+    return call_entry(build_handle(assembler, sid, env, {**top, **chosen}, options, provided, lock), input)
 
 
 def call_entry(method: Callable[..., Any], input: Any) -> Any:

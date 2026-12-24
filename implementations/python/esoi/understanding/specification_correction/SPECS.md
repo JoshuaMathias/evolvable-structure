@@ -65,7 +65,7 @@
 
 ### specification-correction
 
-<!-- esoi-base: name=00371390 approach=4e2fb464 purpose=367ec39e description=aeb23aad out_of_scope=d4d8e3ef measures_of_success=6bc9eab7 milestones=8afbb588 knowledge=6bd431d4 parameters=c6adbf3b inputs=9ba3fce6 outputs=4582fb6b effects=a242d206 usage_notes=e7cb02eb application_question=4922ed9e problem_ids=f646955c ideal_ids=af071723 metric_ids=f8b4b66b interface_name=8403cb56 implementations=1573c289 selected=1573c289 parent_problem_ids=4013cee1 parent_ideal_ids=ade3d4a6 authoritative_metric_id=f8b4b66b milestones_sentence=6205425d -->
+<!-- esoi-base: name=00371390 approach=4e2fb464 purpose=367ec39e description=aeb23aad out_of_scope=d4d8e3ef measures_of_success=6bc9eab7 milestones=8afbb588 knowledge=6bd431d4 parameters=c6adbf3b inputs=9ba3fce6 outputs=4582fb6b effects=a242d206 usage_notes=e7cb02eb application_question=4922ed9e problem_ids=f646955c ideal_ids=af071723 metric_ids=f8b4b66b interface_name=8403cb56 implementations=1573c289 selected=1573c289 parent_problem_ids=4013cee1 parent_ideal_ids=ade3d4a6 authoritative_metric_id=f8b4b66b milestones_sentence=6205425d specializes=06474cab -->
 
 > Chosen now: [Field-by-Field Correction](#specification-correctionspecs_page) (it is the one selected).
 
@@ -129,6 +129,8 @@
 
 **Authoritative metric id:** [metric-spec-editability](#metric-for-correct-specifications-in-place)
 
+**Specializes:** evolve-python-code
+
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Governs metric ids.
@@ -168,13 +170,11 @@
 
 ### Metric for Correct specifications in place
 
-<!-- esoi-base: purpose=7c0bf17e cascading_conditionals=01422fb8 expiration=a289ad77 solution_ids=ada43266 measuring_solution_ids=f9af250c parameters=27ed4339 command=6b937dc5 parent_metric_ids=14f44a54 run_policy_ids=a8083038 cascading_conditionals_instruction=3031478d cascading_conditionals_pass=43b23061 cascading_conditionals_when=97151f60 -->
+<!-- esoi-base: purpose=7c0bf17e cascading_conditionals=01422fb8 formula=83c74dba expiration=a289ad77 solution_ids=ada43266 measuring_solution_ids=f9af250c parameters=27ed4339 command=6b937dc5 parent_metric_ids=14f44a54 run_policy_ids=a8083038 cascading_conditionals_instruction=3031478d cascading_conditionals_pass=43b23061 cascading_conditionals_when=97151f60 -->
 
 **Metric id:** metric-spec-editability · **Measures:** [specification-correction](#specification-correction)
 
-> **Formula:** The share of corrections evaluated that take effect at the first attempt, with only what was changed reaching the specification and no other change lost; the steps each took from noticing the fault...
-
-**Formula:**
+**Formula:** [(scripted-check, 1)]
 
 > **Measured by:**
 >

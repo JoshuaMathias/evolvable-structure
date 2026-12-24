@@ -175,7 +175,7 @@ def line(item: Mapping[str, Any]) -> str:
     """One item as a prompt line; an item that is not active says so and what replaced it."""
     label = "" if item["status"] == "active" else f" [{item['status'].upper()}" + (f" by {item['status_by']}" if item["status_by"] else "") + "]"
     grade = f", grade {item['grade']}" if item["grade"] else ""
-    where = "".join(f" {name}: {item[key]}" for key, name in (("perspective", "Perspective:"), ("context", "Context:")) if item.get(key))
+    where = "".join(f" {name}: {item[key]}" for key, name in (("perspective", "Perspective"), ("context", "Context")) if item.get(key))
     return f"{item['id']} ({item['kind']}; {item['source_kind']}{grade}){label}: {item['claim']} Source: {item['source']}{where}"
 
 
@@ -208,39 +208,99 @@ def folder_of(config, sid: str) -> Path:
 
 
 def add(config, item: Mapping[str, Any]) -> Tuple[str, bool]:
-    """Write one knowledge item, ensure-one: an item with the same ``knowledge_id``, else the same claim, perspective and solutions, is kept as it is (the same claim from a distinct perspective is a separate item).
-    Returns ``(knowledge_id, created)``. The item goes to the specifications folder of its first solution."""
-    solutions = list(item.get("solution_ids") or []) if not isinstance(item.get("solution_ids"), str) else ids(item["solution_ids"])
-    if not solutions or not (item.get("claim") or "").strip() or not (item.get("source") or "").strip():
-        raise ValueError("a knowledge item needs a claim, a source and at least one solution id")
+    """Write one knowledge item, ensure-one: an item with the same ``knowledge_id``, else the same claim, perspective and solutions, is kept as it is (the same claim from a distinct perspective, or in another
+    context, is a separate item). Returns ``(knowledge_id, created)``. The item goes to the specifications folder of its first solution."""
+    return add_all(config, [item])[0]
+
+
+def one_line(value: Any) -> str:
+    return " ".join(str(value or "").split())
+
+
+def add_all(config, new: Sequence[Mapping[str, Any]]) -> List[Tuple[str, bool]]:
+    """``add`` for many items at once: all are checked before any is written, and each file is written once."""
     from esoi.structure.intent_registry import registry as registry_module
     known = {r.get("solution_id") for r in registry_module.load(config).every_solution()} | {i.intent_id for i in intents.discover(config)}
-    if unknown := [sid for sid in solutions if sid not in known]:
-        raise ValueError(f"no solution or intent {', '.join(map(repr, unknown))}: a knowledge item belongs to solutions or intents that exist (esoi specs where ID finds one)")
-    kind = (item.get("kind") or "best guess").strip().lower()
-    if kind not in KINDS + EVENT_KINDS:
-        raise ValueError(f"kind must be one of {', '.join(KINDS + EVENT_KINDS)}, not {kind!r}")
-    folder = folder_of(config, solutions[0])
-    held = [investigations.renamed(r) for r in read_csv(folder / FILE)]
-    claim = " ".join(str(item["claim"]).split())
-    perspective = " ".join(str(item.get("perspective", "")).split()).lower()
-    for row in held:
-        if (item.get("knowledge_id") and row.get("knowledge_id") == item["knowledge_id"]) or (
-                " ".join(row.get("claim", "").split()) == claim and set(ids(row.get("solution_ids", ""))) == set(solutions)
-                and " ".join(row.get("perspective", "").split()).lower() == perspective):
-            return row.get("knowledge_id", ""), False
-    taken = {r.get("knowledge_id", "") for r in held}
-    number = sum(1 for t in taken if t.startswith(f"k-{solutions[0]}-")) + 1
-    while f"k-{solutions[0]}-{number}" in taken:
+    checked = []
+    for item in new:
+        solutions = list(item.get("solution_ids") or []) if not isinstance(item.get("solution_ids"), str) else ids(item["solution_ids"])
+        if not solutions or not (item.get("claim") or "").strip() or not (item.get("source") or "").strip():
+            raise ValueError("a knowledge item needs a claim, a source and at least one solution id")
+        if unknown := [sid for sid in solutions if sid not in known]:
+            raise ValueError(f"no solution or intent {', '.join(map(repr, unknown))}: a knowledge item belongs to solutions or intents that exist (esoi specs where ID finds one)")
+        kind = (item.get("kind") or "best guess").strip().lower()
+        if kind not in KINDS + EVENT_KINDS:
+            raise ValueError(f"kind must be one of {', '.join(KINDS + EVENT_KINDS)}, not {kind!r}")
+        checked.append((item, solutions, kind))
+    files: Dict[Path, List[Dict[str, str]]] = {}
+    seen: Dict[Path, Dict[Any, List[Dict[str, str]]]] = {}   # the rows of each file by what makes two the same
+    folders: Dict[str, Path] = {}
+    numbers: Dict[Path, Dict[str, int]] = {}
+    taken: Dict[Path, set] = {}
+    out: List[Tuple[str, bool]] = []
+    written = set()
+    key_of = lambda claim, solutions, perspective: (one_line(claim), frozenset(solutions), one_line(perspective).lower())
+    for item, solutions, kind in checked:
+        if solutions[0] not in folders:
+            folders[solutions[0]] = folder_of(config, solutions[0])
+        folder = folders[solutions[0]]
+        if folder not in files:
+            files[folder] = [investigations.renamed(r) for r in read_csv(folder / FILE)]
+            seen[folder], numbers[folder], taken[folder] = {}, {}, {r.get("knowledge_id", "") for r in files[folder]}
+            for row in files[folder]:
+                seen[folder].setdefault(key_of(row.get("claim"), ids(row.get("solution_ids", "")), row.get("perspective")), []).append(row)
+        key, context, given = key_of(item["claim"], solutions, item.get("perspective")), one_line(item.get("context")), item.get("knowledge_id")
+        same = next((r for r in files[folder] if r.get("knowledge_id") == given), None) if given else None
+        same = same or next((r for r in seen[folder].get(key, []) if not context or not one_line(r.get("context")) or one_line(r.get("context")) == context), None)
+        if same is not None:
+            out.append((same.get("knowledge_id", ""), False))
+            continue
+        new_id = given or next_id(solutions[0], numbers[folder], taken[folder])
+        row = {"knowledge_id": new_id, "claim": one_line(item["claim"]), "kind": kind, "source": str(item["source"]).strip(), "perspective": one_line(item.get("perspective")),
+               "context": context, "solution_ids": SEP.join(solutions), "status": (item.get("status") or "active"), "status_by": item.get("status_by", ""),
+               "recorded": item.get("recorded") or today().isoformat(), "expiration": item.get("expiration", ""), "investigation_id": item.get("investigation_id", "")}
+        files[folder].append(row)
+        seen[folder].setdefault(key, []).append(row)
+        taken[folder].add(new_id)
+        written.add(folder)
+        out.append((new_id, True))
+    for folder in written:
+        write_csv(folder / FILE, COLUMNS, files[folder])
+    return out
+
+
+def next_id(sid: str, numbers: Dict[str, int], taken: set) -> str:
+    """The first free ``k-SOLUTION-N``, counting on from the last one given out in ``numbers``."""
+    number = numbers.get(sid) or sum(1 for t in taken if t.startswith(f"k-{sid}-")) + 1
+    while f"k-{sid}-{number}" in taken:
         number += 1
-    new_id = item.get("knowledge_id") or f"k-{solutions[0]}-{number}"
-    row = {"knowledge_id": new_id, "claim": claim, "kind": kind, "source": str(item["source"]).strip(), "perspective": " ".join(str(item.get("perspective", "")).split()),
-           "context": " ".join(str(item.get("context", "")).split()), "solution_ids": SEP.join(solutions),
-           "status": (item.get("status") or "active"), "status_by": item.get("status_by", ""),
-           "recorded": item.get("recorded") or today().isoformat(), "expiration": item.get("expiration", ""),
-           "investigation_id": item.get("investigation_id", "")}
-    write_csv(folder / FILE, COLUMNS, held + [row])
-    return new_id, True
+    numbers[sid] = number
+    return f"k-{sid}-{number}"
+
+
+def link(config, sid: str, knowledge_id: str) -> str:
+    """List an item in its solution's ``knowledge`` field, which is what the solution's page shows; returns what to say when it can't be listed there, else an empty string."""
+    from esoi.structure.intent_registry.rowedit import edit_row
+    from esoi.understanding.readable_specs import spec_knowledge
+    folder = folder_of(config, sid)
+    row = next((r for r in read_csv(folder / "solutions.csv") if r.get("solution_id") == sid), None)
+    if row is None:
+        return ""   # an intent: its items are read by `esoi next` and `esoi knowledge list`
+    cell = (row.get("knowledge") or "").strip()
+    listed = spec_knowledge.linked_ids(cell)
+    if cell and listed is None:
+        return f"the page shows only the text already written in the knowledge field of {sid}; `esoi knowledge migrate --apply` turns that text into items too, and then the page lists them all"
+    if knowledge_id not in (listed or []):
+        edit_row(folder, "solutions.csv", "solution_id", sid, {"knowledge": ("knowledge.csv: " if not cell or LINKS.match(cell) else "") + SEP.join((listed or []) + [knowledge_id])})
+    return ""
+
+
+def unchecked_evidence(kind: str, source: str) -> str:
+    """The remark on a claim called evidence whose source nobody could look up, or an empty string. ESOI never judges whether a claim is true."""
+    if (kind or "").strip().lower() != "evidence" or source_kind(source)[0] in ("result", "evidence", "mistake") or re.search(r"\b(doi:|10\.\d{4,}/|file:|isbn)", source, re.I):
+        return ""
+    return (f"this is called evidence, but nobody can look up {source.strip()!r}: name where it can be checked (`--source \"url:https://... grade B\"`, `result:COMPONENT/ARM@DATE`, `file:NAME`), or call it a guess "
+            "(`--kind \"best guess\"`). ESOI does not check whether a claim is true")
 
 
 def migrate(config, apply: bool = False) -> List[str]:
@@ -263,7 +323,9 @@ def migrate(config, apply: bool = False) -> List[str]:
                 made.append(add(config, item)[0] if apply else "new")
             report.append(f"{solution['solution_id']}: {len(found)} item(s) -> {', '.join(made)}")
             if apply:
-                solution["knowledge"] = "knowledge.csv: " + SEP.join(made)
+                linked = [r["knowledge_id"] for r in read_csv(folder / FILE) if solution["solution_id"] in ids(r.get("solution_ids", "")) and (r.get("status") or "active") == "active"
+                          and (r.get("kind") or "").lower() in KINDS and r.get("knowledge_id")]   # items added while the field still held text
+                solution["knowledge"] = "knowledge.csv: " + SEP.join(dict.fromkeys(made + linked))
                 changed = True
         if changed:
             write_csv(path, read_header(path), solutions)

@@ -170,25 +170,37 @@
    "skill_committed": false,
    "skill_md_sha256": "4a625d15a641f66ed6d109cf617b10a29dd1be307cf171a26ef23b13d1334ca7",
    "version": 13
+  },
+  {
+   "changes": [
+    "problem.context: added (optional)",
+    "solution.knowledge: question reworded"
+   ],
+   "date": "2026-12-22",
+   "sha256": "c6cb630543c8",
+   "skill_commit": "221292cd572bece6cbbadcbab9406c676600dceb",
+   "skill_committed": true,
+   "skill_md_sha256": "88c6a31abd315745411eeb39ac61a9dd1adcdccbdb650d10314d16598c0fc5d3",
+   "version": 14
   }
  ],
  "skill": {
-  "commit": "cacda54f74c29b2921042d63fbcfef053a0bba58",
-  "committed": true,
-  "copy_sha256": "2ff1661aa43f22a8b5406a76c49f1eb4e024405f7aa4b34dd69c750cf505533c",
-  "date": "2026-12-22",
-  "skill_md_sha256": "88c6a31abd315745411eeb39ac61a9dd1adcdccbdb650d10314d16598c0fc5d3"
+  "commit": "",
+  "committed": false,
+  "copy_sha256": "7da1023672672fd0142d151ba66c3ff0aa3fd68131206e13986f106368078bab",
+  "date": "2026-12-23",
+  "skill_md_sha256": "eaf5c6aa608c86864f8cce8fbf4e161116d83affba444a3b46463c15fabac1f7"
  },
  "template": {
   "changes": [
-   "problem.context: added (optional)",
-   "solution.knowledge: question reworded"
+   "intent.definitions: question reworded",
+   "ideal.doctrine: added (optional)"
   ],
-  "date": "2026-12-22",
-  "sha256": "c6cb630543c8",
-  "skill_commit": "221292cd572bece6cbbadcbab9406c676600dceb",
-  "skill_committed": true,
-  "skill_md_sha256": "88c6a31abd315745411eeb39ac61a9dd1adcdccbdb650d10314d16598c0fc5d3",
-  "version": 14
+  "date": "2026-12-23",
+  "sha256": "3215df9a242a",
+  "skill_commit": "",
+  "skill_committed": false,
+  "skill_md_sha256": "eaf5c6aa608c86864f8cce8fbf4e161116d83affba444a3b46463c15fabac1f7",
+  "version": 15
  }
 }

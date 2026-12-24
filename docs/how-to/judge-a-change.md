@@ -14,7 +14,7 @@ print(chosen.brief())                                      # whose solution, the
 | Question | Answered by | Stated in |
 |---|---|---|
 | Whose solution is changed? | the closest record that names the file | an implementation's `artifacts`; else the specifications beside the code; else a component's `path`, when it serves at most five solutions |
-| Which rules apply? | the standards whose `Paths` and `When` match | the headers of the files in `docs/standards/` |
+| Which rules apply? | the standards whose `Paths` and `When` match | the headers of the files in the standards folder (`docs/standards/` or `esoi/standards/`) |
 | Which of many rules? | a routing table in a standard | its columns `Solution id` and `Applies when` |
 | What judges it? | the tags of those standards | the `measuring_solution_ids` column of `tags.csv` |
 

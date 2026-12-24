@@ -28,6 +28,7 @@ Write each item as a heading with the id and a short title, then one bullet per 
 - **What foundational assumed truth or value does this ideal establish? This is a descriptive principle (not a command). (One-liner: it is shown next to the name wherever specifications are listed. It is not always one sentence nor always more than one, as a mission or vision statement is sometimes more than one sentence; the specification quality metric decides.)** <!-- Principle -->
 - **Use descriptive language to capture what the intent owner notices once the ideal is reached, with their feelings implied by word choice so the reader can step inside the experience. This is embodied writing.** <!-- State description -->
 - **How would you know this ideal is reached? Note: These inform metrics of solutions, but a solution's scope does not necessarily fulfill everything within the scope of the ideal.** <!-- Hints of measurement -->
+- **What references or quotations inspire or articulate the ideal?** <!-- Doctrine -->
 - **Opposes:** <!-- problem ids -->
 
 ## The overall solution and its areas

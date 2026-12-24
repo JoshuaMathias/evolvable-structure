@@ -3,13 +3,13 @@
  "verdict": "pass",
  "holder": "ai:haiku",
  "commands_run": [
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure next apply-framework",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure why intent-registry",
-  "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config /home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure why --help"
+  "env PYTHONPATH=implementations/python python3 -m esoi --config  next apply-framework",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config  why intent-registry",
+  "env PYTHONPATH=implementations/python python3 -m esoi --config  why --help"
  ],
  "checks": [
   {
-   "command": "env PYTHONPATH=/home/joshua/hq/stories/spiritual_data/product/launch_code/evolvable-structure/implementations/python python3 -m esoi --config FRESH why intent-registry",
+   "command": "env PYTHONPATH=implementations/python python3 -m esoi --config FRESH why intent-registry",
    "expect": "knowledge (assumption): A consistent structure provides a source of truth"
   }
  ],

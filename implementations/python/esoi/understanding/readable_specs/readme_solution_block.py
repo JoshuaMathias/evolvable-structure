@@ -28,8 +28,61 @@ def implementation_line(registry: Registry, view: View, folder: Path, solution: 
     sid, picked = solution.get("solution_id", ""), solution.get("selected", "")
     row = impl_row(registry, sid, picked)
     if row is None:
-        return f"- **Selected implementation:** {impl_label(registry, sid, picked)}"
-    return f"- **Selected implementation:** {readme_links.entry(view, folder, row, 'implementation_id')}"
+        return f"- **Selected implementation:** {impl_label(registry, sid, picked)}{who_chose(solution)}"
+    return f"- **Selected implementation:** {readme_links.entry(view, folder, row, 'implementation_id')}{who_chose(solution)}"
+
+
+def not_returned(registry: Registry, view: View, solution: Dict[str, str]) -> List[str]:
+    """The outputs a solution declares that its entry call doesn't return yet. Only for a solution whose entry returns a report (a dictionary) from the ``flow.py`` or module of the intent that carries it out:
+    the names are read from that code, so the page says what the code does. An entry that returns its output itself has no names to compare."""
+    from esoi.structure.intent_registry import interface_items
+    sid = solution.get("solution_id", "")
+    child = next((i for i in view.intents if i.row.get("implements", "").partition(":")[0].strip() == sid), None)
+    decl = view.declared.get(sid)
+    if view.config is None or child is None or decl is None:
+        return []
+    wanted = [i.name for i in interface_items.cells(solution)["outputs"] or []]
+    marks = (f'@implementation("{sid}"', f"@implementation('{sid}'")
+    code = [t for p in sorted(child.folder.glob("*.py")) if any(m in (t := p.read_text(encoding="utf-8")) for m in marks)]
+    if not wanted or not code or not any("Dict[str, Any]:" in t for t in code):
+        return []
+    held = {name for t in code for name in interface_items.returned_names(t)}
+    return [w for w in wanted if w not in held]
+
+
+def latest_result(registry: Registry, view: View, solution: Dict[str, str]) -> str:
+    """The newest result recorded for a solution's metric, by a program or noted by hand, with its date; else that it isn't measured yet."""
+    from esoi.structure.intent_registry.registry import harness_arms
+    if view.config is None:
+        return ""
+    sid, found = solution.get("solution_id", ""), []
+    for metric in readme_top_implementations.metrics_of(registry, solution):
+        for component, _ in harness_arms(view.config, metric.get("command", "")):
+            found += [(row.get("date", ""), row) for row in view.results.get(component, {}).values()]
+    if found:
+        when, row = max(found, key=lambda pair: pair[0])
+        return f"- **Latest result:** {readme_top_implementations.impl_name(registry, sid, row.get('impl', ''))}, {readme_top_implementations.result_cell(row)}" + (f", {when}" if when else "")
+    noted = readme_top_implementations.noted_standing.comparison(view.config, sid, registry)
+    tries = [t for one in noted.standings for held in one.held.values() for t in held] if noted is not None else []
+    if tries:
+        return f"- **Latest result:** noted by hand, {one_line(readme_top_implementations.noted_standing.told(tries[-1]))}"
+    return "- **Latest result:** not measured yet"
+
+
+def chosen_differently(view: View, sid: str) -> List[str]:
+    """That the owners of a solution chose different ways and have not agreed, with their names and reasons."""
+    if view.config is None:
+        return []
+    from esoi.optimization.leaderboard import selected_implementation
+    if view.differing is None:
+        view.differing = selected_implementation.differing(view.config)
+    return [f"  - **Not agreed yet:** {one_line(selected_implementation.differing_in_words(view.differing[sid]))}. They have to agree"] if sid in view.differing else []
+
+
+def who_chose(solution: Dict[str, str]) -> str:
+    """Who or what chose the selected implementation, when and why (``selected_by``), as the line under it; empty when nothing was recorded."""
+    said = one_line(solution.get("selected_by", ""))
+    return f"\n  - **Who chose it:** {said}" if said and one_line(solution.get("selected", "")) else ""
 
 
 def connection_lines(registry: Registry, view: View, folder: Path, solution: Dict[str, str]) -> List[str]:
@@ -90,9 +143,9 @@ def metric_lines(registry: Registry, view: View, folder: Path, metric: Dict[str,
 
 
 def block(registry: Registry, view: View, folder: Path, solution: Dict[str, str], level: str = "###", show_purpose: bool = True,
-          leaderboard: bool = True, unmeasured=None) -> List[str]:
+          leaderboard: bool = True, unmeasured=None, latest: bool = False) -> List[str]:
     """The block of one solution: heading with its bold linked name, purpose, selected implementation, metrics with formulas and measuring solutions, and
-    (when ``leaderboard``) the top implementations table under it."""
+    (when ``leaderboard``) the top implementations table under it, or (when ``latest``) its newest result in one line."""
     sid = solution.get("solution_id", "")
     name = readme_links.name_of(solution, "solution_id")
     full = readme_links.links_of(view).specs_entry(folder, sid)   # the handle opens the solution's every field
@@ -108,6 +161,12 @@ def block(registry: Registry, view: View, folder: Path, solution: Dict[str, str]
             lines += [f"**{label}:** {said}", ""]
     lines += connection_lines(registry, view, folder, solution)
     lines += [f"- **Entry call:** {entry_call(view, view.config.package if view.config else '', sid, solution)}", implementation_line(registry, view, folder, solution)]
+    lines += chosen_differently(view, sid)
+    if latest and (said := latest_result(registry, view, solution)):   # for a page that shows no table of results for it
+        lines.append(said)
+    if missing := not_returned(registry, view, solution):
+        lines.append(
+            f"- **Declared, but not returned by the entry call yet:** {', '.join(f'`{m}`' for m in missing)}. The call returns a report on the parts of the solution")
     for metric in readme_top_implementations.metrics_of(registry, solution):
         lines += metric_lines(registry, view, folder, metric)
     lines.append("")

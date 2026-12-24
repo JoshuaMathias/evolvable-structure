@@ -15,11 +15,11 @@ so the staleness check covers it. Standard library only.
 from __future__ import annotations
 
 from dataclasses import dataclass
-import re
 from pathlib import Path
 from typing import Dict, List, Optional
 
 from esoi.optimization.leaderboard import ranking, results_log
+from esoi.optimization.leaderboard.arm_selection import implementation_of_arm
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.registry import Registry, first_arm, harness_arms
 from esoi.understanding.specification_correction import spec_page as rp
@@ -66,19 +66,6 @@ class Chosen:
         if not self.chosen:
             return "> No implementation is selected yet." + note
         return f"> Chosen now: {self.shown(index, folder, self.chosen)} ({self.why})." + note
-
-
-def implementation_of_arm(implementations: List[dict], sid: str, component: str, arm: str) -> str:
-    """The key of the implementation of ``sid`` that the measured arm ``arm`` of ``component`` is, or empty when it is none: the key equals
-    the arm's name (dashes and underscores alike), or the implementation lists the arm's run command in its artifacts."""
-    def same(text: str) -> str:
-        return text.strip().lower().replace("-", "_")
-    command = re.compile(rf"esoi run {re.escape(component)} --impl {re.escape(arm)}(?![\w-])")
-    own = [(i.get("implementation_id", "").partition(":")[2], i) for i in implementations if i.get("solution_id") == sid]
-    for key, row in own:
-        if same(key) == same(arm):
-            return key
-    return next((key for key, row in own if command.search(row.get("artifacts", ""))), "")
 
 
 def cascade_decision(config: Config, registry: Registry, row: dict, component: str):

@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import datetime
+import json
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable, Dict, FrozenSet, List, Optional, Tuple
@@ -11,8 +13,12 @@ from esoi.optimization.leaderboard.parent_confirmation.interface import Reading,
 from esoi.optimization.leaderboard import results_log
 from esoi.optimization.leaderboard.results_log import Row
 from esoi.optimization.leaderboard.cascade_stages import Stage, load_stages
+from esoi.structure.intent_registry.tables import once_per_snapshot
 
 PEER_READING = Reading(lead_requirement.target, lead_requirement.counts, lead_requirement.PEER, stats.fisher_exact_two_sided)   # what the ``peer`` floor takes from ``lead_requirement`` and ``stats``
+
+AI_JUDGED = ("ai", "both")   # ``by=`` of a stage an AI performs, alone or with a person
+AI_JUDGES_NOTE = "; an AI judges this stage, and the p counts its cases as independent, which judgements by one model family are not"
 
 
 def matches(stage: Stage, row: Row) -> bool:
@@ -149,11 +155,69 @@ def mean_of(rows: List[Row], key: str) -> str:
     return "" if len(values) < len(rows) else f"{sum(values) / len(values):.6g}"
 
 
-def pooled_history(history: Dict[str, List[Row]], stale: Callable[[Row], str]) -> Dict[str, List[Row]]:
+REUSED = re.compile(r"\breused (\d+) case\(s\) already run for this implementation version")   # what a run notes in its details (``run_component.run_notes``)
+REPLAYED = re.compile(r"\breplayed \d+ model call\(s\) from the cassette")
+
+
+def is_replay(row: Row) -> bool:
+    """Whether a recorded run measured nothing again: every case was reused from an earlier run, or every model call was answered from a recording."""
+    details = row.get("details") or ""
+    reused = REUSED.search(details)
+    every_case = reused is not None and int(reused.group(1)) >= int(float(row.get("cases") or 0))
+    return every_case or (REPLAYED.search(details) is not None and not float(row.get("model_calls") or 0))
+
+
+def without_replays(rows: List[Row]) -> List[Row]:
+    """The runs that hold evidence of their own, oldest first: a replay (``is_replay``) of a result already among them is left out. A replay whose counts no
+    other run has is kept once, since it is then the only record of the run it repeats."""
+    kept: List[Row] = []
+    for row in sorted(rows, key=is_replay):   # the runs that measured come first
+        if not (is_replay(row) and any((r.get("passed"), r.get("balanced")) == (row.get("passed"), row.get("balanced")) for r in kept)):
+            kept.append(row)
+    return [r for r in rows if any(r is k for k in kept)]
+
+
+def with_case_runs(config, component: str, row: Row, cases: Optional[FrozenSet[str]] = None) -> Row:
+    """A pool of repeated runs with every outcome of each case (``case_runs``, see ``rival_decisions.case_runs``), read from the log of runs, so the runs of a case are
+    aggregated within it. The row is returned as it is when it is one run, or when the log does not hold exactly the runs pooled: the case then
+    has the outcome of the newest run. A reused outcome counts only where the case has no other. ``cases`` limits it to a part of the cases."""
+    if int(float(row.get("runs") or 0)) < 2:
+        return row
+    from esoi.optimization.when_metrics_are_run import run_log
+    path = config.root / config.runs_log
+    entries = once_per_snapshot(("runs log", str(path)), lambda: run_log.read(path))
+    done = {e["run_id"] for e in entries if e["kind"] == "end" and e["status"] == "done"}
+    same = ("impl", "cases_sha", "git_sha", "sample")
+    runs: Dict[str, List[Dict[str, str]]] = {}
+    for e in entries:
+        if e["kind"] == "case" and e["recorded"] == "yes" and e["run_id"] in done and e["component"] == component \
+                and all((e.get(k) or "").strip() == (row.get(k) or "").strip() for k in same) and (cases is None or e["case_id"] in cases):
+            runs.setdefault(e["run_id"], []).append(e)
+    fresh = [found for found in runs.values() if any(e.get("status") != "reused" for e in found)]
+    listed = [e for found in fresh for e in found]
+    if len(fresh) != int(float(row["runs"])) or len(listed) != int(float(row["cases_total"])) or sum(e["ok"] == "1" for e in listed) != int(float(row["passed_total"])):
+        return row
+    outcomes: Dict[str, str] = {}
+    for e in (e for e in listed if e.get("status") != "reused"):
+        outcomes[e["case_id"]] = outcomes.get(e["case_id"], "") + ("1" if e["ok"] == "1" else "0")
+    for e in listed:
+        outcomes.setdefault(e["case_id"], "1" if e["ok"] == "1" else "0")
+    return dict(row, case_runs=json.dumps(outcomes))
+
+
+def keep_case_runs(config, component: str, standing: Dict[str, "Standing"], per_case: Optional[List[Row]] = None) -> None:
+    """Give every pooled result of the standings its per-case outcomes (``with_case_runs``), limited to the cases of ``per_case`` when it is given (a part)."""
+    for impl, s in standing.items():
+        cases = None if per_case is None else frozenset(r["case_id"] for r in per_case if r.get("component") == component and r.get("impl") == impl)
+        s.rows = {i: with_case_runs(config, component, row, cases) for i, row in s.rows.items()}
+        s.others = {i: [with_case_runs(config, component, row, cases) for row in rows] for i, rows in s.others.items()}
+
+
+def pooled_history(history: Dict[str, List[Row]], stale: Callable[[Row], str], config=None) -> Dict[str, List[Row]]:
     """A results history (``{impl: rows, oldest first}``) with each arm's repeated runs on the same cases and sample read as one result: the
     rows that still count (``stale`` says why a row does not) and share a ``cases_key`` and a commit (``same_version``) become one ``pooled_row``
     placed where the newest of them stood; a row that no longer counts stays as it is, so an old run of other code never joins a pool.
-    Named cases and slices are not pooled."""
+    Named cases and slices are not pooled. With ``config`` a pool also carries the outcomes of each case (``with_case_runs``), which the paired test reads."""
     out: Dict[str, List[Row]] = {}
     for impl, rows in history.items():
         groups: Dict[tuple, List[int]] = {}
@@ -162,6 +226,8 @@ def pooled_history(history: Dict[str, List[Row]], stale: Callable[[Row], str]) -
             if sha and not sha.endswith("-dirty") and not results_log.is_partial(row) and not stale(row):
                 groups.setdefault((case_identity.cases_key(row), sha), []).append(position)
         merged = {members[-1]: pooled_row([rows[i] for i in members]) for members in groups.values() if len(members) > 1}
+        if config is not None:
+            merged = {i: with_case_runs(config, row.get("component", ""), row) for i, row in merged.items()}
         dropped = {i for members in groups.values() if len(members) > 1 for i in members[:-1]}
         out[impl] = [merged.get(i, row) for i, row in enumerate(rows) if i not in dropped]
     return out
@@ -171,7 +237,9 @@ def pooled_row(rows: List[Row]) -> Row:
     """One result for an arm from its repeated runs on the same cases: the newest row, with ``runs`` the number pooled, the pass counts
     summed (``passed_total`` of ``cases_total``, which ranking reads when the rows carry no balanced score), the balanced score and
     the per-run figures (model calls, tokens, cost, seconds) averaged, so a pooled arm is ranked in the same units as an arm run once
-    and ``cases`` still identifies the case set. One row is returned as it is: a single run is a pool of one."""
+    and ``cases`` still identifies the case set. One row is returned as it is: a single run is a pool of one. A replayed run adds nothing
+    (``without_replays``), and a pool steadies a rate without adding cases: every test counts each case once (``rival_decisions.pass_counts``)."""
+    rows = without_replays(rows)
     if len(rows) < 2:
         return rows[-1]
     pooled = dict(rows[-1])
@@ -201,6 +269,9 @@ class Decision:
     challenger_stages: Dict[str, str] = field(default_factory=dict)   # for each challenger, the name of the earlier stage it leads at
     parent_results: Dict[str, List[str]] = field(default_factory=dict)   # for each leader (winner, leader, contenders) when the stage ``requires`` a parent: its parent result as text, or the missing row named
     compared: Dict[str, Row] = field(default_factory=dict)   # the results at ``stage`` the choice was made among
+    evidence: lead_requirement.Evidence = field(default_factory=lead_requirement.Evidence, repr=False, compare=False)   # what the leads among them are tested on
+    unrated: List[str] = field(default_factory=list)   # the implementation ids of a near tie that have no structure fit rating yet: rating them settles it
+    unnamed: List[str] = field(default_factory=list)   # those of a near tie that no specification names, each as ``<component> --impl <arm>``
     direction: str = ""              # where the next work goes, when a near tie is settled and it is not the arm in use
 
 
@@ -324,6 +395,9 @@ def decision_for(config, component: str, stages: List[Stage], history: Dict[str,
         else:
             judge = others_stale(name)
         others[name] = standings(stages, results_log.all_results(config.results_path).get(name, {}), today, judge, config.evaluation)
+    log = once_per_snapshot(("per-case log", str(config.root / config.per_case)), lambda: results_log.per_case_rows(config))
+    evidence = lead_requirement.Evidence(log, history)
+    keep_case_runs(config, component, standing)
     names = sorted({n for s in stages for n in s.requirement.part_names})
     parts: Dict[str, Dict[str, Standing]] = {}
     if names:
@@ -331,14 +405,16 @@ def decision_for(config, component: str, stages: List[Stage], history: Dict[str,
         for name in names:
             parts[name] = standings(stages, {impl: [results_log.as_whole(r) for r in rows] for impl, rows in found.get(name, {}).items()},
                                     today, stale, config.evaluation)
+            keep_case_runs(config, component, parts[name], evidence.of_part(name).per_case)
     from esoi.optimization.leaderboard import structure_tie
-    decision = decide(stages, standing, config.evaluation, incumbent, parts, others, sufficient_index, baseline)
+    decision = decide(stages, standing, config.evaluation, incumbent, parts, others, sufficient_index, baseline, evidence)
     return standing, structure_tie.settled(config, component, stages, standing, decision, incumbent)
 
 
 def decide(stages: List[Stage], standing: Dict[str, Standing], eval_dir: Optional[Path] = None, incumbent: str = "",
            parts: Optional[Dict[str, Dict[str, "Standing"]]] = None, others: Optional[Dict[str, Dict[str, "Standing"]]] = None,
-           sufficient: Optional[int] = None, baseline: FrozenSet[str] = frozenset()) -> Decision:
+           sufficient: Optional[int] = None, baseline: FrozenSet[str] = frozenset(),
+           evidence: lead_requirement.Evidence = lead_requirement.Evidence()) -> Decision:
     """The implementation downstream users take (see the module docstring). When the stage the choice rests on declares a lead requirement
     (``lead_requirement``), the leader replaces the others only with the lead it asks for; arms it has no shown lead over are contenders, which the
     stage's tie-break orders, and with no tie-break the ``incumbent`` (the selected arm) stays when it is one. ``parts`` holds the standings of each
@@ -348,7 +424,8 @@ def decide(stages: List[Stage], standing: Dict[str, Standing], eval_dir: Optiona
     the selected arm alone does not stop a switch), except that a later stage's results for the same versions of two or more of those arms supersede
     (``superseded_by_higher``). Without it, or when no later stage has results, the latest stage decides as always. ``baseline`` names the arms
     (``archived.component_baseline``) that stay in the standings (so they are still shown and compared) but never become the ``leader`` or the
-    ``winner``: a workaround is never chosen or kept as a challenger to run further, so it never appears as a reason to run anything more."""
+    ``winner``: a workaround is never chosen or kept as a challenger to run further, so it never appears as a reason to run anything more.
+    ``evidence`` is the per-case log and the histories a required lead is tested on; without it the test is unpaired and says so."""
     counting = {impl: s for impl, s in standing.items() if s.rows}
     if not counting:
         return Decision(notes=["no stage has a counting result, so nothing is chosen by the metric"])
@@ -387,7 +464,9 @@ def decide(stages: List[Stage], standing: Dict[str, Standing], eval_dir: Optiona
     leader = ranked[0]["impl"]
     choice = lead_requirement.Choice(leader)
     if requirement.declared:
-        choice = lead_requirement.choose(requirement, comparable_selectable, leader, incumbent, part_rows(parts, requirement.part_names, latest))
+        choice = lead_requirement.choose(requirement, comparable_selectable, leader, incumbent, part_rows(parts, requirement.part_names, latest), evidence)
+        if choice.why and stages[latest].by in AI_JUDGED and requirement.tests_significance:
+            choice.why += AI_JUDGES_NOTE
     held = kept_until_measured(selectable, latest, leader, incumbent)
     winner = next(iter(held), choice.winner)
     if used:
@@ -411,7 +490,8 @@ def decide(stages: List[Stage], standing: Dict[str, Standing], eval_dir: Optiona
     notes += [f"{impl} leads {leader} at {stages[at].name} and is not yet measured at {stages[latest].name}, so {winner} stays until it is; "
               f"run it at {stages[latest].name} to settle which is better" for impl, at in challengers.items()]
     return Decision(winner, latest, leader, sorted(held), notes, "" if held else choice.why, requirement.declared, choice.contenders,
-                    stages[latest].name if used else "", list(challengers), {impl: stages[at].name for impl, at in challengers.items()}, taken, compared=comparable_selectable)
+                    stages[latest].name if used else "", list(challengers), {impl: stages[at].name for impl, at in challengers.items()}, taken, compared=comparable_selectable,
+                    evidence=evidence)
 
 
 def ranking_order(at_latest: Dict[str, Row], reference: Row) -> List[str]:

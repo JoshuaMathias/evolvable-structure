@@ -21,19 +21,19 @@ Part of [Measuring Solutions](../README.md)
 - **Uses:** [Define rating scales](../metric_refinement/measurement-quality/rating_scales/README.md)
 - **Used by:** [Measure change quality](../change_quality/README.md), [Provide measuring solutions](../../README.md)
 - **Entry call:** `esoi.run("measure-screen-quality", ...)`
-- **Selected implementation:** **[Look First, Then Rate](SPECS.md#measure-screen-qualitylook-first-then-rate):** One call to a strong model that can see. It first answers as the person, from the pictures, and lists what it could not explain and what is said more than once. Then it rates the three questions with every level defined, told that small faults are normal and that a failing level needs a fault most people would trip on.
+- **Selected implementation:** **[Rating after a First Look](SPECS.md#measure-screen-qualitylook-first-then-rate):** One call to a strong model that can see. It first answers as the person, from the pictures, and lists what it could not explain and what is said more than once. Then it rates the three questions with every level defined, told that small faults are normal and that a failing level needs a fault most people would trip on.
 - **Metric:** **[Check answers against labels](SPECS.md#metric-for-measure-screen-quality):** Show the people who rely on an implementation's answers how well it does on cases it has not seen.
   - **Formula:** [(labelled-answer-check, 1)]
   - **Measured by:**
     - **[Check answers against labels](../../../measurement_harness/labelled_answer_check/README.md):** Show the people who rely on an implementation's answers how well it does on cases it has not seen.
       - **Parameters:** Labelled cases: pictures of screens with a brief. Accepted answers: whether the screen passes, and for a planted fault which question finds it. Limits: a public page is called sound because many people use it, not because anyone proved it.
-- Implemented by: [`implementations/python/esoi/optimization/leaderboard/screen_quality_scale.py`](../../../leaderboard/screen_quality_scale.py), [`implementations/python/esoi/optimization/provide_measuring_solutions/measuring/screen_quality/__init__.py`](__init__.py), [`implementations/python/esoi/optimization/provide_measuring_solutions/measuring/screen_quality/interface.py`](interface.py), [`implementations/python/esoi/optimization/provide_measuring_solutions/measuring/screen_quality/records.py`](records.py)
+- Implemented by: [`implementations/python/esoi/optimization/provide_measuring_solutions/measuring/screen_quality/__init__.py`](__init__.py), [`implementations/python/esoi/optimization/provide_measuring_solutions/measuring/screen_quality/interface.py`](interface.py), [`implementations/python/esoi/optimization/provide_measuring_solutions/measuring/screen_quality/records.py`](records.py), [`implementations/python/esoi/optimization/leaderboard/screen_quality_scale.py`](../../../leaderboard/screen_quality_scale.py)
 
 ### Top implementations of Measure screen quality
 
 | Implementation | Result | In use |
 |---|---|---|
-| Look First, Then Rate (`look-first-then-rate`) | not measured | selected |
+| Rating after a First Look (`look-first-then-rate`) | not measured | selected |
 | Rating Only (`rating-only`) | not measured |  |
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
@@ -45,7 +45,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Look First, Then Rate](SPECS.md#measure-screen-qualitylook-first-then-rate)** | `measure-screen-quality:look-first-then-rate` | One call to a strong model that can see. It first answers as the person, from the pictures, and lists what it could not explain and what is said more than once. Then it rates the three questions with every level defined, told that small faults are normal and that a failing level needs a fault most people would trip on. | [`interface.py`](interface.py) | selected | [Define rating scales](../metric_refinement/measurement-quality/rating_scales/README.md) |
+| **[Rating after a First Look](SPECS.md#measure-screen-qualitylook-first-then-rate)** | `measure-screen-quality:look-first-then-rate` | One call to a strong model that can see. It first answers as the person, from the pictures, and lists what it could not explain and what is said more than once. Then it rates the three questions with every level defined, told that small faults are normal and that a failing level needs a fault most people would trip on. | [`interface.py`](interface.py) | selected | [Define rating scales](../metric_refinement/measurement-quality/rating_scales/README.md) |
 | **[Rating Only](SPECS.md#measure-screen-qualityrating-only)** | `measure-screen-quality:rating-only` | The same three questions and levels with no account of the screen first and no word on what counts as a failing fault. | [`interface.py`](interface.py) |  | [Define rating scales](../metric_refinement/measurement-quality/rating_scales/README.md) |
 
 ## Metrics

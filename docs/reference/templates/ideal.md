@@ -4,7 +4,7 @@
 
 > A definition of the future state implied by the intent, in a particular dimension or aspect. Ideals describe preferences which solutions are expected to apply. Exists to answer: What ideals represent the intended future state?
 
-Copy this file once per specification. Answer every question; leave none empty. Give the specification a short stable id (a few lowercase words joined by hyphens) so other specifications can link to it.
+Copy this file once per specification. Answer the questions; those marked optional can stay empty, and the others can be one line. Give the specification a short stable id (a few lowercase words joined by hyphens) so other specifications can link to it.
 
 ## Id
 
@@ -31,6 +31,12 @@ _Use descriptive language to capture what the intent owner notices once the idea
 ## Hints of measurement
 
 _How would you know this ideal is reached? Note: These inform metrics of solutions, but a solution's scope does not necessarily fulfill everything within the scope of the ideal._
+
+<!-- your answer -->
+
+## Doctrine (optional)
+
+_What references or quotations inspire or articulate the ideal?_
 
 <!-- your answer -->
 

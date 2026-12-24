@@ -91,7 +91,7 @@ def served_names(project: Project) -> Dict[str, Set[str]]:
         if module.tree is None or PurePosixPath(module.path).name != "interface.py":
             continue
         for node in module.tree.body:
-            if isinstance(node, ast.ClassDef):
+            if isinstance(node, (ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):    # an interface is a function or a Protocol class
                 sid = decorator_id(node, "solution")
                 if sid and (ids.get(sid, set()) - {module.unit} or mentions.get(node.name, set()) - {module.unit}):
                     out[module.unit].add(node.name)
@@ -118,6 +118,8 @@ def members_used(project: Project, used: Dict[str, Set[str]]) -> Dict[str, tuple
                 called = {m for m in members if mentions.get(m, set()) - {module.unit}} | ({entry_member(node)} & members)
                 if members:
                     out[f"{module.path}::{node.name}"] = (members, called)
+            elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and decorator_id(node, "solution") and node.name in used.get(module.unit, ()):
+                out[f"{module.path}::{node.name}"] = ({node.name}, {node.name})    # a function interface has one member, itself, and it is used
     return out
 
 

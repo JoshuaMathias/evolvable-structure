@@ -42,7 +42,7 @@ class Entry:
     kind: str = ""          # what the one-line entry returns: event (output for an input), evaluate (feedback on an artifact),
                             # store (the ready handle; with an input, its query); see esoi.runtime.assemble_by_name.entry
     entry: str = ""         # the method of the interface the one-line entry calls (a function solution is its own entry)
-    keep: str = "always"    # whether run() may answer a repeated identical call from the kept output: never for a solution that changes something
+    keep: str = ""          # whether an answer may be reused, when the code says so itself; empty: found by esoi.runtime.implementation_selection.settings
     example: Any = None     # an input the entry accepts offline, shown in the README and run by metric-one-line-entry
     replaced: set = field(default_factory=set)   # names a consumer replaced on purpose: a later declaration of one is ignored
 
@@ -55,6 +55,8 @@ class Project:
     paths: Dict[Tuple[str, str], str] = field(default_factory=dict)   # (solution_id, name) -> repository-relative file
     snapshot: Dict[str, Any] = field(default_factory=dict)
     selector: Optional[Selector] = None
+    specifications: Any = None                        # the registry it was loaded from
+    kinds: Optional[Dict[str, Dict[str, Any]]] = None   # solution_id -> what it specializes and what its tags set (see settings)
 
 
 REGISTRY: Dict[Tuple[str, str], Entry] = {}   # (scope, solution_id) -> what the code declares

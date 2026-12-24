@@ -53,7 +53,8 @@
      "cases_sha": "x"
     }
    ],
-   "selected": "a"
+   "selected": "a",
+   "promotion": "proposal"
   },
   "expect": {
    "eq": {
@@ -62,7 +63,7 @@
     "selected": "b"
    }
   },
-  "note": "Rows scaled from 5/10 vs 9/10 to 50/100 vs 90/100: the owner's rule needs a statistically significant gain (Fisher's exact, alpha 0.05) and 9/10 vs 5/10 is p=0.09, so the old rows no longer clear it."
+  "note": "Rows scaled from 5/10 vs 9/10 to 50/100 vs 90/100: the owner's rule needs a statistically significant gain (Fisher's exact, alpha 0.05) and 9/10 vs 5/10 is p=0.09, so the old rows no longer clear it. The solution opts out by name: an empty promotion cell has been automatic since 7bc266ed."
  },
  {
   "id": "PRM-003",
@@ -512,7 +513,8 @@
      "cases_sha": "x"
     }
    ],
-   "selected": "a"
+   "selected": "a",
+   "promotion": "proposal"
   },
   "expect": {
    "eq": {
@@ -521,7 +523,7 @@
     "command": "esoi run mini --impl a"
    }
   },
-  "note": "Rows scaled from 5/10 vs 9/10 to 50/100 vs 90/100: the owner's rule needs a statistically significant gain (Fisher's exact, alpha 0.05) and 9/10 vs 5/10 is p=0.09, so the old rows no longer clear it."
+  "note": "Rows scaled from 5/10 vs 9/10 to 50/100 vs 90/100: the owner's rule needs a statistically significant gain (Fisher's exact, alpha 0.05) and 9/10 vs 5/10 is p=0.09, so the old rows no longer clear it. The solution opts out by name: an empty promotion cell has been automatic since 7bc266ed."
  },
  {
   "id": "PRM-017",

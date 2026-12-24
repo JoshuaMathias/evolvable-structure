@@ -3,7 +3,7 @@
 An AI that doubts a judgement walks upstream until it understands the reasoning: the judgement, then the earlier judgements it built on, then the assumptions applied (each with its holder, source and the
 holder's own interpretations), then the framework (its layers and which of the author's assumptions a person's replaced). If the reasoning still does not match, the
 owner is asked whether to change an assumption or anything along the way. This module only produces the chain and the question; the adopter delivers the question
-(Quest as a decision-request, a person's tool as a prompt). Deterministic: no model is called.
+(one application as a request for a decision, a person's tool as a prompt). Deterministic: no model is called.
 """
 from __future__ import annotations
 

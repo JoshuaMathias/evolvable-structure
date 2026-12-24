@@ -42,7 +42,7 @@
 
 ### the-standard
 
-<!-- esoi-base: name=66e88335 approach=77bf960c purpose=25b10d76 description=9a99cd99 out_of_scope=02e0fcb1 measures_of_success=46ad6373 milestones=ddb546ba knowledge=5cc02610 tags=ec591713 parameters=e89fb3a3 inputs=4e9a6e9b outputs=88e7eeb2 effects=3c30abc3 usage_notes=e5bad964 application_question=6cb80fac problem_ids=1749fd6d ideal_ids=a351a697 metric_ids=531bb23e interface_name=07c8ba83 implementations=b5d7a2d4 selected=a6d135ff authoritative_metric_id=51b8749b ideal_ids_limitations=1a602929 metric_ids_limitations=32c0c11a milestones_sentence=d3a7055f -->
+<!-- esoi-base: name=66e88335 approach=77bf960c purpose=25b10d76 description=9a99cd99 out_of_scope=02e0fcb1 measures_of_success=46ad6373 milestones=ddb546ba knowledge=5cc02610 tags=ec591713 parameters=e89fb3a3 inputs=4e9a6e9b outputs=88e7eeb2 effects=3c30abc3 usage_notes=e5bad964 application_question=6cb80fac problem_ids=1749fd6d ideal_ids=a351a697 metric_ids=531bb23e interface_name=07c8ba83 implementations=b5d7a2d4 selected=a6d135ff authoritative_metric_id=51b8749b ideal_ids_limitations=1a602929 metric_ids_limitations=32c0c11a milestones_sentence=d3a7055f specializes=053ff53f -->
 
 > Chosen now: [Documentation by Reader Need](#the-standarddocumentation-folder) (it is the one selected).
 
@@ -110,6 +110,8 @@
 **Selected:** [documentation-folder](#the-standarddocumentation-folder) (Documentation by Reader Need)
 
 **Authoritative metric id:** [metric-docs-and-templates](#metric-for-convey-framework-guidance)
+
+**Specializes:** evolve-documentation
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -206,13 +208,11 @@
 
 ### Metric for Convey framework guidance
 
-<!-- esoi-base: purpose=ed7c5169 cascading_conditionals=4071ebc4 expiration=64123734 solution_ids=bab5b2e1 measuring_solution_ids=41a3f478 command=140bedbf parent_metric_ids=954550da cascading_conditionals_instruction=79495ede cascading_conditionals_rating=c51d56e7 cascading_conditionals_pass=0f9182f2 cascading_conditionals_when=20c7fe64 parameters=8f589978 -->
+<!-- esoi-base: purpose=ed7c5169 cascading_conditionals=4071ebc4 formula=20e8c6a2 expiration=64123734 solution_ids=bab5b2e1 measuring_solution_ids=41a3f478 command=140bedbf parent_metric_ids=954550da cascading_conditionals_instruction=79495ede cascading_conditionals_rating=c51d56e7 cascading_conditionals_pass=0f9182f2 cascading_conditionals_when=20c7fe64 parameters=8f589978 -->
 
 **Metric id:** metric-docs-and-templates · **Measures:** [the-standard](#the-standard)
 
-> **Formula:** The average rating of how closely each newcomer's application of ESOI matches how its author would apply it, divided by the normalized attention the newcomer spent, over all newcomers evaluated; a...
-
-**Formula:**
+**Formula:** [(measure-intent-fidelity, 1)]
 
 > **Measured by:**
 >

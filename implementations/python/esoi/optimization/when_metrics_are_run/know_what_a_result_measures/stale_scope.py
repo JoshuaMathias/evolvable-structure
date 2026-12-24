@@ -9,7 +9,7 @@ from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.tables import once_per_snapshot
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.import_scan import is_test_file
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.import_world import WORLDS, file_stats, start_files, world_of
-from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.ownership_index import INDEXES, arm_solutions, beside_folders, glob_pattern, implementation_files, index_of, rule_for, signature
+from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.ownership_index import INDEXES, arm_solutions, beside_folders, data_of, glob_pattern, implementation_files, index_of, rule_for, signature
 
 
 SCOPES: Dict[tuple, Tuple[tuple, "Scope"]] = {}   # (root, component, arm, rule) -> (stat of every file the scan read, scope)
@@ -166,6 +166,9 @@ def judge(config: Config, scope: Scope, path: str) -> Tuple[bool, str]:
     """``(counts, why)`` for one changed path under the scope: whether the arm measures it, and who owns it or why it counts."""
     if scope.rule == "repo_wide":
         return True, "the whole repository's code counts"
+    if lists := data_of(config, path):   # a data file kept outside the measured code: whoever lists it for this arm's solution reads it, shared or not
+        mine = [cid for pattern, cid in scope.own if cid in lists]
+        return (True, f"data that component {mine[0]} lists for its solution") if mine else (False, f"data of component {lists[0]}")
     if scope.requested == "import_closure":
         first = judge_closure_first(scope, path)
         if first is not None:

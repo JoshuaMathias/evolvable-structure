@@ -13,7 +13,9 @@ the condition for moving on, joined by `` | ``::
   cases (it is free, so it has done what each of them asks), so a free arm and a model arm on the same cases are at the same stage.
 * ``gate``: what a result must show before the next stage is worth running: ``all-pass`` (every case passed) or
   ``competitive`` (the selected implementation does not have a strictly better result at this stage). ``min-pass-rate`` (a fraction)
-  adds a floor. Every stage but the last needs a gate or a floor, since nothing else says when to move on (a stage with ``inherits`` takes the
+  adds a floor, and ``limit`` (a plain number, for results noted by hand as amounts) the most a way may cost when lower is better, or the least it must give when higher is;
+  it holds for the average, and with ``limit=0.5 each`` for every single reading.
+  Every stage but the last needs a gate or a floor, since nothing else says when to move on (a stage with ``inherits`` takes the
   foundation's gate and needs none).
 * ``inherits``: the name of a stage of the foundation metric this one builds on (``[builds_on]``, ``esoi.optimization.leaderboard.inherited_gate``). The stage is passed only
   when the foundation's stage of that name passed for the foundation arm the consumer's arm names, by the foundation's own gate, so the consumer
@@ -77,7 +79,8 @@ The rules this module carries out, from the skill:
   ``expectation_notes`` says when a list departs from the expected order (a free first stage, cases growing among the stages that call a model, the last stage no narrower than they are).
 * An implementation's result at a stage is the pool of its repeated runs: the runs on the same cases, the same sample and the same commit
   (never uncommitted code) that still count, their pass counts summed and their balanced score and per-run figures averaged
-  (``stage_standings.pooled_row``), so one lucky or unlucky run does not decide a ranking. A single run is a pool of one. The check's rule S10 and the
+  (``stage_standings.pooled_row``), so one lucky or unlucky run does not decide a ranking. A replayed run adds nothing, and a test counts each case
+  once however often it was run. A single run is a pool of one. The check's rule S10 and the
   promotion read each arm's results the same way (``stage_standings.pooled_history``).
 * Downstream users take the implementation with the highest result at the latest stage that has ever been run, unless
   another implementation scored higher at an earlier stage the two share and has not yet been run at the latest one: that
@@ -103,8 +106,9 @@ from esoi.structure.intent_registry import edges as edge_fields
 SEPARATOR, PAIR_SEPARATOR = " > ", " | "
 PUBLIC_STAGE = "public"
 KEYS = ("sample", "real", "gate", "min-pass-rate", "max-age-days", "kind", "scale", "inherits", "lead", "lead-on", "tie-break", "requires",
-        "tier", "stop", "by", "sufficient", "applies", "perspective", "holder")
+        "tier", "stop", "by", "sufficient", "applies", "perspective", "holder", "limit")
 FINAL_TIER = "final"
+EACH = " each"   # after the number of a ``limit``: every single reading keeps it
 STOPS = ("failure", "failure-if-one", "never")   # or failures:N, stop after N failing cases
 STOP = re.compile(r"^(?:failure|failure-if-one|never|failures:[1-9]\d*)$")
 PERFORMERS = ("ai", "human", "both", "either")   # by=: who performs the stage (the skill: "metrics may be performed by human, AI, or both"; "either" is ESOI's own addition, an AI or a human, whichever is available)
@@ -123,6 +127,7 @@ UNCONFIRMED = re.compile(r"^\s*unconfirmed:[^.]*?\bto confirm\.\s*", re.I)
 
 @dataclass(frozen=True)
 class Stage:
+    """One tier of a metric's cascade as its specification writes it: what is run or asked, on how much, and what has to hold to go on to the next."""
     name: str
     sample: str = ""
     real: Optional[bool] = None
@@ -143,6 +148,8 @@ class Stage:
     holder: str = ""               # who applies the tier's measuring solution, narrower than its class's default: ``ai``, ``human`` or ``code``, each optionally ``:name``; open
     perspective: str = ""          # the perspective the tier's measuring solution is applied from, narrower than its class's default: ``kind`` or ``kind:name``, the kind open (automated needs no one)
     applies: str = ""              # the measuring solution this tier applies (blank: the metric's own); `esoi next` names it, its parameters and the parts still unmeasured
+    limit: Optional[float] = None  # for plain numbers noted by hand: at most this when lower is better, at least this when higher is (``noted_standing``)
+    limit_each: bool = False       # whether every single reading keeps the limit (``limit=0.5 each``), and not only the average
     sufficient: bool = False       # the metric's default sufficient tier: switching to the best implementation is decided at this stage when the caller states none
 
     @property
@@ -211,13 +218,24 @@ def sequence_problems(stages: List[Stage]) -> List[str]:
     if len(marked) > 1:
         errors.append(f"sufficient=yes is on {', '.join(marked)}; one stage at most is the default sufficient tier")
     errors.extend(f"stage {s.name} is marked sufficient but is not a stage that produces results" for s in stages if s.sufficient and s.unrun)
-    errors.extend(f"stage {s.name} has no gate or min-pass-rate, so nothing says when to move on to {stages[i + 1].name}"
-                  for i, s in enumerate(stages[:-1]) if not s.gated and not s.unrun and not s.inherited)
     return errors
+
+
+def without_a_bar(stages: List[Stage]) -> List[str]:
+    """Each stage that something follows and that says nothing about when to move on. A stage whose ``pass`` text states the gap (``Gap: ...``, no bar decided yet) says so:
+    it is no mistake in the list, and no result passes it until a bar is written (``tiers.bar_passed``)."""
+    return [f"stage {s.name} has no gate or min-pass-rate, so nothing says when to move on to {stages[i + 1].name}"
+            for i, s in enumerate(stages[:-1]) if not s.gated and not s.unrun and not s.inherited and not s.pass_text.strip().lower().startswith("gap:")]
 
 
 def parse(text: str) -> Tuple[List[Stage], List[str]]:
     """The stages in a ``cascading_conditionals`` cell and what is wrong with it. An empty cell is no cascade."""
+    stages, errors = read(text)
+    return stages, errors + without_a_bar(stages)
+
+
+def read(text: str) -> Tuple[List[Stage], List[str]]:
+    """``parse`` before the bars are asked for: a bar may be stated in words kept in another column."""
     text = UNCONFIRMED.sub("", text or "")
     if not text.strip():
         return [], []
@@ -243,6 +261,17 @@ def pass_floor(values: Dict[str, str], problems: List[str]) -> Optional[float]:
         problems.append(f"min-pass-rate={values['min-pass-rate']} is not a fraction between 0 and 1")
         return None
     return floor
+
+
+def plain_limit(values: Dict[str, str], problems: List[str]) -> Optional[float]:
+    """The ``limit`` number, or None (with a problem when it is no plain number)."""
+    if "limit" not in values:
+        return None
+    try:
+        return float(values["limit"].removesuffix(EACH).replace(",", ""))
+    except ValueError:
+        problems.append(f"limit={values['limit']} is not a plain number such as 20000, or 20000 each for a limit that every reading keeps")
+        return None
 
 
 def max_age(values: Dict[str, str], problems: List[str]) -> Optional[int]:
@@ -304,7 +333,7 @@ def build(name: str, values: Dict[str, str]) -> Tuple[Stage, List[str]]:
     if applies and not re.match(r"^[a-z][a-z0-9-]*$", applies):
         problems.append(f"applies={applies} is not a solution id")
         applies = ""
-    return dataclasses.replace(stage, sufficient=sufficient == "yes", applies=applies, perspective=values.get("perspective", ""), holder=values.get("holder", "")), problems
+    return dataclasses.replace(stage, limit=plain_limit(values, problems), limit_each=values.get("limit", "").endswith(EACH), sufficient=sufficient == "yes", applies=applies, perspective=values.get("perspective", ""), holder=values.get("holder", "")), problems
 
 
 def parse_expiration(text: str) -> Tuple[Optional[int], str]:
@@ -367,10 +396,11 @@ def missing_instruction(stages: List[Stage]) -> List[str]:
 def load_stages(config, metric: Row) -> Tuple[List[Stage], List[str]]:
     """The stages of a metric's cascade with their expiry settled: a stage's own ``max-age-days``, else the metric's ``expiration``,
     else the project's default, else none (see the module docstring). Also the problems with the list and with the expiration cells."""
-    stages, errors = parse(metric.get("cascading_conditionals", ""))
+    stages, errors = read(metric.get("cascading_conditionals", ""))
     texts = stage_texts(metric)
     errors += unknown_stage_text(stages, texts)
     stages = with_texts(stages, texts)
+    errors += without_a_bar(stages)
     days, problem = parse_expiration(metric.get("expiration", ""))
     errors = errors + ([problem] if problem else [])
     if not metric.get("expiration", "").strip():

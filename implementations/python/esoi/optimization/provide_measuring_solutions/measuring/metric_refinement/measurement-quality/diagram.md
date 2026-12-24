@@ -8,6 +8,8 @@ Each arrow points to a solution that uses the outputs of the one it comes from, 
 
 ```mermaid
 flowchart LR
+    accTitle: How the solutions of Measurement Quality connect
+    accDescr: 6 solutions and 5 arrows. Each arrow runs from a solution to one that uses what it gives. The list below the diagram says the same in words.
     s0["Settle what counts as evidence<br/>(epistemology)"]
     s1["Rate a measure's specification<br/>(measure-rating)"]
     s2["Set measure priorities from ideals<br/>(measurement-philosophy)"]
@@ -20,3 +22,11 @@ flowchart LR
     s5 -->|"agreement, agreement_range, disagreed_cases, kappa, kappa_range"| s1
     s5 -->|"agreement, agreement_range, disagreed_cases, kappa, kappa_range"| s4
 ```
+
+The same in words:
+
+- Settle what counts as evidence gives data bound, comparison, confidence, error spent per look, switching tier, finest difference, pass certainty, perspectives, context, share reasons, bias offsets to Set measure priorities from ideals
+- Apply a measure across intents gives applied scale to Define rating scales
+- Define rating scales gives form problems, rating quality to Rate a measure's specification
+- Compare second readings gives agreement, agreement range, disagreed cases, kappa, kappa range to Rate a measure's specification
+- Compare second readings gives agreement, agreement range, disagreed cases, kappa, kappa range to Define rating scales

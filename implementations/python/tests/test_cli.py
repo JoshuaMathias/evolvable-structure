@@ -52,7 +52,7 @@ def test_init_and_hygiene(tmp_path, capsys):
     target = tmp_path / "fresh"
     target.mkdir()
     assert cli.main(["init", str(target), "--package", "fresh_pkg"]) == 0
-    assert (target / "esoi.toml").exists() and "esoi check" in capsys.readouterr().out
+    assert (target / "esoi.toml").exists() and "esoi run greet_a_person --impl plain --record" in capsys.readouterr().out
     os.system(f"git -C {target} init -q && git -C {target} add -A")
     assert cli.main(["hygiene", "--root", str(target)]) == 0
 
@@ -144,6 +144,8 @@ def test_select_explains_the_cascade_and_writes_a_snapshot(repo, capsys, monkeyp
 
 def test_promote_is_automatic_unless_the_solution_opts_out_with_proposal(repo, capsys):
     from esoi.structure.intent_registry import tables
+    code = repo / "demo" / "greet.py"    # a call can only switch to a way the code declares
+    code.write_text(code.read_text() + '\n\n@implementation("greet-a-person", "shout")\ndef shout(name):\n    """A loud greeting."""\n    return f"HELLO, {name.upper()}!"\n')
     results = repo / "evaluation" / "components" / "results.csv"
     rows, cols = tables.read_csv(results), tables.read_header(results)
     for row in rows:   # the baseline now passes every case and the live arm one: a clear loss
@@ -163,7 +165,7 @@ def test_promote_is_automatic_unless_the_solution_opts_out_with_proposal(repo, c
     assert run(repo, "select", "--promote", "--dry-run") == 1 and "dry run" in capsys.readouterr().out
     assert run(repo, "select", "--promote") == 0
     out = capsys.readouterr().out
-    assert "promoted" in out and "evidence:" in out   # the evidence is printed: the scaffold has no selected_by column
+    assert "promoted" in out and "evidence:" in out   # printed, and kept in selected_by, which is added where it is missing
     row = next(r for r in tables.read_csv(repo / "esoi" / "solutions.csv") if r["solution_id"] == "greet-a-person")
-    assert row["selected"].endswith("impls/shout.py") and "selected_by" not in row
+    assert row["selected"].endswith("impls/shout.py") and "esoi select --promote" in row["selected_by"]
     assert "--impl shout" not in (repo / "esoi" / "metrics.csv").read_text()   # the command lists arms to measure; promotion never rewrites it

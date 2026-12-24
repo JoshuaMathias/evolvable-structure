@@ -21,7 +21,7 @@ Part of [ESOI Runtime](../README.md)
   - **[Leveraged structure](../../SPECS.md#ideal-declared-once):** Effort that builds on existing structure compounds, and effort that duplicates it divides. This holds wherever the advantages of what exists outweigh its disadvantages for the purpose at hand.
 - **Used by:** [Apply philosophy](../../standards/apply_philosophy/README.md), [Interpret philosophy](../../standards/interpret_philosophy/README.md), [Operate ESOI](../../README.md)
 - **Entry call:** `esoi.run("reuse-outputs", ...)`
-- **Selected implementation:** **[Kept Outputs in a Project File](SPECS.md#reuse-outputsjson-file-store):** Outputs are kept in one JSON file under the project (.esoi_cache/outputs.json, or the folder ESOI_REUSE_DIR names), each under a digest of the solution, its inputs and its parameters, with the implementation version that produced it (a digest of the implementation's source). A lookup returns the output only when the version matches and it has not expired. Recording an output made by a new version replaces the old one and tells the dependents registered for the solution.
+- **Selected implementation:** **[Kept Outputs in Project Files](SPECS.md#reuse-outputsjson-file-store):** Each output is a JSON file of its own under the project (.esoi_cache/outputs, or in the folder ESOI_REUSE_DIR names), named by a digest of the solution, its inputs and its parameters, with the implementation version that produced it (a digest of the implementation's source). A lookup returns the output only when the version matches and it has not expired. Recording an output made by a new version replaces the old one and tells the dependents registered for the solution.
 - **Metric:** **[Check promises with scripts](SPECS.md#metric-for-reuse-unchanged-outputs):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
   - **Formula:** [(scripted-check, 0.5), (resource-metering, 0.5)]
   - **Measured by:**
@@ -33,7 +33,7 @@ Part of [ESOI Runtime](../README.md)
 
 | Implementation | Result | In use |
 |---|---|---|
-| Kept Outputs in a Project File (`json-file-store`) | not measured | selected |
+| Kept Outputs in Project Files (`json-file-store`) | not measured | selected |
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
@@ -44,7 +44,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Kept Outputs in a Project File](SPECS.md#reuse-outputsjson-file-store)** | `reuse-outputs:json-file-store` | Outputs are kept in one JSON file under the project (.esoi_cache/outputs.json, or the folder ESOI_REUSE_DIR names), each under a digest of the solution, its inputs and its parameters, with the implementation version that produced it (a digest of the implementation's source). A lookup returns the output only when the version matches and it has not expired. Recording an output made by a new version replaces the old one and tells the dependents registered for the solution. | [`interface.py`](interface.py) | selected | none |
+| **[Kept Outputs in Project Files](SPECS.md#reuse-outputsjson-file-store)** | `reuse-outputs:json-file-store` | Each output is a JSON file of its own under the project (.esoi_cache/outputs, or in the folder ESOI_REUSE_DIR names), named by a digest of the solution, its inputs and its parameters, with the implementation version that produced it (a digest of the implementation's source). A lookup returns the output only when the version matches and it has not expired. Recording an output made by a new version replaces the old one and tells the dependents registered for the solution. | [`interface.py`](interface.py) | selected | none |
 
 ## Metrics
 

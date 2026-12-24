@@ -111,3 +111,10 @@ def test_the_librarys_own_shipped_copy_follows_the_template_when_it_lives_in_the
     monkeypatch.setattr(specs, "TEMPLATE_DATA", tmp_path.parent / "outside_esoi_template.csv")   # a copy outside the repository is left alone
     assert templates.sync(cfg, say=lambda text: None) == 0
     assert not (tmp_path.parent / "outside_esoi_template.csv").exists()
+
+
+def test_the_page_that_presents_the_skill_quotes_its_templates_section_word_for_word():
+    skill = "---\nname: x\n---\n# x\nOpening.\n\n## Purpose\nWhy.\n\n## Definitions\n- Intent: A.\n\n## Templates\nThe adjective.\n\n- **Problem**: B.\n    - Specify:\n\n## Principles (Ideals)\n1. C.\n"
+    page = templates.excerpts(skill)
+    assert "## Templates\n\n> The adjective.\n>\n> - **Problem**: B.\n>     - Specify:\n" in page
+    assert page.index("## Definitions") < page.index("## Templates") < page.index("## Principles")

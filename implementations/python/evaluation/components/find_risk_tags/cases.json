@@ -1,0 +1,486 @@
+[
+ {
+  "id": "TAGF-001",
+  "kind": "find",
+  "area": "a tag its author stated",
+  "description": "a tag its author stated",
+  "args": {
+   "specifications": [
+    {
+     "solution_id": "a",
+     "tags": "writes-to-people"
+    }
+   ],
+   "files": {},
+   "table": {
+    "writes-to-people": {
+     "applies_when": [
+      "src/mail/**",
+      "`send_message`"
+     ],
+     "measures": [
+      "measure-message"
+     ],
+     "settings": [
+      "keep=never"
+     ]
+    },
+    "private-data": {
+     "applies_when": [
+      "`birth_date`"
+     ]
+    },
+    "idle": {}
+   }
+  },
+  "expect": {
+   "eq": {
+    "found": {
+     "writes-to-people": "its specification says so"
+    }
+   }
+  }
+ },
+ {
+  "id": "TAGF-002",
+  "kind": "find",
+  "area": "no tag and nothing that shows one",
+  "description": "no tag and nothing that shows one",
+  "args": {
+   "specifications": [
+    {
+     "solution_id": "a",
+     "tags": ""
+    }
+   ],
+   "files": {
+    "src/a.py": "return 1"
+   },
+   "table": {
+    "writes-to-people": {
+     "applies_when": [
+      "src/mail/**",
+      "`send_message`"
+     ],
+     "measures": [
+      "measure-message"
+     ],
+     "settings": [
+      "keep=never"
+     ]
+    },
+    "private-data": {
+     "applies_when": [
+      "`birth_date`"
+     ]
+    },
+    "idle": {}
+   }
+  },
+  "expect": {
+   "eq": {
+    "found": {}
+   }
+  }
+ },
+ {
+  "id": "TAGF-003",
+  "kind": "find",
+  "area": "a general solution has the tag, and the narrower one does not repeat it",
+  "description": "a general solution has the tag, and the narrower one does not repeat it",
+  "args": {
+   "specifications": [
+    {
+     "solution_id": "a",
+     "tags": ""
+    },
+    {
+     "solution_id": "general",
+     "tags": "private-data"
+    }
+   ],
+   "files": {},
+   "table": {
+    "writes-to-people": {
+     "applies_when": [
+      "src/mail/**",
+      "`send_message`"
+     ],
+     "measures": [
+      "measure-message"
+     ],
+     "settings": [
+      "keep=never"
+     ]
+    },
+    "private-data": {
+     "applies_when": [
+      "`birth_date`"
+     ]
+    },
+    "idle": {}
+   }
+  },
+  "expect": {
+   "eq": {
+    "found": {
+     "private-data": "it specializes general, which has it"
+    }
+   }
+  }
+ },
+ {
+  "id": "TAGF-004",
+  "kind": "find",
+  "area": "stated here and on the general solution: named once, by what is nearest",
+  "description": "stated here and on the general solution: named once, by what is nearest",
+  "args": {
+   "specifications": [
+    {
+     "solution_id": "a",
+     "tags": "private-data"
+    },
+    {
+     "solution_id": "general",
+     "tags": "private-data"
+    }
+   ],
+   "files": {},
+   "table": {
+    "writes-to-people": {
+     "applies_when": [
+      "src/mail/**",
+      "`send_message`"
+     ],
+     "measures": [
+      "measure-message"
+     ],
+     "settings": [
+      "keep=never"
+     ]
+    },
+    "private-data": {
+     "applies_when": [
+      "`birth_date`"
+     ]
+    },
+    "idle": {}
+   }
+  },
+  "expect": {
+   "eq": {
+    "found": {
+     "private-data": "its specification says so"
+    }
+   }
+  }
+ },
+ {
+  "id": "TAGF-005",
+  "kind": "find",
+  "area": "two general solutions, each with its own tag",
+  "description": "two general solutions, each with its own tag",
+  "args": {
+   "specifications": [
+    {
+     "solution_id": "a",
+     "tags": ""
+    },
+    {
+     "solution_id": "one",
+     "tags": "private-data"
+    },
+    {
+     "solution_id": "two",
+     "tags": "writes-to-people"
+    }
+   ],
+   "files": {},
+   "table": {
+    "writes-to-people": {
+     "applies_when": [
+      "src/mail/**",
+      "`send_message`"
+     ],
+     "measures": [
+      "measure-message"
+     ],
+     "settings": [
+      "keep=never"
+     ]
+    },
+    "private-data": {
+     "applies_when": [
+      "`birth_date`"
+     ]
+    },
+    "idle": {}
+   }
+  },
+  "expect": {
+   "eq": {
+    "found": {
+     "private-data": "it specializes one, which has it",
+     "writes-to-people": "it specializes two, which has it"
+    }
+   }
+  }
+ },
+ {
+  "id": "TAGF-006",
+  "kind": "find",
+  "area": "the path shows it",
+  "description": "the path shows it",
+  "args": {
+   "specifications": [
+    {
+     "solution_id": "a",
+     "tags": ""
+    }
+   ],
+   "files": {
+    "src/mail/weekly/note.py": "x = 1"
+   },
+   "table": {
+    "writes-to-people": {
+     "applies_when": [
+      "src/mail/**",
+      "`send_message`"
+     ],
+     "measures": [
+      "measure-message"
+     ],
+     "settings": [
+      "keep=never"
+     ]
+    },
+    "private-data": {
+     "applies_when": [
+      "`birth_date`"
+     ]
+    },
+    "idle": {}
+   }
+  },
+  "expect": {
+   "eq": {
+    "found": {
+     "writes-to-people": "src/mail/weekly/note.py is one of src/mail/**"
+    }
+   }
+  }
+ },
+ {
+  "id": "TAGF-007",
+  "kind": "find",
+  "area": "a word in the text shows it",
+  "description": "a word in the text shows it",
+  "args": {
+   "specifications": [
+    {
+     "solution_id": "a",
+     "tags": ""
+    }
+   ],
+   "files": {
+    "src/a.py": "send_message(person)"
+   },
+   "table": {
+    "writes-to-people": {
+     "applies_when": [
+      "src/mail/**",
+      "`send_message`"
+     ],
+     "measures": [
+      "measure-message"
+     ],
+     "settings": [
+      "keep=never"
+     ]
+    },
+    "private-data": {
+     "applies_when": [
+      "`birth_date`"
+     ]
+    },
+    "idle": {}
+   }
+  },
+  "expect": {
+   "eq": {
+    "found": {
+     "writes-to-people": "src/a.py has send_message"
+    }
+   }
+  }
+ },
+ {
+  "id": "TAGF-008",
+  "kind": "find",
+  "area": "a longer word that only contains it does not",
+  "description": "a longer word that only contains it does not",
+  "args": {
+   "specifications": [
+    {
+     "solution_id": "a",
+     "tags": ""
+    }
+   ],
+   "files": {
+    "src/a.py": "resend_message_count = 3"
+   },
+   "table": {
+    "writes-to-people": {
+     "applies_when": [
+      "src/mail/**",
+      "`send_message`"
+     ],
+     "measures": [
+      "measure-message"
+     ],
+     "settings": [
+      "keep=never"
+     ]
+    },
+    "private-data": {
+     "applies_when": [
+      "`birth_date`"
+     ]
+    },
+    "idle": {}
+   }
+  },
+  "expect": {
+   "eq": {
+    "found": {}
+   }
+  }
+ },
+ {
+  "id": "TAGF-009",
+  "kind": "find",
+  "area": "a file that no solution owns is still exposed",
+  "description": "a file that no solution owns is still exposed",
+  "args": {
+   "specifications": [],
+   "files": {
+    "src/new.py": "row.birth_date"
+   },
+   "table": {
+    "writes-to-people": {
+     "applies_when": [
+      "src/mail/**",
+      "`send_message`"
+     ],
+     "measures": [
+      "measure-message"
+     ],
+     "settings": [
+      "keep=never"
+     ]
+    },
+    "private-data": {
+     "applies_when": [
+      "`birth_date`"
+     ]
+    },
+    "idle": {}
+   }
+  },
+  "expect": {
+   "eq": {
+    "found": {
+     "private-data": "src/new.py has birth_date"
+    }
+   }
+  }
+ },
+ {
+  "id": "TAGF-010",
+  "kind": "find",
+  "area": "a file beside the folder of the pattern",
+  "description": "a file beside the folder of the pattern",
+  "args": {
+   "specifications": [
+    {
+     "solution_id": "a",
+     "tags": ""
+    }
+   ],
+   "files": {
+    "src/mailbox.py": "x = 1"
+   },
+   "table": {
+    "writes-to-people": {
+     "applies_when": [
+      "src/mail/**",
+      "`send_message`"
+     ],
+     "measures": [
+      "measure-message"
+     ],
+     "settings": [
+      "keep=never"
+     ]
+    },
+    "private-data": {
+     "applies_when": [
+      "`birth_date`"
+     ]
+    },
+    "idle": {}
+   }
+  },
+  "expect": {
+   "eq": {
+    "found": {}
+   }
+  }
+ },
+ {
+  "id": "TAGF-011",
+  "kind": "find",
+  "area": "several risks in one change",
+  "description": "several risks in one change",
+  "args": {
+   "specifications": [
+    {
+     "solution_id": "a",
+     "tags": ""
+    }
+   ],
+   "files": {
+    "src/mail/a.py": "",
+    "src/b.py": "birth_date"
+   },
+   "table": {
+    "writes-to-people": {
+     "applies_when": [
+      "src/mail/**",
+      "`send_message`"
+     ],
+     "measures": [
+      "measure-message"
+     ],
+     "settings": [
+      "keep=never"
+     ]
+    },
+    "private-data": {
+     "applies_when": [
+      "`birth_date`"
+     ]
+    },
+    "idle": {}
+   }
+  },
+  "expect": {
+   "eq": {
+    "found": {
+     "writes-to-people": "src/mail/a.py is one of src/mail/**",
+     "private-data": "src/b.py has birth_date"
+    }
+   }
+  }
+ }
+]

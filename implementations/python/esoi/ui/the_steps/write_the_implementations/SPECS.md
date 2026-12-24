@@ -58,9 +58,9 @@
 
 ### write-implementations
 
-<!-- esoi-base: name=970c27f1 approach=9e93eaaf purpose=0ac7c14d description=0872ed6c out_of_scope=9ab640b5 measures_of_success=55ffc0ea milestones=f354b655 limitations=743340f7 knowledge=3b12f86a parameters=789ed8ca inputs=424868da outputs=4b1e53ea effects=0265d52d usage_notes=54cc3ec8 application_question=2d352df1 problem_ids=514a2b0e ideal_ids=07a592bf metric_ids=67a24f5a implementations=9e2a8893 selected=74f44413 parent_problem_ids=ec698463 parent_ideal_ids=c97a8476 authoritative_metric_id=67a24f5a milestones_sentence=84cda85a -->
+<!-- esoi-base: name=970c27f1 approach=9e93eaaf purpose=0ac7c14d description=0872ed6c out_of_scope=9ab640b5 measures_of_success=55ffc0ea milestones=f354b655 limitations=743340f7 knowledge=3b12f86a parameters=789ed8ca inputs=424868da outputs=4b1e53ea effects=0265d52d usage_notes=54cc3ec8 application_question=2d352df1 problem_ids=514a2b0e ideal_ids=07a592bf metric_ids=67a24f5a implementations=9e2a8893 selected=74f44413 parent_problem_ids=ec698463 parent_ideal_ids=c97a8476 authoritative_metric_id=67a24f5a milestones_sentence=84cda85a specializes=5048992d -->
 
-> Chosen now: [Write the Plan and an Alternative](#write-implementationsplanned-plus-alternative) (it is the one selected).
+> Chosen now: [Planned Implementation and an Alternative](#write-implementationsplanned-plus-alternative) (it is the one selected).
 
 **Name:** Write the implementations
 
@@ -109,10 +109,10 @@
 - [metric-write-implementations](#metric-for-write-the-implementations)
 
 **Implementations:**
-- [planned-plus-alternative](#write-implementationsplanned-plus-alternative) (Write the Plan and an Alternative)
-- [plan-only](#write-implementationsplan-only) (Write the Planned Implementation Only)
+- [planned-plus-alternative](#write-implementationsplanned-plus-alternative) (Planned Implementation and an Alternative)
+- [plan-only](#write-implementationsplan-only) (Planned Implementation Only)
 
-**Selected:** [planned-plus-alternative](#write-implementationsplanned-plus-alternative) (Write the Plan and an Alternative)
+**Selected:** [planned-plus-alternative](#write-implementationsplanned-plus-alternative) (Planned Implementation and an Alternative)
 
 **Parent problem ids:**
 - [prob-no-order-to-follow](../SPECS.md#prob-no-order-to-follow) (No order to follow)
@@ -122,6 +122,8 @@
 
 **Authoritative metric id:** [metric-write-implementations](#metric-for-write-the-implementations)
 
+**Specializes:** evolve-way-of-working
+
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Interface name, Governs metric ids.
@@ -130,9 +132,9 @@
 
 ### write-implementations:planned-plus-alternative
 
-<!-- esoi-base: name=d9c77b3c description=007f6d90 advantages=ca4a6bf8 disadvantages=dd1e4c08 artifacts=ff3d7cba solution_id=19618df7 -->
+<!-- esoi-base: name=364796c2 description=007f6d90 advantages=ca4a6bf8 disadvantages=dd1e4c08 artifacts=ff3d7cba solution_id=19618df7 -->
 
-**Name:** Write the Plan and an Alternative
+**Name:** Planned Implementation and an Alternative
 
 **Description:** The AI writes the planned implementation and at least one alternative, with a baseline such as do nothing where there is no second idea, each with its advantages and disadvantages.
 
@@ -151,9 +153,9 @@
 
 ### write-implementations:plan-only
 
-<!-- esoi-base: name=43131adf description=5c24936b advantages=74d1a7a9 disadvantages=214505c2 solution_id=19618df7 baseline=56ac0522 -->
+<!-- esoi-base: name=72aed4a1 description=5c24936b advantages=74d1a7a9 disadvantages=214505c2 solution_id=19618df7 baseline=56ac0522 -->
 
-**Name:** Write the Planned Implementation Only
+**Name:** Planned Implementation Only
 
 **Description:** Only the planned implementation is written.
 

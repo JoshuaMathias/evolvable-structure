@@ -64,7 +64,7 @@
 
 ### esoi-behaviour-judge
 
-<!-- esoi-base: name=d1f93939 approach=b2531b21 purpose=a2fe4556 description=8dd79dc2 out_of_scope=8bca5b8e measures_of_success=1cbe9322 milestones=ac96634d knowledge=551cd016 tags=5c7bc81a parameters=a78d4b3d inputs=e2aea5b0 outputs=86b1ba66 effects=ffa7f3c5 usage_notes=ca0021a7 application_question=136301a6 problem_ids=d879589e ideal_ids=4997ef1b metric_ids=93a4b7bb interface_name=7cea5237 implementations=08fb1ac6 selected=1536e069 authoritative_metric_id=93a4b7bb ideal_ids_limitations=76602ef3 milestones_sentence=e80037d5 -->
+<!-- esoi-base: name=d1f93939 approach=b2531b21 purpose=a2fe4556 description=8dd79dc2 out_of_scope=8bca5b8e measures_of_success=1cbe9322 milestones=ac96634d knowledge=551cd016 tags=5c7bc81a parameters=a78d4b3d inputs=e2aea5b0 outputs=86b1ba66 effects=ffa7f3c5 usage_notes=ca0021a7 application_question=136301a6 problem_ids=d879589e ideal_ids=4997ef1b metric_ids=93a4b7bb interface_name=7cea5237 implementations=08fb1ac6 selected=1536e069 authoritative_metric_id=93a4b7bb ideal_ids_limitations=76602ef3 milestones_sentence=e80037d5 specializes=06474cab -->
 
 > Chosen now: [AI Judge by Stated Criteria](#esoi-behaviour-judgemodel-judge-on-the-rubric) (it is the one selected). The metric's leader is [Fixed Patterns Only](#esoi-behaviour-judgeregex-checks-only).
 
@@ -127,6 +127,8 @@
 **Selected:** [model-judge-on-the-rubric](#esoi-behaviour-judgemodel-judge-on-the-rubric) (AI Judge by Stated Criteria)
 
 **Authoritative metric id:** [metric-esoi-judge-agreement](#metric-for-judge-esoi-behaviour)
+
+**Specializes:** evolve-python-code
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -199,13 +201,11 @@
 
 ### Metric for Judge ESOI behaviour
 
-<!-- esoi-base: purpose=b37165f9 cascading_conditionals=30c2e11b expiration=405fbb76 solution_ids=2048ae6f measuring_solution_ids=cd4c6f6b parameters=844fc8b3 command=9dbe1011 parent_metric_ids=b07ac045 run_policy_ids=a8083038 cascading_conditionals_instruction=3082cdd4 cascading_conditionals_pass=86b8bfd4 cascading_conditionals_when=ce377a9e -->
+<!-- esoi-base: purpose=b37165f9 cascading_conditionals=30c2e11b formula=6d3b68c5 expiration=405fbb76 solution_ids=2048ae6f measuring_solution_ids=cd4c6f6b parameters=844fc8b3 command=9dbe1011 parent_metric_ids=b07ac045 run_policy_ids=a8083038 cascading_conditionals_instruction=3082cdd4 cascading_conditionals_pass=86b8bfd4 cascading_conditionals_when=ce377a9e -->
 
 **Metric id:** metric-esoi-judge-agreement · **Measures:** [esoi-behaviour-judge](#esoi-behaviour-judge)
 
-> **Formula:** The share of examples of known verdict to which a judge gives that verdict; beside it, the counts of examples it passed that should fail and failed that should pass, and the share of the known verd...
-
-**Formula:**
+**Formula:** [(labelled-answer-check, 1)]
 
 > **Measured by:**
 >

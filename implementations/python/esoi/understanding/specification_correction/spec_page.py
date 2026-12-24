@@ -20,7 +20,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
-from esoi.structure.intent_registry import authorship, edges, intents
+from esoi.structure.intent_registry import authorship, edges, intents, owner_fields
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.specs import HUMAN_COLUMN, is_baseline
 from esoi.structure.intent_registry.rowedit import KINDS
@@ -116,6 +116,7 @@ class Index:
         self.where: Dict[str, Tuple[Path, str]] = {}
         self.names: Dict[str, str] = {}
         self.knowledge = spec_knowledge.load(config)
+        self.answers = owner_fields.for_pages(self.knowledge.values())   # what others answer differently, beside the field
         self.questions: Dict[str, str] = {}
         self.purposes: Dict[str, str] = {}
         for page in pages:
@@ -250,6 +251,8 @@ def spec_lines(page: PageData, index: Index, section: Section, template, chosen:
             empty.append(rf.label_of(column))
             continue
         out += field_block(page, index, section, column, key, links)
+        if (section.ident, column) in index.answers:
+            out += [f"> - {' '.join(line.split())}" for line in index.answers[(section.ident, column)]] + [""]
     out += by_lines
     if links:
         shown = [f"{rf.label_of(link)} ({', '.join(rf.label_of(n).lower() for n in names)})" for link, names in links.items()]
@@ -299,7 +302,7 @@ def inherited_definitions(page: PageData, index: Index, found: List[Any]) -> Lis
     out = ["> **Definitions inherited from the intents above** (generated)", ">"]
     for d in found:
         target = index.target(page.folder, d.intent_id)
-        out.append("> " + readme_definitions.entry_line(d, "", index.names.get(d.intent_id, d.intent_id), target or ""))
+        out.extend("> " + line for line in readme_definitions.entry_line(d, "", index.names.get(d.intent_id, d.intent_id), target or "").split("\n"))
     return out + [""]
 
 

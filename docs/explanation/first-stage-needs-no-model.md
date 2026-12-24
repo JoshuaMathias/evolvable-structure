@@ -8,7 +8,7 @@ one that needs no model. It costs nothing, so it can run on every change, and it
 before anything is spent. The paid stages come after it, and only when it passes.
 
 The skill says it this way: "New or proposed alternative implementations are tested first in a way that has almost no
-cost, such as a unit test or specific type of review" (see [the definitions and principles](from-the-skill.md)). This
+cost, such as a unit test or specific type of review" (see [the definitions, templates and principles](from-the-skill.md)). This
 page says what that first step should be for a metric.
 
 The skill's expectation for the whole list, in order:

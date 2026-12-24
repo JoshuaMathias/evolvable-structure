@@ -42,6 +42,14 @@ include = [
 [docs]
 wiki_extra = ["skill/evolvable-structure/steps.md"]
 
+# What each skeptic said last, on a sheet a person reads; its id and the account are private (.esoi_sheets.env, not in git).
+[sheets.after_run.would_they_use_it]
+csv = "implementations/python/evaluation/components/would_they_use_it/perspectives.csv"
+title = "Perspectives"
+key = "Id"
+colors = ["Rating of ESOI", "Their usual way"]
+person = ["Your feedback (never overwritten)"]
+
 [hygiene]
 # The author's public commit identities (the git author of the earliest commits used the second).
 allow_mailboxes = ["joshuamonkey", "joshuaamathias"]
@@ -57,11 +65,17 @@ beside_code = ["implementations/python/esoi", "implementations/python/esoi/*", "
 # Folders that hold only the code of an arm whose specification belongs to an intent elsewhere (measurement-quality holds second-reading).
 arm_folders = ["implementations/python/esoi/optimization/leaderboard/second_reading"]
 # The version of the intent template this repository's own specs follow (`esoi version --record`).
-template_version = 14
+template_version = 15
+# Every specification here is meant to be written, so what is missing fails `esoi check` (elsewhere it is counted as "to write").
+complete = true
 
 # Opt-in rules, advisory: `esoi check --findings` lists what they find; none of it fails a check.
 [rules.S36]
 enabled = true
+
+# This project belongs to its owner's life design, so a top intent not yet traced to it is listed.
+[rules.S28]
+life_design = true
 
 [rules.S37]
 enabled = true

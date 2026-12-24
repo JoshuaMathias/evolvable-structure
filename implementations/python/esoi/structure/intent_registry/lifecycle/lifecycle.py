@@ -4,7 +4,8 @@
   every link to it in the other specifications (the ``*_ids`` columns and ``implements``) is pointed at the target, and the target gets a record of the merge. An archived intent is no longer
   offered as a candidate or counted as having no parent.
 * ``override_selection`` (``esoi override SOLUTION --implementation NAME --why TEXT``): the owner chooses an implementation the metric did not select; ``selected`` is written, the override and who made it are
-  recorded, and the output says that the metric still shows another implementation ahead and how to keep the owner's choice (``promotion = proposal``).
+  recorded, and it holds until a person lifts it (``lift_override``, ``esoi override SOLUTION --lift --why TEXT``) or overrides again: later results only propose a switch. An AI is never recorded as
+  the person (``who_writes.not_a_person``).
 * ``override_finding`` (``esoi override-finding CODE KEY --why TEXT``): the owner overrides a check finding. It is a waiver recorded as an override (who, when, why; a person only, never an AI), and a record
   on the intent; ``esoi check`` counts the overridden findings.
 * ``away`` (``esoi away OWNER --intent ID --until DATE --why TEXT``): an owner is unavailable until a date. The stand-in rule is in ``next_milestone.unavailable_act``: when every owner of an intent is away, the act
@@ -13,12 +14,15 @@ from __future__ import annotations
 
 import csv
 import datetime
+import re
+import shlex
 from typing import Dict, List, Optional, Tuple
 
 from esoi.structure.intent_registry import intents, registry, rowedit
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.place_intent import owners_of
 from esoi.structure.intent_registry.tables import SEP, read_csv, read_header, write_csv
+from esoi.structure.intent_registry.who_writes import agent_variable, not_a_person
 
 LINK_SUFFIXES = ("_ids",)
 LINK_COLUMNS = ("implements", "selected", "authoritative_metric_id")
@@ -32,9 +36,63 @@ def stamp() -> str:
     return datetime.datetime.now().isoformat(timespec="seconds")
 
 
-def record(config: Config, intent_id: str, claim: str, by: str, kind: str = "lesson") -> None:
+def record(config: Config, intent_id: str, claim: str, by: str, kind: str = "lesson", through: str = "") -> None:
     from esoi.understanding.solution_consideration import knowledge
-    knowledge.add(config, {"claim": f"{claim} @ {stamp()}", "kind": kind, "source": f"person:{by}, {today()}", "solution_ids": [intent_id], "perspective": by})
+    knowledge.add(config, {"claim": f"{claim} @ {stamp()}", "kind": kind, "source": f"person:{by}, {today()}{through}", "solution_ids": [intent_id], "perspective": by})
+
+
+def absences(config: Config, intent_id: str) -> Dict[str, Dict[str, str]]:
+    """``{owner: {until, stand_in, may_choose}}`` from the newest absence recorded for each owner of an intent, past ones too; ``may_choose`` is ``yes`` when the owner let the stand-in choose the way in use."""
+    from esoi.understanding.solution_consideration import knowledge
+    latest: Dict[str, Dict[str, str]] = {}
+    for item in knowledge.all_items(config):
+        kind, body = knowledge.event_of(item)
+        if kind == "away" and intent_id in item.get("solution_ids", []):
+            who, _, rest = body.partition(" until ")
+            stand, _, limit = rest.partition(" | stand-in ")[2].partition(MAY_CHOOSE)
+            latest[who] = {"until": rest.split(":", 1)[0].strip(), "stand_in": stand.strip(), "may_choose": "yes" if MAY_CHOOSE in rest else ""}
+    return latest
+
+
+MAY_CHOOSE = " | may choose"   # the end of an absence whose stand-in may also choose the way in use
+
+
+def cover_in_words(found: Dict[str, str]) -> str:
+    """Who covers for an owner and until when, as the pages and the commands say it."""
+    return f"away until {found['until']}" + (f"; {found['stand_in']} covers until then{' and may choose the way in use' if found['may_choose'] else ''}" if found["stand_in"] else "")
+
+
+def deciders(config: Config, intent_id: Optional[str]):
+    """``(the intent whose owners decide for this one, its owners, the owners above them)``: the nearest intent that lists an owner, then the nearest above that one."""
+    tree = {i.intent_id: i for i in intents.discover(config)}
+
+    def nearest(at):
+        seen = set()
+        while at is not None and not owners_of(at) and at.intent_id not in seen:
+            seen.add(at.intent_id)
+            at = tree.get(at.parent)
+        return at
+    at = nearest(tree.get(intent_id or ""))
+    above = nearest(tree.get(at.parent)) if at is not None and at.parent else None
+    return at, owners_of(at) if at is not None else [], owners_of(above) if above is not None else []
+
+
+def not_theirs(config: Config, intent_id: Optional[str], by: str) -> str:
+    """Why ``by`` may not choose which way an intent's solutions use, or an empty string: the owners decide, and while one is away a stand-in whom that owner let choose. With no owner on the
+    intent, the nearest intent above that lists one counts; with none anywhere, nobody is refused. ``esoi override``, ``--lift`` and ``esoi reply`` all ask here. Names are compared, not verified."""
+    at, listed, _ = deciders(config, intent_id)
+    said = by.strip().casefold()
+    if not listed or said in [o.casefold() for o in listed]:
+        return ""
+    gone = {who: found for who, found in absences(config, at.intent_id).items() if found["until"] >= today()}
+    covers = [who for who, found in gone.items() if found["stand_in"].casefold() == said]
+    if any(gone[who]["may_choose"] for who in covers):
+        return ""
+    owner = ", ".join(listed)
+    if covers:
+        return (f"that choice is the owner's: {owner} (owner only); {by} covers until {gone[covers[0]]['until']}, for everything else. The owner can hand it over: "
+                f"`esoi away {covers[0]!r} --intent {at.intent_id} --until {gone[covers[0]]['until']} --stand-in {by!r} --may-choose --why TEXT --apply`")
+    return (f"say who decides with --by NAME: the owner of {at.intent_id} is {owner}" if said in ("", "person") else f"{by!r} does not decide here: the owner of {at.intent_id} decides ({owner})")
 
 
 def holder_intent(config: Config, found) -> Optional[str]:
@@ -139,13 +197,61 @@ def retire(config: Config, ident: str, why: str, into: str = "", by: str = "pers
     return lines, None
 
 
-def override_selection(config: Config, solution: str, implementation: str, why: str, by: str = "person", apply: bool = False) -> Tuple[List[str], Optional[str]]:
-    if not (by or "").strip() or by.strip().lower() == "ai":
-        return [], "an override of the metric's choice is a person's: --by person, or --by NAME (a person's name)"
+def named(by: str) -> str:
+    """The name of who decided as a sentence says it."""
+    return "a person (no name given)" if by.strip().lower() in ("", "person") else by.strip()
+
+
+def of_another_owner(config: Config, scope: Optional[str], held: Optional[Dict[str, str]], by: str, agreed_by: str = "") -> str:
+    """Whose choice holds, when it is another owner's than ``by`` and that owner has not agreed; blank when ``by`` may change it: their own, no owner's, agreed, that owner's stand-in, or an owner
+    of the intent above, who settles what the owners here can't."""
+    at, listed, above = deciders(config, scope)
+    said, whose = by.strip().casefold(), (held or {}).get("by", "").strip()
+    here, over = [o.casefold() for o in listed], [o.casefold() for o in above]
+    if not whose or whose.casefold() == said or whose.casefold() not in here + over or whose.casefold() in [n.strip().casefold() for n in re.split("[,;]", agreed_by)]:
+        return ""
+    if said in over and whose.casefold() not in over:
+        return ""
+    gone = {who.casefold(): found for who, found in absences(config, at.intent_id).items() if found["until"] >= today()}
+    cover = gone.get(whose.casefold())
+    return "" if cover and cover["may_choose"] and cover["stand_in"].casefold() == said else whose
+
+
+def how_they_agree(config: Config, scope: Optional[str], whose: str, command: str) -> str:
+    """How two owners who chose differently settle it, with the command that ends in ``--apply``."""
+    above = [o for o in deciders(config, scope)[2] if o.casefold() != whose.casefold()]
+    return f"{whose} has to agree. Once {whose} does: `{command} --agreed-by {shlex.quote(whose)} --apply`" + (f". If they can't agree, the owner of the intent above decides, with --by: {', '.join(above)}" if above else "")
+
+
+def hold_beside(config: Config, found, solution: str, implementation: str, why: str, by: str, apply: bool, held: Dict[str, str], whose: str) -> List[str]:
+    """Another owner's choice stands: record this one beside it, change nothing that runs, and say who chose what."""
+    from esoi.optimization.leaderboard.selected_implementation import DIFFERS
+    scope = holder_intent(config, found) or solution
+    command = f"esoi override {solution} --implementation {implementation} --why TEXT --by {shlex.quote(by)}"
+    if apply:
+        record(config, scope, f"{DIFFERS} {solution}: selected {implementation} over {held['id']}: {why.strip()}", by, "override", ", written down by an AI agent" if agent_variable() else "")
+    return [f"not changed: {solution} stays on {held['id']}. {held['by']} chose {held['id']} (“{held['why']}”), and {named(by)} chooses {implementation}" + (f" (“{why.strip()}”)" if why.strip() else ""),
+            f"  {how_they_agree(config, scope, whose, command)}",
+            f"  {'recorded' if apply else 'with --apply and --why TEXT it is recorded'} beside the other choice, and `esoi next {scope}` shows both"]
+
+
+def override_selection(config: Config, solution: str, implementation: str, why: str, by: str = "person", apply: bool = False, agreed_by: str = "") -> Tuple[List[str], Optional[str]]:
+    if refused := not_a_person(by):
+        return [], f"an override of the metric's choice is a person's: {refused}"
+    if not implementation:
+        return [], "say which one: --implementation NAME (or --lift, to let the results decide again)"
     found = rowedit.locate(config, solution)
     if found is None or found.kind != "solution":
         return [], f"{solution!r} is not a solution here"
-    held = [i.get("implementation_id", "").split(":", 1)[-1] for i in registry.load(config).implementations if i.get("solution_id") == solution]
+    from esoi.optimization.leaderboard.selected_implementation import DIFFERS, RESTART, code_names, differing, recorded_override
+    scope, open_here = holder_intent(config, found), differing(config).get(solution)
+    settles = bool(open_here) and by.strip().casefold() in [o.casefold() for o in deciders(config, scope)[2]]   # the owners here chose differently: an owner of the intent above settles it
+    if (refused := not_theirs(config, scope, by)) and not settles:
+        return [], refused
+    from esoi.structure.intent_registry.admit import alternative_key
+    loaded = registry.load(config)
+    held = [i.get("implementation_id", "").split(":", 1)[-1] for i in loaded.implementations if i.get("solution_id") == solution]
+    implementation = implementation if implementation in held else alternative_key(loaded, solution, implementation) or implementation   # its words name it too
     listed = [t.strip() for t in (found.row.get("implementations") or "").split(SEP) if t.strip()] or held
     if implementation not in set(listed) | set(held):
         return [], (f"{implementation!r} is not an implementation of {solution}; known: {', '.join(sorted(set(listed) | set(held)))}" if (listed or held) else
@@ -157,25 +263,79 @@ def override_selection(config: Config, solution: str, implementation: str, why: 
     except Exception:
         declared = []
     before = (found.row.get("selected") or "").strip()
-    if before == implementation:
-        return [f"{solution} already selects {implementation}; nothing to change"], None
+    from esoi.optimization.leaderboard.selected_implementation import standing_override
+    from esoi.optimization.leaderboard import noted_standing
+    known = noted_standing.crossed_since(config, loaded, solution, implementation)   # a harm noted since: choosing this way again answers it
+    held_by = standing_override(config, solution, before.split(":", 1)[-1])
+    if before == implementation and open_here and any(o["by"].casefold() == by.strip().casefold() for o in open_here["others"]):   # who differed now chooses the same way
+        if apply:
+            record(config, scope or solution, f"{DIFFERS} {solution}: selected {implementation} over {before}: {why.strip() or 'agreed'}", by, "override", ", written down by an AI agent" if agent_variable() else "")
+        return [f"{solution} stays on {implementation}: {named(by)} {'now agrees' if apply else 'would agree (add --apply to write)'} with {open_here['holds']['by']}"], None
+    if before == implementation and settles:
+        held_by = None   # settled for the way in use: written as a decision of its own
+    elif before == implementation and (standing_override(config, solution, before) and not known or not why.strip()):
+        return [f"{solution} already selects {implementation}; nothing to change" + ("" if standing_override(config, solution, before) else " (add --why TEXT and --apply to hold it against later results)")], None
     if apply and not why.strip():
         return [], "an override records why: pass --why TEXT"
-    lines = [f"{'wrote' if apply else 'would override (add --apply and --why TEXT to write)'} {solution}: selected {before or '(none)'} -> {implementation}, the owner's choice over the metric's",
-             f"  the metric may still show {before or 'another implementation'} ahead: `esoi select --promote {solution}` would propose switching back; keep the choice with `esoi specs set {solution} promotion proposal --by person`"]
+    if held_by and not same_way(held_by["id"], implementation) and (whose := of_another_owner(config, scope, held_by, by, agreed_by)):
+        return hold_beside(config, found, solution, implementation, why, by, apply, held_by, whose), None
+    with_whom = f", agreed by {agreed_by.strip()}" if agreed_by.strip() else ""
+    lines = [f"{'wrote' if apply else 'would override (add --apply and --why TEXT to write)'} {solution}: selected {before or '(none)'} -> {implementation}, chosen by {named(by)}{with_whom}",
+             f"  it holds until a person lifts it (`esoi override {solution} --lift --why TEXT --apply`): later results only propose a switch, and show this reason"]
+    if known:
+        lines.append(f"  {noted_standing.KNOWING}{'; '.join(known)}")
+    if noted := noted_standing.comparison(config, solution, loaded):
+        lines.append(f"  the results noted by hand: {noted.verdict.text}")
     if apply:
-        rowedit.write_changes(config, found, {"selected": implementation}, "person")
-        scope = holder_intent(config, found)
-        if scope:
-            record(config, scope, f"owner override on {solution}: selected {implementation} over {before or 'the metric choice'}: {why.strip()}", by, "override")
-            lines.append(f"  recorded why on {scope}")
+        through = ", written down by an AI agent" if agent_variable() else ""
+        rowedit.write_changes(config, found, {"selected": implementation, "selected_by": f"chosen {today()} by {named(by)}{with_whom}{through}: {why.strip()}" + (f"; {noted_standing.KNOWING}{'; '.join(known)}" if known else "")}, "person")
+        scope = holder_intent(config, found) or solution
+        record(config, scope, f"owner override on {solution}: selected {implementation} over {before or 'the metric choice'}: {why.strip()}", by, "override", through)
+        lines.append(f"  recorded why on {scope}" + (f", as the decision of {by}, written down by an AI agent" if through else ""))
         from esoi.optimization.leaderboard import selection_line
+        from esoi.runtime.implementation_selection import selection_cascade
+        selection_cascade.forget(config.root)   # so that the line below reads the selection just written
         lines.append("  " + selection_line.line(config, solution))   # the one answer every command now gives
-        from esoi.optimization.leaderboard.selected_implementation import selected_implementation
+        from esoi.optimization.leaderboard.selected_implementation import in_words, selected_implementation
         found_now = selected_implementation(config, solution)
-        if found_now and found_now["id"] == implementation and found_now["note"]:   # chosen, but nothing runs it yet: a pending build, with the command that starts it
-            lines.append((f"  recorded. Its code exists as the arm {found_now['arm_file']}; to make a call run it, declare it with `@implementation(\"{solution}\", \"{implementation}\")` and run `esoi specs sync`; until then the code runs {found_now['runs'] or 'nothing'}" if found_now.get("arm_file") else
-                          f"  recorded. To make it run, add code: `esoi new implementation {solution} {implementation} --apply` (a dry run without --apply); until then the selection is a pending build, and the code runs {found_now['runs'] or 'nothing'}"))
+        if found_now and found_now["runs"] and before != implementation:
+            lines.append(f"  {RESTART}")
+        if found_now and found_now["id"] == implementation and found_now["note"] and not in_words(config, solution, implementation, loaded):   # chosen, but nothing runs it yet: a pending build, with the command that starts it
+            lines.append((f"  recorded. Its code exists as the arm {found_now['arm_file']}; to make a call run it, declare it with `@implementation(\"{solution}\", \"{implementation}\")` and run `esoi specs sync`; until then {'a call runs ' + found_now['runs'] if found_now['runs'] else 'a call fails'}" if found_now.get("arm_file") else
+                          f"  recorded. To make it run, add code: `esoi new implementation {solution} {implementation} --apply` (a dry run without --apply); until then the selection is a pending build, and {'a call runs ' + found_now['runs'] if found_now['runs'] else 'a call fails'}"))
+    return lines, None
+
+
+def same_way(one: str, other: str) -> bool:
+    from esoi.optimization.leaderboard.selected_implementation import same
+    return same(one, other)
+
+
+def lift_override(config: Config, solution: str, why: str, by: str = "person", apply: bool = False, agreed_by: str = "") -> Tuple[List[str], Optional[str]]:
+    """End a person's override, so that the results decide again. What is selected stays until they do."""
+    from esoi.optimization.leaderboard.selected_implementation import LIFTED, differing, standing_override
+    from esoi.optimization.leaderboard.arm_selection import chosen_name
+    if refused := not_a_person(by):
+        return [], f"lifting an override is a person's: {refused}"
+    found = rowedit.locate(config, solution)
+    if found is None or found.kind != "solution":
+        return [], f"{solution!r} is not a solution here"
+    scope = holder_intent(config, found)
+    held = standing_override(config, solution, chosen_name(found.row, registry.load(config)))
+    settles = solution in differing(config) and by.strip().casefold() in [o.casefold() for o in deciders(config, scope)[2]]
+    if (refused := not_theirs(config, scope, by)) and not settles:
+        return [], refused
+    if held is None:
+        return [f"no override holds on {solution}; nothing to lift"], None
+    if whose := of_another_owner(config, scope, held, by, agreed_by):
+        return [], f"{whose} chose {held['id']} (“{held['why']}”), so it is not lifted by {named(by)} alone. {how_they_agree(config, scope, whose, f'esoi override {solution} --lift --why TEXT --by {shlex.quote(by)}')}"
+    if apply and not why.strip():
+        return [], "lifting an override records why: pass --why TEXT"
+    lines = [f"{'lifted' if apply else 'would lift (add --apply and --why TEXT to write)'} the override of {solution}: {held['by'] or 'a person'} chose {held['id']} (“{held['why']}”)",
+             f"  {held['id']} stays selected until the results choose another: `esoi select --promote {solution}`"]
+    if apply:
+        rowedit.write_changes(config, found, {"selected_by": "; ".join(t for t in ((found.row.get("selected_by") or "").strip(), f"no longer held since {today()}, lifted by {named(by)}: {why.strip()}") if t)}, "person")
+        record(config, holder_intent(config, found) or solution, f"{LIFTED.format(solution)} {why.strip()}", by, "override", ", written down by an AI agent" if agent_variable() else "")
     return lines, None
 
 
@@ -214,10 +374,10 @@ def overridden(config: Config) -> int:
     return sum(1 for r in (read_csv(path) if path.is_file() else []) if (r.get("by") or "").strip())   # a waiver an owner made records who
 
 
-def away(config: Config, owner: str, intent_id: str, until: str, why: str, apply: bool = False, stand_in: str = "") -> Tuple[List[str], Optional[str]]:
+def away(config: Config, owner: str, intent_id: str, until: str, why: str, apply: bool = False, stand_in: str = "", may_choose: bool = False) -> Tuple[List[str], Optional[str]]:
     found = next((i for i in intents.discover(config) if i.intent_id == intent_id), None)
     if found is None:
-        return [], f"{intent_id!r} is not an intent here"
+        return [], intents.unknown(config, intent_id)
     note = ""
     if not owners_of(found):   # nobody is listed: the absence is still recorded for the person named
         note = f"warning: no owner listed; recorded for {owner} anyway ({intent_id} lists no owner, so nobody was checked); list owners with `esoi specs set {intent_id} owner NAME --by person` (a list is NAME;NAME)"
@@ -230,40 +390,28 @@ def away(config: Config, owner: str, intent_id: str, until: str, why: str, apply
         return [], "--until is a date, YYYY-MM-DD"
     if apply and not why.strip():
         return [], "an absence records why: pass --why TEXT"
+    if may_choose and not stand_in:
+        return [], "--may-choose says what the stand-in may do: name them with --stand-in NAME"
     lines = [f"{'recorded' if apply else 'would record (add --apply and --why TEXT)'}: {owner} is away from {intent_id} until {until}" + (f"; {stand_in} covers" if stand_in else "")]
+    if stand_in:
+        lines.append(f"  {stand_in} may {'also' if may_choose else 'not'} choose which way is used (`esoi override`)" + ("" if may_choose else f": that waits for {owner}, or add --may-choose"))
     if note:
         lines.append(f"  note: {note}")
     if stand_in and stand_in not in owners_of(found):   # a stand-in need not be an owner: the acts of the absent owner go to them for the time
         lines.append(f"  {stand_in} is not an owner of {intent_id}; the acts for {owner} go to {stand_in} until {until} (a stand-in need not be an owner)")
     if apply:
-        record(config, intent_id, f"{owner} until {until}: {why.strip()}" + (f" | stand-in {stand_in}" if stand_in else ""), owner, "away")
+        record(config, intent_id, f"{owner} until {until}: {why.strip()}" + (f" | stand-in {stand_in}{MAY_CHOOSE if may_choose else ''}" if stand_in else ""), owner, "away")
     return lines, None
 
 
 def stand_ins(config: Config, intent_id: str) -> List[str]:
     """The people recorded as covering for an intent whose owner is away (the newest record of each owner counts)."""
-    from esoi.understanding.solution_consideration import knowledge
-    latest: Dict[str, str] = {}
-    for item in knowledge.all_items(config):
-        kind, body = knowledge.event_of(item)
-        if kind == "away" and intent_id in item.get("solution_ids", []):
-            who = body.partition(" until ")[0]
-            latest[who] = body.partition(" | stand-in ")[2].strip()
-    return [v for v in dict.fromkeys(latest.values()) if v]
+    return [v for v in dict.fromkeys(found["stand_in"] for found in absences(config, intent_id).values()) if v]
 
 
 def away_owners(config: Config, intent_id: str, on: Optional[str] = None) -> Dict[str, str]:
     """``{owner: back on date}`` for the owners of an intent that are away today (the newest record of each owner counts)."""
-    from esoi.understanding.solution_consideration import knowledge
-    day = on or today()
-    latest: Dict[str, str] = {}
-    for item in knowledge.all_items(config):
-        from esoi.understanding.solution_consideration.knowledge import event_of
-        kind, body = event_of(item)
-        if intent_id in item.get("solution_ids", []) and kind == "away":
-            who, _, rest = body.partition(" until ")
-            latest[who] = rest.split(":", 1)[0].strip()
-    return {w: u for w, u in latest.items() if u >= day}
+    return {who: found["until"] for who, found in absences(config, intent_id).items() if found["until"] >= (on or today())}
 
 
 def accept(config: Config, intent_id: str, why: str, by: str = "", apply: bool = False) -> Tuple[List[str], Optional[str]]:

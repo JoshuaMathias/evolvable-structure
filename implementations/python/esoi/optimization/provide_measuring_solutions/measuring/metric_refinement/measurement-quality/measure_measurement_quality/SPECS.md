@@ -8,7 +8,7 @@
 
 ### measure-measurement-quality
 
-<!-- esoi-base: name=d8fdf12f approach=01e03725 purpose=7b77cf71 description=661af24c out_of_scope=e3ded93a measures_of_success=0ac3d0cd milestones=5fa7bae5 limitations=61fbd903 application_question=4c33a00d milestones_sentence=8d585e11 -->
+<!-- esoi-base: name=d8fdf12f approach=01e03725 purpose=7b77cf71 description=661af24c out_of_scope=e3ded93a measures_of_success=0ac3d0cd milestones=5fa7bae5 limitations=61fbd903 application_question=4c33a00d milestones_sentence=8d585e11 specializes=585c7005 -->
 
 > No implementation is selected yet.
 
@@ -35,6 +35,8 @@
 **Limitations:** Judges a measure's specification only, so it cannot show how the measure behaves on real results.
 
 **Application question:** Which measure is being rated?
+
+**Specializes:** measure-by-perspective
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 

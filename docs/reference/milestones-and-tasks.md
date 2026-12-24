@@ -113,7 +113,7 @@ results stale and churn the generated pages on every log, for something that is 
 
 `esoi next --work "TEXT" [--artifacts "a | note; b"] [MILESTONE_ID]` writes it: `MILESTONE_ID` defaults to the next milestone the same arguments
 (a solution, an intent, or nothing for the top intent) would show for plain `esoi next`; `--work` and `--artifacts` may be given alone, and each rewrites
-only its own field. `--by` (default `person`) and the current date and minute are stamped automatically. `esoi next` then shows, after Target time:
+only its own field. `--by` (left out: `ai` when an AI agent runs the command, else `person`) and the current date and minute are stamped automatically. `esoi next` then shows, after Target time:
 
 ```
   Latest work:       <text, as written>        (the line is left out when empty)
