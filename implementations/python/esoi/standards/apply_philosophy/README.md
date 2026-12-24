@@ -18,7 +18,7 @@ Part of [ESOI Standards](../README.md)
 
 **Approach:** Judge each decision through the interpretive framework, and name the assumptions the judgement rests on.
 
-**Application question:** Whose way of judging should decide here, if not ESOI's?
+**Application question:** Whose way of judging things do you trust here?
 
 **Out of scope:** Decisions the intent owner has already made.
 
@@ -35,6 +35,7 @@ Part of [ESOI Standards](../README.md)
   - **Formula:** [(measure-intent-fidelity, 1)]
   - **Measured by:**
     - **[Measure intent fidelity](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
+      - **Parameters:** Delegated decisions: the judgements made by applying a philosophy to a case. Same decision: the judgement the owner or the panel would settle on. Perspective: the owner of the philosophy.
 - Implemented by: [`implementations/python/esoi/standards/apply_philosophy/interface.py`](interface.py), [`implementations/python/esoi/standards/apply_philosophy/upstream.py`](upstream.py), [`implementations/python/esoi/standards/interpret_philosophy/model_call.py`](../interpret_philosophy/model_call.py)
 
 ### Top implementations of Apply philosophy

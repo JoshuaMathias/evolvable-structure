@@ -89,7 +89,7 @@ ranked_solutions = solution_relevance(matter, specifications, result_count=resul
 relevant_specifications, nothing_relevant_indication = spec_search(task, specifications, adopted_finder, own_ranking, changed_files, result_count=result_count, connections=connections, tags=tags)
 corrected_specification, pending_report = specification_correction(correction, editor=editor, conflict_side=conflict_side)
 ratings, owner_lessons, specifications, links, wont_do, knowledge, open_questions, shared_constraints, applied_solutions, split_decision, reuse_findings, metric = specification_writing(specification, intent, known, difficulties, earlier_specifications, existing_solutions, confirmed_candidates, rated_specification=rated_specification, owner_words=owner_words, rater=rater, specification_type=specification_type)
-verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, author_verdict_examples=author_verdict_examples)
+verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, author_verdict_examples=author_verdict_examples, perspective=perspective, holder=holder)
 ```
 
 ## Running experiments
@@ -158,8 +158,6 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
 
 **Approach:** Rate each candidate on the three parts with a level and a reason, combine them with approach_forecast into a likelihood with a stated prior, and compare candidates by it; record outcomes as they come and update the prior by calibration.
 
-**Application question:** On which scale should an approach be rated, and how strongly should earlier evidence count?
-
 **Out of scope:** Whether the intent is fulfilled, which its containing solution's metric measures from outcomes; and the people who carry an approach, whose evidence is rated but who are not.
 
 - **Problems:**
@@ -167,16 +165,16 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
   - **[Best alternative unknown](../SPECS.md#prob-best-alternative-unknown):** There may be a better way to achieve an intention, which is not considered or effectively compared with alternatives.
 - **Ideals:**
   - **[Reasoned approach choice](approach_choice/SPECS.md#ideal-reasoned-approach-choice):** Which solutions an intent has is a judgement, and a judgement is worth what its reasoning is worth. An approach chosen for stated reasons, each a likelihood that outcomes can test, can be trusted as far as those reasons have held before.
-- **Uses:** [Compare implementations by metric](../optimization/leaderboard/README.md), [Evolve a way of working](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working)
+- **Uses:** [Define rating scales](../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/rating_scales/README.md), [Evolve code](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-code)
 - **Used by:** [Communicate intent](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[Foundation Scales and Forecast](approach_choice/SPECS.md#approach-choicefoundation-scales):** Two named scales: the critical-thinking foundation (Evidence, read in the intent's context, and Perspectives; each level a stated likelihood that a judgement holds), and approach-choice, which builds on it for one approach for one intent with three parts (Effectiveness, Perspectives, and the Skill of whatever carries the approach). approach_forecast combines the answers, leaves out n/a parts, maps the number onto the stated priors and updates it as a Beta-binomial on recorded outcomes. An application gives its own object and meanings in a scale file that builds on approach-choice, and may rate only the parts it can.
 - **Latest result:** not measured yet
-- **Metric:** **[Rate scale levels](approach_choice/SPECS.md#metric-for-choose-approaches-by-likelihood):** Give people who rely on a rating scale levels they can trust to guide their decisions.
-  - **Formula:** [(measure-rating-quality, 0.5), (measure-likelihood-calibration, 0.5)]
+- **Metric:** **[Rate a measure's specification](approach_choice/SPECS.md#metric-for-choose-approaches-by-likelihood):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
+  - **Formula:** [(measure-rating, 0.5), (measure-likelihood-calibration, 0.5)]
   - **Measured by:**
-    - **[Rate scale levels](../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating_quality/README.md):** Give people who rely on a rating scale levels they can trust to guide their decisions.
-      - **Parameters:** Scale: the approach-choice scale and each application's scale. Before outcomes: the reasons behind each forecast of an approach are rated on the scale, and a second rater who did not write them checks the rating. Was the solution Approach choice quality (measure-approach-choice), now only these parameters. Purpose: Ensures each forecast of an approach rests on reasons that a rater who did not write them would give, and that forecasts match the outcomes later recorded. Approach: Rate the reasons behind each forecast of an approach on its scale, and once outcomes are recorded compare the share fulfilled among approaches forecast at each level with the prior stated for it. Measures of success: Before outcomes, the agreement of a second rater with the first on the rating of reasons; after outcomes, how close the share fulfilled at each forecast level is to its stated prior. Limitations: Until outcomes are recorded it checks the reasoning, not whether the forecast is right.
+    - **[Rate a measure's specification](../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating/README.md):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
+      - **Parameters:** Measure: the approach-choice scale and the scale of each application. Intended measurement: how likely an approach is to fulfil its role. Scale: rating-quality. Before outcomes: the reasons behind each forecast of an approach are rated on the scale, and a second rater who did not write them checks the rating. Was the solution Approach choice quality (measure-approach-choice), now only these parameters. Purpose: Ensures each forecast of an approach rests on reasons that a rater who did not write them would give, and that forecasts match the outcomes later recorded. Approach: Rate the reasons behind each forecast of an approach on its scale, and once outcomes are recorded compare the share fulfilled among approaches forecast at each level with the prior stated for it. Measures of success: Before outcomes, the agreement of a second rater with the first on the rating of reasons; after outcomes, how close the share fulfilled at each forecast level is to its stated prior. Limitations: Until outcomes are recorded it checks the reasoning, not whether the forecast is right.
     - **[Measure likelihood calibration](../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/likelihood_calibration/SPECS.md#measure-likelihood-calibration):** Ensures a metric's results are probabilities that match how often the solutions measured fulfill their role, each with its uncertainty.
       - **Parameters:** Results: the forecasts of approaches, by level. After outcomes are recorded: the share fulfilled among approaches forecast at each level is set against the prior stated for that level.
 
@@ -186,7 +184,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
 
 **Approach:** Find what already exists, apply what fits, and propose new candidates only for the rest. (1) Find the existing specifications of the type that could apply: for solutions with Find an applicable solution, foundational and library ones first; for problems or ideals, reusable ones from the library, if any. (2) For solutions only, apply each found candidate with Apply a solution to an intent, which answers its application question with a certainty, binds its parameters and applies its measures, and marks the candidate applies, does not apply, or applies but needs a new one. For each solution, also break its measures of success into potential purpose statements, one for each thing that would show success, covering every part of its approach and every ideal it works toward; find a metric solution for each purpose with Find an applicable solution (a metric is a solution, foundational measures first), apply it, or, when none is found, propose a new metric solution starting from that purpose. (3) Propose new candidates freely and widely for what is still uncovered, using the question the type exists to answer, read from the template data by the type.
 
-**Application question:** What are you naming now: problems, ideals, solutions or implementations?
+**Application question:** What do you need ideas for?
 
 **Out of scope:** Deciding which candidates belong, writing the new ones in full, linking them and judging whether they are true; a candidate is a proposal.
 
@@ -194,8 +192,8 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
   - **[Set decided from what was named](brainstorm_specifications/SPECS.md#prob-set-decided-from-what-was-named):** The set of problems, ideals or solutions of an intent is decided from what its owner or writer can name at the time, so something that matters is left out.
 - **Ideals:**
   - **[Nothing that matters missed](brainstorm_specifications/SPECS.md#ideal-nothing-that-matters-missed):** A set is decided among everything worth considering, including what its owner had not thought of.
-- **Uses:** [Follow the specification template](../structure/intent_registry/template_sync/README.md), [Find an applicable solution](find_applicable_solution/README.md), [Apply a solution to an intent](apply_solution/README.md), [Ground problems in context](problem_context/README.md), [Evolve a way of working](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working)
-- **Used by:** [Follow application steps](../ui/the_steps/README.md), [Write specifications](specification_writing/README.md), [Communicate intent](../README.md)
+- **Uses:** [Follow the specification template](../structure/intent_registry/template_sync/README.md), [Find an applicable solution](find_applicable_solution/README.md), [Apply a solution to an intent](apply_solution/README.md), [Ground problems in context](problem_context/README.md), [Evolve Python code](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code)
+- **Used by:** [Follow application steps](../ui/the_steps/README.md), [Write specifications](specification_writing/README.md), [Write the implementations](../ui/the_steps/write_the_implementations/README.md), [Communicate intent](../README.md)
 - **Entry call:** `esoi.run("brainstorm-specifications", '.')`
 - **Selected implementation:** **[Proposals for What a Search Leaves Uncovered](brainstorm_specifications/SPECS.md#brainstorm-specificationspropose-from-context):** The AI first finds the existing specifications of the type that could apply: for solutions with Find an applicable solution, foundational and library solutions first, and for problems or ideals the reusable ones from the library, if any. For solutions only, it then applies each found candidate with Apply a solution to an intent and marks it applies, does not apply, or applies but needs a new one. It also breaks each solution's measures of success into purpose statements, finds a metric solution for each purpose with Find an applicable solution, applies it, or proposes a new metric solution from the purpose. Last it reads the question the type exists to answer from the template data by the parameter, reads the intent's vision, background, what is already specified and, for problems, the signals from Ground problems in context that no problem explains yet, and proposes many new candidates only for what is still uncovered, favouring coverage and surprise over correctness. Each candidate is a name and a sentence with what it draws on, marked reused or new, and the choice is left to the owner or to Write specifications. For solutions, `esoi apply --to INTENT` with the drafted lines hands over what may already do each, and with `--drafts` keeps the set as a draft, each line marked applied or new.
 - **Latest result:** not measured yet
@@ -217,7 +215,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
 
 **Approach:** Give an AI that carries out an intent the framework's principles, and measure by one judge whether it acts by them.
 
-**Application question:** What AI should work by ESOI's principles, and in what situations should it show it does?
+**Application question:** What AI works for you, and where does it most need to work your way?
 
 **Out of scope:** The general ability of an AI; only whether it acts by the principles. It's also not the judgement of one piece of work, only of how an AI behaves across situations.
 
@@ -242,7 +240,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
 
 **Approach:** Search from the purpose of the job, narrowed by its approach, problems and ideals when given, and return the solutions most likely to apply, each with how to adapt it.
 
-**Application question:** Where should a solution be looked for, and how many candidates do you want to see?
+**Application question:** Where might you have solved something like this before?
 
 **Out of scope:** Creating the new solution when nothing applies.
 
@@ -291,7 +289,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
 
 **Approach:** Gather what happened before deciding what the problems are, and account for every signal in the set.
 
-**Application question:** After how many days without a new sign should you be asked whether a problem is still there?
+**Application question:** How long can a problem stay quiet before you'd wonder whether it's still there?
 
 **Out of scope:** Reading the places where signals are found, which needs access and judgement, deciding whether something said is a signal, and setting the significance of a problem.
 
@@ -299,7 +297,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
   - **[Problems written from belief](problem_context/SPECS.md#prob-problems-written-from-belief):** The problems of an intent are often written from what the writer already believes, so what has happened to people is missing from the set or is added to a problem afterwards to support it.
 - **Ideals:**
   - **[Recognised problems](problem_context/SPECS.md#ideal-problems-people-recognise):** The problems an intent sets out to solve are the ones people meet.
-- **Uses:** [Hold intent specifications](../structure/intent_registry/README.md), [Evolve a way of working](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working)
+- **Uses:** [Hold intent specifications](../structure/intent_registry/README.md), [Evolve Python code](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code)
 - **Used by:** [Brainstorm specifications](brainstorm_specifications/README.md), [Communicate intent](../README.md)
 - **Entry call:** `esoi.run("ground-problems-in-context", '.')`
 - **Selected implementation:** **[Occasions Read From The Record](problem_context/SPECS.md#ground-problems-in-contextread-recorded-signals):** A person or an AI gathers the signals and writes them as lines, one per occasion. A reader with no model counts separate occasions and sources, dates each problem, orders the set, and returns every signal that no problem explains.
@@ -346,7 +344,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
 
 **Approach:** Keep a copy of an intent's specification in the system where people already work, and bring each correction made there to the source of truth, and each change at the source to the copy, with no text lost.
 
-**Application question:** When both sides changed the same field, whose words should stand, and should removals carry across?
+**Application question:** When two people change the same words, whose should stand?
 
 **Out of scope:** Judging which of two conflicting corrections is right; a stated preference takes effect, and the other text is kept and shown for a person to judge. It's also not the connection to any particular system, which belongs to whoever uses that system.
 
@@ -372,7 +370,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
 
 **Approach:** Bring each specification of an intent before its owner beside its latest result, where they already review, and keep what they note with the specification it concerns.
 
-**Application question:** What kinds of specification do you want to see?
+**Application question:** What do you want to look over?
 
 **Out of scope:** Judging whether a result passes; this solution shows that judgement and keeps the reviewer's response to it. It's also not where a specification is written or corrected.
 
@@ -396,8 +394,6 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
 **Purpose:** Name every known risk that a solution or a change is exposed to, without its author having to think of it.
 
 **Approach:** Read the tags stated on the solution, on what it specializes and on the approaches its implementation applies, and add each tag whose condition a file or a word in it meets, naming what shows it.
-
-**Application question:** Where is the table of the risk tags your project uses?
 
 **Out of scope:** What a tag brings about, which Apply the risk tags does. Saying what kind of solution it is, which specializing does. Finding similar or connected solutions, which search and the links between specifications do.
 
@@ -424,8 +420,6 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
 
 **Approach:** Collect the rules, settings and measures that the tags of a solution call for, each with the tag and what showed it.
 
-**Application question:** Where is the table that says what each risk tag calls for in your project?
-
 **Out of scope:** Deciding which tags apply, which Find the risk tags does. Judging whether a rule was held, which the measuring solutions do.
 
 - **Problems:**
@@ -450,8 +444,6 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
 **Purpose:** Inform every judgement about a solution, and everyone who carries it out, with what that solution has already learned.
 
 **Approach:** Prepare, for each solution a matter concerns, a briefing of what that solution has specified, measured and learned, placing what decides the judgement first within the attention available, and for each new solution list the existing and the more foundational candidates in order of the similarity of their problems and then their ideals.
-
-**Application question:** How much can a briefing hold?
 
 **Out of scope:** Reaching the verdict; this solution prepares what whoever judges reads, and they decide. It's also not the choice of which solutions a matter concerns. How candidates are found and ordered is Find an applicable solution's, whose implementation the repository adopts.
 
@@ -483,8 +475,6 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
 
 **Approach:** Propose the implementing intent of a matching solution as the home of a new solution, naming the problems and ideals that made it match.
 
-**Application question:** Where may a new solution be placed?
-
 **Out of scope:** Ordering the candidates, which Solution consideration does, and moving solutions that already exist.
 
 - **Problems:**
@@ -509,8 +499,6 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
 **Purpose:** Identify every solution a matter concerns.
 
 **Approach:** Compare a matter, in its own words, with what an intent's specifications say, and return the solutions it most concerns, best first, with the level above each.
-
-**Application question:** How many of your solutions should a matter be matched to?
 
 **Out of scope:** What each solution then makes of the matter. It's also not a search for a specification to read.
 
@@ -544,8 +532,6 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
 
 **Approach:** Rank an intent's specifications by their bearing on a task, and return the few that rank highest, each with what it connects to, or nothing where none bears.
 
-**Application question:** How many specifications do you want to read for a task, and should what they connect to come along?
-
 **Out of scope:** Understanding what is found, or judging whether work satisfies it; this solution finds and the reader understands. It's also not a judge of meaning: where one is used, the intent that uses the search supplies it.
 
 - **Problems:**
@@ -573,7 +559,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
 
 **Approach:** Write each correction into the one field it changes, wherever the specification is read, marked with who made it and merged with any change made elsewhere in the meantime.
 
-**Application question:** Who corrects the specification, and whose words should stand if the same field was changed elsewhere meanwhile?
+**Application question:** Whose words should stand if someone else changed the same thing meanwhile?
 
 **Out of scope:** Deciding what a specification should say, or whether a correction improves it.
 
@@ -600,7 +586,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
 
 **Approach:** Judge each specification against its intent owner's meaning for precision, efficiency and clarity, rewrite until all three hold, and bring the owner's earlier corrections to each new writing. For problems, ideals and solutions, decide the set (with candidates from Brainstorm specifications), write each, link them with the check that every critical problem is opposed by an ideal, reuse where an existing one serves, and iterate until a pass adds or changes nothing. For a solution, combine the metric solutions that Brainstorm specifications applied into the solution's one authoritative metric, with equal shares at each level of its structure unless a reason is stated, write its cases and its cascade, and check that the metric tells a worse implementation from a better one.
 
-**Application question:** Which type is being written, and which specification should be rated against what you mean, and by whom?
+**Application question:** What do you want put into words, and who can say whether it's what you meant?
 
 **Out of scope:** Whether the intent is worthwhile; a mistaken intent stated exactly is well written. It's also not whether a specification is complete in form, not a means of choosing between implementations, and not the specifications of an intent or of an implementation, which Define the intent and Write implementations write.
 
@@ -619,7 +605,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
   - **[Solution ready to carry out](specification_writing/SPECS.md#ideal-solution-ready-to-carry-out):** Each solution builds on what exists and is specified so that its owner or a delegate knows what to do next.
   - **[Best decided first](specification_writing/SPECS.md#ideal-best-decided-first):** What is best is decided, as a number, before anything is built to be the best.
   - **[Understood intent](../SPECS.md#ideal-explicit-intent):** An intention is fulfilled only to the degree that it is understood by those who carry it out, and it is understood only where its specification is precise, efficient and clear together.
-- **Uses:** [Compare implementations by metric](../optimization/leaderboard/README.md), [Hold intent specifications](../structure/intent_registry/README.md), [Display specifications readably](readable_specs/README.md), [Distribute guidance](../structure/skill_distribution/README.md), [Brainstorm specifications](brainstorm_specifications/README.md), [Evolve Python code](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code)
+- **Uses:** [Define rating scales](../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/rating_scales/README.md), [Hold intent specifications](../structure/intent_registry/README.md), [Display specifications readably](readable_specs/README.md), [Distribute guidance](../structure/skill_distribution/README.md), [Brainstorm specifications](brainstorm_specifications/README.md), [Evolve Python code](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code)
 - **Used by:** [Follow application steps](../ui/the_steps/README.md), [Communicate intent](../README.md)
 - **Entry call:** `esoi.run("specification-writing", '.')`
 - **Selected implementation:** **[Rated Writing Taught by Corrections](specification_writing/SPECS.md#specification-writingrate-and-rewrite):** One practice whose three parts run together: guidance, rating and retention. For the field at hand, the writer is shown its prompt, the intent owner's confirmed example, the nearest correction the owner made and the lesson drawn from it. The writer then rates what they wrote in the three areas, each reason quoting the words that hold it at its level, and rewrites until it passes. Each time a person changes a field that already held text, what it said before and after is retained, with nothing asked of them. The same pairs test raters: a rater that does not prefer the owner's text to what it replaced is miscalibrated. For problems, ideals and solutions it also decides, writes and links the set, in the order problems, ideals, solutions. It decides each set from the candidates that Brainstorm specifications proposes, and gives a part its own solution only where its definition of best differs. It writes and rates each specification as above, links them, and checks that every critical problem is opposed by an ideal. It writes only the candidates that Brainstorm specifications marks new, since it has already found and applied the existing ones for solutions. What reuse finds, such as the problems and ideals an existing solution came from or a need already met, can change the set of an earlier type, so it returns there until a pass adds or changes nothing or the owner says it is done. It asks the owner only for the open questions, to confirm the ideals and where a choice sets direction.
@@ -647,9 +633,11 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
 
 **Approach:** Judge each piece of work against the behaviour a principle calls for and the failure it guards against, and measure the judge by its agreement with the author's own verdicts.
 
-**Application question:** What should judge your AI's work by ESOI's principles, in what situations, and with what examples of your own verdicts?
+**Application question:** What work of your AI would you praise, and what would you send back?
 
 **Out of scope:** The quality of work in general; only whether it acts by the principle at stake.
+
+**Inherited:** limitations from measure-by-perspective
 
 - **Problems:**
   - **[Uncalibrated judgement](esoi_for_ai/esoi_behaviour_judge/SPECS.md#prob-behaviour-verdicts-uncalibrated):** A judgement that stands in for the author's own, on whether work acts by ESOI's principles, may disagree with the author in ways that are not known.

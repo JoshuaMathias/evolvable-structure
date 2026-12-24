@@ -205,7 +205,7 @@
 
 ### judge-context-sufficiency:ask-then-remember
 
-<!-- esoi-base: name=440ea664 description=1680b81c advantages=893305c3 disadvantages=9280d6ae artifacts=d7f43684 solution_id=4cdcafbd uses_solution_ids=5048992d -->
+<!-- esoi-base: name=440ea664 description=1680b81c advantages=893305c3 disadvantages=9280d6ae artifacts=d7f43684 solution_id=4cdcafbd uses_solution_ids=b4c2e16c -->
 
 **Name:** Remembered First Answer
 
@@ -221,7 +221,7 @@
 **Solution id:** [judge-context-sufficiency](#judge-context-sufficiency) (Judge context sufficiency)
 
 **Uses solution ids:**
-- [evolve-way-of-working](../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working) (Evolve a way of working)
+- [evolve-code](../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-code) (Evolve code)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Baseline.
 
@@ -249,7 +249,7 @@
 
 ### Metric for Learn ESOI
 
-<!-- esoi-base: cascading_conditionals=5668b197 formula=f35fe777 solution_ids=b98c2d17 measuring_solution_ids=d1e246bc run_policy_ids=a8083038 cascading_conditionals_instruction=d40c6b8e cascading_conditionals_pass=662ce08c cascading_conditionals_when=d8753f90 -->
+<!-- esoi-base: cascading_conditionals=5668b197 formula=f35fe777 solution_ids=b98c2d17 measuring_solution_ids=d1e246bc run_policy_ids=a8083038 cascading_conditionals_instruction=d40c6b8e cascading_conditionals_pass=662ce08c cascading_conditionals_when=d8753f90 parameters=d9d64852 -->
 
 **Metric id:** metric-learn-esoi · **Measures:** [learn-esoi](#learn-esoi)
 
@@ -288,13 +288,22 @@
 **Run policy ids:**
 - [when-metrics-are-run](../../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Run metrics when they can change a decision)
 
+**Parameters:**
+
+- **Measure the share of tries that turned out right** ([measure-success-share](../../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share))
+  - **Question:** What counts as a try, and what makes one turn out right?
+  - **Answer:** Right outcome: after the explanation the person applies the topic correctly to work of their own. Perspective: the person learning.
+- **Measure application effort** ([measure-adoption-effort](../../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-adoption-effort))
+  - **Question:** What would you try it on first, and what might you change about that later?
+  - **Answer:** Followed intent: the topic explained, applied to work of their own. Later change: the same topic applied a second time. Baseline: reading the page of the topic without the explanation.
+
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 
 > Not filled in (add a line such as `**Purpose:** text` to fill one): Purpose, Limitations, Expiration, Command, Parent metric ids.
 
 ### Metric for Judge context sufficiency
 
-<!-- esoi-base: purpose=72aa078a cascading_conditionals=4c72a453 formula=740fdc59 expiration=fd3abcb9 solution_ids=4cdcafbd measuring_solution_ids=f9028ead cascading_conditionals_instruction=e3d00057 -->
+<!-- esoi-base: purpose=72aa078a cascading_conditionals=4c72a453 formula=740fdc59 expiration=fd3abcb9 solution_ids=4cdcafbd measuring_solution_ids=f9028ead cascading_conditionals_instruction=e3d00057 parameters=7db2bb19 -->
 
 **Metric id:** metric-judge-context-sufficiency · **Measures:** [judge-context-sufficiency](#judge-context-sufficiency)
 
@@ -321,6 +330,12 @@
 
 **Measuring solution ids:**
 - [measure-success-share](../../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share) (Measure the share of tries that turned out right)
+
+**Parameters:**
+
+- **Measure the share of tries that turned out right** ([measure-success-share](../../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share))
+  - **Question:** What counts as a try, and what makes one turn out right?
+  - **Answer:** Right outcome: after an explanation that was needed, what the person writes on the topic is right. Perspective: the person learning.
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 

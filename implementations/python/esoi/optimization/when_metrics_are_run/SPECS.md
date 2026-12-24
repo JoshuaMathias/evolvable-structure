@@ -66,7 +66,7 @@
 
 ### when-metrics-are-run
 
-<!-- esoi-base: name=06cde165 approach=ff9507e4 purpose=2416773e description=fbf05e92 out_of_scope=65b31619 measures_of_success=47ad37f1 milestones=136d3202 limitations=3eb31c37 knowledge=c9718cbb tags=5c7bc81a parameters=c7cedab4 inputs=e2bcf4c0 outputs=eae4d183 effects=e929d05c usage_notes=1a250314 application_question=bace939b problem_ids=f645e307 ideal_ids=9ec1141a metric_ids=67538bb8 interface_name=875dd501 implementations=19cea44a selected=0dac98b8 governs_metric_ids=a051f45e authoritative_metric_id=67538bb8 milestones_sentence=28a9c3b4 -->
+<!-- esoi-base: name=06cde165 approach=ff9507e4 purpose=2416773e description=fbf05e92 out_of_scope=65b31619 measures_of_success=47ad37f1 milestones=136d3202 limitations=3eb31c37 knowledge=c9718cbb tags=5c7bc81a parameters=c7cedab4 inputs=e2bcf4c0 outputs=eae4d183 effects=e929d05c usage_notes=1a250314 application_question=03aba4f7 problem_ids=f645e307 ideal_ids=9ec1141a metric_ids=67538bb8 interface_name=875dd501 implementations=19cea44a selected=0dac98b8 governs_metric_ids=a051f45e authoritative_metric_id=67538bb8 milestones_sentence=28a9c3b4 -->
 
 > Chosen now: [When a Decision Depends on It](#when-metrics-are-runon-a-decision) (it is the one selected and it leads the metric, 27 of 27 cases).
 
@@ -116,7 +116,7 @@
 
 **Usage notes:** To list the results that no longer describe their implementation, run `esoi run --stale --plan`. To renew those a decision depends on, run `esoi run --stale --for-decision`. A run that may spend money needs an estimate of its cost, a small first sample, a limit on calls, and the approval the project's policy names.
 
-**Application question:** How much may one run of your metric spend, who approves more, and where is that policy written?
+**Application question:** How much may be spent on measuring before someone has to say yes, and who says it?
 
 **Problem ids:**
 - [prob-metrics-run-at-the-wrong-time](#prob-metrics-run-at-the-wrong-time) (Measurement at the wrong time)
@@ -285,7 +285,7 @@
 **Parameters:**
 
 - **Measure implementations on real cases** ([measurement-harness](../measurement_harness/SPECS.md#measurement-harness))
-  - **Question:** Which kinds of case does your solution meet in real use, which of them must never fail, and how will you know the right outcome of each?
+  - **Question:** What does your solution meet in real use, what must never go wrong there, and how do you know it went right?
   - **Answer:** Cases: occasions when a metric could be run or a result relied on, each with the decision that is right for it. Pass rule: an occasion passes when a measurement worth its cost is run, one not worth its cost is declined, and a result that no longer describes its implementation is reported before anything rests on it. Ensures: Ensures measurement is run where what it teaches is worth its cost, and that no decision rests on a result that no longer describes what was decided between. Limits: Whether a measurement was worth its cost is known only afterwards, and only for those that were run; the worth of a declined measurement is an estimate. A case made for the metric has a right outcome by construction. Each occasion weighs the same, though one costly mistake can outweigh many small ones.
 
 **Command:** esoi run know_stale_results --impl live_checker

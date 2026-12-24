@@ -66,7 +66,7 @@
 
 ### consumer-check
 
-<!-- esoi-base: name=626a00a3 approach=44259ccb purpose=77ef3881 description=928966e3 out_of_scope=1ee74472 measures_of_success=7d50c492 milestones=f4ae29ef knowledge=3889b6c7 tags=6206ffff parameters=e71b5291 inputs=4179d79d outputs=ae62e427 effects=1257b455 usage_notes=c6cf8133 application_question=fa93eb60 problem_ids=d11d776f ideal_ids=bd4ef76c metric_ids=9c675ef7 interface_name=22c6b1a9 implementations=0e9b2eac selected=ea7013f2 parent_problem_ids=c96d5a96 parent_ideal_ids=31cf60cb authoritative_metric_id=9c675ef7 ideal_ids_limitations=73c291a0 milestones_sentence=499fe05b -->
+<!-- esoi-base: name=626a00a3 approach=44259ccb purpose=77ef3881 description=928966e3 out_of_scope=1ee74472 measures_of_success=7d50c492 milestones=f4ae29ef knowledge=3889b6c7 tags=6206ffff parameters=e71b5291 inputs=4179d79d outputs=ae62e427 effects=1257b455 usage_notes=c6cf8133 application_question=97f4178c problem_ids=d11d776f ideal_ids=bd4ef76c metric_ids=9c675ef7 interface_name=22c6b1a9 implementations=0e9b2eac selected=ea7013f2 parent_problem_ids=c96d5a96 parent_ideal_ids=31cf60cb authoritative_metric_id=9c675ef7 ideal_ids_limitations=73c291a0 milestones_sentence=499fe05b -->
 
 > Chosen now: [Declared List, Verified by Command](#consumer-checkconsumer-command) (it is the one selected and the metric determines it best, 22 of 22 cases).
 
@@ -113,7 +113,7 @@
 
 **Usage notes:** Verify within the dependent system's own tests, so an unsound dependence fails where its owner already looks. Compare selections whenever the system it builds on selects something new.
 
-**Application question:** What solutions does your system build on, and should being behind on them fail your checks or only tell you?
+**Application question:** What do you build on, and what should happen when you've fallen behind it?
 
 **Problem ids:**
 - [prob-embedding-soundness-unknown](#prob-embedding-soundness-unknown) (Dependence unverified)
@@ -245,7 +245,7 @@
 **Parameters:**
 
 - **Measure implementations on real cases** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness))
-  - **Question:** Which kinds of case does your solution meet in real use, which of them must never fail, and how will you know the right outcome of each?
+  - **Question:** What does your solution meet in real use, what must never go wrong there, and how do you know it went right?
   - **Answer:** Cases: dependent systems, built for the purpose and real ones, each with its points of dependence on another's solutions and the state of each, sound or unsound with what is wrong. Pass rule: a point passes when the implementation reports its state as it truly is; a point it never brings to light fails; the value is the share passed over all systems. Ensures: Ensures what a system built on another's solutions is told about its dependence is true: nothing unsound passes unseen, and nothing sound is called unsound. Limits: A point of dependence that neither the implementation nor an independent inspection brings to light is not counted. A true report that a part meets the cases of the solution it serves doesn't show that those cases represent what the dependent system's own users need. A constructed dependent system is simpler than a real one. Whether each improvement offered was judged rightly by the dependent system's own metric is not seen.
 
 **Command:** esoi run check_a_consumer --impl live_consumer_check

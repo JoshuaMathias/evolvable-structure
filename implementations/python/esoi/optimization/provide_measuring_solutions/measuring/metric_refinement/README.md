@@ -10,11 +10,9 @@ Part of [Measuring Solutions](../README.md)
 
 **Approach:** Hold each metric to its intent owner's own judgement of what it should value, compare alternative forms of the metric by that judgement, and refine it wherever its results and that judgement differ.
 
-**Application question:** What metric should better reflect what you value, and on what scale will you rate how well it does?
+**Application question:** What do you measure now that doesn't quite capture what you value?
 
 **Out of scope:** What the intent owner should value; this solution represents their judgement and does not form it. It's also not a metric of a metric without end: the owner's own rating is where it stops.
-
-**Inherited:** limitations from measure-by-perspective
 
 - **Problems:**
   - **[Metric measures a stand-in](../../../SPECS.md#prob-metric-measures-a-stand-in):** A metric's result does not move with what its intent owner values, so an implementation can score higher without serving the owner better.
@@ -24,7 +22,7 @@ Part of [Measuring Solutions](../README.md)
   - **[Faithful measurement](../../../SPECS.md#ideal-faithful-measurement):** The real thing, the problem solved in the wild, is what matters. A measurement has value to the degree that what it measures is what is truly used, in the conditions of its use, and that its result moves when the real outcome does.
   - **[Humble selection](../../../SPECS.md#ideal-metric-chosen-defaults):** No one knows beforehand which implementation is best, or from which perspective a better one will come. The metric that a solution's intent owner chose determines the best among those compared. Even then the metric is a limited approximation of the intent, so it stays open to improvement as the alternatives do. Familiarity, authorship and effort already spent do not make an implementation better.
   - **[Measure defined once](../SPECS.md#ideal-measure-defined-once):** A way of measuring has one definition wherever it is used, and each metric that uses it gives only its own parameters.
-- **Uses:** [Compare implementations by metric](../../../leaderboard/README.md), [Evolve without breaking dependents](../../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents)
+- **Uses:** [Define rating scales](measurement-quality/rating_scales/README.md), [Evolve without breaking dependents](../../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents)
 - **Used by:** [Provide measuring solutions](../../README.md)
 - **Entry call:** `esoi.record_tier_one`
 - **Selected implementation:** **[Fit Rated by the Intent Owner](SPECS.md#metric-refinementowner-rated-fit):** The intent owner, or an AI acting as them whom a person can override, rates each metric on a scale whose every value is defined: how fully it covers the solution's purpose, how well it resists being satisfied without serving that purpose, and how representative its cases are. Where a solution has alternative metrics, the ratings say which is used. The ratings are held by a metric of the metric, which names the metrics it rates, and rating stops there: that metric has no metric of its own.
@@ -64,7 +62,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Fit Rated by the Intent Owner](SPECS.md#metric-refinementowner-rated-fit)** | `metric-refinement:owner-rated-fit` | The intent owner, or an AI acting as them whom a person can override, rates each metric on a scale whose every value is defined: how fully it covers the solution's purpose, how well it resists being satisfied without serving that purpose, and how representative its cases are. Where a solution has alternative metrics, the ratings say which is used. The ratings are held by a metric of the metric, which names the metrics it rates, and rating stops there: that metric has no metric of its own. | no code yet | selected | [Compare implementations by metric](../../../leaderboard/README.md), [Evolve without breaking dependents](../../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents) |
+| **[Fit Rated by the Intent Owner](SPECS.md#metric-refinementowner-rated-fit)** | `metric-refinement:owner-rated-fit` | The intent owner, or an AI acting as them whom a person can override, rates each metric on a scale whose every value is defined: how fully it covers the solution's purpose, how well it resists being satisfied without serving that purpose, and how representative its cases are. Where a solution has alternative metrics, the ratings say which is used. The ratings are held by a metric of the metric, which names the metrics it rates, and rating stops there: that metric has no metric of its own. | no code yet | selected | [Define rating scales](measurement-quality/rating_scales/README.md), [Evolve without breaking dependents](../../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents) |
 | **[Metrics as Solutions in a Hierarchy of Their Own](SPECS.md#metric-refinementmetric-hierarchy)** | `metric-refinement:metric-hierarchy` | Each metric is a solution in an intent hierarchy of metrics, separate from the intent of the solution it serves. Its implementations are alternative forms of the metric, such as other weights, other cases or another way of judging, and they are compared by the metric's own metric: how often each orders implementations as the intent owner does when judging them directly. The best form is selected automatically, and one metric serves many solutions through its parameters. The intent owner's rating remains the first tier of each metric's own metric, which is where the hierarchy ends. | no code yet |  | none |
 
 ## Metrics

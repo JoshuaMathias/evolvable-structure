@@ -8,7 +8,7 @@
 
 ### keep-metric-record
 
-<!-- esoi-base: name=6c31a664 approach=88d3e854 purpose=92f8f35f description=3d930e8e out_of_scope=d254737d measures_of_success=4f02f581 milestones=c2950ff5 knowledge=c02faef6 tags=5c7bc81a parameters=627d7af0 inputs=e517cb86 outputs=6ea8982e effects=b8050926 usage_notes=92bd7184 application_question=f206b1bf problem_ids=f4bd6eab ideal_ids=92916a86 metric_ids=c12fd2ba interface_name=1bc9c8ae implementations=976f0c60 selected=976f0c60 authoritative_metric_id=c12fd2ba ideal_ids_limitations=6ae5467c milestones_sentence=8d83373f -->
+<!-- esoi-base: name=6c31a664 approach=88d3e854 purpose=92f8f35f description=3d930e8e out_of_scope=d254737d measures_of_success=4f02f581 milestones=c2950ff5 knowledge=c02faef6 tags=5c7bc81a parameters=5024ed43 inputs=e517cb86 outputs=6ea8982e effects=b8050926 usage_notes=92bd7184 problem_ids=f4bd6eab ideal_ids=92916a86 metric_ids=c12fd2ba interface_name=1bc9c8ae implementations=976f0c60 selected=976f0c60 authoritative_metric_id=c12fd2ba ideal_ids_limitations=6ae5467c milestones_sentence=8d83373f -->
 
 > Chosen now: [Readings Taken by a Program](#keep-metric-recordlibrary-modules) (it is the one selected and it leads the metric, 67 of 67 cases).
 
@@ -42,7 +42,7 @@
 
 **Tags:** [{"tag": "measurement", "risk_ids": ["prob-duplicate-solution", "prob-existing-solution-unused"]}]
 
-**Parameters:** metric_reading_means (The means of reading a metric (its latest current result, or a reading made without spending)), reading_time_limit (The time a reading may take)
+**Parameters:** metric_reading_means (The means of reading a metric (its latest current result, or a reading made without spending); its latest current result by default), reading_time_limit (The time a reading may take; 15 seconds by default)
 
 **Inputs:** work_request (The request for the work), intent_specification (The intent specification), kept_results (The results already kept for the solution's metric)
 
@@ -51,8 +51,6 @@
 **Effects:** keeps_readings (Keeps the readings of each piece of work), time_limited_reading (A reading made without spending stays within its time limit)
 
 **Usage notes:** Create one `MetricIteration` for each piece of work; call `begin` before the first attempt and `finish` after the last. A request that fits no single solution is given no direction, and a metric that cannot be read at once is given no reading. See docs/how-to/measure-before-and-after.md.
-
-**Application question:** How should the metric be read before and after the work, and how long may one reading take?
 
 **Problem ids:**
 - [prob-improvement-unaccounted](../SPECS.md#prob-improvement-unaccounted) (Unaccounted improvement)
@@ -76,7 +74,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Application question, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ### understand-next-focus
 
@@ -285,7 +283,7 @@
 **Parameters:**
 
 - **Measure implementations on real cases** ([measurement-harness](../measurement_harness/SPECS.md#measurement-harness))
-  - **Question:** Which kinds of case does your solution meet in real use, which of them must never fail, and how will you know the right outcome of each?
+  - **Question:** What does your solution meet in real use, what must never go wrong there, and how do you know it went right?
   - **Answer:** Cases: pieces of work, each with the solution and next priority it belongs to and the value its metric truly had before and after. Pass rule: a piece of work passes when it was given the right solution and next priority and the readings kept before and after it are the values the metric truly had. Ensures: Ensures every piece of work is directed to its solution's next priority, and that its effect on the solution's metric is known independently of whoever did the work. Limits: It sees whether the right metric was read rightly, not whether the work was worth doing. A metric too costly to read at once leaves a piece of work with one reading or none, which counts against the share although nothing went wrong. A difference between two readings may have a cause other than the work.
 
 **Command:** esoi run keep_metric_record --impl live_record
@@ -302,15 +300,15 @@
 
 ### Metric for Understand next focus
 
-<!-- esoi-base: purpose=5fbd787e limitations=1bd8c4db cascading_conditionals=1b63bfe0 formula=d026a5d4 expiration=f6404f4b solution_ids=46265d22 measuring_solution_ids=585c7005 command=fc96aa97 cascading_conditionals_instruction=417c2224 cascading_conditionals_rating=720442ca cascading_conditionals_pass=ff5e620e cascading_conditionals_when=2691ff72 -->
+<!-- esoi-base: purpose=5fbd787e limitations=1bd8c4db cascading_conditionals=1b63bfe0 formula=740fdc59 expiration=f6404f4b solution_ids=46265d22 measuring_solution_ids=f9028ead parameters=0bc72635 command=fc96aa97 cascading_conditionals_instruction=417c2224 cascading_conditionals_rating=720442ca cascading_conditionals_pass=ff5e620e cascading_conditionals_when=2691ff72 -->
 
 **Metric id:** metric-understand-next-focus · **Measures:** [understand-next-focus](#understand-next-focus)
 
-**Formula:** [(measure-by-perspective, 1)]
+**Formula:** [(measure-success-share, 1)]
 
 > **Measured by:**
 >
-> - **Measure from a perspective** ([measure-by-perspective](../provide_measuring_solutions/measuring/SPECS.md#measure-by-perspective)): Ensures everyone who applies a measuring solution is told from which perspective and by whom.
+> - **Measure the share of tries that turned out right** ([measure-success-share](../provide_measuring_solutions/measuring/SPECS.md#measure-success-share)): Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
 **Purpose:** How far the person whose intent it is agrees that what is proposed next is the best thing for them to do, decide or learn now, compared with the best other thing they could do, averaged over all requests evaluated, for humans and for AIs.
 
@@ -341,25 +339,31 @@
 - [apply-framework](../../SPECS.md#apply-framework) (Apply the framework)
 
 **Measuring solution ids:**
-- [measure-by-perspective](../provide_measuring_solutions/measuring/SPECS.md#measure-by-perspective) (Measure from a perspective)
+- [measure-success-share](../provide_measuring_solutions/measuring/SPECS.md#measure-success-share) (Measure the share of tries that turned out right)
+
+**Parameters:**
+
+- **Measure the share of tries that turned out right** ([measure-success-share](../provide_measuring_solutions/measuring/SPECS.md#measure-success-share))
+  - **Question:** What counts as a try, and what makes one turn out right?
+  - **Answer:** Right outcome: the person rates what is proposed 0.75 or more (I knew, or I had not seen it) against the best other thing they could do now. Perspective: the intent owner. Holder: ai, then human.
 
 **Command:** esoi run next_focus --impl needs_first; esoi run next_focus --impl least_certain_first
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 
-> Not filled in (add a line such as `**Switching tier:** text` to fill one): Switching tier, Parameters, Parent metric ids, Run policy ids.
+> Not filled in (add a line such as `**Switching tier:** text` to fill one): Switching tier, Parent metric ids, Run policy ids.
 
 ### Metric for Understand next focus (attention-where-it-matters)
 
-<!-- esoi-base: purpose=292491cb limitations=2ec8d78b cascading_conditionals=6b9055f7 formula=d026a5d4 expiration=0af4cd9e solution_ids=5bb54ed3 measuring_solution_ids=585c7005 command=d19e9ab3 cascading_conditionals_instruction=cc4a6a8a cascading_conditionals_rating=870251d4 cascading_conditionals_pass=7d435574 cascading_conditionals_when=2e313448 -->
+<!-- esoi-base: purpose=292491cb limitations=2ec8d78b cascading_conditionals=6b9055f7 formula=740fdc59 expiration=0af4cd9e solution_ids=5bb54ed3 measuring_solution_ids=f9028ead parameters=d2cbc8d9 command=d19e9ab3 cascading_conditionals_instruction=cc4a6a8a cascading_conditionals_rating=870251d4 cascading_conditionals_pass=7d435574 cascading_conditionals_when=2e313448 -->
 
 **Metric id:** metric-attention-where-it-matters · **Measures:** [understand-next-focus](#understand-next-focus)
 
-**Formula:** [(measure-by-perspective, 1)]
+**Formula:** [(measure-success-share, 1)]
 
 > **Measured by:**
 >
-> - **Measure from a perspective** ([measure-by-perspective](../provide_measuring_solutions/measuring/SPECS.md#measure-by-perspective)): Ensures everyone who applies a measuring solution is told from which perspective and by whom.
+> - **Measure the share of tries that turned out right** ([measure-success-share](../provide_measuring_solutions/measuring/SPECS.md#measure-success-share)): Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
 **Purpose:** How likely it is that applying ESOI puts a person's attention where it is most useful for them, and keeps it there after something changes, averaged over diverse perspectives, each judged by a separate skeptic.
 
@@ -400,17 +404,23 @@
 - [understand-next-focus](#understand-next-focus) (Understand next focus)
 
 **Measuring solution ids:**
-- [measure-by-perspective](../provide_measuring_solutions/measuring/SPECS.md#measure-by-perspective) (Measure from a perspective)
+- [measure-success-share](../provide_measuring_solutions/measuring/SPECS.md#measure-success-share) (Measure the share of tries that turned out right)
+
+**Parameters:**
+
+- **Measure the share of tries that turned out right** ([measure-success-share](../provide_measuring_solutions/measuring/SPECS.md#measure-success-share))
+  - **Question:** What counts as a try, and what makes one turn out right?
+  - **Answer:** Right outcome: the judge gives a likelihood of 0.75 or more that attention goes and stays where it is most useful. Perspective: each of the perspectives evaluated. Holder: ai, then human.
 
 **Command:** esoi run attention_where_it_matters --impl applying_esoi; esoi run attention_where_it_matters --impl same_ai_alone; esoi run attention_where_it_matters --impl pep_talk
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 
-> Not filled in (add a line such as `**Switching tier:** text` to fill one): Switching tier, Parameters, Parent metric ids, Run policy ids.
+> Not filled in (add a line such as `**Switching tier:** text` to fill one): Switching tier, Parent metric ids, Run policy ids.
 
 ### Metric for Understand next focus (would-they-use-it)
 
-<!-- esoi-base: purpose=b64a53f1 limitations=30fc3661 cascading_conditionals=1e0e3a37 formula=4db8ec8e expiration=fb9f3f3d solution_ids=5bb54ed3 measuring_solution_ids=e66bc76a command=7e4a08f9 cascading_conditionals_instruction=4b35ff0b cascading_conditionals_rating=f9511501 cascading_conditionals_pass=227e0eaf cascading_conditionals_when=117553de -->
+<!-- esoi-base: purpose=b64a53f1 limitations=30fc3661 cascading_conditionals=1e0e3a37 formula=4db8ec8e expiration=fb9f3f3d solution_ids=5bb54ed3 measuring_solution_ids=e66bc76a parameters=ba6015ad command=7e4a08f9 cascading_conditionals_instruction=4b35ff0b cascading_conditionals_rating=f9511501 cascading_conditionals_pass=227e0eaf cascading_conditionals_when=117553de -->
 
 **Metric id:** metric-would-they-use-it · **Measures:** [understand-next-focus](#understand-next-focus)
 
@@ -461,8 +471,14 @@
 **Measuring solution ids:**
 - [ask-skeptics-to-try-it](../provide_measuring_solutions/measuring/SPECS.md#ask-skeptics-to-try-it) (Ask skeptics to try it)
 
+**Parameters:**
+
+- **Ask skeptics to try it** ([ask-skeptics-to-try-it](../provide_measuring_solutions/measuring/SPECS.md#ask-skeptics-to-try-it))
+  - **Question:** Who would be hardest to convince, and what would they try first?
+  - **Answer:** Containing solution: ESOI. Perspectives: the thirty, then the hundred, kept with the cases. Statements: half for using it and being better off than with the usual way, half shared by the five connected statements. Bar: 0.75, reached by 27 of 30 and by 90 of 100.
+
 **Command:** esoi run would_they_use_it --impl esoi_as_published; esoi run would_they_use_it --impl their_usual_way
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 
-> Not filled in (add a line such as `**Switching tier:** text` to fill one): Switching tier, Parameters, Parent metric ids, Run policy ids.
+> Not filled in (add a line such as `**Switching tier:** text` to fill one): Switching tier, Parent metric ids, Run policy ids.

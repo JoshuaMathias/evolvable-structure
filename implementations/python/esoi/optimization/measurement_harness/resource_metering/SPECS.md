@@ -8,7 +8,7 @@
 
 ### resource-metering
 
-<!-- esoi-base: name=c0b8726c approach=0aa55794 purpose=52f24358 description=2d792e51 out_of_scope=c3e599d3 measures_of_success=36d2a6a1 milestones=d896ed8e limitations=7a0d6fa4 knowledge=53f61299 parameters=8fbf4f93 inputs=07a9c556 outputs=8d46a2c1 application_question=12e03fe0 specializes=585c7005 problem_ids=4ac3ed85 ideal_ids=d27fc6ad metric_ids=093c6887 interface_name=3ff50978 implementations=4919bc37 selected=4919bc37 authoritative_metric_id=093c6887 -->
+<!-- esoi-base: name=c0b8726c approach=0aa55794 purpose=52f24358 description=2d792e51 out_of_scope=c3e599d3 measures_of_success=36d2a6a1 milestones=d896ed8e limitations=7a0d6fa4 knowledge=53f61299 parameters=803e9bb0 inputs=07a9c556 outputs=8d46a2c1 application_question=b8864a2e specializes=585c7005 problem_ids=4ac3ed85 ideal_ids=d27fc6ad metric_ids=093c6887 interface_name=3ff50978 implementations=4919bc37 selected=4919bc37 authoritative_metric_id=093c6887 -->
 
 > Chosen now: [Call Meter and Run Cost](#resource-meteringcall-meter-and-run-cost) (it is the one selected).
 
@@ -37,13 +37,13 @@
 **Knowledge:**
 - The solutions that are ways of measuring (a case-set score, a scripted check, a second reading and the like) are named by metrics in measuring_solution_ids, each metric giving its own parameters; they are not themselves things measured, and the ones that hold only for AI systems belong to the library of AI solutions. *(lesson; person:the owner, 2026-12-16: "These sound like about what AHOHS needs to measure as opposed to foundational solutions that metrics might use for measurement")* [perspective: the owner, as ESOI's author] <!-- k-resource-metering-1 -->
 
-**Parameters:** time_bound (The seconds per case beyond which a case fails, in seconds), cost_bound (The dollars per case beyond which a case fails, in US dollars), prices (The fixed prices chosen before any run, in dollars per million input tokens and per million output tokens of each model, used to turn tokens into money)
+**Parameters:** time_bound (The seconds per case beyond which a case fails, in seconds), cost_bound (The dollars per case beyond which a case fails, in US dollars), prices (The fixed prices chosen before any run, in dollars per million input tokens and per million output tokens of each model, used to turn tokens into money; optional, looked up by whoever runs it)
 
 **Inputs:** cases (The cases to run, each run one or more times), provider_report (The tokens in and out, the model used and any cost the provider reports, for each run)
 
 **Outputs:** seconds (The seconds each case took, with the machine and its load recorded beside each time), model_calls (The number of model calls each case made), money (What each case cost at the fixed prices, blank when a price is unknown, never zero), time_kept (How much of the Time bound a case leaves unspent, from 0 to 1, higher is better, 0 at or over the bound), cost_kept (How much of the Cost bound a case leaves unspent, from 0 to 1, higher is better, 0 at or over the bound), within_bounds_share (The share of cases within every bound, from 0 to 1, higher is better), cases_over_a_bound (The ids of the cases that exceed a bound, as a list), unstable_cases (The ids of the cases whose repeated runs fall on both sides of a bound, as a list)
 
-**Application question:** What is the most seconds and the most dollars one case may cost, and how many runs and which prices should settle it?
+**Application question:** How long would people wait for one result, and how much may it cost?
 
 **Specializes:** measure-by-perspective
 
@@ -75,7 +75,7 @@
 
 ### resource-metering:call-meter-and-run-cost
 
-<!-- esoi-base: name=1248d39f description=04f14dfa advantages=c963ab43 disadvantages=8c6b1440 artifacts=67fe069b solution_id=525be86f uses_solution_ids=cd5d3589 -->
+<!-- esoi-base: name=1248d39f description=04f14dfa advantages=c963ab43 disadvantages=8c6b1440 artifacts=67fe069b solution_id=525be86f uses_solution_ids=06474cab -->
 
 **Name:** Call Meter and Run Cost
 
@@ -93,7 +93,7 @@
 **Solution id:** [resource-metering](#resource-metering) (Meter case resources)
 
 **Uses solution ids:**
-- [evolve-without-breaking-dependents](../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents) (Evolve without breaking dependents)
+- [evolve-python-code](../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) (Evolve Python code)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
@@ -101,15 +101,15 @@
 
 ### Metric for Meter case resources
 
-<!-- esoi-base: purpose=c418932b cascading_conditionals=275d6f14 formula=136ba1f4 solution_ids=525be86f measuring_solution_ids=2b88aaea parent_metric_ids=15b06dda cascading_conditionals_instruction=276bd423 -->
+<!-- esoi-base: purpose=c418932b cascading_conditionals=275d6f14 formula=acf0d50a solution_ids=525be86f measuring_solution_ids=4cab97d8 parent_metric_ids=15b06dda cascading_conditionals_instruction=276bd423 parameters=42d8527f -->
 
 **Metric id:** metric-resource-metering · **Measures:** [resource-metering](#resource-metering)
 
-**Formula:** [(measure-measurement-quality, 1)]
+**Formula:** [(measure-rating, 1)]
 
 > **Measured by:**
 >
-> - **Measure measurement quality** ([measure-measurement-quality](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/SPECS.md#measure-measurement-quality)): Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
+> - **Rate a measure's specification** ([measure-rating](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating/SPECS.md#measure-rating)): Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
 
 **Purpose:** Per method: a level and reason for validity, reliability and economy on the measurement-quality scale; the weighted number and whether it passes.
 
@@ -123,10 +123,16 @@
 - [resource-metering](#resource-metering) (Meter case resources)
 
 **Measuring solution ids:**
-- [measure-measurement-quality](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/SPECS.md#measure-measurement-quality) (Measure measurement quality)
+- [measure-rating](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating/SPECS.md#measure-rating) (Rate a measure's specification)
 
 **Parent metric ids:**
 - [metric-measurement-quality](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating/SPECS.md#metric-for-rate-a-measures-specification)
+
+**Parameters:**
+
+- **Rate a measure's specification** ([measure-rating](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating/SPECS.md#measure-rating))
+  - **Question:** What measure do you rely on, and what is it meant to measure?
+  - **Answer:** Measure: metering the time and money of each case. Intended measurement: what running an implementation costs. Scale: measurement-quality. Rater: whoever wrote it, then someone who did not. Holder: ai or human.
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 

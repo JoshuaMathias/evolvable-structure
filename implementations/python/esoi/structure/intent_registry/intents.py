@@ -231,7 +231,8 @@ def coherence_notes(config: Config, registry) -> List[str]:
     an unfilled field by rule S28."""
     out: List[str] = []
     from esoi.structure.intent_registry.measuring import measuring_set
-    carried = measuring_set(registry.metrics)   # a measuring solution is the metric's, not a part of the intent's coherence
+    from esoi.understanding.solution_consideration.knowledge import archived_ids
+    carried = measuring_set(registry.metrics) | set(archived_ids(config))   # a measuring solution is the metric's, not a part of the intent's coherence, and a retired one is no part any more
     solutions = [r for r in registry.every_solution() if r.get("solution_id", "") not in carried]
     for intent in discover(config):
         text = " ".join(intent.row.get("solution_coherence", "").lower().split())

@@ -10,7 +10,7 @@ Part of [Evolvable Structure that Optimizes Intent (ESOI)](../../../esoi/README.
 
 **Approach:** Communicate the framework's design decisions through a coherent artwork of instruction that embodies its architect.
 
-**Application question:** Whose framework is it?
+**Application question:** What can the framework learn from the author to achieve its purpose?
 
 **Out of scope:** How the framework applies to a particular intent or project.
 
@@ -47,7 +47,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Approach:** Leverage the framework's structure to optimize the writing of intents.
 
-**Application question:** Whose intent is it?
+**Application question:** What do you intend?
 
 **Out of scope:** Deciding what the intent should be.
 
@@ -111,12 +111,11 @@ Result is the share of the metric's cases an implementation passes (its balanced
   - **Formula:** [(measure-evolvability, 1)]
   - **Measured by:**
     - **[Measure evolvability](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-evolvability):** Ensures a structure retains the benefits of its past as its intent changes, with as little human input as possible.
-- **Metric:** **[Measure structure completeness](SPECS.md#metric-for-ensure-structure-structure-completeness):** Ensures everything people can do through a structure has a named handler at every step, with nothing ambiguous or contradictory.
-  - **Formula:** [(measure-structure-completeness, 1)]
+- **Metric:** **[Measure by an agent trial](SPECS.md#metric-for-ensure-structure-structure-completeness):** Ensures a trial that an AI can carry out is handed to one, with a fixed result form that is validated.
+  - **Formula:** [(measure-by-agent-trial, 1)]
   - **Measured by:**
-    - **[Measure structure completeness](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-structure-completeness):** Ensures everything people can do through a structure has a named handler at every step, with nothing ambiguous or contradictory.
     - **[Measure by an agent trial](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-by-agent-trial):** Ensures a trial that an AI can carry out is handed to one, with a fixed result form that is validated.
-    - **[Measure from a perspective](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-by-perspective):** Ensures everyone who applies a measuring solution is told from which perspective and by whom.
+      - **Parameters:** Trial: one held-out scenario, walked step by step with the real next command and nothing but the specifications. Result form: a verdict for the scenario, and for a failure the step, the document section, the missing handler and a suggested fix. Pass rule: every step has a named handler, and nothing is ambiguous or contradictory. Perspective: blind-walker. Holder: ai.
 - Implemented by: [`implementations/python/esoi/structure/flow.py`](structure/flow.py), [`implementations/python/esoi/structure/interface.py`](structure/interface.py), [`implementations/python/evaluation/components/structure_completeness/__init__.py`](../evaluation/components/structure_completeness/__init__.py), [`implementations/python/evaluation/components/structure_completeness/broken/__init__.py`](../evaluation/components/structure_completeness/broken/__init__.py), [`implementations/python/evaluation/components/structure_completeness/broken/rubber_stamp.py`](../evaluation/components/structure_completeness/broken/rubber_stamp.py), [`implementations/python/evaluation/components/structure_completeness/cases.csv`](../evaluation/components/structure_completeness/cases.csv), [`implementations/python/evaluation/components/structure_completeness/fixtures.py`](../evaluation/components/structure_completeness/fixtures.py), [`implementations/python/evaluation/components/structure_completeness/impls/__init__.py`](../evaluation/components/structure_completeness/impls/__init__.py) and 31 more
 
 ### Top implementations of Ensure structure
@@ -137,7 +136,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Approach:** Establish structure that optimizes a metric's representation of the intent owner and then optimizes the operation of the intent through the metric.
 
-**Application question:** What intent do you want to make progress on, and who will own its progress?
+**Application question:** How well proven must something better be before it replaces what you use now?
 
 **Out of scope:** The instance of the metric and implementation itself; this solution is structure and adaptable standard. It's also not the actor who makes improvements the metrics inform, but it does give them direction and awareness of when to work.
 
@@ -224,10 +223,11 @@ Result is the share of the metric's cases an implementation passes (its balanced
   - **Formula:** [(measure-adoption-effort, 1)]
   - **Measured by:**
     - **[Measure application effort](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-adoption-effort):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
-- **Metric:** **[Measure from a perspective](optimization/keep_metric_record/SPECS.md#metric-for-understand-next-focus):** Ensures everyone who applies a measuring solution is told from which perspective and by whom.
-  - **Formula:** [(measure-by-perspective, 1)]
+- **Metric:** **[Measure the share of tries that turned out right](optimization/keep_metric_record/SPECS.md#metric-for-understand-next-focus):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+  - **Formula:** [(measure-success-share, 1)]
   - **Measured by:**
-    - **[Measure from a perspective](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-by-perspective):** Ensures everyone who applies a measuring solution is told from which perspective and by whom.
+    - **[Measure the share of tries that turned out right](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+      - **Parameters:** Right outcome: the person rates what is proposed 0.75 or more (I knew, or I had not seen it) against the best other thing they could do now. Perspective: the intent owner. Holder: ai, then human.
 - Implemented by: [`implementations/python/esoi/esoi_selection.json`](esoi_selection.json), [`implementations/python/esoi/optimization/__init__.py`](optimization/__init__.py), [`implementations/python/esoi/optimization/keep_metric_record/__init__.py`](optimization/keep_metric_record/__init__.py), [`implementations/python/esoi/optimization/leaderboard/__init__.py`](optimization/leaderboard/__init__.py), [`implementations/python/esoi/optimization/leaderboard/parent_confirmation/__init__.py`](optimization/leaderboard/parent_confirmation/__init__.py), [`implementations/python/esoi/optimization/leaderboard/second_reading/__init__.py`](optimization/leaderboard/second_reading/__init__.py), [`implementations/python/esoi/optimization/measurement_harness/__init__.py`](optimization/measurement_harness/__init__.py), [`implementations/python/esoi/optimization/measurement_harness/discriminating_cases/__init__.py`](optimization/measurement_harness/discriminating_cases/__init__.py) and 109 more
 
 ### Top implementations of Apply the framework
@@ -344,7 +344,7 @@ The same in words:
 - **[Measure contribution reach](SPECS.md#metric-for-operate-esoi):** Ensures an improvement to a solution benefits all who depend on it, without them changing.
 - **[Check promises with scripts](SPECS.md#metric-for-communicate-intent-solution-coherence):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
 - **[Measure intent fidelity](SPECS.md#metric-for-design-the-framework):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
-- **[Measure structure completeness](SPECS.md#metric-for-ensure-structure-structure-completeness):** Ensures everything people can do through a structure has a named handler at every step, with nothing ambiguous or contradictory. (no result recorded)
+- **[Measure by an agent trial](SPECS.md#metric-for-ensure-structure-structure-completeness):** Ensures a trial that an AI can carry out is handed to one, with a fixed result form that is validated. (no result recorded)
 
 ## Problems
 

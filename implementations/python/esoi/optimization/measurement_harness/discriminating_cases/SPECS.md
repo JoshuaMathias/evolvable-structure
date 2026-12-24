@@ -83,7 +83,7 @@
 
 ### discriminating-cases:broken-baselines
 
-<!-- esoi-base: name=562674ad description=dee9b8de advantages=66c4d1b9 disadvantages=70ab9e42 artifacts=a54c1740 solution_id=3cfab6e1 uses_solution_ids=cd5d3589 -->
+<!-- esoi-base: name=562674ad description=dee9b8de advantages=66c4d1b9 disadvantages=70ab9e42 artifacts=a54c1740 solution_id=3cfab6e1 uses_solution_ids=06474cab -->
 
 **Name:** Naive Implementations Kept beside the Cases
 
@@ -99,7 +99,7 @@
 **Solution id:** [discriminating-cases](#discriminating-cases) (Test metrics with known-worse implementations)
 
 **Uses solution ids:**
-- [evolve-without-breaking-dependents](../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents) (Evolve without breaking dependents)
+- [evolve-python-code](../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) (Evolve Python code)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
@@ -123,15 +123,15 @@
 
 ### Metric for Test metrics with known-worse implementations
 
-<!-- esoi-base: purpose=45a59a7f cascading_conditionals=9ae159ef formula=3206ccef expiration=4c69ba0d solution_ids=3cfab6e1 measuring_solution_ids=2a39cbde parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=cffcce8a cascading_conditionals_pass=5ea18262 cascading_conditionals_when=e2beb379 -->
+<!-- esoi-base: purpose=45a59a7f cascading_conditionals=9ae159ef formula=740fdc59 expiration=4c69ba0d solution_ids=3cfab6e1 measuring_solution_ids=f9028ead parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=cffcce8a cascading_conditionals_pass=5ea18262 cascading_conditionals_when=e2beb379 parameters=65c36f5c -->
 
 **Metric id:** metric-case-discrimination · **Measures:** [discriminating-cases](#discriminating-cases)
 
-**Formula:** [(measure-case-discrimination, 1)]
+**Formula:** [(measure-success-share, 1)]
 
 > **Measured by:**
 >
-> - **Measure metric discrimination** ([measure-case-discrimination](../../provide_measuring_solutions/measuring/SPECS.md#measure-case-discrimination)): Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.
+> - **Measure the share of tries that turned out right** ([measure-success-share](../../provide_measuring_solutions/measuring/SPECS.md#measure-success-share)): Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
 **Purpose:** The average share of implementations known to be worse that a metric rates below the implementation in use, over all metrics relied on through the implementation being compared.
 
@@ -162,13 +162,19 @@
 - [discriminating-cases](#discriminating-cases) (Test metrics with known-worse implementations)
 
 **Measuring solution ids:**
-- [measure-case-discrimination](../../provide_measuring_solutions/measuring/SPECS.md#measure-case-discrimination) (Measure metric discrimination)
+- [measure-success-share](../../provide_measuring_solutions/measuring/SPECS.md#measure-success-share) (Measure the share of tries that turned out right)
 
 **Parent metric ids:**
 - [metric-intent-owner-value-efficiency](../../../SPECS.md#metric-for-optimize-intent)
 
 **Run policy ids:**
 - [when-metrics-are-run](../../when_metrics_are_run/SPECS.md#when-metrics-are-run) (Run metrics when they can change a decision)
+
+**Parameters:**
+
+- **Measure the share of tries that turned out right** ([measure-success-share](../../provide_measuring_solutions/measuring/SPECS.md#measure-success-share))
+  - **Question:** What counts as a try, and what makes one turn out right?
+  - **Answer:** Right outcome: the metric rates an implementation known to be worse below the one in use. Holder: code.
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 

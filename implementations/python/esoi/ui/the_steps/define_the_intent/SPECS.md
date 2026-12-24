@@ -58,7 +58,7 @@
 
 ### define-intent
 
-<!-- esoi-base: name=3ebda020 approach=a23c0ebe purpose=75c41869 description=b39e72ca out_of_scope=bf310aa1 measures_of_success=4c127133 milestones=b5d018b8 limitations=8958c925 knowledge=5896dce3 parameters=57c0748c inputs=ebfdd014 outputs=bd44d81c effects=0f3e2f97 usage_notes=520bfaec application_question=28c810de problem_ids=f03524ae ideal_ids=2de8f34e metric_ids=03022591 implementations=91132d71 selected=17a8786c parent_problem_ids=ec698463 parent_ideal_ids=c97a8476 authoritative_metric_id=03022591 milestones_sentence=9f396194 -->
+<!-- esoi-base: name=3ebda020 approach=a23c0ebe purpose=75c41869 description=b39e72ca out_of_scope=bf310aa1 measures_of_success=4c127133 milestones=b5d018b8 limitations=8958c925 knowledge=5896dce3 parameters=57c0748c inputs=ebfdd014 outputs=bd44d81c effects=0f3e2f97 usage_notes=520bfaec application_question=84738910 problem_ids=f03524ae ideal_ids=2de8f34e metric_ids=03022591 implementations=91132d71 selected=17a8786c parent_problem_ids=ec698463 parent_ideal_ids=c97a8476 authoritative_metric_id=03022591 milestones_sentence=9f396194 -->
 
 > Chosen now: [Draft from the Owner's Words, with Questions](#define-intentdraft-and-ask) (it is the one selected).
 
@@ -100,7 +100,7 @@
 
 **Usage notes:** Draft first and ask second, and offer inventive restructurings of the work as options and not only cuts. Ask of the work each time: what is it for, and who is it for?
 
-**Application question:** How large is the work, so how much should each field say?
+**Application question:** How big is what you're setting out to do?
 
 **Problem ids:**
 - [prob-intent-unstated](#prob-intent-unstated) (Intent left unstated)
@@ -177,7 +177,7 @@
 
 ### Metric for Define the intent
 
-<!-- esoi-base: cascading_conditionals=7f6ef259 formula=321dba7e solution_ids=f55184a4 measuring_solution_ids=7a0f7973 run_policy_ids=a8083038 cascading_conditionals_instruction=4a9f78e8 cascading_conditionals_pass=fc8ffed5 cascading_conditionals_when=6d87945d -->
+<!-- esoi-base: cascading_conditionals=7f6ef259 formula=321dba7e solution_ids=f55184a4 measuring_solution_ids=7a0f7973 run_policy_ids=a8083038 cascading_conditionals_instruction=4a9f78e8 cascading_conditionals_pass=fc8ffed5 cascading_conditionals_when=6d87945d parameters=ac7079be -->
 
 **Metric id:** metric-define-intent · **Measures:** [define-intent](#define-intent)
 
@@ -215,6 +215,15 @@
 
 **Run policy ids:**
 - [when-metrics-are-run](../../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Run metrics when they can change a decision)
+
+**Parameters:**
+
+- **Rate a field against its definition** ([measure-field-rating](../../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-field-rating))
+  - **Question:** How good does something written have to be before you'd leave it as it is?
+  - **Answer:** Sufficient line: Sound on the scale specification-quality, for each field an intent has. Holder: ai or human.
+- **Measure the share of tries that turned out right** ([measure-success-share](../../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share))
+  - **Question:** What counts as a try, and what makes one turn out right?
+  - **Answer:** Right outcome: the owner confirms the intent as what they meant. Perspective: the intent owner. Holder: human.
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 

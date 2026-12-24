@@ -64,9 +64,11 @@
 
 ### esoi-behaviour-judge
 
-<!-- esoi-base: name=d1f93939 approach=b2531b21 purpose=a2fe4556 description=8dd79dc2 out_of_scope=8bca5b8e measures_of_success=1cbe9322 milestones=ac96634d knowledge=551cd016 tags=5c7bc81a parameters=a78d4b3d inputs=e2aea5b0 outputs=86b1ba66 effects=ffa7f3c5 usage_notes=ca0021a7 application_question=136301a6 problem_ids=d879589e ideal_ids=4997ef1b metric_ids=93a4b7bb interface_name=7cea5237 implementations=08fb1ac6 selected=1536e069 authoritative_metric_id=93a4b7bb ideal_ids_limitations=76602ef3 milestones_sentence=e80037d5 -->
+<!-- esoi-base: name=d1f93939 approach=b2531b21 purpose=a2fe4556 description=8dd79dc2 out_of_scope=8bca5b8e measures_of_success=1cbe9322 milestones=ac96634d knowledge=551cd016 tags=5c7bc81a parameters=c919cc91 inputs=e2aea5b0 outputs=86b1ba66 effects=ffa7f3c5 usage_notes=ca0021a7 application_question=b4c41f95 specializes=585c7005 problem_ids=d879589e ideal_ids=4997ef1b metric_ids=93a4b7bb interface_name=7cea5237 implementations=08fb1ac6 selected=1536e069 authoritative_metric_id=93a4b7bb ideal_ids_limitations=76602ef3 milestones_sentence=e80037d5 -->
 
 > Chosen now: [AI Judge by Stated Criteria](#esoi-behaviour-judgemodel-judge-on-the-rubric) (it is the one selected). The metric's leader is [Fixed Patterns Only](#esoi-behaviour-judgeregex-checks-only).
+
+> Inherited, and not written here: limitations from measure-by-perspective.
 
 **Name:** Judge ESOI behaviour
 
@@ -95,7 +97,7 @@
 
 **Tags:** [{"tag": "measurement", "risk_ids": ["prob-duplicate-solution", "prob-existing-solution-unused"]}]
 
-**Parameters:** judge (The judge), criteria (The criteria of each situation), author_verdict_examples (The examples of author's verdict)
+**Parameters:** judge (The judge), criteria (The criteria of each situation), author_verdict_examples (The examples of author's verdict), perspective (from which it is applied, written kind or kind:name; the author's by default), holder (who applies it, ai, human or code, each optionally with a name; ai by default)
 
 **Inputs:** situation (A situation), work (A piece of work produced for it)
 
@@ -105,7 +107,9 @@
 
 **Usage notes:** A judge's agreement with the author is shown beside every result it judges. Every way of giving an AI the principles that is compared has its work judged by the same judge. A metric judged by a judge whose agreement with the author has not been measured is reported as such.
 
-**Application question:** What should judge your AI's work by ESOI's principles, in what situations, and with what examples of your own verdicts?
+**Application question:** What work of your AI would you praise, and what would you send back?
+
+**Specializes:** measure-by-perspective
 
 **Problem ids:**
 - [prob-behaviour-verdicts-uncalibrated](#prob-behaviour-verdicts-uncalibrated) (Uncalibrated judgement)
@@ -130,7 +134,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
@@ -248,10 +252,10 @@
 **Parameters:**
 
 - **Measure implementations on real cases** ([measurement-harness](../../../optimization/measurement_harness/SPECS.md#measurement-harness))
-  - **Question:** Which kinds of case does your solution meet in real use, which of them must never fail, and how will you know the right outcome of each?
+  - **Question:** What does your solution meet in real use, what must never go wrong there, and how do you know it went right?
   - **Answer:** Cases: examples of work with a known verdict, some that should pass and some that should fail. Pass rule: an example passes when the judge gives the known verdict; the counts passed that should fail and failed that should pass are kept beside the value, and a thirty-example tier needs 0.9 of them. Ensures: Ensures a judge's verdicts on an AI's work agree with those ESOI's author would give. Limits: Agreement is only as good as the source of the known verdicts: where they come from whoever wrote a judge's criteria, it shows consistency with that writer, not calibration against the author. The examples are few and were written for the purpose, so agreement on work as it arises may differ.
 - **Check answers against labels** ([labelled-answer-check](../../../optimization/measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check))
-  - **Question:** Which labelled cases, accepted answers, parts and seed will this implementation's answers be checked against?
+  - **Question:** What would you accept as a right answer in each of your cases?
   - **Answer:** The examples and their known verdicts, each marked as the author's own or as written by whoever wrote the judge's criteria; the share that are the author's own is kept beside the result.
 
 **Command:** esoi run judge_esoi_behaviour --impl model_judge

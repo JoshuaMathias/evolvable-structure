@@ -8,7 +8,7 @@
 
 ### interpret-a-request
 
-<!-- esoi-base: name=d58d4e15 approach=1cf52018 purpose=903ffc29 description=1c7a2fac out_of_scope=5b0b2131 measures_of_success=71e486ba milestones=ddd9ee1c parameters=45c21090 inputs=9ef1b1e9 outputs=be1adee7 effects=7536ee86 usage_notes=cf9eb7d6 application_question=44101760 problem_ids=fffaecf2 ideal_ids=82e33341 metric_ids=ac9f14e8 implementations=d8a59809 authoritative_metric_id=ac9f14e8 milestones_sentence=39999155 -->
+<!-- esoi-base: name=d58d4e15 approach=1cf52018 purpose=903ffc29 description=1c7a2fac out_of_scope=5b0b2131 measures_of_success=71e486ba milestones=ddd9ee1c parameters=45c21090 inputs=9ef1b1e9 outputs=be1adee7 effects=7536ee86 usage_notes=cf9eb7d6 problem_ids=fffaecf2 ideal_ids=82e33341 metric_ids=ac9f14e8 implementations=d8a59809 authoritative_metric_id=ac9f14e8 milestones_sentence=39999155 -->
 
 > Chosen now: [One question with the candidates as commands](#interpret-a-requestquestion-with-commands) (it is the one selected).
 
@@ -47,8 +47,6 @@
 
 **Usage notes:** With no classifier the person is asked: which of these do you mean?
 
-**Application question:** What, if anything, should match a person's words to the choices, and may it cost money?
-
 **Problem ids:**
 - [prob-request-reaches-no-act](../../SPECS.md#prob-request-reaches-no-act) (Request reaches no act)
 - [prob-progress-waits-on-people](../../../SPECS.md#prob-progress-waits-on-people) (Progress waits on people)
@@ -66,13 +64,13 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Specializes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Application question, Specializes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
 ### interpret-a-request:question-with-commands
 
-<!-- esoi-base: name=709bd679 description=542bd095 advantages=db0696b0 disadvantages=910c42c2 artifacts=ec9fb740 solution_id=73f7580f uses_solution_ids=06474cab -->
+<!-- esoi-base: name=709bd679 description=542bd095 advantages=db0696b0 disadvantages=910c42c2 artifacts=ec9fb740 solution_id=73f7580f uses_solution_ids=b4c2e16c -->
 
 **Name:** One question with the candidates as commands
 
@@ -88,7 +86,7 @@
 **Solution id:** [interpret-a-request](#interpret-a-request) (Interpret a request)
 
 **Uses solution ids:**
-- [evolve-python-code](../../provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) (Evolve Python code)
+- [evolve-code](../../provide_evolvable_approaches/evolvability/SPECS.md#evolve-code) (Evolve code)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
@@ -96,7 +94,7 @@
 
 ### Metric for Interpret a request
 
-<!-- esoi-base: purpose=2a9a4a1f cascading_conditionals=9b27496d formula=740fdc59 expiration=d21eac61 solution_ids=73f7580f measuring_solution_ids=f9028ead cascading_conditionals_instruction=beb974e3 -->
+<!-- esoi-base: purpose=2a9a4a1f cascading_conditionals=9b27496d formula=740fdc59 expiration=d21eac61 solution_ids=73f7580f measuring_solution_ids=f9028ead parameters=06ad5e86 cascading_conditionals_instruction=beb974e3 -->
 
 **Metric id:** metric-interpret-a-request · **Measures:** [interpret-a-request](#interpret-a-request)
 
@@ -124,6 +122,12 @@
 **Measuring solution ids:**
 - [measure-success-share](../../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share) (Measure the share of tries that turned out right)
 
+**Parameters:**
+
+- **Measure the share of tries that turned out right** ([measure-success-share](../../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share))
+  - **Question:** What counts as a try, and what makes one turn out right?
+  - **Answer:** Right outcome: the request reaches the act the person meant, however it is worded. Perspective: the person who asked.
+
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Parameters, Command, Parent metric ids, Run policy ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Command, Parent metric ids, Run policy ids.

@@ -8,7 +8,7 @@
 
 ### run-a-solution-flow
 
-<!-- esoi-base: name=4450bfee approach=45be812e purpose=3ce8e5ba description=d03ccecb out_of_scope=2a0db1d1 measures_of_success=6d343f96 milestones=de118bd6 parameters=557cf091 inputs=fd51a336 outputs=250fae41 effects=9baf6ee3 usage_notes=647ae59a application_question=6fc27fce problem_ids=4d709241 ideal_ids=357834a0 metric_ids=f33631ae implementations=81e6cb28 selected=5cc333bb authoritative_metric_id=f33631ae milestones_sentence=38ac7aeb -->
+<!-- esoi-base: name=4450bfee approach=45be812e purpose=3ce8e5ba description=d03ccecb out_of_scope=2a0db1d1 measures_of_success=6d343f96 milestones=de118bd6 parameters=557cf091 inputs=fd51a336 outputs=250fae41 effects=9baf6ee3 usage_notes=647ae59a application_question=c73b446a problem_ids=4d709241 ideal_ids=357834a0 metric_ids=f33631ae implementations=81e6cb28 selected=5cc333bb authoritative_metric_id=f33631ae milestones_sentence=38ac7aeb -->
 
 > Chosen now: [The Recorded Flow Function](#run-a-solution-flowrecorded-flow-function) (it is the one selected). [The flow.json runner](#run-a-solution-flowflow-json-runner) is a challenger at cases.
 
@@ -44,7 +44,7 @@
 
 **Usage notes:** Write the flow as a function that calls solutions, and run it with `esoi run-flow INTENT`. After a stop, run the same command again: finished steps are not repeated. Put what varies from run to run, such as the time or a random choice, in `keep`, so a continued run sees the same value.
 
-**Application question:** Which flow should run for this intent, and with what cap?
+**Application question:** What should run, and how much may it spend?
 
 **Problem ids:**
 - [prob-swappable-needs-ceremony](../SPECS.md#prob-swappable-needs-ceremony) (Replaceability mistimed)
@@ -143,7 +143,7 @@
 
 ### run-a-solution-flow:recorded-flow-function
 
-<!-- esoi-base: name=1382e4a1 description=c8d7cb3f advantages=504651c0 disadvantages=462f259d artifacts=19ff3f62 solution_id=23e2afa1 uses_solution_ids=06474cab -->
+<!-- esoi-base: name=1382e4a1 description=c8d7cb3f advantages=504651c0 disadvantages=462f259d artifacts=19ff3f62 solution_id=23e2afa1 uses_solution_ids=b4c2e16c -->
 
 **Name:** The Recorded Flow Function
 
@@ -163,7 +163,7 @@
 **Solution id:** [run-a-solution-flow](#run-a-solution-flow) (Run a solution flow)
 
 **Uses solution ids:**
-- [evolve-python-code](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) (Evolve Python code)
+- [evolve-code](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-code) (Evolve code)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
@@ -171,15 +171,15 @@
 
 ### Metric for Run a solution flow
 
-<!-- esoi-base: purpose=4529814c cascading_conditionals=57e3fbc0 formula=3417ea82 expiration=bf78bdf7 solution_ids=23e2afa1 measuring_solution_ids=e0b96d9c command=cb5fd126 cascading_conditionals_instruction=db1cb7e8 -->
+<!-- esoi-base: purpose=4529814c cascading_conditionals=57e3fbc0 formula=740fdc59 expiration=bf78bdf7 solution_ids=23e2afa1 measuring_solution_ids=f9028ead parameters=1b9d52c5 command=cb5fd126 cascading_conditionals_instruction=db1cb7e8 -->
 
 **Metric id:** metric-run-solution-flow · **Measures:** [run-a-solution-flow](#run-a-solution-flow)
 
-**Formula:** [(measure-provenance-completeness, 1)]
+**Formula:** [(measure-success-share, 1)]
 
 > **Measured by:**
 >
-> - **Reproduce results from kept records** ([measure-provenance-completeness](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-provenance-completeness)): Ensures a result describes the implementation as those who depend on the solution experience it, and can be produced again by anyone.
+> - **Measure the share of tries that turned out right** ([measure-success-share](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share)): Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
 **Purpose:** The share of skipped steps whose output equals a fresh run, over the flow runs evaluated.
 
@@ -199,10 +199,16 @@
 - [run-a-solution-flow](#run-a-solution-flow) (Run a solution flow)
 
 **Measuring solution ids:**
-- [measure-provenance-completeness](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-provenance-completeness) (Reproduce results from kept records)
+- [measure-success-share](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share) (Measure the share of tries that turned out right)
+
+**Parameters:**
+
+- **Measure the share of tries that turned out right** ([measure-success-share](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share))
+  - **Question:** What counts as a try, and what makes one turn out right?
+  - **Answer:** Right outcome: the output of a skipped step equals a fresh run. Holder: code.
 
 **Command:** esoi run run_a_solution_flow --impl flow_as_function
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Parameters, Parent metric ids, Run policy ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Parent metric ids, Run policy ids.

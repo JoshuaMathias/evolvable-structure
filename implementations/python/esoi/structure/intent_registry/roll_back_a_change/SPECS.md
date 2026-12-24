@@ -90,7 +90,7 @@
 
 ### roll-back-a-change:corrections-history
 
-<!-- esoi-base: name=57460150 description=cb8a2dd7 advantages=f599820c disadvantages=97ab3b9e artifacts=3d761fd2 solution_id=ee900e9a uses_solution_ids=5048992d -->
+<!-- esoi-base: name=57460150 description=cb8a2dd7 advantages=f599820c disadvantages=97ab3b9e artifacts=3d761fd2 solution_id=ee900e9a uses_solution_ids=b4c2e16c -->
 
 **Name:** Recorded corrections history
 
@@ -106,7 +106,7 @@
 **Solution id:** [roll-back-a-change](#roll-back-a-change) (Roll back a change)
 
 **Uses solution ids:**
-- [evolve-way-of-working](../../provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working) (Evolve a way of working)
+- [evolve-code](../../provide_evolvable_approaches/evolvability/SPECS.md#evolve-code) (Evolve code)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
@@ -114,15 +114,15 @@
 
 ### Metric for Roll back a change
 
-<!-- esoi-base: purpose=4dca2eaf cascading_conditionals=4c72a453 formula=3417ea82 expiration=fd3abcb9 solution_ids=ee900e9a measuring_solution_ids=e0b96d9c cascading_conditionals_instruction=e3d00057 -->
+<!-- esoi-base: purpose=4dca2eaf cascading_conditionals=4c72a453 formula=740fdc59 expiration=fd3abcb9 solution_ids=ee900e9a measuring_solution_ids=f9028ead parameters=3959a15d cascading_conditionals_instruction=e3d00057 -->
 
 **Metric id:** metric-roll-back-a-change · **Measures:** [roll-back-a-change](#roll-back-a-change)
 
-**Formula:** [(measure-provenance-completeness, 1)]
+**Formula:** [(measure-success-share, 1)]
 
 > **Measured by:**
 >
-> - **Reproduce results from kept records** ([measure-provenance-completeness](../../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-provenance-completeness)): Ensures a result describes the implementation as those who depend on the solution experience it, and can be produced again by anyone.
+> - **Measure the share of tries that turned out right** ([measure-success-share](../../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share)): Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
 **Purpose:** The share of rollbacks whose restored text equals the text before the change they undo.
 
@@ -140,8 +140,14 @@
 - [roll-back-a-change](#roll-back-a-change) (Roll back a change)
 
 **Measuring solution ids:**
-- [measure-provenance-completeness](../../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-provenance-completeness) (Reproduce results from kept records)
+- [measure-success-share](../../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share) (Measure the share of tries that turned out right)
+
+**Parameters:**
+
+- **Measure the share of tries that turned out right** ([measure-success-share](../../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share))
+  - **Question:** What counts as a try, and what makes one turn out right?
+  - **Answer:** Right outcome: the restored text equals the text before the change it undoes. Holder: code.
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Parameters, Command, Parent metric ids, Run policy ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Command, Parent metric ids, Run policy ids.

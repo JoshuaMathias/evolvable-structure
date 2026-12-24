@@ -63,7 +63,7 @@
 
 ### solution-consideration
 
-<!-- esoi-base: name=10ef26b7 approach=4c353aa1 purpose=baf8aa44 description=9a4238f1 out_of_scope=ef4b98bb measures_of_success=384c1f25 milestones=95ac2615 knowledge=e08b332a parameters=cffa0a9a inputs=daaf45bf outputs=07d5d323 effects=a1b66ba3 usage_notes=ccfac065 application_question=9e80bd4c problem_ids=099e2742 ideal_ids=ac14523b metric_ids=5b7be2b8 interface_name=ef988755 implementations=16239721 selected=0f08a6b8 authoritative_metric_id=0a12fff7 ideal_ids_limitations=5f6a6478 milestones_sentence=0046a941 -->
+<!-- esoi-base: name=10ef26b7 approach=4c353aa1 purpose=baf8aa44 description=9a4238f1 out_of_scope=ef4b98bb measures_of_success=384c1f25 milestones=95ac2615 knowledge=e08b332a parameters=f97964c7 inputs=daaf45bf outputs=07d5d323 effects=a1b66ba3 usage_notes=ccfac065 problem_ids=099e2742 ideal_ids=ac14523b metric_ids=5b7be2b8 interface_name=ef988755 implementations=16239721 selected=0f08a6b8 authoritative_metric_id=0a12fff7 ideal_ids_limitations=5f6a6478 milestones_sentence=0046a941 -->
 
 > Chosen now: [Network by Closeness](#solution-considerationnetwork_tiered) (it is the one selected and it leads the metric, 22 of 22 cases).
 
@@ -96,7 +96,7 @@
 - Showing what is most needed first and deferring the rest keeps attention on what matters, so a briefing is filled in order of closeness and what is cut is named. *(perspective; Progressive disclosure: Nielsen, Nielsen Norman Group, 2006)* <!-- k-solution-consideration-4 -->
 - Given a solution's specification alone, the deciding fact was present in 1 of 22 cases, against 22 of 22 for the briefing formed from the network; so a solution's specification alone does not suffice to judge for it. *(evidence; result:solution_consideration/definition_only@2026-11-08)* <!-- k-solution-consideration-5 -->
 
-**Parameters:** briefing_attention (The attention available for a briefing)
+**Parameters:** briefing_attention (How much text a briefing may hold; 24000 characters by default)
 
 **Inputs:** solution (A solution), matter (The matter to judge), intent_knowledge (The intent's specifications, recorded results and findings awaiting action), new_solution_inputs (For a new solution, its problems and ideals and the implementation of Find an applicable solution the repository adopts)
 
@@ -105,8 +105,6 @@
 **Effects:** reads_only (It reads, and changes nothing)
 
 **Usage notes:** Use before judging any matter that concerns a solution, one solution at a time. Also use before carrying a solution out: whoever operates it reads what is known about it, the problems and ideals it serves and how its result is measured. A solution whose operators need more specializes this one. Say of each matter: what needs judging, and which solution it concerns, or that it is a new one.
-
-**Application question:** How much can a briefing hold?
 
 **Problem ids:**
 - [prob-solution-skipped-in-a-broad-pass](#prob-solution-skipped-in-a-broad-pass) (Uninformed judgement)
@@ -136,7 +134,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Application question, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
@@ -272,7 +270,7 @@
 **Parameters:**
 
 - **Measure implementations on real cases** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness))
-  - **Question:** Which kinds of case does your solution meet in real use, which of them must never fail, and how will you know the right outcome of each?
+  - **Question:** What does your solution meet in real use, what must never go wrong there, and how do you know it went right?
   - **Answer:** Cases: cases, each with the facts a supported verdict depends on and what to leave out, and where an AI judges, the supported verdict. Pass rule: a case passes when the briefing holds the facts the verdict depends on and leaves out what the case says to leave out (where an AI judges, when the supported verdict is reached); the result is balanced with cost and time by weights fixed before any implementation was scored (accuracy 0.7, cost 0.15, time 0.15). Ensures: Ensures a judgement about a solution is informed by what that solution has specified, measured and learned, most of all where the deciding fact is held nowhere else. Limits: Where no one judges (tier 2), it sees whether the deciding fact is present, not whether a reader uses it. Most cases are constructed after one real occasion or drawn from ESOI's own specifications, so other intents may differ. The cases on knowledge are few and were written alongside the selection they test.
 
 **Command:** esoi run solution_consideration --impl network_tiered; esoi run solution_consideration --impl definition_only; esoi run solution_consideration --impl all_knowledge; esoi run solution_consideration --impl no_knowledge; esoi run consideration_verdicts --impl network_prompt_model; esoi run consideration_verdicts --impl spec_alone_model

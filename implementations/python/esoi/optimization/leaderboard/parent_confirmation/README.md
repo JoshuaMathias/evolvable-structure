@@ -10,7 +10,7 @@ Part of [Compare implementations by metric](../README.md)
 
 **Approach:** Run the parent's metric with each leading implementation of the part in place, and confirm those not significantly below the best at the parent.
 
-**Application question:** Which parent metric and which setting do you want to run each leading implementation of this part under?
+**Application question:** What is this a part of, and how can you tell when the whole is going well?
 
 **Out of scope:** Ranking or choosing among implementations that are not leaders on the part's own measure, and judging the part where no parent metric exists.
 
@@ -24,10 +24,11 @@ Part of [Compare implementations by metric](../README.md)
 - **Used by:** [Compare implementations by metric](../README.md), [Optimize intent](../../../README.md)
 - **Entry call:** `esoi.run("parent-confirmation", ...)`
 - **Selected implementation:** **[A Stage That Requires the Parent at the Peer Floor](SPECS.md#parent-confirmationpeer-floor):** Holds an arm to the best arm on the parent's metric: an arm meets the stage unless its pooled pass rate on the parent is lower than that of the best arm and a two-sided exact Fisher test calls the difference significant. A stage of the part's cascade names the parent's component with the key that puts the part's implementation in place, as `requires=<component>@<key>:peer`. The parent result is taken as the part's result for the leaders: the decision lists, for the winner, the leader and every contender, the parent row it took (its name and counts), and an arm with no parent-level row is named as missing, is never counted as a pass, and is not selectable once any arm has a parent run (while none has, the requirement is skipped but each leader's missing row is still named).
-- **Metric:** **[Measure measurement quality](SPECS.md#metric-for-confirm-against-the-parent-metric):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
-  - **Formula:** [(measure-measurement-quality, 1)]
+- **Metric:** **[Rate a measure's specification](SPECS.md#metric-for-confirm-against-the-parent-metric):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
+  - **Formula:** [(measure-rating, 1)]
   - **Measured by:**
-    - **[Measure measurement quality](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/README.md):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
+    - **[Rate a measure's specification](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating/README.md):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
+      - **Parameters:** Measure: running the leading implementations of a part under the metric of the whole. Intended measurement: which implementation of the part serves the whole best. Scale: measurement-quality. Rater: whoever wrote it, then someone who did not. Holder: ai or human.
 - Implemented by: [`implementations/python/esoi/optimization/leaderboard/parent_confirmation/interface.py`](interface.py), [`implementations/python/esoi/optimization/leaderboard/parent_confirmation/peer_floor.py`](peer_floor.py), [`implementations/python/esoi/optimization/leaderboard/lead_requirement.py`](../lead_requirement.py)
 
 ### Top implementations of Confirm against the parent metric
@@ -38,7 +39,7 @@ Part of [Compare implementations by metric](../README.md)
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
-**How it is scored:** **[Measure measurement quality](SPECS.md#metric-for-confirm-against-the-parent-metric)**. Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
+**How it is scored:** **[Rate a measure's specification](SPECS.md#metric-for-confirm-against-the-parent-metric)**. Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -49,7 +50,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- **[Measure measurement quality](SPECS.md#metric-for-confirm-against-the-parent-metric):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
+- **[Rate a measure's specification](SPECS.md#metric-for-confirm-against-the-parent-metric):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
 
 ## Where to go next
 

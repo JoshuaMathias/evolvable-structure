@@ -85,7 +85,7 @@ implementations, alternatives, ready_to_measure = write_implementations(solution
 
 **Approach:** Take the owner's prompt as the answer to the one question, ask it aloud once and only when nothing was given, and begin from what the owner says they are trying to do now; an empty answer or I don't know goes straight to Life Design, with no second ask.
 
-**Application question:** Where should someone begin who doesn't know, or doesn't say, what they want now?
+**Application question:** Where should someone begin who doesn't know yet what they want?
 
 **Out of scope:** Steps after the entry; the rest of the path belongs to the solution this sub-intent implements.
 
@@ -103,6 +103,7 @@ implementations, alternatives, ready_to_measure = write_implementations(solution
   - **Formula:** [(measure-adoption-effort, 1)]
   - **Measured by:**
     - **[Measure application effort](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-adoption-effort):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
+      - **Parameters:** Followed intent: what the owner first says they want, until it is specified as an intent of their own. Later change: the owner changes what they want. Baseline: the alternative path, entering without the question.
 
 ### [Specify an integrated self](start_where_owner_is/README.md) ([`specify-integrated-self`](start_where_owner_is/SPECS.md#specify-integrated-self))
 
@@ -110,7 +111,7 @@ implementations, alternatives, ready_to_measure = write_implementations(solution
 
 **Approach:** Start from what they would say at the end of their life, gather everything they want and must do, propose the areas that cover it, and let them reshape and confirm; then create the one top intent with a solution and a placed intent for each confirmed area.
 
-**Application question:** Whose life is it, and about how many main intents should it hold?
+**Application question:** Whose life is this about?
 
 **Out of scope:** What happens after the intents exist (the Specify loop for each intent); placing existing work under the intents; the first piece of work.
 
@@ -124,12 +125,11 @@ implementations, alternatives, ready_to_measure = write_implementations(solution
 - **Entry call:** `implements`
 - **Selected implementation:** **[Life design flow](start_where_owner_is/SPECS.md#specify-integrated-selflife-design-flow):** Translated from the life design flow of a product that applies ESOI: one answer from the end of life, one list of everything wanted and needed, a proposal of about four top-level intents, reshaping by the person with the AI rewriting only the intents that need it, and one batch that creates the confirmed intents. The answers are kept so a changed answer resumes at the first changed step.
 - **Latest result:** not measured yet
-- **Metric:** **[Measure intent fidelity](start_where_owner_is/SPECS.md#metric-for-specify-an-integrated-self):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
-  - **Formula:** [(measure-intent-fidelity, 1), (measure-intent-owner-value-efficiency, 1), (measure-adoption-effort, 1)]
+- **Metric:** **[Measure the share of tries that turned out right](start_where_owner_is/SPECS.md#metric-for-specify-an-integrated-self):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+  - **Formula:** [(measure-success-share, 1)]
   - **Measured by:**
-    - **[Measure intent fidelity](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
-    - **[Measure intent owner value efficiency](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-owner-value-efficiency):** Ensures an intent owner's contributions fulfill as much of their intent as possible, for the resources they spend, through ESOI's structure.
-    - **[Measure application effort](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-adoption-effort):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
+    - **[Measure the share of tries that turned out right](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+      - **Parameters:** Right outcome: an item the person listed falls under an area they confirmed, and an area proposed to them is kept. Perspective: the person whose life it is. Holder: human.
 
 ### [Follow application steps](the_steps/README.md) ([`the-steps`](the_steps/SPECS.md#the-steps))
 
@@ -137,7 +137,7 @@ implementations, alternatives, ready_to_measure = write_implementations(solution
 
 **Approach:** State one order of application, sized to the work, that makes the next step evident at every point and marks where a person is needed, from the first step to the return after a change.
 
-**Application question:** How large is the work, so how deep should each step go?
+**Application question:** How big is this piece of work, and how carefully should it be done?
 
 **Out of scope:** What each specification asks for; this solution is only the order in which specifications are written and applied. It's also not a schedule: it says what comes next, not when.
 
@@ -161,7 +161,7 @@ implementations, alternatives, ready_to_measure = write_implementations(solution
 
 **Approach:** Draft the intent's name, its present-tense vision, who it serves and its next milestone from the owner's own words, and ask the owner to confirm each before anything below is written.
 
-**Application question:** How large is the work, so how much should each field say?
+**Application question:** How big is what you're setting out to do?
 
 **Out of scope:** Anything written below the intent, and sizes, dates and budgets beyond its next milestone, which follow or have a default.
 
@@ -180,7 +180,9 @@ implementations, alternatives, ready_to_measure = write_implementations(solution
   - **Formula:** [(measure-field-rating, 0.5), (measure-success-share, 0.5)]
   - **Measured by:**
     - **[Rate a field against its definition](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-field-rating):** Say how well a value meets its field's definition, part by part, and what to ask for each part that fails.
+      - **Parameters:** Sufficient line: Sound on the scale specification-quality, for each field an intent has. Holder: ai or human.
     - **[Measure the share of tries that turned out right](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+      - **Parameters:** Right outcome: the owner confirms the intent as what they meant. Perspective: the intent owner. Holder: human.
 
 ### [Learn ESOI](the_steps/learn_esoi/README.md) ([`learn-esoi`](the_steps/learn_esoi/SPECS.md#learn-esoi))
 
@@ -205,7 +207,9 @@ implementations, alternatives, ready_to_measure = write_implementations(solution
   - **Formula:** [(measure-success-share, 0.5), (measure-adoption-effort, 0.5)]
   - **Measured by:**
     - **[Measure the share of tries that turned out right](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+      - **Parameters:** Right outcome: after the explanation the person applies the topic correctly to work of their own. Perspective: the person learning.
     - **[Measure application effort](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-adoption-effort):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
+      - **Parameters:** Followed intent: the topic explained, applied to work of their own. Later change: the same topic applied a second time. Baseline: reading the page of the topic without the explanation.
 
 ### [Judge context sufficiency](the_steps/learn_esoi/README.md) ([`judge-context-sufficiency`](the_steps/learn_esoi/SPECS.md#judge-context-sufficiency))
 
@@ -219,7 +223,7 @@ implementations, alternatives, ready_to_measure = write_implementations(solution
   - **[Parts of ESOI misapplied](the_steps/learn_esoi/SPECS.md#prob-newcomer-misapplies-esoi):** Those who have read ESOI's definitions but not tried them write problems as tasks, solutions as code and ideals as tools, so structure that looks complete cannot be trusted.
 - **Ideals:**
   - **[Correct first application](the_steps/learn_esoi/SPECS.md#ideal-newcomer-applies-correctly):** Whoever applies a part of ESOI for the first time applies it correctly, so what they build on is sound from the start.
-- **Uses:** [Evolve a way of working](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working)
+- **Uses:** [Evolve code](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-code)
 - **Used by:** [Apply the framework](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[Remembered First Answer](the_steps/learn_esoi/SPECS.md#judge-context-sufficiencyask-then-remember):** `esoi learn TOPIC --person KEY` asks the one question, `--known --apply` records the answer in the person's record, and ESOI_JUDGE (paid unless the caller approves it) replaces the question.
@@ -228,6 +232,7 @@ implementations, alternatives, ready_to_measure = write_implementations(solution
   - **Formula:** [(measure-success-share, 1)]
   - **Measured by:**
     - **[Measure the share of tries that turned out right](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+      - **Parameters:** Right outcome: after an explanation that was needed, what the person writes on the topic is right. Perspective: the person learning.
 
 ### [Write the implementations](the_steps/write_the_implementations/README.md) ([`write-implementations`](the_steps/write_the_implementations/SPECS.md#write-implementations))
 
@@ -235,7 +240,7 @@ implementations, alternatives, ready_to_measure = write_implementations(solution
 
 **Approach:** Write the implementation planned for a solution and at least one alternative to compete with it on the same metric, using a simple one such as do nothing when there is no second idea.
 
-**Application question:** How large is the work, so how many alternatives should each solution have?
+**Application question:** How much is it worth looking for a better way than the first one?
 
 **Out of scope:** Building, measuring or choosing between implementations.
 
@@ -245,7 +250,7 @@ implementations, alternatives, ready_to_measure = write_implementations(solution
 - **Ideals:**
   - **[Alternatives compete](the_steps/write_the_implementations/SPECS.md#ideal-alternatives-compete):** The way in use for each job is the best of those tried, and what the choice rests on can be read.
   - **[Evident next step](the_steps/SPECS.md#ideal-followable-process):** Work proceeds well when the next step is evident at every point, including the point to return to when something changes. What is evident is done, and what has to be remembered is what gets omitted.
-- **Uses:** [Evolve a way of working](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working)
+- **Uses:** [Brainstorm specifications](../understanding/brainstorm_specifications/README.md), [Explore alternatives](../optimization/alternative_exploration/README.md), [Evolve a way of working](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working)
 - **Used by:** [Follow application steps](the_steps/README.md), [Apply the framework](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[Planned Implementation and an Alternative](the_steps/write_the_implementations/SPECS.md#write-implementationsplanned-plus-alternative):** The AI writes the planned implementation and at least one alternative, with a baseline such as do nothing where there is no second idea, each with its advantages and disadvantages.
@@ -254,7 +259,9 @@ implementations, alternatives, ready_to_measure = write_implementations(solution
   - **Formula:** [(measure-field-rating, 0.5), (measure-success-share, 0.5)]
   - **Measured by:**
     - **[Rate a field against its definition](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-field-rating):** Say how well a value meets its field's definition, part by part, and what to ask for each part that fails.
+      - **Parameters:** Sufficient line: Sound on the scale specification-quality, for each field an implementation has. Holder: ai or human.
     - **[Measure the share of tries that turned out right](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+      - **Parameters:** Right outcome: the solution has the implementation planned and at least one alternative that can be measured on the same metric. Holder: code.
 
 ## One level below
 

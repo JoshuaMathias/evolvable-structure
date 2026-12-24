@@ -62,9 +62,11 @@
 
 ### structure-quality
 
-<!-- esoi-base: name=9d2f244d approach=903f3e5d purpose=9f5d6ccb description=a04ed0bd out_of_scope=d1234aeb measures_of_success=78967d9b milestones=e67d14b0 knowledge=4c1c5660 tags=f1cb5154 parameters=07e35dff inputs=6521e568 outputs=4e9dfe95 effects=338efaf3 usage_notes=4097fd92 application_question=1d814cee problem_ids=ea1250b0 ideal_ids=432dc490 metric_ids=72b3ed85 interface_name=4cd5d9c6 implementations=6213ef4d selected=60fb4dd1 authoritative_metric_id=624bf955 milestones_sentence=1abf0c9c -->
+<!-- esoi-base: name=9d2f244d approach=903f3e5d purpose=9f5d6ccb description=a04ed0bd out_of_scope=d1234aeb measures_of_success=78967d9b milestones=e67d14b0 knowledge=4c1c5660 tags=f1cb5154 parameters=ce82965a inputs=6521e568 outputs=4e9dfe95 effects=338efaf3 usage_notes=4097fd92 application_question=f9183edc specializes=585c7005 problem_ids=ea1250b0 ideal_ids=432dc490 metric_ids=72b3ed85 interface_name=4cd5d9c6 implementations=6213ef4d selected=60fb4dd1 authoritative_metric_id=624bf955 milestones_sentence=1abf0c9c -->
 
 > Chosen now: [Balanced Read-Only Scorer](#structure-qualitybalanced_static) (it is the one selected and it leads the metric, 49 of 49 cases).
+
+> Inherited, and not written here: limitations from measure-by-perspective.
 
 **Name:** Assess how a structure divides work
 
@@ -99,7 +101,7 @@
 
 **Tags:** [{"tag": "restructuring", "risk_ids": ["prob-structure-rules-decay"]}, {"tag": "measurement", "risk_ids": ["prob-duplicate-solution", "prob-existing-solution-unused"]}]
 
-**Parameters:** structure (The structure to measure), history_read (Whether its history of changes is also read), tightened_limits (The limits an intent may tighten for its own niche)
+**Parameters:** structure (The structure to measure), history_read (Whether its history of changes is also read), tightened_limits (The limits an intent may tighten for its own niche), perspective (from which it is applied, written kind or kind:name; automated by default), holder (who applies it, ai, human or code, each optionally with a name; code by default)
 
 **Inputs:** built_work (What is built), specifications (Its specifications), tests (Its tests), change_history (Its history of changes where that is read)
 
@@ -109,7 +111,9 @@
 
 **Usage notes:** Score a structure before and after reshaping it, and compare the two.
 
-**Application question:** What structure should be measured for how well it divides its work, and should its history of changes be read too?
+**Application question:** What part of your work has become hard to change?
+
+**Specializes:** measure-by-perspective
 
 **Problem ids:**
 - [prob-scope-and-modularity-drift](#prob-scope-and-modularity-drift) (Scope and modularity drift)
@@ -134,7 +138,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
@@ -260,10 +264,10 @@
 **Parameters:**
 
 - **Measure implementations on real cases** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness))
-  - **Question:** Which kinds of case does your solution meet in real use, which of them must never fail, and how will you know the right outcome of each?
+  - **Question:** What does your solution meet in real use, what must never go wrong there, and how do you know it went right?
   - **Answer:** Cases: structures of known quality, sound and faulty, from samples read statically, from history and from experts' reading. Pass rule: a structure passes when the scorer judges it as its known quality; a scorer's result is the share passed, combined with its cost and time by the weights fixed before any scorer was run (rightness 0.7, cost 0.15, time 0.15). Ensures: Ensures a measure of how well a structure divides its work agrees with what is known of structures, sound and faulty, and cannot be raised by improving one quality at the expense of another. Limits: The sample structures show that a scorer sees each known kind of fault, not how often real structures have it. Reading a structure cannot show behavior that was removed; only running what depends on it can. The samples hold faults of form, so a division that is well formed and wrong for its subject is first met in the restructurings their owners judged.
 - **Check answers against labels** ([labelled-answer-check](../../optimization/measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check))
-  - **Question:** Which labelled cases, accepted answers, parts and seed will this implementation's answers be checked against?
+  - **Question:** What would you accept as a right answer in each of your cases?
   - **Answer:** The structures and the known quality of each, labelled before any scorer is run, with each restructuring from history labelled by its owner's judgement; a scorer that learns is scored only on structures it did not learn from.
 
 **Command:** esoi run score_structure_quality --impl balanced_static; esoi run score_structure_quality --impl file_size_only; esoi run score_structure_quality --impl expert_review

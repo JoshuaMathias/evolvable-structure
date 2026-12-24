@@ -36,7 +36,7 @@
 
 ### implementation-selection
 
-<!-- esoi-base: name=a80f0c01 approach=a1d9761a purpose=93bd9a69 description=853d1fec out_of_scope=bf8d7b54 measures_of_success=8371eaac milestones=576cfd87 knowledge=d562a1b3 tags=51a91ab8 parameters=3cfb2468 inputs=8fc88bf3 outputs=cb249815 effects=97e07308 usage_notes=ae0a011f application_question=de8a864b problem_ids=02919e31 ideal_ids=610210ab metric_ids=ce3ca848 interface_name=a739c209 implementations=452442cb selected=35e2c3de parent_problem_ids=6b2c3d7d parent_ideal_ids=31cf60cb authoritative_metric_id=fb8b3202 ideal_ids_limitations=0cc8048c milestones_sentence=1e879837 -->
+<!-- esoi-base: name=a80f0c01 approach=a1d9761a purpose=93bd9a69 description=853d1fec out_of_scope=bf8d7b54 measures_of_success=8371eaac milestones=576cfd87 knowledge=d562a1b3 tags=51a91ab8 parameters=3cfb2468 inputs=8fc88bf3 outputs=cb249815 effects=97e07308 usage_notes=ae0a011f application_question=990fafe8 problem_ids=02919e31 ideal_ids=610210ab metric_ids=ce3ca848 interface_name=a739c209 implementations=452442cb selected=35e2c3de parent_problem_ids=6b2c3d7d parent_ideal_ids=31cf60cb authoritative_metric_id=fb8b3202 ideal_ids_limitations=0cc8048c milestones_sentence=1e879837 -->
 
 > Chosen now: [Declarations in Code](#implementation-selectiondeclarations) (it is the one selected and it leads the metric, 32 of 32 cases).
 
@@ -85,7 +85,7 @@
 
 **Usage notes:** Let the solution's metric decide the default, and state any other choice in the narrowest context that needs it, with its reason.
 
-**Application question:** In what uses of your solution do you want a particular implementation instead of the default, and why?
+**Application question:** Where do you need it done differently from usual, and why?
 
 **Problem ids:**
 - [prob-switching-means-editing-code](../../SPECS.md#prob-switching-means-editing-code) (Contributions stay local)
@@ -237,7 +237,7 @@
 **Parameters:**
 
 - **Measure implementations on real cases** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness))
-  - **Question:** Which kinds of case does your solution meet in real use, which of them must never fail, and how will you know the right outcome of each?
+  - **Question:** What does your solution meet in real use, what must never go wrong there, and how do you know it went right?
   - **Answer:** Cases: uses of a solution in different contexts, each with the implementation decided for its context, and some contexts for which none can be. Pass rule: a use passes when it is served by the implementation decided for its context or, where none can be, is refused with the valid choices. Ensures: Ensures every use of a solution is served by the implementation decided for its context, and never silently by another. Limits: It confirms that what was decided is what served, not that the decision was good. A use that reaches an implementation without going through the solution's interface is not seen. A context that no case or observation covers is not seen. A choice for a context that has no reason, or has outlived its reason, counts as served as decided.
 
 **Command:** esoi run select_an_implementation --impl live_selector
@@ -287,7 +287,7 @@
 **Parameters:**
 
 - **Measure implementations on real cases** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness))
-  - **Question:** Which kinds of case does your solution meet in real use, which of them must never fail, and how will you know the right outcome of each?
+  - **Question:** What does your solution meet in real use, what must never go wrong there, and how do you know it went right?
   - **Answer:** Cases: one program, written as plain functions and as solutions, with functions that do no work, a tenth of a millisecond and a millisecond, called directly and inside an assembled system. Pass rule: the answers are the same, a call adds less than its ceiling, and a program whose functions do real work takes at most a few percent longer. Ensures: Ensures that a part can be made replaceable without its users paying for it in speed. Limits: It times one process on one computer; memory, and what is saved by outputs that are reused, are outside it.
 
 **Command:** esoi run run_with_and_without_esoi --impl settled_choice

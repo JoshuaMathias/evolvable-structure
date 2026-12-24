@@ -8,7 +8,7 @@
 
 ### metric-application
 
-<!-- esoi-base: name=dd52edcc approach=696c4129 purpose=a371d563 description=65b02ce3 out_of_scope=22c8dab6 measures_of_success=28763dd5 milestones=4bfb499e knowledge=0f7c234f parameters=db79ef2e inputs=48464944 outputs=d57a5d9f application_question=d4ab2462 problem_ids=079044e6 ideal_ids=de4adef8 metric_ids=6dbdeb0c interface_name=f7d36577 implementations=4855ff6c selected=4855ff6c parent_problem_ids=afa12281 authoritative_metric_id=6dbdeb0c -->
+<!-- esoi-base: name=dd52edcc approach=696c4129 purpose=a371d563 description=65b02ce3 out_of_scope=22c8dab6 measures_of_success=28763dd5 milestones=4bfb499e knowledge=0f7c234f parameters=db79ef2e inputs=48464944 outputs=d57a5d9f application_question=40266f78 problem_ids=079044e6 ideal_ids=de4adef8 metric_ids=6dbdeb0c interface_name=f7d36577 implementations=4855ff6c selected=4855ff6c parent_problem_ids=afa12281 authoritative_metric_id=6dbdeb0c -->
 
 > Chosen now: [Scale Adaptation in rating_scale.py](#metric-applicationscale-adaptation) (it is the one selected).
 
@@ -36,7 +36,7 @@
 
 **Outputs:** applied_scale (A scale that rates on the measure's values with the application's meanings)
 
-**Application question:** What will you rate, for whom, and what does each level mean for it?
+**Application question:** What do you want to rate, and for whom does it have to be good?
 
 **Problem ids:**
 - [prob-judgement-defined-per-use](../SPECS.md#prob-judgement-defined-per-use) (Judgement defined per use)
@@ -91,15 +91,15 @@
 
 ### Metric for Apply a measure across intents
 
-<!-- esoi-base: purpose=834e00ad cascading_conditionals=bbb72a52 formula=a9a2d0f9 solution_ids=18e3400a measuring_solution_ids=2e3a8cb2 parameters=0802e848 parent_metric_ids=15b06dda -->
+<!-- esoi-base: purpose=834e00ad cascading_conditionals=bbb72a52 formula=acf0d50a solution_ids=18e3400a measuring_solution_ids=4cab97d8 parameters=50ed154f parent_metric_ids=15b06dda -->
 
 **Metric id:** metric-metric-application · **Measures:** [metric-application](#metric-application)
 
-**Formula:** [(measure-rating-quality, 1)]
+**Formula:** [(measure-rating, 1)]
 
 > **Measured by:**
 >
-> - **Rate scale levels** ([measure-rating-quality](../measure_rating_quality/SPECS.md#measure-rating-quality)): Give people who rely on a rating scale levels they can trust to guide their decisions.
+> - **Rate a measure's specification** ([measure-rating](../measure_rating/SPECS.md#measure-rating)): Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
 
 **Purpose:** Per application: a level and reason for validity, reliability and economy on the rating-quality scale; the number and whether it passes.
 
@@ -112,13 +112,13 @@
 - [metric-application](#metric-application) (Apply a measure across intents)
 
 **Measuring solution ids:**
-- [measure-rating-quality](../measure_rating_quality/SPECS.md#measure-rating-quality) (Rate scale levels)
+- [measure-rating](../measure_rating/SPECS.md#measure-rating) (Rate a measure's specification)
 
 **Parameters:**
 
-- **Rate scale levels** ([measure-rating-quality](../measure_rating_quality/SPECS.md#measure-rating-quality))
-  - **Question:** Which rating scale do you want rated?
-  - **Answer:** object: one application of a measure (its scale text or CSV with the meanings it gives each level)
+- **Rate a measure's specification** ([measure-rating](../measure_rating/SPECS.md#measure-rating))
+  - **Question:** What measure do you rely on, and what is it meant to measure?
+  - **Answer:** Measure: one application of a measure (its scale text or CSV with the meanings it gives each level). Intended measurement: what the measure applied rates. Scale: rating-quality. Rater: whoever wrote it, then someone who did not. Holder: ai or human.
 
 **Parent metric ids:**
 - [metric-measurement-quality](../measure_rating/SPECS.md#metric-for-rate-a-measures-specification)

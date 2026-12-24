@@ -40,6 +40,10 @@ def where(config: Config, ident: str, say: Say = print) -> int:
         say(f"esoi: no specification has the id {ident!r}{nearest_ids(config, ident)} (`esoi spec find TEXT` searches)")
         return 1
     rows = [r.get(found.key, "").strip() for r in read_csv(found.path)]
+    from esoi.understanding.solution_consideration.knowledge import archived_ids
+    gone = archived_ids(config).get(ident) or (found.row.get("archived") or "").strip()
+    if gone:
+        say(f"retired {gone}")
     say(f"{found.kind} {ident}: {found.path.relative_to(config.root)} (row {rows.index(ident) + 1} of {len(rows)})")
     with intents.session():
         pages = rp.collect(config)

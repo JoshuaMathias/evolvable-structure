@@ -16,6 +16,7 @@ import csv
 import datetime
 import re
 import shlex
+from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
 from esoi.structure.intent_registry import intents, registry, rowedit
@@ -25,7 +26,40 @@ from esoi.structure.intent_registry.tables import SEP, read_csv, read_header, wr
 from esoi.structure.intent_registry.who_writes import agent_variable, not_a_person
 
 LINK_SUFFIXES = ("_ids",)
-LINK_COLUMNS = ("implements", "selected", "authoritative_metric_id")
+LINK_COLUMNS = ("implements", "selected", "authoritative_metric_id", "specializes", "adopts")
+NAMED_IN = ("formula", "parameters", "cascading_conditionals", "origin")      # text that names a specification by its id among other words
+LINKED_FILES = ("intent.csv", "problems.csv", "ideals.csv", "solutions.csv", "implementations.csv", "metrics.csv", "applied_solutions.csv", "knowledge.csv")
+
+
+def links_in(column: str, value: str, ident: str) -> bool:
+    """Whether a cell links to the specification ``ident``."""
+    if column.endswith(LINK_SUFFIXES) or column in LINK_COLUMNS:
+        return ident in [t.strip() for t in value.split(SEP)]
+    return column in NAMED_IN and bool(whole(ident).search(value))
+
+
+def whole(ident: str) -> "re.Pattern[str]":
+    """``ident`` where it stands as an id of its own, and not as a part of a longer one."""
+    return re.compile(rf"(?<![\w-]){re.escape(ident)}(?![\w-])")
+
+
+def repointed(column: str, value: str, ident: str, into: str) -> str:
+    if column in NAMED_IN:
+        return whole(ident).sub(into, value)
+    return SEP.join(dict.fromkeys(into if t == ident else t for t in (t.strip() for t in value.split(SEP)) if t))
+
+
+def links_to(config: Config, found: rowedit.Located, ident: str) -> List[Tuple[str, str, str]]:
+    """``(file, the id of its row, column)`` of every cell of the project's specifications, applied solutions and knowledge that links to ``ident``. An item of knowledge that records what happened to
+    ``ident`` itself (its retirement, an override) stays with it."""
+    from esoi.understanding.solution_consideration import knowledge as knowledge_module
+    out: List[Tuple[str, str, str]] = []
+    for path in dict.fromkeys(folder / name for _, folder in intents.folders(config) for name in LINKED_FILES if (folder / name).is_file()):
+        for row in read_csv(path):
+            if row.get(rowedit.KINDS[found.kind][1]) == ident or (row.get("knowledge_id") and row.get("kind") in knowledge_module.EVENT_KINDS):
+                continue
+            out += [(str(path), next((row[c] for c in row if c.endswith("_id") and row[c]), "?"), column) for column, value in row.items() if links_in(column, value, ident)]
+    return out
 
 
 def today() -> str:
@@ -121,18 +155,9 @@ def retire(config: Config, ident: str, why: str, into: str = "", by: str = "pers
         return [], "a retirement records why: pass --why TEXT"
     mark = f"{today()}: " + (f"merged into {into}; " if into else "retired; ") + (why.strip() or "reason not given yet")
     lines = [f"{'retired' if apply else 'would retire (add --apply and --why TEXT to write)'} {found.kind} {ident}: archived = {mark}" + ("" if found.kind == "implementation" else " (kept as a knowledge item of kind archived, not a column)")]
-    changes: List[Tuple[str, str, str, str]] = []   # (file, key, column, text) of links to repoint
+    links = links_to(config, found, ident)
     if into:
-        for intent in intents.discover(config):
-            for name in ("intent.csv", "problems.csv", "ideals.csv", "solutions.csv", "implementations.csv", "metrics.csv"):
-                path = intent.folder / name
-                if not path.is_file():
-                    continue
-                for row in read_csv(path):
-                    for column, value in row.items():
-                        if (column.endswith(LINK_SUFFIXES) or column in LINK_COLUMNS) and ident in [t.strip() for t in value.split(SEP)] and row.get(rowedit.KINDS[found.kind][1]) != ident:
-                            changes.append((str(path), next((row[c] for c in row if c.endswith("_id") and row[c]), "?"), column, value))
-        lines += [f"  repoint {c} of {k} in {pathname.split('/')[-2]}/{pathname.split('/')[-1]}: {ident} -> {into}" for pathname, k, c, _ in changes] or ["  nothing else links to it"]
+        lines += [f"  repoint {c} of {k} in {pathname.split('/')[-2]}/{pathname.split('/')[-1]}: {ident} -> {into}" for pathname, k, c in links] or ["  nothing else links to it"]
         if found.kind == "solution":   # what the solution carries: its implementations, metrics and cases, and what happens to each
             held = registry.load(config)
             impls = [i.get("implementation_id", "") for i in held.implementations if i.get("solution_id") == ident]
@@ -151,17 +176,7 @@ def retire(config: Config, ident: str, why: str, into: str = "", by: str = "pers
             if not (impls or metrics or comps):
                 lines.append(f"  {ident} carries no implementations, metrics or cases of its own")
     if not into:   # nothing is repointed: say every specification that still lists it, so no link dangles unseen
-        still = []
-        for intent in intents.discover(config):
-            for name in ("intent.csv", "problems.csv", "ideals.csv", "solutions.csv", "implementations.csv", "metrics.csv"):
-                path = intent.folder / name
-                if not path.is_file():
-                    continue
-                for row in read_csv(path):
-                    for column, value in row.items():
-                        if (column.endswith(LINK_SUFFIXES) or column in LINK_COLUMNS) and ident in [t.strip() for t in value.split(SEP)] and row.get(rowedit.KINDS[found.kind][1]) != ident:
-                            still.append((next((row[c] for c in row if c.endswith("_id") and row[c]), "?"), column))
-        lines += [f"  still listed by {k} in {c}: `esoi specs set {k} {c} \"LIST WITHOUT {ident}\" --by person`, or merge instead with `esoi retire {ident} --into OTHER --why TEXT --apply`" for k, c in still]
+        lines += [f"  still listed by {k} in {c}: `esoi specs set {k} {c} \"LIST WITHOUT {ident}\" --by person`, or merge instead with `esoi retire {ident} --into OTHER --why TEXT --apply`" for _, k, c in links]
     if not apply:
         return lines, None
     from esoi.structure.intent_registry import corrections as corrections_module
@@ -172,23 +187,12 @@ def retire(config: Config, ident: str, why: str, into: str = "", by: str = "pers
     else:   # any other specification: a knowledge item of kind archived on it (or on the intent that holds it), because a new column would be a new template field
         holder = ident if found.kind in ("solution", "intent") else owner_scope
         knowledge_module.add(config, {"claim": f"{ident}: {mark} @ {stamp()}", "kind": "archived", "source": f"{by}:{today()}", "solution_ids": [holder], "perspective": by})
-    if into:
-        for intent in intents.discover(config):
-            for name in ("intent.csv", "problems.csv", "ideals.csv", "solutions.csv", "implementations.csv", "metrics.csv"):
-                path = intent.folder / name
-                if not path.is_file():
-                    continue
-                header, rows, touched = read_header(path), read_csv(path), False
-                for row in rows:
-                    if row.get(rowedit.KINDS[found.kind][1]) == ident and found.kind != "intent":
-                        continue
-                    for column, value in list(row.items()):
-                        tokens = [t.strip() for t in value.split(SEP) if t.strip()]
-                        if (column.endswith(LINK_SUFFIXES) or column in LINK_COLUMNS) and ident in tokens:
-                            row[column] = SEP.join(dict.fromkeys(into if t == ident else t for t in tokens))
-                            touched = True
-                if touched:
-                    write_csv(path, header, rows)
+    for pathname in dict.fromkeys(name for name, _, _ in links) if into else ():
+        header, rows = read_header(Path(pathname)), read_csv(Path(pathname))
+        for row in rows:
+            if row.get(rowedit.KINDS[found.kind][1]) != ident or found.kind == "intent":
+                row.update({column: repointed(column, value, ident, into) for column, value in row.items() if links_in(column, value, ident)})
+        write_csv(Path(pathname), header, rows)
     owner_intent = holder_intent(config, found) or (ident if found.kind == "intent" else None)
     scope = (into if into and found.kind == "solution" else None) or owner_intent
     if scope:

@@ -10,7 +10,7 @@ Part of [Measurement Quality](../README.md)
 
 **Approach:** Count each measure as much as the ideals it serves, and raise the certainty each stage requires with the stage's cost, up to a last stage set by the cost of a wrong result.
 
-**Application question:** What do you rank above what this solution's ideals and Measures of success already say, if anything?
+**Application question:** What matters to you here that hasn't been said yet?
 
 **Out of scope:** What a solution's ideals should be, how much data a decision needs, and whose views count. The certainty itself is not decided here: it is read from the evidence standard.
 

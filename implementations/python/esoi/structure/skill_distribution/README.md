@@ -10,7 +10,7 @@ Part of [Structure Tools](../README.md)
 
 **Approach:** Derive every shared copy from the author's one source, verify that each copy equals what the source produces now and holds nothing private, and offer it in a form that needs nothing else to receive.
 
-**Application question:** Where do you keep your guidance, what of it is for others, and what must stay private?
+**Application question:** What guidance of yours is for others, and what in it must stay private?
 
 **Out of scope:** What the guidance says; its author decides that. It's also not where a shared copy is hosted, nor who may receive it.
 

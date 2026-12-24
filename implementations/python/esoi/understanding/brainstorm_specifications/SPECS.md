@@ -58,7 +58,7 @@
 
 ### brainstorm-specifications
 
-<!-- esoi-base: name=c63d1bcd approach=5de201a1 purpose=ff35af23 description=96632c8c out_of_scope=ed8cb6c4 measures_of_success=625a0ac8 milestones=825a13ad limitations=b2b8e7da knowledge=a812e86c parameters=9ce9b6ac inputs=1cdcb7f9 outputs=fb89960c effects=6f9286ec usage_notes=7e212173 application_question=b1596d3b problem_ids=29c0f4cd ideal_ids=ba150141 metric_ids=782b00aa interface_name=482ae816 implementations=9f001192 selected=77035474 authoritative_metric_id=782b00aa milestones_sentence=688f2e19 -->
+<!-- esoi-base: name=c63d1bcd approach=5de201a1 purpose=ff35af23 description=96632c8c out_of_scope=ed8cb6c4 measures_of_success=625a0ac8 milestones=825a13ad limitations=b2b8e7da knowledge=a812e86c parameters=9ce9b6ac inputs=1cdcb7f9 outputs=fb89960c effects=6f9286ec usage_notes=7e212173 application_question=4ad5ee15 problem_ids=29c0f4cd ideal_ids=ba150141 metric_ids=782b00aa interface_name=482ae816 implementations=9f001192 selected=77035474 authoritative_metric_id=782b00aa milestones_sentence=688f2e19 -->
 
 > Chosen now: [Proposals for What a Search Leaves Uncovered](#brainstorm-specificationspropose-from-context) (it is the one selected).
 
@@ -100,7 +100,7 @@
 
 **Usage notes:** Call it at the start of deciding the set of a type, and again when reuse finds something that may change the set. To converge a large set of suggestions to the set to keep, run the converge flow of the understanding intent (`esoi run-flow understanding --apply`; copy its flow.json into the project's intent): trace each suggestion to the problem it answers (cut those that answer none), group by purpose, apply the definition-of-best test (the same best merges, a different best separates), apply the three-part extend-before-adding test to each survivor (a distinct purpose, competing alternatives, lasting), lay the survivors against the intent's solution-coherence paragraph (a gap is a missing link, a surplus is unreached), run perspective coverage, and settle ties in favour of the person's own words in the source material over AI suggestions. Each judgment is asked of the model arm (ESOI_ASK_MODEL) or paused for a person, who answers with `esoi run-flow INTENT --answer STEP=ANSWER --apply`. The owner gives feedback on the one-liners (add, cut, merge, reword, including measure purposes) before Write specifications writes full fields for what the owner kept and only for the new ones. A solution's one-liner in the set is its application answer in the owner's words, so the same solution can serve several lines. Ask of the set each time: what might belong in it, which of it already exists, and what has not been named yet?
 
-**Application question:** What are you naming now: problems, ideals, solutions or implementations?
+**Application question:** What do you need ideas for?
 
 **Problem ids:**
 - [prob-set-decided-from-what-was-named](#prob-set-decided-from-what-was-named) (Set decided from what was named)
@@ -129,7 +129,7 @@
 
 ### brainstorm-specifications:propose-from-context
 
-<!-- esoi-base: name=14f934f4 description=0972466b advantages=ee018ad8 disadvantages=2cf47092 artifacts=a38b92cc solution_id=79552eed uses_solution_ids=0e95bbfc -->
+<!-- esoi-base: name=14f934f4 description=0972466b advantages=ee018ad8 disadvantages=2cf47092 artifacts=a38b92cc solution_id=79552eed uses_solution_ids=231152b6 -->
 
 **Name:** Proposals for What a Search Leaves Uncovered
 
@@ -151,7 +151,7 @@
 - [find-applicable-solution](../find_applicable_solution/SPECS.md#find-applicable-solution) (Find an applicable solution)
 - [apply-solution](../apply_solution/SPECS.md#apply-solution) (Apply a solution to an intent)
 - [ground-problems-in-context](../problem_context/SPECS.md#ground-problems-in-context) (Ground problems in context)
-- [evolve-way-of-working](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working) (Evolve a way of working)
+- [evolve-python-code](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) (Evolve Python code)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Baseline.
 
@@ -229,13 +229,13 @@
 **Parameters:**
 
 - **Measure exploration yield** ([measure-exploration-yield](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-exploration-yield))
-  - **Question:** Which sources explore the solution, and how is the effort spent counted?
+  - **Question:** Where do new ideas for this come from?
   - **Answer:** Alternatives: the candidates proposed for one set. Considered before: what the owner had named. Counted: a candidate that is in the final set and had not been named.
 - **Measure perspective coverage** ([measure-perspective-coverage](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-perspective-coverage))
-  - **Question:** What is being measured, and which perspectives bear on it?
+  - **Question:** What do you want to be sure about, and whose points of view matter for it?
   - **Answer:** Subject: the set of candidates. Perspectives: those that bear on the set, from the framework's judgement of what counts as known. Counted: a perspective that contributed a candidate or was named as missing.
 - **Measure intent owner value efficiency** ([measure-intent-owner-value-efficiency](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-owner-value-efficiency))
-  - **Question:** Which resources does the owner spend, and what is the fulfilment of the intent at the start and the end?
+  - **Question:** What do you spend on this, and how do you tell you're getting closer?
   - **Answer:** Owner: the intent owner. Contribution: the owner's time spent deciding the set. Fulfilment: how much of the intent the final set covers, rated by the owner.
 - **Measure the share of tries that turned out right** ([measure-success-share](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share))
   - **Question:** What counts as a try, and what makes one turn out right?

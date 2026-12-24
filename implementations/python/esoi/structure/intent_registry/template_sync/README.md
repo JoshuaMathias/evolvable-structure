@@ -10,7 +10,7 @@ Part of [intent_registry](../README.md)
 
 **Approach:** Take the fields of every specification from the author's templates themselves, name what each refinement leaves unanswered, and carry existing specifications to the refined templates with their words intact.
 
-**Application question:** Where are the specification templates you follow?
+**Application question:** Whose templates do you follow, and where are they kept?
 
 **Out of scope:** Interpreting or extending the templates; their wording is their author's alone. It's also not a judgement of what is written in a field, only that the field is the template's.
 

@@ -62,7 +62,7 @@
 
 ### spec-search
 
-<!-- esoi-base: name=d49afa6f approach=b80a9a60 purpose=32b4bdc0 description=b4a396bc out_of_scope=a6f30068 measures_of_success=8df78740 milestones=f2cf8ef5 knowledge=e6d222e1 parameters=961a60ce inputs=5f1371a7 outputs=ead4fde8 effects=903ea500 usage_notes=7a1b9715 application_question=38105372 problem_ids=ddd843de ideal_ids=bb10f9da metric_ids=19500e18 interface_name=24193290 implementations=969b3a17 selected=969b3a17 authoritative_metric_id=19500e18 milestones_sentence=582a6dd6 -->
+<!-- esoi-base: name=d49afa6f approach=b80a9a60 purpose=32b4bdc0 description=b4a396bc out_of_scope=a6f30068 measures_of_success=8df78740 milestones=f2cf8ef5 knowledge=e6d222e1 parameters=961a60ce inputs=5f1371a7 outputs=ead4fde8 effects=903ea500 usage_notes=7a1b9715 problem_ids=ddd843de ideal_ids=bb10f9da metric_ids=19500e18 interface_name=24193290 implementations=969b3a17 selected=969b3a17 authoritative_metric_id=19500e18 milestones_sentence=582a6dd6 -->
 
 > Chosen now: [Staged Search with a Confidence Gate](#spec-searchlexical-vector-gated) (it is the one selected and it leads the metric, 6 of 6 cases).
 
@@ -102,8 +102,6 @@
 
 **Usage notes:** Use at the start of a task, and again when the task changes. For a change of files, change_selection.select answers with no model.
 
-**Application question:** How many specifications do you want to read for a task, and should what they connect to come along?
-
 **Problem ids:**
 - [prob-intent-specs-not-found-for-new-input](#prob-intent-specs-not-found-for-new-input) (Relevant specifications not found)
 - [prob-duplicate-solution](../../SPECS.md#prob-duplicate-solution) (Duplicate solution)
@@ -126,7 +124,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Application question, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
@@ -206,10 +204,10 @@
 **Parameters:**
 
 - **Measure implementations on real cases** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness))
-  - **Question:** Which kinds of case does your solution meet in real use, which of them must never fail, and how will you know the right outcome of each?
+  - **Question:** What does your solution meet in real use, what must never go wrong there, and how do you know it went right?
   - **Answer:** Cases: tasks, each with the specifications it concerns, and tasks that concern none. Pass rule: a task passes when every specification it concerns is among the few returned and nothing is returned for a task that concerns nothing; the value is the average over tasks. Ensures: Ensures each reader receives the specifications that bear on their task, and an indication when none do. Limits: Which specifications a task concerns is a labeller's judgement, so the metric inherits what the labeller noticed. With no judgement of meaning supplied, a task that the adopted finder does not match to what it concerns is expected to be missed, and what an intent's own judgement adds is seen only where that intent measures it.
 - **Check returned sets against references** ([reference-set-check](../../optimization/measurement_harness/reference_set_check/SPECS.md#reference-set-check))
-  - **Question:** Which items must each case's returned set hold, and which must it never hold?
+  - **Question:** What must never be missing from a result, and what must never be in it?
   - **Answer:** For each task the specifications it concerns, none forbidden, and the cap of a few returned; a task that concerns nothing needs none, and anything returned for it fails.
 
 **Command:** esoi run spec_search --impl gated

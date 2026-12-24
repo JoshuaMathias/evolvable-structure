@@ -8,7 +8,7 @@
 
 ### contextual-knowledge
 
-<!-- esoi-base: name=f6edec36 approach=e6464fb4 purpose=aa7c195b description=012d1c50 out_of_scope=1db87ea3 measures_of_success=a819c911 milestones=30bc208d knowledge=dfe8c8db parameters=eb942419 inputs=22b15ef5 outputs=57b22616 application_question=1fd9e232 problem_ids=af20471b ideal_ids=7260319a metric_ids=c633076f interface_name=e0f89587 implementations=da717c0c selected=da717c0c parent_problem_ids=97efeebd authoritative_metric_id=c633076f -->
+<!-- esoi-base: name=f6edec36 approach=e6464fb4 purpose=aa7c195b description=012d1c50 out_of_scope=1db87ea3 measures_of_success=a819c911 milestones=30bc208d knowledge=dfe8c8db parameters=eb942419 inputs=22b15ef5 outputs=57b22616 application_question=726714af problem_ids=af20471b ideal_ids=7260319a metric_ids=c633076f interface_name=e0f89587 implementations=da717c0c selected=da717c0c parent_problem_ids=97efeebd authoritative_metric_id=c633076f -->
 
 > Chosen now: [A Context Column in knowledge.csv](#contextual-knowledgecontext-field) (it is the one selected).
 
@@ -39,7 +39,7 @@
 
 **Outputs:** row_with_context (The row with its context)
 
-**Application question:** From whose perspective, and in what context, does this hold?
+**Application question:** Where, and for whom, has this held true?
 
 **Problem ids:**
 - [prob-knowledge-context-unstated](../SPECS.md#prob-knowledge-context-unstated) (Knowledge without its context)
@@ -92,15 +92,15 @@
 
 ### Metric for Hold knowledge in context
 
-<!-- esoi-base: purpose=d719a782 cascading_conditionals=275d6f14 formula=136ba1f4 solution_ids=0e0a0a4e measuring_solution_ids=2b88aaea parameters=7b22cf76 parent_metric_ids=2d3a7ac8 -->
+<!-- esoi-base: purpose=d719a782 cascading_conditionals=275d6f14 formula=acf0d50a solution_ids=0e0a0a4e measuring_solution_ids=4cab97d8 parameters=9d9393e6 parent_metric_ids=2d3a7ac8 -->
 
 **Metric id:** metric-contextual-knowledge · **Measures:** [contextual-knowledge](#contextual-knowledge)
 
-**Formula:** [(measure-measurement-quality, 1)]
+**Formula:** [(measure-rating, 1)]
 
 > **Measured by:**
 >
-> - **Measure measurement quality** ([measure-measurement-quality](../measure_measurement_quality/SPECS.md#measure-measurement-quality)): Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
+> - **Rate a measure's specification** ([measure-rating](../measure_rating/SPECS.md#measure-rating)): Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
 
 **Purpose:** Per intent: a level and reason for validity, reliability and economy on the measurement-quality scale for how well its knowledge rows' perspective and context let conflicting rows be weighed; the weighted number and whether it passes.
 
@@ -112,13 +112,13 @@
 - [contextual-knowledge](#contextual-knowledge) (Hold knowledge in context)
 
 **Measuring solution ids:**
-- [measure-measurement-quality](../measure_measurement_quality/SPECS.md#measure-measurement-quality) (Measure measurement quality)
+- [measure-rating](../measure_rating/SPECS.md#measure-rating) (Rate a measure's specification)
 
 **Parameters:**
 
-- **Measure measurement quality** ([measure-measurement-quality](../measure_measurement_quality/SPECS.md#measure-measurement-quality))
-  - **Question:** Which measure is being rated?
-  - **Answer:** object: the knowledge rows of an intent, through their perspective and context fields
+- **Rate a measure's specification** ([measure-rating](../measure_rating/SPECS.md#measure-rating))
+  - **Question:** What measure do you rely on, and what is it meant to measure?
+  - **Answer:** Measure: the knowledge rows of an intent, through their perspective and context fields. Intended measurement: which of two conflicting rows holds here. Scale: measurement-quality. Rater: whoever wrote it, then someone who did not. Holder: ai or human.
 
 **Parent metric ids:**
 - [metric-owner-representation](../../SPECS.md#metric-for-refine-metrics-toward-owner-value)

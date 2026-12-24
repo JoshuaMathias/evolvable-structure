@@ -64,7 +64,7 @@
 
 ### the-steps
 
-<!-- esoi-base: name=55b86b06 approach=c98bc988 purpose=c342a2b5 description=bb772742 out_of_scope=22f2d60d measures_of_success=c1949ea3 milestones=13bcffd4 knowledge=e00c0c64 parameters=7ebc3661 inputs=90664407 outputs=d6cb1b5b effects=93708b94 usage_notes=a849414b application_question=66b1345e problem_ids=ec698463 ideal_ids=c97a8476 metric_ids=847a20fa interface_name=ff63a2fe implementations=e3c582ba selected=bdc9407c authoritative_metric_id=847a20fa milestones_sentence=81ddfc06 -->
+<!-- esoi-base: name=55b86b06 approach=c98bc988 purpose=c342a2b5 description=bb772742 out_of_scope=22f2d60d measures_of_success=c1949ea3 milestones=13bcffd4 knowledge=e00c0c64 parameters=7ebc3661 inputs=90664407 outputs=d6cb1b5b effects=93708b94 usage_notes=a849414b application_question=8de3f25f problem_ids=ec698463 ideal_ids=c97a8476 metric_ids=847a20fa interface_name=ff63a2fe implementations=e3c582ba selected=bdc9407c authoritative_metric_id=847a20fa milestones_sentence=81ddfc06 -->
 
 > Chosen now: [Complete Ordered Steps](#the-stepsesoi-steps) (it is the one selected).
 
@@ -104,7 +104,7 @@
 
 **Usage notes:** Learn ESOI whenever a topic is needed and the context-sufficiency judge says the person lacks it, and for each intent Define the intent and then run the Specify loop, in which each iteration decides what is next to specify from the current state (one-liners for the problems, one-liners for the ideals, full fields for the kept problems, one-liners for the solutions with the purposes of their measures, full fields for the kept solutions, or a revision the owner asked for), does only that step, and then takes the owner's feedback on just that output, so the next iteration starts from what the owner said; the loop ends when the owner confirms the whole set, the order is not fixed (solutions found can send it back to the problems) and specifications the owner already wrote are skipped. Once the specifications are confirmed, Write the implementations for the intent's next milestone across all its solutions, which is not part of the loop that writes the specifications: each step's outputs are the next step's inputs, and each solution's metric is written, from the metric solutions found or created for its measures of success, before the implementations so that best is decided before anything is built to win it. Building, measuring, selecting, improving and retiring are carried out by measuring implementations on real cases, promoting the best implementation and exploring alternatives. On a change, what depends on a solution is found from its dependencies: unchanged outputs are reused and dependent systems are verified, so a change returns to the step whose outputs it alters and no further, and what reuse finds while specifying can return the work to an earlier type. Define the intent and the ideals of Write specifications are for the owner: an AI drafts them and asks, and the owner's feedback at the end of every iteration is one reused solution (Review intents with their results presents the output, and Correct specifications in place applies what the owner changes). The steps are their author's text and change at their source.
 
-**Application question:** How large is the work, so how deep should each step go?
+**Application question:** How big is this piece of work, and how carefully should it be done?
 
 **Problem ids:**
 - [prob-no-order-to-follow](#prob-no-order-to-follow) (No order to follow)

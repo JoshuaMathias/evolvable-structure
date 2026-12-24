@@ -8,7 +8,7 @@
 
 ### reference-set-check
 
-<!-- esoi-base: name=5f27ba12 approach=1fe5db70 purpose=cd0cf394 description=e07ca233 out_of_scope=d66e335a measures_of_success=953c3088 milestones=b706628f limitations=cb97fd02 knowledge=e5ca2615 parameters=c98314a7 inputs=e1810fea outputs=657db1f0 application_question=ea874b9e specializes=585c7005 problem_ids=4ac3ed85 ideal_ids=d27fc6ad metric_ids=76dfcd70 implementations=7b0501a3 authoritative_metric_id=76dfcd70 -->
+<!-- esoi-base: name=5f27ba12 approach=1fe5db70 purpose=cd0cf394 description=e07ca233 out_of_scope=d66e335a measures_of_success=953c3088 milestones=b706628f limitations=cb97fd02 knowledge=e5ca2615 parameters=c98314a7 inputs=e1810fea outputs=657db1f0 application_question=7c2ce4ea specializes=585c7005 problem_ids=4ac3ed85 ideal_ids=d27fc6ad metric_ids=76dfcd70 implementations=7b0501a3 authoritative_metric_id=76dfcd70 -->
 
 > Chosen now: [Needed and Forbidden Items Listed per Case](#reference-set-checklisted-items) (it is the one selected).
 
@@ -37,7 +37,7 @@
 
 **Outputs:** case_verdicts (Pass or fail for each case; a case passes only when the returned set holds every needed item, no forbidden item and no more than the cap), passed_share (The share of cases that passed, from 0 to 1, higher is better), missed_items (The needed items not returned, per case, as a list), forbidden_items_returned (The forbidden items that were returned, per case, as a list), share_of_needed_items_returned (The share of needed items that were returned, from 0 to 1, higher is better; a diagnostic, not for a Formula), share_of_returned_items_that_were_needed (The share of returned items that were needed, from 0 to 1, higher is better; a diagnostic, not for a Formula), lists_agreement (1 minus how often the two readers' lists disagree on the sample listed twice, from 0 to 1, higher is better)
 
-**Application question:** Which items must each case's returned set hold, and which must it never hold?
+**Application question:** What must never be missing from a result, and what must never be in it?
 
 **Specializes:** measure-by-perspective
 
@@ -86,15 +86,15 @@
 
 ### Metric for Check returned sets against references
 
-<!-- esoi-base: purpose=c418932b cascading_conditionals=275d6f14 formula=136ba1f4 solution_ids=86d2c9a8 measuring_solution_ids=2b88aaea parent_metric_ids=15b06dda cascading_conditionals_instruction=276bd423 -->
+<!-- esoi-base: purpose=c418932b cascading_conditionals=275d6f14 formula=acf0d50a solution_ids=86d2c9a8 measuring_solution_ids=4cab97d8 parent_metric_ids=15b06dda cascading_conditionals_instruction=276bd423 parameters=5c8e55f8 -->
 
 **Metric id:** metric-reference-set-check · **Measures:** [reference-set-check](#reference-set-check)
 
-**Formula:** [(measure-measurement-quality, 1)]
+**Formula:** [(measure-rating, 1)]
 
 > **Measured by:**
 >
-> - **Measure measurement quality** ([measure-measurement-quality](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/SPECS.md#measure-measurement-quality)): Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
+> - **Rate a measure's specification** ([measure-rating](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating/SPECS.md#measure-rating)): Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
 
 **Purpose:** Per method: a level and reason for validity, reliability and economy on the measurement-quality scale; the weighted number and whether it passes.
 
@@ -108,10 +108,16 @@
 - [reference-set-check](#reference-set-check) (Check returned sets against references)
 
 **Measuring solution ids:**
-- [measure-measurement-quality](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/SPECS.md#measure-measurement-quality) (Measure measurement quality)
+- [measure-rating](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating/SPECS.md#measure-rating) (Rate a measure's specification)
 
 **Parent metric ids:**
 - [metric-measurement-quality](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating/SPECS.md#metric-for-rate-a-measures-specification)
+
+**Parameters:**
+
+- **Rate a measure's specification** ([measure-rating](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating/SPECS.md#measure-rating))
+  - **Question:** What measure do you rely on, and what is it meant to measure?
+  - **Answer:** Measure: comparing a returned set with the items it must and must not hold. Intended measurement: whether the right items are returned. Scale: measurement-quality. Rater: whoever wrote it, then someone who did not. Holder: ai or human.
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 

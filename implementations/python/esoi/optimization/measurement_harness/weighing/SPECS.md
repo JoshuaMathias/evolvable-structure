@@ -8,7 +8,7 @@
 
 ### weighing-metric-parts
 
-<!-- esoi-base: name=50d3a2c0 approach=598c85cc purpose=930f803a description=6d08f091 out_of_scope=de15c7b7 measures_of_success=197caf5a milestones=0f1c610d limitations=30757c62 knowledge=630939c2 parameters=049926ac inputs=75b6f973 outputs=98eea5cc effects=e3f5e815 usage_notes=e8779cd4 application_question=faa5b906 problem_ids=62237ad3 ideal_ids=b291b8f0 metric_ids=442ecabc interface_name=8fa8fa5c implementations=7a497214 selected=277a283f authoritative_metric_id=442ecabc milestones_sentence=184eef03 -->
+<!-- esoi-base: name=50d3a2c0 approach=598c85cc purpose=930f803a description=6d08f091 out_of_scope=de15c7b7 measures_of_success=197caf5a milestones=0f1c610d limitations=30757c62 knowledge=630939c2 parameters=049926ac inputs=75b6f973 outputs=98eea5cc effects=e3f5e815 usage_notes=e8779cd4 application_question=3dc3c70c problem_ids=62237ad3 ideal_ids=b291b8f0 metric_ids=442ecabc interface_name=8fa8fa5c implementations=7a497214 selected=277a283f authoritative_metric_id=442ecabc milestones_sentence=184eef03 -->
 
 > Chosen now: [Priorities to Weights](#weighing-metric-partspriorities-to-weights) (it is the one selected). [Stated Pairwise Priorities](#weighing-metric-partsstated-priorities) is a challenger at form.
 
@@ -74,7 +74,7 @@
 
 **Usage notes:** Rating scales and metrics call it for their level meanings, weights, pass bar and normalization instead of writing a number. The framework-judged arm decides from the interpretive framework the call carries, through Apply philosophy; derived_judgements.json records the weighing decisions D1 to D7 as its outputs under the author's framework. Use it when a metric writes a level, a weight, a pass bar or a normalization without a recorded reason.
 
-**Application question:** How should a metric's weights be decided, and what else in it needs deciding?
+**Application question:** What tells you how much each thing should count?
 
 **Problem ids:**
 - [prob-metric-measures-a-stand-in](../../SPECS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
@@ -150,7 +150,7 @@
 
 ### weighing-metric-parts:priorities-to-weights
 
-<!-- esoi-base: name=411c879a description=c557c005 advantages=9095da9d disadvantages=90000b92 artifacts=3a42daca solution_id=c5671614 uses_solution_ids=1baa635f -->
+<!-- esoi-base: name=411c879a description=c557c005 advantages=9095da9d disadvantages=90000b92 artifacts=3a42daca solution_id=c5671614 uses_solution_ids=922010b7 -->
 
 **Name:** Priorities to Weights
 
@@ -168,7 +168,7 @@
 
 **Uses solution ids:**
 - [measurement-philosophy](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measurement_philosophy/SPECS.md#measurement-philosophy) (Set measure priorities from ideals)
-- [evolve-without-breaking-dependents](../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents) (Evolve without breaking dependents)
+- [evolve-python-code](../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) (Evolve Python code)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
@@ -258,10 +258,10 @@
 **Parameters:**
 
 - **Measure implementations on real cases** ([measurement-harness](../SPECS.md#measurement-harness))
-  - **Question:** Which kinds of case does your solution meet in real use, which of them must never fail, and how will you know the right outcome of each?
+  - **Question:** What does your solution meet in real use, what must never go wrong there, and how do you know it went right?
   - **Answer:** Cases: comparisons of parts that the owner has stated for imagined solutions (this part is worth more than that one) and cases whose evidence decides nothing, as cases made for the metric; then the owner's recorded corrections of a weight; then decisions judged by intent owners. Each case holds the parts, the evidence for them and the order the owner chose. Pass rule: a comparison passes when the implementation's weights reproduce it, a case whose evidence decides nothing passes only by a refusal that names why, and for stated pairwise priorities the geometric consistency index is within its limit for that number of parts. Ensures: the weights an implementation decides put the parts in the order the solution's owner values them, and that it decides none when its evidence decides nothing. Limits: The cases made for the metric are the order an owner states for imagined solutions, so a result shows that an implementation recovers a stated order and not that an owner's stated order is right for their solution. The owner's recorded corrections of a weight are too few to run the thirty-case tier (fewer than thirty are recorded so far). The built implementations run through `esoi run weigh_metric_parts`, and priorities to weights joins them when it is built.
 - **Check answers against labels** ([labelled-answer-check](../labelled_answer_check/SPECS.md#labelled-answer-check))
-  - **Question:** Which labelled cases, accepted answers, parts and seed will this implementation's answers be checked against?
+  - **Question:** What would you accept as a right answer in each of your cases?
   - **Answer:** The labelled cases are the owner's corrections of a weight, each labelled with the order and worth the owner chose, fixed before any implementation is scored. The answers accepted for a case are the owner's weights within the range the owner states, and a refusal where the owner states that the evidence decides nothing. No implementation learns from the cases, so there are no splits.
 
 **Command:** esoi run weigh_metric_parts --impl stated-priorities; esoi run weigh_metric_parts --impl outcome-fitted

@@ -63,7 +63,7 @@
 
 ### library-adoption
 
-<!-- esoi-base: name=681ae108 approach=16cb4933 purpose=867b48e6 description=c09a4d1d out_of_scope=c634f841 measures_of_success=5df8156d milestones=9c5546d5 knowledge=51de364b tags=6206ffff parameters=e3999653 inputs=cb0936c5 outputs=f871a42c effects=f0130fbd application_question=fe9eb228 problem_ids=0bc6552b ideal_ids=b86f12a5 metric_ids=aabbaefd interface_name=56dbb8dd implementations=d249c750 selected=d249c750 authoritative_metric_id=aabbaefd milestones_sentence=784ad0a0 -->
+<!-- esoi-base: name=681ae108 approach=16cb4933 purpose=867b48e6 description=c09a4d1d out_of_scope=c634f841 measures_of_success=5df8156d milestones=9c5546d5 knowledge=51de364b tags=6206ffff parameters=e3999653 inputs=cb0936c5 outputs=f871a42c effects=f0130fbd application_question=c70cf817 problem_ids=0bc6552b ideal_ids=b86f12a5 metric_ids=aabbaefd interface_name=56dbb8dd implementations=d249c750 selected=d249c750 authoritative_metric_id=aabbaefd milestones_sentence=784ad0a0 -->
 
 > Chosen now: [Reference Kept on the Specification](#library-adoptionreference-column) (it is the one selected).
 
@@ -105,7 +105,7 @@
 
 **Effects:** reads_library_only (None beyond reading the library's specifications)
 
-**Application question:** What libraries does your intent build on, and where is each found?
+**Application question:** What have others already worked out that you want to build on?
 
 **Problem ids:**
 - [prob-copied-library-solutions](#prob-copied-library-solutions) (Borrowed solutions restated)
@@ -207,7 +207,7 @@
 **Parameters:**
 
 - **Check answers against labels** ([labelled-answer-check](../../optimization/measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check))
-  - **Question:** Which labelled cases, accepted answers, parts and seed will this implementation's answers be checked against?
+  - **Question:** What would you accept as a right answer in each of your cases?
   - **Answer:** Each intent's solutions labelled by the intent owner as adopted, specialised or its own, with the names a reader may give for each, and any solution restated from a source marked; fixed before any reader answers, and no implementation learns from them. Ensures: Ensures a reader of an intent knows which solutions it adopts, which it specializes and which are its own, and that each adopted solution is defined only at its source. Limits: Whether two solutions are truly the same is the intent owner's judgement, so a restatement in different words, made without a reference, is not seen. The sample intents cover the kinds of reference foreseen, not what real intents will invent. It does not see whether the library's solution suits the intent that adopts it.
 
 **Parent metric ids:**

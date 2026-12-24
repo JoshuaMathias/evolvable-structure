@@ -8,7 +8,7 @@
 
 ### measurement-philosophy
 
-<!-- esoi-base: name=06ade322 approach=8429cc4d purpose=146055f5 description=243f80ac out_of_scope=d85eda5a measures_of_success=fba44a05 milestones=0904551b limitations=93ac9e11 knowledge=d249cf1a parameters=4c3b368a inputs=315e9ace outputs=72c5de1d effects=92d46394 usage_notes=641da216 application_question=0f03fcde problem_ids=8ee73612 ideal_ids=55edc935 metric_ids=c234f9d6 interface_name=2d892954 implementations=6e4d118a selected=5b8874f5 authoritative_metric_id=c234f9d6 milestones_sentence=3efa02f7 -->
+<!-- esoi-base: name=06ade322 approach=8429cc4d purpose=146055f5 description=243f80ac out_of_scope=d85eda5a measures_of_success=fba44a05 milestones=0904551b limitations=93ac9e11 knowledge=d249cf1a parameters=4c3b368a inputs=315e9ace outputs=72c5de1d effects=92d46394 usage_notes=641da216 application_question=4419f662 problem_ids=8ee73612 ideal_ids=55edc935 metric_ids=c234f9d6 interface_name=2d892954 implementations=6e4d118a selected=5b8874f5 authoritative_metric_id=c234f9d6 milestones_sentence=3efa02f7 -->
 
 > Chosen now: [Ideals-Derived Priorities with Certainty by Stage](#measurement-philosophyideals-derived-priorities) (it is the one selected).
 
@@ -65,7 +65,7 @@
 
 **Usage notes:** Called by Weighing for each metric with more than one part, and by a metric's cascade for the certainty each stage requires, including a metric with one part. A person calls it directly only to give an Override.
 
-**Application question:** What do you rank above what this solution's ideals and Measures of success already say, if anything?
+**Application question:** What matters to you here that hasn't been said yet?
 
 **Problem ids:**
 - [prob-priorities-invented-per-metric](../SPECS.md#prob-priorities-invented-per-metric) (Measure priorities invented)
@@ -215,10 +215,10 @@
 **Parameters:**
 
 - **Measure implementations on real cases** ([measurement-harness](../../../../../measurement_harness/SPECS.md#measurement-harness))
-  - **Question:** Which kinds of case does your solution meet in real use, which of them must never fail, and how will you know the right outcome of each?
+  - **Question:** What does your solution meet in real use, what must never go wrong there, and how do you know it went right?
   - **Answer:** Cases: solutions whose measures have a right order. Three sources, in this order. First, cases made for the metric. Second, the owner's recorded corrections of a weight or a ranking. Third, solutions whose owners judge the order. Each case holds the solution, its ideals and measures, and the order the owner chose. The made cases cover four situations. A measure serving two ideals counts more than one serving one. A cost counts against a measure. A solution with thin ideals gets flat priorities, marked as flat. Stage certainty rises with the stage's cost and reaches the evidence standard's at the last stage. Pass rule: a case passes when the priorities the implementation decides put the measures in the owner's order. A thin-ideals case must be reported as flat, not given a guessed order. Every stage's certainty must be at least the previous stage's, and the last must equal the evidence standard's. Ensures: the priorities and stage certainties the implementation decides are the ones the solution's owner would have chosen from the solution's own ideals. Limits: the owner's recorded corrections of a weight are still too few to fill the thirty-correction tier. A case made for the metric has a right order by construction, which a real solution lacks. A correction records the order the owner chose, not the ideals that produced it.
 - **Check answers against labels** ([labelled-answer-check](../../../../../measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check))
-  - **Question:** Which labelled cases, accepted answers, parts and seed will this implementation's answers be checked against?
+  - **Question:** What would you accept as a right answer in each of your cases?
   - **Answer:** The labelled cases are the owner's corrections of a weight or a ranking of measures, each labelled with the order the owner chose, fixed before any implementation is scored. The answers accepted for a case are the owner's order and any order the owner states would have done as well. No implementation learns from the cases, so there are no splits.
 
 **Parent metric ids:**

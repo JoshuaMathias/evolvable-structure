@@ -10,7 +10,7 @@ Part of [ESOI User Interface](../README.md)
 
 **Approach:** Take the owner's prompt as the answer to the one question, ask it aloud once and only when nothing was given, and begin from what the owner says they are trying to do now; an empty answer or I don't know goes straight to Life Design, with no second ask.
 
-**Application question:** Where should someone begin who doesn't know, or doesn't say, what they want now?
+**Application question:** Where should someone begin who doesn't know yet what they want?
 
 **Out of scope:** Steps after the entry; the rest of the path belongs to the solution this sub-intent implements.
 
@@ -27,6 +27,7 @@ Part of [ESOI User Interface](../README.md)
   - **Formula:** [(measure-adoption-effort, 1)]
   - **Measured by:**
     - **[Measure application effort](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-adoption-effort):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
+      - **Parameters:** Followed intent: what the owner first says they want, until it is specified as an intent of their own. Later change: the owner changes what they want. Baseline: the alternative path, entering without the question.
 
 ### Top implementations of Start where the owner is
 
@@ -45,7 +46,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Approach:** Start from what they would say at the end of their life, gather everything they want and must do, propose the areas that cover it, and let them reshape and confirm; then create the one top intent with a solution and a placed intent for each confirmed area.
 
-**Application question:** Whose life is it, and about how many main intents should it hold?
+**Application question:** Whose life is this about?
 
 **Out of scope:** What happens after the intents exist (the Specify loop for each intent); placing existing work under the intents; the first piece of work.
 
@@ -58,12 +59,11 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - **Used by:** [Start where the owner is](README.md), [Apply the framework](../../README.md)
 - **Entry call:** `implements`
 - **Selected implementation:** **[Life design flow](SPECS.md#specify-integrated-selflife-design-flow):** Translated from the life design flow of a product that applies ESOI: one answer from the end of life, one list of everything wanted and needed, a proposal of about four top-level intents, reshaping by the person with the AI rewriting only the intents that need it, and one batch that creates the confirmed intents. The answers are kept so a changed answer resumes at the first changed step.
-- **Metric:** **[Measure intent fidelity](SPECS.md#metric-for-specify-an-integrated-self):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
-  - **Formula:** [(measure-intent-fidelity, 1), (measure-intent-owner-value-efficiency, 1), (measure-adoption-effort, 1)]
+- **Metric:** **[Measure the share of tries that turned out right](SPECS.md#metric-for-specify-an-integrated-self):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+  - **Formula:** [(measure-success-share, 1)]
   - **Measured by:**
-    - **[Measure intent fidelity](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
-    - **[Measure intent owner value efficiency](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-owner-value-efficiency):** Ensures an intent owner's contributions fulfill as much of their intent as possible, for the resources they spend, through ESOI's structure.
-    - **[Measure application effort](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-adoption-effort):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
+    - **[Measure the share of tries that turned out right](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+      - **Parameters:** Right outcome: an item the person listed falls under an area they confirmed, and an area proposed to them is kept. Perspective: the person whose life it is. Holder: human.
 
 ### Top implementations of Specify an integrated self
 
@@ -73,7 +73,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
-**How it is scored:** **[Measure intent fidelity](SPECS.md#metric-for-specify-an-integrated-self)**. Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
+**How it is scored:** **[Measure the share of tries that turned out right](SPECS.md#metric-for-specify-an-integrated-self)**. Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Diagram
@@ -103,7 +103,7 @@ The same in words:
 ## Metrics
 
 - **[Measure application effort](SPECS.md#metric-for-start-where-the-owner-is):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
-- **[Measure intent fidelity](SPECS.md#metric-for-specify-an-integrated-self):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
+- **[Measure the share of tries that turned out right](SPECS.md#metric-for-specify-an-integrated-self):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
 ## Where to go next
 

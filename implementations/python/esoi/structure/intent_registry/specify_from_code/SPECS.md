@@ -62,7 +62,7 @@
 
 ### specify-from-code
 
-<!-- esoi-base: name=51d73482 approach=1b03bc89 purpose=0f3f68eb description=0c3824fb out_of_scope=26c0704b measures_of_success=d1072819 milestones=78bfe03f knowledge=abab9b78 parameters=dc535070 inputs=ccbae17e outputs=669d2602 effects=8f3d29bc usage_notes=02db12f0 application_question=68809c32 problem_ids=ac6f39ab ideal_ids=1ebe22d6 metric_ids=c6ddc9be interface_name=edfe7fa0 implementations=a9bdd71a selected=a9bdd71a authoritative_metric_id=c6ddc9be milestones_sentence=036c60cf -->
+<!-- esoi-base: name=51d73482 approach=1b03bc89 purpose=0f3f68eb description=0c3824fb out_of_scope=26c0704b measures_of_success=d1072819 milestones=78bfe03f knowledge=abab9b78 parameters=dc535070 inputs=ccbae17e outputs=669d2602 effects=8f3d29bc usage_notes=02db12f0 application_question=1aedb04c problem_ids=ac6f39ab ideal_ids=1ebe22d6 metric_ids=c6ddc9be interface_name=edfe7fa0 implementations=a9bdd71a selected=a9bdd71a authoritative_metric_id=c6ddc9be milestones_sentence=036c60cf -->
 
 > Chosen now: [Declarations Derived into Specifications](#specify-from-codedeclarations-and-sync) (it is the one selected and it leads the metric, 14 of 14 cases).
 
@@ -103,7 +103,7 @@
 
 **Usage notes:** Derive after each change to what is built, and write by hand only what cannot be derived.
 
-**Application question:** Where are your intent's specifications written?
+**Application question:** Where do you keep what you write down about your code?
 
 **Problem ids:**
 - [prob-specs-copy-the-code](#prob-specs-copy-the-code) (Specification restates what is built)
@@ -205,7 +205,7 @@
 **Parameters:**
 
 - **Measure implementations on real cases** ([measurement-harness](../../../optimization/measurement_harness/SPECS.md#measurement-harness))
-  - **Question:** Which kinds of case does your solution meet in real use, which of them must never fail, and how will you know the right outcome of each?
+  - **Question:** What does your solution meet in real use, what must never go wrong there, and how do you know it went right?
   - **Answer:** Cases: facts stated by what is built, each with the specification before and after the facts are carried over. Pass rule: a fact passes when it is present and true in the specification without a person writing it; a fact a person had to write, or a written word that was changed, fails. Ensures: Ensures what is built and its specification never disagree on a fact that what is built already states, and that no written word is lost in keeping them agreed. Limits: It sees only what is declared in a way it can read, so a fact stated otherwise is not seen. It cannot tell whether a declaration is itself true of what is built. The meaning a person must still write is outside it.
 
 **Command:** esoi run specify_from_code --impl live_declarations

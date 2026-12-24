@@ -70,7 +70,7 @@ steps_and_explanations = the_standard(author_words, newcomer, intent=intent, new
 
 **Approach:** Judge each decision through the interpretive framework, and name the assumptions the judgement rests on.
 
-**Application question:** Whose way of judging should decide here, if not ESOI's?
+**Application question:** Whose way of judging things do you trust here?
 
 **Out of scope:** Decisions the intent owner has already made.
 
@@ -88,6 +88,7 @@ steps_and_explanations = the_standard(author_words, newcomer, intent=intent, new
   - **Formula:** [(measure-intent-fidelity, 1)]
   - **Measured by:**
     - **[Measure intent fidelity](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
+      - **Parameters:** Delegated decisions: the judgements made by applying a philosophy to a case. Same decision: the judgement the owner or the panel would settle on. Perspective: the owner of the philosophy.
 
 ### [Instruct as the author](instruct_as_author/README.md) ([`instruct-as-author`](instruct_as_author/SPECS.md#instruct-as-author))
 
@@ -95,7 +96,7 @@ steps_and_explanations = the_standard(author_words, newcomer, intent=intent, new
 
 **Approach:** Write the root instruction in the author's words only, and derive all other instruction from it.
 
-**Application question:** Who applies the instructions, an AI or a person?
+**Application question:** Who will be following the instructions?
 
 - **Problems:**
   - **[Intent lost in translation](../SPECS.md#prob-intent-lost-between-person-and-code):** An intention loses useful context each time it is translated: from consciousness into words, from words into the understanding of those who carry it out, and from their understanding into what is built.
@@ -111,6 +112,7 @@ steps_and_explanations = the_standard(author_words, newcomer, intent=intent, new
   - **Formula:** [(measure-intent-fidelity, 1)]
   - **Measured by:**
     - **[Measure intent fidelity](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
+      - **Parameters:** Delegated decisions: what an AI or a person decides from the instructions alone. Same decision: the decision the author would make. Perspective: the author.
 
 ### [Interpret philosophy](interpret_philosophy/README.md) ([`interpret-philosophy`](interpret_philosophy/SPECS.md#interpret-philosophy))
 
@@ -118,7 +120,7 @@ steps_and_explanations = the_standard(author_words, newcomer, intent=intent, new
 
 **Approach:** Specify how the philosophy's assumptions about reality, knowledge, value and method decide judgements.
 
-**Application question:** Whose philosophy should judgements follow?
+**Application question:** Whose words say what good judgement is here?
 
 **Out of scope:** Choosing which philosophy to hold.
 
@@ -136,6 +138,7 @@ steps_and_explanations = the_standard(author_words, newcomer, intent=intent, new
   - **Formula:** [(measure-intent-fidelity, 1)]
   - **Measured by:**
     - **[Measure intent fidelity](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
+      - **Parameters:** Delegated decisions: the judgements made from an interpreted philosophy. Same decision: the judgement the owner or the panel would settle on. Perspective: the owner of the philosophy.
 
 ### [Convey framework guidance](the_standard/README.md) ([`the-standard`](the_standard/SPECS.md#the-standard))
 
@@ -143,7 +146,7 @@ steps_and_explanations = the_standard(author_words, newcomer, intent=intent, new
 
 **Approach:** Convey ESOI as its author states it in a form a newcomer can act on alone, and improve that form wherever a newcomer had to ask.
 
-**Application question:** What intent do you want to apply ESOI to, and will a person or an AI do it?
+**Application question:** What do you want to build or improve, and who will be doing the work?
 
 **Out of scope:** What ESOI says; its author decides that, and this solution is how it is conveyed. It's also not verification that an application is correct, only the understanding needed to make one.
 

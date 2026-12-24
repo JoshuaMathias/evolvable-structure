@@ -62,7 +62,7 @@
 
 ### know-what-a-result-measures
 
-<!-- esoi-base: name=371d83a8 approach=f95b584a purpose=d87981da description=29a42f9f out_of_scope=0e812c68 measures_of_success=f26df842 milestones=1c110986 knowledge=df498a2c tags=5c7bc81a parameters=0910cded inputs=675bbe0e outputs=cfc83806 effects=d41dbbaa usage_notes=2c40ddb2 application_question=b0a4a24d problem_ids=e6124c11 ideal_ids=d0848c23 metric_ids=96ebea17 interface_name=7d9e08a6 implementations=d62a5e2e selected=0ad2cdc0 authoritative_metric_id=96ebea17 milestones_sentence=486bed72 -->
+<!-- esoi-base: name=371d83a8 approach=f95b584a purpose=d87981da description=29a42f9f out_of_scope=0e812c68 measures_of_success=f26df842 milestones=1c110986 knowledge=df498a2c tags=5c7bc81a parameters=0910cded inputs=675bbe0e outputs=cfc83806 effects=d41dbbaa usage_notes=2c40ddb2 application_question=74a82ccd problem_ids=e6124c11 ideal_ids=d0848c23 metric_ids=96ebea17 interface_name=7d9e08a6 implementations=d62a5e2e selected=0ad2cdc0 authoritative_metric_id=96ebea17 milestones_sentence=486bed72 -->
 
 > Chosen now: [Changes within What Is Truly Used](#know-what-a-result-measuresimport_closure) (it is the one selected and it leads the metric, 46 of 55 cases).
 
@@ -107,7 +107,7 @@
 
 **Usage notes:** `esoi stale --explain COMPONENT` lists, for each implementation, the changes that count and those set aside; `esoi stale --count` counts what each way of judging reports now; `esoi attest COMPONENT IMPL --reason "..."` keeps a person's statement that a change cannot have moved a result.
 
-**Application question:** What changes to your solution, its cases or its surroundings should make an earlier result out of date?
+**Application question:** What would make you stop trusting an earlier result?
 
 **Problem ids:**
 - [prob-results-stale-when-nothing-measured-changed](#prob-results-stale-when-nothing-measured-changed) (Result freshness unknown)
@@ -247,7 +247,7 @@
 **Parameters:**
 
 - **Measure implementations on real cases** ([measurement-harness](../../measurement_harness/SPECS.md#measurement-harness))
-  - **Question:** Which kinds of case does your solution meet in real use, which of them must never fail, and how will you know the right outcome of each?
+  - **Question:** What does your solution meet in real use, what must never go wrong there, and how do you know it went right?
   - **Answer:** Cases: histories of changes, each with the results measured before them and what each result truly measured. Pass rule: a result is judged rightly when it is kept as current and nothing it measured changed, or reported as overtaken and something did; the value is the share judged rightly across a set of changes. Ensures: Ensures no result is relied on after what it measured changed, and that as few results as possible are measured again when it did not. Limits: It weighs a result wrongly kept the same as one wrongly given up; the greater harm of the first is carried only by the pass conditions. Cases written by hand show what each way of judging can and cannot notice, not how often real changes fall in each case. What a result truly measured is itself a person's judgement for each such case. A change in circumstances outside the implementation, such as a service it relies on, is seen only where it is declared.
 
 **Command:** esoi run staleness_precision --impl repo_wide; esoi run staleness_precision --impl component_paths; esoi run staleness_precision --impl import_closure

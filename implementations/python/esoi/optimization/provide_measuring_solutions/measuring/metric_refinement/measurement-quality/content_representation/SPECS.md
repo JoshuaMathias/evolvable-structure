@@ -127,15 +127,15 @@
 
 ### Metric for Measure content representation
 
-<!-- esoi-base: purpose=8ab2bb6f cascading_conditionals=275d6f14 formula=136ba1f4 solution_ids=130eea87 measuring_solution_ids=2b88aaea parameters=3ff42c83 parent_metric_ids=2d3a7ac8 -->
+<!-- esoi-base: purpose=8ab2bb6f cascading_conditionals=275d6f14 formula=acf0d50a solution_ids=130eea87 measuring_solution_ids=4cab97d8 parameters=41a02a1e parent_metric_ids=2d3a7ac8 -->
 
 **Metric id:** metric-content-representation · **Measures:** [content-representation](#content-representation)
 
-**Formula:** [(measure-measurement-quality, 1)]
+**Formula:** [(measure-rating, 1)]
 
 > **Measured by:**
 >
-> - **Measure measurement quality** ([measure-measurement-quality](../measure_measurement_quality/SPECS.md#measure-measurement-quality)): Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
+> - **Rate a measure's specification** ([measure-rating](../measure_rating/SPECS.md#measure-rating)): Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
 
 **Purpose:** Per application of the content-quality measure: a level and reason for validity, reliability and economy on the measurement-quality scale; the weighted number and whether it passes.
 
@@ -147,13 +147,13 @@
 - [content-representation](#content-representation) (Measure content representation)
 
 **Measuring solution ids:**
-- [measure-measurement-quality](../measure_measurement_quality/SPECS.md#measure-measurement-quality) (Measure measurement quality)
+- [measure-rating](../measure_rating/SPECS.md#measure-rating) (Rate a measure's specification)
 
 **Parameters:**
 
-- **Measure measurement quality** ([measure-measurement-quality](../measure_measurement_quality/SPECS.md#measure-measurement-quality))
-  - **Question:** Which measure is being rated?
-  - **Answer:** object: the content-quality measure and its applications (writing-quality, specification-quality, site language)
+- **Rate a measure's specification** ([measure-rating](../measure_rating/SPECS.md#measure-rating))
+  - **Question:** What measure do you rely on, and what is it meant to measure?
+  - **Answer:** Measure: the content-quality measure and its applications (writing-quality, specification-quality, site language). Intended measurement: how likely content conveys its meaning to its audience. Scale: measurement-quality. Rater: whoever wrote it, then someone who did not. Holder: ai or human.
 
 **Parent metric ids:**
 - [metric-owner-representation](../../SPECS.md#metric-for-refine-metrics-toward-owner-value)

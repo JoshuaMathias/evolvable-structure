@@ -10,7 +10,7 @@ Part of [Pragmatic Understanding](../README.md)
 
 **Approach:** Search from the purpose of the job, narrowed by its approach, problems and ideals when given, and return the solutions most likely to apply, each with how to adapt it.
 
-**Application question:** Where should a solution be looked for, and how many candidates do you want to see?
+**Application question:** Where might you have solved something like this before?
 
 **Out of scope:** Creating the new solution when nothing applies.
 

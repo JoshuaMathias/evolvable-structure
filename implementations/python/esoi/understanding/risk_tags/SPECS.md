@@ -66,7 +66,7 @@
 
 ### find-risk-tags
 
-<!-- esoi-base: name=cb343180 approach=edfa01e5 purpose=f03e1e18 description=686e6858 out_of_scope=c33082aa measures_of_success=96397b30 milestones=5799e61c limitations=3e3e4dda parameters=893bc58c inputs=665b1e84 outputs=cf792345 effects=f4599032 usage_notes=c55610af application_question=607cbbfd problem_ids=1a31409c ideal_ids=2a55af41 metric_ids=3b5702dc interface_name=4633fa5d implementations=ce37df8d selected=ec145cd7 authoritative_metric_id=3b5702dc milestones_sentence=979f9b2f -->
+<!-- esoi-base: name=cb343180 approach=edfa01e5 purpose=f03e1e18 description=686e6858 out_of_scope=c33082aa measures_of_success=96397b30 milestones=5799e61c limitations=3e3e4dda parameters=975bf993 inputs=665b1e84 outputs=cf792345 effects=f4599032 usage_notes=c55610af problem_ids=1a31409c ideal_ids=2a55af41 metric_ids=3b5702dc interface_name=4633fa5d implementations=ce37df8d selected=ec145cd7 authoritative_metric_id=3b5702dc milestones_sentence=979f9b2f -->
 
 > Chosen now: [Stated Tags and Conditions](#find-risk-tagsstated_and_conditions) (it is the one selected and the metric determines it best, 11 of 11 cases).
 
@@ -88,7 +88,7 @@
 
 **Limitations:** A condition written as words finds the risk only where those words are used. A model finds more, at a cost for each question and with some mistakes; another library can add it as an implementation.
 
-**Parameters:** table (the tag table of the project, which decides the tags that exist and when each applies)
+**Parameters:** table (the tag table of the project, which decides the tags that exist and when each applies; the project's own table by default)
 
 **Inputs:**
 - specifications (the solution's specification, then those of what it specializes, the nearest first)
@@ -100,8 +100,6 @@
 **Effects:** None: it reads what it is given and changes nothing.
 
 **Usage notes:** Write a tag on a solution only for what is true of the job and not of its kind. Give a tag a condition in the tag table when a path or a word in the code shows it, so nobody has to write it. Ask of the job each time: which of its circumstances bring a risk that its kind does not already say?
-
-**Application question:** Where is the table of the risk tags your project uses?
 
 **Problem ids:**
 - [prob-known-risk-met-unaware](#prob-known-risk-met-unaware) (Known risk met unaware)
@@ -126,11 +124,11 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Application question, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ### apply-risk-tags
 
-<!-- esoi-base: name=815efde9 approach=7f68480b purpose=93f6f24a description=7de02fc3 out_of_scope=64288828 measures_of_success=7a4187e9 milestones=7cd511ae limitations=4fe9f223 parameters=2e5d76a6 inputs=9148a9d7 outputs=7f279a23 effects=894ba678 usage_notes=7638cfe0 application_question=3c46cc87 problem_ids=1a31409c ideal_ids=2a55af41 metric_ids=11491834 interface_name=005ce9cf implementations=7883a2e3 selected=7883a2e3 authoritative_metric_id=11491834 milestones_sentence=76a2bbeb -->
+<!-- esoi-base: name=815efde9 approach=7f68480b purpose=93f6f24a description=7de02fc3 out_of_scope=64288828 measures_of_success=7a4187e9 milestones=7cd511ae limitations=4fe9f223 parameters=7a88a4c5 inputs=9148a9d7 outputs=7f279a23 effects=894ba678 usage_notes=7638cfe0 problem_ids=1a31409c ideal_ids=2a55af41 metric_ids=11491834 interface_name=005ce9cf implementations=7883a2e3 selected=7883a2e3 authoritative_metric_id=11491834 milestones_sentence=76a2bbeb -->
 
 > Chosen now: [Tag Table](#apply-risk-tagsfrom_the_tag_table) (it is the one selected and the metric determines it best, 6 of 6 cases).
 
@@ -152,7 +150,7 @@
 
 **Limitations:** A tag can only add a rule, a measure or caution. It never allows what is otherwise not allowed, so a tag found wrongly costs attention and nothing else.
 
-**Parameters:** table (the tag table of the project, which decides what each tag calls for)
+**Parameters:** table (the tag table of the project, which decides what each tag calls for; the project's own table by default)
 
 **Inputs:**
 - found (the tags that apply, with what shows each)
@@ -164,8 +162,6 @@
 **Effects:** None: it returns what the tags call for, and the caller shows it or sets it.
 
 **Usage notes:** Give each tag at least one thing that follows from it: a standard that lists it, a setting, or a measuring solution. `esoi check` names the tags that change nothing. Ask of the work each time: what has to be done differently because of this risk?
-
-**Application question:** Where is the table that says what each risk tag calls for in your project?
 
 **Problem ids:**
 - [prob-known-risk-met-unaware](#prob-known-risk-met-unaware) (Known risk met unaware)
@@ -189,7 +185,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Application question, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
@@ -305,7 +301,7 @@
 **Parameters:**
 
 - **Measure implementations on real cases** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness))
-  - **Question:** Which kinds of case does your solution meet in real use, which of them must never fail, and how will you know the right outcome of each?
+  - **Question:** What does your solution meet in real use, what must never go wrong there, and how do you know it went right?
   - **Answer:** Cases: solutions and files, each with the tags it is exposed to; some state a tag, some inherit it, some show it in a file and some only look as if they do. Pass rule: a case passes when exactly the expected tags are found, each with what shows it. Ensures: Ensures that a known risk is named for an author who does not know the tag. Limits: The examples are written by hand, so they show that the implementation does what it says and not how often a real risk is found.
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
@@ -352,7 +348,7 @@
 **Parameters:**
 
 - **Measure implementations on real cases** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness))
-  - **Question:** Which kinds of case does your solution meet in real use, which of them must never fail, and how will you know the right outcome of each?
+  - **Question:** What does your solution meet in real use, what must never go wrong there, and how do you know it went right?
   - **Answer:** Cases: sets of found tags, a tag table and standards, each with what has to follow. Pass rule: a case passes when nothing is missing and nothing is added. Ensures: Ensures that what is known about a risk reaches the work exposed to it. Limits: Whether the author then follows the rule is outside it.
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.

@@ -10,7 +10,7 @@ Part of [Run metrics when they can change a decision](../README.md)
 
 **Approach:** Grade each reported result about an alternative by how far its source can be trusted and how nearly its conditions match ours, state the reason for each grade, and measure only what the graded evidence cannot settle.
 
-**Application question:** Who outside measures the same work as your alternatives, and on what cases of yours can they be compared?
+**Application question:** Who else has already measured work like yours?
 
 **Out of scope:** Finding what others have published: this solution weighs evidence already gathered and seeks none. Where outside evidence and our own measurement disagree, the disagreement is reported and our own measurement decides.
 

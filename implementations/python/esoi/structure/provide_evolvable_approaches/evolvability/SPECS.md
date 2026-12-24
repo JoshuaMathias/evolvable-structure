@@ -121,7 +121,7 @@
 
 ### evolve-without-breaking-dependents
 
-<!-- esoi-base: name=da1dfc75 approach=4463c9c3 purpose=4fc8d4c0 description=26ec0518 measures_of_success=214322c0 milestones=fdb1db12 limitations=f97c8612 parameters=8afc0202 application_question=752116a0 problem_ids=adc7e0f2 ideal_ids=eef9597a metric_ids=923da6cf authoritative_metric_id=923da6cf milestones_sentence=02d50960 -->
+<!-- esoi-base: name=da1dfc75 approach=4463c9c3 purpose=4fc8d4c0 description=26ec0518 measures_of_success=214322c0 milestones=fdb1db12 limitations=f97c8612 parameters=8afc0202 application_question=7474690f problem_ids=adc7e0f2 ideal_ids=eef9597a metric_ids=923da6cf authoritative_metric_id=923da6cf milestones_sentence=02d50960 -->
 
 > No implementation is selected yet.
 
@@ -143,7 +143,7 @@
 
 **Parameters:** stable_part (what dependents may rely on), changeable_part (what may differ between implementations), binding (how dependents reach the stable part and nothing else), change_path (the steps by which a change reaches dependents, each reversible), evidence (what shows that dependents still work after each step)
 
-**Application question:** What do dependents rely on that must stay, and what do you want to be free to change?
+**Application question:** What do others count on here, and what should stay free to change?
 
 **Problem ids:**
 - [prob-change-breaks-dependents](#prob-change-breaks-dependents) (Change breaks dependents)
@@ -162,7 +162,7 @@
 
 ### evolve-philosophy
 
-<!-- esoi-base: name=83d62b2b approach=6578bd92 purpose=fabb4b98 description=bb2272c7 measures_of_success=4be2de4f milestones=fdb1db12 limitations=130e7a03 application_question=3f2b29f4 specializes=cd5d3589 problem_ids=adc7e0f2 ideal_ids=eef9597a metric_ids=923da6cf authoritative_metric_id=923da6cf milestones_sentence=b7d9003a -->
+<!-- esoi-base: name=83d62b2b approach=6578bd92 purpose=fabb4b98 description=bb2272c7 measures_of_success=4be2de4f milestones=fdb1db12 limitations=130e7a03 application_question=f1223c73 specializes=cd5d3589 problem_ids=adc7e0f2 ideal_ids=eef9597a metric_ids=923da6cf authoritative_metric_id=923da6cf milestones_sentence=b7d9003a -->
 
 > No implementation is selected yet.
 
@@ -184,7 +184,7 @@
 
 **Limitations:** An assumption no one noticed is cited by nothing, so changing it goes unseen. A judgement made again may surprise those who acted on the earlier one.
 
-**Application question:** Which assumption might change, and which judgements rest on it?
+**Application question:** What might you come to see differently, and what rests on how you see it now?
 
 **Specializes:** evolve-without-breaking-dependents
 
@@ -205,7 +205,7 @@
 
 ### evolve-design
 
-<!-- esoi-base: name=e80f18c5 approach=9e449565 purpose=68cef465 description=6578204c measures_of_success=c9a0c63e milestones=fdb1db12 limitations=4ebc6c85 application_question=10572108 specializes=cd5d3589 problem_ids=adc7e0f2 ideal_ids=eef9597a metric_ids=923da6cf authoritative_metric_id=923da6cf milestones_sentence=aca46038 -->
+<!-- esoi-base: name=e80f18c5 approach=9e449565 purpose=68cef465 description=6578204c measures_of_success=c9a0c63e milestones=fdb1db12 limitations=4ebc6c85 application_question=52d3f2e5 specializes=cd5d3589 problem_ids=adc7e0f2 ideal_ids=eef9597a metric_ids=923da6cf authoritative_metric_id=923da6cf milestones_sentence=aca46038 -->
 
 > No implementation is selected yet.
 
@@ -227,7 +227,7 @@
 
 **Limitations:** A role that people never noticed can be learned by habit all the same, so a change that keeps every role may still disturb. Roles are named from the designs at hand, and a new kind of screen may need others.
 
-**Application question:** What have people learned to expect here, and which values and arrangements only fill that expectation?
+**Application question:** What have people learned to expect here, and what could look different without surprising them?
 
 **Specializes:** evolve-without-breaking-dependents
 
@@ -248,7 +248,7 @@
 
 ### evolve-data-model
 
-<!-- esoi-base: name=c356adff approach=e36fa883 purpose=5b1ec119 description=1c78c8d8 measures_of_success=751d1e7e milestones=fdb1db12 limitations=2d4b71ae application_question=9cbafec0 specializes=cd5d3589 problem_ids=adc7e0f2 ideal_ids=eef9597a metric_ids=923da6cf interface_name=cdfa9c25 implementations=f806ec3b selected=f806ec3b authoritative_metric_id=923da6cf milestones_sentence=98726a67 -->
+<!-- esoi-base: name=c356adff approach=e36fa883 purpose=5b1ec119 description=1c78c8d8 measures_of_success=751d1e7e milestones=fdb1db12 limitations=2d4b71ae application_question=e836b4ec specializes=cd5d3589 problem_ids=adc7e0f2 ideal_ids=eef9597a metric_ids=923da6cf interface_name=cdfa9c25 implementations=f806ec3b selected=f806ec3b authoritative_metric_id=923da6cf milestones_sentence=98726a67 -->
 
 > Chosen now: [Facts over Shapes](#evolve-data-modelfacts-over-shapes) (it is the one selected).
 
@@ -270,7 +270,7 @@
 
 **Limitations:** While both shapes are kept, every write costs twice and the two can disagree. Those who read the stored data directly are not protected. A fact that was never stored cannot be filled from the old shape.
 
-**Application question:** Which questions are asked of this data and which facts are stated to it, whatever its stored shape?
+**Application question:** What do people need to find out from this data, however it is stored?
 
 **Specializes:** evolve-without-breaking-dependents
 
@@ -341,7 +341,7 @@
 
 ### evolve-python-code
 
-<!-- esoi-base: name=7b08cd81 approach=8ba5271e purpose=530d57ae description=7749fc4b measures_of_success=57d3af92 milestones=fdb1db12 limitations=6f0c717a application_question=c4a24a19 specializes=b4c2e16c problem_ids=adc7e0f2 ideal_ids=eef9597a metric_ids=923da6cf interface_name=8270f282 implementations=a3c080f8 selected=a3c080f8 authoritative_metric_id=923da6cf milestones_sentence=391c8b94 -->
+<!-- esoi-base: name=7b08cd81 approach=8ba5271e purpose=530d57ae description=7749fc4b measures_of_success=57d3af92 milestones=fdb1db12 limitations=6f0c717a application_question=3c543f3a specializes=b4c2e16c problem_ids=adc7e0f2 ideal_ids=eef9597a metric_ids=923da6cf interface_name=8270f282 implementations=a3c080f8 selected=a3c080f8 authoritative_metric_id=923da6cf milestones_sentence=391c8b94 -->
 
 > Chosen now: [Declared Interface](#evolve-python-codedeclared-interface) (it is the one selected).
 
@@ -363,7 +363,7 @@
 
 **Limitations:** Python does not stop a caller from importing an implementation directly, so only a check can show it. The package has to be installed wherever the code runs.
 
-**Application question:** Which function or Protocol do callers use, and which implementations answer it?
+**Application question:** What does other code call here, and what behind it may change?
 
 **Specializes:** evolve-code
 
@@ -391,7 +391,7 @@
 
 ### evolve-documentation
 
-<!-- esoi-base: name=60ff635e approach=71715462 purpose=f6721c59 description=8295c119 measures_of_success=440d171a milestones=fdb1db12 limitations=e5ef7306 application_question=f1bd20fb specializes=cd5d3589 problem_ids=adc7e0f2 ideal_ids=eef9597a metric_ids=923da6cf authoritative_metric_id=923da6cf milestones_sentence=587c363a -->
+<!-- esoi-base: name=60ff635e approach=71715462 purpose=f6721c59 description=8295c119 measures_of_success=440d171a milestones=fdb1db12 limitations=e5ef7306 application_question=987629df specializes=cd5d3589 problem_ids=adc7e0f2 ideal_ids=eef9597a metric_ids=923da6cf authoritative_metric_id=923da6cf milestones_sentence=587c363a -->
 
 > No implementation is selected yet.
 
@@ -413,7 +413,7 @@
 
 **Limitations:** Links from outside cannot all be known. A generated fact is only as true as its source, and a reader who remembers the words, not the question, may still be lost.
 
-**Application question:** Which question does this answer, who points to it, and which of its facts are stated elsewhere?
+**Application question:** What does a reader come here to find out, and who sends them here?
 
 **Specializes:** evolve-without-breaking-dependents
 
@@ -434,7 +434,7 @@
 
 ### evolve-way-of-working
 
-<!-- esoi-base: name=2cef3a5f approach=8263f5b0 purpose=f6ce868e description=8f00d82e measures_of_success=0cc7b7bc milestones=fdb1db12 limitations=fc54e275 application_question=60ea1562 specializes=cd5d3589 problem_ids=adc7e0f2 ideal_ids=eef9597a metric_ids=923da6cf authoritative_metric_id=923da6cf milestones_sentence=e6c73f26 -->
+<!-- esoi-base: name=2cef3a5f approach=8263f5b0 purpose=f6ce868e description=8f00d82e measures_of_success=0cc7b7bc milestones=fdb1db12 limitations=fc54e275 application_question=77ffc702 specializes=cd5d3589 problem_ids=adc7e0f2 ideal_ids=eef9597a metric_ids=923da6cf authoritative_metric_id=923da6cf milestones_sentence=e6c73f26 -->
 
 > No implementation is selected yet.
 
@@ -456,7 +456,7 @@
 
 **Limitations:** People also depend on habits and relationships that no agreement states. A trial on a few pieces of work can miss what is rare.
 
-**Application question:** What do people hand in, what do they count on getting back, and which steps between are only how it is done today?
+**Application question:** What do people hand in here, and what do they count on getting back?
 
 **Specializes:** evolve-without-breaking-dependents
 
@@ -477,7 +477,7 @@
 
 ### evolve-research
 
-<!-- esoi-base: name=a3480a34 approach=8930f151 purpose=60f8aa7f description=e42d763c measures_of_success=466c7935 milestones=fdb1db12 limitations=6b5a72ea application_question=556ba407 specializes=cd5d3589 problem_ids=adc7e0f2 ideal_ids=eef9597a metric_ids=923da6cf authoritative_metric_id=923da6cf milestones_sentence=68a62d06 -->
+<!-- esoi-base: name=a3480a34 approach=8930f151 purpose=60f8aa7f description=e42d763c measures_of_success=466c7935 milestones=fdb1db12 limitations=6b5a72ea application_question=fb34fa47 specializes=cd5d3589 problem_ids=adc7e0f2 ideal_ids=eef9597a metric_ids=923da6cf authoritative_metric_id=923da6cf milestones_sentence=68a62d06 -->
 
 > No implementation is selected yet.
 
@@ -499,7 +499,7 @@
 
 **Limitations:** A decision taken without saying what it rests on is not reached. A new method may answer a slightly different question, and then the findings cannot replace one another.
 
-**Application question:** Which question does the finding answer, and what was decided because of it?
+**Application question:** What did you decide because of this finding?
 
 **Specializes:** evolve-without-breaking-dependents
 
@@ -605,7 +605,7 @@
 **Parameters:**
 
 - **Measure evolvability** ([measure-evolvability](../../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-evolvability))
-  - **Question:** Which change of the intent is carried through, and what is the benefit its owner counts as retained?
+  - **Question:** What is likely to change, and what must you still have afterwards?
   - **Answer:** Change: an implementation of a solution that takes up the approach is replaced. Benefit: every dependent works as before. Human input: whatever a dependent had to change or be told.
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.

@@ -10,9 +10,11 @@ Part of [Apply ESOI in AI behaviour](../README.md)
 
 **Approach:** Judge each piece of work against the behaviour a principle calls for and the failure it guards against, and measure the judge by its agreement with the author's own verdicts.
 
-**Application question:** What should judge your AI's work by ESOI's principles, in what situations, and with what examples of your own verdicts?
+**Application question:** What work of your AI would you praise, and what would you send back?
 
 **Out of scope:** The quality of work in general; only whether it acts by the principle at stake.
+
+**Inherited:** limitations from measure-by-perspective
 
 - **Problems:**
   - **[Uncalibrated judgement](SPECS.md#prob-behaviour-verdicts-uncalibrated):** A judgement that stands in for the author's own, on whether work acts by ESOI's principles, may disagree with the author in ways that are not known.

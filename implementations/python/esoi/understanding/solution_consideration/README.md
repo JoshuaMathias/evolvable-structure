@@ -10,8 +10,6 @@ Part of [Pragmatic Understanding](../README.md)
 
 **Approach:** Prepare, for each solution a matter concerns, a briefing of what that solution has specified, measured and learned, placing what decides the judgement first within the attention available, and for each new solution list the existing and the more foundational candidates in order of the similarity of their problems and then their ideals.
 
-**Application question:** How much can a briefing hold?
-
 **Out of scope:** Reaching the verdict; this solution prepares what whoever judges reads, and they decide. It's also not the choice of which solutions a matter concerns. How candidates are found and ordered is Find an applicable solution's, whose implementation the repository adopts.
 
 - **Problems:**

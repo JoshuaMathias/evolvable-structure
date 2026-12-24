@@ -107,8 +107,9 @@ def test_the_report_separates_an_approach_carried_out_in_code_from_one_only_name
     assert evolvability.carried_out(cfg, loaded).get("greet-a-person") == ["evolve-python-code"]
     evolvability.run_cli(cfg, loaded, "greet-a-person", say=lines.append)
     evolvability.run_cli(cfg, loaded, "project-structure", say=lines.append)
-    assert "[carried out in code: evolve-python-code]" in lines[0] and "[named, not carried out in code]" in lines[1]
-    assert any("Evolve a data model asks: Which questions" in line for line in lines[2:])
+    assert "[carried out in code: evolve-python-code]" in lines[0] and any("[named, not carried out in code]" in line for line in lines[1:])
+    assert lines[1] == "  stable part: greet in demo/greet.py"      # what the code answers already is shown and not asked
+    assert any("Evolve a data model asks: What do people need to find out" in line for line in lines[2:])
 
 
 def test_a_solution_that_names_one_approach_and_carries_out_another_says_so():

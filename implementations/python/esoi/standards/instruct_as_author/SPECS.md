@@ -8,7 +8,7 @@
 
 ### instruct-as-author
 
-<!-- esoi-base: name=11fbbe17 approach=0b4a2863 purpose=d1c225e7 description=649fdcce measures_of_success=6ad95df3 milestones=31d3e0b4 knowledge=1b9405fe parameters=0f8baf17 inputs=8bbbc80a outputs=387f1a30 application_question=f8334583 problem_ids=9658c47c ideal_ids=ade3d4a6 metric_ids=b0020f3b implementations=c08af839 selected=c08af839 authoritative_metric_id=b0020f3b milestones_sentence=2d995f6e -->
+<!-- esoi-base: name=11fbbe17 approach=0b4a2863 purpose=d1c225e7 description=649fdcce measures_of_success=6ad95df3 milestones=31d3e0b4 knowledge=1b9405fe parameters=0f8baf17 inputs=8bbbc80a outputs=387f1a30 application_question=1b3708e3 problem_ids=9658c47c ideal_ids=ade3d4a6 metric_ids=b0020f3b implementations=c08af839 selected=c08af839 authoritative_metric_id=b0020f3b milestones_sentence=2d995f6e -->
 
 > Chosen now: [The Author's SKILL.md](#instruct-as-authorauthors-skill-file) (it is the one selected).
 
@@ -35,7 +35,7 @@
 
 **Outputs:** instruction (SKILL.md)
 
-**Application question:** Who applies the instructions, an AI or a person?
+**Application question:** Who will be following the instructions?
 
 **Problem ids:**
 - [prob-intent-lost-between-person-and-code](../../SPECS.md#prob-intent-lost-between-person-and-code) (Intent lost in translation)
@@ -87,7 +87,7 @@
 
 ### Metric for Instruct as the author
 
-<!-- esoi-base: cascading_conditionals=750b66bd formula=20e8c6a2 expiration=3fddad79 solution_ids=bcc1d563 measuring_solution_ids=41a3f478 parent_metric_ids=954550da cascading_conditionals_instruction=0d11bedb cascading_conditionals_pass=55c16940 cascading_conditionals_when=10b6f63c -->
+<!-- esoi-base: cascading_conditionals=750b66bd formula=20e8c6a2 expiration=3fddad79 solution_ids=bcc1d563 measuring_solution_ids=41a3f478 parent_metric_ids=954550da cascading_conditionals_instruction=0d11bedb cascading_conditionals_pass=55c16940 cascading_conditionals_when=10b6f63c parameters=9670695c -->
 
 **Metric id:** metric-instruct-as-author · **Measures:** [instruct-as-author](#instruct-as-author)
 
@@ -125,6 +125,12 @@
 
 **Parent metric ids:**
 - [metric-adoption-effort](../../SPECS.md#metric-for-apply-the-framework)
+
+**Parameters:**
+
+- **Measure intent fidelity** ([measure-intent-fidelity](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity))
+  - **Question:** What do others decide for you, and when have they decided it the way you would?
+  - **Answer:** Delegated decisions: what an AI or a person decides from the instructions alone. Same decision: the decision the author would make. Perspective: the author.
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 

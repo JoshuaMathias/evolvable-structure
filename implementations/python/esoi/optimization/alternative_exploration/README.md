@@ -10,7 +10,7 @@ Part of [Pragmatic Optimization](../README.md)
 
 **Approach:** Seek alternatives systematically across diverse perspectives, specify each as an idea to be rated before it is built, and continue only while another alternative is likely to gain more than delaying the decision costs.
 
-**Application question:** Whose points of view should alternatives come from, and how small may the likely gain of one more be before you stop?
+**Application question:** Whose points of view do you want ideas from?
 
 **Out of scope:** Exploration for its own sake: an alternative that could not serve the solution's purpose is not sought, however novel, and neither is a further alternative once deciding is worth more than seeking.
 
@@ -20,7 +20,7 @@ Part of [Pragmatic Optimization](../README.md)
 - **Ideals:**
   - **[Humble selection](../SPECS.md#ideal-metric-chosen-defaults):** No one knows beforehand which implementation is best, or from which perspective a better one will come. The metric that a solution's intent owner chose determines the best among those compared. Even then the metric is a limited approximation of the intent, so it stays open to improvement as the alternatives do. Familiarity, authorship and effort already spent do not make an implementation better.
 - **Uses:** [Evolve a way of working](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working)
-- **Used by:** [Optimize intent](../../README.md)
+- **Used by:** [Write the implementations](../../ui/the_steps/write_the_implementations/README.md), [Optimize intent](../../README.md)
 - **Entry call:** `esoi admit SOLUTION NAME --why TEXT`
 - **Selected implementation:** **[Perspectives Taken in Turn](SPECS.md#alternative-explorationperspectives-in-turn):** A set of perspectives chosen for their difference (other fields that solve a like problem, other methods, those who depend on the solution, those who would choose differently) is taken up one at a time, and from each an alternative is proposed and specified as an idea.
 - **Metric:** **[Measure exploration yield](SPECS.md#metric-for-explore-alternatives):** Ensures the effort spent exploring brings a solution promising alternatives that its contributors had not considered.

@@ -10,7 +10,7 @@ Part of [ESOI Runtime](../README.md)
 
 **Approach:** Keep each output under the implementation version, inputs and parameters that produced it, and recompute it when any of these changes.
 
-**Application question:** May this solution's outputs be reused, and for how long?
+**Application question:** How long does an answer stay good here?
 
 **Out of scope:** Judging whether an output is correct.
 
@@ -27,7 +27,9 @@ Part of [ESOI Runtime](../README.md)
   - **Formula:** [(scripted-check, 0.5), (resource-metering, 0.5)]
   - **Measured by:**
     - **[Check promises with scripts](../../optimization/measurement_harness/scripted_check/README.md):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+      - **Parameters:** Promises: no kept output is returned after the implementation that produced it changed, and a kept output equals a fresh run.
     - **[Meter case resources](../../optimization/measurement_harness/resource_metering/README.md):** Keep every case within the time and money a person will accept, so readers can trust a measurement's cost was checked.
+      - **Parameters:** Time bound: the seconds of a fresh run of the same case. Cost bound: the dollars of a fresh run of the same case.
 - Implemented by: [`implementations/python/esoi/runtime/reuse_outputs/interface.py`](interface.py), [`implementations/python/esoi/runtime/reuse_outputs/reuse.py`](reuse.py)
 
 ### Top implementations of Reuse unchanged outputs

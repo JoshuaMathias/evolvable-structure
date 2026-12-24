@@ -10,7 +10,7 @@ Part of [Structure Tools](../README.md)
 
 **Approach:** Refer to each solution an intent builds on at the intent that defines it, distinguish what is adopted, specialized and the intent's own, and report every reference that fails to resolve and every adopted solution that is restated.
 
-**Application question:** What libraries does your intent build on, and where is each found?
+**Application question:** What have others already worked out that you want to build on?
 
 **Out of scope:** The judgement that two solutions are the same; the intent owner makes it. It's also not the reuse of what is built or of its measured results, nor the verifying that what an intent built still works with a solution it depends on.
 

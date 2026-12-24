@@ -1,2 +1,2 @@
-metric_id,cascading_conditionals,formula,switching_tier,expiration,purpose,solution_ids,measuring_solution_ids,command,human_written_fields
-metric-period-goals-met-on-time,one-quest [sample=sample:1 | real=yes | tier=3],"[(measure-success-share.share, 1)]",,,Period goals met on time,plan-toward-a-milestone-in-periods,measure-success-share,,
+metric_id,cascading_conditionals,formula,switching_tier,expiration,purpose,solution_ids,measuring_solution_ids,command,human_written_fields,parameters
+metric-period-goals-met-on-time,one-quest [sample=sample:1 | real=yes | tier=3],"[(measure-success-share.share, 1)]",,,Period goals met on time,plan-toward-a-milestone-in-periods,measure-success-share,,,"{""measure-success-share"": ""Right outcome: a goal of a period is met by the end of that period. Period: the period planned in. Perspective: the person whose goal it is.""}"

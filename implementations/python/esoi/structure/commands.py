@@ -449,13 +449,14 @@ def intent_tree_problems(config) -> list:
     from esoi.structure.intent_registry import intents, registry
     from esoi.structure.intent_registry.template_sync import template
     from esoi.structure.intent_registry.specs import check_specs, check_headers, tables_of
+    from esoi.understanding.solution_consideration.knowledge import archived_ids
     loaded, tpl = registry.load(config), template.load_for(config)
     tree = tables_of(loaded)
     every = {e: {r.get(k, "") for r in tree[e]} - {""} for e, k in
              {"problem": "problem_id", "ideal": "ideal_id", "solution": "solution_id",
               "implementation": "implementation_id", "metric": "metric_id"}.items()}
     problems = [line for _, folder in intents.folders(config) for line in check_headers(folder, tpl, approved=config.approved_fields, metric_command=config.metric_command)]
-    problems += check_specs(config.structure, tpl, overall=every, tables=tree, retired={"overall_solution_ids"}, scope="the intent tree",
+    problems += check_specs(config.structure, tpl, set(archived_ids(config)), overall=every, tables=tree, retired={"overall_solution_ids"}, scope="the intent tree",
                              operator_types=config.operator_types, approved=config.approved_fields, metric_command=config.metric_command,
                              applied=loaded.applied)
     return problems

@@ -9,7 +9,8 @@ of ``[adopts.<library>]`` and the installed package (``@esoi/<id>``). A project 
 Naming an approach changes nothing by itself. An approach that is a function (its ``interface_name``) is carried out where the solution's code uses that
 function, which is read from the code: ``@solution("id")`` on the interface for code, a call of ``evolve_data_model`` for stored data. So the list says for each
 solution whether an approach is carried out in code or only named, and a solution made of several materials can carry out several. For one that is only named,
-``esoi evolvability ID`` puts the approach's questions.
+``esoi evolvability ID`` puts the approach's questions. For one whose Python code declares its interface it shows the answers instead, which
+the code already gives (``answers_in_code``): nobody writes them.
 
 This is tracked and never required: ``esoi evolvability`` lists it, ``esoi check`` counts it in one information line, and nothing fails. Standard library only.
 """
@@ -18,7 +19,7 @@ from __future__ import annotations
 import ast
 import json
 from dataclasses import dataclass
-from typing import Callable, Dict, List, Mapping, Optional, Tuple, Union
+from typing import Callable, Dict, Iterator, List, Mapping, Optional, Tuple, Union
 
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.parsed_source import decorator_calls, first_string, nodes_of, tree_of
@@ -114,6 +115,32 @@ def traces(config: Config, registry: Registry) -> List[Trace]:
     return [trace(libraries, rows, sid) for sid in rows if sid]
 
 
+def code_of(config: Config) -> Iterator[Tuple[str, ast.Module]]:
+    """The project's Python files that are not tests, each with its path from the root."""
+    for path in sorted(p for folder in config.python_path or ["."] for p in (config.root / folder).rglob("*.py") if not set(p.parts) & {"tests", "vendor", ".git", ".venv"}):
+        tree = tree_of(path)
+        if tree is not None:
+            yield path.relative_to(config.root).as_posix() if path.is_relative_to(config.root) else "", tree
+
+
+def answers_in_code(config: Config, registry: Registry, solution_id: str) -> Dict[str, str]:
+    """What the code answers to the approach for Python, by parameter of the root approach, for a solution whose interface is declared with ``@solution``. It is read each time and written nowhere."""
+    stable, ways = "", []   # type: str, List[str]
+    for relative, tree in code_of(config):
+        for node in nodes_of(tree):
+            if isinstance(node, (ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
+                if any(first_string(call) == solution_id for call in decorator_calls(node, "solution")):
+                    stable = stable or f"{node.name} in {relative}"
+                ways += [str(call.args[1].value) for call in decorator_calls(node, "implementation")
+                         if first_string(call) == solution_id and len(call.args) > 1 and isinstance(call.args[1], ast.Constant)]
+    if not stable:
+        return {}
+    command = next((str(m.get("command") or "").strip() for m in registry.metrics if solution_id in ids(str(m.get("solution_ids") or "")) and str(m.get("command") or "").strip()), "")
+    return {"stable_part": stable, "changeable_part": ", ".join(dict.fromkeys(ways)) or "no implementation is declared yet", "binding": f"calls of {stable.split(' in ')[0]}, which runs the implementation selected",
+            "change_path": "a rival is declared beside the one in use, measured, and selected once the metric shows it better",
+            "evidence": command or "none yet: the solution's metric has no command"}
+
+
 def carried_out(config: Config, registry: Registry) -> Dict[str, List[str]]:
     """``{solution id: [approach ids]}`` for each approach a solution's own code carries out by using the approach's function."""
     functions = {row["interface_name"].strip(): row["solution_id"] for row in approaches(Libraries(config)) if (row.get("interface_name") or "").strip()}
@@ -124,11 +151,7 @@ def carried_out(config: Config, registry: Registry) -> Dict[str, List[str]]:
         if approach != solution_id and approach not in out.setdefault(solution_id, []):
             out[solution_id].append(approach)
 
-    for path in sorted(p for folder in config.python_path or ["."] for p in (config.root / folder).rglob("*.py") if not set(p.parts) & {"tests", "vendor", ".git", ".venv"}):
-        tree = tree_of(path)
-        if tree is None:
-            continue
-        relative = path.relative_to(config.root).as_posix() if path.is_relative_to(config.root) else ""
+    for relative, tree in code_of(config):
         for node in nodes_of(tree):
             if isinstance(node, (ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
                 for call in decorator_calls(node, *decorators):
@@ -215,7 +238,7 @@ def run_cli(config: Config, registry: Registry, solution_id: str = "", as_json: 
     for t in (t for t in found if t.reached or solution_id):
         say(" -> ".join((t.solution_id,) + t.links) + standing(t, built.get(t.solution_id, []), general))
     if solution_id:
-        for line in questions(config, found[0]) if not built.get(solution_id) else []:
+        for line in questions(config, found[0]) if not built.get(solution_id) else [f"  {name.replace('_', ' ')}: {said}" for name, said in answers_in_code(config, registry, solution_id).items()]:
             say(line)
         return 0
     rest = [t for t in found if not t.reached]

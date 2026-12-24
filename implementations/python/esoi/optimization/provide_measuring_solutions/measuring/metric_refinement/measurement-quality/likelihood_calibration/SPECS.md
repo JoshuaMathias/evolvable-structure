@@ -101,11 +101,9 @@
 
 ### likelihood-calibration
 
-<!-- esoi-base: name=14299b97 approach=53eaea15 purpose=19e5f52b description=0b90d69a out_of_scope=a6b336b8 measures_of_success=951c4cd4 milestones=204f4c43 knowledge=a4d9c9d0 parameters=35cfcaed inputs=3f7dd4bc outputs=99929678 application_question=d6e8c005 specializes=585c7005 problem_ids=511123ad ideal_ids=fe66f66c metric_ids=60f64720 interface_name=c6f1858c implementations=cd4111f8 selected=9dda9f3b parent_problem_ids=ddb7fa8e authoritative_metric_id=60f64720 -->
+<!-- esoi-base: name=14299b97 approach=53eaea15 purpose=19e5f52b description=0b90d69a out_of_scope=a6b336b8 measures_of_success=951c4cd4 milestones=204f4c43 knowledge=a4d9c9d0 parameters=35cfcaed inputs=3f7dd4bc outputs=99929678 application_question=d6e8c005 problem_ids=511123ad ideal_ids=fe66f66c metric_ids=60f64720 interface_name=c6f1858c implementations=cd4111f8 selected=9dda9f3b parent_problem_ids=ddb7fa8e authoritative_metric_id=60f64720 -->
 
 > Chosen now: [Stated Prior, Updated on Evidence](#likelihood-calibrationprior-and-update) (it is the one selected).
-
-> Inherited, and not written here: limitations from measure-by-perspective.
 
 **Name:** Calibrate likelihoods
 
@@ -135,8 +133,6 @@
 
 **Application question:** How will you know, later, whether the solution actually fulfilled its role?
 
-**Specializes:** measure-by-perspective
-
 **Problem ids:**
 - [prob-result-not-a-likelihood](#prob-result-not-a-likelihood) (Results that are not likelihoods)
 
@@ -162,11 +158,11 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Effects, Usage notes, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Effects, Usage notes, Specializes, Parent ideal ids, Governs metric ids.
 
 ### measure-likelihood-calibration
 
-<!-- esoi-base: name=f479a0e5 approach=1be7ea91 purpose=225d3823 description=a276e4eb measures_of_success=7c4ab93d milestones=e643c3dd limitations=e8950b9b parameters=a916da1e application_question=68b677ec specializes=585c7005 milestones_sentence=2274610b -->
+<!-- esoi-base: name=f479a0e5 approach=1be7ea91 purpose=225d3823 description=a276e4eb measures_of_success=7c4ab93d milestones=e643c3dd limitations=e8950b9b parameters=a916da1e application_question=bda79cc1 specializes=585c7005 milestones_sentence=2274610b -->
 
 > No implementation is selected yet.
 
@@ -194,7 +190,7 @@
 
 **Parameters:** outcome (what shows, later, that the solution fulfilled its role), outcome_count (how many outcomes are recorded beside the results), perspective (from which it is applied, written kind or kind:name; automated by default), holder (who applies it, ai, human or code, each optionally with a name; code by default)
 
-**Application question:** Which outcome shows, later, that the solution fulfilled its role, and how many outcomes are recorded beside the results?
+**Application question:** What shows, later, that it really did its job?
 
 **Specializes:** measure-by-perspective
 
@@ -204,7 +200,7 @@
 
 ### outcome-observation
 
-<!-- esoi-base: name=57c4d212 approach=f4cf95f4 purpose=bfa49b72 description=7f0b8d35 out_of_scope=6db0691e measures_of_success=71f7f270 milestones=df8369bd limitations=65fae254 knowledge=ec353d7d parameters=86715cbd inputs=e8a42a2d outputs=8d5945e0 application_question=e15d1af6 problem_ids=511123ad ideal_ids=fe66f66c metric_ids=3fe819ba implementations=d14c45b5 authoritative_metric_id=3fe819ba -->
+<!-- esoi-base: name=57c4d212 approach=f4cf95f4 purpose=bfa49b72 description=7f0b8d35 out_of_scope=6db0691e measures_of_success=71f7f270 milestones=df8369bd limitations=65fae254 knowledge=ec353d7d parameters=86715cbd inputs=e8a42a2d outputs=8d5945e0 application_question=2dec5223 problem_ids=511123ad ideal_ids=fe66f66c metric_ids=3fe819ba implementations=d14c45b5 authoritative_metric_id=3fe819ba -->
 
 > Chosen now: [Later Actions Linked to Each Result](#outcome-observationlinked-actions) (it is the one selected).
 
@@ -233,7 +229,7 @@
 
 **Outputs:** outcome_class (Per result, whether the person kept it, edited it, undid it or asked again), share_replaced (For an edit, the share of the result removed or replaced, counted in the Edit unit, from 0 to 1. Higher means more of the result changed, which is worse), amount_added (For an edit, how much was added, counted in the Edit unit. It is a plain count, not a score from 0 to 1)
 
-**Application question:** Which later actions of a person show that a result served them?
+**Application question:** What do people do afterwards when a result served them?
 
 **Problem ids:**
 - [prob-result-not-a-likelihood](#prob-result-not-a-likelihood) (Results that are not likelihoods)
@@ -350,15 +346,15 @@
 
 ### Metric for Observe outcomes of results
 
-<!-- esoi-base: purpose=c418932b cascading_conditionals=275d6f14 formula=136ba1f4 solution_ids=60f0b309 measuring_solution_ids=2b88aaea parameters=51b3ccea parent_metric_ids=15b06dda cascading_conditionals_instruction=276bd423 -->
+<!-- esoi-base: purpose=c418932b cascading_conditionals=275d6f14 formula=acf0d50a solution_ids=60f0b309 measuring_solution_ids=4cab97d8 parameters=d8cfa67c parent_metric_ids=15b06dda cascading_conditionals_instruction=276bd423 -->
 
 **Metric id:** metric-outcome-observation · **Measures:** [outcome-observation](#outcome-observation)
 
-**Formula:** [(measure-measurement-quality, 1)]
+**Formula:** [(measure-rating, 1)]
 
 > **Measured by:**
 >
-> - **Measure measurement quality** ([measure-measurement-quality](../measure_measurement_quality/SPECS.md#measure-measurement-quality)): Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
+> - **Rate a measure's specification** ([measure-rating](../measure_rating/SPECS.md#measure-rating)): Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
 
 **Purpose:** Per method: a level and reason for validity, reliability and economy on the measurement-quality scale; the weighted number and whether it passes.
 
@@ -372,13 +368,13 @@
 - [outcome-observation](#outcome-observation) (Observe outcomes of results)
 
 **Measuring solution ids:**
-- [measure-measurement-quality](../measure_measurement_quality/SPECS.md#measure-measurement-quality) (Measure measurement quality)
+- [measure-rating](../measure_rating/SPECS.md#measure-rating) (Rate a measure's specification)
 
 **Parameters:**
 
-- **Measure measurement quality** ([measure-measurement-quality](../measure_measurement_quality/SPECS.md#measure-measurement-quality))
-  - **Question:** Which measure is being rated?
-  - **Answer:** object: the Outcome observation method as specified
+- **Rate a measure's specification** ([measure-rating](../measure_rating/SPECS.md#measure-rating))
+  - **Question:** What measure do you rely on, and what is it meant to measure?
+  - **Answer:** Measure: the Outcome observation method as specified. Intended measurement: whether a result served the person it was for. Scale: measurement-quality. Rater: whoever wrote it, then someone who did not. Holder: ai or human.
 
 **Parent metric ids:**
 - [metric-measurement-quality](../measure_rating/SPECS.md#metric-for-rate-a-measures-specification)

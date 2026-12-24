@@ -24,6 +24,7 @@ Part of [intent_registry](../README.md)
   - **Formula:** [(measure-success-share, 1)]
   - **Measured by:**
     - **[Measure the share of tries that turned out right](../../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+      - **Parameters:** Right outcome: a person has looked at the case; how many of those they changed is shown beside it. Holder: code.
 - Implemented by: [`implementations/python/esoi/structure/intent_registry/label_cases/labels.py`](labels.py)
 
 ### Top implementations of Label cases

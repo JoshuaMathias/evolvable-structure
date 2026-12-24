@@ -10,9 +10,11 @@ Part of [Structure Tools](../README.md)
 
 **Approach:** Measure how well a structure divides its work as one number, by qualities and weights fixed beforehand, and name where the division is worst.
 
-**Application question:** What structure should be measured for how well it divides its work, and should its history of changes be read too?
+**Application question:** What part of your work has become hard to change?
 
 **Out of scope:** Whether any one part does its work correctly, and whether a solution's purpose is worth having. It's also not a rule that stops a change: the number informs those who decide.
+
+**Inherited:** limitations from measure-by-perspective
 
 - **Problems:**
   - **[Scope and modularity drift](SPECS.md#prob-scope-and-modularity-drift):** A structure that was divided well when it was made loses its shape as it is added to: parts take on more than one purpose, grow beyond what can be understood whole, repeat each other, and come to depend on one another's insides.

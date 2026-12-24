@@ -118,7 +118,7 @@
 
 ### import-existing-material:paragraphs-as-knowledge
 
-<!-- esoi-base: name=db11e1a3 description=623a9465 advantages=1e17554f disadvantages=6f0ca848 artifacts=9d07c482 solution_id=f7f41436 uses_solution_ids=5048992d -->
+<!-- esoi-base: name=db11e1a3 description=623a9465 advantages=1e17554f disadvantages=6f0ca848 artifacts=9d07c482 solution_id=f7f41436 uses_solution_ids=b4c2e16c -->
 
 **Name:** Paragraphs as knowledge
 
@@ -134,13 +134,13 @@
 **Solution id:** [import-existing-material](#import-existing-material) (Import existing material)
 
 **Uses solution ids:**
-- [evolve-way-of-working](../../provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working) (Evolve a way of working)
+- [evolve-code](../../provide_evolvable_approaches/evolvability/SPECS.md#evolve-code) (Evolve code)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
 ### retrofit-an-existing-project:one-component-per-folder
 
-<!-- esoi-base: name=e43f582b description=36cf67cc advantages=30406bf3 disadvantages=ba2bddad artifacts=9d07c482 solution_id=94955012 uses_solution_ids=5048992d -->
+<!-- esoi-base: name=e43f582b description=36cf67cc advantages=30406bf3 disadvantages=ba2bddad artifacts=9d07c482 solution_id=94955012 uses_solution_ids=b4c2e16c -->
 
 **Name:** One component per folder
 
@@ -156,7 +156,7 @@
 **Solution id:** [retrofit-an-existing-project](#retrofit-an-existing-project) (Retrofit an existing project)
 
 **Uses solution ids:**
-- [evolve-way-of-working](../../provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working) (Evolve a way of working)
+- [evolve-code](../../provide_evolvable_approaches/evolvability/SPECS.md#evolve-code) (Evolve code)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
@@ -164,7 +164,7 @@
 
 ### Metric for Import existing material
 
-<!-- esoi-base: purpose=4cac1d7b cascading_conditionals=4c72a453 formula=731bf5b1 expiration=fd3abcb9 solution_ids=f7f41436 measuring_solution_ids=8e9649c6 cascading_conditionals_instruction=e3d00057 -->
+<!-- esoi-base: purpose=4cac1d7b cascading_conditionals=4c72a453 formula=731bf5b1 expiration=fd3abcb9 solution_ids=f7f41436 measuring_solution_ids=8e9649c6 parameters=c1eabcc3 cascading_conditionals_instruction=e3d00057 -->
 
 **Metric id:** metric-import-existing-material · **Measures:** [import-existing-material](#import-existing-material)
 
@@ -192,13 +192,19 @@
 **Measuring solution ids:**
 - [measure-adoption-effort](../../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-adoption-effort) (Measure application effort)
 
+**Parameters:**
+
+- **Measure application effort** ([measure-adoption-effort](../../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-adoption-effort))
+  - **Question:** What would you try it on first, and what might you change about that later?
+  - **Answer:** Followed intent: a first set of one-liners from a document the owner has. Later change: one line of the set reworded. Baseline: writing the same lines without the document.
+
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Parameters, Command, Parent metric ids, Run policy ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Command, Parent metric ids, Run policy ids.
 
 ### Metric for Retrofit an existing project
 
-<!-- esoi-base: purpose=d4d18e9d cascading_conditionals=4c72a453 formula=731bf5b1 expiration=fd3abcb9 solution_ids=94955012 measuring_solution_ids=8e9649c6 cascading_conditionals_instruction=e3d00057 -->
+<!-- esoi-base: purpose=d4d18e9d cascading_conditionals=4c72a453 formula=731bf5b1 expiration=fd3abcb9 solution_ids=94955012 measuring_solution_ids=8e9649c6 parameters=e26d3dc4 cascading_conditionals_instruction=e3d00057 -->
 
 **Metric id:** metric-retrofit-an-existing-project · **Measures:** [retrofit-an-existing-project](#retrofit-an-existing-project)
 
@@ -226,6 +232,12 @@
 **Measuring solution ids:**
 - [measure-adoption-effort](../../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-adoption-effort) (Measure application effort)
 
+**Parameters:**
+
+- **Measure application effort** ([measure-adoption-effort](../../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-adoption-effort))
+  - **Question:** What would you try it on first, and what might you change about that later?
+  - **Answer:** Followed intent: a built project, until every file has an owning component and there is a first intent. Later change: a file added afterwards. Baseline: doing the same by hand.
+
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Parameters, Command, Parent metric ids, Run policy ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Command, Parent metric ids, Run policy ids.

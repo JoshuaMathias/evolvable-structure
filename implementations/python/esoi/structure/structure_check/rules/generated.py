@@ -16,6 +16,7 @@ from esoi.structure.intent_registry import intents
 from esoi.understanding.readable_specs.interface import readme_pages
 from esoi.structure.intent_registry.specs import check_headers, check_specs, is_one_line, overall_ids, tables_of
 from esoi.structure.structure_check.rules.base import Context, RuleGroup
+from esoi.understanding.solution_consideration.knowledge import archived_ids
 
 TRACKER_DUPLICATE_HINT = {
     "implementations": "two implementations of one solution get the same specification id; give their paths or names "
@@ -111,7 +112,7 @@ def intent_spec_problems(ctx: Context, pending: set, adopted: set) -> List[str]:
                                                             approved=config.approved_fields, metric_command=config.metric_command)]
     every = {entity: {r.get(key, "") for r in tree[entity]} - {""} for entity, key in KEYS.items()}
     return bad + [f"S26 {line}" for line in check_specs(
-        config.structure, ctx.template, pending, overall=every, tables=tree, retired={"overall_solution_ids"}, scope="the intent tree",
+        config.structure, ctx.template, pending | set(archived_ids(config)), overall=every, tables=tree, retired={"overall_solution_ids"}, scope="the intent tree",
         require_parent=bool(config.option("S26", "require_parent", False)), operator_types=config.operator_types, approved=config.approved_fields, metric_command=config.metric_command, adopted=adopted,
         applied=ctx.registry.applied)]
 

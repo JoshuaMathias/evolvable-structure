@@ -91,7 +91,7 @@
 
 ### intent-registry
 
-<!-- esoi-base: name=a4ec719f approach=ef1b680e purpose=0a35a751 description=a6b7cb01 out_of_scope=d465f61e measures_of_success=09d9ed0a milestones=02d2f765 knowledge=e39650d1 tags=2cb0e73a parameters=8b3ff609 inputs=d67dea8a outputs=3f950f0c effects=287afa53 usage_notes=c00d6536 application_question=a3743cb0 problem_ids=3e2c385b ideal_ids=a7085812 metric_ids=afbdf2e0 interface_name=e4b76294 implementations=3524bbdb selected=5c2cfa6e authoritative_metric_id=6d4135ee ideal_ids_limitations=10647df9 metric_ids_limitations=2b5d54de milestones_sentence=0582a4fc -->
+<!-- esoi-base: name=a4ec719f approach=ef1b680e purpose=0a35a751 description=a6b7cb01 out_of_scope=d465f61e measures_of_success=09d9ed0a milestones=02d2f765 knowledge=e39650d1 tags=2cb0e73a parameters=8b3ff609 inputs=d67dea8a outputs=3f950f0c effects=287afa53 usage_notes=c00d6536 application_question=be13a064 problem_ids=3e2c385b ideal_ids=a7085812 metric_ids=afbdf2e0 interface_name=e4b76294 implementations=3524bbdb selected=5c2cfa6e authoritative_metric_id=6d4135ee ideal_ids_limitations=10647df9 metric_ids_limitations=2b5d54de milestones_sentence=0582a4fc -->
 
 > Chosen now: [Specifications beside What Is Built](#intent-registrybeside_code) (it is the one selected and it leads the metric, 23 of 50 cases).
 
@@ -139,7 +139,7 @@
 
 **Usage notes:** Keep each specification beside what it specifies, and change it through the registry so its connections stay whole.
 
-**Application question:** Where do you want your intent's specifications kept?
+**Application question:** Where do you want what you decide here to be kept?
 
 **Problem ids:**
 - [prob-intent-lost-between-person-and-code](../../SPECS.md#prob-intent-lost-between-person-and-code) (Intent lost in translation)
@@ -175,7 +175,7 @@
 
 ### evaluate-a-condition
 
-<!-- esoi-base: name=734c2368 approach=e0738926 purpose=7dc643ec description=da889677 out_of_scope=f6280765 measures_of_success=f65f3fa5 milestones=889025bc parameters=294eb115 inputs=083ef848 outputs=01c7685d effects=2df657a8 application_question=638dcd21 problem_ids=b0f89d35 ideal_ids=6170bc12 metric_ids=d3d4b1c6 implementations=1a501a19 authoritative_metric_id=d3d4b1c6 milestones_sentence=ea748ad0 -->
+<!-- esoi-base: name=734c2368 approach=e0738926 purpose=7dc643ec description=da889677 out_of_scope=f6280765 measures_of_success=f65f3fa5 milestones=889025bc parameters=294eb115 inputs=083ef848 outputs=01c7685d effects=2df657a8 problem_ids=b0f89d35 ideal_ids=6170bc12 metric_ids=d3d4b1c6 implementations=1a501a19 authoritative_metric_id=d3d4b1c6 milestones_sentence=ea748ad0 -->
 
 > Chosen now: [Allowlisted Python expression](#evaluate-a-conditionallowlisted-python-expression) (it is the one selected).
 
@@ -210,8 +210,6 @@
 
 **Effects:** None: it writes nothing.
 
-**Application question:** How long may a condition take, how long may its text be, and what may it use?
-
 **Problem ids:**
 - [prob-change-reach-unknown](../SPECS.md#prob-change-reach-unknown) (Reach of a change unknown)
 - [prob-work-does-not-last](../../SPECS.md#prob-work-does-not-last) (Short-lived work)
@@ -229,7 +227,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Usage notes, Specializes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Usage notes, Application question, Specializes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
@@ -322,7 +320,7 @@
 
 ### evaluate-a-condition:allowlisted-python-expression
 
-<!-- esoi-base: name=503e048d description=6ce71ebb advantages=20cc6f51 disadvantages=179ee238 artifacts=f0ae44b7 solution_id=15909672 uses_solution_ids=06474cab -->
+<!-- esoi-base: name=503e048d description=6ce71ebb advantages=20cc6f51 disadvantages=179ee238 artifacts=f0ae44b7 solution_id=15909672 uses_solution_ids=b4c2e16c -->
 
 **Name:** Allowlisted Python expression
 
@@ -338,7 +336,7 @@
 **Solution id:** [evaluate-a-condition](#evaluate-a-condition) (Evaluate a condition)
 
 **Uses solution ids:**
-- [evolve-python-code](../provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) (Evolve Python code)
+- [evolve-code](../provide_evolvable_approaches/evolvability/SPECS.md#evolve-code) (Evolve code)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
@@ -379,7 +377,7 @@
 **Parameters:**
 
 - **Measure implementations on real cases** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness))
-  - **Question:** Which kinds of case does your solution meet in real use, which of them must never fail, and how will you know the right outcome of each?
+  - **Question:** What does your solution meet in real use, what must never go wrong there, and how do you know it went right?
   - **Answer:** Cases: sample networks of an intent's specifications, each whole or holding exactly one known gap. Pass rule: a network passes when exactly the gap present is reported, and a whole network is reported as whole. Ensures: Ensures a gap in the network an intent registry holds is reported, and a whole network is reported as whole. Limits: It sees that a field is answered and a connection held, not that either is right. A connection that should exist and was never made is not seen. The sample networks hold only the gaps foreseen.
 
 **Command:** esoi run record_intent --impl live_checker
@@ -440,7 +438,7 @@
 **Parameters:**
 
 - **Measure implementations on real cases** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness))
-  - **Question:** Which kinds of case does your solution meet in real use, which of them must never fail, and how will you know the right outcome of each?
+  - **Question:** What does your solution meet in real use, what must never go wrong there, and how do you know it went right?
   - **Answer:** Cases: an intent's solutions with the two places a person starts from, what is built and the intent's entry, and the number of steps allowed. Pass rule: a solution passes when its specification is found within the steps allowed from both starts and is kept in one place only; arrangements compete on the share passed. Ensures: Ensures anyone working on a part of an intent reaches the specification of that part, and from any specification reaches what fulfills it. Limits: At the offline tier it reads only what an arrangement shows, so whether a person finds a specification sooner, and whether they can tell whose words it holds, are seen only in the tiers where readers look. A specification can be reached and still be wrong.
 
 **Command:** esoi run navigable_specs --impl beside_code; esoi run navigable_specs --impl esoi_folder
@@ -457,7 +455,7 @@
 
 ### Metric for Evaluate a condition
 
-<!-- esoi-base: purpose=e25cd3a5 cascading_conditionals=4d86e4a7 formula=740fdc59 expiration=1509b020 solution_ids=15909672 measuring_solution_ids=f9028ead cascading_conditionals_instruction=46f98034 -->
+<!-- esoi-base: purpose=e25cd3a5 cascading_conditionals=4d86e4a7 formula=740fdc59 expiration=1509b020 solution_ids=15909672 measuring_solution_ids=f9028ead parameters=b9efeb18 cascading_conditionals_instruction=46f98034 -->
 
 **Metric id:** metric-evaluate-a-condition · **Measures:** [evaluate-a-condition](#evaluate-a-condition)
 
@@ -485,6 +483,12 @@
 **Measuring solution ids:**
 - [measure-success-share](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share) (Measure the share of tries that turned out right)
 
+**Parameters:**
+
+- **Measure the share of tries that turned out right** ([measure-success-share](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share))
+  - **Question:** What counts as a try, and what makes one turn out right?
+  - **Answer:** Right outcome: the expression is evaluated as a person expects, or is refused unrun when it is unsafe. Holder: code.
+
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Parameters, Command, Parent metric ids, Run policy ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Command, Parent metric ids, Run policy ids.

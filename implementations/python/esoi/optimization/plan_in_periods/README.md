@@ -10,7 +10,7 @@ Part of [Pragmatic Optimization](../README.md)
 
 **Approach:** Divide the distance from today's readings to the milestone into goals for shorter periods, each a condition on the same outputs and due within the milestone's target time.
 
-**Application question:** In which periods should the milestone be planned, and how should the distance be divided?
+**Application question:** What stretches of time do you plan in?
 
 **Out of scope:** Choosing the milestone or its target time, which are the solution's priorities; the actions taken to meet a goal, which are applications of solutions.
 
@@ -25,6 +25,7 @@ Part of [Pragmatic Optimization](../README.md)
   - **Formula:** [(measure-success-share.share, 1)]
   - **Measured by:**
     - **[Measure the share of tries that turned out right](../provide_measuring_solutions/measuring/SPECS.md#measure-success-share):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+      - **Parameters:** Right outcome: a goal of a period is met by the end of that period. Period: the period planned in. Perspective: the person whose goal it is.
 - Implemented by: [`implementations/python/evaluation/components/plan_toward_a_milestone_in_periods/cases.csv`](../../../evaluation/components/plan_toward_a_milestone_in_periods/cases.csv)
 
 ### Top implementations of Plan toward a milestone in periods

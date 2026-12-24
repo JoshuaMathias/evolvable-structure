@@ -8,7 +8,7 @@
 
 ### pairwise-preference
 
-<!-- esoi-base: name=17fdfd37 approach=6675c37f purpose=13e5f290 description=ad30e376 out_of_scope=681b2444 measures_of_success=80f82362 milestones=ce29fc61 limitations=22dcf575 knowledge=543e0c65 parameters=bd262f7b inputs=52d2726a outputs=c11cfaf2 application_question=a7237010 specializes=585c7005 problem_ids=4ac3ed85 ideal_ids=d27fc6ad metric_ids=06fa84db implementations=9a4f51e4 authoritative_metric_id=06fa84db -->
+<!-- esoi-base: name=17fdfd37 approach=6675c37f purpose=13e5f290 description=ad30e376 out_of_scope=681b2444 measures_of_success=80f82362 milestones=ce29fc61 limitations=22dcf575 knowledge=543e0c65 parameters=bd262f7b inputs=52d2726a outputs=c11cfaf2 application_question=85a16b4f specializes=585c7005 problem_ids=4ac3ed85 ideal_ids=d27fc6ad metric_ids=06fa84db implementations=9a4f51e4 authoritative_metric_id=06fa84db -->
 
 > Chosen now: [Each Pair Read in Both Orders](#pairwise-preferenceboth-orders) (it is the one selected).
 
@@ -37,7 +37,7 @@
 
 **Outputs:** case_preferences (Per case, a win, a loss or a tie for each implementation; a win needs it to be preferred in both orders of showing, otherwise the case is a tie), win_share (The share of all cases, ties included, that the implementation won, from 0 to 1, higher is better; a tie is not a win), order_agreement (1 minus how often the two orders gave different preferences, from 0 to 1, higher is better)
 
-**Application question:** Which criterion, which reader and which sample of cases should decide the preference?
+**Application question:** When you compare two results, what makes one better, and whose judgement counts?
 
 **Specializes:** measure-by-perspective
 
@@ -86,15 +86,15 @@
 
 ### Metric for Prefer outputs pairwise
 
-<!-- esoi-base: purpose=c418932b cascading_conditionals=275d6f14 formula=136ba1f4 solution_ids=e08f4705 measuring_solution_ids=2b88aaea parent_metric_ids=15b06dda cascading_conditionals_instruction=276bd423 -->
+<!-- esoi-base: purpose=c418932b cascading_conditionals=275d6f14 formula=acf0d50a solution_ids=e08f4705 measuring_solution_ids=4cab97d8 parent_metric_ids=15b06dda cascading_conditionals_instruction=276bd423 parameters=b0328575 -->
 
 **Metric id:** metric-pairwise-preference · **Measures:** [pairwise-preference](#pairwise-preference)
 
-**Formula:** [(measure-measurement-quality, 1)]
+**Formula:** [(measure-rating, 1)]
 
 > **Measured by:**
 >
-> - **Measure measurement quality** ([measure-measurement-quality](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/SPECS.md#measure-measurement-quality)): Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
+> - **Rate a measure's specification** ([measure-rating](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating/SPECS.md#measure-rating)): Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
 
 **Purpose:** Per method: a level and reason for validity, reliability and economy on the measurement-quality scale; the weighted number and whether it passes.
 
@@ -108,10 +108,16 @@
 - [pairwise-preference](#pairwise-preference) (Prefer outputs pairwise)
 
 **Measuring solution ids:**
-- [measure-measurement-quality](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/SPECS.md#measure-measurement-quality) (Measure measurement quality)
+- [measure-rating](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating/SPECS.md#measure-rating) (Rate a measure's specification)
 
 **Parent metric ids:**
 - [metric-measurement-quality](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating/SPECS.md#metric-for-rate-a-measures-specification)
+
+**Parameters:**
+
+- **Rate a measure's specification** ([measure-rating](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating/SPECS.md#measure-rating))
+  - **Question:** What measure do you rely on, and what is it meant to measure?
+  - **Answer:** Measure: a reader preferring one of two results on one criterion. Intended measurement: which of two implementations a reader would rather have. Scale: measurement-quality. Rater: whoever wrote it, then someone who did not. Holder: ai or human.
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 

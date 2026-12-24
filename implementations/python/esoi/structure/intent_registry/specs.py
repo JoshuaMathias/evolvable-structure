@@ -684,8 +684,8 @@ def check_specs(struct: Path, template: Template, waived: Optional[Set[str]] = N
     rs.inherits_metric = {r.get("solution_id", "") for r in rs.tables["solution"] if "metric_ids" in inherited(r)}
     commanded = solutions_with_a_command(rs.index["metric"].values(), metric_command)
     rs.specified = {rid for rid in rs.index["solution"] if rid not in commanded}
-    from esoi.structure.intent_registry.measuring import measuring_set
-    rs.measuring = measuring_set(rs.index["metric"].values())
+    from esoi.structure.intent_registry.measuring import measuring_set, with_general_kinds
+    rs.measuring = with_general_kinds(measuring_set(rs.index["metric"].values()), rs.index["solution"])
     check_template_fields(rs, template, interface_required, tables is not None, approved)
     check_problem_links(rs, related_problem_ids)
     check_ideal_links(rs)

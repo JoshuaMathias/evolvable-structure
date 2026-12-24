@@ -10,7 +10,7 @@ Part of [ESOI Runtime](../README.md)
 
 **Approach:** Verify from the dependent system's side that each point of dependence is known, meets the standard of the solution it serves and is current or knowingly held back, and judge each improvement offered by the dependent system's own metric.
 
-**Application question:** What solutions does your system build on, and should being behind on them fail your checks or only tell you?
+**Application question:** What do you build on, and what should happen when you've fallen behind it?
 
 **Out of scope:** Changing the dependent system; this solution makes its state evident and advises, and the dependent system's owner decides when to move. It's also not the measurement by which an improvement is judged; results are read where their owner keeps them.
 

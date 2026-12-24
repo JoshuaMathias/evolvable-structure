@@ -8,7 +8,7 @@
 
 ### public-evidence
 
-<!-- esoi-base: name=c511bd34 approach=63adc676 purpose=bd82f7b1 description=36e61c53 out_of_scope=bee21e82 measures_of_success=23df0232 milestones=409847af limitations=86e2227f knowledge=36db4faf parameters=f95170a1 inputs=e424956c outputs=f8fc539f effects=14dd1bae usage_notes=4a2a31fa application_question=f1f3bcc8 problem_ids=39e7585b ideal_ids=a3c5646b metric_ids=06a0ddb1 interface_name=1a6bd499 implementations=575a51ef selected=a20f6f94 authoritative_metric_id=06a0ddb1 ideal_ids_limitations=e4c305d0 milestones_sentence=506b47f8 -->
+<!-- esoi-base: name=c511bd34 approach=63adc676 purpose=bd82f7b1 description=36e61c53 out_of_scope=bee21e82 measures_of_success=23df0232 milestones=409847af limitations=86e2227f knowledge=36db4faf parameters=f95170a1 inputs=e424956c outputs=f8fc539f effects=14dd1bae usage_notes=4a2a31fa application_question=99690b1a problem_ids=39e7585b ideal_ids=a3c5646b metric_ids=06a0ddb1 interface_name=1a6bd499 implementations=575a51ef selected=a20f6f94 authoritative_metric_id=06a0ddb1 ideal_ids_limitations=e4c305d0 milestones_sentence=506b47f8 -->
 
 > Chosen now: [Grades by Visible Weights](#public-evidencegraded) (it is the one selected and the metric determines it best, 11 of 11 cases).
 
@@ -55,7 +55,7 @@
 
 **Usage notes:** Commands `esoi evidence list`, `grade` and `rank` read the kept entries (`esoi/evidence.csv` by default); see docs/how-to/use-public-evidence.md. The pooled implementation reports each candidate's pooled result with its interval and each source's weight. It also proposes an order for running candidates our cases have not yet measured: highest share of admitted items passed first, candidates with no outside result last.
 
-**Application question:** Who outside measures the same work as your alternatives, and on what cases of yours can they be compared?
+**Application question:** Who else has already measured work like yours?
 
 **Problem ids:**
 - [prob-metrics-run-at-the-wrong-time](../SPECS.md#prob-metrics-run-at-the-wrong-time) (Measurement at the wrong time)
@@ -190,7 +190,7 @@
 **Parameters:**
 
 - **Measure implementations on real cases** ([measurement-harness](../../measurement_harness/SPECS.md#measurement-harness))
-  - **Question:** Which kinds of case does your solution meet in real use, which of them must never fail, and how will you know the right outcome of each?
+  - **Question:** What does your solution meet in real use, what must never go wrong there, and how do you know it went right?
   - **Answer:** Cases: alternatives with outside evidence on a question, graded as settling it or not, each with one's own later measurement. Pass rule: a conclusion holds when evidence that settles a question agrees with one's own later measurement, or evidence that does not settle it differs from what it reported; the value is the share that hold. Ensures: Ensures what others measured is trusted as far as it deserves, so that a measurement of one's own is made only where it would teach something new. Limits: It grades only evidence that someone has gathered, and cannot see what was never found. Evidence rightly judged unsettled can still prove right in what it reported, and that counts against the grading though the caution was sound. A conclusion can be verified only where one's own measurement is eventually made, which happens least where outside evidence was trusted most.
 
 **Command:** esoi run public_evidence --impl graded

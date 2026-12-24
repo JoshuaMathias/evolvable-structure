@@ -292,7 +292,7 @@
 
 ### specification-writing
 
-<!-- esoi-base: name=7ac888fa approach=c8c239ec purpose=84e06a5f description=30a5fd3e out_of_scope=af0a825e measures_of_success=2be5d815 milestones=1e3ad0b6 limitations=3b25d006 knowledge=e2817468 tags=ec591713 parameters=52145e6f inputs=764cbb4d outputs=898ea82c effects=3253dac9 usage_notes=5894ecef application_question=c0acbc7e problem_ids=1fe79458 ideal_ids=c6c0f8e5 metric_ids=0681a33b interface_name=a9ca4842 implementations=0b0deedc selected=58276dcc parent_problem_ids=4013cee1 parent_ideal_ids=ade3d4a6 authoritative_metric_id=d7e91467 milestones_sentence=9acd41dc -->
+<!-- esoi-base: name=7ac888fa approach=c8c239ec purpose=84e06a5f description=30a5fd3e out_of_scope=af0a825e measures_of_success=2be5d815 milestones=1e3ad0b6 limitations=3b25d006 knowledge=e2817468 tags=ec591713 parameters=52145e6f inputs=764cbb4d outputs=898ea82c effects=3253dac9 usage_notes=5894ecef application_question=85988320 problem_ids=1fe79458 ideal_ids=c6c0f8e5 metric_ids=0681a33b interface_name=a9ca4842 implementations=0b0deedc selected=58276dcc parent_problem_ids=4013cee1 parent_ideal_ids=ade3d4a6 authoritative_metric_id=d7e91467 milestones_sentence=9acd41dc -->
 
 > Chosen now: [Rated Writing Taught by Corrections](#specification-writingrate-and-rewrite) (it is the one selected).
 
@@ -365,7 +365,7 @@
 
 **Usage notes:** Rate when a specification is written or changed, and rewrite before building on one that does not pass. To write a set, run the flow for problems, then ideals, then solutions, each needing the one before: decide the set (Brainstorm specifications finds and applies what exists and proposes the rest, each candidate marked reused or new; a separate solution only where its definition of best differs), write only the new specifications, link them, reuse where an existing one serves (on for solutions now, off for problems and ideals until they have reuse), and iterate: what reuse finds can change the set of an earlier type, so return to it until a pass adds or changes nothing or the owner says it is done. The metric of a solution is written once its measures are applied, before any implementation. The owner's feedback comes at the end of every iteration of the Specify loop, on the one-liners from Brainstorm specifications and then on the full specifications this solution writes, only for the one-liners the owner kept and only for the new ones. Problems are an AI step that asks only about open questions, ideals are for the owner (an AI drafts and asks) and a solution is chosen by Choose approaches by likelihood. Learn ESOI explains a type when the context-sufficiency judge says the person lacks what it needs.
 
-**Application question:** Which type is being written, and which specification should be rated against what you mean, and by whom?
+**Application question:** What do you want put into words, and who can say whether it's what you meant?
 
 **Problem ids:**
 - [prob-intent-lost-in-specification](#prob-intent-lost-in-specification) (Intent lost in its specification)
@@ -411,7 +411,7 @@
 
 ### specification-writing:rate-and-rewrite
 
-<!-- esoi-base: name=84f58e2c description=a952f8cc advantages=a21b0bbb disadvantages=3cc249f7 artifacts=0542cbe2 solution_id=78c76024 uses_solution_ids=079a73c1 -->
+<!-- esoi-base: name=84f58e2c description=a952f8cc advantages=a21b0bbb disadvantages=3cc249f7 artifacts=0542cbe2 solution_id=78c76024 uses_solution_ids=52773b43 -->
 
 **Name:** Rated Writing Taught by Corrections
 
@@ -432,7 +432,7 @@
 **Solution id:** [specification-writing](#specification-writing) (Write specifications)
 
 **Uses solution ids:**
-- [leaderboard](../../optimization/leaderboard/SPECS.md#leaderboard) (Compare implementations by metric)
+- [rating-scales](../../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/rating_scales/SPECS.md#rating-scales) (Define rating scales)
 - [intent-registry](../../structure/intent_registry/SPECS.md#intent-registry) (Hold intent specifications)
 - [readable-specs](../readable_specs/SPECS.md#readable-specs) (Display specifications readably)
 - [skill-distribution](../../structure/skill_distribution/SPECS.md#skill-distribution) (Distribute guidance)
@@ -576,16 +576,16 @@
 **Parameters:**
 
 - **Rate a field against its definition** ([measure-field-rating](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-field-rating))
-  - **Question:** From which rating on is a field good enough?
+  - **Question:** How good does something written have to be before you'd leave it as it is?
   - **Answer:** Field definition: the template's question, parts and what it is not, for each field of each specification written, whatever its type.
 - **Measure the share of tries that turned out right** ([measure-success-share](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share))
   - **Question:** What counts as a try, and what makes one turn out right?
   - **Answer:** Right outcome: for problems, a problem that a person who knows the field accepts as true and not a strawman; for ideals, a critical problem opposed by an ideal or moved to the list of what will not be done, with its reason. Tries: the problems or critical problems of the set.
 - **Measure solution applicability** ([measure-solution-applicability](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-solution-applicability))
-  - **Question:** How many independent judges should say whether a solution could do the job?
+  - **Question:** What do you measure, and what counts as success?
   - **Answer:** Judges: one. Inputs: for each need of the intent, the purpose and the existing solutions found, and whether one was applied. Used for the solutions type only.
 - **Measure perspective coverage** ([measure-perspective-coverage](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-perspective-coverage))
-  - **Question:** What is being measured, and which perspectives bear on it?
+  - **Question:** What do you want to be sure about, and whose points of view matter for it?
   - **Answer:** Subject: the full specifications written, at the owner's feedback on them, and the metric written for each solution. Perspectives: those that bear on the subject, from the framework's judgement of what counts as known. Counted: a perspective that contributed or was named as missing.
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.

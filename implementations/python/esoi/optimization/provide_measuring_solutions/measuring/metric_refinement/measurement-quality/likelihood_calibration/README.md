@@ -69,8 +69,6 @@ outcome_class, share_replaced, amount_added = outcome_observation(results, later
 
 **Out of scope:** Choosing what a solution's role is (the intent owner's), and the cascade's decision rule for switching implementations (the parent intent's cascading comparison), which reads these probabilities.
 
-**Inherited:** limitations from measure-by-perspective
-
 - **Problems:**
   - **[Results that are not likelihoods](SPECS.md#prob-result-not-a-likelihood):** A metric reports a score (weighted levels, a pass rate, a rank) and treats it as a likelihood without the science that would make it one: it is never checked against how often solutions with that result went on to fulfill their role, it carries no stated uncertainty from sample size, chance or correlated cases, and it ignores the base rate of success, so 0.75 on one metric and 0.75 on another do not mean the same chance.
   - **[One measurement decides](../../../../../SPECS.md#prob-one-run-decides-a-ranking):** A single measurement decides which implementation is best, although repeated measurements of the same implementation differ by chance.
@@ -104,7 +102,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Approach:** Record outcomes beside results, then report each result's Brier score, calibration error and interval.
 
-**Application question:** Which outcome shows, later, that the solution fulfilled its role, and how many outcomes are recorded beside the results?
+**Application question:** What shows, later, that it really did its job?
 
 **Inherited:** knowledge from measure-by-perspective
 
@@ -118,7 +116,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Approach:** Link each result to the later actions on it and classify every linked action as kept, edited, undone or asked again.
 
-**Application question:** Which later actions of a person show that a result served them?
+**Application question:** What do people do afterwards when a result served them?
 
 **Out of scope:** Adjusting results to match outcomes, and deciding which outcome classes count as the result having served the person (the metric's pass rule decides that).
 
@@ -131,11 +129,11 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - **Used by:** [Calibrate likelihoods](SPECS.md#likelihood-calibration), [Rate a measure's specification](../measure_rating/README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[Later Actions Linked to Each Result](SPECS.md#outcome-observationlinked-actions):** Not yet built. Each result is linked to the person's next actions on it within the metric's window and classified as kept, edited, undone or asked again; the outcomes feed likelihood calibration.
-- **Metric:** **[Measure measurement quality](SPECS.md#metric-for-observe-outcomes-of-results):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
-  - **Formula:** [(measure-measurement-quality, 1)]
+- **Metric:** **[Rate a measure's specification](SPECS.md#metric-for-observe-outcomes-of-results):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
+  - **Formula:** [(measure-rating, 1)]
   - **Measured by:**
-    - **[Measure measurement quality](../measure_measurement_quality/README.md):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
-      - **Parameters:** object: the Outcome observation method as specified
+    - **[Rate a measure's specification](../measure_rating/README.md):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
+      - **Parameters:** Measure: the Outcome observation method as specified. Intended measurement: whether a result served the person it was for. Scale: measurement-quality. Rater: whoever wrote it, then someone who did not. Holder: ai or human.
 
 #### Top implementations of Observe outcomes of results
 
@@ -145,7 +143,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
-**How it is scored:** **[Measure measurement quality](SPECS.md#metric-for-observe-outcomes-of-results)**. Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
+**How it is scored:** **[Rate a measure's specification](SPECS.md#metric-for-observe-outcomes-of-results)**. Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## One level below

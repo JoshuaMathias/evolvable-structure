@@ -115,7 +115,7 @@
 
 ### provide-evolvable-approaches:approach-functions-with-report
 
-<!-- esoi-base: name=1a3a1f55 description=98aca46e advantages=3819594c disadvantages=58c93e25 artifacts=369a9419 solution_id=066b6e42 uses_solution_ids=5048992d -->
+<!-- esoi-base: name=1a3a1f55 description=98aca46e advantages=3819594c disadvantages=58c93e25 artifacts=369a9419 solution_id=066b6e42 uses_solution_ids=b4c2e16c -->
 
 **Name:** Approach Functions with a Report
 
@@ -133,7 +133,7 @@
 **Solution id:** [provide-evolvable-approaches](#provide-evolvable-approaches) (Provide evolvable approaches)
 
 **Uses solution ids:**
-- [evolve-way-of-working](evolvability/SPECS.md#evolve-way-of-working) (Evolve a way of working)
+- [evolve-code](evolvability/SPECS.md#evolve-code) (Evolve code)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
@@ -172,7 +172,7 @@
 **Parameters:**
 
 - **Check promises with scripts** ([scripted-check](../../optimization/measurement_harness/scripted_check/SPECS.md#scripted-check))
-  - **Question:** Which written promises must be checked by script?
+  - **Question:** What have you promised that must always hold?
   - **Answer:** Promises: every solution names an approach that exists; every approach reaches Evolve without breaking dependents. Scripts: `esoi evolvability`. A solution that names none lowers the share and fails no check.
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.

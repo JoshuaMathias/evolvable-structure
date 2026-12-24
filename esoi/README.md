@@ -93,7 +93,7 @@ next_step, intent = apply_framework(owner, current_focus, starting_point=startin
 
 **Approach:** Communicate the framework's design decisions through a coherent artwork of instruction that embodies its architect.
 
-**Application question:** Whose framework is it?
+**Application question:** What can the framework learn from the author to achieve its purpose?
 
 **Out of scope:** How the framework applies to a particular intent or project.
 
@@ -119,7 +119,7 @@ next_step, intent = apply_framework(owner, current_focus, starting_point=startin
 
 **Approach:** Leverage the framework's structure to optimize the writing of intents.
 
-**Application question:** Whose intent is it?
+**Application question:** What do you intend?
 
 **Out of scope:** Deciding what the intent should be.
 
@@ -173,12 +173,11 @@ next_step, intent = apply_framework(owner, current_focus, starting_point=startin
   - **Formula:** [(measure-evolvability, 1)]
   - **Measured by:**
     - **[Measure evolvability](../implementations/python/esoi/optimization/provide_measuring_solutions/measuring/SPECS.md#measure-evolvability):** Ensures a structure retains the benefits of its past as its intent changes, with as little human input as possible.
-- **Metric:** **[Measure structure completeness](../implementations/python/esoi/SPECS.md#metric-for-ensure-structure-structure-completeness):** Ensures everything people can do through a structure has a named handler at every step, with nothing ambiguous or contradictory.
-  - **Formula:** [(measure-structure-completeness, 1)]
+- **Metric:** **[Measure by an agent trial](../implementations/python/esoi/SPECS.md#metric-for-ensure-structure-structure-completeness):** Ensures a trial that an AI can carry out is handed to one, with a fixed result form that is validated.
+  - **Formula:** [(measure-by-agent-trial, 1)]
   - **Measured by:**
-    - **[Measure structure completeness](../implementations/python/esoi/optimization/provide_measuring_solutions/measuring/SPECS.md#measure-structure-completeness):** Ensures everything people can do through a structure has a named handler at every step, with nothing ambiguous or contradictory.
     - **[Measure by an agent trial](../implementations/python/esoi/optimization/provide_measuring_solutions/measuring/SPECS.md#measure-by-agent-trial):** Ensures a trial that an AI can carry out is handed to one, with a fixed result form that is validated.
-    - **[Measure from a perspective](../implementations/python/esoi/optimization/provide_measuring_solutions/measuring/SPECS.md#measure-by-perspective):** Ensures everyone who applies a measuring solution is told from which perspective and by whom.
+      - **Parameters:** Trial: one held-out scenario, walked step by step with the real next command and nothing but the specifications. Result form: a verdict for the scenario, and for a failure the step, the document section, the missing handler and a suggested fix. Pass rule: every step has a named handler, and nothing is ambiguous or contradictory. Perspective: blind-walker. Holder: ai.
 
 ### [Optimize intent](../implementations/python/esoi/README.md) ([`optimize-intent`](../implementations/python/esoi/SPECS.md#optimize-intent))
 
@@ -186,7 +185,7 @@ next_step, intent = apply_framework(owner, current_focus, starting_point=startin
 
 **Approach:** Establish structure that optimizes a metric's representation of the intent owner and then optimizes the operation of the intent through the metric.
 
-**Application question:** What intent do you want to make progress on, and who will own its progress?
+**Application question:** How well proven must something better be before it replaces what you use now?
 
 **Out of scope:** The instance of the metric and implementation itself; this solution is structure and adaptable standard. It's also not the actor who makes improvements the metrics inform, but it does give them direction and awareness of when to work.
 
@@ -252,10 +251,11 @@ next_step, intent = apply_framework(owner, current_focus, starting_point=startin
   - **Formula:** [(measure-adoption-effort, 1)]
   - **Measured by:**
     - **[Measure application effort](../implementations/python/esoi/optimization/provide_measuring_solutions/measuring/SPECS.md#measure-adoption-effort):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
-- **Metric:** **[Measure from a perspective](../implementations/python/esoi/optimization/keep_metric_record/SPECS.md#metric-for-understand-next-focus):** Ensures everyone who applies a measuring solution is told from which perspective and by whom.
-  - **Formula:** [(measure-by-perspective, 1)]
+- **Metric:** **[Measure the share of tries that turned out right](../implementations/python/esoi/optimization/keep_metric_record/SPECS.md#metric-for-understand-next-focus):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+  - **Formula:** [(measure-success-share, 1)]
   - **Measured by:**
-    - **[Measure from a perspective](../implementations/python/esoi/optimization/provide_measuring_solutions/measuring/SPECS.md#measure-by-perspective):** Ensures everyone who applies a measuring solution is told from which perspective and by whom.
+    - **[Measure the share of tries that turned out right](../implementations/python/esoi/optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+      - **Parameters:** Right outcome: the person rates what is proposed 0.75 or more (I knew, or I had not seen it) against the best other thing they could do now. Perspective: the intent owner. Holder: ai, then human.
 
 ## One level below
 

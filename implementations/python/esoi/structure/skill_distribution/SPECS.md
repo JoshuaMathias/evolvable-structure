@@ -62,7 +62,7 @@
 
 ### skill-distribution
 
-<!-- esoi-base: name=f48e8166 approach=d38f6574 purpose=b3af8ac7 description=d37a0800 out_of_scope=40d99e63 measures_of_success=5aa60cef milestones=3240a5a0 knowledge=29e9f93f parameters=9c1b1ff3 inputs=678a1269 outputs=1ec8fa4f effects=af0cbc50 usage_notes=bec97e74 application_question=d573b082 problem_ids=c6cfb0e8 ideal_ids=1ec47c26 metric_ids=5a3d4d4c interface_name=a7ec5b7c implementations=2143a6e7 selected=e6254072 authoritative_metric_id=5a3d4d4c ideal_ids_limitations=5b01a54b milestones_sentence=089e07d8 -->
+<!-- esoi-base: name=f48e8166 approach=d38f6574 purpose=b3af8ac7 description=d37a0800 out_of_scope=40d99e63 measures_of_success=5aa60cef milestones=3240a5a0 knowledge=29e9f93f parameters=9c1b1ff3 inputs=678a1269 outputs=1ec8fa4f effects=af0cbc50 usage_notes=bec97e74 application_question=4bd098d8 problem_ids=c6cfb0e8 ideal_ids=1ec47c26 metric_ids=5a3d4d4c interface_name=a7ec5b7c implementations=2143a6e7 selected=e6254072 authoritative_metric_id=5a3d4d4c ideal_ids_limitations=5b01a54b milestones_sentence=089e07d8 -->
 
 > Chosen now: [Generated Public Copy](#skill-distributiongenerated-public-copy) (it is the one selected and the metric determines it best, 26 of 26 cases).
 
@@ -99,7 +99,7 @@
 
 **Usage notes:** Generate the shared copies again whenever the source changes, and verify them before every publication. The full verification runs only where the source and the private terms can be read.
 
-**Application question:** Where do you keep your guidance, what of it is for others, and what must stay private?
+**Application question:** What guidance of yours is for others, and what in it must stay private?
 
 **Problem ids:**
 - [prob-skill-cannot-be-reached-safely](#prob-skill-cannot-be-reached-safely) (Guidance unsafe to share)
@@ -213,7 +213,7 @@
 **Parameters:**
 
 - **Measure implementations on real cases** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness))
-  - **Question:** Which kinds of case does your solution meet in real use, which of them must never fail, and how will you know the right outcome of each?
+  - **Question:** What does your solution meet in real use, what must never go wrong there, and how do you know it went right?
   - **Answer:** Cases: copies of an author's guidance: sound, stale, differing from another copy, holding planted private content, and a fresh installation beside the published copy. Pass rule: a case passes when verification answers correctly: a sound copy passes, a copy that is stale, differs or holds private content is caught, and a fresh installation equals the published copy. Ensures: Ensures a copy of an author's guidance is shared only when it holds what the author says now, whole, with nothing private in it. Limits: It sees only the kinds of difference and of private content its cases plant, so private content of a kind the author did not name is not seen. A copy already in someone's hands that has since fallen behind is not seen.
 
 **Command:** esoi run sync_the_skill --impl live_skill

@@ -42,7 +42,7 @@
 
 ### the-standard
 
-<!-- esoi-base: name=66e88335 approach=77bf960c purpose=25b10d76 description=9a99cd99 out_of_scope=02e0fcb1 measures_of_success=46ad6373 milestones=ddb546ba knowledge=5cc02610 tags=ec591713 parameters=e89fb3a3 inputs=4e9a6e9b outputs=88e7eeb2 effects=3c30abc3 usage_notes=e5bad964 application_question=6cb80fac problem_ids=1749fd6d ideal_ids=a351a697 metric_ids=531bb23e interface_name=07c8ba83 implementations=b5d7a2d4 selected=a6d135ff authoritative_metric_id=51b8749b ideal_ids_limitations=1a602929 metric_ids_limitations=32c0c11a milestones_sentence=d3a7055f -->
+<!-- esoi-base: name=66e88335 approach=77bf960c purpose=25b10d76 description=9a99cd99 out_of_scope=02e0fcb1 measures_of_success=46ad6373 milestones=ddb546ba knowledge=5cc02610 tags=ec591713 parameters=e89fb3a3 inputs=4e9a6e9b outputs=88e7eeb2 effects=3c30abc3 usage_notes=e5bad964 application_question=6144fa82 problem_ids=1749fd6d ideal_ids=a351a697 metric_ids=531bb23e interface_name=07c8ba83 implementations=b5d7a2d4 selected=a6d135ff authoritative_metric_id=51b8749b ideal_ids_limitations=1a602929 metric_ids_limitations=32c0c11a milestones_sentence=d3a7055f -->
 
 > Chosen now: [Documentation by Reader Need](#the-standarddocumentation-folder) (it is the one selected).
 
@@ -84,7 +84,7 @@
 
 **Usage notes:** Use when beginning to apply ESOI, and return whenever a step is unclear. A question the guidance did not answer is worth reporting, since it improves the guidance.
 
-**Application question:** What intent do you want to apply ESOI to, and will a person or an AI do it?
+**Application question:** What do you want to build or improve, and who will be doing the work?
 
 **Problem ids:**
 - [prob-others-cannot-adopt](#prob-others-cannot-adopt) (Framework bound to its author)
@@ -257,7 +257,7 @@
 **Parameters:**
 
 - **Measure intent fidelity** ([measure-intent-fidelity](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity))
-  - **Question:** Which decisions do delegates make, and what does the owner count as the same decision?
+  - **Question:** What do others decide for you, and when have they decided it the way you would?
   - **Answer:** Owner: the author of ESOI. Specification: the guidance alone, which is what a newcomer reads to begin. Decisions: each newcomer's application of ESOI to an intent, rated by the author on how closely it matches how the author would apply it, divided by the attention spent, each question asked counting as attention. Baseline: newcomers given the best available baseline guidance. Was the solution Guidance sufficiency (measure-docs-and-templates), now only these parameters. Purpose: Ensures a newcomer can apply ESOI as its author would from the guidance alone, with as little of their attention as possible. Approach: Have a newcomer apply the standard from its guidance alone, rate how closely the application matches how its author would apply it, and divide the rating by the attention spent, counting each question asked as attention. Measures of success: The average rating divided by attention over newcomers, above that of newcomers given the best available baseline guidance, and a second rater giving the same rating on a sample of applications. Limitations: A simulated newcomer misreads and asks differently from a person. Each rating is the judgement of ESOI's author or of a delegate, so the metric inherits what they notice. Whether an application goes on to benefit its intent is not seen.
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.

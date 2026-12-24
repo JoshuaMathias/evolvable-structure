@@ -10,7 +10,7 @@ Part of [Measurement Quality](../README.md)
 
 **Approach:** An application names the measure it applies and gives only what differs; the library merges them and reports an area left on the measure's own words.
 
-**Application question:** What will you rate, for whom, and what does each level mean for it?
+**Application question:** What do you want to rate, and for whom does it have to be good?
 
 **Out of scope:** Changing the measure itself: a change every application needs is made in the measure.
 
@@ -26,11 +26,11 @@ Part of [Measurement Quality](../README.md)
 - **Used by:** [Define rating scales](../rating_scales/README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[Scale Adaptation in rating_scale.py](SPECS.md#metric-applicationscale-adaptation):** A scale text or CSV that starts with a named measure (`writing-quality; ...`, or a `builds on` row) replaces that measure's parts; values fixed, pass only raised; commits 82da7c1, 66e9d3f. Selected because: the only implementation.
-- **Metric:** **[Rate scale levels](SPECS.md#metric-for-apply-a-measure-across-intents):** Give people who rely on a rating scale levels they can trust to guide their decisions.
-  - **Formula:** [(measure-rating-quality, 1)]
+- **Metric:** **[Rate a measure's specification](SPECS.md#metric-for-apply-a-measure-across-intents):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
+  - **Formula:** [(measure-rating, 1)]
   - **Measured by:**
-    - **[Rate scale levels](../measure_rating_quality/README.md):** Give people who rely on a rating scale levels they can trust to guide their decisions.
-      - **Parameters:** object: one application of a measure (its scale text or CSV with the meanings it gives each level)
+    - **[Rate a measure's specification](../measure_rating/README.md):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
+      - **Parameters:** Measure: one application of a measure (its scale text or CSV with the meanings it gives each level). Intended measurement: what the measure applied rates. Scale: rating-quality. Rater: whoever wrote it, then someone who did not. Holder: ai or human.
 
 ### Top implementations of Apply a measure across intents
 
@@ -40,7 +40,7 @@ Part of [Measurement Quality](../README.md)
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
-**How it is scored:** **[Rate scale levels](SPECS.md#metric-for-apply-a-measure-across-intents)**. Give people who rely on a rating scale levels they can trust to guide their decisions.
+**How it is scored:** **[Rate a measure's specification](SPECS.md#metric-for-apply-a-measure-across-intents)**. Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -51,7 +51,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- **[Rate scale levels](SPECS.md#metric-for-apply-a-measure-across-intents):** Give people who rely on a rating scale levels they can trust to guide their decisions.
+- **[Rate a measure's specification](SPECS.md#metric-for-apply-a-measure-across-intents):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
 
 ## Where to go next
 

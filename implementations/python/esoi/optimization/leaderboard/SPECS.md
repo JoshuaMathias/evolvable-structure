@@ -8,7 +8,7 @@
 
 ### leaderboard
 
-<!-- esoi-base: name=fe0524ff approach=d22bbec6 purpose=2c36fc25 description=a9d8d088 out_of_scope=e3796d6a measures_of_success=3a9749dc milestones=d86a2128 knowledge=d8a64281 tags=883c14b3 parameters=16a77fa8 inputs=531f80b8 outputs=f13a52ce effects=ab444b88 usage_notes=1099d32a application_question=53308847 problem_ids=49eb0632 ideal_ids=61759337 metric_ids=f4d3bc0e interface_name=4a6d15e1 implementations=4c974a72 selected=7a8c09b9 authoritative_metric_id=f4d3bc0e ideal_ids_limitations=8dca809f milestones_sentence=3047b95a -->
+<!-- esoi-base: name=fe0524ff approach=d22bbec6 purpose=2c36fc25 description=a9d8d088 out_of_scope=e3796d6a measures_of_success=3a9749dc milestones=d86a2128 knowledge=d8a64281 tags=883c14b3 parameters=16a77fa8 inputs=531f80b8 outputs=f13a52ce effects=ab444b88 usage_notes=1099d32a application_question=c7493658 problem_ids=49eb0632 ideal_ids=61759337 metric_ids=f4d3bc0e interface_name=4a6d15e1 implementations=4c974a72 selected=7a8c09b9 authoritative_metric_id=f4d3bc0e ideal_ids_limitations=8dca809f milestones_sentence=3047b95a -->
 
 > Chosen now: [Highest Result, with Exact Tests of Its Lead](#leaderboardmargin-leaderboard) (it is the one selected and it leads the metric, 57 of 57 cases).
 
@@ -55,7 +55,7 @@
 
 **Usage notes:** `esoi leaderboard` shows the determination for each solution; `esoi cascade SOLUTION` shows its metric's tiers and the next one worth running; `esoi check` reports a selected implementation that is not the one determined best.
 
-**Application question:** How sure do you need to be that an implementation is best before switching to it, and how thoroughly must it have been tested?
+**Application question:** How sure do you need to be before changing something that already works?
 
 **Problem ids:**
 - [prob-any-lead-replaces-the-selected-arm](../SPECS.md#prob-any-lead-replaces-the-selected-arm) (Selection follows any lead)
@@ -181,7 +181,7 @@
 **Parameters:**
 
 - **Measure implementations on real cases** ([measurement-harness](../measurement_harness/SPECS.md#measurement-harness))
-  - **Question:** Which kinds of case does your solution meet in real use, which of them must never fail, and how will you know the right outcome of each?
+  - **Question:** What does your solution meet in real use, what must never go wrong there, and how do you know it went right?
   - **Answer:** Cases: comparisons of implementations with their results and how each was produced, each with the choice an intent owner who knows that would make and how sure that owner is. Pass rule: a comparison passes when the implementation determined best is the owner's choice and the certainty stated for its lead agrees with how sure the owner is. Ensures: Ensures the implementation determined best is the one the intent owner would choose with full knowledge of the same results. Limits: The intent owner's choice is itself a judgement, and a mismatch may reveal a metric that lacks a factor more than a fault in the comparison. A case made for the metric has a right answer by construction, which a real comparison lacks. Alternatives that were never measured are not seen.
 
 **Command:** esoi run rank_implementations --impl live_leaderboard

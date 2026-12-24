@@ -91,11 +91,11 @@ The same in words:
 Each solution as a function call: inputs by position, parameters by name, outputs on the left.
 
 ```python
-alternative_ideas = alternative_exploration(solution_specification, implementations, known_results, perspectives=perspectives, stopping_gain=stopping_gain)
+alternative_ideas = alternative_exploration(solution_specification, implementations, known_results, perspectives=perspectives, stopping_gain=stopping_gain, specification_type=specification_type)
 before_work, after_work = keep_metric_record(work_request, intent_specification, kept_results, metric_reading_means=metric_reading_means, reading_time_limit=reading_time_limit)
 next_focus, candidates, priority = understand_next_focus(recipient, intent, current_focus, situation, scope=scope)
 standings = leaderboard(kept_results, metric_tiers, idea_ratings, project_lead_requirement=project_lead_requirement, caller_sufficient_tier=caller_sufficient_tier)
-result, case_outcomes, passed_share, passed_range, balanced_score, held_out_passed_share, kind_shares, repeat_agreement, gate_failures = measurement_harness(cases, scorer, implementation, services, cases=cases, pass_rule=pass_rule, gates=gates, held_out_cases=held_out_cases, repeats=repeats, spend_limit=spend_limit, weights=weights, cost_budget=cost_budget, time_budget=time_budget, implementation=implementation)
+result, case_outcomes, passed_share, passed_range, balanced_score, held_out_passed_share, kind_shares, repeat_agreement, gate_failures = measurement_harness(cases, scorer, implementation, services, cases=cases, pass_rule=pass_rule, gates=gates, held_out_cases=held_out_cases, repeats=repeats, spend_limit=spend_limit, weights=weights, cost_budget=cost_budget, time_budget=time_budget, implementation=implementation, perspective=perspective, holder=holder)
 goals = plan_toward_a_milestone_in_periods(milestone, readings, periods=periods, division=division)
 promotion_outcome = promote_the_winner(determination, kept_results, specification, solution=solution, apply_mode=apply_mode, promotion_setting=promotion_setting)
 measuring_solution, parameters = provide_measuring_solutions(measured_solution, metric=metric)
@@ -146,7 +146,7 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
 
 **Approach:** Seek alternatives systematically across diverse perspectives, specify each as an idea to be rated before it is built, and continue only while another alternative is likely to gain more than delaying the decision costs.
 
-**Application question:** Whose points of view should alternatives come from, and how small may the likely gain of one more be before you stop?
+**Application question:** Whose points of view do you want ideas from?
 
 **Out of scope:** Exploration for its own sake: an alternative that could not serve the solution's purpose is not sought, however novel, and neither is a further alternative once deciding is worth more than seeking.
 
@@ -156,7 +156,7 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
 - **Ideals:**
   - **[Humble selection](SPECS.md#ideal-metric-chosen-defaults):** No one knows beforehand which implementation is best, or from which perspective a better one will come. The metric that a solution's intent owner chose determines the best among those compared. Even then the metric is a limited approximation of the intent, so it stays open to improvement as the alternatives do. Familiarity, authorship and effort already spent do not make an implementation better.
 - **Uses:** [Evolve a way of working](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working)
-- **Used by:** [Optimize intent](../README.md)
+- **Used by:** [Write the implementations](../ui/the_steps/write_the_implementations/README.md), [Optimize intent](../README.md)
 - **Entry call:** `esoi admit SOLUTION NAME --why TEXT`
 - **Selected implementation:** **[Perspectives Taken in Turn](alternative_exploration/SPECS.md#alternative-explorationperspectives-in-turn):** A set of perspectives chosen for their difference (other fields that solve a like problem, other methods, those who depend on the solution, those who would choose differently) is taken up one at a time, and from each an alternative is proposed and specified as an idea.
 - **Latest result:** not measured yet
@@ -170,8 +170,6 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
 **Purpose:** Direct each piece of work to its solution's next priority, and show what it changed.
 
 **Approach:** Give each piece of work the next milestone of the solution it serves, read that solution's metric independently before and after the work, and keep both readings beside what the worker reports.
-
-**Application question:** How should the metric be read before and after the work, and how long may one reading take?
 
 **Out of scope:** The work itself, and the judgement of whether it was good; this solution gives direction and keeps what the metric showed. It's also not a new measurement of the implementation: a reading takes what can be known at once, and a metric that is costly to run stays unread until running it is worthwhile.
 
@@ -211,18 +209,21 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
 - **Entry call:** `esoi.run("understand-next-focus", ...)`
 - **Selected implementation:** **[Needs of the Next Priority](keep_metric_record/SPECS.md#understand-next-focusneeds-of-the-next-priority):** Reads a situation stated as plain data: the intents in their owner's order, their solutions, what is held for each, their milestones and the work planned. It finds the next priority, then every candidate (work to carry on, answers that are missing, unconfirmed or aged, milestones to look back at, solutions to take on, and gaps in the specification, each with the solution of this library that fills it), and orders them by three rules one after the other: what the next priority needs, the step of applying ESOI, the least certain. It says when the rules leave a tie and which candidates may ask for attention unasked: a gap in a specification may only when the next priority cannot go on without it, or serves it and no work is left.
 - **Latest result:** `applying_esoi`, 13% (4 of 30 cases), 2026-12-24
-- **Metric:** **[Measure from a perspective](keep_metric_record/SPECS.md#metric-for-understand-next-focus):** Ensures everyone who applies a measuring solution is told from which perspective and by whom.
-  - **Formula:** [(measure-by-perspective, 1)]
+- **Metric:** **[Measure the share of tries that turned out right](keep_metric_record/SPECS.md#metric-for-understand-next-focus):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+  - **Formula:** [(measure-success-share, 1)]
   - **Measured by:**
-    - **[Measure from a perspective](provide_measuring_solutions/measuring/SPECS.md#measure-by-perspective):** Ensures everyone who applies a measuring solution is told from which perspective and by whom.
-- **Metric:** **[Measure from a perspective](keep_metric_record/SPECS.md#metric-for-understand-next-focus-attention-where-it-matters):** Ensures everyone who applies a measuring solution is told from which perspective and by whom.
-  - **Formula:** [(measure-by-perspective, 1)]
+    - **[Measure the share of tries that turned out right](provide_measuring_solutions/measuring/SPECS.md#measure-success-share):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+      - **Parameters:** Right outcome: the person rates what is proposed 0.75 or more (I knew, or I had not seen it) against the best other thing they could do now. Perspective: the intent owner. Holder: ai, then human.
+- **Metric:** **[Measure the share of tries that turned out right](keep_metric_record/SPECS.md#metric-for-understand-next-focus-attention-where-it-matters):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+  - **Formula:** [(measure-success-share, 1)]
   - **Measured by:**
-    - **[Measure from a perspective](provide_measuring_solutions/measuring/SPECS.md#measure-by-perspective):** Ensures everyone who applies a measuring solution is told from which perspective and by whom.
+    - **[Measure the share of tries that turned out right](provide_measuring_solutions/measuring/SPECS.md#measure-success-share):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+      - **Parameters:** Right outcome: the judge gives a likelihood of 0.75 or more that attention goes and stays where it is most useful. Perspective: each of the perspectives evaluated. Holder: ai, then human.
 - **Metric:** **[Ask skeptics to try it](keep_metric_record/SPECS.md#metric-for-understand-next-focus-would-they-use-it):** Ensures what would stop people from using a project is found and solved before they meet it.
   - **Formula:** [(ask-skeptics-to-try-it, 1)]
   - **Measured by:**
     - **[Ask skeptics to try it](provide_measuring_solutions/measuring/SPECS.md#ask-skeptics-to-try-it):** Ensures what would stop people from using a project is found and solved before they meet it.
+      - **Parameters:** Containing solution: ESOI. Perspectives: the thirty, then the hundred, kept with the cases. Statements: half for using it and being better off than with the usual way, half shared by the five connected statements. Bar: 0.75, reached by 27 of 30 and by 90 of 100.
 
 ### [Compare implementations by metric](leaderboard/README.md) ([`leaderboard`](leaderboard/SPECS.md#leaderboard))
 
@@ -230,7 +231,7 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
 
 **Approach:** Compare the implementations of each solution on its authoritative metric through tiers of rising cost and fidelity, determine as best the one with the highest result at the latest tier run, keep the one in use where it led earlier until it too is measured at that tier, and state how certain the lead is.
 
-**Application question:** How sure do you need to be that an implementation is best before switching to it, and how thoroughly must it have been tested?
+**Application question:** How sure do you need to be before changing something that already works?
 
 **Out of scope:** The results themselves; this solution compares the results it is given and produces none. It's also not a judgement beyond the metric: what the metric does not weigh, the comparison does not see, and a determination puts nothing into use.
 
@@ -245,7 +246,7 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
   - **[Trustworthy evidence](SPECS.md#ideal-trustworthy-evidence):** A decision is only as sound as the evidence beneath it. Evidence is trustworthy when what produced it is known, when it can be produced again, and when it is compared only with what is comparable. A metric remains a limited approximation, so trustworthy evidence states its own uncertainty.
   - **[Realized improvement](SPECS.md#ideal-best-available-implementation):** A better alternative has value only once it is in use, and an improvement is real only once the metric shows it.
 - **Uses:** [Hold intent specifications](../structure/intent_registry/README.md), [Confirm against the parent metric](leaderboard/parent_confirmation/README.md), [Evolve Python code](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code)
-- **Used by:** [Work toward the next milestone](keep_metric_record/README.md), [Measure implementations on real cases](measurement_harness/README.md), [Promote the best implementation](promote_the_winner/README.md), [Verify dependent systems](../runtime/consumer_check/README.md), [Select implementations by context](../runtime/implementation_selection/README.md), [Check the structure rules](../structure/structure_check/README.md), [Choose approaches by likelihood](../understanding/approach_choice/README.md), [Write specifications](../understanding/specification_writing/README.md), [Grade public evidence](when_metrics_are_run/public_evidence/README.md), [Refine metrics toward owner value](provide_measuring_solutions/measuring/metric_refinement/README.md), [Optimize intent](../README.md), [Operate ESOI](../README.md), [Ensure structure](../README.md), [Communicate intent](../README.md)
+- **Used by:** [Work toward the next milestone](keep_metric_record/README.md), [Measure implementations on real cases](measurement_harness/README.md), [Promote the best implementation](promote_the_winner/README.md), [Verify dependent systems](../runtime/consumer_check/README.md), [Select implementations by context](../runtime/implementation_selection/README.md), [Check the structure rules](../structure/structure_check/README.md), [Grade public evidence](when_metrics_are_run/public_evidence/README.md), [Optimize intent](../README.md), [Operate ESOI](../README.md), [Ensure structure](../README.md), [Communicate intent](../README.md)
 - **Entry call:** `esoi.run("leaderboard", '.')`
 - **Selected implementation:** **[Highest Result, with Exact Tests of Its Lead](leaderboard/SPECS.md#leaderboardmargin-leaderboard):** Determines as best the implementation with the highest result at the latest tier run, and names any other implementation that leads only at an earlier tier as the next worth measuring. The certainty of a lead is stated through exact statistical tests on the cases two implementations share: a paired test where the outcome of each case is kept, a test on totals where it is not, and a labelled best guess where no test is possible. Repeated measurements of one implementation on the same cases are pooled, and results on unlike cases are never compared. Ideas are compared before they are built, through the intent owner's ratings on a scale whose every value is defined.
 - **Latest result:** `live_leaderboard`, 100% (57 of 57 cases), 2026-11-10
@@ -261,7 +262,7 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
 
 **Approach:** Run every implementation on the same cases, drawn in the shares users meet them and run through the path users take. Fail the run on any must-never-fail case, check against cases held out from tuning, and keep each result with what produced it.
 
-**Application question:** Which kinds of case does your solution meet in real use, which of them must never fail, and how will you know the right outcome of each?
+**Application question:** What does your solution meet in real use, what must never go wrong there, and how do you know it went right?
 
 **Out of scope:** What a metric should value, which the intent owner sets in the metric's specification. Also what should follow from a result: a result says how an implementation performed, and nothing more.
 
@@ -290,7 +291,7 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
 
 **Approach:** Divide the distance from today's readings to the milestone into goals for shorter periods, each a condition on the same outputs and due within the milestone's target time.
 
-**Application question:** In which periods should the milestone be planned, and how should the distance be divided?
+**Application question:** What stretches of time do you plan in?
 
 **Out of scope:** Choosing the milestone or its target time, which are the solution's priorities; the actions taken to meet a goal, which are applications of solutions.
 
@@ -306,6 +307,7 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
   - **Formula:** [(measure-success-share.share, 1)]
   - **Measured by:**
     - **[Measure the share of tries that turned out right](provide_measuring_solutions/measuring/SPECS.md#measure-success-share):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+      - **Parameters:** Right outcome: a goal of a period is met by the end of that period. Period: the period planned in. Perspective: the person whose goal it is.
 
 ### [Promote the best implementation](promote_the_winner/README.md) ([`promote-the-winner`](promote_the_winner/SPECS.md#promote-the-winner))
 
@@ -313,7 +315,7 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
 
 **Approach:** Select whichever implementation the solution's metric determines best, on current and comparable evidence kept with the change, and prepare the change for a person wherever approval is required.
 
-**Application question:** When your metric finds a better implementation, should it be put into use automatically or wait for your approval?
+**Application question:** Do you want to say yes before a better way is put into use?
 
 **Out of scope:** Determining which implementation is best; this solution acts on a determination and makes none. It's also not the delivery of the selected implementation to each place the solution is used, only the change of which one is selected, which those places follow by default.
 
@@ -340,7 +342,7 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
 
 **Approach:** Hold every measuring solution in one hierarchy, and have each metric apply one with its own parameters instead of writing a measure of its own.
 
-**Application question:** What metric needs a way of measuring?
+**Application question:** What do you want to be able to tell is going well?
 
 **Out of scope:** Deciding whether a measure is good, which belongs to the measures of the measuring solutions, and running a metric.
 
@@ -368,7 +370,7 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
 
 **Approach:** Order known improvements before measurement. Run a metric only while what may be learned outweighs its cost. Check after each round of cases and stop once the two best are clearly different.
 
-**Application question:** How much may one run of your metric spend, who approves more, and where is that policy written?
+**Application question:** How much may be spent on measuring before someone has to say yes, and who says it?
 
 **Out of scope:** What a metric measures, and how.
 
@@ -393,7 +395,7 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
 
 **Approach:** Run the parent's metric with each leading implementation of the part in place, and confirm those not significantly below the best at the parent.
 
-**Application question:** Which parent metric and which setting do you want to run each leading implementation of this part under?
+**Application question:** What is this a part of, and how can you tell when the whole is going well?
 
 **Out of scope:** Ranking or choosing among implementations that are not leaders on the part's own measure, and judging the part where no parent metric exists.
 
@@ -408,10 +410,11 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
 - **Entry call:** `esoi.run("parent-confirmation", ...)`
 - **Selected implementation:** **[A Stage That Requires the Parent at the Peer Floor](leaderboard/parent_confirmation/SPECS.md#parent-confirmationpeer-floor):** Holds an arm to the best arm on the parent's metric: an arm meets the stage unless its pooled pass rate on the parent is lower than that of the best arm and a two-sided exact Fisher test calls the difference significant. A stage of the part's cascade names the parent's component with the key that puts the part's implementation in place, as `requires=<component>@<key>:peer`. The parent result is taken as the part's result for the leaders: the decision lists, for the winner, the leader and every contender, the parent row it took (its name and counts), and an arm with no parent-level row is named as missing, is never counted as a pass, and is not selectable once any arm has a parent run (while none has, the requirement is skipped but each leader's missing row is still named).
 - **Latest result:** not measured yet
-- **Metric:** **[Measure measurement quality](leaderboard/parent_confirmation/SPECS.md#metric-for-confirm-against-the-parent-metric):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
-  - **Formula:** [(measure-measurement-quality, 1)]
+- **Metric:** **[Rate a measure's specification](leaderboard/parent_confirmation/SPECS.md#metric-for-confirm-against-the-parent-metric):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
+  - **Formula:** [(measure-rating, 1)]
   - **Measured by:**
-    - **[Measure measurement quality](provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/README.md):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
+    - **[Rate a measure's specification](provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating/README.md):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
+      - **Parameters:** Measure: running the leading implementations of a part under the metric of the whole. Intended measurement: which implementation of the part serves the whole best. Scale: measurement-quality. Rater: whoever wrote it, then someone who did not. Holder: ai or human.
 
 ### [Test metrics with known-worse implementations](measurement_harness/discriminating_cases/README.md) ([`discriminating-cases`](measurement_harness/discriminating_cases/SPECS.md#discriminating-cases))
 
@@ -429,15 +432,16 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
   - **[Metric measures a stand-in](SPECS.md#prob-metric-measures-a-stand-in):** A metric's result does not move with what its intent owner values, so an implementation can score higher without serving the owner better.
 - **Ideals:**
   - **[Faithful measurement](SPECS.md#ideal-faithful-measurement):** The real thing, the problem solved in the wild, is what matters. A measurement has value to the degree that what it measures is what is truly used, in the conditions of its use, and that its result moves when the real outcome does.
-- **Uses:** [Evolve without breaking dependents](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents)
+- **Uses:** [Evolve Python code](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code)
 - **Used by:** [Measure implementations on real cases](measurement_harness/README.md), [Optimize intent](../README.md)
 - **Entry call:** `esoi.run("discriminating-cases", '.')`
 - **Selected implementation:** **[Naive Implementations Kept beside the Cases](measurement_harness/discriminating_cases/SPECS.md#discriminating-casesbroken-baselines):** Beside the cases of each metric, the project keeps a few implementations that are wrong in the ways a first attempt would be, and a test at no cost shows that the metric fails each of them. They are written by whoever knows what the solution must not get wrong, and they stay as a lasting statement of what the metric is relied on to notice.
 - **Latest result:** not measured yet
-- **Metric:** **[Measure metric discrimination](measurement_harness/discriminating_cases/SPECS.md#metric-for-test-metrics-with-known-worse-implementations):** Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.
-  - **Formula:** [(measure-case-discrimination, 1)]
+- **Metric:** **[Measure the share of tries that turned out right](measurement_harness/discriminating_cases/SPECS.md#metric-for-test-metrics-with-known-worse-implementations):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+  - **Formula:** [(measure-success-share, 1)]
   - **Measured by:**
-    - **[Measure metric discrimination](provide_measuring_solutions/measuring/SPECS.md#measure-case-discrimination):** Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.
+    - **[Measure the share of tries that turned out right](provide_measuring_solutions/measuring/SPECS.md#measure-success-share):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+      - **Parameters:** Right outcome: the metric rates an implementation known to be worse below the one in use. Holder: code.
 
 ### [Check answers against labels](measurement_harness/labelled_answer_check/README.md) ([`labelled-answer-check`](measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check))
 
@@ -445,7 +449,7 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
 
 **Approach:** Compare each answer with its case's label and accepted answers. For an implementation that learns, score only cases it did not learn from.
 
-**Application question:** Which labelled cases, accepted answers, parts and seed will this implementation's answers be checked against?
+**Application question:** What would you accept as a right answer in each of your cases?
 
 **Out of scope:** How far the labellers disagree with each other.
 
@@ -460,10 +464,11 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
 - **Entry call:** No entry declared
 - **Selected implementation:** **[Labelled Cases Scored against Accepted Answers](measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-checklabelled-cases):** Not yet built. Each answer is scored against its labelled case and the answers accepted for it; for an implementation that learns, labelled cases are split with a fixed seed into learn and test parts.
 - **Latest result:** not measured yet
-- **Metric:** **[Measure measurement quality](measurement_harness/labelled_answer_check/SPECS.md#metric-for-check-answers-against-labels):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
-  - **Formula:** [(measure-measurement-quality, 1)]
+- **Metric:** **[Rate a measure's specification](measurement_harness/labelled_answer_check/SPECS.md#metric-for-check-answers-against-labels):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
+  - **Formula:** [(measure-rating, 1)]
   - **Measured by:**
-    - **[Measure measurement quality](provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/README.md):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
+    - **[Rate a measure's specification](provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating/README.md):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
+      - **Parameters:** Measure: scoring answers against labelled cases. Intended measurement: how well an implementation answers cases it has not seen. Scale: measurement-quality. Rater: whoever wrote it, then someone who did not. Holder: ai or human.
 
 ### [Prefer outputs pairwise](measurement_harness/pairwise_preference/README.md) ([`pairwise-preference`](measurement_harness/pairwise_preference/SPECS.md#pairwise-preference))
 
@@ -471,7 +476,7 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
 
 **Approach:** Prefer an output only when it wins in both presentation orders, so position cannot decide a case.
 
-**Application question:** Which criterion, which reader and which sample of cases should decide the preference?
+**Application question:** When you compare two results, what makes one better, and whose judgement counts?
 
 **Out of scope:** Judging whether either output is good enough on its own.
 
@@ -486,10 +491,11 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
 - **Entry call:** No entry declared
 - **Selected implementation:** **[Each Pair Read in Both Orders](measurement_harness/pairwise_preference/SPECS.md#pairwise-preferenceboth-orders):** Not yet built. A reader sees the two outputs for a case once in each order; an implementation wins the case only when it is preferred in both orders, and otherwise the case is a tie.
 - **Latest result:** not measured yet
-- **Metric:** **[Measure measurement quality](measurement_harness/pairwise_preference/SPECS.md#metric-for-prefer-outputs-pairwise):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
-  - **Formula:** [(measure-measurement-quality, 1)]
+- **Metric:** **[Rate a measure's specification](measurement_harness/pairwise_preference/SPECS.md#metric-for-prefer-outputs-pairwise):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
+  - **Formula:** [(measure-rating, 1)]
   - **Measured by:**
-    - **[Measure measurement quality](provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/README.md):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
+    - **[Rate a measure's specification](provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating/README.md):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
+      - **Parameters:** Measure: a reader preferring one of two results on one criterion. Intended measurement: which of two implementations a reader would rather have. Scale: measurement-quality. Rater: whoever wrote it, then someone who did not. Holder: ai or human.
 
 ### [Replay real use](measurement_harness/real_use_replay/README.md) ([`real-use-replay`](measurement_harness/real_use_replay/SPECS.md#real-use-replay))
 
@@ -497,7 +503,7 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
 
 **Approach:** Replay tagged real requests inside the deployment, read each result against its tag, and release only ids, tags and verdicts.
 
-**Application question:** Which recorded requests may be replayed?
+**Application question:** What real requests do you keep, and what did the people behind them agree to?
 
 **Out of scope:** Requests whose state was not recorded, beyond what the request alone shows; requests the deployment's privacy terms do not allow to be replayed.
 
@@ -512,10 +518,11 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
 - **Entry call:** No entry declared
 - **Selected implementation:** **[Deployment Replay](measurement_harness/real_use_replay/SPECS.md#real-use-replayinside-the-deployment):** Not yet built. Recorded requests, tagged with what each needed, are replayed through the implementation inside the deployment and read there; only ids, tags and verdicts leave it.
 - **Latest result:** not measured yet
-- **Metric:** **[Measure measurement quality](measurement_harness/real_use_replay/SPECS.md#metric-for-replay-real-use):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
-  - **Formula:** [(measure-measurement-quality, 1)]
+- **Metric:** **[Rate a measure's specification](measurement_harness/real_use_replay/SPECS.md#metric-for-replay-real-use):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
+  - **Formula:** [(measure-rating, 1)]
   - **Measured by:**
-    - **[Measure measurement quality](provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/README.md):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
+    - **[Rate a measure's specification](provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating/README.md):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
+      - **Parameters:** Measure: replaying recorded real requests. Intended measurement: how an implementation does on what people truly ask. Scale: measurement-quality. Rater: whoever wrote it, then someone who did not. Holder: ai or human.
 
 ### [Check returned sets against references](measurement_harness/reference_set_check/README.md) ([`reference-set-check`](measurement_harness/reference_set_check/SPECS.md#reference-set-check))
 
@@ -523,7 +530,7 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
 
 **Approach:** Judge each returned set against reader-listed needed items, forbidden items and a size cap, and pass it only when it holds every needed item, no forbidden item and no more than the cap.
 
-**Application question:** Which items must each case's returned set hold, and which must it never hold?
+**Application question:** What must never be missing from a result, and what must never be in it?
 
 **Out of scope:** Whether a returned item is later used. Any claim about the quality of the step's results beyond the returned set.
 
@@ -538,10 +545,11 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
 - **Entry call:** No entry declared
 - **Selected implementation:** **[Needed and Forbidden Items Listed per Case](measurement_harness/reference_set_check/SPECS.md#reference-set-checklisted-items):** Not yet built. Each case lists its needed and forbidden items, and a returned set passes only when it holds every needed item, no forbidden item and no more than the cap.
 - **Latest result:** not measured yet
-- **Metric:** **[Measure measurement quality](measurement_harness/reference_set_check/SPECS.md#metric-for-check-returned-sets-against-references):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
-  - **Formula:** [(measure-measurement-quality, 1)]
+- **Metric:** **[Rate a measure's specification](measurement_harness/reference_set_check/SPECS.md#metric-for-check-returned-sets-against-references):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
+  - **Formula:** [(measure-rating, 1)]
   - **Measured by:**
-    - **[Measure measurement quality](provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/README.md):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
+    - **[Rate a measure's specification](provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating/README.md):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
+      - **Parameters:** Measure: comparing a returned set with the items it must and must not hold. Intended measurement: whether the right items are returned. Scale: measurement-quality. Rater: whoever wrote it, then someone who did not. Holder: ai or human.
 
 ### [Meter case resources](measurement_harness/resource_metering/README.md) ([`resource-metering`](measurement_harness/resource_metering/SPECS.md#resource-metering))
 
@@ -549,7 +557,7 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
 
 **Approach:** Fail any case whose seconds or money pass a bound the owner set in advance. Price money at fixed prices, so a result never depends on a price that moved.
 
-**Application question:** What is the most seconds and the most dollars one case may cost, and how many runs and which prices should settle it?
+**Application question:** How long would people wait for one result, and how much may it cost?
 
 **Out of scope:** Judging whether a result is worth what it cost, or ranking methods by value for money.
 
@@ -559,15 +567,16 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
 - **Ideals:**
   - **[Trustworthy evidence](SPECS.md#ideal-trustworthy-evidence):** A decision is only as sound as the evidence beneath it. Evidence is trustworthy when what produced it is known, when it can be produced again, and when it is compared only with what is comparable. A metric remains a limited approximation, so trustworthy evidence states its own uncertainty.
   - **[Faithful measurement](SPECS.md#ideal-faithful-measurement):** The real thing, the problem solved in the wild, is what matters. A measurement has value to the degree that what it measures is what is truly used, in the conditions of its use, and that its result moves when the real outcome does.
-- **Uses:** [Evolve without breaking dependents](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents)
+- **Uses:** [Evolve Python code](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code)
 - **Used by:** [Measure implementations on real cases](measurement_harness/README.md), [Optimize intent](../README.md)
 - **Entry call:** `esoi.run("resource-metering", ...)`
 - **Selected implementation:** **[Call Meter and Run Cost](measurement_harness/resource_metering/SPECS.md#resource-meteringcall-meter-and-run-cost):** CallMeter counts the model calls, tokens and source reads of a run and replays calls from a cassette (recorded model answers replayed, so a run makes no paid call); run_cost gives the dollar cost to record, from what the provider reported or else tokens times the configured price, and never a zero that reads as free when the cost is unknown.
 - **Latest result:** not measured yet
-- **Metric:** **[Measure measurement quality](measurement_harness/resource_metering/SPECS.md#metric-for-meter-case-resources):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
-  - **Formula:** [(measure-measurement-quality, 1)]
+- **Metric:** **[Rate a measure's specification](measurement_harness/resource_metering/SPECS.md#metric-for-meter-case-resources):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
+  - **Formula:** [(measure-rating, 1)]
   - **Measured by:**
-    - **[Measure measurement quality](provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/README.md):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
+    - **[Rate a measure's specification](provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating/README.md):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
+      - **Parameters:** Measure: metering the time and money of each case. Intended measurement: what running an implementation costs. Scale: measurement-quality. Rater: whoever wrote it, then someone who did not. Holder: ai or human.
 
 ### [Check promises with scripts](measurement_harness/scripted_check/README.md) ([`scripted-check`](measurement_harness/scripted_check/SPECS.md#scripted-check))
 
@@ -575,7 +584,7 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
 
 **Approach:** Check each promise with its own script, run apart from the implementation and with no model.
 
-**Application question:** Which written promises must be checked by script?
+**Application question:** What have you promised that must always hold?
 
 **Out of scope:** Promises that no script can prove, such as quality that needs a reader's judgement; and combining script results with other evidence into one score.
 
@@ -585,15 +594,16 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
 - **Ideals:**
   - **[Trustworthy evidence](SPECS.md#ideal-trustworthy-evidence):** A decision is only as sound as the evidence beneath it. Evidence is trustworthy when what produced it is known, when it can be produced again, and when it is compared only with what is comparable. A metric remains a limited approximation, so trustworthy evidence states its own uncertainty.
   - **[Faithful measurement](SPECS.md#ideal-faithful-measurement):** The real thing, the problem solved in the wild, is what matters. A measurement has value to the degree that what it measures is what is truly used, in the conditions of its use, and that its result moves when the real outcome does.
-- **Uses:** [Evolve without breaking dependents](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents)
+- **Uses:** [Evolve Python code](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code)
 - **Used by:** [Measure implementations on real cases](measurement_harness/README.md), [Optimize intent](../README.md)
 - **Entry call:** `esoi.run("scripted-check", {'out': {'n': 1}, 'expect': {'eq': {'n': 1}}})`
 - **Selected implementation:** **[Case Expectations in expect.py](measurement_harness/scripted_check/SPECS.md#scripted-checkexpect-checks):** A case names a kind and its arguments and states what it expects as data (equality, contained and forbidden text, lists, tolerances, size and time budgets), and expect.check runs those expectations on the output with no model.
 - **Latest result:** not measured yet
-- **Metric:** **[Measure measurement quality](measurement_harness/scripted_check/SPECS.md#metric-for-check-promises-with-scripts):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
-  - **Formula:** [(measure-measurement-quality, 1)]
+- **Metric:** **[Rate a measure's specification](measurement_harness/scripted_check/SPECS.md#metric-for-check-promises-with-scripts):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
+  - **Formula:** [(measure-rating, 1)]
   - **Measured by:**
-    - **[Measure measurement quality](provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/README.md):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
+    - **[Rate a measure's specification](provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating/README.md):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
+      - **Parameters:** Measure: running a script for each written promise. Intended measurement: whether the promises hold. Scale: measurement-quality. Rater: whoever wrote it, then someone who did not. Holder: ai or human.
 
 ### [Weigh metric parts](measurement_harness/weighing/README.md) ([`weighing-metric-parts`](measurement_harness/weighing/SPECS.md#weighing-metric-parts))
 
@@ -601,7 +611,7 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
 
 **Approach:** Decide each value from the evidence its metric names (the solution's priorities, the owner's pairwise comparisons or recorded outcomes) and from the evidence standard, and keep no weight, step or bar without a recorded reason.
 
-**Application question:** How should a metric's weights be decided, and what else in it needs deciding?
+**Application question:** What tells you how much each thing should count?
 
 **Out of scope:** Whether a metric built from these values picks the better implementation.
 
@@ -614,7 +624,7 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
   - **[Trustworthy evidence](SPECS.md#ideal-trustworthy-evidence):** A decision is only as sound as the evidence beneath it. Evidence is trustworthy when what produced it is known, when it can be produced again, and when it is compared only with what is comparable. A metric remains a limited approximation, so trustworthy evidence states its own uncertainty.
   - **[Role reflected](provide_measuring_solutions/measuring/metric_refinement/measurement-quality/SPECS.md#ideal-role-reflected):** What a metric reports is the chance that the solution does the job its intent assigns it, and not a quantity that merely goes with it.
   - **[Checkable levels](provide_measuring_solutions/measuring/metric_refinement/measurement-quality/SPECS.md#ideal-checkable-levels):** Every level of every scale states a degree of the likelihood that the rated thing fulfills its role, in terms a rater can see, so two raters with the same evidence reach the same level.
-- **Uses:** [Set measure priorities from ideals](provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measurement_philosophy/README.md), [Evolve without breaking dependents](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents), [Apply philosophy](../standards/apply_philosophy/README.md)
+- **Uses:** [Set measure priorities from ideals](provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measurement_philosophy/README.md), [Evolve Python code](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code), [Apply philosophy](../standards/apply_philosophy/README.md)
 - **Used by:** [Rate a measure's specification](provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating/README.md), [Optimize intent](../README.md)
 - **Entry call:** `esoi.run("weighing-metric-parts", ...)`
 - **Selected implementation:** **[Priorities to Weights](measurement_harness/weighing/SPECS.md#weighing-metric-partspriorities-to-weights):** Turns the priorities of the solution into weights in proportion to their strength, the positive weights summing to 1 and a cost taking a negative weight, and writes each weight's reason, which is its priority's own, once in the weights record. It takes the level meanings and the pass bar from what the evidence standard supports (the finest difference between results and the certainty a result needs to pass) and normalizes each output by the bounds that output names. Nothing is asked of the owner.
@@ -633,7 +643,7 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
 
 **Approach:** Compare what changed since each result was produced with what that result measured, report as overtaken every result whose implementation, cases or circumstances changed, and name what changed.
 
-**Application question:** What changes to your solution, its cases or its surroundings should make an earlier result out of date?
+**Application question:** What would make you stop trusting an earlier result?
 
 **Out of scope:** Whether an overtaken result is worth renewing; this solution says what is no longer known, not what to do about it. It's also not a judgement of whether a change was an improvement, only of which results can still speak for what is in use.
 
@@ -658,7 +668,7 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
 
 **Approach:** Grade each reported result about an alternative by how far its source can be trusted and how nearly its conditions match ours, state the reason for each grade, and measure only what the graded evidence cannot settle.
 
-**Application question:** Who outside measures the same work as your alternatives, and on what cases of yours can they be compared?
+**Application question:** Who else has already measured work like yours?
 
 **Out of scope:** Finding what others have published: this solution weighs evidence already gathered and seeks none. Where outside evidence and our own measurement disagree, the disagreement is reported and our own measurement decides.
 

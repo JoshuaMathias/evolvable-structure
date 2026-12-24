@@ -126,7 +126,7 @@
 
 ### measure-exploration-yield
 
-<!-- esoi-base: name=bacd0fa0 approach=e2d7fb3d purpose=1fee3a04 description=d3610400 measures_of_success=e5e82f81 milestones=9d75cc5d limitations=d3b209ca parameters=9bfba814 application_question=9f726247 specializes=585c7005 milestones_sentence=167d5e28 -->
+<!-- esoi-base: name=bacd0fa0 approach=e2d7fb3d purpose=1fee3a04 description=d3610400 measures_of_success=e5e82f81 milestones=9d75cc5d limitations=d3b209ca parameters=9bfba814 application_question=6175e5ae specializes=585c7005 milestones_sentence=167d5e28 -->
 
 > No implementation is selected yet.
 
@@ -156,7 +156,7 @@
 
 **Parameters:** sources (what explores the solution), effort_unit (how the effort spent is counted), perspective (from which it is applied, written kind or kind:name; automated by default), holder (who applies it, ai, human or code, each optionally with a name; code by default)
 
-**Application question:** Which sources explore the solution, and how is the effort spent counted?
+**Application question:** Where do new ideas for this come from?
 
 **Specializes:** measure-by-perspective
 
@@ -206,7 +206,7 @@
 
 ### measure-provenance-completeness
 
-<!-- esoi-base: name=0d543ea2 approach=9e5a1b8e purpose=540bc802 description=64d82c62 measures_of_success=cc271291 milestones=2f52d08b limitations=84a66e35 parameters=46d4d441 application_question=4e2b8f59 specializes=585c7005 milestones_sentence=7d0c11f6 -->
+<!-- esoi-base: name=0d543ea2 approach=9e5a1b8e purpose=540bc802 description=64d82c62 measures_of_success=cc271291 milestones=2f52d08b limitations=84a66e35 parameters=46d4d441 application_question=1f813944 specializes=585c7005 milestones_sentence=7d0c11f6 -->
 
 > No implementation is selected yet.
 
@@ -236,7 +236,7 @@
 
 **Parameters:** repeated_results (which results are produced again), repeater (who produces them again), observed_outcome (the outcome they are compared with), perspective (from which it is applied, written kind or kind:name; automated by default), holder (who applies it, ai, human or code, each optionally with a name; code by default)
 
-**Application question:** Which results are produced again, by whom, and against which observed outcome?
+**Application question:** Who could arrive at your result again from what you wrote down?
 
 **Specializes:** measure-by-perspective
 
@@ -246,7 +246,7 @@
 
 ### measure-adoption-effort
 
-<!-- esoi-base: name=f366a368 approach=a56a49fe purpose=35274c02 description=70252993 measures_of_success=10dcf55e milestones=825e6084 limitations=abb2246e parameters=11193770 application_question=61ce8017 specializes=585c7005 milestones_sentence=9ff87b1e -->
+<!-- esoi-base: name=f366a368 approach=a56a49fe purpose=35274c02 description=70252993 measures_of_success=10dcf55e milestones=825e6084 limitations=abb2246e parameters=11193770 application_question=e3f8e661 specializes=585c7005 milestones_sentence=9ff87b1e -->
 
 > No implementation is selected yet.
 
@@ -278,7 +278,7 @@
 
 **Parameters:** followed_intent (the intent the owner carries through), later_change (the change they make to it later), baseline (the framework whose effort it is divided by), perspective (from which it is applied, written kind or kind:name; automated by default), holder (who applies it, ai, human or code, each optionally with a name; code by default)
 
-**Application question:** Which intent and which later change does the owner carry through, and which baseline framework do you divide by?
+**Application question:** What would you try it on first, and what might you change about that later?
 
 **Specializes:** measure-by-perspective
 
@@ -288,7 +288,7 @@
 
 ### measure-intent-fidelity
 
-<!-- esoi-base: name=f7d298dd approach=b33a6cf1 purpose=0f62621b description=bbb6f514 measures_of_success=4332ebfb milestones=9164d55b limitations=e06d34a4 parameters=9cf5c79a application_question=ac405d0f specializes=585c7005 milestones_sentence=5ef3f74a -->
+<!-- esoi-base: name=f7d298dd approach=b33a6cf1 purpose=0f62621b description=bbb6f514 measures_of_success=4332ebfb milestones=9164d55b limitations=e06d34a4 parameters=9cf5c79a application_question=cfaeca23 specializes=585c7005 milestones_sentence=5ef3f74a -->
 
 > No implementation is selected yet.
 
@@ -320,7 +320,7 @@
 
 **Parameters:** delegated_decisions (the decisions delegates make), same_decision (what the owner counts as the same decision), perspective (from which it is applied, written kind or kind:name; automated by default), holder (who applies it, ai, human or code, each optionally with a name; code by default)
 
-**Application question:** Which decisions do delegates make, and what does the owner count as the same decision?
+**Application question:** What do others decide for you, and when have they decided it the way you would?
 
 **Specializes:** measure-by-perspective
 
@@ -330,7 +330,7 @@
 
 ### measure-evolvability
 
-<!-- esoi-base: name=89d5aff4 approach=060f0456 purpose=6740f3b1 description=6e6c4b38 measures_of_success=02ce7686 milestones=4593d596 limitations=25236b94 parameters=50ca5db7 application_question=ac8ec5f7 specializes=585c7005 milestones_sentence=71f8afbd -->
+<!-- esoi-base: name=89d5aff4 approach=060f0456 purpose=6740f3b1 description=6e6c4b38 measures_of_success=02ce7686 milestones=4593d596 limitations=25236b94 parameters=50ca5db7 application_question=a0c06d93 specializes=585c7005 milestones_sentence=71f8afbd -->
 
 > No implementation is selected yet.
 
@@ -362,7 +362,7 @@
 
 **Parameters:** followed_change (the change of the intent that is carried through), retained_benefit (what its owner counts as the benefit kept), perspective (from which it is applied, written kind or kind:name; automated by default), holder (who applies it, ai, human or code, each optionally with a name; code by default)
 
-**Application question:** Which change of the intent is carried through, and what is the benefit its owner counts as retained?
+**Application question:** What is likely to change, and what must you still have afterwards?
 
 **Specializes:** measure-by-perspective
 
@@ -372,7 +372,7 @@
 
 ### measure-intent-owner-value-efficiency
 
-<!-- esoi-base: name=3a6ad14f approach=184a8a1f purpose=61c380c0 description=8924b3ce measures_of_success=f6a93cac milestones=825e6084 limitations=9d2e39f1 parameters=022d82ba application_question=7fb774a0 specializes=585c7005 milestones_sentence=0f6e5390 -->
+<!-- esoi-base: name=3a6ad14f approach=184a8a1f purpose=61c380c0 description=8924b3ce measures_of_success=f6a93cac milestones=825e6084 limitations=9d2e39f1 parameters=022d82ba application_question=2770c319 specializes=585c7005 milestones_sentence=0f6e5390 -->
 
 > No implementation is selected yet.
 
@@ -404,7 +404,7 @@
 
 **Parameters:** resources (what the owner spends), fulfilment (how the fulfilment of the intent is read at the start and the end), perspective (from which it is applied, written kind or kind:name; automated by default), holder (who applies it, ai, human or code, each optionally with a name; code by default)
 
-**Application question:** Which resources does the owner spend, and what is the fulfilment of the intent at the start and the end?
+**Application question:** What do you spend on this, and how do you tell you're getting closer?
 
 **Specializes:** measure-by-perspective
 
@@ -414,7 +414,7 @@
 
 ### measure-contribution-reach
 
-<!-- esoi-base: name=958bba50 approach=4bad4bf4 purpose=1c8f657b description=594bc0c3 measures_of_success=bf7ded07 milestones=49f6dfe0 limitations=ad6743a4 parameters=0c17619c application_question=af3aa197 specializes=585c7005 milestones_sentence=95e47b23 -->
+<!-- esoi-base: name=958bba50 approach=4bad4bf4 purpose=1c8f657b description=594bc0c3 measures_of_success=bf7ded07 milestones=49f6dfe0 limitations=ad6743a4 parameters=0c17619c application_question=830c7a71 specializes=585c7005 milestones_sentence=95e47b23 -->
 
 > No implementation is selected yet.
 
@@ -446,7 +446,7 @@
 
 **Parameters:** followed_improvement (the improvement that is followed), dependents (how those who depend on the solution are found), perspective (from which it is applied, written kind or kind:name; automated by default), holder (who applies it, ai, human or code, each optionally with a name; code by default)
 
-**Application question:** Which improvement is followed, and how are the dependents of the solution found?
+**Application question:** What did you improve, and who relies on it?
 
 **Specializes:** measure-by-perspective
 
@@ -456,7 +456,7 @@
 
 ### measure-structure-cost-against-catches
 
-<!-- esoi-base: name=296967c2 approach=95ccc17e purpose=dd6210ab description=095a1ec5 measures_of_success=3928d6ec milestones=e8651f6b limitations=f3048974 parameters=bef18d36 application_question=297b672c specializes=585c7005 milestones_sentence=257a2395 -->
+<!-- esoi-base: name=296967c2 approach=95ccc17e purpose=dd6210ab description=095a1ec5 measures_of_success=3928d6ec milestones=e8651f6b limitations=f3048974 parameters=bef18d36 application_question=6891f94c specializes=585c7005 milestones_sentence=257a2395 -->
 
 > No implementation is selected yet.
 
@@ -486,7 +486,7 @@
 
 **Parameters:** period (the time counted), counted_changes (the changes counted), resource_unit (the unit the return and the cost are stated in), perspective (from which it is applied, written kind or kind:name; automated by default), holder (who applies it, ai, human or code, each optionally with a name; code by default)
 
-**Application question:** Which period and which changes are counted, and in which unit of resources are the return and the cost stated?
+**Application question:** What stretch of work do you want to look back on?
 
 **Specializes:** measure-by-perspective
 
@@ -496,7 +496,7 @@
 
 ### measure-steps-followed
 
-<!-- esoi-base: name=c688c9ff approach=4af5c722 purpose=6d2e1104 description=b5a1dbe6 measures_of_success=90d92c97 milestones=86ddb8fa limitations=6d8a4f8f parameters=ccc00b29 application_question=14318865 specializes=585c7005 milestones_sentence=a22e5a29 -->
+<!-- esoi-base: name=c688c9ff approach=4af5c722 purpose=6d2e1104 description=b5a1dbe6 measures_of_success=90d92c97 milestones=86ddb8fa limitations=6d8a4f8f parameters=ccc00b29 application_question=6d8ed2bb specializes=585c7005 milestones_sentence=a22e5a29 -->
 
 > No implementation is selected yet.
 
@@ -526,7 +526,7 @@
 
 **Parameters:** step_order (the order of steps that is followed), midway_change (the change made partway), perspective (from which it is applied, written kind or kind:name; automated by default), holder (who applies it, ai, human or code, each optionally with a name; code by default)
 
-**Application question:** Which order of steps is followed, and which change is made partway?
+**Application question:** What steps should people get through, and what might change on the way?
 
 **Specializes:** measure-by-perspective
 
@@ -536,11 +536,11 @@
 
 ### measure-solution-applicability
 
-<!-- esoi-base: name=8a3a0dc2 approach=d7c550d3 purpose=a6e23fa9 description=96abfbb6 out_of_scope=aa7c4798 measures_of_success=d67ce36e milestones=4f747229 parameters=645dca3c inputs=f7c40cae outputs=7e4e0f4c application_question=b4a14236 specializes=585c7005 problem_ids=2f79f6c2 ideal_ids=6170bc12 milestones_sentence=3dee17e1 -->
+<!-- esoi-base: name=8a3a0dc2 approach=d7c550d3 purpose=a6e23fa9 description=96abfbb6 out_of_scope=aa7c4798 measures_of_success=d67ce36e milestones=4f747229 parameters=645dca3c inputs=f7c40cae outputs=7e4e0f4c specializes=585c7005 problem_ids=2f79f6c2 ideal_ids=6170bc12 milestones_sentence=3dee17e1 -->
 
 > No implementation is selected yet.
 
-> Inherited, and not written here: knowledge, limitations from measure-by-perspective.
+> Inherited, and not written here: application question, knowledge, limitations from measure-by-perspective.
 
 **Name:** Measure solution applicability
 
@@ -564,8 +564,6 @@
 
 **Outputs:** likelihood (that the candidate can do the job), reason (one sentence), adapting_parameter (the candidate's parameters, by the names of its interface, and the values that would fit the job, if any would adapt it)
 
-**Application question:** How many independent judges should say whether a solution could do the job?
-
 **Specializes:** measure-by-perspective
 
 **Problem ids:**
@@ -577,7 +575,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Effects, Usage notes, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Perspective, Holder.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Effects, Usage notes, Application question, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Perspective, Holder.
 
 ### measure-count-against-target
 
@@ -623,7 +621,7 @@
 
 ### measure-success-share
 
-<!-- esoi-base: name=cf611e9b approach=0e6a2efb purpose=65de69e2 description=f7e55845 out_of_scope=973d2d97 measures_of_success=f66c0b0e milestones=fec458ff limitations=a7fced21 parameters=e010a5e0 inputs=7bb4355c outputs=8a535dba application_question=8bb6fa7d specializes=585c7005 milestones_sentence=6404ccdc -->
+<!-- esoi-base: name=cf611e9b approach=0e6a2efb purpose=65de69e2 description=f7e55845 out_of_scope=973d2d97 measures_of_success=f66c0b0e milestones=fec458ff limitations=a7fced21 parameters=03e89ac3 inputs=7bb4355c outputs=8a535dba application_question=8bb6fa7d specializes=585c7005 milestones_sentence=6404ccdc -->
 
 > No implementation is selected yet.
 
@@ -649,7 +647,7 @@
 
 **Limitations:** A share over few tries moves a great deal with one try, so it is shown with the number of tries. It depends on the person's own judgement of what turned out right and can drift if that judgement changes. It cannot tell an easy try from a hard one.
 
-**Parameters:** right_outcome (what makes one try count as turned out right), period (the span of time whose tries are counted; optional, all recorded tries by default)
+**Parameters:** right_outcome (what makes one try count as turned out right), period (the span of time whose tries are counted; optional, all recorded tries by default), perspective (from which it is applied, written kind or kind:name; automated by default), holder (who applies it, ai, human or code, each optionally with a name; code by default)
 
 **Inputs:** tries (each with whether it turned out right)
 
@@ -749,7 +747,7 @@
 
 ### measure-field-rating
 
-<!-- esoi-base: name=3f16a324 approach=7895660d purpose=7e17ad11 description=c4e6e687 out_of_scope=d450a719 measures_of_success=2daa01fa milestones=770d1bba limitations=0d3223b7 parameters=28e329bd inputs=310b6af0 outputs=4835aa4d application_question=ae841bda specializes=585c7005 milestones_sentence=921bf471 -->
+<!-- esoi-base: name=3f16a324 approach=7895660d purpose=7e17ad11 description=c4e6e687 out_of_scope=d450a719 measures_of_success=2daa01fa milestones=770d1bba limitations=0d3223b7 parameters=d0488197 inputs=310b6af0 outputs=4835aa4d application_question=55d409f0 specializes=585c7005 milestones_sentence=921bf471 -->
 
 > No implementation is selected yet.
 
@@ -775,13 +773,13 @@
 
 **Limitations:** A rating is only as good as its labelled cases. A line read from a few cases moves with them. A score is not a probability until it is calibrated against labels.
 
-**Parameters:** sufficient_line (the line at which a rating counts as sufficient, read from labelled cases)
+**Parameters:** sufficient_line (the line at which a rating counts as sufficient, read from labelled cases), perspective (from which it is applied, written kind or kind:name; automated by default), holder (who applies it, ai, human or code, each optionally with a name; code by default)
 
 **Inputs:** field_definition (the field's question, its parts and its "What it's not"), value (what is rated)
 
 **Outputs:** part_likelihoods (the likelihood that the value meets each part), verdict (sufficient or not, from the overall rating and the line), questions (one for each failing part, in the field's own words)
 
-**Application question:** From which rating on is a field good enough?
+**Application question:** How good does something written have to be before you'd leave it as it is?
 
 **Specializes:** measure-by-perspective
 
@@ -791,7 +789,7 @@
 
 ### measure-perspective-coverage
 
-<!-- esoi-base: name=5bbcf091 approach=35ddeb73 purpose=03947e61 description=71c8454c out_of_scope=1d00fb99 measures_of_success=386393e5 milestones=fec458ff limitations=50855aed knowledge=4a3309dd parameters=8373fc17 inputs=a88d0d75 outputs=398d3bdc application_question=d5655696 specializes=585c7005 problem_ids=6f893b60 ideal_ids=7260319a milestones_sentence=f55c8867 -->
+<!-- esoi-base: name=5bbcf091 approach=35ddeb73 purpose=03947e61 description=71c8454c out_of_scope=1d00fb99 measures_of_success=386393e5 milestones=fec458ff limitations=50855aed knowledge=4a3309dd parameters=8373fc17 inputs=a88d0d75 outputs=398d3bdc application_question=51068ae3 specializes=585c7005 problem_ids=6f893b60 ideal_ids=7260319a milestones_sentence=f55c8867 -->
 
 > No implementation is selected yet.
 
@@ -825,7 +823,7 @@
 
 **Outputs:** share (perspectives that contributed or were named as missing divided by perspectives listed), perspectives_missing (each perspective that was neither, with the part of the subject it would judge)
 
-**Application question:** What is being measured, and which perspectives bear on it?
+**Application question:** What do you want to be sure about, and whose points of view matter for it?
 
 **Specializes:** measure-by-perspective
 
@@ -883,7 +881,7 @@
 
 ### measure-by-agent-trial
 
-<!-- esoi-base: name=bdf935fa approach=53612b6c purpose=c9d65ba4 description=dc4a940a measures_of_success=9e69f798 milestones=e3a7194b limitations=cf739134 tags=e6920423 parameters=88e5c9fe application_question=0eaa6736 specializes=585c7005 milestones_sentence=735187fd perspective=5ff941e0 holder=32e83e92 -->
+<!-- esoi-base: name=bdf935fa approach=53612b6c purpose=c9d65ba4 description=dc4a940a measures_of_success=9e69f798 milestones=e3a7194b limitations=cf739134 tags=e6920423 parameters=9f3b0911 application_question=cbbef356 specializes=585c7005 milestones_sentence=735187fd perspective=5ff941e0 holder=32e83e92 -->
 
 > No implementation is selected yet.
 
@@ -911,9 +909,9 @@
 
 **Tags:** [{"tag": "judged-each-time", "risk_ids": ["prob-known-risk-met-unaware"]}]
 
-**Parameters:** trial (what is handed to the agent), result_form (the form in which it returns its result), perspective (from which it is applied, written kind or kind:name; automated by default), holder (who applies it, ai, human or code, each optionally with a name; code by default)
+**Parameters:** trial (what is handed to the agent), result_form (the form in which it returns its result), pass_rule (what makes one result a pass), perspective (from which it is applied, written kind or kind:name; automated by default), holder (who applies it, ai, human or code, each optionally with a name; code by default)
 
-**Application question:** Which trial is handed to the agent, and in which form does it return its result?
+**Application question:** What should an AI be able to do here on its own, and how will you tell that it did?
 
 **Specializes:** measure-by-perspective
 
@@ -927,7 +925,7 @@
 
 ### measure-by-perspective
 
-<!-- esoi-base: name=7533d985 approach=e9813b2d purpose=745e45e9 description=1970a6b3 measures_of_success=cfda784f milestones=a4372b3d limitations=f197479f knowledge=4fe2accb parameters=b1672d0c application_question=d1163675 milestones_sentence=5402958d perspective=3c1a5654 holder=5694d08a -->
+<!-- esoi-base: name=7533d985 approach=e9813b2d purpose=745e45e9 description=1970a6b3 measures_of_success=cfda784f milestones=a4372b3d limitations=f197479f knowledge=4fe2accb parameters=b1672d0c application_question=9a7241c8 milestones_sentence=5402958d perspective=3c1a5654 holder=5694d08a -->
 
 > No implementation is selected yet.
 
@@ -955,7 +953,7 @@
 - perspective (the perspective the measuring solution is applied from, written kind or kind:name, for example blind-walker or domain-expert:a-named-person; the kind list is open and the name optional; automated, which needs no one, by default)
 - holder (who applies the measuring solution, written ai, human or code, each optionally followed by :name, for example ai:haiku or human:a-named-person; the list is open; code by default)
 
-**Application question:** From which perspective is this measuring solution applied here, and is it held by code, an AI or a human?
+**Application question:** Through whose eyes should this be judged, and who does the judging?
 
 **Perspective:** automated
 
@@ -967,7 +965,7 @@
 
 ### compare-with-alternatives
 
-<!-- esoi-base: name=451d181c approach=d9a40c90 purpose=d6a2cb3b description=a5fe4f67 out_of_scope=498ecc58 measures_of_success=3a7eb481 milestones=9b09c8f3 limitations=9c6de945 parameters=07e5253d application_question=55a11618 specializes=585c7005 problem_ids=2371ee41 ideal_ids=4a4d2e68 milestones_sentence=0a52acfc perspective=3c1a5654 holder=5694d08a -->
+<!-- esoi-base: name=451d181c approach=d9a40c90 purpose=d6a2cb3b description=a5fe4f67 out_of_scope=498ecc58 measures_of_success=3a7eb481 milestones=9b09c8f3 limitations=9c6de945 parameters=07e5253d application_question=8d9d906c specializes=585c7005 problem_ids=2371ee41 ideal_ids=4a4d2e68 milestones_sentence=0a52acfc perspective=3c1a5654 holder=5694d08a -->
 
 > No implementation is selected yet.
 
@@ -1007,7 +1005,7 @@
 - deciding_measure (the one number that decides, and the difference that would matter to them)
 - held_constant (what is the same for every alternative, such as the model and the harness)
 
-**Application question:** Whose decision to use which project or solution should this inform, which alternatives would they otherwise use, and on which tasks that resemble theirs would one number settle it?
+**Application question:** Who is deciding whether to use this, and what would they use otherwise?
 
 **Specializes:** measure-by-perspective
 
@@ -1027,7 +1025,7 @@
 
 ### ask-skeptics-to-try-it
 
-<!-- esoi-base: name=14c52b5d approach=b00370ba purpose=38c41093 description=b0f8d552 out_of_scope=397ae1fe measures_of_success=03df2a06 milestones=d31925ff limitations=2de372e9 parameters=00ddc68d application_question=7cb6e643 specializes=54ae9b14 problem_ids=2371ee41 ideal_ids=4a4d2e68 milestones_sentence=7742d1ed perspective=e5624e31 holder=32e83e92 -->
+<!-- esoi-base: name=14c52b5d approach=b00370ba purpose=38c41093 description=b0f8d552 out_of_scope=397ae1fe measures_of_success=03df2a06 milestones=d31925ff limitations=2de372e9 parameters=00ddc68d application_question=2b13f4f8 specializes=54ae9b14 problem_ids=2371ee41 ideal_ids=4a4d2e68 milestones_sentence=7742d1ed perspective=e5624e31 holder=32e83e92 -->
 
 > No implementation is selected yet.
 
@@ -1065,7 +1063,7 @@
 - statements (what they rate, half of it whether they would use it and be better off)
 - bar (the rating and the share of perspectives that pass, set before anyone looks)
 
-**Application question:** Which project or solution should people be able to decide on, who would be the hardest to convince and why, and what would each of them try first?
+**Application question:** Who would be hardest to convince, and what would they try first?
 
 **Specializes:** measure-by-agent-trial
 

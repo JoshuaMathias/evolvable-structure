@@ -65,7 +65,7 @@
 
 ### solution-relevance
 
-<!-- esoi-base: name=f875fff6 approach=e5218609 purpose=d67e8734 description=8d4a6018 out_of_scope=e4671e26 measures_of_success=85fe4677 milestones=04407aa6 knowledge=f1d9fbbc parameters=c7b8834a inputs=0c80b12b outputs=b384175a effects=903ea500 usage_notes=b966bbc0 application_question=6be5f848 problem_ids=477ee40b ideal_ids=d485be77 metric_ids=e8207d39 interface_name=74e97341 implementations=b3f2fef7 selected=43e55c70 authoritative_metric_id=0b22358e ideal_ids_limitations=6d9028b3 milestones_sentence=b3c37dc1 -->
+<!-- esoi-base: name=f875fff6 approach=e5218609 purpose=d67e8734 description=8d4a6018 out_of_scope=e4671e26 measures_of_success=85fe4677 milestones=04407aa6 knowledge=f1d9fbbc parameters=48434081 inputs=0c80b12b outputs=b384175a effects=903ea500 usage_notes=b966bbc0 problem_ids=477ee40b ideal_ids=d485be77 metric_ids=e8207d39 interface_name=74e97341 implementations=b3f2fef7 selected=43e55c70 authoritative_metric_id=0b22358e ideal_ids_limitations=6d9028b3 milestones_sentence=b3c37dc1 -->
 
 > Chosen now: [Word Matches Weighted by Connections](#solution-relevanceindex_with_links) (it is the one selected and it leads the metric, 53 of 86 cases).
 
@@ -96,7 +96,7 @@
 - Reading for meaning identified every solution concerned in more cases than matching by words (64 of 86 against 53), at a cost that put its balanced score below the selected implementation's (0.503 against 0.629); so completeness is next sought without a model call for every matter. *(evidence; This library's recorded results for the relevance cases, 2026-11-08, reviewed 2026-12-11)* <!-- k-solution-relevance-4 -->
 - An implementation that returned every solution would be complete on every case, yet its F-score is 0.14 where the selected implementation's is 0.49; so implementations are compared by the balanced score, never by the count of cases on which every solution concerned was returned. *(evidence; Measured on this metric's 106 cases as they stood on 2026-12-14, with a stand-in that returns every solution)* <!-- k-solution-relevance-5 -->
 
-**Parameters:** result_count (How many solutions are returned before the level above each is added)
+**Parameters:** result_count (How many solutions are returned before the level above each is added; 5 by default)
 
 **Inputs:** matter (A matter in its own words), specifications (The intent's specifications)
 
@@ -105,8 +105,6 @@
 **Effects:** None.
 
 **Usage notes:** Use when a matter arrives, before any solution is judged on it.
-
-**Application question:** How many of your solutions should a matter be matched to?
 
 **Problem ids:**
 - [prob-relevant-solutions-not-named](#prob-relevant-solutions-not-named) (Relevant solutions unknown)
@@ -136,7 +134,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Application question, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
@@ -283,10 +281,10 @@
 **Parameters:**
 
 - **Measure implementations on real cases** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness))
-  - **Question:** Which kinds of case does your solution meet in real use, which of them must never fail, and how will you know the right outcome of each?
+  - **Question:** What does your solution meet in real use, what must never go wrong there, and how do you know it went right?
   - **Answer:** Cases: matters, drawn from requests and from summaries of changes in history, each with the solutions it concerns. Pass rule: the average over cases of an F-score in which recall weighs four times precision, balanced with cost and time by weights fixed before any implementation was scored (accuracy 0.7, cost 0.15, time 0.15). Ensures: Ensures every solution a matter concerns is identified for its own consideration, with few that it does not concern, at a cost every matter can bear. Limits: A case drawn from history takes the summary of a change as the matter, which is shorter and more technical than a person's request, and a change that altered something for an unrelated reason labels a solution it did not concern. The cases labelled by hand are few. The cost of an implementation that calls an AI is an estimate.
 - **Check answers against labels** ([labelled-answer-check](../../optimization/measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check))
-  - **Question:** Which labelled cases, accepted answers, parts and seed will this implementation's answers be checked against?
+  - **Question:** What would you accept as a right answer in each of your cases?
   - **Answer:** The matters and the solutions each concerns, labelled by hand and from history before any implementation is scored; an implementation that learns is scored only on matters it did not learn from.
 
 **Command:** esoi run solution_relevance --impl index_with_links; esoi run solution_relevance --impl lexical_index; esoi run solution_relevance --impl model_classifier; esoi run solution_relevance --impl lexical_then_model

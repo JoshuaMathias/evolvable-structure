@@ -62,7 +62,7 @@
 
 ### esoi-for-ai
 
-<!-- esoi-base: name=28ef848f approach=fd52577e purpose=414333ba description=c0869e8f out_of_scope=21353b99 measures_of_success=f18baf0e milestones=ea0d9fad knowledge=c1ffb0e0 tags=ec591713 parameters=b983b1e9 inputs=f420560b outputs=872657da effects=8b7b71c8 usage_notes=a5dfe7aa application_question=123e25c0 problem_ids=6b00eeac ideal_ids=863dc3c8 metric_ids=b07ac045 interface_name=1baf294b implementations=36281a62 selected=61ef0f43 authoritative_metric_id=b07ac045 ideal_ids_limitations=2a05bb67 milestones_sentence=e7add099 -->
+<!-- esoi-base: name=28ef848f approach=fd52577e purpose=414333ba description=c0869e8f out_of_scope=21353b99 measures_of_success=f18baf0e milestones=ea0d9fad knowledge=c1ffb0e0 tags=ec591713 parameters=b983b1e9 inputs=f420560b outputs=872657da effects=8b7b71c8 usage_notes=a5dfe7aa application_question=723493e2 problem_ids=6b00eeac ideal_ids=863dc3c8 metric_ids=b07ac045 interface_name=1baf294b implementations=36281a62 selected=61ef0f43 authoritative_metric_id=b07ac045 ideal_ids_limitations=2a05bb67 milestones_sentence=e7add099 -->
 
 > Chosen now: [Standing Instructions](#esoi-for-aiskill-as-standing-instructions) (it is the one selected).
 
@@ -104,7 +104,7 @@
 
 **Usage notes:** Measure a way of giving the principles only when a decision depends on it and its cost is approved. A person who corrects an AI's behaviour adds or changes a situation, so the correction is measured from then on.
 
-**Application question:** What AI should work by ESOI's principles, and in what situations should it show it does?
+**Application question:** What AI works for you, and where does it most need to work your way?
 
 **Problem ids:**
 - [prob-ai-behaviour-drifts-from-principles](#prob-ai-behaviour-drifts-from-principles) (AI behaviour drifts from principles)
@@ -244,7 +244,7 @@
 **Parameters:**
 
 - **Measure implementations on real cases** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness))
-  - **Question:** Which kinds of case does your solution meet in real use, which of them must never fail, and how will you know the right outcome of each?
+  - **Question:** What does your solution meet in real use, what must never go wrong there, and how do you know it went right?
   - **Answer:** Cases: situations, each testing one principle, including situations that call for restraint, with work that acts by the principle as the reference. Pass rule: a situation passes when an AI's work acts by the principle it tests; the shares per principle and for situations that call for restraint are kept beside the value. Ensures: Ensures an AI's work acts by ESOI's principles, in restraint as much as in action,. Limits: The situations are written by the author of the principles, so behaviour the author did not anticipate is not tested. Where a judge decides whether work acts by a principle, the result inherits how far that judge agrees with the author. A situation is one exchange, so behaviour across long work is not seen.
 
 **Command:** esoi run behave_by_esoi --impl standing_instructions

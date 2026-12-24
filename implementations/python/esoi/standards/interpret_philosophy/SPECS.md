@@ -8,7 +8,7 @@
 
 ### interpret-philosophy
 
-<!-- esoi-base: name=6fc70c44 approach=03cb4b82 purpose=277129b9 description=c5fd3bfa out_of_scope=dc1916d1 measures_of_success=16e08d90 milestones=f902e29d limitations=309f0afb knowledge=75e53218 parameters=917bf3a9 inputs=0e23c2e9 outputs=ec5e95c9 usage_notes=def7aa87 application_question=3ba6e5eb problem_ids=9658c47c ideal_ids=ade3d4a6 metric_ids=de43a1b2 interface_name=10b126d2 implementations=e489bcf5 selected=29416795 authoritative_metric_id=de43a1b2 milestones_sentence=1a9bc668 -->
+<!-- esoi-base: name=6fc70c44 approach=03cb4b82 purpose=277129b9 description=c5fd3bfa out_of_scope=dc1916d1 measures_of_success=16e08d90 milestones=f902e29d limitations=309f0afb knowledge=75e53218 parameters=917bf3a9 inputs=0e23c2e9 outputs=ec5e95c9 usage_notes=def7aa87 application_question=e86faed4 problem_ids=9658c47c ideal_ids=ade3d4a6 metric_ids=de43a1b2 interface_name=10b126d2 implementations=e489bcf5 selected=29416795 authoritative_metric_id=de43a1b2 milestones_sentence=1a9bc668 -->
 
 > Chosen now: [Judged Merge of a Person's Layer](#interpret-philosophyjudged-merge) (it is the one selected).
 
@@ -46,7 +46,7 @@
 
 **Usage notes:** The framework is set in one place: the layer the caller passes, else the project's `[philosophy] assumptions` file in esoi.toml, else the author's. Every call the runtime serves carries the result (esoi.runtime.implementation_selection.call_context); judges read it from there.
 
-**Application question:** Whose philosophy should judgements follow?
+**Application question:** Whose words say what good judgement is here?
 
 **Problem ids:**
 - [prob-intent-lost-between-person-and-code](../../SPECS.md#prob-intent-lost-between-person-and-code) (Intent lost in translation)
@@ -124,7 +124,7 @@
 
 ### Metric for Interpret philosophy
 
-<!-- esoi-base: cascading_conditionals=750b66bd formula=20e8c6a2 expiration=c0f8b451 solution_ids=696997e1 measuring_solution_ids=41a3f478 parent_metric_ids=954550da cascading_conditionals_instruction=74be6fd7 cascading_conditionals_pass=bdac303e cascading_conditionals_when=10b6f63c -->
+<!-- esoi-base: cascading_conditionals=750b66bd formula=20e8c6a2 expiration=c0f8b451 solution_ids=696997e1 measuring_solution_ids=41a3f478 parent_metric_ids=954550da cascading_conditionals_instruction=74be6fd7 cascading_conditionals_pass=bdac303e cascading_conditionals_when=10b6f63c parameters=acf27c8e -->
 
 **Metric id:** metric-interpret-philosophy · **Measures:** [interpret-philosophy](#interpret-philosophy)
 
@@ -162,6 +162,12 @@
 
 **Parent metric ids:**
 - [metric-adoption-effort](../../SPECS.md#metric-for-apply-the-framework)
+
+**Parameters:**
+
+- **Measure intent fidelity** ([measure-intent-fidelity](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity))
+  - **Question:** What do others decide for you, and when have they decided it the way you would?
+  - **Answer:** Delegated decisions: the judgements made from an interpreted philosophy. Same decision: the judgement the owner or the panel would settle on. Perspective: the owner of the philosophy.
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 

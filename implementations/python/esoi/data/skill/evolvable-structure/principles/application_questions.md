@@ -7,17 +7,22 @@ examples last.
 ## The question and its answer
 
 - **The question belongs to the solution; the answer belongs to the person applying it.** The question asks for the values
-  of the solution's interface Parameters and Inputs, and the answer gives those values in words the person understands
-  (SKILL.md, 2026-12-14; it supersedes the earlier reading that the answer names the chosen implementation). Which
+  of the solution's interface Parameters, never for its Inputs, and it is asked when the solution is added to a structure. Inputs come
+  at each use, from the operator, who reads what each contributes (SKILL.md, 2026-12-24; before, the question asked for both).
+- **The question works like a prompt.** Usually the values themselves are the answer, from an AI and often from a person too. Words are
+  for what is more abstract, or when they are more convenient, and AI turns them into values (Joshua, 2026-12-24).
+- **The answer is the one-liner** of a solution applied to a new structure, as the approach is that of a solution created there
+  (SKILL.md, 2026-12-24).
+- **The answer never names an implementation.** Which
   implementation then runs is decided by the solution's metrics, not by the answer. "What is your unifying technique?"
-  is answered with the technique the person uses, a value the unifying solution takes as input. Translating an answer into
+  is answered with the technique the person uses, a value the unifying solution takes as a parameter. Translating an answer into
   a call is the applying AI's work, not ESOI's.
 - **The answer keeps evolving.** Keep its history: the history is how the person's clarity grew.
 - **Every question is asked.** When a person applies a specification, they are prompted for every Application Question
   of every solution and sub-solution they keep, each ending with an answer and how sure they are; a draft counts once
   they have seen it and moved on. Leaving one out is their explicit choice, never an accident of the flow.
 - **AI drafts, the person decides.** AI drafts each answer from what the person has already given and what the specification shows about the
-  Parameters and Inputs; the person edits or replaces it. A restructuring or experiment result proposes changes to answers first, and the changes to
+  Parameters; the person edits or replaces it. A restructuring or experiment result proposes changes to answers first, and the changes to
   implementations, habits and experiments that follow from an answer are shown with it.
 - **The question asks about the subject, never about choosing.** Ask openly about the thing the solution decides, in
   the person's terms: "What is your unifying technique?". The person never sees implementations as a list, and a

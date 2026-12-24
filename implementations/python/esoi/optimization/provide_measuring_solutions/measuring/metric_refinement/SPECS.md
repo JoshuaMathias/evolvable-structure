@@ -8,11 +8,9 @@
 
 ### metric-refinement
 
-<!-- esoi-base: name=0495c016 approach=1b2eaa2f purpose=e2ff2caf description=2ef85595 out_of_scope=2e52a72f measures_of_success=ca067e7a milestones=347c94a9 knowledge=c5d3de6d tags=5c7bc81a parameters=d88fc531 inputs=bb9ff0b4 outputs=5179e5f6 effects=44892515 usage_notes=4b7703cb application_question=fc868f2e specializes=585c7005 problem_ids=e9fca717 ideal_ids=0bfa9c80 metric_ids=2d3a7ac8 implementations=3aba9753 selected=414b1b60 parent_problem_ids=aae851f8 authoritative_metric_id=2d3a7ac8 ideal_ids_limitations=49536f2a milestones_sentence=1004f7e7 -->
+<!-- esoi-base: name=0495c016 approach=1b2eaa2f purpose=e2ff2caf description=2ef85595 out_of_scope=2e52a72f measures_of_success=ca067e7a milestones=347c94a9 knowledge=c5d3de6d tags=5c7bc81a parameters=d88fc531 inputs=bb9ff0b4 outputs=5179e5f6 effects=44892515 usage_notes=4b7703cb application_question=1434e257 problem_ids=e9fca717 ideal_ids=0bfa9c80 metric_ids=2d3a7ac8 implementations=3aba9753 selected=414b1b60 parent_problem_ids=aae851f8 authoritative_metric_id=2d3a7ac8 ideal_ids_limitations=49536f2a milestones_sentence=1004f7e7 -->
 
 > Chosen now: [Fit Rated by the Intent Owner](#metric-refinementowner-rated-fit) (it is the one selected).
-
-> Inherited, and not written here: limitations from measure-by-perspective.
 
 **Name:** Refine metrics toward owner value
 
@@ -55,9 +53,7 @@
 
 **Usage notes:** `esoi.record_tier_one` keeps an intent owner's rating of a metric. A metric that rates other metrics names them in its `measures_metric_ids`. See docs/explanation/choosing-by-metric.md.
 
-**Application question:** What metric should better reflect what you value, and on what scale will you rate how well it does?
-
-**Specializes:** measure-by-perspective
+**Application question:** What do you measure now that doesn't quite capture what you value?
 
 **Problem ids:**
 - [prob-metric-measures-a-stand-in](../../../SPECS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
@@ -85,13 +81,13 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Interface name, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Specializes, Interface name, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
 ### metric-refinement:owner-rated-fit
 
-<!-- esoi-base: name=a2e9d674 description=62144618 advantages=d0e09134 disadvantages=a2ae389f artifacts=8668d3c3 solution_id=9b20962d uses_solution_ids=e06ffcb3 -->
+<!-- esoi-base: name=a2e9d674 description=62144618 advantages=d0e09134 disadvantages=a2ae389f artifacts=8668d3c3 solution_id=9b20962d uses_solution_ids=791f0d47 -->
 
 **Name:** Fit Rated by the Intent Owner
 
@@ -107,7 +103,7 @@
 **Solution id:** [metric-refinement](#metric-refinement) (Refine metrics toward owner value)
 
 **Uses solution ids:**
-- [leaderboard](../../../leaderboard/SPECS.md#leaderboard) (Compare implementations by metric)
+- [rating-scales](measurement-quality/rating_scales/SPECS.md#rating-scales) (Define rating scales)
 - [evolve-without-breaking-dependents](../../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents) (Evolve without breaking dependents)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
@@ -184,7 +180,7 @@
 **Parameters:**
 
 - **Prefer outputs pairwise** ([pairwise-preference](../../../measurement_harness/pairwise_preference/SPECS.md#pairwise-preference))
-  - **Question:** Which criterion, which reader and which sample of cases should decide the preference?
+  - **Question:** When you compare two results, what makes one better, and whose judgement counts?
   - **Answer:** Criterion: which implementation the intent owner values more. Cases: pairs of implementations of one solution. Reader: the intent owner, judging each pair directly. Repeat sample: pairs the owner judges again, to count their agreement with themselves. The share of pairs the metric orders as the owner did is the result. Was the solution Owner representation (measure-owner-representation), now only these parameters. Purpose: Ensures a metric orders implementations as its intent owner would, so that what is optimized is what the owner values. Approach: Have the intent owner judge pairs of implementations directly, and count the pairs the metric orders as the owner did. Measures of success: The share of pairs the metric orders as the owner does, over all pairs judged, and the agreement of the owner with themselves when they judge the same pair again. Limitations: The owner's direct judgement is limited by what they can observe of an implementation, so a metric can be right where the owner is mistaken. Direct judgement costs the owner's attention, so only a sample of pairs is ever judged. A value the owner holds goes unseen where no two compared implementations differ in it.
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.

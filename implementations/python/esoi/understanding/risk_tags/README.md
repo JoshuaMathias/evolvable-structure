@@ -10,8 +10,6 @@ Part of [Pragmatic Understanding](../README.md)
 
 **Approach:** Read the tags stated on the solution, on what it specializes and on the approaches its implementation applies, and add each tag whose condition a file or a word in it meets, naming what shows it.
 
-**Application question:** Where is the table of the risk tags your project uses?
-
 **Out of scope:** What a tag brings about, which Apply the risk tags does. Saying what kind of solution it is, which specializing does. Finding similar or connected solutions, which search and the links between specifications do.
 
 - **Problems:**
@@ -46,8 +44,6 @@ Result is the share of the metric's cases an implementation passes (its balanced
 **Purpose:** Bring what is known about a risk to whoever works on a solution exposed to it, at the moment it matters.
 
 **Approach:** Collect the rules, settings and measures that the tags of a solution call for, each with the tag and what showed it.
-
-**Application question:** Where is the table that says what each risk tag calls for in your project?
 
 **Out of scope:** Deciding which tags apply, which Find the risk tags does. Judging whether a rule was held, which the measuring solutions do.
 

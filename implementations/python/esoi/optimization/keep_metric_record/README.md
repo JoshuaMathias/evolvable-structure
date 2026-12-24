@@ -10,8 +10,6 @@ Part of [Pragmatic Optimization](../README.md)
 
 **Approach:** Give each piece of work the next milestone of the solution it serves, read that solution's metric independently before and after the work, and keep both readings beside what the worker reports.
 
-**Application question:** How should the metric be read before and after the work, and how long may one reading take?
-
 **Out of scope:** The work itself, and the judgement of whether it was good; this solution gives direction and keeps what the metric showed. It's also not a new measurement of the implementation: a reading takes what can be known at once, and a metric that is costly to run stays unread until running it is worthwhile.
 
 - **Problems:**
@@ -60,18 +58,21 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - **Used by:** [Optimize intent](../../README.md)
 - **Entry call:** `esoi.run("understand-next-focus", ...)`
 - **Selected implementation:** **[Needs of the Next Priority](SPECS.md#understand-next-focusneeds-of-the-next-priority):** Reads a situation stated as plain data: the intents in their owner's order, their solutions, what is held for each, their milestones and the work planned. It finds the next priority, then every candidate (work to carry on, answers that are missing, unconfirmed or aged, milestones to look back at, solutions to take on, and gaps in the specification, each with the solution of this library that fills it), and orders them by three rules one after the other: what the next priority needs, the step of applying ESOI, the least certain. It says when the rules leave a tie and which candidates may ask for attention unasked: a gap in a specification may only when the next priority cannot go on without it, or serves it and no work is left.
-- **Metric:** **[Measure from a perspective](SPECS.md#metric-for-understand-next-focus):** Ensures everyone who applies a measuring solution is told from which perspective and by whom.
-  - **Formula:** [(measure-by-perspective, 1)]
+- **Metric:** **[Measure the share of tries that turned out right](SPECS.md#metric-for-understand-next-focus):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+  - **Formula:** [(measure-success-share, 1)]
   - **Measured by:**
-    - **[Measure from a perspective](../provide_measuring_solutions/measuring/SPECS.md#measure-by-perspective):** Ensures everyone who applies a measuring solution is told from which perspective and by whom.
-- **Metric:** **[Measure from a perspective](SPECS.md#metric-for-understand-next-focus-attention-where-it-matters):** Ensures everyone who applies a measuring solution is told from which perspective and by whom.
-  - **Formula:** [(measure-by-perspective, 1)]
+    - **[Measure the share of tries that turned out right](../provide_measuring_solutions/measuring/SPECS.md#measure-success-share):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+      - **Parameters:** Right outcome: the person rates what is proposed 0.75 or more (I knew, or I had not seen it) against the best other thing they could do now. Perspective: the intent owner. Holder: ai, then human.
+- **Metric:** **[Measure the share of tries that turned out right](SPECS.md#metric-for-understand-next-focus-attention-where-it-matters):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+  - **Formula:** [(measure-success-share, 1)]
   - **Measured by:**
-    - **[Measure from a perspective](../provide_measuring_solutions/measuring/SPECS.md#measure-by-perspective):** Ensures everyone who applies a measuring solution is told from which perspective and by whom.
+    - **[Measure the share of tries that turned out right](../provide_measuring_solutions/measuring/SPECS.md#measure-success-share):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+      - **Parameters:** Right outcome: the judge gives a likelihood of 0.75 or more that attention goes and stays where it is most useful. Perspective: each of the perspectives evaluated. Holder: ai, then human.
 - **Metric:** **[Ask skeptics to try it](SPECS.md#metric-for-understand-next-focus-would-they-use-it):** Ensures what would stop people from using a project is found and solved before they meet it.
   - **Formula:** [(ask-skeptics-to-try-it, 1)]
   - **Measured by:**
     - **[Ask skeptics to try it](../provide_measuring_solutions/measuring/SPECS.md#ask-skeptics-to-try-it):** Ensures what would stop people from using a project is found and solved before they meet it.
+      - **Parameters:** Containing solution: ESOI. Perspectives: the thirty, then the hundred, kept with the cases. Statements: half for using it and being better off than with the usual way, half shared by the five connected statements. Bar: 0.75, reached by 27 of 30 and by 90 of 100.
 - Implemented by: [`implementations/python/esoi/optimization/keep_metric_record/interface.py`](interface.py), [`implementations/python/esoi/optimization/keep_metric_record/next_focus.py`](next_focus.py), [`implementations/python/esoi/optimization/keep_metric_record/next_milestone.py`](next_milestone.py), [`implementations/python/esoi/optimization/keep_metric_record/next_step.py`](next_step.py), [`implementations/python/esoi/optimization/keep_metric_record/specify_acts.py`](specify_acts.py), [`implementations/python/esoi/optimization/keep_metric_record/which_comes_first.py`](which_comes_first.py), [`implementations/python/evaluation/components/attention_where_it_matters/__init__.py`](../../../evaluation/components/attention_where_it_matters/__init__.py), [`implementations/python/evaluation/components/attention_where_it_matters/answers.json`](../../../evaluation/components/attention_where_it_matters/answers.json) and 34 more
 
 ### Top implementations of Understand next focus
@@ -83,7 +84,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 The one in use is chosen at the deciding stage of the cascade (see the leaderboard), which can differ from the latest run ranked here.
 
-**How it is scored:** **[Measure from a perspective](SPECS.md#metric-for-understand-next-focus)**. Ensures everyone who applies a measuring solution is told from which perspective and by whom.
+**How it is scored:** **[Measure the share of tries that turned out right](SPECS.md#metric-for-understand-next-focus)**. Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -97,8 +98,8 @@ Result is the share of the metric's cases an implementation passes (its balanced
 ## Metrics
 
 - **[Measure implementations on real cases](SPECS.md#metric-for-work-toward-the-next-milestone):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `live_record`, 67 of 67 cases)
-- **[Measure from a perspective](SPECS.md#metric-for-understand-next-focus):** Ensures everyone who applies a measuring solution is told from which perspective and by whom. (leader `needs_first`, 30 of 30 cases)
-- **[Measure from a perspective](SPECS.md#metric-for-understand-next-focus-attention-where-it-matters):** Ensures everyone who applies a measuring solution is told from which perspective and by whom. (leader `same_ai_alone`, 9 of 30 cases)
+- **[Measure the share of tries that turned out right](SPECS.md#metric-for-understand-next-focus):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make. (leader `needs_first`, 30 of 30 cases)
+- **[Measure the share of tries that turned out right](SPECS.md#metric-for-understand-next-focus-attention-where-it-matters):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make. (leader `same_ai_alone`, 9 of 30 cases)
 - **[Ask skeptics to try it](SPECS.md#metric-for-understand-next-focus-would-they-use-it):** Ensures what would stop people from using a project is found and solved before they meet it. (leader `their_usual_way`, 11 of 30 cases)
 
 ## Where to go next

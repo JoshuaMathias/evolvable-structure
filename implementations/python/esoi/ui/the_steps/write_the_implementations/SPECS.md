@@ -58,7 +58,7 @@
 
 ### write-implementations
 
-<!-- esoi-base: name=970c27f1 approach=9e93eaaf purpose=0ac7c14d description=0872ed6c out_of_scope=9ab640b5 measures_of_success=55ffc0ea milestones=f354b655 limitations=743340f7 knowledge=3b12f86a parameters=789ed8ca inputs=424868da outputs=4b1e53ea effects=0265d52d usage_notes=b2660f65 application_question=3b600efb problem_ids=514a2b0e ideal_ids=07a592bf metric_ids=67a24f5a implementations=9e2a8893 selected=74f44413 parent_problem_ids=ec698463 parent_ideal_ids=c97a8476 authoritative_metric_id=67a24f5a milestones_sentence=84cda85a -->
+<!-- esoi-base: name=970c27f1 approach=9e93eaaf purpose=0ac7c14d description=0872ed6c out_of_scope=9ab640b5 measures_of_success=55ffc0ea milestones=f354b655 limitations=743340f7 knowledge=3b12f86a parameters=789ed8ca inputs=424868da outputs=4b1e53ea effects=0265d52d usage_notes=b2660f65 application_question=776456d4 problem_ids=514a2b0e ideal_ids=07a592bf metric_ids=67a24f5a implementations=9e2a8893 selected=74f44413 parent_problem_ids=ec698463 parent_ideal_ids=c97a8476 authoritative_metric_id=67a24f5a milestones_sentence=84cda85a -->
 
 > Chosen now: [Planned Implementation and an Alternative](#write-implementationsplanned-plus-alternative) (it is the one selected).
 
@@ -97,7 +97,7 @@
 
 **Usage notes:** Run it after the specifications are confirmed, and not as part of the loop that writes them. It is driven by the intent's next milestone across all of its solutions. Write the alternative before the first build, so the first run already has something to beat. Ask of each solution: what is the planned way to do this, and what is at least one other way it should compete with?
 
-**Application question:** How large is the work, so how many alternatives should each solution have?
+**Application question:** How much is it worth looking for a better way than the first one?
 
 **Problem ids:**
 - [prob-implementation-without-alternative](#prob-implementation-without-alternative) (Implementation without alternative)
@@ -130,7 +130,7 @@
 
 ### write-implementations:planned-plus-alternative
 
-<!-- esoi-base: name=364796c2 description=007f6d90 advantages=ca4a6bf8 disadvantages=dd1e4c08 artifacts=ff3d7cba solution_id=19618df7 uses_solution_ids=5048992d -->
+<!-- esoi-base: name=364796c2 description=007f6d90 advantages=ca4a6bf8 disadvantages=dd1e4c08 artifacts=ff3d7cba solution_id=19618df7 uses_solution_ids=87353973 -->
 
 **Name:** Planned Implementation and an Alternative
 
@@ -146,6 +146,8 @@
 **Solution id:** [write-implementations](#write-implementations) (Write the implementations)
 
 **Uses solution ids:**
+- [brainstorm-specifications](../../../understanding/brainstorm_specifications/SPECS.md#brainstorm-specifications) (Brainstorm specifications)
+- [alternative-exploration](../../../optimization/alternative_exploration/SPECS.md#alternative-exploration) (Explore alternatives)
 - [evolve-way-of-working](../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working) (Evolve a way of working)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Baseline.
@@ -174,7 +176,7 @@
 
 ### Metric for Write the implementations
 
-<!-- esoi-base: cascading_conditionals=c472506a formula=321dba7e solution_ids=19618df7 measuring_solution_ids=7a0f7973 run_policy_ids=a8083038 cascading_conditionals_instruction=136a0291 cascading_conditionals_pass=7c6afb3a cascading_conditionals_when=da7eab5d -->
+<!-- esoi-base: cascading_conditionals=c472506a formula=321dba7e solution_ids=19618df7 measuring_solution_ids=7a0f7973 run_policy_ids=a8083038 cascading_conditionals_instruction=136a0291 cascading_conditionals_pass=7c6afb3a cascading_conditionals_when=da7eab5d parameters=491999f9 -->
 
 **Metric id:** metric-write-implementations · **Measures:** [write-implementations](#write-implementations)
 
@@ -212,6 +214,15 @@
 
 **Run policy ids:**
 - [when-metrics-are-run](../../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Run metrics when they can change a decision)
+
+**Parameters:**
+
+- **Rate a field against its definition** ([measure-field-rating](../../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-field-rating))
+  - **Question:** How good does something written have to be before you'd leave it as it is?
+  - **Answer:** Sufficient line: Sound on the scale specification-quality, for each field an implementation has. Holder: ai or human.
+- **Measure the share of tries that turned out right** ([measure-success-share](../../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share))
+  - **Question:** What counts as a try, and what makes one turn out right?
+  - **Answer:** Right outcome: the solution has the implementation planned and at least one alternative that can be measured on the same metric. Holder: code.
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 

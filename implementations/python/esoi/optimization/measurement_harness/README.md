@@ -10,7 +10,7 @@ Part of [Pragmatic Optimization](../README.md)
 
 **Approach:** Run every implementation on the same cases, drawn in the shares users meet them and run through the path users take. Fail the run on any must-never-fail case, check against cases held out from tuning, and keep each result with what produced it.
 
-**Application question:** Which kinds of case does your solution meet in real use, which of them must never fail, and how will you know the right outcome of each?
+**Application question:** What does your solution meet in real use, what must never go wrong there, and how do you know it went right?
 
 **Out of scope:** What a metric should value, which the intent owner sets in the metric's specification. Also what should follow from a result: a result says how an implementation performed, and nothing more.
 

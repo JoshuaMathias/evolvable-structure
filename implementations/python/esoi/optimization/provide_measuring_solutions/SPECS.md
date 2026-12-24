@@ -8,7 +8,7 @@
 
 ### provide-measuring-solutions
 
-<!-- esoi-base: name=5d0c101c approach=2a0dbae9 purpose=f41e5f95 description=1d219ce9 out_of_scope=8a95883b measures_of_success=68eece66 milestones=1aed8b59 parameters=41166023 inputs=add697fc outputs=f54c45b8 usage_notes=4d8c9c61 application_question=5f436b7b problem_ids=601226eb ideal_ids=674989fe metric_ids=9a4e76f0 implementations=82226049 selected=82226049 authoritative_metric_id=9a4e76f0 milestones_sentence=793c23cf -->
+<!-- esoi-base: name=5d0c101c approach=2a0dbae9 purpose=f41e5f95 description=1d219ce9 out_of_scope=8a95883b measures_of_success=68eece66 milestones=1aed8b59 parameters=41166023 inputs=add697fc outputs=f54c45b8 usage_notes=4d8c9c61 application_question=1e5c6754 problem_ids=601226eb ideal_ids=674989fe metric_ids=9a4e76f0 implementations=82226049 selected=82226049 authoritative_metric_id=9a4e76f0 milestones_sentence=793c23cf -->
 
 > Chosen now: [Measuring Solutions](measuring/SPECS.md#measuring) (it is the one selected).
 
@@ -38,7 +38,7 @@
 
 **Usage notes:** Milestones, the conditions of a metric's tiers (its cascading conditionals), period goals and quest completion criteria may each be written in either form: a raw value, naming the output it uses (for example paid_subscribers reaches 500 by March), or the normalized score. The measuring solution gives both for the same reading, so any of them and a metric run compare directly. What it settles: which measuring solution the metric applies, and with which parameters.
 
-**Application question:** What metric needs a way of measuring?
+**Application question:** What do you want to be able to tell is going well?
 
 **Problem ids:**
 - [prob-measure-restated-per-metric](measuring/SPECS.md#prob-measure-restated-per-metric) (Measure restated per metric)
@@ -98,7 +98,7 @@
 **Parameters:**
 
 - **Check promises with scripts** ([scripted-check](../measurement_harness/scripted_check/SPECS.md#scripted-check))
-  - **Question:** Which written promises must be checked by script?
+  - **Question:** What have you promised that must always hold?
   - **Answer:** Promises: every metric names a measuring solution that exists; every measuring solution is in the measuring hierarchy. Scripts: one script reads every metrics file.
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.

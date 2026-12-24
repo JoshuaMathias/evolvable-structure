@@ -62,7 +62,7 @@
 
 ### measure-change-quality
 
-<!-- esoi-base: name=0cd5c1da approach=27822146 purpose=ebf50612 description=02e755eb out_of_scope=4c94f16c measures_of_success=05e9a380 milestones=31fd461c limitations=20b19a76 knowledge=bfd54f65 tags=5c7bc81a parameters=e38f3f24 inputs=c8da412e outputs=2b239bc7 effects=7b1553bf usage_notes=455f483e application_question=a1c18af2 specializes=585c7005 problem_ids=6ab63935 ideal_ids=800cf909 metric_ids=ca68e54b interface_name=30665b30 implementations=9ce5ef29 selected=9ce5ef29 authoritative_metric_id=ca68e54b milestones_sentence=7764a9e7 -->
+<!-- esoi-base: name=0cd5c1da approach=27822146 purpose=ebf50612 description=02e755eb out_of_scope=4c94f16c measures_of_success=05e9a380 milestones=31fd461c limitations=20b19a76 knowledge=bfd54f65 tags=5c7bc81a parameters=e38f3f24 inputs=c8da412e outputs=2b239bc7 effects=7b1553bf usage_notes=455f483e application_question=e4fa3e39 specializes=585c7005 problem_ids=6ab63935 ideal_ids=800cf909 metric_ids=ca68e54b interface_name=30665b30 implementations=9ce5ef29 selected=9ce5ef29 authoritative_metric_id=ca68e54b milestones_sentence=7764a9e7 -->
 
 > Chosen now: [Each Rule, Then Together](#measure-change-qualityeach-rule-then-together) (it is the one selected).
 
@@ -112,7 +112,7 @@
 
 **Usage notes:** Get the selection from change_selection.select, hand its brief over before the work, and select again on what was written. Say which measures a tag calls for in the measuring_solution_ids column of tags.csv, and only name one that is right about your work often enough to stop it.
 
-**Application question:** Which rules is your judge right about often enough to stop work with?
+**Application question:** What would you stop the work for?
 
 **Specializes:** measure-by-perspective
 
@@ -142,7 +142,7 @@
 
 ### measure-change-quality:each-rule-then-together
 
-<!-- esoi-base: name=57d20b47 description=27a36c7e advantages=6fa8466c disadvantages=e3b4ed6f artifacts=c774367d solution_id=4af3b866 uses_solution_ids=709df7ff -->
+<!-- esoi-base: name=57d20b47 description=27a36c7e advantages=6fa8466c disadvantages=e3b4ed6f artifacts=c774367d solution_id=4af3b866 uses_solution_ids=2f06d947 -->
 
 **Name:** Each Rule, Then Together
 
@@ -163,7 +163,7 @@
 - [measure-structure-fit](../structure_fit/SPECS.md#measure-structure-fit) (Measure structure fit)
 - [measure-screen-quality](../screen_quality/SPECS.md#measure-screen-quality) (Measure screen quality)
 - [ownership-map](../../../../structure/ownership_map/SPECS.md#ownership-map) (Map parts to purposes)
-- [evolve-without-breaking-dependents](../../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents) (Evolve without breaking dependents)
+- [evolve-python-code](../../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) (Evolve Python code)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
@@ -222,7 +222,7 @@
 **Parameters:**
 
 - **Check answers against labels** ([labelled-answer-check](../../../measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check))
-  - **Question:** Which labelled cases, accepted answers, parts and seed will this implementation's answers be checked against?
+  - **Question:** What would you accept as a right answer in each of your cases?
   - **Answer:** Labelled work: sound and poor. Accepted answers: whether each rule holds. Limits: a house rule says little about work made elsewhere.
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.

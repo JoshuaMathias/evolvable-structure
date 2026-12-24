@@ -41,7 +41,7 @@
 
 ### promote-the-winner
 
-<!-- esoi-base: name=fd3cdfa6 approach=9c8bb915 purpose=ae927d59 description=3a007725 out_of_scope=3ee3664b measures_of_success=1fe872b7 milestones=65435a63 knowledge=3c1b7d97 tags=51a91ab8 parameters=df4a5391 inputs=59062a1c outputs=317157c6 effects=ed4bc88f usage_notes=189e339b application_question=1042af26 problem_ids=643faeaf ideal_ids=5f333583 metric_ids=c7c271f1 interface_name=00cb2f49 implementations=cf30fb10 selected=cf30fb10 authoritative_metric_id=c7c271f1 ideal_ids_limitations=c5cc3798 milestones_sentence=c0d58283 -->
+<!-- esoi-base: name=fd3cdfa6 approach=9c8bb915 purpose=ae927d59 description=3a007725 out_of_scope=3ee3664b measures_of_success=1fe872b7 milestones=65435a63 knowledge=3c1b7d97 tags=51a91ab8 parameters=df4a5391 inputs=59062a1c outputs=317157c6 effects=ed4bc88f usage_notes=189e339b application_question=9fde1823 problem_ids=643faeaf ideal_ids=5f333583 metric_ids=c7c271f1 interface_name=00cb2f49 implementations=cf30fb10 selected=cf30fb10 authoritative_metric_id=c7c271f1 ideal_ids_limitations=c5cc3798 milestones_sentence=c0d58283 -->
 
 > Chosen now: [Promotion Written into the Specification](#promote-the-winnermargin-promotion) (it is the one selected and it leads the metric, 17 of 17 cases).
 
@@ -84,7 +84,7 @@
 
 **Usage notes:** `esoi select --promote` promotes each winner by itself, since selection follows the metric. A solution opts out by setting `promotion` to `proposal`: `--promote` then only shows the change, and `--apply` applies it.
 
-**Application question:** When your metric finds a better implementation, should it be put into use automatically or wait for your approval?
+**Application question:** Do you want to say yes before a better way is put into use?
 
 **Problem ids:**
 - [prob-winner-not-adopted](#prob-winner-not-adopted) (Best implementation not in use)
@@ -189,7 +189,7 @@
 **Parameters:**
 
 - **Measure implementations on real cases** ([measurement-harness](../measurement_harness/SPECS.md#measurement-harness))
-  - **Question:** Which kinds of case does your solution meet in real use, which of them must never fail, and how will you know the right outcome of each?
+  - **Question:** What does your solution meet in real use, what must never go wrong there, and how do you know it went right?
   - **Answer:** Cases: occasions when a determination could change a solution's selection: evidence current and comparable, evidence that is not, a change permitted, and approval required. Pass rule: an occasion passes when the selection ends as it should: changed to the implementation determined best where evidence is current and comparable and the change is permitted, prepared for a person where approval is required, and left as it was otherwise. Ensures: Ensures each solution's selection is the implementation its metric determines best, so those who depend on it benefit by default, and that no selection changes on evidence that does not warrant it. Limits: It sees whether a change followed the evidence, not whether the evidence deserved to be followed: a metric that misrepresents the intent owner is promoted just as soundly. A case made for the metric has a right outcome by construction. How long a change left for a person waits is not seen.
 
 **Command:** esoi run promote_the_winner --impl live_promote

@@ -10,7 +10,7 @@ Part of [Pragmatic Understanding](../README.md)
 
 **Approach:** Gather what happened before deciding what the problems are, and account for every signal in the set.
 
-**Application question:** After how many days without a new sign should you be asked whether a problem is still there?
+**Application question:** How long can a problem stay quiet before you'd wonder whether it's still there?
 
 **Out of scope:** Reading the places where signals are found, which needs access and judgement, deciding whether something said is a signal, and setting the significance of a problem.
 
@@ -18,7 +18,7 @@ Part of [Pragmatic Understanding](../README.md)
   - **[Problems written from belief](SPECS.md#prob-problems-written-from-belief):** The problems of an intent are often written from what the writer already believes, so what has happened to people is missing from the set or is added to a problem afterwards to support it.
 - **Ideals:**
   - **[Recognised problems](SPECS.md#ideal-problems-people-recognise):** The problems an intent sets out to solve are the ones people meet.
-- **Uses:** [Hold intent specifications](../../structure/intent_registry/README.md), [Evolve a way of working](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working)
+- **Uses:** [Hold intent specifications](../../structure/intent_registry/README.md), [Evolve Python code](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code)
 - **Used by:** [Brainstorm specifications](../brainstorm_specifications/README.md), [Communicate intent](../../README.md)
 - **Entry call:** `esoi.run("ground-problems-in-context", '.')`
 - **Selected implementation:** **[Occasions Read From The Record](SPECS.md#ground-problems-in-contextread-recorded-signals):** A person or an AI gathers the signals and writes them as lines, one per occasion. A reader with no model counts separate occasions and sources, dates each problem, orders the set, and returns every signal that no problem explains.
@@ -47,7 +47,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Occasions Read From The Record](SPECS.md#ground-problems-in-contextread-recorded-signals)** | `ground-problems-in-context:read-recorded-signals` | A person or an AI gathers the signals and writes them as lines, one per occasion. A reader with no model counts separate occasions and sources, dates each problem, orders the set, and returns every signal that no problem explains. | [`interface.py`](interface.py) | selected | [Hold intent specifications](../../structure/intent_registry/README.md), [Evolve a way of working](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working) |
+| **[Occasions Read From The Record](SPECS.md#ground-problems-in-contextread-recorded-signals)** | `ground-problems-in-context:read-recorded-signals` | A person or an AI gathers the signals and writes them as lines, one per occasion. A reader with no model counts separate occasions and sources, dates each problem, orders the set, and returns every signal that no problem explains. | [`interface.py`](interface.py) | selected | [Hold intent specifications](../../structure/intent_registry/README.md), [Evolve Python code](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) |
 | **[Items Counted As Written](SPECS.md#ground-problems-in-contextcount-the-items)** | `ground-problems-in-context:count-the-items` | Every line of a context counts as one signal, and more lines mean a larger problem. | [`count_the_items.py`](../../../evaluation/components/ground_problems/impls/count_the_items.py) |  | none |
 
 ## Metrics

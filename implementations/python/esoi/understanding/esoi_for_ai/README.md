@@ -10,7 +10,7 @@ Part of [Pragmatic Understanding](../README.md)
 
 **Approach:** Give an AI that carries out an intent the framework's principles, and measure by one judge whether it acts by them.
 
-**Application question:** What AI should work by ESOI's principles, and in what situations should it show it does?
+**Application question:** What AI works for you, and where does it most need to work your way?
 
 **Out of scope:** The general ability of an AI; only whether it acts by the principles. It's also not the judgement of one piece of work, only of how an AI behaves across situations.
 

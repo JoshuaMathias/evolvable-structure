@@ -92,7 +92,7 @@
 
 ### template-sync
 
-<!-- esoi-base: name=ca2e1da1 approach=141d8767 purpose=88b0691a description=d223f165 out_of_scope=b49702eb measures_of_success=a0c31c05 milestones=bc6406b0 knowledge=35cc7c71 tags=7f0bd032 parameters=d02833fa inputs=0bc0b1af outputs=7864ab9d effects=46ddb2fc usage_notes=fe93db4d application_question=4c3ab741 problem_ids=4a24bb52 ideal_ids=04ee9e23 metric_ids=287cc078 interface_name=2780d2ff implementations=6d1f6316 selected=6d1f6316 authoritative_metric_id=287cc078 milestones_sentence=a5d89969 -->
+<!-- esoi-base: name=ca2e1da1 approach=141d8767 purpose=88b0691a description=d223f165 out_of_scope=b49702eb measures_of_success=a0c31c05 milestones=bc6406b0 knowledge=35cc7c71 tags=7f0bd032 parameters=d02833fa inputs=0bc0b1af outputs=7864ab9d effects=46ddb2fc usage_notes=fe93db4d application_question=941c3499 problem_ids=4a24bb52 ideal_ids=04ee9e23 metric_ids=287cc078 interface_name=2780d2ff implementations=6d1f6316 selected=6d1f6316 authoritative_metric_id=287cc078 milestones_sentence=a5d89969 -->
 
 > Chosen now: [Template Parser](#template-synctemplate-parser) (it is the one selected and it leads the metric, 17 of 17 cases).
 
@@ -138,7 +138,7 @@
 
 **Usage notes:** Follow the author's templates after each refinement, before specifications are written or verified against them.
 
-**Application question:** Where are the specification templates you follow?
+**Application question:** Whose templates do you follow, and where are they kept?
 
 **Problem ids:**
 - [prob-template-copies-drift](#prob-template-copies-drift) (Template copies drift)
@@ -240,7 +240,7 @@
 **Parameters:**
 
 - **Measure implementations on real cases** ([measurement-harness](../../../optimization/measurement_harness/SPECS.md#measurement-harness))
-  - **Question:** Which kinds of case does your solution meet in real use, which of them must never fail, and how will you know the right outcome of each?
+  - **Question:** What does your solution meet in real use, what must never go wrong there, and how do you know it went right?
   - **Answer:** Cases: refinements to the specification templates, each applied to specifications that hold written words. Pass rule: a refinement passes when the fields in use equal the author's afterwards and every existing word is kept. Ensures: Ensures every specification follows the specification templates as their author has them now, and that nothing already written is lost when they change. Limits: The refinements evaluated first are those foreseen, so a change of a kind no one imagined is not seen until it happens. The cases tier reads sample templates only, so words kept in existing specifications are observed in constructed specifications from the cases tier on, and in real ones first at the one-refinement tier. It sees that a field follows the templates, not that what is written in it answers the field's prompt.
 
 **Command:** esoi run sync_the_template --impl live_parser

@@ -23,13 +23,14 @@ Part of [Measurement Quality](../README.md)
   - **[Checkable levels](../SPECS.md#ideal-checkable-levels):** Every level of every scale states a degree of the likelihood that the rated thing fulfills its role, in terms a rater can see, so two raters with the same evidence reach the same level.
   - **[Role reflected](../SPECS.md#ideal-role-reflected):** What a metric reports is the chance that the solution does the job its intent assigns it, and not a quantity that merely goes with it.
 - **Uses:** [Apply a measure across intents](../metric_application/README.md), [Compare second readings](../second_reading/README.md), [Evolve without breaking dependents](../../../../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents)
-- **Used by:** [Measure screen quality](../../../screen_quality/README.md), [Measure structure fit](../../../structure_fit/README.md), [Rate a measure's specification](../measure_rating/README.md)
+- **Used by:** [Choose approaches by likelihood](../../../../../../understanding/approach_choice/README.md), [Write specifications](../../../../../../understanding/specification_writing/README.md), [Refine metrics toward owner value](../../README.md), [Measure screen quality](../../../screen_quality/README.md), [Measure structure fit](../../../structure_fit/README.md), [Rate a measure's specification](../measure_rating/README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[rating_scale.py Form Check and Rating-Quality](SPECS.md#rating-scalesdefined-levels-and-rating-quality):** Checks a scale's form in code (the parser refuses an undefined part, and problem() reports a missing area meaning) and leaves judgement to rating-quality, which applies measurement-quality to the scale, so rating effort goes only to what code cannot check. Selected because: the only implementation.
-- **Metric:** **[Rate scale levels](SPECS.md#metric-for-define-rating-scales):** Give people who rely on a rating scale levels they can trust to guide their decisions.
-  - **Formula:** [(measure-rating-quality, 1)]
+- **Metric:** **[Rate a measure's specification](SPECS.md#metric-for-define-rating-scales):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
+  - **Formula:** [(measure-rating, 1)]
   - **Measured by:**
-    - **[Rate scale levels](../measure_rating_quality/README.md):** Give people who rely on a rating scale levels they can trust to guide their decisions.
+    - **[Rate a measure's specification](../measure_rating/README.md):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
+      - **Parameters:** Measure: each rating scale. Intended measurement: what the scale rates. Scale: rating-quality. Rater: whoever wrote it, then someone who did not. Holder: ai or human. Agreement of two raters on the same items is Second reading.
 - Implemented by: [`implementations/python/esoi/optimization/leaderboard/screen_quality_scale.py`](../../../../../leaderboard/screen_quality_scale.py), [`implementations/python/esoi/optimization/leaderboard/structure_fit_scale.py`](../../../../../leaderboard/structure_fit_scale.py)
 
 ### Top implementations of Define rating scales
@@ -40,7 +41,7 @@ Part of [Measurement Quality](../README.md)
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
-**How it is scored:** **[Rate scale levels](SPECS.md#metric-for-define-rating-scales)**. Give people who rely on a rating scale levels they can trust to guide their decisions.
+**How it is scored:** **[Rate a measure's specification](SPECS.md#metric-for-define-rating-scales)**. Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -51,7 +52,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- **[Rate scale levels](SPECS.md#metric-for-define-rating-scales):** Give people who rely on a rating scale levels they can trust to guide their decisions.
+- **[Rate a measure's specification](SPECS.md#metric-for-define-rating-scales):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
 
 ## Where to go next
 

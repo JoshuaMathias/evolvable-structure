@@ -10,7 +10,7 @@ Part of [ESOI Runtime](../README.md)
 
 **Approach:** Resolve each use of a solution to the most specific choice that applies to its context, default to the implementation the solution's metric selected, and refuse a choice that names no known implementation.
 
-**Application question:** In what uses of your solution do you want a particular implementation instead of the default, and why?
+**Application question:** Where do you need it done differently from usual, and why?
 
 **Out of scope:** Deciding which implementation is best; this solution serves what was decided, whether by a metric or by an explicit choice for a context. It's also not a place for logic about alternatives: a use never branches on which implementation it receives.
 

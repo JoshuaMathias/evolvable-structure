@@ -17,7 +17,7 @@ Part of [intent_registry](../README.md)
   - **[Duplicate solution](../../../SPECS.md#prob-duplicate-solution):** A new solution is added that duplicates an existing one.
 - **Ideals:**
   - **[Leveraged structure](../../../SPECS.md#ideal-declared-once):** Effort that builds on existing structure compounds, and effort that duplicates it divides. This holds wherever the advantages of what exists outweigh its disadvantages for the purpose at hand.
-- **Uses:** [Evolve a way of working](../../provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working)
+- **Uses:** [Evolve code](../../provide_evolvable_approaches/evolvability/SPECS.md#evolve-code)
 - **Used by:** [Ensure structure](../../../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[Archive with Repointed Links](SPECS.md#retire-a-specificationarchive-and-repoint):** `esoi retire ID --why TEXT [--into TARGET] [--apply]` is a dry run first and prints each link it would repoint; a retired intent is no longer offered by `esoi focus` or counted as having no parent.
@@ -25,6 +25,7 @@ Part of [intent_registry](../README.md)
   - **Formula:** [(measure-success-share, 1)]
   - **Measured by:**
     - **[Measure the share of tries that turned out right](../../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+      - **Parameters:** Right outcome: the retired or merged specification has a reason and nothing is left linked to it. Holder: code.
 - Implemented by: [`implementations/python/esoi/structure/intent_registry/lifecycle/lifecycle.py`](lifecycle.py)
 
 ### Top implementations of Retire a specification
@@ -50,14 +51,15 @@ Result is the share of the metric's cases an implementation passes (its balanced
   - **[Decision not the owner's](SPECS.md#prob-decision-not-owners):** The metric picks the implementation that runs, and the owner who knows something it does not has no way to choose another that is kept and explained, so the decision is not theirs.
 - **Ideals:**
   - **[Optimized human value](../../../SPECS.md#ideal-review-by-metric):** An intent owner's most practical value may be at any part of a structure, to optimize a system's intended outcomes. An optimized structure makes it more likely for the greatest value opportunities to be at the root metric.
-- **Uses:** [Evolve a way of working](../../provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working)
+- **Uses:** [Evolve code](../../provide_evolvable_approaches/evolvability/SPECS.md#evolve-code)
 - **Used by:** [Ensure structure](../../../README.md)
 - **Entry call:** `esoi next SOLUTION`
 - **Selected implementation:** **[Owner choice](SPECS.md#override-a-selectionowner-choice):** `esoi override SOLUTION --implementation NAME --why TEXT [--apply]` is a dry run first, a person only, and prints the command that keeps the choice from being promoted over.
-- **Metric:** **[Reproduce results from kept records](SPECS.md#metric-for-override-a-selection):** Ensures a result describes the implementation as those who depend on the solution experience it, and can be produced again by anyone.
-  - **Formula:** [(measure-provenance-completeness, 1)]
+- **Metric:** **[Measure the share of tries that turned out right](SPECS.md#metric-for-override-a-selection):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+  - **Formula:** [(measure-success-share, 1)]
   - **Measured by:**
-    - **[Reproduce results from kept records](../../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-provenance-completeness):** Ensures a result describes the implementation as those who depend on the solution experience it, and can be produced again by anyone.
+    - **[Measure the share of tries that turned out right](../../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+      - **Parameters:** Right outcome: the override names who chose, what and why. Holder: code.
 - Implemented by: [`implementations/python/esoi/structure/intent_registry/lifecycle/lifecycle.py`](lifecycle.py)
 
 ### Top implementations of Override a selection
@@ -68,20 +70,20 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
-**How it is scored:** **[Reproduce results from kept records](SPECS.md#metric-for-override-a-selection)**. Ensures a result describes the implementation as those who depend on the solution experience it, and can be produced again by anyone.
+**How it is scored:** **[Measure the share of tries that turned out right](SPECS.md#metric-for-override-a-selection)**. Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Archive with Repointed Links](SPECS.md#retire-a-specificationarchive-and-repoint)** | `retire-a-specification:archive-and-repoint` | `esoi retire ID --why TEXT [--into TARGET] [--apply]` is a dry run first and prints each link it would repoint; a retired intent is no longer offered by `esoi focus` or counted as having no parent. | [`lifecycle.py`](lifecycle.py) | selected | [Evolve a way of working](../../provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working) |
-| **[Owner choice](SPECS.md#override-a-selectionowner-choice)** | `override-a-selection:owner-choice` | `esoi override SOLUTION --implementation NAME --why TEXT [--apply]` is a dry run first, a person only, and prints the command that keeps the choice from being promoted over. | [`lifecycle.py`](lifecycle.py) | selected | [Evolve a way of working](../../provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working) |
+| **[Archive with Repointed Links](SPECS.md#retire-a-specificationarchive-and-repoint)** | `retire-a-specification:archive-and-repoint` | `esoi retire ID --why TEXT [--into TARGET] [--apply]` is a dry run first and prints each link it would repoint; a retired intent is no longer offered by `esoi focus` or counted as having no parent. | [`lifecycle.py`](lifecycle.py) | selected | [Evolve code](../../provide_evolvable_approaches/evolvability/SPECS.md#evolve-code) |
+| **[Owner choice](SPECS.md#override-a-selectionowner-choice)** | `override-a-selection:owner-choice` | `esoi override SOLUTION --implementation NAME --why TEXT [--apply]` is a dry run first, a person only, and prints the command that keeps the choice from being promoted over. | [`lifecycle.py`](lifecycle.py) | selected | [Evolve code](../../provide_evolvable_approaches/evolvability/SPECS.md#evolve-code) |
 
 ## Metrics
 
 - **[Measure the share of tries that turned out right](SPECS.md#metric-for-retire-a-specification):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
-- **[Reproduce results from kept records](SPECS.md#metric-for-override-a-selection):** Ensures a result describes the implementation as those who depend on the solution experience it, and can be produced again by anyone.
+- **[Measure the share of tries that turned out right](SPECS.md#metric-for-override-a-selection):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
 ## Problems
 

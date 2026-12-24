@@ -116,7 +116,7 @@
 
 ### Metric for Label cases
 
-<!-- esoi-base: purpose=0c3fe62b cascading_conditionals=4c72a453 formula=740fdc59 expiration=fd3abcb9 solution_ids=356b4bbe measuring_solution_ids=f9028ead cascading_conditionals_instruction=e3d00057 -->
+<!-- esoi-base: purpose=0c3fe62b cascading_conditionals=4c72a453 formula=740fdc59 expiration=fd3abcb9 solution_ids=356b4bbe measuring_solution_ids=f9028ead parameters=04352b43 cascading_conditionals_instruction=e3d00057 -->
 
 **Metric id:** metric-label-cases · **Measures:** [label-cases](#label-cases)
 
@@ -144,6 +144,12 @@
 **Measuring solution ids:**
 - [measure-success-share](../../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share) (Measure the share of tries that turned out right)
 
+**Parameters:**
+
+- **Measure the share of tries that turned out right** ([measure-success-share](../../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share))
+  - **Question:** What counts as a try, and what makes one turn out right?
+  - **Answer:** Right outcome: a person has looked at the case; how many of those they changed is shown beside it. Holder: code.
+
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Parameters, Command, Parent metric ids, Run policy ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Command, Parent metric ids, Run policy ids.

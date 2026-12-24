@@ -10,7 +10,7 @@ Part of [Measuring Solutions](../README.md)
 
 **Approach:** Look at each changed screen as the person who meets it for the first time and then as an expert designer, and let no single weakness hide behind the rest.
 
-**Application question:** What design rules apply, what model looks at the screens, and what changed lines mean a screen must be looked at again?
+**Application question:** What design rules does your product follow?
 
 **Out of scope:** Whether the screen works. Whether the work sits in the right place in a structure. Motion, sound and use over time.
 
@@ -18,7 +18,7 @@ Part of [Measuring Solutions](../README.md)
   - **[A screen that passes and confuses](SPECS.md#prob-screen-passes-and-confuses):** A screen can follow every written rule and pass every script while the person who meets it cannot tell what it is, why it is there or what it wants.
 - **Ideals:**
   - **[Self-explaining screens](SPECS.md#ideal-screen-explains-itself):** A screen is good when the person it is for understands it without the person who made it.
-- **Uses:** [Define rating scales](../metric_refinement/measurement-quality/rating_scales/README.md), [Evolve without breaking dependents](../../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents)
+- **Uses:** [Define rating scales](../metric_refinement/measurement-quality/rating_scales/README.md), [Evolve Python code](../../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code)
 - **Used by:** [Measure change quality](../change_quality/README.md), [Provide measuring solutions](../../README.md)
 - **Entry call:** `esoi.run("measure-screen-quality", ...)`
 - **Selected implementation:** **[Rating after a First Look](SPECS.md#measure-screen-qualitylook-first-then-rate):** One call to a strong model that can see. It first answers as the person, from the pictures, and lists what it could not explain and what is said more than once. Then it rates the three questions with every level defined, told that small faults are normal and that a failing level needs a fault most people would trip on.
@@ -45,7 +45,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Rating after a First Look](SPECS.md#measure-screen-qualitylook-first-then-rate)** | `measure-screen-quality:look-first-then-rate` | One call to a strong model that can see. It first answers as the person, from the pictures, and lists what it could not explain and what is said more than once. Then it rates the three questions with every level defined, told that small faults are normal and that a failing level needs a fault most people would trip on. | [`interface.py`](interface.py) | selected | [Define rating scales](../metric_refinement/measurement-quality/rating_scales/README.md), [Evolve without breaking dependents](../../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents) |
+| **[Rating after a First Look](SPECS.md#measure-screen-qualitylook-first-then-rate)** | `measure-screen-quality:look-first-then-rate` | One call to a strong model that can see. It first answers as the person, from the pictures, and lists what it could not explain and what is said more than once. Then it rates the three questions with every level defined, told that small faults are normal and that a failing level needs a fault most people would trip on. | [`interface.py`](interface.py) | selected | [Define rating scales](../metric_refinement/measurement-quality/rating_scales/README.md), [Evolve Python code](../../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) |
 | **[Rating Only](SPECS.md#measure-screen-qualityrating-only)** | `measure-screen-quality:rating-only` | The same three questions and levels with no account of the screen first and no word on what counts as a failing fault. | [`interface.py`](interface.py) |  | [Define rating scales](../metric_refinement/measurement-quality/rating_scales/README.md) |
 
 ## Metrics

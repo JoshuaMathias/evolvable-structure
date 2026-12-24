@@ -1,0 +1,2 @@
+knowledge_id,claim,kind,source,perspective,context,solution_ids,status,status_by,recorded,expiration,investigation_id
+k-measure-rating-quality-1,"measure-rating-quality: 2026-12-24: merged into measure-rating; it only fixed values of measure-rating: a rating scale as the measure rated, on the scale rating-quality; each metric that uses it now states them @ 2026-12-24T14:41:04",archived,ai:2026-12-24,ai,,measure-rating-quality,active,,2026-12-24,,

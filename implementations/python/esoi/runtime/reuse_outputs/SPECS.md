@@ -8,7 +8,7 @@
 
 ### reuse-outputs
 
-<!-- esoi-base: name=ab568d79 approach=1de53851 purpose=8cf1c3f1 description=8993df6e out_of_scope=88a9b2ef measures_of_success=bf4a85c7 milestones=951f54b3 parameters=8be1cca1 inputs=8a83d448 outputs=01963146 effects=004df34d usage_notes=6eafa39e application_question=3e25fbdf problem_ids=f1570b5f ideal_ids=6170bc12 metric_ids=f8ce03b3 interface_name=8ac35810 implementations=eecbd557 selected=eecbd557 authoritative_metric_id=f8ce03b3 milestones_sentence=2d28ce06 -->
+<!-- esoi-base: name=ab568d79 approach=1de53851 purpose=8cf1c3f1 description=8993df6e out_of_scope=88a9b2ef measures_of_success=bf4a85c7 milestones=951f54b3 parameters=8be1cca1 inputs=8a83d448 outputs=01963146 effects=004df34d usage_notes=6eafa39e application_question=80e758c8 problem_ids=f1570b5f ideal_ids=6170bc12 metric_ids=f8ce03b3 interface_name=8ac35810 implementations=eecbd557 selected=eecbd557 authoritative_metric_id=f8ce03b3 milestones_sentence=2d28ce06 -->
 
 > Chosen now: [Kept Outputs in Project Files](#reuse-outputsjson-file-store) (it is the one selected).
 
@@ -47,7 +47,7 @@
 
 **Usage notes:** Apply philosophy keeps every judgement and the model merge of Interpret philosophy keeps its decision through it; the store is .esoi_cache/outputs under the project (ESOI_REUSE_DIR names another folder). The interpretive framework's fingerprint is part of a judgement's parameters, so changing one assumption makes the judgements that depended on it stale and they are recomputed.
 
-**Application question:** May this solution's outputs be reused, and for how long?
+**Application question:** How long does an answer stay good here?
 
 **Problem ids:**
 - [prob-dependents-unaware-of-change](../../SPECS.md#prob-dependents-unaware-of-change) (Unseen dependencies)
@@ -101,7 +101,7 @@
 
 ### Metric for Reuse unchanged outputs
 
-<!-- esoi-base: cascading_conditionals=72d5a346 formula=cd694275 expiration=68f532dc solution_ids=295ee7c7 measuring_solution_ids=ea152215 parent_metric_ids=91b1ec72 cascading_conditionals_instruction=b0fdf5e8 cascading_conditionals_pass=65967932 cascading_conditionals_when=4368ada3 -->
+<!-- esoi-base: cascading_conditionals=72d5a346 formula=cd694275 expiration=68f532dc solution_ids=295ee7c7 measuring_solution_ids=ea152215 parent_metric_ids=91b1ec72 cascading_conditionals_instruction=b0fdf5e8 cascading_conditionals_pass=65967932 cascading_conditionals_when=4368ada3 parameters=9723f4a5 -->
 
 **Metric id:** metric-reuse-outputs · **Measures:** [reuse-outputs](#reuse-outputs)
 
@@ -141,6 +141,15 @@
 
 **Parent metric ids:**
 - [metric-contribution-reach](../../SPECS.md#metric-for-operate-esoi)
+
+**Parameters:**
+
+- **Check promises with scripts** ([scripted-check](../../optimization/measurement_harness/scripted_check/SPECS.md#scripted-check))
+  - **Question:** What have you promised that must always hold?
+  - **Answer:** Promises: no kept output is returned after the implementation that produced it changed, and a kept output equals a fresh run.
+- **Meter case resources** ([resource-metering](../../optimization/measurement_harness/resource_metering/SPECS.md#resource-metering))
+  - **Question:** How long would people wait for one result, and how much may it cost?
+  - **Answer:** Time bound: the seconds of a fresh run of the same case. Cost bound: the dollars of a fresh run of the same case.
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 

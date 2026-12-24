@@ -10,7 +10,7 @@ Part of [Structure Tools](../README.md)
 
 **Approach:** Keep each specification once in a consistent form, connected in both directions to those it relates to and marked with who chose its words, so that what is stable, what is changeable and what comes next are read from one network.
 
-**Application question:** Where do you want your intent's specifications kept?
+**Application question:** Where do you want what you decide here to be kept?
 
 **Out of scope:** What a specification says, and how well it says it; this solution holds specifications and their connections. It's also not a store of measured results.
 
@@ -36,7 +36,7 @@ Part of [Structure Tools](../README.md)
   - **Measured by:**
     - **[Measure implementations on real cases](../../optimization/measurement_harness/README.md):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
       - **Parameters:** Cases: an intent's solutions with the two places a person starts from, what is built and the intent's entry, and the number of steps allowed. Pass rule: a solution passes when its specification is found within the steps allowed from both starts and is kept in one place only; arrangements compete on the share passed. Ensures: Ensures anyone working on a part of an intent reaches the specification of that part, and from any specification reaches what fulfills it. Limits: At the offline tier it reads only what an arrangement shows, so whether a person finds a specification sooner, and whether they can tell whose words it holds, are seen only in the tiers where readers look. A specification can be reached and still be wrong.
-- Implemented by: [`implementations/python/esoi/structure/intent_registry/add_intent.py`](add_intent.py), [`implementations/python/esoi/structure/intent_registry/artifacts.py`](artifacts.py), [`implementations/python/esoi/structure/intent_registry/authorship.py`](authorship.py), [`implementations/python/esoi/structure/intent_registry/besidecode.py`](besidecode.py), [`implementations/python/esoi/structure/intent_registry/components_edit.py`](components_edit.py), [`implementations/python/esoi/structure/intent_registry/config.py`](config.py), [`implementations/python/esoi/structure/intent_registry/corrections.py`](corrections.py), [`implementations/python/esoi/structure/intent_registry/definitions.py`](definitions.py) and 146 more
+- Implemented by: [`implementations/python/esoi/structure/intent_registry/add_intent.py`](add_intent.py), [`implementations/python/esoi/structure/intent_registry/artifacts.py`](artifacts.py), [`implementations/python/esoi/structure/intent_registry/authorship.py`](authorship.py), [`implementations/python/esoi/structure/intent_registry/besidecode.py`](besidecode.py), [`implementations/python/esoi/structure/intent_registry/components_edit.py`](components_edit.py), [`implementations/python/esoi/structure/intent_registry/config.py`](config.py), [`implementations/python/esoi/structure/intent_registry/corrections.py`](corrections.py), [`implementations/python/esoi/structure/intent_registry/definitions.py`](definitions.py) and 149 more
 
 ### Top implementations of Hold intent specifications
 
@@ -55,8 +55,6 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Approach:** Check a pure Python expression against an allowlist, bind its named values, evaluate it, and return the result with the names it read.
 
-**Application question:** How long may a condition take, how long may its text be, and what may it use?
-
 **Out of scope:** Where the values come from, caching, and what is done with the result.
 
 - **Problems:**
@@ -64,7 +62,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
   - **[Short-lived work](../../SPECS.md#prob-work-does-not-last):** What is built to finish the task at hand serves only that task: when the purpose changes it is rebuilt or stands in the way, so effort does not accumulate into progress over time.
 - **Ideals:**
   - **[Leveraged structure](../../SPECS.md#ideal-declared-once):** Effort that builds on existing structure compounds, and effort that duplicates it divides. This holds wherever the advantages of what exists outweigh its disadvantages for the purpose at hand.
-- **Uses:** [Evolve Python code](../provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code)
+- **Uses:** [Evolve code](../provide_evolvable_approaches/evolvability/SPECS.md#evolve-code)
 - **Used by:** [Ensure structure](../../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[Allowlisted Python expression](SPECS.md#evaluate-a-conditionallowlisted-python-expression):** `conditions.evaluate(expression, values)` parses the expression, refuses any syntax or call outside the allowlist and any name not bound, evaluates the rest with no builtins but the pure ones, and returns the result, the names read and the findings; `evaluate_circumstance` answers the existing circumstances grammar in the same shape.
@@ -72,6 +70,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
   - **Formula:** [(measure-success-share, 1)]
   - **Measured by:**
     - **[Measure the share of tries that turned out right](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+      - **Parameters:** Right outcome: the expression is evaluated as a person expects, or is refused unrun when it is unsafe. Holder: code.
 - Implemented by: [`implementations/python/esoi/runtime/evaluate_a_condition/conditions.py`](../../runtime/evaluate_a_condition/conditions.py)
 
 ### Top implementations of Evaluate a condition
@@ -127,7 +126,7 @@ The same in words:
 | **[Specifications beside What Is Built](SPECS.md#intent-registrybeside_code)** | `intent-registry:beside_code` | Each solution's specifications are kept once, in the folder that holds what is built from them; where a solution's implementations are spread over several folders, in the nearest folder that contains them all. The intent names which folders may hold specifications, and all of them are read as one network. A sub-intent is a folder that carries its own intent beside what it builds, so folders within folders show the hierarchy of intents as the work itself is organized. Each such folder gets a generated page that says what it is for. | [`interface.py`](interface.py) | selected | [Follow the specification template](template_sync/README.md), [Derive facts from what is built](specify_from_code/README.md), [Evolve a data model](../provide_evolvable_approaches/evolvability/SPECS.md#evolve-data-model) |
 | **[Shared Sheet as Source](SPECS.md#intent-registrysheet-as-source)** | `intent-registry:sheet-as-source` | The specifications are written and kept where people already write together, such as a shared spreadsheet, and the intent reads them from there. Nothing is specified beside what is built: a part leads to its specification only through a link to the shared place. | no code yet |  | [Sync remote copies](../../understanding/remote_copy_sync/README.md) |
 | **[Intent folder from confirmed answers](SPECS.md#intent-registryintent-from-confirmed-answers)** | `intent-registry:intent-from-confirmed-answers` | Built as `esoi intent add NAME --vision TEXT [--owner NAME] [--under PATH]`, which extends the `esoi intent` command and not `esoi init`. From the name, vision statement and owner the person confirmed it creates a new intent folder under the project's structure folder, with an `intent.csv` of one row (an id derived from the name) and the five specification files holding only their header lines: no example solution and no example code. It refuses to overwrite an existing folder and, without `--apply`, only reports what it would write. Each new intention is its own top-level intent with no parent, and the link is recorded later by the Specify loop. | [`add_intent.py`](add_intent.py) |  | none |
-| **[Allowlisted Python expression](SPECS.md#evaluate-a-conditionallowlisted-python-expression)** | `evaluate-a-condition:allowlisted-python-expression` | `conditions.evaluate(expression, values)` parses the expression, refuses any syntax or call outside the allowlist and any name not bound, evaluates the rest with no builtins but the pure ones, and returns the result, the names read and the findings; `evaluate_circumstance` answers the existing circumstances grammar in the same shape. | [`conditions.py`](../../runtime/evaluate_a_condition/conditions.py) | selected | [Evolve Python code](../provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) |
+| **[Allowlisted Python expression](SPECS.md#evaluate-a-conditionallowlisted-python-expression)** | `evaluate-a-condition:allowlisted-python-expression` | `conditions.evaluate(expression, values)` parses the expression, refuses any syntax or call outside the allowlist and any name not bound, evaluates the rest with no builtins but the pure ones, and returns the result, the names read and the findings; `evaluate_circumstance` answers the existing circumstances grammar in the same shape. | [`conditions.py`](../../runtime/evaluate_a_condition/conditions.py) | selected | [Evolve code](../provide_evolvable_approaches/evolvability/SPECS.md#evolve-code) |
 
 ## Metrics
 

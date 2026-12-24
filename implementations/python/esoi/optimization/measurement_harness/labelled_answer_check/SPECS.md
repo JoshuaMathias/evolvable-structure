@@ -8,7 +8,7 @@
 
 ### labelled-answer-check
 
-<!-- esoi-base: name=66eafac8 approach=c42793fb purpose=15a254d1 description=ea6af5a4 out_of_scope=05c13723 measures_of_success=40e93fc7 milestones=75c8d91a limitations=e45a37c3 knowledge=f2fcb33d parameters=1410af6f inputs=00dd3f06 outputs=509f08fc application_question=247bef62 specializes=585c7005 problem_ids=4ac3ed85 ideal_ids=d27fc6ad metric_ids=eb8e1cbd implementations=63e2a7e2 authoritative_metric_id=eb8e1cbd -->
+<!-- esoi-base: name=66eafac8 approach=c42793fb purpose=15a254d1 description=ea6af5a4 out_of_scope=05c13723 measures_of_success=40e93fc7 milestones=75c8d91a limitations=e45a37c3 knowledge=f2fcb33d parameters=03e48b37 inputs=00dd3f06 outputs=509f08fc application_question=93a66dc0 specializes=585c7005 problem_ids=4ac3ed85 ideal_ids=d27fc6ad metric_ids=eb8e1cbd implementations=63e2a7e2 authoritative_metric_id=eb8e1cbd -->
 
 > Chosen now: [Labelled Cases Scored against Accepted Answers](#labelled-answer-checklabelled-cases) (it is the one selected).
 
@@ -31,13 +31,13 @@
 **Knowledge:**
 - The solutions that are ways of measuring (a case-set score, a scripted check, a second reading and the like) are named by metrics in measuring_solution_ids, each metric giving its own parameters; they are not themselves things measured, and the ones that hold only for AI systems belong to the library of AI solutions. *(lesson; person:the owner, 2026-12-16: "These sound like about what AHOHS needs to measure as opposed to foundational solutions that metrics might use for measurement")* [perspective: the owner, as ESOI's author] <!-- k-labelled-answer-check-1 -->
 
-**Parameters:** labelled_cases (The cases, each with its label, fixed before scoring), accepted_answers (The other answers the labellers accept for each case, fixed before scoring), parts (How many learn and test parts a learning implementation's cases are divided into), part_assignment (Which cases go in each part), seed (The fixed number that makes the parts the same each time)
+**Parameters:** labelled_cases (The cases, each with its label, fixed before scoring), accepted_answers (The other answers the labellers accept for each case, fixed before scoring), parts (How many learn and test parts a learning implementation's cases are divided into; optional, only for one that learns), part_assignment (Which cases go in each part; optional, only for one that learns), seed (The fixed number that makes the parts the same each time; optional, only for one that learns)
 
 **Inputs:** implementation (The implementation whose answers are scored)
 
 **Outputs:** case_answers (Each case's answer, and whether it was accepted), accepted_share (The share of cases whose answer was accepted (on the test parts only, for an implementation that learns), from 0 to 1, higher is better), confusions (A table with one cell per pair of labels, counting how often the first label was answered where the second was the case's label. Counts on the diagonal are correct answers; fewer off-diagonal counts is better)
 
-**Application question:** Which labelled cases, accepted answers, parts and seed will this implementation's answers be checked against?
+**Application question:** What would you accept as a right answer in each of your cases?
 
 **Specializes:** measure-by-perspective
 
@@ -86,15 +86,15 @@
 
 ### Metric for Check answers against labels
 
-<!-- esoi-base: purpose=c418932b cascading_conditionals=275d6f14 formula=136ba1f4 solution_ids=06a1716c measuring_solution_ids=2b88aaea parent_metric_ids=15b06dda cascading_conditionals_instruction=276bd423 -->
+<!-- esoi-base: purpose=c418932b cascading_conditionals=275d6f14 formula=acf0d50a solution_ids=06a1716c measuring_solution_ids=4cab97d8 parent_metric_ids=15b06dda cascading_conditionals_instruction=276bd423 parameters=a1c40a65 -->
 
 **Metric id:** metric-labelled-answer-check · **Measures:** [labelled-answer-check](#labelled-answer-check)
 
-**Formula:** [(measure-measurement-quality, 1)]
+**Formula:** [(measure-rating, 1)]
 
 > **Measured by:**
 >
-> - **Measure measurement quality** ([measure-measurement-quality](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/SPECS.md#measure-measurement-quality)): Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
+> - **Rate a measure's specification** ([measure-rating](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating/SPECS.md#measure-rating)): Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
 
 **Purpose:** Per method: a level and reason for validity, reliability and economy on the measurement-quality scale; the weighted number and whether it passes.
 
@@ -108,10 +108,16 @@
 - [labelled-answer-check](#labelled-answer-check) (Check answers against labels)
 
 **Measuring solution ids:**
-- [measure-measurement-quality](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/SPECS.md#measure-measurement-quality) (Measure measurement quality)
+- [measure-rating](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating/SPECS.md#measure-rating) (Rate a measure's specification)
 
 **Parent metric ids:**
 - [metric-measurement-quality](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating/SPECS.md#metric-for-rate-a-measures-specification)
+
+**Parameters:**
+
+- **Rate a measure's specification** ([measure-rating](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating/SPECS.md#measure-rating))
+  - **Question:** What measure do you rely on, and what is it meant to measure?
+  - **Answer:** Measure: scoring answers against labelled cases. Intended measurement: how well an implementation answers cases it has not seen. Scale: measurement-quality. Rater: whoever wrote it, then someone who did not. Holder: ai or human.
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 

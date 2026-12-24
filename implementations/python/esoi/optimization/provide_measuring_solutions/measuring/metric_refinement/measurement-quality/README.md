@@ -56,7 +56,7 @@ area_ratings, number, passes = content_representation(content, stated_purpose, m
 row_with_context = contextual_knowledge(claim, kind, source, knowledge_row=knowledge_row, context=context)
 data_bound, comparison, confidence, error_spent_per_look, switching_tier, finest_difference, pass_certainty, perspectives, context, share_reasons, bias_offsets = epistemology(intent, decision, stakes=stakes, override=override)
 measure_measurement_quality(rated_measure=rated_measure, perspective=perspective, holder=holder)
-area_ratings, computed_number, passes = measure_rating(measure_specification, recorded_runs, measure=measure, intended_measurement=intended_measurement, rater=rater)
+area_ratings, computed_number, passes = measure_rating(measure_specification, recorded_runs, measure=measure, intended_measurement=intended_measurement, rater=rater, scale=scale, perspective=perspective, holder=holder)
 measure_rating_quality(rated_scale=rated_scale, perspective=perspective, holder=holder)
 priorities, required_certainty = measurement_philosophy(solution, decision, evidence_standard, override=override, meanings=meanings)
 applied_scale = metric_application(application_text, applied_measure=applied_measure, object=object, owner=owner, audience=audience, area_meanings=area_meanings, tighter_pass=tighter_pass)
@@ -109,11 +109,11 @@ agreement, agreement_range, disagreed_cases, kappa, kappa_range = second_reading
 - **Entry call:** No entry declared
 - **Selected implementation:** **[One Measure, Medium as a Parameter](content_representation/SPECS.md#content-representationone-measure-medium-parameter):** content-quality is the measure; writing-quality is its application for words, shared by its own applications (specification quality, site language, public pieces). Selected because: the simplest that serves every current use (principle 12); only words are rated today.
 - **Latest result:** not measured yet
-- **Metric:** **[Measure measurement quality](content_representation/SPECS.md#metric-for-measure-content-representation):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
-  - **Formula:** [(measure-measurement-quality, 1)]
+- **Metric:** **[Rate a measure's specification](content_representation/SPECS.md#metric-for-measure-content-representation):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
+  - **Formula:** [(measure-rating, 1)]
   - **Measured by:**
-    - **[Measure measurement quality](measure_measurement_quality/README.md):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
-      - **Parameters:** object: the content-quality measure and its applications (writing-quality, specification-quality, site language)
+    - **[Rate a measure's specification](measure_rating/README.md):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
+      - **Parameters:** Measure: the content-quality measure and its applications (writing-quality, specification-quality, site language). Intended measurement: how likely content conveys its meaning to its audience. Scale: measurement-quality. Rater: whoever wrote it, then someone who did not. Holder: ai or human.
 
 ### [Hold knowledge in context](contextual_knowledge/README.md) ([`contextual-knowledge`](contextual_knowledge/SPECS.md#contextual-knowledge))
 
@@ -121,7 +121,7 @@ agreement, agreement_range, disagreed_cases, kappa, kappa_range = second_reading
 
 **Approach:** Add a perspective and a context to each knowledge row; when two rows conflict, compare their contexts before their sources; carry both into any metric case or rating that uses the row; each knowledge item holds one perspective, a person's or a domain's, and similar claims from distinct perspectives are separate items, each written from its own perspective.
 
-**Application question:** From whose perspective, and in what context, does this hold?
+**Application question:** Where, and for whom, has this held true?
 
 **Out of scope:** Deciding which context is right; contexts are compared by the solution's metric.
 
@@ -135,11 +135,11 @@ agreement, agreement_range, disagreed_cases, kappa, kappa_range = second_reading
 - **Entry call:** No entry declared
 - **Selected implementation:** **[A Context Column in knowledge.csv](contextual_knowledge/SPECS.md#contextual-knowledgecontext-field):** `perspective` and `context` columns read by the knowledge reader and shown in generated pages. Built (2026-12-15): the reader, the SPECS.md bullets, `esoi knowledge add --perspective/--context` and the library's knowledge template carry it; a row without it stays valid, with no finding yet. Selected because: the only implementation.
 - **Latest result:** not measured yet
-- **Metric:** **[Measure measurement quality](contextual_knowledge/SPECS.md#metric-for-hold-knowledge-in-context):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
-  - **Formula:** [(measure-measurement-quality, 1)]
+- **Metric:** **[Rate a measure's specification](contextual_knowledge/SPECS.md#metric-for-hold-knowledge-in-context):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
+  - **Formula:** [(measure-rating, 1)]
   - **Measured by:**
-    - **[Measure measurement quality](measure_measurement_quality/README.md):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
-      - **Parameters:** object: the knowledge rows of an intent, through their perspective and context fields
+    - **[Rate a measure's specification](measure_rating/README.md):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
+      - **Parameters:** Measure: the knowledge rows of an intent, through their perspective and context fields. Intended measurement: which of two conflicting rows holds here. Scale: measurement-quality. Rater: whoever wrote it, then someone who did not. Holder: ai or human.
 
 ### [Settle what counts as evidence](epistemology/README.md) ([`epistemology`](epistemology/SPECS.md#epistemology))
 
@@ -147,7 +147,7 @@ agreement, agreement_range, disagreed_cases, kappa, kappa_range = second_reading
 
 **Approach:** Judge on all the evidence reasonably reachable, compare alternatives by number and say how sure the comparison is, hear the views that would disagree, and name the context a result holds in.
 
-**Application question:** Is there a cost to a wrong decision here that the intent's ideals do not already show?
+**Application question:** What would a wrong decision cost here?
 
 **Out of scope:** What is true in an intent's own subject matter.
 
@@ -213,10 +213,11 @@ agreement, agreement_range, disagreed_cases, kappa, kappa_range = second_reading
 - **Entry call:** No entry declared
 - **Selected implementation:** **[Measurement-Quality Scale](measure_rating/SPECS.md#measure-ratingmeasurement-quality-scale):** The named scale measurement-quality (validity 0.5, reliability 0.25, economy 0.25; five levels; pass and floor Sound). Selected because: the only one with five defined levels in three areas.
 - **Latest result:** not measured yet
-- **Metric:** **[Measure measurement quality](measure_rating/SPECS.md#metric-for-rate-a-measures-specification):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
-  - **Formula:** [(measure-measurement-quality, 1)]
+- **Metric:** **[Rate a measure's specification](measure_rating/SPECS.md#metric-for-rate-a-measures-specification):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
+  - **Formula:** [(measure-rating, 1)]
   - **Measured by:**
-    - **[Measure measurement quality](measure_measurement_quality/README.md):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
+    - **[Rate a measure's specification](measure_rating/README.md):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
+      - **Parameters:** Measure: each measure of the intent. Intended measurement: whether its result shows that the solution measured fulfils its role. Scale: measurement-quality. Rater: whoever wrote it, then someone who did not. Holder: ai or human.
 
 ### [Rate scale levels](measure_rating_quality/README.md) ([`measure-rating-quality`](measure_rating_quality/SPECS.md#measure-rating-quality))
 
@@ -238,7 +239,7 @@ agreement, agreement_range, disagreed_cases, kappa, kappa_range = second_reading
 
 **Approach:** Count each measure as much as the ideals it serves, and raise the certainty each stage requires with the stage's cost, up to a last stage set by the cost of a wrong result.
 
-**Application question:** What do you rank above what this solution's ideals and Measures of success already say, if anything?
+**Application question:** What matters to you here that hasn't been said yet?
 
 **Out of scope:** What a solution's ideals should be, how much data a decision needs, and whose views count. The certainty itself is not decided here: it is read from the evidence standard.
 
@@ -267,7 +268,7 @@ agreement, agreement_range, disagreed_cases, kappa, kappa_range = second_reading
 
 **Approach:** An application names the measure it applies and gives only what differs; the library merges them and reports an area left on the measure's own words.
 
-**Application question:** What will you rate, for whom, and what does each level mean for it?
+**Application question:** What do you want to rate, and for whom does it have to be good?
 
 **Out of scope:** Changing the measure itself: a change every application needs is made in the measure.
 
@@ -284,11 +285,11 @@ agreement, agreement_range, disagreed_cases, kappa, kappa_range = second_reading
 - **Entry call:** No entry declared
 - **Selected implementation:** **[Scale Adaptation in rating_scale.py](metric_application/SPECS.md#metric-applicationscale-adaptation):** A scale text or CSV that starts with a named measure (`writing-quality; ...`, or a `builds on` row) replaces that measure's parts; values fixed, pass only raised; commits 82da7c1, 66e9d3f. Selected because: the only implementation.
 - **Latest result:** not measured yet
-- **Metric:** **[Rate scale levels](metric_application/SPECS.md#metric-for-apply-a-measure-across-intents):** Give people who rely on a rating scale levels they can trust to guide their decisions.
-  - **Formula:** [(measure-rating-quality, 1)]
+- **Metric:** **[Rate a measure's specification](metric_application/SPECS.md#metric-for-apply-a-measure-across-intents):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
+  - **Formula:** [(measure-rating, 1)]
   - **Measured by:**
-    - **[Rate scale levels](measure_rating_quality/README.md):** Give people who rely on a rating scale levels they can trust to guide their decisions.
-      - **Parameters:** object: one application of a measure (its scale text or CSV with the meanings it gives each level)
+    - **[Rate a measure's specification](measure_rating/README.md):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
+      - **Parameters:** Measure: one application of a measure (its scale text or CSV with the meanings it gives each level). Intended measurement: what the measure applied rates. Scale: rating-quality. Rater: whoever wrote it, then someone who did not. Holder: ai or human.
 
 ### [Define rating scales](rating_scales/README.md) ([`rating-scales`](rating_scales/SPECS.md#rating-scales))
 
@@ -309,14 +310,15 @@ agreement, agreement_range, disagreed_cases, kappa, kappa_range = second_reading
   - **[Checkable levels](SPECS.md#ideal-checkable-levels):** Every level of every scale states a degree of the likelihood that the rated thing fulfills its role, in terms a rater can see, so two raters with the same evidence reach the same level.
   - **[Role reflected](SPECS.md#ideal-role-reflected):** What a metric reports is the chance that the solution does the job its intent assigns it, and not a quantity that merely goes with it.
 - **Uses:** [Apply a measure across intents](metric_application/README.md), [Compare second readings](second_reading/README.md), [Evolve without breaking dependents](../../../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents)
-- **Used by:** [Measure screen quality](../../screen_quality/README.md), [Measure structure fit](../../structure_fit/README.md), [Rate a measure's specification](measure_rating/README.md)
+- **Used by:** [Choose approaches by likelihood](../../../../../understanding/approach_choice/README.md), [Write specifications](../../../../../understanding/specification_writing/README.md), [Refine metrics toward owner value](../README.md), [Measure screen quality](../../screen_quality/README.md), [Measure structure fit](../../structure_fit/README.md), [Rate a measure's specification](measure_rating/README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[rating_scale.py Form Check and Rating-Quality](rating_scales/SPECS.md#rating-scalesdefined-levels-and-rating-quality):** Checks a scale's form in code (the parser refuses an undefined part, and problem() reports a missing area meaning) and leaves judgement to rating-quality, which applies measurement-quality to the scale, so rating effort goes only to what code cannot check. Selected because: the only implementation.
 - **Latest result:** not measured yet
-- **Metric:** **[Rate scale levels](rating_scales/SPECS.md#metric-for-define-rating-scales):** Give people who rely on a rating scale levels they can trust to guide their decisions.
-  - **Formula:** [(measure-rating-quality, 1)]
+- **Metric:** **[Rate a measure's specification](rating_scales/SPECS.md#metric-for-define-rating-scales):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
+  - **Formula:** [(measure-rating, 1)]
   - **Measured by:**
-    - **[Rate scale levels](measure_rating_quality/README.md):** Give people who rely on a rating scale levels they can trust to guide their decisions.
+    - **[Rate a measure's specification](measure_rating/README.md):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
+      - **Parameters:** Measure: each rating scale. Intended measurement: what the scale rates. Scale: rating-quality. Rater: whoever wrote it, then someone who did not. Holder: ai or human. Agreement of two raters on the same items is Second reading.
 
 ### [Compare second readings](second_reading/README.md) ([`second-reading`](second_reading/SPECS.md#second-reading))
 
@@ -324,7 +326,7 @@ agreement, agreement_range, disagreed_cases, kappa, kappa_range = second_reading
 
 **Approach:** Compare each reading in a sample with an independent second reading, and report how often the two differ.
 
-**Application question:** Who will read these readings a second time?
+**Application question:** Who else could judge this without knowing what the first person said?
 
 **Out of scope:** What the readings mean, which the metric that uses them decides; and how many readings to sample, which is settled elsewhere by stopping once the range is narrow enough.
 
@@ -334,16 +336,16 @@ agreement, agreement_range, disagreed_cases, kappa, kappa_range = second_reading
 - **Ideals:**
   - **[Checkable levels](SPECS.md#ideal-checkable-levels):** Every level of every scale states a degree of the likelihood that the rated thing fulfills its role, in terms a rater can see, so two raters with the same evidence reach the same level.
   - **[Trustworthy evidence](../../../../SPECS.md#ideal-trustworthy-evidence):** A decision is only as sound as the evidence beneath it. Evidence is trustworthy when what produced it is known, when it can be produced again, and when it is compared only with what is comparable. A metric remains a limited approximation, so trustworthy evidence states its own uncertainty.
-- **Uses:** [Evolve without breaking dependents](../../../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents)
+- **Uses:** [Evolve Python code](../../../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code)
 - **Used by:** [Rate a measure's specification](measure_rating/README.md), [Define rating scales](rating_scales/README.md)
 - **Entry call:** `esoi.run("second-reading", ...)`
 - **Selected implementation:** **[Weighted Kappa with a Bootstrap Interval](second_reading/SPECS.md#second-readingkappa-bootstrap):** weighted_kappa measures agreement between two raters' levels on a scale, and bootstrap_interval gives its percentile bootstrap interval at stats.CONFIDENCE (95 percent, the one level every interval of the library shares) with a fixed seed, so it is the same every time.
 - **Latest result:** not measured yet
-- **Metric:** **[Measure measurement quality](second_reading/SPECS.md#metric-for-compare-second-readings):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
-  - **Formula:** [(measure-measurement-quality, 1)]
+- **Metric:** **[Rate a measure's specification](second_reading/SPECS.md#metric-for-compare-second-readings):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
+  - **Formula:** [(measure-rating, 1)]
   - **Measured by:**
-    - **[Measure measurement quality](measure_measurement_quality/README.md):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
-      - **Parameters:** object: the Second reading method as specified
+    - **[Rate a measure's specification](measure_rating/README.md):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
+      - **Parameters:** Measure: the Second reading method as specified. Intended measurement: whether two readers agree beyond chance. Scale: measurement-quality. Rater: whoever wrote it, then someone who did not. Holder: ai or human.
 
 ## One level below
 

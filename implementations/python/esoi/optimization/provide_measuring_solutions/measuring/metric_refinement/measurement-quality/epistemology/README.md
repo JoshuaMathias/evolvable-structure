@@ -10,7 +10,7 @@ Part of [Measurement Quality](../README.md)
 
 **Approach:** Judge on all the evidence reasonably reachable, compare alternatives by number and say how sure the comparison is, hear the views that would disagree, and name the context a result holds in.
 
-**Application question:** Is there a cost to a wrong decision here that the intent's ideals do not already show?
+**Application question:** What would a wrong decision cost here?
 
 **Out of scope:** What is true in an intent's own subject matter.
 

@@ -26,7 +26,9 @@ Part of [Follow application steps](../README.md)
   - **Formula:** [(measure-success-share, 0.5), (measure-adoption-effort, 0.5)]
   - **Measured by:**
     - **[Measure the share of tries that turned out right](../../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+      - **Parameters:** Right outcome: after the explanation the person applies the topic correctly to work of their own. Perspective: the person learning.
     - **[Measure application effort](../../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-adoption-effort):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
+      - **Parameters:** Followed intent: the topic explained, applied to work of their own. Later change: the same topic applied a second time. Baseline: reading the page of the topic without the explanation.
 
 ### Top implementations of Learn ESOI
 
@@ -52,7 +54,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
   - **[Parts of ESOI misapplied](SPECS.md#prob-newcomer-misapplies-esoi):** Those who have read ESOI's definitions but not tried them write problems as tasks, solutions as code and ideals as tools, so structure that looks complete cannot be trusted.
 - **Ideals:**
   - **[Correct first application](SPECS.md#ideal-newcomer-applies-correctly):** Whoever applies a part of ESOI for the first time applies it correctly, so what they build on is sound from the start.
-- **Uses:** [Evolve a way of working](../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working)
+- **Uses:** [Evolve code](../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-code)
 - **Used by:** [Apply the framework](../../../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[Remembered First Answer](SPECS.md#judge-context-sufficiencyask-then-remember):** `esoi learn TOPIC --person KEY` asks the one question, `--known --apply` records the answer in the person's record, and ESOI_JUDGE (paid unless the caller approves it) replaces the question.
@@ -60,6 +62,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
   - **Formula:** [(measure-success-share, 1)]
   - **Measured by:**
     - **[Measure the share of tries that turned out right](../../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+      - **Parameters:** Right outcome: after an explanation that was needed, what the person writes on the topic is right. Perspective: the person learning.
 - Implemented by: [`implementations/python/esoi/ui/the_steps/learn_esoi/learn.py`](learn.py)
 
 ### Top implementations of Judge context sufficiency
@@ -79,7 +82,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 |---|---|---|---|---|---|
 | **[The Topic's Part of ESOI's Text](SPECS.md#learn-esoiexplain-the-topic)** | `learn-esoi:explain-the-topic` | The topic is matched to the passages of ESOI's explanation text and templates that bear on it, and those are condensed into a short explanation of what the topic is, what it is not and what it connects to. It is shown only when the context-sufficiency judge says the person lacks what the topic needs. | no code yet | selected | [Evolve a way of working](../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working) |
 | **[Every Template Up Front](SPECS.md#learn-esoishow-all-templates)** | `learn-esoi:show-all-templates` | Every specification template and principle is given to the person to read before they begin, whatever topic they are about to apply and whatever they already know. | no code yet |  | none |
-| **[Remembered First Answer](SPECS.md#judge-context-sufficiencyask-then-remember)** | `judge-context-sufficiency:ask-then-remember` | `esoi learn TOPIC --person KEY` asks the one question, `--known --apply` records the answer in the person's record, and ESOI_JUDGE (paid unless the caller approves it) replaces the question. | [`learn.py`](learn.py) | selected | [Evolve a way of working](../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working) |
+| **[Remembered First Answer](SPECS.md#judge-context-sufficiencyask-then-remember)** | `judge-context-sufficiency:ask-then-remember` | `esoi learn TOPIC --person KEY` asks the one question, `--known --apply` records the answer in the person's record, and ESOI_JUDGE (paid unless the caller approves it) replaces the question. | [`learn.py`](learn.py) | selected | [Evolve code](../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-code) |
 
 ## Metrics
 

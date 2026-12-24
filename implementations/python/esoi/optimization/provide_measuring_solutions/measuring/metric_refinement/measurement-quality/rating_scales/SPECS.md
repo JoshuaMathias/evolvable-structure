@@ -94,15 +94,15 @@
 
 ### Metric for Define rating scales
 
-<!-- esoi-base: purpose=6fb083fa cascading_conditionals=bbb72a52 formula=a9a2d0f9 solution_ids=732bf004 measuring_solution_ids=2e3a8cb2 parent_metric_ids=15b06dda -->
+<!-- esoi-base: purpose=6fb083fa cascading_conditionals=bbb72a52 formula=acf0d50a solution_ids=732bf004 measuring_solution_ids=4cab97d8 parameters=c5f8e10c parent_metric_ids=15b06dda -->
 
 **Metric id:** metric-rating-quality · **Measures:** [rating-scales](#rating-scales)
 
-**Formula:** [(measure-rating-quality, 1)]
+**Formula:** [(measure-rating, 1)]
 
 > **Measured by:**
 >
-> - **Rate scale levels** ([measure-rating-quality](../measure_rating_quality/SPECS.md#measure-rating-quality)): Give people who rely on a rating scale levels they can trust to guide their decisions.
+> - **Rate a measure's specification** ([measure-rating](../measure_rating/SPECS.md#measure-rating)): Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
 
 **Purpose:** Per scale: a level and reason for validity, reliability and economy on the rating-quality scale (an application of measurement-quality); the number and whether it passes.
 
@@ -115,11 +115,17 @@
 - [rating-scales](#rating-scales) (Define rating scales)
 
 **Measuring solution ids:**
-- [measure-rating-quality](../measure_rating_quality/SPECS.md#measure-rating-quality) (Rate scale levels)
+- [measure-rating](../measure_rating/SPECS.md#measure-rating) (Rate a measure's specification)
+
+**Parameters:**
+
+- **Rate a measure's specification** ([measure-rating](../measure_rating/SPECS.md#measure-rating))
+  - **Question:** What measure do you rely on, and what is it meant to measure?
+  - **Answer:** Measure: each rating scale. Intended measurement: what the scale rates. Scale: rating-quality. Rater: whoever wrote it, then someone who did not. Holder: ai or human. Agreement of two raters on the same items is Second reading.
 
 **Parent metric ids:**
 - [metric-measurement-quality](../measure_rating/SPECS.md#metric-for-rate-a-measures-specification)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Expiration, Parameters, Command, Run policy ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Expiration, Command, Run policy ids.

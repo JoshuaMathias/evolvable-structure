@@ -74,7 +74,7 @@ flow_outputs, run_record = run_a_solution_flow(flow_inputs, prior_run, flow=flow
 
 **Approach:** Declare each need as a solution's interface, fill every need with the implementation chosen for the context in the order the needs require, and refuse to start when a need or a requirement of the environment cannot be met.
 
-**Application question:** What existing system, if any, does yours build on, and which choices or settings are fixed?
+**Application question:** What does your system already build on, and what in it must not change?
 
 **Out of scope:** Choosing which implementation fills a need; this solution builds from choices made elsewhere. It's also not assurance that a part behaves as its interface promises, only that every need is met by a part chosen for it.
 
@@ -102,7 +102,7 @@ flow_outputs, run_record = run_a_solution_flow(flow_inputs, prior_run, flow=flow
 
 **Approach:** Verify from the dependent system's side that each point of dependence is known, meets the standard of the solution it serves and is current or knowingly held back, and judge each improvement offered by the dependent system's own metric.
 
-**Application question:** What solutions does your system build on, and should being behind on them fail your checks or only tell you?
+**Application question:** What do you build on, and what should happen when you've fallen behind it?
 
 **Out of scope:** Changing the dependent system; this solution makes its state evident and advises, and the dependent system's owner decides when to move. It's also not the measurement by which an improvement is judged; results are read where their owner keeps them.
 
@@ -130,7 +130,7 @@ flow_outputs, run_record = run_a_solution_flow(flow_inputs, prior_run, flow=flow
 
 **Approach:** Resolve each use of a solution to the most specific choice that applies to its context, default to the implementation the solution's metric selected, and refuse a choice that names no known implementation.
 
-**Application question:** In what uses of your solution do you want a particular implementation instead of the default, and why?
+**Application question:** Where do you need it done differently from usual, and why?
 
 **Out of scope:** Deciding which implementation is best; this solution serves what was decided, whether by a metric or by an explicit choice for a context. It's also not a place for logic about alternatives: a use never branches on which implementation it receives.
 
@@ -164,7 +164,7 @@ flow_outputs, run_record = run_a_solution_flow(flow_inputs, prior_run, flow=flow
 
 **Approach:** Keep each output under the implementation version, inputs and parameters that produced it, and recompute it when any of these changes.
 
-**Application question:** May this solution's outputs be reused, and for how long?
+**Application question:** How long does an answer stay good here?
 
 **Out of scope:** Judging whether an output is correct.
 
@@ -182,7 +182,9 @@ flow_outputs, run_record = run_a_solution_flow(flow_inputs, prior_run, flow=flow
   - **Formula:** [(scripted-check, 0.5), (resource-metering, 0.5)]
   - **Measured by:**
     - **[Check promises with scripts](../optimization/measurement_harness/scripted_check/README.md):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+      - **Parameters:** Promises: no kept output is returned after the implementation that produced it changed, and a kept output equals a fresh run.
     - **[Meter case resources](../optimization/measurement_harness/resource_metering/README.md):** Keep every case within the time and money a person will accept, so readers can trust a measurement's cost was checked.
+      - **Parameters:** Time bound: the seconds of a fresh run of the same case. Cost bound: the dollars of a fresh run of the same case.
 
 ### [Run a solution flow](run_a_solution_flow/README.md) ([`run-a-solution-flow`](run_a_solution_flow/SPECS.md#run-a-solution-flow))
 
@@ -190,7 +192,7 @@ flow_outputs, run_record = run_a_solution_flow(flow_inputs, prior_run, flow=flow
 
 **Approach:** Keep one source for each flow, read its diagram and its steps from that source, call each solution through its interface only when its input or code changed, and record each outcome.
 
-**Application question:** Which flow should run for this intent, and with what cap?
+**Application question:** What should run, and how much may it spend?
 
 **Out of scope:** Evaluating a condition (Evaluate a condition); writing the flow; the gap checks; creating or revising an artifact.
 
@@ -199,15 +201,16 @@ flow_outputs, run_record = run_a_solution_flow(flow_inputs, prior_run, flow=flow
   - **[Short-lived work](../SPECS.md#prob-work-does-not-last):** What is built to finish the task at hand serves only that task: when the purpose changes it is rebuilt or stands in the way, so effort does not accumulate into progress over time.
 - **Ideals:**
   - **[Lasting progress](../SPECS.md#ideal-lasting-progress):** Progress over time comes from iterating on the same things. What is changed in a way that is useful the next time accumulates, and what is done only for now is done again.
-- **Uses:** [Evolve Python code](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code)
+- **Uses:** [Evolve code](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-code)
 - **Used by:** [Operate ESOI](../README.md)
 - **Entry call:** `esoi run-flow INTENT`
 - **Selected implementation:** **[The Recorded Flow Function](run_a_solution_flow/SPECS.md#run-a-solution-flowrecorded-flow-function):** The flow is a function that calls the intent's solutions in the language the rest of the implementation is written in. Its diagram, and a dry run that lists its steps and what they may cost, are read from the function without running it. While it runs, each call's input, output and spend are kept in a record. A call is matched to its record by the solution it calls, its input and the code it runs, so a later run repeats only the calls whose input or code changed. A step can ask a person or a model: with no answer yet, the run stops with the question, and once it is answered the function runs again from the top, each call already recorded returning its kept output, until it passes that point. Every way of stopping is an outcome kept as data with what was done, what remains and what was spent: done, waiting for a person, a loop's limit reached, the budget out, or a failed call. A call made by a name decided while running is added to the diagram from the record, marked as observed.
 - **Latest result:** `flow_as_function`, 100% (22 of 22 cases), 2026-12-23
-- **Metric:** **[Reproduce results from kept records](run_a_solution_flow/SPECS.md#metric-for-run-a-solution-flow):** Ensures a result describes the implementation as those who depend on the solution experience it, and can be produced again by anyone.
-  - **Formula:** [(measure-provenance-completeness, 1)]
+- **Metric:** **[Measure the share of tries that turned out right](run_a_solution_flow/SPECS.md#metric-for-run-a-solution-flow):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+  - **Formula:** [(measure-success-share, 1)]
   - **Measured by:**
-    - **[Reproduce results from kept records](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-provenance-completeness):** Ensures a result describes the implementation as those who depend on the solution experience it, and can be produced again by anyone.
+    - **[Measure the share of tries that turned out right](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+      - **Parameters:** Right outcome: the output of a skipped step equals a fresh run. Holder: code.
 
 ## One level below
 

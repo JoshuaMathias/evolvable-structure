@@ -8,7 +8,7 @@
 
 ### measure-rating
 
-<!-- esoi-base: name=2d668707 approach=cac26836 purpose=260b2d2b description=24267ce9 out_of_scope=3d5ee508 measures_of_success=0b8e3e14 milestones=2ad96221 knowledge=18ba6ccf parameters=faf82dec inputs=9dc1fbb5 outputs=f1b4a287 application_question=1f36b7eb specializes=585c7005 problem_ids=265c1877 ideal_ids=ae9eb81c metric_ids=15b06dda interface_name=cde9a222 implementations=32b9f644 selected=678d10ef parent_problem_ids=afa12281 authoritative_metric_id=15b06dda -->
+<!-- esoi-base: name=2d668707 approach=cac26836 purpose=260b2d2b description=24267ce9 out_of_scope=3d5ee508 measures_of_success=0b8e3e14 milestones=2ad96221 knowledge=18ba6ccf parameters=1da728fd inputs=9dc1fbb5 outputs=f1b4a287 application_question=1f36b7eb specializes=585c7005 problem_ids=265c1877 ideal_ids=ae9eb81c metric_ids=15b06dda interface_name=cde9a222 implementations=32b9f644 selected=678d10ef parent_problem_ids=afa12281 authoritative_metric_id=15b06dda -->
 
 > Chosen now: [Measurement-Quality Scale](#measure-ratingmeasurement-quality-scale) (it is the one selected).
 
@@ -33,7 +33,7 @@
 **Knowledge:**
 - ESOI's specification structure carries Joshua's epistemology (objectivity relative and contextual; as much data as reasonably possible; quantitative comparison of alternatives; alternative perspectives) through the intent as context, knowledge and cascades, the solution and implementation split with one metric, and perspectives as implementations; three gaps were found and specified: knowledge context, data coverage, perspectives considered. *(assumption; person:Joshua, 2026-12-15: "Explain how my epistemology is applied to the ESOI spec structure", then "Specify all three" for the gaps.)* [perspective: Joshua, as ESOI's author] [context: the ESOI library, 2026-12-15] <!-- k-measurement-quality-9 -->
 
-**Parameters:** measure (The measure), intended_measurement (What it is meant to measure), rater (Who rates)
+**Parameters:** measure (The measure), intended_measurement (What it is meant to measure), rater (Who rates), scale (the scale it is rated on; measurement-quality by default), perspective (from which it is applied, written kind or kind:name; automated by default), holder (who applies it, ai, human or code, each optionally with a name; code by default)
 
 **Inputs:** measure_specification (The measure's specification), recorded_runs (Recorded runs)
 
@@ -139,15 +139,15 @@
 
 ### Metric for Rate a measure's specification
 
-<!-- esoi-base: purpose=1cc3cdd7 cascading_conditionals=275d6f14 formula=136ba1f4 solution_ids=4cab97d8 measuring_solution_ids=2b88aaea parent_metric_ids=2d3a7ac8 -->
+<!-- esoi-base: purpose=1cc3cdd7 cascading_conditionals=275d6f14 formula=acf0d50a solution_ids=4cab97d8 measuring_solution_ids=4cab97d8 parameters=98029a55 parent_metric_ids=2d3a7ac8 -->
 
 **Metric id:** metric-measurement-quality · **Measures:** [measure-rating](#measure-rating)
 
-**Formula:** [(measure-measurement-quality, 1)]
+**Formula:** [(measure-rating, 1)]
 
 > **Measured by:**
 >
-> - **Measure measurement quality** ([measure-measurement-quality](../measure_measurement_quality/SPECS.md#measure-measurement-quality)): Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
+> - **Rate a measure's specification** ([measure-rating](#measure-rating)): Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
 
 **Purpose:** Per measure: a level and reason for validity, reliability and economy on the measurement-quality scale; the weighted number and whether it passes.
 
@@ -159,11 +159,17 @@
 - [measure-rating](#measure-rating) (Rate a measure's specification)
 
 **Measuring solution ids:**
-- [measure-measurement-quality](../measure_measurement_quality/SPECS.md#measure-measurement-quality) (Measure measurement quality)
+- [measure-rating](#measure-rating) (Rate a measure's specification)
+
+**Parameters:**
+
+- **Rate a measure's specification** ([measure-rating](#measure-rating))
+  - **Question:** What measure do you rely on, and what is it meant to measure?
+  - **Answer:** Measure: each measure of the intent. Intended measurement: whether its result shows that the solution measured fulfils its role. Scale: measurement-quality. Rater: whoever wrote it, then someone who did not. Holder: ai or human.
 
 **Parent metric ids:**
 - [metric-owner-representation](../../SPECS.md#metric-for-refine-metrics-toward-owner-value)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Expiration, Parameters, Command, Run policy ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Expiration, Command, Run policy ids.

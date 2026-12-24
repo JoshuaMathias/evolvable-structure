@@ -53,13 +53,13 @@ measure_structure_cost_against_catches(period=period, counted_changes=counted_ch
 measure_steps_followed(step_order=step_order, midway_change=midway_change, perspective=perspective, holder=holder)
 likelihood, reason, adapting_parameter = measure_solution_applicability(purpose, candidate, approach, problems, ideals, judges=judges)
 count, progress, periods_reached = measure_count_against_target(occurrences, counted_thing=counted_thing, target=target, period=period)
-share, tries_counted = measure_success_share(tries, right_outcome=right_outcome, period=period)
+share, tries_counted = measure_success_share(tries, right_outcome=right_outcome, period=period, perspective=perspective, holder=holder)
 current_streak, longest_streak = measure_daily_streak(days, done_definition=done_definition, rest_days=rest_days)
 reached, reached_on = measure_outcome_by_date(evidence, outcome=outcome, deadline=deadline)
-part_likelihoods, verdict, questions = measure_field_rating(field_definition, value, sufficient_line=sufficient_line)
+part_likelihoods, verdict, questions = measure_field_rating(field_definition, value, sufficient_line=sufficient_line, perspective=perspective, holder=holder)
 share, perspectives_missing = measure_perspective_coverage(subject, perspectives_listed, subject=subject, perspectives=perspectives)
 measure_structure_completeness(scenarios=scenarios, flows=flows, perspective=perspective, holder=holder)
-measure_by_agent_trial(trial=trial, result_form=result_form, perspective=perspective, holder=holder)
+measure_by_agent_trial(trial=trial, result_form=result_form, pass_rule=pass_rule, perspective=perspective, holder=holder)
 measure_by_perspective(perspective=perspective, holder=holder)
 compare_with_alternatives(containing_solution=containing_solution, research_question=research_question, hypotheses=hypotheses, audience=audience, alternatives=alternatives, benchmark=benchmark, deciding_measure=deciding_measure, held_constant=held_constant)
 ask_skeptics_to_try_it(containing_solution=containing_solution, perspectives=perspectives, statements=statements, bar=bar)
@@ -93,7 +93,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 
 **Approach:** Count the alternatives proposed that were not already among the solution's implementations and that pass the first tier of its metric, and divide by the effort spent exploring.
 
-**Application question:** Which sources explore the solution, and how is the effort spent counted?
+**Application question:** Where do new ideas for this come from?
 
 **Inherited:** knowledge from measure-by-perspective
 
@@ -121,7 +121,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 
 **Approach:** Produce each result again from what was kept with it, by someone who did not make the first, and compare both with the outcome observed where the implementation is used.
 
-**Application question:** Which results are produced again, by whom, and against which observed outcome?
+**Application question:** Who could arrive at your result again from what you wrote down?
 
 **Inherited:** knowledge from measure-by-perspective
 
@@ -135,7 +135,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 
 **Approach:** Follow each owner from first stating an intent until the structure holds and one later change is carried through, count the time and attention spent, and divide it by what the same intent costs with the best available baseline.
 
-**Application question:** Which intent and which later change does the owner carry through, and which baseline framework do you divide by?
+**Application question:** What would you try it on first, and what might you change about that later?
 
 **Inherited:** knowledge from measure-by-perspective
 
@@ -149,7 +149,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 
 **Approach:** Have delegates decide from the intent specification alone, have the owner judge each decision against what they would have decided, and divide the match rate by the attention both spent reaching understanding.
 
-**Application question:** Which decisions do delegates make, and what does the owner count as the same decision?
+**Application question:** What do others decide for you, and when have they decided it the way you would?
 
 **Inherited:** knowledge from measure-by-perspective
 
@@ -163,7 +163,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 
 **Approach:** Carry each change of an intent through its structure, estimate the share of earlier benefit that remains, and divide it by the human input the change required.
 
-**Application question:** Which change of the intent is carried through, and what is the benefit its owner counts as retained?
+**Application question:** What is likely to change, and what must you still have afterwards?
 
 **Inherited:** knowledge from measure-by-perspective
 
@@ -177,7 +177,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 
 **Approach:** Divide the normalized increase in an intent's fulfilment by the normalized resources its owner spent, and average over owners, each owner over their intents.
 
-**Application question:** Which resources does the owner spend, and what is the fulfilment of the intent at the start and the end?
+**Application question:** What do you spend on this, and how do you tell you're getting closer?
 
 **Inherited:** knowledge from measure-by-perspective
 
@@ -191,7 +191,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 
 **Approach:** Follow each improvement of a solution to every known dependent, and count the dependents that benefit without changing against those that fail because of it.
 
-**Application question:** Which improvement is followed, and how are the dependents of the solution found?
+**Application question:** What did you improve, and who relies on it?
 
 **Inherited:** knowledge from measure-by-perspective
 
@@ -205,7 +205,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 
 **Approach:** Set the owner's estimate of what prevented mistakes would have cost and what opened opportunities are worth against what the structure added to the changes made over the same period, in one unit of resources.
 
-**Application question:** Which period and which changes are counted, and in which unit of resources are the return and the cost stated?
+**Application question:** What stretch of work do you want to look back on?
 
 **Inherited:** knowledge from measure-by-perspective
 
@@ -219,7 +219,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 
 **Approach:** Have each person apply the standard through its order of steps with one change made partway, and count the steps completed without asking what comes next and without omitting one silently, scoring an incorrect application as zero.
 
-**Application question:** Which order of steps is followed, and which change is made partway?
+**Application question:** What steps should people get through, and what might change on the way?
 
 **Inherited:** knowledge from measure-by-perspective
 
@@ -233,11 +233,11 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 
 **Approach:** Judge how likely an existing solution, given a parameter to adapt it to the new context, does the job described, weighing shared problems first and then shared ideals.
 
-**Application question:** How many independent judges should say whether a solution could do the job?
+**Application question (inherited from measure-by-perspective):** Through whose eyes should this be judged, and who does the judging?
 
 **Out of scope:** Whether the job is worth doing.
 
-**Inherited:** knowledge, limitations from measure-by-perspective
+**Inherited:** application question, knowledge, limitations from measure-by-perspective
 
 - **Problems:**
   - **[Duplicate solution](../../../SPECS.md#prob-duplicate-solution):** A new solution is added that duplicates an existing one.
@@ -318,7 +318,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 
 **Approach:** Take the field's definition (its question, its parts, its "What it's not"). For each part, give the likelihood that the value meets it as a probability, calibrated on labelled values. Give a question, in the field's own words, for each part that fails.
 
-**Application question:** From which rating on is a field good enough?
+**Application question:** How good does something written have to be before you'd leave it as it is?
 
 **Out of scope:** Whether the definition itself is a good one, and how a failing value should be rewritten beyond the question asked.
 
@@ -334,7 +334,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 
 **Approach:** List the perspectives that bear on what is measured: the people served, the people who maintain the work, a critic looking for risk and someone a year from now, and any other that would judge differently. Divide the number that contributed or were named as missing by the number listed.
 
-**Application question:** What is being measured, and which perspectives bear on it?
+**Application question:** What do you want to be sure about, and whose points of view matter for it?
 
 **Out of scope:** Whether a perspective's view is right, and how much weight each perspective carries, which the weighing decides.
 
@@ -368,7 +368,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 
 **Approach:** Print one self-contained brief for the agent, have it submit its result in a fixed form, reject a malformed result with how to fix it, and score the stored results.
 
-**Application question:** Which trial is handed to the agent, and in which form does it return its result?
+**Application question:** What should an AI be able to do here on its own, and how will you tell that it did?
 
 **Inherited:** knowledge from measure-by-perspective
 
@@ -382,7 +382,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 
 **Approach:** Carry the perspective and the holder as optional parameters of the class, each resolved from the tier that places the solution, then the classes the solution specializes, then the default of this class.
 
-**Application question:** From which perspective is this measuring solution applied here, and is it held by code, an AI or a human?
+**Application question:** Through whose eyes should this be judged, and who does the judging?
 
 - **Used by:** [Provide measuring solutions](../README.md)
 - **Entry call:** No entry declared
@@ -394,7 +394,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 
 **Approach:** Write the protocol first: question, alternatives, tasks, one deciding measure, analysis and limits. Try the setup on tasks that are never counted, freeze what is measured, run every alternative on the same tasks, analyse as written, have reviewers who weren't involved look for faults, and publish a report and one chart.
 
-**Application question:** Whose decision to use which project or solution should this inform, which alternatives would they otherwise use, and on which tasks that resemble theirs would one number settle it?
+**Application question:** Who is deciding whether to use this, and what would they use otherwise?
 
 **Out of scope:** Choosing between implementations inside a solution day to day, which the solution's own metric does; finding what puts people off, which is `ask-skeptics-to-try-it`.
 
@@ -414,7 +414,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 
 **Approach:** Choose perspectives that differ in expertise, need and patience, including people who won't understand it. Give each its own copy and no word of what others said. Solve what serves the project's purpose, and say plainly what it isn't for. Keep some perspectives unasked for the round that counts.
 
-**Application question:** Which project or solution should people be able to decide on, who would be the hardest to convince and why, and what would each of them try first?
+**Application question:** Who would be hardest to convince, and what would they try first?
 
 **Out of scope:** Showing that a project does better than an alternative, which is `compare-with-alternatives`.
 
@@ -434,7 +434,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 
 **Approach:** Find what applies to a change from its files, hand that over before the work, and judge the work by the same finding.
 
-**Application question:** Which rules is your judge right about often enough to stop work with?
+**Application question:** What would you stop the work for?
 
 **Out of scope:** Choosing or writing the rules. Whether the change does what was asked. How the work is carried out.
 
@@ -442,7 +442,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
   - **[A rule that is written and not met](change_quality/SPECS.md#prob-rule-known-and-not-met):** The rules that apply to a change are written down somewhere, and whoever makes the change is not told which they are, so a fault that a rule already forbids is made again.
 - **Ideals:**
   - **[Foretold judgement](change_quality/SPECS.md#ideal-told-what-it-is-judged-by):** Work goes well when those who do it are told beforehand exactly what it will be judged by, and nothing that does not concern it.
-- **Uses:** [Search specifications](../../../understanding/spec_search/README.md), [Measure structure fit](structure_fit/README.md), [Measure screen quality](screen_quality/README.md), [Map parts to purposes](../../../structure/ownership_map/README.md), [Evolve without breaking dependents](../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents)
+- **Uses:** [Search specifications](../../../understanding/spec_search/README.md), [Measure structure fit](structure_fit/README.md), [Measure screen quality](screen_quality/README.md), [Map parts to purposes](../../../structure/ownership_map/README.md), [Evolve Python code](../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code)
 - **Used by:** [Provide measuring solutions](../README.md)
 - **Entry call:** `esoi.run("measure-change-quality")`
 - **Selected implementation:** **[Each Rule, Then Together](change_quality/SPECS.md#measure-change-qualityeach-rule-then-together):** A model reads the rules in one call and says of each whether it holds, is broken, or cannot be seen, naming the words that break it. Code then makes one result with the measures already made.
@@ -459,11 +459,9 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 
 **Approach:** Hold each metric to its intent owner's own judgement of what it should value, compare alternative forms of the metric by that judgement, and refine it wherever its results and that judgement differ.
 
-**Application question:** What metric should better reflect what you value, and on what scale will you rate how well it does?
+**Application question:** What do you measure now that doesn't quite capture what you value?
 
 **Out of scope:** What the intent owner should value; this solution represents their judgement and does not form it. It's also not a metric of a metric without end: the owner's own rating is where it stops.
-
-**Inherited:** limitations from measure-by-perspective
 
 - **Problems:**
   - **[Metric measures a stand-in](../../SPECS.md#prob-metric-measures-a-stand-in):** A metric's result does not move with what its intent owner values, so an implementation can score higher without serving the owner better.
@@ -473,7 +471,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
   - **[Faithful measurement](../../SPECS.md#ideal-faithful-measurement):** The real thing, the problem solved in the wild, is what matters. A measurement has value to the degree that what it measures is what is truly used, in the conditions of its use, and that its result moves when the real outcome does.
   - **[Humble selection](../../SPECS.md#ideal-metric-chosen-defaults):** No one knows beforehand which implementation is best, or from which perspective a better one will come. The metric that a solution's intent owner chose determines the best among those compared. Even then the metric is a limited approximation of the intent, so it stays open to improvement as the alternatives do. Familiarity, authorship and effort already spent do not make an implementation better.
   - **[Measure defined once](SPECS.md#ideal-measure-defined-once):** A way of measuring has one definition wherever it is used, and each metric that uses it gives only its own parameters.
-- **Uses:** [Compare implementations by metric](../../leaderboard/README.md), [Evolve without breaking dependents](../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents)
+- **Uses:** [Define rating scales](metric_refinement/measurement-quality/rating_scales/README.md), [Evolve without breaking dependents](../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents)
 - **Used by:** [Provide measuring solutions](../README.md)
 - **Entry call:** `esoi.record_tier_one`
 - **Selected implementation:** **[Fit Rated by the Intent Owner](metric_refinement/SPECS.md#metric-refinementowner-rated-fit):** The intent owner, or an AI acting as them whom a person can override, rates each metric on a scale whose every value is defined: how fully it covers the solution's purpose, how well it resists being satisfied without serving that purpose, and how representative its cases are. Where a solution has alternative metrics, the ratings say which is used. The ratings are held by a metric of the metric, which names the metrics it rates, and rating stops there: that metric has no metric of its own.
@@ -490,7 +488,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 
 **Approach:** Look at each changed screen as the person who meets it for the first time and then as an expert designer, and let no single weakness hide behind the rest.
 
-**Application question:** What design rules apply, what model looks at the screens, and what changed lines mean a screen must be looked at again?
+**Application question:** What design rules does your product follow?
 
 **Out of scope:** Whether the screen works. Whether the work sits in the right place in a structure. Motion, sound and use over time.
 
@@ -498,7 +496,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
   - **[A screen that passes and confuses](screen_quality/SPECS.md#prob-screen-passes-and-confuses):** A screen can follow every written rule and pass every script while the person who meets it cannot tell what it is, why it is there or what it wants.
 - **Ideals:**
   - **[Self-explaining screens](screen_quality/SPECS.md#ideal-screen-explains-itself):** A screen is good when the person it is for understands it without the person who made it.
-- **Uses:** [Define rating scales](metric_refinement/measurement-quality/rating_scales/README.md), [Evolve without breaking dependents](../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents)
+- **Uses:** [Define rating scales](metric_refinement/measurement-quality/rating_scales/README.md), [Evolve Python code](../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code)
 - **Used by:** [Measure change quality](change_quality/README.md), [Provide measuring solutions](../README.md)
 - **Entry call:** `esoi.run("measure-screen-quality", ...)`
 - **Selected implementation:** **[Rating after a First Look](screen_quality/SPECS.md#measure-screen-qualitylook-first-then-rate):** One call to a strong model that can see. It first answers as the person, from the pictures, and lists what it could not explain and what is said more than once. Then it rates the three questions with every level defined, told that small faults are normal and that a failing level needs a fault most people would trip on.
@@ -523,7 +521,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
   - **[Progress lost behind a good result](structure_fit/SPECS.md#prob-metric-blind-to-structure):** A metric reads what an implementation does now, so work that passes can sit in the wrong place, repeat what exists or have to be redone for the next change, and nothing in its result shows it.
 - **Ideals:**
   - **[Foresighted measurement](structure_fit/SPECS.md#ideal-metric-sees-the-next-change):** A result is worth more when the next one can be built on it, and a measure that sees only the first rewards work that has to be done again.
-- **Uses:** [Define rating scales](metric_refinement/measurement-quality/rating_scales/README.md), [Check the structure rules](../../../structure/structure_check/README.md), [Evolve without breaking dependents](../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents)
+- **Uses:** [Define rating scales](metric_refinement/measurement-quality/rating_scales/README.md), [Check the structure rules](../../../structure/structure_check/README.md), [Evolve Python code](../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code)
 - **Used by:** [Measure change quality](change_quality/README.md), [Provide measuring solutions](../README.md)
 - **Entry call:** `esoi.run("measure-structure-fit", ...)`
 - **Selected implementation:** **[Two Questions in One Reading](structure_fit/SPECS.md#measure-structure-fittwo-questions-one-call):** A table says how each of the thirteen principles is applied: by rules the structure check already runs, by the ratings of metrics and specifications that already exist, or by one of two questions, Belongs and Builds. Free checks come first and a brief that lacks a part is not rated. Both questions are asked in one short prompt that says what each level means in a few words. The number orders by Belongs, and by Builds only among equals.

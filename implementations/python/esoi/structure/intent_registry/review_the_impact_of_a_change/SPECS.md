@@ -65,7 +65,7 @@
 
 ### review-the-impact-of-a-change:link-walk
 
-<!-- esoi-base: name=09213d83 description=9ea71c85 advantages=9fe509dd disadvantages=a718936d artifacts=680ab517 solution_id=cc2c9d21 uses_solution_ids=5048992d -->
+<!-- esoi-base: name=09213d83 description=9ea71c85 advantages=9fe509dd disadvantages=a718936d artifacts=680ab517 solution_id=cc2c9d21 uses_solution_ids=b4c2e16c -->
 
 **Name:** Link walk with recorded reviews
 
@@ -81,7 +81,7 @@
 **Solution id:** [review-the-impact-of-a-change](#review-the-impact-of-a-change) (Review the impact of a change)
 
 **Uses solution ids:**
-- [evolve-way-of-working](../../provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working) (Evolve a way of working)
+- [evolve-code](../../provide_evolvable_approaches/evolvability/SPECS.md#evolve-code) (Evolve code)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
@@ -89,7 +89,7 @@
 
 ### Metric for Review the impact of a change
 
-<!-- esoi-base: purpose=9822b6dd cascading_conditionals=4c72a453 formula=740fdc59 expiration=fd3abcb9 solution_ids=cc2c9d21 measuring_solution_ids=f9028ead cascading_conditionals_instruction=e3d00057 -->
+<!-- esoi-base: purpose=9822b6dd cascading_conditionals=4c72a453 formula=740fdc59 expiration=fd3abcb9 solution_ids=cc2c9d21 measuring_solution_ids=f9028ead parameters=3caed2ce cascading_conditionals_instruction=e3d00057 -->
 
 **Metric id:** metric-review-the-impact-of-a-change · **Measures:** [review-the-impact-of-a-change](#review-the-impact-of-a-change)
 
@@ -117,6 +117,12 @@
 **Measuring solution ids:**
 - [measure-success-share](../../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share) (Measure the share of tries that turned out right)
 
+**Parameters:**
+
+- **Measure the share of tries that turned out right** ([measure-success-share](../../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share))
+  - **Question:** What counts as a try, and what makes one turn out right?
+  - **Answer:** Right outcome: a dependent of a changed specification was reviewed and the decision recorded. Holder: code.
+
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Parameters, Command, Parent metric ids, Run policy ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Command, Parent metric ids, Run policy ids.

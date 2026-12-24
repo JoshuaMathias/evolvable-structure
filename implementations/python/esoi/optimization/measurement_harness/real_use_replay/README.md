@@ -10,7 +10,7 @@ Part of [Measure implementations on real cases](../README.md)
 
 **Approach:** Replay tagged real requests inside the deployment, read each result against its tag, and release only ids, tags and verdicts.
 
-**Application question:** Which recorded requests may be replayed?
+**Application question:** What real requests do you keep, and what did the people behind them agree to?
 
 **Out of scope:** Requests whose state was not recorded, beyond what the request alone shows; requests the deployment's privacy terms do not allow to be replayed.
 
@@ -24,10 +24,11 @@ Part of [Measure implementations on real cases](../README.md)
 - **Used by:** [Measure implementations on real cases](../README.md), [Optimize intent](../../../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[Deployment Replay](SPECS.md#real-use-replayinside-the-deployment):** Not yet built. Recorded requests, tagged with what each needed, are replayed through the implementation inside the deployment and read there; only ids, tags and verdicts leave it.
-- **Metric:** **[Measure measurement quality](SPECS.md#metric-for-replay-real-use):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
-  - **Formula:** [(measure-measurement-quality, 1)]
+- **Metric:** **[Rate a measure's specification](SPECS.md#metric-for-replay-real-use):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
+  - **Formula:** [(measure-rating, 1)]
   - **Measured by:**
-    - **[Measure measurement quality](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/README.md):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
+    - **[Rate a measure's specification](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating/README.md):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
+      - **Parameters:** Measure: replaying recorded real requests. Intended measurement: how an implementation does on what people truly ask. Scale: measurement-quality. Rater: whoever wrote it, then someone who did not. Holder: ai or human.
 
 ### Top implementations of Replay real use
 
@@ -37,7 +38,7 @@ Part of [Measure implementations on real cases](../README.md)
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
-**How it is scored:** **[Measure measurement quality](SPECS.md#metric-for-replay-real-use)**. Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
+**How it is scored:** **[Rate a measure's specification](SPECS.md#metric-for-replay-real-use)**. Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -48,7 +49,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- **[Measure measurement quality](SPECS.md#metric-for-replay-real-use):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
+- **[Rate a measure's specification](SPECS.md#metric-for-replay-real-use):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
 
 ## Where to go next
 

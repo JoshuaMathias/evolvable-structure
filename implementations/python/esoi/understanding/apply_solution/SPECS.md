@@ -152,7 +152,7 @@
 **Parameters:**
 
 - **Measure intent fidelity** ([measure-intent-fidelity](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity))
-  - **Question:** Which decisions do delegates make, and what does the owner count as the same decision?
+  - **Question:** What do others decide for you, and when have they decided it the way you would?
   - **Answer:** Owner: the owner of the intent that applies the solution. Specification: the intent's specifications with the applied solution. Decisions: how the applied solution serves the intent, rated by the owner against a solution written for it.
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.

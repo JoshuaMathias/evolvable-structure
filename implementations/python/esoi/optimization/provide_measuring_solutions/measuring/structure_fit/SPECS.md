@@ -151,7 +151,7 @@
 
 ### measure-structure-fit:two-questions-one-call
 
-<!-- esoi-base: name=cfd07000 description=a6113b2b advantages=02879f21 disadvantages=605bdfec artifacts=411f9f96 solution_id=12ca0c7a uses_solution_ids=2380fa8a -->
+<!-- esoi-base: name=cfd07000 description=a6113b2b advantages=02879f21 disadvantages=605bdfec artifacts=411f9f96 solution_id=12ca0c7a uses_solution_ids=34530be2 -->
 
 **Name:** Two Questions in One Reading
 
@@ -171,7 +171,7 @@
 **Uses solution ids:**
 - [rating-scales](../metric_refinement/measurement-quality/rating_scales/SPECS.md#rating-scales) (Define rating scales)
 - [structure-check](../../../../structure/structure_check/SPECS.md#structure-check) (Check the structure rules)
-- [evolve-without-breaking-dependents](../../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents) (Evolve without breaking dependents)
+- [evolve-python-code](../../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) (Evolve Python code)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
@@ -276,7 +276,7 @@
 **Parameters:**
 
 - **Check answers against labels** ([labelled-answer-check](../../../measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check))
-  - **Question:** Which labelled cases, accepted answers, parts and seed will this implementation's answers be checked against?
+  - **Question:** What would you accept as a right answer in each of your cases?
   - **Answer:** Labelled cases: changes to a structure whose mistake is known because it was later mended or was written with one fault. Accepted answers: whether the change passes, and which question finds the fault. Parts: cases the wording was adjusted on, and cases held out. Limits: a mistake is described by someone who knows it is one, so the brief states what the author may not have seen.
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.

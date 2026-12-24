@@ -29,10 +29,11 @@ Part of [Measurement Quality](../README.md)
 - **Uses:** [Define rating scales](../rating_scales/README.md), [Compare second readings](../second_reading/README.md), [Weigh metric parts](../../../../../measurement_harness/weighing/README.md), [Evolve without breaking dependents](../../../../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents), [Calibrate likelihoods](../likelihood_calibration/SPECS.md#likelihood-calibration), [Measure likelihood calibration](../likelihood_calibration/SPECS.md#measure-likelihood-calibration), [Observe outcomes of results](../likelihood_calibration/SPECS.md#outcome-observation)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[Measurement-Quality Scale](SPECS.md#measure-ratingmeasurement-quality-scale):** The named scale measurement-quality (validity 0.5, reliability 0.25, economy 0.25; five levels; pass and floor Sound). Selected because: the only one with five defined levels in three areas.
-- **Metric:** **[Measure measurement quality](SPECS.md#metric-for-rate-a-measures-specification):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
-  - **Formula:** [(measure-measurement-quality, 1)]
+- **Metric:** **[Rate a measure's specification](SPECS.md#metric-for-rate-a-measures-specification):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
+  - **Formula:** [(measure-rating, 1)]
   - **Measured by:**
-    - **[Measure measurement quality](../measure_measurement_quality/README.md):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
+    - **[Rate a measure's specification](README.md):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
+      - **Parameters:** Measure: each measure of the intent. Intended measurement: whether its result shows that the solution measured fulfils its role. Scale: measurement-quality. Rater: whoever wrote it, then someone who did not. Holder: ai or human.
 
 ### Top implementations of Rate a measure's specification
 
@@ -45,7 +46,7 @@ Part of [Measurement Quality](../README.md)
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
-**How it is scored:** **[Measure measurement quality](SPECS.md#metric-for-rate-a-measures-specification)**. Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
+**How it is scored:** **[Rate a measure's specification](SPECS.md#metric-for-rate-a-measures-specification)**. Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## One level below
@@ -62,7 +63,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- **[Measure measurement quality](SPECS.md#metric-for-rate-a-measures-specification):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
+- **[Rate a measure's specification](SPECS.md#metric-for-rate-a-measures-specification):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
 
 ## Where to go next
 

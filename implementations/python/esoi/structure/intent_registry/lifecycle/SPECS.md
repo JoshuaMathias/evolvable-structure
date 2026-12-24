@@ -177,7 +177,7 @@
 
 ### retire-a-specification:archive-and-repoint
 
-<!-- esoi-base: name=13760ce4 description=aca1aa64 advantages=ad357e01 disadvantages=15d72402 artifacts=5ab4a2de solution_id=d439854e uses_solution_ids=5048992d -->
+<!-- esoi-base: name=13760ce4 description=aca1aa64 advantages=ad357e01 disadvantages=15d72402 artifacts=5ab4a2de solution_id=d439854e uses_solution_ids=b4c2e16c -->
 
 **Name:** Archive with Repointed Links
 
@@ -193,13 +193,13 @@
 **Solution id:** [retire-a-specification](#retire-a-specification) (Retire a specification)
 
 **Uses solution ids:**
-- [evolve-way-of-working](../../provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working) (Evolve a way of working)
+- [evolve-code](../../provide_evolvable_approaches/evolvability/SPECS.md#evolve-code) (Evolve code)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
 ### override-a-selection:owner-choice
 
-<!-- esoi-base: name=f8eede54 description=492f8316 advantages=4c606878 disadvantages=30b9bf60 artifacts=5ab4a2de solution_id=aed2698d uses_solution_ids=5048992d -->
+<!-- esoi-base: name=f8eede54 description=492f8316 advantages=4c606878 disadvantages=30b9bf60 artifacts=5ab4a2de solution_id=aed2698d uses_solution_ids=b4c2e16c -->
 
 **Name:** Owner choice
 
@@ -215,7 +215,7 @@
 **Solution id:** [override-a-selection](#override-a-selection) (Override a selection)
 
 **Uses solution ids:**
-- [evolve-way-of-working](../../provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working) (Evolve a way of working)
+- [evolve-code](../../provide_evolvable_approaches/evolvability/SPECS.md#evolve-code) (Evolve code)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
@@ -223,7 +223,7 @@
 
 ### Metric for Retire a specification
 
-<!-- esoi-base: purpose=ef4b15e7 cascading_conditionals=4c72a453 formula=740fdc59 expiration=fd3abcb9 solution_ids=d439854e measuring_solution_ids=f9028ead cascading_conditionals_instruction=e3d00057 -->
+<!-- esoi-base: purpose=ef4b15e7 cascading_conditionals=4c72a453 formula=740fdc59 expiration=fd3abcb9 solution_ids=d439854e measuring_solution_ids=f9028ead parameters=01c973e6 cascading_conditionals_instruction=e3d00057 -->
 
 **Metric id:** metric-retire-a-specification · **Measures:** [retire-a-specification](#retire-a-specification)
 
@@ -251,21 +251,27 @@
 **Measuring solution ids:**
 - [measure-success-share](../../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share) (Measure the share of tries that turned out right)
 
+**Parameters:**
+
+- **Measure the share of tries that turned out right** ([measure-success-share](../../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share))
+  - **Question:** What counts as a try, and what makes one turn out right?
+  - **Answer:** Right outcome: the retired or merged specification has a reason and nothing is left linked to it. Holder: code.
+
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Parameters, Command, Parent metric ids, Run policy ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Command, Parent metric ids, Run policy ids.
 
 ### Metric for Override a selection
 
-<!-- esoi-base: purpose=1cd9387d cascading_conditionals=4c72a453 formula=3417ea82 expiration=fd3abcb9 solution_ids=aed2698d measuring_solution_ids=e0b96d9c cascading_conditionals_instruction=e3d00057 -->
+<!-- esoi-base: purpose=1cd9387d cascading_conditionals=4c72a453 formula=740fdc59 expiration=fd3abcb9 solution_ids=aed2698d measuring_solution_ids=f9028ead parameters=45c4fdee cascading_conditionals_instruction=e3d00057 -->
 
 **Metric id:** metric-override-a-selection · **Measures:** [override-a-selection](#override-a-selection)
 
-**Formula:** [(measure-provenance-completeness, 1)]
+**Formula:** [(measure-success-share, 1)]
 
 > **Measured by:**
 >
-> - **Reproduce results from kept records** ([measure-provenance-completeness](../../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-provenance-completeness)): Ensures a result describes the implementation as those who depend on the solution experience it, and can be produced again by anyone.
+> - **Measure the share of tries that turned out right** ([measure-success-share](../../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share)): Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
 **Purpose:** The share of overrides that name who chose, what, and why, so the choice can be reproduced and reviewed.
 
@@ -283,8 +289,14 @@
 - [override-a-selection](#override-a-selection) (Override a selection)
 
 **Measuring solution ids:**
-- [measure-provenance-completeness](../../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-provenance-completeness) (Reproduce results from kept records)
+- [measure-success-share](../../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share) (Measure the share of tries that turned out right)
+
+**Parameters:**
+
+- **Measure the share of tries that turned out right** ([measure-success-share](../../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share))
+  - **Question:** What counts as a try, and what makes one turn out right?
+  - **Answer:** Right outcome: the override names who chose, what and why. Holder: code.
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Parameters, Command, Parent metric ids, Run policy ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Command, Parent metric ids, Run policy ids.

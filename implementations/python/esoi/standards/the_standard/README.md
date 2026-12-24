@@ -18,7 +18,7 @@ Part of [ESOI Standards](../README.md)
 
 **Approach:** Convey ESOI as its author states it in a form a newcomer can act on alone, and improve that form wherever a newcomer had to ask.
 
-**Application question:** What intent do you want to apply ESOI to, and will a person or an AI do it?
+**Application question:** What do you want to build or improve, and who will be doing the work?
 
 **Out of scope:** What ESOI says; its author decides that, and this solution is how it is conveyed. It's also not verification that an application is correct, only the understanding needed to make one.
 

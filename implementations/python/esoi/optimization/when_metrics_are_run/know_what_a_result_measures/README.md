@@ -10,7 +10,7 @@ Part of [Run metrics when they can change a decision](../README.md)
 
 **Approach:** Compare what changed since each result was produced with what that result measured, report as overtaken every result whose implementation, cases or circumstances changed, and name what changed.
 
-**Application question:** What changes to your solution, its cases or its surroundings should make an earlier result out of date?
+**Application question:** What would make you stop trusting an earlier result?
 
 **Out of scope:** Whether an overtaken result is worth renewing; this solution says what is no longer known, not what to do about it. It's also not a judgement of whether a change was an improvement, only of which results can still speak for what is in use.
 

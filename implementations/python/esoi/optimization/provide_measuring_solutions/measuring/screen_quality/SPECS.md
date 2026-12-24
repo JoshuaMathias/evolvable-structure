@@ -62,7 +62,7 @@
 
 ### measure-screen-quality
 
-<!-- esoi-base: name=ff422059 approach=3433118d purpose=a9549b9f description=b4757b43 out_of_scope=09f4ab6a measures_of_success=0f469937 milestones=1ed25b7f limitations=86160322 knowledge=fd916610 tags=5c7bc81a parameters=790a3e6f inputs=5ee83312 outputs=5ad400de effects=725a1880 usage_notes=5877a28c application_question=f7133550 specializes=585c7005 problem_ids=429347b5 ideal_ids=f2b7b9f8 metric_ids=ad15fd20 interface_name=cdecf307 implementations=c5483b03 selected=69f184b6 authoritative_metric_id=ad15fd20 milestones_sentence=c825439f -->
+<!-- esoi-base: name=ff422059 approach=3433118d purpose=a9549b9f description=b4757b43 out_of_scope=09f4ab6a measures_of_success=0f469937 milestones=1ed25b7f limitations=86160322 knowledge=fd916610 tags=5c7bc81a parameters=b796d7d1 inputs=5ee83312 outputs=5ad400de effects=725a1880 usage_notes=5877a28c application_question=8a6af379 specializes=130eea87 problem_ids=429347b5 ideal_ids=f2b7b9f8 metric_ids=ad15fd20 interface_name=cdecf307 implementations=c5483b03 selected=69f184b6 authoritative_metric_id=ad15fd20 milestones_sentence=c825439f -->
 
 > Chosen now: [Rating after a First Look](#measure-screen-qualitylook-first-then-rate) (it is the one selected).
 
@@ -98,9 +98,9 @@
 
 **Parameters:**
 - rules (the product's own design rules that apply, if any)
-- model (one that can see; name it with the rating)
-- draws (what counts as a line that draws, in this project)
-- redraws (how many such lines may change in a file no screen covers)
+- model (one that can see; name it with the rating; optional, chosen by whoever rates)
+- draws (what counts as a line that draws, in this project; optional)
+- redraws (how many such lines may change in a file no screen covers; optional)
 
 **Inputs:**
 - person (who meets the screen and what they already know)
@@ -120,9 +120,9 @@
 
 **Usage notes:** Rate a screen when what it draws has changed, before anyone reports it done. State facts in the brief and never a defence of the design. Apply structure fit to the change beside it, and keep the two apart. The caller supplies the pictures and the model. Say at each use who meets the screen, and what happened just before it appeared.
 
-**Application question:** What design rules apply, what model looks at the screens, and what changed lines mean a screen must be looked at again?
+**Application question:** What design rules does your product follow?
 
-**Specializes:** measure-by-perspective
+**Specializes:** content-representation
 
 **Problem ids:**
 - [prob-screen-passes-and-confuses](#prob-screen-passes-and-confuses) (A screen that passes and confuses)
@@ -151,7 +151,7 @@
 
 ### measure-screen-quality:look-first-then-rate
 
-<!-- esoi-base: name=d3c576d5 description=f08f4eee advantages=c40eb619 disadvantages=0b8ccc52 artifacts=21e0fab9 solution_id=3b218340 uses_solution_ids=791f0d47 -->
+<!-- esoi-base: name=d3c576d5 description=f08f4eee advantages=c40eb619 disadvantages=0b8ccc52 artifacts=21e0fab9 solution_id=3b218340 uses_solution_ids=70ea2ec7 -->
 
 **Name:** Rating after a First Look
 
@@ -170,7 +170,7 @@
 
 **Uses solution ids:**
 - [rating-scales](../metric_refinement/measurement-quality/rating_scales/SPECS.md#rating-scales) (Define rating scales)
-- [evolve-without-breaking-dependents](../../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents) (Evolve without breaking dependents)
+- [evolve-python-code](../../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) (Evolve Python code)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
@@ -252,7 +252,7 @@
 **Parameters:**
 
 - **Check answers against labels** ([labelled-answer-check](../../../measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check))
-  - **Question:** Which labelled cases, accepted answers, parts and seed will this implementation's answers be checked against?
+  - **Question:** What would you accept as a right answer in each of your cases?
   - **Answer:** Labelled cases: pictures of screens with a brief. Accepted answers: whether the screen passes, and for a planted fault which question finds it. Limits: a public page is called sound because many people use it, not because anyone proved it.
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.

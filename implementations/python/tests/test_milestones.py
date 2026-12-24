@@ -158,7 +158,7 @@ def test_a_holder_is_a_type_with_an_optional_name_and_defaults_come_down_the_cla
     found = config_module.load(Path(esoi.__file__).resolve().parent)
     loaded = registry.load(found[0] if isinstance(found, tuple) else found)
     assert (perspective_of(loaded, "measure-evolvability"), holder_of(loaded, "measure-evolvability")) == ("automated", "code")   # no class below states one: the base default
-    assert (perspective_of(loaded, "measure-structure-completeness"), holder_of(loaded, "measure-structure-completeness")) == ("blind-walker", "ai")   # the walk's class
+    assert (perspective_of(loaded, "measure-by-agent-trial"), holder_of(loaded, "measure-by-agent-trial")) == ("blind-walker", "ai")   # the walk's class
     stages, _ = cascade_stages.parse("walk [perspective=domain-expert:a-person | holder=human:a-person | sample=full]")
     assert stages[0].perspective == "domain-expert:a-person" and stages[0].holder == "human:a-person" and dataclasses.replace(stages[0], holder="").holder == ""
 

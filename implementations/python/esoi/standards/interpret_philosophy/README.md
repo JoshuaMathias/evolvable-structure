@@ -18,7 +18,7 @@ Part of [ESOI Standards](../README.md)
 
 **Approach:** Specify how the philosophy's assumptions about reality, knowledge, value and method decide judgements.
 
-**Application question:** Whose philosophy should judgements follow?
+**Application question:** Whose words say what good judgement is here?
 
 **Out of scope:** Choosing which philosophy to hold.
 
@@ -35,6 +35,7 @@ Part of [ESOI Standards](../README.md)
   - **Formula:** [(measure-intent-fidelity, 1)]
   - **Measured by:**
     - **[Measure intent fidelity](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
+      - **Parameters:** Delegated decisions: the judgements made from an interpreted philosophy. Same decision: the judgement the owner or the panel would settle on. Perspective: the owner of the philosophy.
 - Implemented by: [`implementations/python/esoi/standards/interpret_philosophy/author_framework.json`](author_framework.json), [`implementations/python/esoi/standards/interpret_philosophy/framework.py`](framework.py), [`implementations/python/esoi/standards/interpret_philosophy/interface.py`](interface.py), [`implementations/python/esoi/standards/interpret_philosophy/model_call.py`](model_call.py), [`implementations/python/esoi/runtime/implementation_selection/call_context.py`](../../runtime/implementation_selection/call_context.py)
 
 ### Top implementations of Interpret philosophy

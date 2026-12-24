@@ -65,7 +65,7 @@
 
 ### specification-correction
 
-<!-- esoi-base: name=00371390 approach=4e2fb464 purpose=367ec39e description=aeb23aad out_of_scope=d4d8e3ef measures_of_success=6bc9eab7 milestones=8afbb588 knowledge=6bd431d4 parameters=c6adbf3b inputs=9ba3fce6 outputs=4582fb6b effects=a242d206 usage_notes=e7cb02eb application_question=2aa62e0b problem_ids=f646955c ideal_ids=af071723 metric_ids=f8b4b66b interface_name=8403cb56 implementations=1573c289 selected=1573c289 parent_problem_ids=4013cee1 parent_ideal_ids=ade3d4a6 authoritative_metric_id=f8b4b66b milestones_sentence=6205425d -->
+<!-- esoi-base: name=00371390 approach=4e2fb464 purpose=367ec39e description=aeb23aad out_of_scope=d4d8e3ef measures_of_success=6bc9eab7 milestones=8afbb588 knowledge=6bd431d4 parameters=c6adbf3b inputs=9ba3fce6 outputs=4582fb6b effects=a242d206 usage_notes=e7cb02eb application_question=47d9ff12 problem_ids=f646955c ideal_ids=af071723 metric_ids=f8b4b66b interface_name=8403cb56 implementations=1573c289 selected=1573c289 parent_problem_ids=4013cee1 parent_ideal_ids=ade3d4a6 authoritative_metric_id=f8b4b66b milestones_sentence=6205425d -->
 
 > Chosen now: [Field-by-Field Correction](#specification-correctionspecs_page) (it is the one selected).
 
@@ -103,7 +103,7 @@
 
 **Usage notes:** Correct where the fault is noticed, at the moment it is noticed.
 
-**Application question:** Who corrects the specification, and whose words should stand if the same field was changed elsewhere meanwhile?
+**Application question:** Whose words should stand if someone else changed the same thing meanwhile?
 
 **Problem ids:**
 - [prob-spec-hand-editing-is-hard](#prob-spec-hand-editing-is-hard) (Correction out of reach)
@@ -213,7 +213,7 @@
 **Parameters:**
 
 - **Check promises with scripts** ([scripted-check](../../optimization/measurement_harness/scripted_check/SPECS.md#scripted-check))
-  - **Question:** Which written promises must be checked by script?
+  - **Question:** What have you promised that must always hold?
   - **Answer:** Promises: a correction takes effect at the first attempt, only what was changed reaches the specification, and no other change is lost. Scripts: python -m pytest implementations/python/tests/test_row_edit.py implementations/python/tests/test_spec_pages.py -q; the steps each correction took from noticing the fault are kept beside the result. Ensures: Ensures an intent owner's correction takes effect with as little effort as noticing the fault, changing only what they changed, with nothing lost. Limits: It counts whether a correction took effect and what it cost, not whether the correction improved the specification. A simulated intent owner notices and corrects differently from a person.
 
 **Command:** python -m pytest implementations/python/tests/test_row_edit.py implementations/python/tests/test_spec_pages.py -q

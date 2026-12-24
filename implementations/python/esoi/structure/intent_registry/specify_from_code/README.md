@@ -10,7 +10,7 @@ Part of [intent_registry](../README.md)
 
 **Approach:** Derive into each specification the facts that what is built already states of itself, and leave every written word untouched.
 
-**Application question:** Where are your intent's specifications written?
+**Application question:** Where do you keep what you write down about your code?
 
 **Out of scope:** The meaning of a specification: its problems, ideals, purposes and metrics are written, never derived. It's also not running or changing what it reads.
 

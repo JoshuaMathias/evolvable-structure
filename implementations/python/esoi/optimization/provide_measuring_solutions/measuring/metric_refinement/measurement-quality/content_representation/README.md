@@ -25,11 +25,11 @@ Part of [Measurement Quality](../README.md)
 - **Uses:** [Evolve without breaking dependents](../../../../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[One Measure, Medium as a Parameter](SPECS.md#content-representationone-measure-medium-parameter):** content-quality is the measure; writing-quality is its application for words, shared by its own applications (specification quality, site language, public pieces). Selected because: the simplest that serves every current use (principle 12); only words are rated today.
-- **Metric:** **[Measure measurement quality](SPECS.md#metric-for-measure-content-representation):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
-  - **Formula:** [(measure-measurement-quality, 1)]
+- **Metric:** **[Rate a measure's specification](SPECS.md#metric-for-measure-content-representation):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
+  - **Formula:** [(measure-rating, 1)]
   - **Measured by:**
-    - **[Measure measurement quality](../measure_measurement_quality/README.md):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
-      - **Parameters:** object: the content-quality measure and its applications (writing-quality, specification-quality, site language)
+    - **[Rate a measure's specification](../measure_rating/README.md):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
+      - **Parameters:** Measure: the content-quality measure and its applications (writing-quality, specification-quality, site language). Intended measurement: how likely content conveys its meaning to its audience. Scale: measurement-quality. Rater: whoever wrote it, then someone who did not. Holder: ai or human.
 
 ### Top implementations of Measure content representation
 
@@ -41,7 +41,7 @@ Part of [Measurement Quality](../README.md)
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
-**How it is scored:** **[Measure measurement quality](SPECS.md#metric-for-measure-content-representation)**. Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
+**How it is scored:** **[Rate a measure's specification](SPECS.md#metric-for-measure-content-representation)**. Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -54,7 +54,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- **[Measure measurement quality](SPECS.md#metric-for-measure-content-representation):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
+- **[Rate a measure's specification](SPECS.md#metric-for-measure-content-representation):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
 
 ## Where to go next
 

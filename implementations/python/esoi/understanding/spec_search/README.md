@@ -10,8 +10,6 @@ Part of [Pragmatic Understanding](../README.md)
 
 **Approach:** Rank an intent's specifications by their bearing on a task, and return the few that rank highest, each with what it connects to, or nothing where none bears.
 
-**Application question:** How many specifications do you want to read for a task, and should what they connect to come along?
-
 **Out of scope:** Understanding what is found, or judging whether work satisfies it; this solution finds and the reader understands. It's also not a judge of meaning: where one is used, the intent that uses the search supplies it.
 
 - **Problems:**

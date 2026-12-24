@@ -8,7 +8,7 @@
 
 ### start-where-owner-is
 
-<!-- esoi-base: name=07712dec approach=188c756b purpose=04717c5f description=92238ecd out_of_scope=dcacf3f9 measures_of_success=1ad09d83 milestones=9eb593f7 parameters=49aecb9c inputs=f37b354b outputs=103eed0d usage_notes=c10aac91 application_question=01c3140d problem_ids=38e35816 ideal_ids=82e33341 metric_ids=234fc041 implementations=8c6ed13d authoritative_metric_id=234fc041 milestones_sentence=fbfdbb3c -->
+<!-- esoi-base: name=07712dec approach=188c756b purpose=04717c5f description=92238ecd out_of_scope=dcacf3f9 measures_of_success=1ad09d83 milestones=9eb593f7 parameters=49aecb9c inputs=f37b354b outputs=103eed0d usage_notes=c10aac91 application_question=a7a8fe1a problem_ids=38e35816 ideal_ids=82e33341 metric_ids=234fc041 implementations=8c6ed13d authoritative_metric_id=234fc041 milestones_sentence=fbfdbb3c -->
 
 > Chosen now: [Product ESOI Integration](#start-where-owner-isproduct-esoi-integration) (it is the one selected).
 
@@ -39,7 +39,7 @@
 
 **Usage notes:** Routes by what the owner has on their mind; the matcher is built: `esoi next --prompt "WORDS"` (or `esoi interpret --person KEY WORDS`) hands the words to the caller's classifier (ESOI_CLASSIFIER, a model or a person; refused when it declares PAID) or, with none, asks one question listing every candidate with its exact command. ESOI reads none of the words, so which candidate fits is chosen by the person or the classifier. My whole life is `esoi intent design NAME --vision V --areas "A;B"` (a dry run until --apply). The same request asked twice with the same input and code returns the kept output, marked "kept: input and code unchanged" (`esoi next` twice is byte-identical; ESOI_REUSE_DIR names where kept outputs live). A new intention is created as its own top-level intent with no parent. A project under way is treated as a new intention, and what exists already is passed as existing_material to the Specify loop. My whole life, or an answer that is not known or not said, goes to Specify an integrated self (specify-integrated-self). An answer that matches none of these gets one clarifying question, and if it is still unmatched it is treated as an unplaced new intention. In a project with no intent yet, a new intention is written with `esoi intent add`: the first intent becomes the top intent and later ones are subfolders. The question is asked once: an empty answer, I don't know or nothing said goes straight to Specify an integrated self, with no re-ask. What the person is asked: "What's top of mind right now?"
 
-**Application question:** Where should someone begin who doesn't know, or doesn't say, what they want now?
+**Application question:** Where should someone begin who doesn't know yet what they want?
 
 **Problem ids:**
 - [prob-structure-reinvented](../../SPECS.md#prob-structure-reinvented) (Missing root structure)
@@ -62,7 +62,7 @@
 
 ### specify-integrated-self
 
-<!-- esoi-base: name=6f0adb4a approach=3ec71f36 purpose=9f1f236c description=0cca5e9f out_of_scope=99cfd603 measures_of_success=8c1e4a79 milestones=837b1266 parameters=18ae572f inputs=b8f03d6c outputs=c8b73acf effects=77601d63 usage_notes=fd502405 application_question=ab8d1810 problem_ids=38e35816 ideal_ids=82e33341 metric_ids=176662c8 implementations=4926be7e authoritative_metric_id=176662c8 milestones_sentence=88d346c2 -->
+<!-- esoi-base: name=6f0adb4a approach=3ec71f36 purpose=9f1f236c description=0cca5e9f out_of_scope=99cfd603 measures_of_success=8c1e4a79 milestones=837b1266 parameters=18ae572f inputs=b8f03d6c outputs=c8b73acf effects=77601d63 usage_notes=fd502405 application_question=51f367df problem_ids=38e35816 ideal_ids=82e33341 metric_ids=176662c8 implementations=4926be7e authoritative_metric_id=176662c8 milestones_sentence=88d346c2 -->
 
 > Chosen now: [Life design flow](#specify-integrated-selflife-design-flow) (it is the one selected).
 
@@ -100,7 +100,7 @@
 
 **Usage notes:** The areas are proposed from the person's end statement and list, which is a judgement for a model or the person; the deterministic part writes the confirmed list. The rows of data/integrated_self_areas.csv are only a labelled seed for when nothing was gathered, used with --seed and never a default for everyone. An area is a solution of the one top intent, and the intent for it implements that solution: it sits in the top intent's folder with `implements` set, so it is placed. A way to ask the person for their end statement: "At the end of your life, what is one thing you could say to remind yourself that you're satisfied with the life you lived?"
 
-**Application question:** Whose life is it, and about how many main intents should it hold?
+**Application question:** Whose life is this about?
 
 **Problem ids:**
 - [prob-structure-reinvented](../../SPECS.md#prob-structure-reinvented) (Missing root structure)
@@ -166,7 +166,7 @@
 
 ### Metric for Start where the owner is
 
-<!-- esoi-base: cascading_conditionals=1fc009a9 formula=731bf5b1 expiration=9b53716f solution_ids=0070cbff measuring_solution_ids=8e9649c6 parent_metric_ids=954550da cascading_conditionals_instruction=397b02b3 cascading_conditionals_pass=84c5c8f8 cascading_conditionals_when=dc55b44a -->
+<!-- esoi-base: cascading_conditionals=1fc009a9 formula=731bf5b1 expiration=9b53716f solution_ids=0070cbff measuring_solution_ids=8e9649c6 parent_metric_ids=954550da cascading_conditionals_instruction=397b02b3 cascading_conditionals_pass=84c5c8f8 cascading_conditionals_when=dc55b44a parameters=59d48609 -->
 
 **Metric id:** metric-start-where-owner-is · **Measures:** [start-where-owner-is](#start-where-owner-is)
 
@@ -205,25 +205,29 @@
 **Parent metric ids:**
 - [metric-adoption-effort](../../SPECS.md#metric-for-apply-the-framework)
 
+**Parameters:**
+
+- **Measure application effort** ([measure-adoption-effort](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-adoption-effort))
+  - **Question:** What would you try it on first, and what might you change about that later?
+  - **Answer:** Followed intent: what the owner first says they want, until it is specified as an intent of their own. Later change: the owner changes what they want. Baseline: the alternative path, entering without the question.
+
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 
 > Not filled in (add a line such as `**Purpose:** text` to fill one): Purpose, Limitations, Command, Run policy ids.
 
 ### Metric for Specify an integrated self
 
-<!-- esoi-base: purpose=4a13ab76 cascading_conditionals=ad3ce71b formula=1e04afb9 expiration=b27ffc2d solution_ids=3813a552 measuring_solution_ids=dc122535 cascading_conditionals_instruction=76050fcc cascading_conditionals_when=dd0c5622 -->
+<!-- esoi-base: purpose=1c90794d cascading_conditionals=ad3ce71b formula=740fdc59 expiration=b27ffc2d solution_ids=3813a552 measuring_solution_ids=f9028ead cascading_conditionals_instruction=76050fcc cascading_conditionals_when=dd0c5622 parameters=dbbd02fe -->
 
 **Metric id:** metric-specify-integrated-self · **Measures:** [specify-integrated-self](#specify-integrated-self)
 
-**Formula:** [(measure-intent-fidelity, 1), (measure-intent-owner-value-efficiency, 1), (measure-adoption-effort, 1)]
+**Formula:** [(measure-success-share, 1)]
 
 > **Measured by:**
 >
-> - **Measure intent fidelity** ([measure-intent-fidelity](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity)): Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
-> - **Measure intent owner value efficiency** ([measure-intent-owner-value-efficiency](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-owner-value-efficiency)): Ensures an intent owner's contributions fulfill as much of their intent as possible, for the resources they spend, through ESOI's structure.
-> - **Measure application effort** ([measure-adoption-effort](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-adoption-effort)): Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
+> - **Measure the share of tries that turned out right** ([measure-success-share](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share)): Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
-**Purpose:** The share of a person's items that fall under a confirmed top-level intent, and the share of proposed intents they keep, averaged over the owners evaluated.
+**Purpose:** The share of a person's items that fall under a confirmed area of their life and of proposed areas that they keep, averaged over the owners evaluated.
 
 **Cascading conditionals:**
 - idea [kind=idea | scale=default | tier=1]
@@ -242,9 +246,13 @@
 - [specify-integrated-self](#specify-integrated-self) (Specify an integrated self)
 
 **Measuring solution ids:**
-- [measure-intent-fidelity](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity) (Measure intent fidelity)
-- [measure-intent-owner-value-efficiency](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-owner-value-efficiency) (Measure intent owner value efficiency)
-- [measure-adoption-effort](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-adoption-effort) (Measure application effort)
+- [measure-success-share](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share) (Measure the share of tries that turned out right)
+
+**Parameters:**
+
+- **Measure the share of tries that turned out right** ([measure-success-share](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share))
+  - **Question:** What counts as a try, and what makes one turn out right?
+  - **Answer:** Right outcome: an item the person listed falls under an area they confirmed, and an area proposed to them is kept. Perspective: the person whose life it is. Holder: human.
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 

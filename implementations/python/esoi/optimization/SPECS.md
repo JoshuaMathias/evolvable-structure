@@ -414,7 +414,7 @@
 
 ### Metric for Plan toward a milestone in periods
 
-<!-- esoi-base: purpose=3ae196e4 cascading_conditionals=72aa2562 formula=6152ed40 solution_ids=cde30f2b measuring_solution_ids=f9028ead -->
+<!-- esoi-base: purpose=3ae196e4 cascading_conditionals=72aa2562 formula=6152ed40 solution_ids=cde30f2b measuring_solution_ids=f9028ead parameters=0247cd8e -->
 
 **Metric id:** metric-period-goals-met-on-time · **Measures:** [plan-toward-a-milestone-in-periods](plan_in_periods/SPECS.md#plan-toward-a-milestone-in-periods)
 
@@ -433,6 +433,12 @@
 
 **Measuring solution ids:**
 - [measure-success-share](provide_measuring_solutions/measuring/SPECS.md#measure-success-share) (Measure the share of tries that turned out right)
+
+**Parameters:**
+
+- **Measure the share of tries that turned out right** ([measure-success-share](provide_measuring_solutions/measuring/SPECS.md#measure-success-share))
+  - **Question:** What counts as a try, and what makes one turn out right?
+  - **Answer:** Right outcome: a goal of a period is met by the end of that period. Period: the period planned in. Perspective: the person whose goal it is.
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 

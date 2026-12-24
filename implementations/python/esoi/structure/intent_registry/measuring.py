@@ -20,9 +20,9 @@ import re
 from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
-from typing import Callable, Dict, Iterable, List, Optional, Set, Tuple
+from typing import Callable, Dict, Iterable, List, Mapping, Optional, Set, Tuple
 
-from esoi.structure.intent_registry.tables import ids, read_csv, read_header, write_csv
+from esoi.structure.intent_registry.tables import ids, nearest_first, read_csv, read_header, write_csv
 
 Row = Dict[str, str]
 TEXT = ("name", "purpose", "limitations")   # the metric's old columns; now the measuring solution's fields
@@ -59,6 +59,11 @@ def measuring_ids(metric: Row) -> List[str]:
 def measuring_set(metrics: Iterable[Row]) -> Set[str]:
     """Every solution id some metric names as carrying it out."""
     return {sid for m in metrics for sid in measuring_ids(m)}
+
+
+def with_general_kinds(carried: Iterable[str], solutions: Mapping[str, Mapping[str, str]]) -> Set[str]:
+    """``carried`` and every more general solution they specialize: a general way of measuring is of use through its narrower kinds, also when no metric names it directly."""
+    return {one for sid in carried for one in nearest_first(sid, lambda at: ids(solutions.get(at, {}).get("specializes", "")))}
 
 
 def parameters_of(metric: Row) -> Dict[str, str]:

@@ -8,7 +8,7 @@
 
 ### second-reading
 
-<!-- esoi-base: name=15b4f3a4 approach=5cd3a09f purpose=8ca3df3f description=981c405d out_of_scope=4b7e7f4e measures_of_success=92057c3d milestones=e771fb56 limitations=bd634d92 knowledge=ec353d7d parameters=9c6451d4 inputs=310eefe4 outputs=69d36eb0 application_question=79e97c7e specializes=585c7005 problem_ids=fea6f6de ideal_ids=6f674623 metric_ids=a97becb3 interface_name=5abd6891 implementations=189481a4 selected=189481a4 authoritative_metric_id=a97becb3 -->
+<!-- esoi-base: name=15b4f3a4 approach=5cd3a09f purpose=8ca3df3f description=981c405d out_of_scope=4b7e7f4e measures_of_success=92057c3d milestones=e771fb56 limitations=bd634d92 knowledge=ec353d7d parameters=9c6451d4 inputs=310eefe4 outputs=69d36eb0 application_question=cec3711b specializes=585c7005 problem_ids=fea6f6de ideal_ids=6f674623 metric_ids=a97becb3 interface_name=5abd6891 implementations=189481a4 selected=189481a4 authoritative_metric_id=a97becb3 -->
 
 > Chosen now: [Weighted Kappa with a Bootstrap Interval](#second-readingkappa-bootstrap) (it is the one selected).
 
@@ -37,7 +37,7 @@
 
 **Outputs:** agreement (1 minus the disagreement rate between the two readers, from 0 to 1, higher is better), agreement_range (The lower and upper ends of the 95 percent bootstrap interval (a range found by resampling the readings) of the agreement, each from 0 to 1. It covers one fixed sample; a range valid however often it is checked is not yet built), disagreed_cases (The cases the two readers disagreed on, as a list), kappa (The quadratic-weighted kappa of the two readers' levels, which corrects for chance: 1 is perfect agreement, 0 is what chance gives, and it can go below 0), kappa_range (The 95 percent bootstrap interval of the kappa, with a fixed seed so it is the same every run. It covers one fixed sample)
 
-**Application question:** Who will read these readings a second time?
+**Application question:** Who else could judge this without knowing what the first person said?
 
 **Specializes:** measure-by-perspective
 
@@ -69,7 +69,7 @@
 
 ### second-reading:kappa-bootstrap
 
-<!-- esoi-base: name=aabc91dd description=ebf2428e advantages=f12ce284 disadvantages=c4bf171b artifacts=127c4b4c solution_id=e3b121c9 uses_solution_ids=cd5d3589 -->
+<!-- esoi-base: name=aabc91dd description=ebf2428e advantages=f12ce284 disadvantages=c4bf171b artifacts=127c4b4c solution_id=e3b121c9 uses_solution_ids=06474cab -->
 
 **Name:** Weighted Kappa with a Bootstrap Interval
 
@@ -87,7 +87,7 @@
 **Solution id:** [second-reading](#second-reading) (Compare second readings)
 
 **Uses solution ids:**
-- [evolve-without-breaking-dependents](../../../../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents) (Evolve without breaking dependents)
+- [evolve-python-code](../../../../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) (Evolve Python code)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
@@ -95,15 +95,15 @@
 
 ### Metric for Compare second readings
 
-<!-- esoi-base: purpose=c418932b cascading_conditionals=275d6f14 formula=136ba1f4 solution_ids=e3b121c9 measuring_solution_ids=2b88aaea parameters=9bc1b08e parent_metric_ids=15b06dda cascading_conditionals_instruction=276bd423 -->
+<!-- esoi-base: purpose=c418932b cascading_conditionals=275d6f14 formula=acf0d50a solution_ids=e3b121c9 measuring_solution_ids=4cab97d8 parameters=a69ee2c8 parent_metric_ids=15b06dda cascading_conditionals_instruction=276bd423 -->
 
 **Metric id:** metric-second-reading · **Measures:** [second-reading](#second-reading)
 
-**Formula:** [(measure-measurement-quality, 1)]
+**Formula:** [(measure-rating, 1)]
 
 > **Measured by:**
 >
-> - **Measure measurement quality** ([measure-measurement-quality](../measure_measurement_quality/SPECS.md#measure-measurement-quality)): Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
+> - **Rate a measure's specification** ([measure-rating](../measure_rating/SPECS.md#measure-rating)): Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
 
 **Purpose:** Per method: a level and reason for validity, reliability and economy on the measurement-quality scale; the weighted number and whether it passes.
 
@@ -117,13 +117,13 @@
 - [second-reading](#second-reading) (Compare second readings)
 
 **Measuring solution ids:**
-- [measure-measurement-quality](../measure_measurement_quality/SPECS.md#measure-measurement-quality) (Measure measurement quality)
+- [measure-rating](../measure_rating/SPECS.md#measure-rating) (Rate a measure's specification)
 
 **Parameters:**
 
-- **Measure measurement quality** ([measure-measurement-quality](../measure_measurement_quality/SPECS.md#measure-measurement-quality))
-  - **Question:** Which measure is being rated?
-  - **Answer:** object: the Second reading method as specified
+- **Rate a measure's specification** ([measure-rating](../measure_rating/SPECS.md#measure-rating))
+  - **Question:** What measure do you rely on, and what is it meant to measure?
+  - **Answer:** Measure: the Second reading method as specified. Intended measurement: whether two readers agree beyond chance. Scale: measurement-quality. Rater: whoever wrote it, then someone who did not. Holder: ai or human.
 
 **Parent metric ids:**
 - [metric-measurement-quality](../measure_rating/SPECS.md#metric-for-rate-a-measures-specification)

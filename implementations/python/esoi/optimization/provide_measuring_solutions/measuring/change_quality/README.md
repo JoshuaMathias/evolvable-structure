@@ -10,7 +10,7 @@ Part of [Measuring Solutions](../README.md)
 
 **Approach:** Find what applies to a change from its files, hand that over before the work, and judge the work by the same finding.
 
-**Application question:** Which rules is your judge right about often enough to stop work with?
+**Application question:** What would you stop the work for?
 
 **Out of scope:** Choosing or writing the rules. Whether the change does what was asked. How the work is carried out.
 
@@ -18,7 +18,7 @@ Part of [Measuring Solutions](../README.md)
   - **[A rule that is written and not met](SPECS.md#prob-rule-known-and-not-met):** The rules that apply to a change are written down somewhere, and whoever makes the change is not told which they are, so a fault that a rule already forbids is made again.
 - **Ideals:**
   - **[Foretold judgement](SPECS.md#ideal-told-what-it-is-judged-by):** Work goes well when those who do it are told beforehand exactly what it will be judged by, and nothing that does not concern it.
-- **Uses:** [Search specifications](../../../../understanding/spec_search/README.md), [Measure structure fit](../structure_fit/README.md), [Measure screen quality](../screen_quality/README.md), [Map parts to purposes](../../../../structure/ownership_map/README.md), [Evolve without breaking dependents](../../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents)
+- **Uses:** [Search specifications](../../../../understanding/spec_search/README.md), [Measure structure fit](../structure_fit/README.md), [Measure screen quality](../screen_quality/README.md), [Map parts to purposes](../../../../structure/ownership_map/README.md), [Evolve Python code](../../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code)
 - **Used by:** [Provide measuring solutions](../../README.md)
 - **Entry call:** `esoi.run("measure-change-quality")`
 - **Selected implementation:** **[Each Rule, Then Together](SPECS.md#measure-change-qualityeach-rule-then-together):** A model reads the rules in one call and says of each whether it holds, is broken, or cannot be seen, naming the words that break it. Code then makes one result with the measures already made.
@@ -44,7 +44,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Each Rule, Then Together](SPECS.md#measure-change-qualityeach-rule-then-together)** | `measure-change-quality:each-rule-then-together` | A model reads the rules in one call and says of each whether it holds, is broken, or cannot be seen, naming the words that break it. Code then makes one result with the measures already made. | [`interface.py`](interface.py) | selected | [Search specifications](../../../../understanding/spec_search/README.md), [Measure structure fit](../structure_fit/README.md), [Measure screen quality](../screen_quality/README.md), [Map parts to purposes](../../../../structure/ownership_map/README.md), [Evolve without breaking dependents](../../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents) |
+| **[Each Rule, Then Together](SPECS.md#measure-change-qualityeach-rule-then-together)** | `measure-change-quality:each-rule-then-together` | A model reads the rules in one call and says of each whether it holds, is broken, or cannot be seen, naming the words that break it. Code then makes one result with the measures already made. | [`interface.py`](interface.py) | selected | [Search specifications](../../../../understanding/spec_search/README.md), [Measure structure fit](../structure_fit/README.md), [Measure screen quality](../screen_quality/README.md), [Map parts to purposes](../../../../structure/ownership_map/README.md), [Evolve Python code](../../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) |
 
 ## Metrics
 

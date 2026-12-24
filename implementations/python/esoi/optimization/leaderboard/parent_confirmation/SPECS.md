@@ -8,7 +8,7 @@
 
 ### parent-confirmation
 
-<!-- esoi-base: name=b482598b approach=2a952fa2 purpose=2ea953b9 description=96d6ec31 out_of_scope=0fa7ced2 measures_of_success=a61b4605 milestones=97161cc3 limitations=fd84d493 knowledge=0f1d8c7f parameters=4e844b20 inputs=1f3cb895 outputs=d6d0939b application_question=e0157d48 problem_ids=9d6cdbbe ideal_ids=92916a86 metric_ids=d92db3c1 interface_name=b62dfae7 implementations=32560a65 selected=32560a65 authoritative_metric_id=d92db3c1 milestones_sentence=71a2776c -->
+<!-- esoi-base: name=b482598b approach=2a952fa2 purpose=2ea953b9 description=96d6ec31 out_of_scope=0fa7ced2 measures_of_success=a61b4605 milestones=97161cc3 limitations=fd84d493 knowledge=0f1d8c7f parameters=d7fcf9c8 inputs=1f3cb895 outputs=d6d0939b application_question=db4fb055 problem_ids=9d6cdbbe ideal_ids=92916a86 metric_ids=d92db3c1 interface_name=b62dfae7 implementations=32560a65 selected=32560a65 authoritative_metric_id=d92db3c1 milestones_sentence=71a2776c -->
 
 > Chosen now: [A Stage That Requires the Parent at the Peer Floor](#parent-confirmationpeer-floor) (it is the one selected).
 
@@ -35,13 +35,13 @@
 **Knowledge:**
 - The solutions that are ways of measuring (a case-set score, a scripted check, a second reading and the like) are named by metrics in measuring_solution_ids, each metric giving its own parameters; they are not themselves things measured, and the ones that hold only for AI systems belong to the library of AI solutions. *(lesson; person:the owner, 2026-12-16: "These sound like about what AHOHS needs to measure as opposed to foundational solutions that metrics might use for measurement")* [perspective: the owner, as ESOI's author] <!-- k-parent-confirmation-1 -->
 
-**Parameters:** parent_metric (The metric of the whole the part serves), setting (The parent setting that puts one implementation of the part in place), leaders (The implementations run at the parent, being those whose confidence interval on the part's own measure overlaps the interval of the best one), extra_leaders (Whether to run all other implementations at the parent too, chosen when the part's own measure and the parent rank the leaders differently)
+**Parameters:** parent_metric (The metric of the whole the part serves), setting (The parent setting that puts one implementation of the part in place), leaders (The implementations run at the parent, being those whose confidence interval on the part's own measure overlaps the interval of the best one; optional, worked out from the results), extra_leaders (Whether to run all other implementations at the parent too, chosen when the part's own measure and the parent rank the leaders differently; optional)
 
 **Inputs:** part_results (Each implementation's results on the part's own measure), parent_results (Each implementation's results at the parent, one set per setting)
 
 **Outputs:** parent_result (Each implementation's result on the parent's metric, used as its result for the part; missing, and never counted as a pass, when it has no parent result), parent_passed_share (The share of parent cases the implementation passed, from 0 to 1, higher is better), confirmed (Whether the implementation meets the peer floor, meaning it is not significantly below the best implementation at the parent (two-sided exact Fisher test)), confirmed_reason (Why the implementation misses the peer floor, given only when it does), rank_agreement (1 minus how often the part's own measure and the parent rank the leaders differently, from 0 to 1, higher is better; one value for the whole set of leaders)
 
-**Application question:** Which parent metric and which setting do you want to run each leading implementation of this part under?
+**Application question:** What is this a part of, and how can you tell when the whole is going well?
 
 **Problem ids:**
 - [prob-metric-measures-a-stand-in](../../SPECS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
@@ -98,15 +98,15 @@
 
 ### Metric for Confirm against the parent metric
 
-<!-- esoi-base: purpose=c418932b cascading_conditionals=275d6f14 formula=136ba1f4 solution_ids=9b0c4cba measuring_solution_ids=2b88aaea parent_metric_ids=15b06dda cascading_conditionals_instruction=276bd423 -->
+<!-- esoi-base: purpose=c418932b cascading_conditionals=275d6f14 formula=acf0d50a solution_ids=9b0c4cba measuring_solution_ids=4cab97d8 parent_metric_ids=15b06dda cascading_conditionals_instruction=276bd423 parameters=4c314d93 -->
 
 **Metric id:** metric-parent-confirmation · **Measures:** [parent-confirmation](#parent-confirmation)
 
-**Formula:** [(measure-measurement-quality, 1)]
+**Formula:** [(measure-rating, 1)]
 
 > **Measured by:**
 >
-> - **Measure measurement quality** ([measure-measurement-quality](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/SPECS.md#measure-measurement-quality)): Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
+> - **Rate a measure's specification** ([measure-rating](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating/SPECS.md#measure-rating)): Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
 
 **Purpose:** Per method: a level and reason for validity, reliability and economy on the measurement-quality scale; the weighted number and whether it passes.
 
@@ -120,10 +120,16 @@
 - [parent-confirmation](#parent-confirmation) (Confirm against the parent metric)
 
 **Measuring solution ids:**
-- [measure-measurement-quality](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/SPECS.md#measure-measurement-quality) (Measure measurement quality)
+- [measure-rating](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating/SPECS.md#measure-rating) (Rate a measure's specification)
 
 **Parent metric ids:**
 - [metric-measurement-quality](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating/SPECS.md#metric-for-rate-a-measures-specification)
+
+**Parameters:**
+
+- **Rate a measure's specification** ([measure-rating](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating/SPECS.md#measure-rating))
+  - **Question:** What measure do you rely on, and what is it meant to measure?
+  - **Answer:** Measure: running the leading implementations of a part under the metric of the whole. Intended measurement: which implementation of the part serves the whole best. Scale: measurement-quality. Rater: whoever wrote it, then someone who did not. Holder: ai or human.
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 

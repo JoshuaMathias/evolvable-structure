@@ -554,7 +554,7 @@
 
 ### design-framework
 
-<!-- esoi-base: name=974c2288 approach=440f5b63 purpose=fb852522 description=2a7ab249 out_of_scope=ee20659a measures_of_success=883f48f0 milestones=7243dc0c tags=7f0bd032 parameters=63648586 inputs=a21fef4e outputs=c89116aa usage_notes=5ade199d application_question=f7be9a33 problem_ids=4013cee1 ideal_ids=ade3d4a6 metric_ids=e135ac0f interface_name=b9a13629 implementations=0b21aadd selected=0b21aadd authoritative_metric_id=e135ac0f milestones_sentence=9e071dfd -->
+<!-- esoi-base: name=974c2288 approach=440f5b63 purpose=fb852522 description=2a7ab249 out_of_scope=ee20659a measures_of_success=883f48f0 milestones=7243dc0c tags=7f0bd032 parameters=63648586 inputs=a21fef4e outputs=c89116aa application_question=0c00ac78 problem_ids=4013cee1 ideal_ids=ade3d4a6 metric_ids=e135ac0f interface_name=b9a13629 implementations=0b21aadd selected=0b21aadd authoritative_metric_id=e135ac0f milestones_sentence=9e071dfd -->
 
 > Chosen now: [ESOI Standards](standards/SPECS.md#standards) (it is the one selected).
 
@@ -587,9 +587,7 @@
 - assumptions (the philosophy and its assumptions, in the author's words)
 - instruction (SKILL.md)
 
-**Usage notes:** Ask in each decision: what can the framework learn from the author to achieve its purpose?
-
-**Application question:** Whose framework is it?
+**Application question:** What can the framework learn from the author to achieve its purpose?
 
 **Problem ids:**
 - [prob-intent-lost-between-person-and-code](#prob-intent-lost-between-person-and-code) (Intent lost in translation)
@@ -611,11 +609,11 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Effects, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Effects, Usage notes, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ### communicate-intent
 
-<!-- esoi-base: name=d7cd76b1 approach=b10eb300 purpose=2acd05aa description=2c4b02c0 out_of_scope=33cafa51 measures_of_success=103f3d59 milestones=583d7864 knowledge=99d1acf6 tags=d60c1c2c parameters=39093f1f inputs=108643a1 outputs=89308945 usage_notes=7ac0845d application_question=fe863c0c problem_ids=64813caa ideal_ids=b3d4a189 metric_ids=3e7ef42c interface_name=6bec5244 implementations=04214cad selected=04214cad authoritative_metric_id=14f44a54 metric_ids_limitations=43a45c9f ideal_ids_limitations=45192cc7 milestones_sentence=a40a6048 -->
+<!-- esoi-base: name=d7cd76b1 approach=b10eb300 purpose=2acd05aa description=2c4b02c0 out_of_scope=33cafa51 measures_of_success=103f3d59 milestones=583d7864 knowledge=99d1acf6 tags=d60c1c2c parameters=39093f1f inputs=108643a1 outputs=89308945 application_question=f287c05c problem_ids=64813caa ideal_ids=b3d4a189 metric_ids=3e7ef42c interface_name=6bec5244 implementations=04214cad selected=04214cad authoritative_metric_id=14f44a54 metric_ids_limitations=43a45c9f ideal_ids_limitations=45192cc7 milestones_sentence=a40a6048 -->
 
 > Chosen now: [Pragmatic Understanding](understanding/SPECS.md#understanding) (it is the one selected).
 
@@ -655,9 +653,7 @@
 
 **Outputs:** intent_specification
 
-**Usage notes:** A first thing to ask its owner: what do you intend?
-
-**Application question:** Whose intent is it?
+**Application question:** What do you intend?
 
 **Problem ids:**
 - [prob-intent-lost-between-person-and-code](#prob-intent-lost-between-person-and-code) (Intent lost in translation)
@@ -687,7 +683,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Effects, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Effects, Usage notes, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ### ensure-structure
 
@@ -773,7 +769,7 @@
 
 ### optimize-intent
 
-<!-- esoi-base: name=73221520 approach=1fb09786 purpose=9b4a516c description=6b0dfccd out_of_scope=f3cb85bb measures_of_success=020ca4fe milestones=a7fde76b knowledge=f50d8cb0 tags=5bcba984 parameters=6e268d11 inputs=96786f52 outputs=bce5ed14 effects=224033b9 application_question=ac7393a8 problem_ids=8db30cca ideal_ids=c43ff6c8 metric_ids=31632b05 interface_name=18cdfeaa implementations=be92e94a selected=be92e94a authoritative_metric_id=31632b05 milestones_sentence=11e424b3 -->
+<!-- esoi-base: name=73221520 approach=1fb09786 purpose=9b4a516c description=6b0dfccd out_of_scope=f3cb85bb measures_of_success=020ca4fe milestones=a7fde76b knowledge=f50d8cb0 tags=5bcba984 parameters=6e268d11 inputs=26d3f8a0 outputs=bce5ed14 effects=224033b9 application_question=dcef9e7f problem_ids=8db30cca ideal_ids=c43ff6c8 metric_ids=31632b05 interface_name=18cdfeaa implementations=be92e94a selected=be92e94a authoritative_metric_id=31632b05 milestones_sentence=11e424b3 -->
 
 > Chosen now: [Pragmatic Optimization](optimization/SPECS.md#optimization) (it is the one selected).
 
@@ -812,14 +808,14 @@
 **Parameters:** switching_tier (The lowest tiers of solution metrics that determine switching to the best implementations.)
 
 **Inputs:**
-- intent
-- intent_owner (An intent, an intent owner.)
+- intent (the intent to make progress on)
+- intent_owner (the person taking part in optimizing the intent this time; what matters is that they take part, not who they are)
 
 **Outputs:** best_implementations (The current best implementations of intent solutions.)
 
 **Effects:** owners_informed (Solution owners are informed of implementation gaps), intent_owners_informed (Intent owners are informed where their contribution would be most valuable)
 
-**Application question [human]:** What intent do you want to make progress on, and who will own its progress?
+**Application question:** How well proven must something better be before it replaces what you use now?
 
 **Problem ids:**
 - [prob-best-alternative-unknown](#prob-best-alternative-unknown) (Best alternative unknown)
@@ -1350,7 +1346,7 @@
 **Parameters:**
 
 - **Check promises with scripts** ([scripted-check](optimization/measurement_harness/scripted_check/SPECS.md#scripted-check))
-  - **Question:** Which written promises must be checked by script?
+  - **Question:** What have you promised that must always hold?
   - **Answer:** Promises: every connection the solutions of an intent declare is stated in its solution coherence and its solution diagram, and no connection they do not declare is stated. Scripts: python3 -m esoi.structure.structure_check.coherence --gate, run over every intent, where repeated runs must agree. Ensures: Ensures a reader of an intent is told how its solutions truly connect, with every real connection stated and none invented. Limits: A connection exists for it only where a selected implementation declares that it uses another solution, so a flow that is real and undeclared is not seen. A paragraph can state every connection and still not read as one line of thought toward the vision statement; only a rating of that field on Specification quality sees that.
 
 **Command:** python3 -m esoi.structure.structure_check.coherence --gate
@@ -1403,7 +1399,7 @@
 **Parameters:**
 
 - **Measure intent fidelity** ([measure-intent-fidelity](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity))
-  - **Question:** Which decisions do delegates make, and what does the owner count as the same decision?
+  - **Question:** What do others decide for you, and when have they decided it the way you would?
   - **Answer:** Owner: the author. Specification: the root instruction, SKILL.md. Decisions: the decisions AI makes at moments and contexts where ESOI is applied, each rated by the author against what they would have decided.
 
 **Parent metric ids:**
@@ -1415,17 +1411,15 @@
 
 ### Metric for Ensure structure (structure-completeness)
 
-<!-- esoi-base: purpose=14ec81aa limitations=b0f66d7e cascading_conditionals=0a579aed formula=4072f37d expiration=abdc263e solution_ids=664cb3d9 measuring_solution_ids=5f3fcc5f command=a804ec30 parent_metric_ids=3845908f cascading_conditionals_instruction=a3055350 cascading_conditionals_rating=7e4aed06 cascading_conditionals_pass=884bcdc0 cascading_conditionals_when=df64547b -->
+<!-- esoi-base: purpose=14ec81aa limitations=b0f66d7e cascading_conditionals=aad9b7d1 formula=ea4af6b1 expiration=abdc263e solution_ids=664cb3d9 measuring_solution_ids=54ae9b14 parameters=126254c4 command=a804ec30 parent_metric_ids=3845908f cascading_conditionals_instruction=a3055350 cascading_conditionals_rating=7e4aed06 cascading_conditionals_pass=884bcdc0 cascading_conditionals_when=df64547b -->
 
 **Metric id:** metric-structure-completeness · **Measures:** [ensure-structure](#ensure-structure)
 
-**Formula:** [(measure-structure-completeness, 1)]
+**Formula:** [(measure-by-agent-trial, 1)]
 
 > **Measured by:**
 >
-> - **Measure structure completeness** ([measure-structure-completeness](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-structure-completeness)): Ensures everything people can do through a structure has a named handler at every step, with nothing ambiguous or contradictory.
 > - **Measure by an agent trial** ([measure-by-agent-trial](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-by-agent-trial)): Ensures a trial that an AI can carry out is handed to one, with a fixed result form that is validated.
-> - **Measure from a perspective** ([measure-by-perspective](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-by-perspective)): Ensures everyone who applies a measuring solution is told from which perspective and by whom.
 
 **Purpose:** The share of the scenarios people can carry out through the Apply ESOI flow that complete through the flow's own specifications, each step with a named handler and nothing ambiguous or contradictory.
 
@@ -1436,7 +1430,7 @@
   - **Instruction:** Before anything is built, the intent owner, or an AI acting as them, reads the flow's specifications and answers how likely every step of everything people can do has a named handler. Each answer is a level from Absent to Full. The scripted checks of completeness run in `esoi check`.
   - **Pass:** Every answer is Sound or Full.
   - **When:** Before the flow is built.
-- scenario-walks [applies=measure-structure-completeness | sample=full | real=yes | gate=all-pass | tier=2]
+- scenario-walks [applies=measure-by-agent-trial | sample=full | real=yes | gate=all-pass | tier=2]
   - **Instruction:** An agent that has only the repository walks each of the held-out scenarios through the Apply ESOI flow with the real next command and the real specifications (`esoi run structure_completeness --impl blind_agent_walk --brief`), and submits a trial result for each (`--submit`).
   - **Rating:** Passed share: the scenarios whose trial result is a pass, out of all scenarios; a scenario not walked counts as not passed.
   - **Pass:** Every scenario passes.
@@ -1455,9 +1449,13 @@
 - [ensure-structure](#ensure-structure) (Ensure structure)
 
 **Measuring solution ids:**
-- [measure-structure-completeness](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-structure-completeness) (Measure structure completeness)
 - [measure-by-agent-trial](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-by-agent-trial) (Measure by an agent trial)
-- [measure-by-perspective](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-by-perspective) (Measure from a perspective)
+
+**Parameters:**
+
+- **Measure by an agent trial** ([measure-by-agent-trial](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-by-agent-trial))
+  - **Question:** What should an AI be able to do here on its own, and how will you tell that it did?
+  - **Answer:** Trial: one held-out scenario, walked step by step with the real next command and nothing but the specifications. Result form: a verdict for the scenario, and for a failure the step, the document section, the missing handler and a suggested fix. Pass rule: every step has a named handler, and nothing is ambiguous or contradictory. Perspective: blind-walker. Holder: ai.
 
 **Command:** esoi run structure_completeness --impl blind_agent_walk
 
@@ -1466,4 +1464,4 @@
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 
-> Not filled in (add a line such as `**Parameters:** text` to fill one): Parameters, Run policy ids.
+> Not filled in (add a line such as `**Run policy ids:** text` to fill one): Run policy ids.

@@ -39,7 +39,7 @@
 
 ### remote-copy-sync
 
-<!-- esoi-base: name=e2881532 approach=e84c1824 purpose=77070e14 description=7af0495d out_of_scope=b66993af measures_of_success=5fc50f5c milestones=53ee01ae knowledge=09438018 parameters=69d43f9f inputs=83f38b81 outputs=1832e4b3 effects=1d756bb9 usage_notes=d82c1b28 application_question=046291b6 problem_ids=73ea429b ideal_ids=af071723 metric_ids=1022579e interface_name=b96231a7 implementations=98f24463 selected=dc9996e6 authoritative_metric_id=1022579e milestones_sentence=8044610a -->
+<!-- esoi-base: name=e2881532 approach=e84c1824 purpose=77070e14 description=7af0495d out_of_scope=b66993af measures_of_success=5fc50f5c milestones=53ee01ae knowledge=09438018 parameters=69d43f9f inputs=83f38b81 outputs=1832e4b3 effects=1d756bb9 usage_notes=d82c1b28 application_question=7785ff3f problem_ids=73ea429b ideal_ids=af071723 metric_ids=1022579e interface_name=b96231a7 implementations=98f24463 selected=dc9996e6 authoritative_metric_id=1022579e milestones_sentence=8044610a -->
 
 > Chosen now: [Two-Way Sync through an Adapter](#remote-copy-syncadapter_sync) (it is the one selected).
 
@@ -77,7 +77,7 @@
 
 **Usage notes:** Use where people read or correct an intent in a system other than the one that keeps its specification.
 
-**Application question:** When both sides changed the same field, whose words should stand, and should removals carry across?
+**Application question:** When two people change the same words, whose should stand?
 
 **Problem ids:**
 - [prob-remote-copy-drifts](#prob-remote-copy-drifts) (Copies of a specification drift apart)
@@ -196,7 +196,7 @@
 **Parameters:**
 
 - **Check promises with scripts** ([scripted-check](../../optimization/measurement_harness/scripted_check/SPECS.md#scripted-check))
-  - **Question:** Which written promises must be checked by script?
+  - **Question:** What have you promised that must always hold?
   - **Answer:** Promises: every change reaches the other side whole and no text is lost, in each situation (a change on one side, changes to different fields on each side, the same field changed on both, a specification added or removed, the pairing between a specification and its copy lost). Scripts: python -m pytest implementations/python/tests/test_remote_sync.py -q, against a stand-in copy until a real system is paired. Ensures: Ensures a correction made in either copy of an intent's specification reaches the other whole, and that no text either side wrote is lost. Limits: Without a real system the copy is a stand-in, so the limits of a real system (how often it may be called, the types of its fields, removals it makes itself) are not seen. It sees that text arrives, not whether people then correct more where they work.
 
 **Command:** python -m pytest implementations/python/tests/test_remote_sync.py -q

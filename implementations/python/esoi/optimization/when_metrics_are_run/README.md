@@ -10,7 +10,7 @@ Part of [Pragmatic Optimization](../README.md)
 
 **Approach:** Order known improvements before measurement. Run a metric only while what may be learned outweighs its cost. Check after each round of cases and stop once the two best are clearly different.
 
-**Application question:** How much may one run of your metric spend, who approves more, and where is that policy written?
+**Application question:** How much may be spent on measuring before someone has to say yes, and who says it?
 
 **Out of scope:** What a metric measures, and how.
 

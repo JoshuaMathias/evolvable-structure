@@ -8,7 +8,7 @@
 
 ### ownership-map
 
-<!-- esoi-base: name=675a75dd approach=73d94c6d purpose=a5be1ece description=2165d197 out_of_scope=25bcd7b2 measures_of_success=998fe460 milestones=9a6a25a1 knowledge=20a2ccd1 tags=7f0bd032 parameters=03fd4fb5 inputs=f32353c0 outputs=894c7629 effects=903ea500 usage_notes=738526a4 application_question=d5db494a problem_ids=d205da22 ideal_ids=852df924 metric_ids=bb13f5e4 interface_name=db20f0bd implementations=f2a23e9f selected=53e3914f authoritative_metric_id=bb13f5e4 ideal_ids_limitations=77a57f11 milestones_sentence=e0a81534 -->
+<!-- esoi-base: name=675a75dd approach=73d94c6d purpose=a5be1ece description=2165d197 out_of_scope=25bcd7b2 measures_of_success=998fe460 milestones=9a6a25a1 knowledge=20a2ccd1 tags=7f0bd032 parameters=03fd4fb5 inputs=f32353c0 outputs=894c7629 effects=903ea500 usage_notes=738526a4 application_question=e9fa955a problem_ids=d205da22 ideal_ids=852df924 metric_ids=bb13f5e4 interface_name=db20f0bd implementations=f2a23e9f selected=53e3914f authoritative_metric_id=bb13f5e4 ideal_ids_limitations=77a57f11 milestones_sentence=e0a81534 -->
 
 > Chosen now: [Written List of Groups](#ownership-mapcomponent-rows) (it is the one selected and the metric determines it best, 16 of 16 cases).
 
@@ -50,7 +50,7 @@
 
 **Usage notes:** A new part joins a group in the same change; a part that fits no solution is a sign that it should go.
 
-**Application question:** What counts as built in your work?
+**Application question:** What in your work counts as something that was built?
 
 **Problem ids:**
 - [prob-purposeless-oversized-code](../SPECS.md#prob-purposeless-oversized-code) (Purpose untraceable)
@@ -171,7 +171,7 @@
 **Parameters:**
 
 - **Measure implementations on real cases** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness))
-  - **Question:** Which kinds of case does your solution meet in real use, which of them must never fail, and how will you know the right outcome of each?
+  - **Question:** What does your solution meet in real use, what must never go wrong there, and how do you know it went right?
   - **Answer:** Cases: intents with the parts of what is built, some parts traced to a problem and an ideal through a solution they serve and some not. Pass rule: a part passes when it is traced, through a solution it serves, to a problem and an ideal; the value is the share of parts traced, averaged over intents. Ensures: Ensures everything built under an intent is traced to the problem and ideal it serves, so that what serves no solution is evident. Limits: It sees that a part is assigned, not that the assignment is true: a part can be traced to a solution it does not serve. A purpose that was never specified cannot be traced to. It weighs every part equally, however much each matters.
 
 **Command:** esoi run own_every_file --impl live_checker

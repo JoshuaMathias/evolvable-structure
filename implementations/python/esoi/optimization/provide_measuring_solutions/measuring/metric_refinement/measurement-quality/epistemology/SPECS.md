@@ -8,7 +8,7 @@
 
 ### epistemology
 
-<!-- esoi-base: name=2da4048f approach=deccac29 purpose=0f792713 description=f3df9efd out_of_scope=2be3a2b9 measures_of_success=d5808763 milestones=7c80f3bf limitations=42ee7073 knowledge=3eec2c54 parameters=eb35a54e inputs=bc4565cd outputs=4c6717ff effects=0bfe5513 usage_notes=296d14da application_question=1fee3b35 problem_ids=50edb31b ideal_ids=1c5e88da metric_ids=a9032c15 interface_name=307339a2 implementations=23f20f7f selected=4f5dd5d6 authoritative_metric_id=a9032c15 milestones_sentence=36543b11 -->
+<!-- esoi-base: name=2da4048f approach=deccac29 purpose=0f792713 description=f3df9efd out_of_scope=2be3a2b9 measures_of_success=d5808763 milestones=7c80f3bf limitations=42ee7073 knowledge=3eec2c54 parameters=eb35a54e inputs=bc4565cd outputs=4c6717ff effects=0bfe5513 usage_notes=296d14da application_question=fff23a6c problem_ids=50edb31b ideal_ids=1c5e88da metric_ids=a9032c15 interface_name=307339a2 implementations=23f20f7f selected=4f5dd5d6 authoritative_metric_id=a9032c15 milestones_sentence=36543b11 -->
 
 > Chosen now: [Value of Information from the Four Values](#epistemologyvalue-of-information) (it is the one selected).
 
@@ -59,7 +59,7 @@
 
 **Usage notes:** Called by Measurement philosophy (the solution that sets how measures are made), and through it by Weighing (the solution that sets how much each measure counts), with the intent and the decision. A person calls it directly only to give Stakes or an Override. A decision with no recorded stakes gets stakes estimated from the priority of the ideals it serves and the solution's place in the intent hierarchy, marked as estimated until a person gives them.
 
-**Application question:** Is there a cost to a wrong decision here that the intent's ideals do not already show?
+**Application question:** What would a wrong decision cost here?
 
 **Problem ids:**
 - [prob-evidence-standard-decided-by-no-one](../SPECS.md#prob-evidence-standard-decided-by-no-one) (Evidence standard left unsettled)
@@ -203,10 +203,10 @@
 **Parameters:**
 
 - **Measure implementations on real cases** ([measurement-harness](../../../../../measurement_harness/SPECS.md#measurement-harness))
-  - **Question:** Which kinds of case does your solution meet in real use, which of them must never fail, and how will you know the right outcome of each?
+  - **Question:** What does your solution meet in real use, what must never go wrong there, and how do you know it went right?
   - **Answer:** Cases: decisions whose right standard is known: first cases made for the metric (an intent whose right standard is known by construction), then the owner's recorded corrections of a selection, a rating or a weight, then decisions judged by their intent owners. Each case holds the intent, the decision and the standard the owner chose. Pass rule: a case passes when the standard the implementation decides is the one the owner chose. Two standards are the same when they bound the data, compare and set confidence, pick perspectives and set context the same way. A repeat of the case must also decide the same standard. Ensures: Ensures the evidence standard the implementation decides is the one the intent's owner would have chosen for the same decision, and that it is the same each time. Limits: The owner's recorded corrections are too few to run the thirty-correction tier (see the milestone owner-corrections-fixture). A case made for the metric has a right answer by construction, which a real decision lacks. A correction records what the owner chose and not the standard that produced the choice.
 - **Check answers against labels** ([labelled-answer-check](../../../../../measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check))
-  - **Question:** Which labelled cases, accepted answers, parts and seed will this implementation's answers be checked against?
+  - **Question:** What would you accept as a right answer in each of your cases?
   - **Answer:** The labelled cases are the owner's corrections of a selection, a rating or a weight, each labelled with the standard the owner chose, fixed before any implementation is scored. The answers accepted for a case are the owner's choice and any standard the owner states would have done as well. No implementation learns from the cases, so there are no splits.
 
 **Parent metric ids:**

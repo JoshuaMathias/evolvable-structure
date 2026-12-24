@@ -75,7 +75,7 @@ evolvable_approach = provide_evolvable_approaches(material, solution=solution)
 shared_copies, installed_copy = skill_distribution(author_guidance, maintenance_location, source=source, shared_files=shared_files, private_content=private_content)
 cost_returned, unreturning_elements = structure_budget(elements, change_costs, prevented_mistakes)
 departures = structure_check(intent, rules=rules, rule_settings=rule_settings)
-quality_number, quality_scores, flagged_qualities, worst_places = structure_quality(built_work, specifications, tests, change_history, structure=structure, history_read=history_read, tightened_limits=tightened_limits)
+quality_number, quality_scores, flagged_qualities, worst_places = structure_quality(built_work, specifications, tests, change_history, structure=structure, history_read=history_read, tightened_limits=tightened_limits, perspective=perspective, holder=holder)
 material = import_existing_material(intent, source)
 components, configuration = retrofit_an_existing_project(path, intent)
 chosen, arm = interpret_a_request(person, text, candidates, classifier=classifier, paid_ok=paid_ok)
@@ -126,7 +126,7 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
 
 **Approach:** Keep each specification once in a consistent form, connected in both directions to those it relates to and marked with who chose its words, so that what is stable, what is changeable and what comes next are read from one network.
 
-**Application question:** Where do you want your intent's specifications kept?
+**Application question:** Where do you want what you decide here to be kept?
 
 **Out of scope:** What a specification says, and how well it says it; this solution holds specifications and their connections. It's also not a store of measured results.
 
@@ -160,8 +160,6 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
 
 **Approach:** Check a pure Python expression against an allowlist, bind its named values, evaluate it, and return the result with the names it read.
 
-**Application question:** How long may a condition take, how long may its text be, and what may it use?
-
 **Out of scope:** Where the values come from, caching, and what is done with the result.
 
 - **Problems:**
@@ -169,7 +167,7 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
   - **[Short-lived work](../SPECS.md#prob-work-does-not-last):** What is built to finish the task at hand serves only that task: when the purpose changes it is rebuilt or stands in the way, so effort does not accumulate into progress over time.
 - **Ideals:**
   - **[Leveraged structure](../SPECS.md#ideal-declared-once):** Effort that builds on existing structure compounds, and effort that duplicates it divides. This holds wherever the advantages of what exists outweigh its disadvantages for the purpose at hand.
-- **Uses:** [Evolve Python code](provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code)
+- **Uses:** [Evolve code](provide_evolvable_approaches/evolvability/SPECS.md#evolve-code)
 - **Used by:** [Ensure structure](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[Allowlisted Python expression](intent_registry/SPECS.md#evaluate-a-conditionallowlisted-python-expression):** `conditions.evaluate(expression, values)` parses the expression, refuses any syntax or call outside the allowlist and any name not bound, evaluates the rest with no builtins but the pure ones, and returns the result, the names read and the findings; `evaluate_circumstance` answers the existing circumstances grammar in the same shape.
@@ -178,6 +176,7 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
   - **Formula:** [(measure-success-share, 1)]
   - **Measured by:**
     - **[Measure the share of tries that turned out right](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+      - **Parameters:** Right outcome: the expression is evaluated as a person expects, or is refused unrun when it is unsafe. Holder: code.
 
 ### [Adopt solutions defined elsewhere](library_adoption/README.md) ([`library-adoption`](library_adoption/SPECS.md#library-adoption))
 
@@ -185,7 +184,7 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
 
 **Approach:** Refer to each solution an intent builds on at the intent that defines it, distinguish what is adopted, specialized and the intent's own, and report every reference that fails to resolve and every adopted solution that is restated.
 
-**Application question:** What libraries does your intent build on, and where is each found?
+**Application question:** What have others already worked out that you want to build on?
 
 **Out of scope:** The judgement that two solutions are the same; the intent owner makes it. It's also not the reuse of what is built or of its measured results, nor the verifying that what an intent built still works with a solution it depends on.
 
@@ -213,7 +212,7 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
 
 **Approach:** Tie each part of what is built to the solutions it serves, so that every part is traced to a problem and an ideal.
 
-**Application question:** What counts as built in your work?
+**Application question:** What in your work counts as something that was built?
 
 **Out of scope:** What a part does, or how well; this solution says only what the part is for. It's also not the decision to remove a part that serves no solution, which stays with the intent owner.
 
@@ -250,7 +249,7 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
   - **[Change breaks dependents](provide_evolvable_approaches/evolvability/SPECS.md#prob-change-breaks-dependents):** A solution is specified as something whose implementation may change, but what depends on it is bound to the implementation itself: to the columns of a table, the wording of a page, the layout of a screen or the order of a routine.
 - **Ideals:**
   - **[Change without disturbance](provide_evolvable_approaches/evolvability/SPECS.md#ideal-change-reaches-no-dependent):** What others rely on stays still while everything beneath it is free to become better.
-- **Uses:** [Evolve a way of working](provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working), [Adopt solutions defined elsewhere](library_adoption/README.md), [Measure evolvability](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-evolvability), [Evolve without breaking dependents](provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents), [Evolve a philosophy](provide_evolvable_approaches/evolvability/SPECS.md#evolve-philosophy), [Evolve a design](provide_evolvable_approaches/evolvability/SPECS.md#evolve-design), [Evolve a data model](provide_evolvable_approaches/evolvability/SPECS.md#evolve-data-model), [Evolve code](provide_evolvable_approaches/evolvability/SPECS.md#evolve-code), [Evolve Python code](provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code), [Evolve documentation](provide_evolvable_approaches/evolvability/SPECS.md#evolve-documentation), [Evolve research](provide_evolvable_approaches/evolvability/SPECS.md#evolve-research)
+- **Uses:** [Evolve code](provide_evolvable_approaches/evolvability/SPECS.md#evolve-code), [Adopt solutions defined elsewhere](library_adoption/README.md), [Measure evolvability](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-evolvability), [Evolve without breaking dependents](provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents), [Evolve a philosophy](provide_evolvable_approaches/evolvability/SPECS.md#evolve-philosophy), [Evolve a design](provide_evolvable_approaches/evolvability/SPECS.md#evolve-design), [Evolve a data model](provide_evolvable_approaches/evolvability/SPECS.md#evolve-data-model), [Evolve Python code](provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code), [Evolve documentation](provide_evolvable_approaches/evolvability/SPECS.md#evolve-documentation), [Evolve a way of working](provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working), [Evolve research](provide_evolvable_approaches/evolvability/SPECS.md#evolve-research)
 - **Used by:** [Ensure structure](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[Approach Functions with a Report](provide_evolvable_approaches/SPECS.md#provide-evolvable-approachesapproach-functions-with-report):** An approach is a solution with an interface, and all approaches specialize a common one that asks what stays stable, what may change, how dependents are bound to the stable part, how a change reaches them and what shows that they still work. An approach's parameters are its own form of those questions. Where the solution is code, the approach is a function: filling in its parameters returns the changeable solution, ready to use, and the link between the two is read from that code. Where it isn't code, or the approach isn't built yet, the implementation names the approach among its dependencies, and the approach's questions are put to whoever builds it and its checks are applied to their answers. An implementation made of several materials applies several approaches. One report lists every solution with its approaches, whether each is carried out in code or only named, and the solutions that have none.
@@ -267,7 +266,7 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
 
 **Approach:** Derive every shared copy from the author's one source, verify that each copy equals what the source produces now and holds nothing private, and offer it in a form that needs nothing else to receive.
 
-**Application question:** Where do you keep your guidance, what of it is for others, and what must stay private?
+**Application question:** What guidance of yours is for others, and what in it must stay private?
 
 **Out of scope:** What the guidance says; its author decides that. It's also not where a shared copy is hosted, nor who may receive it.
 
@@ -354,9 +353,11 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
 
 **Approach:** Measure how well a structure divides its work as one number, by qualities and weights fixed beforehand, and name where the division is worst.
 
-**Application question:** What structure should be measured for how well it divides its work, and should its history of changes be read too?
+**Application question:** What part of your work has become hard to change?
 
 **Out of scope:** Whether any one part does its work correctly, and whether a solution's purpose is worth having. It's also not a rule that stops a change: the number informs those who decide.
+
+**Inherited:** limitations from measure-by-perspective
 
 - **Problems:**
   - **[Scope and modularity drift](structure_quality/SPECS.md#prob-scope-and-modularity-drift):** A structure that was divided well when it was made loses its shape as it is added to: parts take on more than one purpose, grow beyond what can be understood whole, repeat each other, and come to depend on one another's insides.
@@ -393,7 +394,7 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
   - **[Missing root structure](../SPECS.md#prob-structure-reinvented):** An intention is pursued with no root structure beneath it, so what its owner means, what already exists and has been built toward it, which way of achieving it is best, who depends on each contribution and what must wait for a person are known only as far as someone's attention holds them.
 - **Ideals:**
   - **[Rooted intention](../SPECS.md#ideal-adoptable-structure):** An intention is fulfilled through the structure beneath it. A foundation that is ready when an intention forms lets effort go to the intention itself, and where it is shared across intents it brings what was learned under the others.
-- **Uses:** [Evolve a way of working](provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working)
+- **Uses:** [Evolve code](provide_evolvable_approaches/evolvability/SPECS.md#evolve-code)
 - **Used by:** [Understand next focus](../optimization/keep_metric_record/README.md), [Ensure structure](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[Paragraphs as knowledge](intent_registry/import_existing_material/SPECS.md#import-existing-materialparagraphs-as-knowledge):** `esoi import INTENT --from FILE [--apply]` is a dry run first and shows the items and the digest; it reads text, Markdown and .docx, and says how to convert anything else; `esoi next INTENT` then shows the material.
@@ -402,6 +403,7 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
   - **Formula:** [(measure-adoption-effort, 1)]
   - **Measured by:**
     - **[Measure application effort](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-adoption-effort):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
+      - **Parameters:** Followed intent: a first set of one-liners from a document the owner has. Later change: one line of the set reworded. Baseline: writing the same lines without the document.
 
 ### [Retrofit an existing project](intent_registry/import_existing_material/README.md) ([`retrofit-an-existing-project`](intent_registry/import_existing_material/SPECS.md#retrofit-an-existing-project))
 
@@ -416,7 +418,7 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
   - **[Missing root structure](../SPECS.md#prob-structure-reinvented):** An intention is pursued with no root structure beneath it, so what its owner means, what already exists and has been built toward it, which way of achieving it is best, who depends on each contribution and what must wait for a person are known only as far as someone's attention holds them.
 - **Ideals:**
   - **[Rooted intention](../SPECS.md#ideal-adoptable-structure):** An intention is fulfilled through the structure beneath it. A foundation that is ready when an intention forms lets effort go to the intention itself, and where it is shared across intents it brings what was learned under the others.
-- **Uses:** [Evolve a way of working](provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working)
+- **Uses:** [Evolve code](provide_evolvable_approaches/evolvability/SPECS.md#evolve-code)
 - **Used by:** [Ensure structure](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[One component per folder](intent_registry/import_existing_material/SPECS.md#retrofit-an-existing-projectone-component-per-folder):** `esoi retrofit PATH [--intent ID] [--apply]` is a dry run first and lists the components it would write; the next steps are `esoi intent add` and the owner's roles.
@@ -425,14 +427,13 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
   - **Formula:** [(measure-adoption-effort, 1)]
   - **Measured by:**
     - **[Measure application effort](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-adoption-effort):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
+      - **Parameters:** Followed intent: a built project, until every file has an owning component and there is a first intent. Later change: a file added afterwards. Baseline: doing the same by hand.
 
 ### [Interpret a request](intent_registry/interpret_a_request/README.md) ([`interpret-a-request`](intent_registry/interpret_a_request/SPECS.md#interpret-a-request))
 
 **Purpose:** Take a request in the person's own words to the act or solution it means, without ESOI reading the words.
 
 **Approach:** Give the text and the candidates to the caller's classifier, accept only an answer that names a candidate, and otherwise ask one question whose choices are exact commands.
-
-**Application question:** What, if anything, should match a person's words to the choices, and may it cost money?
 
 **Out of scope:** Understanding the words (the classifier's), and doing what the request asks (the chosen act's).
 
@@ -441,7 +442,7 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
   - **[Progress waits on people](../SPECS.md#prob-progress-waits-on-people):** Progress stops when no person is attending to it, because knowing what to improve next and whether a change is better depends on a person's instruction and review.
 - **Ideals:**
   - **[Rooted intention](../SPECS.md#ideal-adoptable-structure):** An intention is fulfilled through the structure beneath it. A foundation that is ready when an intention forms lets effort go to the intention itself, and where it is shared across intents it brings what was learned under the others.
-- **Uses:** [Evolve Python code](provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code)
+- **Uses:** [Evolve code](provide_evolvable_approaches/evolvability/SPECS.md#evolve-code)
 - **Used by:** [Understand next focus](../optimization/keep_metric_record/README.md), [Ensure structure](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[One question with the candidates as commands](intent_registry/interpret_a_request/SPECS.md#interpret-a-requestquestion-with-commands):** `esoi interpret --person KEY TEXT` builds the candidates from the person's open acts and `esoi focus`, calls the classifier named by ESOI_CLASSIFIER when there is one and it is allowed, and otherwise prints the question and a numbered list of exact commands.
@@ -450,6 +451,7 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
   - **Formula:** [(measure-success-share, 1)]
   - **Measured by:**
     - **[Measure the share of tries that turned out right](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+      - **Parameters:** Right outcome: the request reaches the act the person meant, however it is worded. Perspective: the person who asked.
 
 ### [Label cases](intent_registry/label_cases/README.md) ([`label-cases`](intent_registry/label_cases/SPECS.md#label-cases))
 
@@ -472,6 +474,7 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
   - **Formula:** [(measure-success-share, 1)]
   - **Measured by:**
     - **[Measure the share of tries that turned out right](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+      - **Parameters:** Right outcome: a person has looked at the case; how many of those they changed is shown beside it. Holder: code.
 
 ### [Retire a specification](intent_registry/lifecycle/README.md) ([`retire-a-specification`](intent_registry/lifecycle/SPECS.md#retire-a-specification))
 
@@ -486,7 +489,7 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
   - **[Duplicate solution](../SPECS.md#prob-duplicate-solution):** A new solution is added that duplicates an existing one.
 - **Ideals:**
   - **[Leveraged structure](../SPECS.md#ideal-declared-once):** Effort that builds on existing structure compounds, and effort that duplicates it divides. This holds wherever the advantages of what exists outweigh its disadvantages for the purpose at hand.
-- **Uses:** [Evolve a way of working](provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working)
+- **Uses:** [Evolve code](provide_evolvable_approaches/evolvability/SPECS.md#evolve-code)
 - **Used by:** [Ensure structure](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[Archive with Repointed Links](intent_registry/lifecycle/SPECS.md#retire-a-specificationarchive-and-repoint):** `esoi retire ID --why TEXT [--into TARGET] [--apply]` is a dry run first and prints each link it would repoint; a retired intent is no longer offered by `esoi focus` or counted as having no parent.
@@ -495,6 +498,7 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
   - **Formula:** [(measure-success-share, 1)]
   - **Measured by:**
     - **[Measure the share of tries that turned out right](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+      - **Parameters:** Right outcome: the retired or merged specification has a reason and nothing is left linked to it. Holder: code.
 
 ### [Override a selection](intent_registry/lifecycle/README.md) ([`override-a-selection`](intent_registry/lifecycle/SPECS.md#override-a-selection))
 
@@ -508,15 +512,16 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
   - **[Decision not the owner's](intent_registry/lifecycle/SPECS.md#prob-decision-not-owners):** The metric picks the implementation that runs, and the owner who knows something it does not has no way to choose another that is kept and explained, so the decision is not theirs.
 - **Ideals:**
   - **[Optimized human value](../SPECS.md#ideal-review-by-metric):** An intent owner's most practical value may be at any part of a structure, to optimize a system's intended outcomes. An optimized structure makes it more likely for the greatest value opportunities to be at the root metric.
-- **Uses:** [Evolve a way of working](provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working)
+- **Uses:** [Evolve code](provide_evolvable_approaches/evolvability/SPECS.md#evolve-code)
 - **Used by:** [Ensure structure](../README.md)
 - **Entry call:** `esoi next SOLUTION`
 - **Selected implementation:** **[Owner choice](intent_registry/lifecycle/SPECS.md#override-a-selectionowner-choice):** `esoi override SOLUTION --implementation NAME --why TEXT [--apply]` is a dry run first, a person only, and prints the command that keeps the choice from being promoted over.
 - **Latest result:** not measured yet
-- **Metric:** **[Reproduce results from kept records](intent_registry/lifecycle/SPECS.md#metric-for-override-a-selection):** Ensures a result describes the implementation as those who depend on the solution experience it, and can be produced again by anyone.
-  - **Formula:** [(measure-provenance-completeness, 1)]
+- **Metric:** **[Measure the share of tries that turned out right](intent_registry/lifecycle/SPECS.md#metric-for-override-a-selection):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+  - **Formula:** [(measure-success-share, 1)]
   - **Measured by:**
-    - **[Reproduce results from kept records](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-provenance-completeness):** Ensures a result describes the implementation as those who depend on the solution experience it, and can be produced again by anyone.
+    - **[Measure the share of tries that turned out right](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+      - **Parameters:** Right outcome: the override names who chose, what and why. Holder: code.
 
 ### [Record the latest interaction](intent_registry/record_the_latest_interaction/README.md) ([`record-the-latest-interaction`](intent_registry/record_the_latest_interaction/SPECS.md#record-the-latest-interaction))
 
@@ -524,7 +529,7 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
 
 **Approach:** Record each act offered to a person key with the digest of the specifications it rests on; accept an answer by choice id only while that digest holds; close the act for everyone on the first authorized answer.
 
-**Application question:** What should the questions offered to a person be about, and where should their answers be kept?
+**Application question:** What do you want to be asked about first?
 
 **Out of scope:** The conversation, the words, and who the person is (the caller's); interpreting free text.
 
@@ -541,6 +546,7 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
   - **Formula:** [(measure-success-share, 1)]
   - **Measured by:**
     - **[Measure the share of tries that turned out right](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+      - **Parameters:** Right outcome: an offered act is answered once and never offered again after the answer. Holder: code.
 
 ### [Review the impact of a change](intent_registry/review_the_impact_of_a_change/README.md) ([`review-the-impact-of-a-change`](intent_registry/review_the_impact_of_a_change/SPECS.md#review-the-impact-of-a-change))
 
@@ -555,7 +561,7 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
   - **[Unseen dependencies](../SPECS.md#prob-dependents-unaware-of-change):** Something changes, and the solutions that need to change their definition or implementation as a result are not known.
 - **Ideals:**
   - **[Lasting progress](../SPECS.md#ideal-lasting-progress):** Progress over time comes from iterating on the same things. What is changed in a way that is useful the next time accumulates, and what is done only for now is done again.
-- **Uses:** [Evolve a way of working](provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working)
+- **Uses:** [Evolve code](provide_evolvable_approaches/evolvability/SPECS.md#evolve-code)
 - **Used by:** [Understand next focus](../optimization/keep_metric_record/README.md), [Ensure structure](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[Link walk with recorded reviews](intent_registry/review_the_impact_of_a_change/SPECS.md#review-the-impact-of-a-changelink-walk):** `esoi affects ID [--why TEXT --apply]` follows the link columns outward to four steps, `esoi reviewed ID --of CHANGED --why TEXT --apply` closes a review, and `esoi next` returns the open review as an act.
@@ -564,6 +570,7 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
   - **Formula:** [(measure-success-share, 1)]
   - **Measured by:**
     - **[Measure the share of tries that turned out right](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+      - **Parameters:** Right outcome: a dependent of a changed specification was reviewed and the decision recorded. Holder: code.
 
 ### [Roll back a change](intent_registry/roll_back_a_change/README.md) ([`roll-back-a-change`](intent_registry/roll_back_a_change/SPECS.md#roll-back-a-change))
 
@@ -577,15 +584,16 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
   - **[Change cannot be undone](intent_registry/roll_back_a_change/SPECS.md#prob-change-cannot-be-undone):** A change to a specification that turns out wrong cannot be put back by anyone except by reading the history of the files, so people avoid changing or lose what was right.
 - **Ideals:**
   - **[Lasting progress](../SPECS.md#ideal-lasting-progress):** Progress over time comes from iterating on the same things. What is changed in a way that is useful the next time accumulates, and what is done only for now is done again.
-- **Uses:** [Evolve a way of working](provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working)
+- **Uses:** [Evolve code](provide_evolvable_approaches/evolvability/SPECS.md#evolve-code)
 - **Used by:** [Ensure structure](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[Recorded corrections history](intent_registry/roll_back_a_change/SPECS.md#roll-back-a-changecorrections-history):** `esoi rollback ID [--field F] [--by person] [--force] --why TEXT [--apply]` reads corrections.csv, steps further back on each use, and prints git commands (never run) where nothing is recorded.
 - **Latest result:** not measured yet
-- **Metric:** **[Reproduce results from kept records](intent_registry/roll_back_a_change/SPECS.md#metric-for-roll-back-a-change):** Ensures a result describes the implementation as those who depend on the solution experience it, and can be produced again by anyone.
-  - **Formula:** [(measure-provenance-completeness, 1)]
+- **Metric:** **[Measure the share of tries that turned out right](intent_registry/roll_back_a_change/SPECS.md#metric-for-roll-back-a-change):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+  - **Formula:** [(measure-success-share, 1)]
   - **Measured by:**
-    - **[Reproduce results from kept records](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-provenance-completeness):** Ensures a result describes the implementation as those who depend on the solution experience it, and can be produced again by anyone.
+    - **[Measure the share of tries that turned out right](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+      - **Parameters:** Right outcome: the restored text equals the text before the change it undoes. Holder: code.
 
 ### [Derive facts from what is built](intent_registry/specify_from_code/README.md) ([`specify-from-code`](intent_registry/specify_from_code/SPECS.md#specify-from-code))
 
@@ -593,7 +601,7 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
 
 **Approach:** Derive into each specification the facts that what is built already states of itself, and leave every written word untouched.
 
-**Application question:** Where are your intent's specifications written?
+**Application question:** Where do you keep what you write down about your code?
 
 **Out of scope:** The meaning of a specification: its problems, ideals, purposes and metrics are written, never derived. It's also not running or changing what it reads.
 
@@ -618,7 +626,7 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
 
 **Approach:** Take the fields of every specification from the author's templates themselves, name what each refinement leaves unanswered, and carry existing specifications to the refined templates with their words intact.
 
-**Application question:** Where are the specification templates you follow?
+**Application question:** Whose templates do you follow, and where are they kept?
 
 **Out of scope:** Interpreting or extending the templates; their wording is their author's alone. It's also not a judgement of what is written in a field, only that the field is the template's.
 

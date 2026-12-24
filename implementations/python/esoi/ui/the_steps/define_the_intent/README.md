@@ -10,7 +10,7 @@ Part of [Follow application steps](../README.md)
 
 **Approach:** Draft the intent's name, its present-tense vision, who it serves and its next milestone from the owner's own words, and ask the owner to confirm each before anything below is written.
 
-**Application question:** How large is the work, so how much should each field say?
+**Application question:** How big is what you're setting out to do?
 
 **Out of scope:** Anything written below the intent, and sizes, dates and budgets beyond its next milestone, which follow or have a default.
 
@@ -28,7 +28,9 @@ Part of [Follow application steps](../README.md)
   - **Formula:** [(measure-field-rating, 0.5), (measure-success-share, 0.5)]
   - **Measured by:**
     - **[Rate a field against its definition](../../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-field-rating):** Say how well a value meets its field's definition, part by part, and what to ask for each part that fails.
+      - **Parameters:** Sufficient line: Sound on the scale specification-quality, for each field an intent has. Holder: ai or human.
     - **[Measure the share of tries that turned out right](../../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+      - **Parameters:** Right outcome: the owner confirms the intent as what they meant. Perspective: the intent owner. Holder: human.
 
 ### Top implementations of Define the intent
 

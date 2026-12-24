@@ -10,7 +10,7 @@ Part of [intent_registry](../README.md)
 
 **Approach:** Record each act offered to a person key with the digest of the specifications it rests on; accept an answer by choice id only while that digest holds; close the act for everyone on the first authorized answer.
 
-**Application question:** What should the questions offered to a person be about, and where should their answers be kept?
+**Application question:** What do you want to be asked about first?
 
 **Out of scope:** The conversation, the words, and who the person is (the caller's); interpreting free text.
 
@@ -26,6 +26,7 @@ Part of [intent_registry](../README.md)
   - **Formula:** [(measure-success-share, 1)]
   - **Measured by:**
     - **[Measure the share of tries that turned out right](../../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+      - **Parameters:** Right outcome: an offered act is answered once and never offered again after the answer. Holder: code.
 - Implemented by: [`implementations/python/esoi/structure/intent_registry/record_the_latest_interaction/interactions.py`](interactions.py)
 
 ### Top implementations of Record the latest interaction

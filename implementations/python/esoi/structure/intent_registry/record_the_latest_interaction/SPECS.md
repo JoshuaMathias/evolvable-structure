@@ -36,7 +36,7 @@
 
 ### record-the-latest-interaction
 
-<!-- esoi-base: name=f2d178b4 approach=f9be4f56 purpose=d59ce603 description=6cbc58eb out_of_scope=a85aab1b measures_of_success=ed12bb32 milestones=5d6aff57 parameters=1b160bc2 inputs=b8b4469b outputs=0f4f9d3d effects=9e174135 application_question=40f8b630 problem_ids=d2d03984 ideal_ids=357834a0 metric_ids=89c032a1 implementations=701ff57c authoritative_metric_id=89c032a1 milestones_sentence=b6e22eaa -->
+<!-- esoi-base: name=f2d178b4 approach=f9be4f56 purpose=d59ce603 description=6cbc58eb out_of_scope=a85aab1b measures_of_success=ed12bb32 milestones=5d6aff57 parameters=1b160bc2 inputs=b8b4469b outputs=0f4f9d3d effects=9e174135 application_question=3a6e6a9c problem_ids=d2d03984 ideal_ids=357834a0 metric_ids=89c032a1 implementations=701ff57c authoritative_metric_id=89c032a1 milestones_sentence=b6e22eaa -->
 
 > Chosen now: [File store](#record-the-latest-interactionfile-store) (it is the one selected).
 
@@ -73,7 +73,7 @@
 
 **Effects:** Writes esoi/interactions/PERSON.json, the answer's own change (for example a placement), and knowledge on the solution when an answer teaches; refuses an answer without a person key or against changed specifications.
 
-**Application question:** What should the questions offered to a person be about, and where should their answers be kept?
+**Application question:** What do you want to be asked about first?
 
 **Problem ids:**
 - [prob-asked-twice-or-stale](#prob-asked-twice-or-stale) (Asked twice or answered stale)
@@ -121,7 +121,7 @@
 
 ### Metric for Record the latest interaction
 
-<!-- esoi-base: purpose=9a85a588 cascading_conditionals=4c72a453 formula=740fdc59 expiration=778674bf solution_ids=8b153c2e measuring_solution_ids=f9028ead cascading_conditionals_instruction=d76a83cb -->
+<!-- esoi-base: purpose=9a85a588 cascading_conditionals=4c72a453 formula=740fdc59 expiration=778674bf solution_ids=8b153c2e measuring_solution_ids=f9028ead parameters=cb6a7716 cascading_conditionals_instruction=d76a83cb -->
 
 **Metric id:** metric-latest-interaction · **Measures:** [record-the-latest-interaction](#record-the-latest-interaction)
 
@@ -149,6 +149,12 @@
 **Measuring solution ids:**
 - [measure-success-share](../../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share) (Measure the share of tries that turned out right)
 
+**Parameters:**
+
+- **Measure the share of tries that turned out right** ([measure-success-share](../../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share))
+  - **Question:** What counts as a try, and what makes one turn out right?
+  - **Answer:** Right outcome: an offered act is answered once and never offered again after the answer. Holder: code.
+
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Parameters, Command, Parent metric ids, Run policy ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Command, Parent metric ids, Run policy ids.
