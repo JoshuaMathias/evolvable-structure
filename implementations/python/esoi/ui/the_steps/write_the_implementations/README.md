@@ -10,7 +10,7 @@ Part of [Follow application steps](../README.md)
 
 **Approach:** Write the implementation planned for a solution and at least one alternative to compete with it on the same metric, using a simple one such as do nothing when there is no second idea.
 
-**Application question:** What is the planned way to do this, and what is at least one other way it should compete with?
+**Application question:** How large is the work, so how many alternatives should each solution have?
 
 **Out of scope:** Building, measuring or choosing between implementations.
 

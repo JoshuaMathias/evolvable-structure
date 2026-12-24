@@ -10,7 +10,7 @@ Part of [Pragmatic Understanding](../README.md)
 
 **Approach:** Propose the implementing intent of a matching solution as the home of a new solution, naming the problems and ideals that made it match.
 
-**Application question:** Which solution does the new solution belong beneath?
+**Application question:** Where may a new solution be placed?
 
 **Out of scope:** Ordering the candidates, which Solution consideration does, and moving solutions that already exist.
 

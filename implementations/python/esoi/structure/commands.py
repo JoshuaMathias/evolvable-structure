@@ -457,7 +457,7 @@ def intent_tree_problems(config) -> list:
     problems = [line for _, folder in intents.folders(config) for line in check_headers(folder, tpl, approved=config.approved_fields, metric_command=config.metric_command)]
     problems += check_specs(config.structure, tpl, overall=every, tables=tree, retired={"overall_solution_ids"}, scope="the intent tree",
                              operator_types=config.operator_types, approved=config.approved_fields, metric_command=config.metric_command,
-                             measure_ids={r.get("applied_id", "") for r in loaded.applied if r.get("kind") == "measure"})
+                             applied=loaded.applied)
     return problems
 
 
@@ -598,6 +598,11 @@ def run_admit(config, args: argparse.Namespace) -> int:
     from esoi.structure.intent_registry.interface import admit_run_cli
     return admit_run_cli(config, registry.load(config), args.solution, args.name, args.why, args.uses, args.artifact, args.changed,
                          say=lambda text: print(text, file=sys.stderr if text.startswith("esoi:") else sys.stdout))
+
+
+def run_apply(config, args: argparse.Namespace) -> int:
+    from esoi.structure.library_adoption import apply_in_project
+    return apply_in_project.run_cli(config, args)
 
 
 def run_new(config, args: argparse.Namespace) -> int:
@@ -800,6 +805,18 @@ admit | | take a newly found technology into the structure, or record a justifie
     --uses | action=append default=[] metavar=SOLUTION | a solution a composite arm is built over (repeatable)
     --artifact,--filepath | default= | where the implementation exists (a code file or `file::Symbol`, a document, a URL; `--filepath` is the old name), when it does
     --changed | default= | record a change to the specification (interface, merge, split, hierarchy) in the solution's knowledge
+apply | | apply solutions that exist to an intent: name one to see its application question and parameters, or give drafted one-liners to find what already does each (a dry run without --apply)
+    what | nargs=* | a solution (an id here, @library/id or @esoi/id) or one already applied, or the lines of a list, each in quotes
+    --to | required=True | the intent
+    --answer | default=None | the answer to the solution's application question, in the owner's words
+    --set | action=append default=[] metavar=NAME=VALUE | the value of a parameter (repeatable); {"from": "NAME"} passes down a parameter of the solution the intent carries out
+    --certainty | default= | how sure the person is: Open, Guessing, "Between a few", Leaning or Decided; alone, it confirms what is drafted
+    --drafts | default= | a file with the whole list, each line with the solution chosen for it (the lines with --json print it to fill in; - reads standard input)
+    --keep | default= | the drafted lines the owner wants: their ids joined by commas, or all
+    --cut | default= | the lines the owner doesn't want
+    --by | choices=person,ai default=person-or-ai | whose words these are (left out: an AI agent's when one runs the command, and then a draft until a person confirms it)
+    --json | action=store_true | as data
+    --apply | action=store_true | write it (a dry run without it)
 new | | create something new from one command
     what | choices=solution,implementation,metric |
     id | | the solution id (for `implementation` and `metric`: the solution it belongs to)

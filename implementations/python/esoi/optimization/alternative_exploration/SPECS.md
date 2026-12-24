@@ -39,7 +39,7 @@
 
 ### alternative-exploration
 
-<!-- esoi-base: name=40ce0302 approach=c61ffd3b purpose=aa0dfffc description=a2f57682 out_of_scope=e056fcd2 measures_of_success=8a960405 milestones=6616269a knowledge=1880c82d parameters=26b160d8 inputs=f9f968d9 outputs=7af073d1 effects=d2467104 usage_notes=914c74ab application_question=daf50465 problem_ids=15ff88ec ideal_ids=161e6357 metric_ids=50d2e734 implementations=eba57543 selected=fad6827e parent_problem_ids=aae851f8 authoritative_metric_id=50d2e734 milestones_sentence=8d96f6b5 -->
+<!-- esoi-base: name=40ce0302 approach=c61ffd3b purpose=aa0dfffc description=a2f57682 out_of_scope=e056fcd2 measures_of_success=8a960405 milestones=6616269a knowledge=1880c82d parameters=26b160d8 inputs=f9f968d9 outputs=7af073d1 effects=d2467104 usage_notes=914c74ab application_question=a9d7892e problem_ids=15ff88ec ideal_ids=161e6357 metric_ids=50d2e734 implementations=eba57543 selected=fad6827e parent_problem_ids=aae851f8 authoritative_metric_id=50d2e734 milestones_sentence=8d96f6b5 -->
 
 > Chosen now: [Perspectives Taken in Turn](#alternative-explorationperspectives-in-turn) (it is the one selected).
 
@@ -78,7 +78,7 @@
 
 **Usage notes:** `esoi admit SOLUTION NAME --why TEXT` registers an alternative as an idea of its solution, whichever way it was found.
 
-**Application question:** What do you want more alternatives for, and whose points of view should they come from?
+**Application question:** Whose points of view should alternatives come from, and how small may the likely gain of one more be before you stop?
 
 **Problem ids:**
 - [prob-alternatives-unconsidered](#prob-alternatives-unconsidered) (Narrow exploration)

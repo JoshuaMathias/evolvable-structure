@@ -10,8 +10,6 @@ Part of [Pragmatic Understanding](../README.md)
 
 **Approach:** Point whoever begins work, from the place where they begin (a folder, a file or a request), to the intent that work belongs to, what to read first in its specification, and the intents it relates to.
 
-**Application question:** Where are you beginning work, or what intent are you looking for?
-
 **Out of scope:** What an intent's specification says, and which of its specifications bear on a task; this solution only points to where understanding begins.
 
 - **Problems:**

@@ -36,7 +36,7 @@
 
 ### roll-back-a-change
 
-<!-- esoi-base: name=c8bbba3c approach=56b72dd5 purpose=897aa430 description=2f69e814 out_of_scope=6ae9361e measures_of_success=cab93bf5 milestones=cb7fecc9 parameters=489550d9 inputs=6f45f1ff outputs=f58a5adf effects=5d80b1d7 application_question=b73f010d problem_ids=9e320e59 ideal_ids=357834a0 metric_ids=2c3587a8 implementations=e0a38a68 authoritative_metric_id=2c3587a8 milestones_sentence=fc9aad68 -->
+<!-- esoi-base: name=c8bbba3c approach=56b72dd5 purpose=897aa430 description=2f69e814 out_of_scope=6ae9361e measures_of_success=cab93bf5 milestones=cb7fecc9 parameters=903ea500 inputs=93ad6287 outputs=f58a5adf effects=5d80b1d7 problem_ids=9e320e59 ideal_ids=357834a0 metric_ids=2c3587a8 implementations=e0a38a68 authoritative_metric_id=2c3587a8 milestones_sentence=fc9aad68 -->
 
 > Chosen now: [Recorded corrections history](#roll-back-a-changecorrections-history) (it is the one selected).
 
@@ -58,24 +58,15 @@
 - history-stepped
   - **Sentence:** History stepped.
 
-**Parameters:**
-- id
-- field
-- why
-- by
+**Parameters:** None.
 
-**Inputs:**
-- id
-- field
-- why
+**Inputs:** id, field, why, by (who rolls it back)
 
 **Outputs:**
 - restored (the earlier text)
 - record (who and why)
 
 **Effects:** Writes the earlier text through the same row writer as `esoi specs set`, and records why as knowledge on the intent.
-
-**Application question:** Which specification and field, and why back?
 
 **Problem ids:**
 - [prob-change-cannot-be-undone](#prob-change-cannot-be-undone) (Change cannot be undone)
@@ -93,7 +84,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Usage notes, Specializes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Usage notes, Application question, Specializes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 

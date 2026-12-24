@@ -10,7 +10,7 @@ Part of [Structure Tools](../README.md)
 
 **Approach:** Keep each specification once in a consistent form, connected in both directions to those it relates to and marked with who chose its words, so that what is stable, what is changeable and what comes next are read from one network.
 
-**Application question:** What is your intent, and where do you want its specifications kept?
+**Application question:** Where do you want your intent's specifications kept?
 
 **Out of scope:** What a specification says, and how well it says it; this solution holds specifications and their connections. It's also not a store of measured results.
 
@@ -55,7 +55,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Approach:** Check a pure Python expression against an allowlist, bind its named values, evaluate it, and return the result with the names it read.
 
-**Application question:** What must be true, and which named values does it read?
+**Application question:** How long may a condition take, how long may its text be, and what may it use?
 
 **Out of scope:** Where the values come from, caching, and what is done with the result.
 

@@ -6,15 +6,17 @@ that it has an id, an intent of this repository, a kind (``solution`` or ``measu
 pass-down names a parameter of the containing solution, and every required parameter is bound; that ``serves_*`` ids exist in the applying intent; that an
 answer exists only where the origin has an application question; and that the row copies no field the origin says (name, purpose, approach, problems, ideals ...).
 It reports too an id used twice, a column the file does not define, and a metric that names a measure row serving another solution than the one it measures.
+A required parameter without a value waits for its owner's answer (``esoi next`` asks), so it is to write and not wrong.
+It informs of a solution that asks an application question and has no parameters: the question chooses the values of parameters, once, and never asks for an input.
 An origin that cannot be read (a library not configured or not checked out) is informed, never failed, as S53 does. A waiver excuses one applied id.
 """
 from __future__ import annotations
 
 from typing import Dict, List
 
-from esoi.structure.intent_registry import intents
-from esoi.structure.intent_registry.tables import read_header
-from esoi.structure.library_adoption import applied
+from esoi.structure.intent_registry import intents, interface_items
+from esoi.structure.intent_registry.tables import read_header, stated
+from esoi.structure.library_adoption import applied, stated_values
 from esoi.structure.library_adoption.applied_repo import resolve_all
 from esoi.structure.library_adoption.resolve import Libraries
 from esoi.structure.structure_check.rules.base import Context, RuleGroup
@@ -24,7 +26,8 @@ SUMMARIES = {
            "(`@library/solution`, `@esoi/solution`, `@intent:intent/solution`) that resolves; each binding names a real parameter of the origin, a pass-down names a "
            "parameter of the containing solution and every required parameter is bound; its `serves_*` ids exist in the applying intent; it has an answer only if the origin has "
            "an application question; it copies no field the origin says; ids are unique, columns are the file's own, and a metric names only measure rows that serve "
-           "the solution it measures (waive as the applied id). An origin that cannot be read is informed, not failed.",
+           "the solution it measures (waive as the applied id). An origin that cannot be read is informed, not failed. "
+           "Advisory: a solution that asks an application question has parameters for the answer to choose (waive as the solution id).",
 }
 
 
@@ -46,7 +49,19 @@ def header_lines(ctx: Context) -> List[str]:
     return out
 
 
+def questions_without_parameters(ctx: Context) -> List[str]:
+    """A question a solution states itself although there is nothing for the answer to choose. One it inherits is its parent's to correct."""
+    out: List[str] = []
+    for row in ctx.registry.every_solution():
+        sid, asked = row.get("solution_id", ""), (stated(row).get("application_question") or "").strip()
+        if asked and asked.lower().rstrip(".") not in ("none", "n/a") and interface_items.parse(row.get("parameters", "")) == [] and not (row.get("adopts") or "").strip() and not ctx.waived("S70", sid):
+            out.append(f"S70 {sid}: it asks \"{' '.join(asked.split())}\" when it is applied, but it has no parameters for the answer to choose. Next: add the parameter the question chooses, or, if it asks for "
+                       "something given at each use, explain that among the inputs and empty the question")
+    return out
+
+
 def run(ctx: Context) -> List[str]:
+    ctx.advisory.extend(questions_without_parameters(ctx))
     if not ctx.registry.applied:
         return header_lines(ctx)
     found = header_lines(ctx)
@@ -59,7 +74,8 @@ def run(ctx: Context) -> List[str]:
         if ctx.waived("S70", key):
             continue
         intent_id = str(each.row.get("intent_id") or "")
-        problems = list(each.problems)
+        stated_there = stated_values.of_row(ctx.config.root, ctx.registry, each.row)      # a value the project states elsewhere is not missing here
+        problems = [p for p in each.problems if p not in {f"{applied.UNBOUND}{name!r}" for name in stated_there}]
         if intent_id and intent_id not in intents_by_id:
             problems.append(f"its intent {intent_id!r} is not an intent of this repository")
         if key and seen.get(key, 0) > 1:

@@ -63,7 +63,7 @@
 
 ### local-application-index
 
-<!-- esoi-base: name=8990fdba approach=e4840fa9 purpose=b1614836 description=e1e4b97d out_of_scope=513f9895 measures_of_success=6ab5d4e1 milestones=be849b54 knowledge=9a561310 parameters=903ea500 inputs=ce2cedc3 outputs=994c6c7c effects=979a4d99 usage_notes=d194a6dc application_question=01baf72a problem_ids=7b095c78 ideal_ids=62a48992 metric_ids=ba94b040 interface_name=4a2b9a1b implementations=e8d9d677 selected=e902e47e authoritative_metric_id=ba94b040 milestones_sentence=e7c6457b -->
+<!-- esoi-base: name=8990fdba approach=e4840fa9 purpose=b1614836 description=e1e4b97d out_of_scope=513f9895 measures_of_success=6ab5d4e1 milestones=be849b54 knowledge=9a561310 parameters=903ea500 inputs=ce2cedc3 outputs=994c6c7c effects=979a4d99 usage_notes=d194a6dc problem_ids=7b095c78 ideal_ids=62a48992 metric_ids=ba94b040 interface_name=4a2b9a1b implementations=e8d9d677 selected=e902e47e authoritative_metric_id=ba94b040 milestones_sentence=e7c6457b -->
 
 > Chosen now: [Index Kept by the Person](#local-application-indexlive_index) (it is the one selected and the metric determines it best, 10 of 10 cases).
 
@@ -102,8 +102,6 @@
 
 **Usage notes:** Use at the start of work, before anything is searched for.
 
-**Application question:** Where are you beginning work, or what intent are you looking for?
-
 **Problem ids:**
 - [prob-applied-structure-is-rediscovered](#prob-applied-structure-is-rediscovered) (Applied structure rediscovered)
 - [prob-duplicate-solution](../../SPECS.md#prob-duplicate-solution) (Duplicate solution)
@@ -127,7 +125,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Application question, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 

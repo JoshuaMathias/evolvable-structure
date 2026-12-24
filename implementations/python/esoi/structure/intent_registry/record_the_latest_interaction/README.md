@@ -10,7 +10,7 @@ Part of [intent_registry](../README.md)
 
 **Approach:** Record each act offered to a person key with the digest of the specifications it rests on; accept an answer by choice id only while that digest holds; close the act for everyone on the first authorized answer.
 
-**Application question:** Who is asking (a key you supply), and which of the offered acts are you answering?
+**Application question:** What should the questions offered to a person be about, and where should their answers be kept?
 
 **Out of scope:** The conversation, the words, and who the person is (the caller's); interpreting free text.
 

@@ -166,11 +166,11 @@
 
 ### measure-likelihood-calibration
 
-<!-- esoi-base: name=f479a0e5 approach=1be7ea91 purpose=225d3823 description=a276e4eb measures_of_success=7c4ab93d milestones=e643c3dd limitations=e8950b9b application_question=68b677ec specializes=585c7005 milestones_sentence=2274610b -->
+<!-- esoi-base: name=f479a0e5 approach=1be7ea91 purpose=225d3823 description=a276e4eb measures_of_success=7c4ab93d milestones=e643c3dd limitations=e8950b9b parameters=a916da1e application_question=68b677ec specializes=585c7005 milestones_sentence=2274610b -->
 
 > No implementation is selected yet.
 
-> Inherited, and not written here: knowledge, parameters from measure-by-perspective.
+> Inherited, and not written here: knowledge from measure-by-perspective.
 
 **Name:** Measure likelihood calibration
 
@@ -192,13 +192,15 @@
 
 **Limitations:** Depends on an outcome definition that itself reflects the role; outcomes arrive late and few, so early readings rest on priors.
 
+**Parameters:** outcome (what shows, later, that the solution fulfilled its role), outcome_count (how many outcomes are recorded beside the results), perspective (from which it is applied, written kind or kind:name; automated by default), holder (who applies it, ai, human or code, each optionally with a name; code by default)
+
 **Application question:** Which outcome shows, later, that the solution fulfilled its role, and how many outcomes are recorded beside the results?
 
 **Specializes:** measure-by-perspective
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
 
 ### outcome-observation
 

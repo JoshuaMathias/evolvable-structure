@@ -8,7 +8,7 @@
 
 ### public-evidence
 
-<!-- esoi-base: name=c511bd34 approach=63adc676 purpose=bd82f7b1 description=36e61c53 out_of_scope=bee21e82 measures_of_success=23df0232 milestones=409847af limitations=86e2227f knowledge=36db4faf parameters=f95170a1 inputs=e424956c outputs=f8fc539f effects=14dd1bae usage_notes=4a2a31fa application_question=1bbd65cc problem_ids=39e7585b ideal_ids=a3c5646b metric_ids=06a0ddb1 interface_name=1a6bd499 implementations=575a51ef selected=a20f6f94 authoritative_metric_id=06a0ddb1 ideal_ids_limitations=e4c305d0 milestones_sentence=506b47f8 -->
+<!-- esoi-base: name=c511bd34 approach=63adc676 purpose=bd82f7b1 description=36e61c53 out_of_scope=bee21e82 measures_of_success=23df0232 milestones=409847af limitations=86e2227f knowledge=36db4faf parameters=f95170a1 inputs=e424956c outputs=f8fc539f effects=14dd1bae usage_notes=4a2a31fa application_question=f1f3bcc8 problem_ids=39e7585b ideal_ids=a3c5646b metric_ids=06a0ddb1 interface_name=1a6bd499 implementations=575a51ef selected=a20f6f94 authoritative_metric_id=06a0ddb1 ideal_ids_limitations=e4c305d0 milestones_sentence=506b47f8 -->
 
 > Chosen now: [Grades by Visible Weights](#public-evidencegraded) (it is the one selected and the metric determines it best, 11 of 11 cases).
 
@@ -55,7 +55,7 @@
 
 **Usage notes:** Commands `esoi evidence list`, `grade` and `rank` read the kept entries (`esoi/evidence.csv` by default); see docs/how-to/use-public-evidence.md. The pooled implementation reports each candidate's pooled result with its interval and each source's weight. It also proposes an order for running candidates our cases have not yet measured: highest share of admitted items passed first, candidates with no outside result last.
 
-**Application question:** Which outside results report on your alternatives?
+**Application question:** Who outside measures the same work as your alternatives, and on what cases of yours can they be compared?
 
 **Problem ids:**
 - [prob-metrics-run-at-the-wrong-time](../SPECS.md#prob-metrics-run-at-the-wrong-time) (Measurement at the wrong time)

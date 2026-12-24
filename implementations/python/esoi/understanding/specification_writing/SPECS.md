@@ -576,13 +576,13 @@
 **Parameters:**
 
 - **Rate a field against its definition** ([measure-field-rating](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-field-rating))
-  - **Question:** Which field and which value do you want rated?
+  - **Question:** From which rating on is a field good enough?
   - **Answer:** Field definition: the template's question, parts and what it is not, for each field of each specification written, whatever its type.
 - **Measure the share of tries that turned out right** ([measure-success-share](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share))
   - **Question:** What counts as a try, and what makes one turn out right?
   - **Answer:** Right outcome: for problems, a problem that a person who knows the field accepts as true and not a strawman; for ideals, a critical problem opposed by an ideal or moved to the list of what will not be done, with its reason. Tries: the problems or critical problems of the set.
 - **Measure solution applicability** ([measure-solution-applicability](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-solution-applicability))
-  - **Question:** What job do you need done, and which existing solution might do it?
+  - **Question:** How many independent judges should say whether a solution could do the job?
   - **Answer:** Judges: one. Inputs: for each need of the intent, the purpose and the existing solutions found, and whether one was applied. Used for the solutions type only.
 - **Measure perspective coverage** ([measure-perspective-coverage](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-perspective-coverage))
   - **Question:** What is being measured, and which perspectives bear on it?

@@ -18,7 +18,7 @@ Part of [ESOI Standards](../README.md)
 
 **Approach:** Judge each decision through the interpretive framework, and name the assumptions the judgement rests on.
 
-**Application question:** What decision needs a judgement?
+**Application question:** Whose way of judging should decide here, if not ESOI's?
 
 **Out of scope:** Decisions the intent owner has already made.
 

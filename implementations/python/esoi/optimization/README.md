@@ -92,7 +92,7 @@ Each solution as a function call: inputs by position, parameters by name, output
 
 ```python
 alternative_ideas = alternative_exploration(solution_specification, implementations, known_results, perspectives=perspectives, stopping_gain=stopping_gain)
-before_work, after_work = keep_metric_record(work_request, intent_specification, kept_results, work_and_request=work_and_request, metric_reading_means=metric_reading_means, reading_time_limit=reading_time_limit)
+before_work, after_work = keep_metric_record(work_request, intent_specification, kept_results, metric_reading_means=metric_reading_means, reading_time_limit=reading_time_limit)
 next_focus, candidates, priority = understand_next_focus(recipient, intent, current_focus, situation, scope=scope)
 standings = leaderboard(kept_results, metric_tiers, idea_ratings, project_lead_requirement=project_lead_requirement, caller_sufficient_tier=caller_sufficient_tier)
 result, case_outcomes, passed_share, passed_range, balanced_score, held_out_passed_share, kind_shares, repeat_agreement, gate_failures = measurement_harness(cases, scorer, implementation, services, cases=cases, pass_rule=pass_rule, gates=gates, held_out_cases=held_out_cases, repeats=repeats, spend_limit=spend_limit, weights=weights, cost_budget=cost_budget, time_budget=time_budget, implementation=implementation)
@@ -101,7 +101,7 @@ promotion_outcome = promote_the_winner(determination, kept_results, specificatio
 measuring_solution, parameters = provide_measuring_solutions(measured_solution, metric=metric)
 may_proceed, reason_declined, stale_results, worth_renewing, continue, stop_reason, selection_confidence = when_metrics_are_run(current_state, kept_runs, others_measurements, sequential_stopping_inputs, tiers=tiers, expiry=expiry, run_limit=run_limit, spend_approver=spend_approver, measurement_policy=measurement_policy, spend_bound=spend_bound, interval_validity=interval_validity)
 parent_result, parent_passed_share, confirmed, confirmed_reason, rank_agreement = parent_confirmation(part_results, parent_results, parent_metric=parent_metric, setting=setting, leaders=leaders, extra_leaders=extra_leaders)
-rated_lower = discriminating_cases(metric_cases, worse_implementations, perspective=perspective, holder=holder)
+rated_lower = discriminating_cases(metric_cases, worse_implementations, likely_faults=likely_faults, perspective=perspective, holder=holder)
 case_answers, accepted_share, confusions = labelled_answer_check(implementation, labelled_cases=labelled_cases, accepted_answers=accepted_answers, parts=parts, part_assignment=part_assignment, seed=seed)
 case_preferences, win_share, order_agreement = pairwise_preference(cases, outputs, criterion=criterion, cases=cases, reader=reader, repeat_sample=repeat_sample)
 verdicts, tag_agreement, model_agreement_with_a_person = real_use_replay(implementation, requests, tags, request_store=request_store, tags=tags, tag_check=tag_check, request_state=request_state, reader=reader)
@@ -146,7 +146,7 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
 
 **Approach:** Seek alternatives systematically across diverse perspectives, specify each as an idea to be rated before it is built, and continue only while another alternative is likely to gain more than delaying the decision costs.
 
-**Application question:** What do you want more alternatives for, and whose points of view should they come from?
+**Application question:** Whose points of view should alternatives come from, and how small may the likely gain of one more be before you stop?
 
 **Out of scope:** Exploration for its own sake: an alternative that could not serve the solution's purpose is not sought, however novel, and neither is a further alternative once deciding is worth more than seeking.
 
@@ -171,7 +171,7 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
 
 **Approach:** Give each piece of work the next milestone of the solution it serves, read that solution's metric independently before and after the work, and keep both readings beside what the worker reports.
 
-**Application question:** What piece of work do you want done, and what result should it improve?
+**Application question:** How should the metric be read before and after the work, and how long may one reading take?
 
 **Out of scope:** The work itself, and the judgement of whether it was good; this solution gives direction and keeps what the metric showed. It's also not a new measurement of the implementation: a reading takes what can be known at once, and a metric that is costly to run stays unread until running it is worthwhile.
 
@@ -340,7 +340,7 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
 
 **Approach:** Hold every measuring solution in one hierarchy, and have each metric apply one with its own parameters instead of writing a measure of its own.
 
-**Application question:** Which measuring solution does the metric apply, and with which parameters?
+**Application question:** What metric needs a way of measuring?
 
 **Out of scope:** Deciding whether a measure is good, which belongs to the measures of the measuring solutions, and running a metric.
 
@@ -423,7 +423,7 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
 
 **Out of scope:** Whether a metric values what the intent owner values; a metric can tell worse from better and still reward the wrong thing. It's also not a source of alternatives: an implementation made worse on purpose is never considered for use.
 
-**Inherited:** limitations, parameters from measure-by-perspective
+**Inherited:** limitations from measure-by-perspective
 
 - **Problems:**
   - **[Metric measures a stand-in](SPECS.md#prob-metric-measures-a-stand-in):** A metric's result does not move with what its intent owner values, so an implementation can score higher without serving the owner better.
@@ -601,7 +601,7 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
 
 **Approach:** Decide each value from the evidence its metric names (the solution's priorities, the owner's pairwise comparisons or recorded outcomes) and from the evidence standard, and keep no weight, step or bar without a recorded reason.
 
-**Application question:** Does this metric write a level, a weight, a pass bar or a normalization without a recorded reason?
+**Application question:** How should a metric's weights be decided, and what else in it needs deciding?
 
 **Out of scope:** Whether a metric built from these values picks the better implementation.
 
@@ -658,7 +658,7 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
 
 **Approach:** Grade each reported result about an alternative by how far its source can be trusted and how nearly its conditions match ours, state the reason for each grade, and measure only what the graded evidence cannot settle.
 
-**Application question:** Which outside results report on your alternatives?
+**Application question:** Who outside measures the same work as your alternatives, and on what cases of yours can they be compared?
 
 **Out of scope:** Finding what others have published: this solution weighs evidence already gathered and seeks none. Where outside evidence and our own measurement disagree, the disagreement is reported and our own measurement decides.
 

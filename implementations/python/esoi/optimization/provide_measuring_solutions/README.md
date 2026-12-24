@@ -10,7 +10,7 @@ Part of [Pragmatic Optimization](../README.md)
 
 **Approach:** Hold every measuring solution in one hierarchy, and have each metric apply one with its own parameters instead of writing a measure of its own.
 
-**Application question:** Which measuring solution does the metric apply, and with which parameters?
+**Application question:** What metric needs a way of measuring?
 
 **Out of scope:** Deciding whether a measure is good, which belongs to the measures of the measuring solutions, and running a metric.
 

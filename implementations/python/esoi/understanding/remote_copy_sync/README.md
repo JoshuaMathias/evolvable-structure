@@ -10,7 +10,7 @@ Part of [Pragmatic Understanding](../README.md)
 
 **Approach:** Keep a copy of an intent's specification in the system where people already work, and bring each correction made there to the source of truth, and each change at the source to the copy, with no text lost.
 
-**Application question:** Where do people correct your intent's specification, and whose words should stand when both sides changed the same field?
+**Application question:** When both sides changed the same field, whose words should stand, and should removals carry across?
 
 **Out of scope:** Judging which of two conflicting corrections is right; a stated preference takes effect, and the other text is kept and shown for a person to judge. It's also not the connection to any particular system, which belongs to whoever uses that system.
 

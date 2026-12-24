@@ -33,6 +33,8 @@ from dataclasses import dataclass
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 
 from esoi.optimization.keep_metric_record.next_milestone import SPECIFICATION_TYPES, order as by_target
+from esoi.structure.library_adoption.applied import use_record_of
+from esoi.structure.library_adoption.apply_to_intent import KEEP, apply_to_intent
 
 REVISIT_AFTER_DAYS = 30      # an owner's own answer is not questioned sooner
 OLD_AFTER_DAYS = 90          # past this it is asked about whatever it says
@@ -458,13 +460,36 @@ def next_focus(value: Any) -> NextFocus:
     return NextFocus(priority, tuple(c for c in in_order(standing(found, priority, held)) if not held.kinds or c.kind in held.kinds), is_work_due(held))
 
 
+def in_use(config: Any, loaded: Any, intent_id: str) -> List[SolutionInUse]:
+    """The solutions an intent applies, with what is held for the application question (it leads) and for each parameter. An adopted one that nobody applied yet has no answer. Inputs are not here: they
+    come from the operator at each use."""
+    from esoi.structure.library_adoption.apply_in_project import Project
+    if not loaded.applied and not any((r.get("adopts") or "").strip() for r in loaded.every_solution()):
+        return []
+    project = Project(config, loaded)
+    found = project.applications(intent_id)
+    applied = {str(a.row["origin"]) for a in found}
+    unasked = [r for r in loaded.every_solution() if r.get("intent_id") == intent_id and (r.get("adopts") or "").strip() and r["adopts"].strip() not in applied]
+    found += [apply_to_intent(r["adopts"].strip(), intent_id, project.lookup, applied_id=r["solution_id"], **project.context(intent_id)) for r in unasked]
+    out = []
+    for one in (a for a in found if a.applied.read_through):
+        certain = use_record_of(one.row)["certainty"]
+        drafted = one.waits_for == KEEP or any(c.draft for c in one.choices if c.held)
+        words = one.answer or "; ".join(f"{c.name}: {c.shown()}" for c in one.choices if c.held)
+        asked = Input("application_question" if one.question else "parameters", one.question, Held(words, one.wanted and not drafted, certain) if words else None, leads=True, required=bool(one.open))
+        rest = [Input(c.name, c.description, Held(c.shown(), not c.draft, certain) if c.held else None, required=c.required) for c in one.choices]
+        out.append(SolutionInUse(str(one.row["applied_id"]), one.line, one.question, (asked, *rest), specified_here=False, carried_out=True, operator=one.said("operator")))
+    return out
+
+
 def of_project(config: Any, intent_id: str = "", now: str = "") -> Situation:
-    """The situation a project's own specifications describe: its intents (or one) with their types, solutions, metrics and milestones. Specifications hold no answers and no planned work."""
+    """The situation a project's own specifications describe: its intents (or one) with their types, solutions, metrics and milestones, and the solutions they
+    apply with what their owner answered. Specifications hold no planned work."""
     from esoi.structure.intent_registry import milestones, registry
     from esoi.structure.intent_registry.tables import inherited
     from esoi.structure.library_adoption.inheritance import BEST
     loaded = registry.load(config)
-    ids = list(dict.fromkeys(s.get("intent_id", "") for s in loaded.every_solution()))
+    ids = list(dict.fromkeys(s.get("intent_id", "") for s in (*loaded.every_solution(), *loaded.applied)))
     of = lambda rows, i: [r for r in rows if r.get("intent_id", "") == i]      # noqa: E731
     intents = []
     for i in [x for x in ids if not intent_id or x == intent_id]:
@@ -474,6 +499,7 @@ def of_project(config: Any, intent_id: str = "", now: str = "") -> Situation:
             reaches = tuple(Reach(m.key, m.sentence, m.target, m.met or m.archived, bool(m.metrics)) for m in milestones.of_row(row)[0] if own)
             solutions.append(SolutionInUse(row.get("solution_id", ""), row.get("name", ""), row.get("application_question", ""), milestones=reaches, has_metric=bool(row.get("metric_ids")),
                                            has_last_milestone=bool(reaches) or not own, carried_out=bool(row.get("implementations") or row.get(BEST)), operator=row.get("operator", "")))
+        solutions += in_use(config, loaded, i)
         held = {"problems": loaded.problems, "ideals": loaded.ideals, "solutions": solutions}
         intents.append(IntentHeld(i, i, tuple(t for t, _ in SPECIFICATION_TYPES if not (held[t] if t == "solutions" else of(held[t], i))), tuple(solutions)))
     return Situation(tuple(intents), now=now)
@@ -490,8 +516,13 @@ def run_cli(config: Any, intent_id: str = "", as_json: bool = False, say: Any = 
     if as_json:
         say(json.dumps(dataclasses.asdict(found), indent=1, ensure_ascii=False))
         return 0
+    asked = {(i.intent_id, s.solution_id): s for i in held.intents for s in i.solutions if s.inputs}
     say(f"Next priority: {found.priority.text or found.priority.milestone} ({found.priority.solution_id})" if found.priority else "Next priority: none, no milestone is unmet")
     for c in found.candidates:
         what = f"{c.lack.replace('_', ' ')} missing" if c.kind == SPECIFY else c.kind.replace("_", " ")
+        one = asked.get((c.intent_id, c.solution_id)) if c.kind in OWNER_ASKED else None
+        if one:      # its owner is asked the application question: their words first, the solution's name behind them
+            say(f"- {what}: {one.name}" + (f". {one.question}" if one.question else "") + f" (`esoi apply {c.solution_id} --to {c.intent_id}`; {c.needed.replace('_', ' ')})")
+            continue
         say(f"- {what}: {c.solution_id or c.intent_id} (apply {c.applies}; {c.needed.replace('_', ' ')}, step {c.step})" + (f"; normally done by {operators.in_words(c.operator, config.operator_types)}" if c.operator else ""))
     return 0

@@ -62,7 +62,7 @@
 
 ### spec-search
 
-<!-- esoi-base: name=d49afa6f approach=b80a9a60 purpose=32b4bdc0 description=b4a396bc out_of_scope=a6f30068 measures_of_success=8df78740 milestones=f2cf8ef5 knowledge=e6d222e1 parameters=961a60ce inputs=5f1371a7 outputs=ead4fde8 effects=903ea500 usage_notes=7a1b9715 application_question=54cf16a2 problem_ids=ddd843de ideal_ids=bb10f9da metric_ids=19500e18 interface_name=24193290 implementations=969b3a17 selected=969b3a17 authoritative_metric_id=19500e18 milestones_sentence=582a6dd6 -->
+<!-- esoi-base: name=d49afa6f approach=b80a9a60 purpose=32b4bdc0 description=b4a396bc out_of_scope=a6f30068 measures_of_success=8df78740 milestones=f2cf8ef5 knowledge=e6d222e1 parameters=961a60ce inputs=5f1371a7 outputs=ead4fde8 effects=903ea500 usage_notes=7a1b9715 application_question=38105372 problem_ids=ddd843de ideal_ids=bb10f9da metric_ids=19500e18 interface_name=24193290 implementations=969b3a17 selected=969b3a17 authoritative_metric_id=19500e18 milestones_sentence=582a6dd6 -->
 
 > Chosen now: [Staged Search with a Confidence Gate](#spec-searchlexical-vector-gated) (it is the one selected and it leads the metric, 6 of 6 cases).
 
@@ -102,7 +102,7 @@
 
 **Usage notes:** Use at the start of a task, and again when the task changes. For a change of files, change_selection.select answers with no model.
 
-**Application question:** What task are you beginning, and how many of the specifications that bear on it do you want to read?
+**Application question:** How many specifications do you want to read for a task, and should what they connect to come along?
 
 **Problem ids:**
 - [prob-intent-specs-not-found-for-new-input](#prob-intent-specs-not-found-for-new-input) (Relevant specifications not found)

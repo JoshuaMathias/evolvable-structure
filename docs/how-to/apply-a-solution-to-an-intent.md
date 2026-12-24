@@ -2,6 +2,54 @@
 
 An intent that needs what a solution already does applies it instead of writing it again. The intent keeps one row per use in `applied_solutions.csv`, beside its `solutions.csv`. The row says only what is the intent's own; the solution's name, purpose, approach, interface, problems and ideals are read from where the solution lives.
 
+## One solution
+
+`esoi apply SOLUTION --to INTENT` shows what the solution is for, its application question, and each parameter with what it decides, its default and the choices it lists. The question is asked once, when the solution is added to the intent, of the end user or the intent's owner. The solution's inputs are explained there and never asked: they come from whoever carries it out, each time.
+
+```
+$ esoi apply measure-daily-streak --to sleep-well
+Measure days done in a row, for sleep-well
+What it is for: Ensures a person can see how many days in a row they have done a daily practice.
+Asked once, of whoever decides what sleep-well needs: What must happen for a day to count as done, and are there days that should not break the run?
+The answer chooses (give a value with --set NAME=VALUE, say it in words with --answer, or both):
+- done_definition: what makes a day count as done. Now: not answered yet
+- rest_days: days that do not break the run, such as days the practice is not expected; optional, none by default. Now: none
+Given at each use, by whoever carries it out, not now: days (each with whether the practice was done)
+
+$ esoi apply measure-daily-streak --to sleep-well --set "done_definition=in bed by eleven" --certainty Decided --by person --apply
+```
+
+- **Values are a complete answer.** `--set NAME=VALUE` for each parameter, `--answer "WORDS"`, or both. ESOI reads no words: whoever runs the command, usually an AI, turns them into values. A required parameter that no value was found for stays open, and only that one is asked for.
+- **What an AI gives is a draft** (`--by ai`): it goes on with the work, and the intent's owner can confirm or change it. A draft never replaces what a person said. A solution that only an AI or an automation carries out is the AI's to settle, so nobody is stopped for it.
+- **What the project states already is read from there**: the `parameters` of a metric that uses the solution, and the defaults of the function of a named implementation. It is shown with where it is stated, and neither asked nor written again.
+- A solution without parameters asks nothing. One that specializes another inherits its question and parameters.
+- Without `--apply` nothing is written.
+
+## The whole list of an intent
+
+This is how Brainstorm specifications (`brainstorm-specifications`) is carried out for solutions: what exists is applied, and only the rest is new. An intent's solutions are drafted at once, one line each in the owner's words. The line is the answer to the application question of the solution it applies, so the same solution can serve several lines.
+
+1. `esoi apply --to INTENT "LINE" "LINE"` gives, for each line, the solutions that may do it already, with their questions and parameters. Add `--json` for a list to fill in.
+2. Fill in, for each line, `solution` and `values`; or `new`, a solution written so that others can use it too. What is true only here is a value or an input, never part of a name.
+
+   ```json
+   [{"answer": "Sell what is left after five at half price",
+     "new": {"name": "Lower a price near its end", "purpose": "Sell what would otherwise be lost.",
+             "application_question": "What gets cheaper, from when, and how much?",
+             "parameters": "goods (what gets cheaper), start (from when), reduction (how much)", "inputs": "left_over (what is left)"},
+     "values": {"goods": "bread", "start": "five in the afternoon", "reduction": "half"}},
+    {"solution": "lower-a-price-near-its-end", "values": {"goods": "cakes", "start": "the last hour"}}]
+   ```
+
+3. `esoi apply --to INTENT --drafts FILE --apply` writes the rows and the new solutions as a draft, each line marked `applied` or `new`.
+4. `esoi next INTENT` asks the owner which to keep, then, one solution at a time, for what is still open, with the drafted values as suggestions. When nothing is open, it says what to carry out and what each needs at that time.
+
+A parameter that several lines leave open is asked once: when the solution that contains the intent has a parameter of that name, it is passed down from there.
+
+## How it is shown
+
+The one-liner of an applied solution is the first line or sentence of its answer, with the solution's name behind it: "Sleep enough on work nights (Keep a daily habit)". The rest of a longer answer is on the intent's page. With values and no words it is a sentence made when it is shown, and never stored: "Use cakes as the goods and the last hour as the start". It holds up to three values that differ from their defaults. With neither, it is the solution's own approach, and an open question is said to be open. Pages, `esoi next`, search and the tracker all follow this.
+
 ## The row
 
 | Column | Meaning |
@@ -20,9 +68,9 @@ A metric may name a `measure` row in its `measuring_solution_ids`.
 
 ## Check it
 
-`esoi check` reports rule S70: the origin resolves, a pinned version exists, each binding names a real item of the origin's interface, a pass-down names a parameter of the containing solution, every required parameter is bound (a parameter whose description says optional or default is not required), `serves_*` ids exist in the intent, an answer exists only where the origin has an application question, a person's answer has a certainty on the scale, and the row copies nothing the origin says. An origin that cannot be read is informed, not failed.
+`esoi check` reports rule S70: the origin resolves, a pinned version exists, each binding names a real item of the origin's interface, a pass-down names a parameter of the containing solution, every required parameter has a value (a parameter whose description says optional or default is not required; one still open is to write, not a failure), `serves_*` ids exist in the intent, an answer exists only where the origin has an application question, a person's answer has a certainty on the scale, and the row copies nothing the origin says. An origin that cannot be read is informed, not failed. It also advises when a solution asks an application question and has no parameters for the answer to choose.
 
-The intent's page shows each applied solution in its code view as a call of its origin.
+The intent's page lists what it applies, and shows each in its code view as a call of its origin.
 
 ## From code, with plain dicts
 
@@ -32,6 +80,17 @@ import esoi
 lookup = esoi.apply_solution_lookups(my_library_lookup, esoi.esoi_solution_lookup)
 applied = esoi.apply_solution(row, lookup, scope=esoi.ApplyIntentScope(problem_ids, ideal_ids, solution_ids), containing_parameters=["abilities"])
 applied.ok, applied.problems, applied.read_through, applied.update_available
+```
+
+The same functions as `esoi apply`, on plain data and without files:
+
+```python
+one = esoi.apply_solution_to_intent("@lib/keep-a-daily-habit", "sleep-well", lookup)      # one.question, one.choices, one.open, one.inputs
+one = esoi.apply_solution_to_intent("@lib/keep-a-daily-habit", "sleep-well", lookup, held=one.row, values={"habit": "walk"}, certainty="Decided")
+one.row, one.line, one.waits_for, one.problems                                              # keep the row; waits_for is "keep", "answer" or ""
+
+found = esoi.apply_solution_candidates(lines, {origin: solution_row})                       # for each line, what may do it already
+drafted = esoi.apply_solution_set(items, "sleep-well", lookup)                              # drafted.applications, .new_solutions, .problems, .notes
 ```
 
 A lookup is a function `lookup(origin, version) -> row or None` returning the origin solution's columns (it may raise `esoi.ApplyOriginError`). `esoi.SolutionDictLookup(libraries={...}, intents={...}, versions={...})` builds one from dicts, and `esoi.esoi_solution_lookup` answers `@esoi/<solution>` from the package. `esoi.apply_solution_code(list_of_applied)` returns the code view lines.

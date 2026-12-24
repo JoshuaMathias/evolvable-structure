@@ -8,17 +8,17 @@
 
 ### apply-solution
 
-<!-- esoi-base: name=23a505c9 approach=9ebc75c4 purpose=98bda3ea description=6ec8311b out_of_scope=9af9b1c0 measures_of_success=caba458b milestones=90ac1b90 inputs=cd73139d outputs=6bfd9e2e usage_notes=685d1b01 application_question=bb1bcc59 problem_ids=8e2ffc27 ideal_ids=6170bc12 metric_ids=d408b402 interface_name=d301a8d0 implementations=55791829 selected=3e2a3193 authoritative_metric_id=d408b402 milestones_sentence=1a0364c3 -->
+<!-- esoi-base: name=23a505c9 approach=ba8a6099 purpose=98bda3ea description=d3a71c59 out_of_scope=9af9b1c0 measures_of_success=caba458b milestones=90ac1b90 inputs=476362d8 outputs=6bfd9e2e usage_notes=841637d2 problem_ids=8e2ffc27 ideal_ids=6170bc12 metric_ids=d408b402 interface_name=d301a8d0 implementations=55791829 selected=3e2a3193 authoritative_metric_id=d408b402 milestones_sentence=1a0364c3 -->
 
 > Chosen now: [Applied Row Read Through to Its Origin](#apply-solutionapplied-row) (it is the one selected).
 
 **Name:** Apply a solution to an intent
 
-**Approach:** Answer the solution's application question for the intent, and record the solution among the intent's solutions with those parameter values and its origin.
+**Approach:** Present the solution's application question and parameters once, when it is added to the intent, and keep the answer, the values it chooses and the solution's origin.
 
 **Purpose:** Let an intent use a solution that already exists, in its own terms, instead of writing a new one.
 
-**Description:** Applying keeps one definition of a solution that serves many intents, so an improvement to its implementations reaches all of them. The applying intent states only its parameter values, and its coherence describes the reused solution's role like any other. When a more reusable solution appears later, it can take over a solution's role in an intent through parameters.
+**Description:** Applying keeps one definition of a solution that serves many intents, so an improvement to its implementations reaches all of them. The applying intent states only its parameter values, and its coherence describes the reused solution's role like any other. When a more reusable solution appears later, it can take over a solution's role in an intent through parameters. The answer to its application question becomes the one-liner of the solution in that intent, so an intent reads in its owner's words, and the same solution can be applied several times in it. A whole intent can be drafted this way: one line for each thing it needs, each matched to a solution that exists, to a near one it specializes, or to a new one written so that others can use it too.
 
 **Out of scope:** Deciding whether the solution applies.
 
@@ -28,13 +28,11 @@
 - real-intent-applies [metric=metric-apply-solution@tier-3]
   - **Sentence:** Tier 3 on one real intent of an adopting application: the intent owner rates an applied solution as serving the intent as well as one written for it.
 
-**Inputs:** solution (the solution to apply), intent (the intent applying it), answer (the answer to its application question, from the intent owner or drafted by AI from the intent's specification)
+**Inputs:** solution (the solution to apply, or a set of drafted lines with the solution of each), intent (the intent applying it), answer (the answer to its application question, from the intent owner or drafted by AI from the intent's specification, with the parameter values it chooses)
 
 **Outputs:** applied_solution (the solution as one of the intent's solutions, with its parameter values and origin)
 
-**Usage notes:** Decide first whether a solution applies, with Find an applicable solution; then apply it here.
-
-**Application question:** Which solution should this intent use, and how does it answer that solution's question?
+**Usage notes:** Decide first whether a solution applies, with Find an applicable solution; then apply it here. It asks no question of its own: it presents the application question of the solution being applied, once, when that solution is added to an intent. Only a required parameter that is still open is asked for, and its inputs are asked for at each use, never here. When building an intent, draft all the lines at once in the owner's words, let the owner keep, cut, reword or add, and ask for parameters one solution at a time, for the one that comes next. What several of them need is asked once, at the solution that contains the intent. What belongs to one person or case is a parameter value or an input, never part of a solution's name. What is learned later changes a value, the implementation or the solution's knowledge; nothing keeps a diary.
 
 **Problem ids:**
 - [prob-duplicate-solution](../../SPECS.md#prob-duplicate-solution) (Duplicate solution)
@@ -58,17 +56,17 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Parameters, Effects, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Parameters, Effects, Application question, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
 ### apply-solution:applied-row
 
-<!-- esoi-base: name=0a9b8c9f description=bf8b7e53 advantages=15c7cb2e disadvantages=ffbbbf25 artifacts=7f8f1476 solution_id=8f928627 uses_solution_ids=06474cab -->
+<!-- esoi-base: name=0a9b8c9f description=cbfb27ae advantages=15c7cb2e disadvantages=ffbbbf25 artifacts=552dddde solution_id=8f928627 uses_solution_ids=06474cab -->
 
 **Name:** Applied Row Read Through to Its Origin
 
-**Description:** The intent keeps one row for each solution it applies. The row names the solution it uses (its origin) and the version policy, and holds the parameter values the intent binds, its answer to the solution's application question and the problems and ideals of its own that the use serves. Everything the solution itself says is read from the origin each time, so an improvement to the origin reaches every intent that applies it. The structure check (rule S70) reports an origin that does not resolve, a binding that names nothing in the solution's interface, a required parameter left unbound and any text copied from the origin.
+**Description:** The intent keeps one row for each solution it applies. The row names the solution it uses (its origin) and the version policy, and holds the parameter values the intent binds, its answer to the solution's application question and the problems and ideals of its own that the use serves. Everything the solution itself says is read from the origin each time, so an improvement to the origin reaches every intent that applies it. The structure check (rule S70) reports an origin that does not resolve, a binding that names nothing in the solution's interface, a required parameter left unbound and any text copied from the origin. `esoi apply` shows the solution's question and parameters, takes an answer or an AI's draft, or a whole drafted set, and writes the rows after a preview. A draft has no certainty until the intent's owner keeps it. No model is called: whoever drafts says which values the words choose.
 
 **Advantages:** Because only the intent's own values are kept, one definition serves many intents and an improvement reaches all of them. Because the origin is read each time, a copy cannot drift from it.
 
@@ -78,6 +76,9 @@
 - [implementations/python/esoi/understanding/apply_solution/interface.py::AppliedRow](interface.py) | the arm that reads each applied row through to its origin
 - [implementations/python/esoi/structure/library_adoption/applied.py::apply_solution](../../structure/library_adoption/applied.py) | the row, its origin read through a lookup and its bindings checked
 - [implementations/python/esoi/structure/library_adoption/applied_repo.py](../../structure/library_adoption/applied_repo.py) | a repository's lookup and scopes
+- [implementations/python/esoi/structure/library_adoption/apply_to_intent.py](../../structure/library_adoption/apply_to_intent.py) | the question and choices presented, an answer or a drafted set turned into rows
+- [implementations/python/esoi/structure/library_adoption/apply_in_project.py](../../structure/library_adoption/apply_in_project.py) | the same for a project: `esoi apply` and what `esoi next` asks
+- [implementations/python/esoi/structure/library_adoption/stated_values.py](../../structure/library_adoption/stated_values.py) | values the project states already, read from its metrics and its code
 - [implementations/python/esoi/structure/structure_check/rules/applied_rules.py](../../structure/structure_check/rules/applied_rules.py) | rule S70
 
 **Solution id:** [apply-solution](#apply-solution) (Apply a solution to an intent)

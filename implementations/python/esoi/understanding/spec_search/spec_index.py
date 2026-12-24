@@ -65,12 +65,18 @@ def digest_of(row: Dict[str, str]) -> str:
     return hashlib.sha256(json.dumps(row, sort_keys=True).encode("utf-8")).hexdigest()[:12]
 
 
+def solutions_of(config: Config, loaded: registry_module.Registry) -> List[Dict[str, str]]:
+    """Every solution, and every use of one that an intent applies, called by its one-liner there."""
+    from esoi.structure.library_adoption.apply_in_project import as_solutions
+    return [*loaded.every_solution(), *as_solutions(config, loaded)]
+
+
 def raw_entries(config: Config) -> List[Dict[str, Any]]:
     """One entry per specification of every intent, in tree order, each with its source row."""
     loaded = registry_module.load(config)
     return raw_entries_from([dict(i.row, intent_id=i.intent_id) for i in intents.discover(config)], {
         "problem": loaded.problems, "ideal": loaded.ideals, "implementation": loaded.implementations,
-        "metric": loaded.metrics, "solution": loaded.every_solution()})
+        "metric": loaded.metrics, "solution": solutions_of(config, loaded)})
 
 
 def raw_entries_from(intent_rows: List[Dict[str, str]], rows_by_kind: Dict[str, List[Dict[str, str]]]) -> List[Dict[str, Any]]:
@@ -277,7 +283,7 @@ def full_row(config: Config, entry: Dict[str, Any]) -> Dict[str, str]:
         found = [i.row for i in intents.discover(config) if i.intent_id == entry["id"]]
         return found[0] if found else {}
     rows = {"problem": loaded.problems, "ideal": loaded.ideals, "implementation": loaded.implementations,
-            "metric": loaded.metrics, "solution": loaded.every_solution()}[entry["kind"]]
+            "metric": loaded.metrics, "solution": solutions_of(config, loaded)}[entry["kind"]]
     return next((r for r in rows if r.get(KINDS[entry["kind"]], "").strip() == entry["id"]), {})
 
 

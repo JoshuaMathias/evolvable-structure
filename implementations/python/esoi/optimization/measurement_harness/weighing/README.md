@@ -10,7 +10,7 @@ Part of [Measure implementations on real cases](../README.md)
 
 **Approach:** Decide each value from the evidence its metric names (the solution's priorities, the owner's pairwise comparisons or recorded outcomes) and from the evidence standard, and keep no weight, step or bar without a recorded reason.
 
-**Application question:** Does this metric write a level, a weight, a pass bar or a normalization without a recorded reason?
+**Application question:** How should a metric's weights be decided, and what else in it needs deciding?
 
 **Out of scope:** Whether a metric built from these values picks the better implementation.
 

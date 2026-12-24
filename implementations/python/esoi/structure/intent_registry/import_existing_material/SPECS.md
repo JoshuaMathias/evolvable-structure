@@ -8,7 +8,7 @@
 
 ### import-existing-material
 
-<!-- esoi-base: name=731ae7fd approach=9102681d purpose=31bb4503 description=83e81c97 out_of_scope=35efb41f measures_of_success=f4e9df29 milestones=34e2e9ad parameters=937cbfe0 inputs=d5e82ac2 outputs=583c4550 effects=588f34b6 application_question=f5859ac5 problem_ids=85ff9960 ideal_ids=82e33341 metric_ids=81dcf83a implementations=6312ebba authoritative_metric_id=81dcf83a milestones_sentence=abab0063 -->
+<!-- esoi-base: name=731ae7fd approach=9102681d purpose=31bb4503 description=83e81c97 out_of_scope=35efb41f measures_of_success=f4e9df29 milestones=34e2e9ad parameters=903ea500 inputs=d5e82ac2 outputs=583c4550 effects=588f34b6 problem_ids=85ff9960 ideal_ids=82e33341 metric_ids=81dcf83a implementations=6312ebba authoritative_metric_id=81dcf83a milestones_sentence=abab0063 -->
 
 > Chosen now: [Paragraphs as knowledge](#import-existing-materialparagraphs-as-knowledge) (it is the one selected).
 
@@ -30,9 +30,7 @@
 - material-used
   - **Sentence:** Material used.
 
-**Parameters:**
-- intent
-- source (a document)
+**Parameters:** None.
 
 **Inputs:**
 - intent
@@ -41,8 +39,6 @@
 **Outputs:** material (knowledge with its source on the intent)
 
 **Effects:** Writes knowledge items on the intent; nothing else.
-
-**Application question:** Which document, for which intent?
 
 **Problem ids:**
 - [prob-existing-material-retyped](../../SPECS.md#prob-existing-material-retyped) (Existing material retyped)
@@ -61,11 +57,11 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Usage notes, Specializes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Usage notes, Application question, Specializes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ### retrofit-an-existing-project
 
-<!-- esoi-base: name=bc2cd0d6 approach=aa458c68 purpose=0a7b3424 description=53777011 out_of_scope=de0ae63c measures_of_success=1a7c30ee milestones=a2ca2ac8 parameters=255f88cc inputs=4b934cad outputs=aa6d43ce effects=6cba7665 application_question=3cd1c839 problem_ids=85ff9960 ideal_ids=82e33341 metric_ids=9e264fb7 implementations=e6322d89 authoritative_metric_id=9e264fb7 milestones_sentence=29de742d -->
+<!-- esoi-base: name=bc2cd0d6 approach=aa458c68 purpose=0a7b3424 description=53777011 out_of_scope=de0ae63c measures_of_success=1a7c30ee milestones=a2ca2ac8 parameters=903ea500 inputs=4b934cad outputs=aa6d43ce effects=6cba7665 problem_ids=85ff9960 ideal_ids=82e33341 metric_ids=9e264fb7 implementations=e6322d89 authoritative_metric_id=9e264fb7 milestones_sentence=29de742d -->
 
 > Chosen now: [One component per folder](#retrofit-an-existing-projectone-component-per-folder) (it is the one selected).
 
@@ -87,9 +83,7 @@
 - roles-filled
   - **Sentence:** Roles filled.
 
-**Parameters:**
-- path
-- intent (an existing intent to record the source on)
+**Parameters:** None.
 
 **Inputs:**
 - path
@@ -100,8 +94,6 @@
 - configuration (clean, no example)
 
 **Effects:** Writes esoi.toml, esoi/intent.csv (header only) and components.csv rows where missing, and a source item as knowledge when an intent is named.
-
-**Application question:** Which project, already built?
 
 **Problem ids:**
 - [prob-existing-material-retyped](../../SPECS.md#prob-existing-material-retyped) (Existing material retyped)
@@ -120,7 +112,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Usage notes, Specializes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Usage notes, Application question, Specializes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 

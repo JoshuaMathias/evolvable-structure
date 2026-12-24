@@ -68,7 +68,7 @@ Each solution as a function call: inputs by position, parameters by name, output
 
 ```python
 specification_network = intent_registry(intent, specifications, specification_location=specification_location)
-result, names_read, findings = evaluate_a_condition(expression, values, ...)
+result, names_read, findings = evaluate_a_condition(expression, values, time_limit=time_limit, size_limit=size_limit, allowlist=allowlist)
 unresolved_references, root_descriptions = library_adoption(adopting_solutions, library_specifications, libraries=libraries, library_locations=library_locations)
 part_ownership, solution_parts = ownership_map(parts, groups, built_parts=built_parts)
 evolvable_approach = provide_evolvable_approaches(material, solution=solution)
@@ -76,15 +76,15 @@ shared_copies, installed_copy = skill_distribution(author_guidance, maintenance_
 cost_returned, unreturning_elements = structure_budget(elements, change_costs, prevented_mistakes)
 departures = structure_check(intent, rules=rules, rule_settings=rule_settings)
 quality_number, quality_scores, flagged_qualities, worst_places = structure_quality(built_work, specifications, tests, change_history, structure=structure, history_read=history_read, tightened_limits=tightened_limits)
-material = import_existing_material(intent, source, intent=intent, source=source)
-components, configuration = retrofit_an_existing_project(path, intent, path=path, intent=intent)
+material = import_existing_material(intent, source)
+components, configuration = retrofit_an_existing_project(path, intent)
 chosen, arm = interpret_a_request(person, text, candidates, classifier=classifier, paid_ok=paid_ok)
-sheet, correction = label_cases(component, case, value, component=component, case=case, field=field, value=value, why=why, by=by)
-archived, links = retire_a_specification(id, into, why, id=id, into=into, why=why)
-selected, record = override_a_selection(solution, implementation, why, solution=solution, implementation=implementation, why=why)
+sheet, correction = label_cases(component, case, field, value, why, by)
+archived, links = retire_a_specification(id, into, why)
+selected, record = override_a_selection(solution, implementation, why)
 record, answer = record_the_latest_interaction(person, act, choice, focus=focus, store=store)
-dependents, review = review_the_impact_of_a_change(change, why, change=change, why=why)
-restored, record = roll_back_a_change(id, field, why, id=id, field=field, why=why, by=by)
+dependents, review = review_the_impact_of_a_change(change, why)
+restored, record = roll_back_a_change(id, field, why, by)
 unspecified_facts, written_specifications = specify_from_code(built_work, specifications, specification_location=specification_location)
 field_lists, mismatch_report = template_sync(templates, template_location=template_location)
 ```
@@ -126,7 +126,7 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
 
 **Approach:** Keep each specification once in a consistent form, connected in both directions to those it relates to and marked with who chose its words, so that what is stable, what is changeable and what comes next are read from one network.
 
-**Application question:** What is your intent, and where do you want its specifications kept?
+**Application question:** Where do you want your intent's specifications kept?
 
 **Out of scope:** What a specification says, and how well it says it; this solution holds specifications and their connections. It's also not a store of measured results.
 
@@ -160,7 +160,7 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
 
 **Approach:** Check a pure Python expression against an allowlist, bind its named values, evaluate it, and return the result with the names it read.
 
-**Application question:** What must be true, and which named values does it read?
+**Application question:** How long may a condition take, how long may its text be, and what may it use?
 
 **Out of scope:** Where the values come from, caching, and what is done with the result.
 
@@ -213,7 +213,7 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
 
 **Approach:** Tie each part of what is built to the solutions it serves, so that every part is traced to a problem and an ideal.
 
-**Application question:** What counts as built in your work, and what solutions does each part of it serve?
+**Application question:** What counts as built in your work?
 
 **Out of scope:** What a part does, or how well; this solution says only what the part is for. It's also not the decision to remove a part that serves no solution, which stays with the intent owner.
 
@@ -241,7 +241,7 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
 
 **Approach:** Hold each approach to staying changeable once, as a solution that implementations apply, and show which solutions have an implementation that applies one and which do not.
 
-**Application question:** What is the solution made of, and what would break for those who depend on it if its implementation changed tomorrow?
+**Application question:** What must stay free to change?
 
 **Out of scope:** Requiring a solution to name an approach, and measuring how much of its benefit a structure keeps through a change, which Measure evolvability does.
 
@@ -292,8 +292,6 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
 
 **Approach:** Admit each element of structure with the mistake or opportunity that justifies it, weigh what the structure costs each change against what it prevents or opens up, and remove what no longer returns its cost.
 
-**Application question:** What elements of your structure do you want weighed, and what has each cost and prevented?
-
 **Out of scope:** The worth of what a structure holds; only the structure's own cost and return are weighed. It's also not a ceiling: where more structure returns its cost, more is admitted.
 
 - **Problems:**
@@ -318,7 +316,7 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
 
 **Approach:** Verify every rule of the structure on each change and report each departure with its place and next action, flagging any accepted exception that no longer applies.
 
-**Application question:** What intent should be checked, and what rules should its structure keep?
+**Application question:** What rules should your structure keep?
 
 **Out of scope:** Whether a rule deserves to exist. It's also not the mending of what it reports; it gives whoever mends direction.
 
@@ -388,8 +386,6 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
 
 **Approach:** Divide the document by its structure (blank lines, list marks, table rows, headings), split a long paragraph only where a sentence ends, keep each item whole as knowledge on the intent with its source, and write no specification.
 
-**Application question:** Which document, for which intent?
-
 **Out of scope:** Proposing problems, ideals or solutions from the material (a model or the owner), and importing code (retrofit).
 
 - **Problems:**
@@ -412,8 +408,6 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
 **Purpose:** Give a project that is already built the minimum structure to start applying ESOI, without guessing what its parts are for.
 
 **Approach:** Write only what is missing: a clean configuration, an empty intent file and one component per top-level folder with its path and no role, and say what the owner and a model must supply.
-
-**Application question:** Which project, already built?
 
 **Out of scope:** In-depth retrofit: what the code is for and which solution each part serves.
 
@@ -438,7 +432,7 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
 
 **Approach:** Give the text and the candidates to the caller's classifier, accept only an answer that names a candidate, and otherwise ask one question whose choices are exact commands.
 
-**Application question:** Which of these do you mean?
+**Application question:** What, if anything, should match a person's words to the choices, and may it cost money?
 
 **Out of scope:** Understanding the words (the classifier's), and doing what the request asks (the chosen act's).
 
@@ -463,8 +457,6 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
 
 **Approach:** Show each case's label and whether a person has looked at it, and record a person's correction or confirmation with where their words are.
 
-**Application question:** Which case, and is its label right?
-
 **Out of scope:** Deciding what is right (the person's), and measuring an implementation against labels (Check answers against labels).
 
 - **Problems:**
@@ -486,8 +478,6 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
 **Purpose:** Let a specification that is no longer wanted, or is a duplicate, leave use without losing why.
 
 **Approach:** Mark it archived with the date and the reason, and for a merge point every link to it at the specification that takes its place.
-
-**Application question:** What is retired, into what, and why?
 
 **Out of scope:** Deciding that two specifications are duplicates (the owner's, or the finder's).
 
@@ -512,8 +502,6 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
 
 **Approach:** Write the owner's choice as the selected implementation, record who chose and why, and say how to stop the metric switching it back.
 
-**Application question:** Which implementation do you choose over the metric's, and why?
-
 **Out of scope:** Deciding whether the owner is right (the metric and the owner's reasons are the judges).
 
 - **Problems:**
@@ -536,7 +524,7 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
 
 **Approach:** Record each act offered to a person key with the digest of the specifications it rests on; accept an answer by choice id only while that digest holds; close the act for everyone on the first authorized answer.
 
-**Application question:** Who is asking (a key you supply), and which of the offered acts are you answering?
+**Application question:** What should the questions offered to a person be about, and where should their answers be kept?
 
 **Out of scope:** The conversation, the words, and who the person is (the caller's); interpreting free text.
 
@@ -559,8 +547,6 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
 **Purpose:** Make sure what depends on a specification is looked at when it changes.
 
 **Approach:** Walk the links from the changed specification to what depends on it, nearest first, record a review on each dependent solution and intent with why, and close each with what was decided.
-
-**Application question:** Which specification changed, and why?
 
 **Out of scope:** Deciding what to change in a dependent, and the change itself.
 
@@ -585,8 +571,6 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
 
 **Approach:** Step one change back through the recorded corrections of the field, refuse when the text changed since, and record who rolled back and why; where nothing is recorded give the git commands to read the earlier text.
 
-**Application question:** Which specification and field, and why back?
-
 **Out of scope:** Undoing a selection or a link (they have no recorded history here), and any git write.
 
 - **Problems:**
@@ -609,7 +593,7 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
 
 **Approach:** Derive into each specification the facts that what is built already states of itself, and leave every written word untouched.
 
-**Application question:** Where are your intent's specifications written, and what have you built that they should describe?
+**Application question:** Where are your intent's specifications written?
 
 **Out of scope:** The meaning of a specification: its problems, ideals, purposes and metrics are written, never derived. It's also not running or changing what it reads.
 

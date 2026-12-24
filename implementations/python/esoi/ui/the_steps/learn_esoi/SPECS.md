@@ -60,7 +60,7 @@
 
 ### learn-esoi
 
-<!-- esoi-base: name=23a2c39b approach=49d1bf16 purpose=e967a867 description=adf38c6a out_of_scope=da56ad2b measures_of_success=1c9012f2 milestones=0118db74 limitations=b8d7f1b6 knowledge=792d24ec inputs=b907aa22 outputs=9a3f835e effects=7eddb207 usage_notes=507f5a36 application_question=f2b90435 problem_ids=488d36db ideal_ids=9559d5f8 metric_ids=27b03c7b implementations=8bebc5ca selected=9446f4cc parent_problem_ids=ec698463 parent_ideal_ids=c97a8476 authoritative_metric_id=27b03c7b milestones_sentence=1e3368cc -->
+<!-- esoi-base: name=23a2c39b approach=49d1bf16 purpose=e967a867 description=adf38c6a out_of_scope=da56ad2b measures_of_success=1c9012f2 milestones=0118db74 limitations=b8d7f1b6 knowledge=792d24ec inputs=b907aa22 outputs=9a3f835e effects=7eddb207 usage_notes=cf872e1c problem_ids=488d36db ideal_ids=9559d5f8 metric_ids=27b03c7b implementations=8bebc5ca selected=9446f4cc parent_problem_ids=ec698463 parent_ideal_ids=c97a8476 authoritative_metric_id=27b03c7b milestones_sentence=1e3368cc -->
 
 > Chosen now: [The Topic's Part of ESOI's Text](#learn-esoiexplain-the-topic) (it is the one selected).
 
@@ -94,9 +94,7 @@
 
 **Effects:** None: it explains and changes no specification.
 
-**Usage notes:** Run it only when the context-sufficiency judge says the person lacks what the topic needs, so a person who already has it is not interrupted. It can run again for any later topic, such as the type about to be written or a question asked from an information icon.
-
-**Application question:** What needs to be learned in this moment?
+**Usage notes:** Run it only when the context-sufficiency judge says the person lacks what the topic needs, so a person who already has it is not interrupted. It can run again for any later topic, such as the type about to be written or a question asked from an information icon. What it answers each time: what needs to be learned in this moment?
 
 **Problem ids:**
 - [prob-newcomer-misapplies-esoi](#prob-newcomer-misapplies-esoi) (Parts of ESOI misapplied)
@@ -123,11 +121,11 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Parameters, Specializes, Interface name, Governs metric ids.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Parameters, Application question, Specializes, Interface name, Governs metric ids.
 
 ### judge-context-sufficiency
 
-<!-- esoi-base: name=2cb09dc8 approach=b90c2acd purpose=7a235795 description=11bab4b6 out_of_scope=475c10e9 measures_of_success=8726cb35 milestones=629884ab parameters=a0fd9ab0 inputs=8465384d outputs=ceefe8e5 effects=5664dc8c application_question=8f66c170 problem_ids=488d36db ideal_ids=9559d5f8 metric_ids=6bcad297 implementations=ce61683a authoritative_metric_id=6bcad297 milestones_sentence=52f2b238 -->
+<!-- esoi-base: name=2cb09dc8 approach=b90c2acd purpose=7a235795 description=11bab4b6 out_of_scope=475c10e9 measures_of_success=8726cb35 milestones=629884ab parameters=903ea500 inputs=8465384d outputs=ceefe8e5 effects=5664dc8c usage_notes=d28d8426 problem_ids=488d36db ideal_ids=9559d5f8 metric_ids=6bcad297 implementations=ce61683a authoritative_metric_id=6bcad297 milestones_sentence=52f2b238 -->
 
 > Chosen now: [Remembered First Answer](#judge-context-sufficiencyask-then-remember) (it is the one selected).
 
@@ -149,9 +147,7 @@
 - judge-arm
   - **Sentence:** Judge arm.
 
-**Parameters:**
-- person (an opaque key)
-- topic
+**Parameters:** None.
 
 **Inputs:**
 - person
@@ -163,7 +159,7 @@
 
 **Effects:** Writes the topics a person says they know into their interaction record.
 
-**Application question:** Do you already know what this topic is?
+**Usage notes:** A way to ask the person: do you already know what this topic is?
 
 **Problem ids:**
 - [prob-newcomer-misapplies-esoi](#prob-newcomer-misapplies-esoi) (Parts of ESOI misapplied)
@@ -181,7 +177,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Usage notes, Specializes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Application question, Specializes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 

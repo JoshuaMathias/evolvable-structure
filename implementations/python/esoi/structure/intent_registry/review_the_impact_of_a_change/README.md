@@ -10,8 +10,6 @@ Part of [intent_registry](../README.md)
 
 **Approach:** Walk the links from the changed specification to what depends on it, nearest first, record a review on each dependent solution and intent with why, and close each with what was decided.
 
-**Application question:** Which specification changed, and why?
-
 **Out of scope:** Deciding what to change in a dependent, and the change itself.
 
 - **Problems:**

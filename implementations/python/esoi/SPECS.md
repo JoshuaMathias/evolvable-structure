@@ -554,7 +554,7 @@
 
 ### design-framework
 
-<!-- esoi-base: name=974c2288 approach=440f5b63 purpose=fb852522 description=2a7ab249 out_of_scope=ee20659a measures_of_success=883f48f0 milestones=7243dc0c tags=7f0bd032 parameters=63648586 inputs=a21fef4e outputs=c89116aa application_question=0c00ac78 problem_ids=4013cee1 ideal_ids=ade3d4a6 metric_ids=e135ac0f interface_name=b9a13629 implementations=0b21aadd selected=0b21aadd authoritative_metric_id=e135ac0f milestones_sentence=9e071dfd -->
+<!-- esoi-base: name=974c2288 approach=440f5b63 purpose=fb852522 description=2a7ab249 out_of_scope=ee20659a measures_of_success=883f48f0 milestones=7243dc0c tags=7f0bd032 parameters=63648586 inputs=a21fef4e outputs=c89116aa usage_notes=5ade199d application_question=f7be9a33 problem_ids=4013cee1 ideal_ids=ade3d4a6 metric_ids=e135ac0f interface_name=b9a13629 implementations=0b21aadd selected=0b21aadd authoritative_metric_id=e135ac0f milestones_sentence=9e071dfd -->
 
 > Chosen now: [ESOI Standards](standards/SPECS.md#standards) (it is the one selected).
 
@@ -587,7 +587,9 @@
 - assumptions (the philosophy and its assumptions, in the author's words)
 - instruction (SKILL.md)
 
-**Application question:** What can the framework learn from the author to achieve its purpose?
+**Usage notes:** Ask in each decision: what can the framework learn from the author to achieve its purpose?
+
+**Application question:** Whose framework is it?
 
 **Problem ids:**
 - [prob-intent-lost-between-person-and-code](#prob-intent-lost-between-person-and-code) (Intent lost in translation)
@@ -609,11 +611,11 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Effects, Usage notes, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Effects, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ### communicate-intent
 
-<!-- esoi-base: name=d7cd76b1 approach=b10eb300 purpose=2acd05aa description=2c4b02c0 out_of_scope=33cafa51 measures_of_success=103f3d59 milestones=583d7864 knowledge=99d1acf6 tags=d60c1c2c parameters=39093f1f inputs=108643a1 outputs=89308945 application_question=f287c05c problem_ids=64813caa ideal_ids=b3d4a189 metric_ids=3e7ef42c interface_name=6bec5244 implementations=04214cad selected=04214cad authoritative_metric_id=14f44a54 metric_ids_limitations=43a45c9f ideal_ids_limitations=45192cc7 milestones_sentence=a40a6048 -->
+<!-- esoi-base: name=d7cd76b1 approach=b10eb300 purpose=2acd05aa description=2c4b02c0 out_of_scope=33cafa51 measures_of_success=103f3d59 milestones=583d7864 knowledge=99d1acf6 tags=d60c1c2c parameters=39093f1f inputs=108643a1 outputs=89308945 usage_notes=7ac0845d application_question=fe863c0c problem_ids=64813caa ideal_ids=b3d4a189 metric_ids=3e7ef42c interface_name=6bec5244 implementations=04214cad selected=04214cad authoritative_metric_id=14f44a54 metric_ids_limitations=43a45c9f ideal_ids_limitations=45192cc7 milestones_sentence=a40a6048 -->
 
 > Chosen now: [Pragmatic Understanding](understanding/SPECS.md#understanding) (it is the one selected).
 
@@ -653,7 +655,9 @@
 
 **Outputs:** intent_specification
 
-**Application question:** What do you intend?
+**Usage notes:** A first thing to ask its owner: what do you intend?
+
+**Application question:** Whose intent is it?
 
 **Problem ids:**
 - [prob-intent-lost-between-person-and-code](#prob-intent-lost-between-person-and-code) (Intent lost in translation)
@@ -683,7 +687,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Effects, Usage notes, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Effects, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ### ensure-structure
 

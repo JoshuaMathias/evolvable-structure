@@ -5,9 +5,12 @@ The full answer (``next_milestone``) holds everything an agent may need: every a
 """
 from __future__ import annotations
 
+import json
 import re
 from dataclasses import dataclass
 from typing import Any, Dict, List
+
+from esoi.structure.intent_registry.who_writes import who_writes
 
 #: The first draft of an intent, one line each: the question, and what the next one asks for.
 DRAFT = {"problem": ("What gets in the way of this now?", "how it is once this goes well"),
@@ -99,8 +102,12 @@ def act_step(act: Dict[str, Any], subject: str, begun: bool) -> Step:
         return Step(act["question"], act["command"], "what gets worse if it is late, then one of them with the reason" if act["asks"] == "wait" else "one of them, with the reason")
     if kind == "choose-intent":
         return Step(act["question"] + " " + ", ".join(f"{c['id']} ({c['name']})" for c in act["candidates"]), "esoi next ID", "")
+    if kind in ("specify-first-type", "specify-next-type", "propose-one-liners") and act.get("command", "").startswith("esoi apply") and who_writes() == "ai":      # an AI drafts the whole list at once
+        return Step(f"Draft what {subject} needs, all of it at once, one line each in its owner's own words. Ask them first only what would change the list itself.", act["command"], "the owner keeps, cuts or rewords the lines")
     if kind in ("specify-first-type", "specify-next-type", "propose-one-liners"):
         return draft_step(subject, ONE_OF.get(act["parameters"]["specification_type"], "problem"), material=len(act.get("existing_material", [])))
+    if kind in ("keep-applied", "answer-application-question", "carry-out"):
+        return Step(act["question"], act["command"], act["after"])
     if kind == "form-metric":
         return draft_step(intent_id, "metric", act["solution"])
     if kind == "add-alternative":
@@ -172,3 +179,30 @@ def lines(result: Dict[str, Any], subject: str, begun: bool) -> List[str]:
     does = result.get("operator") or (result.get("milestone") or next(iter(result.get("next") or []), None) or {}).get("operator", "")
     who = [f"Normally done by {does}."] if does else []
     return [step.says, f"  {step.command}", *who, (f"After that: {step.after} (`esoi next`). " if step.after else "") + f"Everything else: {everything}."]
+
+
+def say_also_id(config, ident: str, as_json: bool, say) -> None:
+    """``esoi next label-cases`` (and the other ids of an `Also` line): the components the id applies to, each with its exact command."""
+    items: List[Dict[str, str]] = []
+    folder = config.evaluation
+    components = sorted(p.name for p in folder.iterdir() if p.is_dir() and ((p / "cases.json").is_file() or (p / "cases.csv").is_file())) if folder.is_dir() else []
+    if ident == "label-cases":
+        text = "Labelling the cases: a person looks at each case's expected answer and corrects the labels that are wrong; the components with cases are listed with the command for each."
+        items = [{"id": c, "command": f"esoi labels {c}"} for c in components]
+    elif ident == "results":
+        text = "The recorded results of each component with cases, per implementation."
+        items = [{"id": c, "command": "esoi leaderboard"} for c in components]
+    elif ident == "override-selection":
+        text = "An owner chooses another implementation than the metric selected, with the reason recorded (a dry run first)."
+        items = [{"id": "SOLUTION_ID", "command": "esoi override SOLUTION_ID --implementation NAME --why TEXT --apply"}]
+    else:
+        text = "A specification changed by a person has others that depend on it: review them, and say why."
+        items = [{"id": "SPEC_ID", "command": "esoi affects SPEC_ID --why TEXT --apply"}]
+    if as_json:
+        say(json.dumps({"kind": "also", "id": ident, "text": text, "choices": items}, indent=1))
+        return
+    say(text)
+    for item in items:
+        say(f"- {item['id']}: `{item['command']}`")
+    if not items:
+        say("(no component has cases here: `esoi specs add INTENT metric ...` scaffolds a cases file)")

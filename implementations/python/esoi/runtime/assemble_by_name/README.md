@@ -10,7 +10,7 @@ Part of [ESOI Runtime](../README.md)
 
 **Approach:** Declare each need as a solution's interface, fill every need with the implementation chosen for the context in the order the needs require, and refuse to start when a need or a requirement of the environment cannot be met.
 
-**Application question:** What should your system do, and what existing system, if any, does it build on?
+**Application question:** What existing system, if any, does yours build on, and which choices or settings are fixed?
 
 **Out of scope:** Choosing which implementation fills a need; this solution builds from choices made elsewhere. It's also not assurance that a part behaves as its interface promises, only that every need is met by a part chosen for it.
 

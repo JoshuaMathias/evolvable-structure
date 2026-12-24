@@ -64,7 +64,8 @@ ORIGIN_ONLY = ("name", "description", "purpose", "approach", "out_of_scope", "me
                "effects", "application_question", "problem_ids", "ideal_ids", "metric_ids")
 #: The fields of the origin solution that are read through: returned with an applied row, never stored on it.
 READ_THROUGH = ("solution_id", "name", "description", "purpose", "approach", "out_of_scope", "measures_of_success", "milestones", "limitations", "parameters",
-                "inputs", "outputs", "effects", "application_question", "problem_ids", "ideal_ids", "metric_ids")
+                "inputs", "outputs", "effects", "application_question", "operator", "problem_ids", "ideal_ids", "metric_ids")
+UNBOUND = "it does not bind the required parameter "   # how the problem of a required parameter without a value begins: a question not answered yet
 INTENT_REFERENCE = re.compile(r"^@intent:([\w.-]+)/([\w.-]+)$")
 OPTIONAL = re.compile(r"\b(optional|by default|default)\b", re.I)
 
@@ -237,7 +238,7 @@ def bind_problems(items: Optional[List[interface_items.Item]], bindings: Mapping
     if items is not None:
         known = {i.name for i in items} | set(extra_items)
         out += [f"it binds {name!r}, which is not a parameter of the solution it applies ({', '.join(sorted(known)) or 'it has none'})" for name in bindings if name not in known]
-        out += [f"it does not bind the required parameter {name!r}" for name in required_parameters(items) if name not in bindings]
+        out += [f"{UNBOUND}{name!r}" for name in required_parameters(items) if name not in bindings]
     for binding in bindings.values():
         if not binding.pass_down:
             continue
@@ -276,7 +277,7 @@ def answer_problems(row: Mapping[str, Any]) -> List[str]:
             number = certainty_number(certainty)
         except ValueError as problem:
             out.append(f"its certainty {certainty!r} is not a level of the scale certainty ({problem})")
-            number = None
+            number = 0.0 if by != "ai draft" else None      # said once
         if by == "ai draft":
             out.append("it is an AI draft the person has not seen, so it has no certainty of theirs; next: empty certainty until the person has seen it")
         elif number is None:

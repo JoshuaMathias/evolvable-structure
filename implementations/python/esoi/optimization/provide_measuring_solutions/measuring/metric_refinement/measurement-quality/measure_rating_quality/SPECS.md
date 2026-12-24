@@ -8,11 +8,11 @@
 
 ### measure-rating-quality
 
-<!-- esoi-base: name=0c8132fa approach=1cdb4113 purpose=e458ce65 description=75cd11fe measures_of_success=0429b94c milestones=2c2f39b5 limitations=a90c6083 application_question=7b0b63e7 specializes=585c7005 milestones_sentence=d2669d6e -->
+<!-- esoi-base: name=0c8132fa approach=1cdb4113 purpose=e458ce65 description=75cd11fe measures_of_success=0429b94c milestones=2c2f39b5 limitations=a90c6083 parameters=66e480a2 application_question=7b0b63e7 specializes=585c7005 milestones_sentence=d2669d6e -->
 
 > No implementation is selected yet.
 
-> Inherited, and not written here: knowledge, parameters from measure-by-perspective.
+> Inherited, and not written here: knowledge from measure-by-perspective.
 
 **Name:** Rate scale levels
 
@@ -36,10 +36,12 @@
 
 **Limitations:** Rates the scale's text, and rater agreement on real items is stronger evidence when it exists. Two raters who share training or bias can agree and still both be wrong.
 
+**Parameters:** rated_scale (the rating scale being rated), perspective (from which it is applied, written kind or kind:name; automated by default), holder (who applies it, ai, human or code, each optionally with a name; code by default)
+
 **Application question:** Which rating scale do you want rated?
 
 **Specializes:** measure-by-perspective
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.

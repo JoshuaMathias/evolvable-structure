@@ -10,7 +10,7 @@ Part of [Pragmatic Understanding](../README.md)
 
 **Approach:** Rate each candidate on the three parts with a level and a reason, combine them with approach_forecast into a likelihood with a stated prior, and compare candidates by it; record outcomes as they come and update the prior by calibration.
 
-**Application question:** What approach are you weighing, toward what ideals and problems, and in what context?
+**Application question:** On which scale should an approach be rated, and how strongly should earlier evidence count?
 
 **Out of scope:** Whether the intent is fulfilled, which its containing solution's metric measures from outcomes; and the people who carry an approach, whose evidence is rated but who are not.
 

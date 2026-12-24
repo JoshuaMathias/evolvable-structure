@@ -65,7 +65,7 @@
 
 ### solution-relevance
 
-<!-- esoi-base: name=f875fff6 approach=e5218609 purpose=d67e8734 description=8d4a6018 out_of_scope=e4671e26 measures_of_success=85fe4677 milestones=04407aa6 knowledge=f1d9fbbc parameters=c7b8834a inputs=0c80b12b outputs=b384175a effects=903ea500 usage_notes=b966bbc0 application_question=dbbbaa78 problem_ids=477ee40b ideal_ids=d485be77 metric_ids=e8207d39 interface_name=74e97341 implementations=b3f2fef7 selected=43e55c70 authoritative_metric_id=0b22358e ideal_ids_limitations=6d9028b3 milestones_sentence=b3c37dc1 -->
+<!-- esoi-base: name=f875fff6 approach=e5218609 purpose=d67e8734 description=8d4a6018 out_of_scope=e4671e26 measures_of_success=85fe4677 milestones=04407aa6 knowledge=f1d9fbbc parameters=c7b8834a inputs=0c80b12b outputs=b384175a effects=903ea500 usage_notes=b966bbc0 application_question=6be5f848 problem_ids=477ee40b ideal_ids=d485be77 metric_ids=e8207d39 interface_name=74e97341 implementations=b3f2fef7 selected=43e55c70 authoritative_metric_id=0b22358e ideal_ids_limitations=6d9028b3 milestones_sentence=b3c37dc1 -->
 
 > Chosen now: [Word Matches Weighted by Connections](#solution-relevanceindex_with_links) (it is the one selected and it leads the metric, 53 of 86 cases).
 
@@ -106,7 +106,7 @@
 
 **Usage notes:** Use when a matter arrives, before any solution is judged on it.
 
-**Application question:** What matter do you want matched to your solutions, and to how many of them?
+**Application question:** How many of your solutions should a matter be matched to?
 
 **Problem ids:**
 - [prob-relevant-solutions-not-named](#prob-relevant-solutions-not-named) (Relevant solutions unknown)

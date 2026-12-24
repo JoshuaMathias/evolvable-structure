@@ -10,7 +10,7 @@ Part of [Structure Tools](../README.md)
 
 **Approach:** Hold each approach to staying changeable once, as a solution that implementations apply, and show which solutions have an implementation that applies one and which do not.
 
-**Application question:** What is the solution made of, and what would break for those who depend on it if its implementation changed tomorrow?
+**Application question:** What must stay free to change?
 
 **Out of scope:** Requiring a solution to name an approach, and measuring how much of its benefit a structure keeps through a change, which Measure evolvability does.
 

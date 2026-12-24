@@ -355,17 +355,20 @@ def shipped_registry(solution_id: str):
 HOLDER_TEXT = " Holder: the person answers. A classifier (ESOI_CLASSIFIER), when one is set, only ranks free text into the candidates; ESOI reads none of the words."
 
 
+OPENING = "What's top of mind right now?"   # asks a person who has no intent for the input ``top_of_mind`` of the entry solution
+
+
 def entry_act(loaded) -> Dict[str, Any]:
-    """The act of a person with no intent: apply the entry solution, whose application question is read from its specification (never worded here). A prompt
-    given with nothing else is the answer; with nothing, or an I don't know, the default entry (the solution its implementation uses) applies. The actor is not fixed."""
+    """The act of a person with no intent: carry out the entry solution. What it needs is an input, ``top_of_mind``, so the person is asked ``OPENING``: its application question
+    chooses parameters and is for whoever adds it to a structure. A prompt given with nothing else is the answer; with nothing, or an I don't know, the default entry applies."""
     from esoi.structure.intent_registry.tables import calls
     loaded = library_registry(loaded, ENTRY_SOLUTION)
     row = solution_named(loaded, ENTRY_SOLUTION) or {}
-    question = (row.get("application_question") or "").strip()
+    question = OPENING
     default = next((u for i in loaded.implementations if i.get("solution_id") == ENTRY_SOLUTION for u in calls(i)), "")
     name = row.get("name", "") or ENTRY_SOLUTION
     holder, perspective = (row.get("holder") or "").strip(), (row.get("perspective") or "").strip()   # the entry's own default when its specification names one; empty otherwise
-    text = (f"no intent yet: apply {name} ({ENTRY_SOLUTION}). Its question: {question} As specified, a prompt given with nothing else is to be taken as the answer, "
+    text = (f"no intent yet: apply {name} ({ENTRY_SOLUTION}). First ask: {question} As specified, a prompt given with nothing else is to be taken as the answer, "
             f"so the question is to be asked once, and only when nothing was given; an empty answer or I don't know goes straight to the default entry, Life Design, with no re-ask"
             + (f" ({default})." if default else ".") + " Specifications with no intent yet are held, not lost: `esoi intent add --unplaced --apply` writes the holding intent, and `esoi specs move ID --to INTENT` moves them out later." + HOLDER_TEXT)
     return {"kind": "entry", "applies": ENTRY_SOLUTION, "question": question, "default": default, "holding_intent": "esoi intent add --unplaced --apply",
@@ -378,21 +381,22 @@ SPECIFICATION_TYPES = (("problems", "problem_id"), ("ideals", "ideal_id"), ("sol
 
 def first_missing_type(loaded, intent_id: str) -> Tuple[str, int]:
     """``(the first type with no specification of its own in the intent, how many types it already has)``; the type is empty when it has all three."""
-    held = {"problems": loaded.problems, "ideals": loaded.ideals, "solutions": loaded.every_solution()}
+    held = {"problems": loaded.problems, "ideals": loaded.ideals, "solutions": [*loaded.every_solution(), *getattr(loaded, "applied", [])]}      # one it applies is a solution of the intent
     have = [t for t, _ in SPECIFICATION_TYPES if any(r.get("intent_id", "") == intent_id for r in held[t])]
     return next((t for t, _ in SPECIFICATION_TYPES if t not in have), ""), len(have)
 
 
-def specify_first_type_act(loaded, specification_type: str = "problems", have: int = 0) -> Dict[str, Any]:
+def specify_first_type_act(loaded, specification_type: str = "problems", have: int = 0, intent_id: str = "INTENT") -> Dict[str, Any]:
     """The act of an intent with a type still unspecified: apply Write specifications to the first such type (problems, then ideals, then solutions);
     ``specify-first-type`` when it has none yet, ``specify-next-type`` when it has some."""
     name = (solution_named(library_registry(loaded, WRITING_SOLUTION), WRITING_SOLUTION) or {}).get("name", "") or WRITING_SOLUTION
-    first = have == 0
+    first, solutions = have == 0, specification_type == "solutions"
     return {"kind": "specify-first-type" if first else "specify-next-type", "applies": WRITING_SOLUTION, "parameters": {"specification_type": specification_type},
-            "holder": {"type": "", "name": ""},
+            "holder": {"type": "", "name": ""}, **({"command": f'esoi apply --to {intent_id} "LINE" "LINE"'} if solutions else {}),
             "text": (f"the intent has no specifications yet: " if first else f"the intent has {have} of its 3 types specified: ") +
                     f"apply {name} ({WRITING_SOLUTION}) with specification_type={specification_type}. Candidate one-liners are proposed from the intent's focus, "
-                    "and the owner keeps, cuts or rewords them before any field is written in full."}
+                    "and the owner keeps, cuts or rewords them before any field is written in full."
+                    + (f" Draft them all at once: `esoi apply --to {intent_id} \"LINE\" \"LINE\"` finds, for each line, what already does it and says how to give the list back." if solutions else "")}
 
 
 def choose_intent_act(loaded, candidates) -> Dict[str, Any]:
@@ -932,7 +936,7 @@ def render(loaded, result: Dict[str, Any]) -> List[str]:
         out.append("")
     elif result.get("has_container"):
         out += ["(the containing solution has no milestone left to inform priorities)", ""]
-    if result.get("act") and result["act"]["kind"] in ("harm-in-use", "place-intent", "owners-disagree", "specify-field", "specify-loop-complete", "recover", "resume-or-lower-scope", "limit-reached", "budget-unmeasurable", "paid-refused", "owner-unavailable", "advance-solution", "review-after-change", "write-code"):
+    if result.get("act") and result["act"]["kind"] in ("keep-applied", "answer-application-question", "carry-out", "harm-in-use", "place-intent", "owners-disagree", "specify-field", "specify-loop-complete", "recover", "resume-or-lower-scope", "limit-reached", "budget-unmeasurable", "paid-refused", "owner-unavailable", "advance-solution", "review-after-change", "write-code"):
         return out + [f"Intent: {result['intent_name']}", "", result["act"]["text"]]
     if result.get("act"):
         return out + [f"Intent: {result['intent_name']}", "", f"Next act: {result['act']['text']}"] + unplaced_line(result)
@@ -1110,33 +1114,6 @@ def act_of(result: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     return milestone.get("act") if isinstance(milestone, dict) else None
 
 
-def say_also_id(config, ident: str, as_json: bool, say) -> None:
-    """``esoi next label-cases`` (and the other ids of an `Also` line): the components the id applies to, each with its exact command."""
-    items: List[Dict[str, str]] = []
-    folder = config.evaluation
-    components = sorted(p.name for p in folder.iterdir() if p.is_dir() and ((p / "cases.json").is_file() or (p / "cases.csv").is_file())) if folder.is_dir() else []
-    if ident == "label-cases":
-        text = "Labelling the cases: a person looks at each case's expected answer and corrects the labels that are wrong; the components with cases are listed with the command for each."
-        items = [{"id": c, "command": f"esoi labels {c}"} for c in components]
-    elif ident == "results":
-        text = "The recorded results of each component with cases, per implementation."
-        items = [{"id": c, "command": "esoi leaderboard"} for c in components]
-    elif ident == "override-selection":
-        text = "An owner chooses another implementation than the metric selected, with the reason recorded (a dry run first)."
-        items = [{"id": "SOLUTION_ID", "command": "esoi override SOLUTION_ID --implementation NAME --why TEXT --apply"}]
-    else:
-        text = "A specification changed by a person has others that depend on it: review them, and say why."
-        items = [{"id": "SPEC_ID", "command": "esoi affects SPEC_ID --why TEXT --apply"}]
-    if as_json:
-        say(json.dumps({"kind": "also", "id": ident, "text": text, "choices": items}, indent=1))
-        return
-    say(text)
-    for item in items:
-        say(f"- {item['id']}: `{item['command']}`")
-    if not items:
-        say("(no component has cases here: `esoi specs add INTENT metric ...` scaffolds a cases file)")
-
-
 NOBODY_NAMED = "anonymous"   # whose record keeps the words when no --person is given; no caller can use it as a key
 
 
@@ -1187,7 +1164,8 @@ def run_cli(config, argument: str = "", as_json: bool = False, all_solutions: bo
             prompt: Optional[str] = None, person: str = "", focus: str = "", brief: bool = False, rules: bool = False, keep: bool = True) -> int:
     """Print the full answer, or with ``brief`` only its one step in plain words (``next_step``). In a project without code the full answer is in plain words too, unless ``rules`` asks for the rest."""
     from esoi.structure.intent_registry import lost_files
-    from esoi.optimization.keep_metric_record import specify_acts
+    from esoi.optimization.keep_metric_record import next_step, specify_acts
+    from esoi.structure.library_adoption import apply_in_project
     if brief and (gone := lost_files.lost(config)):   # nothing else can be judged while a file is missing
         say(f"{gone[0].path} is {'missing' if gone[0].missing else 'empty'}, and other files still refer to what it held. Bring it back first.")
         say(f"  git restore {gone[0].path}")
@@ -1207,7 +1185,7 @@ def run_cli(config, argument: str = "", as_json: bool = False, all_solutions: bo
         first_entry = not argument and not focus and not record.get("entry_asked") and prompt is None and not owns   # a person with nothing recorded is asked the entry question once
         argument = argument or focus or record.get("focus", "")
     if argument in ("label-cases", "results", "override-selection", "recheck-dependents"):   # the ids an `Also` line names: what each does, with the exact commands
-        say_also_id(config, argument, as_json, say)
+        next_step.say_also_id(config, argument, as_json, say)
         return 0
     kind, subject, loaded = resolve(config, argument)
     if first_entry and kind not in ("error",):
@@ -1225,7 +1203,6 @@ def run_cli(config, argument: str = "", as_json: bool = False, all_solutions: bo
     if prompt is not None:   # a prompt sent with nothing else is the answer to the entry question
         result = {"kind": "entry-routed", "act": prompt_act(loaded, prompt, config, person)}
         if brief:
-            from esoi.optimization.keep_metric_record import next_step
             from esoi.structure.intent_registry import intents as intents_here
             told = next_step.lines(result, "", any(i.intent_id for i in intents_here.discover(config)))
             for line in told[:-1] + [f"{told[-1]} {saved}".rstrip()]:
@@ -1324,6 +1301,8 @@ def run_cli(config, argument: str = "", as_json: bool = False, all_solutions: bo
             result["act"] = review
         elif disagree:
             result["act"] = disagree
+        elif waits := apply_in_project.next_act(config, loaded, subject.intent_id):      # what it applies: is it wanted, then the parameters of one at a time
+            result["act"] = waits
         elif (subject in unplaced or (subject.intent_id in tree and tree[subject.intent_id] in unplaced)) and not (brief and not intent_solutions(loaded, subject.parent)):   # with nothing to connect it to yet, its own first line comes before
             result["act"] = place_intent_act(loaded, tree[subject.intent_id], tree)
         elif unplaced and subject.is_top:
@@ -1337,7 +1316,7 @@ def run_cli(config, argument: str = "", as_json: bool = False, all_solutions: bo
             elif step := specify_acts.specify_field_act(config, subject):   # a specification of the intent still has something missing
                 result["act"] = step
             elif not first_missing_type(loaded, subject.intent_id)[0] and not (nexts and nexts[0]["act"].get("kind") not in ("migrate", "translate")):
-                result["act"] = specify_acts.loop_complete_act(config, subject)
+                result["act"] = apply_in_project.carry_out_act(config, loaded, subject.intent_id) or specify_acts.loop_complete_act(config, subject)
         result["also"] = [] if brief else also_for(config, loaded, subject.intent_id, None, person)
         if subject.is_top and not brief:   # the findings of `esoi check` that have a correcting step: one fix-finding act per rule code
             from esoi.structure.structure_check import check as check_module
@@ -1346,7 +1325,7 @@ def run_cli(config, argument: str = "", as_json: bool = False, all_solutions: bo
         result["also"] = capped(result["also"], subject.intent_id, all_solutions or as_json)
         missing, have = first_missing_type(loaded, subject.intent_id)
         if "act" not in result and missing and (have == 0 or not result["next"]):   # with solutions that have milestones the next milestone is the act, as before
-            result["act"] = specify_first_type_act(loaded, missing, have)
+            result["act"] = specify_first_type_act(loaded, missing, have, subject.intent_id)
 
     from esoi.optimization.leaderboard.noted_standing import harms_in_use
     if isinstance(result, dict) and (harms := harms_in_use(config, loaded)):   # what hurt someone while the way in use was used comes before any other act
@@ -1388,10 +1367,10 @@ def run_cli(config, argument: str = "", as_json: bool = False, all_solutions: bo
             if act["kind"] in ("specify-first-type", "specify-next-type"):   # material is there: the next step is to propose one-liners from it, and the act names who does that
                 singular = {"problems": "problem", "ideals": "ideal", "solutions": "solution"}.get(act["parameters"]["specification_type"], "problem")
                 act["kind"], act["holder"] = "propose-one-liners", {"type": "ai or human", "name": "whoever applies it"}
-                act["command"] = f'esoi specs add {subject.intent_id} {singular} "ONE-LINER" --apply'
+                act["command"] = f'esoi apply --to {subject.intent_id} "LINE" "LINE"' if singular == "solution" else f'esoi specs add {subject.intent_id} {singular} "ONE-LINER" --apply'
                 act["text"] = (f"{len(material)} imported paragraph(s) of material wait for this intent: " + "; ".join(m[:70].rstrip(".") for m in material[:5]) + (" ..." if len(material) > 5 else "") +
-                               f". Propose the {singular} one-liners from them: whoever applies it (an AI or the owner) writes each with `esoi specs add {subject.intent_id} {singular} \"ONE-LINER\"` "
-                               "(a dry run; add --apply to write), and the owner keeps, cuts or rewords them. Reading the paragraphs for meaning is a judgement for a model or the owner."
+                               f". Propose the {singular} one-liners from them: whoever applies it (an AI or the owner) {'drafts them all at once with' if singular == 'solution' else 'writes each with'} `{act['command'].removesuffix(' --apply')}` "
+                               f"({'it finds what already does each' if singular == 'solution' else 'a dry run; add --apply to write'}), and the owner keeps, cuts or rewords them. Reading the paragraphs for meaning is a judgement for a model or the owner."
                                + (f" This intent has a flow that converges many suggestions to the set to keep: `esoi run-flow {subject.intent_id} --apply` (each judgment waits for a person, or goes to the model arm ESOI_ASK_MODEL)." if any(i.intent_id == subject.intent_id and flow_file(i.folder) for i in __import__("esoi.structure.intent_registry.intents", fromlist=["x"]).discover(config)) else ""))
     if comes_first:
         result["comes_first"] = comes_first
@@ -1402,7 +1381,6 @@ def run_cli(config, argument: str = "", as_json: bool = False, all_solutions: bo
     if as_json:
         say(json.dumps(result, indent=1, ensure_ascii=False))
     elif (brief or not (config.has_code or rules)) and not result.get("error"):
-        from esoi.optimization.keep_metric_record import next_step
         named = argument or (subject.intent_id if kind == "intent" else subject.get("solution_id", "") if kind == "solution" else "")
         for line in (next_step.lines if brief else next_step.everything)(result, named, True):
             say(line)

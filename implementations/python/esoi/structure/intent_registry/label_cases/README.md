@@ -10,8 +10,6 @@ Part of [intent_registry](../README.md)
 
 **Approach:** Show each case's label and whether a person has looked at it, and record a person's correction or confirmation with where their words are.
 
-**Application question:** Which case, and is its label right?
-
 **Out of scope:** Deciding what is right (the person's), and measuring an implementation against labels (Check answers against labels).
 
 - **Problems:**

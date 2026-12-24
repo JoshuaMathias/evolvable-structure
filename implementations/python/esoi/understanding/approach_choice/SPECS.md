@@ -63,7 +63,7 @@
 
 ### approach-choice
 
-<!-- esoi-base: name=35a8e0a9 approach=29f4810b purpose=27bf3959 description=41f52852 out_of_scope=2f23c633 measures_of_success=10cea0ce milestones=aac57d78 limitations=485d2fa7 knowledge=2024c5b7 parameters=56af4866 inputs=f272cfec outputs=6595bd6c effects=bfef5465 usage_notes=85921bd1 application_question=085b63df problem_ids=e63712f9 ideal_ids=d91731aa metric_ids=05544357 implementations=8047af4f selected=8047af4f parent_problem_ids=aae851f8 authoritative_metric_id=05544357 milestones_sentence=0e6fd1b1 -->
+<!-- esoi-base: name=35a8e0a9 approach=29f4810b purpose=27bf3959 description=41f52852 out_of_scope=2f23c633 measures_of_success=10cea0ce milestones=aac57d78 limitations=485d2fa7 knowledge=2024c5b7 parameters=56af4866 inputs=f272cfec outputs=6595bd6c effects=bfef5465 usage_notes=85921bd1 application_question=45a8fbe5 problem_ids=e63712f9 ideal_ids=d91731aa metric_ids=05544357 implementations=8047af4f selected=8047af4f parent_problem_ids=aae851f8 authoritative_metric_id=05544357 milestones_sentence=0e6fd1b1 -->
 
 > Chosen now: [Foundation Scales and Forecast](#approach-choicefoundation-scales) (it is the one selected).
 
@@ -106,7 +106,7 @@
 
 **Usage notes:** Rate when a solution or implementation is proposed, before it is built or tried; compare candidates whose forecasts are close or uncertain by creating each, which is where another version is most worth trying (Alternative exploration).
 
-**Application question:** What approach are you weighing, toward what ideals and problems, and in what context?
+**Application question:** On which scale should an approach be rated, and how strongly should earlier evidence count?
 
 **Problem ids:**
 - [prob-approaches-chosen-by-impression](#prob-approaches-chosen-by-impression) (Approaches chosen by impression)

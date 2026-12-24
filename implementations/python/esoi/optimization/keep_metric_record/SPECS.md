@@ -8,7 +8,7 @@
 
 ### keep-metric-record
 
-<!-- esoi-base: name=6c31a664 approach=88d3e854 purpose=92f8f35f description=3d930e8e out_of_scope=d254737d measures_of_success=4f02f581 milestones=c2950ff5 knowledge=c02faef6 tags=5c7bc81a parameters=2f762bbc inputs=e517cb86 outputs=6ea8982e effects=b8050926 usage_notes=92bd7184 application_question=8bbd7f82 problem_ids=f4bd6eab ideal_ids=92916a86 metric_ids=c12fd2ba interface_name=1bc9c8ae implementations=976f0c60 selected=976f0c60 authoritative_metric_id=c12fd2ba ideal_ids_limitations=6ae5467c milestones_sentence=8d83373f -->
+<!-- esoi-base: name=6c31a664 approach=88d3e854 purpose=92f8f35f description=3d930e8e out_of_scope=d254737d measures_of_success=4f02f581 milestones=c2950ff5 knowledge=c02faef6 tags=5c7bc81a parameters=627d7af0 inputs=e517cb86 outputs=6ea8982e effects=b8050926 usage_notes=92bd7184 application_question=f206b1bf problem_ids=f4bd6eab ideal_ids=92916a86 metric_ids=c12fd2ba interface_name=1bc9c8ae implementations=976f0c60 selected=976f0c60 authoritative_metric_id=c12fd2ba ideal_ids_limitations=6ae5467c milestones_sentence=8d83373f -->
 
 > Chosen now: [Readings Taken by a Program](#keep-metric-recordlibrary-modules) (it is the one selected and it leads the metric, 67 of 67 cases).
 
@@ -42,7 +42,7 @@
 
 **Tags:** [{"tag": "measurement", "risk_ids": ["prob-duplicate-solution", "prob-existing-solution-unused"]}]
 
-**Parameters:** work_and_request (For one piece of work: the work and the request it serves), metric_reading_means (The means of reading a metric (its latest current result, or a reading made without spending)), reading_time_limit (The time a reading may take)
+**Parameters:** metric_reading_means (The means of reading a metric (its latest current result, or a reading made without spending)), reading_time_limit (The time a reading may take)
 
 **Inputs:** work_request (The request for the work), intent_specification (The intent specification), kept_results (The results already kept for the solution's metric)
 
@@ -52,7 +52,7 @@
 
 **Usage notes:** Create one `MetricIteration` for each piece of work; call `begin` before the first attempt and `finish` after the last. A request that fits no single solution is given no direction, and a metric that cannot be read at once is given no reading. See docs/how-to/measure-before-and-after.md.
 
-**Application question:** What piece of work do you want done, and what result should it improve?
+**Application question:** How should the metric be read before and after the work, and how long may one reading take?
 
 **Problem ids:**
 - [prob-improvement-unaccounted](../SPECS.md#prob-improvement-unaccounted) (Unaccounted improvement)

@@ -126,11 +126,11 @@
 
 ### measure-exploration-yield
 
-<!-- esoi-base: name=bacd0fa0 approach=e2d7fb3d purpose=1fee3a04 description=d3610400 measures_of_success=e5e82f81 milestones=9d75cc5d limitations=d3b209ca application_question=9f726247 specializes=585c7005 milestones_sentence=167d5e28 -->
+<!-- esoi-base: name=bacd0fa0 approach=e2d7fb3d purpose=1fee3a04 description=d3610400 measures_of_success=e5e82f81 milestones=9d75cc5d limitations=d3b209ca parameters=9bfba814 application_question=9f726247 specializes=585c7005 milestones_sentence=167d5e28 -->
 
 > No implementation is selected yet.
 
-> Inherited, and not written here: knowledge, parameters from measure-by-perspective.
+> Inherited, and not written here: knowledge from measure-by-perspective.
 
 **Name:** Measure exploration yield
 
@@ -154,21 +154,23 @@
 
 **Limitations:** It counts alternatives that pass a first tier, not those that prove best once built, so it can reward many plausible ideas over the one that matters. It can't see an alternative that no source of exploration reached. Effort is the explorer's own estimate, so an explorer who underestimates it raises the value.
 
+**Parameters:** sources (what explores the solution), effort_unit (how the effort spent is counted), perspective (from which it is applied, written kind or kind:name; automated by default), holder (who applies it, ai, human or code, each optionally with a name; code by default)
+
 **Application question:** Which sources explore the solution, and how is the effort spent counted?
 
 **Specializes:** measure-by-perspective
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Perspective, Holder.
+> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Perspective, Holder.
 
 ### measure-case-discrimination
 
-<!-- esoi-base: name=98b0c2f9 approach=690e8749 purpose=3b48ab6f description=f4b18b4e measures_of_success=7df8b8ba milestones=16b67cc6 limitations=463b168a application_question=84bbbb85 specializes=585c7005 milestones_sentence=03976c08 -->
+<!-- esoi-base: name=98b0c2f9 approach=690e8749 purpose=3b48ab6f description=f4b18b4e measures_of_success=7df8b8ba milestones=16b67cc6 limitations=463b168a parameters=1a25b3c3 application_question=84bbbb85 specializes=585c7005 milestones_sentence=03976c08 -->
 
 > No implementation is selected yet.
 
-> Inherited, and not written here: knowledge, parameters from measure-by-perspective.
+> Inherited, and not written here: knowledge from measure-by-perspective.
 
 **Name:** Measure metric discrimination
 
@@ -192,21 +194,23 @@
 
 **Limitations:** It sees only the kinds of worse that someone thought to make, so a metric can pass and still miss a fault no one imagined. It cannot see whether a metric rewards the right thing, only that it does not reward everything. A deliberately worse implementation may be cruder than the mistakes that truly occur. Crude faults are the easiest to rate lower, so a high value from made-up faults says less than one from mistakes that truly occurred.
 
+**Parameters:** likely_faults (what a hurried first attempt at the solution would get wrong), rating_metrics (the metrics that should rate those faults lower), perspective (from which it is applied, written kind or kind:name; automated by default), holder (who applies it, ai, human or code, each optionally with a name; code by default)
+
 **Application question:** What would a hurried first attempt at the solution get wrong, and which of those faults does each metric rate lower?
 
 **Specializes:** measure-by-perspective
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Perspective, Holder.
+> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Perspective, Holder.
 
 ### measure-provenance-completeness
 
-<!-- esoi-base: name=0d543ea2 approach=9e5a1b8e purpose=540bc802 description=64d82c62 measures_of_success=cc271291 milestones=2f52d08b limitations=84a66e35 application_question=4e2b8f59 specializes=585c7005 milestones_sentence=7d0c11f6 -->
+<!-- esoi-base: name=0d543ea2 approach=9e5a1b8e purpose=540bc802 description=64d82c62 measures_of_success=cc271291 milestones=2f52d08b limitations=84a66e35 parameters=46d4d441 application_question=4e2b8f59 specializes=585c7005 milestones_sentence=7d0c11f6 -->
 
 > No implementation is selected yet.
 
-> Inherited, and not written here: knowledge, parameters from measure-by-perspective.
+> Inherited, and not written here: knowledge from measure-by-perspective.
 
 **Name:** Reproduce results from kept records
 
@@ -230,21 +234,23 @@
 
 **Limitations:** Real use is observed only in the cases sampled, so a disagreement that would show elsewhere is not seen. A case made for the metric confirms that a result is kept with what produced it, not that the cases resemble real use. Agreement with real use is an estimate wherever the real outcome is itself a judgement.
 
+**Parameters:** repeated_results (which results are produced again), repeater (who produces them again), observed_outcome (the outcome they are compared with), perspective (from which it is applied, written kind or kind:name; automated by default), holder (who applies it, ai, human or code, each optionally with a name; code by default)
+
 **Application question:** Which results are produced again, by whom, and against which observed outcome?
 
 **Specializes:** measure-by-perspective
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Perspective, Holder.
+> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Perspective, Holder.
 
 ### measure-adoption-effort
 
-<!-- esoi-base: name=f366a368 approach=a56a49fe purpose=35274c02 description=70252993 measures_of_success=10dcf55e milestones=825e6084 limitations=abb2246e application_question=61ce8017 specializes=585c7005 milestones_sentence=9ff87b1e -->
+<!-- esoi-base: name=f366a368 approach=a56a49fe purpose=35274c02 description=70252993 measures_of_success=10dcf55e milestones=825e6084 limitations=abb2246e parameters=11193770 application_question=61ce8017 specializes=585c7005 milestones_sentence=9ff87b1e -->
 
 > No implementation is selected yet.
 
-> Inherited, and not written here: knowledge, parameters from measure-by-perspective.
+> Inherited, and not written here: knowledge from measure-by-perspective.
 
 **Name:** Measure application effort
 
@@ -270,21 +276,23 @@
 
 **Limitations:** It follows one later change, so what an intent gains or loses over many changes is not seen. Each of the four statements is judged as holding or not, so an intent that barely satisfies one counts the same as an intent that satisfies it well. A simulated owner meets different obstacles than a person. Time and attention are estimates wherever they are not observed directly, and least certain where a person estimates an alternative they did not attempt.
 
+**Parameters:** followed_intent (the intent the owner carries through), later_change (the change they make to it later), baseline (the framework whose effort it is divided by), perspective (from which it is applied, written kind or kind:name; automated by default), holder (who applies it, ai, human or code, each optionally with a name; code by default)
+
 **Application question:** Which intent and which later change does the owner carry through, and which baseline framework do you divide by?
 
 **Specializes:** measure-by-perspective
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Perspective, Holder.
+> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Perspective, Holder.
 
 ### measure-intent-fidelity
 
-<!-- esoi-base: name=f7d298dd approach=b33a6cf1 purpose=0f62621b description=bbb6f514 measures_of_success=4332ebfb milestones=9164d55b limitations=e06d34a4 application_question=ac405d0f specializes=585c7005 milestones_sentence=5ef3f74a -->
+<!-- esoi-base: name=f7d298dd approach=b33a6cf1 purpose=0f62621b description=bbb6f514 measures_of_success=4332ebfb milestones=9164d55b limitations=e06d34a4 parameters=9cf5c79a application_question=ac405d0f specializes=585c7005 milestones_sentence=5ef3f74a -->
 
 > No implementation is selected yet.
 
-> Inherited, and not written here: knowledge, parameters from measure-by-perspective.
+> Inherited, and not written here: knowledge from measure-by-perspective.
 
 **Name:** Measure intent fidelity
 
@@ -310,21 +318,23 @@
 
 **Limitations:** Fidelity is seen only in the decisions sampled, so a misunderstanding that would show in another situation is not seen. Dividing by attention can reward a specification too thin to cover what was not sampled. A simulated owner or delegate understands differently from a person. The owner judges each match, so the metric inherits what the owner notices.
 
+**Parameters:** delegated_decisions (the decisions delegates make), same_decision (what the owner counts as the same decision), perspective (from which it is applied, written kind or kind:name; automated by default), holder (who applies it, ai, human or code, each optionally with a name; code by default)
+
 **Application question:** Which decisions do delegates make, and what does the owner count as the same decision?
 
 **Specializes:** measure-by-perspective
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Perspective, Holder.
+> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Perspective, Holder.
 
 ### measure-evolvability
 
-<!-- esoi-base: name=89d5aff4 approach=060f0456 purpose=6740f3b1 description=6e6c4b38 measures_of_success=02ce7686 milestones=4593d596 limitations=25236b94 application_question=ac8ec5f7 specializes=585c7005 milestones_sentence=71f8afbd -->
+<!-- esoi-base: name=89d5aff4 approach=060f0456 purpose=6740f3b1 description=6e6c4b38 measures_of_success=02ce7686 milestones=4593d596 limitations=25236b94 parameters=50ca5db7 application_question=ac8ec5f7 specializes=585c7005 milestones_sentence=71f8afbd -->
 
 > No implementation is selected yet.
 
-> Inherited, and not written here: knowledge, parameters from measure-by-perspective.
+> Inherited, and not written here: knowledge from measure-by-perspective.
 
 **Name:** Measure evolvability
 
@@ -350,21 +360,23 @@
 
 **Limitations:** A change that was simulated or chosen for evaluation may be easier or harder than those an intent truly meets. Benefit retained is an estimate, so the metric inherits the judgement of whoever estimates it. A change that should have happened and did not is not seen.
 
+**Parameters:** followed_change (the change of the intent that is carried through), retained_benefit (what its owner counts as the benefit kept), perspective (from which it is applied, written kind or kind:name; automated by default), holder (who applies it, ai, human or code, each optionally with a name; code by default)
+
 **Application question:** Which change of the intent is carried through, and what is the benefit its owner counts as retained?
 
 **Specializes:** measure-by-perspective
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Perspective, Holder.
+> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Perspective, Holder.
 
 ### measure-intent-owner-value-efficiency
 
-<!-- esoi-base: name=3a6ad14f approach=184a8a1f purpose=61c380c0 description=8924b3ce measures_of_success=f6a93cac milestones=825e6084 limitations=9d2e39f1 application_question=7fb774a0 specializes=585c7005 milestones_sentence=0f6e5390 -->
+<!-- esoi-base: name=3a6ad14f approach=184a8a1f purpose=61c380c0 description=8924b3ce measures_of_success=f6a93cac milestones=825e6084 limitations=9d2e39f1 parameters=022d82ba application_question=7fb774a0 specializes=585c7005 milestones_sentence=0f6e5390 -->
 
 > No implementation is selected yet.
 
-> Inherited, and not written here: knowledge, parameters from measure-by-perspective.
+> Inherited, and not written here: knowledge from measure-by-perspective.
 
 **Name [human]:** Measure intent owner value efficiency
 
@@ -390,21 +402,23 @@
 
 **Limitations [human]:** Value and contribution are estimates, so the metric inherits the judgement of whoever estimates them. A simulated owner contributes differently from a person. Value that arrives after the measured period is not seen.
 
+**Parameters:** resources (what the owner spends), fulfilment (how the fulfilment of the intent is read at the start and the end), perspective (from which it is applied, written kind or kind:name; automated by default), holder (who applies it, ai, human or code, each optionally with a name; code by default)
+
 **Application question:** Which resources does the owner spend, and what is the fulfilment of the intent at the start and the end?
 
 **Specializes:** measure-by-perspective
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Perspective, Holder.
+> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Perspective, Holder.
 
 ### measure-contribution-reach
 
-<!-- esoi-base: name=958bba50 approach=4bad4bf4 purpose=1c8f657b description=594bc0c3 measures_of_success=bf7ded07 milestones=49f6dfe0 limitations=ad6743a4 application_question=af3aa197 specializes=585c7005 milestones_sentence=95e47b23 -->
+<!-- esoi-base: name=958bba50 approach=4bad4bf4 purpose=1c8f657b description=594bc0c3 measures_of_success=bf7ded07 milestones=49f6dfe0 limitations=ad6743a4 parameters=0c17619c application_question=af3aa197 specializes=585c7005 milestones_sentence=95e47b23 -->
 
 > No implementation is selected yet.
 
-> Inherited, and not written here: knowledge, parameters from measure-by-perspective.
+> Inherited, and not written here: knowledge from measure-by-perspective.
 
 **Name:** Measure contribution reach
 
@@ -430,21 +444,23 @@
 
 **Limitations:** It counts whom an improvement reaches, not how much each gains. A dependent the improvement could not have helped counts as not reached, which understates reach. A dependent that is not known cannot be counted. A simulated system has fewer and simpler dependents than one in real operation.
 
+**Parameters:** followed_improvement (the improvement that is followed), dependents (how those who depend on the solution are found), perspective (from which it is applied, written kind or kind:name; automated by default), holder (who applies it, ai, human or code, each optionally with a name; code by default)
+
 **Application question:** Which improvement is followed, and how are the dependents of the solution found?
 
 **Specializes:** measure-by-perspective
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Perspective, Holder.
+> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Perspective, Holder.
 
 ### measure-structure-cost-against-catches
 
-<!-- esoi-base: name=296967c2 approach=95ccc17e purpose=dd6210ab description=095a1ec5 measures_of_success=3928d6ec milestones=e8651f6b limitations=f3048974 application_question=297b672c specializes=585c7005 milestones_sentence=257a2395 -->
+<!-- esoi-base: name=296967c2 approach=95ccc17e purpose=dd6210ab description=095a1ec5 measures_of_success=3928d6ec milestones=e8651f6b limitations=f3048974 parameters=bef18d36 application_question=297b672c specializes=585c7005 milestones_sentence=257a2395 -->
 
 > No implementation is selected yet.
 
-> Inherited, and not written here: knowledge, parameters from measure-by-perspective.
+> Inherited, and not written here: knowledge from measure-by-perspective.
 
 **Name:** Measure structure return for cost
 
@@ -468,21 +484,23 @@
 
 **Limitations:** What a prevented mistake would have cost is an estimate, so the metric inherits the judgement of whoever estimates it. A mistake that a rule deterred from being attempted is not seen. Returns of structure other than prevented mistakes, such as understanding, are not counted.
 
+**Parameters:** period (the time counted), counted_changes (the changes counted), resource_unit (the unit the return and the cost are stated in), perspective (from which it is applied, written kind or kind:name; automated by default), holder (who applies it, ai, human or code, each optionally with a name; code by default)
+
 **Application question:** Which period and which changes are counted, and in which unit of resources are the return and the cost stated?
 
 **Specializes:** measure-by-perspective
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Perspective, Holder.
+> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Perspective, Holder.
 
 ### measure-steps-followed
 
-<!-- esoi-base: name=c688c9ff approach=4af5c722 purpose=6d2e1104 description=b5a1dbe6 measures_of_success=90d92c97 milestones=86ddb8fa limitations=6d8a4f8f application_question=14318865 specializes=585c7005 milestones_sentence=a22e5a29 -->
+<!-- esoi-base: name=c688c9ff approach=4af5c722 purpose=6d2e1104 description=b5a1dbe6 measures_of_success=90d92c97 milestones=86ddb8fa limitations=6d8a4f8f parameters=ccc00b29 application_question=14318865 specializes=585c7005 milestones_sentence=a22e5a29 -->
 
 > No implementation is selected yet.
 
-> Inherited, and not written here: knowledge, parameters from measure-by-perspective.
+> Inherited, and not written here: knowledge from measure-by-perspective.
 
 **Name:** Measure steps followed
 
@@ -506,17 +524,19 @@
 
 **Limitations:** A step completed is not a step done well: the quality of what each step produced is seen only in whether the whole application is correct. A simulated trial hesitates and omits differently from a person. An order with fewer steps has less to omit, which the metric could reward wrongly on work where a correct application comes easily. A correct application is judged by the form of what was specified and by one check of its metric, which is less than the intent owner judging it.
 
+**Parameters:** step_order (the order of steps that is followed), midway_change (the change made partway), perspective (from which it is applied, written kind or kind:name; automated by default), holder (who applies it, ai, human or code, each optionally with a name; code by default)
+
 **Application question:** Which order of steps is followed, and which change is made partway?
 
 **Specializes:** measure-by-perspective
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Perspective, Holder.
+> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Perspective, Holder.
 
 ### measure-solution-applicability
 
-<!-- esoi-base: name=8a3a0dc2 approach=d7c550d3 purpose=a6e23fa9 description=96abfbb6 out_of_scope=aa7c4798 measures_of_success=d67ce36e milestones=4f747229 parameters=645dca3c inputs=f7c40cae outputs=7e4e0f4c application_question=d7013141 specializes=585c7005 problem_ids=2f79f6c2 ideal_ids=6170bc12 milestones_sentence=3dee17e1 -->
+<!-- esoi-base: name=8a3a0dc2 approach=d7c550d3 purpose=a6e23fa9 description=96abfbb6 out_of_scope=aa7c4798 measures_of_success=d67ce36e milestones=4f747229 parameters=645dca3c inputs=f7c40cae outputs=7e4e0f4c application_question=b4a14236 specializes=585c7005 problem_ids=2f79f6c2 ideal_ids=6170bc12 milestones_sentence=3dee17e1 -->
 
 > No implementation is selected yet.
 
@@ -544,7 +564,7 @@
 
 **Outputs:** likelihood (that the candidate can do the job), reason (one sentence), adapting_parameter (the candidate's parameters, by the names of its interface, and the values that would fit the job, if any would adapt it)
 
-**Application question:** What job do you need done, and which existing solution might do it?
+**Application question:** How many independent judges should say whether a solution could do the job?
 
 **Specializes:** measure-by-perspective
 
@@ -729,7 +749,7 @@
 
 ### measure-field-rating
 
-<!-- esoi-base: name=3f16a324 approach=7895660d purpose=7e17ad11 description=c4e6e687 out_of_scope=d450a719 measures_of_success=2daa01fa milestones=770d1bba limitations=0d3223b7 parameters=28e329bd inputs=310b6af0 outputs=4835aa4d application_question=00e83e18 specializes=585c7005 milestones_sentence=921bf471 -->
+<!-- esoi-base: name=3f16a324 approach=7895660d purpose=7e17ad11 description=c4e6e687 out_of_scope=d450a719 measures_of_success=2daa01fa milestones=770d1bba limitations=0d3223b7 parameters=28e329bd inputs=310b6af0 outputs=4835aa4d application_question=ae841bda specializes=585c7005 milestones_sentence=921bf471 -->
 
 > No implementation is selected yet.
 
@@ -761,7 +781,7 @@
 
 **Outputs:** part_likelihoods (the likelihood that the value meets each part), verdict (sufficient or not, from the overall rating and the line), questions (one for each failing part, in the field's own words)
 
-**Application question:** Which field and which value do you want rated?
+**Application question:** From which rating on is a field good enough?
 
 **Specializes:** measure-by-perspective
 
@@ -821,11 +841,11 @@
 
 ### measure-structure-completeness
 
-<!-- esoi-base: name=cc47ade4 approach=71c79f4d purpose=b095e595 description=41aa71cd out_of_scope=6540afca measures_of_success=e046a3ad milestones=c82f26c2 limitations=a02b3293 application_question=3233a416 specializes=54ae9b14 milestones_sentence=da270e68 -->
+<!-- esoi-base: name=cc47ade4 approach=71c79f4d purpose=b095e595 description=41aa71cd out_of_scope=6540afca measures_of_success=e046a3ad milestones=c82f26c2 limitations=a02b3293 parameters=c18fc534 application_question=3233a416 specializes=54ae9b14 milestones_sentence=da270e68 -->
 
 > No implementation is selected yet.
 
-> Inherited, and not written here: knowledge, parameters from measure-by-perspective; tags from measure-by-agent-trial.
+> Inherited, and not written here: knowledge from measure-by-perspective; tags from measure-by-agent-trial.
 
 **Name:** Measure structure completeness
 
@@ -851,21 +871,23 @@
 
 **Limitations:** It sees only the scenarios someone thought to define, so a gap no scenario reaches is not seen. A step marked proposed or not built counts as addressed when what the person sees is fully specified, so it can pass a structure whose handlers do not yet exist. A walking agent reads differently from a person, and one agent's verdict on an ambiguity may differ from another's.
 
+**Parameters:** scenarios (what defines everything people can do), flows (the flow each is walked through), perspective (from which it is applied, written kind or kind:name; automated by default), holder (who applies it, ai, human or code, each optionally with a name; code by default)
+
 **Application question:** Which scenarios define everything people can do, and which flow is each walked through?
 
 **Specializes:** measure-by-agent-trial
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Perspective, Holder.
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Perspective, Holder.
 
 ### measure-by-agent-trial
 
-<!-- esoi-base: name=bdf935fa approach=53612b6c purpose=c9d65ba4 description=dc4a940a measures_of_success=9e69f798 milestones=e3a7194b limitations=cf739134 tags=e6920423 application_question=0eaa6736 specializes=585c7005 milestones_sentence=735187fd perspective=5ff941e0 holder=32e83e92 -->
+<!-- esoi-base: name=bdf935fa approach=53612b6c purpose=c9d65ba4 description=dc4a940a measures_of_success=9e69f798 milestones=e3a7194b limitations=cf739134 tags=e6920423 parameters=88e5c9fe application_question=0eaa6736 specializes=585c7005 milestones_sentence=735187fd perspective=5ff941e0 holder=32e83e92 -->
 
 > No implementation is selected yet.
 
-> Inherited, and not written here: knowledge, parameters from measure-by-perspective.
+> Inherited, and not written here: knowledge from measure-by-perspective.
 
 **Name:** Measure by an agent trial
 
@@ -889,6 +911,8 @@
 
 **Tags:** [{"tag": "judged-each-time", "risk_ids": ["prob-known-risk-met-unaware"]}]
 
+**Parameters:** trial (what is handed to the agent), result_form (the form in which it returns its result), perspective (from which it is applied, written kind or kind:name; automated by default), holder (who applies it, ai, human or code, each optionally with a name; code by default)
+
 **Application question:** Which trial is handed to the agent, and in which form does it return its result?
 
 **Specializes:** measure-by-perspective
@@ -899,7 +923,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
 
 ### measure-by-perspective
 

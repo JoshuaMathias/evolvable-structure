@@ -18,7 +18,7 @@ Part of [ESOI Standards](../README.md)
 
 **Approach:** Write the root instruction in the author's words only, and derive all other instruction from it.
 
-**Application question:** What has the author said that everyone applying the framework should follow?
+**Application question:** Who applies the instructions, an AI or a person?
 
 - **Problems:**
   - **[Intent lost in translation](../../SPECS.md#prob-intent-lost-between-person-and-code):** An intention loses useful context each time it is translated: from consciousness into words, from words into the understanding of those who carry it out, and from their understanding into what is built.

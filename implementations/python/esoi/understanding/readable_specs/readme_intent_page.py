@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from pathlib import Path
 from typing import List, Optional
-from esoi.understanding.readable_specs import diagram, readme_adopted, readme_definitions, readme_intent_fields, readme_links, readme_solution_block as solution_block, readme_top_implementations, readme_trail
+from esoi.understanding.readable_specs import diagram, readme_adopted, readme_applied, readme_definitions, readme_intent_fields, readme_links, readme_solution_block as solution_block, readme_top_implementations, readme_trail
 from esoi.structure.intent_registry import authorship, one_liner
 from esoi.structure.intent_registry.intents import Intent
 from esoi.structure.intent_registry.registry import Registry
@@ -290,6 +290,7 @@ def render_glance(registry: Registry, intent: Intent, view: View) -> str:
     shorts = short_lists(view, registry, intent)
     if shorts:
         lines += ["## Problems and ideals", ""] + shorts
+    lines += readme_applied.lines(view, registry, intent)
     lines += solutions_section(view, registry, intent)
     lines += one_level_below(view, registry, intent)
     lines += readme_adopted.lines(view, registry, intent)

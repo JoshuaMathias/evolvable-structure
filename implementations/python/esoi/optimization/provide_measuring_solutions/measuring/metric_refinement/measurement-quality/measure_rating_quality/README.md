@@ -12,7 +12,7 @@ Part of [Measurement Quality](../README.md)
 
 **Application question:** Which rating scale do you want rated?
 
-**Inherited:** knowledge, parameters from measure-by-perspective
+**Inherited:** knowledge from measure-by-perspective
 
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected

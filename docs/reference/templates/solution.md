@@ -124,7 +124,7 @@ _A unique identifier to a solution from which this solution inherits all fields,
 
 These are not fields of the specification; whoever uses the solution may record them per use.
 
-- Application answer: Application Answer
+- Application answer: This is used as the one-liner when a solution is applied to a new structure; however, it can be detailed as needed.
 - Certainty: Certainty
 
 ## What it is not

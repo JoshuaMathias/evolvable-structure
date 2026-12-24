@@ -8,7 +8,7 @@
 
 ### interpret-a-request
 
-<!-- esoi-base: name=d58d4e15 approach=1cf52018 purpose=903ffc29 description=1c7a2fac out_of_scope=5b0b2131 measures_of_success=71e486ba milestones=ddd9ee1c parameters=45c21090 inputs=9ef1b1e9 outputs=be1adee7 effects=7536ee86 application_question=e5dc2159 problem_ids=fffaecf2 ideal_ids=82e33341 metric_ids=ac9f14e8 implementations=d8a59809 authoritative_metric_id=ac9f14e8 milestones_sentence=39999155 -->
+<!-- esoi-base: name=d58d4e15 approach=1cf52018 purpose=903ffc29 description=1c7a2fac out_of_scope=5b0b2131 measures_of_success=71e486ba milestones=ddd9ee1c parameters=45c21090 inputs=9ef1b1e9 outputs=be1adee7 effects=7536ee86 usage_notes=cf9eb7d6 application_question=44101760 problem_ids=fffaecf2 ideal_ids=82e33341 metric_ids=ac9f14e8 implementations=d8a59809 authoritative_metric_id=ac9f14e8 milestones_sentence=39999155 -->
 
 > Chosen now: [One question with the candidates as commands](#interpret-a-requestquestion-with-commands) (it is the one selected).
 
@@ -45,7 +45,9 @@
 
 **Effects:** Writes one line to the person's interaction record: when, the arm, what it chose and a digest of the text (not the text).
 
-**Application question:** Which of these do you mean?
+**Usage notes:** With no classifier the person is asked: which of these do you mean?
+
+**Application question:** What, if anything, should match a person's words to the choices, and may it cost money?
 
 **Problem ids:**
 - [prob-request-reaches-no-act](../../SPECS.md#prob-request-reaches-no-act) (Request reaches no act)
@@ -64,7 +66,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Usage notes, Specializes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Specializes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 

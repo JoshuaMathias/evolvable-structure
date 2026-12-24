@@ -10,7 +10,7 @@ Part of [Pragmatic Optimization](../README.md)
 
 **Approach:** Give each piece of work the next milestone of the solution it serves, read that solution's metric independently before and after the work, and keep both readings beside what the worker reports.
 
-**Application question:** What piece of work do you want done, and what result should it improve?
+**Application question:** How should the metric be read before and after the work, and how long may one reading take?
 
 **Out of scope:** The work itself, and the judgement of whether it was good; this solution gives direction and keeps what the metric showed. It's also not a new measurement of the implementation: a reading takes what can be known at once, and a metric that is costly to run stays unread until running it is worthwhile.
 

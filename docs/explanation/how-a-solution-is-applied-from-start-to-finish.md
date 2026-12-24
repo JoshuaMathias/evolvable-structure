@@ -45,7 +45,7 @@ next_focus = understand_next_focus(recipient, intent)             [specified]
 
 output = apply(solution, intent, parameters, inputs, target_intent)
   candidates = find_applicable_solution(purpose, problems, ideals, within_class)   [exists as an interface, no finder]
-  row = apply_solution(candidate, intent, parameters)             [exists as a check]
+  row = apply_solution(candidate, intent, parameters)             [exists: esoi apply]
   kept = kept_output(solution, inputs, parameters)                [exists, used by two solutions]
   if kept.reused:
       output = kept.outputs
@@ -72,7 +72,7 @@ specify(intent):                                  # reached when the next step i
 A person with no intent gets the entry Start where the owner is (specified, nothing built). All values below are proposals, not final.
 
 - **Who decides "has an intent".** No solution owns it today. Proposed: Hold intent specifications answers `intents_of(person)`, and Start where the owner is acts on the answer. An intent counts if the person is its owner (the intent's `owner` field), and is not archived. Today an intent has one `owner` field and no archived marker, so co-owning and archiving need new fields. Built: with two or more parent-less intents and none named, `esoi next` returns the `choose-intent` act, which asks which of the listed intents this is about, or whether it is something new (answering the entry question); it no longer picks the first silently. Proposed: the form in the product that asks the same question.
-- **The entry question.** Start where the owner is asks one question, "What's top of mind right now?" (its application question; the input is `top_of_mind`). A prompt sent to ESOI, AHOHS or the task runner with nothing else is automatically the answer, and the question is asked aloud only when nothing was given. The question is asked once; an empty answer, "I don't know" or nothing said goes straight to Specify an integrated self (Life Design), with no re-ask. Today ESOI has no such binding: `esoi next` takes an id, `esoi spec prompt --task` takes text, and the task runner passes the prompt as the user message. The binding is proposed. The single question replaces the two earlier ones (starting point, and current focus).
+- **The entry question.** Start where the owner is asks one question, "What's top of mind right now?" (it asks for the input `top_of_mind`, so it belongs to the entry itself and is not its application question). A prompt sent to ESOI, AHOHS or the task runner with nothing else is automatically the answer, and the question is asked aloud only when nothing was given. The question is asked once; an empty answer, "I don't know" or nothing said goes straight to Specify an integrated self (Life Design), with no re-ask. Today ESOI has no such binding: `esoi next` takes an id, `esoi spec prompt --task` takes text, and the task runner passes the prompt as the user message. The binding is proposed. The single question replaces the two earlier ones (starting point, and current focus).
 
 | What the person says | Result |
 |---|---|

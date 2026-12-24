@@ -10,8 +10,6 @@ Part of [Follow application steps](../README.md)
 
 **Approach:** Take what needs to be learned in this moment and explain just that topic in a short text drawn from ESOI's existing explanation text: what it is, what it is not and what it connects to. Run only when the context-sufficiency judge says the person lacks what the topic needs.
 
-**Application question:** What needs to be learned in this moment?
-
 **Out of scope:** Applying ESOI to a particular intent, and judging whether the person lacks what the topic needs, which the context-sufficiency judge does.
 
 - **Problems:**
@@ -47,8 +45,6 @@ Result is the share of the metric's cases an implementation passes (its balanced
 **Purpose:** Say whether a person lacks what a topic needs, so ESOI explains only then.
 
 **Approach:** Ask the caller's judge, a model, whether the person lacks what the topic needs, and where there is none ask the person one question with exact commands; remember what they say they know.
-
-**Application question:** Do you already know what this topic is?
 
 **Out of scope:** Explaining the topic (Learn ESOI) and reading the person's words.
 

@@ -18,7 +18,7 @@ Part of [ESOI Standards](../README.md)
 
 **Approach:** Specify how the philosophy's assumptions about reality, knowledge, value and method decide judgements.
 
-**Application question:** What philosophy should judgements follow?
+**Application question:** Whose philosophy should judgements follow?
 
 **Out of scope:** Choosing which philosophy to hold.
 

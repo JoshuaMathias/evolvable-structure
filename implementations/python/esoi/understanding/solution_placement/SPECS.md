@@ -8,7 +8,7 @@
 
 ### solution-placement
 
-<!-- esoi-base: name=512ddaed approach=8eec36da purpose=7177274d description=256c2015 out_of_scope=6d0dd850 measures_of_success=f1306726 milestones=e2e3f15c parameters=69ee5e83 inputs=a530d08a outputs=59b744bf application_question=794bc6fa problem_ids=fc1ea85a ideal_ids=d485be77 metric_ids=3884b950 implementations=df9f05bc selected=df9f05bc authoritative_metric_id=3884b950 milestones_sentence=7553df78 -->
+<!-- esoi-base: name=512ddaed approach=8eec36da purpose=7177274d description=256c2015 out_of_scope=6d0dd850 measures_of_success=f1306726 milestones=e2e3f15c parameters=69ee5e83 inputs=a530d08a outputs=59b744bf usage_notes=f200eb7a application_question=e226a329 problem_ids=fc1ea85a ideal_ids=d485be77 metric_ids=3884b950 implementations=df9f05bc selected=df9f05bc authoritative_metric_id=3884b950 milestones_sentence=7553df78 -->
 
 > Chosen now: [Implementing Intent of the Match](#solution-placementimplementing-intent-of-match) (it is the one selected).
 
@@ -38,7 +38,9 @@
 - intent (the implementing intent proposed, or none when no match has one)
 - match (the solution it belongs beneath, with the problems and ideals shared)
 
-**Application question:** Which solution does the new solution belong beneath?
+**Usage notes:** What it settles for each new solution: which solution it belongs beneath.
+
+**Application question:** Where may a new solution be placed?
 
 **Problem ids:**
 - [prob-relevant-solutions-not-named](../solution_relevance/SPECS.md#prob-relevant-solutions-not-named) (Relevant solutions unknown)
@@ -60,7 +62,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Effects, Usage notes, Specializes, Interface name, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Effects, Specializes, Interface name, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 

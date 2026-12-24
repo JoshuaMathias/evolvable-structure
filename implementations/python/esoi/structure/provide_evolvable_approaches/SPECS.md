@@ -8,7 +8,7 @@
 
 ### provide-evolvable-approaches
 
-<!-- esoi-base: name=beccee36 approach=15c8889a purpose=5822cb46 description=92fe36f4 out_of_scope=b2edeb36 measures_of_success=3e5dbdbb milestones=e879878b parameters=5d4857c7 inputs=e25c0348 outputs=01e57fa1 application_question=434d1cf2 problem_ids=ccecca51 ideal_ids=eef9597a metric_ids=fd2e0c76 implementations=9dcd4c7b selected=ade27077 authoritative_metric_id=fd2e0c76 milestones_sentence=ff6f3e4e -->
+<!-- esoi-base: name=beccee36 approach=15c8889a purpose=5822cb46 description=92fe36f4 out_of_scope=b2edeb36 measures_of_success=3e5dbdbb milestones=e879878b parameters=5d4857c7 inputs=e25c0348 outputs=01e57fa1 usage_notes=5b77d108 application_question=7d79cc51 problem_ids=ccecca51 ideal_ids=eef9597a metric_ids=fd2e0c76 implementations=9dcd4c7b selected=ade27077 authoritative_metric_id=fd2e0c76 milestones_sentence=ff6f3e4e -->
 
 > Chosen now: [Approach Functions with a Report](#provide-evolvable-approachesapproach-functions-with-report) (it is the one selected).
 
@@ -34,7 +34,9 @@
 
 **Outputs:** evolvable_approach (the id of the approach the solution's implementation applies, or none when one is missing)
 
-**Application question:** What is the solution made of, and what would break for those who depend on it if its implementation changed tomorrow?
+**Usage notes:** Ask of the solution: what is it made of, and what would break for those who depend on it if its implementation changed tomorrow?
+
+**Application question:** What must stay free to change?
 
 **Problem ids:**
 - [prob-change-reach-unknown](../SPECS.md#prob-change-reach-unknown) (Reach of a change unknown)
@@ -59,7 +61,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Effects, Usage notes, Specializes, Interface name, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Effects, Specializes, Interface name, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 

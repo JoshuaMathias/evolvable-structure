@@ -39,7 +39,7 @@
 
 ### remote-copy-sync
 
-<!-- esoi-base: name=e2881532 approach=e84c1824 purpose=77070e14 description=7af0495d out_of_scope=b66993af measures_of_success=5fc50f5c milestones=53ee01ae knowledge=09438018 parameters=69d43f9f inputs=83f38b81 outputs=1832e4b3 effects=1d756bb9 usage_notes=d82c1b28 application_question=27b9764f problem_ids=73ea429b ideal_ids=af071723 metric_ids=1022579e interface_name=b96231a7 implementations=98f24463 selected=dc9996e6 authoritative_metric_id=1022579e milestones_sentence=8044610a -->
+<!-- esoi-base: name=e2881532 approach=e84c1824 purpose=77070e14 description=7af0495d out_of_scope=b66993af measures_of_success=5fc50f5c milestones=53ee01ae knowledge=09438018 parameters=69d43f9f inputs=83f38b81 outputs=1832e4b3 effects=1d756bb9 usage_notes=d82c1b28 application_question=046291b6 problem_ids=73ea429b ideal_ids=af071723 metric_ids=1022579e interface_name=b96231a7 implementations=98f24463 selected=dc9996e6 authoritative_metric_id=1022579e milestones_sentence=8044610a -->
 
 > Chosen now: [Two-Way Sync through an Adapter](#remote-copy-syncadapter_sync) (it is the one selected).
 
@@ -77,7 +77,7 @@
 
 **Usage notes:** Use where people read or correct an intent in a system other than the one that keeps its specification.
 
-**Application question:** Where do people correct your intent's specification, and whose words should stand when both sides changed the same field?
+**Application question:** When both sides changed the same field, whose words should stand, and should removals carry across?
 
 **Problem ids:**
 - [prob-remote-copy-drifts](#prob-remote-copy-drifts) (Copies of a specification drift apart)

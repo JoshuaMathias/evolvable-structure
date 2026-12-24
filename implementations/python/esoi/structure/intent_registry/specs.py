@@ -39,7 +39,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Dict, Iterable, List, Optional, Set, Tuple
+from typing import Dict, Iterable, List, Optional, Sequence, Set, Tuple
 
 from esoi.structure.intent_registry import artifacts
 from esoi.structure.intent_registry import edges
@@ -376,6 +376,7 @@ class SpecSet:
     index: Dict[str, Dict[str, Dict[str, str]]] = field(default_factory=dict)
     specified: Set[str] = field(default_factory=set)
     measure_ids: Set[str] = field(default_factory=set)   # applied rows of kind measure (``applied_solutions.csv``): a metric's ``measuring_solution_ids`` may name them
+    served: Set[str] = field(default_factory=set)      # the problems and ideals that an applied solution serves (``serves_problem_ids``, ``serves_ideal_ids``)
     measuring: Set[str] = field(default_factory=set)   # solutions that carry out a metric (``measuring_solution_ids``): tied to the metric's solution, so they need no problem, ideal or metric of their own
     inherits_metric: Set[str] = field(default_factory=set)   # solutions whose metric is the one of the solution they specialize
     bad: List[str] = field(default_factory=list)
@@ -463,7 +464,7 @@ def check_problem_row(rs: SpecSet, pid: str, row: Dict[str, str]) -> None:
     solutions, ideals = rs.index["solution"], rs.index["ideal"]
     rs.unknown(pid, "solution_ids", ids(row.get("solution_ids", "")), solutions)
     rs.unknown(pid, "ideal_ids", ids(row.get("ideal_ids", "")), ideals)
-    if not ids(row.get("solution_ids", "")):
+    if not ids(row.get("solution_ids", "")) and pid not in rs.served:
         rs.bad.append(f"R3 {pid}: no solution addresses this problem")
     if not ids(row.get("ideal_ids", "")):
         rs.bad.append(f"R3 {pid}: no ideal opposes this problem")
@@ -661,7 +662,7 @@ def check_specs(struct: Path, template: Template, waived: Optional[Set[str]] = N
                   require_parent: bool = False, tables: Optional[Dict[str, List[Dict[str, str]]]] = None,
                   retired: Optional[Set[str]] = None, scope: str = "the overall network",
                   approved: Optional[Dict[str, Set[str]]] = None, metric_command: str = DEFAULT_METRIC_COMMAND,
-                  adopted: Optional[Set[str]] = None, measure_ids: Optional[Set[str]] = None,
+                  adopted: Optional[Set[str]] = None, applied: Sequence[Dict[str, str]] = (),
                   operator_types: Iterable[str] = ()) -> List[str]:
     """Problems found in the intent specifications of ``struct``. ``waived`` holds solution ids whose specifications are still
     to be written (each is justified in the registry's waivers); their own template fields, links, implementations
@@ -675,9 +676,10 @@ def check_specs(struct: Path, template: Template, waived: Optional[Set[str]] = N
     wherever they appear (``overall_solution_ids`` in the intent layout); ``scope`` names, in a parent-link message, where
     the link should have resolved. ``adopted`` holds the ids of solutions adopted from a library: the library says what they are
     for, so their template fields, problems, ideals and metric are not required here, while their metrics, implementations
-    and every id that points at them are checked like any solution's. ``measure_ids`` holds the ids of the applied rows of kind measure, which a metric's
+    and every id that points at them are checked like any solution's. ``applied`` holds the applied rows (``applied_solutions.csv``): the ids of those of kind measure are what a metric's
     ``measuring_solution_ids`` may name besides a measuring solution. ``operator_types`` are the kinds of operator the project adds to the template's."""
-    rs = SpecSet(read_tables(struct, tables), {entity: key for entity, (_, key) in FILES.items()}, waived or set(), adopted or set(), measure_ids=set(measure_ids or ()))
+    rs = SpecSet(read_tables(struct, tables), {entity: key for entity, (_, key) in FILES.items()}, waived or set(), adopted or set(),
+                 measure_ids={r.get("applied_id", "") for r in applied if r.get("kind") == "measure"}, served={i for r in applied for c in ("serves_problem_ids", "serves_ideal_ids") for i in ids(r.get(c, ""))})
     index_tables(rs, overall)
     rs.inherits_metric = {r.get("solution_id", "") for r in rs.tables["solution"] if "metric_ids" in inherited(r)}
     commanded = solutions_with_a_command(rs.index["metric"].values(), metric_command)

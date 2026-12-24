@@ -39,7 +39,7 @@
 
 ### review-tracker
 
-<!-- esoi-base: name=5ac7d3e0 approach=eebb3ed1 purpose=8d65c1c5 description=60f83785 out_of_scope=8ea333e8 measures_of_success=cfb5870e milestones=0d9b149d knowledge=3bb3daae parameters=5270485e inputs=a1fa8012 outputs=f593e252 effects=6a2d37f2 usage_notes=05cb41dd application_question=8d3a2a5f problem_ids=1e2748a9 ideal_ids=a7913531 metric_ids=e224f0fc interface_name=5ee84c19 implementations=ba094735 selected=4e9f6192 authoritative_metric_id=e224f0fc ideal_ids_limitations=2a93fe08 milestones_sentence=7837a11e -->
+<!-- esoi-base: name=5ac7d3e0 approach=eebb3ed1 purpose=8d65c1c5 description=60f83785 out_of_scope=8ea333e8 measures_of_success=cfb5870e milestones=0d9b149d knowledge=3bb3daae parameters=5270485e inputs=a1fa8012 outputs=f593e252 effects=6a2d37f2 usage_notes=05cb41dd application_question=636a6d99 problem_ids=1e2748a9 ideal_ids=a7913531 metric_ids=e224f0fc interface_name=5ee84c19 implementations=ba094735 selected=4e9f6192 authoritative_metric_id=e224f0fc ideal_ids_limitations=2a93fe08 milestones_sentence=7837a11e -->
 
 > Chosen now: [Spreadsheet of the Whole Network](#review-trackertracker-and-sheet) (it is the one selected and it leads the metric, 10 of 10 cases).
 
@@ -78,7 +78,7 @@
 
 **Usage notes:** Use when an intent owner reviews an intent or its results.
 
-**Application question:** What intent do you want to review, and what kinds of its specifications do you want to see?
+**Application question:** What kinds of specification do you want to see?
 
 **Problem ids:**
 - [prob-review-needs-implementations](#prob-review-needs-implementations) (Review requires reading implementations)

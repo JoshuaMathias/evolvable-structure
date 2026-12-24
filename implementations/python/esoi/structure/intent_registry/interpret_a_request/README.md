@@ -10,7 +10,7 @@ Part of [intent_registry](../README.md)
 
 **Approach:** Give the text and the candidates to the caller's classifier, accept only an answer that names a candidate, and otherwise ask one question whose choices are exact commands.
 
-**Application question:** Which of these do you mean?
+**Application question:** What, if anything, should match a person's words to the choices, and may it cost money?
 
 **Out of scope:** Understanding the words (the classifier's), and doing what the request asks (the chosen act's).
 

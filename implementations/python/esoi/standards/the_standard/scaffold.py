@@ -83,14 +83,16 @@ MEASURING = {
         "approach": "Run every implementation on the same greeting cases and count the cases whose greeting keeps the name and the standard form.",
         "measures_of_success": "The share of cases passed, the same for a second run of the same implementation on the same cases.",
         "milestone": "cases-pass", "sentence": "Every greeting case is run through each implementation and the share that keep the name and the standard form is recorded.",
-        "application_question": "Which greetings must an implementation get right, and what makes one greeting right?"},
+        "application_question": "Which greetings must an implementation get right, and what makes one greeting right?",
+        "parameters": "greetings (the greetings that must be right), right_greeting (what makes one greeting right)"},
     "structure-coverage": {
         "description": "A building block of the structure with no recorded run cannot be compared with another, so the structure is only as trustworthy as the share of "
                        "its blocks that have been run.",
         "approach": "Count the solutions the structure's implementation builds on that have a recorded run, and divide by all of the solutions it builds on.",
         "measures_of_success": "Every solution the structure builds on has a recorded run.",
         "milestone": "every-block-run", "sentence": "Each solution the structure builds on has a run recorded for it.",
-        "application_question": "Which solutions does the structure build on, and which run counts as their recorded run?"},
+        "application_question": "Which solutions does the structure build on, and which run counts as their recorded run?",
+        "parameters": "parts (the solutions the structure builds on), recorded_run (what counts as the recorded run of one)"},
 }
 IMPLEMENTATIONS = {
     "plain": ("Name as typed", "Puts the name into the greeting exactly as it was typed.", "The simplest thing that could work.",
@@ -256,7 +258,7 @@ def files_for(package: str, template) -> Dict[str, str]:
         return record("solution", template, {"name": sample["name"], "purpose": sample["purpose"], "limitations": sample["limitations"],
                                               "description": words["description"], "approach": words["approach"],
                                               "measures_of_success": words["measures_of_success"], "milestones": words["milestone"],
-                                              "application_question": words["application_question"]},
+                                              "application_question": words["application_question"], "parameters": words["parameters"]},
                       solution_id=mid, specializes="@esoi/measure-by-perspective", milestones_sentence=json.dumps({words["milestone"]: words["sentence"]}))
 
     measuring_rows = [measuring_solution("greeting-pass-rate", SOLUTION, SAMPLE["metric"]), measuring_solution("structure-coverage", "project-structure", STRUCTURE["metric"])]

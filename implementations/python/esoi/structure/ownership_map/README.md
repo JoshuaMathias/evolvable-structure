@@ -10,7 +10,7 @@ Part of [Structure Tools](../README.md)
 
 **Approach:** Tie each part of what is built to the solutions it serves, so that every part is traced to a problem and an ideal.
 
-**Application question:** What counts as built in your work, and what solutions does each part of it serve?
+**Application question:** What counts as built in your work?
 
 **Out of scope:** What a part does, or how well; this solution says only what the part is for. It's also not the decision to remove a part that serves no solution, which stays with the intent owner.
 

@@ -8,7 +8,7 @@
 
 ### provide-measuring-solutions
 
-<!-- esoi-base: name=5d0c101c approach=2a0dbae9 purpose=f41e5f95 description=1d219ce9 out_of_scope=8a95883b measures_of_success=68eece66 milestones=1aed8b59 parameters=41166023 inputs=add697fc outputs=f54c45b8 usage_notes=d0d0cbd4 application_question=475a64fd problem_ids=601226eb ideal_ids=674989fe metric_ids=9a4e76f0 implementations=82226049 selected=82226049 authoritative_metric_id=9a4e76f0 milestones_sentence=793c23cf -->
+<!-- esoi-base: name=5d0c101c approach=2a0dbae9 purpose=f41e5f95 description=1d219ce9 out_of_scope=8a95883b measures_of_success=68eece66 milestones=1aed8b59 parameters=41166023 inputs=add697fc outputs=f54c45b8 usage_notes=4d8c9c61 application_question=5f436b7b problem_ids=601226eb ideal_ids=674989fe metric_ids=9a4e76f0 implementations=82226049 selected=82226049 authoritative_metric_id=9a4e76f0 milestones_sentence=793c23cf -->
 
 > Chosen now: [Measuring Solutions](measuring/SPECS.md#measuring) (it is the one selected).
 
@@ -36,9 +36,9 @@
 - measuring_solution (the id of the measuring solution to apply)
 - parameters (the metric's answers to that solution's application question)
 
-**Usage notes:** Milestones, the conditions of a metric's tiers (its cascading conditionals), period goals and quest completion criteria may each be written in either form: a raw value, naming the output it uses (for example paid_subscribers reaches 500 by March), or the normalized score. The measuring solution gives both for the same reading, so any of them and a metric run compare directly.
+**Usage notes:** Milestones, the conditions of a metric's tiers (its cascading conditionals), period goals and quest completion criteria may each be written in either form: a raw value, naming the output it uses (for example paid_subscribers reaches 500 by March), or the normalized score. The measuring solution gives both for the same reading, so any of them and a metric run compare directly. What it settles: which measuring solution the metric applies, and with which parameters.
 
-**Application question:** Which measuring solution does the metric apply, and with which parameters?
+**Application question:** What metric needs a way of measuring?
 
 **Problem ids:**
 - [prob-measure-restated-per-metric](measuring/SPECS.md#prob-measure-restated-per-metric) (Measure restated per metric)

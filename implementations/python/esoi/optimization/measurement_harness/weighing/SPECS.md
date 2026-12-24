@@ -8,7 +8,7 @@
 
 ### weighing-metric-parts
 
-<!-- esoi-base: name=50d3a2c0 approach=598c85cc purpose=930f803a description=6d08f091 out_of_scope=de15c7b7 measures_of_success=197caf5a milestones=0f1c610d limitations=30757c62 knowledge=630939c2 parameters=049926ac inputs=75b6f973 outputs=98eea5cc effects=e3f5e815 usage_notes=a3bfcc8c application_question=ff6b4f89 problem_ids=62237ad3 ideal_ids=b291b8f0 metric_ids=442ecabc interface_name=8fa8fa5c implementations=7a497214 selected=277a283f authoritative_metric_id=442ecabc milestones_sentence=184eef03 -->
+<!-- esoi-base: name=50d3a2c0 approach=598c85cc purpose=930f803a description=6d08f091 out_of_scope=de15c7b7 measures_of_success=197caf5a milestones=0f1c610d limitations=30757c62 knowledge=630939c2 parameters=049926ac inputs=75b6f973 outputs=98eea5cc effects=e3f5e815 usage_notes=e8779cd4 application_question=faa5b906 problem_ids=62237ad3 ideal_ids=b291b8f0 metric_ids=442ecabc interface_name=8fa8fa5c implementations=7a497214 selected=277a283f authoritative_metric_id=442ecabc milestones_sentence=184eef03 -->
 
 > Chosen now: [Priorities to Weights](#weighing-metric-partspriorities-to-weights) (it is the one selected). [Stated Pairwise Priorities](#weighing-metric-partsstated-priorities) is a challenger at form.
 
@@ -72,9 +72,9 @@
 
 **Effects:** writes_weights_record (Writes the weights record), refuses_without_evidence (Refuses, naming the reason, when its evidence decides nothing)
 
-**Usage notes:** Rating scales and metrics call it for their level meanings, weights, pass bar and normalization instead of writing a number. The framework-judged arm decides from the interpretive framework the call carries, through Apply philosophy; derived_judgements.json records the weighing decisions D1 to D7 as its outputs under the author's framework.
+**Usage notes:** Rating scales and metrics call it for their level meanings, weights, pass bar and normalization instead of writing a number. The framework-judged arm decides from the interpretive framework the call carries, through Apply philosophy; derived_judgements.json records the weighing decisions D1 to D7 as its outputs under the author's framework. Use it when a metric writes a level, a weight, a pass bar or a normalization without a recorded reason.
 
-**Application question:** Does this metric write a level, a weight, a pass bar or a normalization without a recorded reason?
+**Application question:** How should a metric's weights be decided, and what else in it needs deciding?
 
 **Problem ids:**
 - [prob-metric-measures-a-stand-in](../../SPECS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)

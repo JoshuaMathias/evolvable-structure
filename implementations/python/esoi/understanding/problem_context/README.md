@@ -10,7 +10,7 @@ Part of [Pragmatic Understanding](../README.md)
 
 **Approach:** Gather what happened before deciding what the problems are, and account for every signal in the set.
 
-**Application question:** What has happened that shows these problems are present, and when?
+**Application question:** After how many days without a new sign should you be asked whether a problem is still there?
 
 **Out of scope:** Reading the places where signals are found, which needs access and judgement, deciding whether something said is a signal, and setting the significance of a problem.
 

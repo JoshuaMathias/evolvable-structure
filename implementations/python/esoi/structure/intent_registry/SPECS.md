@@ -91,7 +91,7 @@
 
 ### intent-registry
 
-<!-- esoi-base: name=a4ec719f approach=ef1b680e purpose=0a35a751 description=a6b7cb01 out_of_scope=d465f61e measures_of_success=09d9ed0a milestones=02d2f765 knowledge=e39650d1 tags=2cb0e73a parameters=8b3ff609 inputs=d67dea8a outputs=3f950f0c effects=287afa53 usage_notes=c00d6536 application_question=2e180c6b problem_ids=3e2c385b ideal_ids=a7085812 metric_ids=afbdf2e0 interface_name=e4b76294 implementations=3524bbdb selected=5c2cfa6e authoritative_metric_id=6d4135ee ideal_ids_limitations=10647df9 metric_ids_limitations=2b5d54de milestones_sentence=0582a4fc -->
+<!-- esoi-base: name=a4ec719f approach=ef1b680e purpose=0a35a751 description=a6b7cb01 out_of_scope=d465f61e measures_of_success=09d9ed0a milestones=02d2f765 knowledge=e39650d1 tags=2cb0e73a parameters=8b3ff609 inputs=d67dea8a outputs=3f950f0c effects=287afa53 usage_notes=c00d6536 application_question=a3743cb0 problem_ids=3e2c385b ideal_ids=a7085812 metric_ids=afbdf2e0 interface_name=e4b76294 implementations=3524bbdb selected=5c2cfa6e authoritative_metric_id=6d4135ee ideal_ids_limitations=10647df9 metric_ids_limitations=2b5d54de milestones_sentence=0582a4fc -->
 
 > Chosen now: [Specifications beside What Is Built](#intent-registrybeside_code) (it is the one selected and it leads the metric, 23 of 50 cases).
 
@@ -139,7 +139,7 @@
 
 **Usage notes:** Keep each specification beside what it specifies, and change it through the registry so its connections stay whole.
 
-**Application question:** What is your intent, and where do you want its specifications kept?
+**Application question:** Where do you want your intent's specifications kept?
 
 **Problem ids:**
 - [prob-intent-lost-between-person-and-code](../../SPECS.md#prob-intent-lost-between-person-and-code) (Intent lost in translation)
@@ -175,7 +175,7 @@
 
 ### evaluate-a-condition
 
-<!-- esoi-base: name=734c2368 approach=e0738926 purpose=7dc643ec description=da889677 out_of_scope=f6280765 measures_of_success=f65f3fa5 milestones=889025bc parameters=25568368 inputs=083ef848 outputs=01c7685d effects=2df657a8 application_question=425ffe93 problem_ids=b0f89d35 ideal_ids=6170bc12 metric_ids=d3d4b1c6 implementations=1a501a19 authoritative_metric_id=d3d4b1c6 milestones_sentence=ea748ad0 -->
+<!-- esoi-base: name=734c2368 approach=e0738926 purpose=7dc643ec description=da889677 out_of_scope=f6280765 measures_of_success=f65f3fa5 milestones=889025bc parameters=294eb115 inputs=083ef848 outputs=01c7685d effects=2df657a8 application_question=638dcd21 problem_ids=b0f89d35 ideal_ids=6170bc12 metric_ids=d3d4b1c6 implementations=1a501a19 authoritative_metric_id=d3d4b1c6 milestones_sentence=ea748ad0 -->
 
 > Chosen now: [Allowlisted Python expression](#evaluate-a-conditionallowlisted-python-expression) (it is the one selected).
 
@@ -197,7 +197,7 @@
 - flow-conditions-through-it
   - **Sentence:** The `if` and `repeat until` conditions of a flow are evaluated through it.
 
-**Parameters:** time_limit, size_limit and allowlist (each with a default: the size limit is 2000 characters; the allowlist is the syntax and pure builtins of `conditions.py`)
+**Parameters:** time_limit (how long a condition may take; none by default), size_limit (how long its text may be; 2000 characters by default), allowlist (what it may use; the syntax and pure builtins of `conditions.py` by default)
 
 **Inputs:**
 - expression
@@ -210,7 +210,7 @@
 
 **Effects:** None: it writes nothing.
 
-**Application question:** What must be true, and which named values does it read?
+**Application question:** How long may a condition take, how long may its text be, and what may it use?
 
 **Problem ids:**
 - [prob-change-reach-unknown](../SPECS.md#prob-change-reach-unknown) (Reach of a change unknown)

@@ -10,7 +10,7 @@ Part of [Follow application steps](../README.md)
 
 **Approach:** Draft the intent's name, its present-tense vision, who it serves and its next milestone from the owner's own words, and ask the owner to confirm each before anything below is written.
 
-**Application question:** What is this work for, and who is it for?
+**Application question:** How large is the work, so how much should each field say?
 
 **Out of scope:** Anything written below the intent, and sizes, dates and budgets beyond its next milestone, which follow or have a default.
 

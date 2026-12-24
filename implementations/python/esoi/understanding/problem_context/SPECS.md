@@ -63,7 +63,7 @@
 
 ### ground-problems-in-context
 
-<!-- esoi-base: name=6e5804e6 approach=6b2d7d5d purpose=535bafe6 description=89563bf2 out_of_scope=c5f646df measures_of_success=fadde973 milestones=9d52104d limitations=f8dd12e9 knowledge=b0cb7a67 parameters=d06d96c0 inputs=e341c0d4 outputs=3e98d4a2 effects=65f87650 usage_notes=c801b13a application_question=4dd377ab problem_ids=1b517415 ideal_ids=3b830847 metric_ids=8d89b762 interface_name=32f8bda1 implementations=882ad12b selected=f97cb937 authoritative_metric_id=8d89b762 milestones_sentence=f3759b57 -->
+<!-- esoi-base: name=6e5804e6 approach=6b2d7d5d purpose=535bafe6 description=89563bf2 out_of_scope=c5f646df measures_of_success=fadde973 milestones=9d52104d limitations=f8dd12e9 knowledge=b0cb7a67 parameters=d06d96c0 inputs=e341c0d4 outputs=3e98d4a2 effects=65f87650 usage_notes=e39031e5 application_question=11e30f6f problem_ids=1b517415 ideal_ids=3b830847 metric_ids=8d89b762 interface_name=32f8bda1 implementations=882ad12b selected=f97cb937 authoritative_metric_id=8d89b762 milestones_sentence=f3759b57 -->
 
 > Chosen now: [Occasions Read From The Record](#ground-problems-in-contextread-recorded-signals) (it is the one selected).
 
@@ -104,9 +104,9 @@
 
 **Effects:** writes_nothing (it reads and reports)
 
-**Usage notes:** Use it when a set of problems is first decided, before Brainstorm specifications proposes candidates for the rest, and when the set is reviewed. Gather by hand or with an AI, following the skill's principles/problem_context.md, then run `esoi problem-context INTENT_ID --signals FILE`. Give an AI the unexplained signals as the context to brainstorm problems from.
+**Usage notes:** Use it when a set of problems is first decided, before Brainstorm specifications proposes candidates for the rest, and when the set is reviewed. Gather by hand or with an AI, following the skill's principles/problem_context.md, then run `esoi problem-context INTENT_ID --signals FILE`. Give an AI the unexplained signals as the context to brainstorm problems from. Ask of each problem: what has happened that shows it is present, and when?
 
-**Application question:** What has happened that shows these problems are present, and when?
+**Application question:** After how many days without a new sign should you be asked whether a problem is still there?
 
 **Problem ids:**
 - [prob-problems-written-from-belief](#prob-problems-written-from-belief) (Problems written from belief)

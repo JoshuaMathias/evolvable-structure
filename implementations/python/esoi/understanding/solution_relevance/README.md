@@ -10,7 +10,7 @@ Part of [Pragmatic Understanding](../README.md)
 
 **Approach:** Compare a matter, in its own words, with what an intent's specifications say, and return the solutions it most concerns, best first, with the level above each.
 
-**Application question:** What matter do you want matched to your solutions, and to how many of them?
+**Application question:** How many of your solutions should a matter be matched to?
 
 **Out of scope:** What each solution then makes of the matter. It's also not a search for a specification to read.
 

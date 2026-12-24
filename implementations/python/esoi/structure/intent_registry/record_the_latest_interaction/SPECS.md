@@ -36,7 +36,7 @@
 
 ### record-the-latest-interaction
 
-<!-- esoi-base: name=f2d178b4 approach=f9be4f56 purpose=d59ce603 description=6cbc58eb out_of_scope=a85aab1b measures_of_success=ed12bb32 milestones=5d6aff57 parameters=1b160bc2 inputs=b8b4469b outputs=0f4f9d3d effects=9e174135 application_question=176c3b97 problem_ids=d2d03984 ideal_ids=357834a0 metric_ids=89c032a1 implementations=701ff57c authoritative_metric_id=89c032a1 milestones_sentence=b6e22eaa -->
+<!-- esoi-base: name=f2d178b4 approach=f9be4f56 purpose=d59ce603 description=6cbc58eb out_of_scope=a85aab1b measures_of_success=ed12bb32 milestones=5d6aff57 parameters=1b160bc2 inputs=b8b4469b outputs=0f4f9d3d effects=9e174135 application_question=40f8b630 problem_ids=d2d03984 ideal_ids=357834a0 metric_ids=89c032a1 implementations=701ff57c authoritative_metric_id=89c032a1 milestones_sentence=b6e22eaa -->
 
 > Chosen now: [File store](#record-the-latest-interactionfile-store) (it is the one selected).
 
@@ -73,7 +73,7 @@
 
 **Effects:** Writes esoi/interactions/PERSON.json, the answer's own change (for example a placement), and knowledge on the solution when an answer teaches; refuses an answer without a person key or against changed specifications.
 
-**Application question:** Who is asking (a key you supply), and which of the offered acts are you answering?
+**Application question:** What should the questions offered to a person be about, and where should their answers be kept?
 
 **Problem ids:**
 - [prob-asked-twice-or-stale](#prob-asked-twice-or-stale) (Asked twice or answered stale)

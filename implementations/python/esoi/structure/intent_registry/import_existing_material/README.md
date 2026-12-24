@@ -10,8 +10,6 @@ Part of [intent_registry](../README.md)
 
 **Approach:** Divide the document by its structure (blank lines, list marks, table rows, headings), split a long paragraph only where a sentence ends, keep each item whole as knowledge on the intent with its source, and write no specification.
 
-**Application question:** Which document, for which intent?
-
 **Out of scope:** Proposing problems, ideals or solutions from the material (a model or the owner), and importing code (retrofit).
 
 - **Problems:**
@@ -45,8 +43,6 @@ Result is the share of the metric's cases an implementation passes (its balanced
 **Purpose:** Give a project that is already built the minimum structure to start applying ESOI, without guessing what its parts are for.
 
 **Approach:** Write only what is missing: a clean configuration, an empty intent file and one component per top-level folder with its path and no role, and say what the owner and a model must supply.
-
-**Application question:** Which project, already built?
 
 **Out of scope:** In-depth retrofit: what the code is for and which solution each part serves.
 

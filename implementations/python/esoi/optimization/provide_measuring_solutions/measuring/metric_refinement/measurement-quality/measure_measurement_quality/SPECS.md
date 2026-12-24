@@ -8,11 +8,11 @@
 
 ### measure-measurement-quality
 
-<!-- esoi-base: name=d8fdf12f approach=01e03725 purpose=7b77cf71 description=661af24c out_of_scope=e3ded93a measures_of_success=0ac3d0cd milestones=5fa7bae5 limitations=61fbd903 application_question=4c33a00d specializes=585c7005 milestones_sentence=8d585e11 -->
+<!-- esoi-base: name=d8fdf12f approach=01e03725 purpose=7b77cf71 description=661af24c out_of_scope=e3ded93a measures_of_success=0ac3d0cd milestones=5fa7bae5 limitations=61fbd903 parameters=ad8e06a0 application_question=4c33a00d specializes=585c7005 milestones_sentence=8d585e11 -->
 
 > No implementation is selected yet.
 
-> Inherited, and not written here: knowledge, parameters from measure-by-perspective.
+> Inherited, and not written here: knowledge from measure-by-perspective.
 
 **Name:** Measure measurement quality
 
@@ -36,10 +36,12 @@
 
 **Limitations:** Judges a measure's specification only, so it cannot show how the measure behaves on real results.
 
+**Parameters:** rated_measure (the measure being rated), perspective (from which it is applied, written kind or kind:name; automated by default), holder (who applies it, ai, human or code, each optionally with a name; code by default)
+
 **Application question:** Which measure is being rated?
 
 **Specializes:** measure-by-perspective
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.

@@ -376,6 +376,8 @@ def run_find_unguarded(config, args: argparse.Namespace) -> int:
         print(f"  {c['likelihood']:.2f}  {c['id']}: {by_id[c['id']].get('title', '')}" + (f"  (handled by the act `{c['act']}`: `esoi next INTENT_OR_SOLUTION_ID` returns it" + (f"; the command: `{ACT_COMMANDS[c['act']]}`" if c["act"] in ACT_COMMANDS else " with its exact command") + ")" if c.get("act") else ""))
     if not found:
         print("  none")
+    if found and not poor:
+        print(f"to use one instead of writing it again: `esoi apply SOLUTION_ID --to {nothing['command'].split()[3]}` shows its question and its parameters")
     if life:
         print(f"This is about a life, its areas or its balance: that is Life Design (Specify an integrated self). Run: `{life_route}`")
     if poor:

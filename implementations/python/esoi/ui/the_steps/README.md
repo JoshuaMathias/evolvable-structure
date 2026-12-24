@@ -10,7 +10,7 @@ Part of [ESOI User Interface](../README.md)
 
 **Approach:** State one order of application, sized to the work, that makes the next step evident at every point and marks where a person is needed, from the first step to the return after a change.
 
-**Application question:** What intent or change are you starting, and how large is the work?
+**Application question:** How large is the work, so how deep should each step go?
 
 **Out of scope:** What each specification asks for; this solution is only the order in which specifications are written and applied. It's also not a schedule: it says what comes next, not when.
 

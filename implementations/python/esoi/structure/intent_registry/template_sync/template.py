@@ -71,6 +71,7 @@ BARE_KEYS = [
 ]
 #: Labels that the author writes indented under another field but which are columns of their own (``Formula`` sits under ``Cascading Conditionals``); any other deeper labelled line is guidance for the field above it.
 NESTED_FIELDS = {"formula"}
+USED_AS_ONE_LINER = re.compile(r"\bused as the one-liner\b", re.I)   # a per-use field whose guidance says it is the one-liner of a use (``one_liner.applied``)
 PER_USE = re.compile(r"not part of the \w+'s spec", re.I)   # a field's guidance saying its sub-fields are specified per use, not in the specification
 INTERFACE = re.compile(r"^interface\s*(?:\([^)]*\))?\s*:?\s*$", re.I)   # "Interface (optional; every field has a list of items with name and value; ...):" is the same header
 HEADER = re.compile(r"^(specify|if technology[^:]*|what it'?s not|connects to)\s*:\s*(.*)$", re.I)
@@ -205,7 +206,7 @@ def add_to_section(current: dict, state: dict, raw: str, line: str, stripped: st
         state["group"] = (group, indent, None)         # a group of fields: the lines indented under it are fields, the line itself is not
         state["indent"] = indent
         return
-    if section == "specify" and current[section] and indent > state["indent"] >= 0 and SUBFIELD.match(stripped) \
+    if section == "specify" and current[section] and indent > state["indent"] >= 0 and (SUBFIELD.match(stripped) or split_markers(stripped)[1]) \
             and PER_USE.search(current[section][-1]):
         current["use"].append(stripped)               # a sub-field of a field whose guidance says these are specified per use: recorded per use, no column
     elif section == "specify" and current[section] and indent > state["indent"] >= 0 and LABELLED.match(split_markers(stripped)[0]) \
@@ -258,6 +259,12 @@ def read_line(items: List[dict], state: dict, raw: str) -> None:
 NOTES = re.compile(r"^implementation fields\s*(?:\([^)]*\))?\s*:", re.I)   # "Implementation fields (linked):" is the same note
 
 
+def said_per_use(row: Dict[str, str]) -> str:
+    """A per-use field by its name, with what the author says of it."""
+    name = row["field_key"].replace("_", " ").title()
+    return name if row["question"].lower() == name.lower() else f"{name} ({row['question'].rstrip('.')})"
+
+
 def question_row(entity: str, group: str, text: str, keys: set, notes: List[str]) -> Optional[Dict[str, str]]:
     """The template row of one question, or None for a duplicate key (noted); a guessed key is noted too."""
     text, flags = split_markers(text)
@@ -270,7 +277,7 @@ def question_row(entity: str, group: str, text: str, keys: set, notes: List[str]
         notes.append(f"{entity}: bare question {question!r} has no entry in BARE_KEYS; key {key!r} guessed")
     return {"entity": entity, "field_key": key, "question": question, "group": group,
             "required": "yes" if group == "specify" and "optional" not in flags else "no",   # a measuring-solution prompt is a solution's field, never required of the metric
-            "one_liner": "yes" if "one-liner" in flags else "no", "same_as": ""}
+            "one_liner": "yes" if "one-liner" in flags or (group == "use" and USED_AS_ONE_LINER.search(question)) else "no", "same_as": ""}
 
 
 def meta_row(entity: str, key: str, text: str) -> Dict[str, str]:
@@ -381,7 +388,7 @@ def render_section(rows: List[Dict[str, str]]) -> str:
         per_use = [r for r in mine if r["group"] == "use"]
         if per_use:
             out.append("")
-            out.append("Recorded per use, not in the specification: " + ", ".join(r["question"] for r in per_use) + ".")
+            out.append("Recorded per use, not in the specification: " + "; ".join(said_per_use(r) for r in per_use) + ".")
         for key, label in (("what_it_is_not", "What it is not"), ("connects_to", "Connects to")):
             if key in meta:
                 out.append("")

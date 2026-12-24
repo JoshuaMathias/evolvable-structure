@@ -65,6 +65,17 @@ def is_coded(config: Config, solution_id: str) -> str:
     return chosen if chosen in declared else next(iter(declared), "")
 
 
+def there_already(config: Config, intent_id: str, text: str) -> List[str]:
+    """The solution that is closest to a new one's line, when it shares most of its words: applying it saves writing it again."""
+    from esoi.structure.library_adoption import apply_in_project, apply_to_intent
+    found = apply_to_intent.candidates_for([text], apply_in_project.Project(config).pool(), count=1)[0]["candidates"]
+    return [f"  perhaps it is there already: {c['name']} ({c['solution']}); `esoi apply {c['solution']} --to {intent_id}` shows what it asks, and applies it instead of writing it again"
+            for c in found if c["likelihood"] >= SAME_JOB]
+
+
+SAME_JOB = 0.5   # the likelihood from which a solution that exists is named to whoever writes a new one
+
+
 def add(config: Config, intent_id: str, kind: str, text: str, by: str = "person", apply: bool = False, ident: str = "", name: str = "",
         solution: str = "") -> Tuple[List[str], Optional[str]]:
     """``(lines to print, error or None)`` for adding one specification of ``kind`` (problem, ideal or solution) whose one-liner is ``text`` to the intent."""
@@ -118,6 +129,8 @@ def add(config: Config, intent_id: str, kind: str, text: str, by: str = "person"
     lines = [f"{'wrote' if apply else 'would add (add --apply to write)'} {kind} {new_id} to {intent_id}: {short(text, 90)}"]
     if not ident and len(re.sub(r"[^0-9a-z]+", " ", text.lower()).split()) > 8:   # the id keeps the first eight words: say so, so the id is not a surprise
         lines.append(f"  the id {new_id} keeps the first 8 words of the text; the whole text is its {TEXT_FIELD[kind].replace('_', ' ')}")
+    if kind == "solution":
+        lines += there_already(config, intent_id, text)
     if kind == "metric":
         cases = cases_scaffold(config, solution)
         coded = is_coded(config, solution)

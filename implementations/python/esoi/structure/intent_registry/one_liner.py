@@ -6,6 +6,10 @@ column of ``esoi_template.csv``, so this module reads the mapping from the templ
 table or overview of specifications shows a specification as ``Name: <one-liner>`` through ``line``; a renderer never names the field itself.
 A type the template marks no field of (an implementation) is shown by its name alone.
 
+A solution that is applied to an intent has another one: the answer to its application question there, which the template marks too (``Application Answer``: "used as the one-liner when a solution
+is applied to a new structure"). The answer may be detailed, so ``applied`` gives its first line or sentence, whole, and ``applied_line`` puts the solution's name behind it. With values and no words, the line is a sentence made of the values that differ from the default, when it is shown. With neither, the
+approach of the solution stands there, and an application whose question is still open says so.
+
 The mark is also guidance for whoever writes the field, a person or an AI, and it is no stricter than the author's own words (2026-12-13): a
 one-liner is neither always one sentence nor always more than one; like a mission or vision statement it is sometimes more than one
 sentence, and how long it should be is decided by the specification quality metric. The one exception is the solution's approach, where it
@@ -15,6 +19,7 @@ writer what to write.
 """
 from __future__ import annotations
 
+import re
 from functools import lru_cache
 from typing import Dict, List, Optional
 
@@ -58,6 +63,49 @@ def line(name: str, row: Dict[str, str], entity: str, template: Optional[Templat
     return name or said
 
 
+def applied_field(template: Optional[Template] = None) -> str:
+    """The field that is the one-liner of a use of a solution: what the template marks among the fields given per use."""
+    marked = lambda rows: next((r["field_key"] for r in rows if r.get("group") == "use" and r.get("one_liner") == "yes"), "")      # noqa: E731
+    return marked((template or {}).get("solution", [])) or marked(shipped().get("solution", []))
+
+
+def first_of(said: str) -> str:
+    """The first line of a longer text, and of that line its first sentence: never a part of a sentence."""
+    head = next((line.strip() for line in (said or "").splitlines() if line.strip()), "")
+    return re.split(r"(?<=[.!?\u3002\uff01\uff1f])\s+(?=[^a-z\s])", " ".join(head.split()), maxsplit=1)[0]
+
+
+OPEN = "its question is not answered yet"
+
+
+SHOWN_VALUES = 3
+
+
+def of_values(values: Dict[str, str]) -> str:
+    """``Use 8 hours as the length and my phone as the reminder.``: the values that were chosen, as a sentence to show and never to keep, because nobody said it."""
+    said = [f"{first_of(str(value)).rstrip('.')} as the {name.replace('_', ' ')}" for name, value in values.items() if str(value).strip()]
+    if not said:
+        return ""
+    if len(said) > SHOWN_VALUES:
+        said = [*said[:SHOWN_VALUES], f"{len(said) - SHOWN_VALUES} more"]
+    return "Use " + (" and ".join(said) if len(said) < 3 else f"{', '.join(said[:-1])}, and {said[-1]}") + "."
+
+
+def applied(row: Dict[str, str], solution: Dict[str, str], asked: bool = False, template: Optional[Template] = None, values: Optional[Dict[str, str]] = None) -> str:
+    """The one-liner of a solution applied to an intent: the first sentence of its answer (``row``), else the ``values`` that differ from the default (``of_values``), else the one-liner of the ``solution`` itself. ``asked``: a
+    parameter waits for a value, which is said."""
+    answer = first_of(str(row.get(applied_field(template)) or "")) or of_values(values or {})
+    return answer or "; ".join(part for part in (text(solution, "solution", template).rstrip(".") if asked else text(solution, "solution", template), OPEN if asked else "") if part)
+
+
+def applied_line(row: Dict[str, str], solution: Dict[str, str], asked: bool = False, template: Optional[Template] = None, values: Optional[Dict[str, str]] = None) -> str:
+    """How a list shows it: the answer first and the solution's name behind it, or, with nothing chosen, ``Name: approach``."""
+    name, said = " ".join(str(solution.get("name") or "").split()) or str(row.get("origin") or ""), applied(row, solution, asked, template, values)
+    if of_values(values or {}) or first_of(str(row.get(applied_field(template)) or "")):
+        return f"{said.rstrip('.')} ({name})" if name else said
+    return f"{name}: {said}" if said else name
+
+
 GUIDANCE = ("One-liner: it is shown next to the name wherever specifications are listed. It is not always one sentence nor always more than one, as a "
             "mission or vision statement is sometimes more than one sentence; the specification quality metric decides.")
 APPROACH_GUIDANCE = ("For an approach, it helps to limit it to one sentence, with careful sentence structure and word choice that summarize the "
@@ -67,7 +115,7 @@ APPROACH_GUIDANCE = ("For an approach, it helps to limit it to one sentence, wit
 def guidance(row: Dict[str, str]) -> str:
     """A template row's question as a writer reads it: with the one-liner guidance after it when the template marks the field."""
     question = row.get("question", "")
-    if row.get("one_liner") != "yes":
+    if row.get("one_liner") != "yes" or row.get("group") == "use":      # what the answer of a use is for, the author says there himself
         return question
     extra = f" {APPROACH_GUIDANCE}" if row.get("field_key") == "approach" else ""
     return f"{question} ({GUIDANCE}{extra})"

@@ -132,9 +132,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
 
 **Purpose:** Let an intent use a solution that already exists, in its own terms, instead of writing a new one.
 
-**Approach:** Answer the solution's application question for the intent, and record the solution among the intent's solutions with those parameter values and its origin.
-
-**Application question:** Which solution should this intent use, and how does it answer that solution's question?
+**Approach:** Present the solution's application question and parameters once, when it is added to the intent, and keep the answer, the values it chooses and the solution's origin.
 
 **Out of scope:** Deciding whether the solution applies.
 
@@ -146,7 +144,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
 - **Uses:** [Evolve Python code](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code)
 - **Used by:** [Brainstorm specifications](brainstorm_specifications/README.md), [Communicate intent](../README.md)
 - **Entry call:** `esoi.run("apply-solution", '.')`
-- **Selected implementation:** **[Applied Row Read Through to Its Origin](apply_solution/SPECS.md#apply-solutionapplied-row):** The intent keeps one row for each solution it applies. The row names the solution it uses (its origin) and the version policy, and holds the parameter values the intent binds, its answer to the solution's application question and the problems and ideals of its own that the use serves. Everything the solution itself says is read from the origin each time, so an improvement to the origin reaches every intent that applies it. The structure check (rule S70) reports an origin that does not resolve, a binding that names nothing in the solution's interface, a required parameter left unbound and any text copied from the origin.
+- **Selected implementation:** **[Applied Row Read Through to Its Origin](apply_solution/SPECS.md#apply-solutionapplied-row):** The intent keeps one row for each solution it applies. The row names the solution it uses (its origin) and the version policy, and holds the parameter values the intent binds, its answer to the solution's application question and the problems and ideals of its own that the use serves. Everything the solution itself says is read from the origin each time, so an improvement to the origin reaches every intent that applies it. The structure check (rule S70) reports an origin that does not resolve, a binding that names nothing in the solution's interface, a required parameter left unbound and any text copied from the origin. `esoi apply` shows the solution's question and parameters, takes an answer or an AI's draft, or a whole drafted set, and writes the rows after a preview. A draft has no certainty until the intent's owner keeps it. No model is called: whoever drafts says which values the words choose.
 - **Latest result:** not measured yet
 - **Metric:** **[Measure intent fidelity](apply_solution/SPECS.md#metric-for-apply-a-solution-to-an-intent):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
   - **Formula:** [(measure-intent-fidelity, 1)]
@@ -160,7 +158,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
 
 **Approach:** Rate each candidate on the three parts with a level and a reason, combine them with approach_forecast into a likelihood with a stated prior, and compare candidates by it; record outcomes as they come and update the prior by calibration.
 
-**Application question:** What approach are you weighing, toward what ideals and problems, and in what context?
+**Application question:** On which scale should an approach be rated, and how strongly should earlier evidence count?
 
 **Out of scope:** Whether the intent is fulfilled, which its containing solution's metric measures from outcomes; and the people who carry an approach, whose evidence is rated but who are not.
 
@@ -188,7 +186,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
 
 **Approach:** Find what already exists, apply what fits, and propose new candidates only for the rest. (1) Find the existing specifications of the type that could apply: for solutions with Find an applicable solution, foundational and library ones first; for problems or ideals, reusable ones from the library, if any. (2) For solutions only, apply each found candidate with Apply a solution to an intent, which answers its application question with a certainty, binds its parameters and applies its measures, and marks the candidate applies, does not apply, or applies but needs a new one. For each solution, also break its measures of success into potential purpose statements, one for each thing that would show success, covering every part of its approach and every ideal it works toward; find a metric solution for each purpose with Find an applicable solution (a metric is a solution, foundational measures first), apply it, or, when none is found, propose a new metric solution starting from that purpose. (3) Propose new candidates freely and widely for what is still uncovered, using the question the type exists to answer, read from the template data by the type.
 
-**Application question:** What might belong in this set, which of it already exists, and what has not been named yet?
+**Application question:** What are you naming now: problems, ideals, solutions or implementations?
 
 **Out of scope:** Deciding which candidates belong, writing the new ones in full, linking them and judging whether they are true; a candidate is a proposal.
 
@@ -199,7 +197,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
 - **Uses:** [Follow the specification template](../structure/intent_registry/template_sync/README.md), [Find an applicable solution](find_applicable_solution/README.md), [Apply a solution to an intent](apply_solution/README.md), [Ground problems in context](problem_context/README.md), [Evolve a way of working](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working)
 - **Used by:** [Follow application steps](../ui/the_steps/README.md), [Write specifications](specification_writing/README.md), [Communicate intent](../README.md)
 - **Entry call:** `esoi.run("brainstorm-specifications", '.')`
-- **Selected implementation:** **[Proposals for What a Search Leaves Uncovered](brainstorm_specifications/SPECS.md#brainstorm-specificationspropose-from-context):** The AI first finds the existing specifications of the type that could apply: for solutions with Find an applicable solution, foundational and library solutions first, and for problems or ideals the reusable ones from the library, if any. For solutions only, it then applies each found candidate with Apply a solution to an intent and marks it applies, does not apply, or applies but needs a new one. It also breaks each solution's measures of success into purpose statements, finds a metric solution for each purpose with Find an applicable solution, applies it, or proposes a new metric solution from the purpose. Last it reads the question the type exists to answer from the template data by the parameter, reads the intent's vision, background, what is already specified and, for problems, the signals from Ground problems in context that no problem explains yet, and proposes many new candidates only for what is still uncovered, favouring coverage and surprise over correctness. Each candidate is a name and a sentence with what it draws on, marked reused or new, and the choice is left to the owner or to Write specifications.
+- **Selected implementation:** **[Proposals for What a Search Leaves Uncovered](brainstorm_specifications/SPECS.md#brainstorm-specificationspropose-from-context):** The AI first finds the existing specifications of the type that could apply: for solutions with Find an applicable solution, foundational and library solutions first, and for problems or ideals the reusable ones from the library, if any. For solutions only, it then applies each found candidate with Apply a solution to an intent and marks it applies, does not apply, or applies but needs a new one. It also breaks each solution's measures of success into purpose statements, finds a metric solution for each purpose with Find an applicable solution, applies it, or proposes a new metric solution from the purpose. Last it reads the question the type exists to answer from the template data by the parameter, reads the intent's vision, background, what is already specified and, for problems, the signals from Ground problems in context that no problem explains yet, and proposes many new candidates only for what is still uncovered, favouring coverage and surprise over correctness. Each candidate is a name and a sentence with what it draws on, marked reused or new, and the choice is left to the owner or to Write specifications. For solutions, `esoi apply --to INTENT` with the drafted lines hands over what may already do each, and with `--drafts` keeps the set as a draft, each line marked applied or new.
 - **Latest result:** not measured yet
 - **Metric:** **[Measure exploration yield](brainstorm_specifications/SPECS.md#metric-for-brainstorm-specifications):** Ensures the effort spent exploring brings a solution promising alternatives that its contributors had not considered.
   - **Formula:** [(measure-exploration-yield, 0.25), (measure-perspective-coverage, 0.25), (measure-intent-owner-value-efficiency, 0.25), (measure-success-share, 0.25)]
@@ -244,7 +242,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
 
 **Approach:** Search from the purpose of the job, narrowed by its approach, problems and ideals when given, and return the solutions most likely to apply, each with how to adapt it.
 
-**Application question:** What is the purpose of what you need?
+**Application question:** Where should a solution be looked for, and how many candidates do you want to see?
 
 **Out of scope:** Creating the new solution when nothing applies.
 
@@ -268,8 +266,6 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
 **Purpose:** Orient those who carry out intents to where each intent is specified.
 
 **Approach:** Point whoever begins work, from the place where they begin (a folder, a file or a request), to the intent that work belongs to, what to read first in its specification, and the intents it relates to.
-
-**Application question:** Where are you beginning work, or what intent are you looking for?
 
 **Out of scope:** What an intent's specification says, and which of its specifications bear on a task; this solution only points to where understanding begins.
 
@@ -295,7 +291,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
 
 **Approach:** Gather what happened before deciding what the problems are, and account for every signal in the set.
 
-**Application question:** What has happened that shows these problems are present, and when?
+**Application question:** After how many days without a new sign should you be asked whether a problem is still there?
 
 **Out of scope:** Reading the places where signals are found, which needs access and judgement, deciding whether something said is a signal, and setting the significance of a problem.
 
@@ -321,8 +317,6 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
 **Purpose:** Display an intent specification for people to understand at a glance.
 
 **Approach:** Generate, from the specifications, pages that give a reader first what they need first, and report any page that differs from its specifications.
-
-**Application question:** What intent do you want to read as a page?
 
 **Out of scope:** Holding the specifications; a page is a view, and the source of truth stays where tools read it. It's also not where a specification is corrected, nor a person's own account of the intent, which is kept apart from the generated pages and left as written.
 
@@ -352,7 +346,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
 
 **Approach:** Keep a copy of an intent's specification in the system where people already work, and bring each correction made there to the source of truth, and each change at the source to the copy, with no text lost.
 
-**Application question:** Where do people correct your intent's specification, and whose words should stand when both sides changed the same field?
+**Application question:** When both sides changed the same field, whose words should stand, and should removals carry across?
 
 **Out of scope:** Judging which of two conflicting corrections is right; a stated preference takes effect, and the other text is kept and shown for a person to judge. It's also not the connection to any particular system, which belongs to whoever uses that system.
 
@@ -378,7 +372,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
 
 **Approach:** Bring each specification of an intent before its owner beside its latest result, where they already review, and keep what they note with the specification it concerns.
 
-**Application question:** What intent do you want to review, and what kinds of its specifications do you want to see?
+**Application question:** What kinds of specification do you want to see?
 
 **Out of scope:** Judging whether a result passes; this solution shows that judgement and keeps the reviewer's response to it. It's also not where a specification is written or corrected.
 
@@ -403,7 +397,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
 
 **Approach:** Read the tags stated on the solution, on what it specializes and on the approaches its implementation applies, and add each tag whose condition a file or a word in it meets, naming what shows it.
 
-**Application question:** Which circumstances of this job bring a risk that its kind does not already say?
+**Application question:** Where is the table of the risk tags your project uses?
 
 **Out of scope:** What a tag brings about, which Apply the risk tags does. Saying what kind of solution it is, which specializing does. Finding similar or connected solutions, which search and the links between specifications do.
 
@@ -430,7 +424,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
 
 **Approach:** Collect the rules, settings and measures that the tags of a solution call for, each with the tag and what showed it.
 
-**Application question:** What has to be done differently because of this risk?
+**Application question:** Where is the table that says what each risk tag calls for in your project?
 
 **Out of scope:** Deciding which tags apply, which Find the risk tags does. Judging whether a rule was held, which the measuring solutions do.
 
@@ -457,7 +451,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
 
 **Approach:** Prepare, for each solution a matter concerns, a briefing of what that solution has specified, measured and learned, placing what decides the judgement first within the attention available, and for each new solution list the existing and the more foundational candidates in order of the similarity of their problems and then their ideals.
 
-**Application question:** What matter do you need to judge, what solution does it concern (or is it a new solution), and how much can the briefing hold?
+**Application question:** How much can a briefing hold?
 
 **Out of scope:** Reaching the verdict; this solution prepares what whoever judges reads, and they decide. It's also not the choice of which solutions a matter concerns. How candidates are found and ordered is Find an applicable solution's, whose implementation the repository adopts.
 
@@ -489,7 +483,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
 
 **Approach:** Propose the implementing intent of a matching solution as the home of a new solution, naming the problems and ideals that made it match.
 
-**Application question:** Which solution does the new solution belong beneath?
+**Application question:** Where may a new solution be placed?
 
 **Out of scope:** Ordering the candidates, which Solution consideration does, and moving solutions that already exist.
 
@@ -516,7 +510,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
 
 **Approach:** Compare a matter, in its own words, with what an intent's specifications say, and return the solutions it most concerns, best first, with the level above each.
 
-**Application question:** What matter do you want matched to your solutions, and to how many of them?
+**Application question:** How many of your solutions should a matter be matched to?
 
 **Out of scope:** What each solution then makes of the matter. It's also not a search for a specification to read.
 
@@ -550,7 +544,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
 
 **Approach:** Rank an intent's specifications by their bearing on a task, and return the few that rank highest, each with what it connects to, or nothing where none bears.
 
-**Application question:** What task are you beginning, and how many of the specifications that bear on it do you want to read?
+**Application question:** How many specifications do you want to read for a task, and should what they connect to come along?
 
 **Out of scope:** Understanding what is found, or judging whether work satisfies it; this solution finds and the reader understands. It's also not a judge of meaning: where one is used, the intent that uses the search supplies it.
 
@@ -579,7 +573,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
 
 **Approach:** Write each correction into the one field it changes, wherever the specification is read, marked with who made it and merged with any change made elsewhere in the meantime.
 
-**Application question:** What do you want to correct in a specification, and whose words should stand if the same field was changed elsewhere meanwhile?
+**Application question:** Who corrects the specification, and whose words should stand if the same field was changed elsewhere meanwhile?
 
 **Out of scope:** Deciding what a specification should say, or whether a correction improves it.
 

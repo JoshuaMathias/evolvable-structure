@@ -10,7 +10,7 @@ Part of [Evolvable Structure that Optimizes Intent (ESOI)](../../../esoi/README.
 
 **Approach:** Communicate the framework's design decisions through a coherent artwork of instruction that embodies its architect.
 
-**Application question:** What can the framework learn from the author to achieve its purpose?
+**Application question:** Whose framework is it?
 
 **Out of scope:** How the framework applies to a particular intent or project.
 
@@ -47,7 +47,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Approach:** Leverage the framework's structure to optimize the writing of intents.
 
-**Application question:** What do you intend?
+**Application question:** Whose intent is it?
 
 **Out of scope:** Deciding what the intent should be.
 

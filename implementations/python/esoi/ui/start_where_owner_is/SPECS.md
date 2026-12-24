@@ -8,7 +8,7 @@
 
 ### start-where-owner-is
 
-<!-- esoi-base: name=07712dec approach=188c756b purpose=04717c5f description=92238ecd out_of_scope=dcacf3f9 measures_of_success=1ad09d83 milestones=9eb593f7 parameters=49aecb9c inputs=a84ad0de outputs=103eed0d usage_notes=b4afd9d2 application_question=a931df98 problem_ids=38e35816 ideal_ids=82e33341 metric_ids=234fc041 implementations=8c6ed13d authoritative_metric_id=234fc041 milestones_sentence=fbfdbb3c -->
+<!-- esoi-base: name=07712dec approach=188c756b purpose=04717c5f description=92238ecd out_of_scope=dcacf3f9 measures_of_success=1ad09d83 milestones=9eb593f7 parameters=49aecb9c inputs=f37b354b outputs=103eed0d usage_notes=c10aac91 application_question=01c3140d problem_ids=38e35816 ideal_ids=82e33341 metric_ids=234fc041 implementations=8c6ed13d authoritative_metric_id=234fc041 milestones_sentence=fbfdbb3c -->
 
 > Chosen now: [Product ESOI Integration](#start-where-owner-isproduct-esoi-integration) (it is the one selected).
 
@@ -32,14 +32,14 @@
 
 **Inputs:**
 - owner
-- top_of_mind (the owner's answer to the application question: a prompt sent with nothing else specified is bound here, so it is asked aloud only when this is empty; the question is asked once, and an empty answer or I don't know goes straight to the default entry, Life Design, with no re-ask)
+- top_of_mind (what the owner has on their mind now: a prompt sent with nothing else specified is bound here, so it is asked aloud only when this is empty; the question is asked once, and an empty answer or I don't know goes straight to the default entry, Life Design, with no re-ask)
 - existing_material (optional: for a project under way, what exists already)
 
 **Outputs:** intent (the intent the owner enters at: its own top-level intent with no parent, or the set of top-level intents Life Design proposes)
 
-**Usage notes:** Routes by the answer to the application question; the matcher is built: `esoi next --prompt "WORDS"` (or `esoi interpret --person KEY WORDS`) hands the words to the caller's classifier (ESOI_CLASSIFIER, a model or a person; refused when it declares PAID) or, with none, asks one question listing every candidate with its exact command. ESOI reads none of the words, so which candidate fits is chosen by the person or the classifier. My whole life is `esoi intent design NAME --vision V --areas "A;B"` (a dry run until --apply). The same request asked twice with the same input and code returns the kept output, marked "kept: input and code unchanged" (`esoi next` twice is byte-identical; ESOI_REUSE_DIR names where kept outputs live). A new intention is created as its own top-level intent with no parent. A project under way is treated as a new intention, and what exists already is passed as existing_material to the Specify loop. My whole life, or an answer that is not known or not said, goes to Specify an integrated self (specify-integrated-self). An answer that matches none of these gets one clarifying question, and if it is still unmatched it is treated as an unplaced new intention. In a project with no intent yet, a new intention is written with `esoi intent add`: the first intent becomes the top intent and later ones are subfolders. The question is asked once: an empty answer, I don't know or nothing said goes straight to Specify an integrated self, with no re-ask.
+**Usage notes:** Routes by what the owner has on their mind; the matcher is built: `esoi next --prompt "WORDS"` (or `esoi interpret --person KEY WORDS`) hands the words to the caller's classifier (ESOI_CLASSIFIER, a model or a person; refused when it declares PAID) or, with none, asks one question listing every candidate with its exact command. ESOI reads none of the words, so which candidate fits is chosen by the person or the classifier. My whole life is `esoi intent design NAME --vision V --areas "A;B"` (a dry run until --apply). The same request asked twice with the same input and code returns the kept output, marked "kept: input and code unchanged" (`esoi next` twice is byte-identical; ESOI_REUSE_DIR names where kept outputs live). A new intention is created as its own top-level intent with no parent. A project under way is treated as a new intention, and what exists already is passed as existing_material to the Specify loop. My whole life, or an answer that is not known or not said, goes to Specify an integrated self (specify-integrated-self). An answer that matches none of these gets one clarifying question, and if it is still unmatched it is treated as an unplaced new intention. In a project with no intent yet, a new intention is written with `esoi intent add`: the first intent becomes the top intent and later ones are subfolders. The question is asked once: an empty answer, I don't know or nothing said goes straight to Specify an integrated self, with no re-ask. What the person is asked: "What's top of mind right now?"
 
-**Application question:** What's top of mind right now?
+**Application question:** Where should someone begin who doesn't know, or doesn't say, what they want now?
 
 **Problem ids:**
 - [prob-structure-reinvented](../../SPECS.md#prob-structure-reinvented) (Missing root structure)
@@ -62,7 +62,7 @@
 
 ### specify-integrated-self
 
-<!-- esoi-base: name=6f0adb4a approach=3ec71f36 purpose=9f1f236c description=0cca5e9f out_of_scope=99cfd603 measures_of_success=8c1e4a79 milestones=837b1266 parameters=18ae572f inputs=69775804 outputs=c8b73acf effects=77601d63 usage_notes=e6fbbe46 application_question=70d13bf9 problem_ids=38e35816 ideal_ids=82e33341 metric_ids=176662c8 implementations=4926be7e authoritative_metric_id=176662c8 milestones_sentence=88d346c2 -->
+<!-- esoi-base: name=6f0adb4a approach=3ec71f36 purpose=9f1f236c description=0cca5e9f out_of_scope=99cfd603 measures_of_success=8c1e4a79 milestones=837b1266 parameters=18ae572f inputs=b8f03d6c outputs=c8b73acf effects=77601d63 usage_notes=fd502405 application_question=ab8d1810 problem_ids=38e35816 ideal_ids=82e33341 metric_ids=176662c8 implementations=4926be7e authoritative_metric_id=176662c8 milestones_sentence=88d346c2 -->
 
 > Chosen now: [Life design flow](#specify-integrated-selflife-design-flow) (it is the one selected).
 
@@ -89,7 +89,7 @@
 - suggestion_count (the target number of top intents, about four; more are allowed and the person is reminded gently at five or more)
 
 **Inputs:**
-- end_statement (the person's answer to the application question)
+- end_statement (what the person could say at the end of their life to know they're satisfied with it)
 - everything (everything they want to do in their life and must do in a day or year, one item per line)
 - existing_intents (those already kept)
 - feedback (optional: how to change the proposals)
@@ -98,9 +98,9 @@
 
 **Effects:** After the person confirms, creates the integrated self as one top intent, a solution of it for each confirmed area, and for each area an intent that implements its solution, so each is placed and none is left unplaced. The areas are proposed from what the person gathered, by a model or by them: `esoi intent design NAME --vision TEXT --areas "A;B=vision" --apply` writes the confirmed set (with nothing gathered, `--seed` uses a labelled seed of four areas, and says so). `esoi intent add --implements` and `esoi specs add` add an area later. A name already kept is updated and not duplicated.
 
-**Usage notes:** The areas are proposed from the person's end statement and list, which is a judgement for a model or the person; the deterministic part writes the confirmed list. The rows of data/integrated_self_areas.csv are only a labelled seed for when nothing was gathered, used with --seed and never a default for everyone. An area is a solution of the one top intent, and the intent for it implements that solution: it sits in the top intent's folder with `implements` set, so it is placed.
+**Usage notes:** The areas are proposed from the person's end statement and list, which is a judgement for a model or the person; the deterministic part writes the confirmed list. The rows of data/integrated_self_areas.csv are only a labelled seed for when nothing was gathered, used with --seed and never a default for everyone. An area is a solution of the one top intent, and the intent for it implements that solution: it sits in the top intent's folder with `implements` set, so it is placed. A way to ask the person for their end statement: "At the end of your life, what is one thing you could say to remind yourself that you're satisfied with the life you lived?"
 
-**Application question:** At the end of your life, what is one thing you could say to remind yourself that you're satisfied with the life you lived?
+**Application question:** Whose life is it, and about how many main intents should it hold?
 
 **Problem ids:**
 - [prob-structure-reinvented](../../SPECS.md#prob-structure-reinvented) (Missing root structure)

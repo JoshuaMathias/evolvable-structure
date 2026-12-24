@@ -8,7 +8,7 @@
 
 ### assemble-by-name
 
-<!-- esoi-base: name=9d9bd01f approach=c14e9fc7 purpose=52e1b46f description=69e9d8bc out_of_scope=149c33d2 measures_of_success=24c82c5c milestones=c51aa893 knowledge=5a8802e6 tags=4999fd2f parameters=9f3b00cc inputs=3b535ec1 outputs=4279e5f5 effects=dead5dee usage_notes=816e8a45 application_question=c22b26f6 problem_ids=40b1b61d ideal_ids=73d04e33 metric_ids=089bbfe0 interface_name=a2aef82b implementations=54729a6f selected=50141c21 parent_problem_ids=6b2c3d7d parent_ideal_ids=31cf60cb authoritative_metric_id=089bbfe0 ideal_ids_limitations=6d1f171f milestones_sentence=9545e247 -->
+<!-- esoi-base: name=9d9bd01f approach=c14e9fc7 purpose=52e1b46f description=69e9d8bc out_of_scope=149c33d2 measures_of_success=24c82c5c milestones=c51aa893 knowledge=5a8802e6 tags=4999fd2f parameters=9f3b00cc inputs=3b535ec1 outputs=4279e5f5 effects=dead5dee usage_notes=816e8a45 application_question=63b2da3e problem_ids=40b1b61d ideal_ids=73d04e33 metric_ids=089bbfe0 interface_name=a2aef82b implementations=54729a6f selected=50141c21 parent_problem_ids=6b2c3d7d parent_ideal_ids=31cf60cb authoritative_metric_id=089bbfe0 ideal_ids_limitations=6d1f171f milestones_sentence=9545e247 -->
 
 > Chosen now: [Assembled Calls](#assemble-by-nameassembled-calls) (it is the one selected).
 
@@ -57,7 +57,7 @@
 
 **Usage notes:** Assemble once, at start, and reach every solution through its interface from then on. Verify what the parts in use require of the environment before the system is deployed.
 
-**Application question:** What should your system do, and what existing system, if any, does it build on?
+**Application question:** What existing system, if any, does yours build on, and which choices or settings are fixed?
 
 **Problem ids:**
 - [prob-switching-means-editing-code](../../SPECS.md#prob-switching-means-editing-code) (Contributions stay local)

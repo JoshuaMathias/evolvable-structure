@@ -63,7 +63,7 @@
 
 ### solution-consideration
 
-<!-- esoi-base: name=10ef26b7 approach=4c353aa1 purpose=baf8aa44 description=9a4238f1 out_of_scope=ef4b98bb measures_of_success=384c1f25 milestones=95ac2615 knowledge=e08b332a parameters=cffa0a9a inputs=daaf45bf outputs=07d5d323 effects=a1b66ba3 usage_notes=db4813f6 application_question=cc2befc0 problem_ids=099e2742 ideal_ids=ac14523b metric_ids=5b7be2b8 interface_name=ef988755 implementations=16239721 selected=0f08a6b8 authoritative_metric_id=0a12fff7 ideal_ids_limitations=5f6a6478 milestones_sentence=0046a941 -->
+<!-- esoi-base: name=10ef26b7 approach=4c353aa1 purpose=baf8aa44 description=9a4238f1 out_of_scope=ef4b98bb measures_of_success=384c1f25 milestones=95ac2615 knowledge=e08b332a parameters=cffa0a9a inputs=daaf45bf outputs=07d5d323 effects=a1b66ba3 usage_notes=ccfac065 application_question=9e80bd4c problem_ids=099e2742 ideal_ids=ac14523b metric_ids=5b7be2b8 interface_name=ef988755 implementations=16239721 selected=0f08a6b8 authoritative_metric_id=0a12fff7 ideal_ids_limitations=5f6a6478 milestones_sentence=0046a941 -->
 
 > Chosen now: [Network by Closeness](#solution-considerationnetwork_tiered) (it is the one selected and it leads the metric, 22 of 22 cases).
 
@@ -104,9 +104,9 @@
 
 **Effects:** reads_only (It reads, and changes nothing)
 
-**Usage notes:** Use before judging any matter that concerns a solution, one solution at a time. Also use before carrying a solution out: whoever operates it reads what is known about it, the problems and ideals it serves and how its result is measured. A solution whose operators need more specializes this one.
+**Usage notes:** Use before judging any matter that concerns a solution, one solution at a time. Also use before carrying a solution out: whoever operates it reads what is known about it, the problems and ideals it serves and how its result is measured. A solution whose operators need more specializes this one. Say of each matter: what needs judging, and which solution it concerns, or that it is a new one.
 
-**Application question:** What matter do you need to judge, what solution does it concern (or is it a new solution), and how much can the briefing hold?
+**Application question:** How much can a briefing hold?
 
 **Problem ids:**
 - [prob-solution-skipped-in-a-broad-pass](#prob-solution-skipped-in-a-broad-pass) (Uninformed judgement)

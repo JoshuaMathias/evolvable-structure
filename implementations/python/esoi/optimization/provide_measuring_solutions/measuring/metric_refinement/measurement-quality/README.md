@@ -55,9 +55,9 @@ Each solution as a function call: inputs by position, parameters by name, output
 area_ratings, number, passes = content_representation(content, stated_purpose, medium=medium, owner=owner, audience=audience, area_meanings=area_meanings)
 row_with_context = contextual_knowledge(claim, kind, source, knowledge_row=knowledge_row, context=context)
 data_bound, comparison, confidence, error_spent_per_look, switching_tier, finest_difference, pass_certainty, perspectives, context, share_reasons, bias_offsets = epistemology(intent, decision, stakes=stakes, override=override)
-measure_measurement_quality(perspective=perspective, holder=holder)
+measure_measurement_quality(rated_measure=rated_measure, perspective=perspective, holder=holder)
 area_ratings, computed_number, passes = measure_rating(measure_specification, recorded_runs, measure=measure, intended_measurement=intended_measurement, rater=rater)
-measure_rating_quality(perspective=perspective, holder=holder)
+measure_rating_quality(rated_scale=rated_scale, perspective=perspective, holder=holder)
 priorities, required_certainty = measurement_philosophy(solution, decision, evidence_standard, override=override, meanings=meanings)
 applied_scale = metric_application(application_text, applied_measure=applied_measure, object=object, owner=owner, audience=audience, area_meanings=area_meanings, tighter_pass=tighter_pass)
 form_problems, rating_quality = rating_scales(metric, scale=scale, rated_object=rated_object)
@@ -181,7 +181,7 @@ agreement, agreement_range, disagreed_cases, kappa, kappa_range = second_reading
 
 **Out of scope:** Judging a measure from the results of running it.
 
-**Inherited:** knowledge, parameters from measure-by-perspective
+**Inherited:** knowledge from measure-by-perspective
 
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
@@ -226,7 +226,7 @@ agreement, agreement_range, disagreed_cases, kappa, kappa_range = second_reading
 
 **Application question:** Which rating scale do you want rated?
 
-**Inherited:** knowledge, parameters from measure-by-perspective
+**Inherited:** knowledge from measure-by-perspective
 
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected

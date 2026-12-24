@@ -8,7 +8,7 @@
 
 ### instruct-as-author
 
-<!-- esoi-base: name=11fbbe17 approach=0b4a2863 purpose=d1c225e7 description=649fdcce measures_of_success=6ad95df3 milestones=31d3e0b4 knowledge=1b9405fe parameters=0f8baf17 inputs=8bbbc80a outputs=387f1a30 application_question=57b15983 problem_ids=9658c47c ideal_ids=ade3d4a6 metric_ids=b0020f3b implementations=c08af839 selected=c08af839 authoritative_metric_id=b0020f3b milestones_sentence=2d995f6e -->
+<!-- esoi-base: name=11fbbe17 approach=0b4a2863 purpose=d1c225e7 description=649fdcce measures_of_success=6ad95df3 milestones=31d3e0b4 knowledge=1b9405fe parameters=0f8baf17 inputs=8bbbc80a outputs=387f1a30 application_question=f8334583 problem_ids=9658c47c ideal_ids=ade3d4a6 metric_ids=b0020f3b implementations=c08af839 selected=c08af839 authoritative_metric_id=b0020f3b milestones_sentence=2d995f6e -->
 
 > Chosen now: [The Author's SKILL.md](#instruct-as-authorauthors-skill-file) (it is the one selected).
 
@@ -35,7 +35,7 @@
 
 **Outputs:** instruction (SKILL.md)
 
-**Application question:** What has the author said that everyone applying the framework should follow?
+**Application question:** Who applies the instructions, an AI or a person?
 
 **Problem ids:**
 - [prob-intent-lost-between-person-and-code](../../SPECS.md#prob-intent-lost-between-person-and-code) (Intent lost in translation)

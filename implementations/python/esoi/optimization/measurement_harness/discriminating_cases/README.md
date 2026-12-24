@@ -14,7 +14,7 @@ Part of [Measure implementations on real cases](../README.md)
 
 **Out of scope:** Whether a metric values what the intent owner values; a metric can tell worse from better and still reward the wrong thing. It's also not a source of alternatives: an implementation made worse on purpose is never considered for use.
 
-**Inherited:** limitations, parameters from measure-by-perspective
+**Inherited:** limitations from measure-by-perspective
 
 - **Problems:**
   - **[Metric measures a stand-in](../../SPECS.md#prob-metric-measures-a-stand-in):** A metric's result does not move with what its intent owner values, so an implementation can score higher without serving the owner better.

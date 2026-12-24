@@ -10,8 +10,6 @@ Part of [Structure Tools](../README.md)
 
 **Approach:** Admit each element of structure with the mistake or opportunity that justifies it, weigh what the structure costs each change against what it prevents or opens up, and remove what no longer returns its cost.
 
-**Application question:** What elements of your structure do you want weighed, and what has each cost and prevented?
-
 **Out of scope:** The worth of what a structure holds; only the structure's own cost and return are weighed. It's also not a ceiling: where more structure returns its cost, more is admitted.
 
 - **Problems:**

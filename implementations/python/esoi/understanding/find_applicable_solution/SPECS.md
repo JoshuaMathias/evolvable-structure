@@ -37,7 +37,7 @@
 
 ### find-applicable-solution
 
-<!-- esoi-base: name=338d6c75 approach=0081bf82 purpose=5700155f description=4615526d out_of_scope=4472b16d measures_of_success=b3b653ea milestones=272712cd limitations=d4f74ce4 parameters=429d2192 inputs=bd091819 outputs=d7dc0408 usage_notes=3cfefce8 application_question=be312d40 problem_ids=807576e2 ideal_ids=6170bc12 metric_ids=849d0454 interface_name=c80ecae5 authoritative_metric_id=849d0454 milestones_sentence=5e09fd84 -->
+<!-- esoi-base: name=338d6c75 approach=0081bf82 purpose=5700155f description=4615526d out_of_scope=4472b16d measures_of_success=b3b653ea milestones=272712cd limitations=d4f74ce4 parameters=429d2192 inputs=bd091819 outputs=d7dc0408 usage_notes=3cfefce8 application_question=f8f27a35 problem_ids=807576e2 ideal_ids=6170bc12 metric_ids=849d0454 interface_name=c80ecae5 authoritative_metric_id=849d0454 milestones_sentence=5e09fd84 -->
 
 > No implementation is selected yet.
 
@@ -67,7 +67,7 @@
 
 **Usage notes:** Use before writing any new solution, before implementing a job that an existing solution may already do, and for each purpose that a solution's measures of success state, to find a metric solution.
 
-**Application question:** What is the purpose of what you need?
+**Application question:** Where should a solution be looked for, and how many candidates do you want to see?
 
 **Problem ids:**
 - [prob-applicable-solution-unfound](#prob-applicable-solution-unfound) (Applicable solution unfound)
@@ -120,7 +120,7 @@
 **Parameters:**
 
 - **Measure solution applicability** ([measure-solution-applicability](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-solution-applicability))
-  - **Question:** What job do you need done, and which existing solution might do it?
+  - **Question:** How many independent judges should say whether a solution could do the job?
   - **Answer:** Judges: two independent judges on each job's candidate pool, to check the judgement itself. Inputs: the job's purpose, and for each candidate returned its purpose with the problems and ideals connected to it. Weighted by rank: each rank's weight is that of a standard discounted gain, 1 over log2 of the rank plus one.
 
 **Run policy ids:**

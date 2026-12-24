@@ -58,7 +58,7 @@
 
 ### write-implementations
 
-<!-- esoi-base: name=970c27f1 approach=9e93eaaf purpose=0ac7c14d description=0872ed6c out_of_scope=9ab640b5 measures_of_success=55ffc0ea milestones=f354b655 limitations=743340f7 knowledge=3b12f86a parameters=789ed8ca inputs=424868da outputs=4b1e53ea effects=0265d52d usage_notes=54cc3ec8 application_question=2d352df1 problem_ids=514a2b0e ideal_ids=07a592bf metric_ids=67a24f5a implementations=9e2a8893 selected=74f44413 parent_problem_ids=ec698463 parent_ideal_ids=c97a8476 authoritative_metric_id=67a24f5a milestones_sentence=84cda85a -->
+<!-- esoi-base: name=970c27f1 approach=9e93eaaf purpose=0ac7c14d description=0872ed6c out_of_scope=9ab640b5 measures_of_success=55ffc0ea milestones=f354b655 limitations=743340f7 knowledge=3b12f86a parameters=789ed8ca inputs=424868da outputs=4b1e53ea effects=0265d52d usage_notes=b2660f65 application_question=3b600efb problem_ids=514a2b0e ideal_ids=07a592bf metric_ids=67a24f5a implementations=9e2a8893 selected=74f44413 parent_problem_ids=ec698463 parent_ideal_ids=c97a8476 authoritative_metric_id=67a24f5a milestones_sentence=84cda85a -->
 
 > Chosen now: [Planned Implementation and an Alternative](#write-implementationsplanned-plus-alternative) (it is the one selected).
 
@@ -95,9 +95,9 @@
 
 **Effects:** None beyond the specifications written.
 
-**Usage notes:** Run it after the specifications are confirmed, and not as part of the loop that writes them. It is driven by the intent's next milestone across all of its solutions. Write the alternative before the first build, so the first run already has something to beat.
+**Usage notes:** Run it after the specifications are confirmed, and not as part of the loop that writes them. It is driven by the intent's next milestone across all of its solutions. Write the alternative before the first build, so the first run already has something to beat. Ask of each solution: what is the planned way to do this, and what is at least one other way it should compete with?
 
-**Application question:** What is the planned way to do this, and what is at least one other way it should compete with?
+**Application question:** How large is the work, so how many alternatives should each solution have?
 
 **Problem ids:**
 - [prob-implementation-without-alternative](#prob-implementation-without-alternative) (Implementation without alternative)

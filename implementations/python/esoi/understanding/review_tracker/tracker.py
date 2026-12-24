@@ -269,6 +269,8 @@ def solution_and_implementation_rows(src: Sources) -> Tuple[List[Row], List[Row]
         for mid in ids(stated(s).get("metric_ids", "")):
             if mid in src.metric_by_id:
                 metric_users.setdefault(mid, []).append((s, sel_res, has_metric))
+    from esoi.structure.library_adoption.apply_in_project import as_solutions
+    sol_rows += as_solutions(src.config, src.registry)      # a solution an intent applies is one of its solutions, called by its answer there
     return sol_rows, impls, metric_users
 
 

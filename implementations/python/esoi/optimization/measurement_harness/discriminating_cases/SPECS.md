@@ -8,11 +8,11 @@
 
 ### discriminating-cases
 
-<!-- esoi-base: name=16173d30 approach=4f8a5766 purpose=6d63973f description=bf13481e out_of_scope=e2d4349d measures_of_success=c69433fe milestones=1f0affaf knowledge=d14a647c tags=5c7bc81a inputs=4219574f outputs=315f258d usage_notes=5f575aec application_question=90a6f383 specializes=585c7005 problem_ids=afa12281 ideal_ids=a7e324b5 metric_ids=5cfe2d79 interface_name=052a618e implementations=6cb03f96 selected=03b34d3d authoritative_metric_id=5cfe2d79 ideal_ids_limitations=d3a87e4d milestones_sentence=ac72f19e -->
+<!-- esoi-base: name=16173d30 approach=4f8a5766 purpose=6d63973f description=bf13481e out_of_scope=e2d4349d measures_of_success=c69433fe milestones=1f0affaf knowledge=d14a647c tags=5c7bc81a parameters=0d5e9135 inputs=4219574f outputs=315f258d usage_notes=5f575aec application_question=90a6f383 specializes=585c7005 problem_ids=afa12281 ideal_ids=a7e324b5 metric_ids=5cfe2d79 interface_name=052a618e implementations=6cb03f96 selected=03b34d3d authoritative_metric_id=5cfe2d79 ideal_ids_limitations=d3a87e4d milestones_sentence=ac72f19e -->
 
 > Chosen now: [Naive Implementations Kept beside the Cases](#discriminating-casesbroken-baselines) (it is the one selected).
 
-> Inherited, and not written here: limitations, parameters from measure-by-perspective.
+> Inherited, and not written here: limitations from measure-by-perspective.
 
 **Name:** Test metrics with known-worse implementations
 
@@ -42,6 +42,8 @@
 - A solution with one implementation has nothing to be compared with, so its metric must be shown able to fail by other means. *(assumption; Chosen by the author; docs/explanation/choosing-by-metric.md in this repository)* <!-- k-discriminating-cases-3 -->
 
 **Tags:** [{"tag": "measurement", "risk_ids": ["prob-duplicate-solution", "prob-existing-solution-unused"]}]
+
+**Parameters:** likely_faults (what a hurried first attempt at the solution would get wrong), perspective (from which it is applied, written kind or kind:name; automated by default), holder (who applies it, ai, human or code, each optionally with a name; code by default)
 
 **Inputs:** metric_cases (A metric's cases), worse_implementations (The deliberately worse implementations kept beside them)
 
@@ -75,7 +77,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Parameters, Effects, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Effects, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 

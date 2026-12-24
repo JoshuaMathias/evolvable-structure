@@ -10,7 +10,7 @@ Part of [Pragmatic Understanding](../README.md)
 
 **Approach:** Write each correction into the one field it changes, wherever the specification is read, marked with who made it and merged with any change made elsewhere in the meantime.
 
-**Application question:** What do you want to correct in a specification, and whose words should stand if the same field was changed elsewhere meanwhile?
+**Application question:** Who corrects the specification, and whose words should stand if the same field was changed elsewhere meanwhile?
 
 **Out of scope:** Deciding what a specification should say, or whether a correction improves it.
 

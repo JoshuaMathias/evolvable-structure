@@ -8,7 +8,7 @@
 
 ### apply-philosophy
 
-<!-- esoi-base: name=e5a9c6b5 approach=97756a1b purpose=081aa56a description=95f238f9 out_of_scope=2c523186 measures_of_success=25595e77 milestones=2c92d642 limitations=711df911 knowledge=ecde7dff parameters=383b8017 inputs=ae4dc42d outputs=ebfd72a0 usage_notes=8c5744cf application_question=a651d3ae problem_ids=9658c47c ideal_ids=ade3d4a6 metric_ids=f2ad580a interface_name=ba9a62bd implementations=953418de selected=953418de authoritative_metric_id=f2ad580a milestones_sentence=6c2bc83d -->
+<!-- esoi-base: name=e5a9c6b5 approach=97756a1b purpose=081aa56a description=95f238f9 out_of_scope=2c523186 measures_of_success=25595e77 milestones=2c92d642 limitations=711df911 knowledge=ecde7dff parameters=383b8017 inputs=ae4dc42d outputs=ebfd72a0 usage_notes=8c5744cf application_question=7dafcdb9 problem_ids=9658c47c ideal_ids=ade3d4a6 metric_ids=f2ad580a interface_name=ba9a62bd implementations=953418de selected=953418de authoritative_metric_id=f2ad580a milestones_sentence=6c2bc83d -->
 
 > Chosen now: [Model Judge with the Framework in Its Prompt](#apply-philosophymodel-judge) (it is the one selected).
 
@@ -47,7 +47,7 @@
 
 **Usage notes:** Weighing, the tier 1 and specification-writing briefs and metric formula derivation judge through it or carry the framework it reads. The applicability judge calls it as esoi.run("apply-philosophy", {"decision": ..., "solution": ...}) inside the call's framework. When an AI doubts a judgement it reviews upstream until it understands the reasoning: `upstream(record)` returns the chain, deterministically and with no model call. If the reasoning still does not match, it asks the person whether they want to change any assumption or anything along the upstream application, using `owner_question`. ESOI only produces the question; the adopter delivers it.
 
-**Application question:** What decision needs a judgement?
+**Application question:** Whose way of judging should decide here, if not ESOI's?
 
 **Problem ids:**
 - [prob-intent-lost-between-person-and-code](../../SPECS.md#prob-intent-lost-between-person-and-code) (Intent lost in translation)

@@ -8,7 +8,7 @@
 
 ### review-the-impact-of-a-change
 
-<!-- esoi-base: name=ce4777be approach=b0b85cae purpose=41da53d4 description=0bd9a281 out_of_scope=03d58f44 measures_of_success=ea1095e0 milestones=3fc90efc parameters=0c5467d2 inputs=5baff6d2 outputs=044e70a3 effects=ae2da795 application_question=250c6917 problem_ids=1c890d80 ideal_ids=357834a0 metric_ids=580f354e implementations=3be59171 authoritative_metric_id=580f354e milestones_sentence=271dec79 -->
+<!-- esoi-base: name=ce4777be approach=b0b85cae purpose=41da53d4 description=0bd9a281 out_of_scope=03d58f44 measures_of_success=ea1095e0 milestones=3fc90efc parameters=903ea500 inputs=5baff6d2 outputs=044e70a3 effects=ae2da795 problem_ids=1c890d80 ideal_ids=357834a0 metric_ids=580f354e implementations=3be59171 authoritative_metric_id=580f354e milestones_sentence=271dec79 -->
 
 > Chosen now: [Link walk with recorded reviews](#review-the-impact-of-a-changelink-walk) (it is the one selected).
 
@@ -30,9 +30,7 @@
 - reviews-closed
   - **Sentence:** Reviews closed.
 
-**Parameters:**
-- change (the specification that changed)
-- why (why it changed)
+**Parameters:** None.
 
 **Inputs:**
 - change
@@ -43,8 +41,6 @@
 - review (a record on each dependent until closed)
 
 **Effects:** Writes a REVIEW item as knowledge on each dependent solution and intent, and a REVIEWED item when it is closed.
-
-**Application question:** Which specification changed, and why?
 
 **Problem ids:**
 - [prob-change-reach-unknown](../../SPECS.md#prob-change-reach-unknown) (Reach of a change unknown)
@@ -63,7 +59,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Usage notes, Specializes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Usage notes, Application question, Specializes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 

@@ -62,7 +62,7 @@
 
 ### measure-screen-quality
 
-<!-- esoi-base: name=ff422059 approach=3433118d purpose=a9549b9f description=b4757b43 out_of_scope=09f4ab6a measures_of_success=0f469937 milestones=1ed25b7f limitations=86160322 knowledge=fd916610 tags=5c7bc81a parameters=790a3e6f inputs=5ee83312 outputs=5ad400de effects=725a1880 usage_notes=22a31904 application_question=909dd8db specializes=585c7005 problem_ids=429347b5 ideal_ids=f2b7b9f8 metric_ids=ad15fd20 interface_name=cdecf307 implementations=c5483b03 selected=69f184b6 authoritative_metric_id=ad15fd20 milestones_sentence=c825439f -->
+<!-- esoi-base: name=ff422059 approach=3433118d purpose=a9549b9f description=b4757b43 out_of_scope=09f4ab6a measures_of_success=0f469937 milestones=1ed25b7f limitations=86160322 knowledge=fd916610 tags=5c7bc81a parameters=790a3e6f inputs=5ee83312 outputs=5ad400de effects=725a1880 usage_notes=5877a28c application_question=f7133550 specializes=585c7005 problem_ids=429347b5 ideal_ids=f2b7b9f8 metric_ids=ad15fd20 interface_name=cdecf307 implementations=c5483b03 selected=69f184b6 authoritative_metric_id=ad15fd20 milestones_sentence=c825439f -->
 
 > Chosen now: [Rating after a First Look](#measure-screen-qualitylook-first-then-rate) (it is the one selected).
 
@@ -118,9 +118,9 @@
 
 **Effects:** reports_only (it reports, and a commit is refused only where a project adds the rated check to a standard)
 
-**Usage notes:** Rate a screen when what it draws has changed, before anyone reports it done. State facts in the brief and never a defence of the design. Apply structure fit to the change beside it, and keep the two apart. The caller supplies the pictures and the model.
+**Usage notes:** Rate a screen when what it draws has changed, before anyone reports it done. State facts in the brief and never a defence of the design. Apply structure fit to the change beside it, and keep the two apart. The caller supplies the pictures and the model. Say at each use who meets the screen, and what happened just before it appeared.
 
-**Application question:** Who meets this screen, and what happened just before it appeared?
+**Application question:** What design rules apply, what model looks at the screens, and what changed lines mean a screen must be looked at again?
 
 **Specializes:** measure-by-perspective
 

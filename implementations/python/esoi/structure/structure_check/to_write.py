@@ -22,6 +22,7 @@ TO_WRITE = tuple(re.compile(pattern) for pattern in (
     r"^S28 .+: template field\(s\) not filled: .+$",
     r"^S28 .+: holds 0 rows; .+$",
     r"^S20 .+: `(problem_ids|ideal_ids|metric_ids|selected)` is empty \(.+$",
+    r"^S70 .+: it does not bind the required parameter .+$",
     r"^S24 .+, which has no row in the results log .+$",
 ))
 #: A page the tools write themselves, older than what it is made from. A page a person edited is another matter: applying the edit is theirs to do.

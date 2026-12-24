@@ -58,7 +58,7 @@
 
 ### brainstorm-specifications
 
-<!-- esoi-base: name=c63d1bcd approach=5de201a1 purpose=ff35af23 description=96632c8c out_of_scope=ed8cb6c4 measures_of_success=625a0ac8 milestones=825a13ad limitations=b2b8e7da knowledge=a812e86c parameters=9ce9b6ac inputs=1cdcb7f9 outputs=fb89960c effects=6f9286ec usage_notes=429bafae application_question=6fec501d problem_ids=29c0f4cd ideal_ids=ba150141 metric_ids=782b00aa interface_name=482ae816 implementations=9f001192 selected=77035474 authoritative_metric_id=782b00aa milestones_sentence=688f2e19 -->
+<!-- esoi-base: name=c63d1bcd approach=5de201a1 purpose=ff35af23 description=96632c8c out_of_scope=ed8cb6c4 measures_of_success=625a0ac8 milestones=825a13ad limitations=b2b8e7da knowledge=a812e86c parameters=9ce9b6ac inputs=1cdcb7f9 outputs=fb89960c effects=6f9286ec usage_notes=7e212173 application_question=b1596d3b problem_ids=29c0f4cd ideal_ids=ba150141 metric_ids=782b00aa interface_name=482ae816 implementations=9f001192 selected=77035474 authoritative_metric_id=782b00aa milestones_sentence=688f2e19 -->
 
 > Chosen now: [Proposals for What a Search Leaves Uncovered](#brainstorm-specificationspropose-from-context) (it is the one selected).
 
@@ -98,9 +98,9 @@
 
 **Effects:** writes_nothing (candidates are proposals, and an applied candidate is the result of Apply a solution to an intent, which Write specifications keeps)
 
-**Usage notes:** Call it at the start of deciding the set of a type, and again when reuse finds something that may change the set. To converge a large set of suggestions to the set to keep, run the converge flow of the understanding intent (`esoi run-flow understanding --apply`; copy its flow.json into the project's intent): trace each suggestion to the problem it answers (cut those that answer none), group by purpose, apply the definition-of-best test (the same best merges, a different best separates), apply the three-part extend-before-adding test to each survivor (a distinct purpose, competing alternatives, lasting), lay the survivors against the intent's solution-coherence paragraph (a gap is a missing link, a surplus is unreached), run perspective coverage, and settle ties in favour of the person's own words in the source material over AI suggestions. Each judgment is asked of the model arm (ESOI_ASK_MODEL) or paused for a person, who answers with `esoi run-flow INTENT --answer STEP=ANSWER --apply`. The owner gives feedback on the one-liners (add, cut, merge, reword, including measure purposes) before Write specifications writes full fields for what the owner kept and only for the new ones.
+**Usage notes:** Call it at the start of deciding the set of a type, and again when reuse finds something that may change the set. To converge a large set of suggestions to the set to keep, run the converge flow of the understanding intent (`esoi run-flow understanding --apply`; copy its flow.json into the project's intent): trace each suggestion to the problem it answers (cut those that answer none), group by purpose, apply the definition-of-best test (the same best merges, a different best separates), apply the three-part extend-before-adding test to each survivor (a distinct purpose, competing alternatives, lasting), lay the survivors against the intent's solution-coherence paragraph (a gap is a missing link, a surplus is unreached), run perspective coverage, and settle ties in favour of the person's own words in the source material over AI suggestions. Each judgment is asked of the model arm (ESOI_ASK_MODEL) or paused for a person, who answers with `esoi run-flow INTENT --answer STEP=ANSWER --apply`. The owner gives feedback on the one-liners (add, cut, merge, reword, including measure purposes) before Write specifications writes full fields for what the owner kept and only for the new ones. A solution's one-liner in the set is its application answer in the owner's words, so the same solution can serve several lines. Ask of the set each time: what might belong in it, which of it already exists, and what has not been named yet?
 
-**Application question:** What might belong in this set, which of it already exists, and what has not been named yet?
+**Application question:** What are you naming now: problems, ideals, solutions or implementations?
 
 **Problem ids:**
 - [prob-set-decided-from-what-was-named](#prob-set-decided-from-what-was-named) (Set decided from what was named)
@@ -129,11 +129,11 @@
 
 ### brainstorm-specifications:propose-from-context
 
-<!-- esoi-base: name=14f934f4 description=360933ac advantages=ee018ad8 disadvantages=2cf47092 artifacts=2d736086 solution_id=79552eed uses_solution_ids=0e95bbfc -->
+<!-- esoi-base: name=14f934f4 description=0972466b advantages=ee018ad8 disadvantages=2cf47092 artifacts=a38b92cc solution_id=79552eed uses_solution_ids=0e95bbfc -->
 
 **Name:** Proposals for What a Search Leaves Uncovered
 
-**Description:** The AI first finds the existing specifications of the type that could apply: for solutions with Find an applicable solution, foundational and library solutions first, and for problems or ideals the reusable ones from the library, if any. For solutions only, it then applies each found candidate with Apply a solution to an intent and marks it applies, does not apply, or applies but needs a new one. It also breaks each solution's measures of success into purpose statements, finds a metric solution for each purpose with Find an applicable solution, applies it, or proposes a new metric solution from the purpose. Last it reads the question the type exists to answer from the template data by the parameter, reads the intent's vision, background, what is already specified and, for problems, the signals from Ground problems in context that no problem explains yet, and proposes many new candidates only for what is still uncovered, favouring coverage and surprise over correctness. Each candidate is a name and a sentence with what it draws on, marked reused or new, and the choice is left to the owner or to Write specifications.
+**Description:** The AI first finds the existing specifications of the type that could apply: for solutions with Find an applicable solution, foundational and library solutions first, and for problems or ideals the reusable ones from the library, if any. For solutions only, it then applies each found candidate with Apply a solution to an intent and marks it applies, does not apply, or applies but needs a new one. It also breaks each solution's measures of success into purpose statements, finds a metric solution for each purpose with Find an applicable solution, applies it, or proposes a new metric solution from the purpose. Last it reads the question the type exists to answer from the template data by the parameter, reads the intent's vision, background, what is already specified and, for problems, the signals from Ground problems in context that no problem explains yet, and proposes many new candidates only for what is still uncovered, favouring coverage and surprise over correctness. Each candidate is a name and a sentence with what it draws on, marked reused or new, and the choice is left to the owner or to Write specifications. For solutions, `esoi apply --to INTENT` with the drafted lines hands over what may already do each, and with `--drafts` keeps the set as a draft, each line marked applied or new.
 
 **Advantages:** Because existing specifications are found and applied first, structure is reused and not rebuilt. Because new candidates are proposed only for what is uncovered, the list stays short, and each says what it draws on.
 
@@ -141,6 +141,7 @@
 
 **Artifacts:**
 - [implementations/python/esoi/understanding/brainstorm_specifications/interface.py::TemplateQuestion](interface.py) | reads the question of the type from the template data
+- [implementations/python/esoi/structure/library_adoption/apply_to_intent.py](../../structure/library_adoption/apply_to_intent.py) | what exists for each drafted line (`candidates_for`), and the whole set as a draft (`apply_set`)
 - in words: the AI finds and applies what exists, then proposes the candidates for what is uncovered
 
 **Solution id:** [brainstorm-specifications](#brainstorm-specifications) (Brainstorm specifications)

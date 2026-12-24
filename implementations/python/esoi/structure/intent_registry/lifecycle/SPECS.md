@@ -62,7 +62,7 @@
 
 ### retire-a-specification
 
-<!-- esoi-base: name=45f12618 approach=c4080b30 purpose=3184a994 description=fd626c1b out_of_scope=cae449a4 measures_of_success=b98ce69f milestones=ff7c0f02 parameters=043fe584 inputs=55e08ea7 outputs=478930ca effects=a65bcbca application_question=ea6d0bce problem_ids=93bfc067 ideal_ids=6170bc12 metric_ids=c77fce21 implementations=348adbb7 authoritative_metric_id=c77fce21 milestones_sentence=7f2559c7 -->
+<!-- esoi-base: name=45f12618 approach=c4080b30 purpose=3184a994 description=fd626c1b out_of_scope=cae449a4 measures_of_success=b98ce69f milestones=ff7c0f02 parameters=903ea500 inputs=55e08ea7 outputs=478930ca effects=a65bcbca problem_ids=93bfc067 ideal_ids=6170bc12 metric_ids=c77fce21 implementations=348adbb7 authoritative_metric_id=c77fce21 milestones_sentence=7f2559c7 -->
 
 > Chosen now: [Archive with Repointed Links](#retire-a-specificationarchive-and-repoint) (it is the one selected).
 
@@ -84,10 +84,7 @@
 - merge-without-dangling-links
   - **Sentence:** Merge without dangling links.
 
-**Parameters:**
-- id (what to retire)
-- into (what takes its place, for a merge)
-- why
+**Parameters:** None.
 
 **Inputs:**
 - id
@@ -99,8 +96,6 @@
 - links (repointed to the target for a merge)
 
 **Effects:** Writes `archived` on the specification and repoints the links of the others; records why as knowledge on the specification's intent or the target.
-
-**Application question:** What is retired, into what, and why?
 
 **Problem ids:**
 - [prob-obsolete-specification-steers](#prob-obsolete-specification-steers) (Obsolete specification keeps steering)
@@ -119,11 +114,11 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Usage notes, Specializes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Usage notes, Application question, Specializes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ### override-a-selection
 
-<!-- esoi-base: name=c014a8c1 approach=67a648aa purpose=1d6cb505 description=9474ec35 out_of_scope=301a0202 measures_of_success=39780fbe milestones=29f9d0c8 parameters=a091a274 inputs=a091a274 outputs=19ffb222 effects=a9bfa0db usage_notes=d365b1cd application_question=f4bf7a04 problem_ids=90919047 ideal_ids=a7913531 metric_ids=4f2e3148 implementations=fee7b371 authoritative_metric_id=4f2e3148 milestones_sentence=707a9597 -->
+<!-- esoi-base: name=c014a8c1 approach=67a648aa purpose=1d6cb505 description=9474ec35 out_of_scope=301a0202 measures_of_success=39780fbe milestones=29f9d0c8 parameters=903ea500 inputs=a091a274 outputs=19ffb222 effects=a9bfa0db usage_notes=d365b1cd problem_ids=90919047 ideal_ids=a7913531 metric_ids=4f2e3148 implementations=fee7b371 authoritative_metric_id=4f2e3148 milestones_sentence=707a9597 -->
 
 > Chosen now: [Owner choice](#override-a-selectionowner-choice) (it is the one selected).
 
@@ -145,10 +140,7 @@
 - override-confirmed-by-results
   - **Sentence:** Override confirmed by results.
 
-**Parameters:**
-- solution
-- implementation
-- why
+**Parameters:** None.
 
 **Inputs:**
 - solution
@@ -162,8 +154,6 @@
 **Effects:** Writes `selected` on the solution and a perspective item as knowledge on its intent.
 
 **Usage notes:** Deciding the next action from a metric result is this solution's decide step: when a solution has two or more implementations and no recorded choice, `esoi next SOLUTION` ends with a decide line naming the selection (the metric's leader when there are results), the recommended default (keep the leader, or measure first when nothing is recorded) and the exact commands: `esoi override SOLUTION --implementation NAME --why TEXT --apply` to choose another, `esoi run COMPONENT --impl NAME --record` to measure one more. If the selected implementation just failed, the decide line gives way to the recover act. An override may name an implementation the specifications or the leaderboard list but no code runs yet: that selection is a pending build, not a contradiction. `esoi next` returns the act to write the code, and `esoi new implementation SOLUTION NAME --apply` scaffolds it; `esoi run COMPONENT` refuses to run another implementation silently (--fallback runs the declared one).
-
-**Application question:** Which implementation do you choose over the metric's, and why?
 
 **Problem ids:**
 - [prob-decision-not-owners](#prob-decision-not-owners) (Decision not the owner's)
@@ -181,7 +171,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Specializes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Application question, Specializes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 

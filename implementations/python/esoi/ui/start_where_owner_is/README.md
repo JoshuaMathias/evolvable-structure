@@ -10,7 +10,7 @@ Part of [ESOI User Interface](../README.md)
 
 **Approach:** Take the owner's prompt as the answer to the one question, ask it aloud once and only when nothing was given, and begin from what the owner says they are trying to do now; an empty answer or I don't know goes straight to Life Design, with no second ask.
 
-**Application question:** What's top of mind right now?
+**Application question:** Where should someone begin who doesn't know, or doesn't say, what they want now?
 
 **Out of scope:** Steps after the entry; the rest of the path belongs to the solution this sub-intent implements.
 
@@ -45,7 +45,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Approach:** Start from what they would say at the end of their life, gather everything they want and must do, propose the areas that cover it, and let them reshape and confirm; then create the one top intent with a solution and a placed intent for each confirmed area.
 
-**Application question:** At the end of your life, what is one thing you could say to remind yourself that you're satisfied with the life you lived?
+**Application question:** Whose life is it, and about how many main intents should it hold?
 
 **Out of scope:** What happens after the intents exist (the Specify loop for each intent); placing existing work under the intents; the first piece of work.
 

@@ -43,7 +43,7 @@ Each solution as a function call: inputs by position, parameters by name, output
 
 ```python
 result_probability, calibration_error = likelihood_calibration(recorded_results, recorded_outcomes, owner_judgements, public_evidence, metric=metric, outcome_definition=outcome_definition, prior=prior)
-measure_likelihood_calibration(perspective=perspective, holder=holder)
+measure_likelihood_calibration(outcome=outcome, outcome_count=outcome_count, perspective=perspective, holder=holder)
 outcome_class, share_replaced, amount_added = outcome_observation(results, later_actions, result_types=result_types, counted_actions=counted_actions, edit_unit=edit_unit, window=window, privacy_terms=privacy_terms)
 ```
 
@@ -106,7 +106,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Application question:** Which outcome shows, later, that the solution fulfilled its role, and how many outcomes are recorded beside the results?
 
-**Inherited:** knowledge, parameters from measure-by-perspective
+**Inherited:** knowledge from measure-by-perspective
 
 - **Used by:** [Rate a measure's specification](../measure_rating/README.md)
 - **Entry call:** No entry declared

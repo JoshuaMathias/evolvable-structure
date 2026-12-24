@@ -10,8 +10,6 @@ Part of [intent_registry](../README.md)
 
 **Approach:** Mark it archived with the date and the reason, and for a merge point every link to it at the specification that takes its place.
 
-**Application question:** What is retired, into what, and why?
-
 **Out of scope:** Deciding that two specifications are duplicates (the owner's, or the finder's).
 
 - **Problems:**
@@ -45,8 +43,6 @@ Result is the share of the metric's cases an implementation passes (its balanced
 **Purpose:** Let the owner choose an implementation the metric did not select, and keep the choice and why.
 
 **Approach:** Write the owner's choice as the selected implementation, record who chose and why, and say how to stop the metric switching it back.
-
-**Application question:** Which implementation do you choose over the metric's, and why?
 
 **Out of scope:** Deciding whether the owner is right (the metric and the owner's reasons are the judges).
 

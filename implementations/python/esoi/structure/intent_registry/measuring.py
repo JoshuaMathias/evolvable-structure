@@ -30,6 +30,7 @@ LINK = "measuring_solution_ids"
 PARAMETERS = "parameters"
 MEASURED = "solution_ids"
 APPLICATION_QUESTION = "What do you measure, and what counts as success?"
+CHOSEN = "measured (what is measured), success (what counts as success)"   # the parameters that question chooses
 OLD_LIMITATIONS = "disadvantages"
 # The fixed sentences an earlier migration wrote into every measuring solution it made, instead of words about the metric. They are found wherever they
 # remain (advisory S68), so each measuring solution gets a real description, approach, measures of success and milestones, or names a way of measuring
@@ -174,7 +175,7 @@ def new_solution(metric: Row, measured: str, taken: Set[str], header: List[str],
     row.update({
         "solution_id": sid, "name": metric.get("name", ""), "purpose": metric.get("purpose", ""), "limitations": metric.get("limitations", ""),
         "description": derived_description(metric), "measures_of_success": derived_measures_of_success(metric, measured),
-        "application_question": APPLICATION_QUESTION,
+        "application_question": APPLICATION_QUESTION, "parameters": CHOSEN,
         "human_written_fields": ";".join(sorted(moved_marks(metric, human))),
         "reviewed_by": (metric.get("reviewed_by", "") if moved_marks(metric, human) else f"ai {today}"),
     })
@@ -186,7 +187,7 @@ def solution_header(header: List[str]) -> List[str]:
     out = list(header)
     if "limitations" not in out:
         out.insert(out.index("milestones") + 1 if "milestones" in out else len(out), "limitations")
-    for column in ("milestones_sentence", "application_question"):
+    for column in ("milestones_sentence", "application_question", "parameters"):
         if column not in out:
             out.append(column)
     return out

@@ -10,8 +10,6 @@ Part of [intent_registry](../README.md)
 
 **Approach:** Step one change back through the recorded corrections of the field, refuse when the text changed since, and record who rolled back and why; where nothing is recorded give the git commands to read the earlier text.
 
-**Application question:** Which specification and field, and why back?
-
 **Out of scope:** Undoing a selection or a link (they have no recorded history here), and any git write.
 
 - **Problems:**

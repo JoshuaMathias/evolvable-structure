@@ -41,16 +41,16 @@ The same in words:
 Each solution as a function call: inputs by position, parameters by name, outputs on the left.
 
 ```python
-measure_exploration_yield(perspective=perspective, holder=holder)
-measure_case_discrimination(perspective=perspective, holder=holder)
-measure_provenance_completeness(perspective=perspective, holder=holder)
-measure_adoption_effort(perspective=perspective, holder=holder)
-measure_intent_fidelity(perspective=perspective, holder=holder)
-measure_evolvability(perspective=perspective, holder=holder)
-measure_intent_owner_value_efficiency(perspective=perspective, holder=holder)
-measure_contribution_reach(perspective=perspective, holder=holder)
-measure_structure_cost_against_catches(perspective=perspective, holder=holder)
-measure_steps_followed(perspective=perspective, holder=holder)
+measure_exploration_yield(sources=sources, effort_unit=effort_unit, perspective=perspective, holder=holder)
+measure_case_discrimination(likely_faults=likely_faults, rating_metrics=rating_metrics, perspective=perspective, holder=holder)
+measure_provenance_completeness(repeated_results=repeated_results, repeater=repeater, observed_outcome=observed_outcome, perspective=perspective, holder=holder)
+measure_adoption_effort(followed_intent=followed_intent, later_change=later_change, baseline=baseline, perspective=perspective, holder=holder)
+measure_intent_fidelity(delegated_decisions=delegated_decisions, same_decision=same_decision, perspective=perspective, holder=holder)
+measure_evolvability(followed_change=followed_change, retained_benefit=retained_benefit, perspective=perspective, holder=holder)
+measure_intent_owner_value_efficiency(resources=resources, fulfilment=fulfilment, perspective=perspective, holder=holder)
+measure_contribution_reach(followed_improvement=followed_improvement, dependents=dependents, perspective=perspective, holder=holder)
+measure_structure_cost_against_catches(period=period, counted_changes=counted_changes, resource_unit=resource_unit, perspective=perspective, holder=holder)
+measure_steps_followed(step_order=step_order, midway_change=midway_change, perspective=perspective, holder=holder)
 likelihood, reason, adapting_parameter = measure_solution_applicability(purpose, candidate, approach, problems, ideals, judges=judges)
 count, progress, periods_reached = measure_count_against_target(occurrences, counted_thing=counted_thing, target=target, period=period)
 share, tries_counted = measure_success_share(tries, right_outcome=right_outcome, period=period)
@@ -58,8 +58,8 @@ current_streak, longest_streak = measure_daily_streak(days, done_definition=done
 reached, reached_on = measure_outcome_by_date(evidence, outcome=outcome, deadline=deadline)
 part_likelihoods, verdict, questions = measure_field_rating(field_definition, value, sufficient_line=sufficient_line)
 share, perspectives_missing = measure_perspective_coverage(subject, perspectives_listed, subject=subject, perspectives=perspectives)
-measure_structure_completeness(perspective=perspective, holder=holder)
-measure_by_agent_trial(perspective=perspective, holder=holder)
+measure_structure_completeness(scenarios=scenarios, flows=flows, perspective=perspective, holder=holder)
+measure_by_agent_trial(trial=trial, result_form=result_form, perspective=perspective, holder=holder)
 measure_by_perspective(perspective=perspective, holder=holder)
 compare_with_alternatives(containing_solution=containing_solution, research_question=research_question, hypotheses=hypotheses, audience=audience, alternatives=alternatives, benchmark=benchmark, deciding_measure=deciding_measure, held_constant=held_constant)
 ask_skeptics_to_try_it(containing_solution=containing_solution, perspectives=perspectives, statements=statements, bar=bar)
@@ -95,7 +95,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 
 **Application question:** Which sources explore the solution, and how is the effort spent counted?
 
-**Inherited:** knowledge, parameters from measure-by-perspective
+**Inherited:** knowledge from measure-by-perspective
 
 - **Used by:** [Provide measuring solutions](../README.md)
 - **Entry call:** No entry declared
@@ -109,7 +109,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 
 **Application question:** What would a hurried first attempt at the solution get wrong, and which of those faults does each metric rate lower?
 
-**Inherited:** knowledge, parameters from measure-by-perspective
+**Inherited:** knowledge from measure-by-perspective
 
 - **Used by:** [Provide measuring solutions](../README.md)
 - **Entry call:** No entry declared
@@ -123,7 +123,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 
 **Application question:** Which results are produced again, by whom, and against which observed outcome?
 
-**Inherited:** knowledge, parameters from measure-by-perspective
+**Inherited:** knowledge from measure-by-perspective
 
 - **Used by:** [Provide measuring solutions](../README.md)
 - **Entry call:** No entry declared
@@ -137,7 +137,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 
 **Application question:** Which intent and which later change does the owner carry through, and which baseline framework do you divide by?
 
-**Inherited:** knowledge, parameters from measure-by-perspective
+**Inherited:** knowledge from measure-by-perspective
 
 - **Used by:** [Provide measuring solutions](../README.md)
 - **Entry call:** No entry declared
@@ -151,7 +151,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 
 **Application question:** Which decisions do delegates make, and what does the owner count as the same decision?
 
-**Inherited:** knowledge, parameters from measure-by-perspective
+**Inherited:** knowledge from measure-by-perspective
 
 - **Used by:** [Provide measuring solutions](../README.md)
 - **Entry call:** No entry declared
@@ -165,7 +165,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 
 **Application question:** Which change of the intent is carried through, and what is the benefit its owner counts as retained?
 
-**Inherited:** knowledge, parameters from measure-by-perspective
+**Inherited:** knowledge from measure-by-perspective
 
 - **Used by:** [Provide measuring solutions](../README.md), [Provide evolvable approaches](../../../structure/provide_evolvable_approaches/README.md)
 - **Entry call:** No entry declared
@@ -179,7 +179,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 
 **Application question:** Which resources does the owner spend, and what is the fulfilment of the intent at the start and the end?
 
-**Inherited:** knowledge, parameters from measure-by-perspective
+**Inherited:** knowledge from measure-by-perspective
 
 - **Used by:** [Provide measuring solutions](../README.md)
 - **Entry call:** No entry declared
@@ -193,7 +193,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 
 **Application question:** Which improvement is followed, and how are the dependents of the solution found?
 
-**Inherited:** knowledge, parameters from measure-by-perspective
+**Inherited:** knowledge from measure-by-perspective
 
 - **Used by:** [Provide measuring solutions](../README.md)
 - **Entry call:** No entry declared
@@ -207,7 +207,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 
 **Application question:** Which period and which changes are counted, and in which unit of resources are the return and the cost stated?
 
-**Inherited:** knowledge, parameters from measure-by-perspective
+**Inherited:** knowledge from measure-by-perspective
 
 - **Used by:** [Provide measuring solutions](../README.md)
 - **Entry call:** No entry declared
@@ -221,7 +221,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 
 **Application question:** Which order of steps is followed, and which change is made partway?
 
-**Inherited:** knowledge, parameters from measure-by-perspective
+**Inherited:** knowledge from measure-by-perspective
 
 - **Used by:** [Provide measuring solutions](../README.md)
 - **Entry call:** No entry declared
@@ -233,7 +233,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 
 **Approach:** Judge how likely an existing solution, given a parameter to adapt it to the new context, does the job described, weighing shared problems first and then shared ideals.
 
-**Application question:** What job do you need done, and which existing solution might do it?
+**Application question:** How many independent judges should say whether a solution could do the job?
 
 **Out of scope:** Whether the job is worth doing.
 
@@ -318,7 +318,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 
 **Approach:** Take the field's definition (its question, its parts, its "What it's not"). For each part, give the likelihood that the value meets it as a probability, calibrated on labelled values. Give a question, in the field's own words, for each part that fails.
 
-**Application question:** Which field and which value do you want rated?
+**Application question:** From which rating on is a field good enough?
 
 **Out of scope:** Whether the definition itself is a good one, and how a failing value should be rewritten beyond the question asked.
 
@@ -356,7 +356,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 
 **Out of scope:** Whether a handler does its work well, and whether the scenarios cover everything people will do.
 
-**Inherited:** knowledge, parameters from measure-by-perspective; tags from measure-by-agent-trial
+**Inherited:** knowledge from measure-by-perspective; tags from measure-by-agent-trial
 
 - **Used by:** [Provide measuring solutions](../README.md)
 - **Entry call:** No entry declared
@@ -370,7 +370,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 
 **Application question:** Which trial is handed to the agent, and in which form does it return its result?
 
-**Inherited:** knowledge, parameters from measure-by-perspective
+**Inherited:** knowledge from measure-by-perspective
 
 - **Used by:** [Provide measuring solutions](../README.md)
 - **Entry call:** No entry declared
@@ -490,7 +490,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 
 **Approach:** Look at each changed screen as the person who meets it for the first time and then as an expert designer, and let no single weakness hide behind the rest.
 
-**Application question:** Who meets this screen, and what happened just before it appeared?
+**Application question:** What design rules apply, what model looks at the screens, and what changed lines mean a screen must be looked at again?
 
 **Out of scope:** Whether the screen works. Whether the work sits in the right place in a structure. Motion, sound and use over time.
 

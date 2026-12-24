@@ -10,7 +10,7 @@ Part of [Measuring Solutions](../README.md)
 
 **Approach:** Look at each changed screen as the person who meets it for the first time and then as an expert designer, and let no single weakness hide behind the rest.
 
-**Application question:** Who meets this screen, and what happened just before it appeared?
+**Application question:** What design rules apply, what model looks at the screens, and what changed lines mean a screen must be looked at again?
 
 **Out of scope:** Whether the screen works. Whether the work sits in the right place in a structure. Motion, sound and use over time.
 

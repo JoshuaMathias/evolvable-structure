@@ -57,7 +57,7 @@ top_intent = specify_integrated_self(end_statement, everything, existing_intents
 next_step = the_steps(intent_or_change, work_size=work_size)
 intent, served, timeframe, index_match = define_intent(owner_words, esoi_index, work_size=work_size)
 explanation = learn_esoi(topic)
-lacks, asked = judge_context_sufficiency(person, topic, person=person, topic=topic)
+lacks, asked = judge_context_sufficiency(person, topic)
 implementations, alternatives, ready_to_measure = write_implementations(solution, metric, work_size=work_size)
 ```
 
@@ -85,7 +85,7 @@ implementations, alternatives, ready_to_measure = write_implementations(solution
 
 **Approach:** Take the owner's prompt as the answer to the one question, ask it aloud once and only when nothing was given, and begin from what the owner says they are trying to do now; an empty answer or I don't know goes straight to Life Design, with no second ask.
 
-**Application question:** What's top of mind right now?
+**Application question:** Where should someone begin who doesn't know, or doesn't say, what they want now?
 
 **Out of scope:** Steps after the entry; the rest of the path belongs to the solution this sub-intent implements.
 
@@ -110,7 +110,7 @@ implementations, alternatives, ready_to_measure = write_implementations(solution
 
 **Approach:** Start from what they would say at the end of their life, gather everything they want and must do, propose the areas that cover it, and let them reshape and confirm; then create the one top intent with a solution and a placed intent for each confirmed area.
 
-**Application question:** At the end of your life, what is one thing you could say to remind yourself that you're satisfied with the life you lived?
+**Application question:** Whose life is it, and about how many main intents should it hold?
 
 **Out of scope:** What happens after the intents exist (the Specify loop for each intent); placing existing work under the intents; the first piece of work.
 
@@ -137,7 +137,7 @@ implementations, alternatives, ready_to_measure = write_implementations(solution
 
 **Approach:** State one order of application, sized to the work, that makes the next step evident at every point and marks where a person is needed, from the first step to the return after a change.
 
-**Application question:** What intent or change are you starting, and how large is the work?
+**Application question:** How large is the work, so how deep should each step go?
 
 **Out of scope:** What each specification asks for; this solution is only the order in which specifications are written and applied. It's also not a schedule: it says what comes next, not when.
 
@@ -161,7 +161,7 @@ implementations, alternatives, ready_to_measure = write_implementations(solution
 
 **Approach:** Draft the intent's name, its present-tense vision, who it serves and its next milestone from the owner's own words, and ask the owner to confirm each before anything below is written.
 
-**Application question:** What is this work for, and who is it for?
+**Application question:** How large is the work, so how much should each field say?
 
 **Out of scope:** Anything written below the intent, and sizes, dates and budgets beyond its next milestone, which follow or have a default.
 
@@ -188,8 +188,6 @@ implementations, alternatives, ready_to_measure = write_implementations(solution
 
 **Approach:** Take what needs to be learned in this moment and explain just that topic in a short text drawn from ESOI's existing explanation text: what it is, what it is not and what it connects to. Run only when the context-sufficiency judge says the person lacks what the topic needs.
 
-**Application question:** What needs to be learned in this moment?
-
 **Out of scope:** Applying ESOI to a particular intent, and judging whether the person lacks what the topic needs, which the context-sufficiency judge does.
 
 - **Problems:**
@@ -215,8 +213,6 @@ implementations, alternatives, ready_to_measure = write_implementations(solution
 
 **Approach:** Ask the caller's judge, a model, whether the person lacks what the topic needs, and where there is none ask the person one question with exact commands; remember what they say they know.
 
-**Application question:** Do you already know what this topic is?
-
 **Out of scope:** Explaining the topic (Learn ESOI) and reading the person's words.
 
 - **Problems:**
@@ -239,7 +235,7 @@ implementations, alternatives, ready_to_measure = write_implementations(solution
 
 **Approach:** Write the implementation planned for a solution and at least one alternative to compete with it on the same metric, using a simple one such as do nothing when there is no second idea.
 
-**Application question:** What is the planned way to do this, and what is at least one other way it should compete with?
+**Application question:** How large is the work, so how many alternatives should each solution have?
 
 **Out of scope:** Building, measuring or choosing between implementations.
 
