@@ -181,11 +181,15 @@ def check_selection(ctx: Context) -> List[str]:
     bad: List[str] = []
     config = ctx.config
     per_case = results_log.per_case_rows(config)
-    with_scorers(config, ctx.history)   # numbers of different scorers are never compared
     chosen = switching_policy.policies(config, ctx.registry, per_case)
     for r in ctx.solutions:
         if ctx.harness_arms(r.get("metric_command", "")):
-            bad += rival_problems(ctx, r, per_case, chosen)
+            found = rival_problems(ctx, r, per_case, chosen)
+            if found:   # numbers of different scorers are never compared; git's history is asked only where a rival seems to win
+                comp = arm_selection.selected_arm(config, r, "", ctx.registry)[0]
+                with_scorers(config, {comp: ctx.history.get(comp, {})})
+                found = rival_problems(ctx, r, per_case, chosen)
+            bad += found
     return bad
 
 

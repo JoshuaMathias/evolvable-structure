@@ -18,7 +18,7 @@ This sub-intent is an implementation of the solution `apply-framework` of its pa
 
 ## How the solutions fit together
 
-An owner reaches the framework from where they are when the entry fits their present moment and the order of the work follows from it. Start where the owner is gives each owner the best entry, beginning with their whole life and then each new intention underneath the intention it serves. Follow application steps gives the order of the work, in the author's own steps. Both are made of the framework's own solutions, so the path improves as their metrics improve them. Follow application steps begins, for any person who lacks what a topic needs, with Learn ESOI, which explains just that topic and is run only when the context-sufficiency judge says the person lacks it. Follow application steps then turns, for each intent, to Define the intent, which states the intent that the specifications are written under. Follow application steps next relies on Brainstorm specifications to propose one-liners for a type and on Write specifications to write full fields for what the owner kept. Follow application steps repeats them as a loop in which each iteration decides what is next to specify, does only that step and takes the owner's feedback on just that output, so the order is not fixed and the loop ends when the owner confirms the whole set. Follow application steps relies on Review intents with their results and on Correct specifications in place for that feedback. Last, once the specifications are confirmed, Follow application steps hands the solutions over to Write the implementations, which gives each of them ways to compete on its metric, driven by the intent's next milestone.
+An owner reaches the framework from where they are when the entry fits their present moment and the order of the work follows from it. Start where the owner is gives each owner the best entry, beginning with their whole life and then each new intention underneath the intention it serves. Follow application steps gives the order of the work, in the author's own steps. Both are made of the framework's own solutions, so the path improves as their metrics improve them. Follow application steps begins, for any person who lacks what a topic needs, with Learn ESOI, which explains just that topic and is run only when the context-sufficiency judge says the person lacks it. Follow application steps then turns, for each intent, to Define the intent, which states the intent that the specifications are written under. Follow application steps next relies on Brainstorm specifications to propose one-liners for a type and on Write specifications to write full fields for what the owner kept. Follow application steps repeats them as a loop in which each iteration decides what is next to specify, does only that step and takes the owner's feedback on just that output, so the order is not fixed and the loop ends when the owner confirms the whole set. Follow application steps relies on Review intents with their results and on Correct specifications in place for that feedback. Last, once the specifications are confirmed, Follow application steps hands the solutions over to Write the implementations, which gives each of them ways to compete on its metric, driven by the intent's next milestone. Share a session gives the owner of an intent and the AI acting for them one view of the work while it runs: a page of where it stands, drawn from the specifications, and a page of their own on which what the next step asked them and what they answered is kept.
 
 ## Diagram
 
@@ -52,6 +52,7 @@ The same in words:
 Each solution as a function call: inputs by position, parameters by name, outputs on the left.
 
 ```python
+status_page, answers_page, facts = share_a_session(solution_id, person, page, surface=surface)
 intent = start_where_owner_is(owner, top_of_mind, existing_material, default_entry=default_entry)
 top_intent = specify_integrated_self(end_statement, everything, existing_intents, feedback, owner=owner, suggestion_count=suggestion_count)
 next_step = the_steps(intent_or_change, work_size=work_size)
@@ -65,6 +66,7 @@ implementations, alternatives, ready_to_measure = write_implementations(solution
 
 **Problems**
 
+- **[Session out of view](share_a_session/SPECS.md#prob-session-out-of-view):** While an AI works on an intent, its owner can't see at a glance what the work serves and where it stands, and what they say to it is lost in a conversation that ends.
 - **[No order to follow](the_steps/SPECS.md#prob-no-order-to-follow):** Those who apply ESOI know its parts and not the order in which to apply them, so they begin with what is most familiar and omit what addresses the greatest risks.
 - **[Intent left unstated](the_steps/define_the_intent/SPECS.md#prob-intent-unstated):** Work begins without a stated intent, so those carrying it out cannot tell which problems matter, what better would be, or when to stop.
 - **[Parts of ESOI misapplied](the_steps/learn_esoi/SPECS.md#prob-newcomer-misapplies-esoi):** Those who have read ESOI's definitions but not tried them write problems as tasks, solutions as code and ideals as tools, so structure that looks complete cannot be trusted.
@@ -72,12 +74,38 @@ implementations, alternatives, ready_to_measure = write_implementations(solution
 
 **Ideals**
 
+- **[Shared view](share_a_session/SPECS.md#ideal-shared-view):** An owner and an AI that see the same purpose, state and answers correct each other early and never ask twice.
 - **[Evident next step](the_steps/SPECS.md#ideal-followable-process):** Work proceeds well when the next step is evident at every point, including the point to return to when something changes. What is evident is done, and what has to be remembered is what gets omitted.
 - **[Stated intent](the_steps/define_the_intent/SPECS.md#ideal-stated-intent):** Work begins from a stated intent, so that every later choice is accountable to what the work is for.
 - **[Correct first application](the_steps/learn_esoi/SPECS.md#ideal-newcomer-applies-correctly):** Whoever applies a part of ESOI for the first time applies it correctly, so what they build on is sound from the start.
 - **[Alternatives compete](the_steps/write_the_implementations/SPECS.md#ideal-alternatives-compete):** The way in use for each job is the best of those tried, and what the choice rests on can be read.
 
 ## Solutions
+
+### [Share a session](share_a_session/README.md) ([`share-a-session`](share_a_session/SPECS.md#share-a-session))
+
+**Purpose:** Give an intent owner and the AI that acts for them one shared view of the work.
+
+**Approach:** Keep two pages for a session, one mainly written by each side. Renew from the specifications what they hold, keep as it stands what a side wrote, and let the owner's page be the record of what was asked and answered.
+
+**Application question:** Where do you want to see what your AI is working on, and answer it?
+
+**Out of scope:** Choosing the next step, noticing that a page changed, and moving a page between machines.
+
+- **Problems:**
+  - **[Session out of view](share_a_session/SPECS.md#prob-session-out-of-view):** While an AI works on an intent, its owner can't see at a glance what the work serves and where it stands, and what they say to it is lost in a conversation that ends.
+- **Ideals:**
+  - **[Shared view](share_a_session/SPECS.md#ideal-shared-view):** An owner and an AI that see the same purpose, state and answers correct each other early and never ask twice.
+- **Uses:** [Record the latest interaction](../structure/intent_registry/record_the_latest_interaction/README.md), [Evolve code](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-code)
+- **Used by:** [Apply the framework](../README.md)
+- **Entry call:** `esoi.run("share-a-session", ('.', 'the-steps'))`
+- **Selected implementation:** **[Two pages, renewed in place](share_a_session/SPECS.md#share-a-sessiontwo_pages):** The AI's page has six sections. Three are written again from the specifications at every renewal, together with the milestone line under the title: Containing solution, Top intent and Current milestone. Three are the session's own and are never touched: To review, Now and History, with any section somebody adds. The owner's page is added to, and an empty answer is filled in; nothing else on it changes. `esoi next` is the command that tells an owner their next step as a question: each question it asked is put at the end of the page once, whole, with its choices, and an answer given on the command line is written where the answer is still empty.
+- **Latest result:** Two pages, renewed in place (`two_pages`), 100% (18 of 18 cases), 2026-12-25
+- **Metric:** **[Measure the share of tries that turned out right](share_a_session/SPECS.md#metric-for-share-a-session):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+  - **Formula:** [(measure-success-share, 1)]
+  - **Measured by:**
+    - **[Measure the share of tries that turned out right](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+      - **Parameters:** Right outcome: the page says what the work serves, where it stands and what is asked, and keeps every word a side wrote. Perspective: the intent owner.
 
 ### [Start where the owner is](start_where_owner_is/README.md) ([`start-where-owner-is`](start_where_owner_is/SPECS.md#start-where-owner-is))
 
@@ -267,13 +295,14 @@ implementations, alternatives, ready_to_measure = write_implementations(solution
 
 This intent is implemented by the sub-intents and solutions below it; each shows whether it goes deeper.
 
+- **[Share a session](share_a_session/README.md)** (solution with implementations): Give an intent owner and the AI that acts for them one shared view of the work.
 - **[Start where the owner is](start_where_owner_is/README.md)** (solution with implementations): Give every intent owner the best entry into the framework for where they are now.
 - **[Specify an integrated self](start_where_owner_is/README.md)** (solution with implementations): Give a person one integrated self: a coherent set of top-level intents that what they want and must do all falls under.
 - **[Follow application steps](the_steps/README.md)** (solution with implementations and parts below it): Guide anyone applying ESOI to their next step.
 
 ## Specification files
 
-- Specifications beside the code: [implementations/python/esoi/ui/start_where_owner_is](start_where_owner_is/README.md), [implementations/python/esoi/ui/the_steps](the_steps/README.md), [implementations/python/esoi/ui/the_steps/define_the_intent](the_steps/define_the_intent/README.md), [implementations/python/esoi/ui/the_steps/learn_esoi](the_steps/learn_esoi/README.md), [implementations/python/esoi/ui/the_steps/write_the_implementations](the_steps/write_the_implementations/README.md)
+- Specifications beside the code: [implementations/python/esoi/ui/share_a_session](share_a_session/README.md), [implementations/python/esoi/ui/start_where_owner_is](start_where_owner_is/README.md), [implementations/python/esoi/ui/the_steps](the_steps/README.md), [implementations/python/esoi/ui/the_steps/define_the_intent](the_steps/define_the_intent/README.md), [implementations/python/esoi/ui/the_steps/learn_esoi](the_steps/learn_esoi/README.md), [implementations/python/esoi/ui/the_steps/write_the_implementations](the_steps/write_the_implementations/README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 - Specifications: [intent.csv](intent.csv)
 - This intent's solutions, problems and ideals are kept in the folders beside the code listed above; `esoi specs where ID` names the file of any specification

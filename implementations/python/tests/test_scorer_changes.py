@@ -11,6 +11,7 @@ from esoi.optimization.when_metrics_are_run import run_log
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures import attest
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import SCORER_CHANGED, other_scorer, scorer_now, stale_reason
 from esoi.structure.intent_registry import registry
+from esoi.structure.structure_check import check
 from test_cannot_compare import commit, git
 
 COMP = "greet_a_person"
@@ -234,3 +235,7 @@ def test_repeated_runs_of_two_scorers_never_choose_between_two_implementations(p
         project.run("shout", "--record", "--fresh")
     said = project.board()[1]
     assert "shout is not comparable with live" in said and "! shout should replace" not in said and "prefers shout" not in said and "counting every run" not in said
+    older = project.config.results_path   # no result notes its scorer: git's history says it, for the check too
+    for noted in {row["scorer_fingerprint"] for row in map(project.row, ("live", "shout"))}:
+        older.write_text(older.read_text().replace(noted, ""))
+    assert "S10" not in "".join(check.check(project.config))

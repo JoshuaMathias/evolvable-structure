@@ -538,7 +538,7 @@ field_lists, mismatch_report = template_sync(templates, template_location=templa
 - **Ideals:**
   - **[Lasting progress](../SPECS.md#ideal-lasting-progress):** Progress over time comes from iterating on the same things. What is changed in a way that is useful the next time accumulates, and what is done only for now is done again.
 - **Uses:** [Evolve a data model](provide_evolvable_approaches/evolvability/SPECS.md#evolve-data-model)
-- **Used by:** [Ensure structure](../README.md)
+- **Used by:** [Share a session](../ui/share_a_session/README.md), [Ensure structure](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[File store](intent_registry/record_the_latest_interaction/SPECS.md#record-the-latest-interactionfile-store):** One JSON file per person key in `esoi/interactions/`, beside the specifications and committed-optional, read and written through a small store interface (`load`, `save`, `keys`) so a deployment can name a durable store with ESOI_INTERACTION_STORE.
 - **Latest result:** not measured yet

@@ -202,8 +202,10 @@ def run_select(config, args: argparse.Namespace) -> int:
     if not args.solution:
         print(failure("Name a solution, or use --promote or --snapshot"), file=sys.stderr)
         return 2
+    from esoi.structure.intent_registry import intents
     try:
-        return explain_selection(config, args)
+        with intents.one_state(config):   # it only reads the project, and every recorded result's staleness asks much the same of it
+            return explain_selection(config, args)
     except (ValueError, OSError, ImportError, AttributeError) as exc:   # unknown solution or name, table cannot load
         if "unknown implementation" in str(exc) and "choices: none" not in str(exc) and not getattr(args, "name", None):   # the specifications select one the code does not declare (an owner's override): say what is selected and what runs
             import re

@@ -27,6 +27,7 @@ Steps for a task you already know you want to do.
 
 - [Write code that can keep improving](how-to/write-code-that-can-keep-improving.md): the coding practices for a project that applies ESOI, and where not to use them, and the settings ESOI works out by itself.
 - [Choose what comes first](how-to/choose-what-comes-first.md) when there is too much to do: fifteen minutes on paper, or one message to paste to an AI, with two worked examples.
+- [See where a session with an AI stands](how-to/see-where-a-session-stands.md): one page mainly for the AI, one mainly for you.
 - [Apply ESOI by hand](how-to/apply-by-hand.md): seven lines in ten minutes with no tools, an example from a life, and the longer form.
 - [Start with one team](how-to/start-with-one-team.md): try it on one thing beside what the team already does, without anyone having to learn it.
 - [Help someone see what to do next](how-to/help-someone-see-what-to-do-next.md): use ESOI on someone else's behalf, without them having to know it.

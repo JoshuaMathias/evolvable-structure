@@ -193,6 +193,24 @@ def test_strict_mode_rejects_a_result_recorded_on_dirty_code(cfg):
     assert any(line.startswith("S20") and "uncommitted" in line for line in info)
 
 
+def test_s21_reads_the_command_of_a_metric_that_runs_a_program_of_its_own():
+    """A solution whose metric command is not `esoi run` is kept as a specification; the folder that command names is still used."""
+    from types import SimpleNamespace
+    from esoi.structure.structure_check.rules import measurement
+    class Folder(SimpleNamespace):
+        def is_dir(self):
+            return True
+        def iterdir(self):
+            return [Folder(name="own_program"), Folder(name="orphan")]
+        def __lt__(self, other):
+            return self.name < other.name
+    config = SimpleNamespace(evaluation=Folder(name="evaluation"), evaluation_dir="evaluation", shared_eval_dirs=[])
+    registry = SimpleNamespace(every_solution=lambda: [{"solution_id": "a", "metric_command": "python evaluation/own_program/try_it.py"}])
+    ctx = SimpleNamespace(config=config, registry=registry, solutions=[], every_solution=registry.every_solution, harness_arms=lambda _: [], waived=lambda *_: False)
+    found = measurement.check_evaluation_folders(ctx)
+    assert len(found) == 1 and "evaluation/orphan" in found[0]
+
+
 def test_s21_names_an_orphan_evaluation_folder_and_s25_a_missing_baseline(cfg):
     (cfg.evaluation / "orphan").mkdir()
     (cfg.evaluation / "orphan" / "score.py").write_text('"""x."""\n')
