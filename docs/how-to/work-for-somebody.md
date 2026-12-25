@@ -40,4 +40,6 @@ Then tell them in a few sentences what is ready, what you decided for them, and 
 
 ## What is known about this page
 
-It was written on 24 December 2026, after [an early look](../../research/carrying-an-instruction/what-happened.md) in which seven of twelve people would rather have had the work done without ESOI, two with it, and three could not say. It answers the reasons they gave. Whether it helps is being tried with people who weren't among them.
+It was written on 24 December 2026, after [an early look](../../research/carrying-an-instruction/what-happened.md) in which seven of twelve people would rather have had the work done without ESOI, two with it, and three could not say. It answers the reasons they gave.
+
+Then it was tested on twenty people, played by AI, who weren't among them. In 69% of the readings they preferred the work done with this page (interval 51% to 85%, p = 0.062). The rule set beforehand asked for p below 0.05, so **it isn't shown to help**. [The report](../../research/carrying-an-instruction/report.md#an-attempt-to-repair-it) tells it in full.

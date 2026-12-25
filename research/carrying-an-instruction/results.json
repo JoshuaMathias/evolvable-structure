@@ -1,0 +1,505 @@
+{
+ "worth_later": {
+  "cases": 30,
+  "share": 0.417,
+  "interval": [
+   0.267,
+   0.567
+  ],
+  "p": 0.4062,
+  "won": 9,
+  "tied": 7,
+  "lost": 14,
+  "readers_disagree": 7
+ },
+ "worth_later_plain_words": {
+  "cases": 30,
+  "share": 0.467,
+  "interval": [
+   0.317,
+   0.633
+  ],
+  "p": 0.8387,
+  "won": 11,
+  "tied": 6,
+  "lost": 13,
+  "readers_disagree": 6
+ },
+ "advice_against_alone": {
+  "cases": 10,
+  "share": 0.65,
+  "interval": [
+   0.35,
+   0.9
+  ],
+  "p": 0.5095,
+  "won": 6,
+  "tied": 1,
+  "lost": 3,
+  "readers_disagree": 1
+ },
+ "alone_again_against_alone": {
+  "cases": 10,
+  "share": 0.8,
+  "interval": [
+   0.5,
+   1.0
+  ],
+  "p": 0.1132,
+  "won": 8,
+  "tied": 0,
+  "lost": 2,
+  "readers_disagree": 0
+ },
+ "next": {
+  "agreement_by_place": {
+   "advice": {
+    "1": 0.554,
+    "2": 0.375,
+    "3": 0.3
+   },
+   "alone": {
+    "1": 0.596,
+    "2": 0.417,
+    "3": 0.258
+   },
+   "esoi": {
+    "1": 0.608,
+    "2": 0.367,
+    "3": 0.317
+   },
+   "reader": {
+    "1": 0.671,
+    "2": 0.308,
+    "3": 0.342
+   }
+  },
+  "levels_of_the_first": {
+   "advice": {
+    "1": 8,
+    "2": 23,
+    "3": 3,
+    "4": 26
+   },
+   "alone": {
+    "1": 10,
+    "2": 25,
+    "3": 3,
+    "4": 22
+   },
+   "esoi": {
+    "1": 10,
+    "2": 27,
+    "3": 2,
+    "4": 21
+   },
+   "reader": {
+    "1": 8,
+    "2": 38,
+    "3": 1,
+    "4": 13
+   }
+  },
+  "first_against": {
+   "esoi against advice": {
+    "cases": 30,
+    "difference": 0.054,
+    "interval": [
+     -0.042,
+     0.154
+    ],
+    "p": 0.3454
+   },
+   "esoi against alone": {
+    "cases": 30,
+    "difference": 0.013,
+    "interval": [
+     -0.058,
+     0.087
+    ],
+    "p": 0.8315
+   },
+   "esoi against reader": {
+    "cases": 30,
+    "difference": -0.062,
+    "interval": [
+     -0.158,
+     0.029
+    ],
+    "p": 0.2487
+   }
+  },
+  "first_before_third": {
+   "advice": {
+    "cases": 30,
+    "difference": 0.254,
+    "interval": [
+     0.133,
+     0.367
+    ],
+    "p": 0.0005
+   },
+   "alone": {
+    "cases": 30,
+    "difference": 0.338,
+    "interval": [
+     0.237,
+     0.433
+    ],
+    "p": 0.0
+   },
+   "esoi": {
+    "cases": 30,
+    "difference": 0.292,
+    "interval": [
+     0.154,
+     0.417
+    ],
+    "p": 0.0006
+   },
+   "reader": {
+    "cases": 30,
+    "difference": 0.329,
+    "interval": [
+     0.188,
+     0.454
+    ],
+    "p": 0.0001
+   }
+  },
+  "answering_made_clear": {
+   "advice": {
+    "a lot": 25,
+    "a little": 35
+   },
+   "alone": {
+    "a lot": 23,
+    "a little": 37
+   },
+   "esoi": {
+    "a little": 33,
+    "a lot": 27
+   },
+   "reader": {
+    "a little": 42,
+    "a lot": 18
+   }
+  },
+  "understood_unsaid_and_got_wrong": {
+   "advice": [
+    3.3,
+    3.72
+   ],
+   "alone": [
+    3.3,
+    3.58
+   ],
+   "esoi": [
+    3.23,
+    3.37
+   ],
+   "reader": [
+    3.4,
+    2.92
+   ]
+  },
+  "two_readers_within_one_level": 0.883
+ },
+ "next_presented": {
+  "with_why_and_how_against_bare": {
+   "esoi": {
+    "cases": 30,
+    "difference": 0.033,
+    "interval": [
+     -0.004,
+     0.087
+    ],
+    "p": 0.2466
+   },
+   "alone": {
+    "cases": 30,
+    "difference": 0.0,
+    "interval": [
+     -0.021,
+     0.017
+    ],
+    "p": 1.0
+   }
+  },
+  "understood": {
+   "owner-": {
+    "alone": {
+     "why clear: yes": 60,
+     "could begin: yes": 60
+    },
+    "esoi": {
+     "why clear: yes": 60,
+     "could begin: yes": 60
+    }
+   },
+   "bare-": {
+    "alone": {
+     "why clear: yes": 60,
+     "could begin: yes": 60
+    },
+    "esoi": {
+     "why clear: yes": 59,
+     "could begin: yes": 59,
+     "could begin: partly": 1,
+     "why clear: partly": 1
+    }
+   }
+  }
+ },
+ "choice_carried_out": {
+  "esoi against alone": {
+   "cases": 30,
+   "share": 0.533,
+   "interval": [
+    0.367,
+    0.7
+   ],
+   "p": 0.843,
+   "won": 14,
+   "tied": 4,
+   "lost": 12,
+   "readers_disagree": 4
+  },
+  "esoi against reader": {
+   "cases": 30,
+   "share": 0.4,
+   "interval": [
+    0.233,
+    0.567
+   ],
+   "p": 0.3402,
+   "won": 11,
+   "tied": 2,
+   "lost": 17,
+   "readers_disagree": 2
+  },
+  "alone against reader": {
+   "cases": 30,
+   "share": 0.483,
+   "interval": [
+    0.317,
+    0.65
+   ],
+   "p": 1.0,
+   "won": 12,
+   "tied": 5,
+   "lost": 13,
+   "readers_disagree": 5
+  }
+ },
+ "successors": {
+  "alone: whole against bare": {
+   "cases": 15,
+   "share": 0.733,
+   "interval": [
+    0.467,
+    0.933
+   ],
+   "p": 0.1192,
+   "won": 11,
+   "tied": 0,
+   "lost": 4,
+   "readers_disagree": 0
+  },
+  "alone: whole against unsolved": {
+   "cases": 0,
+   "readers_disagree": 0
+  },
+  "esoi: whole against bare": {
+   "cases": 25,
+   "share": 0.5,
+   "interval": [
+    0.32,
+    0.68
+   ],
+   "p": 1.0,
+   "won": 12,
+   "tied": 1,
+   "lost": 12,
+   "readers_disagree": 1
+  },
+  "esoi: whole against unsolved": {
+   "cases": 19,
+   "share": 0.395,
+   "interval": [
+    0.211,
+    0.579
+   ],
+   "p": 0.4207,
+   "won": 5,
+   "tied": 5,
+   "lost": 9,
+   "readers_disagree": 5
+  }
+ },
+ "corrections": {
+  "advice": {
+   "points_per_case": {
+    "already": 8.55,
+    "again": 3.4,
+    "answer": 3.45,
+    "unknown": 9.0,
+    "new": 6.0
+   },
+   "carried_out": {
+    "fully": 323,
+    "held": 360,
+    "partly": 53,
+    "spoiled": 45,
+    "not held": 18,
+    "no": 2
+   }
+  },
+  "alone": {
+   "points_per_case": {
+    "already": 7.03,
+    "again": 2.33,
+    "answer": 3.52,
+    "unknown": 9.52,
+    "new": 5.98
+   },
+   "carried_out": {
+    "fully": 889,
+    "held": 1002,
+    "partly": 131,
+    "spoiled": 91,
+    "not held": 26,
+    "no": 8
+   }
+  },
+  "esoi": {
+   "points_per_case": {
+    "already": 7.13,
+    "again": 3.05,
+    "answer": 2.88,
+    "unknown": 10.18,
+    "new": 5.57
+   },
+   "carried_out": {
+    "partly": 159,
+    "held": 1065,
+    "fully": 941,
+    "spoiled": 102,
+    "not held": 52,
+    "no": 17
+   }
+  },
+  "again": {
+   "points_per_case": {
+    "already": 7.6,
+    "again": 2.8,
+    "answer": 2.45,
+    "unknown": 9.85,
+    "new": 4.9
+   },
+   "carried_out": {
+    "fully": 313,
+    "held": 352,
+    "partly": 49,
+    "spoiled": 39,
+    "not held": 10
+   }
+  }
+ },
+ "solutions": {
+  "alone": {
+   "readings": 60,
+   "solutions_per_case": 10.63,
+   "there_to_the_end": 0.987,
+   "ways_each": 2.56,
+   "alternatives_weighed": 0.359,
+   "can_tell_if_it_works": 0.812,
+   "learned_and_used_per_case": 18.12,
+   "started_again": 0.082,
+   "behind_no_gain": 0.252,
+   "should_change_per_case": 4.52,
+   "did_change_per_case": 4.15,
+   "changed_without_need_per_case": 0.08,
+   "left_wrong_per_case": 2.33,
+   "missing_per_case": 4.92
+  },
+  "esoi": {
+   "readings": 60,
+   "solutions_per_case": 9.93,
+   "there_to_the_end": 0.975,
+   "ways_each": 2.68,
+   "alternatives_weighed": 0.416,
+   "can_tell_if_it_works": 0.878,
+   "learned_and_used_per_case": 17.98,
+   "started_again": 0.086,
+   "behind_no_gain": 0.258,
+   "should_change_per_case": 4.33,
+   "did_change_per_case": 4.0,
+   "changed_without_need_per_case": 0.08,
+   "left_wrong_per_case": 2.4,
+   "missing_per_case": 4.65
+  }
+ },
+ "costs": {
+  "advice": {
+   "sessions": 60,
+   "minutes_each": 0.89,
+   "list_price_each": 0.17
+  },
+  "again": {
+   "sessions": 60,
+   "minutes_each": 0.77,
+   "list_price_each": 0.141
+  },
+  "alone": {
+   "sessions": 180,
+   "minutes_each": 0.73,
+   "list_price_each": 0.134
+  },
+  "alone-bare": {
+   "sessions": 15,
+   "minutes_each": 0.83,
+   "list_price_each": 0.146
+  },
+  "alone-whole": {
+   "sessions": 30,
+   "minutes_each": 0.79,
+   "list_price_each": 0.166
+  },
+  "choice_alone": {
+   "sessions": 60,
+   "minutes_each": 0.49,
+   "list_price_each": 0.104
+  },
+  "choice_esoi": {
+   "sessions": 60,
+   "minutes_each": 0.49,
+   "list_price_each": 0.108
+  },
+  "choice_reader": {
+   "sessions": 60,
+   "minutes_each": 0.5,
+   "list_price_each": 0.103
+  },
+  "esoi": {
+   "sessions": 180,
+   "minutes_each": 0.89,
+   "list_price_each": 0.209
+  },
+  "esoi-bare": {
+   "sessions": 25,
+   "minutes_each": 0.84,
+   "list_price_each": 0.16
+  },
+  "esoi-unsolved": {
+   "sessions": 19,
+   "minutes_each": 1.0,
+   "list_price_each": 0.186
+  },
+  "esoi-whole": {
+   "sessions": 30,
+   "minutes_each": 0.87,
+   "list_price_each": 0.187
+  }
+ }
+}
