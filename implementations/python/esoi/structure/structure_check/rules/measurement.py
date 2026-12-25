@@ -278,7 +278,7 @@ def check_evaluation_folders(ctx: Context) -> List[str]:
     config, evaluation = ctx.config, ctx.config.evaluation
     if not evaluation.is_dir():
         return []
-    metric_text = " ".join(r.get("metric_command", "") + " " + r.get("metric", "") for r in ctx.solutions)
+    metric_text = " ".join(r.get("metric_command", "") + " " + r.get("metric", "") for r in ctx.registry.every_solution())   # also a solution whose metric runs a program of its own
     named = {comp for r in ctx.solutions for comp, _ in ctx.harness_arms(r.get("metric_command", ""))}
     return [f"S21 {config.evaluation_dir}/{folder.name}: no solutions.csv metric_command or declared arm names this "
             "folder; make it a solution's metric or delete it"
