@@ -418,11 +418,12 @@ def next_act(config: Any, loaded: Any, intent_id: str, person: str = "") -> Opti
 class Taking:
     """One call: everything is checked first, then all of it is written."""
 
-    def __init__(self, config: Any, intent_id: str, given: Mapping[str, Any], person: str = "", by: str = PERSON, vouched: bool = False) -> None:
-        """``vouched``: the person themself is known to be saying this (they said so, or are typing it). Without it, what is kept or cut needs their words in ``said``."""
+    def __init__(self, config: Any, intent_id: str, given: Mapping[str, Any], person: str = "", by: str = PERSON, vouched: bool = False, may_decide: bool = False) -> None:
+        """``vouched``: the person themself is known to be saying this (they said so, or are typing it). Without it, what is kept or cut needs their words in ``said``.
+        ``may_decide``: the caller states that this person may decide what is kept, whoever the owner is."""
         self.config, self.record, self.given, self.by, self.vouched = config, Record(config, person), given, by, vouched
         self.record.hear(in_words(given.get("said")))
-        self.intent_id, self.person = intent_id, person
+        self.intent_id, self.person, self.may_decide = intent_id, person, may_decide
         self.done: List[str] = []
         self.cut_parts: List[Tuple[str, str]] = []
         self.kept_parts: List[Tuple[str, str]] = []
@@ -501,10 +502,10 @@ class Taking:
         self.given = given
 
     def check_who(self, problems: List[str]) -> None:
-        """Only an owner says what is kept: anyone else's answers are suggestions to them."""
+        """Only an owner says what is kept, unless the caller states that this person may decide: else their answers are suggestions to the owner."""
         from esoi.structure.intent_registry.place_intent import owners_of
         owners = owners_of(self.project.intents[self.intent_id]) if not self.new and self.intent_id in self.project.intents else []
-        if self.person and owners and self.person not in owners:
+        if self.person and owners and self.person not in owners and not self.may_decide:
             if self.given.get("keep") or self.given.get("cut") or any(a.stated and a.about != "outcome" for a in self.answers):
                 problems.append(f"what {self.intent_id} keeps is for {' or '.join(owners)} to say. Give what {self.person} says as implied, with their words: it is shown to the owner as a draft")
         if (self.given.get("keep") or self.given.get("cut")) and not self.vouched and not in_words(self.given.get("said")):
@@ -1027,7 +1028,7 @@ def run_cli(config: Any, args: Any, say: Any = print) -> int:
             project = Project(config)
             say(json.dumps(as_data(project, intent_id, record), indent=1, ensure_ascii=False) if args.json else "\n".join(show(project, intent_id, record)))
             return 0
-        taken = Taking(config, intent_id, given, args.person, PERSON if by == PERSON else DRAFT, vouched)
+        taken = Taking(config, intent_id, given, args.person, PERSON if by == PERSON else DRAFT, vouched, args.may_decide)
         if not args.apply:
             say(f"All of it can be written: {len(taken.answers)} answer(s) for {taken.intent_id}" + (f"; {len(taken.sorted.differs)} differ(s) from an earlier answer and will be asked" if taken.sorted.differs else "") + ". Nothing is written yet: add --apply")
             return 0

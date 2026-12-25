@@ -165,6 +165,16 @@ def test_the_way_and_how_to_tell_are_changed_by_their_numbers(say):
     assert now[(ident, "Implementation", "Description", "")]["value"] == "Leave the phone by the door" and now[(ident, "Solution", "Measures of Success", "")]["value"] == "Nights I cook"
 
 
+def test_a_person_the_caller_says_may_decide_keeps_what_another_owns(say):
+    say("next", "--prompt", SAID)
+    say("answer", given={"answers": FIRST})
+    main(["specs", "set", "energy-after-work", "owner", "Our family", "--by", "person"])
+    keep = ("answer", "--keep", "all", "--person", "Ben", "--apply")
+    assert "is for Our family to say" in say(*keep, "--said", "sure")[1]
+    assert say(*keep, "--may-decide")[0] == 2      # still nothing they said
+    assert say(*keep, "--said", "sure", "--may-decide")[0] == 0 and "sure" in (say.folder / "esoi" / "interactions" / "Ben.json").read_text()
+
+
 def test_a_required_operator_is_waited_for_and_an_automation_is_run(say):
     say("next", "--prompt", SAID)
     for who, expected in (("Ana (human, required)", "Only they can do it, so wait for them"), ("phone (automation)", "nobody needs to be asked")):
