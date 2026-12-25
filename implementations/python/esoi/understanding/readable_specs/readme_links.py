@@ -99,7 +99,7 @@ def entry(view: View, from_folder: Path, row: Dict[str, str], key: str, kind: st
     text = one_liner_of(row, key) if said is None else one_line(said)
     if key == "solution_id" and said is None:
         text = inheritance.with_source(row, text, one_liner.field_of("solution"))
-    return f"**{shown}:** {text}" if text else f"**{shown}**"
+    return f"**{shown}:** {text}" if text and text.rstrip(".").casefold() != one_line(name_of(row, key)).casefold() else f"**{shown}**"
 
 
 def uses(view: View, registry: Registry, from_folder: Path, implementation: Dict[str, str]) -> str:

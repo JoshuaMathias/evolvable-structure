@@ -210,3 +210,14 @@ def for_component(config, component: str, loaded: Optional[Any] = None) -> Optio
             if found:
                 return {**found, "solution": row["solution_id"]}
     return None
+
+
+def if_the_count_is_wrong(registry, solution_id: str) -> str:
+    """What to do when a person chose against a metric because it counts the wrong thing: say in the metric what to count, so that it no longer proposes the other way. Blank without a metric."""
+    from esoi.optimization.leaderboard import noted_by_hand
+    metric = next((m for m in registry.metrics if solution_id in [s.strip() for s in (m.get("solution_ids") or "").split(";")]), None)
+    if metric is None:
+        return ""
+    words = noted_by_hand.words_of(metric)
+    return ("If the reason is that the metric counts the wrong thing" + (f" (now “{words}”)" if words else "") + ", correct the metric too, or it goes on proposing the other way: "
+            f"`esoi specs set {metric['metric_id']} purpose \"WHAT TO COUNT\"`")

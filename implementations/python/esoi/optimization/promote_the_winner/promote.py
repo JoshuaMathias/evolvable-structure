@@ -446,14 +446,14 @@ def noted_choice(subject: Subject, found: noted_standing.Comparison) -> Proposal
 
 def held_by_a_person(config: Config, registry: Registry, solution: Row, proposal: Proposal) -> Proposal:
     """The proposal with a person's override respected: while it holds, a rival is only proposed, with the recorded reason."""
-    from esoi.optimization.leaderboard.selected_implementation import standing_override
+    from esoi.optimization.leaderboard.selected_implementation import if_the_count_is_wrong, standing_override
     sid = solution["solution_id"]
     held = standing_override(config, sid, arm_selection.chosen_name(solution, registry)) if proposal.current and proposal.winner and proposal.winner != proposal.current else None
     if held is None or proposal.status not in ("promote", "propose"):
         return proposal
     who = "a person" if held["by"] in ("", "person") else held["by"]
     chosen = f"{who} chose {proposal.current} (“{held['why']}”), and that holds until a person lifts it"
-    proposal.reason = chosen + (f"; also: {proposal.reason}" if proposal.decide else "")
+    proposal.reason = chosen + (f"; also: {proposal.reason}" if proposal.decide else "") + (f". {correct}" if (correct := if_the_count_is_wrong(registry, sid)) else "")
     proposal.status, proposal.decide = "propose", override_command(sid, proposal.name or proposal.winner)
     return proposal
 

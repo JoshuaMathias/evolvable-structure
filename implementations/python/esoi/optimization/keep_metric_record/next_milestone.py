@@ -933,7 +933,7 @@ def render(loaded, result: Dict[str, Any]) -> List[str]:
         out.append("")
     elif result.get("has_container"):
         out += ["(the containing solution has no milestone left to inform priorities)", ""]
-    if result.get("act") and result["act"]["kind"] in (*options.STEP_OF, "harm-in-use", "place-intent", "owners-disagree", "specify-field", "specify-loop-complete", "recover", "resume-or-lower-scope", "limit-reached", "budget-unmeasurable", "paid-refused", "owner-unavailable", "advance-solution", "review-after-change", "write-code"):
+    if result.get("act") and result["act"]["kind"] in (*options.STEP_OF, "harm-in-use", "reevaluate-experiment", "place-intent", "owners-disagree", "specify-field", "specify-loop-complete", "recover", "resume-or-lower-scope", "limit-reached", "budget-unmeasurable", "paid-refused", "owner-unavailable", "advance-solution", "review-after-change", "write-code"):
         return out + [f"Intent: {result['intent_name']}", "", sentence(result["act"]["text"])]
     if result.get("act"):
         return out + [f"Intent: {result['intent_name']}", "", f"Next act: {result['act']['text']}"] + unplaced_line(result)
@@ -1017,7 +1017,7 @@ def also_lines(config, loaded, ident: str, row: Optional[Dict[str, str]], person
         listed = [t for t in (row.get("implementations") or "").split(";") if t.strip()]
         owner = next((i for i in intents.discover(config) if i.intent_id == row.get("intent_id")), None)
         owners = owners_of(owner) if owner else []
-        from esoi.optimization.leaderboard.selected_implementation import describe, selected_implementation
+        from esoi.optimization.leaderboard.selected_implementation import describe, if_the_count_is_wrong, selected_implementation
         from esoi.runtime.run_a_solution_flow import run_records
         official = selected_implementation(config, ident, loaded)   # the one answer: nothing below names a selection of its own
         failing = [f for f in run_records.unresolved(config.root) if f["solution"] == ident]
@@ -1031,7 +1031,7 @@ def also_lines(config, loaded, ident: str, row: Optional[Dict[str, str]], person
         if official and len(listed) >= 2:   # printed after the recover block, not hidden by it (only an away owner drops them)
             others = [n for n in [t.split("/")[-1].split(":")[-1].rsplit(".", 1)[0] for t in listed] if n != official["id"]]
             if official["source"] == "override":
-                out.append({"id": "override-selection", "text": describe(official, ident) + "; the owner can choose another, with why recorded (a dry run first):", "command": f"esoi override {ident} --implementation {others[0] if others else 'NAME'} --why TEXT --apply"})
+                out.append({"id": "override-selection", "text": " ".join(filter(None, [describe(official, ident) + ".", if_the_count_is_wrong(loaded, ident)])) + " The owner can choose another, with why recorded (a dry run first):", "command": f"esoi override {ident} --implementation {others[0] if others else 'NAME'} --why TEXT --apply"})
             else:
                 default = ("it is the metric's leader" if official["leads"] else f"{official['prefers']} is ahead in the results, and `esoi select --promote` says whether that is enough to switch" if official["prefers"] else "nothing is measured yet: measure first")
                 measure = f"`esoi run {component or 'COMPONENT'} --impl {others[0] if others else 'NAME'} --record`"
@@ -1288,6 +1288,7 @@ def run_cli(config, argument: str = "", as_json: bool = False, all_solutions: bo
         result["has_container"] = containing_solution(config, subject, loaded) is not None
         from esoi.structure.intent_registry import intents as intents_module
         tree = {i.intent_id: i for i in intents_module.discover(config)}
+        from esoi.understanding.solution_consideration import experiments
         unplaced = [i for i in tree.values() if not i.is_top and i.intent_id and not (i.row.get("implements") or "").strip()]
         disagree = owners_disagree_act(config, subject, tree)
         mine = [r.get("solution_id", "") for r in loaded.every_solution() if r.get("intent_id") == subject.intent_id]
@@ -1304,6 +1305,8 @@ def run_cli(config, argument: str = "", as_json: bool = False, all_solutions: bo
             result["act"] = review
         elif disagree:
             result["act"] = disagree
+        elif overdue := experiments.reevaluate_act(config, subject.intent_id, subject.is_top):
+            result["act"] = overdue
         elif waits := carry_out.of_intent(config, loaded, subject.intent_id, person, brief or not config.has_code):      # what was understood and what is open of it, then one line to carry out
             result["act"] = waits
         elif (subject in unplaced or (subject.intent_id in tree and tree[subject.intent_id] in unplaced)) and not (brief and not intent_solutions(loaded, subject.parent)):   # with nothing to connect it to yet, its own first line comes before

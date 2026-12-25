@@ -303,7 +303,9 @@ def override_selection(config: Config, solution: str, implementation: str, why: 
         from esoi.runtime.implementation_selection import selection_cascade
         selection_cascade.forget(config.root)   # so that the line below reads the selection just written
         lines.append("  " + selection_line.line(config, solution))   # the one answer every command now gives
-        from esoi.optimization.leaderboard.selected_implementation import in_words, selected_implementation
+        from esoi.optimization.leaderboard.selected_implementation import if_the_count_is_wrong, in_words, selected_implementation
+        if before != implementation and (correct := if_the_count_is_wrong(loaded, solution)):
+            lines.append(f"  {correct}")
         found_now = selected_implementation(config, solution)
         if found_now and found_now["runs"] and before != implementation:
             lines.append(f"  {RESTART}")
