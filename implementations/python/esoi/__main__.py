@@ -143,7 +143,8 @@ def understood(argv: List[str]) -> Tuple[argparse.Namespace, Any, bool]:
         except config_module.ConfigError as exc:
             from esoi.optimization.keep_metric_record import in_danger
             if danger := in_danger.told_in(args):
-                print("\n".join(in_danger.shown(danger)) + "\n", flush=True)
+                print("\n".join([*in_danger.shown(danger), "", in_danger.NOT_SAVED]))      # how to start a project can wait
+                return args, None, False
             print(failure(exc), file=sys.stderr)
             if getattr(args, "prompt", None):
                 print(failure("Your words are not saved, because there is no project here yet. `esoi init` makes one; then give them again."), file=sys.stderr)

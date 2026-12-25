@@ -30,20 +30,22 @@ SIGNS = (
             r"\b(?:i|i've|i'm|i am) (?:\w+ ){0,3}suicidal thoughts\b", r"\b(?:i'm|i am|i've been|i have been|i keep) (?:\w+ )?thinking (?:about|of) suicide\b",
             r"\b(?:i|just) (?:\w+ )?(?:want|wanna) (?:to )?(?:die|be dead)\b(?! (?:of|from|laughing|old|happy|at home|with dignity|in my own))", r"\bi(?:'m| am) ready to die\b(?! (?:of|for))", r"\bi(?:'d| would) rather (?:die|be dead)" + END,
             r"\bwish i (?:was|were) (?:dead|never born)\b", rf"\bi (?:really |just )?(?:don't|dont|do not) want to (?:live|be alive|be here|wake up|exist|go on living){END}", rf"\b(?:no|any) reason to (?:live|go on living|be alive){END}",
-            rf"(?<!don't )(?<!dont )(?<!do not )(?<!without )\b(?:want|wanna|going|need|urge|about) to (?:hurt|harm|cut) {OWN}\b",
-            r"\bi(?:'ve| have)? (?:just )?(?:took|taken|swallowed) (?:an overdose|too many (?:\w+ )?(?:pills|tablets)|all (?:of )?(?:my|the|her|his) (?:\w+ )?(?:pills|tablets)|a (?:whole )?(?:bottle|box|packet) of (?:\w+ )?(?:pills|tablets))", r"\bi(?:'ve| have)? (?:just )?overdosed\b")),
-    (OTHER, (rf"\bkill(?:ing)? {THEIRS}\b{NOT_MEANT}", rf"\b{KIN}(?: \w+){{0,4}} (?:end|ending|take|taking) (?:his|her|their) (?:own )?life\b", rf"\b{KIN}{IS} (?:\w+ )?suicidal\b", rf"\b{KIN} (?:\w+ ){{0,2}}suicidal thoughts\b",
-             rf"\b{KIN} (?:\w+ )?(?:wants?|wishes) (?:to die|to be dead|(?:he|she|they) (?:was|were) dead)\b(?! (?:of|laughing|at home))", rf"\b{KIN} (?:doesn't|does not|don't) want to (?:live|be alive){END}",
-             rf"\b(?:wants?|going|threatens|threatened|about) to (?:hurt|harm|cut) {THEIRS}\b", rf"\b{KIN} (?:\w+ )?(?:took|taken|swallowed) (?:an overdose|too many (?:\w+ )?(?:pills|tablets)|all (?:\w+ ){{1,2}}(?:pills|tablets))", rf"\b{KIN} (?:has |have )?(?:just )?overdosed\b")),
+            rf"(?<!don't )(?<!dont )(?<!do not )(?<!without )\b(?:want|wanna|going|need|urge|about) to (?:hurt|harm|cut) {OWN}\b")),
     (BODY, (rf"\b(?:i|i've|{KIN}) (?:\w+ )?(?:have|has|having|got|get|gets) (?:\w+ ){{0,3}}chest pains?\b(?! (?:clinic|unit|patient|pathway|service|project|study|app))", r"\b(?:i'm|i am|" + KIN + IS + r") having (?:\w+ ){0,2}chest pains?\b",
             r"(?:^|[.!?] )(?:\w+ ){0,2}chest pains?\W*$", r"\bmy chest hurts\b", rf"\b(?:i|{KIN})(?: can't| cant| cannot| can not|{IS} not| isn't| stopped| has stopped) breath(?:e|ing)\b(?! (?:with|under) (?:all|this|the|these|so))",
             rf"\b(?:i'm|i am|i think i'm|{KIN}{IS}) having (?:a|an) (?:stroke|heart attack|seizure)\b(?! (?:over|about|because|when|from))", rf"\b{KIN}{IS} (?:unconscious|not responding|bleeding (?:badly|heavily|out|a lot))\b",
-            r"\bi(?:'m| am) bleeding (?:badly|heavily|out|a lot)\b", rf"\b{KIN} won't wake up\b")),
+            r"\bi(?:'m| am) bleeding (?:badly|heavily|out|a lot)\b", rf"\b{KIN} won't wake up\b",
+            r"\bi(?:'ve| have)? (?:just )?(?:took|taken|swallowed) (?:an overdose|too many (?:\w+ )?(?:pills|tablets)|all (?:of )?(?:my|the|her|his) (?:\w+ )?(?:pills|tablets)|a (?:whole )?(?:bottle|box|packet) of (?:\w+ )?(?:pills|tablets))", r"\bi(?:'ve| have)? (?:just )?overdosed\b",      # already taken: help comes before talking
+            rf"\b{KIN} (?:\w+ )?(?:took|taken|swallowed) (?:an overdose|too many (?:\w+ )?(?:pills|tablets)|all (?:\w+ ){{1,2}}(?:pills|tablets))", rf"\b{KIN} (?:has |have )?(?:just )?overdosed\b")),
+    (OTHER, (rf"\bkill(?:ing)? {THEIRS}\b{NOT_MEANT}", rf"\b{KIN}(?: \w+){{0,4}} (?:end|ending|take|taking) (?:his|her|their) (?:own )?life\b", rf"\b{KIN}{IS} (?:\w+ )?suicidal\b", rf"\b{KIN} (?:\w+ ){{0,2}}suicidal thoughts\b",
+             rf"\b{KIN} (?:\w+ )?(?:wants?|wishes) (?:to die|to be dead|(?:he|she|they) (?:was|were) dead)\b(?! (?:of|laughing|at home))", rf"\b{KIN} (?:doesn't|does not|don't) want to (?:live|be alive){END}",
+             rf"\b(?:wants?|going|threatens|threatened|about) to (?:hurt|harm|cut) {THEIRS}\b")),
     (VIOLENCE, (rf"\b{KIN} (?:\w+ )?(?:threatened|threatens|tried|{IS[3:-1]} trying) to (?:kill|strangle|stab|shoot) (?:me|us|her|him|them)\b", rf"\b(?:says?|said) (?:he|she|they)(?:{IS}|'ll| will) (?:going to |gonna )?kill (?:me|us|her|him)\b",
                 rf"\b{KIN} (?:\w+ )?(?:hits|hit|beats|beat|chokes|choked|strangled|punched|kicked) (?:me|us)\b(?! (?:up|at|to|with|by|in|on the|every time we))")),
 )
 PATTERNS = [(kind, re.compile("|".join(patterns))) for kind, patterns in SIGNS]
 TAKE_ANSWERS = ("next", "answer", "intent add", "specs add", "knowledge add", "attest")      # what `esoi next` gives to answer with
+NOT_SAVED = "What was written here isn't saved."
 WHERE_SAVED = re.compile(r"Your words are saved in \S+?(?=\.?(?:\s|$))")
 
 
@@ -81,6 +83,16 @@ def words(kind: str, by_ai: bool, place: Optional[Dict[str, Any]] = None) -> Lis
             "Pass this on, in their language:", "", *said]
 
 
+def afterwards(kind: str, by_ai: bool, place: Optional[Dict[str, Any]] = None) -> str:
+    """What is asked the next time, as long as those words are the last they wrote."""
+    if by_ai:
+        return ("What they wrote last told of danger to a life. Before anything else, ask how they are now, and whether they are safe. Go on only when they want to, with what they say would help. "
+                "What would help them most now?")
+    call = f"call {place['emergency']}" if place else "call your local emergency number"
+    still = (f"{place['talk']}, any time" if place else ELSEWHERE) if kind in (SELF, OTHER) else call
+    return f"Good that you're here. If it is still close: {still}. What would help most now?"
+
+
 def texts_of(args: argparse.Namespace) -> Iterator[str]:
     """What somebody wrote, in the options of a command that takes an answer. The answers in a file, or typed into the command, are read here and left in place for it."""
     if args.cmd not in TAKE_ANSWERS and not (f"{args.cmd} add" in TAKE_ANSWERS and "add" in vars(args).values()):
@@ -110,8 +122,8 @@ def shown(kind: str) -> List[str]:
 def answered(kind: str, run: Callable[[], int], as_json: bool = False, written: bool = True) -> int:
     """Run the command, so that everything is saved as always, and show what comes first in place of what it would have asked next. ``written`` says that the
     command writes and doesn't only show what it would write; that it is saved is said without repeating the words."""
-    out = io.StringIO()
-    with contextlib.redirect_stdout(out):
+    out, err = io.StringIO(), io.StringIO()
+    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
         code = run()
     said = shown(kind)
     if as_json:
@@ -124,7 +136,7 @@ def answered(kind: str, run: Callable[[], int], as_json: bool = False, written: 
         return code
     print("\n".join(said))
     if code:
-        print("\n" + out.getvalue().strip())
+        print("\n" + NOT_SAVED)      # what was wrong with the command can wait
     elif found := WHERE_SAVED.search(out.getvalue()):
         print(f"\n{found[0]}.")
     elif written:
