@@ -1,4 +1,5 @@
 """Many answers taken at once from what somebody said: where each comes from, what is asked, what is never asked again, and how it goes on to somebody doing it."""
+import dataclasses
 import csv
 import json
 import re
@@ -258,7 +259,7 @@ def test_a_reply_can_name_what_waits_by_its_number(say):
     assert len(set(numbers.values())) == len(numbers)
     ident = "asleep-by-11-on-work-nights"
     wind, way, walk = numbers[(ident, "Application", "Arguments", "wind_down")], numbers[(ident, "Implementation", "Description", "")], "B"
-    assert "Nothing here" in say("answer", given={"said": "drop 99", "cut": [99]})[1] and ("walk-home", "Application", "Answer", "") in say.held()
+    assert "Nothing here has the number 99" in say("answer", given={"said": "drop 99", "cut": [99]})[1] and ("walk-home", "Application", "Answer", "") in say.held()
     assert say("answer", given={"said": f"{wind}: a bath, drop {way} and {walk}", "cut": [way, walk], "answers": [{"about": wind, "answer": "a bath", "origin": "stated", "words": "a bath"}]})[0] == 0
     now = say.held()
     assert now[(ident, "Application", "Arguments", "wind_down")]["value"] == "a bath" and (ident, "Implementation", "Description", "") not in now and not any(k[0] == "walk-home" for k in now)
@@ -327,12 +328,14 @@ def test_a_styled_screen_holds_the_same_words_and_never_overflows(say):
     screens = [screen.of_data(a["screen"]) for a in acts if a.get("screen")]
     assert len(screens) > 4
     for pieces in screens:
-        words = " ".join(" ".join(screen.plain(pieces)).split())
+        signs = re.compile(r"[│:]|(?<!\S)\?(?!\S)")
+        kept = [dataclasses.replace(p, label=p.short, text=f"{p.text} {p.mark}") if p.short and p.column else dataclasses.replace(p, text=f"{p.text} {p.mark}") for p in pieces if p.only != "plain"]
+        words = re.sub(":", "", " ".join(screen.plain(kept)).lower())      # a heading is told apart by its look instead of capitals
         for width in (60, 80, 120):
             lines = screen.rendered(pieces, width)
             bare = [screen.without_codes(line) for line in lines]
-            assert max(map(screen.columns, bare)) <= min(width, 100) and any("\033[" in line for line in lines)
-            assert sorted(" ".join(bare).split()) == sorted(words.split())
+            assert max(screen.columns(line) for line in bare if not line.startswith("  esoi ")) <= min(width, 100) and any("\033[" in line for line in lines)
+            assert sorted(signs.sub("", " ".join(f"{line}  " for line in bare).lower()).split()) == sorted(words.split())
             assert all(line.count("\033[0m") * 2 == line.count("\033[") for line in lines)
     assert not any("\033[" in line for line in screen.lines(screens[0]))      # no terminal here
 

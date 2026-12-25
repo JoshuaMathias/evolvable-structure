@@ -1167,7 +1167,7 @@ def run_cli(config, argument: str = "", as_json: bool = False, all_solutions: bo
     """Print the full answer, or with ``brief`` only its one step in plain words (``next_step``). In a project without code the full answer is in plain words too, unless ``rules`` asks for the rest."""
     from esoi.structure.intent_registry import lost_files
     from esoi.optimization.keep_metric_record import next_step, specify_acts
-    from esoi.structure.library_adoption import carry_out, options
+    from esoi.structure.library_adoption import carry_out, options, screen
     if brief and (gone := lost_files.lost(config)):   # nothing else can be judged while a file is missing
         say(f"{gone[0].path} is {'missing' if gone[0].missing else 'empty'}, and other files still refer to what it held. Bring it back first.")
         say(f"  git restore {gone[0].path}")
@@ -1206,8 +1206,8 @@ def run_cli(config, argument: str = "", as_json: bool = False, all_solutions: bo
         result = {"kind": "entry-routed", "act": prompt_act(loaded, prompt, config, person)}
         if brief:
             from esoi.structure.intent_registry import intents as intents_here
-            told = next_step.lines(result, "", any(i.intent_id for i in intents_here.discover(config)))
-            for line in told[:-1] + [f"{told[-1]} {saved}".rstrip()]:
+            begun = any(i.intent_id for i in intents_here.discover(config))
+            for line in next_step.lines(result, "", begun, screen.name_here(config) if say is print else "", saved):
                 say(line)
             return 0
         if saved:
@@ -1386,7 +1386,7 @@ def run_cli(config, argument: str = "", as_json: bool = False, all_solutions: bo
         say(json.dumps(result, indent=1, ensure_ascii=False))
     elif (brief or not (config.has_code or rules)) and not result.get("error"):
         named = argument or (subject.intent_id if kind == "intent" else subject.get("solution_id", "") if kind == "solution" else "")
-        for line in (next_step.lines if brief else next_step.everything)(result, named, True):
+        for line in next_step.lines(result, named, True, screen.name_here(config, named) if say is print else "") if brief else next_step.everything(result, named, True):
             say(line)
     else:
         for line in render(loaded, result):

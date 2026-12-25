@@ -80,7 +80,7 @@ import argparse
 import difflib
 import re
 import sys
-from typing import Collection, List, NoReturn, Optional
+from typing import Any, Collection, List, NoReturn, Optional, Tuple
 
 from esoi.terminal_text import failure
 from esoi import __version__
@@ -90,6 +90,9 @@ from esoi.structure import commands as structure_commands
 from esoi.understanding import commands as understanding_commands
 
 CONTAINERS = (understanding_commands, structure_commands, optimization_commands, runtime_commands)
+
+
+HEADED = ("check", "run", "select", "leaderboard", "cascade")      # what these print begins with a head that says which project it is about
 
 
 class FrontDoor(argparse.ArgumentParser):
@@ -120,8 +123,8 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
-def main(argv: Optional[List[str]] = None) -> int:
-    argv = sys.argv[1:] if argv is None else list(argv)
+def understood(argv: List[str]) -> Tuple[argparse.Namespace, Any, bool]:
+    """``(the arguments, the configuration, whether the command can go on)``; what stands in the way is said here."""
     command = next((i for i, a in enumerate(argv) if not a.startswith("-") and not (i and argv[i - 1] == "--config")), -1)   # the subcommand: the first word that is not an option or its value
     if command >= 0 and argv[command] == "run":   # everything after `run` belongs to the harness, flags included; a later word `run` (a solution called run) is only an argument
         position = command
@@ -141,8 +144,22 @@ def main(argv: Optional[List[str]] = None) -> int:
             print(failure(exc), file=sys.stderr)
             if getattr(args, "prompt", None):
                 print(failure("Your words are not saved, because there is no project here yet. `esoi init` makes one; then give them again."), file=sys.stderr)
-            return 2
-    return args.handler(config, args)
+            return args, None, False
+    return args, config, True
+
+
+def main(argv: Optional[List[str]] = None) -> int:
+    from esoi.structure.library_adoption import screen
+    with screen.dressed():
+        args, config, goes_on = understood(sys.argv[1:] if argv is None else list(argv))
+    if not goes_on:
+        return 2
+    if getattr(args, "json", False):      # data is printed as it is
+        return args.handler(config, args)
+    with screen.dressed():
+        if args.cmd in HEADED and (name := screen.name_here(config) if config else ""):
+            print("\n".join(screen.lines([screen.Piece("header", name)])) + "\n")
+        return args.handler(config, args)
 
 
 if __name__ == "__main__":

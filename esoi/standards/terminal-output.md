@@ -14,6 +14,10 @@
 - **What belongs together stands together,** with an empty line between groups.
 - **No internal name where a plain word exists.** Name a rule, a field or a class only when the reader has to type it.
 - **An error says what is wrong and what to do about it,** goes to stderr, and does not start with "Error:" or the name of the program.
+- **What the person has to read or do is the most visible, never dim.** Dim is only for what can be skipped: a field name, a note at the end, the step they are at.
+- **A builder names what a piece is; the look comes from one place.** Give a `Piece` its kind (`question`, `answer`, `command`, `note`, ...) and `esoi/structure/library_adoption/screen.py` decides how it looks at a terminal. No other file writes a colour or a sign, and a sign never stands without words.
 - **Text for programs stays as it is:** `--json`, CSV, ids, paths, code and the `usage:` line of argparse.
 
-`tests/test_terminal_output.py` reads the text of every print in the package, and what the common commands print in a new project.
+Colours, signs and rules are for a person at a terminal. A pipe, a file, an AI agent, `NO_COLOR` and `TERM=dumb` get the same words without them.
+
+`tests/test_screen.py` holds the looks to this. `tests/test_terminal_output.py` reads the text of every print in the package, and what the common commands print in a new project.

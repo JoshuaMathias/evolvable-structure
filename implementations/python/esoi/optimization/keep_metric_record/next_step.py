@@ -8,21 +8,26 @@ from __future__ import annotations
 import json
 import re
 from dataclasses import dataclass
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Tuple
 
 from esoi.terminal_text import amount, sentence
 from esoi.structure.intent_registry.who_writes import who_writes
 from esoi.structure.library_adoption import exact_fields as fields
 from esoi.structure.library_adoption import options
 from esoi.structure.library_adoption import screen
+from esoi.structure.library_adoption.screen import Piece
 
 #: The first draft of an intent, one line each: the question, and what the next one asks for.
 DRAFT = {"problem": ("What gets in the way of this now?", "how it is once this goes well"),
          "ideal": ("How is it once this goes well? What would you notice?", "one way to get there"),
          "solution": ("What is one way to get there?", "how you will tell that it works"),
          "metric": ("How will you tell that it works? Name one thing you can notice or count.", "ways to do it, to compare")}
+#: What an answer is called once it is given, by the field it fills.
+LABELS = {"Problem: Description + Name": "In the way", "Ideal: State Description + Name": "You would notice", "Solution: Description + Name": "One way", "Solution: Measures of Success; Metric: Purpose": "It works when"}
+ASKED_FIRST = {"who": "Who it is for", "never": "Must not happen", "often": "How often"}      # what is asked before a way is tried
 ONE_OF = {"problems": "problem", "ideals": "ideal", "solutions": "solution"}
 ANSWER = "YOUR ANSWER"
+ALL_DONE = "Nothing is left"
 OPEN_FIRST = (("a name", "intent", "name"), ("what it is all for", "intent", "vision_statement"), ("what gets in the way", "problem", "description"), ("what they would notice once it goes well", "ideal", "state_description"),
               ("what to do", "application", "answer"), ("with what values", "application", "arguments"), ("who does it", "applied_solution", "operator"), ("how to tell that it works", "solution", "measures_of_success"))
 ALL_AT_ONCE = (f"Hold it against everything that is open ({', '.join(f'{label} {fields.shown(fields.exact(entity, key))}' for label, entity, key in OPEN_FIRST)}) and fill in "
@@ -33,16 +38,37 @@ FILLS = {"problem": (("problem", "description"), ("problem", "name")), "ideal": 
 
 
 @dataclass(frozen=True)
+class Ask:
+    """One question of a step: the words that stand for its answer in the command, the question, the exact field the answer fills, and a word or two for what was answered."""
+    blank: str
+    question: str
+    field: str = ""
+    label: str = ""
+
+
+@dataclass(frozen=True)
 class Step:
-    """What to do now (``says``), the one command that does it, and what comes after it."""
+    """What to do now (``says``), the one command that does it, and what comes after it. Where ``says`` holds more than one question, or words of theirs, ``asks`` and ``said`` give them one by one."""
     says: str
     command: str
     after: str = ""
+    asks: Tuple[Ask, ...] = ()
+    said: str = ""
+
+    def questions(self) -> Tuple[Ask, ...]:
+        """Each question of the step, with its exact field apart from its words. None when its command waits for no words."""
+        if self.asks or ANSWER not in self.command:
+            return self.asks
+        text, _, place = self.says.partition(" [")
+        named = place.rstrip("]")
+        return (Ask(ANSWER, text, f"[{named}]" if named else "", LABELS.get(named) or named.split(": ")[-1].split(",")[0].capitalize() or "Your answer"),)
 
 
 def first_sentence(text: str) -> str:
     """The first sentence of a longer text, without what stands in brackets."""
-    text = re.sub(r"\s*\([^()]*\)", "", " ".join((text or "").split()))
+    text, whole = " ".join((text or "").split()), None
+    while text != whole:      # brackets inside brackets too
+        whole, text = text, re.sub(r"\s*\([^()]*\)", "", text)
     return re.split(r"(?<=[.?!:;])\s", text, maxsplit=1)[0].rstrip(":;")
 
 
@@ -54,7 +80,7 @@ def draft_step(intent_id: str, kind: str, solution: str = "", material: int = 0)
 
 
 def entry_step(act: Dict[str, Any]) -> Step:
-    return Step(act.get("question") or "What do you want to work on?", f'esoi next --prompt "{ANSWER}"', "a name for it")
+    return Step(act.get("question") or "What do you want to work on?", f'esoi next --prompt "{ANSWER}"', "a name for it", asks=(Ask(ANSWER, act.get("question") or "What do you want to work on?", label="On your mind"),))
 
 
 def prompt_step(act: Dict[str, Any], begun: bool) -> Step:
@@ -70,7 +96,9 @@ def prompt_step(act: Dict[str, Any], begun: bool) -> Step:
         return Step(f'You said: "{said}". The closest to it: {chosen["name"]}.', chosen["command"], "")
     if who_writes() == "ai":      # whoever reads the words can fill in everything they say at once; a person alone is asked one question at a time
         return Step(f'They said: "{said.rstrip(".")}." {ALL_AT_ONCE}', "esoi answer --from FILE --apply", "Its owner is shown what was understood, all together, and asked only what is still open")
-    return Step(f'You said: "{said}". Next: Give it a short name [{fields.fills(("intent", "name"))}], and say how it is once it goes well [{fields.fills(("intent", "vision_statement"))}].', 'esoi intent add "SHORT NAME" --vision "HOW IT IS ONCE IT GOES WELL" --apply', "what gets in the way")
+    return Step(f'You said: "{said}". Next: Give it a short name [{fields.fills(("intent", "name"))}], and say how it is once it goes well [{fields.fills(("intent", "vision_statement"))}].', 'esoi intent add "SHORT NAME" --vision "HOW IT IS ONCE IT GOES WELL" --apply', "what gets in the way",
+                asks=(Ask("SHORT NAME", "What is a short name for it?", fields.shown(fields.exact("intent", "name")), "Name"),
+                      Ask("HOW IT IS ONCE IT GOES WELL", "How is it once it goes well?", fields.shown(fields.exact("intent", "vision_statement")), "Once it goes well")), said=said)
 
 
 def field_step(act: Dict[str, Any], intent_id: str) -> Step:
@@ -127,7 +155,7 @@ def act_step(act: Dict[str, Any], subject: str, begun: bool) -> Step:
     if kind == "form-metric":
         return draft_step(intent_id, "metric", act["solution"])
     if kind == "add-alternative":
-        return Step(act["question"], act["command"], act["after"])
+        return Step(act["question"], act["command"], act["after"], asks=(Ask(ANSWER, act["question"], label=ASKED_FIRST.get(act.get("asks", ""), "A way to do it")),) if ANSWER in act["command"] else ())
     if kind == "specify-field":
         return field_step(act, subject)
     if kind == "specify-loop-complete":
@@ -152,7 +180,7 @@ def step_of(result: Dict[str, Any], subject: str, begun: bool) -> Step:
         return act_step(act, subject, begun)
     if isinstance(found, dict) and found.get("act"):
         return milestone_step(found, subject)
-    return Step(f"Nothing is left to do for {subject}: every aim written for it is met.", f"esoi next {subject} --all", "")
+    return Step(f"{ALL_DONE} to do for {subject}: every aim written for it is met.", f"esoi next {subject} --all", "")
 
 
 #: What else can be done, in the words of a person, by the id ``next_milestone`` gives each line. A line whose id is not here concerns ESOI's own tables: it is counted, and ``--rules`` shows it.
@@ -188,20 +216,52 @@ def everything(result: Dict[str, Any], subject: str, begun: bool) -> List[str]:
     return out
 
 
-def lines(result: Dict[str, Any], subject: str, begun: bool) -> List[str]:
-    """What is printed: the step, its command, and one line on what comes after and where the rest is."""
+def header(result: Dict[str, Any], name: str) -> Piece:
+    """What the screen is about, and the step of the whole way it is at, where it is at one."""
+    at = options.STEPS.get(options.STEP_OF.get((result.get("act") or {}).get("kind", ""), 0))
+    return Piece("header", name, label=at.name if at else "", number=str(at.number) if at else "", column=len(options.STEPS))
+
+
+def asked(ask: Ask) -> List[Piece]:
+    """One question as a person at a terminal sees it: what is asked, and beneath it what helps to answer."""
+    question, more = (m[1], m[2]) if (m := re.match(r"(.*\?)\s+(.+)$", ask.question)) else (ask.question, "")
+    return [Piece("question", question, ask.field), *([Piece("row", more, indent=2)] if more else [])]
+
+
+def step_pieces(step: Step) -> List[Piece]:
+    """A step as a person at a terminal sees it: their own words first, then each question on a line of its own."""
+    questions = step.questions()
+    said = [Piece("words", f'"{step.said}"', label="You said:", column=10)] if step.said else []
+    if questions:
+        return said + [p for ask in questions for p in asked(ask)]
+    if step.says.endswith("?"):
+        return [Piece("question", step.says)]
+    first, _, more = step.says.partition(". ")
+    return [Piece("done" if first.startswith(ALL_DONE) else "title", first + "." * bool(more)), *([Piece("row", more, group=True)] if more else [])]
+
+
+def lines(result: Dict[str, Any], subject: str, begun: bool, name: str = "", saved: str = "") -> List[str]:
+    return screen.lines(pieces_of(result, subject, begun, name, saved)) if name or (result.get("act") or {}).get("kind") in options.STEP_OF else screen.plain(pieces_of(result, subject, begun, name, saved))
+
+
+def pieces_of(result: Dict[str, Any], subject: str, begun: bool, name: str = "", saved: str = "") -> List[Piece]:
+    """What is printed: the step, its command, and one line on what comes after and where the rest is. ``name`` is what the screen is about, and ``saved`` says where their words are kept."""
     step = step_of(result, subject, begun)
     everything = "`esoi next" + (f" {subject}" if subject else "") + " --all`"
     after = step.after[:1].upper() + step.after[1:]
+    top = [header(result, name)] if name else []
     if (result.get("act") or {}).get("kind") in options.STEP_OF:      # they say themselves who it is for
         act = result["act"]
         whom = act["holder"]["name"] if act["kind"] != "carry-out" and who_writes() != "person" else ""      # a person who reads it needs no telling that it is for them
-        return screen.lines([*([screen.Piece("note", f"For {whom}:")] if whom else []), *screen.of_data(act["screen"]), *([screen.Piece("command", step.command, indent=2, group=True)] if step.command and not any(p["is"] == "command" for p in act["screen"]) else []),
-                             *([screen.Piece("note", f"After that: {after} (`esoi next`).", group=any(p["is"] == "command" for p in act["screen"]))] if after else [])])
+        return [*top, *([Piece("note", f"For {whom}:")] if whom else []), *screen.of_data(act["screen"]), *([Piece("command", step.command, indent=2, group=True)] if step.command and not any(p["is"] == "command" for p in act["screen"]) else []),
+                             *([Piece("note", f"After that: {after}" + ("" if name else " (`esoi next`)."), group=any(p["is"] == "command" for p in act["screen"]))] if after else [])]
     does = result.get("operator") or (result.get("milestone") or next(iter(result.get("next") or []), None) or {}).get("operator", "")
-    who = [screen.Piece("note", f"Normally done by {does}.")] if does else []
-    return screen.lines([screen.Piece("question", step.says), screen.Piece("command", step.command, indent=2, group=True), *who,
-                         screen.Piece("note", (f"After that: {after} (`esoi next`). " if after else "") + f"Everything else: {everything}.")])
+    who = [Piece("note", f"Normally done by {does}.")] if does else []
+    if name:
+        ends = [f"After that: {after}"] * bool(after) + [f"Everything else: {everything.strip('`')}"] + [saved] * bool(saved)
+        return [*top, *step_pieces(step), Piece("command", step.command, indent=2, group=True), *who, *(Piece("note", end) for end in ends)]
+    return [Piece("question", step.says), Piece("command", step.command, indent=2, group=True), *who,
+                         Piece("note", (f"After that: {after} (`esoi next`). " if after else "") + f"Everything else: {everything}." + (f" {saved}" if saved else ""))]
 
 
 def say_also_id(config, ident: str, as_json: bool, say) -> None:

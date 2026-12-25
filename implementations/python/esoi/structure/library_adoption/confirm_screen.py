@@ -25,6 +25,8 @@ GOAL = "About your goal overall"
 #: The question behind each field that isn't a parameter; a parameter is asked in the words of its solution.
 QUESTIONS = {"name": "What should we call this?", "vision_statement": "What is it like once this goes well?", "description": "What gets in the way?", "state_description": "What would you notice?",
              "": "What will you do?", held.OPERATOR: "Who does it?", "works when": "How will you tell that it works?", "way": "What is one way to do it?"}
+#: The same in a word or two, for what they said themselves and for what is settled.
+SHORT = {"name": "Name", "vision_statement": "Once it goes well", "description": "In the way", "state_description": "You would notice", "": "To do", held.OPERATOR: "Who does it", "works when": "It works when", "way": "A way to do it"}
 COULD = "What could you do about it?"      # where the line itself is a suggestion
 SURENESS = {"Open": "Not known yet", "Guessing": "Just an idea so far", "Between a few": "Between a few", "Leaning": "Leaning", "Decided": "Decided"}      # each level of the scale, as a statement
 
@@ -53,6 +55,10 @@ def question_of(field: str, line: Any = None, drafted: bool = False) -> str:
         return line.question
     asks, name = next((c.description for c in line.choices if c.name == field), "").strip(), field.replace("_", " ")
     return fields.capital(asks) if asks.endswith("?") else fields.said(name, asks) if asks else fields.capital(name)      # what is no question is shown as the label it is
+
+
+def short_of(field: str) -> str:
+    return SHORT.get("way" if field.startswith("way ") else field) or fields.capital(field.replace("_", " "))
 
 
 def asked_of(line: Application) -> List[Tuple[List[str], str]]:
@@ -131,17 +137,18 @@ def told(project: Project, intent_id: str, record: Any, items: Sequence[Mapping[
     for i in sorted(mine, key=lambda i: 2 if i.get("line") else int(i["kind"] == "solution")):
         question = i.get("question") or question_of(i["field"], lines.get(i["id"])) + (f" ({letter[i['id']]})" if i.get("line") and len(lines) > 1 else "")
         sure = sureness(i["certainty"], i["certainty_words"])
-        rows.append(Piece("row", fields.capital(i["reads"]), fields.shown(i["places"][0]), "" if question == last else question, number=f"{letter[i['id']]}." if i["kind"] == "solution" else ""))
+        rows.append(Piece("row", fields.capital(i["reads"]), fields.shown(i["places"][0]), "" if question == last else question, number=f"{letter[i['id']]}." if i["kind"] == "solution" else "",
+                          short=" " if question == last else short_of(i["field"]), mark=sureness(i["certainty"])))
         if sure:
-            rows.append(Piece("suggestion", f"Certainty: {sure}", fields.shown(fields.exact("application", "certainty", i["id"])), number=" " if i["kind"] == "solution" else ""))
+            rows.append(Piece("suggestion", f"Certainty: {sure}", fields.shown(fields.exact("application", "certainty", i["id"])), number=" " if i["kind"] == "solution" else "", only="plain"))
         last = question
     return [Piece("heading", TOLD), *table(rows)] if rows else []
 
 
-def entry(number: Any, question: str, place: str, answers: Sequence[Tuple[str, str]]) -> List[Piece]:
+def entry(number: Any, question: str, place: str, answers: Sequence[Tuple[str, str]], short: str = "") -> List[Piece]:
     """One question with its number, and beneath it what is answered: ``Answer:``, ``Before:``, ``From:``."""
     kinds = {"Answer": "answer", "From": "words"}
-    return [Piece("question", question, place, number=str(number or "-"), indent=2, group=True),
+    return [Piece("question", question, place, number=str(number or "-"), indent=2, group=True, short=short),
             *(Piece(kinds.get(label, "row"), f'"{text}"' if label == "From" else fields.capital(text), label=f"{label}:", column=8, indent=5) for label, text in answers if text)]
 
 
@@ -154,7 +161,7 @@ def check(project: Project, intent_id: str, record: Any, number: Mapping[Key, in
         if about != group:
             out.append(Piece("group", f"About {letter[about]}: {fields.capital(held.short_line(line))}" if line else GOAL))
         answers = [("Answer", i.get("reads", i["answer"])), ("Before", i.get("before", "")), ("From", i["words"])]
-        out += entry(number[(i["id"], i["field"])], i.get("question") or question_of(i["field"], line, i["origin"] == held.taking.SUGGESTED), fields.shown(i["places"][0]), answers)
+        out += entry(number[(i["id"], i["field"])], i.get("question") or question_of(i["field"], line, i["origin"] == held.taking.SUGGESTED), fields.shown(i["places"][0]), answers, short_of(i["field"]))
         group = about
     return out
 
@@ -168,7 +175,7 @@ def questions(project: Project, intent_id: str, record: Any, number: Mapping[Key
         if ident != group:
             out.append(Piece("group", f"About {letter[ident]}: {fields.capital(held.short_line(line))}"))
         still = "; ".join(fields.capital(c.description or c.name.replace("_", " ")) for c in line.open) if len(names) > 1 or (line.answer and question == line.question) else ""
-        out += entry(number.get((ident, names[0])) if len(names) == 1 else "", question, fields.shown(*(fields.exact("application", "arguments", ident, n) for n in names)), [("Needs", still)])
+        out += entry(number.get((ident, names[0])) if len(names) == 1 else "", question, fields.shown(*(fields.exact("application", "arguments", ident, n) for n in names)), [("Needs", still)], short_of(names[0]))
         group = ident
     return out
 

@@ -39,7 +39,7 @@ def reasons(o: Option) -> List[Piece]:
 def entry(n: int, o: Option, first: bool) -> List[Piece]:
     """One option with what is known of it: the first one's reason, and what would make each other one come first."""
     shown = [r for r in reasons(o) if first or r.label != "Why:"]
-    return [Piece("answer", fields.capital(o.answer), fields.shown(o.place), number=str(n), indent=2), *(shown if not (first and any(r.label == "Why:" for r in shown)) else [r for r in shown if r.label != "Comes first if:"])]
+    return [Piece("answer", fields.capital(o.answer), fields.shown(o.place), number=str(n), indent=2, mark="Suggested" if first else ""), *(shown if not (first and any(r.label == "Why:" for r in shown)) else [r for r in shown if r.label != "Comes first if:"])]
 
 
 def act(kind: str, intent_id: str, who: Doer, question: str, pieces: Sequence[Piece], command: str, after: str, **more: Any) -> Dict[str, Any]:

@@ -205,9 +205,9 @@ def look_back(project: Project, intent_id: str, person: str = "") -> Optional[Di
     way = next((w for k, w in answers.ways_of(project, own["solution_id"]) if k == last.get("way")), "") if own else ""
     pieces = [Piece("heading", "THIS DIDN'T WORK"), *table([Piece("answer", fields.capital(answers.short_line(one)), fields.shown(items[1]["field"]), "What was done"),
                                                            *([Piece("words", f'"{last["words"]}"', f"[Result of {fields.shown(items[0]['result_of']).strip('[]')}]", "What happened")] if last["words"] else [])]),
-              Piece("heading", "WHAT SHOULD CHANGE?"), *table([*(Piece("row", f"Now: {fields.capital(i['value'])}", fields.shown(i["field"]), f"Another value for {i['label']}?") for i in values),
-                                                               Piece("row", f"Now: {fields.capital(answers.filled(one, way))}" if way else "Nothing yet", fields.shown(open_now[0]["also_fills"][0]), "Another way to do it?"),
-                                                               Piece("row", f"Now: {'; '.join(fields.capital(k) for k in known)}" if (known := learned(project, one)) else "Nothing yet", fields.shown(open_now[1]["field"]), "Something to know next time?")])]
+              Piece("heading", "WHAT SHOULD CHANGE?"), *table([*(Piece("row", f"Now: {fields.capital(i['value'])}", fields.shown(i["field"]), f"Another value for {i['label']}?", short=fields.capital(i["label"])) for i in values),
+                                                               Piece("row", f"Now: {fields.capital(answers.filled(one, way))}" if way else "Nothing yet", fields.shown(open_now[0]["also_fills"][0]), "Another way to do it?", short="Way to do it"),
+                                                               Piece("row", f"Now: {'; '.join(fields.capital(k) for k in known)}" if (known := learned(project, one)) else "Nothing yet", fields.shown(open_now[1]["field"]), "Something to know next time?", short="To know next time")])]
     kept = record.choosing.known(intent_id, project)
     others = [o for o in record.choosing.options(project, intent_id, record) if o.ident != last["id"] and not o.before] if kept else []
     here = "" if len(project.intents) == 1 else f" {intent_id}"
