@@ -10,6 +10,7 @@ from esoi.optimization.leaderboard import noted_standing
 from esoi.optimization.leaderboard.cascade_stages import parse, unwatched
 from esoi.optimization.leaderboard.rival_decisions import NAMED_CASES, where_they_differ
 from esoi.optimization.leaderboard.tried_in_order import one_after_the_other
+from esoi.optimization.measurement_harness.resource_metering import access
 from esoi.structure.intent_registry import config as config_module, days, milestone_migration, registry, setting_names
 from esoi.structure.intent_registry.specs import load_template
 from esoi.structure.intent_registry.tables import read_csv, read_header, write_csv
@@ -54,6 +55,12 @@ def test_a_mistyped_setting_is_an_error_that_names_the_nearest(tmp_path, text, s
 def test_a_table_whose_names_are_the_projects_own_stays_open(tmp_path):
     (tmp_path / "esoi.toml").write_text('[selection]\nmy-solution = "fast"\n[hygiene.patterns]\nmine = "x+"\n[switching.my-solution]\nalpha = 0.01\n[rules.S38]\nenabled = true\n')
     assert config_module.load(tmp_path).switching["my-solution"]["alpha"] == 0.01
+
+
+def test_every_part_of_a_balance_is_known(tmp_path):
+    parts = "".join(f"{name} = {value}\n" for name, value in {**dict.fromkeys((*access.PRICES, *access.LIMITS), 1), "allowed_scopes": '["a"]', "forbid_full_scan": "true"}.items())
+    (tmp_path / "esoi.toml").write_text(f"[balance.greet.source_access]\n{parts}[balance.greet.diagnostics.cards]\nmin = 1\nmax = 9\n")
+    assert access.settings(config_module.load(tmp_path).balance["greet"])
 
 
 def test_every_rule_is_known_to_the_settings(tmp_path):

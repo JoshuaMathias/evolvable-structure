@@ -13,7 +13,8 @@ NAMED = "*"              # each name the project gives has a table of its own, w
 VALUE = None             # a value, whose kind the module that reads it knows
 RULE_COUNT = 76          # the rules S1 to S76 are ESOI's own, and their settings are known; another name is a rule of the project's plugins
 
-FLOORS = dict.fromkeys(("precision", "coverage", "min_lift", "max_fan_out", "max_names_per_sentence"))
+FLOORS = dict.fromkeys(("precision", "coverage", "min_lift", "max_fan_out", "max_depth", "max_names_per_sentence"))
+SOURCE_ACCESS = dict.fromkeys(("usd_per_record", "usd_per_mb", "usd_per_call", "max_records_per_request", "max_mb_per_request", "max_calls_per_request", "allowed_scopes", "forbid_full_scan"))
 SWITCHING = dict.fromkeys(("alpha", "min_cases", "require_stage", "require_significance", "best_guess_switch", "sufficient_tier"))
 RULES: Dict[str, Dict[str, Any]] = {
     "S13": dict.fromkeys(("layers", "paths", "hint")), "S26": {"require_parent": VALUE}, "S28": {"life_design": VALUE}, "S37": dict.fromkeys(("timeout", "installed")),
@@ -21,7 +22,8 @@ RULES: Dict[str, Dict[str, Any]] = {
     "S39": {"base": VALUE}, "S74": {"stale_after_days": VALUE}}
 TABLES: Dict[str, Any] = {
     "adopts": {NAMED: dict.fromkeys(("repo", "url"))},
-    "balance": {NAMED: {"weights": dict.fromkeys(("accuracy", "cost", "time")), **dict.fromkeys(("cost_per_case_usd", "seconds_per_case", "source"))}},
+    "balance": {NAMED: {"weights": dict.fromkeys(("accuracy", "cost", "time")), **dict.fromkeys(("cost_per_case_usd", "seconds_per_case", "source")), "source_access": SOURCE_ACCESS,
+                        "diagnostics": {NAMED: dict.fromkeys(("min", "max"))}}},
     "builds_on": {NAMED: {NAMED: dict.fromkeys(("repo", "component", "share", "on_stale", "arm_prefix"))}},
     "consider": {**dict.fromkeys(("budget", "places", "solutions")), "records": dict.fromkeys(("file", "kind", "id", "solution", "candidate", "results", "scale"))},
     "consumer": dict.fromkeys(("library", "column_prefix", "port_modules", "pin_name", "selection", "solutions_csv")),
