@@ -156,6 +156,17 @@ def arm_of(config, metric: Dict[str, str], arm: str) -> str:
     return (arm or "").strip() if rates_any_spec(config, metric) else (arm or "").rsplit(":", 1)[-1].strip()
 
 
+def rated_id(config, loaded, metric: Dict[str, str], arm: str) -> str:
+    """The id the ratings of an arm are kept under. A run names an implementation by its last part (``esoi run C --impl NAME``), and a metric that
+    rates any specification keeps its ratings under the full id, so the name is looked up among the implementations of the metric's solutions."""
+    if ":" in arm or not rates_any_spec(config, metric):
+        return arm
+    from esoi.structure.intent_registry.tables import ids
+    owners = set(ids(metric.get("solution_ids", "")))
+    found = [i for i in ((r.get("implementation_id") or "").strip() for r in loaded.implementations if r.get("solution_id") in owners) if i.rsplit(":", 1)[-1] == arm]
+    return found[0] if len(found) == 1 else arm
+
+
 def drop_ratings_of_removed_specs(config, loaded=None) -> List[Dict[str, str]]:
     """Remove from the ratings file the AI's ratings of a specification that no longer exists, under a metric that rates any specification by its id, and
     return the rows removed. A person's rating is never removed, and a rating of an existing specification stays whatever its age (its
@@ -432,6 +443,7 @@ def judgement(config, metric_id: str, arm: str, loaded=None, person: bool = Fals
     choice only when its judge decides (``provenance.decides``)."""
     from esoi.structure.intent_registry import registry as registry_module
     loaded = loaded or registry_module.load(config)
+    arm = rated_id(config, loaded, metric_row(loaded, metric_id) or {}, arm)
     current, rows = current_rows(config, loaded, metric_id, arm)
     if not rows:
         return None, "no tier 1 rating or choice is recorded"
@@ -541,6 +553,7 @@ def counted(config, metric_id: str, arm: str, loaded=None, person: bool = False)
     scale: the newest by a person, else the newest by an AI. With ``person`` (or ``[tier_one] owner = "human"``), only a person's."""
     from esoi.structure.intent_registry import registry as registry_module
     loaded = loaded or registry_module.load(config)
+    arm = rated_id(config, loaded, metric_row(loaded, metric_id) or {}, arm)
     current, rows = current_rows(config, loaded, metric_id, arm)
     ratings = [r for r in current if r.get("decision") != CHOOSE]
     if not [r for r in rows if r.get("decision") not in (CHOOSE, WITHDRAW)]:
