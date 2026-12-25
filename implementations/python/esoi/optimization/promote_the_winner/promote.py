@@ -368,7 +368,11 @@ def judge_choice(subject: Subject, choice: Choice) -> Proposal:
     solution, current, today = subject.solution, subject.current, subject.today
     sid, winner, fraction = solution["solution_id"], choice.winner, choice.fraction
     proposal = Proposal(sid, "blocked", current, winner)
-    if choice.pair is None:
+    if choice.pair is None:   # the cascade named the winner without the current one: its result is out of date, or the two never ran on the same cases
+        recorded = {impl: subject.arms[impl][-1] for impl in (current, winner) if subject.arms.get(impl)}
+        old = "; ".join(f"{impl}: {why}" for impl, row in recorded.items() if (why := subject.stale_reason(row)))
+        if old:
+            return Proposal(sid, "held", current, "", f"{current} stays: a result does not count any more ({old}), so the two can't be compared. {measure_again(subject, winner)}")
         proposal.reason = "no run of the two on the same cases and sample"
         return proposal
     own, rival = choice.pair
@@ -492,7 +496,7 @@ def propose(config: Config, registry: Registry, today: Optional[str] = None,
         table = load_table(config.selection_table, config.root) if config.selection_table else {}
     except Exception:
         table = {}
-    for solution in registry.solutions + [r for r in registry.specifications if noted_by_hand.joined(config, r.get("solution_id", ""))]:   # a solution no program measures follows what people noted
+    for solution in registry.solutions + [r for r in registry.specifications if r.get("solution_id") not in registry.retired and noted_by_hand.joined(config, r.get("solution_id", ""))]:   # a solution no program measures follows what people noted
         component, current = arm_selection.selected_arm(config, solution, "", registry)
         if not component or (asked and component != asked) or (asked_solution and solution["solution_id"] != asked_solution):
             continue

@@ -98,7 +98,7 @@ esoi select --promote           # the solutions a rival leads on the metric (the
 ```
 
 When a rival has a higher result than the selected implementation on the same cases (and a policy of `require_significance` is not set, in which case only a significant lead counts), `esoi select --promote` either switches
-the solution's `selected`, the metric's command and the evidence in `selected_by` (the dates of the runs, the commit, the
+the solution's `selected` and the evidence in `selected_by` (the dates of the runs, the commit, the
 cases hash, the pass counts), or, for a solution that opted out, prints that exact proposal for a person. Which it does is the solution's `promotion` cell:
 empty or `automatic` (the default) lets the metric decide; `proposal` (or any other value) opts out and asks a person. It never promotes on a row without a `cases_sha`, on
 rows of different cases, on a stale result, on a solution that is not an evaluated one, or while a selection table still holds

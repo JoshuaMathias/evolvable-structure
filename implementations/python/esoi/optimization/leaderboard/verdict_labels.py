@@ -11,7 +11,10 @@ from esoi.optimization.leaderboard.arm_selection import selected_arm
 from esoi.optimization.leaderboard.results_log import Row, Rows, all_results, as_whole, latest_by_impl, per_case_rows
 from esoi.optimization.leaderboard.rival_decisions import best_guess, decisions
 from esoi.optimization.leaderboard.rival_pairing import rival_pairs
+from esoi.optimization.leaderboard.structure_tie import waits_for_rating
 from esoi.optimization.leaderboard.switching_policy import Policy, policy_for
+
+NEAR_TIE = "TIE"      # the result ahead is within chance, so structure decides once it is rated, and what is in use stays meanwhile
 
 
 def slice_verdicts(component: str, incumbent: str, slices: Dict[str, Dict[str, Dict[str, List[Row]]]],
@@ -84,4 +87,6 @@ def solution_verdict(config: Config, row: Row, results: Dict[str, Rows], history
         return dict(verdict=label, detail=(f"beaten by {declared.winner}: " if label == "LOSS" else "") + declared.why, component=comp, selected_by=row.get("selected_by", ""))
     label, detail = verdict(results.get(comp, {}), impl, config.evaluation, (history or {}).get(comp), per_case,
                             policy_for(config, row["solution_id"], comp, per_case))
+    if label == "LOSS" and registry and (waits := waits_for_rating(config, registry, comp, (history or {}).get(comp, {}), impl)):
+        label, detail = NEAR_TIE, waits
     return dict(verdict=label, detail=detail, component=comp, selected_by=row.get("selected_by", ""))

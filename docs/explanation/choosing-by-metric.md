@@ -13,9 +13,12 @@ foundation's metrics are in [what a metric includes](what-a-metric-includes.md).
 ## Run alternatives on the same cases
 
 A metric is a set of cases and a way to score an implementation on them. Each implementation is run on the same cases and
-the result is recorded with the commit, a hash of the case files and the sample (blank for the full set). Only results
-with the same case hash and the same sample are compared: a score on different cases is not evidence, and 458 of 1,137
+the result is recorded with the commit, a hash of the case files and the sample (blank for the full set). For a program, only results
+with the same case hash and the same sample are compared, because running both on the same cases is always possible: 458 of 1,137
 cases is not comparable with 12 of a 40-case sample.
+
+Two groups of different people can't be the same cases, and they are still evidence when chance and the conditions are the same for both. Note each group with
+[`esoi attest --each-separate`](../reference/attest.md#noting-a-result-by-hand), which compares the two counts and says how sure the difference is.
 
 ## A metric is carried out by a solution
 
@@ -53,9 +56,10 @@ The authoritative metric decides, and it is responsible for everything that matt
 matter, they belong inside the metric (a balanced score with written weights is one way), not in a separate rule here.
 
 The library's rule is one sentence: **the arm with the highest result on the authoritative metric at the latest comparable stage
-wins and is selected, significant or not.** A new solution with no end users yet should still use the best thing it has, and so
+wins and is selected, significant or not.** There is one exception, the near tie: when a metric has stages, and the lead isn't significant and is no larger than the same
+arm differs between its own runs, [how well each fits the structure](../how-to/judge-structure-fit.md#steps) decides, and the arm in use stays until that is rated. A new solution with no end users yet should still use the best thing it has, and so
 should a solution whose lead is measured at a cheap stage because the costly stages have not been reached. Exactly equal results
-keep the selected arm. What changes with the evidence is the wording of the verdict, never the choice:
+keep the selected arm. Otherwise the evidence changes the wording of the verdict and not the choice:
 
 - **Significant lead.** "b is better than a (b 0.75 (95% 0.60 to 0.86) against a 0.5 (95% 0.35 to 0.65), difference +0.25; two-sided
   exact McNemar test, Holm-adjusted p=0.00635, 12 of 40 cases disagree)". Here b alone passes 11 of the 12 and a alone passes 1.
@@ -167,8 +171,8 @@ For a selected implementation, comparing it with its rivals on the same cases gi
 
 ## Adopting the winner
 
-A LOSS is a decision, and `esoi select --promote` makes it from the evidence: it switches the solution's `selected`, the metric's
-command and the reason, or, where the solution's `promotion` cell says `proposal`, prints exactly that for a person (empty means the metric decides). It only acts on rows with a
+A LOSS is a decision, and `esoi select --promote` makes it from the evidence: it switches the solution's `selected` and writes
+the reason beside it, or, where the solution's `promotion` cell says `proposal`, prints exactly that for a person (empty means the metric decides). It only acts on rows with a
 `cases_sha`, scored on the same cases and sample, whose results are current. See
 [declare, call, measure, promote](graceful-selection.md).
 
@@ -325,7 +329,7 @@ is the last stage, and public evidence has no tier.
 |---|---|---|---|
 | 1 | The idea, before implementation: ESOI's default questions, each answered with a defined level of the scale and a reason (`scale=default`), half the weight on the metric's purpose and half shared by the solution's problems and ideals | How likely would the implementation achieve the purpose of this metric through implementing the solution? | never |
 | 2 | Free checks on the implementation: unit tests, a formal review, a syntax check, a policy | How likely is it that the implementation correctly implements its specification? | never |
-| 3 | A real case end to end, mocking nothing relevant to the purpose (a simulated user counts as real) | How likely is it that the implementation works as intended? | never |
+| 3 | A real case end to end, mocking nothing relevant to the purpose ([what counts as real](metrics-must-be-real.md#what-real-means)) | How likely is it that the implementation works as intended? | never |
 | 4 | 30 diverse representative cases, or sufficient edge cases when deterministic | How likely does the implementation correctly handle a diverse set of cases? | yes, while one implementation is under consideration |
 | 5+ | Whatever lies between, as needed | | never |
 | final | As objective as possible, within the solution's scope | | never |
@@ -449,8 +453,8 @@ general: contenders are the arms the leader has no shown lead over, not arms tha
 
 ### Expiration
 
-A metric's optional `expiration` field answers "when do metrics need to be rerun?": `never` (the default when nothing is set) or
-a number of days such as `90 days`. A project sets a default for all its metrics in `esoi.toml`, which a metric overrides:
+A metric's optional `expiration` field answers "when do metrics need to be rerun?": `never` (the default when nothing is set),
+a number of days such as `90 days`, or a sentence such as "when the wording changes". ESOI counts days. It can't watch a sentence, so whoever wrote it decides when it has come true. A project sets a default for all its metrics in `esoi.toml`, which a metric overrides:
 
 ```
 [expiration]

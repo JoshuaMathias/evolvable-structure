@@ -67,8 +67,29 @@ def what_to_rate(decision) -> str:
         return ""
     steps = [f"`esoi structure-fit {one}` (it prints two questions to answer; add --answer to keep the reply)" for one in decision.unrated]
     steps += [f"add `esoi run {one}` to the artifacts of the implementation it measures, since no specification has its name, and rate that" for one in decision.unnamed]
-    return (f"near tie: the results don't show which is better, so how well each applies ESOI's structure decides, and that waits for a rating. {decision.winner} stays meanwhile. "
+    return (f"near tie: the results don't show which is better, so how well each applies ESOI's structure decides, and that waits for a rating. {decision.winner} is used meanwhile. "
             f"Next: {'; '.join(steps)}")
+
+
+def waits_for_rating(config, registry, component: str, history: Dict[str, List[Row]], incumbent: str, stale=None) -> str:
+    """What to rate before the results of ``component`` can choose (``what_to_rate``), blank when nothing waits. The leaderboard, rule S10 and ``esoi select --promote`` all ask this, so none names a winner while another waits."""
+    from esoi.optimization.leaderboard import cascade_stages, stage_standings, switching_policy
+    from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import stale_reason
+    from esoi.structure.intent_registry.registry import harness_arms
+    from esoi.structure.intent_registry.tables import ids
+    if registry is None or not incumbent or not history:
+        return ""
+    for metric in registry.metrics:
+        arms = harness_arms(config, metric.get("command", ""))
+        if not arms or arms[0][0] != component:
+            continue
+        stages, errors = cascade_stages.load_stages(config, metric)
+        if errors or not stages:
+            continue
+        decision = stage_standings.decision_for(config, component, stages, history, stale or (lambda row: stale_reason(config, component, row, False)), None, incumbent,
+                                                sufficient=switching_policy.sufficient_tier_for(config, ids(metric.get("solution_ids", "")), metric))[1]
+        return what_to_rate(decision) if incumbent in decision.compared else ""
+    return ""
 
 
 def after_run(config, component: str) -> List[str]:
@@ -120,7 +141,7 @@ def settled(config, component: str, stages: list, standing: dict, decision, incu
         return decision
     missing = [impl for impl, found in fits.items() if found is None]
     if missing:
-        stays = incumbent if incumbent in equal and not stated else decision.winner
+        stays = incumbent if incumbent in contenders and not stated else decision.winner
         waits = dataclasses.replace(decision, winner=stays, unrated=[specified[i] for i in missing if specified[i]], unnamed=[f"{component} --impl {i}" for i in missing if not specified[i]], required=decision.required or stays != decision.winner)
         return dataclasses.replace(waits, notes=waits.notes + [note]) if (note := what_to_rate(waits)) else waits
     first = [decision.winner] if decision.winner in contenders else []   # the tie-break's own pick separates what score and structure do not

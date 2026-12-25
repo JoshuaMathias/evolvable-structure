@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import re
 from pathlib import Path
-from typing import Optional
+from typing import FrozenSet, Optional
 
 from esoi.runtime.implementation_selection.variants import base_of
 from esoi.optimization.leaderboard.results_log import Row
@@ -20,7 +20,7 @@ def invariant_reason(component: str, eval_dir: Optional[Path] = None) -> str:
     return ""
 
 
-ARM_MARKER = re.compile(r'\s*"""\s*(ABLATION|ALTERNATIVE|VALIDITY)')
+ARM_MARKER = re.compile(r'\s*"""\s*(ABLATION|ALTERNATIVE|VALIDITY|GUESS)')
 NOT_RIVALS = ("ablation", "validity")   # shown and tagged, never offered as the thing to adopt
 
 
@@ -28,10 +28,20 @@ def arm_kind(row: Row, eval_dir: Optional[Path] = None) -> str:
     """What an implementation is for, from the first word of its module docstring: ``ablation`` (a part of a
     candidate measured alone), ``validity``
     (the metric's own offline check that it can tell good from bad, which no implementation can lose to),
-    ``alternative``, or ``""`` for live code. Shown beside every row so a reader can tell a rival from a reference."""
+    ``alternative``, ``guess`` (its answers are what somebody typed in: ``guesses``), or ``""`` for live code. Shown beside every row so a reader can tell a rival from a reference."""
     if eval_dir is None:
         return ""
     return once_per_snapshot(("arm kind", str(eval_dir), row.get("component", ""), row["impl"]), lambda: marked_kind(Path(eval_dir) / row.get("component", "") / "impls" / (base_of(row["impl"]) + ".py")))
+
+
+def guesses(config, component: str) -> FrozenSet[str]:
+    """The implementations of a component whose docstring opens with ``GUESS:``, in their file or where the code declares them. Their answers are what somebody expects and typed in, so their result ranks opinions;
+    whether an unmarked one does the same can't be read from the code, so nothing says it."""
+    from esoi.structure.intent_registry import registry
+    from esoi.structure.intent_registry.specify_from_code import declarations
+    owners = {r.get("solution_id") for r in registry.load_shared(config).every_solution() if component in [c for c, _ in registry.harness_arms(config, r.get("metric_command", ""))]}
+    declared = {name for (sid, name), one in declarations.scan(config).implementations.items() if sid in owners and one.purpose.startswith("GUESS")}
+    return frozenset(declared | {path.stem for path in (config.evaluation / component / "impls").glob("*.py") if marked_kind(path) == "guess"})
 
 
 def marked_kind(path: Path) -> str:

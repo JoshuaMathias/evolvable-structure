@@ -23,6 +23,7 @@ from esoi.optimization.leaderboard import asked_before_a_number, cascade_stages,
 from esoi.optimization.leaderboard.noted_by_hand import (NUMBER, ONLY_THERE, SHARES, Row, Try, answers, bare, component_of, changed_since, counts_in_words, direction_in_words, figure, percent, plain, plainly_pass_or_fail, read_result,
                                                          said_otherwise, says_how_it_went, stands_for, tries, visions_of, was_said, words_of)
 from esoi.optimization.leaderboard.stats import highest_share
+from esoi.optimization.leaderboard.tried_in_order import one_after_the_other
 from esoi.structure.intent_registry.specs import retired_ways
 from esoi.structure.intent_registry.tables import ids
 
@@ -96,6 +97,7 @@ class Verdict:
     text: str
     fair: bool = True
     asks: Optional[asked_before_a_number.Open] = None   # what has to be known before the numbers say more
+    level: bool = False    # the best ones are exactly level, so more of the same numbers may never choose
 
 
 def average(values: Values) -> float:
@@ -105,6 +107,10 @@ def average(values: Values) -> float:
 def shared_conditions(held: Dict[str, List[Try]]) -> List[str]:
     """The conditions under which every one of the alternatives was tried."""
     return sorted(set.intersection(*({t.condition for t in found} for found in held.values()))) if held else []
+
+
+def listed(names: List[str]) -> str:
+    return names[0] if len(names) == 1 else f"{', '.join(names[:-1])} and {names[-1]}"
 
 
 def named(condition: str) -> str:
@@ -128,10 +134,17 @@ def compare(held: Dict[str, List[Try]], direction: str, alpha: float = SURE, gat
     parts = {impl: [[v for t in found if t.condition == c for v in t.values] for c in shared] for impl, found in held.items()}
     means = {impl: average([average(p) for p in found]) * (-1 if direction == "lower" else 1) for impl, found in parts.items()}
     ranked = sorted(means, key=lambda i: (-means[i], i))
-    best, second = ranked[0], ranked[1]
-    if math.isclose(means[best], means[second], abs_tol=1e-12):
-        return Verdict("", False, f"{best} and {second} are level: note more results, or choose by what you care about." + note)
+    best = ranked[0]
     rivals = len(ranked) - 1
+    level = [impl for impl in ranked if math.isclose(means[best], means[impl], abs_tol=1e-12)]
+    if len(level) > 1:
+        rest = [impl for impl in ranked if impl not in level]
+        clear = gate(held) if rest else None
+        behind = [impl for impl in rest if clear and not clear.asks and not clear.unfair and chance_within(list(zip(parts[best], parts[impl]))) * rivals < alpha]
+        return Verdict("", False, f"{listed(level)} are level" + (f", and {listed(behind)} {'is' if len(behind) == 1 else 'are'} clearly behind" if behind else "")
+                       + ": note more results, or choose by what you care about." + note, level=True)
+    if order := one_after_the_other({impl: [(t.date, f"{t.condition} {t.reason}") for t in found] for impl, found in held.items()}):
+        note += f" {order}"
     pairs = {impl: list(zip(parts[best], parts[impl])) for impl in ranked[1:]}
     if max(least_chance(p) for p in pairs.values()) * rivals >= alpha:
         return Verdict(best, False, f"can't tell yet: {best} is ahead, but with so few results any gap could be chance. {how_many_more(pairs, rivals, alpha)}" + note)
@@ -465,7 +478,7 @@ def person_reasons(standings: List[Standing], crossed: Dict[str, List[Try]], sho
     if verdict.asks:
         out.append(f"one thing has to be known first ({verdict.asks.label[:1].lower()}{verdict.asks.label[1:]}), as asked above")
     if not verdict.sure and not out and main.direction:
-        out.append("the numbers can't tell yet" if verdict.fair else "the comparison isn't fair")
+        out.append("the best ones are level, so the numbers don't choose between them" if verdict.level else "the numbers can't tell yet" if verdict.fair else "the comparison isn't fair")
     return [reason for reason in out if reason]
 
 

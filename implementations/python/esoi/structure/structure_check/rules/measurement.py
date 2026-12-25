@@ -24,7 +24,7 @@ from esoi.structure.intent_registry.tables import ids
 from esoi.structure.intent_registry.parsed_source import nodes_of, tree_of
 from esoi.structure.structure_check.rules.base import Context, RuleGroup
 
-ALTERNATIVE_MARKERS = ("ALTERNATIVE", "ABLATION", "VALIDITY")
+ALTERNATIVE_MARKERS = ("ALTERNATIVE", "ABLATION", "VALIDITY", "GUESS")
 # Counts of cases are numbers too: "56 offline cases" drifts the day a case is added.
 NUMBER_IN_PROSE = re.compile(
     r"(?<![\w-])\d+\s*/\s*\d+(?![\w-])|\$\s?\d|\d+(?:\.\d+)?\s*%|\b\d+\s+of\s+\d+\b"
@@ -210,6 +210,9 @@ def rival_problems(ctx: Context, r: Dict[str, str], per_case, chosen) -> List[st
     if sel not in pick_history:
         return []
     better = [x["impl"] for x in rival_decisions.challengers({i: rs[-1] for i, rs in pick_history.items()}, sel, config.evaluation, pick_history, per_case, pick_policy)]
+    from esoi.optimization.leaderboard.structure_tie import waits_for_rating
+    if better and waits_for_rating(config, ctx.registry, comp, ctx.history.get(comp, {}), sel):   # rule S33 says what to rate
+        return []
     if better and not ctx.waived("S10", f"{r['solution_id']}:{','.join(sorted(better))}"):
         return [f"S10 {r['solution_id']}: {', '.join(better)} beat the selected {sel} in the results log; "
                 "adopt the winner or add a waiver naming the pending decision"]
@@ -278,8 +281,8 @@ def check_evaluation_folders(ctx: Context) -> List[str]:
     config, evaluation = ctx.config, ctx.config.evaluation
     if not evaluation.is_dir():
         return []
-    metric_text = " ".join(r.get("metric_command", "") + " " + r.get("metric", "") for r in ctx.solutions)
-    named = {comp for r in ctx.solutions for comp, _ in ctx.harness_arms(r.get("metric_command", ""))}
+    metric_text = " ".join(r.get("metric_command", "") + " " + r.get("metric", "") for r in ctx.every_solution())   # a retired solution's cases stay until somebody deletes them
+    named = {comp for r in ctx.every_solution() for comp, _ in ctx.harness_arms(r.get("metric_command", ""))}
     return [f"S21 {config.evaluation_dir}/{folder.name}: no solutions.csv metric_command or declared arm names this "
             "folder; make it a solution's metric or delete it"
             for folder in sorted(p for p in evaluation.iterdir() if p.is_dir())

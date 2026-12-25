@@ -24,7 +24,7 @@ def declared_targets(config: Config, component: str) -> Dict[str, Any]:
     from esoi.runtime.implementation_selection import selection_registry
     from esoi.structure.intent_registry.registry import harness_arms, load
     found: Dict[str, Any] = {}
-    for row in load(config).solutions:
+    for row in load(config).every_solution():
         if any(comp == component for comp, _ in harness_arms(config, row.get("metric_command", ""))):
             try:
                 found.update(selection_cascade.load_declared(config, row["solution_id"]))

@@ -122,6 +122,7 @@ GATES = ("all-pass", "competitive")
 SAMPLE_LABEL = re.compile(r"^(full|sample|sample:\d+|only:\S+)$")
 ITEM = re.compile(r"^\s*([a-z][a-z0-9-]*)\s*(?:\[(.*)\])?\s*$", re.S)
 # The convention for prose an AI wrote and a person has not confirmed yet; it is not part of the list.
+SAYS_NONE = re.compile(r"^\s*(?:none|no stages?|one stage)\b[^\[;]*$", re.I)   # somebody who has one way to measure says so in words
 UNCONFIRMED = re.compile(r"^\s*unconfirmed:[^.]*?\bto confirm\.\s*", re.I)
 
 
@@ -229,7 +230,7 @@ def without_a_bar(stages: List[Stage]) -> List[str]:
 
 
 def parse(text: str) -> Tuple[List[Stage], List[str]]:
-    """The stages in a ``cascading_conditionals`` cell and what is wrong with it. An empty cell is no cascade."""
+    """The stages in a ``cascading_conditionals`` cell and what is wrong with it. An empty cell is no cascade, and so is one that says so: ``None: one stage.``"""
     stages, errors = read(text)
     return stages, errors + without_a_bar(stages)
 
@@ -237,7 +238,7 @@ def parse(text: str) -> Tuple[List[Stage], List[str]]:
 def read(text: str) -> Tuple[List[Stage], List[str]]:
     """``parse`` before the bars are asked for: a bar may be stated in words kept in another column."""
     text = UNCONFIRMED.sub("", text or "")
-    if not text.strip():
+    if not text.strip() or SAYS_NONE.match(text):
         return [], []
     stages: List[Stage] = []
     errors: List[str] = []
@@ -338,7 +339,7 @@ def build(name: str, values: Dict[str, str]) -> Tuple[Stage, List[str]]:
 
 def parse_expiration(text: str) -> Tuple[Optional[int], str]:
     """``(days, problem)`` for an ``expiration`` cell: ``never`` or blank is ``None`` days, ``N days`` is N. A condition stated in words (four words or more) is
-    ``None`` days too: a person or an AI judges it. Anything shorter is a problem. The unconfirmed marker is ignored, as in a cascade."""
+    ``None`` days too: a person or an AI judges it (``unwatched`` says so). Anything shorter is a problem. The unconfirmed marker is ignored, as in a cascade."""
     text = UNCONFIRMED.sub("", text or "")
     if not text.strip():
         return None, ""
@@ -348,6 +349,14 @@ def parse_expiration(text: str) -> Tuple[Optional[int], str]:
     if not found:
         return None, f"expiration {text.strip()[:40]!r} is not `never`, a number of days such as `90 days`, or a condition stated as a sentence"
     return (int(found.group(2)) if found.group(2) else None), ("expiration of 0 days would expire every result at once" if found.group(2) == "0" else "")
+
+
+def unwatched(ident: str, text: str) -> str:
+    """What to know about an ``expiration`` that is a sentence, or an empty string: nobody is told when it comes true, and how to be told."""
+    text = " ".join(UNCONFIRMED.sub("", text or "").split())
+    if not text or EXPIRATION.match(text) or parse_expiration(text)[1]:
+        return ""
+    return f"ESOI can't watch when this comes true, so you decide when to measure again: “{text[:120]}”. To be told after some days as well: `esoi specs set {ident} expiration \"90 days\"`"
 
 
 def default_days(config) -> Tuple[Optional[int], str]:
