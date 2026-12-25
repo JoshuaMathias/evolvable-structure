@@ -83,7 +83,7 @@ def what_to_rate(decision) -> str:
     reason = (decision.why or "by the metric's tie-break") if any(gap > EQUAL for gap in behind) else "as the best guess: its lead is no larger than chance" if ahead else "since the results are equal"
     steps = [f"`esoi structure-fit {one}`" for one in decision.unrated]
     steps += [f"add `esoi run {one}` to the artifacts of the implementation it measures, since no specification has its name, and rate that" for one in decision.unnamed]
-    return (f"near tie: {decision.winner} is used, {reason}. "
+    return (f"near tie: {decision.winner} is chosen, {reason}. "
             f"How well each keeps the structure easy to change can settle it, two questions for each: {'; '.join(steps)}")
 
 

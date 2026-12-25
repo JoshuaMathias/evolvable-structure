@@ -254,14 +254,14 @@ def test_in_a_near_tie_the_higher_result_is_used_at_once_and_everything_agrees(e
 def test_the_leaderboard_counts_the_repeated_runs_that_the_choice_counts(example):
     results(example, ("greet", "2"), ("plain", "5"), ("plain", "5"), ("plain", "0"))          # the latest run of plain is below greet, all its runs together are above
     board = example("leaderboard")
-    assert "(selected: plain) WIN" in board and "greet should replace" not in board and "plain is used, as the best guess" in board
+    assert "(selected: plain) WIN" in board and "greet should replace" not in board and "plain is chosen, as the best guess" in board
     assert "S10" not in example("check", code=None) and "->" not in example("select", "--promote", code=None)
 
 
 def test_equal_results_keep_what_is_in_use_and_structure_can_settle_it(example):
     results(example, ("plain", "2"), ("greet", "2"))
     said = example("select", "--promote", code=None)
-    assert "plain is used, since the results are equal" in said and "->" not in said
+    assert "plain is chosen, since the results are equal" in said and "->" not in said
     config = config_module.load(example.root)
     for one, level in ((PLAIN, 0.75), (GREET, 1)):
         tier_one.record_structure(config, one, [(level, "why"), (1, "why")], {"change": "c"})
