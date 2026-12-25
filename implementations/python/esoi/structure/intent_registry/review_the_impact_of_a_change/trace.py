@@ -69,6 +69,8 @@ def why(config: Config, ident: str, depth: int = 6) -> Tuple[Dict[str, Any], Opt
     if ident not in nodes:
         return {}, f"{ident!r} is not a specification here (`esoi specs where ID` finds one)"
     seen: set = set()
+    loaded = registry.load(config)
+    from esoi.structure.intent_registry.review_the_impact_of_a_change import rests_on
     from esoi.understanding.solution_consideration import knowledge as knowledge_module
     held: Dict[str, List[Dict[str, Any]]] = {}   # the knowledge items by specification id, read once for the whole walk
     for item in knowledge_module.all_items(config):
@@ -89,6 +91,9 @@ def why(config: Config, ident: str, depth: int = 6) -> Tuple[Dict[str, Any], Opt
                 entry["selected_how"] = f"`esoi select {i}` shows it"
             if (node["row"].get("archived") or "").strip():
                 entry["archived"] = node["row"]["archived"]
+            entry["uses"] = [{"id": s, "name": name_of(nodes[s]) if s in nodes else "not a solution here"} for s in rests_on.uses(loaded, i)]
+        if node["kind"] in ("solution", "intent"):
+            entry["look_again"] = still_open(held.get(i, []))
         entry["knowledge"] = [{"kind": k.get("kind"), "claim": str(k.get("claim", ""))[:600], "source": str(k.get("source", ""))[:300]} for k in held.get(i, [])
                               if k.get("kind") in ASSUMPTION_KINDS and " @ 20" not in str(k.get("claim", ""))[-30:]][:6]
         if i in seen:
@@ -102,13 +107,14 @@ def why(config: Config, ident: str, depth: int = 6) -> Tuple[Dict[str, Any], Opt
             return entry
         seen.add(i)
         stack.append(entry)
-        ups = targets(node, UP[node["kind"]])
+        ups = [t for t in targets(node, UP[node["kind"]]) if t != i]
         if not ups and node["kind"] in ("solution", "metric", "problem", "ideal") and node.get("intent") in nodes and node["intent"] != i:
             ups = [node["intent"]]   # nothing is linked above it: it still stands inside the intent that holds it
         for t in ups:
             if t in nodes and t in seen:
-                entry.setdefault("also", []).append(t)   # already shown once: named here, not shown again
                 at = next((n for n, e in enumerate(stack) if e["id"] == t), None)
+                if at is None or nodes[t]["kind"] in ("problem", "ideal"):   # a metric rests on no solution that it is shown under
+                    entry.setdefault("also", []).append(t)   # already shown once: named here, not shown again
                 for e in (stack[at:] if at is not None else []):   # the links go round: the problems and ideals of the cycle are its roots
                     if e["kind"] in ("problem", "ideal"):
                         e["cycle_root"] = True
@@ -133,6 +139,10 @@ def render_why(found: Dict[str, Any]) -> List[str]:
             lines.append(f"{pad}  Knowledge ({k['kind']}): {k['claim']}  [{k['source']}]")
         if e.get("selected_how"):
             lines.append(f"{pad}  Chosen how: {e['selected_how']}")
+        for used in e.get("uses", []):
+            lines.append(f"{pad}  Uses: {used['id']}: {used['name']}")
+        for waiting in e.get("look_again", []):
+            lines.append(f"{pad}  Look again, because what it rests on changed: {waiting['changed']}: {waiting['why']}. Once decided: `esoi reviewed {e['id']} --of {waiting['changed']} --why TEXT --apply`")
         if e.get("cycle_root") and e["id"] not in roots:
             roots.append(e["id"])
             lines.append(f"{pad}  Root: {'an' if e['kind'][0] in 'aeiou' else 'a'} {e['kind']} that nothing outside this loop explains; the reasoning starts here")
@@ -144,6 +154,12 @@ def render_why(found: Dict[str, Any]) -> List[str]:
             show(b, depth + 1)
     show(found["trace"], 0)
     return lines
+
+
+def inside(parents: Dict[str, str], ident: str) -> List[str]:
+    """Every intent below one, at any depth."""
+    below = [i for i, parent in parents.items() if parent == ident and i != ident]
+    return below + [deeper for i in below for deeper in inside(parents, i)]
 
 
 def dependents(config: Config, ident: str) -> Tuple[List[Dict[str, Any]], Optional[str]]:
@@ -158,8 +174,14 @@ def dependents(config: Config, ident: str) -> Tuple[List[Dict[str, Any]], Option
         for col in ("problem_ids", "ideal_ids", "metric_ids", "solution_ids"):
             for t in targets(node, (col,)):
                 reverse.setdefault(t, []).append(i)
+    if nodes[ident]["kind"] == "intent":   # what serves an intent is everything inside it, the intents below it too; from any other specification an intent is only passed as one of its links
+        parents = {i.intent_id: i.parent for i in intents.discover(config)}
+        for i, node in nodes.items():
+            holder = parents.get(i, "") if node["kind"] == "intent" else node["intent"]
+            if holder == ident or holder in inside(parents, ident):
+                reverse.setdefault(holder, []).append(i)
     out, seen, frontier, distance = [], {ident}, [ident], 0
-    while frontier and distance < 4:
+    while frontier and (distance < 4 or nodes[ident]["kind"] == "intent"):
         distance += 1
         nxt: List[str] = []
         for cur in frontier:
@@ -207,8 +229,12 @@ def affects(config: Config, ident: str, why_text: str = "", apply: bool = False,
 
 def open_reviews(config: Config, scope: str) -> List[Dict[str, str]]:
     """The REVIEW items on a solution or intent not yet closed by a REVIEWED item for the same change."""
+    return still_open(knowledge_of(config, scope))
+
+
+def still_open(items: List[Dict[str, Any]]) -> List[Dict[str, str]]:
     from esoi.understanding.solution_consideration.knowledge import event_of
-    items = sorted(knowledge_of(config, scope), key=lambda i: str(i.get("claim", "")).rpartition(" @ ")[2])
+    items = sorted(items, key=lambda i: str(i.get("claim", "")).rpartition(" @ ")[2])
     opened: Dict[str, str] = {}
     for item in items:
         kind, body = event_of(item)

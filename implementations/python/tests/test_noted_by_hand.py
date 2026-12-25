@@ -347,7 +347,7 @@ def test_results_noted_under_other_words_are_set_aside_until_confirmed(bread):
     note(measured(bread, "Hours covered per euro"), "Tuesday market", "9/10", "--higher-is-better")
     bread("specs", "set", "metric-find-buyers", "purpose", "Share of members who vote yes", "--by", "person")
     said = note(bread, "Ask ten customers", "26/30")
-    assert "Set aside: 1 result of tuesday-market noted under other words (“Hours covered per euro”)" in said and "90%" not in said and "only ask-ten-customers" in said
+    assert "Set aside: 1 result of tuesday-market from before, when the metric was “Hours covered per euro”" in said and "90%" not in said and "only ask-ten-customers" in said
     code, said = bread("attest", "find-buyers", "Tuesday market", "--reason", "the same count in other words")
     assert code == 0 and "90%" in said and "set aside" not in said
     assert "already counts" in bread("attest", "find-buyers", "Tuesday market", "--reason", "again")[1]

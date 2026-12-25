@@ -21,6 +21,8 @@ alternatives, measured like any other (the ``staleness_precision`` component):
   scan did find, still without tests, fixtures, scorers and datasets (a module that is loaded only by a computed name and that
   another component owns is not seen: see ``docs/how-to/choose-when-a-result-is-stale.md``).
 
+Under every rule a file that the arm's cases read when they ran counts too, wherever it is kept and whether or not a component lists it (``what_it_read``).
+
 ``rule_for`` picks the rule: ``staleness_rule`` in ``esoi.toml``, else the arm the repository's specifications select for the
 solution ``know-what-a-result-measures``, else ``DEFAULT_RULE`` (the arm the staleness precision metric selected). Standard library only; nothing is run or imported from the
 measured code."""
@@ -37,7 +39,7 @@ from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.tables import once_per_snapshot
 from esoi.runtime.implementation_selection.declare import implementation, solution
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.stale_scope import judge, scope_for
-from esoi.optimization.when_metrics_are_run.know_what_a_result_measures import git_changes, ownership_index
+from esoi.optimization.when_metrics_are_run.know_what_a_result_measures import git_changes, ownership_index, what_it_read
 
 
 def measured_paths(config: Config) -> List[str]:
@@ -133,12 +135,14 @@ def explain(config: Config, component: str, impl: str, sha: str, rule: Optional[
     if changed is None:
         return None
     scope = scope_for(config, component, impl, rule)
+    base, read = sha.removesuffix("-dirty"), what_it_read.changed(config, component, impl, sha, until)
     out: Dict[str, List[str]] = {"counts": [], "ignored": [], "rule": [scope.rule, scope.note]}
-    base = sha.removesuffix("-dirty")
-    for path in changed:
+    for path in [*changed, *(p for p in read if p not in changed)]:
         counts, why = judge(config, scope, path)
         if counts and not code_changed(config, path, base, until):   # read the file's two versions only for a file that would count
             counts, why = False, "only its docstrings or comments changed"
+        if path in read and not counts:
+            counts, why = True, what_it_read.WHY
         out["counts" if counts else "ignored"].append(f"{path}, {why}")
     return out
 

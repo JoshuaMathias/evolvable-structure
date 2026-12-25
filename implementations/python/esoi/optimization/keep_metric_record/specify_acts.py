@@ -107,9 +107,9 @@ def question_after_a_change(sid: str, found: Any, chosen: str) -> Optional[Dict[
     set aside, shown as from before."""
     if found is None or not found.main.aside or found.main.held:
         return None
-    from esoi.optimization.leaderboard.noted_by_hand import STOOD_FOR
+    from esoi.optimization.leaderboard.noted_by_hand import was_said
     old = found.main.aside[-1]
-    was = " and ".join(f"{STOOD_FOR[what]} “{words}”, and is now “{found.main.today[what]}”" for what, words in found.main.stood_for(old).items())
+    was = " and ".join(f"{was_said(what, words)}, and is now “{found.main.today[what]}”" for what, words in found.main.stood_for(old).items())
     ways = list(dict.fromkeys(t.impl for t in found.main.aside))
     question = (f"Something changed since you noted {amount(len(found.main.aside), 'result')} ({', '.join(f'{t.impl} {t.said}' for t in found.main.aside[-6:])}): {was}. Do they still apply"
                 + (f", and is {chosen} still the right choice" if chosen else "") + "? If they do, say why with the command. If not, go on and note the next try: the old ones stay visible as from before, and aren't averaged with new ones.")

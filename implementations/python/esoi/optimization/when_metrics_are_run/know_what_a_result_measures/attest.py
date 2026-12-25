@@ -346,12 +346,12 @@ def confirm_words(config: Config, solution_id: str, name: str, reason: str, auth
     component, wrote = noted_by_hand.component_of(solution_id), 0
     for one in noted_standing.comparison(config, solution_id, loaded).standings:
         for what, old in dict.fromkeys(pair for t in one.aside if t.impl == impl for pair in noted_by_hand.changed_since(config, component, t, one.today).items()):
-            append_entry(path_of(config), {"date": date.today().isoformat(), "component": component, "impl": impl, "from_sha": covered_base(config, component, impl, noted_by_hand.digest(old)),
-                                           "through_sha": noted_by_hand.digest(one.today[what]), "author": (author or author_of(config)).strip(), "reason": " ".join(reason.split()), "files": ""})
+            append_entry(path_of(config), {"date": date.today().isoformat(), "component": component, "impl": impl, "from_sha": covered_base(config, component, impl, noted_by_hand.digest(old, what)),
+                                           "through_sha": noted_by_hand.digest(one.today[what], what), "author": (author or author_of(config)).strip(), "reason": " ".join(reason.split()), "files": ""})
             wrote += 1
-            say(f"Confirmed: the results of {impl} noted under “{old}” count under “{one.today[what]}”")
+            say(f"Confirmed: the results of {impl} noted when {noted_by_hand.was_said(what, old)} count under “{one.today[what]}”")
     if not wrote:
-        raise AttestError(f"every result of {impl} already counts under the metric, vision and purpose of today; to note another, add --result")
+        raise AttestError(f"every result of {impl} already counts under the metric, its formula, the vision and the purpose of today; to note another, add --result")
     for line in noted_standing.report(config, solution_id, loaded):
         say(line)
     return True

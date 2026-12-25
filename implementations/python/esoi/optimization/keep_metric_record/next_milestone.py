@@ -470,7 +470,7 @@ def review_act(config, scope: str) -> Optional[Dict[str, Any]]:
     if not open_:
         return None
     first = open_[0]
-    heading = (f"{first['changed'][12:]} says ESOI was applied wrongly on {scope}: {first['why']}." if first["changed"].startswith("feedback-by-") else f"{scope} depends on {first['changed']}, which changed ({first['why']}).")
+    heading = (f"{first['changed'][12:]} says ESOI was applied wrongly on {scope}: {first['why']}." if first["changed"].startswith("feedback-by-") else f"{scope} depends on {first['changed']}, which changed: {first['why'].rstrip('.')}.")
     text = (f"{heading} Look at it: `esoi specs show {scope}` and `esoi why {scope}` show what it rests on; change what no longer fits with `esoi specs set`; then close the review with "
             f"`esoi reviewed {scope} --of {first['changed']} --why \"WHAT YOU DECIDED\" --apply`." + (f" (After it: {amount(len(open_) - 1, 'more change')}.)" if len(open_) > 1 else ""))
     close = f'esoi reviewed {scope} --of {first["changed"]} --why "WHAT YOU DECIDED" --apply'

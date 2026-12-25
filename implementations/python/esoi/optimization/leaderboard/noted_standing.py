@@ -21,7 +21,7 @@ from typing import Any, Dict, List, Optional, Tuple
 from esoi.terminal_text import amount
 from esoi.optimization.leaderboard import cascade_stages
 from esoi.optimization.leaderboard.noted_by_hand import (NUMBER, ONLY_THERE, SHARES, Row, Try, answers, bare, component_of, changed_since, counts_in_words, direction_in_words, figure, percent, plain, plainly_pass_or_fail, read_result,
-                                                         says_how_it_went, stands_for, STOOD_FOR, tries, visions_of, words_of)
+                                                         said_otherwise, says_how_it_went, stands_for, tries, visions_of, was_said, words_of)
 from esoi.optimization.leaderboard.stats import highest_share
 from esoi.structure.intent_registry.tables import ids
 
@@ -187,7 +187,7 @@ class Standing:
 
     def stood_for(self, one: Try) -> Dict[str, str]:
         """What a try set aside was noted under and is said otherwise today."""
-        return {what: was for what in STOOD_FOR if (was := getattr(one, what)) and self.today.get(what) and plain(was) != plain(self.today[what])}
+        return said_otherwise(one, self.today)
 
     def went_well(self, values: Values) -> float:
         """The share that went well: the average, or what is left of it when lower is better."""
@@ -391,7 +391,7 @@ class Comparison:
         for impl in sorted({t.impl for t in one.aside}):
             old = [t for t in one.aside if t.impl == impl]
             words = one.stood_for(old[-1])
-            under = (f"noted under other words (“{old[-1].measures}”)" if set(words) == {"measures"} else f"from before, when {' and '.join(f'{STOOD_FOR[k]} “{v}”' for k, v in words.items())}")
+            under = f"from before, when {' and '.join(was_said(what, was) for what, was in words.items())}"
             out.append(f"  Set aside: {len(old)} result{'s' if len(old) > 1 else ''} of {impl} {under}: {', '.join(t.said for t in old[-SHOWN:])}. Not averaged with new ones. If they still count: "
                        f"`esoi attest {self.solution_id} {impl} --reason \"WHY THEY STILL COUNT\"`")
         votes = [t for found in one.held.values() for t in found if t.result.of]

@@ -186,6 +186,9 @@ def retire(config: Config, ident: str, why: str, into: str = "", by: str = "pers
         rowedit.write_changes(config, found, {"archived": mark}, by)
     else:   # any other specification: a knowledge item of kind archived on it (or on the intent that holds it), because a new column would be a new template field
         holder = ident if found.kind in ("solution", "intent") else owner_scope
+        if found.kind == "solution":
+            from esoi.structure.intent_registry.review_the_impact_of_a_change import rests_on
+            lines += [f"  {sid} uses it, and is asked to look again: `esoi next {sid}`" for sid in rests_on.ask_users(config, ident, f"it was {'merged into ' + into if into else 'retired'}: {why.strip()}", by)]
         knowledge_module.add(config, {"claim": f"{ident}: {mark} @ {stamp()}", "kind": "archived", "source": f"{by}:{today()}", "solution_ids": [holder], "perspective": by})
     for pathname in dict.fromkeys(name for name, _, _ in links) if into else ():
         header, rows = read_header(Path(pathname)), read_csv(Path(pathname))

@@ -47,7 +47,7 @@ once they are committed, so leave out what shouldn't be read by others. The firs
 
 **One kind of result for each metric.** A share and a plain number can't be averaged, so the second kind is refused.
 
-**When the metric's words, the solution's purpose or the intent's vision change**, older results are set aside. They are shown as from before, and are not averaged with new ones, until you confirm them
+**When the metric's words, its formula, the solution's purpose or the intent's vision change**, older results are set aside, also when the metric or its formula is written for the first time after them. They are shown as from before, and are not averaged with new ones, until you confirm them
 with `esoi attest <solution> <alternative> --reason "why they still count"`. A crossed line still counts.
 
 ## When the results choose, and when a person does

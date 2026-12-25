@@ -5,7 +5,7 @@ import fnmatch
 from typing import Callable, Dict, List, Tuple
 
 from esoi.structure.intent_registry import artifacts
-from esoi.optimization.when_metrics_are_run.know_what_a_result_measures import attest, ownership_index, staleness
+from esoi.optimization.when_metrics_are_run.know_what_a_result_measures import attest, ownership_index, staleness, what_it_read
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.code_provenance import changed_since
 from esoi.structure.intent_registry.config import Config
 
@@ -18,10 +18,11 @@ def code_changed_reason(config: Config, component: str, row: Dict[str, str]) -> 
     ignores = rescore_ignores(config, component)
     own = measured(config, component, row.get("impl", "")) if ignores else (lambda path: False)
     if ownership_index.rule_for(config) == "repo_wide":
-        changed = [p for p in (changed_since(config, sha) or []) if not ignored(p, ignores, own)]
+        read = what_it_read.changed(config, component, row.get("impl", ""), sha)
+        changed = [*read, *(p for p in (changed_since(config, sha) or []) if p not in read and not ignored(p, ignores, own))]
         return f"the measured code changed since its commit {sha} ({changed[0]}{' and others' if len(changed) > 1 else ''})" if changed else ""
     found = staleness.explain(config, component, row.get("impl", ""), sha)
-    counts = [c for c in (found or {}).get("counts", []) if not ignored(c.split(", ", 1)[0], ignores, own)]
+    counts = [c for c in (found or {}).get("counts", []) if c.endswith(what_it_read.WHY) or not ignored(c.split(", ", 1)[0], ignores, own)]
     if not counts:
         return ""
     rule, note = found["rule"][0], found["rule"][1]

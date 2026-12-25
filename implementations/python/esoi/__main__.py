@@ -154,9 +154,11 @@ def main(argv: Optional[List[str]] = None) -> int:
         args, config, goes_on = understood(sys.argv[1:] if argv is None else list(argv))
     if not goes_on:
         return 2
+    from esoi.understanding.readable_specs import keep_current
     if getattr(args, "json", False):      # data is printed as it is
-        return args.handler(config, args)
-    with screen.dressed():
+        with keep_current.following(config):
+            return args.handler(config, args)
+    with screen.dressed(), keep_current.following(config):
         if args.cmd in HEADED and (name := screen.name_here(config) if config else ""):
             print("\n".join(screen.lines([screen.Piece("header", name)])) + "\n")
         return args.handler(config, args)

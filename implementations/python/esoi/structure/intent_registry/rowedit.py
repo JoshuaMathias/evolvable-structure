@@ -115,7 +115,9 @@ def write_changes(config: Config, found: Located, changes: Dict[str, str], by: s
     wrote = edit_row(found.folder, found.name, found.key, found.ident, {**changes, **review_mark(found, by), **marks})
     if wrote:
         from esoi.structure.intent_registry import corrections
+        from esoi.structure.intent_registry.review_the_impact_of_a_change import rests_on
         corrections.capture(config, found, changes, by, source)
+        rests_on.changed(config, found.kind, found.ident, found.row, changes, by)
     return wrote
 
 
