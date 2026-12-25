@@ -9,7 +9,7 @@ from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interfac
 from esoi.optimization.measurement_harness.case_loading import sample_args
 from esoi.optimization.measurement_harness.component_folder import prepare_path
 from esoi.optimization.measurement_harness.run_component import run_component
-from esoi.optimization.measurement_harness.run_errors import PendingNetwork, RunError
+from esoi.optimization.measurement_harness.run_errors import PendingNetwork, RunError, TierNotReached
 from esoi.optimization.when_metrics_are_run.interface import paid_reason, run_guards
 from esoi.structure.intent_registry.config import Config
 
@@ -130,6 +130,9 @@ def run_arm(arm: StaleArm, why: str, policy: RerunPolicy, say: Callable[[str], N
         if run_guards.run_log.is_outage(summary):
             say(f"{comp}/{impl}: ERROR, {summary['stopped']}: this looks like an outage, so it is no result; run it again")
             return "failed"
+    except TierNotReached as exc:   # an earlier tier is measured first: informs, is not a failure
+        say(f"{comp}/{impl}: not run, {exc}")
+        return "capped"
     except RunError as exc:   # an arm that cannot start (an unknown variant key, a bad circumstance) fails once, loudly
         say(f"{comp}/{impl}: ERROR, {exc}")
         return "failed"

@@ -20,3 +20,7 @@ class PendingNetwork(RunError):
 
 class NothingDue(RunError):
     """Nothing the plan would run can run now: it informs, it is not a failure, and nothing was started."""
+
+
+class TierNotReached(RunError):
+    """The cases are of a tier whose earlier stages have not passed for this implementation: nothing was started, and it is no failure of the arm."""

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- `esoi run` refuses the cases of a tier while an earlier stage of the component's metric has not passed for the implementation, also
+  when `--only`, `--sample` or `--failed` names them, and prints the command that runs that stage; `--force "reason"` overrides it and
+  is recorded. `esoi cascade` now prints `--only` in the command of an `only:` stage.
+
 Template version 16. To take it up: `esoi fields migrate --apply`, `esoi migrate approaches`, `esoi version --record`, `esoi check --write-docs`. Until the version is recorded, `esoi check` names it (S34), and everything runs as before.
 
 - **A solution can say who normally carries it out** (`operator`, written `Ana (human)`): pages and `esoi next` show it, `required` says that nobody else can, and a list or lists in a list say who is needed. Empty is always fine. A project adds its own types with `[records] operator_types`. See [Operator](docs/reference/operator.md).
