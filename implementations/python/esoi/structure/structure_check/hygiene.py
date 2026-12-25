@@ -344,8 +344,8 @@ def run_cli(root: Path, staged: bool, history: bool, allow: Allowances, say=prin
         say(str(finding))
     for line in unscanned_lines(unscanned):
         say(line)
-    say(f"looked for: {', '.join(checked_shapes(allow))} (`esoi hygiene --shapes` describes each)")
-    say("a clean scan is no proof that nothing private is here: a dedicated scanner such as gitleaks knows many more shapes")
+    say(f"Looked for: {', '.join(checked_shapes(allow))} (`esoi hygiene --shapes` describes each)")
+    say("A clean scan is no proof that nothing private is here: a dedicated scanner such as gitleaks knows many more shapes")
     verdict = f"FAIL, {len(findings)} finding(s)" if findings else "clean"
-    say(f"hygiene scan: {verdict}" + (f", {len(unscanned)} file{'s' if len(unscanned) > 1 else ''} not scanned" if unscanned else ""))
+    say(f"Hygiene scan: {verdict}" + (f", {len(unscanned)} file{'s' if len(unscanned) > 1 else ''} not scanned" if unscanned else ""))
     return 1 if findings else 0

@@ -28,25 +28,25 @@ def cli(tmp_path, monkeypatch, capsys):
 
 def answered(said, answer):
     """The command ``esoi next`` prints, with the answer put in, as the words a person types."""
-    command = said.splitlines()[1].strip()
+    command = next(line for line in said.splitlines() if line.startswith("  esoi ")).strip()
     return shlex.split(re.sub(r"YOUR ANSWER|SHORT NAME|HOW IT IS ONCE IT GOES WELL", answer, command))[1:]
 
 
 def test_a_project_without_software_is_led_by_one_question_at_a_time(cli):
     cli("init", "--no-example")
-    assert cli("check").splitlines()[-1].startswith("structure check: ok")
+    assert cli("check").splitlines()[-1].startswith("Structure check: ok")
     asked, said = [], ""
     for answer in ("my beds dry out", "Beds", "The beds dry out", "Every bed stays moist", "Water on Sunday", "Weeks the bed was moist", "Water by hand", "Lay a drip hose"):
         said = cli("next") if asked[-1:] != ["next"] else said
-        assert len(said.splitlines()) == 3 and not CODE_WORDS.search(said), said
+        assert len([line for line in said.splitlines() if line]) == 3 and not CODE_WORDS.search(said), said
         words = answered(said, answer)
         asked.append(words[0])
         said = cli(*words)
-        assert cli("check").splitlines()[-1].startswith("structure check: ok"), answer
+        assert cli("check").splitlines()[-1].startswith("Structure check: ok"), answer
     assert asked == ["next", "intent", "specs", "specs", "specs", "specs", "new", "new"]
     for asks, answer in (("who decides", "skip"), ("What must not happen", "a flooded bed"), ("How often can you try it", "every week")):   # before it says to go
         said = cli("next")
-        assert asks in said and "go and do it" not in said and len(said.splitlines()) == 3 and not CODE_WORDS.search(said), said
+        assert asks in said and "go and do it" not in said and len([line for line in said.splitlines() if line]) == 3 and not CODE_WORDS.search(said), said
         cli(*answered(said, answer))
     said = cli("next")
     assert "try both in turn: Water by hand; Lay a drip hose" in said and "your choice, not advice" in said and "Look again on" in said and "a flooded bed" in said and not CODE_WORDS.search(said)
@@ -79,12 +79,12 @@ def test_the_entry_question_comes_with_an_installed_package(monkeypatch):
 def test_a_draft_passes_and_a_mistake_or_the_strict_way_fails(cli, tmp_path):
     cli("init", ".", "--package", "trial")
     said = cli("check")
-    assert "to write:" in said and "What is trial for?" in said and "S8" not in said
+    assert "To write:" in said and "What is trial for?" in said and "S8" not in said
     assert "to write" not in cli("check", "--strict", code=1)
     data = json.loads(cli("check", "--json"))
     assert data["ok"] and data["to_write"] and not data["problems"]
     cli("specs", "set", "greet-a-person", "description", "Another text", "--by", "person")
-    assert cli("check").splitlines()[-1].startswith("structure check: ok")                       # a page to write again is no mistake while the draft is open
+    assert cli("check").splitlines()[-1].startswith("Structure check: ok")                       # a page to write again is no mistake while the draft is open
     toml = tmp_path / "esoi.toml"
     toml.write_text(toml.read_text().replace("records.template_version", "records.complete = true\nrecords.template_version"))
     assert "FAIL" in cli("check", code=1)
@@ -118,7 +118,7 @@ def test_every_type_of_specs_add_leaves_nothing_wrong(cli, tmp_path, software):
     for kind, extra in (("problem", ()), ("ideal", ()), ("solution", ()), ("metric", ("--solution", "greet-at-the-door"))):
         text = "Greet at the door" if kind == "solution" else long
         cli("specs", "add", "trial", kind, text, *extra, "--apply")
-        assert cli("check", "--findings").splitlines()[-1].startswith("structure check: ok"), kind
+        assert cli("check", "--findings").splitlines()[-1].startswith("Structure check: ok"), kind
         with (tmp_path / f"esoi/{kind}s.csv").open() as handle:
             row = list(csv.DictReader(handle))[-1]
         assert text in row.values() and all(row[c] for c in row["human_written_fields"].split(";"))    # the whole text is kept, and only real, filled columns are listed
@@ -135,7 +135,7 @@ def test_a_lost_file_is_named_first_and_sync_does_not_write_over_it(cli, tmp_pat
     assert "git restore esoi/solutions.csv" in cli("next")
     assert "nothing is written" in cli("specs", "sync", code=2) and lost_files.lost(config.load(tmp_path))
     path.write_text(held)
-    assert cli("check").splitlines()[-1].startswith("structure check: ok")
+    assert cli("check").splitlines()[-1].startswith("Structure check: ok")
     path.rename(tmp_path / "kept-again.csv")
     assert "add greet-a-person" in cli("specs", "sync", "--start-over") and path.is_file()
 
@@ -148,7 +148,7 @@ def test_what_a_person_said_first_is_saved_and_taken_up_again(cli, tmp_path):
     cli("init", "--no-example")
     assert "Your words are saved in esoi/interactions/anonymous.json" in cli("next", "--prompt", "my flat is full of half done stuff")
     said = cli("next")
-    assert said.startswith('You said: "my flat is full of half done stuff". Next: give it a short name') and "top of mind" not in said
+    assert said.startswith('You said: "my flat is full of half done stuff". Next: Give it a short name [Intent: Name]') and "top of mind" not in said
     cli("next", "--person", "me", "--prompt", "a shelf")
     assert 'You said: "a shelf"' in cli("next", "--person", "me") and "half done" in cli("next")   # each person's own words
     cli("intent", "add", "Flat", "--vision", "Every started thing is finished", "--apply")
@@ -204,7 +204,7 @@ def test_a_further_intent_can_be_an_equal_and_is_never_placed_below_another_sile
     assert "its owners to say" in cli("place", "boats", "--solution", "none", "--by", "Ana", "--apply", code=2)
     cli("place", "boats", "--solution", "none", "--by", "Bo", "--apply")
     assert all(i.is_top and not i.row["implements"] for i in intents.discover(config.load(".")))
-    assert "structure check: ok" in cli("check")
+    assert "Structure check: ok" in cli("check")
     cli("check", "--write-docs")
     cli("intent", "add", "Extra", "--vision", "x", "--peer", "--under", "esoi/boats", "--apply", code=2)
 

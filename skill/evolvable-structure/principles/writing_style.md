@@ -16,6 +16,8 @@ One place for how the text of a specification's values, and the text a tool prin
 ## Tool output
 
 1. **Labels are capitalized and aligned; values are printed as written.**
+   **Every line a person reads starts with a capital**, notes and short remarks beneath a line included: `You said: ...`, `Suggested`.
+   Only commands, ids and code keep their own form. The author, 2026-12-24: lines starting with lowercase look unprofessional.
 2. **Names first, ids once.** Show display names, and the id on one labelled line with its form, for example `Reference: apply-framework#diverse-simulated-ai (<solution ID>#<milestone key>)`.
 3. **No instruction repeated on every run.** The author, 2026-12-14: "instructions can get annoying to human and waste of tokens eventually if repeated every time". An explanation is written once in the documentation; the output carries facts.
 4. **A label says what the line is.** A line that names the next tier of a metric to run is labelled as the next measurement, not as the next thing to do: the thing to do is the milestone.

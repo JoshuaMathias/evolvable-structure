@@ -477,7 +477,7 @@ def specs_check(config, args: argparse.Namespace) -> int:
     for line in wrong:
         print(line.removeprefix("S26 "))
     if waiting:
-        print(f"to write: {len(waiting)} (not wrong, only not written yet; `esoi check --findings` lists them)")
+        print(f"To write: {len(waiting)} (not wrong, only not written yet; `esoi check --findings` lists them)")
     return 1 if wrong else 0
 
 
@@ -604,6 +604,11 @@ def run_admit(config, args: argparse.Namespace) -> int:
 def run_apply(config, args: argparse.Namespace) -> int:
     from esoi.structure.library_adoption import apply_in_project
     return apply_in_project.run_cli(config, args)
+
+
+def run_answer(config, args: argparse.Namespace) -> int:
+    from esoi.structure.library_adoption import answers_in_project
+    return answers_in_project.run_cli(config, args)
 
 
 def run_new(config, args: argparse.Namespace) -> int:
@@ -816,6 +821,21 @@ apply | | apply solutions that exist to an intent: name one to see its applicati
     --keep | default= | the drafted lines the owner wants: their ids joined by commas, or all
     --cut | default= | the lines the owner doesn't want
     --by | choices=person,ai default=person-or-ai | whose words these are (left out: an AI agent's when one runs the command, and then a draft until a person confirms it)
+    --json | action=store_true | as data
+    --apply | action=store_true | write it (a dry run without it)
+answer | | everything open for an intent, and many answers taken back at once from what somebody said: stated ones are used, implied and suggested ones are shown to the owner as drafts (a dry run without --apply)
+    intent | nargs=? default= | the intent (left out: the only one, or a new one when something was said and nothing exists yet)
+    --from | dest=given default= metavar=FILE | the reply taken apart: said, keep, cut and answers, as `esoi answer` shows the form (- reads standard input)
+    --said | default= | the words as they were said
+    --keep | default= | what the owner wants of the drafts: all, or ids joined by commas
+    --cut | default= | what the owner doesn't want: ids joined by commas
+    --answer | action=append default=[] metavar=NUMBER=ANSWER | the owner's own answer to something that is shown with a number (repeatable)
+    --certainty | action=append default=[] metavar=LETTER=LEVEL | how sure the owner is of a line or a value now: Open, Guessing, "Between a few", Leaning or Decided (repeatable)
+    --went | default= metavar=ID=RESULT | how carrying out a line went: pass, fail or a number; --said holds what happened
+    --learned | default= metavar=ID=TEXT | something to know the next time a line is carried out
+    --new | action=store_true | this begins a new intent, beside those there are
+    --person | default= | the opaque key of the person who said it
+    --by | choices=person,ai default=person-or-ai | who runs the command (left out: ai when an AI agent runs it; what an intent keeps then needs the owner's words in `said`)
     --json | action=store_true | as data
     --apply | action=store_true | write it (a dry run without it)
 new | | create something new from one command

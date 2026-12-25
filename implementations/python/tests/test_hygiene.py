@@ -66,7 +66,7 @@ def test_run_cli_exit_codes(tmp_path):
     (tmp_path / "a.txt").write_text("fine\n")
     git(tmp_path, "add", "-A")
     lines = []
-    assert hygiene.run_cli(tmp_path, False, False, hygiene.Allowances(), lines.append) == 0 and lines[-1] == "hygiene scan: clean"
+    assert hygiene.run_cli(tmp_path, False, False, hygiene.Allowances(), lines.append) == 0 and lines[-1] == "Hygiene scan: clean"
     assert any("quoted-password" in line and "--shapes" in line for line in lines) and any("no proof" in line and "gitleaks" in line for line in lines)
     (tmp_path / "b.txt").write_text("/home" + "/realperson/x\n")
     assert hygiene.run_cli(tmp_path, False, False, hygiene.Allowances(), lines.append) == 1
@@ -208,7 +208,7 @@ def test_files_that_are_not_scanned_are_counted_and_named(tmp_path, monkeypatch)
     commit(tmp_path, "one")
     lines = []
     assert hygiene.run_cli(tmp_path, False, True, hygiene.Allowances(exclude=["vendored/"]), lines.append) == 0
-    assert lines[-1] == "hygiene scan: clean, 4 files not scanned"
+    assert lines[-1] == "Hygiene scan: clean, 4 files not scanned"
     named = "\n".join(line for line in lines if line.startswith("not scanned"))
     assert "picture.bin (not text)" in named and "huge.txt (over" in named and "vendored/a.txt (excluded" in named and ":picture.bin (not text)" in named
 

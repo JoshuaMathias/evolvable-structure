@@ -275,7 +275,7 @@ def report_lost(config: Config, gone: List[str], others: List[str], findings: bo
         say(f"held back: {len(others)} other finding(s), which follow from the missing rows or can only be judged once they are back" + (":" if findings else "; `esoi check --findings` lists them"))
         for line in others if findings else ():
             say("  " + line)
-    say(f"structure check: FAIL, {len(gone)} problem(s)")
+    say(f"Structure check: FAIL, {len(gone)} problem(s)")
     return 1
 
 
@@ -283,10 +283,10 @@ def draft_lines(config: Config, waiting: List[str], pages: List[str], listed: bo
     """What is still to be written: the count, the next question with its command, and the pages the tools write again."""
     if not waiting:
         return []
-    out = [f"to write: {len(waiting)} (not wrong, only not written yet" + ("):" if listed else "; `esoi check --findings` lists them)")] + ["  " + line for line in waiting if listed]
-    out += ["  the next one: " + line if n == 0 else "  " + line for n, line in enumerate(to_write.next_words(config))]
+    out = [f"To write: {len(waiting)} (not wrong, only not written yet" + ("):" if listed else "; `esoi check --findings` lists them)")] + ["  " + line for line in waiting if listed]
+    out += ["  The next one: " + line if n == 0 else "  " + line for n, line in enumerate(to_write.next_words(config))]
     if pages:
-        out += [f"pages: {len(pages)} generated page(s) are older than your last change; `esoi check --write-docs` writes them again"] + ["  " + line for line in pages if listed]
+        out += [f"Pages: {len(pages)} generated page(s) are older than your last change; `esoi check --write-docs` writes them again"] + ["  " + line for line in pages if listed]
     return out
 
 
@@ -322,7 +322,7 @@ def run_cli(config: Config, strict: bool, write: bool, say: Callable[[str], None
         from esoi.structure.intent_registry.lifecycle import lifecycle
         for line in plain_findings.report(bad, waiting, pages, advisory, findings, to_write.next_words(config) if waiting else [], lifecycle.overridden(config)):
             say(line)
-        say(f"structure check: {'FAIL, ' + str(len(bad)) + ' problem(s)' if bad else 'ok'}" + (f", {len(plain_findings.once(waiting))} still to write" if waiting else "") + (f", {len(harms)} harm(s) from a way in use to decide on" if harms else ""))
+        say(f"Structure check: {'FAIL, ' + str(len(bad)) + ' problem(s)' if bad else 'ok'}" + (f", {len(plain_findings.once(waiting))} still to write" if waiting else "") + (f", {len(harms)} harm(s) from a way in use to decide on" if harms else ""))
         return 1 if bad else 0
     for line in bad:
         say(line)
@@ -352,7 +352,7 @@ def run_cli(config: Config, strict: bool, write: bool, say: Callable[[str], None
         say(f"info: {reused} of {total} rule groups unchanged since the last check; `esoi check --full` runs all of them")
     for line in (reused_notes(config, full)[0] if config.cache else notes(config)):
         say(line)
-    say(f"structure check: {'FAIL, ' + str(len(bad)) + ' problem(s)' if bad else 'ok'}" + (f", {len(waiting)} still to write" if waiting else "") + (f", {len(harms)} harm(s) from a way in use to decide on" if harms else ""))
+    say(f"Structure check: {'FAIL, ' + str(len(bad)) + ' problem(s)' if bad else 'ok'}" + (f", {len(waiting)} still to write" if waiting else "") + (f", {len(harms)} harm(s) from a way in use to decide on" if harms else ""))
     return 1 if bad else 0
 
 

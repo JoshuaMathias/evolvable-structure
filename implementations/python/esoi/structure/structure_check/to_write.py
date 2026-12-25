@@ -42,9 +42,16 @@ def divided(bad: List[str], complete: bool) -> Tuple[List[str], List[str], List[
     return [line for line in bad if line not in held], waiting, pages
 
 
+SHOWN_THERE = {"keep-applied": "Answers wait for the owner's yes", "answer-application-question": "A question about what to do waits for its answer", "carry-out": "Something is ready to be done",
+               "look-back": "Something didn't work, and what follows from it is open"}
+
+
 def next_words(config: Config) -> List[str]:
     """The next thing to write, as one question and the command that answers it."""
     from esoi.optimization.keep_metric_record import next_milestone
+    act = next_milestone.next_priority(config).get("act") or {}
+    if act.get("kind") in SHOWN_THERE:      # a screen of its own, too long for one line here
+        return [f"{SHOWN_THERE[act['kind']]}: `esoi next`"]
     said: List[str] = []
     next_milestone.run_cli(config, say=said.append, brief=True)
     return said[:-1]   # without the line about what comes after

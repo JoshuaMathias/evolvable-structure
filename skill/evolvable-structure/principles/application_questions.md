@@ -17,6 +17,9 @@ examples last.
   implementation then runs is decided by the solution's metrics, not by the answer. "What is your unifying technique?"
   is answered with the technique the person uses, a value the unifying solution takes as a parameter. Translating an answer into
   a call is the applying AI's work, not ESOI's.
+- **It must always be possible to know the exact ESOI field being filled** (Joshua, 2026-12-24). Whatever is asked, shown, drafted or
+  confirmed says which specification and which field of the template it belongs to. Plain words may stand in front, and a screen may
+  show the field only when somebody looks for it, but it is always there to find.
 - **The answer keeps evolving.** Keep its history: the history is how the person's clarity grew.
 - **Every question is asked.** When a person applies a specification, they are prompted for every Application Question
   of every solution and sub-solution they keep, each ending with an answer and how sure they are; a draft counts once

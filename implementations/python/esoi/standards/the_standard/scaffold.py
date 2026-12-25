@@ -83,7 +83,7 @@ MEASURING = {
         "approach": "Run every implementation on the same greeting cases and count the cases whose greeting keeps the name and the standard form.",
         "measures_of_success": "The share of cases passed, the same for a second run of the same implementation on the same cases.",
         "milestone": "cases-pass", "sentence": "Every greeting case is run through each implementation and the share that keep the name and the standard form is recorded.",
-        "application_question": "Which greetings must an implementation get right, and what makes one greeting right?",
+        "application_question": "What greetings have to come out right, and what makes a greeting right?",
         "parameters": "greetings (the greetings that must be right), right_greeting (what makes one greeting right)"},
     "structure-coverage": {
         "description": "A building block of the structure with no recorded run cannot be compared with another, so the structure is only as trustworthy as the share of "
@@ -91,7 +91,7 @@ MEASURING = {
         "approach": "Count the solutions the structure's implementation builds on that have a recorded run, and divide by all of the solutions it builds on.",
         "measures_of_success": "Every solution the structure builds on has a recorded run.",
         "milestone": "every-block-run", "sentence": "Each solution the structure builds on has a run recorded for it.",
-        "application_question": "Which solutions does the structure build on, and which run counts as their recorded run?",
+        "application_question": "What does the structure build on, and what counts as a recorded run of it?",
         "parameters": "parts (the solutions the structure builds on), recorded_run (what counts as the recorded run of one)"},
 }
 IMPLEMENTATIONS = {

@@ -143,7 +143,11 @@ def add(config: Config, intent_id: str, kind: str, text: str, by: str = "person"
         rowedit.add_row(folder, file, header, row, key=key)
         if kind == "metric":
             located = rowedit.locate(config, solution)
-            changes = {"metric_ids": ";".join(list(ids(located.row.get("metric_ids", ""))) + [new_id])}
+            if not (located.row.get("measures_of_success") or "").strip():      # how somebody will tell, in their words; the metric is made from it
+                said = {"measures_of_success": text.strip()}
+            else:
+                said = {}
+            changes = {**said, "metric_ids": ";".join(list(ids(located.row.get("metric_ids", ""))) + [new_id])}
             if not (located.row.get("authoritative_metric_id") or "").strip():
                 own = f"metric-{solution}"
                 changes["authoritative_metric_id"] = own if own in ids(located.row.get("metric_ids", "")) else new_id   # the solution's own metric (made with it) decides; a metric added later is a component or a case source

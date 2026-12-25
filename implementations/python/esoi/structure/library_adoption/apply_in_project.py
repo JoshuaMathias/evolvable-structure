@@ -4,28 +4,29 @@
 * ``esoi apply --to INTENT "LINE" "LINE"`` takes drafted one-liners and finds, for each, the solutions that may already do it, in one call. ``--drafts FILE`` takes the whole set back.
 * ``--keep`` and ``--cut`` say which of the drafts the intent's owner wants.
 
-Nothing is written without ``--apply``, and no model is called: whoever runs the command judges what fits and turns words into values. ``next_act`` and ``carry_out_act`` are what ``esoi next`` asks
-and offers for the solutions an intent applies: the list first, then the parameters of one solution at a time."""
+Nothing is written without ``--apply``, and no model is called: whoever runs the command judges what fits and turns words into values. ``carry_out`` holds what ``esoi next`` asks and offers for the
+solutions an intent applies, and ``answers_in_project`` takes many answers at once."""
 from __future__ import annotations
 
 import json
-import shlex
 import sys
 from pathlib import Path
 from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
 
 from esoi.structure.intent_registry import intents, operators, rowedit
 from esoi.structure.intent_registry.tables import id_of, read_csv
+from esoi.structure.intent_registry.who_writes import who_writes
+from esoi.structure.library_adoption import exact_fields as fields
 from esoi.structure.library_adoption import applied as rows
 from esoi.structure.library_adoption import stated_values
 from esoi.structure.library_adoption import apply_to_intent as applying
 from esoi.structure.library_adoption.applied import Origin, chained, parse_origin
 from esoi.structure.library_adoption.applied_repo import RepoLookup, containing_parameters, scope_of
-from esoi.structure.library_adoption.apply_to_intent import ANSWER, DRAFT, KEEP, PERSON, Application, DraftedSet
+from esoi.structure.library_adoption.screen import Piece, lines as screen_lines, table
+from esoi.structure.library_adoption.apply_to_intent import DRAFT, KEEP, PERSON, Application, DraftedSet
 from esoi.structure.library_adoption.resolve import Libraries
 
-HOW_SURE = "HOW_SURE"
-LEVELS = "HOW_SURE is one of Open, Guessing, \"Between a few\", Leaning, Decided"
+LEVELS = "Where their words show how sure they are, add --certainty: Open, Guessing, \"Between a few\", Leaning or Decided"
 YOURS = "YOUR ANSWER"
 
 
@@ -98,12 +99,13 @@ class Project:
 
     def keep(self, one: Application) -> None:
         """Write the row: a new one is added, one that is there changes in place."""
-        folder, cells = self.folder(str(one.row["intent_id"])), {c: "" if one.row.get(c) is None else str(one.row.get(c)) for c in rows.COLUMNS}
+        folder, cells = self.folder(str(one.row["intent_id"])), {c: "" if one.row.get(c) is None else str(one.row.get(c)) for c in (*rows.COLUMNS, *([rows.OPERATOR] if one.row.get(rows.OPERATOR) else []))}
         there = [r.get(rows.KEY) for r in read_csv(folder / rows.FILE)] if (folder / rows.FILE).is_file() else []
         if one.row[rows.KEY] in there:
             rowedit.edit_row(folder, rows.FILE, rows.KEY, str(one.row[rows.KEY]), cells)
         else:
             rowedit.add_row(folder, rows.FILE, list(rows.COLUMNS), cells)
+            rowedit.edit_row(folder, rows.FILE, rows.KEY, str(one.row[rows.KEY]), cells)      # a column the file didn't have yet
 
     def write_set(self, intent_id: str, drafted: DraftedSet) -> None:
         from esoi.structure.intent_registry import specs_edit
@@ -123,42 +125,51 @@ class Project:
 # ---- what is said -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 def answer_command(one: Application, intent_id: str) -> str:
-    """The command with which its owner answers what is open, or confirms what is drafted."""
+    """The command with which its owner answers what is open, or confirms what is drafted: their own words where the whole question is open, the value where only one is."""
     said = f"esoi apply {one.row.get('applied_id')} --to {intent_id}"
     if one.question and one.free_text and not one.answer:      # its parameters can't be named one by one
         said += f' --answer "{YOURS}"'
-    said += "".join(f' --set {c.name}="{YOURS}"' for c in one.open)
-    return f"{said} --by ai --apply" if one.for_ai else f"{said} --certainty {HOW_SURE} --by person --apply"
+    elif one.question and not one.answer and one.open and not one.for_ai and not any(c.held and c.required for c in one.choices):
+        said += f' --answer "{YOURS}"' + ("".join(f" --set {c.name}=VALUE" for c in one.open) if who_writes() == "ai" else "")      # whoever reads the words adds the values they mean
+    else:
+        said += "".join(f' --set {c.name}="{YOURS}"' for c in one.open)
+    return f"{said} --by {'ai' if one.for_ai else 'person'} --apply"
 
 
-def choice_lines(one: Application) -> List[str]:
+def solution_of(one: Application) -> str:
+    """The solution a line applies: its id here, or its whole origin when it is a library's."""
+    origin = one.applied.origin
+    return origin.solution_id if origin is not None and origin.kind == "intent" else str(one.row["origin"])
+
+
+def choice_lines(one: Application) -> List[Piece]:
     out = []
     for c in one.choices:
-        now = f"{c.shown()}" + (f" (stated in {c.where})" if c.where else " (a draft)" if c.draft else "") if c.held else "not answered yet" if c.required else c.default or "left out unless you say otherwise"
+        now = fields.capital(c.shown()) + (f" (stated in {c.where})" if c.where else " (a draft)" if c.draft else "") if c.held else "Not answered yet" if c.required else fields.capital(c.default) or "Left out unless you say otherwise"
         choices = f". One of: {', '.join(c.options)}" if c.options else ""
-        out.append(f"- {c.name}{': ' + c.description if c.description else ''}{choices}. Now: {now}")
-    return out
+        out += [Piece("row", f"{fields.capital(c.description or 'any value')}{choices} (--set {c.name}=VALUE)", fields.shown(fields.exact("solution", "parameters", solution_of(one), c.name)), fields.capital(c.name.replace("_", " "))),
+                Piece("row", now, label="  Now")]
+    return table(out)
 
 
-def shown(one: Application, intent_id: str, types: Sequence[str] = ()) -> List[str]:
-    """An application as a person reads it: their words first, then what it is for, its question with every parameter, and what is given at each use."""
-    out = [f"{one.label}, for {intent_id}"]
-    if one.answer and not one.label.startswith(one.answer):
-        out.append(f"The whole answer: {one.answer}")
-    if one.said("purpose"):
-        out.append(f"What it is for: {one.said('purpose')}")
-    if one.question:
-        out += [f"Asked once, of whoever decides what {intent_id} needs: {one.question}"]
+def shown(one: Application, intent_id: str, types: Sequence[str] = ()) -> List[Piece]:
+    """An application as a person reads it: their words first, then what it is for, its question with every parameter, and what is given at each use, each with the field it fills."""
+    def row(label: str, text: str, key: str, part: str = "") -> Piece:
+        return Piece("row", fields.capital(text), fields.shown(fields.exact("solution", key, solution_of(one), part)), label)
+    rows = [row("What to do", one.answer, "application_answer")] if one.answer else []
+    rows += [row("Solution it applies", one.name, "name")]
+    rows += [row("What it is for", one.said("purpose"), "purpose")] if one.said("purpose") else []
+    rows += [row("What it asks once", one.question, "application_question")] if one.question else []
+    out = [Piece("heading", f"{fields.capital(one.label)}, for {intent_id}"), *table(rows)]
     if one.choices:
-        out += ["The answer chooses (give a value with --set NAME=VALUE, say it in words with --answer, or both):" if one.question else "It asks no question. Its parameters (--set NAME=VALUE):",
-                *choice_lines(one)]
+        out += [Piece("group", "What the answer chooses (or say it in words with --answer)" if one.question else "What can be chosen"), *choice_lines(one)]
     elif one.free_text.strip():
-        out.append(f"Its parameters: {' '.join(one.free_text.split())}")
+        out += [Piece("group", "What can be chosen"), *table([row("Parameters", " ".join(one.free_text.split()), "parameters")])]
     else:
-        out.append("It has no parameters, so there is nothing to choose.")
+        out.append(Piece("note", "It has no parameters, so there is nothing to choose.", group=True))
     if one.inputs:
         who = operators.in_words(one.said("operator"), types) or "whoever carries it out"
-        out.append(f"Given at each use, by {who}, not now: " + "; ".join(f"{i.name}{' (' + i.description + ')' if i.description else ''}" for i in one.inputs))
+        out += [Piece("group", f"Given at each use, by {who}, not now"), *table([row(fields.capital(i.name.replace("_", " ")), i.description or i.name.replace("_", " "), "inputs", i.name) for i in one.inputs])]
     return out
 
 
@@ -207,8 +218,11 @@ def marked(one: Application, drafted: DraftedSet) -> str:
 def set_report(drafted: DraftedSet, intent_id: str, done: bool) -> List[str]:
     out = [f"{'Wrote' if done else 'Would write'} {len(drafted.applications)} line(s) for {intent_id}" + (f" and {len(drafted.new_solutions)} new solution(s)" if drafted.new_solutions else "")]
     for one in drafted.applications:
-        held = ", ".join(f"{c.name}: {c.shown()}" for c in one.choices if c.held)
-        out.append(f"- {one.label} [{marked(one, drafted)}]" + (f". {held}" if held else "") + (f". Asked later: {', '.join(c.name for c in one.open)}" if one.open else ""))
+        def place(key: str, part: str = "", solution: str = solution_of(one)) -> str:
+            return fields.shown(fields.exact("solution", key, solution, part))
+        out.append(f"- {fields.capital(one.label)} ({marked(one, drafted)}) {place('application_answer')}")
+        out += [f"  {fields.said(c.name.replace('_', ' '), c.shown())} {place('parameters', c.name)}" for c in one.choices if c.held]
+        out += [f"  Asked later: {fields.capital(c.name.replace('_', ' '))} {place('parameters', c.name)}" for c in one.open]
     out += [f"New: {n['name']} ({n['solution_id']}): {n['purpose']}" for n in drafted.new_solutions]
     return out + [f"Note: {n}" for n in drafted.notes]
 
@@ -257,12 +271,16 @@ def use_of(project: Project, intent_id: str, named: str, answer: Optional[str] =
 
 def as_data(one: Application) -> Dict[str, Any]:
     return {"row": one.row, "one_liner": one.line, "name": one.name, "purpose": one.said("purpose"), "question": one.question, "waits_for": one.waits_for, "problems": one.problems,
-            "parameters": [{"name": c.name, "description": c.description, "required": c.required, "value": c.value, "draft": c.draft and c.held, "default": c.default, "options": c.options, "stated_in": c.where} for c in one.choices],
+            "field": fields.exact("solution", "application_answer", solution_of(one)),
+            "parameters": [{"name": c.name, "field": fields.exact("solution", "parameters", solution_of(one), c.name), "description": c.description, "required": c.required, "value": c.value, "draft": c.draft and c.held, "default": c.default, "options": c.options, "stated_in": c.where} for c in one.choices],
             "inputs": {i.name: i.description for i in one.inputs}}
 
 
 def run_one(project: Project, args: Any) -> int:
     values = values_of(args.set)
+    if args.answer and args.by == PERSON and who_writes() == PERSON:      # nobody is there to read the words: they are the value of what the question asks
+        asks = use_of(project, args.to, args.what[0], args.answer, values, by=PERSON)
+        values = {**{c.name: args.answer.strip() for c in asks.open}, **values}
     one = use_of(project, args.to, args.what[0], args.answer, values, by=DRAFT if args.by == "ai" else PERSON, certainty=args.certainty or None)
     there = any(r.get(rows.KEY) == one.row[rows.KEY] for r in project.rows_of(args.to))
     return finish_one(project, args, one, bool(values or args.answer or args.certainty), there)
@@ -273,7 +291,7 @@ def finish_one(project: Project, args: Any, one: Application, answering: bool, t
     if args.json:
         print(json.dumps(as_data(one), indent=1, ensure_ascii=False))
     else:
-        print("\n".join(shown(one, args.to, project.config.operator_types)))
+        print("\n".join(screen_lines(shown(one, args.to, project.config.operator_types))))
     if one.problems:
         print("\n".join(f"esoi: {p}" for p in one.problems), file=sys.stderr)
         return 2
@@ -309,14 +327,18 @@ def set_of(path: str) -> List[Mapping[str, Any]]:
     return found
 
 
-def run_set(project: Project, args: Any) -> int:
-    """A set is a draft, whoever runs the command, unless a person says how sure they are of all of it."""
-    listed = set_of(args.drafts)
+def set_of_new(project: Project, listed: Sequence[Mapping[str, Any]]) -> List[Mapping[str, Any]]:
+    """The lines with each solution named by its origin, but for those the lines describe themselves."""
     new = {str(i["new"].get("solution_id") or id_of(str(i["new"].get("name") or ""), 8)) for i in listed if i.get("new")}
     names = [str(i.get("solution") or "").strip() for i in listed]
-    items = [{**i, "solution": named if not named or named in new else project.origin(named)} for i, named in zip(listed, names)]
+    return [{**i, "solution": named if not named or named in new else project.origin(named)} for i, named in zip(listed, names)]
+
+
+def run_set(project: Project, args: Any) -> int:
+    """A set is a draft, whoever runs the command, unless a person says how sure they are of all of it."""
+    items = set_of_new(project, set_of(args.drafts))
     drafted = applying.apply_set(items, args.to, project.lookup, held=project.rows_of(args.to), taken=project.taken(), by=PERSON if args.by != "ai" and args.certainty else DRAFT, certainty=args.certainty or None,
-                                 **project.context(args.to))
+                                 types=project.config.operator_types, **project.context(args.to))
     if drafted.problems:
         print("\n".join(f"esoi: {p}" for p in drafted.problems), file=sys.stderr)
         return 2
@@ -333,7 +355,7 @@ def run_set(project: Project, args: Any) -> int:
 def run_choice(project: Project, args: Any) -> int:
     """``--keep`` and ``--cut``: what the owner of the intent wants of the drafted list."""
     if args.by == "ai":
-        raise NotThere("what an intent keeps is for its owner to say: ask them, then add --by person and how sure they are")
+        raise NotThere("what an intent keeps is for its owner to say: ask them, then add --by person")
     mine = {str(a.row["applied_id"]): a for a in project.applications(args.to)}
     waiting = [i for i, a in mine.items() if a.drafted]
     cut = [i for i in args.cut.split(",") if i.strip()]
@@ -396,55 +418,3 @@ def as_solutions(config: Any, loaded: Any) -> List[Dict[str, str]]:
                     "parameters": "; ".join(f"{c.name}: {c.shown()}" for c in one.choices if c.held),
                     "auto_status": "applied, a draft" if one.waits_for == KEEP else "applied, not answered yet" if one.waits_for else "applied"})
     return out
-
-
-# ---- what `esoi next` asks and offers --------------------------------------------------------------------------------------------------------------------------------------------------
-
-def next_act(config: Any, loaded: Any, intent_id: str) -> Optional[Dict[str, Any]]:
-    """What the solutions an intent applies wait for from its owner: whether the drafted ones are wanted, all at once, then the parameters of the first one that is not settled. None when nothing waits."""
-    if not any(r.get("intent_id") == intent_id for r in loaded.applied):
-        return None
-    found = [a for a in Project(config, loaded).applications(intent_id) if a.applied.read_through]
-    holder = {"type": "", "name": ""}
-    if any(a.waits_for == KEEP for a in found):
-        drafts = [a for a in found if a.drafted]      # with what an AI goes on with already: its owner still says whether it is wanted
-        listed = "; ".join(a.line for a in drafts)
-        command = f"esoi apply --to {intent_id} --keep all --certainty {HOW_SURE} --by person --apply"
-        question = f"Are these what {intent_id} needs? Keep, cut, reword or add: {listed}"
-        return {"kind": "keep-applied", "intent": intent_id, "question": question, "command": command, "holder": holder, "after": "what each one still leaves open, one at a time",
-                "choices": [{"id": "keep", "label": "Keep them all", "command": command},
-                            {"id": "cut", "label": "Keep all but some", "command": f"esoi apply --to {intent_id} --keep all --cut {drafts[0].row['applied_id']} --certainty {HOW_SURE} --by person --apply"},
-                            {"id": "reword", "label": "Say one in other words", "command": f'esoi apply {drafts[0].row["applied_id"]} --to {intent_id} --answer "{YOURS}" --certainty {HOW_SURE} --by person --apply'}],
-                "text": f"{question}. `{command}` ({LEVELS})"}
-    one = next((a for a in found if a.waits_for == ANSWER), None)
-    if one is None:
-        return None
-    suggested = "; ".join(f"{c.name}: {c.shown()}" for c in one.drafts)
-    asked = "; ".join(f"{c.name}{' (' + c.description + ')' if c.description else ''}" for c in one.open)
-    begun = bool(one.answer or any(c.held for c in one.choices))      # then only what is open is asked, not all of it again
-    if one.open:
-        question = f"About {one.label}: {'' if begun else one.question or 'it needs values for its parameters.'}".rstrip() + f" Still open: {asked}." + (f" Suggested: {suggested}." if suggested else "")
-    else:
-        question = f"About {one.label}: is this right? {suggested}"
-    command = answer_command(one, intent_id)
-    left = sum(a.waits_for == ANSWER for a in found) - 1
-    return {"kind": "answer-application-question", "intent": intent_id, "applied_id": one.row["applied_id"], "applies": one.row["origin"], "question": question, "command": command, "holder": holder,
-            "after": f"the same for {left} more" if left else "", "text": f"{question} `{command}` ({LEVELS})"}
-
-
-def carry_out_act(config: Any, loaded: Any, intent_id: str) -> Optional[Dict[str, Any]]:
-    """The solutions an intent applies when nothing about them is open: each is carried out, with what it needs each time as an explanation and not as a question."""
-    if not any(r.get("intent_id") == intent_id for r in loaded.applied):
-        return None
-    found = [a for a in Project(config, loaded).applications(intent_id) if a.applied.read_through and not a.waits_for]
-    if not found:
-        return None
-    said = []
-    for one in found:
-        who = operators.in_words(one.said("operator"), config.operator_types)
-        needs = "; ".join(i.description or i.name.replace("_", " ") for i in one.inputs)
-        said.append(one.label + (f", done by {who}" if who else "") + (f". Needs each time: {needs}" if needs else ""))
-    first = str(found[0].row["applied_id"])
-    text = f"Everything {intent_id} applies is settled. Carry it out: {' | '.join(said)}"
-    return {"kind": "carry-out", "intent": intent_id, "question": text, "command": f"esoi apply {shlex.quote(first)} --to {intent_id}", "holder": {"type": "", "name": ""},
-            "after": "what you learn: a value that should change (`--set`), or knowledge of the solution (`esoi knowledge add`)", "text": text}

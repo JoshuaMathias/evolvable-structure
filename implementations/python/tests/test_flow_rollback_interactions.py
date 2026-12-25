@@ -1179,7 +1179,7 @@ def test_the_also_block_is_capped_and_a_stand_in_cannot_choose_for_the_owner(tmp
     assert measured_example.init(tmp_path, say=lambda text: None)
     sub_cli(tmp_path, "run", "greet_a_person", "--impl", "live", "--record")
     code, text = sub_cli(tmp_path, "next", "greet-a-person")   # item 8: one step, and everything else behind --all
-    assert len(text.strip().splitlines()) == 3 and "Also," not in text
+    assert len([line for line in text.strip().splitlines() if line]) == 3 and "Also," not in text
     assert "Also," in sub_cli(tmp_path, "next", "greet-a-person", "--all")[1]
     sub_cli(tmp_path, "run", "greet_a_person", "--impl", "live", "--keep-going", "--fresh")
     shout = tmp_path / "evaluation" / "components" / "greet_a_person" / "impls" / "live.py"

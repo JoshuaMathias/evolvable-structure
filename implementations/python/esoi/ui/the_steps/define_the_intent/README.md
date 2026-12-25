@@ -23,7 +23,7 @@ Part of [Follow application steps](../README.md)
 - **Uses:** [Evolve a way of working](../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working)
 - **Used by:** [Follow application steps](../README.md), [Apply the framework](../../../README.md)
 - **Entry call:** No entry declared
-- **Selected implementation:** **[Draft from the Owner's Words, with Questions](SPECS.md#define-intentdraft-and-ask):** The AI drafts each field from the owner's words, checks the index for an existing intent, and asks the owner to confirm or change one field at a time at the level of the intent.
+- **Selected implementation:** **[Draft from the Owner's Words, with Questions](SPECS.md#define-intentdraft-and-ask):** Each field is drafted from the owner's words, together with everything else those words answer, and the index is checked for an existing intent. The owner sees all of it at once, with the words each part came from, and confirms or changes it in one reply. Saying what is on their mind and confirming have a required operator, the intent's owner (human); the drafting can be worked out by anyone. Without anyone to read their words, a person is asked one field at a time.
 - **Metric:** **[Rate a field against its definition](SPECS.md#metric-for-define-the-intent):** Say how well a value meets its field's definition, part by part, and what to ask for each part that fails.
   - **Formula:** [(measure-field-rating, 0.5), (measure-success-share, 0.5)]
   - **Measured by:**
@@ -48,7 +48,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Draft from the Owner's Words, with Questions](SPECS.md#define-intentdraft-and-ask)** | `define-intent:draft-and-ask` | The AI drafts each field from the owner's words, checks the index for an existing intent, and asks the owner to confirm or change one field at a time at the level of the intent. | no code yet | selected | [Evolve a way of working](../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working) |
+| **[Draft from the Owner's Words, with Questions](SPECS.md#define-intentdraft-and-ask)** | `define-intent:draft-and-ask` | Each field is drafted from the owner's words, together with everything else those words answer, and the index is checked for an existing intent. The owner sees all of it at once, with the words each part came from, and confirms or changes it in one reply. Saying what is on their mind and confirming have a required operator, the intent's owner (human); the drafting can be worked out by anyone. Without anyone to read their words, a person is asked one field at a time. | no code yet | selected | [Evolve a way of working](../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-way-of-working) |
 | **[Unstated Intent](SPECS.md#define-intentdo-nothing)** | `define-intent:do-nothing` | Begin work and let the intent emerge from what is built. | no code yet |  | none |
 
 ## Metrics

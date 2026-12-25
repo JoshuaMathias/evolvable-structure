@@ -57,17 +57,17 @@ def report(bad: Sequence[str], waiting: Sequence[str], pages: Sequence[str], adv
     out = wrong(bad)
     if waiting:
         lines = once(waiting)
-        out.append(f"to write: {len(lines)} (not wrong, only not written yet" + ("):" if listed else "; `esoi check --findings` lists them)"))
+        out.append(f"To write: {len(lines)} (not wrong, only not written yet" + ("):" if listed else "; `esoi check --findings` lists them)"))
         out += [f"  {line}" for line in lines] if listed else []
-        out += [("  the next one: " if n == 0 else "  ") + line for n, line in enumerate(next_words)]
+        out += [("  The next one: " if n == 0 else "  ") + line for n, line in enumerate(next_words)]
     if pages:
-        out.append(f"pages: {len(pages)} page(s) are older than your last change; `esoi check --write-docs` writes them again")
+        out.append(f"Pages: {len(pages)} page(s) are older than your last change; `esoi check --write-docs` writes them again")
     nameless = [found.group(1) for line in advisory if (found := NAMELESS.match(line))]
     if listed and nameless:
-        out += ["for later, not needed now:"] + [f"  {ident}: has no name of its own yet, so its id is shown" for ident in nameless]
+        out += ["For later, not needed now:"] + [f"  {ident}: has no name of its own yet, so its id is shown" for ident in nameless]
     rest = len(advisory) - (len(nameless) if listed else 0)
     if rest:
-        out.append(f"for later: {rest} note(s) about how the specifications fit together, none needed now; " + (MORE if listed else "`esoi check --findings` says more"))
+        out.append(f"For later: {rest} note(s) about how the specifications fit together, none needed now; " + (MORE if listed else "`esoi check --findings` says more"))
     if set_aside:
         out.append(f"{set_aside} finding(s) overridden by an owner, with the reason kept")
     return out

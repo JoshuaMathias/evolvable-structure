@@ -8,7 +8,7 @@ from esoi.__main__ import main
 from esoi.structure.intent_registry import one_liner, registry
 from esoi.structure.intent_registry.registry import load_project
 from esoi.structure.library_adoption import applied, stated_values
-from esoi.structure.library_adoption import apply_in_project, apply_to_intent as applying
+from esoi.structure.library_adoption import apply_to_intent as applying, carry_out
 from esoi.structure.structure_check import check
 from esoi.understanding.spec_search import spec_index
 
@@ -50,7 +50,8 @@ def test_a_draft_waits_for_its_owner_and_never_replaces_what_a_person_said():
     draft = use(answer="Move more", values=ALL, by=applying.DRAFT)
     assert draft.waits_for == applying.KEEP and draft.row["certainty"] == "" and not draft.problems
     kept = use(held=draft.row, certainty="Decided", keep=True)
-    assert kept.wanted and kept.waits_for == applying.ANSWER and [c.name for c in kept.drafts] == ["habit", "reminder"]
+    assert kept.wanted and not kept.waits_for and not kept.drafts      # keeping a line keeps the values it was shown with: they are not asked again
+    assert not use(held=draft.row, keep=True).problems      # how sure they are is said only when it is known
     sure = use(held=kept.row, certainty="Decided")
     assert not sure.waits_for and json.loads(sure.row["sources"]) == {"habit": "stated", "reminder": "stated"}
     assert use(held=sure.row, values={"habit": "run"}, by=applying.DRAFT).refused
@@ -62,9 +63,19 @@ def test_giving_what_was_open_confirms_the_drafts_shown_beside_it():
     assert not use(held=kept.row, values={"reminder": "the dog"}, certainty="Decided").waits_for
 
 
-def test_an_ai_goes_on_with_what_is_its_own_to_settle():
-    assert use("@lib/tidy", values=ALL, by=applying.DRAFT).waits_for == ""
-    assert use("@lib/tidy", values={"habit": "walk"}, by=applying.DRAFT).waits_for == applying.ANSWER
+def test_the_owner_says_once_whether_a_line_is_wanted_whoever_carries_it_out():
+    draft = use("@lib/tidy", values=ALL, by=applying.DRAFT)
+    assert draft.waits_for == applying.KEEP and not use("@lib/tidy", held=draft.row, keep=True).waits_for
+    assert use("@lib/tidy", held=use("@lib/tidy", keep=True, values={"habit": "walk"}).row, values={"reminder": "x"}, by=applying.DRAFT).waits_for == ""      # what its operator settles later stops nobody
+
+
+def test_who_carries_out_a_use_can_be_said_by_the_intent_and_is_written_name_and_type():
+    one = use(values=ALL, operator="Ana (human, required)")
+    assert one.said("operator") == "Ana (human, required)" and one.row["operator"] and not one.problems and use(held=one.row).said("operator") == "Ana (human, required)"
+    assert "operator" not in use(values=ALL).row
+    assert any("name (type)" in p for p in use(operator="human").problems)
+    new = {"name": "Prepare for the next day", "purpose": "Start a day without searching.", "inputs": "day (how it went)", "operator": "human"}
+    assert any("name (type)" in p for p in applying.apply_set([{"answer": "Lay out my clothes", "new": new}], "rest", LOOKUP).problems)
 
 
 @pytest.mark.parametrize("values, said", [
@@ -147,17 +158,18 @@ def test_the_whole_flow_in_a_new_project(project, capsys):
     assert code == 0, said
     assert "Nothing is written yet" in said and not list(project.rglob("applied_solutions.csv"))
     assert run(capsys, "apply", "--to", "rest", "--drafts", "lines.json", "--apply")[0] == 0
-    assert "Are these what rest needs?" in run(capsys, "next", "rest")[1]
+    shown = run(capsys, "next", "rest")[1]
+    assert "For the intent's owner" not in shown and "PLEASE CHECK" in shown and "Sleep enough on work nights" in shown and "What will remind you" not in shown and "The moment that reminds you" in shown and "today" not in shown
     assert run(capsys, "apply", "--to", "rest", "--keep", "all", "--by", "ai", "--apply")[0] != 0      # what an intent keeps is its owner's to say
     assert "is not a level" in run(capsys, "apply", "--to", "rest", "--keep", "all", "--by", "person", "--certainty", "quite sure", "--apply")[1]
-    assert run(capsys, "apply", "--to", "rest", "--keep", "all", "--by", "person", "--certainty", "Decided", "--apply")[0] == 0
+    assert run(capsys, "apply", "--to", "rest", "--keep", "all", "--by", "person", "--apply")[0] == 0
     asked = run(capsys, "next", "rest")[1]
-    assert "Still open: reminder" in asked and "today" not in asked and '--set reminder=' in asked
+    assert "The moment that reminds you" in asked and "today" not in asked and '--set reminder=' in asked and "walk" not in asked
     assert run(capsys, "apply", "sleep-enough-on-work-nights", "--to", "rest", "--set", "reminder=my phone", "--by", "person", "--certainty", "Leaning", "--apply")[0] == 0
-    assert "Use walk as the habit" in run(capsys, "next", "rest")[1]
-    assert run(capsys, "apply", "habit-2", "--to", "rest", "--by", "person", "--certainty", "Decided", "--apply")[0] == 0
+    handed = run(capsys, "next", "rest")[1]
+    assert "TO DO NOW" in handed and "Whether it happened today" in handed and "--went" in handed
     config, loaded = load_project(str(project))
-    assert "whether it happened today" in json.dumps(apply_in_project.carry_out_act(config, loaded, "rest"))
+    assert "whether it happened today" in json.dumps(carry_out.carry_out_act(config, loaded, "rest"))
     assert not [p for p in check.check_all(config)[0] if "S70" in p and "does not bind" not in p]
 
 
@@ -177,7 +189,7 @@ def test_the_page_search_and_the_tracker_lead_with_the_answer(project, capsys):
 
 def test_an_intent_only_and_a_single_solution(project, capsys):
     code, said = run(capsys, "apply", "measure-daily-streak", "--to", "rest")
-    assert code == 0 and "done_definition: what makes a day count as done" in said and "Now: none" in said and "not now: days" in said
+    assert code == 0 and "What makes a day count as done (--set done_definition=VALUE)" in said and "None" in said and "Given at each use, by" in said and "not now" in said
     said = run(capsys, "apply", "measure-daily-streak", "--to", "rest", "--set", "done_definition=in bed by eleven", "--by", "ai", "--apply")[1]
     assert "go on with the work" in said and "--answer" not in said.split("Written to")[1]
     assert "there is no solution" in run(capsys, "apply", "no-such-thing", "--to", "rest")[1]

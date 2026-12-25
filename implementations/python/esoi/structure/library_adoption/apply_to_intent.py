@@ -8,10 +8,10 @@ What one line of an intent's list says is the application answer of the solution
 (``candidates_for`` finds what already exists for each), and ``apply_set`` turns the lines, each with the solution chosen for it, into rows. How settled something is uses what a row already holds:
 
 * an answer is parameter values, words, or both. Values are complete alone, and the list then shows them; words that no value was read from leave the required parameters open;
-* a line drafted by AI is ``by`` = ``ai draft`` with no certainty, until its owner keeps it: then ``by`` is ``person`` with their certainty;
-* a value that was worked out and not yet confirmed has the source ``inferred``, also in a line that was kept; one its owner gave or confirmed has ``stated``.
+* a line that was drafted is ``by`` = ``ai draft`` with no certainty, until its owner keeps it: then ``by`` is ``person``, with their certainty where they gave one;
+* a value that was worked out and not yet confirmed has the source ``inferred``; one its owner gave, or confirmed by keeping the line it was shown with, has ``stated``.
 
-* a solution that an AI or an automation carries out is its own to settle, so its drafts stop nobody; the owner is still shown them with the rest of the list;
+* the owner says once whether they want a line, also one that an AI or an automation carries out; how such a solution is settled after that is its operator's, so nobody is stopped for it;
 * a value the project states elsewhere already (``known``: a metric's parameters, a function's declaration) is shown from there, and neither asked nor kept here.
 
 A draft never replaces what a person said."""
@@ -157,11 +157,11 @@ class Application:
 
     @property
     def waits_for(self) -> str:
-        """``keep`` or ``answer`` (see above), or nothing: then it can be carried out. A draft of what is the AI's own to settle waits for nobody."""
-        if self.for_ai:
-            return ANSWER if self.open else ""
+        """``keep`` or ``answer`` (see above), or nothing: then it can be carried out. Whether it is wanted is always the owner's to say; what its own operator settles after that waits for nobody."""
         if self.drafted:
             return KEEP
+        if self.for_ai:
+            return ANSWER if self.open else ""
         return ANSWER if self.open or self.drafts else ""
 
     @property
@@ -207,7 +207,7 @@ def answered(held: Mapping[str, Any], answer: Optional[str], values: Mapping[str
         for name in [n for n, v in values.items() if settled(row, n) and v != kept[n]]:
             refused.append(f"a person settled {name}, and a draft doesn't replace it")
             values = {n: v for n, v in values.items() if n != name}
-    if by == PERSON and not keep and not values and not answer:      # a plain yes: what was shown as a draft is confirmed
+    if by == PERSON and not values and not answer:      # a plain yes: what was shown as a draft is confirmed
         origin = {n: STATED if s == INFERRED else s for n, s in origin.items()}
     for name, value in values.items():
         kept[name] = value
@@ -224,26 +224,37 @@ def answered(held: Mapping[str, Any], answer: Optional[str], values: Mapping[str
 def apply_to_intent(origin: str, intent_id: str, lookup: Lookup, held: Optional[Mapping[str, Any]] = None, applied_id: str = "", answer: Optional[str] = None, values: Optional[Mapping[str, Any]] = None,
                     sources: Optional[Mapping[str, str]] = None, by: str = PERSON, certainty: Any = None, keep: bool = False, serves_problem_ids: Sequence[str] = (), serves_ideal_ids: Sequence[str] = (),
                     scope: Optional[IntentScope] = None, containing_parameters: Optional[Iterable[str]] = None, applier_owns_origin: Optional[bool] = None, check_version: bool = True,
-                    known: Optional[Mapping[str, Tuple[Any, str]]] = None, types: Sequence[str] = ()) -> Application:
+                    known: Optional[Mapping[str, Tuple[Any, str]]] = None, types: Sequence[str] = (), operator: str = "") -> Application:
     """The solution ``origin`` applied to the intent. With no ``answer``, ``values`` or ``certainty`` nothing is changed: it presents what there is to choose. ``held`` is the row kept so far, when there is
-    one. ``by`` is ``person`` (with their ``certainty``) or ``ai draft`` (without one). A person who says only how sure they are, or gives the values that were open, confirms the drafts shown beside them; with ``keep`` they say that they want it, and
-    its values stay drafts."""
+    one. ``by`` is ``person`` (with their ``certainty``, where they gave one) or ``ai draft`` (without one). A person who keeps it (``keep``), says only how sure they are, or gives the values that were open, confirms the drafts shown
+    beside them. ``operator`` says who carries out this use, where that is not who the solution names."""
     row: Dict[str, Any] = {**{c: "" for c in rows.COLUMNS}, "intent_id": intent_id, "kind": "solution", "origin": origin, **(held or {})}
     parsed = parse_origin(origin)
     row["applied_id"] = str(row.get("applied_id") or applied_id or id_of(answer or "", 8) or (parsed.solution_id if parsed else ""))
     for column, given in (("serves_problem_ids", serves_problem_ids), ("serves_ideal_ids", serves_ideal_ids)):
         if given:
             row[column] = SEP.join(given)
+    if operator:
+        row[rows.OPERATOR] = operator.strip()
     refused: List[str] = []
     values = {n: v for n, v in (values or {}).items() if not (known and n in known and known[n][0] == v)}      # what is stated elsewhere is not kept twice
     if answer or values or keep or certainty not in (None, ""):
         row, refused = answered(row, answer, values, sources or {}, by, certainty, keep)
     found = resolved(row, lookup, scope, containing_parameters, applier_owns_origin, check_version, known, types)
-    if by == PERSON and values and not answer and not keep and certainty not in (None, "") and found.drafts and not found.open:      # they gave what was open beside the drafts shown to them
+    if by == PERSON and values and not answer and held and found.drafts and not found.open:      # they gave what was open beside the drafts shown to them
         row, _ = answered(row, None, {}, {}, by, certainty, keep)
         found = resolved(row, lookup, scope, containing_parameters, applier_owns_origin, check_version, known, types)
-    found.refused = refused
+    found.refused = refused + operator_problems(operator, types)
     return found
+
+
+def operator_problems(text: str, types: Sequence[str] = ()) -> List[str]:
+    """Why who carries it out can't be read, in the words of rule R9."""
+    try:
+        operators.parse(text, types)
+    except operators.OperatorError as error:
+        return [f"its operator can't be read: {error}; next: {operators.FORM}, such as `whoever cooks (human)`"]
+    return []
 
 
 # ---- a whole set of one-liners ---------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -284,10 +295,10 @@ class DraftedSet:
 
 
 NEW_FIELDS = ("solution_id", "name", "description", "purpose", "approach", "specializes", "application_question", "parameters", "inputs", "outputs", "operator")
-ITEM_KEYS = ("answer", "solution", "new", "values", "sources", "problems", "ideals", "candidates")
+ITEM_KEYS = ("answer", "solution", "new", "values", "sources", "problems", "ideals", "operator", "by", "certainty", "candidates")
 
 
-def new_solution(given: Mapping[str, Any], line: str, values: Mapping[str, Any], out: DraftedSet) -> Dict[str, str]:
+def new_solution(given: Mapping[str, Any], line: str, values: Mapping[str, Any], out: DraftedSet, types: Sequence[str] = ()) -> Dict[str, str]:
     """The row of a solution nobody has written yet. It has to serve again, so what is true only here belongs in the values and never in its name."""
     row = {k: str(given.get(k) or "").strip() for k in NEW_FIELDS}
     row["solution_id"] = row["solution_id"] or id_of(row["name"], 8)
@@ -307,6 +318,7 @@ def new_solution(given: Mapping[str, Any], line: str, values: Mapping[str, Any],
         out.notes.append(f"{where}: the new solution has the same words as the line. The line is this owner's; the name should fit whoever needs the same")
     if not row["parameters"] and not row["inputs"] and not row["specializes"]:
         out.notes.append(f"{where}: the new solution has no parameters and no inputs, so it can only be used one way")
+    out.problems += [f"{where}: {p}" for p in operator_problems(row["operator"], types)]
     if row["parameters"] and not row["application_question"] and not row["specializes"]:
         out.problems.append(f"{where}: the new solution has parameters and no application question that asks for them")
     return row
@@ -337,16 +349,16 @@ def free_id(wanted: str, taken: Set[str]) -> str:
 
 
 def apply_set(items: Iterable[Mapping[str, Any]], intent_id: str, lookup: Lookup, held: Iterable[Mapping[str, Any]] = (), taken: Iterable[str] = (), by: str = DRAFT, certainty: Any = None,
-              scope: Optional[IntentScope] = None, containing_parameters: Optional[Iterable[str]] = None, applier_owns_origin: Optional[bool] = None, check_version: bool = True) -> DraftedSet:
+              scope: Optional[IntentScope] = None, containing_parameters: Optional[Iterable[str]] = None, applier_owns_origin: Optional[bool] = None, check_version: bool = True, types: Sequence[str] = ()) -> DraftedSet:
     """A drafted set applied to the intent. Each item is a line (``answer``) with the solution it applies (``solution``, an origin) or a ``new`` one (its fields), the ``values`` read from the line, and
-    the intent's own ``problems`` and ``ideals`` it serves. ``held`` are the intent's rows so far (an item that is there already is left as it is) and ``taken`` the ids in use. The same solution
+    the intent's own ``problems`` and ``ideals`` it serves; it may say its own ``operator``, ``by`` and ``certainty``. ``held`` are the intent's rows so far (an item that is there already is left as it is) and ``taken`` the ids in use. The same solution
     may be applied by several lines. A parameter that several of them leave open is passed down from the solution the intent carries out, where that one has it."""
     out = DraftedSet()
     listed = list(items)
     new: Dict[str, Dict[str, str]] = {}
     for item in listed:
         if item.get("new"):
-            row = new_solution(item["new"], str(item.get("answer") or ""), item.get("values") or {}, out)
+            row = new_solution(item["new"], str(item.get("answer") or ""), item.get("values") or {}, out, types)
             if row["solution_id"] in new and row != new[row["solution_id"]]:
                 out.problems.append(f"the new solution {row['solution_id']} is written twice, in different words; write it once and name it in the other lines")
             elif row["solution_id"] in set(taken):
@@ -377,7 +389,7 @@ def apply_set(items: Iterable[Mapping[str, Any]], intent_id: str, lookup: Lookup
         if line and not asks:
             out.notes.append(f'"{line}": {origin} asks nothing when it is applied, so these words are not kept, and its own name is shown')
         one = apply_to_intent(origin, intent_id, find, applied_id=free_id(id_of(line, 8) if line and asks else origin.rpartition("/")[2], ids), answer=line if asks else None, values=item.get("values"),
-                              sources=item.get("sources"), by=by, certainty=certainty, keep=True, serves_problem_ids=item.get("problems") or (), serves_ideal_ids=item.get("ideals") or (), scope=scope,
+                              sources=item.get("sources"), by=item.get("by") or by, certainty=item.get("certainty") or certainty, keep=True, operator=str(item.get("operator") or ""), types=types, serves_problem_ids=item.get("problems") or (), serves_ideal_ids=item.get("ideals") or (), scope=scope,
                               containing_parameters=containing_parameters, applier_owns_origin=applier_owns_origin, check_version=check_version)
         out.problems += [f'"{line or origin}": {p}' for p in one.problems]
         out.applications.append(one)
@@ -389,7 +401,7 @@ def apply_set(items: Iterable[Mapping[str, Any]], intent_id: str, lookup: Lookup
             continue
         for n, one in enumerate(out.applications):
             if any(c.name == name for c in one.open):
-                out.applications[n] = apply_to_intent(str(one.row["origin"]), intent_id, find, held=one.row, values={name: {"from": name}}, sources={name: KNOWN}, by=by, certainty=certainty, keep=True,
+                out.applications[n] = apply_to_intent(str(one.row["origin"]), intent_id, find, held=one.row, values={name: {"from": name}}, sources={name: KNOWN}, by=str(one.row["by"] or by), certainty=one.row["certainty"], keep=True, types=types,
                                                       scope=scope, containing_parameters=containing_parameters, applier_owns_origin=applier_owns_origin, check_version=check_version)
         out.notes.append(f"several of these need {name}: it is passed down from the solution this intent carries out, so it is asked once, there")
     return out

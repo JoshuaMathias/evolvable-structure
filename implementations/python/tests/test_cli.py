@@ -16,7 +16,7 @@ def run(repo, *argv):
 
 
 def test_check_rules_records_and_tracker(repo, capsys):
-    assert run(repo, "check") == 0 and "structure check: ok" in capsys.readouterr().out
+    assert run(repo, "check") == 0 and "Structure check: ok" in capsys.readouterr().out
     assert run(repo, "rules") == 0 and "S1 " in capsys.readouterr().out
     assert run(repo, "rules", "--markdown") == 0 and "- **S1**" in capsys.readouterr().out
     assert run(repo, "records") == 0

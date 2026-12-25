@@ -87,7 +87,7 @@ def structural(repo, capsys):
     that `esoi check --write-docs` rewrites (S8 READMEs and diagrams, S17 tracker, S39 diagram)."""
     capsys.readouterr()
     run(repo, "check")
-    lines = [line for line in capsys.readouterr().out.splitlines() if line[:1] == "S"]
+    lines = [line for line in capsys.readouterr().out.splitlines() if line[:1] == "S" and line[1:2].isdigit()]
     return [line for line in lines if not (line.startswith("S26 R2") or line.startswith("S26 R3")
                     or line.split()[0] in ("S8", "S17", "S39"))]
 

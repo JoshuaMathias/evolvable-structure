@@ -4,7 +4,7 @@ conversation and the words, and decides who the person is. The person is an OPAQ
 Schema, one record per person key: ``{"person", "revision", "focus", "acts": [{"id", "scope", "act", "spec_digest", "status", "offered", "reoffer_at", "answered_by", "answer", "answered"}]}``.
 ``act`` is the act as ``esoi next`` returned it (its kind, the solution and the choices with their exact commands); ``scope`` is an intent id, a solution id or ``overall``; ``spec_digest`` is the
 digest of that scope's specifications when it was offered; ``status`` is ``open``, ``answered``, ``deferred`` or ``stale`` (offered, then the specifications changed); ``focus`` is the last focus the caller
-named, kept only as the default for the next call. The store is pluggable: the file store (``esoi/interactions/KEY.json``, committed-optional, not the throwaway cache) is the default arm, and
+named, kept only as the default for the next call. The store is pluggable: the file store (``esoi/interactions/KEY.json``, kept out of version control unless its .gitignore is emptied, because it holds what people said; not the throwaway cache) is the default arm, and
 ``ESOI_INTERACTION_STORE=module:factory`` names another (an object with ``load(key) -> dict`` and ``save(key, record)``). Nothing here reads free text: the caller chooses a choice id from the act. Standard library only."""
 from __future__ import annotations
 
@@ -34,7 +34,7 @@ def resolved(person: str) -> bool:
 
 
 class FileStore:
-    """The default arm: one JSON file per person key, beside the specifications (committed-optional)."""
+    """The default arm: one JSON file per person key, beside the specifications, which version control leaves out by default."""
 
     def __init__(self, config: Config) -> None:
         self.folder = Path(config.structure) / "interactions"
@@ -50,6 +50,9 @@ class FileStore:
 
     def save(self, person: str, record: Dict[str, Any]) -> None:
         self.folder.mkdir(parents=True, exist_ok=True)
+        ignore = self.folder / ".gitignore"
+        if not ignore.exists():      # it holds what people said, so it stays on this machine; empty the file to share it
+            ignore.write_text("*\n", encoding="utf-8")
         (self.folder / f"{person}.json").write_text(json.dumps(record, indent=1, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
 
 

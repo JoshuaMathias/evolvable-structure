@@ -66,7 +66,7 @@ def amount(text: str) -> Optional[Tuple[float, str]]:
 
 def read_result(text: str) -> Result:
     """How it went: ``pass`` or ``fail``, a share (``0.8``, ``80%``, ``8/10``) or the number the metric counts. ``ValueError`` says what is accepted."""
-    said = " ".join((text or "").strip().lower().split())
+    said = re.sub(r"(?<=\d) (?:out )?of (?=\d)", "/", " ".join((text or "").strip().lower().split()))      # "4 out of 5", as people say it
     if said in WORDS:
         return Result(WORDS[said], SHARE)
     refused = ValueError(f"--result says how it went: pass, fail, a share such as 0.8, 80% or 8/10, or the number the metric counts, such as 45, 12,000 or €5,200; not {text!r}")
@@ -127,6 +127,12 @@ def direction_in_words(text: str) -> Tuple[str, bool]:
     if not TURNED.search(said) and (re.search(rf"\b{LOSES} lost\b", said) or re.match(r"(?:the |total |average |what it )?costs?\b", said)):
         return "lower", False
     return "", DOUBTFUL.search(said) is not None
+
+
+def may_be_turned(text: str) -> bool:
+    """Whether the words name something usually bad or hold a word that turns them round ("bookings where nobody comes"), so that a share of it may be how much went wrong."""
+    said = " ".join((text or "").lower().replace("’", "'").split())
+    return direction_in_words(said)[1] or TURNED.search(said) is not None or "n't" in said
 
 
 MEASURED = r"(?:milli|micro|nano|centi|deci|kilo|mega)?(?:degrees?|volts?|amperes?|amps?|watts?|met(?:er|re)s?|grams?|lit(?:er|re)s?|newtons?|pascals?|hertz|joules?|ohms?)"
@@ -212,6 +218,13 @@ def try_of(row: Row) -> Optional[Try]:
                (row.get("measures") or "").strip(), DIRECTIONS.get((row.get("sample") or "").strip(), ""),
                (row.get("happened") or "").strip(), (row.get("vision") or "").strip(), (row.get("purpose") or "").strip(),
                (row.get("by") or "").strip(), (row.get("taken_back") or "").strip())
+
+
+def went_well(one: Try) -> bool:
+    """Whether a try worked: at least half of a share; any amount, since what it counts is for the comparison to judge."""
+    if one.result.kind != SHARE:
+        return bool(one.result.value)
+    return one.result.value <= 0.5 if one.direction == "lower" and not says_how_it_went(one.said) else one.result.value >= 0.5
 
 
 def everywhere(row: Row) -> Row:

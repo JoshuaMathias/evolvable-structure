@@ -584,7 +584,7 @@ def prompt_act(loaded, text: str, config=None, person: str = "") -> Dict[str, An
     entry = entry_act(loaded)
     said = " ".join((text or "").split())
     unknown = said.lower().strip(" .!?") in ("", "i don't know", "i dont know", "dont know", "don't know", "not sure", "no idea", "idk")
-    base = {"applies": ENTRY_SOLUTION, "question": entry["question"], "input": {"top_of_mind": said}, "perspective": {"kind": "", "name": ""}}
+    base = {"applies": ENTRY_SOLUTION, "question": entry["question"], "input": {"top_of_mind": said}, "take_apart": {"open": "esoi answer --json", "command": "esoi answer --from FILE --apply"}, "perspective": {"kind": "", "name": ""}}
     if unknown:
         return {"kind": "entry-routed", "route": "life-design", **base, "holder": {"type": "", "name": ""}, "applies_next": entry["default"],
                 "text": f"your answer to \"{entry['question']}\" was empty or not known, so the route is Life Design: apply Specify an integrated self ({entry['default']})." + HOLDER_TEXT}
@@ -1165,7 +1165,7 @@ def run_cli(config, argument: str = "", as_json: bool = False, all_solutions: bo
     """Print the full answer, or with ``brief`` only its one step in plain words (``next_step``). In a project without code the full answer is in plain words too, unless ``rules`` asks for the rest."""
     from esoi.structure.intent_registry import lost_files
     from esoi.optimization.keep_metric_record import next_step, specify_acts
-    from esoi.structure.library_adoption import apply_in_project
+    from esoi.structure.library_adoption import carry_out
     if brief and (gone := lost_files.lost(config)):   # nothing else can be judged while a file is missing
         say(f"{gone[0].path} is {'missing' if gone[0].missing else 'empty'}, and other files still refer to what it held. Bring it back first.")
         say(f"  git restore {gone[0].path}")
@@ -1210,6 +1210,8 @@ def run_cli(config, argument: str = "", as_json: bool = False, all_solutions: bo
             return 0
         if saved:
             result["saved"] = saved
+        if not as_json and next_step.who_writes() == "ai":      # the same first step as without --all, then what else there is
+            say("\n".join([*next_step.lines(result, "", False), "Or:"]))
         say(json.dumps(result, indent=1, ensure_ascii=False) if as_json else result["act"]["text"])
         return 0
     if kind == "error":
@@ -1301,7 +1303,7 @@ def run_cli(config, argument: str = "", as_json: bool = False, all_solutions: bo
             result["act"] = review
         elif disagree:
             result["act"] = disagree
-        elif waits := apply_in_project.next_act(config, loaded, subject.intent_id):      # what it applies: is it wanted, then the parameters of one at a time
+        elif waits := carry_out.of_intent(config, loaded, subject.intent_id, person, brief or not config.has_code):      # what was understood and what is open of it, then one line to carry out
             result["act"] = waits
         elif (subject in unplaced or (subject.intent_id in tree and tree[subject.intent_id] in unplaced)) and not (brief and not intent_solutions(loaded, subject.parent)):   # with nothing to connect it to yet, its own first line comes before
             result["act"] = place_intent_act(loaded, tree[subject.intent_id], tree)
@@ -1316,7 +1318,7 @@ def run_cli(config, argument: str = "", as_json: bool = False, all_solutions: bo
             elif step := specify_acts.specify_field_act(config, subject):   # a specification of the intent still has something missing
                 result["act"] = step
             elif not first_missing_type(loaded, subject.intent_id)[0] and not (nexts and nexts[0]["act"].get("kind") not in ("migrate", "translate")):
-                result["act"] = apply_in_project.carry_out_act(config, loaded, subject.intent_id) or specify_acts.loop_complete_act(config, subject)
+                result["act"] = carry_out.carry_out_act(config, loaded, subject.intent_id, person) or specify_acts.loop_complete_act(config, subject)
         result["also"] = [] if brief else also_for(config, loaded, subject.intent_id, None, person)
         if subject.is_top and not brief:   # the findings of `esoi check` that have a correcting step: one fix-finding act per rule code
             from esoi.structure.structure_check import check as check_module

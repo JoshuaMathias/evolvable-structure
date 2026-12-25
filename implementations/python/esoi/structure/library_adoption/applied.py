@@ -22,7 +22,7 @@ the applier owns the origin (``default_version_policy``). With no word of owners
 The per-use answer takes the shape of the ``use_record`` of an ESOI application (what a person answered for one use of a solution) (``values``, ``sources``, ``certainty``, ``by``): ``parameters`` holds the ``values``, ``sources`` the source of
 each (``stated``, ``known``, ``default`` or ``inferred``), ``certainty`` the number of ESOI's named scale ``certainty`` (``esoi.named_scale("certainty")``; empty for an AI draft the
 person has not seen), ``by`` who gave the answer (``person`` or ``ai draft``) and ``application_answer`` the answer to the application question in the person's words;
-``fields_of_use_record`` and ``use_record_of`` convert without renaming. A person's answer needs a certainty; a draft has none.
+``fields_of_use_record`` and ``use_record_of`` convert without renaming. A person's answer may have a certainty; a draft has none.
 
 ``parameters`` is a JSON object, one entry per origin interface item (a parameter, or an input a person supplies): a plain value is a literal (``{"pace": "weekly"}``), and
 ``{"from": "abilities"}`` passes down the parameter ``abilities`` of the solution that contains the intent. A parameter is required unless its description
@@ -50,21 +50,23 @@ FILE = "applied_solutions.csv"
 KEY = "applied_id"
 COLUMNS = ("applied_id", "intent_id", "kind", "origin", "version_policy", "implementation_id", "parameters", "sources", "application_answer", "certainty", "by",
            "serves_problem_ids", "serves_ideal_ids", "serves_solution_id", "knowledge_ids")
+#: Who carries out this use, where the applying intent says it itself: it stands in place of the origin's `operator`, which stays as it is. Written only when it is said.
+OPERATOR = "operator"
 #: Columns a row of the file may also carry besides ``COLUMNS``: the review marks every specification file has.
-MARKS = ("reviewed_by", "human_written_fields")
+MARKS = (OPERATOR, "reviewed_by", "human_written_fields")
 KINDS = ("solution", "measure")
 #: Where a value came from, and who gave the answer: the words of an ESOI application's ``use_record``. A person's answer carries a
-#: certainty on ESOI's named scale ``certainty``; an AI draft the person has not seen has none.
+#: certainty on ESOI's named scale ``certainty`` when it is known; an AI draft the person has not seen has none.
 SOURCES = ("stated", "known", "default", "inferred")
 AUTHORS = ("person", "ai draft")
 LATEST, PINNED = "latest", "pinned:"
 PACKAGE = "esoi"   # ``@esoi/<solution id>``: the solutions of the installed package
 #: What only the origin may say: a row that carries any of these has copied the solution instead of applying it. (``parameters`` is not here: on a row it holds the bindings.)
 ORIGIN_ONLY = ("name", "description", "purpose", "approach", "out_of_scope", "measures_of_success", "milestones", "limitations", "inputs", "outputs",
-               "effects", "application_question", "problem_ids", "ideal_ids", "metric_ids")
+               "effects", "usage_notes", "application_question", "problem_ids", "ideal_ids", "metric_ids")
 #: The fields of the origin solution that are read through: returned with an applied row, never stored on it.
 READ_THROUGH = ("solution_id", "name", "description", "purpose", "approach", "out_of_scope", "measures_of_success", "milestones", "limitations", "parameters",
-                "inputs", "outputs", "effects", "application_question", "operator", "problem_ids", "ideal_ids", "metric_ids")
+                "inputs", "outputs", "effects", "usage_notes", "application_question", "operator", "problem_ids", "ideal_ids", "metric_ids")
 UNBOUND = "it does not bind the required parameter "   # how the problem of a required parameter without a value begins: a question not answered yet
 INTENT_REFERENCE = re.compile(r"^@intent:([\w.-]+)/([\w.-]+)$")
 OPTIONAL = re.compile(r"\b(optional|by default|default)\b", re.I)
@@ -251,7 +253,7 @@ def bind_problems(items: Optional[List[interface_items.Item]], bindings: Mapping
 
 def answer_problems(row: Mapping[str, Any]) -> List[str]:
     """Problems of the per-use answer against the ``use_record`` shape: ``sources`` is a JSON object of the sources ``SOURCES`` for names the row gives a value; ``by`` is
-    ``person`` or ``ai draft``; ``certainty`` is a level of ESOI's named scale ``certainty``, required for a person's answer and empty for an AI draft."""
+    ``person`` or ``ai draft``; ``certainty`` is a level of ESOI's named scale ``certainty``, optional for a person's answer and empty for an AI draft."""
     out: List[str] = []
     values, error = parse_bindings(row.get("parameters"))
     sources = row.get("sources")
@@ -282,8 +284,6 @@ def answer_problems(row: Mapping[str, Any]) -> List[str]:
             out.append("it is an AI draft the person has not seen, so it has no certainty of theirs; next: empty certainty until the person has seen it")
         elif number is None:
             out.append("its certainty is not a number of the scale certainty")
-    elif by == "person" and (values or str(row.get("application_answer") or "").strip()):
-        out.append("it holds a person's answer with no certainty; next: give a level of the scale certainty (Open, Guessing, Between a few, Leaning or Decided)")
     return out
 
 
@@ -394,6 +394,8 @@ def apply_solution(row: Mapping[str, Any], lookup: Lookup, scope: Optional[Inten
             applied.update_available = bool(pinned and latest and latest != pinned)
             applied.chain = links
             applied.read_through = {k: str(root.get(k) or "") for k in READ_THROUGH if k in root}
+            if own := str(row.get(OPERATOR) or "").strip():      # who carries out this use, said by the applying intent
+                applied.read_through[OPERATOR] = own
     applied.bindings, error = parse_bindings(row.get("parameters"))
     if error:
         applied.problems.append(error)

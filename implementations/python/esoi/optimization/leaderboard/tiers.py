@@ -49,6 +49,19 @@ TIER_QUESTIONS = {
 }
 
 
+#: What passing each tier shows, for somebody who has never heard of tiers.
+IN_PLAIN_WORDS = {1: "it looks better", 2: "it was checked and does what it says, without being used", 3: "it worked once in real use", 4: "it held up in many different cases",
+                  5: "it held up across the whole range of cases"}
+
+
+def in_plain_words(tier) -> str:
+    """What is shown once a tier is passed, in plain words; the value itself when it is no tier."""
+    try:
+        return IN_PLAIN_WORDS.get(min(number(tier), 5), str(tier))
+    except ValueError:
+        return str(tier)
+
+
 def label(tier: Optional[int]) -> str:
     """``"Final"`` for the final tier, else the number (blank for no tier). The written cell value stays lowercase
     (``tier=final``, ``FINAL_TIER``); this is the display form."""

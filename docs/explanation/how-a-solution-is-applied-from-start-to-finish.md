@@ -2,6 +2,122 @@
 
 Whatever an intent owner or an actor (proposed: end user) needs to do on an intent, it should be one call to the next solution to apply, shown as a form with its question, inputs, parameters and context. This page shows that flow at the level of solutions, and, nested in it, the flow for writing specifications. The detail with the code references and the proposals is in [the AI companion](../reference/how-a-solution-is-applied-ai-detail.md).
 
+## From what somebody says to somebody doing it
+
+A person says what is on their mind, in any order and as much as they like. Everything it answers is filled in at once, they see all of it together, and the next thing that happens is that somebody does something.
+
+| Step | What goes in | What comes out | Who |
+|---|---|---|---|
+| Say what is on your mind | Anything: what gets in the way, how it would be, what you might do | Your words, kept as they are | The intent's owner, and nobody else |
+| Fill in what it says | Those words, everything that is open, the solutions there are | Name, vision, problem, ideal, what to do with its values, how, who does it, how to tell that it works, each with where it comes from | Anyone |
+| Confirm, change or add | All of that, shown together | One reply, however short or long | The intent's owner, and nobody else |
+| Take the reply apart | The reply, everything that is open or drafted | Every change it means, written in one go; a contradiction is shown with both answers | Anyone |
+| Carry it out | The line, its values, how, the usage notes, and the inputs, which are explained and given each time | Whether it worked, and what happened | The solution's operator |
+| Look at what didn't work | What happened | Another value, another way, or something to know next time | Anyone; the owner, when what they chose would change |
+
+ESOI says what each step takes and gives, and which need the person's own meaning. It doesn't say who works out the others: an application, an assistant, a program or a person. A project says it for itself with the [operator](../reference/operator.md) field, for one use of a solution too.
+
+**Where an answer comes from decides what happens to it.**
+
+| | Means | Then |
+|---|---|---|
+| Stated | They would say "yes, that is what I said" | Used, and not asked again |
+| Implied | Worked out from their words | Shown with those words until they say something about it |
+| Suggested | Nothing they said is behind it | Shown as a suggestion |
+
+How sure they are is kept where their words show it, and shown beneath what they said with those words: `Certainty: Just an idea so far ("maybe")`. "B is definite" changes it (`esoi answer --certainty B=Decided`). What is only an idea comes after what is sure, and is handed over as something to try out. A draft has no certainty until they have seen it. "I don't know" is an answer too: the same isn't asked again, and options are suggested. What they said nothing about in their reply is neither kept nor cut, and comes back once, later.
+
+**Every item says the exact field it fills.** A line that is shown has its field behind it, such as `[Solution: Parameters, wind down]`, by the name the template gives it. In the data (`--json`) an item is `label`, `value`, `field` (`type`, `id`, `field`, `part`), `applied_as`, `origin`, `words` and `certainty`; where it fills more than one field, `also_fills` names the others. The one item without a field is how something went: it says which metric it is a `result_of`.
+
+**How the screen is read.** What they said comes first and needs no yes. What was worked out or suggested follows, counted, each as a question with its answer, and `From:` with their words where it was worked out from them. Without a `From:` it is a suggestion. A parameter is asked in the words behind its name, so write them as a question to the person: `length (How long will it take?)`. A measure of success names a parameter in braces, `Nights a week asleep by {asleep_by}`, and is read with this use's value. Something they said in two ways comes before everything else, with both sayings. Lines of what to do have a letter and answers a number, which stay the same, so that a reply can be "7: as long as it takes, drop B". A person at a terminal sees it styled and wrapped to the window (`NO_COLOR` turns that off); a file, a pipe and an AI agent get the same words as plain text.
+
+**Who is prompted, and when.** The owner: at the start, once for everything understood, and again only for what is still open, contradicts what they said, or would change what they chose. The operator: when a line is ready, with what to know this time. A required operator is waited for. An automation does it by itself, and nobody is asked; until it runs, whoever sets it up is the operator. Without an operator, anyone can do it.
+
+### An example
+
+Somebody says: "I'm wiped after work, mostly because I'm on my phone till 1. I'd love to be asleep by 11 on work nights, and maybe walk a bit before I get home." They are shown:
+
+```
+WHAT YOU TOLD ME
+
+  What gets in the way?   I'm on my phone till 1, so I'm wiped after work [Problem: Description]
+  What will you do?       A. Asleep by 11 on work nights [Solution: Application Answer]
+                             Certainty: Leaning ("I'd love to") [Solution: Certainty]
+                          B. Walk a bit before I get home [Solution: Application Answer]
+                             Certainty: Just an idea so far ("maybe") [Solution: Certainty]
+
+PLEASE CHECK THESE 7 ANSWERS
+
+About your goal overall
+
+  1  What should we call this? [Intent: Name]
+     Answer: Energy after work
+
+  2  What is it like once this goes well? [Intent: Vision Statement]
+     Answer: I come home with energy left for the evening
+     From:   "I'm wiped after work"
+
+  3  What would you notice? [Ideal: State Description]
+     Answer: I wake up rested on work days
+     From:   "I'd love to be asleep by 11 on work nights"
+
+About A: Asleep by 11 on work nights
+
+  4  How will you wind down? [Solution: Parameters, wind down]
+     Answer: Phone out of the bedroom at 10:30 pm
+     From:   "I'm on my phone till 1"
+
+  5  What is one way to do it? [Implementation: Description]
+     Answer: Leave the phone charging in the kitchen
+
+  6  How will you tell that it works? [Solution: Measures of Success]
+     Answer: Nights a week asleep by 11 pm
+     From:   "asleep by 11 on work nights"
+
+About B: Walk a bit before I get home
+
+  7  How long will it take? [Solution: Parameters, length]
+     Answer: 15 minutes
+
+Reply in your own words, for example: "All good", or "7: your own answer, drop B".
+```
+
+They answer "All good", and whoever does it is handed:
+
+```
+TO DO NOW
+
+  What to do            Asleep by 11 on work nights [Solution: Application Answer]
+  Who does it           Anyone [Solution: Operator]
+  Solution it applies   Keep a set bedtime [Solution: Name]
+  Wind down             Phone out of the bedroom at 10:30 pm [Solution: Parameters, wind down]
+  How to do it          Leave the phone charging in the kitchen [Implementation: Description]
+  Find out this time    Whether anything makes tonight different [Solution: Inputs, tonight]
+
+AFTERWARDS, SAY HOW IT WENT
+
+  How to tell that it works   Nights a week asleep by 11 pm [Solution: Measures of Success]
+
+ALSO WAITING
+
+  Ready to be tried out   Walk a bit before I get home [Solution: Application Answer]
+```
+
+It didn't: "Phone was in the kitchen but I got it at one." What follows is kept with the solution, a new way to do it and something to know next time, and the new way comes first the next time. When the same solution is applied in another intent, the way that worked and what was learned come along. What is true for one use only (`"field": "here"`) stays with it, and what must never happen (`"field": "never"`) is shown to whoever does it, each time. A person who works alone, with nobody to read their words, is asked one short question at a time instead, and answers what is shown by its number: `esoi answer --answer 7="As long as it takes" --cut B --keep all --apply`.
+
+### The call
+
+`esoi answer INTENT` prints what is understood and open, with the form of an answer; `--json` gives it as data. `esoi answer INTENT --from FILE --apply` takes the answers back, from any caller. All of it is checked first, and written together or not at all. The words an answer came from have to be found in what the person said.
+
+```json
+{"said": "7: as long as it takes. No kitchen, and my phone keeps me up. The rest is good.", "keep": "all", "cut": [5],
+ "answers": [{"about": 7, "answer": "As long as it takes", "origin": "stated", "words": "as long as it takes"},
+             {"about": "problem", "answer": "My phone keeps me up", "origin": "stated", "words": "my phone keeps me up"},
+             {"about": "way", "for": "A", "answer": "Lend the phone out overnight", "origin": "suggested"}]}
+```
+
+What a person said is kept in `esoi/interactions/`, which version control leaves out unless its `.gitignore` is emptied. How each try went is kept with the project's other results.
+
 ## Roles
 
 ESOI does not prescribe AI or human. Terms used here:

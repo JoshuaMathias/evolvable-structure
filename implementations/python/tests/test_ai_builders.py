@@ -65,11 +65,11 @@ def test_the_first_new_solution_of_a_project_leaves_nothing_wrong(cli, tmp_path)
     (tmp_path / "esoi.toml").write_text((tmp_path / "esoi.toml").read_text() + 'package = "mine"\n')
     cli("intent", "add", "Mail", "--vision", "Mail is sorted", "--apply")
     (tmp_path / "esoi/metrics.csv").write_text("")   # an empty file holds no metric yet
-    assert cli("check").splitlines()[-1].startswith("structure check: ok")
+    assert cli("check").splitlines()[-1].startswith("Structure check: ok")
     cli("new", "solution", "sort-mail", "--apply")
     cli("new", "solution", "file-post", "File the post.", "--apply")
     cli("check", "--write-docs")
-    assert cli("check").splitlines()[-1].startswith("structure check: ok")
+    assert cli("check").splitlines()[-1].startswith("Structure check: ok")
     found = config.load(tmp_path)
     assert [r["solution_id"] for r in read_csv(tmp_path / "esoi/implementations.csv")] == ["sort-mail", "file-post"]
     assert {r["layer"] for r in read_csv(tmp_path / "esoi/components.csv")} <= found.component_layers
@@ -82,7 +82,7 @@ def test_a_new_solution_of_an_intent_below_belongs_to_the_components_there_are(c
     cli("intent", "add", "Keep fit", "--vision", "I am fit", "--apply")
     cli("new", "solution", "walk-daily", "--intent", "keep-fit", "--apply")
     cli("check", "--write-docs")
-    assert cli("check").splitlines()[-1].startswith("structure check: ok")
+    assert cli("check").splitlines()[-1].startswith("Structure check: ok")
     assert not (tmp_path / "esoi/keep-fit/components.csv").exists()
     assert "walk-daily" in next(r for r in read_csv(tmp_path / "esoi/components.csv") if r["component_id"] == "package")["solutions"]
 
@@ -170,4 +170,4 @@ def test_init_says_how_the_example_is_set_aside_and_that_is_all_it_takes(cli, tm
     assert 'esoi retire greet-a-person --why "only the example" --apply' in said
     cli("retire", "greet-a-person", "--why", "only the example", "--apply")
     cli("check", "--write-docs")
-    assert cli("check").splitlines()[-1].startswith("structure check: ok")
+    assert cli("check").splitlines()[-1].startswith("Structure check: ok")

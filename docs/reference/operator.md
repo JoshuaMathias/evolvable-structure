@@ -28,6 +28,8 @@ operator_types = ["guild"]
 esoi specs set plan-the-week operator "Ana (human)"
 ```
 
+An intent that applies a solution can name its own operator for that use, in the `operator` column of its `applied_solutions.csv` (or with `esoi answer`). It holds in place of the solution's.
+
 It is shown on the solution's page, by `esoi spec show ID --tier 2`, and by `esoi next`, with the command that shows what the operator should know first
 ([one solution's prompt](../how-to/give-each-solution-its-own-consideration.md)). For a program, `next_focus` gives it as the `operator` of each candidate.
 

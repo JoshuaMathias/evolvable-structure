@@ -58,7 +58,7 @@
 
 ### define-intent
 
-<!-- esoi-base: name=3ebda020 approach=a23c0ebe purpose=75c41869 description=b39e72ca out_of_scope=bf310aa1 measures_of_success=4c127133 milestones=b5d018b8 limitations=8958c925 knowledge=5896dce3 parameters=57c0748c inputs=ebfdd014 outputs=bd44d81c effects=0f3e2f97 usage_notes=520bfaec application_question=84738910 problem_ids=f03524ae ideal_ids=2de8f34e metric_ids=03022591 implementations=91132d71 selected=17a8786c parent_problem_ids=ec698463 parent_ideal_ids=c97a8476 authoritative_metric_id=03022591 milestones_sentence=9f396194 -->
+<!-- esoi-base: name=3ebda020 approach=a23c0ebe purpose=75c41869 description=b39e72ca out_of_scope=bf310aa1 measures_of_success=4c127133 milestones=b5d018b8 limitations=8958c925 knowledge=5896dce3 parameters=57c0748c inputs=ebfdd014 outputs=bd44d81c effects=79c0eed9 usage_notes=520bfaec application_question=84738910 problem_ids=f03524ae ideal_ids=2de8f34e metric_ids=03022591 implementations=91132d71 selected=17a8786c parent_problem_ids=ec698463 parent_ideal_ids=c97a8476 authoritative_metric_id=03022591 milestones_sentence=9f396194 -->
 
 > Chosen now: [Draft from the Owner's Words, with Questions](#define-intentdraft-and-ask) (it is the one selected).
 
@@ -96,7 +96,7 @@
 
 **Outputs:** intent (the intent's name and its present-tense vision statement), served (for each kind of person or system served: why they would use it, what makes them different, how serving them changes the work and what may make it hard for them), timeframe (the next milestone and its date), index_match (an intent in the index that already covers the work, if there is one)
 
-**Effects:** Asks the owner to confirm the name, vision, who it serves and timeframe, one at a time, at the level of the intent before any size, date or budget.
+**Effects:** Asks the owner to confirm the name, vision, who it serves and timeframe, shown together, at the level of the intent before any size, date or budget.
 
 **Usage notes:** Draft first and ask second, and offer inventive restructurings of the work as options and not only cuts. Ask of the work each time: what is it for, and who is it for?
 
@@ -133,18 +133,19 @@
 
 ### define-intent:draft-and-ask
 
-<!-- esoi-base: name=b24ae8c0 description=6290c531 advantages=9793a437 disadvantages=64d68538 artifacts=96115d01 solution_id=f55184a4 uses_solution_ids=5048992d -->
+<!-- esoi-base: name=b24ae8c0 description=9e90a5f3 advantages=887fb6aa disadvantages=64d68538 artifacts=94b9388f solution_id=f55184a4 uses_solution_ids=5048992d -->
 
 **Name:** Draft from the Owner's Words, with Questions
 
-**Description:** The AI drafts each field from the owner's words, checks the index for an existing intent, and asks the owner to confirm or change one field at a time at the level of the intent.
+**Description:** Each field is drafted from the owner's words, together with everything else those words answer, and the index is checked for an existing intent. The owner sees all of it at once, with the words each part came from, and confirms or changes it in one reply. Saying what is on their mind and confirming have a required operator, the intent's owner (human); the drafting can be worked out by anyone. Without anyone to read their words, a person is asked one field at a time.
 
-**Advantages:** Because the AI drafts, the owner reacts to a draft and does not face a blank page. Because the owner confirms each field, the intent stays the owner's.
+**Advantages:** Because a draft is there, the owner reacts to a draft and does not face a blank page. Because the owner confirms each field, the intent stays the owner's.
 
 **Disadvantages:** The owner's answers decide the quality, and a draft can anchor an owner who would have said something better from a blank page.
 
-**Artifacts:**
-- Applied by hand or by an AI from the section of the skill's steps named Define the intent
+**Artifacts [human]:**
+- Applied from the section of the skill's steps named Define the intent
+- `esoi answer` takes and shows it all at once
 
 **Solution id:** [define-intent](#define-intent) (Define the intent)
 

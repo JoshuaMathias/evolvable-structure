@@ -238,7 +238,7 @@ def test_generated_docs_must_be_current(cfg):
 
 def test_run_cli_prints_the_verdict_and_returns_the_exit_code(cfg):
     lines = []
-    assert check.run_cli(cfg, False, False, lines.append) == 0 and lines[-1] == "structure check: ok"
+    assert check.run_cli(cfg, False, False, lines.append) == 0 and lines[-1] == "Structure check: ok"
     (cfg.root / "stray.py").write_text('"""x."""\n')
     assert check.run_cli(cfg, False, False, lines.append) == 1 and "FAIL" in lines[-1]
 

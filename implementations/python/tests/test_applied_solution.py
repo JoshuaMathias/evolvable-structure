@@ -92,7 +92,7 @@ def test_a_measure_row_serves_one_solution_and_a_metric_may_name_it():
 
 
 def test_the_answer_takes_the_shape_of_a_use_record_and_certainty_is_on_the_named_scale():
-    assert any("no certainty" in p for p in check_row(by="person", application_answer="x").problems)
+    assert not check_row(by="person", application_answer="x").problems      # how sure they are is optional
     assert any("not a level" in p for p in check_row(by="person", certainty=0.6).problems)
     assert any("AI draft" in p for p in check_row(by="ai draft", certainty=0.5).problems)
     assert check_row(by="ai draft", application_answer="x").ok and check_row(by="person", certainty="Leaning", application_answer="x").ok
