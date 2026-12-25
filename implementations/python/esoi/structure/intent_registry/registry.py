@@ -33,7 +33,8 @@ class Registry:
     waivers: List[Dict[str, str]] = field(default_factory=list)
     principles: List[Dict[str, str]] = field(default_factory=list)
     missing: List[Tuple[str, str]] = field(default_factory=list)   # (file, column) the rules read that a file lacks
-    specifications: List[Dict[str, str]] = field(default_factory=list)   # solutions with no metric command (derived)
+    specifications: List[Dict[str, str]] = field(default_factory=list)   # solutions with no metric command (derived), and retired ones
+    retired: frozenset = frozenset()   # ids of the solutions that were set aside (`esoi retire`): still read, and nothing measures, ranks or selects them
     solution_order: List[str] = field(default_factory=list)   # every solution id in tree order
     legacy_metric_text: List[str] = field(default_factory=list)   # ids of metrics whose own row still holds name/purpose/limitations (``measuring``)
     applied: List[Dict[str, str]] = field(default_factory=list)   # the applied solutions of every intent (``applied_solutions.csv``, ``esoi.structure.library_adoption.applied``)
@@ -121,7 +122,8 @@ def load(config: Config) -> Registry:
     run measures it yet (its selected implementation builds on other solutions through ``uses_solution_ids`` or is a
     document). That is derived from the missing command, never declared. It is kept in ``specifications`` and out of
     ``solutions``, so the rules that demand a metric command, a component and a recorded run apply to the solutions
-    that have them."""
+    that have them. A retired solution is kept there too, so what was set aside is no longer ranked, promoted or asked for a result."""
+    from esoi.understanding.solution_consideration.knowledge import archived_ids, rows as knowledge_rows   # read here: it reads specifications with this package
     metrics = read_rows(config, "metrics.csv")
     missing: List[Tuple[str, str]] = []
     rows = join_metrics(fill_columns("solutions.csv", read_rows(config, "solutions.csv"), missing), metrics)
@@ -134,11 +136,13 @@ def load(config: Config) -> Registry:
     every = rows
     from esoi.structure.intent_registry import measuring
     legacy = measuring.resolve(metrics, every, adopted_row(config))   # name, purpose and limitations come from the measuring solution when one is named
-    measured = [r for r in every if is_command(r.get("metric_command", ""), config.metric_command)]
+    retired = frozenset(archived_ids(config, knowledge_rows(config))) & {r.get("solution_id", "") for r in every}
+    measured = [r for r in every if is_command(r.get("metric_command", ""), config.metric_command) and r.get("solution_id") not in retired]
     return Registry(
         components=fill_columns("components.csv", read_rows(config, "components.csv"), missing),
         solutions=measured,
-        specifications=[r for r in every if not is_command(r.get("metric_command", ""), config.metric_command)],
+        specifications=[r for r in every if r.get("solution_id") in retired or not is_command(r.get("metric_command", ""), config.metric_command)],
+        retired=retired,
         solution_order=[r.get("solution_id", "") for r in every],
         adopted=adopted,
         legacy_metric_text=legacy,

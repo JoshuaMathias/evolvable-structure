@@ -184,11 +184,12 @@ def milestone_step(entry: Dict[str, Any], subject: str) -> Step:
     """A milestone and the next measurement toward it."""
     act = entry["act"]
     aim = (entry.get("sentence") or "no words yet").rstrip(".")
-    command = {"migrate": "esoi milestones migrate --apply", "mark-met": f"esoi next --met {entry.get('id') or 'MILESTONE_ID'} YYYY-MM-DD"}.get(act.get("kind"), "") or act.get("command") or f"esoi next {subject} --all".replace("  ", " ")
+    command = {"migrate": "esoi milestones migrate --apply", "mark-met": f"esoi next --met {entry.get('id') or 'MILESTONE_ID'} YYYY-MM-DD"}.get(act.get("kind"), "") or act.get("command") or f"esoi next {entry.get('id') or f'{subject} --all'}".replace("  ", " ")
     todo = {"migrate": "give its milestones ids, so progress can be kept", "mark-met": "note that it is reached", "translate": "say what would measure it",
             "run": f"measure {act.get('implementation') or 'it'}", "rate": "rate how likely it is to work"}.get(act.get("kind"), "see how to measure it")
     left = int(entry.get("total") or 0) - int(entry.get("position") or 0)
-    return Step(f"{entry.get('solution_name') or entry.get('solution_id')}, aim: {aim}. Now: {todo}.", command, f"{amount(left, 'more aim')} of the same solution" if left > 0 else "")
+    by = f" (by {entry['target_text']})" if entry.get("target_text") else ""
+    return Step(f"{entry.get('solution_name') or entry.get('solution_id')}, the next milestone: {aim}{by}. Now: {todo}.", command, f"{amount(left, 'more aim')} of the same solution" if left > 0 else "")
 
 
 def act_step(act: Dict[str, Any], subject: str, begun: bool) -> Step:
@@ -255,7 +256,7 @@ PLAIN_COMMANDS = {"fix-S8": "esoi check --write-docs"}
 
 
 def everything(result: Dict[str, Any], subject: str, begun: bool) -> List[str]:
-    """``--all`` in plain words, for a project that people carry out: the step, the other choices, the next aim of each solution, and what else can be done, each with its command."""
+    """``--all`` in plain words, for a project that people carry out: the step, the other choices, the next milestone of each solution, and what else can be done, each with its command."""
     step = step_of(result, subject, begun)
     act = result.get("act") or {}
     says = sentence(act["text"]) if act.get("kind") in ("owners-disagree", "owner-unavailable", "review-after-change", "waiting-for-person") and act.get("text") else step.says
@@ -263,8 +264,8 @@ def everything(result: Dict[str, Any], subject: str, begun: bool) -> List[str]:
     for choice in act.get("choices", []):
         if isinstance(choice, dict) and choice.get("command") and choice["command"] != step.command:
             out += [f"Or: {choice.get('label') or choice.get('text') or choice.get('name') or choice.get('id')}", f"  {choice['command']}"]
-    aims = [milestone_step(e, subject) for e in result.get("next") or [] if isinstance(e, dict) and e.get("act")]
-    for aim in (a for a in aims if a.command != step.command):
+    aims = [milestone_step(e, subject) for e in [*(result.get("next") or []), result.get("milestone")] if isinstance(e, dict) and e.get("act")]
+    for aim in (a for a in aims if a.says != step.says):
         out += [aim.says, f"  {aim.command}"]
     also = [i for i in result.get("also") or [] if act.get("kind") != "owners-disagree" or i["id"] not in ("field-conflict", "owner-conflict", "way-conflict")]   # said above already
     for item in also:

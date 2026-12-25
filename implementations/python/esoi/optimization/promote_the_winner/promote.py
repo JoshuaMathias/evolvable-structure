@@ -41,7 +41,7 @@ from esoi.optimization.leaderboard.interface import held_out_parts, rival_pairin
 from esoi.structure.intent_registry import intents
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.specify_from_code.declarations import intent_folder
-from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import stale_reason
+from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import NOT_COMPARABLE, stale_reason
 from esoi.structure.intent_registry.registry import Registry
 from esoi.runtime.implementation_selection.select import load_table
 from esoi.structure.intent_registry.rowedit import edit_row
@@ -74,6 +74,7 @@ class Proposal:
     name: str = ""                   # the winning implementation's name in the specifications
     decide: str = ""                 # the command by which a person decides, when only a person may: ``--apply`` then writes nothing
     showed: str = ""   # what each alternative showed, when results noted by hand can propose none
+    offer: str = ""   # how a rating of structure could settle a near tie
     shown: List[str] = field(default_factory=list)   # the results noted by hand that it rests on, as lines to print
 
 
@@ -241,6 +242,7 @@ class Choice:
     claim_policy: switching_policy.Policy
     fraction: float
     why: str = ""   # the lead requirement's phrase when the cascade's stage declares one
+    offer: str = ""   # how a rating of structure could settle it, when the lead is a near tie
 
 
 def pick_rows(arms: Dict[str, List[Row]], per_case: Dict, fraction: float) -> Dict[str, List[Row]]:
@@ -262,7 +264,7 @@ def cascade_choice(subject: Subject, via: tuple, pick_policy: switching_policy.P
         shown = rival_decisions.decisions({current: pair[0], winner: pair[1]}, current, subject.config.evaluation, None, subject.per_case, pick_policy)
         if not any(d.outcome == "rival" and d.switch for d in shown):
             return None
-    return Choice(winner, pair, True, claim_policy, claim_policy.holdout, decision.why)
+    return Choice(winner, pair, True, claim_policy, claim_policy.holdout, decision.why, structure_tie.what_to_rate(decision))
 
 
 def pick_winner(subject: Subject, claim_policy: switching_policy.Policy) -> Optional[Choice]:
@@ -307,6 +309,9 @@ def block_reason(subject: Subject, choice: Choice, own: Row, rival: Row) -> str:
 
 def measure_again(subject: Subject, winner: str) -> str:
     """What to do when a result of the two doesn't count yet, with the commands to paste."""
+    config, sid = subject.config, subject.solution["solution_id"]
+    if not (config.root / config.evaluation_dir / subject.component / "score.py").is_file():   # nothing to run: somebody wrote the results in
+        return f"These results were written in by hand, without a scorer. Next: `esoi attest {sid} WAY --result PASSED/TOTAL --each-separate` for each way, and then a person chooses"
     runs = " and ".join(f"`esoi run {subject.component} --impl {impl} --record`" for impl in (subject.current, winner) if impl)
     return f"Next: commit the code, then {runs}, then `esoi select --promote {subject.solution['solution_id']}`"
 
@@ -369,7 +374,13 @@ def judge_choice(subject: Subject, choice: Choice) -> Proposal:
     solution, current, today = subject.solution, subject.current, subject.today
     sid, winner, fraction = solution["solution_id"], choice.winner, choice.fraction
     proposal = Proposal(sid, "blocked", current, winner)
-    if choice.pair is None:
+    if choice.pair is None:   # the cascade named the winner without the current one: its result is out of date, or the two never ran on the same cases
+        recorded = {impl: subject.arms[impl][-1] for impl in (current, winner) if subject.arms.get(impl)}
+        old = "; ".join(f"{impl}: {why}" for impl, row in recorded.items() if (why := subject.stale_reason(row)))
+        if old:
+            return Proposal(sid, "held", current, "", f"{current} stays: a result does not count any more ({old}), so the two can't be compared. {measure_again(subject, winner)}")
+        if len(recorded) == 2 and (apart := rival_pairing.scored_apart(recorded[current], recorded[winner])):
+            return Proposal(sid, "held", current, "", f"{current} stays: {apart}. {measure_again(subject, winner)}")
         proposal.reason = "no run of the two on the same cases and sample"
         return proposal
     own, rival = choice.pair
@@ -387,6 +398,7 @@ def judge_choice(subject: Subject, choice: Choice) -> Proposal:
     own, rival, reason = claim_evidence(subject, choice, own, rival, chosen_on)
     reason = "; ".join(x for x in (reason, choice.why) if x)
     proposal.selected_by = (cascade_evidence if choice.via_cascade else evidence)(own, rival, current, winner, today, reason)
+    proposal.offer = choice.offer
     return left_by_changed_cases(subject, finish_switch(proposal, solution, selected), rival)
 
 
@@ -461,22 +473,23 @@ def held_by_a_person(config: Config, registry: Registry, solution: Row, proposal
 
 
 def held_back(subject: Subject, policy: switching_policy.Policy) -> Optional[Proposal]:
-    """The implementation that is ahead without being promoted, and why: its results don't count yet (uncommitted or changed code), the lead isn't what the project asks for, or a near
-    tie waits for ratings. None when nothing is ahead."""
+    """The implementation that is ahead without being promoted, and why: its results don't count yet (uncommitted or changed code), the lead isn't what the project asks for, or a
+    rating could settle a near tie. None when there is nothing to say."""
     sid = subject.solution["solution_id"]
     seen = dataclasses.replace(subject, stale=lambda config, component, row, strict: subject.stale(config, component, row, False))   # every result as if its code were committed
     if (choice := pick_winner(seen, policy)) is not None:
         rows = choice.pair or tuple(rs[-1] for impl, rs in subject.arms.items() if impl in (subject.current, choice.winner))
         why = "; ".join(f"{row.get('impl', '')}: {text}" for row in rows if (text := subject.stale_reason(row))) or "the results of the code as it was last committed don't show it"
-        return Proposal(sid, "held", subject.current, choice.winner, f"a result does not count yet ({why}). {measure_again(subject, choice.winner)}")
+        ahead = "" if NOT_COMPARABLE in why else choice.winner   # nobody can tell whether the numbers are of this code, so none is said to be preferred
+        return Proposal(sid, "held", subject.current, ahead, f"a result does not count yet ({why}). {measure_again(subject, choice.winner)}")
     asks_less = dataclasses.replace(policy, alpha=switching_policy.ALPHA, min_cases=0, require_significance=False)
     if (choice := pick_winner(seen, asks_less)) is not None:
         rows = {impl: rs[-1] for impl, rs in subject.arms.items() if rs}
         found = next((d.text for d in rival_decisions.decisions(rows, subject.current, subject.config.evaluation, subject.arms, subject.per_case, policy) if d.rival == choice.winner), "")
         return Proposal(sid, "held", subject.current, choice.winner, f"{found or 'its lead is smaller than the project asks for'}. Next: record both on more cases, or change what `[switching]` in esoi.toml asks for")
     via = stage_standings.solution_choice(subject.config, subject.registry, subject.solution, subject.component, subject.current, subject.arms, seen.stale)
-    waits = structure_tie.what_to_rate(via[2]) if via is not None else ""
-    return Proposal(sid, "held", subject.current, "", waits) if waits else None
+    offer = structure_tie.what_to_rate(via[2]) if via is not None else ""
+    return Proposal(sid, "held", subject.current, "", offer) if offer else None
 
 
 def propose(config: Config, registry: Registry, today: Optional[str] = None,
@@ -493,7 +506,7 @@ def propose(config: Config, registry: Registry, today: Optional[str] = None,
         table = load_table(config.selection_table, config.root) if config.selection_table else {}
     except Exception:
         table = {}
-    for solution in registry.solutions + [r for r in registry.specifications if noted_by_hand.joined(config, r.get("solution_id", ""))]:   # a solution no program measures follows what people noted
+    for solution in registry.solutions + [r for r in registry.specifications if r.get("solution_id") not in registry.retired and noted_by_hand.joined(config, r.get("solution_id", ""))]:   # a solution no program measures follows what people noted
         component, current = arm_selection.selected_arm(config, solution, "", registry)
         if not component or (asked and component != asked) or (asked_solution and solution["solution_id"] != asked_solution):
             continue
@@ -524,7 +537,7 @@ def propose(config: Config, registry: Registry, today: Optional[str] = None,
 
 
 def after_run(config: Config, component: str) -> List[str]:
-    """What the metric of ``component`` says once a run is recorded: a near tie to rate, a promotion to make with its command, or why the one ahead is held back."""
+    """What the metric of ``component`` says once a run is recorded: a near tie that a rating could settle, a promotion to make with its command, or why the one ahead is held back."""
     from esoi.structure.intent_registry import registry as registry_module
     lines = structure_tie.after_run(config, component)
     for p in propose(config, registry_module.load(config), explain=True, component=component):
@@ -658,6 +671,8 @@ def run_cli(config: Config, solution_id: str = "", dry_run: bool = False, apply_
             say(f"  Not promoted: {p.reason}")
             continue
         applied += show_and_apply(config, registry, p, dry_run, apply_proposals, say)
+        if p.offer:
+            say(f"  {p.offer[0].upper()}{p.offer[1:]}")
     if applied:
         loaded = registry_module.load(config)
         tracker.write(config, loaded, say=lambda text: None)

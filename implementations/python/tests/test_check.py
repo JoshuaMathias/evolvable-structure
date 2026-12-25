@@ -1,4 +1,5 @@
 """The check runner, the rules by group, waivers, disabling and plugins."""
+from shared_fixtures.measured_example import under_git
 from esoi.structure.structure_check import check, rules
 from esoi.structure.intent_registry import tables
 
@@ -149,6 +150,7 @@ def test_numbers_in_prose_and_unrecorded_arms(cfg):
 
 
 def test_results_rules_s10_s16_s20(cfg):
+    under_git(cfg.root)
     results = cfg.results_path
     rows, cols = tables.read_csv(results), tables.read_header(results)
     for r in rows:

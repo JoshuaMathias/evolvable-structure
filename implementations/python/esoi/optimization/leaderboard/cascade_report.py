@@ -9,8 +9,9 @@ from esoi.optimization.leaderboard import arm_selection, inherited_gate, results
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import stale_reason
 from esoi.optimization.leaderboard.results_log import Row
 from esoi.optimization.leaderboard.scorer_history import with_scorers
-from esoi.optimization.leaderboard.cascade_stages import Stage, expectation_notes, load_stages
+from esoi.optimization.leaderboard.cascade_stages import Stage, expectation_notes, load_stages, unwatched
 from esoi.optimization.leaderboard.stage_standings import decision_for, next_stage
+from esoi.structure.intent_registry.specs import is_archived
 
 
 def run_command(component: str, impl: str, stage: Stage) -> str:
@@ -101,6 +102,21 @@ def report_next_stages(config, stages, standing, component: str, chosen: str, sa
         say(f"  Next for {impl}: {stages[index].name} ({why}): {run_command(component, impl, stages[index])}{extra}")
 
 
+def rate_ideas(config, loaded, metric: dict, stages, owners: List[str]) -> str:
+    """How to rate the ways of a metric whose stage judges ideas, before any is built; blank when every way is rated or no stage does."""
+    from esoi.optimization.leaderboard import tier_one
+    if not any(s.idea for s in stages):
+        return ""
+    mid = metric.get("metric_id", "")
+    rated = {r.get("impl", "") for r in tier_one.read_ratings(config) if r.get("metric_id") == mid}
+    ways = [name for i in loaded.implementations if i.get("solution_id") in owners and not is_archived(i) and (name := i["implementation_id"].split(":", 1)[-1]) not in rated]
+    if not ways:
+        return ""
+    return (f"  Not rated yet, and it can be done before anything is built: {', '.join(ways)}. The questions: "
+            f"`python3 -c 'from esoi.structure.intent_registry.config import load; import esoi; print(esoi.tier_one_brief(load(\".\"), \"{mid}\", \"{ways[0]}\"))'`; "
+            "docs/how-to/gate-work-by-tier.md says how to keep the answers")
+
+
 def metric_arm(config, loaded, metric: dict, owners: List[str]) -> Tuple[str, str]:
     """``(component, arm)`` a metric measures first, the arm being its owner's selected one when it has one."""
     from esoi.structure.intent_registry import registry as registry_module
@@ -132,6 +148,8 @@ def report_metric(run: CascadeRun, metric: dict, stages, errors, owners: List[st
         say(f"  Problem: {line}")
     for line in expectation_notes(stages):
         say(f"  Note: {line}")
+    if note := unwatched(metric.get("metric_id", ""), metric.get("expiration", "")):
+        say(f"  Note: {note}")
     unbarred = [s.name for s in stages if not s.public and not (s.unrun and not s.idea) and s.gate != "all-pass" and s.min_pass_rate is None]
     if unbarred:
         say(f"  Tiers: {', '.join(unbarred)} state no absolute bar (gate=all-pass or min-pass-rate), so no implementation passes their tier; "
@@ -139,6 +157,8 @@ def report_metric(run: CascadeRun, metric: dict, stages, errors, owners: List[st
     for owner in owners:
         public_lines(config, loaded, owner, run.graded, stages, say)
     component, chosen = metric_arm(config, loaded, metric, owners)
+    if to_rate := rate_ideas(config, loaded, metric, stages, owners):
+        say(to_rate)
     if not stages or not component or component not in history:
         say("  No results yet: every stage is not run" if stages else "  Fix the list to read it")
         return 0

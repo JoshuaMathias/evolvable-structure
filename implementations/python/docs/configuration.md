@@ -1,7 +1,9 @@
 # Configuration reference
 
 One file per repository: `esoi.toml` (top-level keys) or the `[tool.esoi]` table of `pyproject.toml`. Paths are relative to
-the folder that holds it. Every key is optional. An unknown key is an error, so a typo does not pass silently.
+the folder that holds it. Every key is optional. An unknown key is an error that names the nearest known one, in the tables too, so a typo does not pass silently. Tables whose names are your
+own stay open: `prices`, `balance`, `adopts` and the like take any name, and `[remote.options]`, `[hermetic.set]`, `[hygiene.patterns]` and `[evidence.aliases]` any key. A solution or component named in
+`[switching]`, `[selection]` or `[balance]` that isn't there is reported by `esoi check`.
 
 ```toml
 package = "mylib"                      # the importable package the module rules look at ("" turns them off)
@@ -87,11 +89,11 @@ reason = "names a private folder"
 [docs/reference/templates/spec-headers/](../../../docs/reference/templates/spec-headers/). A rule that reads a column a file lacks reports it
 (`no `interface_name` column ...`) and sees it as empty; `interface_name` is only a finding when a Protocol class or a selection table needs it.
 A module may hold several implementations: list them as `path::name` in the solution's `implementations` cell and give each
-specification in `implementations.csv` the same `filepath`; rule S14 accepts a selection-table module that either lists, and the specification
+specification in `implementations.csv` the same file in `artifacts`; rule S14 accepts a selection-table module that either lists, and the specification
 ids need not follow any pattern (the default is `solution:file-stem`, `solution:name` also matches).
 
 A specification file carries only the template's fields, technical columns and fields its owner approved. Technical means an id
-or link (any column ending `_id` or `_ids`), a file path (`filepath`), a command a machine runs (`command`),
+or link (any column ending `_id` or `_ids`), the files it is made of (`artifacts`), a command a machine runs (`command`),
 `interface_name`, `implementations`, `selected`, `sub_intent`, `implements`, or one of the review tracker's own `tracking_*`
 columns; the list is `TECHNICAL_COLUMNS` in `esoi/structure/intent_registry/specs.py`. Any other column is a human-readable or classifying field, and a
 tool or an AI never adds one on its own: rule S26 (R7) reports it with the instruction to propose it to the person who owns
@@ -102,9 +104,8 @@ the specification. They add it to the template in `SKILL.md`, or approve it for 
 solutions = ["promotion"]          # each key is a specification file; each entry a column its owner approved
 ```
 
-For example `promotion` (empty or `automatic`, the default, lets `esoi select --promote` switch the selected implementation when a rival is
-significantly better on the solution's own metric; `proposal` opts out, and a person applies the printed proposal) is such a column, and so is
-`selected_by` (where `select --promote` stores its evidence when the column is approved; otherwise it prints the evidence).
+`promotion` and `selected_by` need no approval. `promotion`: empty or `automatic`, the default, lets `esoi select --promote` switch by [the rule](../../../docs/explanation/choosing-by-metric.md#who-beats-whom-the-highest-result-wins-and-the-verdict-says-how-sure-we-are),
+and `proposal` leaves the switch to a person. `selected_by`: every choice writes who or what made it and why.
 The code under `code_paths` is read (not imported) for
 `@solution`, `@implementation` and `register` declarations (rule S30; `esoi specs sync` writes the missing rows).
 

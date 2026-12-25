@@ -23,7 +23,7 @@ import datetime
 from typing import Dict, List, Mapping, Optional, Tuple
 
 from esoi.terminal_text import amount, plural
-from esoi.structure.intent_registry import intents
+from esoi.structure.intent_registry import days, intents
 from esoi.structure.intent_registry.tables import read_csv
 
 FILE = "experiments.csv"
@@ -126,6 +126,8 @@ def row_problems(row: Mapping[str, str]) -> List[str]:
     start, end = as_date(row.get("starts_on", "")), as_date(row.get("reevaluate_time", ""))
     if start and end and end < start:
         out.append("reevaluate_time is before starts_on")
+    if wrong := days.wrong_day(row):
+        out.append(wrong)
     return out
 
 

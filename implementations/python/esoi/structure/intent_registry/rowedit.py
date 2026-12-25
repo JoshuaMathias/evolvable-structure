@@ -14,7 +14,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
-from esoi.structure.intent_registry import authorship, intents
+from esoi.structure.intent_registry import authorship, days, intents
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.specs import FILES, HUMAN_COLUMN, REVIEW_COLUMN
 from esoi.structure.intent_registry.tables import SEP, ids, read_csv, read_header, write_csv
@@ -58,7 +58,8 @@ def locate(config: Config, ident: str) -> Optional[Located]:
 
 def edit_row(folder: Path, name: str, key: str, ident: str, changes: Dict[str, str]) -> bool:
     """Set ``changes`` on the row of ``folder/name`` whose ``key`` cell is ``ident``; only those cells change. A column the file lacks is
-    added at the end. Returns whether the file was written (nothing is written when every cell already holds the value)."""
+    added at the end. Returns whether the file was written (nothing is written when every cell already holds the value). A day that doesn't exist is a ``ValueError``."""
+    days.check_days(changes)
     path = Path(folder) / name
     header, rows = read_header(path), read_csv(path)
     hit = [row for row in rows if row.get(key) == ident]
@@ -72,6 +73,7 @@ def edit_row(folder: Path, name: str, key: str, ident: str, changes: Dict[str, s
 
 def add_row(folder: Path, name: str, header_if_new: List[str], row: Row, after: Optional[str] = None, key: str = "") -> None:
     """Append ``row`` to ``folder/name`` (created with ``header_if_new`` when absent). With ``after`` (an id under ``key``) the row goes right after that one."""
+    days.check_days(row)
     path = Path(folder) / name
     header, rows = (read_header(path) or list(header_if_new), read_csv(path)) if path.is_file() else (list(header_if_new), [])
     at = next((i + 1 for i, r in enumerate(rows) if after and r.get(key) == after), len(rows))

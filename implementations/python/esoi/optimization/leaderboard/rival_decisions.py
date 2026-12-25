@@ -83,8 +83,8 @@ def case_runs(per_case: Optional[List[Row]], row: Row) -> Optional[Dict[str, str
     return None if single is None else {c: "1" if ok else "0" for c, ok in single.items()}
 
 
-def disagreements(per_case: Optional[List[Row]], own: Row, rival: Row) -> Optional[Tuple[int, int, int, str]]:
-    """``(cases the rival is ahead on, cases the selected arm is ahead on, shared cases, test name)`` from the per-case outcomes of these two
+def case_leads(per_case: Optional[List[Row]], own: Row, rival: Row) -> Optional[Tuple[Dict[str, int], str]]:
+    """``({case id: 1 where the rival did better, -1 where the selected arm did, else 0}, test name)`` from the per-case outcomes of these two
     results, or ``None``. Pass or fail per case uses McNemar's exact test; a balanced-score metric compares the scores of each case with the exact
     sign test (cases with equal scores are left out). Repeated runs of a case are one case: its pass rates over the same number of runs of each arm (the
     newest ones, since one run against several would favour an arm by the number of its runs) are compared, and each case counts once however often it was run."""
@@ -92,16 +92,39 @@ def disagreements(per_case: Optional[List[Row]], own: Row, rival: Row) -> Option
         a, b = case_numbers(per_case, own), case_numbers(per_case, rival)
         if not same_cases(a, b):
             return None
-        return (sum(round(b[c] - a[c], 9) > 0 for c in a), sum(round(b[c] - a[c], 9) < 0 for c in a), len(a), "exact sign test on per-case balanced scores")
+        return {c: (round(b[c] - a[c], 9) > 0) - (round(b[c] - a[c], 9) < 0) for c in a}, "exact sign test on per-case balanced scores"
     a, b = case_runs(per_case, own), case_runs(per_case, rival)
     if not same_cases(a, b):
         return None
-    ahead = behind = most = 0
+    leads, most = {}, 0
     for case in a:
         runs = min(len(a[case]), len(b[case]))
         mine, theirs = a[case][-runs:].count("1"), b[case][-runs:].count("1")
-        ahead, behind, most = ahead + (theirs > mine), behind + (mine > theirs), max(most, runs)
-    return (ahead, behind, len(a), "exact McNemar test" if most < 2 else f"exact sign test on each case's pass rate over {most} runs")
+        leads[case], most = (theirs > mine) - (mine > theirs), max(most, runs)
+    return leads, "exact McNemar test" if most < 2 else f"exact sign test on each case's pass rate over {most} runs"
+
+
+def disagreements(per_case: Optional[List[Row]], own: Row, rival: Row) -> Optional[Tuple[int, int, int, str]]:
+    """``(cases the rival is ahead on, cases the selected arm is ahead on, shared cases, test name)``, or ``None`` when ``case_leads`` has none."""
+    found = case_leads(per_case, own, rival)
+    if found is None:
+        return None
+    leads = list(found[0].values())
+    return leads.count(1), leads.count(-1), len(leads), found[1]
+
+
+NAMED_CASES = 6   # how many cases a line names before it counts the rest
+
+
+def where_they_differ(per_case: Optional[List[Row]], own: Row, rival: Row, kept_in: str) -> str:
+    """The cases on which one of the two did better, by id, a few of each; blank when they never differ or the outcomes are not kept."""
+    leads = (case_leads(per_case, own, rival) or ({}, ""))[0]
+    said = []
+    for row, sign in ((own, -1), (rival, 1)):
+        cases = [c for c, lead in leads.items() if lead == sign]
+        if cases:
+            said.append(f"{row['impl']} did better on {', '.join(cases[:NAMED_CASES])}" + (f" and {len(cases) - NAMED_CASES} more" if len(cases) > NAMED_CASES else ""))
+    return "; ".join(said) + (f" (all of them are in {kept_in})" if " more" in "".join(said) else "") if said else ""
 
 
 def scores_unused(per_case: Optional[List[Row]], own: Row, rival: Row) -> str:
@@ -142,7 +165,8 @@ def interval_label(row: Row) -> str:
 
 
 def figures_of(first: Row, second: Row) -> str:
-    """Both results on the metric with the 95% Wilson interval of a pass rate (each case counted once), and their difference."""
+    """Both results on the metric with the 95% Wilson interval of a pass rate (each case counted once), and their difference: the higher one first, so a lead never reads as a loss."""
+    first, second = (second, first) if pass_rate(second) > pass_rate(first) else (first, second)
     def shown(row: Row) -> str:
         return f"{row['impl']} {pass_rate(row):.3g}" + ("" if uses_balanced(row, row) else interval_label(row))
     return f"{shown(first)} against {shown(second)}, difference {pass_rate(first) - pass_rate(second):+.3g}"

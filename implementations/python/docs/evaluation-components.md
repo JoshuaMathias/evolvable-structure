@@ -42,6 +42,9 @@ Open an implementation's docstring with `ABLATION`, `ALTERNATIVE` or `VALIDITY` 
 `ALTERNATIVE = True`) to say it is not the live code. The check requires that every other implementation imports the
 package under test (rule S12), so a number measures what ships.
 
+Open it with `GUESS:` when its answers are typed in, such as what you think each customer would say. The leaderboard and the README then say beside the result that it is a guess
+and not a measurement. Nothing can tell an unmarked one from real code, so the mark is yours to set; it works on a function declared with `@implementation` too.
+
 ## In this repository
 
 Ten components ship in `implementations/python/evaluation/components/`: the structure check, placement and layering, the

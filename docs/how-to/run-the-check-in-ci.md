@@ -51,7 +51,7 @@ esoi affects --tests | xargs -r python -m pytest -q     # the tests your uncommi
 esoi affects --tests --since origin/main | xargs -r python -m pytest -q    # the same for a whole branch
 ```
 
-- `esoi check` always reports every finding. It keeps what a file says under the file's content, and it runs an example of a solution again only when the change can reach it: a function
+- `esoi check` always looks for every finding: it prints what is wrong, counts the advice, and lists all of it with `--findings`. It keeps what a file says under the file's content, and it runs an example of a solution again only when the change can reach it: a function
   the example ran, a file it read, a module it can import, the specifications, the configuration or the installed packages. `esoi check --full` works everything out again, and a
   runner that starts without `.esoi_cache/` does so by itself. Knowing what an example ran takes Python 3.12 or later; before that every example runs after each change.
 - `esoi affects --tests` prints the test files that import a changed file, directly or not, that name a solution whose implementation rests on it, or that name a changed document or table. It runs nothing and reads only what the

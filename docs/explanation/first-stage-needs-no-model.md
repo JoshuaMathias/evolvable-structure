@@ -17,8 +17,8 @@ The skill's expectation for the whole list, in order:
    the meaning of every rating value specified (the stage's `scale`: `default`, a `value,meaning` CSV, or `<value> means <meaning>`
    for each value; each answer is a defined level with a reason, never a bare number). It evaluates ideas before anything is built (`kind=idea` with a `scale`).
 2. **A free metric on the implementation**: a unit test or a syntax check (`real=no`).
-3. **A real single case or end-to-end run** that mocks nothing relevant to the solution's purpose (`sample=sample:1`). A simulated
-   case, such as an AI playing the end user the solution is for, counts as real.
+3. **A real single case or end-to-end run** that mocks nothing relevant to the solution's purpose (`sample=sample:1`).
+   [What counts as real](metrics-must-be-real.md#what-real-means) says when an AI may play the end user.
 4. **Diverse representative cases**, such as 3, 10 and 30.
 5. **The last stage is as objective as possible.**
 
@@ -38,6 +38,13 @@ single real case. `esoi check` prints a note, never an error, when a cascade dep
   someone's head. As the first stage, a person or an AI cannot skip it.
 - **It stops metrics being run for their own sake.** A failing free stage ends the ladder, so nothing is spent on a
   metric that is not ready.
+
+## Rate ideas before anything is built
+
+When only one of several things can be built, compare them as ideas. Give the metric the stage `idea [kind=idea | scale=default]`, and `esoi cascade SOLUTION` names the ideas that nobody has rated, with the command that prints
+the questions. [Gate work by tier](../how-to/gate-work-by-tier.md) says how the answers are kept. A rating is an expectation: it says what to try first, and a result outranks it. On paper,
+[When you can choose only once](../how-to/apply-by-hand.md#when-you-can-choose-only-once) asks the same, and [How to choose what comes first](../how-to/choose-what-comes-first.md) orders a whole list. How well an idea keeps the
+structure easy to change is another question, which [structure fit](../how-to/judge-structure-fit.md) answers.
 
 ## What counts as no model
 
@@ -102,7 +109,7 @@ whoever runs the stage.
 ## When no such stage exists yet
 
 Writing it is the first piece of work, not an optional extra: a scorer validation (the ideal answers must pass) and a
-no-model floor (a naive answer must fail). If that cannot be done yet, record the gap in the metric's `disadvantages`
+no-model floor (a naive answer must fail). If that cannot be done yet, record the gap in the metric's `limitations`
 so it is visible, and treat every paid result as unvalidated until it is closed.
 
 ## What you see

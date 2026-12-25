@@ -20,8 +20,8 @@ FIXES = {
             "esoi specs set METRIC_ID measuring_solution_ids MEASURING_SOLUTION_ID --by person  (or: esoi override-finding S72 METRIC_ID --why TEXT --apply)"),
     "S73": ("a solution in an intent's top list is connected to nothing and no person marked it, so nowhere shows where it fits", "place it beside its code, record who calls it, or mark it as a top solution",
             "esoi specs place --apply  (or: esoi specs set IMPLEMENTATION_ID uses_solution_ids SOLUTION_ID --by person)"),
-    "S7": ("a specification file lacks a column the rules read", "add the missing column to the first line of that file (files made by `esoi intent add` and `esoi specs add` already have them)",
-           "edit the first line of the named CSV file to add the column"),
+    "S7": ("a specification names something that isn't there: a file, a way, or a column", "add what the finding names, or correct the name", "esoi specs set ID FIELD VALUE"),
+    "S34": ("the specifications follow an older version of the forms", "take over the changes the findings name, then record the version", "esoi fields migrate --apply; esoi version --record"),
     "S8": ("a generated page is older than the specifications it is made from",
            "regenerate the pages", "esoi readmes; esoi check --write-docs"),
     "S17": ("the review tracker is older than the specifications it is built from", "rebuild the tracker", "esoi tracker build"),
@@ -46,6 +46,10 @@ FIXES = {
 
 #: The command for one finding of a rule whose findings differ: a pattern of the finding, and the command with what the pattern holds. The first that fits is taken.
 EXACT: Dict[str, List[Tuple[str, str]]] = {
+    "S7": [(r"(\S+): harness command names ([^/\s]+)/([^,\s]+),", "write evaluation/components/{1}/score.py and impls/{2}.py beside it; if people carry {0} out, empty the metric's `command` and note each try with `esoi attest {0} NAME --result pass`"),
+           (r"(\S+): selected ", "esoi specs set {0} selected NAME_OF_ONE_THAT_IS_THERE"), (r"(\S+): implementation path (\S+) does", "write {1}, or correct its row: `esoi specs set IMPLEMENTATION_ID artifacts PATH`"),
+           (r"(\S+): metric script (\S+) does", "write {1}, or name another: `esoi specs set METRIC_ID command COMMAND`"), (r"(\S+\.csv): missing", "add the column to the first line of {0}")],
+    "S34": [(r".*?(run `esoi .*)", "{0}")],
     "S12": [(r"(\S+): neither wraps", 'open {0} and begin its docstring with "ALTERNATIVE: how it differs", or call the project\'s code in it'),
             (r"(\S+): selected ", "esoi specs set {0} selected NAME_OF_THE_LIVE_ONE"),
             (r"(\S+): the measured implementation (\S+) is", "esoi new implementation {0} LIVE --apply  (then call the project's code in the file it writes, and name it in the metric's command in place of {1})")],
@@ -59,8 +63,7 @@ EXACT: Dict[str, List[Tuple[str, str]]] = {
             (r"R3 (\S+): has no metric", 'esoi new metric {0} "WHAT IT MEASURES" --apply'), (r"R3 (\S+): (\w+) names", 'esoi specs set {0} {1} "THE IDS THAT EXIST"')],
     "S30": [(r"\S+: ", "esoi specs sync")],
     "S32": [(r"metrics\.csv (\S+): ", 'esoi specs set {0} cascading_conditionals "whole [sample=full | real=yes | gate=all-pass | tier=1]"')],
-    "S33": [(r"(\S+): selected is \S+, which is", "esoi specs set {0} selected NAME_OF_ANOTHER"), (r"(\S+): .*waits for a rating", "do what the finding says after `Next:`, then `esoi select {0} --promote`"),
-            (r"(\S+): selected is", "esoi select {0} --promote")],
+    "S33": [(r"(\S+): selected is \S+, which is", "esoi specs set {0} selected NAME_OF_ANOTHER"), (r"(\S+): selected is", "esoi select {0} --promote")],
 }
 
 

@@ -1,7 +1,11 @@
 """Shared code that changed: no result turns stale, and it is said with the command that measures again. And an outage during ``run --stale`` is no measurement."""
+import pytest
+
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures import staleness
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import recorded_fingerprint, shared_changes, shared_note, stale_reason
 from test_cannot_compare import built, commit, old_row, row_of, shallow
+from esoi.structure.intent_registry import registry
+from esoi.structure.structure_check import check
 from test_scorer_changes import COMP, project   # noqa: F401  (a fixture)
 
 HELPER = "def greeting():\n    return 'Hello'\n"
@@ -112,3 +116,26 @@ def test_an_outage_during_a_stale_run_is_told_and_is_no_result(project):   # noq
     said = project.plan(run_all=True)
     assert f"{COMP}/live: ERROR, every case raised an error" in said and "looks like an outage" in said and f"{COMP}/live: run and recorded" not in said
     assert project.row()["passed"] == "4"
+
+
+@pytest.mark.parametrize("repeated", [False, True])
+def test_a_lead_on_code_that_cannot_be_compared_recommends_nothing(project, repeated):   # noqa: F811
+    for impl, text in (("live", "Bye"), ("shout", "Hello")):
+        (project.folder / "impls" / f"{impl}.py").write_text(f"def build(meter):\n    return lambda name: '{text}' + name\n")
+    project.score('got.startswith("H")')
+    for impl in ("live", "shout") * (2 if repeated else 1):
+        project.run(impl, "--record", "--fresh")
+    assert "! shout should replace the selected live" in project.board()[1] and "S10" in "".join(check.check(project.config))
+    path = project.config.results_path
+    lines = path.read_text().splitlines()
+    columns = lines[0].split(",")
+    kept = [lines[0]]
+    for line in lines[1:]:
+        cells = line.split(",")
+        if cells[columns.index("impl")] == "shout":
+            cells[columns.index("git_sha")], cells[columns.index("code_fingerprint")] = "abcdef1", ""
+        kept.append(",".join(cells))
+    path.write_text("\n".join(kept) + "\n")
+    code, said = project.board(strict=True)
+    assert code == 1 and "! shout should replace" not in said and "prefers shout" not in said and "beaten by" not in said and "shout scored higher than live, but that decides nothing: shout: it can't be compared" in said
+    assert "S10" not in "".join(check.check(project.config))

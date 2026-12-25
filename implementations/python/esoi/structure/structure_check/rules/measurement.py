@@ -14,6 +14,7 @@ from typing import Dict, List, Tuple
 
 from esoi.optimization.leaderboard import arm_selection, case_identity, declared_choice, results_log, rival_decisions, switching_policy
 from esoi.optimization.leaderboard import stage_standings
+from esoi.optimization.leaderboard.scorer_history import with_scorers
 from esoi.optimization.leaderboard.interface import selection_view, incomparable_rivals, stale_rivals
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import defect_reason, stale_reason, stale_reasons
 from esoi.optimization.when_metrics_are_run.interface import declares_simulated
@@ -24,7 +25,7 @@ from esoi.structure.intent_registry.tables import ids
 from esoi.structure.intent_registry.parsed_source import nodes_of, tree_of
 from esoi.structure.structure_check.rules.base import Context, RuleGroup
 
-ALTERNATIVE_MARKERS = ("ALTERNATIVE", "ABLATION", "VALIDITY")
+ALTERNATIVE_MARKERS = ("ALTERNATIVE", "ABLATION", "VALIDITY", "GUESS")
 # Counts of cases are numbers too: "56 offline cases" drifts the day a case is added.
 NUMBER_IN_PROSE = re.compile(
     r"(?<![\w-])\d+\s*/\s*\d+(?![\w-])|\$\s?\d|\d+(?:\.\d+)?\s*%|\b\d+\s+of\s+\d+\b"
@@ -178,8 +179,9 @@ def check_provenance(ctx: Context) -> List[str]:
 def check_selection(ctx: Context) -> List[str]:
     """S10: a selected implementation has a recorded row and no rival beats it on the metric."""
     bad: List[str] = []
-    config, results = ctx.config, ctx.results
+    config = ctx.config
     per_case = results_log.per_case_rows(config)
+    with_scorers(config, ctx.history)   # numbers of different scorers are never compared
     chosen = switching_policy.policies(config, ctx.registry, per_case)
     for r in ctx.solutions:
         if ctx.harness_arms(r.get("metric_command", "")):
@@ -202,14 +204,17 @@ def rival_problems(ctx: Context, r: Dict[str, str], per_case, chosen) -> List[st
     declared = declared_choice.declared_decision(config, ctx.registry, comp, ctx.history.get(comp, {}), sel, lambda row: stale_reason(config, comp, row, False))
     if declared is not None:   # the metric's stage declares what lead a challenger needs (lead=, tie-break=): that decision, not the plain comparison, says who beats the selected arm
         beaten = [declared.winner] if declared.winner != sel else []
+        if beaten and declared_choice.cannot_tell(config, comp, declared.compared.get(sel), declared.compared.get(declared.winner)):
+            return []   # nobody can tell here whether these numbers are of this code; S20 says so
         if beaten and not ctx.waived("S10", f"{r['solution_id']}:{declared.winner}"):
-            return [f"S10 {r['solution_id']}: {declared.winner} beats the selected {sel} under the metric's lead requirement ({declared.why}); "
+            return [f"S10 {r['solution_id']}: {declared.winner} beats the selected {sel} under the metric's cascade ({declared.why}); "
                     "adopt the winner or add a waiver naming the pending decision"]
         return []
     pick_history, pick_policy = selection_view(pooled, per_case, chosen.get(comp) or switching_policy.Policy())
     if sel not in pick_history:
         return []
-    better = [x["impl"] for x in rival_decisions.challengers({i: rs[-1] for i, rs in pick_history.items()}, sel, config.evaluation, pick_history, per_case, pick_policy)]
+    better = [x["impl"] for x in rival_decisions.challengers({i: rs[-1] for i, rs in pick_history.items()}, sel, config.evaluation, pick_history, per_case, pick_policy)
+              if not declared_choice.cannot_tell(config, comp, pick_history[sel][-1], x)]
     if better and not ctx.waived("S10", f"{r['solution_id']}:{','.join(sorted(better))}"):
         return [f"S10 {r['solution_id']}: {', '.join(better)} beat the selected {sel} in the results log; "
                 "adopt the winner or add a waiver naming the pending decision"]
@@ -278,8 +283,8 @@ def check_evaluation_folders(ctx: Context) -> List[str]:
     config, evaluation = ctx.config, ctx.config.evaluation
     if not evaluation.is_dir():
         return []
-    metric_text = " ".join(r.get("metric_command", "") + " " + r.get("metric", "") for r in ctx.solutions)
-    named = {comp for r in ctx.solutions for comp, _ in ctx.harness_arms(r.get("metric_command", ""))}
+    metric_text = " ".join(r.get("metric_command", "") + " " + r.get("metric", "") for r in ctx.every_solution())   # a retired solution's cases stay until somebody deletes them
+    named = {comp for r in ctx.every_solution() for comp, _ in ctx.harness_arms(r.get("metric_command", ""))}
     return [f"S21 {config.evaluation_dir}/{folder.name}: no solutions.csv metric_command or declared arm names this "
             "folder; make it a solution's metric or delete it"
             for folder in sorted(p for p in evaluation.iterdir() if p.is_dir())

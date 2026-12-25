@@ -38,6 +38,8 @@ Part of [Pragmatic Understanding](../README.md)
 | 1 | `recorded_signals` | 100% (18 of 18 cases) | free |  |
 | 2 | `count_the_items` | 44% (8 of 18 cases) | free |  |
 
+How sure: chance alone would rarely give `recorded_signals` a lead this large.
+
 The one in use is chosen at the deciding stage of the cascade (see the leaderboard), which can differ from the latest run ranked here.
 
 **How it is scored:** **[Measure the share of tries that turned out right](SPECS.md#metric-for-ground-problems-in-context)**. Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.

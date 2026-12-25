@@ -16,7 +16,7 @@ __all__ = ["HygieneError", "StructureChecking", "allowances_from", "assess_path"
 @solution("structure-check", kind="evaluate", entry="check", example=".")
 @runtime_checkable
 class StructureChecking(Protocol):
-    """The problems of a project's specifications and code against the rules, one line each (empty when it passes)."""
+    """What fails in a project's specifications and code against the rules, one line each: empty when ``esoi check`` says ok, which also lists what is only not written yet."""
 
     def check(self, project: str) -> List[str]: ...
 
@@ -26,6 +26,7 @@ class RuleScript:
     """Every built-in and plugin rule over the project's specifications and files (``esoi check``)."""
 
     def check(self, project: str) -> List[str]:
-        from esoi.structure.structure_check import check as check_module
+        from esoi.structure.structure_check import check as check_module, to_write
         from esoi.structure.intent_registry import config as config_module
-        return check_module.check(config_module.load(Path(project)))
+        config = config_module.load(Path(project))
+        return to_write.divided(check_module.check(config), to_write.is_complete(config))[0]

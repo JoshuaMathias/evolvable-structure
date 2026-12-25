@@ -12,7 +12,8 @@ from pathlib import Path
 from typing import Dict, List, Optional
 
 from esoi.terminal_text import amount
-from esoi.optimization.leaderboard import noted_standing, ranking
+from esoi.optimization.leaderboard import noted_standing, ranking, results_log, rival_decisions
+from esoi.optimization.leaderboard.arm_kinds import guesses
 from esoi.structure.intent_registry.registry import Registry, harness_arms
 from esoi.structure.intent_registry.specs import retired_ways
 from esoi.structure.library_adoption import inheritance
@@ -74,6 +75,21 @@ def in_use_from_parent(registry: Registry, solution: Dict[str, str]) -> List[str
     return ["", f"In use: {impl_name(registry, parent, best)}, inherited from {parent} until this solution selects its own. This metric has not measured it for this solution."] if best else []
 
 
+def how_sure(config, component: str, rows: Dict[str, Dict[str, str]]) -> str:
+    """How sure the first place is, for a reader who sees only the page: blank when there is nothing to compare it with."""
+    first = next((r["impl"] for r in ranking.rank(rows)), "")
+    history = results_log.all_results(config.results_path).get(component, {})
+    found = rival_decisions.decisions(rows, first, config.evaluation, history, results_log.per_case_rows(config)) if first else []
+    if not found:
+        return ""
+    level, open_ = [d.rival for d in found if d.outcome == "tie"], [d.rival for d in found if d.outcome != "tie" and not d.significant]
+    if level:
+        return f"How sure: `{first}` and {', '.join(f'`{n}`' for n in level)} are level."
+    if open_:
+        return f"How sure: not yet. The lead of `{first}` over {', '.join(f'`{n}`' for n in open_)} could be chance, and more cases would settle it."
+    return f"How sure: chance alone would rarely give `{first}` a lead this large."
+
+
 def section(registry: Registry, view: View, solution: Dict[str, str], unmeasured: Optional[List[str]] = None, level: str = "###",
             folder: Optional[Path] = None) -> List[str]:
     """The heading, table and metric note of one solution ([] when it has no metric specification at all). A solution with no recorded result is
@@ -97,9 +113,12 @@ def section(registry: Registry, view: View, solution: Dict[str, str], unmeasured
             lines += unmeasured_table(registry, sid, picked)
         if ranked:
             lines += ["| # | Implementation | Result | Cost per pass | In use |", "|---|---|---|---|---|"]
+            typed = guesses(view.config, arms[0][0])
             for row in shown(ranked, picked):
-                lines.append(f"| {ranked.index(row) + 1} | {impl_name(registry, sid, row['impl'])} | {result_cell(row)} | {cost_cell(row)} | "
+                lines.append(f"| {ranked.index(row) + 1} | {impl_name(registry, sid, row['impl'])} | {result_cell(row)}{', a guess typed in' if row['impl'].split('@')[0] in typed else ''} | {cost_cell(row)} | "
                              f"{'selected' if row['impl'].split('@')[0] == picked else ''} |")
+            if sure := how_sure(view.config, arms[0][0], rows):
+                lines += ["", sure]
             if picked and ranked[0]["impl"].split("@")[0] != picked:
                 lines += ["", "The one in use is chosen at the deciding stage of the cascade (see the leaderboard), which can differ from the latest run ranked here."]
             more = len(ranked) - len(shown(ranked, picked))

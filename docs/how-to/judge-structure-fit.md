@@ -56,12 +56,12 @@ Both have to reach 0.75. Belongs decides before Builds. `esoi.named_scale("struc
    ```
    It is one call. Pass `structure_fit.defined_levels_prompt` as `words` for a stricter reading that defines every level for each question: it costs twice the words and refuses more sound changes.
 4. **Act on it.** A refusal names the part to mend. Mend that part and rate again.
-5. **Settle a near tie** with `structure_fit.settle(contenders, in_use, variation)`. The higher result wins, however small its lead. A lower one with better structure wins only when the higher one
+5. **Settle a near tie** with `structure_fit.settle(contenders, in_use, variation)`. A lower one with better structure wins only when the higher one
    is not significantly better and leads by no more than the metric's run-to-run variation (the same implementation run more than once). If variation was never measured, the higher result stays
    and the reason says structure could not be applied. One that has only passed a lower tier becomes the direction of the work, and what is in use stays until the new one passes that tier. The
    rating is never added to a metric's score. You don't have to remember this: when a recorded
-   run, `esoi cascade` or `esoi check` meets a near tie with a rating missing, it prints the `esoi structure-fit` command for each one, and what is in use stays until they are rated. Once they are,
-   the tie is settled without anything more to do.
+   run, `esoi cascade` or `esoi check` meets a near tie with a rating missing, it prints the `esoi structure-fit` command for each one. Until they are rated the higher result is used, and equal results
+   keep what is in use. Once they are, the tie is settled without anything more to do.
 
 ## Keep the rating of an implementation
 

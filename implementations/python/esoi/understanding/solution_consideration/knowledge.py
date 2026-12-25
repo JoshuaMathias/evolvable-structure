@@ -27,7 +27,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
 
 from esoi.terminal_text import amount
-from esoi.structure.intent_registry import intents
+from esoi.structure.intent_registry import days, intents
 from esoi.structure.intent_registry.tables import SEP, ids, read_csv, write_csv
 from esoi.understanding.solution_consideration import investigations
 from esoi.understanding.find_applicable_solution import find_applicable
@@ -266,6 +266,7 @@ def add_all(config, new: Sequence[Mapping[str, Any]]) -> List[Tuple[str, bool]]:
         kind = (item.get("kind") or "best guess").strip().lower()
         if kind not in KINDS + EVENT_KINDS:
             raise ValueError(f"kind must be one of {', '.join(KINDS + EVENT_KINDS)}, not {kind!r}")
+        days.check_days(item)
         checked.append((item, solutions, kind))
     files: Dict[Path, List[Dict[str, str]]] = {}
     seen: Dict[Path, Dict[Any, List[Dict[str, str]]]] = {}   # the rows of each file by what makes two the same
@@ -399,6 +400,8 @@ def problems(config, registry, history, on: Optional[datetime.date] = None) -> L
             out.append((key, f"kind {item['kind']!r} is not one of {', '.join(KINDS + EVENT_KINDS)}"))
         if (row.get("status") or "active").strip().lower() not in STATUSES:
             out.append((key, f"status {row.get('status')!r} is not one of {', '.join(STATUSES)}"))
+        if wrong := days.wrong_day(row):
+            out.append((key, wrong))
         unknown = [s for s in item["solution_ids"] if s not in known]
         if not item["solution_ids"] or unknown:
             out.append((key, f"names no known solution or intent ({', '.join(unknown) or 'none'})"))

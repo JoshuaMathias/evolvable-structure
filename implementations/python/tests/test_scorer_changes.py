@@ -86,8 +86,8 @@ class Project:
 
 
 def forget():
-    """Other tests have a component of the same name, in another folder."""
-    for name in [m for m in sys.modules if m.split(".")[0] == COMP or m.startswith("runs_of_")]:
+    """Other tests have a component and a package of the same names, in another folder."""
+    for name in [m for m in sys.modules if m.split(".")[0] in (COMP, "demo") or m.startswith("runs_of_")]:
         del sys.modules[name]
 
 
@@ -221,3 +221,16 @@ def test_the_run_log_notes_the_scorer(project):
     project.run("live")
     noted = {run_log.stored_row(e).get("scorer") for e in run_log.read(project.config.root / project.config.runs_log) if e["kind"] == "case"}
     assert noted == {scorer_now(project.config, COMP)}
+
+
+def test_repeated_runs_of_two_scorers_never_choose_between_two_implementations(project):
+    """The choice that counts every run of the same code keeps apart what two scorers gave."""
+    (project.folder / "impls" / "shout.py").write_text("def build(meter):\n    return lambda name: 'HELLO, ' + name\n")
+    commit(project.root)
+    for _ in range(2):
+        project.run("live", "--record", "--fresh")
+    project.score('got.isupper() or got == "HELLO, Ada"')
+    for _ in range(2):
+        project.run("shout", "--record", "--fresh")
+    said = project.board()[1]
+    assert "shout is not comparable with live" in said and "! shout should replace" not in said and "prefers shout" not in said and "counting every run" not in said

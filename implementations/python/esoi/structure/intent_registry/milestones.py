@@ -27,7 +27,7 @@ import re
 from dataclasses import dataclass, field, replace
 from typing import Dict, Iterable, List, Mapping, Optional, Tuple
 
-from esoi.structure.intent_registry import edges
+from esoi.structure.intent_registry import days, edges
 from esoi.understanding.readable_specs.spec_fields import STAGE_SEPARATOR, staged_parts
 
 COLUMN = "milestones"
@@ -36,8 +36,6 @@ PARAMETERS = ("metric", "met", "target", "archived")
 PAIR_SEPARATOR = " | "
 KEY = re.compile(r"^[a-z][a-z0-9-]{0,39}$")
 ITEM = re.compile(r"^\s*([a-z][a-z0-9-]*)\s*(?:\[(.*)\])?\s*$", re.S)
-DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
-MOMENT = re.compile(r"^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2})?$")
 METRIC_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.:-]*$")
 TIER = re.compile(r"^(?:[1-9]\d?|final)$")
 FORBIDDEN_IN_VALUE = re.compile(r"[,|>\[\]]")
@@ -125,8 +123,8 @@ def parse_item(position: int, part: str) -> Tuple[Optional[Milestone], List[str]
         else:
             refs.append(ref)
     for name in ("met", "target", "archived"):
-        if name in values and not (MOMENT if name != "archived" else DATE).match(values[name]):
-            problems.append(f"milestone {key}: {name}={values[name][:30]} is not a date (YYYY-MM-DD)" + ("" if name == "archived" else " or a date and minute (YYYY-MM-DDTHH:MM)"))
+        if name in values and not (days.is_moment if name != "archived" else days.is_day)(values[name]):
+            problems.append(f"milestone {key}: {name}={values[name][:30]} is not a date in the calendar (YYYY-MM-DD)" + ("" if name == "archived" else " or a day and minute (YYYY-MM-DDTHH:MM)"))
     return Milestone(key, "", tuple(refs), values.get("met", ""), values.get("target", ""), values.get("archived", "")), problems
 
 

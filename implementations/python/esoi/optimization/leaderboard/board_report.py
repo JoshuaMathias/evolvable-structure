@@ -6,27 +6,32 @@ compared (same ``cases_sha``, ``sample`` and case count); a rival that shares no
 A component with an ``invariant.txt`` is listed apart, with its recorded run, and never ranked."""
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Callable, Dict, List, Optional
 
 from esoi.structure.intent_registry import artifacts
 from esoi.structure.intent_registry.config import Config
-from esoi.structure.intent_registry.registry import Registry
+from esoi.structure.intent_registry.registry import Registry, harness_arms
+from esoi.structure.intent_registry.specs import is_archived
+from esoi.structure.intent_registry.tables import ids
+from esoi.runtime.implementation_selection.variants import base_of
 from esoi.optimization.leaderboard import gate_cases, noted_by_hand, noted_standing
-from esoi.optimization.leaderboard.arm_kinds import arm_kind, invariant_reason
+from esoi.optimization.leaderboard.arm_kinds import arm_kind, guesses, invariant_reason
 from esoi.optimization.leaderboard.held_out_parts import held_out_gap
-from esoi.optimization.leaderboard.declared_choice import declared_decision
+from esoi.optimization.leaderboard.declared_choice import declared_decision, rating_offer
 from esoi.optimization.leaderboard.arm_selection import selected_impls
 from esoi.optimization.leaderboard.case_identity import describe_cases, unverified
 from esoi.optimization.leaderboard.ranking import cost_known, rank, tokens_label
 from esoi.optimization.leaderboard.results_log import Row, Rows, all_results, latest_by_impl, per_case_rows
-from esoi.optimization.leaderboard.rival_decisions import best_guess, challengers, interval_label
+from esoi.optimization.leaderboard.rival_decisions import best_guess, challengers, interval_label, where_they_differ
 from esoi.optimization.leaderboard.rival_pairing import incomparable_rivals, rival_pairs, scored_apart, stale_rivals
 from esoi.optimization.leaderboard.score_drop import dropped
 from esoi.optimization.leaderboard.scorer_history import by_another_scorer, noted, with_scorers
+from esoi.optimization.leaderboard.settings_in_use import balance_unused
 from esoi.optimization.leaderboard.switching_policy import policies
-from esoi.optimization.leaderboard.verdict_labels import solution_verdicts, verdict
+from esoi.optimization.leaderboard.tried_in_order import one_after_the_other
+from esoi.optimization.leaderboard.verdict_labels import cascade_label, declared_rows, held_back, plain_rows, solution_verdicts, verdict
 
 
 def format_rows(rows: Rows, sel: Optional[str], eval_dir: Optional[Path] = None) -> List[str]:
@@ -63,7 +68,7 @@ def unmeasured_candidates(registry: Registry, history: Dict[str, Dict[str, List[
     measured = {impl for impls in history.values() for impl in impls}
     found = [f"  NOT MEASURED  {row.get('solution_id', '')}: {row.get('name') or row.get('implementation_id', '').split(':', 1)[-1]} "
              f"({row.get('implementation_id', '')}) has no arm yet, so no result"
-             for row in registry.implementations if not has_arm_or_result(row, measured)]
+             for row in registry.implementations if row.get("solution_id") not in registry.retired and not is_archived(row) and not has_arm_or_result(row, measured)]
     return (["\nCandidates with no arm yet (recorded, so they are not forgotten; note how one went with `esoi attest SOLUTION NAME --result pass`, "
              "or, if it is code, declare it and run `esoi specs sync`)"] + found) if found else []
 
@@ -89,6 +94,7 @@ class Component:
     history: Dict[str, List[Row]]
     per_case: List[Row]
     policy: object
+    cannot_tell: str = ""   # why a rival's lead recommends nothing: a result whose code can't be compared with the code here
 
 
 def say_attested(report: Report, comp: Component) -> None:
@@ -106,12 +112,41 @@ def say_comparisons(report: Report, comp: Component) -> None:
             report.say(f"  = compared on {describe_cases(own)}: {sel} {own['passed']}/{own['cases']} ({own.get('date', '')}) "
                        f"against {rival['impl']} {rival['passed']}/{rival['cases']} ({rival.get('date', '')})"
                        + (f"; {why}" if (why := scored_apart(rows.get(sel), rows.get(rival["impl"], rival))) else ""))
+        if differ := where_they_differ(comp.per_case, own, rival, report.config.per_case):
+            report.say(f"  Where they differ: {differ}")
+
+
+def command_missing(config: Config, registry, component: str) -> str:
+    """Why the results of a component are not compared although a solution of that name is there: its metric's ``command`` is empty, so nothing says which of them is selected. Blank otherwise."""
+    owner = next((r for r in registry.every_solution() if r.get("solution_id", "").replace("-", "_") == component), None) if registry else None
+    metric = next((m for m in registry.metrics if owner and owner["solution_id"] in ids(m.get("solution_ids", "")) and not (m.get("command") or "").strip()), None) if owner else None
+    if metric is None:
+        return ""
+    name = (owner.get("selected") or "").strip().rpartition(":")[2] or "NAME"
+    return (f"not compared yet, because the `command` of {metric['metric_id']} is empty, so nothing says that these are the results of {owner['solution_id']}. "
+            f"Next: `esoi specs set {metric['metric_id']} command \"esoi run {component} --impl {name}\"`")
+
+
+def carried_out_by_people(config: Config, component: str) -> bool:
+    """Whether the results of a component were written into the table: no program that could score them is there."""
+    return not (config.evaluation / component / "score.py").exists()
 
 
 def say_component(report: Report, comp: Component) -> int:
     """Print one component's verdict, rows, comparisons and flags; returns how many flags count against a strict run."""
     config, say, sel, rows = report.config, report.say, comp.sel, comp.rows
     label, detail = verdict(rows, sel, config.evaluation, comp.history, comp.per_case, comp.policy) if sel else ("UNMEASURED", "no selected implementation: " + best_guess(rows, config.evaluation)[1])
+    if not sel and (unread := command_missing(config, report.registry, comp.name)):
+        detail = unread
+    stale = (lambda row: report.stale(config, comp.name, row, False)) if report.stale else None
+    declared = declared_decision(config, report.registry, comp.name, comp.history, sel, stale) if sel else None
+    if declared is not None and (label == "LOSS") != (declared.winner != sel):   # the cascade's answer is the one that is promoted, so the heading says it too
+        label, detail = cascade_label(declared, sel), f"{declared.why}. The latest run of each alone: {detail.removeprefix('beaten by ')}"
+    if label == "LOSS" and report.stale:
+        found = declared_rows(declared, sel) if declared is not None else plain_rows(rows, sel, config.evaluation, comp.history, comp.per_case, comp.policy)
+        told = held_back(config, comp.name, label, detail, sel, *found)
+        comp = replace(comp, cannot_tell=told[1] if told[0] != label else "")
+        label, detail = told
     from esoi.optimization.leaderboard.selected_implementation import for_component
     official = for_component(config, comp.name)   # the one selection every command names; `sel` stays the arm this verdict compares against
     shown = official["id"] if official and official["id"] else (sel or "none recorded")
@@ -120,12 +155,20 @@ def say_component(report: Report, comp: Component) -> int:
     say(f"Component {comp.name} (selected: {shown}{'; measured as ' + sel if sel and shown != sel else ''}) {label}: {detail}")
     for line in format_rows(rows, sel, config.evaluation):
         say(line)
+    if typed := sorted(guesses(config, comp.name) & {base_of(impl) for impl in rows}):
+        say(f"  {'A guess' if len(typed) == 1 else 'Guesses'}, not {'a measurement' if len(typed) == 1 else 'measurements'}: {', '.join(typed)}. {'Its' if len(typed) == 1 else 'Their'} answers were typed in, so this says what somebody expects, and a real try decides")
+    if unused := balance_unused(config, comp.name, rows):
+        say(f"  {unused}")
     if report.stale and report.attested:
         say_attested(report, comp)
     if not sel:
         return 0
     say_comparisons(report, comp)
-    return say_drop(report, comp) + say_own_age(report, comp) + say_scorers(report, comp) + say_shared(report, comp) + say_flags(report, comp)
+    if carried_out_by_people(config, comp.name) and (order := one_after_the_other({impl: [(r.get("date", ""), r.get("details", "")) for r in found] for impl, found in comp.history.items()})):
+        say(f"  {order}")
+    if not comp.cannot_tell and (offer := rating_offer(config, report.registry, comp.name, comp.history, sel, stale)):
+        say(f"  {offer[0].upper()}{offer[1:]}")
+    return say_drop(report, comp) + say_own_age(report, comp) + say_scorers(report, comp) + say_shared(report, comp) + say_flags(report, comp, declared)
 
 
 def say_drop(report: Report, comp: Component) -> int:
@@ -205,23 +248,26 @@ def cascade_challengers(config: Config, registry, comp: Component, stale) -> tup
     return set(), []
 
 
-def say_flags(report: Report, comp: Component) -> int:
+def say_flags(report: Report, comp: Component, declared=None) -> int:
     """Print the rivals that are not comparable, the challengers and the stale rivals; returns how many count against a strict run."""
     config, say, strict, rows, sel = report.config, report.say, report.strict, comp.rows, comp.sel
     flagged = 0
     for impl, why in incomparable_rivals(rows, sel, config.evaluation, comp.history):
         apart = scored_apart(rows.get(sel), rows[impl])
         flagged += 1 if strict and (not apart or noted(rows[impl]) and noted(rows[sel])) else 0
+        owner = next((r["solution_id"] for r in getattr(report.registry, "solutions", []) if comp.name in [c for c, _ in harness_arms(config, r.get("metric_command", ""))]), "SOLUTION")
         say(f"  ? {impl} is not comparable with {sel}: {why}; " + ("score both with the scorer as it is now" if apart else
-            "re-run both on the same sample (`esoi run --stale` re-runs a rival on the selected arm's sample)"))
-    declared = declared_decision(config, report.registry, comp.name, comp.history, sel, (lambda row: report.stale(config, comp.name, row, False)) if report.stale else None)
-    if declared is not None:   # the metric's stage says what lead a challenger needs: its decision replaces the plain comparison
+            "re-run both on the same sample (`esoi run --stale` re-runs a rival on the selected arm's sample)" if not carried_out_by_people(config, comp.name) else
+            f"if each way was tried with different people, note each group instead: `esoi attest {owner} {impl} --result {rows[impl]['passed']}/{rows[impl]['cases']} --each-separate`, and the same for {sel}"))
+    if comp.cannot_tell:   # a lead nobody can check here recommends nothing; the stale lines say what to do
+        say(f"  ? {comp.cannot_tell[0].upper()}{comp.cannot_tell[1:]}")
+    elif declared is not None:   # the metric's stage says what lead a challenger needs: its decision replaces the plain comparison
         say(f"  Why {declared.winner} stands: {declared.why}" if declared.winner == sel else f"  ! {declared.winner} should replace the selected {sel}: {declared.why}")
         flagged += int(declared.winner != sel)
     waiting = cascade_challengers(config, report.registry, comp, report.stale)   # arms that lead an earlier tier and are not yet measured at the latest
     for line in waiting[1]:
         say(f"  ? {line}")
-    for r in ([] if declared is not None else [r for r in challengers(rows, sel, config.evaluation, comp.history, comp.per_case, comp.policy) if r["impl"] not in waiting[0]]):
+    for r in ([] if declared is not None or comp.cannot_tell else [r for r in challengers(rows, sel, config.evaluation, comp.history, comp.per_case, comp.policy) if r["impl"] not in waiting[0]]):
         flagged += 1
         say(f"  ! {r['impl']} should replace the selected {sel}: decide whether to adopt it "
             "(update the solution's `selected` and the live default together)")
@@ -271,6 +317,10 @@ def board(config: Config, registry: Registry, strict: bool = False, say: Callabl
     only the cases are compared), or a selected implementation dropped by more than chance. ``no_drop`` is ``strict`` and more: any drop counts."""
     strict = strict or no_drop
     history = with_scorers(config, all_results(config.results_path))
+    live = {c for r in registry.solutions for c, _ in harness_arms(config, r.get("metric_command", ""))}
+    aside = {c: r["solution_id"] for r in registry.every_solution() if r.get("solution_id") in registry.retired
+             for c in [noted_by_hand.component_of(r["solution_id"]), *(c for c, _ in harness_arms(config, r.get("metric_command", "")))] if c not in live and c in history}
+    history = {c: impls for c, impls in history.items() if c not in aside}
     results = latest_by_impl(history)
     selected = selected_impls(config, registry.solutions, registry)
     per_case = per_case_rows(config)
@@ -289,7 +339,9 @@ def board(config: Config, registry: Registry, strict: bool = False, say: Callabl
     say_solutions(config, registry, results, history, per_case, say)
     for line in unmeasured_candidates(registry, history):
         say(line)
-    if not results:
+    if aside:
+        say(f"Retired, so not ranked: {', '.join(sorted(set(aside.values())))} (the results stay in {config.results})")
+    if not results and not aside:
         say("No results to rank yet. `esoi next` says what to do first.")
     say_complementary(config, apart, selected, say)
     return 1 if flagged and strict else 0

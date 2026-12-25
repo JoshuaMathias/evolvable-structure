@@ -37,6 +37,8 @@ Part of [ESOI Runtime](../README.md)
 | 1 | `flow_as_data` | 100% (22 of 22 cases) | free |  |
 | 2 | `flow_as_function` | 100% (22 of 22 cases) | free |  |
 
+How sure: `flow_as_data` and `flow_as_function` are level.
+
 The one in use is chosen at the deciding stage of the cascade (see the leaderboard), which can differ from the latest run ranked here.
 
 **How it is scored:** **[Measure the share of tries that turned out right](SPECS.md#metric-for-run-a-solution-flow)**. Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
