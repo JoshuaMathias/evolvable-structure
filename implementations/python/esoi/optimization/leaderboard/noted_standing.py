@@ -16,13 +16,14 @@ import math
 import random
 from dataclasses import dataclass, field, replace
 from itertools import combinations
-from typing import Any, Callable, Dict, List, Optional, Tuple
+from typing import Any, Callable, Dict, List, Optional, Set, Tuple
 
 from esoi.terminal_text import amount
 from esoi.optimization.leaderboard import asked_before_a_number, cascade_stages
 from esoi.optimization.leaderboard.noted_by_hand import (NUMBER, ONLY_THERE, SHARES, Row, Try, answers, bare, component_of, changed_since, counts_in_words, direction_in_words, figure, percent, plain, plainly_pass_or_fail, read_result,
                                                          said_otherwise, says_how_it_went, stands_for, tries, visions_of, was_said, words_of)
 from esoi.optimization.leaderboard.stats import highest_share
+from esoi.structure.intent_registry.specs import retired_ways
 from esoi.structure.intent_registry.tables import ids
 
 EXACT = 200_000      # up to this many ways to share out the results, every one is counted; above it, a fixed sample of them
@@ -338,6 +339,7 @@ class Comparison:
     reasons: List[str]             # what a person weighs before choosing, the gravest first
     there: Dict[str, List[Try]] = field(default_factory=dict)   # lines crossed that rule an alternative out only where it happened
     never: str = ""                # what must not happen to anyone, as a person answered it
+    retired: Set[str] = field(default_factory=set)   # shown with what was noted, and no choice any more
 
     @property
     def main(self) -> Standing:
@@ -363,7 +365,7 @@ class Comparison:
     @property
     def unknown_prevention(self) -> str:
         """What nobody knows after a harm: whether another way would have prevented it."""
-        others = [impl for impl in dict.fromkeys(i for one in self.standings for i in one.held) if impl not in self.crossed and impl not in self.there]
+        others = [impl for impl in dict.fromkeys(i for one in self.standings for i in one.held) if impl not in self.crossed and impl not in self.there and impl not in self.retired]
         if not others or not (self.crossed or self.there):
             return ""
         return f"It is not known whether {' or '.join(others)} would have prevented that. Ask those who were there before you choose {others[0] if len(others) == 1 else 'one of them'}."
@@ -389,7 +391,7 @@ class Comparison:
         width = max((len(i) for i in one.held), default=0)
         turn = -1 if one.direction == "lower" else 1
         for impl in sorted(one.held, key=lambda i: (i in self.crossed, -turn * average([v for t in one.held[i] for v in t.values]), i)):
-            marks = (["crossed a line"] if impl in self.crossed else []) + (["below a floor"] if impl in self.short else [])
+            marks = (["crossed a line"] if impl in self.crossed else []) + (["below a floor"] if impl in self.short else []) + (["retired"] if impl in self.retired else [])
             out.append(f"  {'*' if impl == selected else ' '} {impl:<{width}}  {in_words(one.held[impl], one.unit, one.direction)}" + (f"  [{', '.join(marks)}]" if marks else ""))
             if reasons:
                 out += [f"      {told(t)}" for t in one.held[impl][-SHOWN:]]
@@ -496,11 +498,11 @@ def comparison(config: Any, solution_id: str, loaded: Any = None) -> Optional[Co
     everyone = dict.fromkeys(t.impl for t in noted)
     short = {impl: why for impl in everyone if (why := [w for s in standings if (w := s.falls_short(impl))])}
     main = standings[0]
-    barred = {(impl, t.condition) for impl, found in there.items() for t in found}
+    barred, retired = {(impl, t.condition) for impl, found in there.items() for t in found}, retired_ways(loaded.implementations, solution_id)
 
     def allowed(one: Standing) -> Dict[str, List[Try]]:
         """The results of the alternatives not struck out, without those of a place where one is ruled out."""
-        kept = {impl: [t for t in found if (impl, t.condition) not in barred] for impl, found in one.held.items() if impl not in crossed}
+        kept = {impl: [t for t in found if (impl, t.condition) not in barred] for impl, found in one.held.items() if impl not in crossed and impl not in retired}
         return {impl: found for impl, found in kept.items() if found}
     never, alpha = answers(config, solution_id).get("never", ""), policy_for(config, solution_id).alpha
 
@@ -510,7 +512,7 @@ def comparison(config: Any, solution_id: str, loaded: Any = None) -> Optional[Co
     if main.problem:
         verdict = Verdict("", False, f"not ranked: {main.problem}")
     elif main.held and not left:
-        verdict = Verdict("", False, "no alternative is left to choose: " + "; ".join([f"{i} crossed a line" for i in sorted(crossed) if i in main.held] + [f"{i} {short[i][0]}" for i in sorted(short) if i not in crossed]))
+        verdict = Verdict("", False, "no alternative is left to choose: " + "; ".join([f"{i} was retired" for i in sorted(retired) if i in main.held] + [f"{i} crossed a line" for i in sorted(crossed) if i in main.held] + [f"{i} {short[i][0]}" for i in sorted(short) if i not in crossed]))
     elif len(left) == 1 and len(main.held) > 1:
         verdict = Verdict(next(iter(left)), False, f"{next(iter(left))} is the only one left to choose, so there is nothing to compare it with")
     else:
@@ -521,7 +523,7 @@ def comparison(config: Any, solution_id: str, loaded: Any = None) -> Optional[Co
     reasons = person_reasons(standings, crossed, short, verdict)
     reasons[len(crossed):len(crossed)] = [f"{impl} is ruled out at {', '.join(sorted({t.condition for t in found}))} ({'; '.join(t.crossed.removesuffix(ONLY_THERE) for t in found)}), so it can't be the one way for every place"
                                           for impl, found in sorted(there.items()) if impl not in crossed]
-    return Comparison(solution_id, standings, crossed, short, verdict, reasons, there, never)
+    return Comparison(solution_id, standings, crossed, short, verdict, reasons, there, never, retired)
 
 
 @dataclass(frozen=True)

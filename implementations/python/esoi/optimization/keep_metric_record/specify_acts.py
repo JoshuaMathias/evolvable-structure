@@ -8,7 +8,7 @@ import re
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from esoi.terminal_text import amount
-from esoi.structure.intent_registry.specs import checked_fields, load_template
+from esoi.structure.intent_registry.specs import checked_fields, is_archived, load_template
 from esoi.structure.intent_registry.tables import ids, read_csv
 
 LINKS = {"problem": ("ideal_ids", "solution_ids"), "ideal": ("problem_ids", "solution_ids"), "solution": ("problem_ids", "ideal_ids", "metric_ids"), "metric": ("measuring_solution_ids",)}
@@ -183,7 +183,7 @@ def go_and_try_act(config, loaded, row: Dict[str, str]) -> Optional[Dict[str, An
     missing. It never advises a way: until a person has chosen, it only says which has fewer tries."""
     from esoi.optimization.leaderboard import noted_by_hand, noted_standing
     sid = row.get("solution_id", "")
-    ways = [i["implementation_id"].split(":", 1)[-1] for i in loaded.implementations if i.get("solution_id") == sid]
+    ways = [i["implementation_id"].split(":", 1)[-1] for i in loaded.implementations if i.get("solution_id") == sid and not is_archived(i)]
     if len(ways) < 2 or not ids(row.get("metric_ids", "")):
         return None
     if asks := question_before_trying(config, sid):
@@ -233,7 +233,7 @@ def go_and_try_act(config, loaded, row: Dict[str, str]) -> Optional[Dict[str, An
 def alternative_act(config, loaded, row: Dict[str, str]) -> Optional[Dict[str, Any]]:
     """For a solution that is carried out by people and not by code: a way to do it, until there are two to compare, then a first try of each, noted by hand."""
     sid = row.get("solution_id", "")
-    ways = [i for i in loaded.implementations if i.get("solution_id") == sid]
+    ways = [i for i in loaded.implementations if i.get("solution_id") == sid and not is_archived(i)]
     if len(ways) > 1:
         from esoi.optimization.leaderboard import noted_by_hand
         noted = noted_by_hand.joined(config, sid)

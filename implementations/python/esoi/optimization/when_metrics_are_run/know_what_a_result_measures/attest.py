@@ -31,6 +31,7 @@ from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from esoi.terminal_text import failure
 from esoi.structure.intent_registry.config import Config
+from esoi.structure.intent_registry.specs import retired_ways
 from esoi.structure.intent_registry.tables import read_csv
 
 FILE = "attestations.csv"
@@ -168,6 +169,12 @@ def alternative_named(loaded: Any, solution_id: str, name: str) -> str:
     return found
 
 
+def still_used(loaded: Any, solution_id: str, impl: str) -> None:
+    """Raise ``AttestError`` for a way that was retired: no new result is noted for it."""
+    if impl in retired_ways(loaded.implementations, solution_id):
+        raise AttestError(f"nothing noted: {impl} of {solution_id} was retired. To take it up again, empty its `archived`: `esoi specs set {solution_id}:{impl} archived \"\"`")
+
+
 @dataclass(frozen=True)
 class NoteWords:
     """What a person says about a noted result beside the result itself: the day, which way is better, whether ``26/30`` are separate answers, the line that was
@@ -293,6 +300,7 @@ def note_result(config: Config, solution_id: str, name: str, result: str, words:
     kept = said_nothing(note.crossed) or said_nothing(note.happened)      # "nothing" is an answer about what must not happen, and never a line that was crossed
     note = replace(note, crossed="" if said_nothing(note.crossed) else note.crossed, happened="" if said_nothing(note.happened) else note.happened)
     impl = alternative_named(loaded, solution_id, name)
+    still_used(loaded, solution_id, impl)
     metric = metric_named(loaded, solution_id, note.metric)
     try:
         read = noted_by_hand.read_result(result)

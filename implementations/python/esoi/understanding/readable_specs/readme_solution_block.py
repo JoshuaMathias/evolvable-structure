@@ -11,6 +11,7 @@ from typing import Dict, List
 
 from esoi.structure.intent_registry import measuring, operators
 from esoi.structure.intent_registry.registry import Registry
+from esoi.structure.intent_registry.specs import is_archived
 from esoi.structure.intent_registry.tables import ids
 from esoi.structure.library_adoption import inheritance
 from esoi.understanding.readable_specs import readme_links, readme_top_implementations
@@ -33,6 +34,8 @@ def implementation_line(registry: Registry, view: View, folder: Path, solution: 
         name = impl_label(registry, parent, picked) if row is None else readme_links.entry(view, folder, row, "implementation_id")
         return f"- **{'Way in use' if by_people(view) else 'Selected implementation'} (inherited from {parent}):** {name}"
     row, label = impl_row(registry, sid, picked), "Way in use" if by_people(view) else "Selected implementation"
+    if is_archived(row):
+        label += " (retired: choose another)"
     if row is None:
         return f"- **{label}:** {impl_label(registry, sid, picked) if picked or not by_people(view) else 'None chosen yet'}{who_chose(solution)}"
     return f"- **{label}:** {readme_links.entry(view, folder, row, 'implementation_id')}{who_chose(solution)}"
@@ -43,7 +46,7 @@ def ways_lines(registry: Registry, view: View, folder: Path, solution: Dict[str,
     ways = [r for r in registry.implementations if r.get("solution_id") == solution.get("solution_id", "")]
     if not ways or not by_people(view) or readme_top_implementations.metrics_of(registry, solution):
         return []
-    return ["- **Ways to do it:**"] + [f"  - {readme_links.entry(view, folder, r, 'implementation_id')}" for r in ways]
+    return ["- **Ways to do it:**"] + [f"  - {readme_links.entry(view, folder, r, 'implementation_id')}" + (" (retired)" if is_archived(r) else "") for r in ways]
 
 
 def not_returned(registry: Registry, view: View, solution: Dict[str, str]) -> List[str]:

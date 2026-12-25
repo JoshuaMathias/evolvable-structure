@@ -19,6 +19,7 @@ from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 from esoi.terminal_text import amount, failure, sentence
 from esoi.structure.intent_registry import authorship, rowedit
 from esoi.structure.intent_registry.record_the_latest_interaction import interactions
+from esoi.structure.intent_registry.specs import is_archived
 from esoi.structure.intent_registry.tables import id_of
 from esoi.structure.library_adoption import apply_to_intent as applying
 from esoi.structure.library_adoption import exact_fields as fields
@@ -290,7 +291,7 @@ def own_solution(project: Project, one: Application) -> Optional[Dict[str, str]]
 
 def ways_of(project: Project, solution_id: str) -> List[Tuple[str, str]]:
     """``(key, words)`` of each way to do a solution."""
-    return [(i["implementation_id"].split(":", 1)[-1], (i.get("name") or i["implementation_id"]).strip()) for i in project.loaded.implementations if i.get("solution_id") == solution_id]
+    return [(i["implementation_id"].split(":", 1)[-1], (i.get("name") or i["implementation_id"]).strip()) for i in project.loaded.implementations if i.get("solution_id") == solution_id and not is_archived(i)]
 
 
 def ways_before(project: Project, one: Application) -> Dict[str, Tuple[str, bool]]:

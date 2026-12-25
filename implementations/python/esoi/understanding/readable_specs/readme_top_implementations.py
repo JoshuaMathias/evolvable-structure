@@ -14,6 +14,7 @@ from typing import Dict, List, Optional
 from esoi.terminal_text import amount
 from esoi.optimization.leaderboard import noted_standing, ranking
 from esoi.structure.intent_registry.registry import Registry, harness_arms
+from esoi.structure.intent_registry.specs import retired_ways
 from esoi.structure.library_adoption import inheritance
 from esoi.understanding.readable_specs.readme_view import View, by_people, first_sentence, impl_row, one_line
 
@@ -31,13 +32,14 @@ def metrics_of(registry: Registry, solution: Dict[str, str]) -> List[Dict[str, s
 def impl_name(registry: Registry, solution_id: str, impl: str) -> str:
     """An alternative as a person reads it: its specification name with its handle in code font, or the handle alone."""
     base = impl.split("@")[0]
+    gone = ", retired" if base.partition(":")[2] in retired_ways(registry.implementations, solution_id) or base in retired_ways(registry.implementations, solution_id) else ""
     for row in registry.implementations:
         ident = row.get("implementation_id", "")
         if row.get("solution_id") == solution_id and ident in (base, f"{solution_id}:{base}"):
             name = one_line(row.get("name", ""))
             if name and name.lower() != impl.lower():
-                return f"{name} (`{impl}`)"
-    return f"`{impl}`"
+                return f"{name} (`{impl}`{gone})"
+    return f"`{impl}`" + (f" ({gone[2:]})" if gone else "")
 
 
 def result_cell(row: Dict[str, str]) -> str:

@@ -152,6 +152,11 @@ def is_archived(row: Optional[Dict[str, str]]) -> bool:
     return bool(((row or {}).get(ARCHIVED_COLUMN) or "").strip())
 
 
+def retired_ways(rows: Iterable[Dict[str, str]], solution_id: str) -> Set[str]:
+    """The ways (implementation keys) of a solution that were retired: shown as such, and no choice, no new result and no comparison takes them."""
+    return {(r.get("implementation_id") or "").split(":", 1)[-1] for r in rows if r.get("solution_id") == solution_id and is_archived(r)}
+
+
 BASELINE_COLUMN = "baseline"
 #: An implementation that is a workaround kept to measure against (the Problem template's `workarounds` field), not an implementation of the
 #: solution's approach: the reason it is measured in this column of `implementations.csv`, empty for a true implementation. A baseline is still

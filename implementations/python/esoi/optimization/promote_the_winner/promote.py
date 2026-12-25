@@ -45,6 +45,7 @@ from esoi.structure.intent_registry.registry import Registry
 from esoi.runtime.implementation_selection.select import load_table
 from esoi.structure.intent_registry.rowedit import edit_row
 from esoi.structure.intent_registry.who_writes import agent_variable
+from esoi.structure.intent_registry.specs import is_archived
 from esoi.structure.intent_registry.tables import ids, read_csv
 
 AUTOMATIC = "automatic"
@@ -428,7 +429,7 @@ def lift_command(solution_id: str) -> str:
 def noted_choice(subject: Subject, found: noted_standing.Comparison) -> Proposal:
     """What the results noted by hand lead to: a proposal for a person with everything to weigh, or (``held``) why nothing changes. They never select: which way was used when is a person's to know."""
     sid, current = subject.solution["solution_id"], subject.current
-    ways = [(r.get("implementation_id") or "").split(":", 1)[-1] for r in subject.registry.implementations if r.get("solution_id") == sid]
+    ways = [(r.get("implementation_id") or "").split(":", 1)[-1] for r in subject.registry.implementations if r.get("solution_id") == sid and not is_archived(r)]
     proposal = Proposal(sid, "held", current, found.proposed, shown=found.lines(current, reasons=True), showed=found.showed(ways))
     reasons = "; ".join(found.reasons)
     if found.ahead and found.ahead == current:
@@ -610,7 +611,7 @@ def nothing_to_promote(config: Config, registry: Registry, solution_id: str) -> 
     """Why there is no proposal, as it is: nothing chosen, nothing noted or measured, or no rival that is ahead."""
     rows = [r for r in registry.every_solution() if solution_id in ("", r.get("solution_id"))]
     results = results_log.all_results(config.results_path)
-    ways = [(r.get("implementation_id") or "").split(":", 1)[-1] for r in registry.implementations if r.get("solution_id") == solution_id]
+    ways = [(r.get("implementation_id") or "").split(":", 1)[-1] for r in registry.implementations if r.get("solution_id") == solution_id and not is_archived(r)]
     noted = f"Note how a try went: `esoi attest {solution_id or 'SOLUTION'} {ways[0] if ways else 'WAY'} --result pass --reason \"WHAT HAPPENED\"`" + (", or record a run: `esoi run COMPONENT --impl NAME --record`" if config.has_code else "")
     own = {solution_id.replace("-", "_"), noted_by_hand.component_of(solution_id),
            *(c for m in registry.metrics if solution_id in ids(m.get("solution_ids", "")) for c, _ in arm_selection.harness_arms(config, m.get("command", "")))} if solution_id else set(results)
