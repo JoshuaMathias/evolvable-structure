@@ -67,16 +67,12 @@ One intent, one problem, one ideal, one solution with two implementations, one m
   orients you.
 - **One word, one meaning**: every term is defined once in the [glossary](glossary.md), with the software word beside it.
 
-## Where ESOI stops
-
-**Where ESOI stops.** In danger or in a crisis it is no help: call the emergency number, a helpline or someone you trust, now. Where health, safety, law or a lot of money is at stake, the person who answers for it decides, and not a number. Trying ways out on people needs their consent, and with patients, pupils or a study often an ethics review before you begin; comparing cases that are already over is safer. Leave out private names, also when you paste a list into an AI: "child A" is enough. ESOI doesn't tell you whether what you want is worth wanting. And what you hope for colours what you see, so look at a sign that you don't judge yourself, and look again once the new has worn off.
-
 ## What is shown so far, and what isn't
 
 ESOI doesn't make a choice right. It keeps your alternatives, measures them on cases you chose and uses the one that did best, which with few cases is a good guess
 and is marked as one. A poor metric picks a poor winner.
 
-Whether people are better off with it is measured. These are all the finished studies, and none has shown an advantage yet:
+What it adds by itself is structure: what you decided, why, and what else could be done stay findable, so quality can build up over time. How much that is worth in one situation is measured, and other research can inform it too. These are all the finished studies:
 
 | Study | Question, in short | Result, as of 24 December 2026 |
 |---|---|---|

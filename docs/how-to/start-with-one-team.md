@@ -2,8 +2,6 @@
 
 For someone who leads a team that already has a way of working and wants to try ESOI on one thing. Nobody else has to learn it.
 
-**Where ESOI stops.** In danger or in a crisis it is no help: call the emergency number, a helpline or someone you trust, now. Where health, safety, law or a lot of money is at stake, the person who answers for it decides, and not a number. Trying ways out on people needs their consent, and with patients, pupils or a study often an ethics review before you begin; comparing cases that are already over is safer. Leave out private names, also when you paste a list into an AI: "child A" is enough. ESOI doesn't tell you whether what you want is worth wanting. And what you hope for colours what you see, so look at a sign that you don't judge yourself, and look again once the new has worn off.
-
 ## When it is worth it
 
 When there is something the team does again and again, two people would do it in different ways, and nobody knows which is better. If everyone agrees, or it happens once and can be undone, just do it.
@@ -16,7 +14,7 @@ When there is something the team does again and again, two people would do it in
 | The team | Say what is in the way and which ways are worth trying, then work as they agreed | one short conversation |
 | Whoever owns the result (you, or your own lead) | Says beforehand what "better" is and what must not happen, and decides at the date. When it changes people's hours, pay or load, they agree on both and can refuse the result | ten minutes, twice |
 
-Your tickets, OKRs and meetings stay as they are. A key result you already track can be the thing you look at.
+Ask the team before you try a way on them. Your tickets, OKRs and meetings stay as they are. A key result you already track can be the thing you look at.
 
 ## An example
 

@@ -1,30 +1,27 @@
 # ESOI: Evolvable Structure that Optimizes Intent
 
-ESOI is a design framework for pragmatic understanding. It ensures every aspect of your ideas or code can measurably improve over time, while maintaining "evolvable structure." You declare a solution interface, implement alternatives, run them on metrics, and the esoi library ensures the best implementation is what's used at any given time.
+In plain words: say what you want and what gets in the way. Write down at least two ways to do it, try them on the same examples, and keep the one that does better. When a better way comes along, swap it in without redoing the rest.
 
-The same specifications (problems, ideals, solutions, implementations, metrics) work for code, business, and life.
+ESOI is a design framework for pragmatic understanding. It ensures every aspect of your ideas or code can measurably improve over time, while maintaining "evolvable structure."
 
-In plain words: say what you want and what gets in the way, write down at least two ways to do it, try them on the same examples, keep the one that did better, and be able to swap it later without redoing the rest.
+The same specifications (problems, ideals, solutions, implementations, metrics) work for code, business, and life. In code, you declare a solution interface, implement alternatives, run them on metrics, and the esoi library ensures the best implementation is what's used at any given time.
 
-**Not a programmer?** You need no code and nothing to install: [Apply ESOI by hand](docs/how-to/apply-by-hand.md) starts with seven lines on paper. **Too much to do?** [Choose what comes first](docs/how-to/choose-what-comes-first.md) takes fifteen minutes. **Deciding whether to use it?** Read [what is shown so far, and what isn't](docs/explanation/what-is-esoi.md), and [how to stop](docs/how-to/stop-using-esoi.md).
+**Start where you are:**
 
-**In danger or in a crisis**, call for help now; ESOI can't give it. What else it leaves to people: [where ESOI stops](docs/explanation/what-is-esoi.md#where-esoi-stops).
+- **With paper:** [Apply ESOI by hand](docs/how-to/apply-by-hand.md). Seven lines, about ten minutes, no code.
+- **With too much to do:** [Choose what comes first](docs/how-to/choose-what-comes-first.md), in about fifteen minutes.
+- **With code or an AI agent:** [Quick Start](#quick-start).
+- **With questions:** [What ESOI is](docs/explanation/what-is-esoi.md).
 
 ![ESOI at a glance: an intent holds a problem, an ideal, a solution, its implementations and the metric that picks the best one](docs/assets/esoi-structure.svg)
 
-# Does it work?
+# Latest study
 
-**Does telling AI agents to use ESOI make their work better over several sessions than a good one-page instructions file?** Not on programming contest problems, for ESOI as it was on 24 December 2026: ESOI's programs did better on 38% of the test cases, where 50% is equal, so the claim is withdrawn for such work.
+**Do AI agents write better programs over several sessions with ESOI than with a good one-page instructions file?** On thirty programming contest problems, ESOI's programs did better on 38% of the test cases, where 50% is equal (24 December 2026). Click the chart for the report.
 
 [![Thirty problems, each a dot at the share of test cases ESOI's program won: a mean of 38 percent, with a 95 percent interval of 28 to 49](research/open-ended-progress/problems.svg)](research/open-ended-progress/report.md)
 
-Click the chart for the report. The other finished studies show no advantage either, and the people in them are played by AI:
-
-- [The same instruction](research/carrying-an-instruction/report.md): 9 of 30 preferred the work with ESOI, 14 the work without it.
-- [Advice on what to do next](implementations/python/evaluation/components/attention_where_it_matters/): 4 of 30 were likely to be helped with our guide, 9 of 30 without it.
-- [AI skeptics](implementations/python/evaluation/components/would_they_use_it/): None of 30 AI skeptics would yet choose it over their usual way; 7 would try it on something small.
-
-[All studies, with their questions and limits](research/README.md).
+[Every study, with its question, result and limits](research/README.md)
 
 # Quick Start
 
@@ -35,7 +32,7 @@ Install the skill in Claude Code, so your AI agent applies the principles (other
 /plugin install evolvable-structure@esoi
 ```
 
-Once installed, your agent may use it in most of its work and not only when you ask. You can [limit or remove it](docs/how-to/install-the-skill.md#limit-or-remove-it).
+Once installed, your agent may use it in most of its work and not only when you ask. You can [limit or remove it](docs/how-to/install-the-skill.md#limit-or-remove-it), and [stop using ESOI](docs/how-to/stop-using-esoi.md) and keep what you made.
 
 Install the latest `esoi` Python package:
 

@@ -8,7 +8,7 @@ things improve, and it changes with you when your intent does.
 Both AI and humans tend to not be very good at applying structure. With ESOI, AI and humans complement each other in a way that keeps getting better over time.
 
 It works for any conscious intention with more than one way to serve it: a product, code, a course, a coaching program,
-a team process, or a personal schedule. See [What ESOI is](explanation/what-is-esoi.md), with [where it stops](explanation/what-is-esoi.md#where-esoi-stops) and [what is shown so far](explanation/what-is-esoi.md#what-is-shown-so-far-and-what-isnt).
+a team process, or a personal schedule. See [What ESOI is](explanation/what-is-esoi.md) and [what is shown so far](explanation/what-is-esoi.md#what-is-shown-so-far-and-what-isnt).
 
 Not a programmer? Begin with [seven lines by hand](how-to/apply-by-hand.md).
 

@@ -2,8 +2,6 @@
 
 No tools are needed: a sheet of paper is enough to begin. Start with the short form. Go on to the longer one only when more people or more alternatives depend on it.
 
-**Where ESOI stops.** In danger or in a crisis it is no help: call the emergency number, a helpline or someone you trust, now. Where health, safety, law or a lot of money is at stake, the person who answers for it decides, and not a number. Trying ways out on people needs their consent, and with patients, pupils or a study often an ethics review before you begin; comparing cases that are already over is safer. Leave out private names, also when you paste a list into an AI: "child A" is enough. ESOI doesn't tell you whether what you want is worth wanting. And what you hope for colours what you see, so look at a sign that you don't judge yourself, and look again once the new has worn off.
-
 ## When to skip this
 
 - **You don't lack a way, you have too many things to do.** [Choose what comes first](choose-what-comes-first.md).
@@ -20,15 +18,17 @@ On a day with little energy three lines are enough: what matters today, what I d
 
 ## The short form: seven lines, about ten minutes
 
-1. **What I want**, as if it were already so. If there are many things, list them one to a line, pick the one the others wait for, and name what you drop for now.
+1. **What I want**, as if it were already so. Ask what it would give you: sometimes that is the real wish. If there are many things, list them one to a line, pick the one the others wait for, and name what you drop for now.
 2. **Who it is for and who decides**, and what I have really heard from them. Also who it should reach and doesn't, and who does the work and what it costs them. If the one who decides can't be reached: what I do meanwhile, and what waits.
 3. **What is in the way.**
 4. **What has to be done about it**, without choosing the way yet.
 5. **Two ways to do it.** The way you do it now can be one.
-6. **How I will tell which is better**: one thing to look at, and when. **And what must not happen** to anyone, whatever that one thing says.
+6. **How I will tell which is better**: one thing to look at that someone else could see too, and when. Look a second time once the new has worn off. **And what must not happen** to anyone, whatever that one thing says.
 7. **The cheapest thing I can do today** that would tell me something.
 
 When the day comes, write down what you saw and which way you chose. Then change the line that turned out wrong, and look again at everything that rests on it. When it is line 1, that is lines 3 to 6 and what you saw so far, because it answered another question. What doesn't rest on it still stands. That is all of ESOI in small.
+
+When a way is tried on people, ask them first; with patients, pupils or a study, ask whether an ethics review is needed. Comparing cases that are already over is safer. Where health, safety, law or a lot of money is at stake, bring what you found to the person who answers for it: it helps them decide.
 
 A better number never makes up for what must not happen. If nine of ten finish the new form faster and a blind person can't use it at all, the new form has lost, not won.
 

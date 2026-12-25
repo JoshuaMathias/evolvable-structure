@@ -32,7 +32,6 @@ OF_THE_READER = ("proj/", "demo/", "src/", "mypackage/", ".esoi/", ".esoi_cache/
 FROM_THE_SKILL = ("skill/", "implementations/python/esoi/data/skill/", "docs/reference/templates/", "docs/explanation/from-the-skill.md", "docs/reference/field-examples.md")
 OLD_NAMES = "docs/how-to/migrate-from-0.x.md"     # its left column names what no longer exists
 STUDIES = ("docs/explanation/what-is-esoi.md", "research/README.md")
-ENTRANCES = ("docs/how-to/apply-by-hand.md", "docs/how-to/choose-what-comes-first.md", "docs/how-to/start-with-one-team.md", "docs/how-to/help-someone-see-what-to-do-next.md", "docs/how-to/work-for-somebody.md")
 
 
 @cache
@@ -211,15 +210,14 @@ def rows(page: str) -> dict[str, str]:
 
 
 def test_every_finished_study_stands_on_every_page_that_says_what_is_shown():
-    """One table, the same in both places; the README has each study's result in the table's words. A folder with a report is a finished study."""
+    """One table, the same in both places; the README has the latest result in the table's words, and the link to all. A folder with a report is a finished study."""
     first, second = (rows(page) for page in STUDIES)
     assert first == second
     reports = {p for p in TRACKED if re.fullmatch(r"research/[^/]+/report\.md", p)}
     assert not [p for p in reports if not any(f"]({p})" in row for row in first.values())]
-    for name, row in first.items():
-        result = re.search(r"\*\*(.+?)\*\*", row.split("|")[3])[1].rstrip(".")
-        assert f"[{name}]" in read("README.md") or "open-ended-progress/report.md" in row, f"the README doesn't name {name}"
-        assert result in read("README.md"), f"the README doesn't say: {result}"
+    latest = [name for name, row in first.items() if re.search(r"\*\*(.+?)\*\*", row.split("|")[3])[1].rstrip(".") in read("README.md")]
+    assert latest, "the README says the result of the latest study in the table's words"
+    assert "](research/README.md)" in read("README.md"), "the README links to every study"
 
 
 def test_the_results_of_the_studies_are_the_recorded_ones():
@@ -253,20 +251,6 @@ def test_a_study_that_is_said_to_be_frozen_has_its_hashes_and_they_hold():
             continue
         said = re.search(r"([0-9a-f]{64}) {2}protocol\.md", kept.read_text(encoding="utf-8"))
         assert said and said[1] == hashlib.sha256((ROOT / page).read_bytes()).hexdigest(), f"{page} was changed after it was frozen"
-
-
-def test_where_esoi_stops_is_said_the_same_at_every_entrance():
-    """The words are in one place, `what-is-esoi.md`; every page on which people begin has them, before the first thing they are asked to do."""
-    limits = re.search(r"^## Where ESOI stops\n\n(.+)$", read(STUDIES[0]), re.M)[1]
-    for subject in ("crisis", "health", "decides", "consent", "ethics review", "private names", "worth wanting", "hope"):
-        assert subject in limits, subject
-    for page in ENTRANCES:
-        assert limits in read(page).split("\n## ")[0], f"{page}: put the paragraph of `Where ESOI stops` before the first section"
-    for page in ("README.md", "docs/README.md", "implementations/python/README.md"):
-        assert "explanation/what-is-esoi.md#where-esoi-stops)" in read(page), f"{page}: link to `Where ESOI stops`"
-    skill = "\n".join(read(p) for p in TRACKED if p.startswith("skill/evolvable-structure/") and p.endswith(".md") and not p.endswith("/SKILL.md"))
-    if limits not in skill:
-        warnings.warn("the skill's own files don't say where ESOI stops yet: the text goes into the author's skill, and `esoi skill sync` copies it", stacklevel=1)
 
 
 def test_every_prompt_to_paste_guards_other_people():

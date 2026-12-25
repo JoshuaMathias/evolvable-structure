@@ -7,17 +7,20 @@ import json
 import os
 import re
 import sys
+import warnings
 from pathlib import Path
 from typing import Any, Dict, List, Mapping, Optional, Tuple
 from esoi.structure.intent_registry import artifacts
 from esoi.structure.intent_registry import config as config_module
 from esoi.structure.intent_registry import registry as registry_module
+from esoi.structure.intent_registry.specs import is_archived
 from esoi.structure.library_adoption.inheritance import BEST
 from esoi.runtime.implementation_selection import call_context, variants
 from esoi.runtime.implementation_selection.select import Selector, import_ref, specs_defaults
 from esoi.runtime.implementation_selection.selection_registry import Choice, ENV_PREFIX, Entry, INSTALLED_FOLDERS, LAYERS, OVERRIDES, PROJECTS, Project, REGISTRY, ROOT_ENV, SNAPSHOT_ENV, SNAPSHOT_NAME, SelectionError, entry_of, key, locate
 
 FOUND: Dict[Path, Path] = {}   # a folder -> the configuration it belongs to
+TOLD = set()                   # (solution_id, name) of each retired implementation in use that was named once
 
 
 def load_project(root: Optional[Path]) -> Optional[Project]:
@@ -36,6 +39,7 @@ def load_project(root: Optional[Path]) -> Optional[Project]:
             project = Project(config=cfg, defaults=specs_defaults(cfg))
             loaded = registry_module.load(cfg)
             project.specifications = loaded
+            project.retired = {(sid, key(name)) for sid, _, name in (r.get("implementation_id", "").partition(":") for r in loaded.implementations if is_archived(r))}
             for row in loaded.implementations:
                 sid, _, name = row.get("implementation_id", "").partition(":")
                 where = artifacts.code_of(row).strip().split("::")[0]
@@ -206,6 +210,13 @@ def nothing_selected(solution_id: str, project: Optional[Project], where: str, k
                              "`esoi select --standalone FILE.py` writes a small file to import from instead"))
 
 
+def still_in_use(solution_id: str, name: str, source: str) -> None:
+    """Say once that a retired implementation somebody chose goes on working for now."""
+    if (solution_id, name) not in TOLD:
+        TOLD.add((solution_id, name))
+        warnings.warn(f"{name} of {solution_id} was retired and is deprecated: it still runs because {source} names it. Choose another when you can", FutureWarning, stacklevel=2)
+
+
 def choose(solution_id: str, using: Optional[str] = None, environ: Optional[Mapping[str, str]] = None,
            scope: Optional[str] = None) -> Choice:
     """The implementation that runs for the solution now, and the layer that chose it."""
@@ -224,6 +235,8 @@ def choose(solution_id: str, using: Optional[str] = None, environ: Optional[Mapp
     if variants.base_of(name) not in known:
         raise SelectionError(f"unknown implementation {name!r} for {solution_id!r} (named by the {layer} layer: {source}); "
                              f"choices: {', '.join(known) or 'none'}")
+    if project is not None and project.retired and (solution_id, variants.base_of(name)) in project.retired:
+        still_in_use(solution_id, name, source)
     carried = call_context.RESOLVED.get()
     return Choice(name, layer, source, framework=carried["fingerprint"] if carried else "")
 

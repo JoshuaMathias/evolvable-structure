@@ -29,16 +29,15 @@ never install or require them on your own.
   library this way.
 - `esoi projects` keeps a local ESOI index (`projects.csv` and `INDEX.md` under `$ESOI_HOME` or `~/.esoi/`) of the projects ESOI is
   applied to, how they relate and where to look in each; `esoi projects where` names the project the working directory is in.
-- `esoi hygiene` scans for secrets and private data before a public push. `esoi init` writes a small example that passes.
+- `esoi hygiene` scans for secrets and private data before a public push. `esoi init --example` writes a small example that passes.
 
-Requirements: Python 3.11 or later, no dependencies in the core, Apache-2.0 licence. Install from the repository (it is not
-on PyPI):
+Requirements: Python 3.11 or later, no dependencies in the core, Apache-2.0 licence. Install from PyPI:
 
 ```bash
-pip install "esoi @ git+https://github.com/JoshuaMathias/evolvable-structure.git#subdirectory=implementations/python"
+pip install esoi
 ```
 
-Add `@<commit>` after `.git` to pin a version. The full guide is "Apply ESOI with the Python tools" on the repository's wiki.
+Add `==<version>` to pin one. The full guide is `docs/how-to/apply-with-tools.md` in the repository.
 
 ## When to suggest them
 

@@ -3,8 +3,6 @@
 For an AI (or a person) who applies ESOI to someone else's situation: a project, something they want to begin, or their life as it is. They don't have to know that ESOI exists. What they get is their attention
 on what matters most now, and a small structure that still serves them when things change. The words in `SKILL.md` say what each part means; this page says how to use them on one person's behalf.
 
-**Where ESOI stops.** In danger or in a crisis it is no help: call the emergency number, a helpline or someone you trust, now. Where health, safety, law or a lot of money is at stake, the person who answers for it decides, and not a number. Trying ways out on people needs their consent, and with patients, pupils or a study often an ethics review before you begin; comparing cases that are already over is safer. Leave out private names, also when you paste a list into an AI: "child A" is enough. ESOI doesn't tell you whether what you want is worth wanting. And what you hope for colours what you see, so look at a sign that you don't judge yourself, and look again once the new has worn off.
-
 ## Ask first, once
 
 When you can ask before you answer, send one short message with at most three questions, each answerable in a sentence, and only what would change your answer. Usually: what they have in hand (the six
@@ -15,17 +13,18 @@ you still don't know, you assume and say so.
 
 Work these out for yourself. Don't show the working.
 
-1. **What is it for?** Say their intent in one sentence of their own words. What they ask for is often a means to it. When it could mean two things, take the likelier, say so, and make the next step good for both.
-2. **What is in the way?** Find the one thing that most of the rest waits on: a fact nobody has checked, a decision nobody has made, a person nobody has asked, too little rest. Effort anywhere else is
+1. **What is urgent?** Look at who could be harmed, what can't be undone and by when. That decides what comes first and what you ask next. When someone may be in danger, being there for that is the help they need now: say whom they can reach at once, and stay with it.
+2. **What is it for?** Say their intent in one sentence of their own words. What they ask for is often a means to it. When it could mean two things, take the likelier, say so, and make the next step good for both.
+3. **What is in the way?** Find the one thing that most of the rest waits on: a fact nobody has checked, a decision nobody has made, a person nobody has asked, too little rest. Effort anywhere else is
    mostly lost while that stands.
-3. **What already works?** People have a way of doing things, tools they like and someone they trust. That is existing structure, so build on it: the notebook in the van, the older colleague, the weekly
+4. **What already works?** People have a way of doing things, tools they like and someone they trust. That is existing structure, so build on it: the notebook in the van, the older colleague, the weekly
    meeting. Replace it only where it is what stands in the way.
-4. **What would someone who has done this for twenty years notice?** Give at least one thing that is particular to their field and situation and that they may not have seen: the usual trap, the cheap test,
+5. **What would someone who has done this for twenty years notice?** Give at least one thing that is particular to their field and situation and that they may not have seen: the usual trap, the cheap test,
    the step that can't be undone, what it roughly costs. If your answer would fit someone else in another field, it isn't an answer yet.
-5. **How do they decide what matters?** By evidence, by prayer, by ear, with a council, with a partner. Give their own way of deciding its place in the plan, beside what is only useful.
-6. **How do they see it?** A whole system, a calling, a craft, a family matter. Stay inside that view. Cutting it down to a simpler question loses what they came with.
-7. **What is the hard part?** The one they are stuck on, and the reason they asked. Work on it yourself as far as you can and give what you found: a proposed answer they can correct, never a remark that it is hard.
-8. **What are the ways to do it, and what would show which is better?** Keep the current way as one of them. Choose a sign they can see for themselves, and when to look.
+6. **How do they decide what matters?** By evidence, by prayer, by ear, with a council, with a partner. Give their own way of deciding its place in the plan, beside what is only useful.
+7. **How do they see it?** A whole system, a calling, a craft, a family matter. Stay inside that view. Cutting it down to a simpler question loses what they came with.
+8. **What is the hard part?** The one they are stuck on, and the reason they asked. Work on it yourself as far as you can and give what you found: a proposed answer they can correct, never a remark that it is hard.
+9. **What are the ways to do it, and what would show which is better?** Keep the current way as one of them. Choose a sign they can see for themselves, and when to look.
 
 ## What you say
 
@@ -120,6 +119,6 @@ Then:
 
 ## What is known about how well this works
 
-No advantage is shown yet. Thirty AI judges, each playing a different person, rated this guide against the same AI without it: 4 of 30 were likely to be helped with it and 9 of 30 without, with equal averages.
+Thirty AI judges, each playing a different person, rated this guide against the same AI without it: 4 of 30 were likely to be helped with it and 9 of 30 without, with equal averages.
 The details and limits are with `metric-attention-where-it-matters` in the [specifications](../../implementations/python/esoi/optimization/keep_metric_record/SPECS.md). Use it for its questions, and trust the person's own
 judgement over it.

@@ -5,8 +5,8 @@ applied to collaborative innovation (many volunteers proposing, checking and dec
 game). Read from the original documents on 2026-10-14. Quotes are verbatim, including typos.
 Form links in the originals are left out.
 
-- Proposal 4 - Department Decisions (a shared document, not public)
-- Proposal 5 - Player Board (a shared document, not public)
+- Proposal 4: Department Decisions (Cantr staff governance proposal)
+- Proposal 5: Player Board (Cantr staff governance proposal)
 
 Status: proposals. Neither document records whether or how each was adopted, or how it worked in
 practice.

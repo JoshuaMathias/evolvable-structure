@@ -1,4 +1,8 @@
 """A way that was retired is in use nowhere: it can't be retired while it is in use, and once it is, no choice, no new result and no comparison takes it, while what was noted stays, marked as retired."""
+import os
+import subprocess
+import sys
+
 from esoi.structure.intent_registry.tables import read_csv
 from test_noted_by_hand import bread, measured, note  # noqa: F401  (the fixture)
 
@@ -48,3 +52,14 @@ def test_a_choice_of_a_retired_way_from_before_is_named_by_the_check(bread):  # 
     assert code == 1 and "find-buyers: selected is tuesday-market, which was retired" in said
     choose(bread, "ask-ten-customers")
     assert "was retired" not in bread("check")[1]
+
+
+def test_a_retired_implementation_that_code_names_still_runs_and_says_once_that_it_is_deprecated(tmp_path):
+    def esoi(*words):
+        subprocess.run([sys.executable, "-m", "esoi", *words], cwd=tmp_path, check=True, capture_output=True)
+    esoi("init", "--example", "--package", "shop")
+    esoi("override", "greet-a-person", "--implementation", "greet", "--why", "it did better", "--by", "Ana", "--apply")
+    esoi("retire", "greet-a-person:plain", "--why", "never needed", "--apply")
+    ran = subprocess.run([sys.executable, "-c", "from shop.greet import greet\nprint(greet('ADA', using='plain'), greet('ADA', using='plain'), greet('ada'))"],
+                         cwd=tmp_path, check=True, capture_output=True, text=True, env={**os.environ, "PYTHONPATH": os.pathsep.join([str(tmp_path), *sys.path])})
+    assert ran.stdout.strip() == "Hello, ADA! Hello, ADA! Hello, Ada!" and ran.stderr.count("is deprecated") == 1

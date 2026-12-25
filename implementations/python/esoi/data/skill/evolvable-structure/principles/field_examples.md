@@ -344,8 +344,8 @@ _Prompt: What is chosen when incorporating the solution to a new structure? Spec
 
 _Prompt: What is provided when inputing a new solution? Specify for each: name, contribution (explanatory phrase)_
 
-> intent
-> intent_owner (An intent, an intent owner.)
+> intent (the intent to make progress on)
+> intent_owner (the person taking part in optimizing the intent this time; what matters is that they take part, not who they are)
 
 <details><summary>What it replaced</summary>
 
@@ -395,9 +395,9 @@ _(this example leaves it empty)_
 
 ### Application question (optional)
 
-_Prompt: What question would prompt the end user or intent owner to choose values for the parameters of the solution's interface? (e.g. "What is your unifying technique?") This is not for asking about inputs. The question should be direct, simple and unique to the particular solution, not a research question. This is how humans interacting with ESOI specify their choices and their uncertainties open to experimentation, and for technical solutions it translates to a function call. Consider the purpose and approach fields when answering. The below fields are not part of the solution's spec as there can be many answers; instead, end users of solutions may specify them per use of the solution:_
+_Prompt: What question would prompt the end user or intent owner to choose values for the parameters of the solution's interface? (e.g. "What is your unifying technique?") This is not for asking about inputs. The question should be direct, simple and unique to the particular solution, not a research question. This is how humans interacting with ESOI specify their choices and their uncertainties open to experimentation, and for technical solutions it translates to a function call. Consider the purpose and approach fields when answering. End users who apply solutions to different intents specify values per use of the solution; see edge fields on connecting intents._
 
-> What intent do you want to make progress on, and who will own its progress?
+> How well proven must something better be before it replaces what you use now?
 
 ### Specializes (optional)
 

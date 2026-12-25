@@ -2,15 +2,13 @@
 
 For anyone with more to do than time: several people asking, eight questions and one thesis, three ideas and one summer. You need paper, or an AI to talk to. It takes about fifteen minutes.
 
-**Where ESOI stops.** In danger or in a crisis it is no help: call the emergency number, a helpline or someone you trust, now. Where health, safety, law or a lot of money is at stake, the person who answers for it decides, and not a number. Trying ways out on people needs their consent, and with patients, pupils or a study often an ethics review before you begin; comparing cases that are already over is safer. Leave out private names, also when you paste a list into an AI: "child A" is enough. ESOI doesn't tell you whether what you want is worth wanting. And what you hope for colours what you see, so look at a sign that you don't judge yourself, and look again once the new has worn off.
-
 If you have one thing to do and two ways to do it, you want [Apply ESOI by hand](apply-by-hand.md) instead.
 
 ## With an AI
 
-Paste this, with your own list under it and private names left out:
+Paste this, with your own list under it and private names left out ("child A" is enough):
 
-> I have too much to do and need to know what comes first. If somebody may be in danger, say first whom to call, and leave the rest. Where health, law or a lot of money is at stake, say who has to decide. Ask me at most three short questions, only ones that would change your answer. Then tell me: the one thing to do now, small enough to start today, and why it comes before the rest; what can wait or be dropped, by name; what others can do without me; and the sign that would tell me I chose wrong, with a date to look. Say what you assumed. About a hundred words.
+> I have too much to do and need to know what comes first. If somebody may be in danger, say first whom to call, and help with that first. Where health, law or a lot of money is at stake, say who has to decide. Ask me at most three short questions, only ones that would change your answer. Then tell me: the one thing to do now, small enough to start today, and why it comes before the rest; what can wait or be dropped, by name; what others can do without me; and the sign that would tell me I chose wrong, with a date to look. Say what you assumed. About a hundred words.
 
 If your AI can read this repository, add: "Follow docs/how-to/help-someone-see-what-to-do-next.md."
 

@@ -5,7 +5,7 @@ import contextvars
 import inspect
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Set, Tuple
 from esoi.runtime.implementation_selection.select import Selector
 
 ENV_PREFIX = "ESOI_SELECT_"
@@ -55,6 +55,7 @@ class Project:
     paths: Dict[Tuple[str, str], str] = field(default_factory=dict)   # (solution_id, name) -> repository-relative file
     snapshot: Dict[str, Any] = field(default_factory=dict)
     selector: Optional[Selector] = None
+    retired: Set[Tuple[str, str]] = field(default_factory=set)       # (solution_id, name) of each retired implementation
     specifications: Any = None                        # the registry it was loaded from
     inherits: Dict[str, List[str]] = field(default_factory=dict)   # solution_id -> [scope, parent, name]: its best implementation is the one of the solution it specializes
     kinds: Optional[Dict[str, Dict[str, Any]]] = None   # solution_id -> what it specializes and what its tags set (see settings)
