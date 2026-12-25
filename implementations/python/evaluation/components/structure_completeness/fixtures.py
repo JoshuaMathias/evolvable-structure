@@ -1,6 +1,8 @@
 """Start states of the scenarios, as data: ``KINDS`` names each fixture and what it is. ``build(kind)`` makes a fresh folder under the temp location
 (``ESOI_FIXTURE_DIR`` when set) with an ``esoi.toml``, so the real ``esoi`` commands run there; ``repo`` is this repository itself and builds nothing."""
+import atexit
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -23,10 +25,19 @@ def esoi(folder: Path, *args: str) -> None:
 REPO = Path(__file__).resolve().parents[5]   # this repository: a check never runs against it
 
 
+def fresh_folder(name: str) -> Path:
+    """A new folder in the temp location, removed when this program ends: a copy of the repository is about two thousand files, and a hundred left behind fill a machine's temp disk.
+    In ``ESOI_FIXTURE_DIR`` it stays, since whoever names a place wants to look at it."""
+    place = os.environ.get("ESOI_FIXTURE_DIR") or None
+    folder = Path(tempfile.mkdtemp(prefix=f"esoi-{name}-", dir=place))
+    if place is None:
+        atexit.register(shutil.rmtree, folder, ignore_errors=True)
+    return folder
+
+
 def copy_of_repo() -> Path:
     """A fresh copy of what the repository's own commands read (its specifications, configuration, docs and evaluation folder), so a check that writes changes the copy, never the repository."""
-    import shutil
-    folder = Path(tempfile.mkdtemp(prefix="esoi-repo-copy-", dir=os.environ.get("ESOI_FIXTURE_DIR") or None))
+    folder = fresh_folder("repo-copy")
     skip = shutil.ignore_patterns(".git", "__pycache__", ".esoi_cache", "node_modules", "*.pyc", "trials", "tests")
     for rel in ("esoi", "docs", "implementations/python/esoi", "implementations/python/evaluation"):
         shutil.copytree(REPO / rel, folder / rel, ignore=skip)
@@ -42,7 +53,7 @@ def build(kind: str) -> Path:
         raise ValueError(f"unknown start state {kind!r}; known: {', '.join(KINDS)}")
     if kind == "repo":
         return copy_of_repo()
-    folder = Path(tempfile.mkdtemp(prefix=f"esoi-{kind}-", dir=os.environ.get("ESOI_FIXTURE_DIR") or None))
+    folder = fresh_folder(kind)
     if kind in ("empty", "intent-only"):
         (folder / "esoi").mkdir()
         (folder / "esoi.toml").write_text('package = "fixture"\nrecords.template_version = 12\n', encoding="utf-8")
