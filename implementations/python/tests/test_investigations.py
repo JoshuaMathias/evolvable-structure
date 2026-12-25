@@ -234,7 +234,7 @@ def test_running_experiments_are_ordered_and_shown_first_on_the_intent_page(toy)
                             experiment(experiment_id="x-z", status="planned", priority="1")])
     assert [r["experiment_id"] for r in experiments.running(toy, "recall")] == ["x-a", "x-b"]
     lines = experiments.running_lines(toy, "recall")
-    assert lines[0] == "## Running experiments" and lines[2].startswith("1. `x-a` First") and "(reevaluate 2026-12-10)" in lines[2]
+    assert lines[0] == "## Running experiments" and lines[2].startswith("1. `x-a` First") and "(reevaluate 2026-12-10; overdue after that day)" in lines[2]
     assert experiments.running_lines(toy, "another-intent") == []
 
 

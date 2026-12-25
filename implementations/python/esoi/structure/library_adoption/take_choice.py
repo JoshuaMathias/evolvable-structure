@@ -334,9 +334,10 @@ def does_it(project: Any, intent_id: str, record: Any, given: Dict[str, Any], na
     try:
         which = {"solution": project.origin(named)}
     except NotThere:
-        if named.startswith("@") or " " not in named.strip():
+        if named.startswith("@") or (" " not in named.strip() and plain(named) != plain(idea.answer)):      # one word is an id, unless it is what they chose, which is then a solution of its own
             raise
         asks = "What will you do?"
-        which = {"new": {"name": " ".join(named.split()[:8]).strip(" .,"), "purpose": named, "application_question": asks, "parameters": f"what ({asks})"}, "values": {"what": idea.answer}}      # what they do is this use's value
+        itself = plain(named) == plain(idea.answer)      # what they chose is all there is to it: nothing of it is one value among others
+        which = {"new": {"name": " ".join(named.split()[:8]).strip(" .,"), "purpose": named}} if itself else {"new": {"name": " ".join(named.split()[:8]).strip(" .,"), "purpose": named, "application_question": asks, "parameters": f"what ({asks})"}, "values": {"what": idea.answer}}      # what they do is this use's value
     given["said"] = "; ".join(s for s in (in_words(given.get("said")), idea.answer) if s)
     given.setdefault("answers", []).append({"about": "solution", "answer": idea.answer, "for": idea.ident, "origin": STATED, "words": idea.answer, **which})

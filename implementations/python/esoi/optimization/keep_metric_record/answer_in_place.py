@@ -15,6 +15,7 @@ from typing import Any, Callable, Dict, List, Optional, Tuple
 from esoi.optimization.keep_metric_record import next_step
 from esoi.structure.intent_registry.who_writes import who_writes
 from esoi.structure.library_adoption import screen
+from esoi.structure.library_adoption.applied import PACKAGE
 from esoi.structure.library_adoption.screen import Piece
 from esoi.terminal_text import amount
 
@@ -31,7 +32,11 @@ def possible() -> bool:
 # ---- what can be typed at a screen that asks for more than one text ------------------------------------------------------------------------------------------------------------------------
 
 def choice(act: Act, text: str) -> List[str]:
-    return ["--options"] if text.lower() == "all" else ["--choose", text, "--apply"]
+    """Their choice, and why where they say it: "2, because I can start tonight". A number that begins something of their own ("2 glasses of water") is no choice of the second."""
+    if text.lower() == "all":
+        return ["--options"]
+    m = re.fullmatch(r"(\d+)(?:\s*[,;:.-]+\s*|\s+(?=because\b|since\b|as\b))(?!\s*\d+\s*(?:,|$))(?:because\s+)?(.*)", text, re.IGNORECASE | re.DOTALL)
+    return ["--choose", m[1], *(["--because", m[2]] if m[2] else []), "--apply"] if m else ["--choose", text, "--apply"]
 
 
 def checked(act: Act, text: str) -> List[str]:
@@ -60,7 +65,7 @@ def looked_back(act: Act, text: str) -> List[str]:
 
 #: For each such step: the question, what can be typed, what an answer is called once it is given, and what it is in ``esoi answer``.
 REPLIES: Dict[str, Tuple[str, str, str, Callable[[Act, str], List[str]]]] = {
-    "choose-option": ("What will you do?", "Type a number, or say it in your own words.{more}", "To do", choice),
+    "choose-option": ("Which is better than the best other thing you could do now, and why?", 'Type its number and why, such as "2, because I can start tonight". Or say something else in your own words.{more}', "To do", choice),
     "keep-applied": ("Is all of this right?", 'Type "all good", or correct one: {example}', "Confirmed", checked),
     "apply-option": ("Which one does it?", "Type the name of one above, or say what something new is for, so that others could use it too.", "Done by", done_by),
     "look-back": ("What do you take from it?", 'Type "learned:" and what to know next time, or "wrong:" and why it was the wrong choice.', "Looked back", looked_back)}
@@ -84,7 +89,7 @@ def settled_by(act: Act, label: str, text: str, words: List[str]) -> List[Tuple[
     """What an answer settled, each thing behind its name."""
     pieces = screen.of_data(act["screen"])
     if act["kind"] == "choose-option":
-        return [(label, next((p.text for p in pieces if p.is_ == "answer" and p.number == text), text))]
+        return [(label, next((p.text for p in pieces if p.is_ == "answer" and p.number == words[1]), words[1])), *([("Because", words[3])] if words[2] == "--because" else [])]
     if act["kind"] == "look-back":
         return [("Wrong choice" if words[0] == "--wrong" else "Learned", words[1])]
     if label != "Confirmed":
@@ -123,6 +128,13 @@ class Round:
         self.printed += 1 + (screen.columns(text) + 2) // max(shutil.get_terminal_size((80, 24)).columns, 20)
         return text
 
+    def several(self) -> List[str]:
+        """What is typed one a line, until an empty line."""
+        texts: List[str] = []
+        while text := self.typed():
+            texts.append(text)
+        return texts
+
     def saved(self, words: List[str]) -> bool:
         """Run the command with the answer in it. What it says is not repeated; what went wrong is said in one line."""
         out, err = io.StringIO(), io.StringIO()
@@ -146,6 +158,14 @@ class Round:
         """Every question of a step in turn, then its command. False when they stop."""
         while True:
             answers, given = {}, []
+            if len(questions) == 1 and questions[0].several:
+                self.show(*([Piece("row", "")] if self.apart else []), *next_step.asked(questions[0]))
+                self.apart = True
+                texts = self.several()
+                if not texts or self.saved(questions[0].several(texts)):
+                    self.settled([(questions[0].label, text) for text in texts])
+                    return bool(texts)
+                continue
             for ask in questions:
                 if self.apart:
                     self.show()
@@ -194,6 +214,9 @@ class Round:
                 return code
             result, subject, begun = found[0]
             act, step = result.get("act") or {}, next_step.step_of(result, subject, begun)
+            near = [c for c in act.get("candidates", []) if not c["solution"].startswith(f"@{PACKAGE}/")]      # what ESOI itself is made of does nothing of theirs
+            if act.get("kind") == "apply-option" and not near and self.saved(["answer", act["intent"], "--does-it", act["items"][0]["value"], "--apply"]):
+                continue      # nothing that exists does it, so what they chose is a solution of its own, and there is nothing to ask
             head, *rest = next_step.pieces_of(result, subject, begun, screen.name_here(self.config, subject) or "ESOI")
             replies, first = act.get("kind") in REPLIES, self.at is None
             goes_on = step != last and (replies or bool(step.questions()) or bool(step.outcome) and first)

@@ -46,10 +46,10 @@ the globs of a metric whose command runs the component is not counted; every oth
 - Give every component of `components.csv` its path globs and its `solutions`, and keep each measured solution's implementation row's
   `artifacts` current; the rules read nothing else.
 - A file in the code paths that no component owns counts for every arm. Add it to a component to say whom it belongs to.
-- A data file the code reads at run time (a prompt, a table) is not found by the import scan; it is judged by ownership, so list it in
-  the component that reads it.
-- A data file outside `code_paths` counts too once a component lists it with the solution that reads it. A file that no component lists and that
-  lies outside `code_paths` is not seen by git's comparison, and neither is what a database holds.
+- A data file the code reads at run time (a prompt, a table) is not found by the import scan. `esoi run` notes it when a case reads it, and once it holds
+  something else, the result is stale, under every rule and wherever the file is kept (a SQLite database too).
+- That note is in the log of runs (`runs_log`), which is kept on one machine unless you commit it. So that other machines see the change too, list the file in the component
+  that reads it: a file outside `code_paths` that no component lists isn't seen by git's comparison alone.
 - `esoi run` notes what each case read while it ran: files, folders, SQLite databases and modules of the project outside `code_paths`. A kept pass is reused only while
   all of that is the same, and never when the code uses the clock, random numbers, the network or another program. A case that called a model is the exception: it runs again only
   when a file or module it read changed, because running it costs money.

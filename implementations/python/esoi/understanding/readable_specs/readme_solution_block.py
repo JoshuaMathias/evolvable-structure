@@ -11,10 +11,11 @@ from typing import Dict, List
 
 from esoi.structure.intent_registry import measuring, operators
 from esoi.structure.intent_registry.registry import Registry
+from esoi.structure.intent_registry.specs import is_archived
 from esoi.structure.intent_registry.tables import ids
 from esoi.structure.library_adoption import inheritance
 from esoi.understanding.readable_specs import readme_links, readme_top_implementations
-from esoi.understanding.readable_specs.readme_view import View, entry_call, impl_label, impl_row, one_line
+from esoi.understanding.readable_specs.readme_view import View, by_people, entry_call, impl_label, impl_row, one_line, recorded_call
 
 NO_FORMULA = "No formula is written yet"
 
@@ -31,11 +32,21 @@ def implementation_line(registry: Registry, view: View, folder: Path, solution: 
         parent, _, picked = solution[inheritance.BEST].partition(":")
         row = impl_row(registry, parent, picked)
         name = impl_label(registry, parent, picked) if row is None else readme_links.entry(view, folder, row, "implementation_id")
-        return f"- **Selected implementation (inherited from {parent}):** {name}"
-    row = impl_row(registry, sid, picked)
+        return f"- **{'Way in use' if by_people(view) else 'Selected implementation'} (inherited from {parent}):** {name}"
+    row, label = impl_row(registry, sid, picked), "Way in use" if by_people(view) else "Selected implementation"
+    if is_archived(row):
+        label += " (retired: choose another)"
     if row is None:
-        return f"- **Selected implementation:** {impl_label(registry, sid, picked)}{who_chose(solution)}"
-    return f"- **Selected implementation:** {readme_links.entry(view, folder, row, 'implementation_id')}{who_chose(solution)}"
+        return f"- **{label}:** {impl_label(registry, sid, picked) if picked or not by_people(view) else 'None chosen yet'}{who_chose(solution)}"
+    return f"- **{label}:** {readme_links.entry(view, folder, row, 'implementation_id')}{who_chose(solution)}"
+
+
+def ways_lines(registry: Registry, view: View, folder: Path, solution: Dict[str, str]) -> List[str]:
+    """The ways of a solution that people carry out, while no table of results lists them."""
+    ways = [r for r in registry.implementations if r.get("solution_id") == solution.get("solution_id", "")]
+    if not ways or not by_people(view) or readme_top_implementations.metrics_of(registry, solution):
+        return []
+    return ["- **Ways to do it:**"] + [f"  - {readme_links.entry(view, folder, r, 'implementation_id')}" + (" (retired)" if is_archived(r) else "") for r in ways]
 
 
 def not_returned(registry: Registry, view: View, solution: Dict[str, str]) -> List[str]:
@@ -140,10 +151,11 @@ def measuring_lines(registry: Registry, view: View, folder: Path, metric: Dict[s
 def metric_lines(registry: Registry, view: View, folder: Path, metric: Dict[str, str]) -> List[str]:
     """One metric: bold linked name with its one-liner, its purpose when that adds to the one-liner, its formula and its measuring solutions."""
     purpose = one_line(metric.get("purpose", ""))
-    lines = [f"- **Metric:** {readme_links.entry(view, folder, metric, 'metric_id')}"]
+    lines = [f"- **{'What to look at' if by_people(view) else 'Metric'}:** {readme_links.entry(view, folder, metric, 'metric_id')}"]
     if purpose and purpose != readme_links.one_liner_of(metric, "metric_id"):
         lines.append(f"  - **Purpose:** {purpose}")
-    lines.append(f"  - **Formula:** {formula_of(metric)}")
+    if formula_of(metric) != NO_FORMULA or not by_people(view):
+        lines.append(f"  - **Formula:** {formula_of(metric)}")
     measured = measuring_lines(registry, view, folder, metric)
     return lines + (["  - **Measured by:**"] + [("  " + m if m.startswith("  - ") else "  " + m) for m in measured] if measured else [])
 
@@ -182,7 +194,11 @@ def block(registry: Registry, view: View, folder: Path, solution: Dict[str, str]
     if solution.get("specializes") and (said := inheritance.told(solution)):   # nothing of this is written into the solution's own specification
         lines += [f"**Inherited:** {'; '.join(said)}", ""]
     lines += connection_lines(registry, view, folder, solution)
-    lines += [f"- **Entry call:** {entry_call(view, view.config.package if view.config else '', sid, solution)}", implementation_line(registry, view, folder, solution)]
+    if not by_people(view) or recorded_call(solution):
+        lines.append(f"- **Entry call:** {entry_call(view, view.config.package if view.config else '', sid, solution)}")
+    if not by_people(view) or solution.get("selected") or solution.get(inheritance.BEST) or any(r.get("solution_id") == sid for r in registry.implementations):
+        lines.append(implementation_line(registry, view, folder, solution))
+    lines += ways_lines(registry, view, folder, solution)
     lines += chosen_differently(view, sid)
     if latest and (said := latest_result(registry, view, solution)):   # for a page that shows no table of results for it
         lines.append(said)

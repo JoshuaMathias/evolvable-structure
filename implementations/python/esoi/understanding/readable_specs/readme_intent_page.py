@@ -8,7 +8,7 @@ from esoi.structure.intent_registry import authorship, one_liner
 from esoi.structure.intent_registry.intents import Intent
 from esoi.structure.intent_registry.registry import Registry
 from esoi.structure.intent_registry.specs import HUMAN_COLUMN
-from esoi.understanding.readable_specs.readme_view import DIVIDER, FILE, LIST_LIMIT, NOTE, SPEC_FILES, SPECS_LINE, View, entry_call, first_sentence, impl_label, leader, link, list_item, metric_names, mine, named, one_line, spec_cell, vision_lines
+from esoi.understanding.readable_specs.readme_view import DIVIDER, FILE, LIST_LIMIT, NOTE, SPEC_FILES, SPECS_LINE, View, by_people, entry_call, first_sentence, impl_label, leader, link, list_item, metric_names, mine, named, one_line, spec_cell, vision_lines
 
 SPECS_PAGE = "SPECS.md"
 
@@ -59,6 +59,8 @@ def code_view(registry: Registry, intent: Intent, view: Optional[View] = None) -
     """``## Code view``: one line for each solution of the intent, ``outputs = solution_id(inputs, parameter=parameter)``, with inputs by position and
     parameters by name, from the names of its interface items (a solution whose interface is free text shows what it can: ``result`` and ``...``)."""
     from esoi.structure.intent_registry import interface_items as items
+    if by_people(view):
+        return []
     lines: List[str] = []
     for r in mine(registry.every_solution(), intent.intent_id):
         got = items.cells(r)
@@ -110,7 +112,7 @@ def one_level_below(view: View, registry: Registry, intent: Intent) -> List[str]
     held = readme_trail.solution_folders(view)
     lines: List[str] = []
     lines += [readme_trail.sub_intent_line(child, intent.folder) for child in children]
-    for r in mine(registry.every_solution(), intent.intent_id):
+    for r in mine(registry.every_solution(), intent.intent_id) if not by_people(view) else []:      # a page without code is short: its solutions are right above
         sid = r.get("solution_id", "")
         folder = held.get(sid)
         if sid in refined or (folder is not None and readme_trail.has_page_above(view, intent, folder)):
@@ -118,7 +120,7 @@ def one_level_below(view: View, registry: Registry, intent: Intent) -> List[str]
         lines.append(readme_trail.solution_page_line(view, registry, intent.folder, r, folder))
     if not lines:
         return []
-    intro = "This intent is implemented by the sub-intents and solutions below it; each shows whether it goes deeper."
+    intro = "What this consists of, each with a page of its own." if by_people(view) else "This intent is implemented by the sub-intents and solutions below it; each shows whether it goes deeper."
     if any("SPECS.md#" in line for line in lines):
         intro += " A link to SPECS.md goes to a solution with no page of its own: its full specification, with its implementations, is there."
     return ["## One level below", "", intro, ""] + lines + [""]

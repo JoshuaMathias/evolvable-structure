@@ -18,13 +18,15 @@ from esoi.structure.library_adoption import options
 from esoi.structure.library_adoption.screen import Piece, as_data as screen_data, plain, table
 from esoi.structure.library_adoption.apply_in_project import LEVELS, YOURS, Project, answer_command
 from esoi.structure.library_adoption.apply_to_intent import ANSWER, Application
+from esoi.structure.library_adoption.take_answers import plain as words_alone
 
 SAID = {"pass": "it worked", "fail": "it didn't work"}
 OWNER = {"type": "human", "name": "the intent's owner"}
 
 
-def of_intent(config: Any, loaded: Any, intent_id: str, person: str = "", use_now: bool = True) -> Optional[Dict[str, Any]]:
-    """The act of an intent that applies solutions: what its owner is shown and asked, then what is carried out (unless ``use_now`` is false). None when it applies none, or nothing of it waits."""
+def of_intent(config: Any, loaded: Any, intent_id: str, person: str = "", use_now: bool = True, alone: bool = False) -> Optional[Dict[str, Any]]:
+    """The act of an intent that applies solutions: what its owner is shown and asked, then what is carried out (unless ``use_now`` is false). None when it applies none, or nothing of it waits.
+    ``alone``: a person answers at a terminal with nobody to fill in the rest, so what the chosen thing still needs is asked first (``still_needs``)."""
     project, record = Project(config, loaded), answers.Record(config, person)
     if intent_id not in project.intents:
         return None
@@ -35,8 +37,22 @@ def of_intent(config: Any, loaded: Any, intent_id: str, person: str = "", use_no
         return stepped(shown if not shown["question"] else choose_screen.with_mention(project, intent_id, record, shown))
     if not any(r.get("intent_id") == intent_id for r in loaded.applied):
         return None
-    act = asked(project, intent_id, person) or (look_back(project, intent_id, person) or carry_out_act(config, loaded, intent_id, person) if use_now else None)
+    act = asked(project, intent_id, person) or (look_back(project, intent_id, person) if use_now else None)
+    if not act and use_now:
+        act = carry_out_act(config, loaded, intent_id, person)
+        if act and alone and (needs := still_needs(project, intent_id, act["applied_id"])):
+            return needs
     return stepped(choose_screen.with_mention(project, intent_id, record, act))
+
+
+def still_needs(project: Project, intent_id: str, applied_id: str) -> Optional[Dict[str, Any]]:
+    """What is asked about the thing that was chosen before it is done the first time: how to tell that it works, and what must not happen. Nothing of what only a comparison of ways needs."""
+    from esoi.optimization.keep_metric_record import specify_acts
+    one = next((a for a in answers.readable(project, intent_id) if str(a.row["applied_id"]) == applied_id), None)
+    own = answers.own_solution(project, one) if one else None
+    if own is None:
+        return None
+    return (None if answers.sign_of(project, one) else specify_acts.form_metric_act(project.config, project.loaded, own)) or specify_acts.question_before_trying(project.config, own["solution_id"], ("never",))
 
 
 def stepped(act: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
@@ -94,6 +110,8 @@ def learned(project: Project, one: Application) -> List[str]:
     mine = [r for r in rows if r.get("kind") == "lesson" and (r.get("status") or "active") == "active" and
             (own["solution_id"] in ids(r.get("solution_ids", "")) and r.get("context") in (None, "", one.row["applied_id"]) if own else r.get("context") == one.row["applied_id"])]
     never = [r["claim"] for r in mine if r["claim"].startswith(answers.NEVER)]
+    if own and (said := noted_by_hand.answers(project.config, own["solution_id"]).get("never", "")):      # as they answered it when they were asked
+        never.append(f"{answers.NEVER}{said}")
     return never + [r["claim"] for r in mine if not r["claim"].startswith(answers.NEVER)][-3:]
 
 
@@ -148,7 +166,8 @@ def screen_of(found: Dict[str, Any], others: int = 0) -> List[Piece]:
     items = {i["label"]: i for i in found["items"]}
     first, tells = ("To do", "Who does it", "Applies"), items.get("How to tell")
     rows: List[Piece] = []
-    for i in [items[n] for n in first] + [i for i in found["items"] if i["label"] not in (*first, "How to tell")]:
+    same = words_alone(items["Applies"]["value"]) == words_alone(items["To do"]["value"])      # a solution of its own, said once
+    for i in [items[n] for n in first if n != "Applies" or not same] + [i for i in found["items"] if i["label"] not in (*first, "How to tell")]:
         text = WHO[found["operator"]["how"]].format(who=fields.capital(found["operator"]["names"] or "Anyone")) if i["label"] == "Who does it" else fields.capital(i["value"])
         rows.append(Piece("answer" if i["label"] == "To do" else "row", text, f"[Result of {fields.shown(i['result_of']).strip('[]')}]" if "result_of" in i else fields.shown(i["field"]), fields.capital(LABELS.get(i["label"], i["label"]))))
         rows += [Piece("row", fields.capital(w), label="Didn't work before") for w in i.get("before", [])]

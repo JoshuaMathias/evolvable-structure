@@ -31,6 +31,7 @@ import os
 from dataclasses import dataclass, field
 from typing import Callable, Dict, List, Optional
 
+from esoi.terminal_text import failure
 from esoi.structure.intent_registry import artifacts
 from esoi.optimization.leaderboard import arm_selection, case_identity, gate_cases, noted_by_hand, noted_standing, ranking, results_log, rival_decisions, structure_tie, switching_policy, cascade_stages
 from esoi.optimization.leaderboard import tiers
@@ -44,6 +45,7 @@ from esoi.structure.intent_registry.registry import Registry
 from esoi.runtime.implementation_selection.select import load_table
 from esoi.structure.intent_registry.rowedit import edit_row
 from esoi.structure.intent_registry.who_writes import agent_variable
+from esoi.structure.intent_registry.specs import is_archived
 from esoi.structure.intent_registry.tables import ids, read_csv
 
 AUTOMATIC = "automatic"
@@ -427,7 +429,7 @@ def lift_command(solution_id: str) -> str:
 def noted_choice(subject: Subject, found: noted_standing.Comparison) -> Proposal:
     """What the results noted by hand lead to: a proposal for a person with everything to weigh, or (``held``) why nothing changes. They never select: which way was used when is a person's to know."""
     sid, current = subject.solution["solution_id"], subject.current
-    ways = [(r.get("implementation_id") or "").split(":", 1)[-1] for r in subject.registry.implementations if r.get("solution_id") == sid]
+    ways = [(r.get("implementation_id") or "").split(":", 1)[-1] for r in subject.registry.implementations if r.get("solution_id") == sid and not is_archived(r)]
     proposal = Proposal(sid, "held", current, found.proposed, shown=found.lines(current, reasons=True), showed=found.showed(ways))
     reasons = "; ".join(found.reasons)
     if found.ahead and found.ahead == current:
@@ -445,14 +447,14 @@ def noted_choice(subject: Subject, found: noted_standing.Comparison) -> Proposal
 
 def held_by_a_person(config: Config, registry: Registry, solution: Row, proposal: Proposal) -> Proposal:
     """The proposal with a person's override respected: while it holds, a rival is only proposed, with the recorded reason."""
-    from esoi.optimization.leaderboard.selected_implementation import standing_override
+    from esoi.optimization.leaderboard.selected_implementation import if_the_count_is_wrong, standing_override
     sid = solution["solution_id"]
     held = standing_override(config, sid, arm_selection.chosen_name(solution, registry)) if proposal.current and proposal.winner and proposal.winner != proposal.current else None
     if held is None or proposal.status not in ("promote", "propose"):
         return proposal
     who = "a person" if held["by"] in ("", "person") else held["by"]
     chosen = f"{who} chose {proposal.current} (“{held['why']}”), and that holds until a person lifts it"
-    proposal.reason = chosen + (f"; also: {proposal.reason}" if proposal.decide else "")
+    proposal.reason = chosen + (f"; also: {proposal.reason}" if proposal.decide else "") + (f". {correct}" if (correct := if_the_count_is_wrong(registry, sid)) else "")
     proposal.status, proposal.decide = "propose", override_command(sid, proposal.name or proposal.winner)
     return proposal
 
@@ -605,15 +607,31 @@ def show_and_apply(config: Config, registry: Registry, p: Proposal, dry_run: boo
     return 0
 
 
+def nothing_to_promote(config: Config, registry: Registry, solution_id: str) -> str:
+    """Why there is no proposal, as it is: nothing chosen, nothing noted or measured, or no rival that is ahead."""
+    rows = [r for r in registry.every_solution() if solution_id in ("", r.get("solution_id"))]
+    results = results_log.all_results(config.results_path)
+    ways = [(r.get("implementation_id") or "").split(":", 1)[-1] for r in registry.implementations if r.get("solution_id") == solution_id and not is_archived(r)]
+    noted = f"Note how a try went: `esoi attest {solution_id or 'SOLUTION'} {ways[0] if ways else 'WAY'} --result pass --reason \"WHAT HAPPENED\"`" + (", or record a run: `esoi run COMPONENT --impl NAME --record`" if config.has_code else "")
+    own = {solution_id.replace("-", "_"), noted_by_hand.component_of(solution_id),
+           *(c for m in registry.metrics if solution_id in ids(m.get("solution_ids", "")) for c, _ in arm_selection.harness_arms(config, m.get("command", "")))} if solution_id else set(results)
+    if not any(results.get(c) for c in own) and not any((r.get("selected") or "").strip() for r in rows):
+        return f"Nothing is noted or measured yet{f' for {solution_id}' if solution_id else ''}, and nothing is chosen. {noted}"
+    return "No rival clearly beats a selected implementation: nothing to promote" if any((r.get("selected") or "").strip() for r in rows) else "Nothing is chosen yet, and no result is clearly ahead: nothing to promote"
+
+
 def run_cli(config: Config, solution_id: str = "", dry_run: bool = False, apply_proposals: bool = False, say: Callable[[str], None] = print) -> int:
     """Print each proposal; apply those the policy allows, and say why what is ahead is not promoted and what to do. Exit 1 when a rival wins and nothing could be applied, except
     that a choice which hand-noted results leave to a person is an answer, not a failure (exit 0)."""
     from esoi.structure.intent_registry import registry as registry_module
     from esoi.understanding.review_tracker.interface import tracker
     registry = registry_module.load(config)
+    if solution_id and solution_id not in {r.get("solution_id") for r in registry.every_solution()}:
+        say(failure(f"{solution_id!r} is not a solution here; the solutions are: {', '.join(r['solution_id'] for r in registry.every_solution()[:12]) or 'none yet'}"))
+        return 2
     proposals = [p for p in propose(config, registry, explain=True) if not solution_id or p.solution_id == solution_id]
     if not proposals:
-        say("No rival clearly beats a selected implementation: nothing to promote")
+        say(nothing_to_promote(config, registry, solution_id))
         return 0
     if not solution_id and all(p.shown and p.status == "held" for p in proposals):
         say("Nothing to promote: what is selected is ahead on the results noted by hand, or they can't tell")

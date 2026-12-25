@@ -12,12 +12,13 @@ are kept as plain dicts for the module that reads them.
 from __future__ import annotations
 
 import copy
+import json
 import os
 import sys
 import tomllib
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Set, Tuple
+from typing import Any, Dict, List, Optional, Set, Tuple, get_args, get_origin, get_type_hints
 
 from esoi.terminal_text import plural
 from esoi.structure.intent_registry.tables import DEFAULT_METRIC_COMMAND
@@ -231,6 +232,27 @@ class Config:
 
 
 KNOWN = {f for f in Config.__dataclass_fields__} - {"root", "source", "structure_note"}
+HINTS = get_type_hints(Config)
+KINDS = {str: 'a text in quotes, such as "name"', bool: "true or false", int: "a whole number", float: "a number", list: 'a list, such as ["one", "two"]', dict: "a table, with its settings below a line such as [name]"}
+
+
+def as_written(value: Any) -> str:
+    """A value as a person sees it in the file."""
+    return "a table" if isinstance(value, dict) else "a list" if isinstance(value, list) else json.dumps(value, default=str, ensure_ascii=False)
+
+
+def of_another_kind(name: str, hint: Any, value: Any) -> List[str]:
+    """What a setting is and what it has to be, in a line, when its value is of another kind; what a list or a table holds is checked too, of a table in a table only that it is one."""
+    kind, inside = get_origin(hint) or hint, get_args(hint)
+    if kind not in KINDS:
+        return []
+    if not isinstance(value, (int, float) if kind is float else kind) or (kind in (int, float) and isinstance(value, bool)):
+        return [f"{name} is {as_written(value)}, and it has to be {KINDS[kind]}"]
+    if kind is list and inside:
+        return [line for n, one in enumerate(value, 1) for line in of_another_kind(f"place {n} of {name}", inside[0], one)]
+    if kind is dict and inside:
+        return [line for key, one in value.items() for line in of_another_kind(f"{name}.{key}", get_origin(inside[1]) or inside[1], one)]
+    return []
 
 
 def holds_specifications(folder: Path) -> bool:
@@ -263,6 +285,8 @@ def from_mapping(data: Dict[str, Any], root: Path, source: Optional[Path] = None
     unknown = sorted(set(data) - KNOWN)
     if unknown:
         raise ConfigError(f"Unknown {plural('key', unknown)} in the configuration: {', '.join(unknown)}")
+    if wrong := [line for key, value in data.items() for line in of_another_kind(key, HINTS[key], value)]:
+        raise ConfigError(f"The configuration{f' in {source.name}' if source else ''} has {plural('value', wrong)} of another kind than expected:\n  " + "\n  ".join(wrong))
     note = ""
     if "structure_dir" not in data:
         data = dict(data)
@@ -314,7 +338,7 @@ def load(path: Optional[Path] = None, start: Optional[Path] = None) -> Config:
     path = config_file(path, start)
     if path is None or not Path(path).is_file():
         searched = Path(path) if path is not None else Path(start or Path.cwd()).resolve()
-        raise ConfigMissing(f"No esoi.toml or [tool.esoi] table found\nSearched from: {searched}")
+        raise ConfigMissing(f"Nothing is started here yet. To start:\n  esoi init\nNo esoi.toml or [tool.esoi] table found. Searched from: {searched}")
     try:
         data = parsed_toml(Path(path))
     except tomllib.TOMLDecodeError as exc:

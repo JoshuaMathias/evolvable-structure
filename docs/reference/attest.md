@@ -15,6 +15,7 @@ esoi attest <solution> <alternative> --result 8/10 --reason "sunny day, two regu
 | `--reason` | what happened, in a few words; shown beside the result |
 | `--crossed "one patient fell"` | the way caused something that must not happen: it is struck out, whatever the number |
 | `--happened "a patient fell, on another ward"` | something happened while the way was used, and you don't say that the way caused it: shown beside the result, and nothing is struck out |
+| `--crossed nothing` | nothing happened that must not |
 | `--each-separate` | `26/30` are thirty separate answers, such as votes; without it, `26/30` is one try |
 | `--where "northern territory"` | the condition it was tried under, such as a place or a week |
 | `--only-there` | with `--crossed` and `--where`: the way is ruled out at that place, and not everywhere |
@@ -23,7 +24,7 @@ esoi attest <solution> <alternative> --result 8/10 --reason "sunny day, two regu
 | `--agreed-by "NAME, NAME"` | the other owners who agree that a line somebody else raised was not crossed |
 | `--on YYYY-MM-DD`, `--by NAME` | the day (default today), and who says so (`--author` is the same) |
 
-`esoi attest <solution> --undo` takes back the last note of a solution, and names it. A note that was already committed stays in git, and `esoi check` names
+`esoi attest <solution> --undo` takes back the last note of a solution, and names it. Your own note only: somebody else's is taken back by that person (`--by NAME`), or by all the owners together (`--by NAME --agreed-by "THE OTHERS"`), and then the solution keeps who took back what. A note that was already committed stays in git, and `esoi check` names
 every hand-noted line that was changed or removed since the last commit.
 
 After each note it asks whether anything happened that must not. When the total changes (12/16, then 12/12) it asks whether anyone left, because a share of only
@@ -47,7 +48,7 @@ once they are committed, so leave out what shouldn't be read by others. The firs
 
 **One kind of result for each metric.** A share and a plain number can't be averaged, so the second kind is refused.
 
-**When the metric's words, the solution's purpose or the intent's vision change**, older results are set aside. They are shown as from before, and are not averaged with new ones, until you confirm them
+**When the metric's words, its formula, the solution's purpose or the intent's vision change**, older results are set aside, also when the metric or its formula is written for the first time after them. They are shown as from before, and are not averaged with new ones, until you confirm them
 with `esoi attest <solution> <alternative> --reason "why they still count"`. A crossed line still counts.
 
 ## When the results choose, and when a person does
@@ -58,6 +59,9 @@ alternative with its results and reasons, says for each metric how sure it is, a
 `esoi override <solution> --implementation NAME --why TEXT --by NAME --apply`. It writes `proposed: NAME` only when all of this holds. Otherwise it proposes nothing,
 and says what each alternative showed, also which has no result:
 
+- Four things are known that only people can know. Where one isn't, `esoi next` and the output ask for it, and no chance figure is given until it is answered:
+  whether what must not happen did (with each result, or once for all of a way's results so far); whether notes that read the same were separate events; whether the ways
+  were tried under the same conditions, unless each result says where (`--where`); and how many cases each result holds, where one is out of three times as many as another.
 - Chance alone would give such a gap less than 5 times in 100. With too few results, or a result for only one alternative, it says so.
 - The alternative crossed no line, not even at one place, and there is another left to compare it with. One that crossed a line is named first.
 - Its average isn't below zero where more is better. When every way loses, the output says that first.
@@ -77,7 +81,7 @@ plain number set a limit in its own unit instead: `by-hand [limit=3]` is the mos
 single reading too, so that one bad unit is not hidden by the average.
 
 **A floor passed on few cases is not shown safe yet.** Beside it stands how high the true share that goes wrong could still be: after 3 good cases of 3, as high as 63%. That is
-the exact binomial bound at 95%, if each case counts on its own.
+the exact binomial bound at 95%, if each case counts on its own. Between the ways each note is one try, unless it was noted with `--each-separate`; the output says so.
 
 **An override holds.** What a person chose with `esoi override <solution> --implementation NAME --why TEXT --apply` stays until a person
 lifts it with `esoi override <solution> --lift --why TEXT --apply`. Later results, by hand or by a program, only propose a switch and show

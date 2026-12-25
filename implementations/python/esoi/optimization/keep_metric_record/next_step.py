@@ -48,6 +48,8 @@ class Ask:
     field: str = ""
     label: str = ""
     read: Optional[Callable[[str], Dict[str, str]]] = dataclasses.field(default=None, compare=False)
+    #: For a question that takes several answers, one a line: the words of the command that saves them all.
+    several: Optional[Callable[[List[str]], List[str]]] = dataclasses.field(default=None, compare=False)
 
 
 @dataclass(frozen=True)
@@ -96,6 +98,13 @@ def draft_step(intent_id: str, kind: str, solution: str = "", material: int = 0)
     return Step(f"{question} One sentence is enough.{known} [{fields.fills(*FILLS[kind])}]", f'esoi specs add {intent_id} {kind} "{ANSWER}"' + (f" --solution {solution}" if solution else "") + " --apply", after)
 
 
+def gather_step(intent_id: str) -> Step:
+    """What a person alone could do, all of it at once, so that they choose before anything is asked about one of them. One thing is no choice: it is what they will do."""
+    question = "What could you do about it? One thing a line, as many as come to mind. An empty line ends the list."
+    return Step(question, f'esoi answer {intent_id} --option "{ANSWER}" --apply', "you choose one", asks=(Ask(ANSWER, question, fields.shown(fields.exact("application", "answer")), "You could do",
+                several=lambda texts: ["answer", intent_id, *(w for text in texts for w in ("--option" if len(texts) > 1 else "--choose", text)), "--apply"]),))
+
+
 def entry_step(act: Dict[str, Any]) -> Step:
     return Step(act.get("question") or "What do you want to work on?", f'esoi next --prompt "{ANSWER}"', "a name for it", asks=(Ask(ANSWER, act.get("question") or "What do you want to work on?", label="On your mind"),))
 
@@ -133,7 +142,7 @@ def outcome_of(act: Mapping[str, Any]) -> Tuple[Ask, ...]:
 def prompt_step(act: Dict[str, Any], begun: bool) -> Step:
     """After the entry question was answered: the closest thing that exists, when the words point at one, else something new."""
     said = act.get("input", {}).get("top_of_mind", "")
-    if act.get("route") == "notice-first":   # they don't know what they want: what to notice and whom to ask, before anything is named
+    if act.get("route") in ("notice-first", "too-much"):   # nothing to name yet: they don't know what they want, or it is too much at once
         return Step(act["question"], act["command"], "")
     if act["kind"] == "entry-routed":   # nothing came to mind: begin with the whole
         return Step("That is fine. What are the main areas of your life, such as health, work and family?",
@@ -195,6 +204,8 @@ def act_step(act: Dict[str, Any], subject: str, begun: bool) -> Step:
         material = len(act.get("existing_material", []))
         asks = f"There are {material} passages about {subject} already. " if material else f"Ask the owner of {subject}, unless they said it already: What is on your mind about it? Anything goes: what gets in the way, how you would like it to be, what you might do. "
         return Step(asks + ALL_AT_ONCE, f"esoi answer {subject} --from FILE --apply", "its owner is shown what was understood, all together")
+    if act.get("alone") and act["parameters"]["specification_type"] == "solutions":
+        return gather_step(subject)
     if kind in ("specify-first-type", "specify-next-type", "propose-one-liners"):
         return draft_step(subject, ONE_OF.get(act["parameters"]["specification_type"], "problem"), material=len(act.get("existing_material", [])))
     if kind in options.STEP_OF:
@@ -202,7 +213,7 @@ def act_step(act: Dict[str, Any], subject: str, begun: bool) -> Step:
     if kind == "form-metric":
         return draft_step(intent_id, "metric", act["solution"])
     if kind == "add-alternative":
-        return Step(act["question"], act["command"], act["after"], asks=(Ask(ANSWER, act["question"], label=ASKED_FIRST.get(act.get("asks", ""), "A way to do it")),) if ANSWER in act["command"] else (),
+        return Step(act["question"], act["command"], act["after"], asks=(Ask(ANSWER, act["question"], label=ASKED_FIRST.get(act.get("asks", ""), act.get("asks") or "A way to do it")),) if ANSWER in act["command"] else (),
                     outcome=outcome_of(act))
     if kind == "specify-field":
         return field_step(act, subject)
@@ -303,6 +314,9 @@ def pieces_of(result: Dict[str, Any], subject: str, begun: bool, name: str = "",
         whom = act["holder"]["name"] if act["kind"] != "carry-out" and who_writes() != "person" else ""      # a person who reads it needs no telling that it is for them
         return [*top, *([Piece("note", f"For {whom}:")] if whom else []), *screen.of_data(act["screen"]), *([Piece("command", step.command, indent=2, group=True)] if step.command and not any(p["is"] == "command" for p in act["screen"]) else []),
                              *([Piece("note", f"After that: {after}" + ("" if name else " (`esoi next`)."), group=any(p["is"] == "command" for p in act["screen"]))] if after else [])]
+    if (result.get("act") or {}).get("screen") and name:
+        shown = result["act"]["screen"]
+        return [*top, *screen.of_data(shown), Piece("command", step.command, indent=2, group=True), *([Piece("note", f"After that: {after}")] if after else []), Piece("note", f"Everything else: {everything.strip('`')}")]
     does = result.get("operator") or (result.get("milestone") or next(iter(result.get("next") or []), None) or {}).get("operator", "")
     who = [Piece("note", f"Normally done by {does}.")] if does else []
     if name:

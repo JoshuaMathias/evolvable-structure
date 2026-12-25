@@ -618,8 +618,7 @@ def test_the_strict_walk_fixes_in_one_project(tmp_path, capsys):   # batch: A an
     assert "was retired" in text   # B11: a retired solution is not served by next
     code, text = cli("find", "grow a garden of herbs on the balcony")   # A3: a poor match carries the create route
     assert "Or: a new solution" in text
-    with pytest.raises(SystemExit):
-        cli("rollback", "b", "--by", "ai")   # B15: `--by ai` is not a choice any more
+    assert cli("rollback", "b", "--by", "ai")[0] == 2   # B15: an AI does not roll back
     capsys.readouterr()
     code, text = cli("intent", "design", "My life", "--vision", "V", "--seed")
     assert code == 2   # a project that already has intents keeps them

@@ -22,14 +22,16 @@ from __future__ import annotations
 import csv
 import getpass
 import json
+import shlex
 import subprocess
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from esoi.terminal_text import failure
 from esoi.structure.intent_registry.config import Config
+from esoi.structure.intent_registry.specs import retired_ways
 from esoi.structure.intent_registry.tables import read_csv
 
 FILE = "attestations.csv"
@@ -167,6 +169,12 @@ def alternative_named(loaded: Any, solution_id: str, name: str) -> str:
     return found
 
 
+def still_used(loaded: Any, solution_id: str, impl: str) -> None:
+    """Raise ``AttestError`` for a way that was retired: no new result is noted for it."""
+    if impl in retired_ways(loaded.implementations, solution_id):
+        raise AttestError(f"nothing noted: {impl} of {solution_id} was retired. To take it up again, empty its `archived`: `esoi specs set {solution_id}:{impl} archived \"\"`")
+
+
 @dataclass(frozen=True)
 class NoteWords:
     """What a person says about a noted result beside the result itself: the day, which way is better, whether ``26/30`` are separate answers, the line that was
@@ -206,9 +214,8 @@ def check_kind(result: Any, said: str, held: List[Any]) -> None:
 
 
 def total_changed(held: List[Any], impl: str, now: Any) -> str:
-    """What to ask when a result is out of another total than the last one of the same alternative (else of any): whoever left is not in the new share. Blank when the total is the same."""
-    counted = [t for t in held if t.result.of]
-    before = next((t for t in reversed(counted) if t.impl == impl), counted[-1] if counted else None)
+    """What to ask when a result is out of another total than the last one of the same alternative: whoever left is not in the new share. Blank when the total is the same."""
+    before = next((t for t in reversed(held) if t.result.of and t.impl == impl), None)
     if before is None or not now.of or now.of == before.result.of:
         return ""
     from esoi.optimization.leaderboard.noted_by_hand import figure
@@ -216,6 +223,14 @@ def total_changed(held: List[Any], impl: str, now: Any) -> str:
     if now.of > before.result.of:
         return f"the total changed from {was} to {is_now}. Did anyone join? Then the two shares are not of the same people."
     return f"the total changed from {was} to {is_now}. Did anyone leave, or was anyone not counted? If so the share looks better than it is: note it out of the {was} you had, {figure(now.count)}/{was}."
+
+
+NOTHING = ("no", "none", "nothing", "nobody", "never", "n/a", "not at all")
+
+
+def said_nothing(text: str) -> bool:
+    """Whether what a person wrote after ``--crossed`` or ``--happened`` says that nothing did."""
+    return text.strip().strip(".!").lower() in NOTHING
 
 
 def names_in(text: str) -> List[str]:
@@ -240,6 +255,7 @@ def undo_last(config: Config, solution_id: str, name: str = "", say: Callable[[s
     import io
     from esoi.optimization.leaderboard import noted_by_hand, noted_standing
     from esoi.structure.intent_registry import registry
+    from esoi.structure.intent_registry.record_the_latest_interaction.interactions import owners_for
     loaded = registry.load(config)
     impl = alternative_named(loaded, solution_id, name) if name else ""
     component, path = noted_by_hand.component_of(solution_id), config.results_path
@@ -254,10 +270,20 @@ def undo_last(config: Config, solution_id: str, name: str = "", say: Callable[[s
     if last is None:
         raise AttestError(f"no result is noted by hand for {impl or solution_id}, so there is nothing to take back")
     first, end, row = last
+    whose, together = (row.get("by") or "").strip(), ""
     if row.get("crossed"):
         check_lift(config, solution_id, row, author, agreed_by)
+    elif whose and not noted_by_hand.may_lift(whose, author, names_in(agreed_by), owners_for(config, solution_id)[1]):
+        others = ", ".join(owners_for(config, solution_id)[1])
+        raise AttestError(f"nothing changed: {whose} noted this ({row.get('impl')}: {row.get('said') or row.get('passed')} on {row.get('date')}). Only {whose} can take it back (--by {shlex.quote(whose)})"
+                          + (f", or all the owners together: {others} (--by NAME --agreed-by \"THE OTHERS\")" if others else ""))
+    if whose and whose.casefold() != author.strip().casefold():
+        together = ", ".join([author.strip(), *names_in(agreed_by)])
     kept = any(noted_by_hand.key_of_row(row) == noted_by_hand.key_of_row(r) for r in noted_by_hand.committed_notes(config))
     path.write_bytes("".join(lines[:first] + lines[end:]).encode("utf-8"))
+    if together:      # somebody else's note is not erased without a trace of it
+        from esoi.structure.intent_registry.lifecycle import lifecycle
+        lifecycle.record(config, solution_id, f"{together} took back what {whose} had noted: {row.get('impl')}: {row.get('said') or row.get('passed')} on {row.get('date')}", author.strip() or "person")
     say(f"Taken back: {row.get('impl')}: {row.get('said') or row.get('passed')} on {row.get('date')}" + (f", {row['details']}" if row.get("details") else "")
         + (". Git still holds it, because it was committed" if kept else ""))
     for line in noted_standing.report(config, solution_id, loaded) or ["No result is noted by hand now"]:
@@ -271,7 +297,10 @@ def note_result(config: Config, solution_id: str, name: str, result: str, words:
     from esoi.optimization.measurement_harness.record_result import RESULT_COLUMNS, append_row
     from esoi.structure.intent_registry import registry
     loaded = registry.load(config)
+    kept = said_nothing(note.crossed) or said_nothing(note.happened)      # "nothing" is an answer about what must not happen, and never a line that was crossed
+    note = replace(note, crossed="" if said_nothing(note.crossed) else note.crossed, happened="" if said_nothing(note.happened) else note.happened)
     impl = alternative_named(loaded, solution_id, name)
+    still_used(loaded, solution_id, impl)
     metric = metric_named(loaded, solution_id, note.metric)
     try:
         read = noted_by_hand.read_result(result)
@@ -305,19 +334,19 @@ def note_result(config: Config, solution_id: str, name: str, result: str, words:
            "sample": {"lower": noted_by_hand.LOWER, "higher": noted_by_hand.HIGHER}.get(note.direction, noted_by_hand.MARK),
            "metric_id": metric.get("metric_id", ""), **before.today, "said": result.strip(), "each_separate": "yes" if note.each else "",
            "crossed": " ".join(note.crossed.split()) + (noted_by_hand.ONLY_THERE if note.only_there else ""), "condition": " ".join(note.where.split()), "happened": " ".join(note.happened.split())}
-    row["by"] = author.strip()
+    row["by"], row["kept"] = author.strip(), "yes" if kept and not (note.crossed or note.happened) else ""
     if raised := noted_by_hand.lifted(json.loads(noted_by_hand.joined(config, solution_id).get(impl, {}).get("tries") or "[]"), row):
         check_lift(config, solution_id, raised, author, note.agreed_by)
         row["agreed_by"] = ", ".join([author.strip(), *names_in(note.agreed_by)]) if names_in(note.agreed_by) else ""
     if not noted_by_hand.any_noted(config):
         say(f"Before your first note: it is stored as plain text in {config.results} and copied into the generated pages, and git keeps it if you commit it")
     append_row(config.results_path, row, False, noted_by_hand.COLUMNS)
-    say(f"Noted {impl}: {result.strip()} on {day.isoformat()}" + (f", {said.strip()}" if said.strip() else "") + f". To take it back: `esoi attest {solution_id} --undo`")
+    say(f"Noted {impl}: {result.strip()} on {day.isoformat()}" + (f", {said.strip()}" if said.strip() else "") + f". To take it back: `esoi attest {solution_id} --undo{f' --by {shlex.quote(author)}' if author else ''}`")
     if changed := total_changed(held, impl, read):
         say(changed)
     never = noted_by_hand.answers(config, solution_id).get("never", "")
-    if not note.crossed and not note.happened:
-        say(f"Did anything happen that must not{f' ({never})' if never else ''}? Repeat the command with --crossed \"WHAT\" if this way caused it, or --happened \"WHAT\" if you don't know.")
+    if not (note.crossed or note.happened or kept):
+        say(f"Did anything happen that must not{f' ({never})' if never else ''}? Repeat the command with --crossed \"WHAT\" if this way caused it, --happened \"WHAT\" if you don't know, or --crossed nothing if nothing did.")
     if note.crossed and not author.strip():
         say("Nobody is named as having raised this. Add --by NAME, and only that person, or all the owners together, can take it back")
     if note.crossed and note.where:
@@ -346,12 +375,12 @@ def confirm_words(config: Config, solution_id: str, name: str, reason: str, auth
     component, wrote = noted_by_hand.component_of(solution_id), 0
     for one in noted_standing.comparison(config, solution_id, loaded).standings:
         for what, old in dict.fromkeys(pair for t in one.aside if t.impl == impl for pair in noted_by_hand.changed_since(config, component, t, one.today).items()):
-            append_entry(path_of(config), {"date": date.today().isoformat(), "component": component, "impl": impl, "from_sha": covered_base(config, component, impl, noted_by_hand.digest(old)),
-                                           "through_sha": noted_by_hand.digest(one.today[what]), "author": (author or author_of(config)).strip(), "reason": " ".join(reason.split()), "files": ""})
+            append_entry(path_of(config), {"date": date.today().isoformat(), "component": component, "impl": impl, "from_sha": covered_base(config, component, impl, noted_by_hand.digest(old, what)),
+                                           "through_sha": noted_by_hand.digest(one.today[what], what), "author": (author or author_of(config)).strip(), "reason": " ".join(reason.split()), "files": ""})
             wrote += 1
-            say(f"Confirmed: the results of {impl} noted under “{old}” count under “{one.today[what]}”")
+            say(f"Confirmed: the results of {impl} noted when {noted_by_hand.was_said(what, old)} count under “{one.today[what]}”")
     if not wrote:
-        raise AttestError(f"every result of {impl} already counts under the metric, vision and purpose of today; to note another, add --result")
+        raise AttestError(f"every result of {impl} already counts under the metric, its formula, the vision and the purpose of today; to note another, add --result")
     for line in noted_standing.report(config, solution_id, loaded):
         say(line)
     return True

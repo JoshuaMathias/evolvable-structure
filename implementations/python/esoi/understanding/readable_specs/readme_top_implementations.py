@@ -14,8 +14,9 @@ from typing import Dict, List, Optional
 from esoi.terminal_text import amount
 from esoi.optimization.leaderboard import noted_standing, ranking
 from esoi.structure.intent_registry.registry import Registry, harness_arms
+from esoi.structure.intent_registry.specs import retired_ways
 from esoi.structure.library_adoption import inheritance
-from esoi.understanding.readable_specs.readme_view import View, first_sentence, impl_row, one_line
+from esoi.understanding.readable_specs.readme_view import View, by_people, first_sentence, impl_row, one_line
 
 TOP = 3
 
@@ -31,13 +32,14 @@ def metrics_of(registry: Registry, solution: Dict[str, str]) -> List[Dict[str, s
 def impl_name(registry: Registry, solution_id: str, impl: str) -> str:
     """An alternative as a person reads it: its specification name with its handle in code font, or the handle alone."""
     base = impl.split("@")[0]
+    gone = ", retired" if base.partition(":")[2] in retired_ways(registry.implementations, solution_id) or base in retired_ways(registry.implementations, solution_id) else ""
     for row in registry.implementations:
         ident = row.get("implementation_id", "")
         if row.get("solution_id") == solution_id and ident in (base, f"{solution_id}:{base}"):
             name = one_line(row.get("name", ""))
             if name and name.lower() != impl.lower():
-                return f"{name} (`{impl}`)"
-    return f"`{impl}`"
+                return f"{name} (`{impl}`{gone})"
+    return f"`{impl}`" + (f" ({gone[2:]})" if gone else "")
 
 
 def result_cell(row: Dict[str, str]) -> str:
@@ -83,10 +85,13 @@ def section(registry: Registry, view: View, solution: Dict[str, str], unmeasured
         arms = harness_arms(view.config, metric.get("command", "")) if view.config is not None else []
         rows = view.results.get(arms[0][0], {}) if arms else {}
         ranked = ranking.rank(rows) if rows else []
-        lines += [f"{level} Top implementations of {one_line(solution.get('name', '')) or sid}", ""]
+        lines += [f"{level} {'Ways to do' if by_people(view) else 'Top implementations of'} {one_line(solution.get('name', '')) or sid}", ""]
         noted = noted_standing.comparison(view.config, sid, registry) if view.config is not None and not arms else None
         if noted is not None:
-            lines += noted_table(registry, sid, picked, noted) + in_use_from_parent(registry, solution) + [""]
+            lines += noted_table(registry, sid, picked, noted, by_people(view)) + in_use_from_parent(registry, solution) + [""]
+            continue
+        if not ranked and by_people(view):
+            lines += unmeasured_table(registry, sid, picked, True) + in_use_from_parent(registry, solution) + [""]
             continue
         if not ranked:
             lines += unmeasured_table(registry, sid, picked)
@@ -114,33 +119,32 @@ def section(registry: Registry, view: View, solution: Dict[str, str], unmeasured
     return lines
 
 
-def noted_table(registry: Registry, sid: str, picked: str, found: noted_standing.Comparison) -> List[str]:
+def noted_table(registry: Registry, sid: str, picked: str, found: noted_standing.Comparison, people: bool = False) -> List[str]:
     """The alternatives with the results people noted by hand and what was said about each, a crossed line named first, and how sure the comparison is."""
     lines = [f"**{impl_name(registry, sid, impl)} crossed a line:** {one_line('; '.join(t.crossed for t in held))}.  " for impl, held in sorted(found.crossed.items())]
     lines += [""] if lines else []
     names = [(r.get("implementation_id") or "").partition(":")[2] for r in registry.implementations if r.get("solution_id") == sid]
     for one in found.standings:
         better = f"{one.direction} counts as better" if one.direction else "which way is better isn't known yet"
-        lines += [f"*Noted by hand* for \"{one_line(one.words) or 'how it went'}\" ({better}):", "", "| Implementation | Result, noted by hand | What was said | In use |", "|---|---|---|---|"]
+        lines += [f"*Noted by hand* for \"{one_line(one.words) or 'how it went'}\" ({better}):", "", f"| {'Way' if people else 'Implementation'} | Result, noted by hand | What was said | In use |", "|---|---|---|---|"]
         for impl in sorted(names, key=lambda n: (n != picked, n not in one.held, n)):
             held = one.held.get(impl, [])
             said = "<br>".join(one_line(noted_standing.told(t)) for t in held[-noted_standing.SHOWN:])
-            lines.append(f"| {impl_name(registry, sid, impl)} | {one_line(noted_standing.in_words(held, one.unit, one.direction)) if held else 'no result yet'} | {said} | {'selected' if impl == picked else ''} |")
+            lines.append(f"| {impl_name(registry, sid, impl)} | {one_line(noted_standing.in_words(held, one.unit, one.direction)) if held else 'no result yet'} | {said} | {('in use' if people else 'selected') if impl == picked else ''} |")
         lines += ["", *([f"Set aside, because noted under other words: {amount(len(one.aside), 'older result')}.", ""] if one.aside else [])]
-    picked_by = next((one_line(r.get("selected_by", "")) for r in registry.every_solution() if r.get("solution_id") == sid), "")
-    return lines + ([f"**Who chose it:** {picked_by}", ""] if picked and picked_by else []) + [f"{one_line('H' + '; '.join(line.strip() for line in found.how_sure())[1:])} Note: {noted_standing.CAUTION}."]
+    return lines + [f"{one_line('H' + '; '.join(line.strip() for line in found.how_sure())[1:]).rstrip('.')}. Note: {noted_standing.CAUTION}."]
 
 
-def unmeasured_table(registry: Registry, sid: str, picked: str) -> List[str]:
-    """The implementations of a solution with no recorded result: each with 'not measured', the selected one marked, so what is in use shows without a measurement."""
+def unmeasured_table(registry: Registry, sid: str, picked: str, people: bool = False) -> List[str]:
+    """The implementations of a solution with no recorded result: each with 'not measured' ('no result yet' where people do them), the selected one marked, so what is in use shows without a measurement."""
     rows = [r for r in registry.implementations if r.get("solution_id") == sid]
     if not rows:
         return []
     chosen = impl_row(registry, sid, picked)
-    lines = ["| Implementation | Result | In use |", "|---|---|---|"]
+    lines = [f"| {'Way' if people else 'Implementation'} | Result | In use |", "|---|---|---|"]
     for r in sorted(rows, key=lambda r: r is not chosen):
         short = r.get("implementation_id", "").partition(":")[2] or r.get("implementation_id", "")
-        lines.append(f"| {impl_name(registry, sid, short)} | not measured | {'selected' if r is chosen else ''} |")
+        lines.append(f"| {impl_name(registry, sid, short)} | {'no result yet' if people else 'not measured'} | {('in use' if people else 'selected') if r is chosen else ''} |")
     return lines
 
 

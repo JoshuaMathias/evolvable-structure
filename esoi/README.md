@@ -58,7 +58,7 @@ next_step, intent = apply_framework(owner, current_focus, starting_point=startin
 
 ## Running experiments
 
-1. `x-research-standard` (intent `understanding`) One research standard: How should every knowledge search and every experiment's research be done and recorded so that its findings are checked, applied and revisited? (reevaluate 2026-12-10)
+1. `x-research-standard` (intent `understanding`) One research standard: How should every knowledge search and every experiment's research be done and recorded so that its findings are checked, applied and revisited? (reevaluate 2026-12-10; overdue after that day)
 
 ## Problems and ideals
 

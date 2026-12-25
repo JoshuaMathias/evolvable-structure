@@ -178,6 +178,11 @@ def recorded_call(row: Optional[Dict[str, str]]) -> str:
     return found.group(1).strip() if found else ""
 
 
+def by_people(view: Optional[View]) -> bool:
+    """Whether what a page shows is carried out by people: the project names no code, so nothing on the page speaks of any."""
+    return view is not None and view.config is not None and not view.config.has_code
+
+
 def entry_call(view: View, config_package: str, solution_id: str, row: Optional[Dict[str, str]] = None) -> str:
     """The one-line call of a solution (``package.run("id", example)`` for Python code that declares it, or the call written in the
     solution's ``usage_notes`` in any language), or the plain statement that none is declared."""

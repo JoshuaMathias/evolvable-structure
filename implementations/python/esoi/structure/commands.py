@@ -372,8 +372,10 @@ def run_focus(config, args: argparse.Namespace) -> int:
 
 
 def run_rollback(config, args: argparse.Namespace) -> int:
+    from esoi.structure.intent_registry import authorship
     from esoi.structure.intent_registry.roll_back_a_change import rollback
-    return rollback.run_cli(config, args.id, args.field, args.why, args.apply, by=args.by, force=args.force)
+    with authorship.words_of(args.by if args.by not in ("person", "ai") else ""):
+        return rollback.run_cli(config, args.id, args.field, args.why, args.apply, by=args.by, force=args.force)
 
 
 def run_run_flow(config, args: argparse.Namespace) -> int:
@@ -442,7 +444,8 @@ def specs_sync(config, args: argparse.Namespace) -> int:
     from esoi.structure.intent_registry.specify_from_code import declarations
     from esoi.structure.intent_registry.specify_from_code.package_of_code import not_read_yet
     from esoi.structure.intent_registry import registry
-    if note := not_read_yet(config):
+    note = not_read_yet(config, everywhere=True)
+    if note and not config.has_code:
         print(note)
         return 0
     try:
@@ -454,7 +457,11 @@ def specs_sync(config, args: argparse.Namespace) -> int:
         print(line)
     for line in declarations.selected_but_gone(registry.load(config), declarations.scan(config)):
         print(line)
-    print((f"{amount(len(done), 'change')}" + (" (dry run)" if args.dry_run else ", now fill the text only a person can write; `esoi check` names it") if done else "Specifications already match the declarations"))
+    print((f"{amount(len(done), 'change')}" + (" (dry run)" if args.dry_run else ", now fill the text only a person can write; `esoi check` names it") if done
+          else f"Specifications already match the declarations in {amount(len(read), 'file')} of code" if (read := declarations.code_files(config))
+          else "No code was read, so there is nothing to compare. If this project has code, name it in esoi.toml: `package = \"NAME\"`, or `code_paths = [\"FOLDER\"]`"))
+    if note:
+        print(note)
     return 0
 
 
@@ -538,7 +545,15 @@ def run_corrections(config, args: argparse.Namespace) -> int:
 
 
 def run_spec_pages(config, args: argparse.Namespace) -> int:
-    """``esoi specs where|show|set|edit|pages|apply``: one specification by id, and the pages that show the specifications as documents."""
+    """``esoi specs where|show|set|edit|pages|apply``: one specification by id, and the pages that show the specifications as documents. A name after ``--by`` writes as a person, and is whose words they are."""
+    from esoi.structure.intent_registry import authorship
+    named = args.by if args.by not in ("person", "ai") else ""
+    args.by = "person" if named else args.by
+    with authorship.words_of(named):
+        return spec_page_action(config, args, named)
+
+
+def spec_page_action(config, args: argparse.Namespace, named: str) -> int:
     from esoi.understanding.specification_correction.interface import spec_commands as commands
     if args.action in ("where", "show", "set", "edit") and not args.target:
         print(failure(f"`esoi specs {args.action}` needs the id of a specification"), file=sys.stderr)
@@ -580,8 +595,6 @@ def run_spec_pages(config, args: argparse.Namespace) -> int:
             print(failure("`esoi specs set` needs ID FIELD VALUE (or --from-file FILE)"), file=sys.stderr)
             return 2
         from esoi.structure.intent_registry import owner_fields
-        named = args.by if args.by not in ("person", "ai") else ""   # a name: an owner of the intent writes as a person and is recorded
-        by = "person" if named else args.by
         text = args.value if args.value is not None else open(args.from_file, encoding="utf-8").read()
         if args.agreed_by and not (named and args.confirm):
             print(failure("--agreed-by goes with --confirm and --by NAME"), file=sys.stderr)
@@ -592,7 +605,7 @@ def run_spec_pages(config, args: argparse.Namespace) -> int:
                 print(message)
             if not write:
                 return 0 if "is held as a proposal" in message else 2
-        code = commands.set_field(config, args.target, args.field, args.value, args.from_file, by, problems, replace_human=args.replace_human)
+        code = commands.set_field(config, args.target, args.field, args.value, args.from_file, args.by, problems, replace_human=args.replace_human)
         if code == 0:
             from esoi.structure.intent_registry.review_the_impact_of_a_change import trace
             found, _ = trace.dependents(config, args.target)
@@ -626,6 +639,9 @@ def run_answer(config, args: argparse.Namespace) -> int:
 
 
 def run_new(config, args: argparse.Namespace) -> int:
+    if args.what != "metric" and (args.lower_is_better or args.higher_is_better):
+        print(failure("--lower-is-better and --higher-is-better go with `esoi new metric`"), file=sys.stderr)
+        return 2
     if args.what == "metric":   # the metric of a solution in one command: the row `metric-SOLUTION`, linked to it, with its cases file; the formula and cases are the owner's to fill
         from esoi.structure.intent_registry import registry as registry_module, specs_edit
         every = [r for r in registry_module.load(config).every_solution() if r.get("solution_id")]
@@ -635,6 +651,14 @@ def run_new(config, args: argparse.Namespace) -> int:
                 listed = ", ".join(r["solution_id"] for r in every[:12]) or 'none yet (esoi specs add INTENT solution "TEXT" --apply)'
                 print(failure(f'Say which solution: `esoi new metric SOLUTION_ID "WHAT IT MEASURES" --apply`; the solutions are: {listed}'), file=sys.stderr)
                 return 2
+        if args.name and (args.lower_is_better or args.higher_is_better):      # kept in the metric's own words, where every result noted later reads it
+            from esoi.optimization.leaderboard.noted_by_hand import direction_in_words
+            wanted = "lower" if args.lower_is_better else "higher"
+            said = direction_in_words(args.name)[0]
+            if said not in ("", wanted):
+                print(failure(f"“{args.name}” says that {said} is better, and --{wanted}-is-better says the opposite: leave one of them out"), file=sys.stderr)
+                return 2
+            args.name += "" if said else f" ({wanted} is better)"
         row = next((r for r in every if r.get("solution_id") == args.id), None)
         if row is not None and any(m.get("metric_id") == f"metric-{args.id}" for m in registry_module.load(config).metrics):   # `esoi new solution` made it already
             from esoi.structure.intent_registry.specify_from_code import newsolution
@@ -850,6 +874,7 @@ answer | | Everything open for an intent, and many answers taken back at once fr
     --answer | action=append default=[] metavar=NUMBER=ANSWER | The owner's own answer to something that is shown with a number (repeatable)
     --certainty | action=append default=[] metavar=LETTER=LEVEL | How sure the owner is of a line or a value now: Open, Guessing, "Between a few", Leaning or Decided (repeatable)
     --choose | action=append default=[] metavar=OPTION | What they will do, of several options: its number, its id or their own words (repeatable)
+    --option | action=append default=[] metavar=TEXT | Something that could be done, as they say it (repeatable): shown beside the others, to choose from
     --because | default= metavar=WHY | Why they chose it, with --choose: kept as they said it, as the reason of that solution in this intent
     --options | nargs=* default=None metavar=LINE | Show every option of the intent with what is known of it, or every way to do one line
     --does-it | default= metavar=SOLUTION | Which solution does what was chosen: one that is here already (its id or @library/id), or what a new one is for, in words that fit others too
@@ -869,6 +894,8 @@ new | | Create something new from one command
     id | | The solution id (for `implementation` and `metric`: the solution it belongs to)
     name | nargs=? default= | For solution: what it is for; implementation: its name, or in words what people do (such as "ask ten customers"); metric: what it measures, as a share or a count
     --intent | default=None | The intent whose folder receives the specifications (default: the top intent)
+    --lower-is-better | group=direction action=store_true | For metric: a smaller number is better
+    --higher-is-better | group=direction action=store_true | For metric: a bigger number is better
     --by | choices=person,ai default=person-or-ai | Whose words these are (left out: an AI agent's when one runs the command, else a person's); an AI adds --by person only for words a person gave
     --apply | action=store_true | Write the files (a dry run without it)
 components | | Change one field of a component's row in components.csv (a dry run without --apply): for example the role the owner says a folder has
@@ -933,21 +960,21 @@ feedback | | An owner says ESOI was applied wrongly and how: kept as a review on
 retire | | Retire a specification (archived, with a reason), or merge it into another of the same kind with --into (every link to it is pointed at the target); a dry run without --apply
     id | |
     --into | default= | For merge: the specification that takes its place
-    --why | default= | Why (recorded)
+    --why | default= | Why (needed with --apply, and recorded)
     --by | choices=person,ai default=person-or-ai | Who retires it (left out: ai when an AI agent runs the command, else person)
     --apply | action=store_true | Write it
 override | | The owner chooses an implementation the metric did not select, with why recorded; it holds until a person lifts it, and later results only propose a switch (a dry run without --apply)
     solution | |
     --implementation | default= | The implementation the owner chooses
     --lift | action=store_true | End the override that holds, so that the results decide again
-    --why | default= | Why (recorded)
+    --why | default= | Why (needed with --apply, and recorded)
     --by | default=person-or-ai | The name of the person who decides: an owner of the intent, or a stand-in the owner let choose (`esoi away --may-choose`); an AI agent that runs the command has to name them, and is never recorded as a person
     --agreed-by | default= | The co-owner whose choice holds now and who agreed to this change; without it a different choice is recorded beside theirs and nothing changes
     --apply | action=store_true | Write it
 override-finding | | The owner overrides a check finding (a waiver recorded as an override: who, when, why; a person only); `esoi check` counts the overridden findings
     code | | The rule, such as S26
     key | | The key the finding names
-    --why | default= | Why (recorded)
+    --why | default= | Why (needed with --apply, and recorded)
     --by | default= | The person's name who overrides (required; never ai)
     --apply | action=store_true | Write it
 flow | | Write a starter flow for an intent, a function in flow.py: `esoi flow new INTENT [--template loop|converge]` (never over an existing one); how a flow is written is in `esoi learn flows`
@@ -972,7 +999,7 @@ metric | | Compose the weights of a solution's metric from other metrics: `esoi 
     --apply | action=store_true | Write it
 accept | | The owner accepts where a stopped flow stands (a loop limit reached or a budget used): recorded with who and why, and the run is no longer offered (a dry run without --apply)
     intent_id | |
-    --why | default= | Why (recorded)
+    --why | default= | Why (needed with --apply, and recorded)
     --by | default= | The person's name who accepts (required; never ai)
     --apply | action=store_true | Write it
 away | | An owner of an intent is unavailable until a date. The acts for that owner go to the stand-in named with --stand-in (who need not be an owner) until the date; with no stand-in they go to the owner of the parent intent, or wait until the owner is back. If every owner is away the intent's decisions wait, said once in `esoi next`
@@ -981,7 +1008,7 @@ away | | An owner of an intent is unavailable until a date. The acts for that ow
     --may-choose | action=store_true | With --stand-in: this person may also choose which way is used (`esoi override`), which otherwise waits for the owner
     --intent | required=True | The intent
     --until | required=True | The date, YYYY-MM-DD
-    --why | default= | Why (recorded)
+    --why | default= | Why (needed with --apply, and recorded)
     --apply | action=store_true | Write it
 reply | | Answer an act that `esoi next --person KEY` offered, with one of its choice ids (a dry run without --apply; --apply needs the person key; the first authorized answer closes the act for everyone)
     --person | default= | The opaque key of the person, supplied by the caller
@@ -997,15 +1024,15 @@ pending | | The acts open for a person, and the deferred ones whose time has com
 defer | | Put an open act off until a date, with why
     act | |
     --person | default= | The opaque key of the person
-    --until | default= | The date, YYYY-MM-DD
-    --why | default= | Why
+    --until | required=True | The date, YYYY-MM-DD
+    --why | required=True | Why
 focus | | The intents and solutions as data (id, kind, name, purpose) for a caller to offer as a picker or to classify among; nothing is chosen here
     --json | action=store_true | As data
 rollback | | Put a specification's field one step back, to the text before the latest change a person made, from the corrections the repository keeps (a dry run without --apply; --apply needs --why). Only a person's changes are recorded: an answer an AI applied has no rollback, only git instructions are printed (and never run)
     id | | The specification (an intent id too)
     --field | default= | The field (default: the latest changed)
-    --why | default= | For why: recorded on the intent
-    --by | choices=person default=person | A person rolls it back; an AI does not, until an AI rollback exists (the ruling: a person answers)
+    --why | default= | Why (needed with --apply, and recorded on the intent)
+    --by | default=person | The person who rolls it back, by name; an AI does not, and one that runs the command for a person names them
     --force | action=store_true | Roll back although the field changed since the last recorded change (needs --why)
     --apply | action=store_true | Write it
 run-flow | | Run an intent's flow, a dry run without --apply. A flow is a function marked @flow in flow.py of the intent's folder (`esoi flow new INTENT` writes a starter), or data in flow.json. In flow.json, steps (each has an id and one of): bind {"bind": {"n": "n + 1"}}; if {"if": "n > 2", "then": [..], "else": [..]}; for_each {"for_each": "items", "as": "item", "do": [..]}; repeat_until {"repeat_until": "n > 5", "max": 3, "do": [..]}; pause {"pause": "Keep it?", "show": "item", "choices": [{"id": "yes"}], "role": "owner"} (role: who is asked, the intent's owner by default, or a person key); ask_model {"ask_model": "'Group'", "data": "items"}; call {"call": "solution-id", "input": "{'name': who}", "as": "out"}. `esoi learn flows` prints the grammar. Model for ask_model steps: ESOI_ASK_MODEL=esoi.ask_model_claude:ask (Claude Code CLI, no API key; one call each, 120 s limit); for free words ESOI_CLASSIFIER=esoi.ask_model_claude:classify

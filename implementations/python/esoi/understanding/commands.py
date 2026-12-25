@@ -234,6 +234,14 @@ def knowledge_cards(config, args: argparse.Namespace) -> int:
     return 0
 
 
+def still_asked(config, solution_id: str, claim: str) -> str:
+    """What to do when a claim was kept, but isn't read as the answer to what is still asked before the solution is tried; blank when it answers a question, or none is open."""
+    from esoi.optimization.keep_metric_record import specify_acts
+    from esoi.optimization.leaderboard import noted_by_hand
+    open_ = None if noted_by_hand.question_of(claim)[0] else specify_acts.question_before_trying(config, solution_id)
+    return f"Kept as a remark, not as an answer. Still asked: {open_['question']} If this was the answer, begin it with its question:\n  {open_['command']}" if open_ else ""
+
+
 def run_knowledge(config, args: argparse.Namespace) -> int:
     """``esoi knowledge``: add one item, migrate free-text Knowledge cells, list items, or export cards."""
     from esoi.understanding.solution_consideration import knowledge
@@ -262,7 +270,9 @@ def run_knowledge(config, args: argparse.Namespace) -> int:
             return 2
         print(f"{'Added' if created else 'Already held:'} {found}")
         if args.solution and (args.kind or "best guess").strip().lower() in knowledge.KINDS:
-            print(knowledge.link(config, args.solution, found) or f"Listed under {args.solution}; its page (SPECS.md) shows it after `esoi check --write-docs`")
+            print(knowledge.link(config, args.solution, found) or f"Listed under {args.solution}" + ("; its page (SPECS.md) shows it after `esoi check --write-docs`" if config.has_code else ""))
+            if created and not config.has_code and (still := still_asked(config, args.solution, args.claim)):
+                print(still)
         if remark:
             print(f"Note: {remark}")
         return 0

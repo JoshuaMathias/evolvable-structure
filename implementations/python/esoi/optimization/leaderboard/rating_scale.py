@@ -827,6 +827,9 @@ def problem(spec: str, root: Optional[Path] = None) -> str:
         return f"the scale states no {', '.join(scale.missing())}: a rater must know what is rated, from what, and why the levels are these"
     if scale.questions and not scale.weights_because:
         return "the scale weights its questions without `weights because:`, so the weights are numbers whose meaning nothing states"
+    taken_over = scale.source not in NAMED and any(scale.weights_because in spec for spec in NAMED.values())      # the reason of the scale it builds on, which may ask more than it does
+    if not taken_over and (other := named_beside_no_weight(scale)):
+        return f"`weights because:` gives the reason for a weight of {other}, and no question has it: write the reason for the weights as they are now"
     standard = standard_problem(scale) or building_problem(scale)
     if standard:
         return standard
@@ -834,6 +837,20 @@ def problem(spec: str, root: Optional[Path] = None) -> str:
     if scale.pass_level is not None and scale.floor_level is None and not single:
         return ("the scale passes on balance (`pass:`) over several questions with no `floor:`, so one answer at its worst level can hide in "
                 "the average; write the level no answer may fall below")
+    return ""
+
+
+SHARE_NAMES = {"half": 1 / 2, "a third": 1 / 3, "one third": 1 / 3, "two thirds": 2 / 3, "a quarter": 1 / 4, "one quarter": 1 / 4, "three quarters": 3 / 4,
+         "a fifth": 1 / 5, "one fifth": 1 / 5, "two fifths": 2 / 5, "three fifths": 3 / 5, "four fifths": 4 / 5}
+CARRIES = re.compile(rf"\bcarr(?:y|ies) (?:(?P<part>{'|'.join(SHARE_NAMES)})|(?P<number>0?\.\d+))\b")
+
+
+def named_beside_no_weight(scale: Scale) -> str:
+    """The share that the reason for the weights says a question carries ("carries half") when no question has that weight, so the reason is for other weights; else blank."""
+    weights = [weight for _, weight in scale.questions]
+    for found in CARRIES.finditer(scale.weights_because.lower()) if weights else ():
+        if not any(abs((SHARE_NAMES.get(found["part"] or "") or float(found["number"] or 0)) - weight / sum(weights)) < 0.005 for weight in weights):
+            return found["part"] or found["number"]
     return ""
 
 

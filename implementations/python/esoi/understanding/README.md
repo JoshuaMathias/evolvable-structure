@@ -94,7 +94,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
 
 ## Running experiments
 
-1. `x-research-standard` One research standard: How should every knowledge search and every experiment's research be done and recorded so that its findings are checked, applied and revisited? (reevaluate 2026-12-10)
+1. `x-research-standard` One research standard: How should every knowledge search and every experiment's research be done and recorded so that its findings are checked, applied and revisited? (reevaluate 2026-12-10; overdue after that day)
 
 ## Problems and ideals
 

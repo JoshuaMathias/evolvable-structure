@@ -25,8 +25,10 @@ LOWER = MARK + ", lower is better"      # the `sample` when a person said that a
 HIGHER = MARK + ", higher is better"
 DIRECTIONS = {LOWER: "lower", HIGHER: "higher"}
 SUFFIX = "_by_hand"
-COLUMNS = ["metric_id", "measures", "said", "each_separate", "crossed", "condition", "happened", "vision", "purpose", "by", "agreed_by"]
-STOOD_FOR = {"measures": "the metric was", "vision": "the vision was", "purpose": "the purpose was"}   # what a result was noted under: when one of these is said otherwise later, it is set aside until a person confirms it
+COLUMNS = ["metric_id", "measures", "said", "each_separate", "crossed", "condition", "happened", "vision", "purpose", "by", "agreed_by", "formula", "kept"]
+STOOD_FOR = {"measures": "the metric was", "formula": "it was counted as", "vision": "the vision was", "purpose": "the purpose was"}   # what a result was noted under: when one of these is said otherwise later, it is set aside until a person confirms it
+NOT_YET = "not written yet"             # kept with a result for the metric and its formula when there was none: writing them later changes what the number is, so it asks too
+UNWRITTEN = {"measures": "no metric was written yet", "formula": "how it is counted wasn't written yet"}
 WORDS = {"pass": 1.0, "passed": 1.0, "yes": 1.0, "fail": 0.0, "failed": 0.0, "no": 0.0}
 SHARE, NUMBER = "share", "number"       # the kinds of result: how much went well, or an amount the metric counts
 CURRENCY = "€$£¥"
@@ -187,8 +189,10 @@ class Try:
     happened: str = ""
     vision: str = ""
     purpose: str = ""
+    formula: str = ""
     by: str = ""          # who noted it, which for a crossed line is who raised it
     taken_back: str = ""  # who raised the line as crossed and who took that back, in words
+    kept: bool = False    # a person said that nothing happened that must not
 
     @property
     def only_there(self) -> bool:
@@ -217,7 +221,7 @@ def try_of(row: Row) -> Optional[Try]:
                " ".join((row.get("condition") or "").lower().split()), (row.get("details") or "").strip(), (row.get("metric_id") or "").strip(),
                (row.get("measures") or "").strip(), DIRECTIONS.get((row.get("sample") or "").strip(), ""),
                (row.get("happened") or "").strip(), (row.get("vision") or "").strip(), (row.get("purpose") or "").strip(),
-               (row.get("by") or "").strip(), (row.get("taken_back") or "").strip())
+               (row.get("formula") or "").strip(), (row.get("by") or "").strip(), (row.get("taken_back") or "").strip(), (row.get("kept") or "") == "yes")
 
 
 def went_well(one: Try) -> bool:
@@ -235,7 +239,7 @@ def everywhere(row: Row) -> Row:
 def same_note(one: Row, other: Row) -> bool:
     """Whether a row repeats an earlier one to say more about it (separate answers, a crossed line, where it was): the same try, said again."""
     told = ("impl", "date", "said", "details", "metric_id", "measures")
-    more = ("each_separate", "crossed", "condition", "happened")
+    more = ("each_separate", "crossed", "condition", "happened", "kept")
     differs = any((one.get(k) or "") != (other.get(k) or "") for k in more)
     one, other = everywhere(one), everywhere(other)
     return bool(one.get("said")) and all((one.get(k) or "") == (other.get(k) or "") for k in told) and differs and all(not (one.get(k) or "") or (one.get(k) or "") == (other.get(k) or "") for k in more)
@@ -332,23 +336,36 @@ def tries(config: Any, solution_id: str) -> List[Try]:
 
 ASKED = {"who": "Who it is for and who decides", "never": "What must not happen to anyone", "often": "How often it can be tried"}
 SKIPPED = ("", "skip", "skipped")
+#: The words that say which question a claim answers, in what stands before its first ":" or "?". Nobody has to repeat the question word for word.
+KNOWN_BY = {"who": r"\bwho\b.*\b(?:for|decides?)\b", "never": r"\b(?:must|may|should|shall) ?(?:not|never|n['’]?t)\b.*\bhappen|\bmustn['’]?t happen|\bnever happen", "often": r"\bhow (?:often|many times)\b",
+            "separate": r"\bseparate events?\b", "alike": r"\bsame conditions?\b", "harm": r"\b(?:it|this|that) happen(?:ed)? with\b"}
+LEAD = re.compile(r"\s*([^:?]{3,160}?)\s*(?:\?+\s*:?|:)\s*(.*)", re.DOTALL)
+
+
+def question_of(claim: str) -> Tuple[str, str, str]:
+    """``(the key of the question that a claim answers, the words before the answer, the answer)``; blanks for a claim that answers none."""
+    found = LEAD.match(" ".join((claim or "").split()))
+    key = next((k for k, words in KNOWN_BY.items() if re.search(words, found[1].lower())), "") if found else ""
+    return (key, found[1], found[2].strip().rstrip(".")) if key else ("", "", "")
+
+
+def said_about(config: Any, solution_id: str, key: str) -> List[Tuple[str, str, str]]:
+    """Each answer to one question about a solution, in the order given: the words before it, the answer (blank when it was skipped) and its day."""
+    from esoi.structure.intent_registry.tables import ids
+    from esoi.understanding.solution_consideration import knowledge
+    out = []
+    for item in knowledge.rows(config):
+        at, lead, said = question_of(item.get("claim") or "")
+        if at == key and solution_id in ids(item.get("solution_ids", "")) and (item.get("status") or "active") == "active":
+            out.append((lead, "" if said.lower() in SKIPPED else said, (item.get("recorded") or "")[:10]))
+    return out
 
 
 def answers(config: Any, solution_id: str) -> Dict[str, str]:
     """What was answered to each question of ``ASKED`` for a solution, by its key; blank for one that was skipped, and no key for one nobody has answered. Several things that must not happen
     are all kept; of the others the newest answer holds."""
-    from esoi.structure.intent_registry.tables import ids
-    from esoi.understanding.solution_consideration import knowledge
-    found: Dict[str, str] = {}
-    for item in knowledge.rows(config):
-        claim = " ".join((item.get("claim") or "").split())
-        key = next((k for k, words in ASKED.items() if claim.lower().startswith(words.lower() + ":")), "")
-        if not key or solution_id not in ids(item.get("solution_ids", "")) or (item.get("status") or "active") != "active":
-            continue
-        said = claim.partition(":")[2].strip().rstrip(".")
-        said = "" if said.lower() in SKIPPED else said
-        found[key] = "; ".join(x for x in (found.get(key, ""), said) if x) if key == "never" else said
-    return found
+    found = {key: [said for _, said, _ in said_about(config, solution_id, key)] for key in ASKED}
+    return {key: "; ".join(dict.fromkeys(filter(None, said))) if key == "never" else said[-1] for key, said in found.items() if said}
 
 
 # The notes and version control
@@ -410,14 +427,20 @@ def words_of(metric: Row) -> str:
     return " ".join((metric.get("purpose") or metric.get("name") or "").split()).rstrip(".")
 
 
-def digest(words: str) -> str:
-    return "words-" + hashlib.sha256(plain(words).encode("utf-8")).hexdigest()[:8]
+def digest(words: str, what: str = "") -> str:
+    """A short name for some words; for words that weren't written yet, one for each of ``STOOD_FOR`` (``what``)."""
+    return "words-" + hashlib.sha256((f"{what} {NOT_YET}" if words == NOT_YET else plain(words)).encode("utf-8")).hexdigest()[:8]
+
+
+def was_said(what: str, words: str) -> str:
+    """What one of ``STOOD_FOR`` was, in words: ``the metric was “hours slept”``."""
+    return UNWRITTEN[what] if words == NOT_YET else f"{STOOD_FOR[what]} “{words}”"
 
 
 def stands_for(loaded: Any, solution_id: str, metric: Row, visions: Dict[str, str]) -> Dict[str, str]:
-    """What a result of a solution noted today is about: the metric's words, the vision it serves (``visions`` by intent) and the solution's purpose, by the keys of ``STOOD_FOR``."""
+    """What a result of a solution noted today is about: the metric's words and its formula (``NOT_YET`` where there is none), the vision it serves (``visions`` by intent) and the solution's purpose, by the keys of ``STOOD_FOR``."""
     row = next((r for r in loaded.every_solution() if r.get("solution_id") == solution_id), {})
-    return {"measures": words_of(metric), "vision": " ".join(visions.get(row.get("intent_id", ""), "").split()), "purpose": " ".join((row.get("purpose") or "").split())}
+    return {"measures": words_of(metric) or NOT_YET, "formula": " ".join((metric.get("formula") or "").split()) or NOT_YET, "vision": " ".join(visions.get(row.get("intent_id", ""), "").split()), "purpose": " ".join((row.get("purpose") or "").split())}
 
 
 def visions_of(config: Any) -> Dict[str, str]:
@@ -434,9 +457,12 @@ def visions_of(config: Any) -> Dict[str, str]:
     return found
 
 
+def said_otherwise(one: Try, today: Dict[str, str]) -> Dict[str, str]:
+    """``{what: its words when the try was noted}`` for each of ``STOOD_FOR`` that is said otherwise today. Empty also when the words weren't kept, and for a vision or a purpose that is written for the first time."""
+    return {what: was for what in STOOD_FOR if (was := getattr(one, what)) and today.get(what) and plain(was) != plain(today[what])}
+
+
 def changed_since(config: Any, component: str, one: Try, today: Dict[str, str]) -> Dict[str, str]:
-    """``{what: its words when the try was noted}`` for each of ``STOOD_FOR`` that is said otherwise today and that no person confirmed since (``esoi attest``). Empty when the try counts:
-    also when its words weren't kept, or weren't written yet."""
+    """What is said otherwise since the try was noted (``said_otherwise``) and no person confirmed since (``esoi attest``). Empty when the try counts."""
     from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.attest import covered_base
-    return {what: was for what in STOOD_FOR if (was := getattr(one, what)) and today.get(what) and plain(was) != plain(today[what])
-            and covered_base(config, component, one.impl, digest(was)) != digest(today[what])}
+    return {what: was for what, was in said_otherwise(one, today).items() if covered_base(config, component, one.impl, digest(was, what)) != digest(today[what], what)}

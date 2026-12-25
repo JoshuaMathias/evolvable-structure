@@ -1,10 +1,12 @@
 """Alternatives in words and results a person notes by hand, from the first line to a choice; and the cases, messages and way out around them."""
 import json
+import shlex
 import subprocess
 import sys
 
 import pytest
 
+from esoi.structure.intent_registry import config as config_module
 from esoi.structure.intent_registry.template_sync.interface import bundled_stamp, template_version
 from esoi.__main__ import main
 from esoi.optimization.leaderboard import noted_by_hand, noted_standing
@@ -57,6 +59,17 @@ def note(project, name, result, *more):
     return said
 
 
+def known(project, sid="find-buyers", answer="yes"):
+    """Everything answered that is asked before a figure or a proposal: each note was a separate event, and both ways were tried under the same conditions."""
+    config = config_module.load(project.root)
+    for _ in range(9):
+        asks = noted_standing.comparison(config, sid).verdict.asks
+        if asks is None or "knowledge add" not in asks.command:
+            break
+        assert project(*shlex.split(asks.command.replace("YOUR ANSWER", answer))[1:])[0] == 0
+    return project
+
+
 def measured(project, words):
     assert project("new", "metric", "find-buyers", words, "--apply")[0] == 0
     return project
@@ -75,7 +88,7 @@ def test_words_only_from_an_intent_to_a_choice(bread):
     assert bread("select", "--promote", "find-buyers")[0] == 0 and selected(bread) == ""   # a lead that may be chance is only proposed
     for name, result in (("Tuesday market", "8/10"), ("Tuesday market", "0.9"), ("Ask ten customers", "30%"), ("Ask ten customers", "0.2")):
         bread("attest", "find-buyers", name, "--result", result)
-    code, said = bread("select", "--promote", "find-buyers")
+    code, said = known(bread)("select", "--promote", "find-buyers")
     assert code == 0 and "rarely" in said and "proposed: tuesday-market" in said and selected(bread) == ""
     assert "never choose by themselves" in said and "harder days" in said   # however clear, a person decides, and is told where the gap may come from
     assert bread("select", "--promote", "find-buyers", "--apply")[0] == 0 and selected(bread) == ""
@@ -196,6 +209,7 @@ def test_a_persons_override_holds_until_a_person_lifts_it(bread):
     for _ in range(5):
         note(bread, "Tuesday market", "9/10")
         note(bread, "Ask ten customers", "2/10")
+    known(bread)
     for more in ([], ["--apply"]):
         said = bread("select", "--promote", "find-buyers", *more)[1]
         assert "Ana chose ask-ten-customers (“Council: they voted for it”)" in said and "proposed: tuesday-market" in said and selected(bread) == "ask-ten-customers"
@@ -223,6 +237,7 @@ def clear_lead(project, words="Share of people asked who buy"):
     for _ in range(5):
         note(project, "Tuesday market", "pass")
         note(project, "Ask ten customers", "fail")
+    known(project)
 
 
 def test_what_happened_meanwhile_is_shown_and_strikes_nothing_out(bread):
@@ -330,7 +345,8 @@ def test_a_vote_counts_each_answer_and_one_try_counts_once(bread):
     assert "26/30 is one try, not 30 separate answers" in note(bread, "Tuesday market", "26/30")
     assert "26/30 is 30 separate answers" in note(bread, "Tuesday market", "26/30", "--each-separate")   # said again with more: it replaces the note
     said = note(bread, "Ask ten customers", "3/30", "--each-separate")
-    assert "26 of 30 (86.7%; 1 result: 26/30)" in said and "rarely" in said
+    assert "26 of 30 (86.7%; 1 result: 26/30)" in said and "rarely" not in said
+    assert "rarely" in known(bread)("select", "find-buyers")[1]
     assert {r["said"] for r in read_csv(next(bread.root.rglob("results.csv")))} == {"26/30", "3/30"}
     assert "proposed: tuesday-market" in bread("select", "--promote", "find-buyers")[1] and selected(bread) == ""
     code, said = bread("attest", "find-buyers", "Tuesday market", "--result", "80%", "--each-separate")
@@ -347,7 +363,7 @@ def test_results_noted_under_other_words_are_set_aside_until_confirmed(bread):
     note(measured(bread, "Hours covered per euro"), "Tuesday market", "9/10", "--higher-is-better")
     bread("specs", "set", "metric-find-buyers", "purpose", "Share of members who vote yes", "--by", "person")
     said = note(bread, "Ask ten customers", "26/30")
-    assert "Set aside: 1 result of tuesday-market noted under other words (“Hours covered per euro”)" in said and "90%" not in said and "only ask-ten-customers" in said
+    assert "Set aside: 1 result of tuesday-market from before, when the metric was “Hours covered per euro”" in said and "90%" not in said and "only ask-ten-customers" in said
     code, said = bread("attest", "find-buyers", "Tuesday market", "--reason", "the same count in other words")
     assert code == 0 and "90%" in said and "set aside" not in said
     assert "already counts" in bread("attest", "find-buyers", "Tuesday market", "--reason", "again")[1]
@@ -528,7 +544,7 @@ def test_before_it_says_go_next_asks_who_decides_what_must_not_happen_and_how_of
         assert asks in said and "answer skip" in said and "go and do it" not in said
         answer(bread, key, {"who": "skip", "never": "Someone falls ill", "often": "twice a week"}[key])
     said = bread("next")[1]
-    assert "go and do it" in said and "Stop if this happens: Someone falls ill" in said
+    assert "go and do it" in said and "Must not happen: Someone falls ill" in said
     said = note(bread, "Tuesday market", "9/10")
     assert "must not happen: Someone falls ill" in said and "Did anything happen that must not (Someone falls ill)?" in said and "--crossed" in said and "--happened" in said
 
@@ -654,7 +670,7 @@ def test_a_changed_total_asks_whether_anyone_left(bread):
 
 def test_the_last_note_can_be_taken_back(bread):
     measured(bread, "Share of people asked who buy")
-    assert "`esoi attest find-buyers --undo`" in note(bread, "Tuesday market", "3/4", "--by", "Ana")
+    assert "`esoi attest find-buyers --undo --by Ana`" in note(bread, "Tuesday market", "3/4", "--by", "Ana")
     log = next(bread.root.rglob("results.csv"))
     before = log.read_bytes()
     assert "(Ana)" in before.decode()
@@ -662,7 +678,7 @@ def test_the_last_note_can_be_taken_back(bread):
     code, said = bread("attest", "find-buyers", "--undo")
     assert code == 0 and "Taken back: tuesday-market: 0/4" in said and "75%" in said and log.read_bytes() == before
     assert "nothing to take back" in bread("attest", "find-buyers", "Ask ten customers", "--undo")[1]
-    assert bread("attest", "find-buyers", "--undo")[0] == 0 and bread("attest", "find-buyers", "--undo")[0] == 2
+    assert bread("attest", "find-buyers", "--undo", "--by", "Ana")[0] == 0 and bread("attest", "find-buyers", "--undo", "--by", "Ana")[0] == 2
 
 
 def test_a_usage_error_prints_only_the_usage_of_its_command(bread, capsys):

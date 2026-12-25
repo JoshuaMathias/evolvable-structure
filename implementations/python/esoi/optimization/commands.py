@@ -225,7 +225,7 @@ attest | | Say what a program can't: with --result, how one try of an alternativ
     impl | nargs=? default= | The alternative, by its name or its words
     --undo | action=store_true | Take back the last result noted by hand for the solution (or for the alternative you name)
     --result | default= | How it went: pass, fail, a share (0.8, 80%%, 8/10) or the number the metric counts (45, 12,000, €5,200)
-    --crossed | default= metavar=WHAT | With --result: this way caused something that must not happen, such as "one patient fell"; it is then struck out and never proposed, whatever its number
+    --crossed | default= metavar=WHAT | With --result: this way caused something that must not happen, such as "one patient fell"; it is then struck out and never proposed, whatever its number. "nothing" says that nothing of the kind happened
     --only-there | action=store_true | With --crossed and --where: it rules the way out at that place, and not everywhere
     --happened | default= metavar=WHAT | With --result: something happened while this way was used, and you don't put it down to the way; it is shown beside the result and strikes nothing out. Repeating a note with it in place of --crossed takes the crossing back, which only whoever raised it can do (--by), or all the owners together (--agreed-by)
     --agreed-by | default= metavar=NAMES | With --happened, --only-there or --undo: the other owners who agree to take back a crossed line that someone else raised, as NAME,NAME

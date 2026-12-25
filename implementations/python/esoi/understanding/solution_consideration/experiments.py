@@ -22,7 +22,7 @@ from __future__ import annotations
 import datetime
 from typing import Dict, List, Mapping, Optional, Tuple
 
-from esoi.terminal_text import plural
+from esoi.terminal_text import amount, plural
 from esoi.structure.intent_registry import intents
 from esoi.structure.intent_registry.tables import read_csv
 
@@ -63,8 +63,26 @@ def running(config, intent_id: str = "", owners: str = "") -> List[Dict[str, str
 
 def due(config, on: Optional[datetime.date] = None) -> List[Dict[str, str]]:
     """Running experiments whose reevaluation time is today or past: what an AI prompts a reevaluation of."""
-    on = on or datetime.date.today()
-    return [r for r in rows(config) if (r.get("status") or "").strip() == "running" and (d := as_date(r.get("reevaluate_time", ""))) and d <= on]
+    return [r for r in rows(config) if is_due(r, on)]
+
+
+def is_due(row: Mapping[str, str], on: Optional[datetime.date] = None) -> bool:
+    day = as_date(row.get("reevaluate_time", ""))
+    return (row.get("status") or "").strip() == "running" and day is not None and day <= (on or datetime.date.today())
+
+
+def reevaluate_act(config, intent_id: str, whole_tree: bool = False, on: Optional[datetime.date] = None) -> Optional[Dict[str, object]]:
+    """The act for an experiment past the day its owners set to look at it again: of one intent, or (``whole_tree``) of any. None when none is."""
+    found = [r for r in due(config, on) if whole_tree or r.get("intent_id") == intent_id]
+    if not found:
+        return None
+    row = found[0]
+    ident = (row.get("experiment_id") or "").strip()
+    file = next(folder / FILE for _, folder in intents.folders(config) if any(r.get("experiment_id") == ident for r in read_csv(folder / FILE))).relative_to(config.root).as_posix()
+    text = (f"The experiment “{(row.get('name') or ident).strip()}” was to be looked at again on {row.get('reevaluate_time', '').strip()}. Its question: {' '.join((row.get('research_question') or '').split())} "
+            f"What was learned, and does it continue, change or end? Write it in the row {ident} of {file}: `learned`, `decision`, and a new `reevaluate_time` if it goes on, or `status` ended."
+            + (f" (After it: {amount(len(found) - 1, 'more experiment')}.)" if len(found) > 1 else ""))
+    return {"kind": "reevaluate-experiment", "scope": row.get("intent_id", ""), "experiment": ident, "file": file, "command": "", "holder": {"type": "", "name": ""}, "question": text, "text": text}
 
 
 def commitments(row: Mapping[str, str]) -> Dict[str, str]:
@@ -151,7 +169,8 @@ def notes(config, on: Optional[datetime.date] = None) -> List[str]:
 
 
 def running_lines(config, intent_id: str, level: str = "##", whole_tree: bool = False) -> List[str]:
-    """The lines at the top of an intent's page: its running experiments in priority order, one line each with the reevaluation date.
+    """The lines at the top of an intent's page: its running experiments in priority order, one line each with the reevaluation date (a page that said "overdue" would be out of date the day after it was
+    written, with nothing changed; ``esoi next`` and ``esoi check`` say it).
     Nothing when it has none. With ``whole_tree`` (the repository's top page) the running experiments of every intent follow, each
     intent's in its own priority order, the top intent's first and then the sub-intents in tree order, each line naming its intent."""
     found = [(intent_id, running(config, intent_id))]
@@ -163,7 +182,7 @@ def running_lines(config, intent_id: str, level: str = "##", whole_tree: bool = 
             date = (row.get("reevaluate_time") or "").strip() or (row.get("reevaluate_condition") or "").strip() or "no reevaluation set"
             where = f" (intent `{owner}`)" if owner != intent_id else ""
             lines.append(f"{len(lines) + 1}. `{row.get('experiment_id', '')}`{where} {row.get('name', '')}: "
-                         f"{' '.join((row.get('research_question') or '').split())} (reevaluate {date})")
+                         f"{' '.join((row.get('research_question') or '').split())} (reevaluate {date}{'; overdue after that day' if as_date(date) else ''})")
     return [f"{level} Running experiments", ""] + lines + [""] if lines else []
 
 

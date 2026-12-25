@@ -22,6 +22,7 @@ from typing import Dict, List, Optional, Tuple
 from esoi.structure.intent_registry import intents, registry, rowedit
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.place_intent import owners_of
+from esoi.structure.intent_registry.specs import is_archived, retired_ways
 from esoi.structure.intent_registry.tables import SEP, read_csv, read_header, write_csv
 from esoi.structure.intent_registry.who_writes import agent_variable, not_a_person
 
@@ -134,6 +135,15 @@ def holder_intent(config: Config, found) -> Optional[str]:
     return held.intent_id if held else None
 
 
+def way_in_use(config: Config, found) -> str:
+    """The solution that uses an implementation now, or blank."""
+    sid = found.row.get("solution_id", "")
+    from esoi.optimization.leaderboard.arm_selection import chosen_name
+    loaded = registry.load(config)
+    row = next((r for r in loaded.every_solution() if r.get("solution_id") == sid), {})
+    return sid if chosen_name(row, loaded) == (found.row.get("implementation_id") or "").split(":", 1)[-1] else ""
+
+
 def retire(config: Config, ident: str, why: str, into: str = "", by: str = "person", apply: bool = False) -> Tuple[List[str], Optional[str]]:
     found = rowedit.locate(config, ident)
     if found is None:
@@ -151,6 +161,12 @@ def retire(config: Config, ident: str, why: str, into: str = "", by: str = "pers
         children = [i.intent_id for i in intents.discover(config) if i.parent == ident and i.intent_id and not (i.row.get("archived") or "").strip()]
         if children:
             return [], f"{ident} still holds intents ({', '.join(children)}): move or retire them first (`esoi intent add`, `esoi place`)"
+    used_by = way_in_use(config, found) if found.kind == "implementation" else ""
+    if used_by and not into:      # what everybody goes on using can't be gone: another is chosen first
+        others = [i.get("implementation_id", "").split(":", 1)[-1] for i in registry.load(config).implementations if i.get("solution_id") == used_by and i.get("implementation_id") != ident and not is_archived(i)]
+        return [], (f"not retired: {ident} is the way in use for {used_by}. " +
+                    (f"Choose another first: `esoi override {used_by} --implementation {others[0] if len(others) == 1 else 'NAME'} --why TEXT --by NAME --apply`" + (f" (there: {', '.join(others)})" if len(others) > 1 else "")
+                     if others else f"There is no other: add one with `esoi new implementation {used_by} \"WORDS\" --apply`") + f", or say that none is in use: `esoi specs set {used_by} selected \"\"`. Then retire it")
     if apply and not why.strip():
         return [], "a retirement records why: pass --why TEXT"
     mark = f"{today()}: " + (f"merged into {into}; " if into else "retired; ") + (why.strip() or "reason not given yet")
@@ -184,8 +200,13 @@ def retire(config: Config, ident: str, why: str, into: str = "", by: str = "pers
     owner_scope = holder_intent(config, found) or (ident if found.kind == "intent" else None)
     if found.kind == "implementation":   # an implementation already has the column (the one place a retirement is a field)
         rowedit.write_changes(config, found, {"archived": mark}, by)
+        if used_by:      # merged: what takes its place is in use now
+            rowedit.write_changes(config, rowedit.locate(config, used_by), {"selected": into.split(":", 1)[-1], "selected_by": f"chosen {today()}: {ident} was merged into {into}: {why.strip()}"}, by)
     else:   # any other specification: a knowledge item of kind archived on it (or on the intent that holds it), because a new column would be a new template field
         holder = ident if found.kind in ("solution", "intent") else owner_scope
+        if found.kind == "solution":
+            from esoi.structure.intent_registry.review_the_impact_of_a_change import rests_on
+            lines += [f"  {sid} uses it, and is asked to look again: `esoi next {sid}`" for sid in rests_on.ask_users(config, ident, f"it was {'merged into ' + into if into else 'retired'}: {why.strip()}", by)]
         knowledge_module.add(config, {"claim": f"{ident}: {mark} @ {stamp()}", "kind": "archived", "source": f"{by}:{today()}", "solution_ids": [holder], "perspective": by})
     for pathname in dict.fromkeys(name for name, _, _ in links) if into else ():
         header, rows = read_header(Path(pathname)), read_csv(Path(pathname))
@@ -256,6 +277,8 @@ def override_selection(config: Config, solution: str, implementation: str, why: 
     loaded = registry.load(config)
     held = [i.get("implementation_id", "").split(":", 1)[-1] for i in loaded.implementations if i.get("solution_id") == solution]
     implementation = implementation if implementation in held else alternative_key(loaded, solution, implementation) or implementation   # its words name it too
+    if implementation in retired_ways(loaded.implementations, solution):
+        return [], f"{implementation} was retired, so it can't be chosen for {solution}. To take it up again, empty its `archived`: `esoi specs set {solution}:{implementation} archived \"\"`"
     listed = [t.strip() for t in (found.row.get("implementations") or "").split(SEP) if t.strip()] or held
     if implementation not in set(listed) | set(held):
         return [], (f"{implementation!r} is not an implementation of {solution}; known: {', '.join(sorted(set(listed) | set(held)))}" if (listed or held) else
@@ -300,7 +323,9 @@ def override_selection(config: Config, solution: str, implementation: str, why: 
         from esoi.runtime.implementation_selection import selection_cascade
         selection_cascade.forget(config.root)   # so that the line below reads the selection just written
         lines.append("  " + selection_line.line(config, solution))   # the one answer every command now gives
-        from esoi.optimization.leaderboard.selected_implementation import in_words, selected_implementation
+        from esoi.optimization.leaderboard.selected_implementation import if_the_count_is_wrong, in_words, selected_implementation
+        if before != implementation and (correct := if_the_count_is_wrong(loaded, solution)):
+            lines.append(f"  {correct}")
         found_now = selected_implementation(config, solution)
         if found_now and found_now["runs"] and before != implementation:
             lines.append(f"  {RESTART}")

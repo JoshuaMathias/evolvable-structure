@@ -27,6 +27,7 @@ from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from esoi.structure.intent_registry import authorship, edges, intents
 from esoi.structure.intent_registry.config import Config
+from esoi.structure.intent_registry.review_the_impact_of_a_change import rests_on
 from esoi.structure.intent_registry.rowedit import KINDS, Located, add_row, edit_row, new_id, remove_row, review_mark
 from esoi.structure.intent_registry.specify_from_code import declarations
 from esoi.structure.intent_registry.template_sync.template import load_for
@@ -235,6 +236,7 @@ class Run:
                     pull.pop(c)
                     self.say(f"  {rec.ident}: {rf.label_of(c)} was written by a person here; not replaced by an AI pull")
                 edit_row(rec.folder, rec.name, rec.key, rec.ident, {**self.ordered(pull, rec.row), **review_mark(rec.located(), self.by), **marks})
+                rests_on.changed(self.config, rec.kind, rec.ident, rec.row, pull, self.by)
                 after.update(pull)
                 self.out.count("local updates", len(pull))
         if push:
