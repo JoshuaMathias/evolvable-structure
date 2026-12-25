@@ -3,9 +3,11 @@ from __future__ import annotations
 
 import ast
 import re
+from collections import defaultdict
 from pathlib import Path
-from typing import Dict, List, Optional, Set, Tuple
+from typing import Dict, Iterable, List, Mapping, Optional, Set, Tuple
 
+from esoi.structure.intent_registry import kept_facts
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.parsed_source import nodes_of, tree_of
 from esoi.structure.intent_registry.tables import HOLDING_SNAPSHOT, once_per_snapshot
@@ -140,14 +142,20 @@ def names_of(here: Path, roots: List[Path]) -> Optional[Tuple[Set[str], bool]]:
     info = here.stat()
     key = (str(here), info.st_mtime_ns, info.st_size, tuple(map(str, roots)))
     if key not in NAMES:
-        tree = tree_of(here)
-        NAMES[key] = import_names(tree, here, roots) if tree is not None else None
+        NAMES[key] = read_names(here, roots)
     return NAMES[key]
 
 
 def read_names(here: Path, roots: List[Path]) -> Optional[Tuple[Set[str], bool]]:
-    tree = tree_of(here)
-    return import_names(tree, here, roots) if tree is not None else None
+    """``import_names`` of a file, worked out once per content and place in the search roots."""
+    def work_out():
+        tree = tree_of(here)
+        if tree is None:
+            return None
+        names, complete = import_names(tree, here, roots)
+        return [sorted(names), complete]
+    found = kept_facts.of_file("imported names", here, work_out, [__file__], import_base(here, roots))
+    return None if found is None else (set(found[0]), found[1])
 
 
 def reachable(here: Path, roots: List[Path], names: Set[str]) -> List[Path]:
@@ -176,6 +184,37 @@ def scanned_names(here: Path, roots: List[Path], seen: Dict[Path, None]) -> Opti
 def repo_paths(root: Path, seen: Dict[Path, None]) -> Set[str]:
     """The seen files as paths relative to the repository root."""
     return {relative_in(root, p) or p.relative_to(root).as_posix() for p in seen}
+
+
+def import_edges(config: Config, files: List[str], seen: Mapping[str, Iterable[str]]) -> Dict[str, Set[str]]:
+    """``{file: the repository's files that importing it runs}`` for Python files named from the root, with those known from elsewhere (``seen``: what a run saw a file import by a name it
+    worked out)."""
+    roots, base = search_roots(config), config.root.resolve()
+    edges: Dict[str, Set[str]] = {}
+    for file in files:
+        here = base / file
+        found = names_of(here, roots)
+        edges[file] = set(seen.get(file, ()))
+        if found is not None:
+            edges[file] |= {rel for one in reachable(here, roots, found[0]) if (rel := relative_in(base, one)) is not None}
+    return edges
+
+
+def reaching(moved: Set[str], edges: Mapping[str, Iterable[str]], unclear: Set[str]) -> Set[str]:
+    """Every file that can import one of the ``moved`` files, directly or not, with those themselves; an ``unclear`` file may import any."""
+    if not moved:
+        return set()
+    above: Dict[str, Set[str]] = defaultdict(set)
+    for file, imported in edges.items():
+        for one in imported:
+            above[one].add(file)
+    found, todo = set(moved) | unclear, list(set(moved) | unclear)
+    while todo:
+        for file in above.get(todo.pop(), set()):
+            if file not in found:
+                found.add(file)
+                todo.append(file)
+    return found
 
 
 def closure_of(config: Config, starts: List[Path], skip=None) -> Tuple[Set[str], bool]:

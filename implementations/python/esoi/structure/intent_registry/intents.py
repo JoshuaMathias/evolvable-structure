@@ -28,9 +28,10 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Dict, List, Tuple
 
+from esoi.structure.intent_registry import kept_facts
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.fields import upgrade_rows
-from esoi.structure.intent_registry.tables import read_csv, read_header, remembering
+from esoi.structure.intent_registry.tables import read_csv, read_header, remembering, snapshot
 
 INTENT_FILE = "intent.csv"
 NO_PARENT = "none"   # in an intent's `implements`: it carries out no solution of the intent whose folder it lies in, and is an equal with no parent, so nobody's owner decides for it
@@ -191,6 +192,14 @@ def session():
             SESSION.clear()
             GLOBBED.clear()
             HOLDING.clear()
+
+
+@contextmanager
+def one_state(config: Config, read: bool = True):
+    """Within this block the project is judged as it was when the block opened, for work that only reads it: the specification folders are found once (``session``), a derived answer is worked
+    out once (``tables.snapshot``), and what one file says is kept between runs (``kept_facts``; ``read=False`` works it out again)."""
+    with kept_facts.keeping(config.root, bool(config.cache), read), session(), snapshot():
+        yield
 
 
 def folders(config: Config) -> List[Tuple[str, Path]]:

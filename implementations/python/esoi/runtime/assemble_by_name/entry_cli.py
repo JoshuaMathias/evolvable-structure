@@ -4,7 +4,7 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
-from typing import Optional, Sequence
+from typing import Dict, Optional, Sequence
 
 from esoi.runtime.assemble_by_name.entry_check import check_entries
 from esoi.runtime.assemble_by_name.entry_outcome import ANSWERING, OUTCOMES
@@ -21,8 +21,21 @@ def parser() -> argparse.ArgumentParser:
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--workers", type=int, default=None, help="Worker processes (default: ESOI_ENTRY_WORKERS, else min(4, cpu count)); 1 is one process")
     ap.add_argument("--only", default="", help="Check only these ids (comma separated); used by the workers")
+    ap.add_argument("--among", default="", help="Check only these ids (comma separated), in as many processes as it takes; ID=SECONDS says how long one took the last time")
+    ap.add_argument("--trace", action="store_true", help="With --json: say what each id rests on (Python 3.12 or later), as {\"rows\": [...], \"loading\": {...}}")
     ap.add_argument("--gate", action="store_true", help="Exit 1 unless every id answers (ok, pending-key, pending-install or pending-network)")
     return ap
+
+
+def named(ids: str) -> Optional[list]:
+    """The ids of a comma separated list; None when none is given, which means all."""
+    return [one for one in ids.split(",") if one] or None
+
+
+def timed(ids: str) -> Optional[Dict[str, float]]:
+    """The ids of a comma separated list, each with the seconds after its ``=`` (0 when none are given); None when no id is given."""
+    pairs = [one.partition("=") for one in ids.split(",") if one]
+    return {name: float(seconds or 0) for name, _, seconds in pairs} or None
 
 
 def print_rows(rows: list) -> None:
@@ -36,7 +49,7 @@ def print_rows(rows: list) -> None:
 
 def readme_main(args: argparse.Namespace, root: Path) -> int:
     """``--readme``: check the README example and print the result."""
-    found = readme_check(root, installed=args.installed)
+    found = readme_check(root, installed=args.installed, trace=args.trace)
     if args.json:
         print(json.dumps(found))
     else:
@@ -53,9 +66,10 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     root = Path(args.root).resolve()
     if args.readme:
         return readme_main(args, root)
-    rows = check_entries(root, args.workers, [one for one in args.only.split(",") if one] if args.only else None)
+    trace: Optional[dict] = {} if args.trace else None
+    rows = check_entries(root, args.workers, named(args.only), timed(args.among), trace)
     if args.json:
-        print(json.dumps(rows, default=str))
+        print(json.dumps(rows if trace is None else {"rows": rows, "loading": trace}, default=str))
     else:
         print_rows(rows)
     return 1 if args.gate and any(r["outcome"] not in ANSWERING for r in rows) else 0

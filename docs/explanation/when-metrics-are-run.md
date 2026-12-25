@@ -91,7 +91,7 @@ change, or a suspected regression. Do not run it because it is Tuesday. Work up 
 
 1. **Estimate the cost first**, from the number of calls and the price per call, and write it down.
 2. **Stage the sample:** a handful of cases (3), then a larger spread (10), then more (30), moving on only when the last stage
-   looked right. Choose the cases as a small stratified sample, so every kind of case is represented, rather than the first few
+   passed. If 3 don't pass, 30 won't: solve what the 3 showed and take 3 again. Choose the cases as a small stratified sample, so every kind of case is represented, rather than the first few
    in the file. The same sample every time, so a smaller run is a prefix of a larger one.
 3. **Set a call budget** the run cannot exceed; the run stops when it reaches it.
 4. **Run the full set** only if a decision still depends on it after the staged runs.

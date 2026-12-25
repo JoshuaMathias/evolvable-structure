@@ -259,17 +259,19 @@ def reachable_metrics(solution: Mapping[str, str], metrics: List[Mapping[str, st
     from esoi.structure.intent_registry.tables import ids
     sid = solution.get("solution_id", "")
     found = set(ids(solution.get("metric_ids", ""))) | {m.get("metric_id", "") for m in metrics if sid and sid in ids(m.get("solution_ids", ""))}
-    by_id = {m.get("metric_id", ""): m for m in metrics}
     edge_columns = ("measures_metric_ids", "parent_metric_ids")
+    beside: Dict[str, set] = {}   # {metric: the metrics it links to in either direction}
+    for ident, m in {m.get("metric_id", ""): m for m in metrics}.items():
+        beside.setdefault(ident, set()).update(other for column in edge_columns for other in ids(m.get(column, "")))
+    for m in metrics:
+        for column in edge_columns:
+            for other in ids(m.get(column, "")):
+                beside.setdefault(other, set()).add(m.get("metric_id", ""))
     frontier = [i for i in [(solution.get("authoritative_metric_id") or "").strip()] if i]
     seen = set(frontier)
     while frontier:
         here = frontier.pop()
-        around = set()
-        for column in edge_columns:
-            around |= set(ids(by_id.get(here, {}).get(column, "")))
-            around |= {m.get("metric_id", "") for m in metrics if here in ids(m.get(column, ""))}
-        for other in around - seen:
+        for other in beside.get(here, set()) - seen:
             seen.add(other)
             frontier.append(other)
     return {i for i in found | seen if i}

@@ -129,6 +129,12 @@ def run_why(config, args: argparse.Namespace) -> int:
 
 
 def run_affects(config, args: argparse.Namespace) -> int:
+    if args.tests:
+        from esoi.structure.intent_registry.review_the_impact_of_a_change import tests_reached
+        return tests_reached.run_cli(config, args.id, args.since)
+    if not args.id:
+        print(failure("Name the specification that changed, `esoi affects ID`, or ask for the test files that changed code can reach, `esoi affects --tests`"), file=sys.stderr)
+        return 2
     from esoi.structure.intent_registry.review_the_impact_of_a_change import trace
     from esoi.structure.intent_registry import intents
     with intents.session():   # the specification folders are found once: every review written below would otherwise search the tree again
@@ -854,7 +860,8 @@ answer | | Everything open for an intent, and many answers taken back at once fr
     --learned | default= metavar=ID=TEXT | Something to know the next time a line is carried out
     --new | action=store_true | This begins a new intent, beside those there are
     --person | default= | The opaque key of the person who said it
-    --by | choices=person,ai default=person-or-ai | Who runs the command (left out: ai when an AI agent runs it; what an intent keeps then needs the owner's words in `said`)
+    --by | choices=person,ai default= | Who runs the command (left out: ai when an AI agent runs it, else a person); what an intent keeps or cuts needs the owner's words in `said`, unless --by person or a person types it at a terminal
+    --may-decide | action=store_true | The caller states that this person may decide what is kept, as in an application with its own access rule; the intent's owner says whose perspective it is
     --json | action=store_true | As data
     --apply | action=store_true | Write it (a dry run without it)
 new | | Create something new from one command
@@ -873,8 +880,10 @@ components | | Change one field of a component's row in components.csv (a dry ru
 why | | Why a specification is as it is: the trace up through its problems, ideals, parents, metric, the solution it specializes and the selected implementation, with the knowledge recorded at each step, to where it rests on nothing above
     id | |
     --json | action=store_true | As data
-affects | | What must be looked at when a specification changes: the dependents, nearest first, each with the command that reviews it (a dry run; --apply --why records a review on each)
-    id | |
+affects | | What must be looked at when a specification changes: the dependents, nearest first, each with the command that reviews it (a dry run; --apply --why records a review on each); with --tests, the test files that changed code can reach
+    id | nargs=? default= | The specification that changed (with --tests: one changed file, instead of all that git finds changed)
+    --tests | action=store_true | Print the test files that the changed files can reach, one per line, for `esoi affects --tests | xargs -r python -m pytest`
+    --since | default=HEAD | With --tests: changed since this commit (default: what is not committed yet)
     --why | default= | Why it changed (recorded on each dependent)
     --by | choices=person,ai default=person-or-ai | Who records it (left out: ai when an AI agent runs the command, else person)
     --apply | action=store_true | Record it

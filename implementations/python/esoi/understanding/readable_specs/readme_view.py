@@ -5,6 +5,7 @@ import math
 import os
 import re
 from dataclasses import dataclass, field
+from functools import lru_cache
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 from esoi.structure.intent_registry import artifacts
@@ -103,6 +104,7 @@ def named(row: Dict[str, str], key: str) -> str:
     return f"{name} (`{ident}`)" if name and name.lower() != ident.lower() else f"`{ident}`"
 
 
+@lru_cache(maxsize=16384)
 def one_line(text: str) -> str:
     """One line of a cell for a table or a list: whitespace folded, pipes made safe, an ``unconfirmed:`` marker dropped."""
     return " ".join(written(text).split()).replace("|", "/")

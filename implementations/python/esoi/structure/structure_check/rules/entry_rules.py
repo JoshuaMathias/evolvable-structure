@@ -40,10 +40,11 @@ from esoi.terminal_text import amount
 from esoi.structure.intent_registry import artifacts
 from esoi.structure.intent_registry import one_liner
 from esoi.structure.intent_registry import project_code
-from esoi.structure.intent_registry import intents
+from esoi.structure.intent_registry import intents, kept_facts
 from esoi.runtime.implementation_selection.declare import KINDS
 from esoi.structure.intent_registry.tables import calls, ids
 from esoi.structure.intent_registry.parsed_source import decorator_calls, nodes_of, tree_of
+from esoi.structure.structure_check.rules import entry_reuse
 from esoi.structure.structure_check.rules.base import Context, RuleGroup
 
 SUMMARIES = {
@@ -77,21 +78,24 @@ def solution_declaration(node, rel: str, deco) -> Optional[Tuple[str, Dict[str, 
         bases=[ast.unparse(b) for b in getattr(node, "bases", [])])
 
 
+def declared_in(path: Path, rel: str) -> List[Tuple[str, Dict[str, object]]]:
+    """The ``@solution`` declarations of one file, worked out once per content (``methods`` as a list)."""
+    def work_out() -> List[Tuple[str, Dict[str, object]]]:
+        tree = tree_of(path)
+        nodes = [node for node in nodes_of(tree) if isinstance(node, (ast.ClassDef, ast.FunctionDef))] if tree is not None else []
+        found = [f for node in nodes for deco in node.decorator_list if (f := solution_declaration(node, rel, deco)) is not None]
+        return [(sid, {**one, "methods": sorted(one["methods"])}) for sid, one in found]
+    return kept_facts.of_file("solution declarations", path, work_out, [__file__, decorator_calls.__code__.co_filename], rel)
+
+
 def declarations(ctx: Context) -> Dict[str, Dict[str, object]]:
     """``{solution id: {name, kind, entry, example, is_class, methods, bases}}`` for every @solution in the measured code."""
     from esoi.structure.intent_registry.specify_from_code import declarations as declared_module
     out: Dict[str, Dict[str, object]] = {}
     measured = set(declared_module.code_files(ctx.config))
     for rel in ctx.files:
-        if rel not in measured or not rel.endswith(".py"):
-            continue
-        tree = tree_of(ctx.root / rel)
-        if tree is None:
-            continue
-        for node in nodes_of(tree):
-            if isinstance(node, (ast.ClassDef, ast.FunctionDef)):
-                found = [solution_declaration(node, rel, deco) for deco in node.decorator_list]
-                out.update(f for f in found if f is not None)
+        if rel in measured and rel.endswith(".py"):
+            out.update((sid, one) for sid, one in declared_in(ctx.root / rel, rel))
     return out
 
 
@@ -312,28 +316,23 @@ def skip_inside(ctx: Context, rule: str) -> bool:
 
 
 def imported_package_names(ctx: Context) -> set:
-    """The top-level names the project's own package imports (remembered while the package's files keep their text)."""
+    """The top-level names the project's own package imports."""
     package_dir = (ctx.config.package_dir or "").rstrip("/") + "/"
-    rels = [rel for rel in ctx.files if rel.startswith(package_dir) and rel.endswith(".py")]
+    return {name for rel in ctx.files if rel.startswith(package_dir) and rel.endswith(".py") for name in top_level_imports(ctx.root / rel)}
 
-    def read() -> List[str]:
+
+def top_level_imports(path: Path) -> List[str]:
+    """The top-level package names one file imports, worked out once per content (none for a file that does not parse)."""
+    def work_out() -> List[str]:
         wanted: set = set()
-        for rel in rels:
-            wanted |= top_level_imports(tree_of(ctx.root / rel))
+        tree = tree_of(path)
+        for node in nodes_of(tree) if tree is not None else []:
+            if isinstance(node, ast.Import):
+                wanted.update(a.name.split(".")[0] for a in node.names)
+            elif isinstance(node, ast.ImportFrom) and node.module and not node.level:
+                wanted.add(node.module.split(".")[0])
         return sorted(wanted)
-    key = hashlib.sha1(json.dumps([[rel, *ctx.content_digest(rel)] for rel in rels]).encode()).hexdigest()
-    return set(ctx.cache().memo("S37-imported-names", key, read))
-
-
-def top_level_imports(tree) -> set:
-    """The top-level package names one syntax tree imports (none for a file that did not parse)."""
-    wanted: set = set()
-    for node in nodes_of(tree) if tree is not None else []:
-        if isinstance(node, ast.Import):
-            wanted.update(a.name.split(".")[0] for a in node.names)
-        elif isinstance(node, ast.ImportFrom) and node.module and not node.level:
-            wanted.add(node.module.split(".")[0])
-    return wanted
+    return kept_facts.of_file("top level imports", path, work_out, [__file__])
 
 
 def esoi_user_folder(name: str, search: List[str]) -> Optional[Path]:
@@ -352,12 +351,15 @@ def esoi_user_folder(name: str, search: List[str]) -> Optional[Path]:
         return None
 
 
-def chain_digest(ctx: Context) -> str:
+def chain_digest(ctx: Context, own: bool = True) -> str:
     """A digest of what an entry check reads beyond the project's own files: the esoi library, and every package the project
-    imports that itself uses esoi (the parent hubs of an Assembler chain), by file path, size and modification time."""
-    if ctx.chain:
+    imports that itself uses esoi (the parent hubs of an Assembler chain), by file path, size and modification time. ``own=False``
+    leaves out what is the project's own code (in esoi's own repository the library is)."""
+    library = Path(__file__).resolve().parents[3]
+    own = own or library != (ctx.root / (ctx.config.package_dir or ".")).resolve()
+    if own and ctx.chain:
         return ctx.chain
-    found = {Path(__file__).resolve().parents[3]}
+    found = {library} if own else set()
     search = [str(ctx.root / p) for p in (ctx.config.python_path or ["."])] + sys.path
     for name in sorted(imported_package_names(ctx) - {ctx.config.package, "esoi"} - set(sys.stdlib_module_names)):
         folder = esoi_user_folder(name, search)
@@ -369,30 +371,80 @@ def chain_digest(ctx: Context) -> str:
             if "__pycache__" not in file.parts:
                 stat = file.stat()
                 digest.update(f"{file}:{stat.st_size}:{stat.st_mtime_ns};".encode())
-    ctx.chain = digest.hexdigest()   # both entry checks of one run share it
-    return ctx.chain
+    if own:
+        ctx.chain = digest.hexdigest()   # both entry checks of one run share it
+    return digest.hexdigest()
 
 
 def memo_globs(ctx: Context, *extra: str) -> List[str]:
     return [f"{ctx.config.package_dir}/**", f"{ctx.config.structure_dir}/**", *extra]
 
 
+ENTRY = "esoi.runtime.assemble_by_name.entry_cli"
+Child = Tuple[entry_reuse.Plan, List[str]]   # a decided entry check, and the arguments of the child process that runs what it lacks (none when nothing is to run)
+
+
+def traced(plan: entry_reuse.Plan) -> List[str]:
+    """What the examples rest on is recorded only when something is kept: a check without a cache runs them as they are."""
+    return ["--trace"] if plan.state is not None else []
+
+
+def planned_entries(ctx: Context) -> Child:
+    plan = entry_reuse.planned(ctx, "examples", memo_globs(ctx), chain_digest(ctx, own=False))
+    return plan, [] if plan.wanted == {} else [ENTRY, *traced(plan), *(["--among", ",".join(f"{one}={seconds}" for one, seconds in plan.wanted.items())] if plan.wanted else [])]
+
+
+def planned_readme(ctx: Context) -> Child:
+    plan = entry_reuse.planned(ctx, "readme", readme_globs(ctx), chain_digest(ctx, own=False))
+    return plan, [] if plan.wanted == {} else [ENTRY, "--readme", *traced(plan)]
+
+
+def readme_globs(ctx: Context) -> List[str]:
+    return memo_globs(ctx, "README.md", "pyproject.toml", "**/pyproject.toml")
+
+
+def installed_stage(ctx: Context) -> bool:
+    return bool(ctx.config.option("S37", "installed", False))
+
+
+def answer_of(ctx: Context, name: str, planned) -> Tuple[entry_reuse.Plan, object]:
+    """``(plan, what the child process said)``, from the run started by ``start_background`` or from one made now."""
+    if name in ctx.background:
+        plan, answer = ctx.background[name]
+        return plan, answer.result()
+    plan, args = planned(ctx)
+    return plan, child_json(ctx, args) if args else {"rows": []}
+
+
 def entries(ctx: Context) -> List[str]:
     if skip_inside(ctx, "S37"):
         return []
-    rows = ctx.memo("S37-entries", memo_globs(ctx), lambda: child_json(ctx, ["esoi.runtime.assemble_by_name.entry_cli"]), extra=chain_digest(ctx))
+    rows = entry_reuse.finished(*answer_of(ctx, "entries", planned_entries))
     if isinstance(rows, dict):
         return [f"S37 {ctx.config.package or '.'}: the entry check did not run: {rows.get('error', '')}"]
     return [f"S37 {r['id']}: {r['outcome']} ({r['detail'][:160]}); next: {NEXT[r['outcome']]}" for r in rows
             if r["outcome"] in FAILING and (r["level"] == "intent" or r["kind"]) and not ctx.waived("S37", r["id"])]
 
 
+def readme_as_row(found: Dict[str, object]) -> Dict[str, object]:
+    """The README check as the one row of an entry check: it rests on what its example ran and on the page itself."""
+    if "problems" not in found:   # an error, or nothing was run
+        return found
+    row = {"id": "README.md", "outcome": "fail" if found["problems"] else "ok", "found": {"problems": found["problems"], "pending": found["pending"]}}
+    if "used" in found:
+        row["used"] = {**found["used"], "read": sorted({*found["used"]["read"], "README.md"})}
+    return {"rows": [row], "loading": found.get("loading")}
+
+
 def readme(ctx: Context) -> List[str]:
     if skip_inside(ctx, "S37") or ctx.waived("S37", "README.md"):
         return []
-    args = ["esoi.runtime.assemble_by_name.entry_cli", "--readme"] + (["--installed"] if ctx.config.option("S37", "installed", False) else [])
-    found = ctx.memo("S37-readme" + ("-installed" if len(args) > 2 else ""), memo_globs(ctx, "README.md", "pyproject.toml",
-                     "**/pyproject.toml"), lambda: child_json(ctx, args), extra=chain_digest(ctx))
+    if installed_stage(ctx):
+        found = ctx.memo("S37-readme-installed", readme_globs(ctx), lambda: child_json(ctx, [ENTRY, "--readme", "--installed"]), extra=chain_digest(ctx))
+    else:
+        plan, said = answer_of(ctx, "readme", planned_readme)
+        rows = entry_reuse.finished(plan, readme_as_row(said))
+        found = rows[0]["found"] if isinstance(rows, list) else rows
     if "error" in found:
         return [f"S37 README.md: the README check did not run: {found['error']}"]
     return [f"S37 {line}; next: make the README's example match what the call returns" for line in found.get("problems", [])]
@@ -400,32 +452,15 @@ def readme(ctx: Context) -> List[str]:
 
 def start_background(ctx: Context) -> None:
     """Start the two S37 child-process checks (every id's one line, and the README example) before the other rules run. Each waits on a child
-    process that does its own reading, so they run beside the rules that read this process's files, and ``run`` collects them in their order."""
+    process that does its own reading, so they run beside the rules that read this process's files, and ``entries`` and ``readme`` collect them."""
     if not ctx.config.intent_mode or not ctx.config.enabled("S37") or os.environ.get(INSIDE) or project_code.active():
         return
     pool = ThreadPoolExecutor(max_workers=2)
-    ctx.background = {"entries": pool.submit(recorded(entries), ctx), "readme": pool.submit(recorded(readme), ctx)}
+    chosen = [("entries", planned_entries)] + ([] if installed_stage(ctx) or any(w["rule"] == "S37" and w["path"] == "README.md" for w in ctx.registry.waivers) else [("readme", planned_readme)])
+    for name, planned in chosen:   # decided here and not on the threads, which only wait: a thread that computes slows every file the rules read
+        plan, args = planned(ctx)
+        ctx.background[name] = (plan, pool.submit(child_json, ctx, args) if args else pool.submit(dict, rows=[]))
     pool.shutdown(wait=False)
-
-
-def recorded(part):
-    """A part run on a pool thread: its findings with the waivers it used, so the group that collects it can record them."""
-    def run_part(ctx: Context):
-        with ctx.recording() as used:
-            return part(ctx), set(used)
-    return run_part
-
-
-def collected(name: str, part):
-    """The findings of a part started by ``start_background``, waited for here (a part that was not started runs now)."""
-    def finding(ctx: Context) -> List[str]:
-        started = ctx.background.get(name)
-        if started is None:
-            return part(ctx)
-        found, used = started.result()
-        ctx.mark_used(used)
-        return found
-    return finding
 
 
 def coherence(ctx: Context) -> List[str]:
@@ -508,7 +543,7 @@ def run(ctx: Context) -> List[str]:
     """The findings of the enabled opt-in rules go to ``ctx.advisory`` (to do, with the next action); none is a problem."""
     if not ctx.config.intent_mode:
         return []
-    for rule, parts in (("S36", (overall_network,)), ("S37", (interfaces, collected("entries", entries), collected("readme", readme))), ("S38", (coherence,)), ("S39", (ratchet,)), ("S50", (flow,))):
+    for rule, parts in (("S36", (overall_network,)), ("S37", (interfaces, entries, readme)), ("S38", (coherence,)), ("S39", (ratchet,)), ("S50", (flow,))):
         if ctx.config.enabled(rule):
             for part in parts:
                 ctx.advisory.extend(part(ctx))

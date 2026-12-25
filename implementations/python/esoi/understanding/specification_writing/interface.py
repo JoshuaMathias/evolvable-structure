@@ -20,9 +20,16 @@ class SpecificationWriting(Protocol):
 def describe(project: str) -> Dict[str, Any]:
     """How many of a project's specifications have a rating on the root metric, and how many of those pass."""
     from esoi.optimization.leaderboard import tier_one
+    from esoi.structure.intent_registry import intents
     from esoi.structure.intent_registry.registry import load_project
     config, _ = load_project(project)
-    rated = sorted({r.get("impl", "") for r in tier_one.read_ratings(config) if r.get("metric_id") == METRIC_ID})
+    with intents.one_state(config):    # it judges every rated specification, and they ask much the same of the project
+        return ratings_that_pass(config, tier_one.read_ratings(config))
+
+
+def ratings_that_pass(config: Any, ratings: Sequence[Dict[str, str]]) -> Dict[str, Any]:
+    """``describe`` for a project that is loaded."""
+    rated = sorted({r.get("impl", "") for r in ratings if r.get("metric_id") == METRIC_ID})
     judge = judging(config)    # the results are read once for all of them
     return {"rated": len(rated), "passing": sum(1 for spec_id in rated if judge(spec_id)[0])}
 

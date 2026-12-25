@@ -2,6 +2,7 @@
 from typing import List, Protocol, Tuple, runtime_checkable
 
 from esoi.runtime.implementation_selection.declare import implementation, solution
+from esoi.structure.intent_registry import intents
 from esoi.structure.intent_registry.registry import load_project
 from esoi.optimization.promote_the_winner.promote import after_run, apply as promote_apply, propose, run_cli
 
@@ -23,4 +24,5 @@ class MarginPromotion:
     def proposals(self, project: str) -> List[Tuple[str, str]]:
         from esoi.optimization.promote_the_winner import promote
         cfg, found = load_project(project)
-        return [(one.solution_id, one.status) for one in promote.propose(cfg, found)]
+        with intents.one_state(cfg):    # it judges every recorded result, and they ask much the same of the project
+            return [(one.solution_id, one.status) for one in promote.propose(cfg, found)]

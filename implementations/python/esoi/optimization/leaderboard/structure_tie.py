@@ -9,10 +9,15 @@ from typing import Dict, List, Optional, Tuple
 
 from esoi.optimization.leaderboard import case_identity, lead_requirement, ranking, results_log, tier_one, tiers
 from esoi.optimization.leaderboard.results_log import Row
+from esoi.structure.intent_registry.tables import once_per_snapshot
 
 
 def solutions_of(config, registry, component: str) -> List[str]:
-    """The ids of the solutions whose implementations the component compares."""
+    """The ids of the solutions whose implementations the component compares (asked once in a snapshot for each metric's cascade, on the one registry it holds)."""
+    return once_per_snapshot(("solutions of a component", str(config.root), component, id(registry)), lambda: (registry, found_solutions(config, registry, component)))[1]
+
+
+def found_solutions(config, registry, component: str) -> List[str]:
     from esoi.optimization.leaderboard import arm_selection
     from esoi.structure.intent_registry.registry import harness_arms
     from esoi.structure.intent_registry.tables import ids
@@ -101,7 +106,7 @@ def settled(config, component: str, stages: list, standing: dict, decision, incu
     leader, below, contenders = near_tie(stages, decision)
     if len(contenders) < 2:
         return decision
-    registry = registry_module.load(config)
+    registry = registry_module.load_shared(config)
     owners = solutions_of(config, registry, component)
     specified = {impl: next((f"{sid}:{key}" for sid in owners if (key := arm_selection.implementation_of_arm(registry.implementations, sid, component, impl))), "") for impl in contenders}
     fits = {impl: tier_one.structure_rating(config, found, registry) if found else None for impl, found in specified.items()}

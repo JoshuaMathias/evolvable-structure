@@ -15,6 +15,7 @@ import traceback
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple, Union
 
+from esoi.runtime.assemble_by_name import entry_trace
 from esoi.runtime.assemble_by_name.entry_outcome import pending_outcome
 from esoi.runtime.assemble_by_name.entry_types import Pending
 from esoi.runtime.assemble_by_name.offline_guard import offline_guard
@@ -152,13 +153,24 @@ def run_installed(python: Path, scratch_path: Path, root: Path, folders: List[Pa
     return [f"installed: {line}" for line in found.get("problems", [])]
 
 
-def readme_check(root: Path, installed: bool = False) -> Dict[str, List[str]]:
-    """The README example, offline (and from an installed wheel when ``installed``): ``{"problems": [...], "pending": [...]}``."""
+def readme_check(root: Path, installed: bool = False, trace: bool = False) -> Dict[str, Any]:
+    """The README example, offline (and from an installed wheel when ``installed``): ``{"problems": [...], "pending": [...]}``, with what it rests on (``entry_trace``) as ``used`` and
+    ``loading`` when ``trace`` asks for it and Python can tell."""
     block, name, bad = readme_block(root)
     if bad:
         return {"problems": bad, "pending": []}
     if installed:
         return {"problems": installed_readme(root, block), "pending": []}
+    cfg = config_module.load(root / "esoi.toml")
+    traced = trace and entry_trace.start(root, root / (cfg.package_dir or "."))
     project_runner(root)
     os.environ["ESOI_IN_ENTRY_CHECK"] = "1"
-    return run_block(block)
+    if not traced:
+        return run_block(block)
+    try:
+        with entry_trace.recording() as record:
+            found: Dict[str, Any] = dict(run_block(block))
+        entry_trace.note_decorated()
+        return {**found, "used": entry_trace.rested_on(record), "loading": entry_trace.loaded()}
+    finally:
+        entry_trace.stop()

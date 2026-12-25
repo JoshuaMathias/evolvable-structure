@@ -26,6 +26,7 @@ import tomllib
 from typing import Dict, List, Tuple
 
 from esoi.optimization.leaderboard import arm_kinds, rival_decisions, cascade_stages
+from esoi.structure.intent_registry import kept_facts
 from esoi.structure.intent_registry.tables import ids
 from esoi.structure.structure_check.rules.base import Context, RuleGroup
 
@@ -154,7 +155,12 @@ def config_file(ctx: Context) -> str:
 
 
 def balance_tables(ctx: Context, sha: str) -> Dict[str, dict]:
-    text = "\n".join(git_lines(ctx, "show", f"{sha}:./{config_file(ctx)}"))
+    read: List[str] = []
+
+    def work_out() -> str:
+        read[:] = git_lines(ctx, "show", f"{sha}:./{config_file(ctx)}")
+        return "\n".join(read)
+    text = kept_facts.kept("configuration at a commit", f"{sha}:{config_file(ctx)}", work_out, [__file__], holds=lambda: bool(read))   # what a commit holds never changes
     try:
         return tomllib.loads(text).get("balance", {}) or {}
     except tomllib.TOMLDecodeError:

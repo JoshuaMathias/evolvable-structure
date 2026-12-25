@@ -1,4 +1,5 @@
 """Choosing what to do before it is applied, then doing it and looking back: who does each step, what is saved, and when a step is done again."""
+import io
 import json
 import shlex
 
@@ -46,6 +47,9 @@ def say(tmp_path, monkeypatch, capsys):
 
     def person(yes=True):
         monkeypatch.delenv("AI_AGENT", raising=False) if yes else monkeypatch.setenv("AI_AGENT", "test")
+        typed = io.StringIO()
+        typed.isatty = lambda: yes      # a person types at a terminal
+        monkeypatch.setattr("sys.stdin", typed)
     run.act, run.folder, run.person = act, tmp_path, person
     run("next", "--prompt", SAID)
     return run
@@ -417,3 +421,11 @@ def test_milestones_that_are_all_met_lead_back_to_the_options(say):
     assert say.act()["kind"] == "carry-out"
     say("specs", "set", "keep-a-set-bedtime", "milestones", "one-week [met=2026-10-01] > one-month [met=2026-11-01]", "--by", "person")
     assert say.act()["kind"] == "gather-options" and '"Asleep by midnight" is reached' in say("next")[1]
+
+
+def test_an_application_with_its_own_access_rule_lets_somebody_else_choose(say):
+    compared(say)
+    say("specs", "set", INTENT, "owner", "Joan", "--by", "person")
+    refused, shown = say("answer", "--person", "Ana", given={"said": "2", "choose": "2"})
+    assert refused and "to choose" in shown
+    assert say("answer", "--person", "Ana", "--may-decide", given={"said": "2", "choose": "2"})[0] == 0

@@ -44,7 +44,7 @@
     esoi override SOLUTION --implementation NAME --why TEXT [--apply] | override-finding CODE KEY --why TEXT [--apply]   The owner's override of the metric's choice (it holds until `--lift`), or of a check finding, recorded
     esoi away OWNER --intent ID --until DATE --why TEXT [--apply]   An owner is unavailable: the stand-in rule sends the act to the parent's owner, or it waits
     esoi specs write ID FIELD TEXT [--mode upsert|create|update|keep] [--by ai|person] [--apply]   Keep one field current: create, revise, or write nothing; a person's text is never overwritten by an AI
-    esoi why ID [--json] | affects ID [--why TEXT] [--apply] | reviewed ID --of CHANGED --why TEXT [--apply]   The trace up to what a specification rests on; what depends on it when it changes; close a review
+    esoi why ID [--json] | affects ID [--why TEXT] [--apply] | affects --tests [FILE] [--since COMMIT] | reviewed ID --of CHANGED --why TEXT [--apply]   The trace up to what a specification rests on; what depends on it when it changes; close a review
     esoi interpret --person KEY TEXT [--paid-ok]   A request in the person's words: the caller's classifier (ESOI_CLASSIFIER) chooses among the candidates, else one question with exact commands; ESOI reads none of the words
     esoi learn [TOPIC] [--person KEY] [--explain|--known --apply]   Explain one topic from ESOI's own text only when the person lacks it (the judge ESOI_JUDGE, or the person's own answer)
     esoi import INTENT --from FILE [--apply] | retrofit PATH [--apply] | labels COMPONENT [--correct CASE ...] | feedback ID --text TEXT --by KEY   Bring material in, review labels, record an owner's feedback

@@ -170,6 +170,7 @@ tells you whether they are stale; a new field appears as a missing column in you
 | `esoi specs add\|write\|move ...` | Adds a specification, writes a field in a mode (upsert, create, update, keep), moves a specification between intents |
 | `esoi run-flow INTENT_ID [--budget ...] [--apply]` | Runs an intent's flow, a function in `flow.py` or data in `flow.json`, with a budget cap and a failure record |
 | `esoi rollback ID --why TEXT`, `esoi retire ID [--into ID]`, `esoi override`, `esoi override-finding`, `esoi away` | Roll back a person's recorded change, retire or merge a specification, an owner's override of a choice or a finding, an owner away |
+| `esoi affects --tests [FILE] [--since COMMIT]` | The test files your changes can reach, one per line, to run while you develop ([how](run-the-check-in-ci.md#while-you-develop-only-what-the-change-can-reach)) |
 | `esoi affects ID`, `esoi reviewed ID --of ID`, `esoi why ID` | Which specifications depend on a changed one, closing a review, and what a specification rests on |
 | `esoi next --person KEY --focus ID`, `esoi pending`, `esoi reply`, `esoi defer`, `esoi focus` | The latest-interaction record: open acts, answering one by its choice id, deferring one |
 | `esoi flow new INTENT [--template converge\|loop]`, `esoi learn flows` | Write a starter flow, a function in `flow.py` (`--data` for `flow.json`), and explain how a flow is written (as data: `bind`, `if`, `for_each`, `repeat_until`, `pause`, `ask_model`, `call`) |

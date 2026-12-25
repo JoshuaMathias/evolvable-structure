@@ -70,22 +70,8 @@ def names_solution(config: Config, files: Set[str], solution_id: str, interface:
     """Whether the executable code of ``files`` names the solution: its id or its interface class (an identifier, annotation,
     imported name or a string used as a value; a docstring or comment never counts), as an area wires its members by name
     through typed needs rather than by importing them."""
-    import ast
-    import re
-    from esoi.structure.structure_check import coherence_code_evidence, coherence_paragraph
-    for rel in sorted(files):
-        path = config.root / rel
-        if not rel.endswith(".py") or not path.is_file():
-            continue
-        text = path.read_text(encoding="utf-8", errors="replace")
-        try:
-            tree = ast.parse(text)
-        except SyntaxError:
-            continue
-        for token in coherence_code_evidence.executable_tokens(text, tree):
-            if coherence_paragraph.position(solution_id, {}, token) >= 0 or (interface and re.search(r"\b" + re.escape(interface) + r"\b", token)):
-                return True
-    return False
+    from esoi.structure.structure_check.coherence_code_evidence import code_names
+    return any(code_names(config, rel, solution_id, interface) for rel in sorted(files) if rel.endswith(".py") and (config.root / rel).is_file())
 
 
 def layer_of(config: Config, package: Path, spec: Path, code_file: str) -> Optional[str]:
@@ -115,7 +101,8 @@ def inside(resolved: Dict[str, Path], here: Path) -> set:
     held = SNAPSHOT.get(key) if HOLDING_SNAPSHOT[0] else None
     if held is not None and held[0] is resolved and held[1] == len(resolved):
         return held[2]
-    found = {rel_file for rel_file, path in resolved.items() if path.is_relative_to(here)}
+    base = str(here)
+    found = {rel_file for rel_file, path in resolved.items() if (name := str(path)) == base or name.startswith(base.rstrip("/") + "/")}
     if HOLDING_SNAPSHOT[0]:
         SNAPSHOT[key] = (resolved, len(resolved), found)
     return found

@@ -27,15 +27,17 @@ measured code."""
 from __future__ import annotations
 
 import ast
+import hashlib
 import subprocess
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+from esoi.structure.intent_registry import kept_facts
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.tables import once_per_snapshot
 from esoi.runtime.implementation_selection.declare import implementation, solution
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.stale_scope import judge, scope_for
-from esoi.optimization.when_metrics_are_run.know_what_a_result_measures import ownership_index
+from esoi.optimization.when_metrics_are_run.know_what_a_result_measures import git_changes, ownership_index
 
 
 def measured_paths(config: Config) -> List[str]:
@@ -53,14 +55,16 @@ def changed_files(config: Config, sha: str, until: str = "") -> Optional[List[st
 
 def changed_files_of(config: Config, sha: str, until: str) -> Optional[List[str]]:
     base = sha.removesuffix("-dirty")
-    done = subprocess.run(["git", "diff", "--name-only", "--no-renames", base, *([until] if until else []), "--", *measured_paths(config)],
-                          cwd=config.root, capture_output=True, text=True)
-    if done.returncode:
-        return None
-    found = [p for p in done.stdout.split("\n") if p]
-    if ownership_index.data_patterns(config):   # a file a component lists for its solutions counts wherever it is kept
-        whole = subprocess.run(["git", "diff", "--name-only", "--no-renames", base, *([until] if until else []), "--"], cwd=config.root, capture_output=True, text=True)
-        found += [p for p in whole.stdout.split("\n") if p and p not in found and ownership_index.data_of(config, p)]
+
+    def changed(*paths: str) -> Optional[List[str]]:
+        if not until:
+            return git_changes.changed_since(config.root, base, paths)
+        found = git_changes.compared(config.root, [base, until, "--", *paths])
+        return None if found is None else list(found)
+    found = changed(*measured_paths(config))
+    if found is not None and ownership_index.data_patterns(config):   # a file a component lists for its solutions counts wherever it is kept
+        seen = set(found)
+        found += [p for p in changed() or [] if p not in seen and ownership_index.data_of(config, p)]
     return found
 
 
@@ -86,20 +90,39 @@ def code_changed(config: Config, path: str, base: str, until: str = "") -> bool:
     return once_per_snapshot(("code changed", str(config.root), path, base, until), lambda: code_differs(config, path, base, until))
 
 
+def code_digest(content: bytes) -> str:
+    """The digest of what a version of a Python file says apart from docstrings and comments ('' when it does not parse), worked out once per content."""
+    def work_out() -> str:
+        try:
+            code = code_without_prose(content.decode("utf-8"))
+        except UnicodeDecodeError:
+            code = None
+        return "" if code is None else hashlib.sha1(code.encode("utf-8", errors="surrogatepass")).hexdigest()
+    return kept_facts.kept("code without prose", hashlib.sha1(content).hexdigest(), work_out, [__file__])
+
+
 def code_differs(config: Config, path: str, base: str, until: str) -> bool:
-    old = subprocess.run(["git", "show", f"{base}:{path}"], cwd=config.root, capture_output=True, text=True)
+    before_code = committed_digest(config.root, base, path)
     if until:
-        new = subprocess.run(["git", "show", f"{until}:{path}"], cwd=config.root, capture_output=True, text=True)
-        new_text = new.stdout if new.returncode == 0 else None
+        after_code = committed_digest(config.root, until, path)
     else:
         try:
-            new_text = (Path(config.root) / path).read_text()
-        except (OSError, UnicodeDecodeError):
-            new_text = None
-    if old.returncode != 0 or new_text is None:
-        return True
-    before, after = code_without_prose(old.stdout), code_without_prose(new_text)
-    return before is None or after is None or before != after
+            after_code = code_digest((Path(config.root) / path).read_bytes())
+        except OSError:
+            after_code = ""
+    return not before_code or not after_code or before_code != after_code
+
+
+def committed_digest(root: Path, commit: str, path: str) -> str:
+    """``code_digest`` of a file as a commit holds it ('' when it holds none), kept under the commit's full id because that never changes."""
+    held = git_changes.object_of(root, f"{commit}^{{commit}}")
+    if held is None:
+        return ""
+
+    def work_out() -> str:
+        found = git_changes.object_of(root, f"{held[0]}:{path}")
+        return code_digest(found[1]) if found else ""
+    return kept_facts.kept("committed code without prose", f"{held[0]}:{path}", work_out, [__file__])
 
 
 def explain(config: Config, component: str, impl: str, sha: str, rule: Optional[str] = None,
@@ -157,8 +180,10 @@ def stale_results(project: str) -> Dict[str, str]:
 
 
 def stale_by(rule: str, project: str) -> Dict[str, str]:
-    from esoi.structure.intent_registry import config as config_module
-    return count_stale(config_module.load(Path(project)), rule)
+    from esoi.structure.intent_registry import config as config_module, intents
+    config = config_module.load(Path(project))
+    with intents.one_state(config):
+        return count_stale(config, rule)
 
 
 @implementation("know-what-a-result-measures", "repo_wide")

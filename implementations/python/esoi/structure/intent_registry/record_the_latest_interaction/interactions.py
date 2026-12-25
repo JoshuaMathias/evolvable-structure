@@ -101,7 +101,10 @@ def choice_ids(act: Dict[str, Any]) -> List[str]:
 
 
 def act_id(scope: str, act: Dict[str, Any]) -> str:
-    body = json.dumps([scope, act.get("kind"), act.get("spec_id"), act.get("field"), [c.get("command") for c in act.get("choices", [])]], sort_keys=True, default=str)
+    body = [scope, act.get("kind"), act.get("spec_id"), act.get("field"), [c.get("command") for c in act.get("choices", [])]]
+    if act.get("screen"):      # an act that shows a screen is what it asks: the next question or line of the same intent is another act
+        body += [act.get("applied_id"), act.get("question")]
+    body = json.dumps(body, sort_keys=True, default=str)
     return "a-" + hashlib.sha256(body.encode("utf-8")).hexdigest()[:10]
 
 
@@ -111,6 +114,10 @@ def offer(config: Config, person: str, scope: str, act: Dict[str, Any]) -> Dict[
     record = store.load(person)
     ident = act_id(scope, act)
     entry = next((a for a in record["acts"] if a["id"] == ident and a["status"] in ("open", "deferred")), None)
+    if act.get("screen"):      # one screen of a scope is current: what an earlier one asked is no longer what is asked
+        for other in record["acts"]:
+            if other["scope"] == scope and other["id"] != ident and other["status"] == "open" and other["act"].get("screen"):
+                other["status"] = "superseded"
     if entry is None:
         entry = {"id": ident, "scope": scope, "act": act, "spec_digest": spec_digest(config, scope), "status": "open", "offered": now(), "reoffer_at": "", "answered_by": "", "answer": "", "answered": ""}
         record["acts"].append(entry)

@@ -17,6 +17,7 @@ from esoi.optimization.leaderboard import stage_standings
 from esoi.optimization.leaderboard.interface import selection_view, incomparable_rivals, stale_rivals
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import defect_reason, stale_reason, stale_reasons
 from esoi.optimization.when_metrics_are_run.interface import declares_simulated
+from esoi.structure.intent_registry import kept_facts
 from esoi.structure.intent_registry.specs import FILES
 from esoi.structure.intent_registry.registry import adopts
 from esoi.structure.intent_registry.tables import ids
@@ -67,10 +68,18 @@ def declares_alternative(tree: ast.Module) -> bool:
     return any(doc.startswith(m) for m in ALTERNATIVE_MARKERS)
 
 
-def drives_live_code(ctx: Context, tree: ast.Module) -> bool:
-    """True when the module imports a live package or calls one of the configured live calls."""
-    live_imports, live_calls = set(ctx.config.live_imports), set(ctx.config.live_calls)
-    return any(node_is_live(node, live_imports, live_calls) for node in nodes_of(tree))
+def arm_facts(ctx: Context, path: Path) -> Dict[str, object]:
+    """What one evaluation implementation says of itself, worked out once per content: whether it parses, declares itself an alternative, drives live code, and
+    the ``impls`` modules it imports."""
+    live = [sorted(set(ctx.config.live_imports)), sorted(set(ctx.config.live_calls))]
+
+    def work_out() -> Dict[str, object]:
+        tree = tree_of(path)
+        if tree is None:
+            return {"parses": False}
+        return {"parses": True, "alternative": declares_alternative(tree), "live": any(node_is_live(node, set(live[0]), set(live[1])) for node in nodes_of(tree)),
+                "arms": [node.module for node in nodes_of(tree) if isinstance(node, ast.ImportFrom) and ".impls." in (node.module or "")]}
+    return kept_facts.of_file("evaluation implementation", path, work_out, [__file__], live)
 
 
 def node_is_live(node: ast.AST, live_imports: set, live_calls: set) -> bool:
@@ -84,19 +93,14 @@ def node_is_live(node: ast.AST, live_imports: set, live_calls: set) -> bool:
 
 def impl_kind(ctx: Context, path: Path, seen: tuple = ()) -> str:
     """Classify an evaluation implementation file: ``alternative`` (declares itself an alternative),
-    ``live`` (imports or drives package code) or ``unclear`` (neither)."""
-    tree = tree_of(path)
-    if tree is None:
+    ``live`` (imports or drives package code, itself or through another implementation it runs under another setting) or ``unclear`` (neither)."""
+    facts = arm_facts(ctx, path)
+    if not facts["parses"]:
         return "unclear"
-    if declares_alternative(tree):
+    if facts["alternative"]:
         return "alternative"
-    return "live" if drives_live_code(ctx, tree) or any(impl_kind(ctx, other, (*seen, path)) == "live" for other in arms_built_on(ctx, tree) if other not in (*seen, path)) else "unclear"
-
-
-def arms_built_on(ctx: Context, tree: ast.Module) -> List[Path]:
-    """The other evaluation implementations this one imports, such as the live arm it runs under another setting."""
-    named = [node.module for node in nodes_of(tree) if isinstance(node, ast.ImportFrom) and ".impls." in (node.module or "")]
-    return [found for found in (ctx.config.evaluation / (module.replace(".", "/") + ".py") for module in named) if found.is_file()]
+    others = [found for found in (ctx.config.evaluation / (module.replace(".", "/") + ".py") for module in facts["arms"]) if found.is_file()]
+    return "live" if facts["live"] or any(impl_kind(ctx, other, (*seen, path)) == "live" for other in others if other not in (*seen, path)) else "unclear"
 
 
 # A milestone is a value of a metric, so its target value is the one number a specification field may carry.
@@ -320,6 +324,8 @@ def empty_solution_fields(ctx: Context, r: Dict[str, str]) -> List[str]:
 
 def rival_advice(ctx: Context, sid: str, comp: str, sel: str) -> None:
     """Advice (listed by --strict and --findings) on rivals the verdict compares with that are stale or not comparable."""
+    if not ctx.strict and not any(w["rule"] == "S20" and w["path"].startswith(f"{sid}:") for w in ctx.registry.waivers):
+        return   # nothing would be said, and no waiver is there to be found in use
     results = ctx.results.get(comp, {})
     for impl, rival_why in stale_rivals(ctx.config, comp, results, sel, stale_reason, ctx.history.get(comp)):
         waived = ctx.waived("S20", f"{sid}:{impl}")   # in use now, though only --strict reports the finding

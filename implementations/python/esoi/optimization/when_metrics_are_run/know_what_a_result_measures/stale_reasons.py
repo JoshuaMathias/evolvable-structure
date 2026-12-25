@@ -71,7 +71,7 @@ def stale_reason(config: Config, component: str, row: Optional[Dict[str, str]], 
     if is_noted(row):   # a person saw it happen: no code or case file can change under it (its metric's expiration still can pass)
         return ""
     from esoi.structure.intent_registry.tables import once_per_snapshot
-    return once_per_snapshot(("stale_reason", str(config.root), component, strict, tuple(sorted(row.items()))),
+    return once_per_snapshot(("stale_reason", str(config.root), config.staleness_rule, component, strict, tuple(sorted(row.items()))),
                              lambda: worked_out_reason(config, component, row, strict))
 
 

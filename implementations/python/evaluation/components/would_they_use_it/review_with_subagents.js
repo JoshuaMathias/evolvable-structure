@@ -3,7 +3,12 @@ export const meta = {
   description: 'Each perspective looks at the repository with an AI of its own, tests it its own way, and decides whether to use it',
   phases: [{ title: 'Review' }],
 }
-const { dir, ids, owner } = args    // dir holds how_to_review.md, people/ID.json, repo-ID/ (a copy for each), work-ID/ and venv/
+const { dir, ids, owner, passed } = args    // passed: the size of the smaller round that passed just before, on the same version: {"of": 3, "likely": 3}
+const NEEDS = ids.length <= 3 ? null : ids.length <= 10 ? { of: 3, likely: 3 } : ids.length <= 30 ? { of: 10, likely: 9 } : { of: 30, likely: 27 }
+if (NEEDS && !(passed && passed.of >= NEEDS.of && passed.likely / passed.of >= NEEDS.likely / NEEDS.of)) {
+  throw new Error(`${ids.length} reviews wait until ${NEEDS.likely} of ${NEEDS.of} say it is likely. Solve what the smaller round showed, and ask that many first.`)
+}
+// dir holds how_to_review.md, people/ID.json, repo-ID/ (a copy for each), work-ID/ and venv/
 const LEVEL = { type: 'number', enum: [0, 0.25, 0.5, 0.75, 1] }
 const NAMES = ['purpose', 'understood', 'works', 'changeable', 'honest', 'worth_it']
 const RATING = { type: 'object', required: NAMES, properties: Object.fromEntries(NAMES.map(n => [n, LEVEL])) }

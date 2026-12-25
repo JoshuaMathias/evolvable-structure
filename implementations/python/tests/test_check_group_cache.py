@@ -55,7 +55,7 @@ def test_the_cli_says_when_groups_were_reused_and_full_runs_them_all(project):
     check.run_cli(config.load(project), False, False, say=lines.append)
     again = []
     check.run_cli(config.load(project), False, False, say=again.append)
-    assert not any(line.startswith("info: ") and "rule groups unchanged" in line for line in lines[:len(lines) // 2])
+    assert not any(line.startswith("Info: ") and "rule groups unchanged" in line for line in lines[:len(lines) // 2])
     assert any("rule groups unchanged since the last check; `esoi check --full`" in line for line in again)
     full = []
     check.run_cli(config.load(project), False, False, say=full.append, full=True)

@@ -1,9 +1,11 @@
 """The flows of Understanding: how a set of specifications is settled with its owner (``esoi run-flow understanding``), and how ESOI reaches the people and agents who apply it. It calls the one-line entry of each part in the order the work happens."""
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any, Dict
 
 from esoi.runtime.assemble_by_name.lazy_need import Lazy
 from esoi.structure.intent_registry import intents
+from esoi.structure.intent_registry.config import load
 from esoi.runtime.implementation_selection.declare import implementation
 from esoi.runtime.run_a_solution_flow.flow_function import ask_model, ask_person, call, flow
 from esoi.understanding.interface import Understanding
@@ -33,7 +35,7 @@ class UnderstandingFlow:
     apply_solution: Lazy[ApplySolution]
 
     def review(self, project: str) -> Dict[str, Any]:
-        with intents.session():    # the specification folders are found once for the whole review
+        with intents.one_state(load(Path(project))):    # every part only reads the project, and they ask much the same of it
             report: Dict[str, Any] = {
                 "esoi-for-ai": self.esoi_for_ai.describe(project),
                 "readable-specs": self.readable_specs.page(project),

@@ -6,6 +6,7 @@ import shutil
 from typing import Any, List, Mapping, Tuple
 
 from esoi.runtime.assemble_by_name.environment_needs import checking, declarations
+from esoi.runtime.assemble_by_name import entry_trace
 from esoi.runtime.assemble_by_name.arm_inspection import builder_of
 from esoi.runtime.assemble_by_name.entry_types import Reason
 from esoi.runtime.assemble_by_name.environ_options import environ_lacking
@@ -55,6 +56,7 @@ def lacks_option(target: Any, needs: Mapping[str, str], given: Mapping[str, Any]
 
 def seat_reasons(assembler: Any, sid: str, cfg: Any, line: str) -> List[Reason]:
     """Why one pending seat cannot be built, by category, read from the arm itself (not from the pending line)."""
+    entry_trace.built(sid)
     picked = assembler.pick(sid, None, cfg)
     if picked is None:
         return [Reason(sid, "", "provided", line)]
@@ -73,7 +75,7 @@ def seat_reasons(assembler: Any, sid: str, cfg: Any, line: str) -> List[Reason]:
     return out or [Reason(sid, picked.name, "needs", line, tuple(assembler.needed(target)))]
 
 
-def blockers(assembler: Any, cfg: Any, pending: Mapping[str, str], sid: str, given: Mapping[str, Any]) -> Tuple[List[str], List[Reason]]:
+def blockers(assembler: Any, cfg: Any, pending: Any, sid: str, given: Mapping[str, Any]) -> Tuple[List[str], List[Reason]]:
     """Every line and structured reason that keeps ``sid`` from running: the pending seats it reaches, and, for the arms that
     would be built, each unmet key, install or program."""
     lines: List[str] = []
@@ -88,10 +90,11 @@ def blockers(assembler: Any, cfg: Any, pending: Mapping[str, str], sid: str, giv
             seen.append(seat)
             lines.append(pending[seat])
             reasons += seat_reasons(assembler, seat, cfg, pending[seat])
-            queue += [other for other in pending if other in pending[seat]]
+            queue += pending.named_in(pending[seat])
         return lines, reasons
     for member in assembler.closure(cfg, given, solutions=(sid,)):
         seat, _, arm = member.label.partition(":")
+        entry_trace.built(seat)
         found = unmet_checks(member.target, cfg.consumer_environ, cfg.options.get(seat, {}))
         if found:
             lines.append(f"{seat} ({arm}): " + "; ".join(dict.fromkeys(one.remedy for one in found if one.remedy)))
