@@ -63,8 +63,7 @@ EXACT: Dict[str, List[Tuple[str, str]]] = {
             (r"R3 (\S+): has no metric", 'esoi new metric {0} "WHAT IT MEASURES" --apply'), (r"R3 (\S+): (\w+) names", 'esoi specs set {0} {1} "THE IDS THAT EXIST"')],
     "S30": [(r"\S+: ", "esoi specs sync")],
     "S32": [(r"metrics\.csv (\S+): ", 'esoi specs set {0} cascading_conditionals "whole [sample=full | real=yes | gate=all-pass | tier=1]"')],
-    "S33": [(r"(\S+): selected is \S+, which is", "esoi specs set {0} selected NAME_OF_ANOTHER"), (r"(\S+): .*waits for a rating", "do what the finding says after `Next:`, then `esoi select {0} --promote`"),
-            (r"(\S+): selected is", "esoi select {0} --promote")],
+    "S33": [(r"(\S+): selected is \S+, which is", "esoi specs set {0} selected NAME_OF_ANOTHER"), (r"(\S+): selected is", "esoi select {0} --promote")],
 }
 
 

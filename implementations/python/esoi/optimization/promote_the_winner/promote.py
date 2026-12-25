@@ -73,6 +73,7 @@ class Proposal:
     name: str = ""                   # the winning implementation's name in the specifications
     decide: str = ""                 # the command by which a person decides, when only a person may: ``--apply`` then writes nothing
     showed: str = ""   # what each alternative showed, when results noted by hand can propose none
+    offer: str = ""   # how a rating of structure could settle a near tie
     shown: List[str] = field(default_factory=list)   # the results noted by hand that it rests on, as lines to print
 
 
@@ -240,6 +241,7 @@ class Choice:
     claim_policy: switching_policy.Policy
     fraction: float
     why: str = ""   # the lead requirement's phrase when the cascade's stage declares one
+    offer: str = ""   # how a rating of structure could settle it, when the lead is a near tie
 
 
 def pick_rows(arms: Dict[str, List[Row]], per_case: Dict, fraction: float) -> Dict[str, List[Row]]:
@@ -261,7 +263,7 @@ def cascade_choice(subject: Subject, via: tuple, pick_policy: switching_policy.P
         shown = rival_decisions.decisions({current: pair[0], winner: pair[1]}, current, subject.config.evaluation, None, subject.per_case, pick_policy)
         if not any(d.outcome == "rival" and d.switch for d in shown):
             return None
-    return Choice(winner, pair, True, claim_policy, claim_policy.holdout, decision.why)
+    return Choice(winner, pair, True, claim_policy, claim_policy.holdout, decision.why, structure_tie.what_to_rate(decision))
 
 
 def pick_winner(subject: Subject, claim_policy: switching_policy.Policy) -> Optional[Choice]:
@@ -393,6 +395,7 @@ def judge_choice(subject: Subject, choice: Choice) -> Proposal:
     own, rival, reason = claim_evidence(subject, choice, own, rival, chosen_on)
     reason = "; ".join(x for x in (reason, choice.why) if x)
     proposal.selected_by = (cascade_evidence if choice.via_cascade else evidence)(own, rival, current, winner, today, reason)
+    proposal.offer = choice.offer
     return left_by_changed_cases(subject, finish_switch(proposal, solution, selected), rival)
 
 
@@ -467,8 +470,8 @@ def held_by_a_person(config: Config, registry: Registry, solution: Row, proposal
 
 
 def held_back(subject: Subject, policy: switching_policy.Policy) -> Optional[Proposal]:
-    """The implementation that is ahead without being promoted, and why: its results don't count yet (uncommitted or changed code), the lead isn't what the project asks for, or a near
-    tie waits for ratings. None when nothing is ahead."""
+    """The implementation that is ahead without being promoted, and why: its results don't count yet (uncommitted or changed code), the lead isn't what the project asks for, or a
+    rating could settle a near tie. None when there is nothing to say."""
     sid = subject.solution["solution_id"]
     seen = dataclasses.replace(subject, stale=lambda config, component, row, strict: subject.stale(config, component, row, False))   # every result as if its code were committed
     if (choice := pick_winner(seen, policy)) is not None:
@@ -481,8 +484,8 @@ def held_back(subject: Subject, policy: switching_policy.Policy) -> Optional[Pro
         found = next((d.text for d in rival_decisions.decisions(rows, subject.current, subject.config.evaluation, subject.arms, subject.per_case, policy) if d.rival == choice.winner), "")
         return Proposal(sid, "held", subject.current, choice.winner, f"{found or 'its lead is smaller than the project asks for'}. Next: record both on more cases, or change what `[switching]` in esoi.toml asks for")
     via = stage_standings.solution_choice(subject.config, subject.registry, subject.solution, subject.component, subject.current, subject.arms, seen.stale)
-    waits = structure_tie.what_to_rate(via[2]) if via is not None else ""
-    return Proposal(sid, "held", subject.current, "", waits) if waits else None
+    offer = structure_tie.what_to_rate(via[2]) if via is not None else ""
+    return Proposal(sid, "held", subject.current, "", offer) if offer else None
 
 
 def propose(config: Config, registry: Registry, today: Optional[str] = None,
@@ -530,7 +533,7 @@ def propose(config: Config, registry: Registry, today: Optional[str] = None,
 
 
 def after_run(config: Config, component: str) -> List[str]:
-    """What the metric of ``component`` says once a run is recorded: a near tie to rate, a promotion to make with its command, or why the one ahead is held back."""
+    """What the metric of ``component`` says once a run is recorded: a near tie that a rating could settle, a promotion to make with its command, or why the one ahead is held back."""
     from esoi.structure.intent_registry import registry as registry_module
     lines = structure_tie.after_run(config, component)
     for p in propose(config, registry_module.load(config), explain=True, component=component):
@@ -664,6 +667,8 @@ def run_cli(config: Config, solution_id: str = "", dry_run: bool = False, apply_
             say(f"  Not promoted: {p.reason}")
             continue
         applied += show_and_apply(config, registry, p, dry_run, apply_proposals, say)
+        if p.offer:
+            say(f"  {p.offer[0].upper()}{p.offer[1:]}")
     if applied:
         loaded = registry_module.load(config)
         tracker.write(config, loaded, say=lambda text: None)

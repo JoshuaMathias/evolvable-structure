@@ -1,7 +1,8 @@
 """Settle a near tie by structure fit: the step between a cascade's choice and any cost tie-break, for every metric (``stage_standings.decision_for``, so the check, ``esoi select`` and the reports agree).
 
 The rule itself is ``measure-structure-fit``'s ``settle``. This gathers what it judges from: the arms the best result is not significantly better than, their ratings, the tier each has passed and the
-metric's measured run-to-run variation. While a rating is missing the implementation in use stays, and every command that shows the decision says what to rate."""
+metric's measured run-to-run variation. While a rating is missing the higher
+result is used like any best guess, only an equal one leaves what is in use, and every command that shows the decision offers the rating."""
 from __future__ import annotations
 
 import dataclasses
@@ -10,6 +11,8 @@ from typing import Dict, List, Optional, Tuple
 from esoi.optimization.leaderboard import case_identity, lead_requirement, ranking, results_log, tier_one, tiers
 from esoi.optimization.leaderboard.results_log import Row
 from esoi.structure.intent_registry.tables import once_per_snapshot
+
+EQUAL = 1e-9       # results nearer than this are the same
 
 
 def solutions_of(config, registry, component: str) -> List[str]:
@@ -61,39 +64,31 @@ def near_tie(stages: list, decision) -> Tuple[str, Dict[str, bool], List[str]]:
     return leader, below, [leader] + [impl for impl, significant in below.items() if not significant]
 
 
+def leads_enough(config, current: str, own: Row, rival: Row, component: str, solution_id: str) -> bool:
+    """Whether a rival that leads replaces ``current``: any lead does, unless the project or the solution asks for more (``[switching]``)."""
+    from esoi.optimization.leaderboard import rival_decisions, switching_policy
+    per_case = results_log.per_case_rows(config)
+    policy = dataclasses.replace(switching_policy.policy_for(config, solution_id, component, per_case), holdout=0.0)
+    shown = rival_decisions.decisions({current: own, rival["impl"]: rival}, current, config.evaluation, None, per_case, policy)
+    return any(d.outcome == "rival" and d.switch for d in shown)
+
+
 def what_to_rate(decision) -> str:
-    """What to do about a near tie that waits for ratings, with the commands to paste; ``""`` when none waits."""
+    """The offer to settle a near tie by structure, with the commands to paste; ``""`` when every one is rated. Nothing waits for it: the higher result is used already, and equal ones leave what is in use."""
     if not decision.unrated and not decision.unnamed:
         return ""
-    steps = [f"`esoi structure-fit {one}` (it prints two questions to answer; add --answer to keep the reply)" for one in decision.unrated]
+    rates = {impl: ranking.pass_rate(row) for impl, row in decision.compared.items()}
+    behind = [best - rates.get(decision.winner, best) for best in rates.values()]
+    ahead = sum(gap >= -EQUAL for gap in behind) == 1
+    reason = (decision.why or "by the metric's tie-break") if any(gap > EQUAL for gap in behind) else "as the best guess: its lead is no larger than chance" if ahead else "since the results are equal"
+    steps = [f"`esoi structure-fit {one}`" for one in decision.unrated]
     steps += [f"add `esoi run {one}` to the artifacts of the implementation it measures, since no specification has its name, and rate that" for one in decision.unnamed]
-    return (f"near tie: the results don't show which is better, so how well each applies ESOI's structure decides, and that waits for a rating. {decision.winner} is used meanwhile. "
-            f"Next: {'; '.join(steps)}")
-
-
-def waits_for_rating(config, registry, component: str, history: Dict[str, List[Row]], incumbent: str, stale=None) -> str:
-    """What to rate before the results of ``component`` can choose (``what_to_rate``), blank when nothing waits. The leaderboard, rule S10 and ``esoi select --promote`` all ask this, so none names a winner while another waits."""
-    from esoi.optimization.leaderboard import cascade_stages, stage_standings, switching_policy
-    from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import stale_reason
-    from esoi.structure.intent_registry.registry import harness_arms
-    from esoi.structure.intent_registry.tables import ids
-    if registry is None or not incumbent or not history:
-        return ""
-    for metric in registry.metrics:
-        arms = harness_arms(config, metric.get("command", ""))
-        if not arms or arms[0][0] != component:
-            continue
-        stages, errors = cascade_stages.load_stages(config, metric)
-        if errors or not stages:
-            continue
-        decision = stage_standings.decision_for(config, component, stages, history, stale or (lambda row: stale_reason(config, component, row, False)), None, incumbent,
-                                                sufficient=switching_policy.sufficient_tier_for(config, ids(metric.get("solution_ids", "")), metric))[1]
-        return what_to_rate(decision) if incumbent in decision.compared else ""
-    return ""
+    return (f"near tie: {decision.winner} is used, {reason}. "
+            f"How well each keeps the structure easy to change can settle it, two questions for each: {'; '.join(steps)}")
 
 
 def after_run(config, component: str) -> List[str]:
-    """The near ties of the metric of ``component`` that wait for ratings once a run is recorded. What it would promote is said by ``promote_the_winner``, which makes the promotion."""
+    """The near ties of the metric of ``component`` that a rating could settle, once a run is recorded. What it would promote is said by ``promote_the_winner``, which makes the promotion."""
     from esoi.optimization.leaderboard import arm_selection, cascade_stages, stage_standings, switching_policy
     from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import stale_reason
     from esoi.structure.intent_registry import registry as registry_module
@@ -116,8 +111,8 @@ def after_run(config, component: str) -> List[str]:
 
 
 def settled(config, component: str, stages: list, standing: dict, decision, incumbent: str):
-    """``decision`` with its near tie settled by structure fit, or unchanged: no near tie, or a selected arm still kept until it is measured. While an arm in it is not rated, ``unrated``
-    names what to rate, and equal results leave the implementation in use unless the metric states a tie-break."""
+    """``decision`` with its near tie settled by structure fit, or unchanged: no near tie, or a selected arm still kept until it is measured. While an arm in it is not rated the higher
+    result is used, ``unrated`` names what a rating could settle, and equal results leave the implementation in use unless the metric states a tie-break."""
     if not decision.winner or decision.kept or len(decision.compared) < 2:
         return decision
     from esoi.optimization.leaderboard import arm_selection
@@ -141,8 +136,12 @@ def settled(config, component: str, stages: list, standing: dict, decision, incu
         return decision
     missing = [impl for impl, found in fits.items() if found is None]
     if missing:
-        stays = incumbent if incumbent in contenders and not stated else decision.winner
-        waits = dataclasses.replace(decision, winner=stays, unrated=[specified[i] for i in missing if specified[i]], unnamed=[f"{component} --impl {i}" for i in missing if not specified[i]], required=decision.required or stays != decision.winner)
+        stays = incumbent if incumbent in equal and not stated else decision.winner
+        asked = ""
+        if stays == decision.winner != incumbent and incumbent in contenders and not stated and not leads_enough(config, incumbent, rows[incumbent], rows[stays], component, next(iter(owners), "")):
+            asked = f"since `[switching]` in esoi.toml asks for a clearer lead than that of {stays}"
+            stays = incumbent
+        waits = dataclasses.replace(decision, winner=stays, why=asked or decision.why, contenders=[decision.winner] if asked else decision.contenders, unrated=[specified[i] for i in missing if specified[i]], unnamed=[f"{component} --impl {i}" for i in missing if not specified[i]], required=decision.required or stays != decision.winner)
         return dataclasses.replace(waits, notes=waits.notes + [note]) if (note := what_to_rate(waits)) else waits
     first = [decision.winner] if decision.winner in contenders else []   # the tie-break's own pick separates what score and structure do not
     order = list(dict.fromkeys(first + contenders))

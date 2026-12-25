@@ -6,7 +6,7 @@ import pytest
 
 import esoi
 from esoi.__main__ import main
-from esoi.optimization.leaderboard import noted_standing
+from esoi.optimization.leaderboard import noted_standing, tier_one
 from esoi.optimization.leaderboard.cascade_stages import parse, unwatched
 from esoi.optimization.leaderboard.rival_decisions import NAMED_CASES, where_they_differ
 from esoi.optimization.leaderboard.tried_in_order import one_after_the_other
@@ -229,17 +229,52 @@ def test_the_form_of_a_solution_has_the_blanks_the_guide_asks_for():
     assert registry.RULE_COLUMNS["solutions.csv"][-1] == "selected" and "selected_by" in templates.LINKS["solution"]
 
 
-def test_the_leaderboard_and_the_choice_agree_on_a_near_tie(example):
+GREET, PLAIN = "greet-a-person:greet", "greet-a-person:plain"
+
+
+def results(example, *found):
+    """The results log with these passes of 5, each ``(way, passed)``, all of the same code."""
     log = example.root / "evaluation/components/results.csv"
     rows = read_csv(log)
-    results = [("plain", "0"), ("greet", "5"), ("greet", "0"), ("greet", "2")]      # the same code gave 5, 0 and 2, so a lead of 2 is within its own variation
-    write_csv(log, read_header(log), [{**next(r for r in rows if r["impl"] == way), "passed": passed} for way, passed in results])
+    write_csv(log, read_header(log), [{**next(r for r in rows if r["impl"] == way), "passed": passed} for way, passed in found])
     kept = example.root / "evaluation/components/per_case.csv"
-    if kept.is_file():
-        write_csv(kept, read_header(kept), [])
-    board, choice = example("leaderboard"), example("select", "--promote", code=None)
-    assert "near tie" in board and "near tie" in choice and "should replace plain" not in board and "LOSS" not in board
-    assert "S10" not in example("check", code=None)
+    write_csv(kept, read_header(kept), [])
+
+
+def test_in_a_near_tie_the_higher_result_is_used_at_once_and_everything_agrees(example):
+    results(example, ("plain", "1"), ("greet", "5"), ("greet", "0"), ("greet", "2"))          # greet's own runs differ by more than its lead
+    board, found = example("leaderboard"), example("check", "--findings", code=None)
+    assert "LOSS" in board and "greet should replace the selected plain" in board and f"`esoi structure-fit {GREET}`" in board
+    assert "S10 greet-a-person: greet beats the selected plain" in found
+    choice = example("select", "--promote", code=None)
+    assert "selected 'plain' -> 'greet'" in choice and f"`esoi structure-fit {PLAIN}`" in choice
+    assert "should replace the selected plain" not in example("leaderboard") and "S10" not in example("check", code=None)
+
+
+def test_the_leaderboard_counts_the_repeated_runs_that_the_choice_counts(example):
+    results(example, ("greet", "2"), ("plain", "5"), ("plain", "5"), ("plain", "0"))          # the latest run of plain is below greet, all its runs together are above
+    board = example("leaderboard")
+    assert "(selected: plain) WIN" in board and "greet should replace" not in board and "plain is used, as the best guess" in board
+    assert "S10" not in example("check", code=None) and "->" not in example("select", "--promote", code=None)
+
+
+def test_equal_results_keep_what_is_in_use_and_structure_can_settle_it(example):
+    results(example, ("plain", "2"), ("greet", "2"))
+    said = example("select", "--promote", code=None)
+    assert "plain is used, since the results are equal" in said and "->" not in said
+    config = config_module.load(example.root)
+    for one, level in ((PLAIN, 0.75), (GREET, 1)):
+        tier_one.record_structure(config, one, [(level, "why"), (1, "why")], {"change": "c"})
+    assert "greet should replace the selected plain" in example("leaderboard")
+    assert "selected 'plain' -> 'greet'" in example("select", "--promote", code=None)
+
+
+def test_a_project_that_asks_for_significance_keeps_what_is_in_use(example):
+    results(example, ("plain", "1"), ("greet", "5"), ("greet", "0"), ("greet", "2"))
+    toml = example.root / "esoi.toml"
+    toml.write_text(toml.read_text() + "\n[switching]\nrequire_significance = true\n")
+    assert "should replace the selected plain" not in example("leaderboard") and not re.search("S(10|33) greet", example("check", code=None))
+    assert "->" not in example("select", "--promote", code=None)
 
 
 def test_a_result_that_no_longer_counts_is_the_reason_given(example):

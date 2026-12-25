@@ -203,16 +203,13 @@ def rival_problems(ctx: Context, r: Dict[str, str], per_case, chosen) -> List[st
     if declared is not None:   # the metric's stage declares what lead a challenger needs (lead=, tie-break=): that decision, not the plain comparison, says who beats the selected arm
         beaten = [declared.winner] if declared.winner != sel else []
         if beaten and not ctx.waived("S10", f"{r['solution_id']}:{declared.winner}"):
-            return [f"S10 {r['solution_id']}: {declared.winner} beats the selected {sel} under the metric's lead requirement ({declared.why}); "
+            return [f"S10 {r['solution_id']}: {declared.winner} beats the selected {sel} under the metric's cascade ({declared.why}); "
                     "adopt the winner or add a waiver naming the pending decision"]
         return []
     pick_history, pick_policy = selection_view(pooled, per_case, chosen.get(comp) or switching_policy.Policy())
     if sel not in pick_history:
         return []
     better = [x["impl"] for x in rival_decisions.challengers({i: rs[-1] for i, rs in pick_history.items()}, sel, config.evaluation, pick_history, per_case, pick_policy)]
-    from esoi.optimization.leaderboard.structure_tie import waits_for_rating
-    if better and waits_for_rating(config, ctx.registry, comp, ctx.history.get(comp, {}), sel):   # rule S33 says what to rate
-        return []
     if better and not ctx.waived("S10", f"{r['solution_id']}:{','.join(sorted(better))}"):
         return [f"S10 {r['solution_id']}: {', '.join(better)} beat the selected {sel} in the results log; "
                 "adopt the winner or add a waiver naming the pending decision"]

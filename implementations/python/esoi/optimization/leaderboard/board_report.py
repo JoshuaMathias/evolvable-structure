@@ -19,7 +19,7 @@ from esoi.runtime.implementation_selection.variants import base_of
 from esoi.optimization.leaderboard import gate_cases, noted_by_hand, noted_standing
 from esoi.optimization.leaderboard.arm_kinds import arm_kind, guesses, invariant_reason
 from esoi.optimization.leaderboard.held_out_parts import held_out_gap
-from esoi.optimization.leaderboard.declared_choice import declared_decision
+from esoi.optimization.leaderboard.declared_choice import declared_decision, rating_offer
 from esoi.optimization.leaderboard.arm_selection import selected_impls
 from esoi.optimization.leaderboard.case_identity import describe_cases, unverified
 from esoi.optimization.leaderboard.ranking import cost_known, rank, tokens_label
@@ -27,10 +27,9 @@ from esoi.optimization.leaderboard.results_log import Row, Rows, all_results, la
 from esoi.optimization.leaderboard.rival_decisions import best_guess, challengers, interval_label, where_they_differ
 from esoi.optimization.leaderboard.rival_pairing import incomparable_rivals, rival_pairs, stale_rivals
 from esoi.optimization.leaderboard.settings_in_use import balance_unused
-from esoi.optimization.leaderboard.structure_tie import waits_for_rating
 from esoi.optimization.leaderboard.switching_policy import policies
 from esoi.optimization.leaderboard.tried_in_order import one_after_the_other
-from esoi.optimization.leaderboard.verdict_labels import NEAR_TIE, solution_verdicts, verdict
+from esoi.optimization.leaderboard.verdict_labels import cascade_label, solution_verdicts, verdict
 
 
 def format_rows(rows: Rows, sel: Optional[str], eval_dir: Optional[Path] = None) -> List[str]:
@@ -134,9 +133,10 @@ def say_component(report: Report, comp: Component) -> int:
     label, detail = verdict(rows, sel, config.evaluation, comp.history, comp.per_case, comp.policy) if sel else ("UNMEASURED", "no selected implementation: " + best_guess(rows, config.evaluation)[1])
     if not sel and (unread := command_missing(config, report.registry, comp.name)):
         detail = unread
-    waits = waits_for_rating(config, report.registry, comp.name, comp.history, sel, (lambda row: report.stale(config, comp.name, row, False)) if report.stale else None) if label == "LOSS" else ""
-    if waits:
-        label, detail = NEAR_TIE, f"{detail.removeprefix('beaten by ')}; {waits}"
+    stale = (lambda row: report.stale(config, comp.name, row, False)) if report.stale else None
+    declared = declared_decision(config, report.registry, comp.name, comp.history, sel, stale) if sel else None
+    if declared is not None and (label == "LOSS") != (declared.winner != sel):   # the cascade's answer is the one that is promoted, so the heading says it too
+        label, detail = cascade_label(declared, sel), f"{declared.why}. The latest run of each alone: {detail.removeprefix('beaten by ')}"
     from esoi.optimization.leaderboard.selected_implementation import for_component
     official = for_component(config, comp.name)   # the one selection every command names; `sel` stays the arm this verdict compares against
     shown = official["id"] if official and official["id"] else (sel or "none recorded")
@@ -156,7 +156,9 @@ def say_component(report: Report, comp: Component) -> int:
     say_comparisons(report, comp)
     if carried_out_by_people(config, comp.name) and (order := one_after_the_other({impl: [(r.get("date", ""), r.get("details", "")) for r in found] for impl, found in comp.history.items()})):
         say(f"  {order}")
-    return say_flags(report, comp, bool(waits))
+    if offer := rating_offer(config, report.registry, comp.name, comp.history, sel, stale):
+        say(f"  {offer[0].upper()}{offer[1:]}")
+    return say_flags(report, comp, declared)
 
 
 def cascade_challengers(config: Config, registry, comp: Component, stale) -> tuple:
@@ -185,7 +187,7 @@ def cascade_challengers(config: Config, registry, comp: Component, stale) -> tup
     return set(), []
 
 
-def say_flags(report: Report, comp: Component, near_tie: bool = False) -> int:
+def say_flags(report: Report, comp: Component, declared=None) -> int:
     """Print the rivals that are not comparable, the challengers and the stale rivals; returns how many count against a strict run."""
     config, say, strict, rows, sel = report.config, report.say, report.strict, comp.rows, comp.sel
     flagged = 0
@@ -195,14 +197,13 @@ def say_flags(report: Report, comp: Component, near_tie: bool = False) -> int:
         say(f"  ? {impl} is not comparable with {sel}: {why}; " + (
             "re-run both on the same sample (`esoi run --stale` re-runs a rival on the selected arm's sample)" if not carried_out_by_people(config, comp.name) else
             f"if each way was tried with different people, note each group instead: `esoi attest {owner} {impl} --result {rows[impl]['passed']}/{rows[impl]['cases']} --each-separate`, and the same for {sel}"))
-    declared = declared_decision(config, report.registry, comp.name, comp.history, sel, (lambda row: report.stale(config, comp.name, row, False)) if report.stale else None)
     if declared is not None:   # the metric's stage says what lead a challenger needs: its decision replaces the plain comparison
         say(f"  Why {declared.winner} stands: {declared.why}" if declared.winner == sel else f"  ! {declared.winner} should replace the selected {sel}: {declared.why}")
         flagged += int(declared.winner != sel)
     waiting = cascade_challengers(config, report.registry, comp, report.stale)   # arms that lead an earlier tier and are not yet measured at the latest
     for line in waiting[1]:
         say(f"  ? {line}")
-    for r in ([] if declared is not None or near_tie else [r for r in challengers(rows, sel, config.evaluation, comp.history, comp.per_case, comp.policy) if r["impl"] not in waiting[0]]):
+    for r in ([] if declared is not None else [r for r in challengers(rows, sel, config.evaluation, comp.history, comp.per_case, comp.policy) if r["impl"] not in waiting[0]]):
         flagged += 1
         say(f"  ! {r['impl']} should replace the selected {sel}: decide whether to adopt it "
             "(update the solution's `selected` and the live default together)")
@@ -226,7 +227,7 @@ def say_solutions(config: Config, registry: Registry, results: Dict, history: Di
     from esoi.optimization.leaderboard import selection_line
     prefers = selection_line.preferences(config, registry)
     for sid, v in sorted(solution_verdicts(config, registry.solutions, results, history, registry, per_case).items()):
-        reason = f"  Kept because: {v['selected_by']}" if v["verdict"] == "TIE" and "near tie" not in str(v["detail"]) else ""
+        reason = f"  Kept because: {v['selected_by']}" if v["verdict"] == "TIE" else ""
         title = f"{called[sid]} ({sid})" if called.get(sid) and called[sid].lower() != sid.lower() else sid
         shown_verdict = "WIN (leads, not yet significant)" if v["verdict"] == "WIN" and "not yet significant" in str(v["detail"]) else v["verdict"]
         say(f"  {shown_verdict:<10} {title}: {v['detail']}{reason}")

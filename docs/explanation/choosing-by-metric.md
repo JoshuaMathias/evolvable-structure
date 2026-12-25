@@ -56,10 +56,10 @@ The authoritative metric decides, and it is responsible for everything that matt
 matter, they belong inside the metric (a balanced score with written weights is one way), not in a separate rule here.
 
 The library's rule is one sentence: **the arm with the highest result on the authoritative metric at the latest comparable stage
-wins and is selected, significant or not.** There is one exception, the near tie: when a metric has stages, and the lead isn't significant and is no larger than the same
-arm differs between its own runs, [how well each fits the structure](../how-to/judge-structure-fit.md#steps) decides, and the arm in use stays until that is rated. A new solution with no end users yet should still use the best thing it has, and so
+wins and is selected, significant or not.** Repeated runs of the same code count as one result. When a lead is no larger than chance,
+[a rating of how well each fits the structure](../how-to/judge-structure-fit.md#steps) can settle it afterwards; nothing waits for that. A new solution with no end users yet should still use the best thing it has, and so
 should a solution whose lead is measured at a cheap stage because the costly stages have not been reached. Exactly equal results
-keep the selected arm. Otherwise the evidence changes the wording of the verdict and not the choice:
+keep the selected arm. What changes with the evidence is the wording of the verdict, never the choice:
 
 - **Significant lead.** "b is better than a (b 0.75 (95% 0.60 to 0.86) against a 0.5 (95% 0.35 to 0.65), difference +0.25; two-sided
   exact McNemar test, Holm-adjusted p=0.00635, 12 of 40 cases disagree)". Here b alone passes 11 of the 12 and a alone passes 1.
