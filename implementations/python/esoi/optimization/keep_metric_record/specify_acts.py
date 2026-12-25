@@ -213,7 +213,7 @@ def go_and_try_act(config, loaded, row: Dict[str, str]) -> Optional[Dict[str, An
             turn, way = in_turn(noted, left, title)
         question = f"Nothing more to write: go and do it. {turn} Then note how it went. {when}{guard}"
         command, after = note_it.format(sid, way), f"`{side_by_side}` shows them side by side"
-    return {"kind": "add-alternative", "solution": sid, "question": question, "command": command, "after": after, "look_on": look, "tries": noted, "holder": {"type": "", "name": ""}, "text": f"{question} `{command}`"}
+    return {"kind": "add-alternative", "solution": sid, "question": question, "command": command, "after": after, "look_on": look, "tries": noted, "ways": {way: title.get(way, way) for way in left}, "undirected": noted_standing.undirected(config, sid, loaded, found), "holder": {"type": "", "name": ""}, "text": f"{question} `{command}`"}
 
 
 def alternative_act(config, loaded, row: Dict[str, str]) -> Optional[Dict[str, Any]]:

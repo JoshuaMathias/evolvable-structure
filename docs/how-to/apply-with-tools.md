@@ -60,6 +60,8 @@ esoi init
 esoi next                                  # one question at a time, starting with what is on your mind
 ```
 
+Type each answer where it asks. Everything is saved as you go: an empty line stops, and `esoi next` goes on from there.
+
 When the project has Python code, name its package at the top of `esoi.toml`, so esoi reads what the code declares. `esoi check` and `esoi next` say so once they find a declaration:
 
 ```toml
@@ -159,7 +161,7 @@ tells you whether they are stale; a new field appears as a missing column in you
 | `esoi skill sync\|check\|install` | Generates and verifies the public copy of the skill, or installs it ([guide](install-the-skill.md)) |
 | `esoi consumer check` | Checks a repository that builds on a library |
 | `esoi hygiene [--history]` | Scans for secrets and private data before a public push (a folder that is not a git checkout is walked; `[hygiene.patterns]` adds your own secret shapes) |
-| `esoi next [subject] [--json] [--all]` | Shows the next milestone to work on for a solution, an intent (the top intent by default) or a milestone id, and the next measurement toward it |
+| `esoi next [subject] [--json] [--all] [--once]` | At a terminal, asks one question at a time and saves each answer, until there is something to do (`--once` prints one question and its command). Otherwise shows the next milestone to work on for a solution, an intent (the top intent by default) or a milestone id, and the next measurement toward it |
 | `esoi intent add NAME --vision TEXT [--owner NAME] [--by ai\|owner] [--implements SOLUTION_ID] [--unplaced] [--peer] [--apply]` | Writes an intent: the first of a project is its top intent, later ones are placed below it, or stand beside it with no parent (`--peer`); a dry run without `--apply` |
 | `esoi intent design NAME --vision TEXT --areas "A;B;C" [--apply]` | In an empty project, the integrated self with one area solution and one sub-intent per area |
 | `esoi answer [INTENT] [--from FILE] [--said TEXT] [--keep all\|IDS] [--cut IDS] [--answer NUMBER=ANSWER] [--certainty LETTER=LEVEL] [--choose OPTION] [--because WHY] [--options [LINE]] [--does-it SOLUTION] [--went ID=RESULT] [--learned ID=TEXT] [--wrong WHY] [--reached WHAT] [--again WHY] [--json] [--apply]` | Shows everything that is understood and open for an intent, each with the exact field it fills, and takes back many answers at once from what somebody said, each stated, implied or suggested. `--choose` says which of several options they will do and `--because` why, `--options` shows all of them (or every way to do one line), and `--wrong`, `--reached` and `--again` open them again. `IDS` can be the numbers and letters that are shown; see [From what somebody says to somebody doing it](../explanation/how-a-solution-is-applied-from-start-to-finish.md#from-what-somebody-says-to-somebody-doing-it) |

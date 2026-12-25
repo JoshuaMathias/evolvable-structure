@@ -68,6 +68,9 @@ def run_next_unguarded(config, args: argparse.Namespace) -> int:
     if args.work is not None or args.artifacts is not None:
         return next_milestone.write_work(config, args.subject, args.by, args.work, args.artifacts)
     from esoi.structure.intent_registry import intents
+    from esoi.optimization.keep_metric_record import answer_in_place
+    if not (args.once or args.all or args.json or args.rules or args.everything or args.person or args.focus or args.prompt is not None) and answer_in_place.possible():
+        return answer_in_place.Round(config, args.subject, args.run_line, args.config).go()
     if args.everything:
         from esoi.optimization.keep_metric_record import next_focus
         with intents.session():
@@ -246,6 +249,7 @@ next | | The one next step for a solution, an intent or a milestone id, as a que
     --focus | default= | What to focus on (an intent or a solution id), a parameter from the caller
     --prompt | default=None | Your answer to the first question, in your own words, when you begin something; --all lists every way it could go on
     --json | action=store_true | The same as data, with the milestone id
+    --once | action=store_true | Print the one next question with its command and stop, also at a terminal, where it is otherwise answered in place
     --all | action=store_true | The whole answer in place of the one next step: every choice with its command, what else can be done, the findings and their fixes, and for an intent every solution's next milestone, earliest target completion time first
     --rules | action=store_true | With --all, in a project without code: also the rule numbers, ids and notes about how the specifications fit together (a project with code always shows them)
     --everything | action=store_true | Every solution that could be applied now, in order: what the next priority needs, then the steps' own order, then the least certain (of one intent when SUBJECT names it)

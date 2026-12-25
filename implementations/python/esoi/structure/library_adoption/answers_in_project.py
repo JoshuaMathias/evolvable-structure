@@ -24,6 +24,7 @@ from esoi.structure.library_adoption import exact_fields as fields
 from esoi.structure.library_adoption import take_answers as taking
 from esoi.structure.library_adoption import take_choice
 from esoi.structure.library_adoption.applied import ANSWER_REASON, OPERATOR, REASON
+from esoi.structure.library_adoption import screen
 from esoi.structure.library_adoption.screen import Piece, as_data as screen_data, lines as screen_lines, plain as plain_lines
 from esoi.structure.library_adoption.apply_in_project import NotThere, Project, set_of_new, solution_of as solution_id_of
 from esoi.structure.library_adoption.apply_to_intent import DRAFT, INFERRED, PERSON, STATED, Application
@@ -416,9 +417,13 @@ HOW = ("Read everything they said against everything that is open, and give back
 def show(project: Project, intent_id: str, record: Record) -> List[str]:
     from esoi.structure.library_adoption import confirm_screen
     data = as_data(project, intent_id, record)
-    out = screen_lines([Piece("words", f'They said: "{s}"') for s in data["said"]] + (confirm_screen.blocks(project, intent_id, record, False) if intent_id and data["understood"] else []) +
+    alone = screen.styled()      # a person answers one question at a time: the form is for whoever reads their words
+    out = screen_lines(([Piece("header", screen.name_here(project.config, intent_id))] if alone else []) + [Piece("words", f'{"You" if alone else "They"} said: "{s}"') for s in data["said"]] + (confirm_screen.blocks(project, intent_id, record, False) if intent_id and data["understood"] else []) +
                        ([Piece("heading", "STILL OPEN"), *(Piece("row", f"{fields.capital(o['line']) + ': ' if o.get('line') else ''}{fields.capital(o['label'])}", fields.shown(o["field"], *o.get("also_fills", [])), indent=2) for o in data["open"])]
-                        if data["open"] else [Piece("note", "Nothing is open.")]))
+                        if data["open"] else [] if alone else [Piece("note", "Nothing is open.")]) +
+                       ([Piece("row", "To answer one question at a time:", group=True), Piece("command", f"esoi next{f' {intent_id}' if len(project.intents) > 1 else ''}", indent=2)] if alone else []))
+    if alone:
+        return out
     others = [f"  {fields.capital(s['name'])} ({origin})" + (f". Learned: {'; '.join(s['learned'])}" if s.get("learned") else "") + (f". Chooses: {', '.join(s['parameters'])}" if isinstance(s["parameters"], dict) and s["parameters"] else "") for origin, s in list(data["solutions_here"].items())[:SHOWN]]
     out += (["Solutions here that may do it already:", *others] if others else []) + ["", *HOW, "The form, for --from FILE (- reads standard input):", json.dumps(SHAPE, indent=1, ensure_ascii=False)]
     return out + [f"Then: esoi answer{f' {intent_id}' if intent_id else ''} --from FILE --apply"]

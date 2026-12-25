@@ -27,7 +27,7 @@ import datetime
 import json
 import re
 from dataclasses import replace
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from esoi.terminal_text import amount, failure, sentence
 from esoi.structure.intent_registry import milestones
@@ -1163,8 +1163,9 @@ def next_priority(config, argument: str = "") -> Dict[str, Any]:
 
 
 def run_cli(config, argument: str = "", as_json: bool = False, all_solutions: bool = False, today: Optional[datetime.date] = None, say=print,
-            prompt: Optional[str] = None, person: str = "", focus: str = "", brief: bool = False, rules: bool = False, keep: bool = True) -> int:
-    """Print the full answer, or with ``brief`` only its one step in plain words (``next_step``). In a project without code the full answer is in plain words too, unless ``rules`` asks for the rest."""
+            prompt: Optional[str] = None, person: str = "", focus: str = "", brief: bool = False, rules: bool = False, keep: bool = True, show: Optional[Callable[..., None]] = None) -> int:
+    """Print the full answer, or with ``brief`` only its one step in plain words (``next_step``). In a project without code the full answer is in plain words too, unless ``rules`` asks for the rest.
+    With ``show`` the one step is handed over instead of printed: the full answer, what it is about, and whether an intent exists."""
     from esoi.structure.intent_registry import lost_files
     from esoi.optimization.keep_metric_record import next_step, specify_acts
     from esoi.structure.library_adoption import carry_out, options, screen
@@ -1207,6 +1208,9 @@ def run_cli(config, argument: str = "", as_json: bool = False, all_solutions: bo
         if brief:
             from esoi.structure.intent_registry import intents as intents_here
             begun = any(i.intent_id for i in intents_here.discover(config))
+            if show:
+                show(result, "", begun)
+                return 0
             for line in next_step.lines(result, "", begun, screen.name_here(config) if say is print else "", saved):
                 say(line)
             return 0
@@ -1386,6 +1390,9 @@ def run_cli(config, argument: str = "", as_json: bool = False, all_solutions: bo
         say(json.dumps(result, indent=1, ensure_ascii=False))
     elif (brief or not (config.has_code or rules)) and not result.get("error"):
         named = argument or (subject.intent_id if kind == "intent" else subject.get("solution_id", "") if kind == "solution" else "")
+        if show:
+            show(result, named, True)
+            return 0
         for line in next_step.lines(result, named, True, screen.name_here(config, named) if say is print else "") if brief else next_step.everything(result, named, True):
             say(line)
     else:

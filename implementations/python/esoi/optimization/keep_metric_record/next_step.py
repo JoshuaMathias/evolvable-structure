@@ -5,10 +5,12 @@ The full answer (``next_milestone``) holds everything an agent may need: every a
 """
 from __future__ import annotations
 
+import dataclasses
 import json
 import re
+import shlex
 from dataclasses import dataclass
-from typing import Any, Dict, List, Tuple
+from typing import Any, Callable, Dict, List, Mapping, Optional, Tuple
 
 from esoi.terminal_text import amount, sentence
 from esoi.structure.intent_registry.who_writes import who_writes
@@ -39,21 +41,36 @@ FILLS = {"problem": (("problem", "description"), ("problem", "name")), "ideal": 
 
 @dataclass(frozen=True)
 class Ask:
-    """One question of a step: the words that stand for its answer in the command, the question, the exact field the answer fills, and a word or two for what was answered."""
+    """One question of a step: the words that stand for its answer in the command, the question, the exact field the answer fills, and a word or two for what was answered. ``read`` turns what was typed
+    into the words for each place in the command (and, for "", into what is shown as the answer), and is None for an answer that goes in as it is; it returns nothing for what it doesn't understand."""
     blank: str
     question: str
     field: str = ""
     label: str = ""
+    read: Optional[Callable[[str], Dict[str, str]]] = dataclasses.field(default=None, compare=False)
 
 
 @dataclass(frozen=True)
 class Step:
-    """What to do now (``says``), the one command that does it, and what comes after it. Where ``says`` holds more than one question, or words of theirs, ``asks`` and ``said`` give them one by one."""
+    """What to do now (``says``), the one command that does it, and what comes after it. Where ``says`` holds more than one question, or words of theirs, ``asks`` and ``said`` give them one by one.
+    ``outcome`` holds what is asked once somebody did it."""
     says: str
     command: str
     after: str = ""
     asks: Tuple[Ask, ...] = ()
     said: str = ""
+    outcome: Tuple[Ask, ...] = ()
+
+    def filled(self, answers: Mapping[str, str]) -> List[str]:
+        """The words of the command with each answer in its place, for a call without a shell. An answer that is an option of its own stands at the end."""
+        out = shlex.split(self.command)
+        for blank, text in answers.items():
+            if blank.startswith("--"):
+                out.append(text)
+                continue
+            whole = blank in out
+            out = [text if word == blank else word if whole else word[:-len(blank)] + text if word.endswith(f"={blank}") else word.replace(blank, text, 1) if " " in blank else word for word in out]
+        return out
 
     def questions(self) -> Tuple[Ask, ...]:
         """Each question of the step, with its exact field apart from its words. None when its command waits for no words."""
@@ -81,6 +98,36 @@ def draft_step(intent_id: str, kind: str, solution: str = "", material: int = 0)
 
 def entry_step(act: Dict[str, Any]) -> Step:
     return Step(act.get("question") or "What do you want to work on?", f'esoi next --prompt "{ANSWER}"', "a name for it", asks=(Ask(ANSWER, act.get("question") or "What do you want to work on?", label="On your mind"),))
+
+
+WENT = re.compile(r"(?:it )?(?:(worked|works|went well|pass(?:ed)?|yes)|(?:didn['’]?t|did not) (?:work|go well)|fail(?:ed)?|no)\b[\s,.:;]*(.*)", re.IGNORECASE)
+HAPPENED = "WHAT HAPPENED"
+BETTER = {"more": "--higher-is-better", "less": "--lower-is-better"}
+
+
+def how_it_went(text: str) -> Dict[str, str]:
+    """The result and the words of an answer such as "it worked, I slept at once"; nothing when it doesn't say whether it worked."""
+    m = WENT.match(text)
+    return {"pass": "pass" if m[1] else "fail", HAPPENED: m[2] or text} if m else {}
+
+
+def outcome_of(act: Mapping[str, Any]) -> Tuple[Ask, ...]:
+    """What is asked once somebody carried out what an act says: which way it was, where there are several, and how it went."""
+    if HAPPENED not in act.get("command", ""):
+        return ()
+    ways = list(act.get("ways", {}).items()) if isinstance(act.get("ways"), dict) else []
+    listed = "; ".join(f"{n} {name}" for n, (_, name) in enumerate(ways, 1))
+    named = {key: way for n, (way, name) in enumerate(ways, 1) for key in (str(n), name.lower())}
+    which = shlex.split(act["command"])[3] if len(ways) > 1 else ""
+
+    def way(text: str) -> Dict[str, str]:
+        chosen = named.get(text.lower(), "")
+        return {which: chosen, "": act["ways"][chosen]} if chosen else {}
+    counts = (Ask("NUMBER", "What was the number?", label="Result"), Ask(HAPPENED, "What happened?", label="What happened")) if " NUMBER " in act["command"] else ()
+    better = act.get("undirected", "")
+    return (*([Ask(which, f"Which one did you do? Type its number: {listed}.", label="What you did", read=way)] if which else []),
+            *(counts or [Ask(HAPPENED, 'How did it go? Type "it worked" or "it didn\'t work", and what happened.', label="How it went", read=how_it_went)]),
+            *([Ask("--better", f"Which is better, more of this or less of it? {better}. Type more or less.", label="Better is", read=lambda text: {"--better": BETTER[text.lower()]} if text.lower() in BETTER else {})] if better else []))
 
 
 def prompt_step(act: Dict[str, Any], begun: bool) -> Step:
@@ -151,11 +198,12 @@ def act_step(act: Dict[str, Any], subject: str, begun: bool) -> Step:
     if kind in ("specify-first-type", "specify-next-type", "propose-one-liners"):
         return draft_step(subject, ONE_OF.get(act["parameters"]["specification_type"], "problem"), material=len(act.get("existing_material", [])))
     if kind in options.STEP_OF:
-        return Step(act["question"], act["command"], act["after"])
+        return Step(act["question"], act["command"], act["after"], outcome=outcome_of(act) if kind == "carry-out" else ())
     if kind == "form-metric":
         return draft_step(intent_id, "metric", act["solution"])
     if kind == "add-alternative":
-        return Step(act["question"], act["command"], act["after"], asks=(Ask(ANSWER, act["question"], label=ASKED_FIRST.get(act.get("asks", ""), "A way to do it")),) if ANSWER in act["command"] else ())
+        return Step(act["question"], act["command"], act["after"], asks=(Ask(ANSWER, act["question"], label=ASKED_FIRST.get(act.get("asks", ""), "A way to do it")),) if ANSWER in act["command"] else (),
+                    outcome=outcome_of(act))
     if kind == "specify-field":
         return field_step(act, subject)
     if kind == "specify-loop-complete":

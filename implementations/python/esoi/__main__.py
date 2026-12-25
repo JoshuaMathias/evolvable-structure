@@ -115,7 +115,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser = FrontDoor(prog="esoi", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--config", default=None, help="The config file, or the folder that holds it")
     parser.add_argument("--version", action="version", version=f"esoi {__version__}")
-    parser.set_defaults(needs_config=True, package_version=__version__)   # the front door names the version; a command reads it from args
+    parser.set_defaults(needs_config=True, package_version=__version__, run_line=main)   # the front door names the version; a command reads it from args
     sub = parser.add_subparsers(dest="cmd", required=True, parser_class=argparse.ArgumentParser)
     for container in CONTAINERS:
         container.register(sub)

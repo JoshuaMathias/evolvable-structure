@@ -226,6 +226,19 @@ def lines(pieces: Sequence[Piece]) -> List[str]:
     return [shown(line) for line in rendered(pieces)] if styled() else plain(pieces)
 
 
+def prompt() -> str:
+    """What stands before the words a person types. Its codes are marked, so that the line editor doesn't count them as columns."""
+    sign = "\001\033[1;36m\002" + shown("›") + "\001\033[0m\002 " if styled() else "> "
+    return sign if "readline" in sys.modules else sign.replace("\001", "").replace("\002", "")
+
+
+def take_back(lines: int) -> None:
+    """Remove the last lines from the screen, where it shows styles and all of them are still in sight."""
+    if styled() and 0 < lines < shutil.get_terminal_size((80, 24)).lines:
+        sys.stdout.write(f"\033[{lines}F\033[J")
+        sys.stdout.flush()
+
+
 CODES = re.compile(r"\033\[[0-9;]*m")
 
 

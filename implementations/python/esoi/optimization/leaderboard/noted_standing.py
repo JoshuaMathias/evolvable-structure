@@ -20,7 +20,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from esoi.terminal_text import amount
 from esoi.optimization.leaderboard import cascade_stages
-from esoi.optimization.leaderboard.noted_by_hand import (NUMBER, ONLY_THERE, SHARES, Row, Try, answers, bare, component_of, changed_since, counts_in_words, direction_in_words, figure, percent, plain, plainly_pass_or_fail,
+from esoi.optimization.leaderboard.noted_by_hand import (NUMBER, ONLY_THERE, SHARES, Row, Try, answers, bare, component_of, changed_since, counts_in_words, direction_in_words, figure, percent, plain, plainly_pass_or_fail, read_result,
                                                          says_how_it_went, stands_for, STOOD_FOR, tries, visions_of, words_of)
 from esoi.optimization.leaderboard.stats import highest_share
 from esoi.structure.intent_registry.tables import ids
@@ -453,6 +453,14 @@ def person_reasons(standings: List[Standing], crossed: Dict[str, List[Try]], sho
     if not verdict.sure and not out and main.direction:
         out.append("the numbers can't tell yet" if verdict.fair else "the comparison isn't fair")
     return [reason for reason in out if reason]
+
+
+def undirected(config: Any, solution_id: str, loaded: Any, found: Optional[Comparison]) -> str:
+    """The words of the deciding metric when the next result has to say which way is better, else blank."""
+    if found:
+        return "" if found.main.direction else found.main.words
+    words = standing_of(config, solution_id, (metrics_of(loaded, solution_id) or [{}])[0], [], loaded, visions_of(config)).words
+    return "" if direction_of(words, [Try("", "", read_result("pass"), "pass")])[0] else words
 
 
 def comparison(config: Any, solution_id: str, loaded: Any = None) -> Optional[Comparison]:
