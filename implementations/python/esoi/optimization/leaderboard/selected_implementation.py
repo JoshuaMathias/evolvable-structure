@@ -20,19 +20,25 @@ def code_names(config, solution_id: str) -> List[str]:
         return []
 
 
-def recorded_override(config, solution_id: str) -> Optional[Dict[str, str]]:
-    """The newest recorded override of the solution's selection that nobody lifted since: ``{id, by, why}``, or None."""
+def held_overrides(items: List[Any]) -> Dict[str, Dict[str, str]]:
+    """``{solution: {id, by, why, on}}``: for each solution the newest recorded override that nobody lifted since."""
     from esoi.understanding.solution_consideration import knowledge
-    found = None
-    for item in sorted(knowledge.all_items(config), key=lambda i: str(i.get("claim", "")).rpartition(" @ ")[2]):
+    found: Dict[str, Dict[str, str]] = {}
+    for item in sorted(items, key=lambda i: str(i.get("claim", "")).rpartition(" @ ")[2]):
         kind, body = knowledge.event_of(item)
-        if kind == "override" and body.startswith(LIFTED.format(solution_id)):
-            found = None
-        elif kind == "override" and body.startswith(f"owner override on {solution_id}:"):
-            named = re.search(r"selected (\S+) over (?:the metric choice|\S+): (.*)", body)
-            if named:
-                found = {"id": named.group(1), "by": str(item.get("perspective", "")), "why": named.group(2).strip()}
+        if kind != "override":
+            continue
+        if lifted := re.match(LIFTED.format(r"(\S+)"), body):
+            found.pop(lifted.group(1), None)
+        elif named := re.match(r"owner override on (\S+): .*?selected (\S+) over (?:the metric choice|\S+): (.*)", body):
+            found[named.group(1)] = {"id": named.group(2), "by": str(item.get("perspective", "")).strip(), "why": named.group(3).strip(), "on": str(item.get("recorded", ""))}
     return found
+
+
+def recorded_override(config, solution_id: str) -> Optional[Dict[str, str]]:
+    """The newest recorded override of the solution's selection that nobody lifted since: ``{id, by, why, on}``, or None."""
+    from esoi.understanding.solution_consideration import knowledge
+    return held_overrides(knowledge.all_items(config)).get(solution_id)
 
 
 DIFFERS = "owner differs on"   # the record of an owner who chooses another way than the one a co-owner's override holds

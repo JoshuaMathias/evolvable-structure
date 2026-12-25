@@ -27,6 +27,7 @@ Part of [Pragmatic Understanding](../README.md)
   - **Measured by:**
     - **[Measure solution applicability](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-solution-applicability):** Tell those about to create something whether an existing solution could already do the job.
       - **Parameters:** Judges: two independent judges on each job's candidate pool, to check the judgement itself. Inputs: the job's purpose, and for each candidate returned its purpose with the problems and ideals connected to it. Weighted by rank: each rank's weight is that of a standard discounted gain, 1 over log2 of the rank plus one.
+- Implemented by: [`implementations/python/esoi/understanding/readable_specs/already_decided.py`](../readable_specs/already_decided.py)
 
 ### Top implementations of Find an applicable solution
 

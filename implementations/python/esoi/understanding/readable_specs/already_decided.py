@@ -1,0 +1,188 @@
+"""What is decided already: which way or answer, why, and what was ruled out with its reason, read from the specifications as they are now.
+
+``esoi find``, the top of every generated ``esoi/README.md`` and the page of the specifications all say it from here, so a new session or a new colleague meets the decision wherever they
+look first. It is read from fields that exist: a person's choice (``esoi override``, or an answer they are sure of), a retired implementation with its reason (``archived``), a way that crossed a
+line, and what a person said must not happen. A choice that was lifted or replaced isn't in it. A way that results chose is no decision to respect: better results replace it, so it is named only
+beside something that was ruled out."""
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any, Dict, Iterable, List, Mapping, Tuple
+
+from esoi.structure.intent_registry.specs import is_archived
+
+NEVER = "Must not happen: "
+SURE = "decided"          # the certainty of an answer that is settled
+MARK = re.compile(r"^(?:\d{4}-\d{2}-\d{2}:\s*)?(?:retired;\s*|merged into (?P<into>\S+);\s*)?")   # what `esoi retire` writes before the reason
+UNSAID = "no reason was written"
+
+
+@dataclass
+class Decision:
+    """What holds for one solution, or for one use of it."""
+    ident: str
+    name: str
+    intent_id: str = ""
+    what: str = ""             # the way or the answer a person chose
+    why: str = ""
+    by: str = ""               # who chose it, with a name, and when
+    on: str = ""
+    in_use: str = ""           # the way that results chose, where no person did
+    ruled_out: List[Tuple[str, str]] = field(default_factory=list)   # (what, why)
+    never: List[str] = field(default_factory=list)
+
+    def __bool__(self) -> bool:
+        return bool(self.what or self.ruled_out or self.never)
+
+    @property
+    def chosen(self) -> str:
+        """What a person decided, and why."""
+        if not self.what:
+            return ""
+        who = " ".join(t for t in (self.on, f"by {self.by}" if self.by else "") if t)
+        return f"Decided: {because(self.what, self.why)}" + (f" ({who})" if who else "")
+
+    def lines(self) -> List[str]:
+        """What is decided and what is in use, then each thing ruled out, then what must not happen."""
+        return ([self.chosen] if self.what else []) + ([f"In use: {self.in_use}, chosen by its results"] if self.in_use else []) + [f"Ruled out: {because(what, why or UNSAID)}" for what, why in self.ruled_out] + [NEVER + said for said in self.never]
+
+
+def because(what: str, why: str) -> str:
+    what, why = " ".join(what.split()).rstrip("."), " ".join(why.split()).rstrip(".")
+    return what + ("" if not why else f" ({why})" if why == UNSAID else f", {why}" if why.lower().startswith("because") else f", because: {why}")
+
+
+def reason_of(mark: str) -> str:
+    """The reason in an ``archived`` cell, without the day and the word before it."""
+    return MARK.sub("", " ".join((mark or "").split()), count=1)
+
+
+def of_solution(config: Any, loaded: Any, row: Mapping[str, str], held: Mapping[str, Mapping[str, str]], rules: Mapping[str, List[str]]) -> Decision:
+    from esoi.optimization.leaderboard import noted_by_hand, noted_standing
+    from esoi.optimization.leaderboard.arm_selection import chosen_name
+    from esoi.optimization.leaderboard.selected_implementation import same
+    sid = row.get("solution_id", "")
+    ways = {i["implementation_id"].split(":", 1)[-1]: i for i in loaded.implementations if i.get("solution_id") == sid and i.get("implementation_id")}
+    title = {way: (i.get("name") or way).strip() for way, i in ways.items()}
+    out = Decision(sid, (row.get("name") or sid).strip(), row.get("intent_id", ""), never=list(rules.get(sid, ())))
+    selected, choice = chosen_name(dict(row), loaded), held.get(sid)
+    named = next((title[w] for w in title if same(w, selected)), selected) if selected else ""
+    if choice and selected and same(choice["id"], selected):
+        out.what, out.why, out.by, out.on = named, choice["why"], choice["by"] if choice["by"].lower() != "person" else "", choice["on"]
+    else:
+        out.in_use = named
+    out.ruled_out = [(title[way], reason_of(i.get("archived", ""))) for way, i in ways.items() if is_archived(i) and not MARK.match(i["archived"]).group("into")]
+    if noted_by_hand.joined(config, sid):
+        found = noted_standing.comparison(config, sid, loaded)
+        gone = {what for what, _ in out.ruled_out}
+        out.ruled_out += [(title.get(way, way), "; ".join(noted_standing.harm_in_words(t) for t in tries)) for way, tries in (found.crossed.items() if found else ())
+                          if title.get(way, way) not in gone and not (out.what and same(way, selected))]
+    return out
+
+
+def add_answer(out: Decision, row: Mapping[str, Any]) -> None:
+    """The answer a person is sure of, where no way was chosen: it is what was decided."""
+    answer = " ".join(str(row.get("application_answer") or "").split())
+    if out.what or not answer or str(row.get("state") or "") == "option" or str(row.get("by") or "") == "ai draft" or str(row.get("certainty") or "").strip().lower() != SURE:
+        return
+    out.what, out.why = answer, " ".join(str(row.get("answer_reason") or row.get("reason") or "").split())
+
+
+def decisions(config: Any, loaded: Any) -> Dict[str, Decision]:
+    """``{solution id, or the id of a use whose solution is elsewhere: Decision}``, in the order of the specifications; only where something is decided or ruled out."""
+    from esoi.optimization.leaderboard.selected_implementation import held_overrides
+    from esoi.structure.library_adoption.applied import parse_origin
+    from esoi.understanding.solution_consideration import knowledge
+    items = knowledge.all_items(config, loaded)
+    held = held_overrides(items)
+    rules: Dict[str, List[str]] = {}
+    for item in items:
+        if item["status"] == "active" and item["claim"].startswith(NEVER):
+            for sid in item["solution_ids"]:
+                rules.setdefault(sid, []).append(item["claim"][len(NEVER):])
+    gone = knowledge.archived_ids(config, items)
+    out = {row["solution_id"]: of_solution(config, loaded, row, held, rules) for row in loaded.every_solution() if row.get("solution_id") and row["solution_id"] not in gone}
+    for row in loaded.applied:
+        if (row.get("kind") or "solution") != "solution":
+            continue
+        origin = parse_origin(row.get("origin", ""))
+        sid = origin.solution_id if origin is not None and origin.kind == "intent" else ""
+        if sid in out and out[sid].intent_id == row.get("intent_id"):
+            add_answer(out[sid], row)
+        elif origin is not None and row.get("applied_id"):
+            one = out.setdefault(row["applied_id"], Decision(row["applied_id"], origin.solution_id.replace("-", " ").capitalize(), row.get("intent_id", "")))
+            add_answer(one, row)
+    return {ident: one for ident, one in out.items() if one}
+
+
+def names(words: str, text: str, wholly: bool = False) -> bool:
+    """Whether ``text`` is about the job said in ``words``: all of a short name is in them, or a longer sentence holds at least half of them, all of them where ``wholly``."""
+    from esoi.understanding.find_applicable_solution.lexical_finder import stems
+    wanted, said = ({w for w in stems(one) if not w.startswith("syn:")} for one in (words, text))
+    return bool(said and wanted) and (said <= wanted or (wanted <= said if wholly else 2 * len(said & wanted) >= len(wanted) and len(wanted) > 1))
+
+
+@dataclass
+class Settled:
+    """What the specifications say already about the candidates for a job."""
+    by_candidate: Dict[str, List[str]]     # {candidate: the lines of its decision}, each decision once
+    ruled_out: List[str]                   # what the job names was ruled out, or must not happen
+    noted: List[str]                       # what somebody noted about what the job names
+    decided: bool                          # whether the best candidate is decided
+
+
+def settled_for(words: str, found: List[str], every: Mapping[str, Decision], config: Any, loaded: Any) -> Settled:
+    """What is settled about a job said in ``words``, for the candidates ``found`` for it, best first. A use of a solution stands for its solution."""
+    from esoi.structure.library_adoption.applied import parse_origin
+    from esoi.understanding.solution_consideration import knowledge
+    uses = {r.get("applied_id", ""): o.solution_id for r in loaded.applied if (o := parse_origin(r.get("origin", ""))) is not None and o.kind == "intent"}
+    of = {ident: uses.get(ident, ident) if ident not in every else ident for ident in found}
+    first = {sid: ident for ident, sid in reversed(list(of.items())) if sid in every}
+    ruled_out = [f"Ruled out: {because(what, why or UNSAID)}" for sid in first for what, why in every[sid].ruled_out if names(words, what)]
+    ruled_out += [NEVER + said for sid in first for said in every[sid].never if names(words, said, wholly=True)]
+    noted = [NEVER + said for sid in first for said in every[sid].never if NEVER + said not in ruled_out and names(words, said)]
+    noted += [i["claim"] for i in knowledge.all_items(config, loaded) if i["status"] == "active" and i["kind"] not in knowledge.EVENT_KINDS and not i["claim"].startswith(NEVER)
+             and set(i["solution_ids"]) & set(of.values()) and i["source_kind"] == "person" and names(words, i["claim"])]
+    return Settled({ident: every[sid].lines() for sid, ident in first.items()}, list(dict.fromkeys(ruled_out)), list(dict.fromkeys(noted)), bool(found and of[found[0]] in every and every[of[found[0]]].what))
+
+
+def section(found: Iterable[Decision], limit: int, link: Any, more: str = "") -> List[str]:
+    """``## Already decided``: one entry for each decision, its name linked by ``link(decision)``; empty when nothing is decided."""
+    every = sorted(found, key=lambda one: not one.what)     # what a person chose stands first
+    if not every:
+        return []
+    out = ["## Already decided", "", "These hold until whoever decided changes them (`esoi override`). Don't start on what was ruled out: ask them first.", ""]
+    for one in every[:limit]:
+        said = one.lines()
+        out.append(f"- **{link(one)}:** {flat(said[0].removeprefix('Decided: '))}")
+        out += [f"  - {flat(line)}" for line in said[1:]]
+    if len(every) > limit:
+        out.append(f"- And {len(every) - limit} more, each at its solution" + (f" in {more}" if more else ""))
+    return out + [""]
+
+
+def flat(text: str) -> str:
+    return " ".join(text.split()).replace("|", "/")
+
+
+def page_section(view: Any, registry: Any, intent: Any, limit: int = 10) -> List[str]:
+    """The section on the page of an intent; the top intent's page also lists what is decided in the intents below it, its own first."""
+    from esoi.understanding.readable_specs import readme_links
+    if view.config is None:
+        return []
+    every = list(of_view(view, registry).values())
+    mine = [one for one in every if one.intent_id == intent.intent_id]
+    below = [one for one in every if one.intent_id != intent.intent_id] if intent.is_top else []
+    folder: Path = intent.folder
+    return section(mine + below, limit, lambda one: readme_links.linked(view, folder, one.ident, flat(one.name), "solution"), "[SPECS.md](SPECS.md)")
+
+
+def of_view(view: Any, registry: Any) -> Dict[str, Decision]:
+    """The decisions of the repository a page shows, read once for all its pages."""
+    if view.config is None:
+        return {}
+    if view.decided is None:
+        view.decided = decisions(view.config, registry)
+    return view.decided

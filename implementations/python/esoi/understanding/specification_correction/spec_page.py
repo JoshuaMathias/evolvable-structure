@@ -230,7 +230,7 @@ def spec_lines(page: PageData, index: Index, section: Section, template, chosen:
     if heading != section.ident:
         out += [metric_view.id_line(section.row, link_to(page, index)), ""]
     if section.ident in chosen:
-        out += [chosen[section.ident].line(index, page.folder), ""]
+        out += [chosen[section.ident].line(index, page.folder), *(f"> - {line}" for line in chosen[section.ident].settled), ""]
         if chosen[section.ident].inherited:   # shown, never written into the fields below
             out += [f"> Inherited, and not written here: {chosen[section.ident].inherited}.", ""]
     empty = []

@@ -133,6 +133,7 @@ Edit the CSV, never this file. The rules are listed by `esoi rules`.
 | Interface of Solution adoption | `interface-library-adoption` | tools | The Protocol declared with @solution for Solution adoption and its selected arm. | library-adoption |
 | Adoption Rule | `rules-adoption` | tools | The advisory rule S53: references resolve, an adopted row restates nothing, an own solution does not repeat a library solution, an arm declares the library solution id. | structure-check, library-adoption |
 | Adopted Solutions Section | `readme-adopted` | tools | The part of an intent's README about the solutions it applies and that links adopted solutions to the library's page. | readable-specs, library-adoption |
+| Already Decided | `already-decided` | tools | What is decided already, why, and what was ruled out, as `esoi find` and every generated page say it. | readable-specs, find-applicable-solution |
 | Definitions Section | `readme-definitions` | tools | The part of an intent's or solution folder's README that lists the terms its specifications use with the intent that defines each. | readable-specs |
 | Intent Fields Section | `readme-intent-fields` | tools | The fields of an intent a README shows at its top as bold labelled lines in the template's order. | readable-specs |
 | Structure Quality Scorer | `structure-quality` | tools | Reading a project's code and specs, scoring seven dimensions of how well it divides the work, mining co-change from git history, and folding them into one balanced number with the worst offenders named. | structure-quality |
