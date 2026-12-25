@@ -220,6 +220,9 @@ class Round:
             head, *rest = next_step.pieces_of(result, subject, begun, screen.name_here(self.config, subject) or "ESOI")
             replies, first = act.get("kind") in REPLIES, self.at is None
             goes_on = step != last and (replies or bool(step.questions()) or bool(step.outcome) and first)
+            if first:      # a day that has come speaks once, before the first question
+                for one in result.get("look_again", []):
+                    self.show(Piece("look", one["text"]), *(Piece("command", command, indent=2) for command in one["commands"]))
             if head.label != self.at:
                 self.show(head, *([Piece("note", HINT)] if first and goes_on else []))
                 self.at, self.apart = head.label, False

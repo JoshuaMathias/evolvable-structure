@@ -88,6 +88,8 @@ esoi select --promote find-buyers
 
 The last one says which way is ahead and how sure that is. One try of each says little, and however clear the numbers are, it only suggests: it shows both with your notes, and you decide. When something happened that must not, add `--crossed "WHAT"` to the result: that way is then never chosen by its number. When something only happened meanwhile, and the way didn't cause it, say `--happened "WHAT"` instead: it is kept beside the result. When less is better, say `--lower-is-better`. To choose yourself, say why, and it holds until you change it: `esoi override find-buyers --implementation "Ask ten customers" --why "felt better" --apply`. Add `--ruled-out "Flyers: nobody read them"` to keep what you decided against, so nobody proposes it again. An AI that runs this for you has to add `--by` with the name of the person who decided.
 
+To be reminded of the day you look again, write it into the reason of your choice (`--why "it is free. Look again on 25 January 2027"`) or give it when `esoi next` asks how often you can try. From that day on, `esoi next` and `esoi check` begin with it until you answer.
+
 ### When you can't measure within the hour
 
 Most things outside software can't be run ten times. Then a case is one real event: a customer you talked to, a week, a planting. Decide beforehand what you look at, when, and which result would make you choose the other way. Give both ways a fair chance: similar customers, the same season, half of the good district each. Otherwise the winner may only have had the better district. The same holds in a life: the support you turn to on the hardest days will always look worse in the count.
