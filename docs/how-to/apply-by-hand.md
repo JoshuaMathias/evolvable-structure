@@ -100,7 +100,7 @@ Most things outside software can't be run ten times. Then a case is one real eve
 
 **One long relationship**, between two people or two countries, has no second case. Keep both ways going, write down each turn and what followed, and don't name a winner.
 
-**Neither may be enough.** Besides which way is better, write the amount below which neither counts: what a month or an hour has to bring, your own time included.
+**Neither may be enough.** Besides which way is better, write the amount below which neither counts: what a month or an hour has to bring, your own time included. The program compares numbers and no sentences: where such an amount stands only in words, `esoi select --promote` quotes it as not checked yet, with the command that gives it as a number.
 
 Ask also who gains if the number rises, and how they could raise it without the result. If that is easy, let someone else keep a second sign.
 Three events are a hint and not a proof, so write down how sure you are.
