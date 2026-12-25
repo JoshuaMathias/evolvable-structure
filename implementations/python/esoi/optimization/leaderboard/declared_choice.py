@@ -57,8 +57,11 @@ def declared_decision(config, registry, component: str, history: Dict[str, List[
 
 
 def cannot_tell(config, component: str, *rows: Optional[Row]) -> str:
-    """Why nothing may be recommended on these results: ``impl: reason`` of the first one whose code can't be compared with the code here, else ''."""
+    """Why nothing may be recommended on these results: ``impl: reason`` of the first one whose code can't be compared with the code here, else ''. A project
+    that isn't under git has no commits to compare with, so there the results alone decide."""
     from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import NOT_COMPARABLE, stale_reason
+    if not any((folder / ".git").exists() for folder in (config.root.resolve(), *config.root.resolve().parents)):
+        return ""
     return next((f"{row['impl']}: {why}" for row in rows if row and NOT_COMPARABLE in (why := stale_reason(config, component, row, True))), "")
 
 
