@@ -74,7 +74,7 @@ def differing_in_words(found: Dict[str, Any]) -> str:
     return "; ".join([f"{held['by']} chose {held['id']} (“{held['why']}”), which is in use"] + [f"{o['by']} chooses {o['id']} (“{o['why']}”)" for o in found["others"]])
 
 
-RESTART = "a program that is already running keeps what it loaded, so restart it to use this"   # each process settles its choices once (``selection_cascade``)
+RESTART = "A program that is already running keeps what it loaded, so restart it to use this"   # each process settles its choices once (``selection_cascade``)
 
 LIFTED = "owner lifted the override on {}:"   # the record that ends an override: the results decide again
 
