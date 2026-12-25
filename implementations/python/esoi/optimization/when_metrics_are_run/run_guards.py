@@ -30,6 +30,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
+from esoi.terminal_text import amount
 from esoi.optimization.when_metrics_are_run.public_evidence import evidence_records
 from esoi.optimization.leaderboard import arm_kinds, case_identity, results_log
 from esoi.optimization.when_metrics_are_run import run_log
@@ -141,7 +142,7 @@ def unsolved_reason(config: Config, component: str, impl: str) -> str:
     if not failing:
         return ""
     shown = ", ".join(failing[:8]) + (f" and {len(failing) - 8} more" if len(failing) > 8 else "")
-    return (f"{len(failing)} case(s) failed in the latest run and have not passed since ({shown}); run `esoi run {component} "
+    return (f"{amount(len(failing), 'case')} failed in the latest run and have not passed since ({shown}); run `esoi run {component} "
             f"--impl {impl} --failed` until they pass, or pass --force \"reason\" to run the whole set anyway "
             "(the reason is recorded in the row's details)")
 

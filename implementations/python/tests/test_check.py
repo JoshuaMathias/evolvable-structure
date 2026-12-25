@@ -396,8 +396,8 @@ def test_a_stale_result_is_one_info_line_outside_the_to_do_count(cfg):
     change_cases(cfg)
     said = []
     assert check.run_cli(cfg, strict=False, write=False, say=said.append) == 0
-    assert any(line.startswith("info: 1 recorded result(s) describe older code") and "esoi run --stale --plan" in line for line in said)
-    assert not any(line.startswith("to do:") or line.startswith("  S20") for line in said)
+    assert any(line.startswith("Info: 1 recorded result of older code") and "esoi run --stale --plan" in line for line in said)
+    assert not any(line.startswith("To do:") or line.startswith("  S20") for line in said)
     listed = []
     check.run_cli(cfg, strict=False, write=False, say=listed.append, findings=True)
     assert any(line.startswith("  S20 greet-a-person") and "other cases" in line for line in listed)
@@ -413,7 +413,7 @@ def test_a_stale_result_is_a_to_do_when_a_decision_depends_on_it(cfg):
     assert any(line.startswith("S20 greet-a-person") and "a decision or release depends on it" in line for line in advice)
     said = []
     assert check.run_cli(cfg, strict=False, write=False, say=said.append, for_decision=True) == 0
-    assert any(line.startswith("to do: 1 finding(s)") and "S20 1" in line for line in said)
+    assert any(line.startswith("To do: 1 finding") and "S20 1" in line for line in said)
 
 
 def test_a_passed_expiration_makes_a_result_a_to_do_even_when_its_code_is_unchanged(cfg):

@@ -131,9 +131,9 @@ def test_a_lost_file_is_named_first_and_sync_does_not_write_over_it(cli, tmp_pat
     held = path.read_text()
     path.write_text("") if empty else path.rename(tmp_path / "kept.csv")
     said = cli("check", code=1).splitlines()
-    assert "esoi/solutions.csv: the file is" in said[0] and "git restore esoi/solutions.csv" in said[0] and said[1].startswith("held back:") and len(said) == 3
+    assert "esoi/solutions.csv: the file is" in said[0] and "git restore esoi/solutions.csv" in said[0] and said[1].startswith("Held back:") and len(said) == 3
     assert "git restore esoi/solutions.csv" in cli("next")
-    assert "nothing is written" in cli("specs", "sync", code=2) and lost_files.lost(config.load(tmp_path))
+    assert "Nothing is written" in cli("specs", "sync", code=2) and lost_files.lost(config.load(tmp_path))
     path.write_text(held)
     assert cli("check").splitlines()[-1].startswith("Structure check: ok")
     path.rename(tmp_path / "kept-again.csv")

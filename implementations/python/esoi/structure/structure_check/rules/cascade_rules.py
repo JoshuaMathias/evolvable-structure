@@ -9,6 +9,7 @@ import datetime
 from dataclasses import dataclass
 from typing import Dict, List, Tuple
 
+from esoi.terminal_text import amount
 from esoi.optimization.leaderboard import arm_selection, cascade_stages, stats
 from esoi.optimization.leaderboard.stage_standings import decision_for
 from esoi.structure.intent_registry import circumstances
@@ -157,7 +158,7 @@ def run(ctx: Context) -> list:
                             if kappa is not None and n >= tier_one.KAPPA_EVIDENCE and kappa < tier_one.KAPPA_FLOOR and not ctx.waived("S63", mid))
         ctx.advisory.extend(f"S63 {mid}: {arm}'s tier 1 rating no longer counts: {why}" for mid, arm, why in tier_one.stopped_counting(ctx.config, ctx.registry)
                             if not ctx.waived("S63", mid))
-        ctx.advisory.extend(f"S63 {name}: its ratings count but its reliability is untested: {human} comparison(s) with a person's blind rating "
+        ctx.advisory.extend(f"S63 {name}: its ratings count but its reliability is untested: {amount(human, 'comparison')} with a person's blind rating "
                             f"(under {tier_one.KAPPA_EVIDENCE}), and {ai} with a second AI's, which is consistency between models, not reliability; "
                             "ask a person to rate a few implementations without seeing the owner's answers (blind=True)"
                             for name, human, ai in tier_one.unreliable_untested(ctx.config, ctx.registry) if not ctx.waived("S63", name))

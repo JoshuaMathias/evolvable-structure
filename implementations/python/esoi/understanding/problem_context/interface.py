@@ -5,6 +5,7 @@ from datetime import date
 from pathlib import Path
 from typing import Any, Dict, Optional, Protocol, runtime_checkable
 
+from esoi.terminal_text import failure
 from esoi.runtime.implementation_selection.declare import implementation, solution
 from esoi.understanding.problem_context.grounding import Gathered, ground_problem, ground_set, lines, rank, read_gathered
 from esoi.understanding.problem_context.signals import Signal, parse, render
@@ -57,12 +58,12 @@ def run_cli(config, args) -> int:
     try:
         found = grounded(config, args.intent or "", args.signals or None)
     except (ValueError, OSError) as error:
-        print(f"esoi problem-context: {error}", file=sys.stderr)
+        print(failure(f"{error}"), file=sys.stderr)
         return 2
     if args.json:
         print(json.dumps(found, indent=1))
         return 0
     for owner, report in found.items():
         print("\n".join(lines(owner, report)))
-    print("next: gather what happened before deciding the set (principles/problem_context.md of the skill); a problem foreseen and not yet seen keeps its context empty")
+    print("Next: gather what happened before deciding the set (principles/problem_context.md of the skill); a problem foreseen and not yet seen keeps its context empty")
     return 0

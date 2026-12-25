@@ -131,7 +131,7 @@ def test_knowledge_is_offered_beside_the_stable_prompt_not_dumped_into_it(net):
     made = solution_prompt.prompt(net, "card-builder")
     assert [i["id"] for i in made["knowledge"]] == ["k-cb-2", "k-cb-1", "k-cb-4", "k-cb-6", "k-cb-3"]
     assert {i["id"]: i["status"] for i in made["knowledge_inactive"]} == {"k-cb-5": "contradicted", "k-cb-7": "expired"}
-    assert "Graph groups lost to import cards" not in made["text"] and "5 knowledge item(s) are offered" in made["text"]
+    assert "Graph groups lost to import cards" not in made["text"] and "5 knowledge items offered" in made["text"]
     ranked = solution_prompt.prompt(net, "card-builder", knowledge="ranked")["text"]
     assert "k-cb-5 (theory; evidence, grade D) [CONTRADICTED by k-cb-1]" in ranked
     assert "knowledge" not in solution_prompt.prompt(net, "card-builder", knowledge="none")
@@ -171,8 +171,8 @@ def test_add_is_ensure_one_and_migrate_moves_free_text(toy):
     rows = read_csv(path)
     rows[1]["knowledge"] = "[lesson] Ids last. (source: mistake:M-3)"
     write_csv(path, list(rows[0]), rows)
-    assert knowledge.migrate(toy) == ["card-store: 1 item(s) -> new"] and "knowledge.csv:" not in path.read_text()
-    assert knowledge.migrate(toy, apply=True) == ["card-store: 1 item(s) -> k-card-store-2"]
+    assert knowledge.migrate(toy) == ["card-store: 1 item -> new"] and "knowledge.csv:" not in path.read_text()
+    assert knowledge.migrate(toy, apply=True) == ["card-store: 1 item -> k-card-store-2"]
     assert "knowledge.csv: k-card-store-2" in path.read_text() and knowledge.migrate(toy) == []
     assert any(i["id"] == "k-card-store-2" and i["kind"] == "lesson" and i["source"] == "mistake:M-3" for i in knowledge.all_items(toy))
 
@@ -224,7 +224,7 @@ def test_rows_from_any_source_form_the_same_prompt_and_index(toy, net):
               "findings": [dict(r, kind="finding") for r in table("registry/findings.csv")]}
     supplied = solution_prompt.from_rows(tables, today=net.today)
     made, held = solution_prompt.prompt(supplied, "card-builder", "Adopt it?"), solution_prompt.prompt(net, "card-builder", "Adopt it?")
-    for line in ("graph_groups: passed 3 of 63", "F-2", "Recall (recall)", "Card Store (card-store)", "5 knowledge item(s) are offered"):
+    for line in ("graph_groups: passed 3 of 63", "F-2", "Recall (recall)", "Card Store (card-store)", "5 knowledge items offered"):
         assert line in made["text"] and line in held["text"]
     assert [i["id"] for i in made["knowledge"]] == [i["id"] for i in held["knowledge"]]
     assert "## How its children combine" in solution_prompt.prompt(supplied, "recall")["text"]

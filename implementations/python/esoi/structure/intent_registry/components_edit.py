@@ -18,7 +18,7 @@ def set_field(config: Config, ident: str, field: str, value: str, apply: bool = 
     if row is None and field == "path" and (value or "").strip():   # a new component: its id and the files it owns (the owner says what it is for next)
         layer = "core" if "core" in config.layer_names else next(iter(config.layer_names), "scripts")   # a layer the project uses
         row = {h: "" for h in header} | {"component_id": ident, "name": ident, "layer": layer, "path": value.strip()}
-        lines = [f"{'wrote' if apply else 'would add (add --apply to write)'} component {ident}: path {value.strip()[:60]}; then say what it is for: `esoi components set {ident} role \"TEXT\" --apply`"]
+        lines = [f"{'Wrote' if apply else 'Would add (add --apply to write)'} component {ident}: path {value.strip()[:60]}; then say what it is for: `esoi components set {ident} role \"TEXT\" --apply`"]
         if apply:
             write_csv(path, header, rows + [row])
         return lines, None
@@ -28,7 +28,7 @@ def set_field(config: Config, ident: str, field: str, value: str, apply: bool = 
         return [], f"{field!r} is not a field to set; fields: {', '.join(h for h in header if h != 'component_id')}"
     if not (value or "").strip():
         return [], "the value is empty: say what it is"
-    lines = [f"{'wrote' if apply else 'would change (add --apply to write)'} component {ident}: {field}: {(row.get(field) or '(empty)')[:60]} -> {value.strip()[:60]}"]
+    lines = [f"{'Wrote' if apply else 'Would change (add --apply to write)'} component {ident}: {field}: {(row.get(field) or '(empty)')[:60]} -> {value.strip()[:60]}"]
     if apply:
         row[field] = value.strip()
         write_csv(path, header, rows)

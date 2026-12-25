@@ -48,7 +48,7 @@ def test_no_word_of_a_document_is_lost_and_each_instruction_is_an_item(cli, tmp_
     long = " ".join(f"Operative {n} must close gate {n} before the water comes, and then reports it." for n in range(40))
     (tmp_path / "plan.md").write_text(f"# Plan\n\nZone A\n\n{long}\n\nDo this:\n1. Go.\n2. Close the big\n   door.\n- Call Ana\n\n| Gate | Who |\n|---|---|\n| 3 | Bo |\n| 4 | Cy |\n\n## Later\n", encoding="utf-8")
     code, text = cli("import", "flood-ready", "--from", str(tmp_path / "plan.md"), "--apply")
-    assert code == 0 and "3 list item(s), 2 table row(s)" in text and "split where a sentence ends" in text
+    assert code == 0 and "3 list items, 2 table rows" in text and "split where a sentence ends" in text
     rows = read_csv(tmp_path / "esoi" / "knowledge.csv")
     claims = [r["claim"] for r in rows]
     assert " ".join(c for c in claims if c.startswith("Operative")) == long and max(map(len, claims)) <= import_material.LONG

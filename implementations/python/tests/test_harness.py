@@ -468,7 +468,7 @@ def test_an_offline_run_counts_a_refused_model_command_in_the_row(tmp_path):
     score = importlib.import_module("comp_offline.score")
     summary, rows = run_component.run_component("comp_offline", score.score_case, ["--impl", "live", "--keep-going"], cfg, lambda text: None)
     assert summary["passed"] == 0 and "offline run refused to start claude" in rows[0]["note"]
-    assert "refused 2 attempted model call(s)" in summary["details"] or "refused 1 attempted model call(s)" in summary["details"]
+    assert "refused 2 attempted model calls" in summary["details"] or "refused 1 attempted model call" in summary["details"]
     assert summary["model_calls"] == 0   # metered calls stay what the meter counted
 
 

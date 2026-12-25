@@ -22,6 +22,7 @@ from datetime import date
 from pathlib import Path
 from typing import Callable, Dict, Iterable, List, Mapping, Optional, Set, Tuple
 
+from esoi.terminal_text import amount
 from esoi.structure.intent_registry.tables import ids, nearest_first, read_csv, read_header, write_csv
 
 Row = Dict[str, str]
@@ -214,7 +215,7 @@ def folder_plan(folder: Path, all_solutions: Set[str], measured_in: Dict[str, st
     s_header = solution_header(read_header(solutions_path)) if solutions_path.is_file() else []
     if not todo or not s_header:
         if todo and not s_header:
-            plan.lines.append(f"{path}: {len(todo)} metric(s) hold name/purpose/limitations but the folder has no solutions.csv; add one or move them by hand")
+            plan.lines.append(f"{path}: {amount(len(todo), 'metric')} with a name, purpose or limitations, but the folder has no solutions.csv; add one or move them by hand")
         return
     for metric in todo:
         mid = metric.get("metric_id", "")

@@ -95,7 +95,7 @@ FINDINGS = [
     ("S20 greet: `problem_ids` is empty (a solution needs a problem", "esoi specs set greet problem_ids ID"),
     ("S20 greet: no git_sha; re-run `esoi run greet --impl live --record` on committed code", "esoi run greet --impl live --record"),
     ("S25 greet: evaluation/components/greet_it/broken/ has no naive module (add", "esoi run greet_it --impl greet_it.broken.naive:build"),
-    ("S26 R2 greet: template field(s) not filled: purpose, approach", 'esoi specs set greet purpose "TEXT"'),
+    ("S26 R2 greet: template fields not filled: purpose, approach", 'esoi specs set greet purpose "TEXT"'),
     ("S26 R3 greet: lists ideal calm but calm does not list it in solution_ids", 'esoi specs set calm solution_ids "WHAT IT LISTS NOW;greet"'),
     ("S32 metrics.csv metric-greet: unknown key 'x'", "esoi specs set metric-greet cascading_conditionals"),
     ("S33 greet: selected is a but the cascade of metric-greet chooses b (the highest result at whole)", "esoi select greet --promote"),
@@ -105,7 +105,7 @@ FINDINGS = [
 @pytest.mark.parametrize("line, step", FINDINGS)
 def test_a_finding_prints_one_step_with_its_own_ids(line, step):
     said = "\n".join(correcting_steps.fix_lines([line]))
-    assert said.startswith(f"fix {line.split()[0]}: ") and said.count("for the first: ") == 1 and step in said.split("for the first: ")[1]
+    assert said.startswith(f"Fix {line.split()[0]}: ") and said.count("For the first: ") == 1 and step in said.split("For the first: ")[1]
     assert step in correcting_steps.fixes_json([line])[0]["command"] and "no correcting step" not in said
 
 

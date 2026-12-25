@@ -258,7 +258,7 @@ def test_a_reply_can_name_what_waits_by_its_number(say):
     assert len(set(numbers.values())) == len(numbers)
     ident = "asleep-by-11-on-work-nights"
     wind, way, walk = numbers[(ident, "Application", "Arguments", "wind_down")], numbers[(ident, "Implementation", "Description", "")], "B"
-    assert "no" in say("answer", given={"said": "drop 99", "cut": [99]})[1] and ("walk-home", "Application", "Answer", "") in say.held()
+    assert "Nothing here" in say("answer", given={"said": "drop 99", "cut": [99]})[1] and ("walk-home", "Application", "Answer", "") in say.held()
     assert say("answer", given={"said": f"{wind}: a bath, drop {way} and {walk}", "cut": [way, walk], "answers": [{"about": wind, "answer": "a bath", "origin": "stated", "words": "a bath"}]})[0] == 0
     now = say.held()
     assert now[(ident, "Application", "Arguments", "wind_down")]["value"] == "a bath" and (ident, "Implementation", "Description", "") not in now and not any(k[0] == "walk-home" for k in now)

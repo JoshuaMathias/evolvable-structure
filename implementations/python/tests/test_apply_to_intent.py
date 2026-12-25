@@ -192,7 +192,7 @@ def test_an_intent_only_and_a_single_solution(project, capsys):
     assert code == 0 and "What makes a day count as done (--set done_definition=VALUE)" in said and "None" in said and "Given at each use, by" in said and "not now" in said
     said = run(capsys, "apply", "measure-daily-streak", "--to", "rest", "--set", "done_definition=in bed by eleven", "--by", "ai", "--apply")[1]
     assert "go on with the work" in said and "--answer" not in said.split("Written to")[1]
-    assert "there is no solution" in run(capsys, "apply", "no-such-thing", "--to", "rest")[1]
+    assert "There is no solution" in run(capsys, "apply", "no-such-thing", "--to", "rest")[1]
     assert "Draft the whole list at once" in run(capsys, "apply", "--to", "rest", "Sleep more")[1]
 
 

@@ -8,6 +8,7 @@ import sys
 from dataclasses import asdict
 from typing import List
 
+from esoi.terminal_text import failure
 from esoi.optimization.leaderboard import tier_one
 from esoi.optimization.provide_measuring_solutions.measuring.structure_fit import interface
 from esoi.structure.intent_registry.tables import read_csv
@@ -86,7 +87,7 @@ def run_cli(config, args: argparse.Namespace) -> int:
         found = interface.read(sys.stdin.read() if args.answer == "-" else args.answer)
         tier_one.record_structure(config, args.implementation, [(a.level, a.reason) for a in found.answers], asdict(brief), args.judge, args.by, args.evidence, loaded=loaded)
     except ValueError as error:
-        print(f"esoi: structure-fit: {error}", file=sys.stderr)
+        print(failure(f"Could not judge the structure: {error}"), file=sys.stderr)
         return 2
     print(f"{args.implementation}: {'passes' if found.passed else 'does not pass'} structure fit" + (f" ({found.why})" if found.why else "") + "; kept")
     return 0

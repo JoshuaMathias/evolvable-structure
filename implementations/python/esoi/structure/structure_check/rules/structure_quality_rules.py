@@ -47,7 +47,7 @@ def assess_path(path: Path, stage: int = 1, flow: bool = True) -> Dict[str, Any]
             coherence = coherence_module.check(path, pairs=False)
         except Exception as exc:   # specifications that cannot be read leave the flow dimension unmeasured; the report says so by showing no score
             coherence = None
-            print(f"esoi structure-quality: the flow dimension is not measured ({exc})")
+            print(f"The flow dimension is not measured ({exc})")
     return assess(str(path), stage, coherence=coherence)
 
 

@@ -10,6 +10,7 @@ import re
 from dataclasses import dataclass
 from typing import Any, Dict, List
 
+from esoi.terminal_text import amount, sentence
 from esoi.structure.intent_registry.who_writes import who_writes
 from esoi.structure.library_adoption import exact_fields as fields
 from esoi.structure.library_adoption import options
@@ -89,7 +90,7 @@ def field_step(act: Dict[str, Any], intent_id: str) -> Step:
 
 def remaining_of(act: Dict[str, Any]) -> str:
     left = int(act.get("remaining") or 1) - 1
-    return f"{left} more detail(s) of the same {act.get('spec_kind', 'solution')}, which can wait until they matter" if left > 0 else ""
+    return f"{amount(left, 'more detail')} of the same {act.get('spec_kind', 'solution')}, which can wait until they matter" if left > 0 else ""
 
 
 def milestone_step(entry: Dict[str, Any], subject: str) -> Step:
@@ -100,7 +101,7 @@ def milestone_step(entry: Dict[str, Any], subject: str) -> Step:
     todo = {"migrate": "give its milestones ids, so progress can be kept", "mark-met": "note that it is reached", "translate": "say what would measure it",
             "run": f"measure {act.get('implementation') or 'it'}", "rate": "rate how likely it is to work"}.get(act.get("kind"), "see how to measure it")
     left = int(entry.get("total") or 0) - int(entry.get("position") or 0)
-    return Step(f"{entry.get('solution_name') or entry.get('solution_id')}, aim: {aim}. Now: {todo}.", command, f"{left} more aim(s) of the same solution" if left > 0 else "")
+    return Step(f"{entry.get('solution_name') or entry.get('solution_id')}, aim: {aim}. Now: {todo}.", command, f"{amount(left, 'more aim')} of the same solution" if left > 0 else "")
 
 
 def act_step(act: Dict[str, Any], subject: str, begun: bool) -> Step:
@@ -138,7 +139,7 @@ def act_step(act: Dict[str, Any], subject: str, begun: bool) -> Step:
         return Step(act["question"] + ("" if chosen else " " + ", ".join(f"{c['id']} ({c['name']})" for c in act["choices"])),
                     chosen["command"] if chosen else act["choices"][0]["command"].replace(act["choices"][0]["solution_id"], "SOLUTION_ID"), "")
     choices = [c for c in act.get("choices", []) if isinstance(c, dict) and c.get("command")]
-    says = act.get("question") or first_sentence(act.get("text", ""))
+    says = act.get("question") or sentence(first_sentence(act.get("text", "")))
     command = act.get("command") or (choices[0]["command"] if choices else "") or (act.get("next_step") or {}).get("command", "")
     return Step(says, command.replace("YOUR TEXT", ANSWER) or f"esoi next {subject} --all", "other choices, listed with `--all`" if len(choices) > 1 else "")
 
@@ -167,7 +168,7 @@ def everything(result: Dict[str, Any], subject: str, begun: bool) -> List[str]:
     """``--all`` in plain words, for a project that people carry out: the step, the other choices, the next aim of each solution, and what else can be done, each with its command."""
     step = step_of(result, subject, begun)
     act = result.get("act") or {}
-    says = act["text"] if act.get("kind") in ("owners-disagree", "owner-unavailable", "review-after-change", "waiting-for-person") and act.get("text") else step.says
+    says = sentence(act["text"]) if act.get("kind") in ("owners-disagree", "owner-unavailable", "review-after-change", "waiting-for-person") and act.get("text") else step.says
     out = [says] + ([f"  {step.command}"] if says == step.says else []) + ([f"After that: {step.after}."] if step.after and "--all" not in step.after else [])
     for choice in act.get("choices", []):
         if isinstance(choice, dict) and choice.get("command") and choice["command"] != step.command:
@@ -180,10 +181,10 @@ def everything(result: Dict[str, Any], subject: str, begun: bool) -> List[str]:
         if item["id"] in ALSO:
             out += [f"{ALSO[item['id']]}:", f"  {PLAIN_COMMANDS.get(item['id'], item['command'])}"]
         elif item["id"] in OWN_TEXT:
-            out.append(item["text"])
+            out.append(sentence(item["text"]))
     hidden = sum(item["id"] not in ALSO and item["id"] not in OWN_TEXT for item in also)
     if hidden:
-        out.append(f"{hidden} more note(s) about how the specifications fit together, none needed now: `esoi next{' ' + subject if subject else ''} --all --rules`.")
+        out.append(f"{amount(hidden, 'more note')} about how the specifications fit together, none needed now: `esoi next{' ' + subject if subject else ''} --all --rules`.")
     return out
 
 

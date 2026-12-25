@@ -24,6 +24,7 @@ import hashlib
 import json
 from dataclasses import dataclass
 from typing import Any, Callable, Dict, Iterator, List, Optional, Sequence, Tuple
+from esoi.terminal_text import amount
 
 PASSES_AFTER_FAILURE = 2
 MOST_PASSES = 5
@@ -133,7 +134,7 @@ class TierPlan:
 
     def __iter__(self) -> Iterator[Dict[str, Any]]:
         while found := self.next_due():
-            self.say(f"next: {found[0].case_id}, because {found[0].why}")
+            self.say(f"Next: {found[0].case_id}, because {found[0].why}")
             yield self.cases[found[0].case_id]
 
     def unsolved(self) -> List[str]:
@@ -152,7 +153,7 @@ class TierPlan:
         found = self.all_due()
         counts = [(group, sum(d.group == group for d in found)) for group in GROUPS]
         parts = [f"{n} {group}" for group, n in counts if n] + [f"{len(self.cases) - len(found)} settled"]
-        return f"{len(self.cases)} case(s): {', '.join(parts)}"
+        return f"{amount(len(self.cases), 'case')}: {', '.join(parts)}"
 
 
 def named(ids: Sequence[str], shown: int = 8) -> str:
@@ -162,9 +163,9 @@ def named(ids: Sequence[str], shown: int = 8) -> str:
 def survey_refused(plan: TierPlan) -> str:
     """Why running every case past its failures teaches less now than fixing what is known, or an empty string when a survey can pay."""
     if known := plan.unsolved():
-        return f"{len(known)} case(s) failed and are not solved yet ({named(known)}), so there is something to fix before looking for more"
+        return f"{amount(len(known), 'case')} failed and are not solved yet ({named(known)}), so there is something to fix before looking for more"
     wanted = min(SURVEY_PASSES, len(plan.cases) // 2)
     if len(plan.passing()) < wanted:
-        return (f"only {len(plan.passing())} case(s) pass so far and a survey waits for {wanted}: the first failures often share one cause, "
+        return (f"only {amount(len(plan.passing()), 'case')} pass so far and a survey waits for {wanted}: the first failures often share one cause, "
                 "which a single case shows")
     return ""

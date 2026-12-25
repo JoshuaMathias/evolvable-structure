@@ -7,6 +7,7 @@ import logging
 from dataclasses import replace
 from typing import Any, Dict, Iterator, List, Mapping, Optional, Tuple
 
+from esoi.terminal_text import plural
 from esoi.runtime.assemble_by_name.arm_inspection import builder_of, config_hash, package_version
 from esoi.runtime.assemble_by_name.assembly import Assembly
 from esoi.runtime.assemble_by_name.assembly_config import AssemblyConfig
@@ -99,7 +100,7 @@ def reject_unknown(sid: str, arm: str, params: Mapping[str, inspect.Parameter], 
     """Raise ``AssemblyError`` when an option names a parameter the arm lacks or one already filled by a need."""
     extra = [k for k in options if k not in params or k in kwargs]
     if extra:
-        raise AssemblyError(f"{sid} ({arm}) has no option(s) {', '.join(extra)}; its parameters: "
+        raise AssemblyError(f"{sid} ({arm}) has no {plural('option', extra)} {', '.join(extra)}; its parameters: "
                             f"{', '.join(p for p in params if p != 'self' and p not in kwargs) or 'none'}")
 
 
@@ -111,7 +112,7 @@ def check_arguments(sid: str, arm: str, target: Any, kwargs: Mapping[str, Any], 
     missing = [name for name, par in params.items() if name != "self" and name not in kwargs and name not in options and required(par)]
     if missing:
         chain_text = " -> ".join([p for p, a in chain] + [sid])
-        raise AssemblyError(f"{sid} ({arm}) needs option(s) {', '.join(missing)} (chain: {chain_text}); remedy: "
+        raise AssemblyError(f"{sid} ({arm}) needs {plural('option', missing)} {', '.join(missing)} (chain: {chain_text}); remedy: "
                             f"pass options={{{sid!r}: {{{', '.join(repr(m) + ': ...' for m in missing)}}}}} or "
                             f"provided={{{sid!r}: ...}}")
 

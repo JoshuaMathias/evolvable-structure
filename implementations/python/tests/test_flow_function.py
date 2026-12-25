@@ -138,7 +138,7 @@ def f():
 
 def test_inputs_are_given_kept_while_the_run_waits_and_checked(project):
     text = '@flow("my-life")\ndef f(name, times=1):\n    return ask_person(f"{name} {times}?")\n'
-    assert run(project, text, apply=True) == (2, "esoi: the flow needs name: `--input name=VALUE` (JSON, or plain text)")
+    assert run(project, text, apply=True) == (2, "The flow needs name: `--input name=VALUE` (JSON, or plain text)")
     assert "Ann 2?" in run(project, apply=True, inputs={"name": "Ann", "times": 2})[1]
     assert "outcome done" in run(project, apply=True, answers={"ask-person": "yes"})[1]
     assert "has no input nme" in run(project, apply=True, inputs={"nme": "x"})[1]

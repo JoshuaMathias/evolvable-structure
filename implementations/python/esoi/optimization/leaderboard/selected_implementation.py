@@ -194,7 +194,7 @@ def describe(found: Dict[str, str], solution_id: str) -> str:
         now = f"a call runs {found['runs']} now" + (f", decided by {found['decided']}" if not same(found["runs"], found["id"]) else "")
     else:
         now = "a call fails now" if found["error"] else "no code to call"
-    return f"selected implementation of {solution_id}: {found['id'] or 'none'} ({now}; source: {where}" + (f"; {found['note']}" if found["note"] else "") + ")"
+    return f"Selected implementation of {solution_id}: {found['id'] or 'none'} ({now}; source: {where}" + (f"; {found['note']}" if found["note"] else "") + ")"
 
 
 def for_component(config, component: str, loaded: Optional[Any] = None) -> Optional[Dict[str, str]]:

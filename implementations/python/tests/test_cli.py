@@ -20,7 +20,7 @@ def test_check_rules_records_and_tracker(repo, capsys):
     assert run(repo, "rules") == 0 and "S1 " in capsys.readouterr().out
     assert run(repo, "rules", "--markdown") == 0 and "- **S1**" in capsys.readouterr().out
     assert run(repo, "records") == 0
-    assert run(repo, "tracker", "check") == 0 and "tracker ok" in capsys.readouterr().out
+    assert run(repo, "tracker", "check") == 0 and "Tracker: ok" in capsys.readouterr().out
     assert run(repo, "tracker", "build") == 0
 
 
@@ -107,9 +107,9 @@ def test_select_and_consumer_report_their_own_mistakes(repo, capsys):
     (repo / "esoi.toml").write_text((repo / "esoi.toml").read_text() + '\nselection = "demo/selection.py:SELECTION"\n')
     (repo / "demo" / "selection.py").write_text('SELECTION = {"greet-a-person": {"default": "plain", "implementations": {"plain": "demo.greet:greet"}}}\n')
     assert run(repo, "select", "greet-a-person") == 0 and "greet-a-person: plain" in capsys.readouterr().out
-    assert run(repo, "select", "ghost") == 2 and "no selection table entry" in capsys.readouterr().err
-    assert run(repo, "select", "greet-a-person", "--name", "ghost") == 2 and "unknown implementation" in capsys.readouterr().err
-    assert run(repo, "consumer", "check", "--registry", "none.csv") == 2 and "no library named" in capsys.readouterr().err
+    assert run(repo, "select", "ghost") == 2 and "No selection table entry" in capsys.readouterr().err
+    assert run(repo, "select", "greet-a-person", "--name", "ghost") == 2 and "Unknown implementation" in capsys.readouterr().err
+    assert run(repo, "consumer", "check", "--registry", "none.csv") == 2 and "No library named" in capsys.readouterr().err
     assert run(repo, "consumer", "check", "--registry", "none.csv", "--library", "demo") == 1
     assert "registry file not found" in capsys.readouterr().out
 
@@ -128,16 +128,16 @@ def test_specs_sync_writes_what_the_code_declares_and_new_solution_creates_one(r
     assert run(repo, "records", "sync") == 0 and "already match" in capsys.readouterr().out.splitlines()[-1]
     assert run(repo, "new", "solution", "voice-greeting", "--apply") == 0
     assert (repo / "demo" / "voice_greeting.py").is_file() and (repo / "evaluation" / "components" / "voice_greeting" / "cases.json").is_file()
-    assert run(repo, "new", "solution", "voice-greeting") == 2 and "would overwrite" in capsys.readouterr().err
+    assert run(repo, "new", "solution", "voice-greeting") == 2 and "Would overwrite" in capsys.readouterr().err
 
 
 def test_select_explains_the_cascade_and_writes_a_snapshot(repo, capsys, monkeypatch):
     monkeypatch.setenv("ESOI_SELECT_GREET_A_PERSON", "greet")
     assert run(repo, "select", "greet-a-person") == 0
     out = capsys.readouterr().out
-    assert "code layer: greet by the environment layer" in out and "  project: greet" in out and "selected implementation of greet-a-person:" in out
+    assert "Code layer: greet by the environment layer" in out and "  Project: greet" in out and "Selected implementation of greet-a-person:" in out
     monkeypatch.delenv("ESOI_SELECT_GREET_A_PERSON")
-    assert run(repo, "select", "greet-a-person", "--name", "ghost") == 2 and "unknown implementation 'ghost'" in capsys.readouterr().err
+    assert run(repo, "select", "greet-a-person", "--name", "ghost") == 2 and "Unknown implementation 'ghost'" in capsys.readouterr().err
     assert run(repo, "select", "--snapshot", str(repo / "esoi_selection.json")) == 0
     assert '"default": "greet"' in (repo / "esoi_selection.json").read_text()
 
@@ -157,7 +157,7 @@ def test_promote_is_automatic_unless_the_solution_opts_out_with_proposal(repo, c
     tables.write_csv(repo / "esoi" / "solutions.csv", header + ["promotion"], solutions)
     assert run(repo, "select", "--promote") == 1
     out = capsys.readouterr().out
-    assert "greet-a-person: shout beats the selected live" in out and "proposal only" in out
+    assert "greet-a-person: shout beats the selected live" in out and "Proposal only" in out
     assert "live.py" in (repo / "esoi" / "solutions.csv").read_text()   # the proposal changed nothing
     for r in solutions:
         r["promotion"] = ""   # an empty cell is the default: the metric decides, no person
@@ -165,7 +165,7 @@ def test_promote_is_automatic_unless_the_solution_opts_out_with_proposal(repo, c
     assert run(repo, "select", "--promote", "--dry-run") == 1 and "dry run" in capsys.readouterr().out
     assert run(repo, "select", "--promote") == 0
     out = capsys.readouterr().out
-    assert "promoted" in out and "evidence:" in out   # printed, and kept in selected_by, which is added where it is missing
+    assert "Promoted" in out and "Evidence:" in out   # printed, and kept in selected_by, which is added where it is missing
     row = next(r for r in tables.read_csv(repo / "esoi" / "solutions.csv") if r["solution_id"] == "greet-a-person")
     assert row["selected"].endswith("impls/shout.py") and "esoi select --promote" in row["selected_by"]
     assert "--impl shout" not in (repo / "esoi" / "metrics.csv").read_text()   # the command lists arms to measure; promotion never rewrites it

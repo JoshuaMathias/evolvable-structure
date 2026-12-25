@@ -154,29 +154,29 @@ def retire(config: Config, ident: str, why: str, into: str = "", by: str = "pers
     if apply and not why.strip():
         return [], "a retirement records why: pass --why TEXT"
     mark = f"{today()}: " + (f"merged into {into}; " if into else "retired; ") + (why.strip() or "reason not given yet")
-    lines = [f"{'retired' if apply else 'would retire (add --apply and --why TEXT to write)'} {found.kind} {ident}: archived = {mark}" + ("" if found.kind == "implementation" else " (kept as a knowledge item of kind archived, not a column)")]
+    lines = [f"{'Retired' if apply else 'Would retire (add --apply and --why TEXT to write)'} {found.kind} {ident}: archived = {mark}" + ("" if found.kind == "implementation" else " (kept as a knowledge item of kind archived, not a column)")]
     links = links_to(config, found, ident)
     if into:
-        lines += [f"  repoint {c} of {k} in {pathname.split('/')[-2]}/{pathname.split('/')[-1]}: {ident} -> {into}" for pathname, k, c in links] or ["  nothing else links to it"]
+        lines += [f"  Repoint {c} of {k} in {pathname.split('/')[-2]}/{pathname.split('/')[-1]}: {ident} -> {into}" for pathname, k, c in links] or ["  Nothing else links to it"]
         if found.kind == "solution":   # what the solution carries: its implementations, metrics and cases, and what happens to each
             held = registry.load(config)
             impls = [i.get("implementation_id", "") for i in held.implementations if i.get("solution_id") == ident]
             metrics = [m.get("metric_id", "") for m in held.metrics if ident in [t.strip() for t in (m.get("solution_ids") or "").split(SEP)]]
             for impl in impls:
-                lines.append(f"  implementation {impl}: stays with the retired {ident} (kept archived with it); move it to {into}: `esoi specs set {impl} solution_id {into} --by person`; or retire it too: `esoi retire {impl} --why TEXT --apply`")
+                lines.append(f"  Implementation {impl}: stays with the retired {ident} (kept archived with it); move it to {into}: `esoi specs set {impl} solution_id {into} --by person`; or retire it too: `esoi retire {impl} --why TEXT --apply`")
             for metric in metrics:
-                lines.append(f"  metric {metric}: moved to {into} by the merge (listed above); if {into} already has a metric that measures the same thing, merge them: `esoi retire {metric} --into METRIC_ID --why TEXT --apply`")
+                lines.append(f"  Metric {metric}: moved to {into} by the merge (listed above); if {into} already has a metric that measures the same thing, merge them: `esoi retire {metric} --into METRIC_ID --why TEXT --apply`")
             from esoi.optimization.leaderboard import arm_selection
             try:
                 comps = sorted({c for m in held.metrics if m.get("metric_id") in metrics for c, _ in arm_selection.harness_arms(config, m.get("command", ""))})
             except Exception:
                 comps = []
             for comp in comps:
-                lines.append(f"  cases of {comp}: kept in evaluation/components/{comp}/ (nothing is moved or deleted); decide whether {into}'s metric uses them: `esoi specs set METRIC_ID metric_command \"esoi run {comp} --impl NAME\" --by person`")
+                lines.append(f"  Cases of {comp}: kept in evaluation/components/{comp}/ (nothing is moved or deleted); decide whether {into}'s metric uses them: `esoi specs set METRIC_ID metric_command \"esoi run {comp} --impl NAME\" --by person`")
             if not (impls or metrics or comps):
                 lines.append(f"  {ident} carries no implementations, metrics or cases of its own")
     if not into:   # nothing is repointed: say every specification that still lists it, so no link dangles unseen
-        lines += [f"  still listed by {k} in {c}: `esoi specs set {k} {c} \"LIST WITHOUT {ident}\" --by person`, or merge instead with `esoi retire {ident} --into OTHER --why TEXT --apply`" for _, k, c in links]
+        lines += [f"  Still listed by {k} in {c}: `esoi specs set {k} {c} \"LIST WITHOUT {ident}\" --by person`, or merge instead with `esoi retire {ident} --into OTHER --why TEXT --apply`" for _, k, c in links]
     if not apply:
         return lines, None
     from esoi.structure.intent_registry import corrections as corrections_module
@@ -197,7 +197,7 @@ def retire(config: Config, ident: str, why: str, into: str = "", by: str = "pers
     scope = (into if into and found.kind == "solution" else None) or owner_intent
     if scope:
         record(config, scope, f"{'merged' if into else 'retired'} {found.kind} {ident}" + (f" into {into}" if into else "") + f": {why.strip()}", by)
-        lines.append(f"  recorded why on {scope}")
+        lines.append(f"  Recorded why on {scope}")
     return lines, None
 
 
@@ -284,18 +284,18 @@ def override_selection(config: Config, solution: str, implementation: str, why: 
     if held_by and not same_way(held_by["id"], implementation) and (whose := of_another_owner(config, scope, held_by, by, agreed_by)):
         return hold_beside(config, found, solution, implementation, why, by, apply, held_by, whose), None
     with_whom = f", agreed by {agreed_by.strip()}" if agreed_by.strip() else ""
-    lines = [f"{'wrote' if apply else 'would override (add --apply and --why TEXT to write)'} {solution}: selected {before or '(none)'} -> {implementation}, chosen by {named(by)}{with_whom}",
-             f"  it holds until a person lifts it (`esoi override {solution} --lift --why TEXT --apply`): later results only propose a switch, and show this reason"]
+    lines = [f"{'Wrote' if apply else 'Would override (add --apply and --why TEXT to write)'} {solution}: selected {before or '(none)'} -> {implementation}, chosen by {named(by)}{with_whom}",
+             f"  It holds until a person lifts it (`esoi override {solution} --lift --why TEXT --apply`): later results only propose a switch, and show this reason"]
     if known:
         lines.append(f"  {noted_standing.KNOWING}{'; '.join(known)}")
     if noted := noted_standing.comparison(config, solution, loaded):
-        lines.append(f"  the results noted by hand: {noted.verdict.text}")
+        lines.append(f"  The results noted by hand: {noted.verdict.text}")
     if apply:
         through = ", written down by an AI agent" if agent_variable() else ""
         rowedit.write_changes(config, found, {"selected": implementation, "selected_by": f"chosen {today()} by {named(by)}{with_whom}{through}: {why.strip()}" + (f"; {noted_standing.KNOWING}{'; '.join(known)}" if known else "")}, "person")
         scope = holder_intent(config, found) or solution
         record(config, scope, f"owner override on {solution}: selected {implementation} over {before or 'the metric choice'}: {why.strip()}", by, "override", through)
-        lines.append(f"  recorded why on {scope}" + (f", as the decision of {by}, written down by an AI agent" if through else ""))
+        lines.append(f"  Recorded why on {scope}" + (f", as the decision of {by}, written down by an AI agent" if through else ""))
         from esoi.optimization.leaderboard import selection_line
         from esoi.runtime.implementation_selection import selection_cascade
         selection_cascade.forget(config.root)   # so that the line below reads the selection just written
@@ -330,12 +330,12 @@ def lift_override(config: Config, solution: str, why: str, by: str = "person", a
     if (refused := not_theirs(config, scope, by)) and not settles:
         return [], refused
     if held is None:
-        return [f"no override holds on {solution}; nothing to lift"], None
+        return [f"No override holds on {solution}; nothing to lift"], None
     if whose := of_another_owner(config, scope, held, by, agreed_by):
         return [], f"{whose} chose {held['id']} (“{held['why']}”), so it is not lifted by {named(by)} alone. {how_they_agree(config, scope, whose, f'esoi override {solution} --lift --why TEXT --by {shlex.quote(by)}')}"
     if apply and not why.strip():
         return [], "lifting an override records why: pass --why TEXT"
-    lines = [f"{'lifted' if apply else 'would lift (add --apply and --why TEXT to write)'} the override of {solution}: {held['by'] or 'a person'} chose {held['id']} (“{held['why']}”)",
+    lines = [f"{'Lifted' if apply else 'Would lift (add --apply and --why TEXT to write)'} the override of {solution}: {held['by'] or 'a person'} chose {held['id']} (“{held['why']}”)",
              f"  {held['id']} stays selected until the results choose another: `esoi select --promote {solution}`"]
     if apply:
         rowedit.write_changes(config, found, {"selected_by": "; ".join(t for t in ((found.row.get("selected_by") or "").strip(), f"no longer held since {today()}, lifted by {named(by)}: {why.strip()}") if t)}, "person")
@@ -360,7 +360,7 @@ def override_finding(config: Config, code: str, key: str, why: str, by: str = ""
     if apply and not why.strip():
         return [], "an override records why: pass --why TEXT"
     reason = f"{today()}: {why.strip() or 'reason not given yet'}"
-    lines = [f"{'wrote' if apply else 'would override (add --apply and --why TEXT to write)'} {code} {key} (by {by.strip()}): {reason}"]
+    lines = [f"{'Wrote' if apply else 'Would override (add --apply and --why TEXT to write)'} {code} {key} (by {by.strip()}): {reason}"]
     if apply:
         header = read_header(path) if path.is_file() else ["rule", "path", "reason"]
         if "by" not in header:
@@ -369,7 +369,7 @@ def override_finding(config: Config, code: str, key: str, why: str, by: str = ""
         top = next((i.intent_id for i in intents.discover(config) if i.is_top and i.intent_id), None)
         if top:
             record(config, top, f"overrode finding {code} {key}: {why.strip()}", by.strip(), "override")
-            lines.append(f"  recorded on {top}; `esoi check` counts overridden findings")
+            lines.append(f"  Recorded on {top}; `esoi check` counts overridden findings")
     return lines, None
 
 
@@ -396,11 +396,11 @@ def away(config: Config, owner: str, intent_id: str, until: str, why: str, apply
         return [], "an absence records why: pass --why TEXT"
     if may_choose and not stand_in:
         return [], "--may-choose says what the stand-in may do: name them with --stand-in NAME"
-    lines = [f"{'recorded' if apply else 'would record (add --apply and --why TEXT)'}: {owner} is away from {intent_id} until {until}" + (f"; {stand_in} covers" if stand_in else "")]
+    lines = [f"{'Recorded' if apply else 'Would record (add --apply and --why TEXT)'}: {owner} is away from {intent_id} until {until}" + (f"; {stand_in} covers" if stand_in else "")]
     if stand_in:
         lines.append(f"  {stand_in} may {'also' if may_choose else 'not'} choose which way is used (`esoi override`)" + ("" if may_choose else f": that waits for {owner}, or add --may-choose"))
     if note:
-        lines.append(f"  note: {note}")
+        lines.append(f"  Note: {note}")
     if stand_in and stand_in not in owners_of(found):   # a stand-in need not be an owner: the acts of the absent owner go to them for the time
         lines.append(f"  {stand_in} is not an owner of {intent_id}; the acts for {owner} go to {stand_in} until {until} (a stand-in need not be an owner)")
     if apply:
@@ -440,11 +440,11 @@ def accept(config: Config, intent_id: str, why: str, by: str = "", apply: bool =
     collect((flow or {}).get("steps"))
     ran = {str(st.get("id", "")).split("@")[0] for st in last.get("steps", [])}
     not_run = [i for i in every if i not in ran]   # steps no run reached: said, so accepting is not mistaken for "nothing left"
-    lines = [f"{'accepted' if apply else 'would accept (add --apply and --why TEXT)'} the flow of {intent_id} where it stands ({last['outcome']}; calls done: {', '.join(last.get('done', [])) or 'none'}; steps not run: {', '.join(not_run) or 'none'})",
-             f"  accepting records on {intent_id}: the outcome `accepted`, who accepted ({by.strip() or 'NAME'}), why, and these steps as not run; the run is no longer offered"]
+    lines = [f"{'Accepted' if apply else 'Would accept (add --apply and --why TEXT)'} the flow of {intent_id} where it stands ({last['outcome']}; calls done: {', '.join(last.get('done', [])) or 'none'}; steps not run: {', '.join(not_run) or 'none'})",
+             f"  Accepting records on {intent_id}: the outcome `accepted`, who accepted ({by.strip() or 'NAME'}), why, and these steps as not run; the run is no longer offered"]
     if apply:
         run_records.write_flow_record(intent_id, dict(last, outcome="accepted", accepted_by=by.strip(), accepted_why=why.strip(), accepted_on=today()), config.root)
         scope = intent_id
         record(config, scope, f"accepted the flow of {intent_id} where it stood ({last['outcome']}; steps not run: {', '.join(not_run) or 'none'}): {why.strip()}", by.strip(), "override")
-        lines.append(f"  recorded why on {scope}")
+        lines.append(f"  Recorded why on {scope}")
     return lines, None

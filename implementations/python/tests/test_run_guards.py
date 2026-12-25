@@ -56,7 +56,7 @@ def test_ceiling_refuses_a_costlier_arm_when_a_cheaper_one_passed_every_case(tmp
     cfg = project(tmp_path, "c1")
     record(cfg, "c1", "cheap", 0.01)
     code, lines = run(cfg, "c1", "big")
-    assert code == 2 and "esoi run: big is not run" in lines[-1] and "cheap already passed 2/2" in lines[-1]
+    assert code == 2 and "`big` is not run" in lines[-1] and "cheap already passed 2/2" in lines[-1]
     assert "--force" in lines[-1] and "\n" not in lines[-1]
     assert "big" not in {r["impl"] for r in csv.DictReader(cfg.results_path.open())}
 
@@ -152,7 +152,7 @@ def test_public_first_refuses_an_arm_with_an_independent_public_row_and_prints_i
     cfg = project(tmp_path, "p1")
     with_evidence(cfg, "p1", aliases={"big-model": "big"})
     code, lines = run(cfg, "p1", "big")
-    assert code == 2 and any(line.startswith("public result: big-model pass_rate = 0.9 fraction on public bench") for line in lines)
+    assert code == 2 and any(line.startswith("Public result: big-model pass_rate = 0.9 fraction on public bench") for line in lines)
     assert "--differs" in lines[-1] and "--force" in lines[-1]
 
 

@@ -113,7 +113,7 @@ def test_run_free_records_a_free_arm_and_the_next_look_has_a_verdict(repo, tmp_p
     subprocess.run(["git", "-c", "user.email=a@b.c", "-c", "user.name=t", "commit", "-qm", "x"], cwd=repo, check=True)
     lines = []
     assert follow.run_cli(cfg, parent(tmp_path, "polite"), free=True, say=lines.append) == 0
-    assert any(line.startswith("running (free, offline): esoi run greet_a_person --impl polite") for line in lines)
+    assert any(line.startswith("Running (free, offline): esoi run greet_a_person --impl polite") for line in lines)
     rows = list(csv.DictReader((repo / "evaluation/components/results.csv").open()))
     assert "polite" in {r["impl"] for r in rows}
     assert only(follow.follow(cfg, parent(tmp_path, "polite"))).verdict in ("adopt", "drop", "keep")
@@ -124,7 +124,7 @@ def test_an_unchanged_parent_prints_one_line_and_exits_zero(repo, tmp_path):
     (repo / "esoi.lock.json").write_text(json.dumps({"schema": "esoi.lock/1", "solutions": {SOLUTION: {"arm": "live", "scope": "parent"}}}))
     lines = []
     assert follow.run_cli(cfg, parent(tmp_path, "live"), say=lines.append) == 0
-    assert len(lines) == 2 and lines[1].startswith("nothing changed")
+    assert len(lines) == 2 and lines[1].startswith("Nothing changed")
 
 
 def test_a_malformed_override_is_reported_as_advice_and_never_fails(repo, tmp_path):
@@ -132,7 +132,7 @@ def test_a_malformed_override_is_reported_as_advice_and_never_fails(repo, tmp_pa
     lines = []
     assert follow.run_cli(cfg, parent(tmp_path, "shout"), say=lines.append) == 0
     text = "\n".join(lines)
-    assert "malformed override: " in text and "not a valid id!" in text and "no-such-record is no problem, ideal or metric" in text
+    assert "Malformed override: " in text and "not a valid id!" in text and "no-such-record is no problem, ideal or metric" in text
     assert "KEEP THE OVERRIDE" in text   # the comparison still ran
     tables.write_csv(repo / "esoi" / "overrides.csv", ["solution_id", "reason_ids"], [{"solution_id": "", "reason_ids": "x"}, {"solution_id": "ghost", "reason_ids": "greeting-pass-rate"}])
     report = follow.follow(config_module.load(repo), parent(tmp_path, "shout"))
@@ -155,4 +155,4 @@ def test_the_command_reads_the_parent_table_and_an_unreadable_parent_is_the_only
     assert cli.main(["--config", str(repo), "follow", "--json"]) == 0
     assert json.loads(capsys.readouterr().out)["solutions"][0]["verdict"] == "keep"
     assert cli.main(["--config", str(repo), "follow", "--parent", str(tmp_path / "nowhere")]) == 2
-    assert "esoi follow:" in capsys.readouterr().out
+    assert "is neither a path nor" in capsys.readouterr().out

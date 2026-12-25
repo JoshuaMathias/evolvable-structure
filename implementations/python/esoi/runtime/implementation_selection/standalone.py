@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import ast
 from pathlib import Path
+from esoi.terminal_text import failure
 
 NAMES = ("solution", "implementation", "register", "resolve", "override")
 
@@ -90,12 +91,12 @@ def importers(config) -> dict:
 def write(config, path: Path, say=print) -> int:
     """Write the stand-in and say what is left to do; 2 when the file exists."""
     if path.exists():
-        say(f"esoi: {path} exists; nothing is overwritten")
+        say(failure(f"{path} exists; nothing is overwritten"))
         return 2
     path.write_text(text_of(config), encoding="utf-8")
     files = importers(config)
     more = "; ".join(f"{rel} uses {', '.join(names)}" for rel, names in files.items() if names)
-    say(f"wrote {path}. To leave ESOI: 1. import from this file instead of esoi in: {', '.join(files) or 'no file of yours imports esoi'}"
+    say(f"Wrote {path}. To leave ESOI: 1. import from this file instead of esoi in: {', '.join(files) or 'no file of yours imports esoi'}"
         + (f". This file has no replacement for what assembles or measures, so take these lines out: {more}" if more else "") + f"; 2. delete {config.structure_dir}/, "
         f"{config.evaluation_dir}/ (its cases and results), .esoi_cache/ and the esoi settings (esoi.toml, or [tool.esoi] in pyproject.toml); 3. `pip uninstall esoi`. "
         "The implementations themselves are plain functions and classes, unchanged by their decorator.")

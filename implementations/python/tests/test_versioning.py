@@ -227,7 +227,7 @@ def test_a_repository_with_no_recorded_version_passes_with_one_note(repo, monkey
     forget(repo)
     cfg = config.load(repo)
     assert check.check(cfg) == []
-    assert versioning.note(cfg)[0].startswith("note: no template version recorded") and "version 3" in versioning.note(cfg)[0]
+    assert versioning.note(cfg)[0].startswith("Note: no template version recorded") and "version 3" in versioning.note(cfg)[0]
 
 
 def test_s34_names_what_changed_since_the_recorded_version(repo, monkeypatch):

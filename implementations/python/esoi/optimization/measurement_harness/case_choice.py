@@ -8,6 +8,7 @@ import argparse
 from dataclasses import dataclass, field
 from typing import Any, Callable, Dict, List, Tuple
 
+from esoi.terminal_text import amount, sentence
 from esoi.optimization.leaderboard import results_log
 from esoi.optimization.measurement_harness.arm_loading import arm_targets
 from esoi.optimization.measurement_harness.case_loading import sample_label
@@ -85,12 +86,12 @@ def choose(request: Request) -> Choice:
     if request.queued:
         name, cases, sample, plan = tier_in_work(request, spends, planned)
         if plan.next_due():
-            request.say(f"{name}: {plan.describe()}. It runs in that order and stops at the first failure, to be fixed")
+            request.say(sentence(f"{name}: {plan.describe()}. It runs in that order and stops at the first failure, to be fixed"))
             return Choice(cases, sample, plan, version, run_id, spends, queued=True, tier=name, inputs=inputs)
         if plan.all_due():
-            raise NothingDue(f"{name}: {plan.describe()}. The passes on earlier versions are rechecked once the code is committed, since a result on "
+            raise NothingDue(f"{sentence(name)}: {plan.describe()}. The passes on earlier versions are rechecked once the code is committed, since a result on "
                              "uncommitted code cannot be told apart from the next edit")
-        request.say(f"{name}: every case is settled on this version, so nothing is run again; `--record` writes the result from these runs")
+        request.say(sentence(f"{name}: every case is settled on this version, so nothing is run again; `--record` writes the result from these runs"))
         return Choice(plan.ordered(), sample, plan, version, run_id, spends, tier=name, inputs=inputs)
     cases = narrow_cases(args, target.component, request.cases)
     plan = planned(cases)
@@ -114,7 +115,7 @@ def tier_in_work(request: Request, spends: bool, planned: Callable[[List[Case]],
         plan = planned(cases)
         if plan.all_due() or place == len(listed):
             break
-        request.say(f"{name}: settled, {len(cases)} case(s)")
+        request.say(sentence(f"{name}: settled, {amount(len(cases), 'case')}"))
     return name, cases, sample_label(scope, cases, len(whole)), plan
 
 
@@ -134,8 +135,8 @@ def whole_run_notes(args: argparse.Namespace, plan: tier_plan.TierPlan, spends: 
     if asked:
         refused = tier_plan.survey_refused(plan)
     elif args.record and not args.only and (known := plan.unsolved()):
-        refused = f"{len(known)} case(s) failed and are not solved yet ({tier_plan.named(known)})"
+        refused = f"{amount(len(known), 'case')} failed and are not solved yet ({tier_plan.named(known)})"
     if refused and not (args.force or "").strip():
-        raise RunError(f"the whole set is not run: {refused}. Run the same command without --record, --keep-going or --fresh: it takes the cases in order. "
+        raise RunError(f"The whole set is not run: {refused}. Run the same command without --record, --keep-going or --fresh: it takes the cases in order. "
                        "--force \"reason\" runs the whole set anyway")
     return [f"survey past failures: {reason}"] if asked else []

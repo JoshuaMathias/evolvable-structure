@@ -228,7 +228,7 @@ def check_pin(report: ConsumerReport, requirements: Path, options: Options) -> N
     """C8: compare the consumer's pinned library commit with the installed checkout."""
     pin = read_pin(requirements, options)
     if pin is None:
-        report.notes.append(f"no {options.library} commit pin found in {requirements}")
+        report.notes.append(f"No {options.library} commit pin found in {requirements}")
         return
     head = (git_output(options, "rev-parse", "HEAD") or "").lower()
     if not head:

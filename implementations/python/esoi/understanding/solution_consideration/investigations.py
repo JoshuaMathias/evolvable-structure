@@ -43,6 +43,7 @@ import datetime
 import re
 from typing import Dict, List, Mapping, Optional, Tuple
 
+from esoi.terminal_text import amount
 from esoi.structure.intent_registry import intents
 from esoi.structure.intent_registry.tables import read_csv
 
@@ -219,7 +220,7 @@ def row_problems(row: Mapping[str, str], items: List[Mapping[str, str]]) -> List
             if len(pieces) < 3 or pieces[1] not in DECISIONS or not pieces[2]:
                 out.append(f"decision {entry!r} reads `candidate: {'|'.join(DECISIONS)}: reason`")
         if kept and len(items) != kept:
-            out.append(f"kept {kept} but investigation_items.csv holds {len(items)} item(s) for it")
+            out.append(f"kept {kept} but investigation_items.csv holds {amount(len(items), 'item')} for it")
     for item in items:
         who = item.get("item_id") or "(no id)"
         grade = (item.get("grade") or "").strip()

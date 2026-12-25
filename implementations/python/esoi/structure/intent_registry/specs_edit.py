@@ -7,6 +7,7 @@ import re
 from pathlib import Path
 from typing import List, Optional, Tuple
 
+from esoi.terminal_text import amount, failure
 from esoi.structure.intent_registry import authorship, intents, rowedit
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.tables import id_of, ids, read_csv, read_header, write_csv
@@ -69,7 +70,7 @@ def there_already(config: Config, intent_id: str, text: str) -> List[str]:
     """The solution that is closest to a new one's line, when it shares most of its words: applying it saves writing it again."""
     from esoi.structure.library_adoption import apply_in_project, apply_to_intent
     found = apply_to_intent.candidates_for([text], apply_in_project.Project(config).pool(), count=1)[0]["candidates"]
-    return [f"  perhaps it is there already: {c['name']} ({c['solution']}); `esoi apply {c['solution']} --to {intent_id}` shows what it asks, and applies it instead of writing it again"
+    return [f"  Perhaps it is there already: {c['name']} ({c['solution']}); `esoi apply {c['solution']} --to {intent_id}` shows what it asks, and applies it instead of writing it again"
             for c in found if c["likelihood"] >= SAME_JOB]
 
 
@@ -126,17 +127,17 @@ def add(config: Config, intent_id: str, kind: str, text: str, by: str = "person"
     if apply:
         from esoi.structure.intent_registry import corrections as corrections_module
         corrections_module.event(config, new_id, kind, "(added)", "", intent_id, by, "specs add")   # kept, so `esoi rollback` can undo the add
-    lines = [f"{'wrote' if apply else 'would add (add --apply to write)'} {kind} {new_id} to {intent_id}: {short(text, 90)}"]
+    lines = [f"{'Wrote' if apply else 'Would add (add --apply to write)'} {kind} {new_id} to {intent_id}: {short(text, 90)}"]
     if not ident and len(re.sub(r"[^0-9a-z]+", " ", text.lower()).split()) > 8:   # the id keeps the first eight words: say so, so the id is not a surprise
-        lines.append(f"  the id {new_id} keeps the first 8 words of the text; the whole text is its {TEXT_FIELD[kind].replace('_', ' ')}")
+        lines.append(f"  The id {new_id} keeps the first 8 words of the text; the whole text is its {TEXT_FIELD[kind].replace('_', ' ')}")
     if kind == "solution":
         lines += there_already(config, intent_id, text)
     if kind == "metric":
         cases = cases_scaffold(config, solution)
         coded = is_coded(config, solution)
-        lines.append((f"the cases file {cases.relative_to(config.root)} already exists (nothing is written over it)" if cases.exists() else
-                      f"{'wrote' if apply else 'would write'} one example case in {cases.relative_to(config.root)}, for you to replace with real ones, and its scorer" if coded else
-                      f"no program measures {solution}, so there is no code to write: note how each try went with `esoi attest {solution} ALTERNATIVE --result pass`")
+        lines.append((f"The cases file {cases.relative_to(config.root)} already exists (nothing is written over it)" if cases.exists() else
+                      f"{'Wrote' if apply else 'Would write'} one example case in {cases.relative_to(config.root)}, for you to replace with real ones, and its scorer" if coded else
+                      f"No program measures {solution}, so there is no code to write: note how each try went with `esoi attest {solution} ALTERNATIVE --result pass`")
                      + f"; {solution} is linked to {new_id}")
         row["command"] = f"esoi run {solution.replace('-', '_')} --impl {coded}" if coded else f"esoi attest {solution} ALTERNATIVE --result RESULT"
     if apply:
@@ -173,7 +174,7 @@ def move(config: Config, ident: str, to: str, apply: bool = False) -> Tuple[List
     src = next((i for i in found.values() if i.folder == here.folder), None)
     if src is not None and src.intent_id == to:
         return [f"{ident} is already in {to}; nothing to change"], None
-    lines = [f"{'moved' if apply else 'would move (add --apply to write)'} {here.kind} {ident}: {src.intent_id if src else here.folder.name} -> {to}"]
+    lines = [f"{'Moved' if apply else 'Would move (add --apply to write)'} {here.kind} {ident}: {src.intent_id if src else here.folder.name} -> {to}"]
     if apply:
         from esoi.structure.intent_registry import corrections as corrections_module
         corrections_module.event(config, ident, here.kind, "(moved)", src.intent_id if src else here.folder.name, to, "person", "specs move")
@@ -191,7 +192,7 @@ def move(config: Config, ident: str, to: str, apply: bool = False) -> Tuple[List
             problem = rowedit.locate(config, pid)
             if problem is not None and problem.kind == "problem" and problem.folder == here.folder:
                 more, error = move(config, pid, to, apply)
-                lines += [f"  with it, because only {ident} addresses it: {line.strip()}" for line in more] if not error else []
+                lines += [f"  With it, because only {ident} addresses it: {line.strip()}" for line in more] if not error else []
     return lines, None
 
 
@@ -218,17 +219,17 @@ def group(config: Config, names: List[str], parent: str, apply: bool = False) ->
             plan.append((i, dest))
             lines.append(f"  {i.intent_id}: {i.folder.relative_to(config.root)} -> {dest.relative_to(config.root)}")
     if not plan:
-        return [f"nothing to move under {parent}"] + lines, None
+        return [f"Nothing to move under {parent}"] + lines, None
     if apply:
         for i, dest in plan:
             shutil.move(str(i.folder), str(dest))
-    return [f"{'moved' if apply else 'would move (add --apply to write)'} {len(plan)} intent(s) under {parent}"] + lines, None
+    return [f"{'Moved' if apply else 'Would move (add --apply to write)'} {amount(len(plan), 'intent')} under {parent}"] + lines, None
 
 
 def run_cli(config: Config, action: str, target: str, kind: str, value: str, to: str, by: str, apply: bool, say=print, solution: str = "") -> int:
     lines, error = add(config, target, kind or "", value or "", by, apply, solution=solution or "") if action == "add" else move(config, target, to or "", apply)
     if error:
-        say(f"esoi: {error}")
+        say(failure(f"{error}"))
         return 2
     for line in lines:
         say(line)
@@ -262,7 +263,7 @@ def write_field(config: Config, ident: str, field: str, value: str, mode: str = 
     if now and human and by == "ai":
         return [], (f"kept: a person wrote {ident}.{field}, so an AI does not overwrite it; the AI's text is not written. To change it, the owner runs `esoi specs set {ident} {field} \"TEXT\" --by person`")
     action = "create" if not now else "revise"
-    lines = [f"{'wrote' if apply else f'would {action} (add --apply to write)'} {ident}.{field}: {action}" + (f" (was: {now[:80]})" if now else "")]
+    lines = [f"{'Wrote' if apply else f'Would {action} (add --apply to write)'} {ident}.{field}: {action}" + (f" (was: {now[:80]})" if now else "")]
     if apply:
         from esoi.understanding.specification_correction.spec_page_commands import set_fields   # the one writer: `esoi specs set` writes through it, and this command is its mode-checked alias
         set_fields(config, ident, {field: new}, by if by in ("person", "ai") else "person", False)

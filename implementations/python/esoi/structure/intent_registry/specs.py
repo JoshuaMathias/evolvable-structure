@@ -41,6 +41,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Sequence, Set, Tuple
 
+from esoi.terminal_text import plural
 from esoi.structure.intent_registry import artifacts
 from esoi.structure.intent_registry import edges
 from esoi.structure.intent_registry import operators
@@ -359,7 +360,7 @@ def check_headers(folder: Path, template: Template, interface_required: bool = T
         need = needed_columns(check, entity, key, read_csv(path))
         missing = [k for k in need if k not in header]
         if missing:
-            bad.append(f"R1 {label or folder}/{name}: missing template column(s) {', '.join(missing)}"
+            bad.append(f"R1 {label or folder}/{name}: missing template {plural('column', missing)} {', '.join(missing)}"
                        " (run `esoi template sync`, then fill them)")
         bad += renamed_column_problems(name, header, f"{label or folder}/{name}")
         bad += unapproved_column_problems(name, header, template, f"{label or folder}/{name}", approved)
@@ -438,7 +439,7 @@ def check_columns(rs: SpecSet, entity: str, rows: List[Dict[str, str]], need: Li
     header = [k for k in rows[0] if not (k == "filepath" and "artifacts" in rows[0])]   # ``filepath`` beside ``artifacts`` is the registry's read-only view, not a column
     missing = [k for k in [rs.keys[entity], *need] if k not in header]
     if missing:
-        rs.bad.append(f"R1 {name}: missing template column(s) {', '.join(missing)} (run `esoi template sync`, then fill them)")
+        rs.bad.append(f"R1 {name}: missing template {plural('column', missing)} {', '.join(missing)} (run `esoi template sync`, then fill them)")
     rs.bad += renamed_column_problems(name, header, name)
     rs.bad += unapproved_column_problems(name, header, template, name, approved)
 
@@ -450,7 +451,7 @@ def check_row_fields(rs: SpecSet, entity: str, row: Dict[str, str], need: List[s
     wanted = checked_fields(template, entity, False) if rs.specification_only(entity, row) else need
     empty = [k for k in wanted if k in row and not row[k].strip() and k not in MAY_BE_EMPTY.get(entity, ())]
     if empty:
-        rs.bad.append(f"R2 {row.get(rs.keys[entity], '')}: template field(s) not filled: {', '.join(empty)}")
+        rs.bad.append(f"R2 {row.get(rs.keys[entity], '')}: template {plural('field', empty)} not filled: {', '.join(empty)}")
 
 
 def check_template_fields(rs: SpecSet, template: Template, interface_required: bool, merged: bool,

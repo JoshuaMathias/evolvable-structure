@@ -24,6 +24,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, List, Tuple
 
+from esoi.terminal_text import failure, plural
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.specs import FILES
 from esoi.structure.intent_registry.tables import SEP, ids, read_csv, read_header, write_csv
@@ -141,7 +142,7 @@ def plan(config: Config, apply: bool = False) -> Tuple[List[str], List[str]]:
     merged: Dict[str, Tuple[List[str], List[Row]]] = {}
     for entity, (filename, _) in FILES.items():
         merged[filename] = merge_specs(legacy, entity, filename)
-        done.append(f"merge {len(merged[filename][1])} {entity} specification(s) of the overall network and the detailed specifications into "
+        done.append(f"merge {len(merged[filename][1])} {entity} {plural('specification', merged[filename][1])} of the overall network and the detailed specifications into "
                     f"{config.structure_dir}/{filename}")
     if uses:
         done.append("turn overall_solution_ids into uses_solution_ids on: " + ", ".join(sorted(uses)))
@@ -156,12 +157,12 @@ def run_cli(config: Config, apply: bool, say=print) -> int:
     try:
         done, manual = plan(config, apply)
     except ValueError as exc:
-        say(f"esoi: {exc}")
+        say(failure(f"{exc}"))
         return 2
-    say("done:" if apply else "would do (add --apply to write):")
+    say("Done:" if apply else "Would do (add --apply to write):")
     for line in done:
         say(f"  {line}")
-    say("left to you:")
+    say("Left to you:")
     for line in manual:
         say(f"  {line}")
     return 0

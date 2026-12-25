@@ -12,6 +12,7 @@ misses and size.
 """
 from __future__ import annotations
 
+from esoi.terminal_text import failure
 import hashlib
 import json
 import time
@@ -115,7 +116,7 @@ def run_cli(argv: list, config_cassette: str = "", root: Optional[Path] = None, 
         return 2
     chosen = argv[1] if len(argv) > 1 else config_cassette
     if not chosen:
-        say("esoi cassette: name a folder, or set [harness] cassette in the configuration")
+        say(failure("Name a folder, or set [harness] cassette in the configuration"))
         return 2
     folder = Path(chosen)
     if not folder.is_absolute() and root is not None and not folder.exists():

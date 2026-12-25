@@ -167,14 +167,14 @@ def disagree(config: Config, ident: str, field: str, answer: str, by: str, apply
     if affected:
         if apply:
             record(config, intent.intent_id, DISSENT, ident, field, answer.strip(), by)
-        return [f"{'recorded' if apply else 'would record (add --apply)'} {by}'s dissent on {ident}.{field}, held beside the written text, not written over it",
-                f"  written: {now[:100]}", f"  {by}: {answer.strip()[:100]}",
+        return [f"{'Recorded' if apply else 'Would record (add --apply)'} {by}'s dissent on {ident}.{field}, held beside the written text, not written over it",
+                f"  Written: {now[:100]}", f"  {by}: {answer.strip()[:100]}",
                 f"  {by} is not an owner of {intent.intent_id} ({', '.join(owners)}), so it is not binding and nothing waits for it; the page (SPECS.md) shows it beside the field after `esoi check --write-docs`"], None
     tree = {i.intent_id: i for i in intents.discover(config)}
     parent = tree.get(intent.parent)
     deciders = owners_of(parent) if parent else []
-    lines = [f"{'recorded' if apply else 'would record (add --apply)'} {by}'s different answer on {ident}.{field}, held beside the written one, not written over it",
-             f"  written: {now[:100]}", f"  {by}: {answer.strip()[:100]}",
+    lines = [f"{'Recorded' if apply else 'Would record (add --apply)'} {by}'s different answer on {ident}.{field}, held beside the written one, not written over it",
+             f"  Written: {now[:100]}", f"  {by}: {answer.strip()[:100]}",
              f"  `esoi next {intent.intent_id}` returns it; " + (f"the owner of {intent.parent} ({', '.join(deciders)}) decides with `esoi specs set {ident} {field} \"TEXT\" --by {deciders[0]} --confirm`" if deciders else
                                                               f"{intent.parent or 'the parent intent'} lists no owner, so the co-owners agree and one writes it with `esoi specs set {ident} {field} \"TEXT\" --by NAME --confirm --agreed-by {shlex.quote(','.join(owners) or 'NAME,NAME')}`")]
     if apply:
@@ -195,5 +195,5 @@ def show(config: Config, ident: str) -> Tuple[List[str], Optional[str]]:
         lines.append(f"  {f}: written by {v['holder'] or '(not recorded)'}: {(held.row.get(f) or '')[:80]}")
         lines += [f"    {line}" for line in answer_lines(v)]
     if len(lines) == 1:
-        lines.append("  no field of it has a different answer recorded; `esoi disagree ID FIELD --answer TEXT --by NAME --apply` records one beside the written text, from an owner or from anyone affected")
+        lines.append("  No field of it has a different answer recorded; `esoi disagree ID FIELD --answer TEXT --by NAME --apply` records one beside the written text, from an owner or from anyone affected")
     return lines, None

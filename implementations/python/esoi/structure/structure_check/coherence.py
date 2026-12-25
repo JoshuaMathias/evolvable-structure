@@ -394,8 +394,8 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="esoi.structure.structure_check.coherence", description=__doc__.splitlines()[0])
     ap.add_argument("root", nargs="?", default=".")
     ap.add_argument("--json", action="store_true")
-    ap.add_argument("--gate", action="store_true", help="exit 1 unless every intent passes")
-    ap.add_argument("--no-pairs", action="store_true", help="skip the base rate over non-edges (faster)")
+    ap.add_argument("--gate", action="store_true", help="Exit 1 unless every intent passes")
+    ap.add_argument("--no-pairs", action="store_true", help="Skip the base rate over non-edges (faster)")
     args = ap.parse_args(argv)
     out = check(Path(args.root), pairs=not args.no_pairs)
     if args.json:
@@ -410,7 +410,7 @@ def main(argv=None) -> int:
             for k, v in r["problems"].items():
                 for line in v:
                     print(f"  {k}: {line}")
-        print("summary:", json.dumps(out["summary"]))
+        print("Summary:", json.dumps(out["summary"]))
     return 1 if args.gate and not out["summary"]["passed"] else 0
 
 

@@ -12,6 +12,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Sequence, Tuple
 
+from esoi.terminal_text import amount, failure
 from esoi.structure.intent_registry import intents
 from esoi.structure.intent_registry.registry import Registry, load
 from esoi.structure.intent_registry.rowedit import edit_row
@@ -89,11 +90,11 @@ def run_cli(config: Any, apply: bool, say: Callable[[str], None] = print, keep: 
     registry = load(config)
     unknown = [one for one in keep if one not in {r.get("solution_id", "") for r in registry.every_solution()}]
     if unknown:
-        say(f"esoi: no solution {', '.join(unknown)} here to keep")
+        say(failure(f"No solution {', '.join(unknown)} here to keep"))
         return 2
     found = plan(config, registry, keep)
     if not found.parents:
-        say("esoi migrate approaches: no solution names an approach it applies as the one it specializes")
+        say("No solution names an approach it applies as the one it specializes")
         return 0
     for (_, sid), left in found.parents.items():
         where = ", ".join(found.carried[sid])
@@ -101,6 +102,6 @@ def run_cli(config: Any, apply: bool, say: Callable[[str], None] = print, keep: 
             + (f"; still specializes {left}" if left else ""))
     if apply:
         carry_out(found)
-    say(f"esoi migrate approaches: {len(found.parents)} solution(s) {'changed' if apply else 'would change'}, {len(found.dependencies)} implementation(s) "
+    say(f"{amount(len(found.parents), 'solution')} {'changed' if apply else 'would change'}, {amount(len(found.dependencies), 'implementation')} "
         f"{'name' if apply else 'would name'} the approach they apply" + ("" if apply else " (dry run; `--keep ID` leaves one that is itself an approach, a narrower kind of the one it names)"))
     return 0

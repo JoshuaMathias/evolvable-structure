@@ -19,6 +19,7 @@ import re
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
+from esoi.terminal_text import failure
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.lifecycle.lifecycle import not_theirs
 
@@ -175,7 +176,7 @@ def reply(config: Config, person: str, ident: str, choice: str, answer: str = ""
     """Answer an offered act with one of its choice ids. Compare-and-set on the act id (and the record revision when given); a changed specification refuses and re-offers; the first authorized answer
     closes the act for everyone, and a different later answer from another owner is kept as a disagreement."""
     if apply and not resolved(person):
-        say("esoi: --apply needs the person key the caller supplies (--person KEY): ESOI does not know who is asking")
+        say(failure("--apply needs the person key the caller supplies (--person KEY): ESOI does not know who is asking"))
         return 2
     store = store_for(config)
     record = store.load(person)
@@ -191,13 +192,13 @@ def reply(config: Config, person: str, ident: str, choice: str, answer: str = ""
                         break
             held, listed = owners_for(config, scope)
             if (not listed or person not in listed) and not (listed and choice == "override-selection" and not not_theirs(config, held, person)):
-                say(f"esoi: that choice is the owner's: {', '.join(listed) or 'the owner of ' + (scope or 'the intent')} (owner only); {person} may answer the other choices of the act")
+                say(failure(f"That choice is the owner's: {', '.join(listed) or 'the owner of ' + (scope or 'the intent')} (owner only); {person} may answer the other choices of the act"))
                 return 2
         if entry is None:
-            say(f"esoi: {person} has no act {ident!r}; `esoi pending --person {person}` lists them")
+            say(failure(f"{person} has no act {ident!r}; `esoi pending --person {person}` lists them"))
             return 2
     if revision is not None and revision != record["revision"]:
-        say(f"esoi: the record changed (revision {record['revision']}, not {revision}); read `esoi pending --person {person}` again")
+        say(failure(f"The record changed (revision {record['revision']}, not {revision}); read `esoi pending --person {person}` again"))
         return 2
     act = entry["act"]
     if entry["status"] == "answered":
@@ -210,16 +211,16 @@ def reply(config: Config, person: str, ident: str, choice: str, answer: str = ""
             say(f"{ident} was closed by {entry['answered_by']} with {entry['answer'].split(' | ')[0]}; a different answer from {person} is recorded: " + (error or "; ".join(lines)))
             say(f"`esoi next {act['intent']}` returns the disagreement for the owner of the parent intent to decide")
             return 0
-        say(f"{ident} was closed by {entry['answered_by']} with {entry['answer'].split(' | ')[0]}; a different answer is a disagreement for the owner to decide")
+        say(failure(f"{ident} was closed by {entry['answered_by']} with {entry['answer'].split(' | ')[0]}; a different answer is a disagreement for the owner to decide"))
         return 2
     if choice not in choice_ids(act):
-        say(f"esoi: {choice!r} is not a choice of this act; the choices are: {', '.join(choice_ids(act))}")
+        say(failure(f"{choice!r} is not a choice of this act; the choices are: {', '.join(choice_ids(act))}"))
         return 2
     picked = next((c for c in act.get("choices", []) if isinstance(c, dict) and c.get("id") == choice), {})
     if picked.get("owner_only") and not as_ai:   # a choice only the owner makes: a stand-in or anyone else is refused, with the owner named
         held, listed = owners_for(config, act.get("intent") or "", entry["scope"], act.get("solution") or "")
         if listed and person not in listed and not (choice == "override-selection" and not not_theirs(config, held, person)):
-            say(f"esoi: that choice is the owner's: {', '.join(listed)} (owner only); {person} may answer the other choices of the act")
+            say(failure(f"That choice is the owner's: {', '.join(listed)} (owner only); {person} may answer the other choices of the act"))
             return 2
     if entry["spec_digest"] != spec_digest(config, entry["scope"]):   # what was offered may no longer be right: do not apply it, offer it again
         entry["status"] = "stale"
@@ -227,12 +228,12 @@ def reply(config: Config, person: str, ident: str, choice: str, answer: str = ""
         from esoi.optimization.keep_metric_record import next_milestone
         out: List[str] = []
         next_milestone.run_cli(config, entry["scope"] if entry["scope"] != "overall" else "", True, say=out.append, person=person)
-        say(f"esoi: the specifications of {entry['scope']} changed since {ident} was offered, so the answer was not applied; it is offered again: `esoi pending --person {person}`")
+        say(failure(f"The specifications of {entry['scope']} changed since {ident} was offered, so the answer was not applied; it is offered again: `esoi pending --person {person}`"))
         return 2
     from esoi.structure.intent_registry import place_intent, rowedit
     owners = place_intent.owners_of(next(i for i in __import__("esoi.structure.intent_registry.intents", fromlist=["discover"]).discover(config) if i.intent_id == act["intent"])) if act.get("kind") == "place-intent" else []
     if owners and person not in owners and not as_ai:
-        say(f"esoi: {person} is not one of the owners of {act['intent']} ({', '.join(owners)}), so cannot answer for it")
+        say(failure(f"{person} is not one of the owners of {act['intent']} ({', '.join(owners)}), so cannot answer for it"))
         return 2
     what = ""
     if act.get("kind") == "place-intent":
@@ -241,12 +242,12 @@ def reply(config: Config, person: str, ident: str, choice: str, answer: str = ""
         else:
             lines, error = place_intent.plan(config, act["intent"], choice, apply, False, person if person in owners else "")
             if error:
-                say(f"esoi: {error}")
+                say(failure(f"{error}"))
                 return 2
             what = "; ".join(lines)
     elif act.get("kind") == "specify-field":
         if not answer.strip():
-            say("esoi: this act is answered with the text for the field: --answer TEXT")
+            say(failure("This act is answered with the text for the field: --answer TEXT"))
             return 2
         what = f"{'would write' if not apply else 'wrote'} {act['spec_id']}.{act['field']}"
         if apply:
@@ -254,7 +255,7 @@ def reply(config: Config, person: str, ident: str, choice: str, answer: str = ""
     else:
         what = "recorded; the act's own command does the rest"
     if not apply:
-        say(f"would answer {ident} with {choice} (add --apply to write): {what}")
+        say(f"Would answer {ident} with {choice} (add --apply to write): {what}")
         return 0
     entry.update(status="answered", answered_by=as_ai or person, answer=f"{choice} | {answer.strip()}" if answer.strip() else choice, answered=now())
     record["revision"] += 1
@@ -274,5 +275,5 @@ def reply(config: Config, person: str, ident: str, choice: str, answer: str = ""
             knowledge.add(config, {"claim": answer.strip(), "kind": "perspective", "source": f"person:{person}, {datetime.date.today().isoformat()}", "solution_ids": [entry["scope"]], "perspective": person})
         except ValueError:
             pass
-    say(f"answered {ident} with {choice} by {as_ai or person}: {what}; it is closed for everyone")
+    say(f"Answered {ident} with {choice} by {as_ai or person}: {what}; it is closed for everyone")
     return 0

@@ -34,6 +34,7 @@ import re
 from dataclasses import dataclass, field
 from typing import Callable, Dict, List, Optional, Sequence, Tuple
 
+from esoi.terminal_text import amount
 from esoi.optimization.leaderboard import gate_cases
 from esoi.optimization.leaderboard.cascade_stages import FINAL_TIER, Stage, load_stages
 
@@ -563,6 +564,6 @@ def run_stop_rule(config, component: str, impl: str, sample: str, loaded=None) -
     owner = next((s["solution_id"] for s in loaded.solutions + loaded.specifications
                   if solution_cascade(config, loaded, s["solution_id"])[0] is metric), "")
     count = considered(config, owner, loaded) if owner else 1
-    rule = f"the stop rule of {metric['metric_id']}'s {stages[index].name} stage (tier {label(tier)}, {count} implementation(s) under consideration)"
+    rule = f"the stop rule of {metric['metric_id']}'s {stages[index].name} stage (tier {label(tier)}, {amount(count, 'implementation')} under consideration)"
     after = stops_on_failure(stages[index], tier, count)
     return after, rule if after or stages[index].stop == "never" or tier == FINAL else ""

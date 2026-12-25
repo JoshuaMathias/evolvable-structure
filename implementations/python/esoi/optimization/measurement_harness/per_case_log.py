@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 from typing import Dict, List
 
+from esoi.terminal_text import plural
 from esoi.optimization.leaderboard import results_log
 from esoi.optimization.measurement_harness.run_errors import RunError
 from esoi.structure.intent_registry.config import Config
@@ -30,7 +31,7 @@ def reject_unknown_columns(path: Path, header: List[str]) -> None:
     """Raise ``RunError`` when the file has a column this version does not know."""
     unknown = [name for name in header if name not in PER_CASE_COLUMNS]
     if unknown:
-        raise RunError(f"{path} has column(s) this version does not know ({', '.join(unknown)}); remedy: update esoi")
+        raise RunError(f"{path} has {plural('column', unknown)} this version does not know ({', '.join(unknown)}); remedy: update esoi")
 
 
 def upgrade_per_case_header(path: Path) -> None:

@@ -21,6 +21,7 @@ import json
 from dataclasses import dataclass
 from typing import Callable, Dict, Iterator, List, Mapping, Optional, Tuple, Union
 
+from esoi.terminal_text import amount, failure
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.parsed_source import decorator_calls, first_string, nodes_of, tree_of
 from esoi.structure.intent_registry.registry import Registry
@@ -173,7 +174,7 @@ def information(config: Config, registry: Registry) -> str:
     built = len(set(carried_out(config, registry)) & {t.solution_id for t in found}) if named else 0
     if not named:
         return ""
-    return (f"info: evolvability: {named} of {len(found)} solutions name the approach that keeps them changeable (among their implementation's dependencies), and {built} carry one out in code; tracked, never required"
+    return (f"Info: evolvability: {named} of {len(found)} solutions name the approach that keeps them changeable (among their implementation's dependencies), and {built} carry one out in code; tracked, never required"
             + ("; `esoi evolvability` lists the rest" if named < len(found) else "")) + hint(registry)
 
 
@@ -181,7 +182,7 @@ def hint(registry: Registry) -> str:
     """What a project written before version 16 of the template is told: nothing breaks, and one command moves the approaches to where they are applied."""
     from esoi.structure.library_adoption.inheritance import applies_as_parent
     old = [r.get("solution_id", "") for r in registry.every_solution() if applies_as_parent(r)]
-    return (f"\ninfo: evolvability: {len(old)} solution(s) name an approach in `specializes` ({', '.join(old[:3])}{', ...' if len(old) > 3 else ''}), although the implementation applies it. This works as "
+    return (f"\ninfo: evolvability: {amount(len(old), 'solution')} with an approach in `specializes` ({', '.join(old[:3])}{', ...' if len(old) > 3 else ''}), although the implementation applies it. This works as "
             "before and brings no inheritance; `esoi migrate approaches` moves each to the implementation's dependencies (`--dry-run` shows what it would do; `--keep ID` for one that is itself an approach)") if old else ""
 
 
@@ -228,7 +229,7 @@ def run_cli(config: Config, registry: Registry, solution_id: str = "", as_json: 
     if solution_id:
         found = [t for t in found if t.solution_id == solution_id]
         if not found:
-            say(f"esoi: no solution {solution_id} here")
+            say(failure(f"No solution {solution_id} here"))
             return 2
     built = carried_out(config, registry)
     if as_json:
@@ -243,7 +244,7 @@ def run_cli(config: Config, registry: Registry, solution_id: str = "", as_json: 
         return 0
     rest = [t for t in found if not t.reached]
     say(f"{len(found) - len(rest)} of {len(found)} solutions name the approach that keeps them changeable, and {sum(bool(built.get(t.solution_id)) for t in found)} carry one out in code. "
-        "This is tracked, never required." + hint(registry).replace("info: evolvability: ", ""))
+        "This is tracked, never required." + hint(registry).replace("Info: evolvability: ", ""))
     unbuilt = {t.solution_id for t in rest if not t.error} - {i.get("solution_id", "") for i in registry.implementations}
     if unbuilt:
         say(f"Nothing applies an approach yet, because there is no implementation: {', '.join(t.solution_id for t in rest if t.solution_id in unbuilt)}")

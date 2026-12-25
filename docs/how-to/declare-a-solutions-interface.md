@@ -117,7 +117,7 @@ max_names_per_sentence = 13  # optional
 enabled = true
 ```
 
-`esoi check` stays exactly as before; it adds a line, `to do: N finding(s)`. `esoi check --findings` lists each finding with
+`esoi check` stays exactly as before; it adds a line, `To do: N findings`. `esoi check --findings` lists each finding with
 its next action and a count per rule, and exits with the same code as without it. S39 shows, against the base commit, whether the
 waiver sets grew or shrank and whether a floor rose or fell; set `ESOI_RATCHET_BASE` or `[rules.S39] base` to choose the base.
 

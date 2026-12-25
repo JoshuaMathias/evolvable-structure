@@ -230,7 +230,7 @@ def test_the_command_line_has_stable_exit_codes(toy, monkeypatch, capsys, tmp_pa
     monkeypatch.chdir(folder)
     monkeypatch.delenv("LOCKTOY_KEY", raising=False)
     base = ["--config", str(folder), "lock", "--package", scope, "--file", path]
-    assert cli.main(base) == 0 and "wrote" in capsys.readouterr().out
+    assert cli.main(base) == 0 and "Wrote" in capsys.readouterr().out
     assert cli.main(base + ["--status", "--json"]) == 0
     assert json.loads(capsys.readouterr().out)["state"] == "up-to-date"
     release(folder, scope, {"seat": "old", "other": "y"})   # the CLI asks the package for a fresh assembler, which reads the new snapshot
@@ -242,7 +242,7 @@ def test_the_command_line_has_stable_exit_codes(toy, monkeypatch, capsys, tmp_pa
     assert cli.main(base + ["--diff"]) == 0 and "old -> keyed" in capsys.readouterr().out
     assert cli.main(base + ["--update", "--safe"]) == 0
     out = capsys.readouterr().out
-    assert "moved other" in out and "left locked seat" in out and "1. set-environment" in out
+    assert "Moved other" in out and "Left locked seat" in out and "1. set-environment" in out
     monkeypatch.setenv("LOCKTOY_KEY", "k")
     assert cli.main(base + ["--update", "--solution", "seat"]) == 0
     assert cli.main(base + ["--status"]) == 0

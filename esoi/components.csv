@@ -29,6 +29,7 @@ tracker,Review Tracker Builder,tools,implementations/python/esoi/understanding/r
 consumer,Integration Registry Check,tools,implementations/python/esoi/runtime/consumer_check/consumer.py,Checking a consuming repository's integration registry.,consumer-check,
 hygiene,Public Hygiene Scan,tools,implementations/python/esoi/structure/structure_check/hygiene.py,Scanning a public repository for secrets and private data.,structure-check,
 scaffold,Example Repository Scaffold,tools,implementations/python/esoi/standards/the_standard/scaffold.py,Writing what the init command starts a project with and its working example.,structure-check,
+terminal-text,Terminal Text,core,implementations/python/esoi/terminal_text.py,"The words of what a command prints: a count with its noun, a line that starts with a capital, and an error.",structure-check,
 command-line,Command Line,cli,implementations/python/esoi/__main__.py;implementations/python/esoi/command_table.py,"The esoi command, a thin call into the module that owns each behaviour.",structure-check;measurement-harness;leaderboard;review-tracker;consumer-check;template-sync;specify-from-code;promote-the-winner;implementation-selection,
 python-tests,Python Tests,tests,implementations/python/tests/**,Offline tests that pin each module.,structure-check,
 eval-check-the-structure,Structure Check Cases,evaluation,implementations/python/evaluation/components/check_the_structure/**,Mutation cases for the whole check.,structure-check,

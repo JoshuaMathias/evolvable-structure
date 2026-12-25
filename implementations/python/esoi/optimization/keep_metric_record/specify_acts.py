@@ -7,6 +7,7 @@ import datetime
 import re
 from typing import Any, Dict, List, Optional, Tuple
 
+from esoi.terminal_text import amount
 from esoi.structure.intent_registry.specs import checked_fields, load_template
 from esoi.structure.intent_registry.tables import ids, read_csv
 
@@ -35,7 +36,7 @@ def specify_field_act(config, intent) -> Optional[Dict[str, Any]]:
     if intent.is_top and "vision_statement" in intent.row and not (intent.row["vision_statement"] or "").strip():    # what everything else is for comes before any of it
         question, said = question_of(template, "intent", "vision_statement"), command(intent.intent_id, "vision_statement")
         return {"kind": "specify-field", "spec_id": intent.intent_id, "spec_kind": "intent", "field": "vision_statement", "question": question, "command": said, "holder": {"type": "", "name": ""}, "remaining": 1,
-                "text": f"nothing says yet what {intent.intent_id} is for. Next: vision_statement. {question} Write it with `{said}`, then ask `esoi next {intent.intent_id}` again."}
+                "text": f"Nothing says yet what {intent.intent_id} is for. Next: vision_statement. {question} Write it with `{said}`, then ask `esoi next {intent.intent_id}` again."}
     rows = {kind: read_csv(intent.folder / file) for kind, file, _ in TYPES}
     rows["solution"] = sorted(rows.get("solution", []), key=lambda row: bool((row.get("purpose") or "").strip()))    # one that doesn't say what it is for, before the details of another
     for kind, file, key in TYPES:
@@ -55,7 +56,7 @@ def specify_field_act(config, intent) -> Optional[Dict[str, Any]]:
                     act["candidates"] = candidates(rows, field)
                     act["command"] = f"esoi specs set {ident} {field} ID --by person"
                     act["question"] = f"which {field.replace('_ids', '').replace('_', ' ')} of {intent.intent_id} does this {kind} connect to? ({', '.join(act['candidates'])})"
-                act["text"] = (f"the {kind} {ident} is not complete ({act['remaining']} step(s) left). Next: {field}. {act['question']} "
+                act["text"] = (f"the {kind} {ident} is not complete ({amount(act['remaining'], 'step')} left). Next: {field}. {act['question']} "
                                f"Write it with `{act['command']}`, then ask `esoi next {intent.intent_id}` again.")
                 return act
     return None
@@ -110,7 +111,7 @@ def question_after_a_change(sid: str, found: Any, chosen: str) -> Optional[Dict[
     old = found.main.aside[-1]
     was = " and ".join(f"{STOOD_FOR[what]} “{words}”, and is now “{found.main.today[what]}”" for what, words in found.main.stood_for(old).items())
     ways = list(dict.fromkeys(t.impl for t in found.main.aside))
-    question = (f"Something changed since you noted {len(found.main.aside)} result(s) ({', '.join(f'{t.impl} {t.said}' for t in found.main.aside[-6:])}): {was}. Do they still apply"
+    question = (f"Something changed since you noted {amount(len(found.main.aside), 'result')} ({', '.join(f'{t.impl} {t.said}' for t in found.main.aside[-6:])}): {was}. Do they still apply"
                 + (f", and is {chosen} still the right choice" if chosen else "") + "? If they do, say why with the command. If not, go on and note the next try: the old ones stay visible as from before, and aren't averaged with new ones.")
     command = f'esoi attest {sid} {ways[0]} --reason "WHY THEY STILL APPLY"'
     return {"kind": "add-alternative", "solution": sid, "question": question, "command": command, "after": f"the same for {', '.join(ways[1:])}" if ways[1:] else "", "holder": {"type": "", "name": ""}, "text": f"{question} `{command}`"}
@@ -317,7 +318,7 @@ def advance_act(config, loaded, row: Dict[str, str], milestone_act: Optional[Dic
                {"id": "improve-cases", "label": "Improve the metric or its cases (the cases are where the shortfall was measured)", "command": f"edit {config.evaluation_dir}/{component}/cases.*"}]
     if milestone_act and milestone_act.get("command"):
         choices.append({"id": "run-next-tier", "label": "Run the next tier toward the milestone", "command": milestone_act["command"]})
-    text = (f"the latest run of {arm} on {sid} fell short on {len(failing)} case(s): {shown}. What to apply next depends on that: " +
+    text = (f"the latest run of {arm} on {sid} fell short on {amount(len(failing), 'case')}: {shown}. What to apply next depends on that: " +
             "; ".join(f"{c['id']}: {c['label']} (`{c['command']}`)" for c in choices) +
             f". Switching to a better implementation is not a choice here: it is automatic by the metric (`esoi select --promote {sid}`).")
     return {"kind": "advance-solution", "solution": sid, "arm": arm, "failing_cases": failing, "choices": choices, "holder": {"type": "", "name": ""}, "text": text}

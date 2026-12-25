@@ -19,6 +19,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable, Dict, List, Optional, Tuple
 
+from esoi.terminal_text import amount
 from esoi.structure.intent_registry import authorship, definitions, edges, intents
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.specs import HUMAN_COLUMN
@@ -198,7 +199,7 @@ def apply_plan(config: Config, plan: PagePlan, pages: List[rp.PageData], templat
             spec_knowledge.change(config, row[key], plan.data.folder, row, items)
         if kind == "implementation":
             link_to_solution(config, row)
-        say(f"  new {kind} {row[key]}")
+        say(f"  New {kind} {row[key]}")
         added.append((kind, row[key], row))
         count += 1
     for kind, ident, row in added:   # once all are written, so new ones may name each other
@@ -255,10 +256,10 @@ def sync(config: Config, load: Callable[[], Registry], mode: str = "apply", pref
             settled = plan.data.folder in applied and plan.data.folder not in blocked and not plan.problems   # its person's edits are in the specifications now
             if plan.stale or plan.existing is None or (settled and plan.existing != plan.expected):
                 plan.data.path.write_text(plan.expected, encoding="utf-8")
-                say(f"wrote {plan.data.path.relative_to(config.root)}")
+                say(f"Wrote {plan.data.path.relative_to(config.root)}")
             elif prefer == "records" and plan.existing != plan.expected:
                 plan.data.path.write_text(plan.expected, encoding="utf-8")
-                say(f"wrote {plan.data.path.relative_to(config.root)} (the specifications won)")
+                say(f"Wrote {plan.data.path.relative_to(config.root)} (the specifications won)")
         with intents.session():
             found = plans(config, load(), prefer)
         for plan in found:
@@ -274,9 +275,9 @@ def problems_of(found: List[PagePlan], config: Config) -> List[str]:
         if plan.existing is None:
             out.append(f"S8 {rel}: missing (run `esoi check --write-docs`)")
         if plan.human:
-            out.append(f"S8 {rel}: has {plan.human} change(s) a person made that are not applied to the specifications (run `esoi specs apply`)")
+            out.append(f"S8 {rel}: has {amount(plan.human, 'change')} a person made that are not applied to the specifications (run `esoi specs apply`)")
         if plan.conflicts:
-            out.append(f"S8 {rel}: {len(plan.conflicts)} field(s) changed on the page and in the specifications (run `esoi specs apply` to list them; "
+            out.append(f"S8 {rel}: {amount(len(plan.conflicts), 'field')} changed on the page and in the specifications (run `esoi specs apply` to list them; "
                        "`--prefer page` or `--prefer records` settles them)")
         out += [f"S8 {line}" for line in plan.problems]
         if plan.stale:

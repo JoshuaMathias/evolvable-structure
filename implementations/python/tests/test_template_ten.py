@@ -115,7 +115,7 @@ def test_what_stands_beneath_a_link_is_a_field_of_it_by_its_place_with_or_withou
     said = SKILL.rstrip() + CONNECTIONS
     rows, notes = template_module.parse(said)
     found = {(r["entity"], r["field_key"]): r for r in rows if r["group"] == "edge"}
-    assert list(found) == [("applied_solution", "reason"), ("application", "answer"), ("application", "arguments"), ("application", "reason"), ("applied_solution", "operator")] and any("5 field(s) of a link" in n for n in notes)
+    assert list(found) == [("applied_solution", "reason"), ("application", "answer"), ("application", "arguments"), ("application", "reason"), ("applied_solution", "operator")] and any("5 fields of a link" in n for n in notes)
     assert found[("application", "answer")]["one_liner"] == "yes" and found[("application", "answer")]["question"].endswith("A deeper line is guidance.")
     assert found[("application", "reason")]["question"] == "Why was this answer chosen?" and found[("applied_solution", "reason")]["question"].startswith("Why was this solution chosen")
     held = {"solution": [r for r in rows if r["entity"] == "solution"]}

@@ -8,6 +8,7 @@ from __future__ import annotations
 import re
 from typing import Dict, List, Sequence
 
+from esoi.terminal_text import amount
 from esoi.structure.structure_check.correcting_steps import FIXES, exact_step, fix_codes
 
 CODE = re.compile(r"^S\d+ (?:R\d+ )?")
@@ -27,7 +28,7 @@ def of_line(line: str) -> str:
         return said
     if rest in SAID:
         return f"{who}: {SAID[rest]}"
-    if found := re.match(r"template field\(s\) not filled: ([\w, ]+)", rest):
+    if found := re.match(r"template fields? not filled: ([\w, ]+)", rest):
         return f"{who}: still empty: {found.group(1).replace('_', ' ')}"
     if found := re.match(r"`(\w+)` is empty \(", rest):
         return f"{who}: {EMPTY.get(found.group(1), found.group(1).replace('_', ' ') + ' is empty')}"
@@ -61,13 +62,13 @@ def report(bad: Sequence[str], waiting: Sequence[str], pages: Sequence[str], adv
         out += [f"  {line}" for line in lines] if listed else []
         out += [("  The next one: " if n == 0 else "  ") + line for n, line in enumerate(next_words)]
     if pages:
-        out.append(f"Pages: {len(pages)} page(s) are older than your last change; `esoi check --write-docs` writes them again")
+        out.append(f"Pages: {amount(len(pages), 'page')} older than your last change; `esoi check --write-docs` writes them again")
     nameless = [found.group(1) for line in advisory if (found := NAMELESS.match(line))]
     if listed and nameless:
         out += ["For later, not needed now:"] + [f"  {ident}: has no name of its own yet, so its id is shown" for ident in nameless]
     rest = len(advisory) - (len(nameless) if listed else 0)
     if rest:
-        out.append(f"For later: {rest} note(s) about how the specifications fit together, none needed now; " + (MORE if listed else "`esoi check --findings` says more"))
+        out.append(f"For later: {amount(rest, 'note')} about how the specifications fit together, none needed now; " + (MORE if listed else "`esoi check --findings` says more"))
     if set_aside:
-        out.append(f"{set_aside} finding(s) overridden by an owner, with the reason kept")
+        out.append(f"{amount(set_aside, 'finding')} overridden by an owner, with the reason kept")
     return out

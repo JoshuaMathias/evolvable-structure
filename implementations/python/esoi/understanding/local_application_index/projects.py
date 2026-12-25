@@ -396,15 +396,15 @@ def render_where(row: Row) -> List[str]:
 
     def full(entry: str) -> str:
         return str(base / entry) if entry and root is not None else entry
-    lines = [f"{row['project_id']}: {row['name']}", f"  vision: {row['vision_statement']}", f"  location: {row['location']}"]
+    lines = [f"{row['project_id']}: {row['name']}", f"  Vision: {row['vision_statement']}", f"  Location: {row['location']}"]
     if row["start_here"]:
-        lines.append(f"  start here: {full(row['start_here'])}")
+        lines.append(f"  Start here: {full(row['start_here'])}")
     if row["specifications"]:
-        lines.append(f"  specifications: {full(row['specifications'])}")
+        lines.append(f"  Specifications: {full(row['specifications'])}")
     if row["relations"]:
-        lines.append(f"  relations: {row['relations'].replace(SEP, ', ')}")
+        lines.append(f"  Relations: {row['relations'].replace(SEP, ', ')}")
     if row["notes"]:
-        lines.append(f"  notes: {row['notes']}")
+        lines.append(f"  Notes: {row['notes']}")
     return lines
 
 

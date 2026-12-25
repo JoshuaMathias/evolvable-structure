@@ -148,7 +148,7 @@ def test_install_into_the_user_a_project_or_another_agent(tmp_path, monkeypatch)
     assert (tmp_path / "proj" / ".claude" / "skills" / "evolvable-structure" / "SKILL.md").is_file()
     assert skill.install(dest=str(tmp_path / "agent"), source=str(bundled), say=say.append) == 0
     assert (tmp_path / "agent" / "evolvable-structure" / "SKILL.md").is_file()
-    assert skill.install(source=str(bundled), say=say.append) == 0 and "already installed" in say[-1]
+    assert skill.install(source=str(bundled), say=say.append) == 0 and "Already installed" in say[-1]
 
 
 def test_install_does_not_replace_a_different_skill_without_force(tmp_path, monkeypatch):

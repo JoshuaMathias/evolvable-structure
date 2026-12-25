@@ -150,4 +150,4 @@ def test_old_general_logic_is_not_flagged_and_a_reasoned_waiver_holds(tmp_path):
 def test_the_whole_tree_reads_old_code_and_gives_the_share_that_meets_the_standard(tmp_path):
     staged_general(tmp_path, [("shapes.py", "class Row:\n    pass\n")], [("old.py", RANKS)])
     text = standards_check.check_tree(tmp_path, "own")
-    assert "app/old.py:1" in text and text.endswith("1 finding(s) in 1 of 2 files; share of files with none: 0.500")
+    assert "app/old.py:1" in text and text.endswith("1 finding in 1 of 2 files; share of files with none: 0.500")

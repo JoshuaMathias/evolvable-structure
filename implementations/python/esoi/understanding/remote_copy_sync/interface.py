@@ -27,4 +27,4 @@ class AdapterSync:
         if not spec:
             return []
         adapter = remote_adapter.load_adapter(spec, config.remote.get("options", {}), config.root)
-        return [line for line in remote_sync.run(config, adapter, "", "status").lines if line != "nothing differs"]
+        return [line for line in remote_sync.run(config, adapter, "", "status").lines if line != "Nothing differs"]

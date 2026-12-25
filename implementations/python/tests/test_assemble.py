@@ -790,7 +790,7 @@ def test_strict_assembly_names_a_missing_required_option_and_its_remedy(toy):
     parts.register(INDEX, "acme-sized", type("Sized", (), {"__init__": lambda self, size: None, "find": lambda self, key: key}))
     parts.register(REPORT, "acme-report", consumer.IndexReport)
     config = AssemblyConfig(solutions=(REPORT,), selections={INDEX: "acme-sized", REPORT: "acme-report"})
-    with pytest.raises(AssemblyError, match=r"toy-index \(acme-sized\) needs option\(s\) size \(chain: toy-report -> toy-index\); "
+    with pytest.raises(AssemblyError, match=r"toy-index \(acme-sized\) needs option size \(chain: toy-report -> toy-index\); "
                                             r"remedy: pass options=\{'toy-index': \{'size': \.\.\.\}\}"):
         parts.assemble(config)
 

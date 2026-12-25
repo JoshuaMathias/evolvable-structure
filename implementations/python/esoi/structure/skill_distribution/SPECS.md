@@ -64,7 +64,7 @@
 
 <!-- esoi-base: name=f48e8166 approach=d38f6574 purpose=b3af8ac7 description=d37a0800 out_of_scope=40d99e63 measures_of_success=5aa60cef milestones=3240a5a0 knowledge=29e9f93f parameters=9c1b1ff3 inputs=678a1269 outputs=1ec8fa4f effects=af0cbc50 usage_notes=bec97e74 application_question=4bd098d8 problem_ids=c6cfb0e8 ideal_ids=1ec47c26 metric_ids=5a3d4d4c interface_name=a7ec5b7c implementations=2143a6e7 selected=e6254072 authoritative_metric_id=5a3d4d4c ideal_ids_limitations=5b01a54b milestones_sentence=089e07d8 -->
 
-> Chosen now: [Generated Public Copy](#skill-distributiongenerated-public-copy) (it is the one selected and the metric determines it best, 26 of 26 cases).
+> Chosen now: [Generated Public Copy](#skill-distributiongenerated-public-copy) (it is the one selected and it leads the metric, 26 of 26 cases).
 
 **Name:** Distribute guidance
 

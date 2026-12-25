@@ -11,6 +11,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Dict, List, Optional
 
+from esoi.terminal_text import amount
 from esoi.optimization.leaderboard import noted_standing, ranking
 from esoi.structure.intent_registry.registry import Registry, harness_arms
 from esoi.structure.library_adoption import inheritance
@@ -125,7 +126,7 @@ def noted_table(registry: Registry, sid: str, picked: str, found: noted_standing
             held = one.held.get(impl, [])
             said = "<br>".join(one_line(noted_standing.told(t)) for t in held[-noted_standing.SHOWN:])
             lines.append(f"| {impl_name(registry, sid, impl)} | {one_line(noted_standing.in_words(held, one.unit, one.direction)) if held else 'no result yet'} | {said} | {'selected' if impl == picked else ''} |")
-        lines += ["", *([f"{len(one.aside)} older result(s), noted under other words, are set aside.", ""] if one.aside else [])]
+        lines += ["", *([f"Set aside, because noted under other words: {amount(len(one.aside), 'older result')}.", ""] if one.aside else [])]
     picked_by = next((one_line(r.get("selected_by", "")) for r in registry.every_solution() if r.get("solution_id") == sid), "")
     return lines + ([f"**Who chose it:** {picked_by}", ""] if picked and picked_by else []) + [f"{one_line('H' + '; '.join(line.strip() for line in found.how_sure())[1:])} Note: {noted_standing.CAUTION}."]
 

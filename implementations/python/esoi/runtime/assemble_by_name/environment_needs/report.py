@@ -53,7 +53,7 @@ def report(entries: Sequence[Entry], checks: Optional[Sequence[Check]] = None) -
             line += f"  <- {', '.join(entry.used_by)}"
         lines.append(line)
         if one and one.remedy:
-            lines.append(f"    remedy: {one.remedy}")
+            lines.append(f"    Remedy: {one.remedy}")
     return "\n".join(lines) + "\n"
 
 

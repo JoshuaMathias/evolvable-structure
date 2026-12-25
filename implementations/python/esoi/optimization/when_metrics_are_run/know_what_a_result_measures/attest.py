@@ -28,6 +28,7 @@ from datetime import date
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
+from esoi.terminal_text import failure
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.tables import read_csv
 
@@ -147,7 +148,7 @@ def attest(config: Config, component: str, impl: str, reason: str, through: str 
              "files": ";".join(line.split(",")[0] for line in inside["counts"][:8])}
     path = path_of(config)
     append_entry(path, entry)
-    say(f"attested {component}/{impl} for {base}..{end}: {entry['files'] or 'its own code'}; commit {path.relative_to(config.root).as_posix()} "
+    say(f"Attested {component}/{impl} for {base}..{end}: {entry['files'] or 'its own code'}; commit {path.relative_to(config.root).as_posix()} "
         f"with the change. It goes stale again on any later change to the arm's own code.")
     return entry
 
@@ -257,9 +258,9 @@ def undo_last(config: Config, solution_id: str, name: str = "", say: Callable[[s
         check_lift(config, solution_id, row, author, agreed_by)
     kept = any(noted_by_hand.key_of_row(row) == noted_by_hand.key_of_row(r) for r in noted_by_hand.committed_notes(config))
     path.write_bytes("".join(lines[:first] + lines[end:]).encode("utf-8"))
-    say(f"taken back: {row.get('impl')}: {row.get('said') or row.get('passed')} on {row.get('date')}" + (f", {row['details']}" if row.get("details") else "")
+    say(f"Taken back: {row.get('impl')}: {row.get('said') or row.get('passed')} on {row.get('date')}" + (f", {row['details']}" if row.get("details") else "")
         + (". Git still holds it, because it was committed" if kept else ""))
-    for line in noted_standing.report(config, solution_id, loaded) or ["no result is noted by hand now"]:
+    for line in noted_standing.report(config, solution_id, loaded) or ["No result is noted by hand now"]:
         say(line)
 
 
@@ -309,25 +310,25 @@ def note_result(config: Config, solution_id: str, name: str, result: str, words:
         check_lift(config, solution_id, raised, author, note.agreed_by)
         row["agreed_by"] = ", ".join([author.strip(), *names_in(note.agreed_by)]) if names_in(note.agreed_by) else ""
     if not noted_by_hand.any_noted(config):
-        say(f"before your first note: it is stored as plain text in {config.results} and copied into the generated pages, and git keeps it if you commit it")
+        say(f"Before your first note: it is stored as plain text in {config.results} and copied into the generated pages, and git keeps it if you commit it")
     append_row(config.results_path, row, False, noted_by_hand.COLUMNS)
-    say(f"noted {impl}: {result.strip()} on {day.isoformat()}" + (f", {said.strip()}" if said.strip() else "") + f". To take it back: `esoi attest {solution_id} --undo`")
+    say(f"Noted {impl}: {result.strip()} on {day.isoformat()}" + (f", {said.strip()}" if said.strip() else "") + f". To take it back: `esoi attest {solution_id} --undo`")
     if changed := total_changed(held, impl, read):
         say(changed)
     never = noted_by_hand.answers(config, solution_id).get("never", "")
     if not note.crossed and not note.happened:
         say(f"Did anything happen that must not{f' ({never})' if never else ''}? Repeat the command with --crossed \"WHAT\" if this way caused it, or --happened \"WHAT\" if you don't know.")
     if note.crossed and not author.strip():
-        say("nobody is named as having raised this. Add --by NAME, and only that person, or all the owners together, can take it back")
+        say("Nobody is named as having raised this. Add --by NAME, and only that person, or all the owners together, can take it back")
     if note.crossed and note.where:
         place = " ".join(note.where.split())
-        say(f"this happened at {place}, and {impl} is ruled out {'only there' if note.only_there else 'everywhere for now'}. Is that right? To rule it out {'everywhere, repeat the command without' if note.only_there else f'only at {place}, repeat the command with'} --only-there")
+        say(f"This happened at {place}, and {impl} is ruled out {'only there' if note.only_there else 'everywhere for now'}. Is that right? To rule it out {'everywhere, repeat the command without' if note.only_there else f'only at {place}, repeat the command with'} --only-there")
     if note.crossed:
         say(f"{impl} is struck out{f' at {note.where.strip()}' if note.only_there else ''} for that. If {impl} didn't cause it and it only happened meanwhile, repeat the command with --happened in place of --crossed")
     for line in noted_standing.report(config, solution_id, loaded):
         say(line)
     if len(noted_by_hand.joined(config, solution_id)) > 1:
-        say(f"choose: `esoi select --promote {solution_id}` shows them side by side; a person decides")
+        say(f"Choose: `esoi select --promote {solution_id}` shows them side by side; a person decides")
     return row
 
 
@@ -348,7 +349,7 @@ def confirm_words(config: Config, solution_id: str, name: str, reason: str, auth
             append_entry(path_of(config), {"date": date.today().isoformat(), "component": component, "impl": impl, "from_sha": covered_base(config, component, impl, noted_by_hand.digest(old)),
                                            "through_sha": noted_by_hand.digest(one.today[what]), "author": (author or author_of(config)).strip(), "reason": " ".join(reason.split()), "files": ""})
             wrote += 1
-            say(f"confirmed: the results of {impl} noted under “{old}” count under “{one.today[what]}”")
+            say(f"Confirmed: the results of {impl} noted under “{old}” count under “{one.today[what]}”")
     if not wrote:
         raise AttestError(f"every result of {impl} already counts under the metric, vision and purpose of today; to note another, add --result")
     for line in noted_standing.report(config, solution_id, loaded):
@@ -376,6 +377,6 @@ def run_cli(config: Config, component: str, impl: str, reason: str, through: str
         if not confirm_words(config, component, impl, reason, author, say):
             attest(config, component, impl, reason, through, author, say)
     except AttestError as exc:
-        say(f"esoi attest: {exc}")
+        say(failure(f"{exc}"))
         return 2
     return 0

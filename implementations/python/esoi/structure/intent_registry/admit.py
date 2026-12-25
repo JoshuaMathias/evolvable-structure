@@ -21,6 +21,7 @@ import re
 from pathlib import Path
 from typing import List, Optional, Sequence
 
+from esoi.terminal_text import failure
 from esoi.structure.intent_registry.specify_from_code import declarations
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.specs import TEMPLATE_DATA, load_template
@@ -114,11 +115,11 @@ def run_cli(config: Config, registry: Registry, solution_id: str, name: str, why
         else:
             done = admit(config, registry, solution_id, name, name if why is None else why, uses, artifact)   # the words that name it are enough to start
     except ValueError as exc:
-        say(f"esoi: {exc}")
+        say(failure(f"{exc}"))
         return 2
     for line in done:
         say(line)
     if not changed:
-        say(f"next: try it, and note how it went: `esoi attest {solution_id} {slug(name)} --result pass --reason \"WHAT HAPPENED\"`. If it is code, declare it with "
+        say(f"Next: try it, and note how it went: `esoi attest {solution_id} {slug(name)} --result pass --reason \"WHAT HAPPENED\"`. If it is code, declare it with "
             "`@implementation`, then `esoi specs sync`, `esoi run`, `esoi leaderboard`")
     return 0

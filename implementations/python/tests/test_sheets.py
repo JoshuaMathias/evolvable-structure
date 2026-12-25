@@ -85,7 +85,7 @@ def test_dry_run_writes_nothing(tmp_path):
     cfg, api = config_for(tmp_path), FakeApi({})
     lines = []
     assert sheets.run_sync(cfg, api, "sync", dry_run=True, say=lines.append) == 0
-    assert api.tabs == {} and not (tmp_path / ".esoi_sync_state.json").exists() and lines[-1].startswith("dry run")
+    assert api.tabs == {} and not (tmp_path / ".esoi_sync_state.json").exists() and lines[-1].startswith("Dry run")
 
 
 def test_a_missing_csv_is_skipped_not_read_as_all_deleted(tmp_path):

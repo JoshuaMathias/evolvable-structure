@@ -17,6 +17,7 @@ import unicodedata
 from contextlib import contextmanager
 from pathlib import Path
 from typing import Callable, Dict, Iterator, List, Mapping, Tuple, TypeVar
+from esoi.terminal_text import failure
 
 SEP = ";"
 
@@ -203,8 +204,8 @@ def log_lines(path: Path) -> Iterator[Tuple[List[str], str]]:
 def say_broken(path: Path, line: int, why: str) -> None:
     if (str(path), line, why) not in SAID:
         SAID.add((str(path), line, why))
-        print(f"esoi: {path}, line {line} is not a whole row ({why}), so it is skipped; a run was probably stopped while writing it. "
-              "Delete that line, or put it back from version control, and record that run again", file=sys.stderr)
+        print(failure(f"{path}, line {line} is not a whole row ({why}), so it is skipped; a run was probably stopped while writing it. "
+              "Delete that line, or put it back from version control, and record that run again"), file=sys.stderr)
 
 
 def read_log(path: Path) -> List[Dict[str, str]]:

@@ -53,7 +53,7 @@ EXACT: Dict[str, List[Tuple[str, str]]] = {
     "S20": [(r"(\S+): `metric_ids` is empty", 'esoi new metric {0} "WHAT IT MEASURES" --apply'), (r"(\S+): `(\w+)` is empty", "esoi specs set {0} {1} ID"),
             (r"(\S+): lists no implementation", 'esoi new implementation {0} "WORDS" --apply'), (r".*`(esoi run [^`]+)`", "{0}")],
     "S25": [(r"(\S+): \S*?([^/\s]+)/broken/ has no", "write {1}/broken/naive.py with a function `build`, then `esoi run {1} --impl {1}.broken.naive:build`: some cases must fail")],
-    "S26": [(r"R2 (\S+): template field\(s\) not filled: (\w+)", 'esoi specs set {0} {1} "TEXT"'), (r"R2 (\S+): command is empty", 'esoi specs set {0} command "esoi run COMPONENT --impl NAME"'),
+    "S26": [(r"R2 (\S+): template fields? not filled: (\w+)", 'esoi specs set {0} {1} "TEXT"'), (r"R2 (\S+): command is empty", 'esoi specs set {0} command "esoi run COMPONENT --impl NAME"'),
             (r"R3 (\S+): lists .*? but (\S+) does not list it in (\w+)", 'esoi specs set {1} {2} "WHAT IT LISTS NOW;{0}"  (or take {1} out of {0})'),
             (r"R3 (\S+): addresses no problem", "esoi specs set {0} problem_ids PROBLEM_ID"), (r"R3 (\S+): has no ideal", "esoi specs set {0} ideal_ids IDEAL_ID"),
             (r"R3 (\S+): has no metric", 'esoi new metric {0} "WHAT IT MEASURES" --apply'), (r"R3 (\S+): (\w+) names", 'esoi specs set {0} {1} "THE IDS THAT EXIST"')],
@@ -86,9 +86,9 @@ def fix_lines(bad: List[str]) -> List[str]:
     for code in codes:
         if code in FIXES:
             exact = exact_step(next(line for line in bad if line.startswith(code + " ")))
-            out.append(f"fix {code}: {FIXES[code][0]}. Next: {FIXES[code][1]}." + (f"\n  for the first: {exact}" if exact else ""))
+            out.append(f"Fix {code}: {FIXES[code][0]}. Next: {FIXES[code][1]}." + (f"\n  For the first: {exact}" if exact else ""))
     none = [c for c in codes if c not in FIXES]
-    return out + ([f"no correcting step is written yet for: {', '.join(none)}"] if none else [])
+    return out + ([f"No correcting step is written yet for: {', '.join(none)}"] if none else [])
 
 
 def fixes_json(bad: List[str]) -> List[dict]:

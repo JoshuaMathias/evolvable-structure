@@ -36,6 +36,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Dict, List, Optional, Set, Tuple
 
+from esoi.terminal_text import amount
 from esoi.structure.intent_registry import artifacts
 from esoi.structure.intent_registry import one_liner
 from esoi.structure.intent_registry import project_code
@@ -140,12 +141,12 @@ def linked_up_problems(ctx: Context, top, sid: str, chain: Chain) -> List[str]:
     bad: List[str] = []
     loose = [rid for rid in table if not reaches(rid) and not ctx.waived("S36", rid)]
     if loose:
-        bad.append(f"S36 {top.intent_id}: {len(loose)} {entity}(s) do not link up to {sid}'s through {column}: "
+        bad.append(f"S36 {top.intent_id}: {amount(len(loose), entity)} do not link up to {sid}'s through {column}: "
                    f"{first_twelve(loose)}; next: set {column} on each to the id of the root's {entity}")
     linked = [rid for rid in table if rid in goal or reaches(rid)]
     thin = [rid for rid in linked if not real_text(table[rid], TEXT_FIELD[entity], rid) and not ctx.waived("S36", rid)]
     if thin:
-        bad.append(f"S36 {top.intent_id}: {len(thin)} {entity}(s) linked to {sid}'s have no real {TEXT_FIELD[entity]} text "
+        bad.append(f"S36 {top.intent_id}: {amount(len(thin), entity)} linked to {sid}'s have no real {TEXT_FIELD[entity]} text "
                    f"(empty, its own id, or only an unconfirmed marker): {first_twelve(thin)}; "
                    f"next: write the {TEXT_FIELD[entity]} from what the project owner decided")
     return bad
@@ -284,7 +285,7 @@ def child_json(ctx: Context, args: List[str]) -> object:
     env = project_code.without_credentials(os.environ)
     paths = [str(ctx.root / p) for p in (ctx.config.python_path or ["."])] + [str(Path(__file__).resolve().parents[4])]
     env["PYTHONPATH"] = os.pathsep.join(paths + [env.get("PYTHONPATH", "")])
-    print("esoi check: running the entry examples of every solution in a child process (S37); this takes a while on a large project, and the answer is kept until the code or the specifications change", file=sys.stderr, flush=True)
+    print("Running the entry examples of every solution in a child process (S37); this takes a while on a large project, and the answer is kept until the code or the specifications change", file=sys.stderr, flush=True)
     done = subprocess.run([sys.executable, "-m", *args, "--json", str(ctx.root)], cwd=ctx.root, env=env, capture_output=True,
                           text=True, timeout=float(ctx.config.option("S37", "timeout", 600)))
     try:
@@ -475,7 +476,7 @@ def intent_flow_lines(r: Dict[str, object], waived) -> List[str]:
                        "(docs/how-to/start-from-the-flow.md)")
     rest = [e for e in unseen if callers.get(e.partition("->")[2]) and not waived(f"{r['intent']}:{e}")]
     if rest:
-        out.append(f"S50 {r['intent']}: {len(rest)} stated edge(s) are not called in the code yet: {', '.join(rest[:8])}"
+        out.append(f"S50 {r['intent']}: {amount(len(rest), 'stated edge')} not called in the code yet: {', '.join(rest[:8])}"
                    f"{' and more' if len(rest) > 8 else ''}; next: write the flow first (in code, function definitions and calls of solution functions), "
                    "then the implementations it reaches")
     return out

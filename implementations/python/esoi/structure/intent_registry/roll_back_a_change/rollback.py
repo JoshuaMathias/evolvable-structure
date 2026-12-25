@@ -9,13 +9,14 @@ from __future__ import annotations
 
 from typing import List, Optional, Tuple
 
+from esoi.terminal_text import amount, failure
 from esoi.structure.intent_registry import corrections, rowedit
 from esoi.structure.intent_registry.config import Config
 
 
 def git_help(config: Config, found, field: str) -> List[str]:
     path = (found.folder / found.name).resolve().relative_to(config.root.resolve())
-    return [f"no change to {found.ident}{('.' + field) if field else ''} is recorded by `esoi` (only a person's change over earlier text is); the only history is git. To read it (nothing is run here):",
+    return [f"No change to {found.ident}{('.' + field) if field else ''} is recorded by `esoi` (only a person's change over earlier text is); the only history is git. To read it (nothing is run here):",
             f"  git -C {config.root} log -p --follow -- {path}", f"  git -C {config.root} show REVISION:{path}",
             f"then put the earlier text back with `esoi specs set {found.ident} FIELD \"TEXT\" --by person`.",
             "The handler is a person with git access (the owner, or whoever keeps the repository): an AI reads the history with the commands above but does not rewrite it. "
@@ -42,15 +43,15 @@ def plan(config: Config, ident: str, field: str = "", why: str = "", apply: bool
         from esoi.structure.intent_registry.specs_edit import move as move_spec
         from esoi.structure.intent_registry.lifecycle.lifecycle import retire as retire_spec
         if last["field"] == "(added)":
-            lines = [f"{'archiving' if apply else 'would undo the add of'} {ident} (added to {last['after']} by `esoi specs add`): an add is undone by retiring the row, so its history stays"]
+            lines = [f"{'Archiving' if apply else 'Would undo the add of'} {ident} (added to {last['after']} by `esoi specs add`): an add is undone by retiring the row, so its history stays"]
             if apply:
                 if not why.strip():
                     return [], "a rollback records why: pass --why TEXT"
                 more, error = retire_spec(config, ident, why, "", by, True)
                 return lines + more, error
-            return lines + ["  add --apply and --why TEXT to retire it"], None
+            return lines + ["  Add --apply and --why TEXT to retire it"], None
         if last["field"] == "(moved)":
-            lines = [f"{'moved back' if apply else 'would move back'} {ident}: {last['after']} -> {last['before']}"]
+            lines = [f"{'Moved back' if apply else 'Would move back'} {ident}: {last['after']} -> {last['before']}"]
             more, error = move_spec(config, ident, last["before"], apply)
             return lines + more, error
         if last["field"] == "(retired)":
@@ -67,8 +68,8 @@ def plan(config: Config, ident: str, field: str = "", why: str = "", apply: bool
     if at == 0:
         return [f"{ident}.{fld} already holds the earliest recorded text; nothing further back"], None
     target = states[(at if at > 0 else len(states)) - 1]
-    lines = [f"{'rolled back' if apply else 'would roll back (add --apply and --why TEXT to write)'} {ident}.{fld} one step back ({len(states) - 1} change(s) are recorded for it):",
-             f"  now:     {now[:200]}", f"  back to: {target[:200]}"]
+    lines = [f"{'Rolled back' if apply else 'Would roll back (add --apply and --why TEXT to write)'} {ident}.{fld} one step back (recorded for it: {amount(len(states) - 1, 'change')}):",
+             f"  Now:     {now[:200]}", f"  Back to: {target[:200]}"]
     if not apply:
         return lines, None
     if not why.strip():
@@ -85,14 +86,14 @@ def plan(config: Config, ident: str, field: str = "", why: str = "", apply: bool
     if held is not None:
         knowledge.add(config, {"claim": f"rolled back {ident}.{fld} one step ({by}): {why.strip()} @ {corrections.datetime.datetime.now().isoformat(timespec='seconds')}",
                                "kind": "lesson", "source": f"{by}:{corrections.datetime.date.today().isoformat()}", "solution_ids": [held.intent_id]})
-        lines.append(f"  recorded why on {held.intent_id}, as done by {by}")
+        lines.append(f"  Recorded why on {held.intent_id}, as done by {by}")
     return lines, None
 
 
 def run_cli(config: Config, ident: str, field: str, why: str, apply: bool, say=print, by: str = "person", force: bool = False) -> int:
     lines, error = plan(config, ident, field, why, apply, by, force)
     if error:
-        say(f"esoi: {error}")
+        say(failure(f"{error}"))
         return 2
     for line in lines:
         say(line)

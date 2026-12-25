@@ -333,7 +333,7 @@ def test_intent_add_writes_a_bare_intent_folder_refuses_to_overwrite_and_dry_run
     found = config_module.load(tmp_path)
     cfg = found[0] if isinstance(found, tuple) else found
     out = []
-    assert add_intent.run_cli(cfg, "Garden", "I grow food.", "Zoe", None, False, say=out.append) == 0 and "would write" in out[0]
+    assert add_intent.run_cli(cfg, "Garden", "I grow food.", "Zoe", None, False, say=out.append) == 0 and "Would write" in out[0]
     assert not (tmp_path / "esoi" / "garden").exists()   # a dry run writes nothing
     assert add_intent.run_cli(cfg, "Garden", "I grow food.", "Zoe", None, True, say=out.append) == 0
     folder = tmp_path / "esoi" / "garden"
@@ -406,7 +406,7 @@ def test_intent_add_options_id_fallback_if_missing_under(tmp_path):
     assert add_intent.run_cli(cfg, "Life", "v", "", "other", True, say=out.append) == 2 and "neither inside the structure folder" in out[-1]
     out.clear()
     assert add_intent.run_cli(cfg, "Body", "v", "", None, True, say=out.append, given_id="body") == 0
-    assert add_intent.run_cli(cfg, "Body", "v", "", None, True, say=out.append, given_id="body", if_missing=True) == 0 and "kept" in out[-1]
+    assert add_intent.run_cli(cfg, "Body", "v", "", None, True, say=out.append, given_id="body", if_missing=True) == 0 and "Kept" in out[-1]
     assert add_intent.run_cli(cfg, "Body", "v", "", None, True, say=out.append, given_id="body") == 2
     assert add_intent.run_cli(cfg, "Lung", "v", "", "elsewhere", False, say=out.append) == 2   # not a folder of the project
 
@@ -426,7 +426,7 @@ def test_an_unplaced_subfolder_intent_is_advisory_with_its_fix_and_the_check_pri
     text = "\n".join(lines)
     assert "Body isn't connected to a solution yet. Run `esoi next body`" in text and "esoi specs set body implements" not in text   # a plain question, no command template
     assert not any(line.startswith("S28 body") for line in lines if not line.startswith("  "))   # tracked, not a failure
-    assert any(line.startswith("fix S1: a file is not listed under any component") for line in lines) or "S1 " not in text
+    assert any(line.startswith("Fix S1: a file is not listed under any component") for line in lines) or "S1 " not in text
     assert read_csv(tmp_path / "esoi" / "intent.csv")[0]["owner"] == "a;b"   # a list is stored as given
 
 
@@ -465,7 +465,7 @@ def test_place_is_a_dry_run_by_default_refuses_wrong_solutions_and_placed_intent
     assert place_intent.run_cli(cfg, "body", "nope", True, False, say=out.append) == 2 and "valid: keep-fit, eat-well" in out[-1]
     assert place_intent.run_cli(cfg, "my-life", "keep-fit", True, False, say=out.append) == 2 and "no parent" in out[-1]
     assert place_intent.run_cli(cfg, "ghost", "keep-fit", True, False, say=out.append) == 2
-    assert place_intent.run_cli(cfg, "body", "keep-fit", False, False, say=out.append) == 0 and "would change" in out[-1]
+    assert place_intent.run_cli(cfg, "body", "keep-fit", False, False, say=out.append) == 0 and "Would change" in out[-1]
     assert read_csv(tmp_path / "esoi" / "body" / "intent.csv")[0]["implements"] == ""   # a dry run writes nothing
     assert place_intent.run_cli(cfg, "body", "keep-fit", True, False, say=out.append) == 0
     assert read_csv(tmp_path / "esoi" / "body" / "intent.csv")[0]["implements"] == "keep-fit"
@@ -496,11 +496,11 @@ def test_prompt_routing_specs_add_and_move_owners_and_the_bare_init(tmp_path):
     add_intent.run_cli(cfg, "", "", "", None, True, say=lambda t: None, unplaced=True) if False else None
     # specs add and move: dry run first, refusals for unknown ids
     lines, error = specs_edit.add(cfg, "my-life", "problem", "Weeds take over the beds", "person", False)
-    assert error is None and "would add" in lines[0] and not read_csv(tmp_path / "esoi" / "problems.csv")
+    assert error is None and "Would add" in lines[0] and not read_csv(tmp_path / "esoi" / "problems.csv")
     specs_edit.add(cfg, "my-life", "problem", "Weeds take over the beds", "person", True)
     assert read_csv(tmp_path / "esoi" / "problems.csv")[0]["problem_id"] == "prob-weeds-take-over-the-beds"
     assert specs_edit.add(cfg, "nope", "problem", "x", "person", True)[1] and specs_edit.move(cfg, "prob-weeds-take-over-the-beds", "nope", True)[1]
-    assert "would move" in specs_edit.move(cfg, "prob-weeds-take-over-the-beds", "garden", False)[0][0]
+    assert "Would move" in specs_edit.move(cfg, "prob-weeds-take-over-the-beds", "garden", False)[0][0]
     specs_edit.move(cfg, "prob-weeds-take-over-the-beds", "garden", True)
     assert read_csv(tmp_path / "esoi" / "garden" / "problems.csv")[0]["problem_id"] == "prob-weeds-take-over-the-beds" and not read_csv(tmp_path / "esoi" / "problems.csv")
     # existing material attached to an intent, and read back
@@ -563,7 +563,7 @@ def test_the_integrated_self_is_one_top_intent_with_area_solutions_and_placed_ar
     found = config_module.load(tmp_path)
     cfg = found[0] if isinstance(found, tuple) else found
     out = []
-    assert integrated_self.design(cfg, "My integrated self", "I live as one whole person.", None, "owner", False, say=out.append, seed=True) == 0 and "would write" in out[0]
+    assert integrated_self.design(cfg, "My integrated self", "I live as one whole person.", None, "owner", False, say=out.append, seed=True) == 0 and "Would write" in out[0]
     assert not (tmp_path / "esoi" / "intent.csv").exists()   # a dry run writes nothing
     assert integrated_self.design(cfg, "My integrated self", "I live as one whole person.", "Body;Work=I do work I value", "owner", True, say=out.append) == 0
     rows = {i.intent_id: i for i in intents.discover(cfg)}
@@ -593,7 +593,7 @@ def test_the_default_finder_the_metric_writer_and_the_loop_complete_act(tmp_path
     specs_edit.add(cfg, "garden", "solution", "Mulch the beds", "person", True)
     assert specs_edit.add(cfg, "garden", "metric", "Share of clear beds", "person", True)[1].startswith("a metric measures a solution")   # --solution is required
     lines, error = specs_edit.add(cfg, "garden", "metric", "Share of clear beds", "person", False, solution="mulch-the-beds")
-    assert error is None and "would add" in lines[0] and not (tmp_path / "evaluation").exists()   # a dry run writes nothing
+    assert error is None and "Would add" in lines[0] and not (tmp_path / "evaluation").exists()   # a dry run writes nothing
     row = next(r for r in __import__("esoi.structure.intent_registry.registry", fromlist=["load"]).load(cfg).every_solution() if r["solution_id"] == "mulch-the-beds")
     act = specify_acts.form_metric_act(cfg, None, row)
     assert act["kind"] == "form-metric" and act["dry_run"].endswith("--solution mulch-the-beds") and "formula" in act["fills_next"]
@@ -644,7 +644,7 @@ def test_the_condition_evaluator_the_flow_runner_with_its_limit_and_budget_failu
     for text in ("Gardeners", "Everyone who gardens"):
         rowedit.write_changes(cfg, rowedit.locate(cfg, "prob-weeds-take-over-the-beds"), {"who_has_it": text}, "person")
     lines, error = rollback.plan(cfg, "prob-weeds-take-over-the-beds", "", "", False)
-    assert error is None and "back to: Gardeners" in "\n".join(lines)
+    assert error is None and "Back to: Gardeners" in "\n".join(lines)
     assert rollback.plan(cfg, "prob-weeds-take-over-the-beds", "", "", True)[1].startswith("a rollback records why")
     rollback.plan(cfg, "prob-weeds-take-over-the-beds", "", "it was wrong", True)
     assert read_csv(tmp_path / "esoi" / "problems.csv")[0]["who_has_it"] == "Gardeners"

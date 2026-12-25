@@ -69,6 +69,7 @@ from statistics import NormalDist
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence, Tuple
 
+from esoi.terminal_text import amount
 from esoi.optimization.leaderboard.stats import CONFIDENCE
 from esoi.optimization.leaderboard.screen_quality_scale import SCREEN_QUALITY_SPEC
 from esoi.optimization.leaderboard.structure_fit_scale import STRUCTURE_FIT_SPEC
@@ -676,7 +677,7 @@ def parse(spec: str, root: Optional[Path] = None) -> Scale:
         if not questions or questions[0][0] in ("cases", "case kinds"):
             raise ScaleError("areas: names the scale's questions, so the scale needs `questions: <question> = <weight>, ...` (not cases or case kinds)")
         if len(areas) != len(questions):
-            raise ScaleError(f"areas: names {len(areas)} area(s) for {len(questions)} question(s): one per question, in the questions' order")
+            raise ScaleError(f"areas: names {amount(len(areas), 'area')} for {amount(len(questions), 'question')}: one per question, in the questions' order")
         if len(set(areas)) != len(areas):
             raise ScaleError("areas: names an area twice")
     area_levels, area_phrases = area_levels_of(areas, [v for v, _ in ordered], own_levels)
@@ -813,7 +814,7 @@ def approach_forecast(given: Sequence[Answer], successes: int = 0, trials: int =
     spread = NormalDist().inv_cdf(1 - (1 - CONFIDENCE) / 2) * math.sqrt(mean * (1 - mean) / (a + b + 1))
     return {"number": number, "level": scale.level_at(number), "prior": prior, "probability": round(mean, 4),
             "interval": (round(max(0.0, mean - spread), 4), round(min(1.0, mean + spread), 4)),
-            "basis": "stated prior" if not trials else f"stated prior updated on {trials} recorded outcome(s)"}
+            "basis": "stated prior" if not trials else f"stated prior updated on {amount(trials, 'recorded outcome')}"}
 
 
 def problem(spec: str, root: Optional[Path] = None) -> str:
@@ -948,11 +949,11 @@ def passes(scale: Scale, given: Sequence[Answer]) -> Tuple[bool, str]:
         return False, "the scale states no `pass:` level, so only the owner's explicit choice passes"
     unjudged = [a.question for a in given if not a.scored]
     if unjudged:
-        return False, f"it cannot judge {len(unjudged)} question(s) yet (n/a), and a rating that does not judge every question does not pass"
+        return False, f"it cannot judge {amount(len(unjudged), 'question')} yet (n/a), and a rating that does not judge every question does not pass"
     if scale.floor_level is not None:
         low = [a.question for a in given if scale.position(a.level) < scale.position(scale.floor_level) - 1e-9]
         if low:
-            return False, f"{len(low)} answer(s) fall below the floor, level {scale.floor_level:g} ({scale.meaning(scale.floor_level)})"
+            return False, f"{amount(len(low), 'answer')} below the floor, level {scale.floor_level:g} ({scale.meaning(scale.floor_level)})"
     if score(scale, given) + 1e-9 >= scale.position(scale.pass_level):
         return True, ""
     return False, f"on balance it is below level {scale.pass_level:g} ({scale.meaning(scale.pass_level)})"

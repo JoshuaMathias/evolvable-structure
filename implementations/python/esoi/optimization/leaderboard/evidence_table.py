@@ -20,6 +20,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable, Dict, List, Optional
 
+from esoi.terminal_text import failure
 from esoi.optimization.when_metrics_are_run.public_evidence import evidence_grading, evidence_records, grading_table
 from esoi.optimization.leaderboard import stats, arm_kinds, arm_selection, held_out_parts, ranking, results_log, rival_decisions, rival_pairing, switching_policy
 from esoi.structure.intent_registry.config import Config
@@ -263,7 +264,7 @@ def run_cli(config: Config, file: str = "", begin: str = BEGIN, end: str = END, 
     try:
         write_between(target, begin, end, block)
     except (OSError, ValueError) as exc:
-        say(f"esoi: {exc}")
+        say(failure(f"{exc}"))
         return 1
-    say(f"wrote the evidence table into {file}")
+    say(f"Wrote the evidence table into {file}")
     return 0

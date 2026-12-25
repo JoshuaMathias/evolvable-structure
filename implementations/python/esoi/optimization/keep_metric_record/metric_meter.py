@@ -48,7 +48,7 @@ from esoi.optimization.keep_metric_record.spec_slice import SpecSlice
 
 log = logging.getLogger("esoi.optimization.keep_metric_record.metric_meter")
 
-BALANCED_LINE = re.compile(r"balanced score\s+([0-9]*\.?[0-9]+)")
+BALANCED_LINE = re.compile(r"[Bb]alanced score\s+([0-9]*\.?[0-9]+)")
 PASSED_LINE = re.compile(r":\s*(\d+)/(\d+) passed")
 # A variable that looks like a credential never reaches an arm, whatever the repository's own scrub lists.
 SECRETISH = re.compile(r"API_KEY|TOKEN|SECRET|PASSWORD|CREDENTIAL", re.IGNORECASE)

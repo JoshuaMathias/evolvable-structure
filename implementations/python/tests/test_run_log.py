@@ -78,7 +78,7 @@ def test_the_plain_command_takes_the_failing_case_first_and_a_recorded_whole_run
     cfg, score = make(tmp_path, "rl_failed")
     run(cfg, score, "rl_failed")   # stops at C2
     _, rows, lines = run(cfg, score, "rl_failed")   # a plain run takes the failing case first, and says why
-    assert [r["id"] for r in rows] == ["C2"] and any("next: C2, because it has never passed" in line for line in lines)
+    assert [r["id"] for r in rows] == ["C2"] and any("Next: C2, because it has never passed" in line for line in lines)
     with pytest.raises(run_errors.RunError, match="not run on the whole set.*C2.*--failed"):
         run(cfg, score, "rl_failed", "--record")
     with pytest.raises(run_errors.RunError, match="drop --only"):
@@ -115,7 +115,7 @@ def test_a_later_stage_reuses_cases_run_for_the_same_code_and_reruns_them_after_
     assert first["model_calls"] == 1
     second, rows, lines = run(cfg, score, "rl_reuse", "--record")
     assert len(rows) == 3 and second["model_calls"] == 3   # the spend of the reused case is counted once, in its own row
-    assert sum("reused" in line for line in lines) == 1 and "reused 1 case(s)" in second["details"]
+    assert sum("reused" in line for line in lines) == 1 and "reused 1 case" in second["details"]
     again, _, lines = run(cfg, score, "rl_reuse", "--fresh", "--force", "checking --fresh")
     assert not any("reused" in line for line in lines)
     version[0] = "def5678"

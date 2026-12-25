@@ -5,6 +5,7 @@ import importlib
 from dataclasses import dataclass
 from typing import Callable, Dict, List, Optional, Tuple
 
+from esoi.terminal_text import amount
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import stale_reasons
 from esoi.optimization.measurement_harness.case_loading import sample_args
 from esoi.optimization.measurement_harness.component_folder import prepare_path
@@ -143,10 +144,10 @@ def run_arm(arm: StaleArm, why: str, policy: RerunPolicy, say: Callable[[str], N
 def say_left_over(left: List[str], skipped: List[str], say: Callable[[str], None]) -> None:
     """The closing lines: how many rows were not re-run and why, and how to run the paid arms that were skipped."""
     if left:
-        say(f"{len(left)} row(s) not re-run: a changed file only informs; improve the implementation first, and measure when a decision "
+        say(f"{amount(len(left), 'row')} not re-run: a changed file only informs; improve the implementation first, and measure when a decision "
             "depends on the result (`esoi run --stale --for-decision`, `--include COMPONENT/IMPL`, or `--all` for every stale arm)")
     if skipped:
-        say(f"skipped {len(skipped)} paid arm(s); stage and budget them first (see the metric run policy), then run each with "
+        say(f"Skipped {amount(len(skipped), 'paid arm')}; stage and budget them first (see the metric run policy), then run each with "
             "`esoi run <component> --impl <name> --max-calls N --record`, or "
             f"`esoi run --stale --include {' --include '.join(skipped)}`")
 

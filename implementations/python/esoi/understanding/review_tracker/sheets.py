@@ -88,7 +88,7 @@ def assign_blank_ids(csv_rows: List[Row], sheet_rows: List[Row], prefix: str, ke
         if not r.get(key, "").strip():
             r[key] = next_id(prefix, all_ids)
             all_ids.append(r[key])
-            log.append(f"  new id {r[key]} assigned to a sheet row")
+            log.append(f"  New id {r[key]} assigned to a sheet row")
     return log
 
 
@@ -247,7 +247,7 @@ def settings(config: Config) -> Tuple[str, str]:
     sheet_id = os.environ.get(table.get("sheet_id_env", "ESOI_SHEET_ID")) or table.get("sheet_id", "")
     credentials = os.environ.get(table.get("credentials_env", "ESOI_SHEETS_CREDENTIALS")) or table.get("credentials", "")
     if not sheet_id or not credentials:
-        raise SystemExit("sheet-sync needs a sheet id and a credentials file: set "
+        raise SystemExit("`esoi sheet-sync` needs a sheet id and a credentials file: set "
                          f"{table.get('sheet_id_env', 'ESOI_SHEET_ID')} and {table.get('credentials_env', 'ESOI_SHEETS_CREDENTIALS')}")
     return sheet_id, str(Path(credentials).expanduser())
 
@@ -269,7 +269,7 @@ def chosen_side(mode: str, csv_side: tuple, sheet_side: tuple, base: Dict[str, s
     if mode == "push":
         return csv_side[0], csv_side[1], ["  CSV overwrites sheet"]
     if mode == "pull":
-        return sheet_side[0], sheet_side[1], ["  sheet overwrites CSV"]
+        return sheet_side[0], sheet_side[1], ["  Sheet overwrites CSV"]
     return merge(csv_side[0], csv_side[1], sheet_side[0], sheet_side[1], base, prefix, key)
 
 
@@ -298,7 +298,7 @@ def sync_tab(title: str, spec: tuple, sync: Sync) -> Optional[List[str]]:
     keys = [r[key] for r in rows]
     dup = sorted({k for k in keys if keys.count(k) > 1})
     if dup:
-        raise SystemExit(f"duplicate ids in {title}: {dup}; fix them before syncing")
+        raise SystemExit(f"Duplicate ids in {title}: {dup}; fix them before syncing")
     if not dry_run and header:
         write_table(path, header, rows)
         api.write(title, header, rows)
@@ -319,11 +319,11 @@ def run_sync(config: Config, api, mode: str, dry_run: bool = False, say: Callabl
         if header is not None:
             headers[title] = header
     if dry_run:
-        say("dry run: nothing written")
+        say("Dry run: nothing written")
         return 0
     api.format([t for t, h in headers.items() if h], headers)
     state_path.write_text(json.dumps(state, indent=1, sort_keys=True) + "\n", encoding="utf-8")
-    say("done")
+    say("Done")
     return 0 if run_check(config, api, say) else 1
 
 
@@ -335,9 +335,9 @@ def run_check(config: Config, api, say: Callable[[str], None] = print) -> bool:
         _, csv_rows = read_table(path)
         _, sheet_rows = api.read(title)
         same = [r[key] for r in csv_rows] == [r.get(key) for r in sheet_rows]
-        say(f"check [{title}]: csv={len(csv_rows)} sheet={len(sheet_rows)} ids_match={same}")
+        say(f"Check [{title}]: csv={len(csv_rows)} sheet={len(sheet_rows)} ids_match={same}")
         ok &= same
-    say("check: " + ("OK" if ok else "MISMATCH"))
+    say("Check: " + ("OK" if ok else "MISMATCH"))
     return ok
 
 

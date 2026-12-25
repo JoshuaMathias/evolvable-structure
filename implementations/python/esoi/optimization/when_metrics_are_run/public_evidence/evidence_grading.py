@@ -41,6 +41,7 @@ import statistics
 from dataclasses import dataclass
 from typing import Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 
+from esoi.terminal_text import amount
 from esoi.runtime.implementation_selection.declare import implementation, solution
 from esoi.optimization.when_metrics_are_run.public_evidence.evidence_records import Evidence, FLAGS, LETTERS, norm
 from esoi.optimization.when_metrics_are_run.public_evidence.grading_table import Params, UNIT_FAMILY, params_for
@@ -132,7 +133,7 @@ class Estimate:
         """One readable line: the number, the grade, the flags and whether a run of ours is needed."""
         on = f" on {self.comparator}" if self.comparator else ""
         flags = f"; flags: {', '.join(self.flags)}" if self.flags else ""
-        more = f"; {len(self.rows)} source row(s)" if len(self.rows) > 1 else ""
+        more = f"; {amount(len(self.rows), 'source row')}" if len(self.rows) > 1 else ""
         run = "; needs an own run" if self.needs_own_run else ""
         return f"{self.dimension} {self.measure}{on}: {self.value:g} {self.unit} ({self.better} is better), grade {self.grade}{flags}{more}{run}"
 

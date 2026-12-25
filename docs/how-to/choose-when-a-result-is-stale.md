@@ -68,7 +68,7 @@ the slice rows were derived). Whether one is a to do depends on the situation:
 |---|---|
 | The result's metric (or the project's `[expiration] default`) declares an expiration and it has passed | a to do (`S20 ...: its metric declares an expiration of N days ...`), even when the code is unchanged |
 | A decision or release depends on the results and you say so with `esoi check --for-decision` | a to do for each stale selected result, naming the re-run command |
-| Anything else (the default: expiration is never) | one line outside the to-do count, such as `info: 21 recorded result(s) describe older code; esoi run --stale --plan lists them` |
+| Anything else (the default: expiration is never) | one line outside the to-do count, such as `Info: 21 recorded results of older code; esoi run --stale --plan lists them` |
 
 `esoi check --findings` and `--strict` list every stale result in full under that line, each with its reason and the next action
 (`esoi run <component> --impl <arm> --record` when a decision depends on it). So editing a case file

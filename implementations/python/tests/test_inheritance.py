@@ -68,7 +68,7 @@ def test_an_ordinary_solution_may_be_called_evolve(add):
     assert calls(built["sell:shop"]) == ["evolve-our-pricing"] and rows["sell"]["applies"] == "@esoi/evolve-code"
     lines = []
     move_approaches.run_cli(cfg, False, lines.append)
-    assert "no solution names an approach" in lines[0]
+    assert "No solution names an approach" in lines[0]
 
 
 def test_an_approach_is_one_by_what_it_specializes_whatever_its_id(add):
@@ -199,7 +199,7 @@ def test_an_older_project_works_with_a_hint_and_one_command_moves_its_approaches
     assert {t.solution_id for t in evolvability.traces(cfg, loaded) if t.reached} == reached - {"bake"}
     lines.clear()
     move_approaches.run_cli(cfg, True, lines.append)
-    assert "no solution names an approach" in lines[0]
+    assert "No solution names an approach" in lines[0]
 
 
 def test_inherited_is_valid_data():

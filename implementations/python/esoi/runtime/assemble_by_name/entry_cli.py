@@ -15,13 +15,13 @@ def parser() -> argparse.ArgumentParser:
     """The argument parser of the one-line check."""
     ap = argparse.ArgumentParser(prog="esoi.runtime.assemble_by_name.entry_cli", description="One line for any solution or intent: check that each runs.")
     ap.add_argument("root", nargs="?", default=".")
-    ap.add_argument("--readme", action="store_true", help="run the README's first example that calls <package>.run (rule S37)")
-    ap.add_argument("--installed", action="store_true", help="with --readme: build the wheel, install it in a temporary venv, run it there")
-    ap.add_argument("--readme-block", default="", help="run the doctest block in this file (used by the installed stage)")
+    ap.add_argument("--readme", action="store_true", help="Run the README's first example that calls <package>.run (rule S37)")
+    ap.add_argument("--installed", action="store_true", help="With --readme: build the wheel, install it in a temporary venv, run it there")
+    ap.add_argument("--readme-block", default="", help="Run the doctest block in this file (used by the installed stage)")
     ap.add_argument("--json", action="store_true")
-    ap.add_argument("--workers", type=int, default=None, help="worker processes (default: ESOI_ENTRY_WORKERS, else min(4, cpu count)); 1 is one process")
-    ap.add_argument("--only", default="", help="check only these ids (comma separated); used by the workers")
-    ap.add_argument("--gate", action="store_true", help="exit 1 unless every id answers (ok, pending-key, pending-install or pending-network)")
+    ap.add_argument("--workers", type=int, default=None, help="Worker processes (default: ESOI_ENTRY_WORKERS, else min(4, cpu count)); 1 is one process")
+    ap.add_argument("--only", default="", help="Check only these ids (comma separated); used by the workers")
+    ap.add_argument("--gate", action="store_true", help="Exit 1 unless every id answers (ok, pending-key, pending-install or pending-network)")
     return ap
 
 
@@ -31,7 +31,7 @@ def print_rows(rows: list) -> None:
         print(f"{r['outcome']:16s} {r['level']:8s} {r['id']} ({r['kind'] or 'no kind'}): {r['detail']}")
     answering = sum(r["outcome"] in ANSWERING for r in rows)
     counts = ", ".join(f"{o} {sum(r['outcome'] == o for r in rows)}" for o in OUTCOMES if any(r["outcome"] == o for r in rows))
-    print(f"summary: {answering} of {len(rows)} ids answer ({counts}); share {round(answering / (len(rows) or 1), 3)}")
+    print(f"Summary: {answering} of {len(rows)} ids answer ({counts}); share {round(answering / (len(rows) or 1), 3)}")
 
 
 def readme_main(args: argparse.Namespace, root: Path) -> int:

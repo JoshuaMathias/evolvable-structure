@@ -240,7 +240,7 @@ def test_running_experiments_are_ordered_and_shown_first_on_the_intent_page(toy)
 
 def test_two_running_experiments_of_an_intent_sharing_a_priority_are_advised(toy):
     write_experiments(toy, [experiment(experiment_id="x-a", priority="1"), experiment(experiment_id="x-b", priority="1", name="Other")])
-    assert any("shares priority 1 with running experiment(s) x-b" in line for line in advice_of(toy))
+    assert any("shares priority 1 with running experiment x-b" in line for line in advice_of(toy))
     write_experiments(toy, [experiment(experiment_id="x-a", priority="0")])
     assert any("priority is a whole number from 1" in line for line in advice_of(toy))
 

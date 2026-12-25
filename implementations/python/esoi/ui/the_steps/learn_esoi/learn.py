@@ -94,7 +94,7 @@ def learn(config: Config, topic: str, person: str, explain: bool = False, known:
     if known:
         if not interactions.resolved(person):
             return [], "recording what a person knows needs the person key the caller supplies (--person KEY)"
-        lines = [f"{'recorded' if apply else 'would record (add --apply)'}: {person} knows {topic}, so it is not explained again"]
+        lines = [f"{'Recorded' if apply else 'Would record (add --apply)'}: {person} knows {topic}, so it is not explained again"]
         if apply:
             record.setdefault("knows", []).append(topic)
             record["revision"] = record.get("revision", 0) + 1

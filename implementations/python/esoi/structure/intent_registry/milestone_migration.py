@@ -21,6 +21,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable, Dict, List, Optional, Sequence, Tuple
 
+from esoi.terminal_text import amount
 from esoi.structure.intent_registry import fields, milestones
 from esoi.structure.intent_registry.milestones import MetricRef, Milestone
 from esoi.structure.intent_registry.tables import ids, read_csv, read_header, write_csv
@@ -162,9 +163,9 @@ class Report:
     unparsed: List[str] = field(default_factory=list)
 
     def summary(self) -> str:
-        return (f"{self.cells} prose milestones cell(s): {self.converted} convertible, {len(self.unparsed)} it could not parse, {self.already} already structured; "
+        return (f"{amount(self.cells, 'prose milestones cell')}: {self.converted} convertible, {len(self.unparsed)} it could not parse, {self.already} already structured; "
                 f"{self.statements} milestones in the convertible cells, {self.met} met, {self.with_metric} with a metric found ({self.with_tier} with a tier), "
-                f"{self.translated_fully} cell(s) with nothing left untranslated")
+                f"{amount(self.translated_fully, 'cell')} with nothing left untranslated")
 
 
 def migrate_file(path: Path, metrics: Sequence[Dict[str, str]], apply: bool, report: Report, tiers_of: Optional[Lookup] = None, stage_tier: Optional[Stages] = None) -> bool:
@@ -215,10 +216,10 @@ def migrate_tree(config, apply: bool = False, say: Callable[[str], None] = print
         if path.is_file():
             migrate_file(path, loaded.metrics, apply, report, tiers_of, stage_tier)
     for line in report.lines:
-        say(f"partly translated: {line}")
+        say(f"Partly translated: {line}")
     for line in report.unparsed:
-        say(f"not parsed: {line}")
-    say(f"esoi milestones migrate: {report.summary()}" + ("" if apply else " (dry run; pass --apply to write)"))
+        say(f"Not parsed: {line}")
+    say(f"{report.summary()}" + ("" if apply else " (dry run; pass --apply to write)"))
     return report
 
 

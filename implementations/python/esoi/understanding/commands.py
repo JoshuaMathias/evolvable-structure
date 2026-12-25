@@ -6,6 +6,7 @@ import shlex
 import sys
 from pathlib import Path
 
+from esoi.terminal_text import amount, failure, sentence
 from esoi import command_table
 
 
@@ -23,7 +24,7 @@ def run_init(config, args: argparse.Namespace) -> int:
     if str(args.dir) == "." and named:   # `esoi --config DIR init`: DIR is the folder to write into (never its parent)
         target = Path(named)
         if not target.is_dir():
-            print(f"{named} is not a folder that exists. Create it first (`mkdir`), or name it as `esoi init DIR`.", file=sys.stderr)
+            print(failure(f"{named} is not a folder that exists. Create it first (`mkdir`), or name it as `esoi init DIR`."), file=sys.stderr)
             return 2
     root = target.resolve()
     if (held := project_file(target)) and not args.force:   # as `git init` does: a second one is no mistake, and changes nothing
@@ -58,7 +59,7 @@ def run_skill(config, args: argparse.Namespace) -> int:
         from esoi.understanding.readable_specs import field_examples
         source = args.source or os.environ.get("ESOI_SKILL_SOURCE")
         if not source:
-            print("esoi skill refresh-examples: pass --source (else set $ESOI_SKILL_SOURCE)", file=sys.stderr)
+            print(failure("Pass --source (else set $ESOI_SKILL_SOURCE)"), file=sys.stderr)
             return 2
         field_examples.refresh_skill_source(config, P(source).expanduser())
         return 0
@@ -68,7 +69,7 @@ def run_skill(config, args: argparse.Namespace) -> int:
 def run_docs(config, args: argparse.Namespace) -> int:
     from esoi.standards.the_standard.interface import run_cli
     if args.action == "wiki" and not args.out:
-        print("esoi docs wiki: pass --out DIR", file=sys.stderr)
+        print(failure("Pass --out DIR"), file=sys.stderr)
         return 2
     return run_cli(args, Path(args.root).resolve())
 
@@ -91,7 +92,7 @@ def run_tracker(config, args: argparse.Namespace) -> int:
         tracker_write(config, loaded)
         return 0
     bad = tracker_stale(config, loaded)
-    print("tracker out of date: " + ", ".join(bad) if bad else "tracker ok")
+    print("Tracker out of date: " + ", ".join(bad) if bad else "Tracker: ok")
     return 1 if bad else 0
 
 
@@ -116,7 +117,7 @@ def spec_index_action(args: argparse.Namespace, index) -> int:
     text = json.dumps(index, indent=1, sort_keys=True) + "\n"
     if args.out:
         Path(args.out).write_text(text, encoding="utf-8")
-        print(f"wrote {args.out} ({index['n']} entries, digest {index['digest']})")
+        print(f"Wrote {args.out} ({index['n']} entries, digest {index['digest']})")
     else:
         print(text, end="")
     return 0
@@ -146,13 +147,13 @@ def spec_related_action(args: argparse.Namespace, index, config) -> int:
     try:
         hits = spec_index.related(index, args.target, args.depth, max(args.k, 1))
     except KeyError:
-        print(f"esoi: no specification {args.target!r} in {config.root} (a project's own specifications are read with --config <its folder>){did_you_mean(index, args.target)}", file=sys.stderr)
+        print(failure(f"No specification {args.target!r} in {config.root} (a project's own specifications are read with --config <its folder>){did_you_mean(index, args.target)}"), file=sys.stderr)
         return 1
     by_id = {e["id"]: e for e in index["entries"]}
     print("\n".join(f"{spec_index.line(by_id[h['id']])}  (step {h['depth']} via {h['via']})" for h in hits))
     acts = sorted(a for a, sid in ACT_ALIASES.items() if sid == args.target and a not in ("advance", "advance-a-solution", "entry", "recover"))
     if acts:   # the acts `esoi next` returns that this specification carries out
-        print(f"acts of {args.target} that `esoi next` returns: {', '.join(acts)} (`esoi next SOLUTION_ID` names the one that applies and its exact command)")
+        print(f"Acts of {args.target} that `esoi next` returns: {', '.join(acts)} (`esoi next SOLUTION_ID` names the one that applies and its exact command)")
         for act in acts:
             if act in ACT_COMMANDS:
                 print(f"  {act}: `{ACT_COMMANDS[act]}`")
@@ -169,7 +170,7 @@ def spec_show_action(config, args: argparse.Namespace, index) -> int:
             target = ACT_ALIASES[target]
         print(spec_index.show(config, index, target, args.tier))
     except KeyError:
-        print(f"esoi: no specification {args.target!r} in {config.root} (a project's own specifications are read with --config <its folder>){did_you_mean(index, args.target)}", file=sys.stderr)
+        print(failure(f"No specification {args.target!r} in {config.root} (a project's own specifications are read with --config <its folder>){did_you_mean(index, args.target)}"), file=sys.stderr)
         return 1
     return 0
 
@@ -179,13 +180,13 @@ def spec_prompt_action(config, args: argparse.Namespace) -> int:
     import json
     from esoi.understanding.solution_consideration import solution_prompt
     if not args.target:
-        print("esoi: spec prompt needs a solution id", file=sys.stderr)
+        print(failure("`esoi spec prompt` needs a solution id"), file=sys.stderr)
         return 2
     network = solution_prompt.load(config, args.with_specs or (), stale=not args.no_stale)
     try:
         made = solution_prompt.prompt(network, args.target, args.task, solution_prompt.budget_of(config, args.budget), knowledge=args.knowledge)
     except KeyError:
-        print(f"esoi: no solution {args.target!r} in {config.root} (a prompt is for a solution; `esoi spec show {args.target}` says what it is, if anything; a project's own are read with --config <its folder>)", file=sys.stderr)
+        print(failure(f"No solution {args.target!r} in {config.root} (a prompt is for a solution; `esoi spec show {args.target}` says what it is, if anything; a project's own are read with --config <its folder>)"), file=sys.stderr)
         return 1
     print(json.dumps(made, indent=1) if args.json else made["text"])
     return 0
@@ -206,12 +207,12 @@ def run_consider(config, args: argparse.Namespace) -> int:
     from esoi.understanding.solution_consideration import fan_out, solution_prompt
     from esoi.understanding.spec_search import spec_index
     if not args.text and not args.solution:
-        print("esoi: consider needs the text of a change, a candidate or a request, or --solution ID", file=sys.stderr)
+        print(failure("`esoi consider` needs the text of a change, a candidate or a request, or --solution ID"), file=sys.stderr)
         return 2
     network = solution_prompt.load(config, args.with_specs or (), stale=not args.no_stale)
     unknown = [s for s in args.solution or () if s not in network.solutions]
     if unknown:
-        print(f"esoi: no solution {', '.join(unknown)}", file=sys.stderr)
+        print(failure(f"No solution {', '.join(unknown)}"), file=sys.stderr)
         return 1
     index = spec_index.cached(config, Path(args.cache)) if args.cache else spec_index.build(config)
     print_consider(fan_out.consider(network, index, args.text, args.max, solution_prompt.budget_of(config, args.budget), args.arm,
@@ -225,7 +226,7 @@ def knowledge_cards(config, args: argparse.Namespace) -> int:
     from esoi.understanding.solution_consideration import knowledge, solution_prompt
     network = solution_prompt.load(config, stale=False)
     if args.solution not in network.solutions:
-        print(f"esoi: no solution {args.solution!r}", file=sys.stderr)
+        print(failure(f"No solution {args.solution!r}"), file=sys.stderr)
         return 1
     made = solution_prompt.prompt(network, args.solution, "", solution_prompt.budget_of(config, None))
     cards = [knowledge.stable_card(network, args.solution, made["text"])] + [knowledge.item_card(i) for i in made["knowledge"]]
@@ -241,29 +242,29 @@ def run_knowledge(config, args: argparse.Namespace) -> int:
     if args.action == "migrate":
         for line in knowledge.migrate(config, args.apply):
             print(line)
-        print("applied" if args.apply else "dry run: add --apply to write")
+        print("Applied" if args.apply else "Dry run: add --apply to write")
         return 0
     if args.action == "add":
         remark = knowledge.unchecked_evidence(args.kind, args.source)
         if not args.apply:   # a dry run, like every other command that writes a specification
             where = args.solution or args.intent
             word = args.kind or "knowledge"
-            print(f"would add {'an' if word[0] in 'aeiou' else 'a'} {word} item" + (f" on {where}" if where else "") + f": {args.claim!r} (source: {args.source or 'none'}); add --apply to write it")
+            print(f"Would add {'an' if word[0] in 'aeiou' else 'a'} {word} item" + (f" on {where}" if where else "") + f": {args.claim!r} (source: {args.source or 'none'}); add --apply to write it")
             if remark:
-                print(f"note: {remark}")
+                print(f"Note: {remark}")
             return 0
         try:
             found, created = knowledge.add(config, {"claim": args.claim, "kind": args.kind, "source": args.source,
                                                     "solution_ids": [args.solution or args.intent] if (args.solution or args.intent) else [], "expiration": args.expiration,
                                                     "perspective": args.perspective, "context": args.context})
         except ValueError as exc:
-            print(f"esoi: {exc}", file=sys.stderr)
+            print(failure(f"{exc}"), file=sys.stderr)
             return 2
-        print(f"{'added' if created else 'already held'} {found}")
+        print(f"{'Added' if created else 'Already held:'} {found}")
         if args.solution and (args.kind or "best guess").strip().lower() in knowledge.KINDS:
-            print(knowledge.link(config, args.solution, found) or f"listed under {args.solution}; its page (SPECS.md) shows it after `esoi check --write-docs`")
+            print(knowledge.link(config, args.solution, found) or f"Listed under {args.solution}; its page (SPECS.md) shows it after `esoi check --write-docs`")
         if remark:
-            print(f"note: {remark}")
+            print(f"Note: {remark}")
         return 0
     for item in knowledge.all_items(config):
         if not (args.solution or args.intent) or (args.solution or args.intent) in item["solution_ids"]:
@@ -284,7 +285,7 @@ def run_spec(config, args: argparse.Namespace) -> int:
     if args.action == "index":
         return spec_index_action(args, index)
     if not args.target:
-        print(f"esoi: spec {args.action} needs a {'specification id' if args.action == 'show' else 'use case text'}", file=sys.stderr)
+        print(failure(f"`esoi spec {args.action}` needs a {'specification id' if args.action == 'show' else 'use case text'}"), file=sys.stderr)
         return 2
     if args.action == "find":
         from esoi.understanding.find_applicable_solution import find_applicable
@@ -386,17 +387,17 @@ def run_find_unguarded(config, args: argparse.Namespace) -> int:
     if args.json:
         print(json.dumps({"finder": "adopted" if adopted else "lexical", "candidates": found, "act": nothing if poor else None, "otherwise": nothing, "poor_match": poor, "life_design": life_route if life else None}, indent=1))
         return 0
-    print(f"candidates for {args.text!r}, found by {how}:")
+    print(f"Candidates for {args.text!r}, found by {how}:")
     for c in found:
         print(f"  {c['likelihood']:.2f}  {c['id']}: {by_id[c['id']].get('title', '')}" + (f"  (handled by the act `{c['act']}`: `esoi next INTENT_OR_SOLUTION_ID` returns it" + (f"; the command: `{ACT_COMMANDS[c['act']]}`" if c["act"] in ACT_COMMANDS else " with its exact command") + ")" if c.get("act") else ""))
     if not found:
-        print("  none")
+        print("  None")
     if found and not poor:
-        print(f"to use one instead of writing it again: `esoi apply SOLUTION_ID --to {nothing['command'].split()[3]}` shows its question and its parameters")
+        print(f"To use one instead of writing it again: `esoi apply SOLUTION_ID --to {nothing['command'].split()[3]}` shows its question and its parameters")
     if life:
         print(f"This is about a life, its areas or its balance: that is Life Design (Specify an integrated self). Run: `{life_route}`")
     if poor:
-        print(("" if not found else f"the best match is below {POOR_MATCH:.2f}, so it is probably not what you want. ") + nothing["text"].rstrip(". ") +
+        print(("" if not found else f"The best match is below {POOR_MATCH:.2f}, so it is probably not what you want. ") + sentence(nothing["text"]).rstrip(". ") +
               f". Or: a new solution with code, `{nothing['new_solution_dry_run']}` (a dry run; add --apply), or a new intention, `{nothing['new_intention_dry_run']}` (a dry run; add --apply). "
               "Which fits is for you or a model to choose; ESOI reads no words.")
     return 0
@@ -410,17 +411,17 @@ def projects_init(projects, home, args: argparse.Namespace) -> int:
 
 def projects_add(projects, home, args: argparse.Namespace) -> int:
     if not args.target:
-        print("esoi: projects add needs a path or URL", file=sys.stderr)
+        print(failure("`esoi projects add` needs a path or URL"), file=sys.stderr)
         return 2
     try:
         row = projects.add(home, args.target, args.id, args.name, args.vision, args.kind, args.specifications,
                            args.start_here, args.relations, args.notes, args.replace)
     except ValueError as exc:
-        print(f"esoi: {exc}", file=sys.stderr)
+        print(failure(f"{exc}"), file=sys.stderr)
         return 2
-    print(f"added {row['project_id']} ({row['kind']}, {row['location']})")
+    print(f"Added {row['project_id']} ({row['kind']}, {row['location']})")
     if not projects.resolve([row])[0]["vision_statement"]:
-        print("note: no vision statement found in the project's top intent.csv; add one there (or with --vision --replace)")
+        print("Note: no vision statement found in the project's top intent.csv; add one there (or with --vision --replace)")
     return 0
 
 
@@ -434,19 +435,19 @@ def projects_check(projects, home, args: argparse.Namespace) -> int:
     bad = projects.check(home)
     for line in bad:
         print(line)
-    print("esoi projects: " + (f"{len(bad)} problem(s)" if bad else "ok"))
+    print("Projects: " + (amount(len(bad), 'problem') if bad else "ok"))
     return 1 if bad else 0
 
 
 def projects_index(projects, home, args: argparse.Namespace) -> int:
-    print(f"wrote {projects.index(home)}")
+    print(f"Wrote {projects.index(home)}")
     return 0
 
 
 def projects_where(projects, home, args: argparse.Namespace) -> int:
     found = projects.where(home, Path(args.target or "."))
     if found is None:
-        print("no listed project contains that path")
+        print("No listed project contains that path")
         return 1
     for line in projects.render_where(found):
         print(line)
@@ -472,97 +473,97 @@ init | needs_config=False | Start a project: esoi.toml and the folder esoi/, not
     --no-example | action=store_true hidden=True |
     --package | default= | The name of the project's Python package; with --example, the package to write (default: the folder's name)
     --force | action=store_true | Overwrite files that exist
-skill | | the public copy of the author's skill
+skill | | The public copy of the author's skill
     action | choices=sync,check,install,refresh-examples |
-    --source | default=None | sync, check, refresh-examples: the author's skill folder (else $ESOI_SKILL_SOURCE)
-    --denylist | default=None | check: a file of private terms (else $ESOI_SKILL_DENYLIST)
-    --project | default=None | install: a project folder; the skill goes in its .claude/skills
-    --dest | default=None | install: a skills folder of another agent
-    --from | dest=from_dir default=None | install: a skill folder to install instead of the bundled one
-    --force | action=store_true | install: replace a different skill already there
-readmes | | write the README of every intent folder from its specifications (at a glance, with the diagram and links)
-    --check | action=store_true | only report the READMEs that are out of date
-diagram | | draw each intent's solution diagram (Mermaid) from the solutions' outputs and the implementations' dependencies
-    --check | action=store_true | only report the diagrams that are out of date
-tracker | | the review tracker
+    --source | default=None | For sync, check, refresh-examples: the author's skill folder (else $ESOI_SKILL_SOURCE)
+    --denylist | default=None | For check: a file of private terms (else $ESOI_SKILL_DENYLIST)
+    --project | default=None | For install: a project folder; the skill goes in its .claude/skills
+    --dest | default=None | For install: a skills folder of another agent
+    --from | dest=from_dir default=None | For install: a skill folder to install instead of the bundled one
+    --force | action=store_true | For install: replace a different skill already there
+readmes | | Write the README of every intent folder from its specifications (at a glance, with the diagram and links)
+    --check | action=store_true | Only report the READMEs that are out of date
+diagram | | Draw each intent's solution diagram (Mermaid) from the solutions' outputs and the implementations' dependencies
+    --check | action=store_true | Only report the diagrams that are out of date
+tracker | | The review tracker
     action | choices=build,check |
-problem-context | | what real signals each intent's problems rest on, the order they support, and the gathered signals no problem explains (reads only; no model)
-    intent | nargs=? default= | one intent (default: every intent with problems)
-    --signals | default= | a CSV of gathered signals: when, source, text, and problem_ids or set_aside once decided
-    --json | action=store_true | the report as JSON
-sheet-sync | | sync the tracker with a Google Sheet
+problem-context | | What real signals each intent's problems rest on, the order they support, and the gathered signals no problem explains (reads only; no model)
+    intent | nargs=? default= | One intent (default: every intent with problems)
+    --signals | default= | A CSV of gathered signals: when, source, text, and problem_ids or set_aside once decided
+    --json | action=store_true | The report as JSON
+sheet-sync | | Sync the tracker with a Google Sheet
     mode | choices=sync,push,pull,check |
     --dry-run | action=store_true |
-remote | | keep one intent's specifications in step, both ways, with a remote copy people edit elsewhere (the adapter in [remote] of esoi.toml)
-    mode | choices=status,pull,push,sync | status: what differs and what each direction would do, writing nothing; pull: write the remote's changes here; push: send ours; sync: both
-    --intent | default= | the intent whose specifications are synced (default: the top intent)
-    --prefer | choices=remote,local default=remote | when a field changed on both sides, keep the remote's text (default, the person's) or ours; the other is printed and kept in a conflicts report
-    --delete | action=store_true | also delete a specification deleted on the other side (without it the run says what it would delete)
-    --dry-run | action=store_true | pull, push, sync: report what would be written and write nothing
-    --accept-matches | action=store_true | a first sync matched specifications by type and name: write after you have read the matches
-projects | needs_config=False | the local ESOI index: the projects ESOI is applied to on this machine
+remote | | Keep one intent's specifications in step, both ways, with a remote copy people edit elsewhere (the adapter in [remote] of esoi.toml)
+    mode | choices=status,pull,push,sync | For status: what differs and what each direction would do, writing nothing; pull: write the remote's changes here; push: send ours; sync: both
+    --intent | default= | The intent whose specifications are synced (default: the top intent)
+    --prefer | choices=remote,local default=remote | When a field changed on both sides, keep the remote's text (default, the person's) or ours; the other is printed and kept in a conflicts report
+    --delete | action=store_true | Also delete a specification deleted on the other side (without it the run says what it would delete)
+    --dry-run | action=store_true | For pull, push, sync: report what would be written and write nothing
+    --accept-matches | action=store_true | A first sync matched specifications by type and name: write after you have read the matches
+projects | needs_config=False | The local ESOI index: the projects ESOI is applied to on this machine
     action | choices=init,add,list,check,index,where |
-    target | nargs=? default=None | add: a local path or URL; where: a path (default: the current folder)
-    --id | default= | add: the project id (default: from the name)
+    target | nargs=? default=None | For add: a local path or URL; where: a path (default: the current folder)
+    --id | default= | For add: the project id (default: from the name)
     --name | default= |
-    --vision | default= | add: the vision statement (default: from the project's top intent)
+    --vision | default= | For add: the vision statement (default: from the project's top intent)
     --kind | default= choices=,repository,folder,file,board |
-    --specifications | default= | add: where its ESOI specifications are, relative to the location
-    --start-here | default= | add: the file to read first when applying ESOI there
-    --relations | default= | add: ';'-separated kind:project_id (uses, used-by, sub-intent-of, example-of, related)
+    --specifications | default= | For add: where its ESOI specifications are, relative to the location
+    --start-here | default= | For add: the file to read first when applying ESOI there
+    --relations | default= | For add: ';'-separated kind:project_id (uses, used-by, sub-intent-of, example-of, related)
     --notes | default= |
-    --replace | action=store_true | add: update a project that is already listed
-spec | | the specification index: a deterministic, non-AI map of the specifications
+    --replace | action=store_true | For add: update a project that is already listed
+spec | | The specification index: a deterministic, non-AI map of the specifications
     action | choices=index,find,show,related,intent,prompt |
-    target | nargs=? default= | find: the words of the use case or input; show, related, prompt: a specification id
-    -k | type=int default=8 | find: how many specifications to return
-    --expand | type=int default=0 | find: linked specifications to add per hit
-    --tier | type=int default=1 choices=0,1,2 | show: 0 one line, 1 plus summary and links, 2 the full specification
-    --out | default=None | index: write the JSON here instead of printing it
-    --depth | type=int default=1 | related: how many link steps to follow
-    --cache | default=None | read the index from this file when the specifications have not changed, else rebuild it there
-    --task | default= | prompt: the change, candidate or request the pass considers
-    --budget | type=int default=None | prompt: the size budget in characters (default: [consider] budget, else 24000)
-    --with | dest=with_specs action=append | prompt: a CSV of findings or candidates to join the prompt (repeatable; esoi.toml [[consider.records]] declares them for good)
-    --json | action=store_true | prompt: print the prompt with its sections, what was cut and its knowledge items, as JSON
-    --knowledge | default=candidates choices=candidates,ranked,none | prompt: candidates beside the text for your retrieval, ranked into the text, or none
-    --no-stale | action=store_true | prompt: skip the check of which results describe older code (faster)
-consider | | one generated prompt per solution a change, candidate or request concerns, and per parent level, as JSON
-    text | nargs=? default= | the change, candidate or request
-    --solution | action=append | name the solution instead of classifying the text (repeatable)
-    --max | type=int default=5 | how many relevant solutions to return before their parents
-    --arm | default= choices=,index_with_links,lexical_index | the Solution Relevance arm that classifies the text (default: the selected one)
-    --budget | type=int default=None | the size budget of each prompt in characters
-    --with | dest=with_specs action=append | a CSV of findings or candidates to join the prompts (repeatable)
-    --list | action=store_true | print one line per prompt instead of the JSON
-    --knowledge | default=candidates choices=candidates,ranked,none | knowledge items beside each prompt for your retrieval, ranked into it, or none
-    --no-stale | action=store_true | skip the check of which results describe older code (faster)
-    --cache | default=None | read the index from this file when the specifications have not changed, else rebuild it there
-find | | candidate solutions of this project for a job in its own words, best first; with none, the act that creates one
-    text | | the job, in its own words
-    -k | dest=k type=int default=5 | how many candidates at most
-    --json | action=store_true | the candidates and the act as data
-knowledge | | knowledge specifications: one row per piece of knowledge, linked to solutions (knowledge.csv beside problems.csv)
-    action | nargs=? default=list choices=list,add,migrate,cards | what to do (default: list)
-    --solution | default= | list: only this solution's; add: the solution it is known about, whose page then lists it; cards: the solution whose cards to export
-    --intent | default= | add: attach the item to an intent instead (what exists already for a project under way, before any solution exists); list: only this intent's
-    --claim | default= | add: what is known, in one sentence
-    --kind | default= | add: a chosen assumption, a best guess (the default), evidence, a theory, a perspective or a lesson
-    --source | default= | add: where it comes from, so another person can check it, written result:<component>/<arm>@<date>, url:<address> grade <A-D>, person:<who>, <date>: "<words>", or mistake:<id>
-    --perspective | default= | add: from whose perspective it holds (optional)
-    --context | default= | add: in what context (population, conditions, time) it holds (optional)
-    --expiration | default= | add: the date it must be re-confirmed by (YYYY-MM-DD)
-    --apply | action=store_true | migrate: write the rows and replace each Knowledge cell with its ids (a dry run without it)
-docs | needs_config=False | the four-category docs standard, and the wiki generated from it
+    target | nargs=? default= | For find: the words of the use case or input; show, related, prompt: a specification id
+    -k | type=int default=8 | For find: how many specifications to return
+    --expand | type=int default=0 | For find: linked specifications to add per hit
+    --tier | type=int default=1 choices=0,1,2 | For show: 0 one line, 1 plus summary and links, 2 the full specification
+    --out | default=None | For index: write the JSON here instead of printing it
+    --depth | type=int default=1 | For related: how many link steps to follow
+    --cache | default=None | Read the index from this file when the specifications have not changed, else rebuild it there
+    --task | default= | For prompt: the change, candidate or request the pass considers
+    --budget | type=int default=None | For prompt: the size budget in characters (default: [consider] budget, else 24000)
+    --with | dest=with_specs action=append | For prompt: a CSV of findings or candidates to join the prompt (repeatable; esoi.toml [[consider.records]] declares them for good)
+    --json | action=store_true | For prompt: print the prompt with its sections, what was cut and its knowledge items, as JSON
+    --knowledge | default=candidates choices=candidates,ranked,none | For prompt: candidates beside the text for your retrieval, ranked into the text, or none
+    --no-stale | action=store_true | For prompt: skip the check of which results describe older code (faster)
+consider | | One generated prompt per solution a change, candidate or request concerns, and per parent level, as JSON
+    text | nargs=? default= | The change, candidate or request
+    --solution | action=append | Name the solution instead of classifying the text (repeatable)
+    --max | type=int default=5 | How many relevant solutions to return before their parents
+    --arm | default= choices=,index_with_links,lexical_index | The Solution Relevance arm that classifies the text (default: the selected one)
+    --budget | type=int default=None | The size budget of each prompt in characters
+    --with | dest=with_specs action=append | A CSV of findings or candidates to join the prompts (repeatable)
+    --list | action=store_true | Print one line per prompt instead of the JSON
+    --knowledge | default=candidates choices=candidates,ranked,none | Knowledge items beside each prompt for your retrieval, ranked into it, or none
+    --no-stale | action=store_true | Skip the check of which results describe older code (faster)
+    --cache | default=None | Read the index from this file when the specifications have not changed, else rebuild it there
+find | | Candidate solutions of this project for a job in its own words, best first; with none, the act that creates one
+    text | | The job, in its own words
+    -k | dest=k type=int default=5 | How many candidates at most
+    --json | action=store_true | The candidates and the act as data
+knowledge | | Knowledge specifications: one row per piece of knowledge, linked to solutions (knowledge.csv beside problems.csv)
+    action | nargs=? default=list choices=list,add,migrate,cards | What to do (default: list)
+    --solution | default= | For list: only this solution's; add: the solution it is known about, whose page then lists it; cards: the solution whose cards to export
+    --intent | default= | For add: attach the item to an intent instead (what exists already for a project under way, before any solution exists); list: only this intent's
+    --claim | default= | For add: what is known, in one sentence
+    --kind | default= | For add: a chosen assumption, a best guess (the default), evidence, a theory, a perspective or a lesson
+    --source | default= | For add: where it comes from, so another person can check it, written result:<component>/<arm>@<date>, url:<address> grade <A-D>, person:<who>, <date>: "<words>", or mistake:<id>
+    --perspective | default= | For add: from whose perspective it holds (optional)
+    --context | default= | For add: in what context (population, conditions, time) it holds (optional)
+    --expiration | default= | For add: the date it must be re-confirmed by (YYYY-MM-DD)
+    --apply | action=store_true | For migrate: write the rows and replace each Knowledge cell with its ids (a dry run without it)
+docs | needs_config=False | The four-category docs standard, and the wiki generated from it
     action | choices=check,wiki |
     --root | default=. |
     --docs-dir | default=docs |
-    --out | default=None | wiki: the folder to write the pages into
-    --repo-url | default=None | wiki: the repository's web address (default: its origin remote)
+    --out | default=None | For wiki: the folder to write the pages into
+    --repo-url | default=None | For wiki: the repository's web address (default: its origin remote)
     --branch | default=main |
-    --extra | action=append | wiki: a markdown file outside docs/ to include as a page (repeatable)
-    --check | action=store_true | wiki: fail when a page is not linked from the start page
-    --push | default=None metavar=WIKI_GIT_URL | wiki: commit and push the pages to this wiki repository
+    --extra | action=append | For wiki: a markdown file outside docs/ to include as a page (repeatable)
+    --check | action=store_true | For wiki: fail when a page is not linked from the start page
+    --push | default=None metavar=WIKI_GIT_URL | For wiki: commit and push the pages to this wiki repository
 """
 
 
@@ -575,5 +576,5 @@ def run_find(config, args: argparse.Namespace) -> int:
     try:
         return run_find_unguarded(config, args)
     except (ValueError, KeyError, TypeError, OSError, ImportError) as error:
-        print(f"esoi: find could not do that: {error} ({type(error).__name__})", file=sys.stderr)
+        print(failure(f"`esoi find` could not do that: {error} ({type(error).__name__})"), file=sys.stderr)
         return 2

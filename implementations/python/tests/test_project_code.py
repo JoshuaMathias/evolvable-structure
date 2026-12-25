@@ -41,7 +41,7 @@ def test_check_runs_project_code_and_no_code_runs_none(telling, monkeypatch, cap
     assert not ran.exists() and not (repo / ".esoi_cache" / "groups.json").exists()
     for part in ("tools/plug.py", "tools/table.py", "case_sources.py of greet_a_person", "entry examples"):
         assert any(line.startswith("not run (--no-code)") and part in line for line in out.splitlines())
-    assert "4 part(s) not checked" in out.splitlines()[-1]
+    assert "4 parts not checked" in out.splitlines()[-1]
     assert os.environ["SOME_API_KEY"] == "the key" and not project_code.active()
     cli.main(["--config", str(repo), "check", "--no-code", "--json"])
     assert len(json.loads(capsys.readouterr().out)["not_run"]) == 4 and not ran.exists()

@@ -8,6 +8,7 @@ import subprocess
 from pathlib import Path
 from typing import Dict, List, Mapping, Optional, Sequence
 
+from esoi.terminal_text import amount
 from esoi.runtime.assemble_by_name.environment_needs.api_links import link
 from esoi.runtime.assemble_by_name.environment_needs.checking import MET, check_one
 from esoi.runtime.assemble_by_name.environment_needs.declarations import Api, Binary, Download, Entry, Env, Python, Resource, Service
@@ -163,4 +164,4 @@ def write_env_file(path: Path, entries: Sequence[Entry]) -> str:
     existing = path.read_text(encoding="utf-8") if path.exists() else ""
     added, chunks = missing_chunks(text, existing)
     append_chunks(path, existing, chunks)
-    return f"{path}: added {len(added)} missing variable(s) commented out" + (f" ({', '.join(added)})" if added else "") + "; existing values untouched"
+    return f"{path}: added {amount(len(added), 'missing variable')} commented out" + (f" ({', '.join(added)})" if added else "") + "; existing values untouched"

@@ -95,8 +95,8 @@ def test_a_case_that_raised_is_told_apart_from_a_wrong_answer(shop):
     shop.code.write_text(text.replace("    words = [", "    if name == 'Ada':\n        raise ConnectionError('service away')\n    words = ["))
     shop.commit()
     [(code, said)] = shop.run("greet")
-    assert code == 0 and "[G-1      ] ERROR" in said and "1 of 5 case(s) raised an error" in said
-    assert "1 of 5 case(s) raised an error, not a wrong answer" in shop.log.read_text()
+    assert code == 0 and "[G-1      ] ERROR" in said and "1 of 5 cases raised an error" in said
+    assert "1 of 5 cases raised an error, not a wrong answer" in shop.log.read_text()
 
 
 @pytest.mark.parametrize("broken, says", [('[{"id": "G-1", "kind": "greet"},\n {"id": "G-2" "kind"}]', "cases.json, line 2 can't be read"),
@@ -129,7 +129,7 @@ def test_a_promotion_between_two_implementations_in_one_file_changes_what_a_call
     assert shop.call() == "Hello, ada!"
     shop.run("plain", "greet")
     code, said = shop.esoi("select", "--promote")
-    assert code == 0 and "checked: a call of greet-a-person now runs greet" in said and "'shop/greet.py' -> 'shop/greet.py'" not in said, said
+    assert code == 0 and "Checked: a call of greet-a-person now runs greet" in said and "'shop/greet.py' -> 'shop/greet.py'" not in said, said
     assert "already running keeps what it loaded" in said
     assert shop.call() == "Hello, Ada!"
     assert "--impl plain --failed" not in shop.esoi("next", "greet-a-person")[1]   # what was replaced is no failure to recover from
@@ -152,7 +152,7 @@ def test_a_run_never_announces_a_promotion_the_next_command_refuses(shop):
     (_, first), (_, said) = shop.run("plain", "greet")
     assert "Next: `esoi select --promote" not in said and "not promoted yet" in said and "commit" in said, said
     code, refused = shop.esoi("select", "--promote")
-    assert "not promoted" in refused and "\n  promoted" not in refused and "commit the code" in refused, refused
+    assert "Not promoted" in refused and "\n  promoted" not in refused and "commit the code" in refused, refused
     shop.commit()
     said = shop.run("plain", "greet")[-1][1]
     assert "Next: `esoi select --promote greet-a-person`" in said, said
@@ -161,7 +161,7 @@ def test_a_run_never_announces_a_promotion_the_next_command_refuses(shop):
 
 def test_every_command_leads_with_what_a_call_runs_now(shop):
     shop.run("plain", "greet")
-    first = "selected implementation of greet-a-person: plain (a call runs plain now;"
+    first = "Selected implementation of greet-a-person: plain (a call runs plain now;"
     for command in (["select", "greet-a-person"], ["leaderboard"]):
         lines = [line.strip() for line in shop.esoi(*command)[1].splitlines()]
         at = next(i for i, line in enumerate(lines) if line.startswith(first))
@@ -283,5 +283,5 @@ def test_a_reversal_that_rests_on_removed_cases_is_left_to_a_person(shop):
         shop.esoi("run", "greet_a_person", "--impl", impl, "--record", "--keep-going", "all")
     for more in ([], ["--apply"]):
         said = shop.esoi("select", "--promote", "greet-a-person", *more)[1]
-        assert "removed G-3, G-4, G-5; added N-1; on the earlier cases greet had 5/5 and plain 2/5" in said and "a person decides: `esoi override" in said
+        assert "removed G-3, G-4, G-5; added N-1; on the earlier cases greet had 5/5 and plain 2/5" in said and "A person decides: `esoi override" in said
         assert shop.call() == "Hello, Ada!"

@@ -26,6 +26,7 @@ import re
 from pathlib import Path
 from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
 
+from esoi.terminal_text import amount
 from esoi.structure.intent_registry import intents
 from esoi.structure.intent_registry.tables import SEP, ids, read_csv, write_csv
 from esoi.understanding.solution_consideration import investigations
@@ -321,7 +322,7 @@ def migrate(config, apply: bool = False) -> List[str]:
                 if item["source"].startswith(FIELD_SOURCE):
                     item["source"] = f"{FIELD_SOURCE} of {solution['solution_id']}, migrated {today().isoformat()}"
                 made.append(add(config, item)[0] if apply else "new")
-            report.append(f"{solution['solution_id']}: {len(found)} item(s) -> {', '.join(made)}")
+            report.append(f"{solution['solution_id']}: {amount(len(found), 'item')} -> {', '.join(made)}")
             if apply:
                 linked = [r["knowledge_id"] for r in read_csv(folder / FILE) if solution["solution_id"] in ids(r.get("solution_ids", "")) and (r.get("status") or "active") == "active"
                           and (r.get("kind") or "").lower() in KINDS and r.get("knowledge_id")]   # items added while the field still held text

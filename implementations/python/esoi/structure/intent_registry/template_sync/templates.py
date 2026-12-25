@@ -22,6 +22,7 @@ import re
 from pathlib import Path
 from typing import Callable, Dict, List, Optional
 
+from esoi.terminal_text import amount
 from esoi.structure.intent_registry.template_sync import versioning
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry import specs
@@ -507,15 +508,15 @@ def read_source(config: Config, source: Optional[str], say: Callable[[str], None
     """(path, text, parsed rows) of the template source, or None after saying why it cannot be used."""
     path = config.template_source_path(source)
     if path is None or not path.exists():
-        say(f"template source not found ({path.name if path else 'none configured'}); set template_source in the "
+        say(f"Template source not found ({path.name if path else 'none configured'}); set template_source in the "
             "config, ESOI_TEMPLATE_SOURCE, or pass --source")
         return None
     skill_text = path.read_text(encoding="utf-8")
     rows, notes = parse(skill_text)
     for note in notes:
-        say(f"note: {note}")
+        say(f"Note: {note}")
     if not rows:
-        say("nothing parsed; refusing to write")
+        say("Nothing parsed; refusing to write")
         return None
     return path, skill_text, rows
 
@@ -530,11 +531,11 @@ def sync(config: Config, source: Optional[str] = None, check: bool = False, say:
     wanted = wanted_files(config, path, skill_text, rows)
     stale = [p for p, text in wanted.items() if not p.exists() or p.read_text(encoding="utf-8") != text]
     if check:
-        say("stale: " + ", ".join(str(p.relative_to(config.root)) for p in stale) + " (run `esoi template sync`)"
-            if stale else "esoi template ok")
+        say("Stale: " + ", ".join(str(p.relative_to(config.root)) for p in stale) + " (run `esoi template sync`)"
+            if stale else "Template: ok")
         return 1 if stale else 0
     for p in stale:
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(wanted[p], encoding="utf-8")
-    say(f"wrote {len(stale)} of {len(wanted)} file(s)")
+    say(f"Wrote {len(stale)} of {amount(len(wanted), 'file')}")
     return 0

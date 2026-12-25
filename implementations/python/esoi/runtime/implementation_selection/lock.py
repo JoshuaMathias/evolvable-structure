@@ -172,7 +172,7 @@ class Change:
         p = f", p={self.p:.3g}" if self.p is not None else ""
         out = [f"{self.solution}: {move}  [{self.verdict or 'no verdict'}{p}]" + ("" if self.safe else "  BLOCKED by unmet requirements")]
         if self.evidence:
-            out.append(f"    evidence: {self.evidence}")
+            out.append(f"    Evidence: {self.evidence}")
         out.extend(added_line(a) for a in self.added)
         for r in self.removed:
             out.append(f"    - {r['label']}")

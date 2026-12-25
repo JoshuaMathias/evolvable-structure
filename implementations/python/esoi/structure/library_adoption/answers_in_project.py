@@ -16,6 +16,7 @@ from functools import cached_property
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 
+from esoi.terminal_text import amount, failure, sentence
 from esoi.structure.intent_registry import rowedit
 from esoi.structure.intent_registry.tables import id_of
 from esoi.structure.library_adoption import apply_to_intent as applying
@@ -497,7 +498,7 @@ class Taking:
         if not problems:
             self.prepare(problems)
         if problems:
-            raise NotThere("\nesoi: ".join(dict.fromkeys(problems)))
+            raise NotThere("\n".join(dict.fromkeys(problems)))
 
     # -- checking
 
@@ -524,7 +525,7 @@ class Taking:
 
         def key_of(said: str) -> Optional[Tuple[str, str]]:
             if said.isdigit() and said not in where:
-                problems.append(f"nothing here has the number {said}; there are {', '.join(sorted(where, key=int)) or 'none'}")
+                problems.append(f"Nothing here has the number {said}; there are {', '.join(sorted(where, key=int)) or 'none'}")
             return where.get(said)
 
         def meant(a: Answer) -> Answer:
@@ -786,7 +787,7 @@ class Taking:
                 self.record.note(ident, Answer(ident, "", a.text, a.origin, a.words, a.certainty, a.certainty_words))
                 for name, part in a.more["parts"].items():
                     self.record.note(ident, part, a.stated and part.stated)
-                self.done.append(f"to do: {a.text}")
+                self.done.append(f"To do: {a.text}")
         self.project = Project(self.config)
         for one in (a for a in self.adds if a.about not in ("problem", "ideal")):
             {"measure": self.add_measure, "way": self.add_way, "outcome": self.add_outcome, "knowledge": self.add_knowledge, "dropped": self.set_aside}[one.about](one)
@@ -1134,11 +1135,11 @@ def run_cli(config: Any, args: Any, say: Any = print) -> int:
             return 0
         taken = Taking(config, intent_id, given, args.person, PERSON if args.by == "person" else DRAFT)
         if not args.apply:
-            say(f"All of it can be written: {len(taken.answers)} answer(s) for {taken.intent_id}" + (f"; {len(taken.sorted.differs)} differ(s) from an earlier answer and will be asked" if taken.sorted.differs else "") + ". Nothing is written yet: add --apply")
+            say(f"All of it can be written: {amount(len(taken.answers), 'answer')} for {taken.intent_id}" + (f"; {len(taken.sorted.differs)} {'differs' if len(taken.sorted.differs) == 1 else 'differ'} from an earlier answer and will be asked" if taken.sorted.differs else "") + ". Nothing is written yet: add --apply")
             return 0
         done = taken.write()
     except NotThere as error:
-        print(f"esoi: {error}", file=sys.stderr)
+        print(failure(f"{error}"), file=sys.stderr)
         return 2
     if args.json:
         project = Project(config)

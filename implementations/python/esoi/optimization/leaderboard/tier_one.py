@@ -38,6 +38,7 @@ import json
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence, Tuple
 
+from esoi.terminal_text import amount
 from esoi.optimization.leaderboard import provenance, rating_scale   # whose judgement it is; scales whose every value is defined
 from esoi.optimization.leaderboard.second_reading.interface import bootstrap_interval, weighted_kappa
 from esoi.optimization.leaderboard.provenance import PEOPLE, ROLES, verified, verifier
@@ -134,7 +135,7 @@ def case_questions(config, metric: Dict[str, str], by_kind: bool = False) -> Lis
         kinds: Dict[str, int] = {}
         for case in cases:
             kinds[str(case.get("kind") or "case")] = kinds.get(str(case.get("kind") or "case"), 0) + 1
-        return [(f"kind:{kind}", f"The {count} case(s) of kind {kind}", round(count / len(cases), 4)) for kind, count in sorted(kinds.items())]
+        return [(f"kind:{kind}", f"The {amount(count, 'case')} of kind {kind}", round(count / len(cases), 4)) for kind, count in sorted(kinds.items())]
     return [(str(c.get("id")), f"Case {c.get('id')}", 1.0) for c in cases]
 
 

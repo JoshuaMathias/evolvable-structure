@@ -34,6 +34,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
+from esoi.terminal_text import amount, failure, plural
 from esoi.structure.intent_registry.template_sync.interface import read_version_stamp, render_stamp, skill_section, source_identity, stamp_path
 from esoi.structure.intent_registry.config import Config
 
@@ -96,7 +97,7 @@ def settings_from(config: Config) -> Settings:
         raise SkillError("no [skill] table in the configuration")
     unknown = sorted(set(table) - {"dir", "include", "copies", "notice", "substitute", "private_dirs", "source"})
     if unknown:
-        raise SkillError(f"unknown [skill] key(s): {', '.join(unknown)}")
+        raise SkillError(f"unknown [skill] {plural('key', unknown)}: {', '.join(unknown)}")
     if not table.get("dir") or not table.get("include"):
         raise SkillError("[skill] needs `dir` and `include`")
     substitutions = []
@@ -152,7 +153,7 @@ def apply_substitutions(rel: str, text: str, substitutions: List[Substitution]) 
             continue
         text, count = re.subn(sub.pattern, sub.replacement, text)
         if count != 1:
-            raise SkillError(f"substitution in {rel} matched {count} time(s), not once ({sub.reason}); the source changed, "
+            raise SkillError(f"substitution in {rel} matched {amount(count, 'time')}, not once ({sub.reason}); the source changed, "
                              "so update the [[skill.substitute]] entry")
     return text
 
@@ -305,11 +306,11 @@ def sync(config: Config, source: Optional[str] = None, check: bool = False, say:
         settings = settings_from(config)
         folder = source_folder(config, settings, source)
         if folder is None:
-            say("skill source not found; set ESOI_SKILL_SOURCE, pass --source, or set source in the [skill] table")
+            say(failure("Skill source not found; set ESOI_SKILL_SOURCE, pass --source, or set source in the [skill] table"))
             return 2
         wanted = build_copy(folder, settings)
     except SkillError as exc:
-        say(f"esoi: {exc}")
+        say(failure(f"{exc}"))
         return 2
     stale: List[str] = []
     for target in copy_folders(config, settings):
@@ -319,12 +320,12 @@ def sync(config: Config, source: Optional[str] = None, check: bool = False, say:
     if stamp_differs(config, stamp):
         stale.append(f"{config.version_stamp} (version stamp)")
     if check:
-        say("stale: " + "; ".join(stale) + " (run `esoi skill sync`)" if stale else "esoi skill copy is current")
+        say("Stale: " + "; ".join(stale) + " (run `esoi skill sync`)" if stale else "The skill copy is current")
         return 1 if stale else 0
     write_copies(copy_folders(config, settings), wanted)
     if stamp is not None:
         stamp_path(config).write_text(stamp, encoding="utf-8")
-    say(f"wrote {len(wanted)} file(s) to {len(copy_folders(config, settings))} folder(s)")
+    say(f"Wrote {amount(len(wanted), 'file')} to {amount(len(copy_folders(config, settings)), 'folder')}")
     return 0
 
 
@@ -357,23 +358,23 @@ def check(config: Config, source: Optional[str] = None, denylist: Optional[str] 
         terms = load_denylist(denylist)
         folder = source_folder(config, settings, source)
     except SkillError as exc:
-        say(f"esoi: {exc}")
+        say(failure(f"{exc}"))
         return 2
     primary, problems = copy_problems(config, settings, terms)
     if folder is None:
-        say("note: skill source not reachable, so freshness was not checked; leaks were checked on the committed copy")
+        say("Note: skill source not reachable, so freshness was not checked; leaks were checked on the committed copy")
     else:
         try:
             problems += staleness_problems(config, settings, folder, primary)
         except SkillError as exc:
-            say(f"esoi: {exc}")
+            say(failure(f"{exc}"))
             return 2
     if not terms:
-        say("note: no deny list given, so only the generic leaks were checked")
+        say("Note: no deny list given, so only the generic leaks were checked")
     for line in problems:
         say(line)
     if not problems:
-        say("esoi skill ok")
+        say("Skill: ok")
     return 1 if problems else 0
 
 
@@ -392,13 +393,13 @@ def install(project: Optional[str] = None, dest: Optional[str] = None, source: O
     with other content (use ``force``), 2 no skill to install."""
     folder = Path(source).expanduser() if source else next((p for p in sorted(BUNDLED.glob("*")) if (p / SKILL_FILE).is_file()), None)
     if folder is None or not (folder / SKILL_FILE).is_file():
-        say("no skill to install: the package carries no bundled copy, and no --from folder was given")
+        say(failure("No skill to install: the package carries no bundled copy, and no --from folder was given"))
         return 2
     target = target_folder(project, dest, folder.name)
     wanted = read_copy(folder)
     if target.exists():
         if read_copy(target) == wanted:
-            say(f"already installed and current: {target}")
+            say(f"Already installed and current: {target}")
             return 0
         if not force:
             say(f"{target} exists with other content; pass --force to replace it")
@@ -406,7 +407,7 @@ def install(project: Optional[str] = None, dest: Optional[str] = None, source: O
         shutil.rmtree(target)
     target.parent.mkdir(parents=True, exist_ok=True)
     shutil.copytree(folder, target)
-    say(f"installed {len(wanted)} file(s) to {target}")
+    say(f"Installed {amount(len(wanted), 'file')} to {target}")
     return 0
 
 

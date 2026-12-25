@@ -17,6 +17,8 @@ from __future__ import annotations
 
 from typing import Dict, List, Sequence, Tuple
 
+from esoi.terminal_text import plural
+
 MEASURES_COLUMN = "measures_metric_ids"
 
 
@@ -87,8 +89,8 @@ def evaluator_notes(config, loaded, m, by_id, tier_one, load_stages, label, stag
     stages, errors = load_stages(config, m)
     above = [label(t) for t in stage_tiers(stages) if t is not None and t > 1] if not errors else []
     if above:
-        out.append((mid, f"it evaluates metrics, and by default that stops at tier 1 (the intent owner's rating), yet it has tier(s) "
-                         f"{', '.join(above)}; keep them only when they are worth their cost"))
+        out.append((mid, f"it evaluates metrics, and by default that stops at tier 1 (the intent owner's rating), yet it goes above that, to "
+                         f"{plural('tier', len(above))} {', '.join(above)}; keep them only when they are worth their cost"))
     from esoi.optimization.leaderboard import provenance
     unrated = [t for t in measures(m) if t in by_id and not any(provenance.is_owner(r) and provenance.verified(config, r)[0]
                                                               for r in tier_one.read_ratings(config) if r.get("metric_id") == mid and r.get("impl") == t)]

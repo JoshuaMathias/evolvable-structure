@@ -235,7 +235,7 @@ def test_metric_recursion_follows_the_solutions_determinism(cfg):
     found = metric_recursion.notes(cfg, loaded, loaded.metrics + [fit])
     assert any(m == METRIC and "calls no model" in n for m, n in found)               # deterministic: no metric's metric by default
     mine = [n for m, n in found if m == "fit"]
-    assert any("gone" in n for n in mine) and any("tier(s) 2" in n for n in mine) and any("not rated" in n for n in mine)
+    assert any("gone" in n for n in mine) and any("tier 2" in n for n in mine) and any("not rated" in n for n in mine)
 
 
 def test_a_persons_rating_counts_with_who_and_evidence_and_a_named_verifier_can_refuse_it(cfg, tmp_path, monkeypatch):

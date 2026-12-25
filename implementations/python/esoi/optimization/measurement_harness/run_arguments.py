@@ -15,28 +15,28 @@ from esoi.structure.intent_registry.config import Config
 def build_parser(component: str) -> argparse.ArgumentParser:
     """The argument parser of one component's run."""
     ap = argparse.ArgumentParser(prog=f"esoi run {component}", description=f"Evaluate the {component} component on its own.")
-    ap.add_argument("--impl", required=True, help="implementation name (impls/<name>.py) or module:build (left out, `esoi run COMPONENT` runs the selected one: see `esoi select`)")
-    ap.add_argument("--only", default=None, help="comma-separated case ids, run once each; a pattern ('OVR-*') names a set of cases, taken in order like a tier")
+    ap.add_argument("--impl", required=True, help="Implementation name (impls/<name>.py) or module:build (left out, `esoi run COMPONENT` runs the selected one: see `esoi select`)")
+    ap.add_argument("--only", default=None, help="Comma-separated case ids, run once each; a pattern ('OVR-*') names a set of cases, taken in order like a tier")
     ap.add_argument("--failed", action="store_true",
-                    help="run only the cases whose latest run (of this implementation, on these cases) failed; cannot be combined with --only or --sample")
-    ap.add_argument("--fallback", action="store_true", help="with no --impl, when the selected implementation has no code (or only the stub `esoi new implementation` wrote), run the one the code declares instead of refusing")
+                    help="Run only the cases whose latest run (of this implementation, on these cases) failed; cannot be combined with --only or --sample")
+    ap.add_argument("--fallback", action="store_true", help="With no --impl, when the selected implementation has no code (or only the stub `esoi new implementation` wrote), run the one the code declares instead of refusing")
     ap.add_argument("--keep-going", nargs="?", const="", default=None, metavar="REASON",
-                    help="survey: run every case past its failures, to see all the kinds of failure at once. A run that may spend money needs the reason, no failure waiting to be fixed, and a few passing cases")
+                    help="Survey: run every case past its failures, to see all the kinds of failure at once. A run that may spend money needs the reason, no failure waiting to be fixed, and a few passing cases")
     ap.add_argument("--fresh", action="store_true",
-                    help="run every case, including ones already run for this implementation version (a --sample or whole run reuses those)")
+                    help="Run every case, including ones already run for this implementation version (a --sample or whole run reuses those)")
     ap.add_argument("--sample", type=int, default=None, metavar="N",
-                    help="run N cases spread over the strata (same cases every time; N=3 is a prefix of N=10)")
-    ap.add_argument("--max-calls", type=int, default=None, help="abort when model calls exceed this")
+                    help="Run N cases spread over the strata (same cases every time; N=3 is a prefix of N=10)")
+    ap.add_argument("--max-calls", type=int, default=None, help="Abort when model calls exceed this")
     ap.add_argument("--cassette", default=None, metavar="DIR",
-                    help="record every wrapped model call in DIR and replay a call it already holds without calling the model (default: [harness] cassette, else off)")
+                    help="Record every wrapped model call in DIR and replay a call it already holds without calling the model (default: [harness] cassette, else off)")
     ap.add_argument("--cassette-only", action="store_true",
-                    help="with a cassette, error on a call it does not hold: proves a variant that should be free is free")
-    ap.add_argument("--out", default=None, help="results json path (default: a temporary folder)")
-    ap.add_argument("--record", action="store_true", help="append the summary to the results log")
+                    help="With a cassette, error on a call it does not hold: proves a variant that should be free is free")
+    ap.add_argument("--out", default=None, help="Results json path (default: a temporary folder)")
+    ap.add_argument("--record", action="store_true", help="Append the summary to the results log")
     ap.add_argument("--force", default=None, metavar="REASON",
-                    help="run although a guard refuses (a perfect arm already caps this one, or a public result exists); the reason is recorded in details")
+                    help="Run although a guard refuses (a perfect arm already caps this one, or a public result exists); the reason is recorded in details")
     ap.add_argument("--differs", default=None, metavar="WHAT",
-                    help='run although a public result exists, saying what differs: "harness: ...", "prompt: ...", "settings", "corpus" or "metric"')
+                    help='Run although a public result exists, saying what differs: "harness: ...", "prompt: ...", "settings", "corpus" or "metric"')
     return ap
 
 

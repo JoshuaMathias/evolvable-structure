@@ -101,8 +101,8 @@ are one public module, `esoi.structure.intent_registry.rowedit` (`locate`, `edit
 
 | Finding | Meaning | Run |
 |---|---|---|
-| `has N change(s) a person made that are not applied to the specs` | the page was edited | `esoi specs apply` |
-| `field(s) changed on the page and in the specs` | a conflict | `esoi specs apply --prefer page` or `--prefer records` |
+| `has N changes a person made that are not applied to the specs` | the page was edited | `esoi specs apply` |
+| `fields changed on the page and in the specs` | a conflict | `esoi specs apply --prefer page` or `--prefer records` |
 | `out of date, the specs changed` | the page is stale | `esoi check --write-docs` |
 | `missing` | the folder has specs and no page yet | `esoi check --write-docs` |
 | a line naming a field, heading or text it cannot apply | unreadable text | fix it on the page |

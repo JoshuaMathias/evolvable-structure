@@ -25,6 +25,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Set, Tuple, Union
 
+from esoi.terminal_text import amount, failure
 from esoi.runtime.assemble_by_name.interface import OVERRIDES_FILE, UNCONFIRMED, check_reasons, package_assembler, parent_defaults
 from esoi.optimization.measurement_harness import interface as harness
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import stale_reason
@@ -345,23 +346,23 @@ def render_finding(found: Finding, plan: bool, say: Callable[[str], None]) -> No
     say(f"{found.solution_id}: {headline} ({found.kind}: parent {found.parent_arm}, here {found.child_arm})")
     say(f"  {found.advice}")
     if found.numbers and found.verdict != "keep":
-        say(f"  numbers: {found.numbers}")
+        say(f"  Numbers: {found.numbers}")
     if found.stale:
-        say(f"  stale (measured code changed or the row is not current): {found.stale}")
+        say(f"  Stale (measured code changed or the row is not current): {found.stale}")
     for step in found.steps:
         say(f"  {'would run' if plan and step.free else 'record'}: {step.command}   [{step.cost}]")
 
 
 def render(report: Report, plan: bool, say: Callable[[str], None]) -> None:
-    say(f"esoi follow: parent {report.parent}, {report.checked} solution(s) compared")
+    say(f"Parent {report.parent}, {amount(report.checked, 'solution')} compared")
     if report.nothing_changed:
-        say("nothing changed: the parent's selections match what this repository holds, and no override needs a second look")
+        say("Nothing changed: the parent's selections match what this repository holds, and no override needs a second look")
     for found in report.findings:
         render_finding(found, plan, say)
     for line in report.problems:
-        say(f"malformed override: {line}" if line.startswith("overrides.csv") else f"problem: {line}")
+        say(f"Malformed override: {line}" if line.startswith("overrides.csv") else f"Problem: {line}")
     for line in report.skipped:
-        say(f"skipped: {line}")
+        say(f"Skipped: {line}")
 
 
 def run_free(config: Config, report: Report, say: Callable[[str], None]) -> int:
@@ -372,7 +373,7 @@ def run_free(config: Config, report: Report, say: Callable[[str], None]) -> int:
             key = (step.component, step.impl)
             if step.free and key not in seen:
                 seen.add(key)
-                say(f"running (free, offline): {step.command}")
+                say(f"Running (free, offline): {step.command}")
                 harness.prepare_path(config)
                 harness.run_cli([step.component, "--impl", step.impl, *step.args], config, say)
                 ran += 1
@@ -388,7 +389,7 @@ def run_cli(config: Config, parent: str = "", solutions: Tuple[str, ...] = (), p
             if run_free(config, report, say if not as_json else (lambda text: None)):
                 report = follow(config, parent, solutions, lock_file)
     except ValueError as error:
-        say(f"esoi follow: {error}")
+        say(failure(f"{error}"))
         return 2
     if as_json:
         say(json.dumps(report.as_dict(), indent=1))

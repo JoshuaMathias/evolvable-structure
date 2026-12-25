@@ -165,7 +165,7 @@ class Run:
             if lid:
                 self.l2r[lid], self.r2l[rid] = rid, lid
                 free[kind].remove(lid)
-                self.say(f"matched {kind} {lid} with remote {rid} by {how}")
+                self.say(f"Matched {kind} {lid} with remote {rid} by {how}")
 
     def assign(self) -> None:
         """A local id for every remote specification the map does not know, in the naming form of its kind."""
@@ -362,17 +362,17 @@ class Run:
         pull, push = self.decide(self.intent_id, "intent", held, mine, theirs, self.intent_base)
         after = dict(mine)
         if pull:
-            self.say(f"intent {self.intent_id}: {', '.join(rf.label_of(c) for c in pull)} changed on the remote")
+            self.say(f"Intent {self.intent_id}: {', '.join(rf.label_of(c) for c in pull)} changed on the remote")
             if self.can_local:
                 marks, skipped = authorship.stamp_remote(self.intent.row, pull, self.remote_intent.get("authors") or {}, self.by)
                 for c in skipped:
                     pull.pop(c)
-                    self.say(f"  intent {self.intent_id}: {rf.label_of(c)} was written by a person here; not replaced by an AI pull")
+                    self.say(f"  Intent {self.intent_id}: {rf.label_of(c)} was written by a person here; not replaced by an AI pull")
                 edit_row(self.own, "intent.csv", "intent_id", self.intent_id, {**pull, **review_mark(self.intent.located(), self.by), **marks})
                 after.update(pull)
                 self.out.count("local updates", len(pull))
         if push:
-            self.say(f"intent {self.intent_id}: {', '.join(rf.label_of(c) for c in push)} changed here")
+            self.say(f"Intent {self.intent_id}: {', '.join(rf.label_of(c) for c in push)} changed here")
             if self.can_remote:
                 self.call(self.adapter.update_intent, {c: push[c] for c in push}, authors=authorship.authors_of(self.intent.row, push))
                 theirs.update(push)
@@ -394,7 +394,7 @@ class Run:
         self.read_remote()
         self.match()
         if self.first and self.by_name and not self.accept and self.write:
-            self.say("matched by type and name only: check the lines above, then run again with --accept-matches (nothing was written)")
+            self.say("Matched by type and name only: check the lines above, then run again with --accept-matches (nothing was written)")
             self.out.stopped = True
             return self.out
         self.assign()
@@ -420,9 +420,9 @@ class Run:
         self.merge_intent()
         if self.out.conflicts:
             for ident, c, mine, theirs, kept in self.out.conflicts:
-                self.say(f"CONFLICT {ident}, {rf.label_of(c)}: changed on both sides; the {kept} text is kept.\n  here:   {mine[:120]}\n  remote: {theirs[:120]}")
+                self.say(f"CONFLICT {ident}, {rf.label_of(c)}: changed on both sides; the {kept} text is kept.\n  Here:   {mine[:120]}\n  Remote: {theirs[:120]}")
         if not self.out.lines:
-            self.say("nothing differs")
+            self.say("Nothing differs")
         if self.write:
             self.finish()
         return self.out
@@ -440,7 +440,7 @@ class Run:
             (self.config.root / CONFLICTS_FILE).write_text("\n".join(report), encoding="utf-8")
         ignored = subprocess.run(["git", "check-ignore", "-q", str(path.relative_to(self.config.root))], cwd=self.config.root, capture_output=True)
         if ignored.returncode == 1:
-            self.say(f"note: {path.name} holds real remote ids and is not ignored by git; add it to .gitignore")
+            self.say(f"Note: {path.name} holds real remote ids and is not ignored by git; add it to .gitignore")
 
 
 def run(config: Config, adapter, intent_id: str, mode: str, **options: Any) -> Result:

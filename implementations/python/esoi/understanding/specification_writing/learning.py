@@ -13,6 +13,7 @@ from __future__ import annotations
 
 from typing import Dict, List, Optional, Tuple
 
+from esoi.terminal_text import amount
 from esoi.structure.intent_registry import corrections as store
 from esoi.structure.intent_registry.config import Config
 
@@ -165,7 +166,7 @@ def calibrate(config: Config) -> Tuple[List[str], bool]:
     has stored ratings of both its earlier and present text, the present text is rated higher. No model is called. Returns ``(lines, ok)``."""
     known = lessons(config)
     every = cases(config)
-    lines = [f"{len(every)} labelled case(s) from {len(set(c['spec_id'] for c in every))} specification(s)"]
+    lines = [f"{amount(len(every), 'labelled case')} from {amount(len(set(c['spec_id'] for c in every)), 'specification')}"]
     ok = True
     for c in every:
         said = guide(config, c["kind"], c["field"])
@@ -176,7 +177,7 @@ def calibrate(config: Config) -> Tuple[List[str], bool]:
         good = bool(said) and shown_example and shown_pair and lesson_ok and within
         ok = ok and good
         if not good:
-            lines.append(f"  FAIL {c['case_id']}: brief shows {len(said)} line(s); example {shown_example}, pair {shown_pair}, lesson {lesson_ok}, within budget {within}")
+            lines.append(f"  FAIL {c['case_id']}: brief shows {amount(len(said), 'line')}; example {shown_example}, pair {shown_pair}, lesson {lesson_ok}, within budget {within}")
     lines.append("brief check: " + ("every case's field has its example, a correction and its lesson within the budget" if ok else "see the failures above"))
     compared = unrated = 0
     for spec_id in sorted({c["spec_id"] for c in every}):
@@ -188,5 +189,5 @@ def calibrate(config: Config) -> Tuple[List[str], bool]:
         if not current > older:
             ok = False
             lines.append(f"  MISCALIBRATED {spec_id}: the present text is rated {current}, the earlier text {older}")
-    lines.append(f"stored ratings: {compared} specification(s) rated before and after, {unrated} without a stored rating of both versions (nothing to compare; no model arm was run)")
+    lines.append(f"stored ratings: {amount(compared, 'specification')} rated before and after, {unrated} without a stored rating of both versions (nothing to compare; no model arm was run)")
     return lines, ok

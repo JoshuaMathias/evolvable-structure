@@ -64,7 +64,7 @@ def measured(project, words):
 
 def test_words_only_from_an_intent_to_a_choice(bread):
     code, said = bread("new", "metric", "find-buyers", "Share of people asked who buy", "--apply")
-    assert code == 0 and "no program measures" in said and not (bread.root / "evaluation").exists()
+    assert code == 0 and "No program measures" in said and not (bread.root / "evaluation").exists()
     assert bread("new", "implementation", "find-buyers", "A shop window", "--apply")[0] == 0   # after the metric too
     for name, result in (("Tuesday market", "8/10"), ("tuesday-market", "0.7"), ("Ask ten customers", "30%"), ("ask-ten-customers", "0.2")):
         code, said = bread("attest", "find-buyers", name, "--result", result, "--reason", "what happened")
@@ -135,7 +135,7 @@ def test_a_lead_that_may_be_chance_is_shown_with_its_reasons_and_the_command_to_
         code, said = bread("select", "--promote", "find-buyers", *more)
         assert code == 0 and selected(bread) == ""
     assert "sunny day" in said and "two were away" in said and "can't tell yet" in said and "times in 100" not in said
-    assert 'a person decides: `esoi override find-buyers --implementation NAME --why "YOUR REASON" --by NAME --apply`' in said and "nothing is proposed" in said
+    assert 'A person decides: `esoi override find-buyers --implementation NAME --why "YOUR REASON" --by NAME --apply`' in said and "nothing is proposed" in said
 
 
 def test_a_crossed_line_is_never_outweighed_by_the_number(bread):
@@ -246,7 +246,7 @@ def test_a_crossing_is_taken_back_by_repeating_the_note_with_happened(bread):
 
 def test_the_first_note_says_where_it_is_kept(bread):
     said = note(bread, "Tuesday market", "pass")
-    assert said.startswith("before your first note: it is stored as plain text") and "git keeps it" in said and "before your first note" not in note(bread, "Tuesday market", "fail")
+    assert said.startswith("Before your first note: it is stored as plain text") and "git keeps it" in said and "Before your first note" not in note(bread, "Tuesday market", "fail")
 
 
 def test_promotion_automatic_does_not_select_on_notes_either(bread):
@@ -273,7 +273,7 @@ def test_only_the_owner_or_a_stand_in_they_let_choose_overrides(bread):
     choose = ["override", "find-buyers", "--implementation", "Tuesday market", "--why", "near", "--apply"]
     code, said = bread(*choose, "--by", "Nobody")
     assert code == 2 and "'Nobody' does not decide here: the owner of bread decides (Reed)" in said
-    assert "say who decides with --by NAME: the owner of bread is Reed" in bread(*choose)[1]
+    assert "Say who decides with --by NAME: the owner of bread is Reed" in bread(*choose)[1]
     assert "may not choose which way is used" in bread(*away)[1]
     code, said = bread(*choose, "--by", "Diaz")
     assert code == 2 and "owner only" in said and "--may-choose" in said and selected(bread) == ""
@@ -311,7 +311,7 @@ def test_each_metric_says_how_sure_and_a_count_has_a_limit_in_its_own_unit(bread
         note(bread, "Tuesday market", "$60,000", "--metric", stock, "--lower-is-better")
         note(bread, "Ask ten customers", "$10,000", "--metric", stock)
     said = bread("select", "--promote", "find-buyers")[1]
-    assert "how sure, “Share of weeks with bread left”: tuesday-market is ahead" in said and "how sure, “Dollars of flour in stock”: ask-ten-customers is ahead" in said
+    assert "How sure, “Share of weeks with bread left”: tuesday-market is ahead" in said and "How sure, “Dollars of flour in stock”: ask-ten-customers is ahead" in said
     assert "one is traded for the other" in said and f"{stock} cascading_conditionals \"by-hand [limit=NUMBER]\"" in said
     stages(bread, "by-hand [limit=20,000]", stock)
     said = bread("select", "--promote", "find-buyers")[1]
@@ -347,7 +347,7 @@ def test_results_noted_under_other_words_are_set_aside_until_confirmed(bread):
     note(measured(bread, "Hours covered per euro"), "Tuesday market", "9/10", "--higher-is-better")
     bread("specs", "set", "metric-find-buyers", "purpose", "Share of members who vote yes", "--by", "person")
     said = note(bread, "Ask ten customers", "26/30")
-    assert "set aside: 1 result of tuesday-market noted under other words (“Hours covered per euro”)" in said and "90%" not in said and "only ask-ten-customers" in said
+    assert "Set aside: 1 result of tuesday-market noted under other words (“Hours covered per euro”)" in said and "90%" not in said and "only ask-ten-customers" in said
     code, said = bread("attest", "find-buyers", "Tuesday market", "--reason", "the same count in other words")
     assert code == 0 and "90%" in said and "set aside" not in said
     assert "already counts" in bread("attest", "find-buyers", "Tuesday market", "--reason", "again")[1]
@@ -382,7 +382,7 @@ def test_each_party_has_a_floor_that_only_acceptable_ways_pass(bread):
         note(bread, "Ask ten customers", "7/10")
         note(bread, "Tuesday market", "1/10", "--metric", ben)
         note(bread, "Ask ten customers", "8/10", "--metric", ben)
-    assert "no floor is written for" in bread("select", "--promote", "find-buyers")[1] and selected(bread) == ""
+    assert "No floor is written for" in bread("select", "--promote", "find-buyers")[1] and selected(bread) == ""
     stages(bread, "by-hand [min-pass-rate=0.6]")
     stages(bread, "by-hand [min-pass-rate=0.6]", ben)
     said = bread("select", "--promote", "find-buyers")[1]
@@ -472,7 +472,7 @@ def harmed(project):
 def test_a_harm_from_the_way_in_use_is_said_first_until_a_person_answers_it(bread):
     harmed(bread)
     said = bread("check")[1]
-    assert said.splitlines()[0].startswith("tuesday-market, the way in use for find-buyers, crossed a line: a neighbour was hurt") and "stop it:" in said and "keep it:" in said
+    assert said.splitlines()[0].startswith("tuesday-market, the way in use for find-buyers, crossed a line: a neighbour was hurt") and "Stop it:" in said and "Keep it:" in said
     assert "a neighbour was hurt" in json.loads(bread("check", "--json")[1])["harms_in_use"][0]
     assert json.loads(bread("next", "--json")[1])["act"]["kind"] == "harm-in-use" and "a neighbour was hurt" in bread("next")[1]
     code, said = bread("override", "find-buyers", "--implementation", "tuesday-market", "--why", "the stall is fenced off now", "--by", "Mara", "--apply")
@@ -587,7 +587,7 @@ def test_a_line_crossed_at_one_place_asks_whether_it_rules_the_way_out_everywher
         note(bread, "Tuesday market", "6000", "--where", place, "--higher-is-better")
         note(bread, "Ask ten customers", "4000", "--where", place)
     said = note(bread, "Tuesday market", "5000", "--where", "mall", "--crossed", "a cook quit")
-    assert "this happened at mall, and tuesday-market is ruled out everywhere for now. Is that right?" in said and "--only-there" in said
+    assert "This happened at mall, and tuesday-market is ruled out everywhere for now. Is that right?" in said and "--only-there" in said
     assert "  airport: only ask-ten-customers is left (4,000); tuesday-market (6,000) is ruled out\n" in said
     said = note(bread, "Tuesday market", "5000", "--where", "mall", "--crossed", "a cook quit", "--only-there")   # said again: it replaces the note
     assert "ruled out only there" in said and "airport: tuesday-market leads" in said and "tuesday-market (5,500) is ruled out there" in said and "(2 results: 4000, 4000)" in said
@@ -603,7 +603,7 @@ def test_after_a_harm_it_says_that_nobody_knows_whether_the_other_way_prevents_i
     unknown = "It is not known whether ask-ten-customers would have prevented that"
     assert unknown in said and "Did anything happen that must not" not in said
     said = bread("select", "--promote", "find-buyers")[1]
-    assert unknown in said and "proposed: ask-ten-customers" not in said and "a person decides" in said
+    assert unknown in said and "proposed: ask-ten-customers" not in said and "A person decides" in said
 
 
 def test_a_floor_passed_on_few_cases_is_not_shown_safe_yet(bread):
@@ -641,7 +641,7 @@ def test_nothing_is_proposed_while_the_numbers_cannot_tell(bread):
     measured(bread, "Share of people asked who buy")
     note(bread, "Tuesday market", "9/10")
     said = bread("select", "--promote", "find-buyers")[1]
-    assert "nothing is proposed. What each showed: tuesday-market: 90% (1 result: 9/10); ask-ten-customers: no result" in said and "proposed: tuesday-market" not in said and "a person decides" in said
+    assert "nothing is proposed. What each showed: tuesday-market: 90% (1 result: 9/10); ask-ten-customers: no result" in said and "proposed: tuesday-market" not in said and "A person decides" in said
 
 
 def test_a_changed_total_asks_whether_anyone_left(bread):
@@ -660,7 +660,7 @@ def test_the_last_note_can_be_taken_back(bread):
     assert "(Ana)" in before.decode()
     note(bread, "Tuesday market", "0/4", "--reason", 'a "slip", of the pen')
     code, said = bread("attest", "find-buyers", "--undo")
-    assert code == 0 and "taken back: tuesday-market: 0/4" in said and "75%" in said and log.read_bytes() == before
+    assert code == 0 and "Taken back: tuesday-market: 0/4" in said and "75%" in said and log.read_bytes() == before
     assert "nothing to take back" in bread("attest", "find-buyers", "Ask ten customers", "--undo")[1]
     assert bread("attest", "find-buyers", "--undo")[0] == 0 and bread("attest", "find-buyers", "--undo")[0] == 2
 
@@ -669,7 +669,7 @@ def test_a_usage_error_prints_only_the_usage_of_its_command(bread, capsys):
     with pytest.raises(SystemExit) as stopped:
         main(["--config", str(bread.root), "attest", "find-buyers", "tuesday-market", "--result", "1", "--nonsense"])
     said = capsys.readouterr().err
-    assert stopped.value.code == 2 and said.startswith("usage: esoi attest") and "unrecognized arguments: --nonsense" in said and "leaderboard" not in said
+    assert stopped.value.code == 2 and said.startswith("usage: esoi attest") and "Unrecognized arguments: --nonsense" in said and "leaderboard" not in said
 
 
 def test_when_every_way_loses_it_says_so(bread):
@@ -711,7 +711,7 @@ def test_a_bare_number_is_no_pass_or_fail_unless_the_metric_plainly_is(bread):
         metric = read_csv(bread.root / "esoi" / "metrics.csv")[-1]["metric_id"]
         for number in ("0", "1", "0.5", "8/10"):
             code, said = project("attest", "find-buyers", "Tuesday market", "--result", number, "--metric", metric)
-            assert code == 2 and "nothing noted yet" in said and "--lower-is-better" in said, words
+            assert code == 2 and "Nothing noted yet" in said and "--lower-is-better" in said, words
         assert "--result fail" in project("attest", "find-buyers", "Tuesday market", "--result", "0", "--metric", metric)[1]
     assert not list(bread.root.rglob("results.csv"))
     for _ in range(6):
@@ -770,7 +770,7 @@ def test_whoever_raised_a_line_can_take_it_back_and_a_line_with_no_name_needs_ev
     project = shared(bread)
     assert "River took that back" in note(project, "Tuesday market", "9/10", "--happened", "salmon run lost", "--by", "River")
     said = note(project, "Ask ten customers", "5/10", "--crossed", "a quarrel")
-    assert "nobody is named" in said
+    assert "Nobody is named" in said
     assert project("attest", "find-buyers", "Ask ten customers", "--result", "5/10", "--happened", "a quarrel", "--by", "River")[0] == 2
 
 

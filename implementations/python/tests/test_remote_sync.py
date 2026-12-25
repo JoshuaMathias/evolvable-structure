@@ -69,7 +69,7 @@ def test_a_field_edited_remotely_and_another_locally_both_survive(cfg, remote):
     result = sync(cfg, remote)
     assert problem(cfg)["description"] == "Remote description." and remote.records[rid]["fields"]["name"] == "Local name"
     assert any("by a reviewer" in line for line in result.lines) and not result.conflicts
-    assert sync(cfg, remote).lines == ["nothing differs"]
+    assert sync(cfg, remote).lines == ["Nothing differs"]
 
 
 def test_a_conflict_keeps_the_remote_text_by_default_and_reports_ours(cfg, remote):
@@ -133,7 +133,7 @@ def test_a_first_sync_without_state_matches_by_local_id_then_by_name_and_reports
     assert stopped.stopped and not remote_sync.state_path(cfg).exists()
     done = sync(cfg, remote, accept_matches=True)
     assert not done.stopped and remote_sync.state_path(cfg).exists() and len(remote.records) == len(ids)
-    assert sync(cfg, remote).lines == ["nothing differs"]
+    assert sync(cfg, remote).lines == ["Nothing differs"]
 
 
 def test_a_deletion_waits_for_the_flag_and_spares_a_record_changed_on_the_other_side(cfg, remote):
@@ -172,7 +172,7 @@ def test_the_folder_adapter_keeps_the_remote_copy_in_one_file_and_loads_from_the
     data = json.loads((tmp_path / "remote_copy" / "remote.json").read_text())
     assert data["records"] and all(r["remote_id"].startswith("r-") for r in data["records"])
     again = remote_adapter.folder_adapter(options, cfg.root)
-    assert sync(cfg, again).lines == ["nothing differs"]
+    assert sync(cfg, again).lines == ["Nothing differs"]
     with pytest.raises(ValueError):
         remote_adapter.load_adapter("no_colon", {}, cfg.root)
 
@@ -192,7 +192,7 @@ def test_an_edge_field_travels_as_a_dict_from_remote_id_to_text_and_comes_back_a
     rowedit.set_fields(cfg, "project-structure", {"metric_ids_limitations": '{"%s": "Ours."}' % metric}, by="person")
     sync(cfg, remote)
     assert remote.records[sent["remote_id"]]["fields"]["metric_ids_limitations"] == {remote_metric: "Ours."}
-    assert sync(cfg, remote).lines == ["nothing differs"]
+    assert sync(cfg, remote).lines == ["Nothing differs"]
 
 
 def test_a_cascading_conditional_s_text_fields_travel_as_a_dict_by_stage_name(cfg):
@@ -208,7 +208,7 @@ def test_a_cascading_conditional_s_text_fields_travel_as_a_dict_by_stage_name(cf
     remote.edit(sent["remote_id"], {"cascading_conditionals_instruction": {"offline": "Run the free check."}})
     sync(cfg, remote)
     assert rowedit.locate(cfg, "purpose-met").row["cascading_conditionals_instruction"] == '{"offline": "Run the free check."}'
-    assert sync(cfg, remote).lines == ["nothing differs"]
+    assert sync(cfg, remote).lines == ["Nothing differs"]
 
 
 def test_the_per_field_author_reaches_the_adapter_and_comes_back_into_human_written_fields(cfg, remote):

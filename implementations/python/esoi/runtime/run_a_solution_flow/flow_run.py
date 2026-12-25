@@ -24,6 +24,7 @@ import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
+from esoi.terminal_text import amount, failure
 from esoi.runtime.evaluate_a_condition import conditions
 from esoi.runtime.assemble_by_name.entry import own_runner
 from esoi.runtime.assemble_by_name.needs_by_call import varies_beneath
@@ -150,7 +151,7 @@ class Run:
                         break
                     if n >= limit:
                         slot = sid + "".join(f"@{i}" for i in self.index)
-                        question = f"the rule `{s['repeat_until']}` was not met after {n} iteration(s): go on (up to twice the limit) or stop here?"
+                        question = f"the rule `{s['repeat_until']}` was not met after {amount(n, 'iteration')}: go on (up to twice the limit) or stop here?"
                         offered = {"continue": f"go on, up to {2 * base} iterations", "stop": "accept where it stands and go on past the loop"}
                         key = self.question_key(slot, question, None, offered)
                         answer = answer or str(self.answers.get(key, "")).strip().lower()
@@ -165,7 +166,7 @@ class Run:
                             break
                         self.loops.append({"step": sid, "stopping_rule": s["repeat_until"], "iterations": n, "stopped": "limit-reached", "limit": limit, "then": "stop and ask the owner"})
                         self.pause = {"step": slot, "key": key, "question": question, "shown": None, "choices": [{"id": one, "label": label} for one, label in offered.items()]}
-                        raise Stop("limit-reached", f"{sid}: the rule `{s['repeat_until']}` was not met after {limit} iteration(s); the owner is asked: `esoi run-flow {self.intent} --answer {slot}=continue|stop --apply`")
+                        raise Stop("limit-reached", f"{sid}: the rule `{s['repeat_until']}` was not met after {amount(limit, 'iteration')}; the owner is asked: `esoi run-flow {self.intent} --answer {slot}=continue|stop --apply`")
                     self.index.append(n)
                     self.walk(s.get("do", []))
                     self.index.pop()
@@ -251,7 +252,7 @@ class Run:
     def spend_check(self, sid: str, key: str, estimate: Dict[str, float], last: Dict[str, float]) -> None:
         """Before a call: the caps against what is spent plus the estimate (the step's own, else what it reported last time)."""
         if "calls" in self.caps and self.spent["calls"] + 1 > self.caps["calls"]:
-            raise Stop("budget-out", f"{sid}: the next call would pass the cap of {self.caps['calls']:g} call(s)")
+            raise Stop("budget-out", f"{sid}: the next call would pass the cap of {amount(int(self.caps['calls']), 'call')}")
         for cap in ("seconds", "tokens", "cost"):
             if cap in self.caps:
                 need = float(estimate.get(cap, last.get(cap, 0)) or 0)
@@ -368,11 +369,11 @@ def run_flow_inner(config: Config, intent_id: str, apply: bool = False, budget: 
                    inputs: Optional[Dict[str, Any]] = None, draw: bool = False) -> int:
     flow, error = flow_of(config, intent_id)
     if flow is None:
-        say(f"esoi: {error}")
+        say(failure(f"{error}"))
         return 2
     if problems := [] if "function" in flow else flow_problems(flow):
         for line in problems:
-            say(f"esoi: {line}")
+            say(failure(f"{line}"))
         say("The grammar (`esoi learn flows` prints it again):\n" + GRAMMAR)
         return 2
     prior = {} if simulate else run_records.flow_record(intent_id, config.root)
@@ -380,25 +381,25 @@ def run_flow_inner(config: Config, intent_id: str, apply: bool = False, budget: 
         return say_diagram(flow, prior, say)
     problem = with_inputs(flow, inputs or {}, prior)
     if problem and (apply or inputs):
-        say(f"esoi: {problem}")
+        say(failure(f"{problem}"))
         return 2
     given, problem = answers_to(intent_id, prior.get("pause") or {}, answers or {})
     if problem:
-        say(f"esoi: {problem}; no answer was saved")
+        say(failure(f"{problem}; no answer was saved"))
         return 2
     if not apply:
         if given:
-            say("note: this is a dry run, so the answer is not recorded; add --apply to record it and resume")
+            say("Note: this is a dry run, so the answer is not recorded; add --apply to record it and resume")
         return say_plan(config, intent_id, flow, budget or {}, max_iterations, say)
     if simulate:   # a free stand-in for the model arm; nothing is recorded: a person sees where the cap stops the flow
         os.environ["ESOI_ASK_MODEL"] = "esoi.runtime.run_a_solution_flow.simulated_arm:ask"
-        say("simulated: every model call is answered by a free placeholder, nothing is recorded or spent")
+        say("Simulated: every model call is answered by a free placeholder, nothing is recorded or spent")
     if given:   # the person's answer to the question that waits: kept, and the run goes on from there
         prior = dict(prior, answers={**(prior.get("answers") or {}), **given})
     run = run_of(config, intent_id, flow, budget or {}, prior, paid_ok)
     run.max_iterations = max_iterations
     if "calls" in run.caps and not simulate and not os.environ.get("ESOI_ASK_MODEL", "").strip() and "ask_model" in json.dumps(flow.get("steps", [])):
-        say("no model arm is set, so no model call is made and the cap cannot stop this run; to see the stop use --simulate-calls, or set ESOI_ASK_MODEL")
+        say("No model arm is set, so no model call is made and the cap cannot stop this run; to see the stop use --simulate-calls, or set ESOI_ASK_MODEL")
     outcome, why = "done", ""
     try:
         run.walk(flow.get("steps", []))
@@ -428,12 +429,12 @@ def say_diagram(flow: Dict[str, Any], prior: Dict[str, Any], say) -> int:
 
 def say_plan(config: Config, intent_id: str, flow: Dict[str, Any], budget: Dict[str, float], max_iterations: int, say) -> int:
     """What a run would do and what it may cost; nothing is run or written."""
-    say(f"would run the flow of {intent_id} (add --apply to run it):")
+    say(f"Would run the flow of {intent_id} (add --apply to run it):")
     for line in outline(flow.get("steps", [])):
         say("  " + line)
     caps = {**(flow.get("budget") or {}), **budget}
-    say("  budget: " + (", ".join(f"{k} {v:g}" for k, v in caps.items()) if caps else "none"))
-    say("what the calls cost against the cap (nothing is run or written):")
+    say("  Budget: " + (", ".join(f"{k} {v:g}" for k, v in caps.items()) if caps else "none"))
+    say("What the calls cost against the cap (nothing is run or written):")
     for line in budget_listing(flow.get("steps", []), caps.get("calls"), config=config, loops=max_iterations):
         say(line)
     return 0
@@ -461,34 +462,34 @@ def write_run(config: Config, run: Run, outcome: str, why: str, left: List[str])
 
 def say_outcome(config: Config, run: Run, outcome: str, why: str, left: List[str], simulate: bool, say) -> None:
     """What the run did, and what to do next."""
-    say(f"flow of {run.intent}: outcome {outcome}" + (f" ({why})" if why else "") + (" [simulated]" if simulate else ""))
+    say(f"Flow of {run.intent}: outcome {outcome}" + (f" ({why})" if why else "") + (" [simulated]" if simulate else ""))
     for s in run.steps:
         say(f"  {s['id']}: " + (("ran" if s.get("ran") else f"kept: {s.get('skipped', '')} (the earlier output is reused)") if s["kind"] in ("call", "keep") else s["kind"])
             + (f"; a later run does it again, since its output can't be kept ({s['not_kept']})" if "not_kept" in s else ""))
     for c in run.conditions:
-        say(f"  condition {c['step']}: {c['expression']} -> {c['result']} (read {', '.join(c['names_read'])}), branch {c['branch']}")
+        say(f"  Condition {c['step']}: {c['expression']} -> {c['result']} (read {', '.join(c['names_read'])}), branch {c['branch']}")
     for lp in run.loops:
-        say(f"  loop {lp['step']}: {lp['stopped']} after {lp['iterations']} iteration(s)" + (f", then: {lp['then']}" if lp.get("then") else ""))
+        say(f"  Loop {lp['step']}: {lp['stopped']} after {amount(lp['iterations'], 'iteration')}" + (f", then: {lp['then']}" if lp.get("then") else ""))
     if outcome in ASKING:
         say_question(config, run, outcome, simulate, say)
     if outcome == "budget-out":   # the way on from a stopped run: a higher cap, or the owner accepts where it stands
         need = int(run.spent.get("calls", 0)) + max(len(left), 1)
-        say(f"  next: raise the cap: `esoi run-flow {run.intent} --budget calls={need} --apply`, or accept where it stands: `esoi accept {run.intent} --why TEXT --by NAME --apply`"
+        say(f"  Next: raise the cap: `esoi run-flow {run.intent} --budget calls={need} --apply`, or accept where it stands: `esoi accept {run.intent} --why TEXT --by NAME --apply`"
             + ("  (simulated: nothing was recorded, so accept applies to a real run)" if simulate else ""))
     spent = ", ".join(f"{k} {v:.1f}" if k == "seconds" else f"{k} {v:g}" for k, v in run.spent.items() if v or k in ("calls", "seconds"))
-    say(f"  spent: {spent}" + (f"; remaining calls: {', '.join(left)}" if left and outcome != "done" else ""))
+    say(f"  Spent: {spent}" + (f"; remaining calls: {', '.join(left)}" if left and outcome != "done" else ""))
 
 
 def say_question(config: Config, run: Run, outcome: str, simulate: bool, say) -> None:
     """The question the run waits with, all that is shown with it, and how to answer. It is also an open act for the person it names, so `esoi pending --person KEY` lists it."""
     offered = None if simulate else offer_pending(config, run.intent, run.pause, outcome)
     if offered:
-        say(f"  open act {offered['id']} for {offered['person']}: `esoi pending --person {shlex.quote(offered['person'])}` lists it")
-    say(f"  question: {run.pause['question']}")
+        say(f"  Open act {offered['id']} for {offered['person']}: `esoi pending --person {shlex.quote(offered['person'])}` lists it")
+    say(f"  Question: {run.pause['question']}")
     if run.pause.get("shown") is not None:
-        say(f"  shown: {json.dumps(run.pause['shown'], ensure_ascii=False)}")    # all of it: an answer covers all of it
+        say(f"  Shown: {json.dumps(run.pause['shown'], ensure_ascii=False)}")    # all of it: an answer covers all of it
     for c in run.pause["choices"] or [{"id": "TEXT", "label": "your answer"}]:
-        say(f"  answer {c['id']}: `esoi run-flow {run.intent} --answer {run.pause['step']}={c['id']} --apply`" + (f" ({c['label']})" if c["label"] != c["id"] else ""))
+        say(f"  Answer {c['id']}: `esoi run-flow {run.intent} --answer {run.pause['step']}={c['id']} --apply`" + (f" ({c['label']})" if c["label"] != c["id"] else ""))
 
 
 def run_flow(config: Config, intent_id: str, apply: bool = False, budget: Optional[Dict[str, float]] = None, say=print, paid_ok: bool = False, answers: Optional[Dict[str, str]] = None,

@@ -72,7 +72,7 @@ def execute(case, checks):
             return False, f"execution: `{check['command']}` ended in a traceback"
         if ran.returncode not in (0,):
             return False, f"execution: `{check['command']}` exited {ran.returncode}: {text.strip()[:160]}"
-        if check["expect"] not in text:
+        if check["expect"].lower() not in text.lower():      # a printed line starts with a capital, wherever a check was written before that
             return False, f"execution: `{check['command']}` did not print {check['expect']!r}; it printed: {text.strip()[:160]}"
     return True, f"{len(checks)} command(s) ran in a fresh copy and printed what was expected"
 

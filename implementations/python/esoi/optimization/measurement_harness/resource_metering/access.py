@@ -19,6 +19,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Mapping, Optional, Set
 
+from esoi.terminal_text import plural
+
 PRICES = ("usd_per_record", "usd_per_mb", "usd_per_call")
 LIMITS = {"max_records_per_request": "records", "max_mb_per_request": "mb", "max_calls_per_request": "calls"}
 BYTES_PER_MB = 1_000_000
@@ -45,7 +47,7 @@ def check_source_access(sub: Mapping[str, Any]) -> None:
     """Raise ``ValueError`` for an unknown key or a negative price or limit."""
     known = set(PRICES) | set(LIMITS) | {"allowed_scopes", "forbid_full_scan"}
     if unknown := sorted(set(sub) - known):
-        raise ValueError(f"source_access has unknown key(s): {', '.join(unknown)}")
+        raise ValueError(f"source_access has unknown {plural('key', unknown)}: {', '.join(unknown)}")
     for key in (*PRICES, *LIMITS):
         if key in sub and float(sub[key]) < 0:
             raise ValueError(f"source_access {key} cannot be negative")

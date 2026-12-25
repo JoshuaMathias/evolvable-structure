@@ -35,7 +35,7 @@ name the specification are printed.
    not filled in, or add a bullet to a list.
 2. Commit, then run `esoi specs apply`. It writes your changed fields into the CSV files and regenerates the page; the change is marked as a person's
    in the file's `reviewed_by` column when it has one.
-3. `esoi check` says when you forgot: "has N change(s) a person made that are not applied to the specifications".
+3. `esoi check` says when you forgot: "has N changes a person made that are not applied to the specifications".
 
 To add a specification, write `### new` as the heading of a section under the kind's heading (for example under `## Problems`), with at least `**Name**`
 and `**Description**`; apply gives it an id and a row. A new implementation needs its `**Solution id**`.

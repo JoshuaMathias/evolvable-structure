@@ -34,9 +34,9 @@ def agent_trial(component: str, argv: List[str], config: Config, say: Callable[[
     """Print an arm's brief, or validate and store its submission; 0 when it worked, 2 when the submission is rejected."""
     ap = argparse.ArgumentParser(prog=f"esoi run {component}")
     ap.add_argument("--impl", required=True)
-    ap.add_argument("--brief", action="store_true", help="print what an agent needs to carry out the arm")
-    ap.add_argument("--scenario", default=None, metavar="ID[,ID]", help="with --brief: the case (or comma-separated cases) to brief (default: the list of cases)")
-    ap.add_argument("--submit", default=None, metavar="FILE", help="validate the agent's result file and store it")
+    ap.add_argument("--brief", action="store_true", help="Print what an agent needs to carry out the arm")
+    ap.add_argument("--scenario", default=None, metavar="ID[,ID]", help="With --brief: the case (or comma-separated cases) to brief (default: the list of cases)")
+    ap.add_argument("--submit", default=None, metavar="FILE", help="Validate the agent's result file and store it")
     args = ap.parse_args(argv)
     try:
         arm = importlib.import_module(f"{component}.impls.{args.impl}")

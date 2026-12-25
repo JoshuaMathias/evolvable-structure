@@ -25,6 +25,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable, Dict, List, Optional, Set, Tuple
 
+from esoi.terminal_text import amount
 from esoi.structure.intent_registry import artifacts
 from esoi.structure.intent_registry import intents
 from esoi.structure.intent_registry.config import Config
@@ -314,25 +315,25 @@ def run_cli(config: Config, mode: str, do_apply: bool, say=print, after_apply: O
     write the README of every folder that now holds specifications (``after_apply`` is the caller's way to write them: the READMEs belong to
     another solution, so this one takes it as a parameter)."""
     if not config.intent_mode:
-        say("no intents here (the legacy layout), so there is nothing to place")
+        say("No intents here (the legacy layout), so there is nothing to place")
         return 0
     if mode == "beside" and not hosts(config):
-        say("no folder is listed under [records] beside_code in esoi.toml, so nothing can be placed beside the code")
+        say("No folder is listed under [records] beside_code in esoi.toml, so nothing can be placed beside the code")
         return 1
     moves = plan(config, mode)
     for move in moves:
         say(f"{move.ident}: {move.file} from {relative_to_root(config, move.source)} to {relative_to_root(config, move.target)}")
     if not moves:
-        say("every specification is already where the layout puts it")
+        say("Every specification is already where the layout puts it")
         return 0
     if not do_apply:
-        say(f"{len(moves)} specification(s) would move (dry run; add --apply)")
+        say(f"{amount(len(moves), 'specification')} would move (dry run; add --apply)")
         return 0
     apply(config, moves)
-    say(f"moved {len(moves)} specification(s)")
+    say(f"Moved {amount(len(moves), 'specification')}")
     if after_apply is not None:
         after_apply(config)
-        say("wrote the READMEs; commit the moved specifications with them")
+        say("Wrote the READMEs; commit the moved specifications with them")
     return 0
 
 

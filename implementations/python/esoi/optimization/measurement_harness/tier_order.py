@@ -114,6 +114,6 @@ def tier_order_notes(config: Config, component: str, impl: str, chosen: List[Cas
     except ValueError as exc:
         raise TierNotReached(str(exc)) from exc
     if not forced:
-        raise TierNotReached(f"{impl} is not run: {why}. --force \"reason\" runs these cases anyway (the reason is recorded in the row's details)")
-    say(f"forced past tier order: {why}")
+        raise TierNotReached(f"`{impl}` is not run: {why}. --force \"reason\" runs these cases anyway (the reason is recorded in the row's details)")
+    say(f"Forced past tier order: {why}")
     return [f"forced past tier order: {forced}"]

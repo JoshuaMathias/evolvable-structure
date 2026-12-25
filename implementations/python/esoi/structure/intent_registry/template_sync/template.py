@@ -52,6 +52,7 @@ import re
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
+from esoi.terminal_text import amount
 from esoi.structure.intent_registry import one_liner
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.edges import row_column
@@ -374,7 +375,7 @@ def item_rows(item: dict, notes: List[str]) -> List[Dict[str, str]]:
             rows.append(meta_row(entity, key, clean(" ".join(item[name]))))
     mark_shared(rows, rows[0]["question"])
     if item["empty"]:
-        notes.append(f"{entity}: {item['empty']} empty bullet(s) skipped (section unfinished)")
+        notes.append(f"{entity}: {amount(item['empty'], 'empty bullet')} skipped (section unfinished)")
     keys_of: Dict[str, set] = {}
     edges = [r for of, text in item.get("edges", []) if (r := question_row(of, "edge", text, keys_of.setdefault(of, set()), notes)) is not None]
     required = [r for r in rows if r["group"] == "specify" and r["required"] == "yes"]
@@ -382,10 +383,10 @@ def item_rows(item: dict, notes: List[str]) -> List[Dict[str, str]]:
     optional = [r for r in rows if r["group"] == "interface"]
     per_use = [r for r in rows if r["group"] == "use"]
     measuring = [r for r in rows if r["group"] == "measuring"]
-    notes.append(f"{entity}: {len(required)} required field(s), {len(optional_specify)} optional specify field(s), {len(optional)} interface field(s)"
-                 + (f", {len(per_use)} per-use field(s)" if per_use else "")
-                 + (f", {len(edges)} field(s) of a link that is a row of its own" if edges else "")
-                 + (f", {len(measuring)} measuring-solution prompt(s)" if measuring else ""))
+    notes.append(f"{entity}: {amount(len(required), 'required field')}, {amount(len(optional_specify), 'optional specify field')}, {amount(len(optional), 'interface field')}"
+                 + (f", {amount(len(per_use), 'per-use field')}" if per_use else "")
+                 + (f", {amount(len(edges), 'field')} of a link that is a row of its own" if edges else "")
+                 + (f", {amount(len(measuring), 'measuring-solution prompt')}" if measuring else ""))
     return rows + edges
 
 
@@ -395,7 +396,7 @@ def parse(skill_text: str) -> Tuple[List[Dict[str, str]], List[str]]:
     rows: List[Dict[str, str]] = []
     block = template_lines(skill_text)
     if not block:
-        return rows, ["no 'Intent specification' block found"]
+        return rows, ["No 'Intent specification' block found"]
     items: List[dict] = []
     state = {"current": None, "section": "", "indent": -1, "group_indent": -1, "field_indent": -1, "group": None, "edge_of": None, "edge_group": None, "edge_at": -1}
     for raw in block:

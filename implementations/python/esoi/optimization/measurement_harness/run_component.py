@@ -37,6 +37,7 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any, Callable, Dict, List, NamedTuple, Optional, Tuple
 
+from esoi.terminal_text import amount, sentence
 from esoi.structure.intent_registry.interface import circumstances
 from esoi.optimization.leaderboard import gate_cases
 from esoi.optimization.leaderboard.case_identity import cases_digest
@@ -155,22 +156,22 @@ def score_summary(run: Run, summary: Dict[str, Any], parts: list, rows: list) ->
 def say_totals(run: Run, summary: Dict[str, Any], totals: Totals, parts: list) -> None:
     """Print the run's headline line and the notes that explain how to read it."""
     say, component, (passed, total, cost) = run.say, run.component, totals
-    say(f"\ncomponent {component} / {run.args.impl}: {passed}/{total} passed (dev {summary['dev']}, held-out "
+    say(f"\nComponent {component} / {run.args.impl}: {passed}/{total} passed (dev {summary['dev']}, held-out "
         f"{summary['heldout']}), {summary['model_calls']} model calls, {summary['tokens_in']} in / {summary['tokens_out']} out tokens, "
         f"cost {'$' + str(cost) if cost != '' else 'unknown (no price for the model in `prices`)'}, {summary['seconds']}s")
     if parts:   # the composed headline weights each part by its share, so its counts are not the raw ones that dev and held-out add up
         raw = foundation_parts.sum_ratio([summary["dev"], summary["heldout"]])
-        say(f"note: {passed}/{total} is the share-weighted equivalent (accuracy times cases); the raw counts are {raw} cases passed, "
+        say(f"Note: {passed}/{total} is the share-weighted equivalent (accuracy times cases); the raw counts are {raw} cases passed, "
             f"dev {summary['dev']} and held-out {summary['heldout']}")
     if not summary["model_calls"] and cost not in ("", 0, 0.0):
-        say(f"note: no model was called, so the ${cost} is not money spent: it is the charge the arm's meter priced from the configuration "
+        say(f"Note: no model was called, so the ${cost} is not money spent: it is the charge the arm's meter priced from the configuration "
             f"(store size, selected context size, source reads), which the balanced score weighs as cost")
     if failed := gate_cases.failed_ids(summary):   # a gate case fails the run whatever the pass rate
         say(f"GATE FAILED: {', '.join(failed)} ({summary['gates']} gate cases run): the run fails and its arm is not selectable or promotable, whatever its pass rate")
     elif missing := gate_cases.not_run(summary):
-        say(f"note: only {missing[0]} of {missing[1]} gate cases were run, so the gates are not shown to hold; an arm is promoted only on a run of every gate case")
+        say(f"Note: only {missing[0]} of {missing[1]} gate cases were run, so the gates are not shown to hold; an arm is promoted only on a run of every gate case")
     if "balanced" in summary:
-        say(f"balanced score {summary['balanced']} = accuracy {summary['accuracy']}, ${summary['cost_per_case']}/case, "
+        say(f"Balanced score {summary['balanced']} = accuracy {summary['accuracy']}, ${summary['cost_per_case']}/case, "
             f"{summary['seconds_per_case']}s/case (weights and budgets: [balance.{component}] in the configuration)")
 
 
@@ -178,25 +179,25 @@ def add_component_headline(summary: Dict[str, Any], score: Any, rows: list, comp
     """The component's own headline (``aggregate``) and its hard fail (``disqualify``), when its scorer defines them."""
     if hasattr(score, "aggregate"):
         headline = score.aggregate(rows)
-        say(f"{component}: {headline}")
+        say(f"Component {component}: {headline}")
         summary["details"] = details_text(headline)
     if hasattr(score, "disqualify") and (barred := score.disqualify(rows)):   # a hard fail: the run records a zero balanced score, so it cannot rank
         summary["balanced"] = 0.0
         summary["details"] = f"DISQUALIFIED {barred}; {summary.get('details', '')}".strip("; ")
-        say(f"{component}: DISQUALIFIED, {barred}")
+        say(f"Component {component}: DISQUALIFIED, {barred}")
 
 
 def run_notes(meter: CallMeter, reused: Dict[str, Any], parts: list, builds: list) -> List[str]:
     """The notes a run adds to its details: refused calls, replays, reused cases, foundation parts and source reads."""
     notes: List[str] = []
     if meter.attempted:
-        notes.append(f"offline guard refused {meter.attempted} attempted model call(s) (metered {meter.calls}); declare the arm live (PAID = True) to call a model")
+        notes.append(f"offline guard refused {amount(meter.attempted, 'attempted model call')} (metered {meter.calls}); declare the arm live (PAID = True) to call a model")
     if meter.calls_replayed:
-        notes.append(f"replayed {meter.calls_replayed} model call(s) from the cassette (replayed cost: {meter.replayed_tokens_in} in / "
+        notes.append(f"replayed {amount(meter.calls_replayed, 'model call')} from the cassette (replayed cost: {meter.replayed_tokens_in} in / "
                      f"{meter.replayed_tokens_out} out tokens, ${round(meter.replayed_cost_usd, 4)}, {round(meter.replayed_seconds, 1)}s; "
                      "not part of this row's spend)")
     if reused["cases"]:
-        notes.append(f"reused {reused['cases']} case(s) already run for this implementation version")
+        notes.append(f"reused {amount(reused['cases'], 'case')} already run for this implementation version")
     notes.extend(foundation_parts.note_for(p, next(f.share for f in builds if f.name == p.name)) for p in parts)
     if meter.reads.calls or meter.reads.records:
         notes.append(f"source reads: {meter.reads.records} records, {meter.reads.bytes} bytes, {meter.reads.calls} calls")
@@ -208,12 +209,12 @@ def record_run(run: Run, summary: Dict[str, Any], rows: list, parts: list) -> No
     config, component, circs, say = run.config, run.component, run.circs, run.say
     cases = run.cases[:len(rows)]
     record_result(summary, config)
-    say(f"recorded in {config.results}")
+    say(f"Recorded in {config.results}")
     if summary.get("stopped"):   # a stopped run is never evidence: no slice or per-case rows that a paired test or ranking would read
         return
     if not summary["sample"].startswith("only:"):
         for part in record_slices(config, component, circs, summary, cases, rows):
-            say(f"recorded {part['sample']}: {part['passed']}/{part['cases']} (derived from this run)")
+            say(f"Recorded {part['sample']}: {part['passed']}/{part['cases']} (derived from this run)")
     if parts:   # the foundation's per-case outcomes join the consumer's log, so the paired test sees every case the number rests on
         key = dict(component=component, impl=summary["impl"], cases_sha=cases_digest(component, config.evaluation),
                    circumstances_sha=circumstances.digest(circs) if circs else "", sample=summary["sample"])
@@ -231,8 +232,8 @@ def tell_raised(run: Run, summary: Dict[str, Any], rows: List[Dict[str, Any]], s
         return []
     kind = f"{errors[0]}"[:160]
     if len(errors) < len(rows) or (stopped and not run.args.record):
-        run.say(f"note: {len(errors)} of {len(rows)} case(s) raised an error instead of answering (first: {kind})")
-        return [f"{len(errors)} of {len(rows)} case(s) raised an error, not a wrong answer (first: {kind})"]
+        run.say(f"Note: {len(errors)} of {amount(len(rows), 'case')} raised an error instead of answering (first: {kind})")
+        return [f"{len(errors)} of {amount(len(rows), 'case')} raised an error, not a wrong answer (first: {kind})"]
     summary["stopped"] = f"{run_log.EVERY_CASE_RAISED} (first: {kind})"
     run.say(f"{run_log.EVERY_CASE_RAISED} (first: {kind}). This looks like an outage, not wrong answers: it is no result of {run.impl}, and no other implementation is chosen because of it. "
             "Run again once what stopped it is back (or mend the code, if the error is the code's own)")
@@ -248,15 +249,15 @@ def finish_run(run: Run, summary: Dict[str, Any], rows: list, notes: list, stopp
         out = Path(args.out)
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps(dict(summary=summary, rows=rows), indent=1), encoding="utf-8")
-        say(f"results: {out}")
+        say(f"Results: {out}")
     if stopped and args.record and not summary.get("stopped"):
-        summary["stopped"] = f"{stopped} after {len(rows)} of {len(run.cases)} case(s), by {run.stop_why}"
-        say(f"{stopped}, by {run.stop_why}: recorded as a stopped run, which is never a stage's result (its stage is not passed); fix it "
+        summary["stopped"] = f"{stopped} after {len(rows)} of {amount(len(run.cases), 'case')}, by {run.stop_why}"
+        say(f"{sentence(stopped)}, by {run.stop_why}: recorded as a stopped run, which is never a stage's result (its stage is not passed); fix it "
             "and run without --record, which takes the failing case first")
     elif stopped and not args.record:
-        say(f"{stopped}: fix it, then run the same command again, which takes the failing case first; every case run is saved in {config.runs_log}")
+        say(f"{sentence(stopped)}: fix it, then run the same command again, which takes the failing case first; every case run is saved in {config.runs_log}")
     elif run.choice and run.choice.queued:
-        say(f"{run.choice.tier}: {run.choice.plan.describe()}. Run the same command for what is next, or add --record to write the result of a settled tier")
+        say(f"{sentence(str(run.choice.tier))}: {run.choice.plan.describe()}. Run the same command for what is next, or add --record to write the result of a settled tier")
 
 
 def open_run(component: str, argv: List[str], config: Config, say: Callable[[str], None], guards: bool):
@@ -279,7 +280,7 @@ def open_run(component: str, argv: List[str], config: Config, say: Callable[[str
     choice = choose(Request(target, args, cases, plannable, guards, say))
     args.queued = choice.queued or bool(choice.tier)
     ids = [str(c["id"]) for c in choice.cases]
-    say(f"{component}: {len(ids)} case(s), impl {args.impl}, model-call budget {args.max_calls if args.max_calls is not None else 'none'}: "
+    say(f"Component {component}: {amount(len(ids), 'case')}, implementation {args.impl}, model-call budget {args.max_calls if args.max_calls is not None else 'none'}: "
         f"{', '.join(ids[:12])}{' ...' if len(ids) > 12 else ''}")
     return args, choice, circs, impl, target.cases_sha
 
@@ -289,7 +290,7 @@ def foundations_to_compose(config: Config, component: str, choice: Choice, say: 
     declared = builds_on.declared(config, component)
     whole = not choice.queued or not (choice.plan.settled() or choice.plan.unsolved())
     if declared and (choice.sample or not whole):
-        say("note: a run of part of the set scores the consumer's own cases only; the foundation parts are not composed")
+        say("Note: a run of part of the set scores the consumer's own cases only; the foundation parts are not composed")
         return []
     return declared
 

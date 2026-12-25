@@ -13,6 +13,7 @@ import sys
 from pathlib import Path
 from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
 
+from esoi.terminal_text import amount, failure, sentence
 from esoi.structure.intent_registry import intents, operators, rowedit
 from esoi.structure.intent_registry.specs import HUMAN_COLUMN
 from esoi.structure.intent_registry.tables import id_of, read_csv
@@ -218,7 +219,7 @@ def line_report(found: List[Dict[str, Any]], intent_id: str, others: Sequence[st
             named = c["parameters"] if isinstance(c["parameters"], str) else ", ".join(c["parameters"])
             out.append(f"  {c['solution']}: {c['name']}" + (f". Asks: {c['question']}" if c["question"] else "") + (f" Chooses: {named}" if named else ""))
         if not f["candidates"]:
-            out.append("  nothing here shares its words")
+            out.append("  Nothing here shares its words")
     out += [*others, "", *HOW_TO_DRAFT, f"The list to fill in is what `esoi apply --to {intent_id} --json` prints with the same lines. Then: esoi apply --to {intent_id} --drafts FILE --apply"]
     return out
 
@@ -230,7 +231,7 @@ def marked(one: Application, drafted: DraftedSet) -> str:
 
 
 def set_report(drafted: DraftedSet, intent_id: str, done: bool) -> List[str]:
-    out = [f"{'Wrote' if done else 'Would write'} {len(drafted.applications)} line(s) for {intent_id}" + (f" and {len(drafted.new_solutions)} new solution(s)" if drafted.new_solutions else "")]
+    out = [f"{'Wrote' if done else 'Would write'} {amount(len(drafted.applications), 'line')} for {intent_id}" + (f" and {amount(len(drafted.new_solutions), 'new solution')}" if drafted.new_solutions else "")]
     for one in drafted.applications:
         def place(key: str, part: str = "", ident: str = str(one.row["applied_id"])) -> str:
             return fields.shown(fields.exact("application", key, ident, part))
@@ -307,7 +308,7 @@ def finish_one(project: Project, args: Any, one: Application, answering: bool, t
     else:
         print("\n".join(screen_lines(shown(one, args.to, project.config.operator_types))))
     if one.problems:
-        print("\n".join(f"esoi: {p}" for p in one.problems), file=sys.stderr)
+        print("\n".join(map(sentence, one.problems)), file=sys.stderr)
         return 2
     write = args.apply and (answering or not there)
     if write:
@@ -354,7 +355,7 @@ def run_set(project: Project, args: Any) -> int:
     drafted = applying.apply_set(items, args.to, project.lookup, held=project.rows_of(args.to), taken=project.taken(), by=PERSON if args.by != "ai" and args.certainty else DRAFT, certainty=args.certainty or None,
                                  types=project.config.operator_types, **project.context(args.to))
     if drafted.problems:
-        print("\n".join(f"esoi: {p}" for p in drafted.problems), file=sys.stderr)
+        print("\n".join(map(sentence, drafted.problems)), file=sys.stderr)
         return 2
     if args.apply:
         project.write_set(args.to, drafted)
@@ -413,7 +414,7 @@ def run_cli(config: Any, args: Any) -> int:
         print(json.dumps(template_of(found), indent=1, ensure_ascii=False) if args.json else "\n".join(line_report(found, args.to, others_here(project, found))))
         return 0
     except NotThere as error:
-        print(f"esoi: {error}", file=sys.stderr)
+        print(failure(f"{error}"), file=sys.stderr)
         return 2
 
 

@@ -24,7 +24,7 @@ def test_the_order_is_never_passed_then_sometimes_then_not_run_then_earlier_pass
     plan = plan_of(settled="P2", old="P1", old_unsteady="F0 P1 P1", new="", sometimes="F1 P2", failing_again="P1 F2", never="F1", never_latest="F1 F1 F2")
     assert [d.case_id for d in plan.next_due()] == ["never_latest", "never", "failing_again", "sometimes", "new", "old_unsteady", "old"]
     assert plan.settled() == ["settled"] and plan.unsolved() == ["never_latest", "never", "failing_again", "sometimes"]
-    assert plan.describe() == "8 case(s): 2 never passed, 2 unsteady, 1 not run yet, 2 passed on an earlier version, 1 settled"
+    assert plan.describe() == "8 cases: 2 never passed, 2 unsteady, 1 not run yet, 2 passed on an earlier version, 1 settled"
 
 
 @pytest.mark.parametrize("text, needed", [("P1", 1), ("F1", 2), ("F1 P2", 2), ("P1 F1 P2", 2), ("F1 P1", 3), ("P1 F1 P1", 4), ("F1 P1 F1 P1", 5), ("F1 P1 F1 P1 F1 P1", 5)])
@@ -120,9 +120,9 @@ def test_the_plain_command_works_the_first_tier_with_a_case_due(tmp_path, monkey
     cfg, score, _ = live(tmp_path, "tp_tiers", monkeypatch)
     monkeypatch.setattr(tiers, "tiers_to_run", lambda *a, **k: [("tier 3 (one)", "sample:1"), ("tier 4 (named)", "only:C*")])
     _, rows, lines = run(cfg, score, "tp_tiers")
-    assert len(rows) == 1 and any(line.startswith("tier 3 (one)") for line in lines)
+    assert len(rows) == 1 and any(line.startswith("Tier 3 (one)") for line in lines)
     _, rows, lines = run(cfg, score, "tp_tiers")
-    assert len(rows) == 2 and any(line.startswith("tier 3 (one): settled") for line in lines)
+    assert len(rows) == 2 and any(line.startswith("Tier 3 (one): settled") for line in lines)
     assert run_log.read(cfg.root / cfg.runs_log)[-1]["sample"] == ""   # the pattern took every case of the set
 
 

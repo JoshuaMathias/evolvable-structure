@@ -92,9 +92,9 @@ def test_every_flow_template_is_written_and_shown(project, template):
 def test_a_flow_is_run_to_its_end_with_the_commands_it_prints(project):
     esoi(project, "flow", "new", "trial")
     said = esoi(project, "run-flow", "trial", "--input", 'items=["a", "b"]', "--apply")
-    assert 'shown: "a"' in said
+    assert 'Shown: "a"' in said
     assert "waits at ask-person, not at 'nostep'" in esoi(project, "run-flow", "trial", "--answer", "nostep=yes", "--apply", ok=False)
-    assert 'shown: "b"' in esoi(project, "run-flow", "trial", "--answer", "ask-person=yes", "--apply")
+    assert 'Shown: "b"' in esoi(project, "run-flow", "trial", "--answer", "ask-person=yes", "--apply")
     assert "ask-model" in esoi(project, "run-flow", "trial", "--answer", "ask-person@1=no", "--apply")
     assert "outcome done" in esoi(project, "run-flow", "trial", "--answer", "ask-model=only a", "--apply")
 
@@ -116,7 +116,7 @@ def test_an_answer_is_used_only_for_the_question_that_was_asked(project, written
     else:
         (project / "esoi/flow.json").write_text(json.dumps(DELETE_AS_DATA))
     answer = ("run-flow", "trial", "--answer", "ask-person=yes", "--apply")
-    assert "no question of the flow of trial waits" in esoi(project, *answer, ok=False)          # before anything was asked
+    assert "No question of the flow of trial waits" in esoi(project, *answer, ok=False)          # before anything was asked
     esoi(project, "run-flow", "trial", "--apply")
     assert "the choices are: yes, no" in esoi(project, "run-flow", "trial", "--answer", "ask-person=maybe", "--apply", ok=False)
     assert "outcome done" in esoi(project, *answer)
@@ -417,7 +417,7 @@ def test_mail_is_sent_each_time(project):
 def test_the_undo_that_is_printed_puts_the_old_text_back(project):
     before = cell(project, "greet-a-person", "tags")
     said = esoi(project, "specs", "set", "greet-a-person", "tags", "sends", "--by", "person")
-    undo = said.split("to undo: `esoi ", 1)[1].split("` or `", 1)[0].rstrip("`\n")
+    undo = said.split("To undo: `esoi ", 1)[1].split("` or `", 1)[0].rstrip("`\n")
     esoi(project, *shlex.split(undo))
     assert before and cell(project, "greet-a-person", "tags") == before
 
@@ -508,6 +508,6 @@ def test_a_solution_with_nothing_selected_fails_the_check_and_names_the_command(
     esoi(project, "specs", "sync")
     esoi(project, "specs", "set", "charge-fee", "selected", "", "--by", "person")
     said = esoi(project, "check", ok=False)
-    assert "S30 charge-fee: nothing is selected" in said and "for the first: esoi specs sync" in said and "FAIL" in said
+    assert "S30 charge-fee: nothing is selected" in said and "For the first: esoi specs sync" in said and "FAIL" in said
     esoi(project, "specs", "sync")
     assert fee(project) == "2" and "nothing is selected" not in esoi(project, "check")

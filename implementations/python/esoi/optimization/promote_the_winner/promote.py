@@ -205,7 +205,7 @@ def first_selection(subject: Subject, proposal: Proposal, leader: Row, ranked: L
     proposal.selected_by = (f"selected {today} by esoi select --promote as a best guess (no incumbent to test against) on the solution's metric: {proposal.winner} "
                             f"{leader.get('passed', '')}/{leader.get('cases', '')} at {where} (cases_sha {leader.get('cases_sha', '')}, "
                             f"run {leader.get('date', '')} at {leader.get('git_sha', '')}); {others}")
-    proposal.edits = [f"solutions.csv {sid}: selected '' -> {proposal.selected!r}", f"evidence: {proposal.selected_by}"]
+    proposal.edits = [f"solutions.csv {sid}: selected '' -> {proposal.selected!r}", f"Evidence: {proposal.selected_by}"]
     automatic = is_automatic(solution)
     proposal.reason = ("selection follows the metric (the solution's `promotion` is automatic or empty)" if automatic
                        else "the solution's `promotion` is `proposal`: a person applies this (esoi select --promote --apply)")
@@ -394,7 +394,7 @@ def left_by_changed_cases(subject: Subject, proposal: Proposal, rival: Row) -> P
     if found is None:
         return proposal
     proposal.selected_by += f"; {found.words}"
-    proposal.edits[-1] = f"evidence: {proposal.selected_by}"
+    proposal.edits[-1] = f"Evidence: {proposal.selected_by}"
     if found.rests_on_removed:
         proposal.status, proposal.decide = "propose", override_command(proposal.solution_id, proposal.name or proposal.winner)
         proposal.reason = f"{found.words}. {proposal.winner} is ahead only without the cases that were taken out or changed, so a person decides whether that was right"
@@ -404,7 +404,7 @@ def left_by_changed_cases(subject: Subject, proposal: Proposal, rival: Row) -> P
 def finish_switch(proposal: Proposal, solution: Row, selected: str) -> Proposal:
     """The edits of a switch and whether the solution lets it be applied without a person."""
     sid = solution["solution_id"]
-    proposal.edits = [f"solutions.csv {sid}: selected {solution.get('selected', '')!r} -> {selected!r}", f"evidence: {proposal.selected_by}"]
+    proposal.edits = [f"solutions.csv {sid}: selected {solution.get('selected', '')!r} -> {selected!r}", f"Evidence: {proposal.selected_by}"]
     proposal.status = "promote" if is_automatic(solution) else "propose"
     proposal.reason = ("selection follows the metric (the solution's `promotion` is automatic or empty)" if proposal.status == "promote"
                        else "the solution's `promotion` is `proposal`: a person applies this")
@@ -563,34 +563,34 @@ def confirm(config: Config, registry: Registry, p: Proposal, say: Callable[[str]
     try:
         found = call_runs(config, p.solution_id)
         if found.name == wanted:
-            say(f"  checked: a call of {p.solution_id} now runs {found.name}")
+            say(f"  Checked: a call of {p.solution_id} now runs {found.name}")
             from esoi.optimization.leaderboard.selected_implementation import RESTART
             say(f"  {RESTART}")
             return True
         if found.layer != "project":
-            say(f"  note: a call still runs {found.name} here, because the {found.layer} layer ({found.source}) comes before the specifications; change it there to run {wanted}")
+            say(f"  Note: a call still runs {found.name} here, because the {found.layer} layer ({found.source}) comes before the specifications; change it there to run {wanted}")
             return True
         why = f"a call would still run {found.name}"
     except Exception as error:   # the project's own code is loaded here, and any error it raises means a call can't run it
         why = f"a call can't run {wanted} ({type(error).__name__}: {error})"
     apply(config, registry, dataclasses.replace(p, selected=before.get("selected", ""), selected_by=before.get("selected_by", "")))
     selection_cascade.forget(config.root)
-    say(f"  not promoted: {why}, so `selected` is put back to {before.get('selected', '') or '(empty)'}")
+    say(f"  Not promoted: {why}, so `selected` is put back to {before.get('selected', '') or '(empty)'}")
     return False
 
 
 def show_and_apply(config: Config, registry: Registry, p: Proposal, dry_run: bool, apply_proposals: bool, say: Callable[[str], None]) -> int:
     """Print a proposal's edits and apply it when the policy (or ``--apply``) allows; returns 1 when applied, else 0."""
     if p.decide:
-        say(f"  not selected: {p.reason}")
-        say(f"  a person decides: `{p.decide}`")
+        say(f"  Not selected: {p.reason}")
+        say(f"  A person decides: `{p.decide}`")
         if "until a person lifts it" in p.reason:
-            say(f"  or let the results decide again: `{lift_command(p.solution_id)}`")
+            say(f"  Or let the results decide again: `{lift_command(p.solution_id)}`")
         return 0
     for edit in p.edits:
         say(f"  {edit}")
     if apply_proposals and p.status == "propose" and not dry_run and agent_variable():   # `promotion` leaves this to a person, and an AI agent isn't one
-        say(f"  not applied: `promotion` leaves this to a person, and an AI agent runs this command. A person decides: `{override_command(p.solution_id, p.name or p.winner)}`")
+        say(f"  Not applied: `promotion` leaves this to a person, and an AI agent runs this command. A person decides: `{override_command(p.solution_id, p.name or p.winner)}`")
         return 0
     if (p.status == "promote" or (apply_proposals and p.status == "propose")) and not dry_run:
         apply(config, registry, p)
@@ -599,9 +599,9 @@ def show_and_apply(config: Config, registry: Registry, p: Proposal, dry_run: boo
         if p.current:   # the failed cases of the one it replaces are answered by replacing it, so `esoi next` doesn't ask to recover from them
             from esoi.runtime.run_a_solution_flow import run_records
             run_records.resolve_failures(p.solution_id, config.root, p.current)
-        say(f"  {'promoted' if p.status == 'promote' else 'applied'} ({p.reason})")
+        say(f"  {'Promoted' if p.status == 'promote' else 'Applied'} ({p.reason})")
         return 1
-    say(f"  proposal only ({'dry run' if dry_run else p.reason})")
+    say(f"  Proposal only ({'dry run' if dry_run else p.reason})")
     return 0
 
 
@@ -613,10 +613,10 @@ def run_cli(config: Config, solution_id: str = "", dry_run: bool = False, apply_
     registry = registry_module.load(config)
     proposals = [p for p in propose(config, registry, explain=True) if not solution_id or p.solution_id == solution_id]
     if not proposals:
-        say("no rival clearly beats a selected implementation: nothing to promote")
+        say("No rival clearly beats a selected implementation: nothing to promote")
         return 0
     if not solution_id and all(p.shown and p.status == "held" for p in proposals):
-        say("nothing to promote: what is selected is ahead on the results noted by hand, or they can't tell")
+        say("Nothing to promote: what is selected is ahead on the results noted by hand, or they can't tell")
         return 0
     applied = 0
     for p in (p for p in proposals if p.status == "held"):
@@ -625,7 +625,7 @@ def run_cli(config: Config, solution_id: str = "", dry_run: bool = False, apply_
                 for line in p.shown + [f"  {p.reason}"]:
                     say(line)
             continue
-        say(f"{p.solution_id}: {p.winner} is ahead of the selected {p.current}\n  not promoted: {p.reason}" if p.winner else f"{p.solution_id}: {p.reason}")
+        say(f"{p.solution_id}: {p.winner} is ahead of the selected {p.current}\n  Not promoted: {p.reason}" if p.winner else f"{p.solution_id}: {p.reason}")
     proposals = [p for p in proposals if p.status != "held"]
     for p in proposals:
         for line in p.shown:
@@ -636,11 +636,11 @@ def run_cli(config: Config, solution_id: str = "", dry_run: bool = False, apply_
             say(f"{p.solution_id}: {p.winner} beats the selected {p.current}" if p.current else
                 f"{p.solution_id}: first selection" + (f" {p.winner}" if p.winner else ""))
         if p.status == "blocked":
-            say(f"  not promoted: {p.reason}")
+            say(f"  Not promoted: {p.reason}")
             continue
         applied += show_and_apply(config, registry, p, dry_run, apply_proposals, say)
     if applied:
         loaded = registry_module.load(config)
         tracker.write(config, loaded, say=lambda text: None)
-        say("rebuilt the review tracker; commit the specifications, then `esoi run --stale` so the new selection has a current row")
+        say("Rebuilt the review tracker; commit the specifications, then `esoi run --stale` so the new selection has a current row")
     return 0 if applied == len([p for p in proposals if not (p.shown and p.decide)]) else 1

@@ -6,6 +6,7 @@ from __future__ import annotations
 import datetime
 from typing import Any, Dict, List, Optional, Tuple
 
+from esoi.terminal_text import failure
 from esoi.structure.intent_registry import intents, registry, rowedit
 from esoi.structure.intent_registry.config import Config
 
@@ -46,7 +47,7 @@ def stand_alone(config: Config, intent, apply: bool, by: str) -> Tuple[List[str]
         return [], f"whether {intent.intent_id} stands on its own is for its owners to say: --by {' or --by '.join(owners)}"
     if apply:
         rowedit.write_changes(config, rowedit.locate(config, intent.intent_id), {"implements": intents.NO_PARENT}, "person")
-    return [f"{'wrote' if apply else 'would change (add --apply to write)'} {intent.intent_id}: an equal of {intent.parent}, with no parent; its own owners decide ({', '.join(owners) or 'none is listed'})"], None
+    return [f"{'Wrote' if apply else 'Would change (add --apply to write)'} {intent.intent_id}: an equal of {intent.parent}, with no parent; its own owners decide ({', '.join(owners) or 'none is listed'})"], None
 
 
 def plan(config: Config, child: str, solution: str, apply: bool = False, replace: bool = False, by: str = "", agreed_by: str = "") -> Tuple[List[str], Optional[str]]:
@@ -92,7 +93,7 @@ def plan(config: Config, child: str, solution: str, apply: bool = False, replace
             return [f"{child} is already placed (it implements {before}); {by}'s different answer, {solution}, is " + ("recorded as a disagreement" if apply else "recorded as a disagreement when applied (add --apply)") +
                     f", not written over it; `esoi place {child} --show` lists each owner's answer and `esoi next {child}` returns it"], None
         return [], f"{child} is already placed (it implements {before}); add --replace to change it, or name an owner of {child} with --by to record a different answer"
-    lines = [f"{'wrote' if apply else 'would change (add --apply to write)'} {child}: implements: {before or '(empty)'} -> {solution}"]
+    lines = [f"{'Wrote' if apply else 'Would change (add --apply to write)'} {child}: implements: {before or '(empty)'} -> {solution}"]
     if before == solution:
         return [f"{child} already implements {solution}; nothing to change"], None
     if apply:
@@ -109,7 +110,7 @@ def plan(config: Config, child: str, solution: str, apply: bool = False, replace
 def run_cli(config: Config, child: str, solution: str, apply: bool, replace: bool, say=print, by: str = "", agreed_by: str = "") -> int:
     lines, error = plan(config, child, solution or "", apply, replace, by or "", agreed_by)
     if error:
-        say(f"esoi: {error}")
+        say(failure(f"{error}"))
         return 2
     for line in lines:
         say(line)
@@ -128,11 +129,11 @@ def show(config: Config, child: str):
     if intent.is_top:
         return [f"{child}: no parent, so nobody above it decides; owners: {', '.join(owners_of(intent)) or 'none listed'}, and what they can't agree on they settle together"], None
     lines = [f"{child}: implements {placed or '(nothing yet)'} in the specifications; owners: {', '.join(owners_of(intent)) or 'none listed'}"]
-    lines += [f"  {who} answered {sol}" for who, sol in sorted(given.items())] or ["  no owner has answered through `esoi place --by NAME` yet"]
+    lines += [f"  {who} answered {sol}" for who, sol in sorted(given.items())] or ["  No owner has answered through `esoi place --by NAME` yet"]
     if len(set(given.values())) > 1:
         parent_owner_text = f"the owner of {intent.parent} ({', '.join(owners_of(parent))}) decides with `esoi place {child} --solution ID --replace --by NAME --apply`" if parent and owners_of(parent) else \
                             f"{intent.parent or 'the parent intent'} lists no owner, so the co-owners agree: `esoi place {child} --solution ID --replace --by NAME --agreed-by {','.join(owners_of(intent)) or 'A,B'} --apply`"
-        lines.append(f"  the owners disagree: {parent_owner_text}; `esoi next {child}` returns the same act")
+        lines.append(f"  The owners disagree: {parent_owner_text}; `esoi next {child}` returns the same act")
     if len(set(given.values())) <= 1:   # the rule, even when nobody disagrees yet: one line and the commands
-        lines.append(f"  with a second owner who answers differently, `esoi next {child}` returns the disagreement and the owner of {intent.parent or 'the parent intent'} resolves it with `esoi place {child} --solution ID --replace --by PARENT_OWNER --apply` (`--agreed-by A,B` when the parent has no owner)")
+        lines.append(f"  With a second owner who answers differently, `esoi next {child}` returns the disagreement and the owner of {intent.parent or 'the parent intent'} resolves it with `esoi place {child} --solution ID --replace --by PARENT_OWNER --apply` (`--agreed-by A,B` when the parent has no owner)")
     return lines, None

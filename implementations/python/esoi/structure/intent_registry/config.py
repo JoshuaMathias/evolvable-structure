@@ -19,6 +19,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple
 
+from esoi.terminal_text import plural
 from esoi.structure.intent_registry.tables import DEFAULT_METRIC_COMMAND
 
 CONFIG_NAME = "esoi.toml"
@@ -261,7 +262,7 @@ def from_mapping(data: Dict[str, Any], root: Path, source: Optional[Path] = None
     """Build a Config from the parsed TOML table; unknown keys are an error so a typo does not pass silently."""
     unknown = sorted(set(data) - KNOWN)
     if unknown:
-        raise ConfigError(f"unknown config key(s): {', '.join(unknown)}")
+        raise ConfigError(f"Unknown {plural('key', unknown)} in the configuration: {', '.join(unknown)}")
     note = ""
     if "structure_dir" not in data:
         data = dict(data)

@@ -44,7 +44,7 @@ def format_rows(rows: Rows, sel: Optional[str], eval_dir: Optional[Path] = None)
         if gap is not None and gap.lower_than_chance:
             lines.append(f"      HELD-OUT LOWER: {gap.text()}")
         if (r.get("details") or "").strip():
-            lines.append(f"      per-case reasons: {r['details'].strip()}")
+            lines.append(f"      Per-case reasons: {r['details'].strip()}")
     return lines
 
 
@@ -113,7 +113,7 @@ def say_component(report: Report, comp: Component) -> int:
     shown = official["id"] if official and official["id"] else (sel or "none recorded")
     if label == "WIN" and "not yet significant" in detail:   # a lead that is not yet shown to be real is said as that
         label = "WIN (leads, not yet significant)"
-    say(f"component {comp.name} (selected: {shown}{'; measured as ' + sel if sel and shown != sel else ''}) {label}: {detail}")
+    say(f"Component {comp.name} (selected: {shown}{'; measured as ' + sel if sel and shown != sel else ''}) {label}: {detail}")
     for line in format_rows(rows, sel, config.evaluation):
         say(line)
     if report.stale and report.attested:
@@ -160,7 +160,7 @@ def say_flags(report: Report, comp: Component) -> int:
             "(`esoi run --stale` re-runs a rival on the selected arm's sample)")
     declared = declared_decision(config, report.registry, comp.name, comp.history, sel, (lambda row: report.stale(config, comp.name, row, False)) if report.stale else None)
     if declared is not None:   # the metric's stage says what lead a challenger needs: its decision replaces the plain comparison
-        say(f"  why {declared.winner} stands: {declared.why}" if declared.winner == sel else f"  ! {declared.winner} should replace the selected {sel}: {declared.why}")
+        say(f"  Why {declared.winner} stands: {declared.why}" if declared.winner == sel else f"  ! {declared.winner} should replace the selected {sel}: {declared.why}")
         flagged += int(declared.winner != sel)
     waiting = cascade_challengers(config, report.registry, comp, report.stale)   # arms that lead an earlier tier and are not yet measured at the latest
     for line in waiting[1]:
@@ -186,7 +186,7 @@ def say_solutions(config: Config, registry: Registry, results: Dict, history: Di
     from esoi.optimization.leaderboard import selection_line
     prefers = selection_line.preferences(config, registry)
     for sid, v in sorted(solution_verdicts(config, registry.solutions, results, history, registry, per_case).items()):
-        reason = f"  kept because: {v['selected_by']}" if v["verdict"] == "TIE" else ""
+        reason = f"  Kept because: {v['selected_by']}" if v["verdict"] == "TIE" else ""
         title = f"{called[sid]} ({sid})" if called.get(sid) and called[sid].lower() != sid.lower() else sid
         shown_verdict = "WIN (leads, not yet significant)" if v["verdict"] == "WIN" and "not yet significant" in str(v["detail"]) else v["verdict"]
         say(f"  {shown_verdict:<10} {title}: {v['detail']}{reason}")
@@ -232,5 +232,7 @@ def board(config: Config, registry: Registry, strict: bool = False, say: Callabl
     say_solutions(config, registry, results, history, per_case, say)
     for line in unmeasured_candidates(registry, history):
         say(line)
+    if not results:
+        say("No results to rank yet. `esoi next` says what to do first.")
     say_complementary(config, apart, selected, say)
     return 1 if flagged and strict else 0

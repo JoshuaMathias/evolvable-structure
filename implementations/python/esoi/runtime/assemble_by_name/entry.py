@@ -30,6 +30,7 @@ from dataclasses import replace
 from pathlib import Path
 from typing import Any, Callable, List, Mapping, Optional, Tuple, Type, TypeVar, overload
 
+from esoi.terminal_text import amount
 from esoi.runtime.assemble_by_name.entry_types import EntryError, Pending
 from esoi.runtime.assemble_by_name.intent_map import intent_target, library_only, packaged_map, specs_root, tree
 from esoi.runtime.assemble_by_name.needs_by_call import code_used, values_used
@@ -313,7 +314,7 @@ def describe(value: Any, limit: int = 3) -> str:
     """A short printable form of an entry's result, for the README and the metric's report."""
     if isinstance(value, (list, tuple)):
         head = [describe(v, 0) for v in value[:limit]]
-        return f"{len(value)} item(s)" + (": " + "; ".join(head) if head else "")
+        return f"{amount(len(value), 'item')}" + (": " + "; ".join(head) if head else "")
     if isinstance(value, Mapping):
         return "{" + ", ".join(f"{k}: {str(v)[:40]}" for k, v in list(value.items())[:limit]) + "}"
     text = str(value)

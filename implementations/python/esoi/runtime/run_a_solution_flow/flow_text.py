@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
+from esoi.terminal_text import amount
 from esoi.runtime.run_a_solution_flow import kept_values
 from esoi.runtime.run_a_solution_flow.called_solution import project_runner_for
 from esoi.structure.intent_registry import intents
@@ -200,7 +201,7 @@ def outline(steps: List[Dict[str, Any]], depth: int = 0) -> List[str]:
         elif "bind" in s:
             lines.append(f"{pad}{sid}: bind " + ", ".join(f"{k} = {v}" for k, v in s["bind"].items()))
         elif "if" in s:
-            lines += [f"{pad}{sid}: if {s['if']}", f"{pad}  then:"] + outline(s.get("then", []), depth + 2) + ([f"{pad}  else:"] + outline(s["else"], depth + 2) if s.get("else") else [])
+            lines += [f"{pad}{sid}: if {s['if']}", f"{pad}  Then:"] + outline(s.get("then", []), depth + 2) + ([f"{pad}  Else:"] + outline(s["else"], depth + 2) if s.get("else") else [])
         elif "for_each" in s:
             lines += [f"{pad}{sid}: for each {s.get('as', 'item')} in {s['for_each']}"] + outline(s.get("do", []), depth + 1)
         elif "repeat_until" in s:
@@ -227,22 +228,22 @@ def budget_listing(steps: List[Dict[str, Any]], cap: Optional[float], depth: str
                 except Exception:
                     has_code = False
             if "pause" in st or ("ask_model" in st and not arm) or ("call" in st and not has_code and not arm):
-                lines.append(f"  step {sid}: person answers (0 calls)" + ("" if "pause" in st else "; no model arm is set (ESOI_ASK_MODEL), so a person answers") + note)
+                lines.append(f"  Step {sid}: person answers (0 calls)" + ("" if "pause" in st else "; no model arm is set (ESOI_ASK_MODEL), so a person answers") + note)
             elif "call" in st or "ask_model" in st:
                 times = loops if (loops and "inside a loop" in note) else 1   # --max-iterations: a loop body is counted that many times
                 for _ in range(times):
                     counter[0] += 1
                     stops = cap is not None and counter[0] > cap
-                    lines.append(f"  step {sid}: {'call ' + st['call'] if 'call' in st else 'model call'}: model call {counter[0]} of the cap{note}" + (f"  <- a run with calls={cap:g} stops BEFORE this step (budget-out)" if stops and counter[0] == int(cap) + 1 else ""))
+                    lines.append(f"  Step {sid}: {'call ' + st['call'] if 'call' in st else 'model call'}: model call {counter[0]} of the cap{note}" + (f"  <- a run with calls={cap:g} stops BEFORE this step (budget-out)" if stops and counter[0] == int(cap) + 1 else ""))
             for part in ("then", "else", "do"):
                 if isinstance(st.get(part), list):
                     visit(st[part], " (inside a loop: repeats per item or iteration)" if part == "do" and "group" not in st else note)
     visit(steps, "")
-    counted = sorted({("ask_model" if "ask_model" in st else "call") for st in all_steps(steps) if ("call" in st and any("model call" in l and f"step {st.get('id', '?')}:" in l for l in lines)) or ("ask_model" in st and any("model call" in l and f"step {st.get('id', '?')}:" in l for l in lines))})
-    not_counted = sorted({("pause" if "pause" in st else "ask_model (no model arm)" if "ask_model" in st else "call (no code, applied by a person)") for st in all_steps(steps) if any(f"step {st.get('id', '?')}: person answers" in l for l in lines)})
-    lines.insert(0, f"  counted against the calls cap: {', '.join(counted) or 'nothing'}; not counted: {', '.join(not_counted) or 'nothing'}")
+    counted = sorted({("ask_model" if "ask_model" in st else "call") for st in all_steps(steps) if ("call" in st and any("model call" in l and f"Step {st.get('id', '?')}:" in l for l in lines)) or ("ask_model" in st and any("model call" in l and f"Step {st.get('id', '?')}:" in l for l in lines))})
+    not_counted = sorted({("pause" if "pause" in st else "ask_model (no model arm)" if "ask_model" in st else "call (no code, applied by a person)") for st in all_steps(steps) if any(f"Step {st.get('id', '?')}: person answers" in l for l in lines)})
+    lines.insert(0, f"  Counted against the calls cap: {', '.join(counted) or 'nothing'}; not counted: {', '.join(not_counted) or 'nothing'}")
     if counter[0] == 0:
-        lines.append("  total: 0 model calls" + ("; no model calls are made here, so no cap can stop the run: a person answers every judgment" if cap is not None else "") + f" (set ESOI_ASK_MODEL, or run with --simulate-calls to see a cap stop)")
+        lines.append("  Total: 0 model calls" + ("; no model calls are made here, so no cap can stop the run: a person answers every judgment" if cap is not None else "") + f" (set ESOI_ASK_MODEL, or run with --simulate-calls to see a cap stop)")
     else:
-        lines.append(f"  total: {counter[0]} model call(s) when every loop body runs once" + (f"; with calls={cap:g} the run {'completes' if counter[0] <= cap else 'stops at call ' + str(int(cap) + 1)}" if cap is not None else ""))
+        lines.append(f"  Total: {amount(counter[0], 'model call')} when every loop body runs once" + (f"; with calls={cap:g} the run {'completes' if counter[0] <= cap else 'stops at call ' + str(int(cap) + 1)}" if cap is not None else ""))
     return lines

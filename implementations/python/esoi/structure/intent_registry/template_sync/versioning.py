@@ -296,7 +296,7 @@ def note(config: Config) -> List[str]:
     version = template_version(bundled_stamp())
     if version < 1 or RECORD_KEY in (config.records if isinstance(config.records, dict) else {}):
         return []
-    return [f"note: no template version recorded; run `esoi version --record` to record that these specifications follow template "
+    return [f"Note: no template version recorded; run `esoi version --record` to record that these specifications follow template "
             f"version {version} ([records] {RECORD_KEY} in esoi.toml), so a later template change is reported (rule S34)"]
 
 

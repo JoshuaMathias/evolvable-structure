@@ -45,7 +45,7 @@ def test_init_add_list_check_index_where_through_the_command_line(home, tmp_path
     capsys.readouterr()
     assert cli.main(["projects", "where", str(project / "docs")]) == 0
     out = capsys.readouterr().out
-    assert "greeter: Greeter" in out and "start here:" in out and "CLAUDE.md" in out
+    assert "greeter: Greeter" in out and "Start here:" in out and "CLAUDE.md" in out
     assert cli.main(["projects", "where", str(tmp_path)]) == 1
 
 

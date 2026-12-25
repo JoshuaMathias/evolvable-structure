@@ -18,6 +18,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence
 
+from esoi.terminal_text import amount, plural
 from esoi.structure.intent_registry import intents as intents_module
 from esoi.structure.intent_registry import registry as registry_module
 from esoi.structure.intent_registry.tables import ids, read_csv
@@ -105,7 +106,7 @@ def from_rows(tables: Mapping[str, Sequence[Mapping[str, str]]], config=None, to
     from esoi.understanding.solution_consideration import knowledge
     unknown = set(tables) - set(TABLES)
     if unknown:
-        raise ValueError(f"unknown table(s) {', '.join(sorted(unknown))}; known: {', '.join(TABLES)}")
+        raise ValueError(f"unknown {plural('table', unknown)} {', '.join(sorted(unknown))}; known: {', '.join(TABLES)}")
     config = config or Config(root=Path("."), structure_dir="esoi")
     rows = {name: [dict(r) for r in tables.get(name, [])] for name in TABLES}
     loaded = Registry(solutions=rows["solutions"], problems=rows["problems"], ideals=rows["ideals"], implementations=rows["implementations"],
@@ -240,7 +241,7 @@ def result_line(network: Network, component: str, impl: str, rows: List[Dict[str
         except Exception:   # a repository without git history still gets its results
             why = ""
         note = f" (stale: {clip(why, 160)})" if why else ""
-    older = f"; {len(rows) - 1} earlier run(s)" if len(rows) > 1 else ""
+    older = f"; {amount(len(rows) - 1, 'earlier run')}" if len(rows) > 1 else ""
     detail = f"; {clip(newest.get('details', ''), DETAIL_CHARS)}" if (newest.get("details") or "").strip() else ""
     return (f"{impl}{mark}: passed {passed} of {cases}{balanced} on {newest.get('date', '?')}, commit {newest.get('git_sha', '?')}, "
             f"cases {newest.get('cases_sha', '?')}{older}{detail}{note}")
@@ -311,16 +312,16 @@ def metric_cascade_lines(network: Network, sid: str, selected: str) -> List[str]
         lines.append(f"Cascade of {metric.get('metric_id', '')}: {' > '.join(s.name for s in stages)}")
         component, _ = metric_arm(network.config, network.registry, metric, [sid])
         if not component or component not in network.history:
-            lines.append("  no results yet at any stage")
+            lines.append("  No results yet at any stage")
             continue
         stale = cascade_staleness(network, component)
         decision = decision_for(network.config, component, stages, network.history[component], stale, network.today, selected or "",
                                 sufficient=switching_policy.sufficient_tier_for(network.config, sid))[1]
         if decision.winner:
-            lines.append(f"  chosen by the cascade: {decision.winner} at stage {stages[decision.stage].name}"
+            lines.append(f"  Chosen by the cascade: {decision.winner} at stage {stages[decision.stage].name}"
                          + (f"; the specifications select {selected}" if selected and selected != decision.winner else "")
                          + (f"; {decision.why}" if decision.why else ""))
-        lines += [f"  note: {clip(n, 240)}" for n in decision.notes]
+        lines += [f"  Note: {clip(n, 240)}" for n in decision.notes]
     return lines
 
 
@@ -473,7 +474,7 @@ def knowledge_section(network: Network, sid: str, mode: str) -> Section:
     if mode == "ranked":
         return Section(1, "Knowledge", [knowledge.line(i) for i in active + inactive])
     if mode == "candidates" and (active or inactive):
-        return Section(0, "Knowledge", [f"{len(active)} knowledge item(s) are offered beside this prompt for the situation to choose from"
+        return Section(0, "Knowledge", [f"{amount(len(active), 'knowledge item')} offered beside this prompt for the situation to choose from"
                                         + (f" ({len(inactive)} superseded, contradicted or expired)" if inactive else "") + "."])
     return Section(1, "Knowledge", [])
 
@@ -492,7 +493,7 @@ def sections_of(network: Network, sid: str, task: str = "", knowledge: str = "ca
 
 
 def omission_note(count: int) -> str:
-    return f"({count} more line(s) omitted for size: read them with `esoi spec show ID --tier 2`)"
+    return f"({amount(count, 'more line')} omitted for size: read them with `esoi spec show ID --tier 2`)"
 
 
 def fitted(section: Section, room: int) -> List[str]:

@@ -15,6 +15,7 @@ import importlib
 import os
 from typing import Any, Callable, Dict, List, Optional
 
+from esoi.terminal_text import failure
 from esoi.optimization.when_metrics_are_run.paid_gating import declares_paid
 from esoi.structure.intent_registry.record_the_latest_interaction import interactions
 from esoi.structure.intent_registry.config import Config
@@ -76,7 +77,7 @@ def interpret(config: Config, person: str, text: str, paid_ok: bool = False, cla
 
 def render(found: Dict[str, Any]) -> List[str]:
     if found.get("error"):
-        return [f"esoi: {found['error']}"]
+        return [failure(found["error"])]
     if found["chosen"]:
         c = found["chosen"]
         return [f"answered by {found['arm']}: {c['kind']} {c['id']} ({c['name']}). Run: {c['command']}"]

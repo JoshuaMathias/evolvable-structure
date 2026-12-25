@@ -74,7 +74,7 @@ def test_import_makes_knowledge_with_its_source_and_never_overwrites_and_retrofi
     doc = tmp / "notes.md"
     doc.write_text("Our garden has six raised beds.\n\nshort\n\nThe beds are weeded by hand every Sunday.\n", encoding="utf-8")
     lines, error = import_material.import_document(cfg, "my-life", str(doc), "person", False)
-    assert error is None and "2 paragraph(s) of notes.md" in lines[0] and "would import" in lines[0] and import_material.import_document(cfg, "nope", str(doc))[1]
+    assert error is None and "2 paragraphs of notes.md" in lines[0] and "Would import" in lines[0] and import_material.import_document(cfg, "nope", str(doc))[1]
     import_material.import_document(cfg, "my-life", str(doc), "person", True)
     assert any("0 new, 2 already held" in line for line in import_material.import_document(cfg, "my-life", str(doc), "person", True)[0])   # held text is kept, not written again
     assert "Our garden has six raised beds." in next_milestone.existing_material(cfg, "my-life")
@@ -82,7 +82,7 @@ def test_import_makes_knowledge_with_its_source_and_never_overwrites_and_retrofi
     for folder, name in (("src", "app.py"), ("docs", "a.md")):
         (built / folder).mkdir()
         (built / folder / name).write_text("x", encoding="utf-8")
-    assert not (built / "esoi.toml").exists() and "would write" in import_material.retrofit(str(built), "", False)[0][0]
+    assert not (built / "esoi.toml").exists() and "Would write" in import_material.retrofit(str(built), "", False)[0][0]
     import_material.retrofit(str(built), "", True)
     rows = read_csv(built / "esoi" / "components.csv")
     assert {r["component_id"] for r in rows} == {"docs", "src"} and all(r["role"] == "" for r in rows)   # a role is the owner's to say
@@ -99,7 +99,7 @@ def test_the_label_review_sheet_and_a_persons_correction_are_kept_apart_from_the
     assert "a person has looked at 0" in sheet and "not looked at by a person" in sheet
     assert labels.correct(cfg, "greet_a_person", "G-9", "include", "yes", "w", "key-ann", True)[1].startswith("'G-9' is not a case")
     assert labels.correct(cfg, "greet_a_person", "G-2", "expect.eq.text", "Hi", "", "key-ann", True)[1].startswith("a label is a person's judgement")
-    assert "would write" in labels.correct(cfg, "greet_a_person", "G-2", "expect.eq.text", "Hello, Grace!", "owner review", "key-ann", False)[0][0]
+    assert "Would write" in labels.correct(cfg, "greet_a_person", "G-2", "expect.eq.text", "Hello, Grace!", "owner review", "key-ann", False)[0][0]
     assert not (tmp_path / "evaluation" / "components" / "greet_a_person" / "case_corrections.csv").exists()   # a dry run writes nothing
     labels.correct(cfg, "greet_a_person", "G-2", "expect.eq.text", "Hello, Grace!", "owner review", "key-ann", True)
     assert read_csv(tmp_path / "evaluation" / "components" / "greet_a_person" / "case_corrections.csv")[0]["judge"] == "human"

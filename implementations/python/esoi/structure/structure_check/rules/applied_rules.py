@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import Dict, List
 
+from esoi.terminal_text import plural
 from esoi.structure.intent_registry import intents, interface_items
 from esoi.structure.intent_registry.tables import read_header, stated
 from esoi.structure.library_adoption import applied, stated_values
@@ -43,9 +44,9 @@ def header_lines(ctx: Context) -> List[str]:
         missing = [c for c in ("applied_id", "intent_id", "kind", "origin") if c not in header]
         extra = [c for c in header if c not in allowed]
         if missing:
-            out.append(f"S70 {where}: missing column(s) {', '.join(missing)}")
+            out.append(f"S70 {where}: missing {plural('column', missing)} {', '.join(missing)}")
         if extra:
-            out.append(f"S70 {where}: column(s) {', '.join(extra)} are not defined for an applied solution ({', '.join(applied.COLUMNS)}); what the origin says is read from it, never stored")
+            out.append(f"S70 {where}: {plural('column', extra)} not defined for an applied solution ({', '.join(applied.COLUMNS)}): {', '.join(extra)}; what the origin says is read from it, never stored")
     return out
 
 

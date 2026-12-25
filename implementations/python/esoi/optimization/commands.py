@@ -6,6 +6,7 @@ import os
 import sys
 from pathlib import Path
 
+from esoi.terminal_text import amount, failure
 from esoi import command_table
 
 
@@ -28,14 +29,14 @@ def run_attest(config, args: argparse.Namespace) -> int:
 def run_stale(config, args: argparse.Namespace) -> int:
     from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import RULES, count_stale, explain_cli
     if args.rule and args.rule not in RULES:
-        print(f"esoi stale: --rule must be one of {', '.join(RULES)}")
+        print(f"--rule must be one of {', '.join(RULES)}")
         return 2
     if args.count:
         from esoi.structure.intent_registry import intents
         with intents.session():
             counts = {rule: count_stale(config, rule) for rule in RULES}
         for rule, found in counts.items():
-            print(f"{rule}: {len(found)} row(s) stale because measured code changed")
+            print(f"{rule}: {amount(len(found), 'row')} stale because measured code changed")
         return 0
     if args.explain:
         from esoi.structure.intent_registry import intents
@@ -129,20 +130,20 @@ def explain_selection(config, args: argparse.Namespace) -> int:
         print(answer)
         if prefers := selection_line.preferences(config, None, args.solution).get(args.solution):
             print(f"  {prefers}")
-        print(f"  code layer: {picked.name} by the {picked.layer} layer; choices: {', '.join(selection_cascade.names(args.solution, environ))}")
+        print(f"  Code layer: {picked.name} by the {picked.layer} layer; choices: {', '.join(selection_cascade.names(args.solution, environ))}")
     else:
         print(f"{args.solution}: {picked.name} (chosen by the {picked.layer} layer; choices: {', '.join(selection_cascade.names(args.solution, environ))})")
     from esoi.runtime.implementation_selection.declare import place_of, resolve
     from esoi.runtime.assemble_by_name.needs_by_call import reuse_beneath
     try:    # where to read it: the call goes to the interface, the work is done here
         target = resolve(args.solution, args.name, environ)
-        print(f"  code: {place_of(target)}")
+        print(f"  Code: {place_of(target)}")
         reuse = reuse_beneath(args.solution, selection_cascade.scope_in(args.solution, None, environ), args.name)
-        print(f"  its answer is {'reused for the same input' if reuse.value == 'always' else 'worked out again each time'} ({reuse.why})")
+        print(f"  Its answer is {'reused for the same input' if reuse.value == 'always' else 'worked out again each time'} ({reuse.why})")
     except Exception as error:
-        print(f"  code: can't be loaded here ({type(error).__name__}: {error})")
+        print(f"  Code: can't be loaded here ({type(error).__name__}: {error})")
     for layer, value, source in selection_cascade.explain(args.solution, args.name, environ):
-        print(f"  {layer}: {value} ({source})")
+        print(f"  {layer.capitalize()}: {value} ({source})")
     return 0
 
 
@@ -165,7 +166,7 @@ def say_if_specifications_differ(config, solution: str, running: str) -> None:
     row = next((r for r in loaded.solutions if r.get("solution_id") == solution or (r.get("interface_name") or "") == solution), None)
     chosen = (row or {}).get("selected", "").strip()
     if row and chosen and chosen != running and running not in chosen and chosen not in running:
-        print(f"  note: the specifications of {row['solution_id']} mark `{chosen}` as selected (`esoi leaderboard` shows it); the code runs `{running}`, decided by the layer named above, "
+        print(f"  Note: the specifications of {row['solution_id']} mark `{chosen}` as selected (`esoi leaderboard` shows it); the code runs `{running}`, decided by the layer named above, "
               "which wins at run time. Make the layer's choice match (or remove it) for the two to agree.")
 
 
@@ -180,13 +181,13 @@ def run_select(config, args: argparse.Namespace) -> int:
             return run_cli(config, args.solution or "", args.dry_run, args.apply)
     if args.snapshot:
         Path(args.snapshot).write_text(json.dumps(snapshot(config), indent=1, sort_keys=True) + "\n", encoding="utf-8")
-        print(f"wrote {args.snapshot}")
+        print(f"Wrote {args.snapshot}")
         return 0
     if args.standalone:
         from esoi.runtime.implementation_selection.standalone import write
         return write(config, Path(args.standalone))
     if not args.solution:
-        print("esoi: name a solution, or use --promote or --snapshot", file=sys.stderr)
+        print(failure("Name a solution, or use --promote or --snapshot"), file=sys.stderr)
         return 2
     try:
         return explain_selection(config, args)
@@ -199,91 +200,91 @@ def run_select(config, args: argparse.Namespace) -> int:
             from esoi.optimization.leaderboard import selection_line
             print(selection_line.line(config, args.solution) or f"{args.solution}: selected {named.group(1) if named else '?'}; no code declared for it")
             return 0
-        print(f"esoi: {exc}", file=sys.stderr)
+        print(failure(f"{exc}"), file=sys.stderr)
         if "unknown implementation" in str(exc) and "choices: none" in str(exc):
-            print(f"esoi: {args.solution} has no implementation declared in the code, so nothing can be selected for it. Declare one with `@implementation(\"{args.solution}\", \"NAME\")` in the code "
-                  f"and record it with `esoi admit {args.solution} NAME --why TEXT`; if a run of it failed at runtime, `esoi next {args.solution}` returns the recovery act.", file=sys.stderr)
+            print(failure(f"{args.solution} has no implementation declared in the code, so nothing can be selected for it. Declare one with `@implementation(\"{args.solution}\", \"NAME\")` in the code "
+                  f"and record it with `esoi admit {args.solution} NAME --why TEXT`; if a run of it failed at runtime, `esoi next {args.solution}` returns the recovery act."), file=sys.stderr)
         elif "unknown implementation" in str(exc):
-            print("esoi: the specifications select an implementation the code does not declare. `esoi leaderboard` ranks the evaluation arms, which are not the code's implementations "
-                  "(`@implementation` in the code): select one the code declares (`esoi specs set SOLUTION selected NAME --by person`), or declare the selected one in the code.", file=sys.stderr)
+            print(failure("The specifications select an implementation the code does not declare. `esoi leaderboard` ranks the evaluation arms, which are not the code's implementations "
+                  "(`@implementation` in the code): select one the code declares (`esoi specs set SOLUTION selected NAME --by person`), or declare the selected one in the code."), file=sys.stderr)
         return 2
 
 
 TABLE = """
-run | add_help=False | run one implementation over a component's cases
+run | add_help=False | Run one implementation over a component's cases
     rest | nargs=REMAINDER |
-stale | | which changed files a recorded result measures (what makes a row stale, and who owns each changed file)
-    --explain | metavar=COMPONENT default= | the changed files that count for each arm of the component, and the ones that are ignored
-    --rule | default= | judge by this staleness rule instead of the configured one (repo_wide, component_paths, import_closure)
-    --count | action=store_true | count the rows each rule calls stale now (measured code changed)
-attest | | say what a program can't: with --result, how one try of an alternative went (a person's note, kept with the results); without it, that an arm's own code changed but not what its result measures (the result counts as current for that commit range)
-    component | | with --result, the solution's id; else the component
-    impl | nargs=? default= | the alternative, by its name or its words
-    --undo | action=store_true | take back the last result noted by hand for the solution (or for the alternative you name)
-    --result | default= | how it went: pass, fail, a share (0.8, 80%%, 8/10) or the number the metric counts (45, 12,000, €5,200)
-    --crossed | default= metavar=WHAT | with --result: this way caused something that must not happen, such as "one patient fell"; it is then struck out and never proposed, whatever its number
-    --only-there | action=store_true | with --crossed and --where: it rules the way out at that place, and not everywhere
-    --happened | default= metavar=WHAT | with --result: something happened while this way was used, and you don't put it down to the way; it is shown beside the result and strikes nothing out. Repeating a note with it in place of --crossed takes the crossing back, which only whoever raised it can do (--by), or all the owners together (--agreed-by)
-    --agreed-by | default= metavar=NAMES | with --happened, --only-there or --undo: the other owners who agree to take back a crossed line that someone else raised, as NAME,NAME
-    --each-separate | action=store_true | with --result 26/30: these are 30 separate answers, such as votes (without it, 26/30 is one try)
-    --where | default= metavar=CONDITION | with --result: under which condition it was tried, such as "northern territory" or "winter"; like is compared with like
-    --lower-is-better | group=direction action=store_true | with --result: a smaller number is better (said once is enough for the metric)
-    --higher-is-better | group=direction action=store_true | with --result: a bigger number is better (said once is enough for the metric)
-    --metric | default= metavar=METRIC_ID | with --result: which of the solution's metrics this is a result of (default: the deciding one)
-    --on | default= metavar=YYYY-MM-DD | with --result: the day it happened (default today)
-    --reason | default= | with --result, a few words on what happened; without it, for results noted by hand, why they still count after the metric's words changed; else required: what changed and why the result still measures the same thing
-    --through | default= | the last commit the attestation covers (default HEAD)
-    --author,--by | default= | who says so (default: git user.name and user.email)
-leaderboard | | rank implementations
-    --strict | action=store_true | exit 1 when a rival beats a selected implementation
-cascade | | the stages of a costly metric, what each implementation reached, and what to run next
+stale | | Which changed files a recorded result measures (what makes a row stale, and who owns each changed file)
+    --explain | metavar=COMPONENT default= | The changed files that count for each arm of the component, and the ones that are ignored
+    --rule | default= | Judge by this staleness rule instead of the configured one (repo_wide, component_paths, import_closure)
+    --count | action=store_true | Count the rows each rule calls stale now (measured code changed)
+attest | | Say what a program can't: with --result, how one try of an alternative went (a person's note, kept with the results); without it, that an arm's own code changed but not what its result measures (the result counts as current for that commit range)
+    component | | With --result, the solution's id; else the component
+    impl | nargs=? default= | The alternative, by its name or its words
+    --undo | action=store_true | Take back the last result noted by hand for the solution (or for the alternative you name)
+    --result | default= | How it went: pass, fail, a share (0.8, 80%%, 8/10) or the number the metric counts (45, 12,000, €5,200)
+    --crossed | default= metavar=WHAT | With --result: this way caused something that must not happen, such as "one patient fell"; it is then struck out and never proposed, whatever its number
+    --only-there | action=store_true | With --crossed and --where: it rules the way out at that place, and not everywhere
+    --happened | default= metavar=WHAT | With --result: something happened while this way was used, and you don't put it down to the way; it is shown beside the result and strikes nothing out. Repeating a note with it in place of --crossed takes the crossing back, which only whoever raised it can do (--by), or all the owners together (--agreed-by)
+    --agreed-by | default= metavar=NAMES | With --happened, --only-there or --undo: the other owners who agree to take back a crossed line that someone else raised, as NAME,NAME
+    --each-separate | action=store_true | With --result 26/30: these are 30 separate answers, such as votes (without it, 26/30 is one try)
+    --where | default= metavar=CONDITION | With --result: under which condition it was tried, such as "northern territory" or "winter"; like is compared with like
+    --lower-is-better | group=direction action=store_true | With --result: a smaller number is better (said once is enough for the metric)
+    --higher-is-better | group=direction action=store_true | With --result: a bigger number is better (said once is enough for the metric)
+    --metric | default= metavar=METRIC_ID | With --result: which of the solution's metrics this is a result of (default: the deciding one)
+    --on | default= metavar=YYYY-MM-DD | With --result: the day it happened (default today)
+    --reason | default= | With --result, a few words on what happened; without it, for results noted by hand, why they still count after the metric's words changed; else required: what changed and why the result still measures the same thing
+    --through | default= | The last commit the attestation covers (default HEAD)
+    --author,--by | default= | Who says so (default: git user.name and user.email)
+leaderboard | | Rank implementations
+    --strict | action=store_true | Exit 1 when a rival beats a selected implementation
+cascade | | The stages of a costly metric, what each implementation reached, and what to run next
     solution | nargs=? default= |
-    --strict | action=store_true | exit 1 when the cascade chooses another implementation than `selected`
-next | | the one next step for a solution, an intent or a milestone id, as a question and the command that answers it; --all prints everything known about it, --json the same as data (computed, never stored; a task in another system carries the milestone id)
-    subject | nargs=? default= | a solution id, an intent id or a milestone id (<solution id>#<key>); none: with no intent yet the entry act, with several parent-less intents the choose-intent act, else the top intent
-    --person | default= | the opaque key of the person asking, supplied by the caller (ESOI never resolves identity): the act is recorded as offered to them, and their last focus is the default focus
-    --focus | default= | what to focus on (an intent or a solution id), a parameter from the caller
-    --prompt | default=None | your answer to the first question, in your own words, when you begin something; --all lists every way it could go on
-    --json | action=store_true | the same as data, with the milestone id
-    --all | action=store_true | the whole answer in place of the one next step: every choice with its command, what else can be done, the findings and their fixes, and for an intent every solution's next milestone, earliest target completion time first
-    --rules | action=store_true | with --all, in a project without code: also the rule numbers, ids and notes about how the specifications fit together (a project with code always shows them)
-    --everything | action=store_true | every solution that could be applied now, in order: what the next priority needs, then the steps' own order, then the least certain (of one intent when SUBJECT names it)
-    --target | nargs=2 default=None metavar=MILESTONE_ID,DATE | set a milestone's target completion time (a date or YYYY-MM-DDTHH:MM; an empty text clears it)
-    --met | nargs=2 default=None metavar=MILESTONE_ID,DATE | record a milestone as met on this date
-    --work | default=None metavar=TEXT | rewrite the latest actor's own account of the latest work toward SUBJECT's milestone (a milestone id, or the next milestone SUBJECT would show), stamped with --by and the current time; never protected by human_written_fields
-    --artifacts | default=None metavar=ENTRIES | rewrite what was last edited or monitored toward that milestone, in the artifacts format (entries joined by ;, each `reference` or `reference | note`)
-    --by | choices=person,ai default=person-or-ai | with --target, --met, --work or --artifacts: who made the change (a field a person wrote is refused to an AI unless --replace-human) (left out: ai when an AI agent runs the command, else person)
-    --replace-human | action=store_true | with --by ai: replace a milestones cell a person wrote
-evidence | | public evidence: list, grade or rank what others measured, never counted as a result
+    --strict | action=store_true | Exit 1 when the cascade chooses another implementation than `selected`
+next | | The one next step for a solution, an intent or a milestone id, as a question and the command that answers it; --all prints everything known about it, --json the same as data (computed, never stored; a task in another system carries the milestone id)
+    subject | nargs=? default= | A solution id, an intent id or a milestone id (<solution id>#<key>); none: with no intent yet the entry act, with several parent-less intents the choose-intent act, else the top intent
+    --person | default= | The opaque key of the person asking, supplied by the caller (ESOI never resolves identity): the act is recorded as offered to them, and their last focus is the default focus
+    --focus | default= | What to focus on (an intent or a solution id), a parameter from the caller
+    --prompt | default=None | Your answer to the first question, in your own words, when you begin something; --all lists every way it could go on
+    --json | action=store_true | The same as data, with the milestone id
+    --all | action=store_true | The whole answer in place of the one next step: every choice with its command, what else can be done, the findings and their fixes, and for an intent every solution's next milestone, earliest target completion time first
+    --rules | action=store_true | With --all, in a project without code: also the rule numbers, ids and notes about how the specifications fit together (a project with code always shows them)
+    --everything | action=store_true | Every solution that could be applied now, in order: what the next priority needs, then the steps' own order, then the least certain (of one intent when SUBJECT names it)
+    --target | nargs=2 default=None metavar=MILESTONE_ID,DATE | Set a milestone's target completion time (a date or YYYY-MM-DDTHH:MM; an empty text clears it)
+    --met | nargs=2 default=None metavar=MILESTONE_ID,DATE | Record a milestone as met on this date
+    --work | default=None metavar=TEXT | Rewrite the latest actor's own account of the latest work toward SUBJECT's milestone (a milestone id, or the next milestone SUBJECT would show), stamped with --by and the current time; never protected by human_written_fields
+    --artifacts | default=None metavar=ENTRIES | Rewrite what was last edited or monitored toward that milestone, in the artifacts format (entries joined by ;, each `reference` or `reference | note`)
+    --by | choices=person,ai default=person-or-ai | With --target, --met, --work or --artifacts: who made the change (a field a person wrote is refused to an AI unless --replace-human) (left out: ai when an AI agent runs the command, else person)
+    --replace-human | action=store_true | With --by ai: replace a milestones cell a person wrote
+evidence | | Public evidence: list, grade or rank what others measured, never counted as a result
     action | nargs=? default=list choices=list,grade,rank,table |
-    --candidate | default= | only this candidate
-    --dimension | default= | only this dimension
-    --weights | default= | rank: dimension=weight pairs, such as quality=2,cost=1 (default: every dimension present, equal)
-    --file | default= | read this evidence CSV instead of the configured one
-structure-fit | | rate an implementation's structure fit: without an answer it prints the prompt (the brief filled from the specifications and the project's own search), with one it keeps the rating
-    implementation | | the implementation's id, <solution id>:<name>
-    --change | default= | what the change adds, moves or removes (default: the implementation's description)
-    --next | dest=next_priority default= | the next priority (default: the solution's next milestone)
-    --places | default= | where changes can go: a file, or file#heading (default: [consider] places in esoi.toml)
-    --answer | default=None | the reply to the prompt as JSON, or - to read it from standard input
+    --candidate | default= | Only this candidate
+    --dimension | default= | Only this dimension
+    --weights | default= | For rank: dimension=weight pairs, such as quality=2,cost=1 (default: every dimension present, equal)
+    --file | default= | Read this evidence CSV instead of the configured one
+structure-fit | | Rate an implementation's structure fit: without an answer it prints the prompt (the brief filled from the specifications and the project's own search), with one it keeps the rating
+    implementation | | The implementation's id, <solution id>:<name>
+    --change | default= | What the change adds, moves or removes (default: the implementation's description)
+    --next | dest=next_priority default= | The next priority (default: the solution's next milestone)
+    --places | default= | Where changes can go: a file, or file#heading (default: [consider] places in esoi.toml)
+    --answer | default=None | The reply to the prompt as JSON, or - to read it from standard input
     --judge | choices=ai,human default=ai |
-    --by | default= | who judged
-    --evidence | default= | for a person's rating: where they said it
-evidence-table | | a Markdown table of every evaluated solution's arms with Wilson intervals and verdicts
-    --file | default= | write the table between the marker lines of this file instead of printing it
-    --begin | default=None | the line that opens the block (default: <!-- esoi:evidence-table:begin -->)
-    --end | default=None | the line that closes the block (default: <!-- esoi:evidence-table:end -->)
-    --solution | default= | only this solution
-cassette | | the cassette of recorded model calls: stats
+    --by | default= | Who judged
+    --evidence | default= | For a person's rating: where they said it
+evidence-table | | A Markdown table of every evaluated solution's arms with Wilson intervals and verdicts
+    --file | default= | Write the table between the marker lines of this file instead of printing it
+    --begin | default=None | The line that opens the block (default: <!-- esoi:evidence-table:begin -->)
+    --end | default=None | The line that closes the block (default: <!-- esoi:evidence-table:end -->)
+    --solution | default= | Only this solution
+cassette | | The cassette of recorded model calls: stats
     rest | nargs=REMAINDER |
-select | | show which implementation runs, or promote a winner
+select | | Show which implementation runs, or promote a winner
     solution | nargs=? default=None |
-    --name | default=None | per-call choice to explain (the `using=` layer)
-    --promote | action=store_true | switch `selected` to the rival that wins on the solution's metric
-    --apply | action=store_true | promote: apply the proposals of solutions that opted out with `promotion` = proposal (a person ran this); every other solution is promoted by the metric without it
-    --dry-run | action=store_true | promote: print what would change without writing it
-    --snapshot | default=None metavar=FILE | write the defaults and modules as JSON for a package without the specifications
-    --standalone | default=None metavar=FILE.py | to stop using ESOI: write a small Python file that keeps today's choices, to import `solution` and `implementation` from instead of esoi
+    --name | default=None | Per-call choice to explain (the `using=` layer)
+    --promote | action=store_true | Switch `selected` to the rival that wins on the solution's metric
+    --apply | action=store_true | For promote: apply the proposals of solutions that opted out with `promotion` = proposal (a person ran this); every other solution is promoted by the metric without it
+    --dry-run | action=store_true | For promote: print what would change without writing it
+    --snapshot | default=None metavar=FILE | Write the defaults and modules as JSON for a package without the specifications
+    --standalone | default=None metavar=FILE.py | To stop using ESOI: write a small Python file that keeps today's choices, to import `solution` and `implementation` from instead of esoi
 """
 
 
@@ -302,5 +303,5 @@ def run_next(config, args: argparse.Namespace) -> int:
     try:
         return run_next_unguarded(config, args)
     except (ValueError, KeyError, TypeError, OSError, ImportError) as error:
-        print(f"esoi: next could not do that: {error} ({type(error).__name__})", file=sys.stderr)
+        print(failure(f"`esoi next` could not do that: {error} ({type(error).__name__})"), file=sys.stderr)
         return 2

@@ -9,6 +9,7 @@ import re
 from collections import defaultdict
 from typing import Dict, List
 
+from esoi.terminal_text import plural
 from esoi.structure.intent_registry import intents
 from esoi.structure.intent_registry.specs import FILES, MAY_BE_EMPTY
 from esoi.structure.intent_registry import sub_intents
@@ -108,7 +109,7 @@ def field_problems(intent, template: List[str], where: str) -> List[str]:
     bad: List[str] = []
     empty = [k for k in template if not intent.row.get(k, "").strip() and k not in MAY_BE_EMPTY["intent"]]
     if empty:
-        bad.append(f"S28 {intent.intent_id}: template field(s) not filled: {', '.join(empty)}"
+        bad.append(f"S28 {intent.intent_id}: template {plural('field', empty)} not filled: {', '.join(empty)}"
                    + (" (the top intent is why this project exists, in its own words; the structure it applies is a "
                       "solution inside it)" if intent.is_top else ""))
     if "opportunity" in intent.row:

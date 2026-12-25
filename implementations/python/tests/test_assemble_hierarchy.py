@@ -168,7 +168,7 @@ def test_explain_lists_every_layer_across_the_child_and_the_parent_and_names_the
         ("consumer selections", "cached"), ("esoichild default", "disk"), ("esoihub default", "memory")]
     text = str(explained)
     assert "hub-store: cached (layer: consumer selections)" in text and "-> consumer selections: cached; reasons: slow-disk-problem" in text
-    assert "esoihub default: memory [the packaged snapshot]" in text and "overrides the parent default memory" in text
+    assert "esoihub default: memory [the packaged snapshot]" in text and "Overrides the parent default memory" in text
     plain = child.explain(INDEX)
     assert plain.winner.inherited and not plain.overrides_parent
 

@@ -12,6 +12,7 @@ from __future__ import annotations
 import datetime
 from typing import Any, Dict, List, Optional, Tuple
 
+from esoi.terminal_text import amount
 from esoi.structure.intent_registry import intents, registry
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.tables import SEP, read_csv
@@ -129,14 +130,14 @@ def render_why(found: Dict[str, Any]) -> List[str]:
         pad = "  " * depth
         lines.append(f"{pad}{e['kind']} {e['id']}: {e['name']}" + (f" (selected: {e['selected']})" if e.get("selected") else "") + (f" [ARCHIVED {e['archived']}]" if e.get("archived") else ""))
         for k in e["knowledge"]:
-            lines.append(f"{pad}  knowledge ({k['kind']}): {k['claim']}  [{k['source']}]")
+            lines.append(f"{pad}  Knowledge ({k['kind']}): {k['claim']}  [{k['source']}]")
         if e.get("selected_how"):
-            lines.append(f"{pad}  chosen how: {e['selected_how']}")
+            lines.append(f"{pad}  Chosen how: {e['selected_how']}")
         if e.get("cycle_root") and e["id"] not in roots:
             roots.append(e["id"])
-            lines.append(f"{pad}  root: {'an' if e['kind'][0] in 'aeiou' else 'a'} {e['kind']} that nothing outside this loop explains; the reasoning starts here")
+            lines.append(f"{pad}  Root: {'an' if e['kind'][0] in 'aeiou' else 'a'} {e['kind']} that nothing outside this loop explains; the reasoning starts here")
         if e.get("also"):
-            lines.append(f"{pad}  also rests on (shown elsewhere): {', '.join(e['also'])}")
+            lines.append(f"{pad}  Also rests on (shown elsewhere): {', '.join(e['also'])}")
         if not e["because"] and not e.get("also"):
             lines.append(f"{pad}  (a root of this trace: nothing above it)")
         for b in e["because"]:
@@ -181,13 +182,13 @@ def affects(config: Config, ident: str, why_text: str = "", apply: bool = False,
     if apply and not why_text.strip():
         return [], "recording what must be reviewed says why the specification changed: pass --why TEXT"
     owners_of_ids = {n["id"]: n["intent"] for n in index(config).values()}
-    lines = [f"{len(found)} specification(s) depend on {ident}, nearest first" + (":" if found else " (nothing depends on it)")]
+    lines = [f"Depending on {ident}: {amount(len(found), 'specification')}, nearest first" + (":" if found else " (nothing depends on it)")]
     if len(found) > 20:   # a change that reaches many: the count per intent, then the nearest twenty
         by_intent: Dict[str, int] = {}
         for d in found:
             by_intent[owners_of_ids.get(d["id"], "?")] = by_intent.get(owners_of_ids.get(d["id"], "?"), 0) + 1
-        lines.append("  by intent: " + ", ".join(f"{k} {v}" for k, v in sorted(by_intent.items(), key=lambda kv: -kv[1])[:12]) + (" ..." if len(by_intent) > 12 else ""))
-        lines.append(f"  the nearest 20 of {len(found)}:")
+        lines.append("  By intent: " + ", ".join(f"{k} {v}" for k, v in sorted(by_intent.items(), key=lambda kv: -kv[1])[:12]) + (" ..." if len(by_intent) > 12 else ""))
+        lines.append(f"  The nearest 20 of {len(found)}:")
     lines += [f"  {d['distance']}. {d['kind']} {d['id']}: {d['name']}  (through {d['via']}) review with `{d['review']}`" for d in found[:20]]
     if len(found) > 20:
         lines.append(f"  ... and {len(found) - 20} more (they are all recorded with --apply, and `esoi next ID` returns the review for each)")
@@ -198,9 +199,9 @@ def affects(config: Config, ident: str, why_text: str = "", apply: bool = False,
             scope = d["id"] if d["kind"] in ("solution", "intent") else owners.get(d["id"], "")
             if scope:
                 knowledge.add(config, {"claim": f"{ident}: {why_text.strip()} @ {stamp()}", "kind": "review", "source": f"{by}:{today()}", "solution_ids": [scope], "perspective": by})
-        lines.append(f"recorded REVIEW on the solutions and intents above; `esoi next ID` returns a review act for each until `esoi reviewed ID --of {ident} --why TEXT --apply`")
+        lines.append(f"Recorded REVIEW on the solutions and intents above; `esoi next ID` returns a review act for each until `esoi reviewed ID --of {ident} --why TEXT --apply`")
     elif found and not apply:
-        lines.append("add --apply --why TEXT to record a review on each (a dry run writes nothing)")
+        lines.append("Add --apply --why TEXT to record a review on each (a dry run writes nothing)")
     return lines, None
 
 
@@ -231,7 +232,7 @@ def reviewed(config: Config, ident: str, of: str, why_text: str, apply: bool = F
         return [f"{ident} has no open review of {of}; nothing to close" + (f" (open: {', '.join(r['changed'] for r in opened_now)}; give one with --of)" if opened_now else "")], None
     if apply and not why_text.strip():
         return [], "a review records what was decided: pass --why TEXT"
-    lines = [f"{'closed' if apply else 'would close (add --apply and --why TEXT)'} the review of {ident} after the change of {of}"]
+    lines = [f"{'Closed' if apply else 'Would close (add --apply and --why TEXT)'} the review of {ident} after the change of {of}"]
     if apply:
         from esoi.understanding.solution_consideration import knowledge
         knowledge.add(config, {"claim": f"{of}: {why_text.strip()} @ {stamp()}", "kind": "reviewed", "source": f"{by}:{today()}", "solution_ids": [scope], "perspective": by})
@@ -247,9 +248,9 @@ def feedback(config: Config, ident: str, text: str, by: str, apply: bool = False
     if not (text or "").strip() or not (by or "").strip():
         return [], "feedback says what was wrong and who says it: --text TEXT and --by KEY"
     scope = ident if nodes[ident]["kind"] in ("solution", "intent") else nodes[ident]["intent"]
-    lines = [f"{'recorded' if apply else 'would record (add --apply)'} the feedback of {by} on {ident}: {text.strip()[:120]}",
-             f"  it then waits as a review on {scope}: `esoi next {scope}` returns it, and `esoi reviewed {scope} --of feedback-by-{by} --why \"WHAT YOU DECIDED\" --apply` closes it",
-             f"  to look: `esoi why {ident}`; to put a field back: `esoi rollback {ident} --why TEXT`; to write it better: `esoi specs write {ident} FIELD \"TEXT\" --by person --apply`"]
+    lines = [f"{'Recorded' if apply else 'Would record (add --apply)'} the feedback of {by} on {ident}: {text.strip()[:120]}",
+             f"  It then waits as a review on {scope}: `esoi next {scope}` returns it, and `esoi reviewed {scope} --of feedback-by-{by} --why \"WHAT YOU DECIDED\" --apply` closes it",
+             f"  To look: `esoi why {ident}`; to put a field back: `esoi rollback {ident} --why TEXT`; to write it better: `esoi specs write {ident} FIELD \"TEXT\" --by person --apply`"]
     if apply:
         from esoi.understanding.solution_consideration import knowledge
         knowledge.add(config, {"claim": f"feedback-by-{by}: {text.strip()} @ {stamp()}", "kind": "review", "source": f"person:{by}, {today()}", "solution_ids": [scope], "perspective": by})

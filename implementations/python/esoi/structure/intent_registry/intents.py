@@ -244,7 +244,7 @@ def coherence_notes(config: Config, registry) -> List[str]:
 
         missing = [r.get("solution_id", "") for r in solutions if r.get("intent_id", intent.intent_id) == intent.intent_id and not named(r)]
         if missing:
-            out.append(f"note: intent {intent.intent_id}: solution_coherence does not name {', '.join(missing)}; say how each fits "
+            out.append(f"Note: intent {intent.intent_id}: solution_coherence does not name {', '.join(missing)}; say how each fits "
                        "(write the paragraph in display names; ids are handles)")
     return out
 

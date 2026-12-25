@@ -29,5 +29,5 @@ def repeated(solutions: Sequence[Mapping[str, str]]) -> Dict[str, List[str]]:
 
 def information(root: Path, solutions: Sequence[Mapping[str, str]]) -> List[str]:
     idle, again = without_effect(root, solutions), [f"{sid}: {', '.join(tags)}" for sid, tags in repeated(solutions).items()]
-    out = [f"info: tags that change nothing: {', '.join(idle)} (give each a standard, a setting or a measuring solution in tags.csv, or drop it)"] if idle else []
-    return out + ([f"info: tags a general solution already brings: {'; '.join(again)} (drop them from the narrower one)"] if again else [])
+    out = [f"Info: tags that change nothing: {', '.join(idle)} (give each a standard, a setting or a measuring solution in tags.csv, or drop it)"] if idle else []
+    return out + ([f"Info: tags a general solution already brings: {'; '.join(again)} (drop them from the narrower one)"] if again else [])

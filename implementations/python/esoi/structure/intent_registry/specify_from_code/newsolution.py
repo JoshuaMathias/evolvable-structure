@@ -269,10 +269,10 @@ def implementation_in_words(config: Config, loaded, solution_id: str, words: str
     if f"{solution_id}:{key}" in {r.get("implementation_id") for r in loaded.implementations}:
         raise ValueError(f"{solution_id}:{key} is already recorded")
     if not apply:
-        return [f"would write the alternative {solution_id}:{key} ({words})", "add --apply to write it"]
+        return [f"Would write the alternative {solution_id}:{key} ({words})", "Add --apply to write it"]
     admit.admit(config, loaded, solution_id, words, words)
-    return [f"wrote the alternative {solution_id}:{key} ({words})",
-            f"next: try it, and note how each try went: `esoi attest {solution_id} {key} --result pass --reason \"WHAT HAPPENED\"`"
+    return [f"Wrote the alternative {solution_id}:{key} ({words})",
+            f"Next: try it, and note how each try went: `esoi attest {solution_id} {key} --result pass --reason \"WHAT HAPPENED\"`"
             + (f". If it is code, write it and mark it with `@implementation(\"{solution_id}\", \"{key}\")`" if config.package_dir else "")]
 
 
@@ -297,7 +297,7 @@ def create_implementation(config: Config, solution_id: str, name: str, apply: bo
     rows_path = folder / "implementations.csv"
     header = read_header(rows_path) if rows_path.is_file() else ["implementation_id", "solution_id", "name", "description", "advantages", "disadvantages", "artifacts", "sub_intent", "uses_solution_ids"]
     new_row = {c: "" for c in header} | {"implementation_id": f"{solution_id}:{name}", "solution_id": solution_id, "name": name, "description": f"The {name} implementation of {solution_id} (a stub until its code is written).", "artifacts": rel}
-    lines = [f"{'wrote' if apply else 'would write'} {rel} (a `build` stub) and the implementation {solution_id}:{name} in {rows_path.relative_to(config.root)}"]
+    lines = [f"{'Wrote' if apply else 'Would write'} {rel} (a `build` stub) and the implementation {solution_id}:{name} in {rows_path.relative_to(config.root)}"]
     if apply:
         path = config.root / rel
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -307,7 +307,7 @@ def create_implementation(config: Config, solution_id: str, name: str, apply: bo
         held = next((r for r in read_csv(listed / "solutions.csv") if r.get("solution_id") == solution_id), {})
         if "implementations" in held:
             edit_row(listed, "solutions.csv", "solution_id", solution_id, {"implementations": ";".join(dict.fromkeys(ids(held["implementations"]) + [name]))})
-        lines.append(f"next: write the code in {rel}, then `esoi run {comp} --impl {name} --record`")
+        lines.append(f"Next: write the code in {rel}, then `esoi run {comp} --impl {name} --record`")
     else:
-        lines.append("add --apply to write them")
+        lines.append("Add --apply to write them")
     return lines

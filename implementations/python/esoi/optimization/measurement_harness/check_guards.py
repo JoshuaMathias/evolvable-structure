@@ -45,12 +45,12 @@ def check_guards(config: Config, component: str, impl: str, sample: str, args: a
     forced, differs, capped, public, lines = guard_findings(config, component, impl, sample, args)
     notes: List[str] = []
     unsolved = "" if getattr(args, "failed", False) or getattr(args, "queued", False) or sample else unsolved_reason(config, component, impl)
-    settle(unsolved, forced, f"{impl} is not run on the whole set: {unsolved}", f"forced past unsolved failures: {forced}", notes)
+    settle(unsolved, forced, f"`{impl}` is not run on the whole set: {unsolved}", f"forced past unsolved failures: {forced}", notes)
     for line in lines:
-        say(f"public result: {line}")
-    settle(capped, forced, f"{impl} is not run: {capped}", f"forced past ceiling: {forced}", notes)
+        say(f"Public result: {line}")
+    settle(capped, forced, f"`{impl}` is not run: {capped}", f"forced past ceiling: {forced}", notes)
     if public and not (differs or forced):
-        raise RunError(f"{impl} is not run: {public}")
+        raise RunError(f"`{impl}` is not run: {public}")
     notes += [f"differs from public: {differs}" if differs else f"forced past public result: {forced}"] if public else []
     return notes
 

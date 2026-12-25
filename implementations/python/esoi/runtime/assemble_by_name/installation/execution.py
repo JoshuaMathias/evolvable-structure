@@ -98,7 +98,7 @@ def preflight(selected: Plan, roots: Sequence[Path], result: Result) -> Optional
         result.reports.append("refusing to install: unresolved conflict; " + "; ".join(selected.options or ("see the conflicts above",)))
         return result
     if selected.empty:
-        result.reports.append("nothing to install")
+        result.reports.append("Nothing to install")
         return result
     for role, path in selected.scripts:   # check every script before anything runs
         refusal = script_refusal(path, roots)

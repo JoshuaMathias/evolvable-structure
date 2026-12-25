@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from esoi.terminal_text import failure
 
 
 def find_assembler(config, args: argparse.Namespace):
@@ -28,7 +29,7 @@ def run_status(lock, assembler, cfg, args: argparse.Namespace, solutions: tuple)
     if args.json:
         print(json.dumps(plan, indent=1))
         return code
-    print(f"lock {args.file}: {plan['state']}")
+    print(f"Lock {args.file}: {plan['state']}")
     for item in plan["updates"]:
         change = lock.Change(item["solution"], item["old_arm"], item["new_arm"], item["verdict"], item["p"], item["evidence"],
                              item["requirements_added"], item["requirements_removed"])
@@ -36,7 +37,7 @@ def run_status(lock, assembler, cfg, args: argparse.Namespace, solutions: tuple)
         for step in (item["steps"] if item["blocked"] else []):
             print_step(step, True)
     if plan.get("apply_safe"):
-        print(f"apply every safe update: {plan['apply_safe']}")
+        print(f"Apply every safe update: {plan['apply_safe']}")
     return code
 
 
@@ -46,7 +47,7 @@ def run_diff(lock, assembler, cfg, args: argparse.Namespace, solutions: tuple) -
     if args.json:
         print(json.dumps({"schema": lock.STATUS_SCHEMA, "changes": [c.to_dict() for c in changes]}, indent=1))
     elif not changes:
-        print("the lock is up to date: the latest selections equal the locked ones")
+        print("The lock is up to date: the latest selections equal the locked ones")
     for change in changes:
         print("\n".join(change.lines()))
     return 0
@@ -56,20 +57,20 @@ def run_update(lock, assembler, cfg, args: argparse.Namespace, solutions: tuple)
     """``--update``: move the lock to the latest selections that are safe (or every one with ``--latest``)."""
     result = lock.update(assembler, args.file, cfg, solutions, True if args.safe else False if args.latest else None)
     for change in result.moved:
-        print("moved " + "\n".join(change.lines()))
+        print("Moved " + "\n".join(change.lines()))
     for change in result.blocked:
-        print("left locked " + "\n".join(change.lines()))
+        print("Left locked " + "\n".join(change.lines()))
         for step in lock.steps_for(change, args.package or "", args.file):
             print_step(step, False)
     if not result.moved and not result.blocked:
-        print("the lock is up to date")
+        print("The lock is up to date")
     return 0
 
 
 def run_write(lock, assembler, cfg, args: argparse.Namespace, solutions: tuple) -> int:
     """No flag: write the lock from the current selections."""
     data = lock.write(assembler, args.file, cfg, solutions, args.policy)
-    print(f"wrote {args.file}: {len(data['solutions'])} solutions")
+    print(f"Wrote {args.file}: {len(data['solutions'])} solutions")
     for sid, entry in data["solutions"].items():
         p = f", p={entry['p']:.3g}" if entry.get("p") is not None else ""
         print(f"  {sid}: {entry['arm']} ({entry.get('verdict') or 'no verdict'}{p})")
@@ -89,5 +90,5 @@ def run_lock(config, args: argparse.Namespace) -> int:
         action = run_status if args.status else run_diff if args.diff else run_update if args.update else run_write
         return action(lock, assembler, cfg, args, solutions)
     except (ValueError, ImportError, AttributeError, RuntimeError, OSError) as exc:
-        print(f"esoi: {exc}", file=sys.stderr)
+        print(failure(f"{exc}"), file=sys.stderr)
         return 2

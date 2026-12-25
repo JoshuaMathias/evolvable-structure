@@ -126,10 +126,10 @@ def write(config: Config, registry: Registry, say: Callable[[str], None] = print
         if text:
             if not path.exists() or path.read_text(encoding="utf-8") != text:
                 path.write_text(text, encoding="utf-8")
-                say(f"wrote {path.relative_to(config.root)}")
+                say(f"Wrote {path.relative_to(config.root)}")
         elif path.exists():
             path.unlink()
-            say(f"removed {path.relative_to(config.root)} (no solution of the intent builds on another)")
+            say(f"Removed {path.relative_to(config.root)} (no solution of the intent builds on another)")
 
 
 def run_cli(config: Config, check: bool = False, say: Callable[[str], None] = print) -> int:
@@ -137,14 +137,14 @@ def run_cli(config: Config, check: bool = False, say: Callable[[str], None] = pr
     from esoi.structure.intent_registry import registry as registry_module
     loaded = registry_module.load(config)
     if not config.intent_mode:
-        say("no intents here (the legacy layout has no intent folders), so there is no diagram to draw")
+        say("No intents here (the legacy layout has no intent folders), so there is no diagram to draw")
         return 0
     if check:
         late = stale(config, loaded)
         for path in late:
             say(f"{path.relative_to(config.root)}: out of date (run `esoi diagram`)")
         if not late:
-            say("esoi diagram ok")
+            say("Diagrams: ok")
         return 1 if late else 0
     write(config, loaded, say)
     return 0

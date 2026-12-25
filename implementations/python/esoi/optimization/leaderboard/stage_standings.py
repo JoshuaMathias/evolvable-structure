@@ -155,8 +155,8 @@ def mean_of(rows: List[Row], key: str) -> str:
     return "" if len(values) < len(rows) else f"{sum(values) / len(values):.6g}"
 
 
-REUSED = re.compile(r"\breused (\d+) case\(s\) already run for this implementation version")   # what a run notes in its details (``run_component.run_notes``)
-REPLAYED = re.compile(r"\breplayed \d+ model call\(s\) from the cassette")
+REUSED = re.compile(r"\breused (\d+) case(?:s|\(s\))? already run for this implementation version")   # what a run notes in its details (``run_component.run_notes``)
+REPLAYED = re.compile(r"\breplayed \d+ model call(?:s|\(s\))? from the cassette")
 
 
 def is_replay(row: Row) -> bool:

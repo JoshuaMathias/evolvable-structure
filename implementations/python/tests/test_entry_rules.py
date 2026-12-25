@@ -91,7 +91,7 @@ def test_the_check_prints_a_to_do_count_and_exits_zero_for_findings(project, cap
     assert code in (0, 1)
     out2 = []
     shorter = check.run_cli(config.load(project), False, False, say=out2.append)
-    assert any(line.startswith("to do:") for line in out) or "no findings" in text
+    assert any(line.startswith("To do:") for line in out) or "No findings" in text
     assert shorter == code
 
 

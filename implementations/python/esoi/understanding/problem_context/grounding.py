@@ -12,6 +12,7 @@ from datetime import date
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence
 
+from esoi.terminal_text import amount
 from esoi.understanding.problem_context import signals as S
 
 #: A problem whose newest signal is older than this is asked about, never failed (``[problem_context] stale_after_days`` in ``esoi.toml``).
@@ -69,7 +70,7 @@ def ground_problem(row: Mapping[str, str], today: date, stale_after_days: int = 
     from_background = [i for i in items if i.source.casefold() == S.BACKGROUND]
     loose = [i for i in items if not i.traceable and i not in from_background]
     if loose:
-        out.questions.append(f"{len(loose)} item(s) lack a date or a source ({loose[0].text[:60]!r}): when was it seen, and where?")
+        out.questions.append(f"{amount(len(loose), 'item')} without a date or a source ({loose[0].text[:60]!r}): when was it seen, and where?")
     if any(i.first and i.first > today for i in items):
         out.questions.append("an item is dated after today: is it a signal, or a guess?")
     if len(set(texts_of(items))) < len(items):
@@ -77,7 +78,7 @@ def ground_problem(row: Mapping[str, str], today: date, stale_after_days: int = 
     for quote in S.missing_quotes(items, background):
         out.questions.append(f"the intent's background does not hold the quote {quote[:60]!r}")
     if out.state == PAST:
-        out.questions.append(f"nothing new for {out.days_since} days: was it solved, or did people stop reporting it?")
+        out.questions.append(f"Nothing new for {out.days_since} days: was it solved, or did people stop reporting it?")
     return out
 
 
@@ -118,15 +119,15 @@ def read_gathered(path: Path) -> List[Gathered]:
 def lines(name: str, report: Mapping[str, Any]) -> List[str]:
     """The report for a person to read."""
     states = report["states"]
-    out = [f"{name}: {len(report['problems'])} problem(s), {states[CURRENT]} with recent signals, {states[PAST]} with only old ones, "
+    out = [f"{name}: {amount(len(report['problems']), 'problem')}, {states[CURRENT]} with recent signals, {states[PAST]} with only old ones, "
            f"{states[UNTRACEABLE]} with items that cannot be traced, {states[ASSUMED]} assumed (no signal recorded)"]
     for p in report["problems"]:
         if p["state"] == ASSUMED:
             continue
-        seen = f"{p['occasions']} occasion(s) from {len(p['sources'])} source(s), {p['first']} to {p['last']}" if p["last"] else f"{p['items']} item(s)"
+        seen = f"{amount(p['occasions'], 'occasion')} from {amount(len(p['sources']), 'source')}, {p['first']} to {p['last']}" if p["last"] else f"{amount(p['items'], 'item')}"
         out.append(f"  {p['name'] or p['problem_id']} ({p['problem_id']}): {seen}")
-        out += [f"    ask: {q}" for q in p["questions"]]
+        out += [f"    Ask: {q}" for q in p["questions"]]
     if report["gathered"]:
-        out.append(f"  gathered signals accounted for: {report['placed']} in a problem, {report['set_aside']} set aside, {len(report['unexplained'])} no problem explains")
-        out += [f"    a missing problem? {line}" for line in report["unexplained"]]
+        out.append(f"  Gathered signals accounted for: {report['placed']} in a problem, {report['set_aside']} set aside, {len(report['unexplained'])} no problem explains")
+        out += [f"    A missing problem? {line}" for line in report["unexplained"]]
     return out

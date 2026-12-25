@@ -32,6 +32,7 @@ import typing
 from dataclasses import dataclass
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 
+from esoi.terminal_text import failure
 from esoi.optimization.keep_metric_record.next_milestone import SPECIFICATION_TYPES, order as by_target
 from esoi.structure.library_adoption.applied import use_record_of
 from esoi.structure.library_adoption.apply_to_intent import KEEP, apply_to_intent
@@ -509,7 +510,7 @@ def run_cli(config: Any, intent_id: str = "", as_json: bool = False, say: Any = 
     """``esoi next --everything``: the candidates of the project's own specifications, one line each."""
     held = of_project(config, intent_id)
     if intent_id and not held.intents:
-        say(f"esoi next: {intent_id} is not an intent with solutions of its own")
+        say(failure(f"{intent_id} is not an intent with solutions of its own"))
         return 2
     from esoi.structure.intent_registry import operators
     found = next_focus(held)

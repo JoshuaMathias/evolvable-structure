@@ -85,7 +85,7 @@ def test_force_needs_a_reason_and_records_it(tmp_path, monkeypatch):
         run(cfg, score, "to_force", "--only", "BRD-*", "--force", "  ")
     summary, ids, lines = run(cfg, score, "to_force", "--only", "BRD-*", "--force", "looking at one failure")
     assert ids == ["BRD-1", "BRD-2"] and "forced past tier order: looking at one failure" in summary["details"]
-    assert any(line.startswith("forced past tier order") for line in lines)
+    assert any(line.startswith("Forced past tier order") for line in lines)
 
 
 def test_a_free_stage_on_the_full_set_stays_runnable(tmp_path, monkeypatch):

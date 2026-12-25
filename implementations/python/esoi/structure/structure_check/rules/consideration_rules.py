@@ -22,6 +22,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Dict, List
 
+from esoi.terminal_text import amount
 from esoi.structure.structure_check.rules.base import Context, RuleGroup
 
 SUMMARIES = {
@@ -50,7 +51,7 @@ def measured_solutions(ctx: Context) -> Dict[str, str]:
             arms = ctx.history.get(component, {})
             if not arms:
                 continue
-            account = f"{sum(len(r) for r in arms.values())} row(s) of {component}"
+            account = f"{amount(sum(len(r) for r in arms.values()), 'row')} of {component}"
             for sid in ids(metric.get("solution_ids", "")):
                 out.setdefault(sid, account)
     return out

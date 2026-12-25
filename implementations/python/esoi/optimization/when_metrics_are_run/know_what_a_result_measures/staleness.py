@@ -182,11 +182,11 @@ def import_closure(project: str) -> Dict[str, str]:
 def say_changes(found: Dict[str, Any], say) -> None:
     """The files that count and the ones that are ignored, or the note that nothing it measures changed."""
     for line in found["counts"]:
-        say(f"  counts: {line}")
+        say(f"  Counts: {line}")
     for line in found["ignored"]:
-        say(f"  ignored: {line}")
+        say(f"  Ignored: {line}")
     if not found["counts"]:
-        say("  nothing it measures changed")
+        say("  Nothing it measures changed")
 
 
 def explain_cli(config: Config, component: str, say=print, rule: str = "") -> int:

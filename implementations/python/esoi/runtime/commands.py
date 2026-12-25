@@ -5,6 +5,7 @@ import argparse
 import sys
 from pathlib import Path
 
+from esoi.terminal_text import failure
 from esoi import command_table
 
 from esoi.runtime.implementation_selection.interface import run_lock
@@ -20,9 +21,9 @@ def print_consumer_report(report) -> None:
     for line in report.problems:
         print(line)
     for line in report.notes:
-        print(f"note: {line}")
+        print(f"Note: {line}")
     if report.counts:
-        print("rows by kind: " + ", ".join(f"{k}={v}" for k, v in sorted(report.counts.items())))
+        print("Rows by kind: " + ", ".join(f"{k}={v}" for k, v in sorted(report.counts.items())))
 
 
 def run_consumer(config, args: argparse.Namespace) -> int:
@@ -30,7 +31,7 @@ def run_consumer(config, args: argparse.Namespace) -> int:
     try:
         options = Options.from_config(config, args.library)
     except ValueError as exc:
-        print(f"esoi: {exc}", file=sys.stderr)
+        print(failure(f"{exc}"), file=sys.stderr)
         return 2
     report = check_consumer(Path(args.registry), Path(args.root), options,
                                      Path(args.requirements) if args.requirements else None,
@@ -78,7 +79,7 @@ def print_coherence(args: argparse.Namespace, assembler, cfg, environ) -> int:
     import json
     from esoi.runtime.assemble_by_name.interface import EXIT_MET, EXIT_UNMET, assembly_plan, plan_json, plan_text, venv_resolver
     if assembler is None:
-        print("esoi: --coherence needs --package (an assembly to check)", file=sys.stderr)
+        print(failure("--coherence needs --package (an assembly to check)"), file=sys.stderr)
         return 2
     cleanup = None
     resolver = None
@@ -92,7 +93,7 @@ def print_coherence(args: argparse.Namespace, assembler, cfg, environ) -> int:
     if args.json:
         print(json.dumps(plan_json(chosen, plan_members), indent=1))
     else:
-        print("coherence: " + ("the selected implementations' requirements resolve together" if not chosen.adjusted else "CONFLICT in the selected implementations"))
+        print("Coherence: " + ("the selected implementations' requirements resolve together" if not chosen.adjusted else "CONFLICT in the selected implementations"))
         print(plan_text(chosen, plan_members), end="")
     return EXIT_UNMET if chosen.adjusted else EXIT_MET
 
@@ -106,7 +107,7 @@ def print_requirements(args: argparse.Namespace, entries, checks, notes) -> None
         return
     print(requirements_text(entries, checks), end="")
     for note in notes:
-        print(f"note: {note}")
+        print(f"Note: {note}")
 
 
 def write_requirement_files(args: argparse.Namespace, entries, environ) -> None:
@@ -118,7 +119,7 @@ def write_requirement_files(args: argparse.Namespace, entries, environ) -> None:
         print(write_env_file(Path(args.env_file), entries), file=sys.stderr)
     if args.install_script:
         Path(args.install_script).write_text(install_script(entries, environ), encoding="utf-8")
-        print(f"wrote {args.install_script}", file=sys.stderr)
+        print(f"Wrote {args.install_script}", file=sys.stderr)
 
 
 def run_requirements(config, args: argparse.Namespace) -> int:
@@ -134,14 +135,14 @@ def run_requirements(config, args: argparse.Namespace) -> int:
         if args.coherence:
             return print_coherence(args, assembler, cfg, environ)
     except (ValueError, ImportError, AttributeError, RuntimeError) as exc:
-        print(f"esoi: {exc}", file=sys.stderr)
+        print(failure(f"{exc}"), file=sys.stderr)
         return EXIT_ERROR
     checks = check(entries, environ, args.probe, args.offline) if args.check else None
     print_requirements(args, entries, checks, notes)
     try:
         write_requirement_files(args, entries, environ)
     except (ValueError, OSError) as exc:
-        print(f"esoi: {exc}", file=sys.stderr)
+        print(failure(f"{exc}"), file=sys.stderr)
         return EXIT_ERROR
     return EXIT_UNMET if checks and any(one.failing for one in checks) else EXIT_MET
 
@@ -171,7 +172,7 @@ def dry_run_code(chosen) -> int:
     """The exit code of an install without ``--yes``: unmet when the plan has something to do or something is still missing."""
     from esoi.runtime.assemble_by_name.interface import EXIT_MET, EXIT_UNMET
     if not chosen.empty or chosen.conflicts:
-        print("dry run: nothing was changed; run again with --yes to apply this plan", file=sys.stderr)
+        print("Dry run: nothing was changed; run again with --yes to apply this plan", file=sys.stderr)
     return EXIT_UNMET if (not chosen.empty or chosen.conflicts or chosen.binaries or chosen.missing) else EXIT_MET
 
 
@@ -180,11 +181,11 @@ def apply_install(chosen, members, environ) -> int:
     from esoi.runtime.assemble_by_name.interface import EXIT_MET, EXIT_UNMET, execute, package_roots
     done = execute(chosen, package_roots(members), environ)
     for line in done.warnings:
-        print(f"warning: {line}", file=sys.stderr)
+        print(f"Warning: {line}", file=sys.stderr)
     for line in done.reports:
         print(line)
     if chosen.substitutions:
-        print("note: install used the substituted arms above; to run them, select them (AssemblyConfig names / esoi select)")
+        print("Note: install used the substituted arms above; to run them, select them (AssemblyConfig names / esoi select)")
     return EXIT_UNMET if (done.code or chosen.binaries or chosen.missing) else EXIT_MET
 
 
@@ -197,65 +198,65 @@ def run_install(config, args: argparse.Namespace) -> int:
     try:
         chosen, members = install_plan(config, args, environ)
     except (ValueError, ImportError, AttributeError, RuntimeError) as exc:
-        print(f"esoi: {exc}", file=sys.stderr)
+        print(failure(f"{exc}"), file=sys.stderr)
         return EXIT_ERROR
     print_install_plan(args, chosen, members)
     return apply_install(chosen, members, environ) if args.yes else dry_run_code(chosen)
 
 
 TABLE = """
-lock | | pin the selected implementations per solution, see what a newer release would change, update on your schedule
-    --package | default=None | an importable package whose assembler() (or ASSEMBLER) gives the solutions to lock
-    --scope | default=None | the scope (the package's top-level name) to lock; default: the configured package
-    --file | default=esoi.lock.json | the lock file (default: esoi.lock.json)
-    --solution | action=append | only this solution id (repeatable)
-    --update | action=store_true group=mode | move the lock to the latest selections, printing each change with its evidence
-    --diff | action=store_true group=mode | show what --update would change, with the requirement changes; changes nothing
-    --status | action=store_true group=mode | the plan for an agent: exit 0 up to date, 3 safe updates, 4 blocked by requirements, 2 error
-    --safe | action=store_true | with --update, move only solutions whose new closure adds no unmet requirement
-    --latest | action=store_true | with --update, move everything even when the lock file says update = safe
-    --policy | choices=latest,safe default=None | when writing, record this update policy in the lock file
+lock | | Pin the selected implementations per solution, see what a newer release would change, update on your schedule
+    --package | default=None | An importable package whose assembler() (or ASSEMBLER) gives the solutions to lock
+    --scope | default=None | The scope (the package's top-level name) to lock; default: the configured package
+    --file | default=esoi.lock.json | The lock file (default: esoi.lock.json)
+    --solution | action=append | Only this solution id (repeatable)
+    --update | action=store_true group=mode | Move the lock to the latest selections, printing each change with its evidence
+    --diff | action=store_true group=mode | Show what --update would change, with the requirement changes; changes nothing
+    --status | action=store_true group=mode | The plan for an agent: exit 0 up to date, 3 safe updates, 4 blocked by requirements, 2 error
+    --safe | action=store_true | With --update, move only solutions whose new closure adds no unmet requirement
+    --latest | action=store_true | With --update, move everything even when the lock file says update = safe
+    --policy | choices=latest,safe default=None | When writing, record this update policy in the lock file
     --json | action=store_true |
-requirements | | what implementations need from their environment: report, check, .env template, install script, coherence
-    --package | default=None | an importable package whose assembler() (or ASSEMBLER) gives the arms an assembly would use
-    --scope | default=None | the registry scope whose declared arms to report (default: the configured package)
-    --solution | action=append | only this solution id (repeatable)
-    --all-arms | action=store_true | every named arm, not only the selected ones
-    --arm | action=append metavar=SOLUTION=NAME | use this arm for a solution instead of the package default (repeatable)
-    --check | action=store_true | check against the process environment; exit 1 when a required one is unmet
-    --coherence | action=store_true | check that the selected implementations' requirements resolve together; exit 1 with the proposed fix if not
-    --online | action=store_true | with --coherence, ask pip for a dry run in a temporary virtualenv (network)
-    --probe | action=store_true | with --check, call each requirement's declared cheap probe (network)
-    --offline | action=store_true | never touch the network, whatever else is asked
+requirements | | What implementations need from their environment: report, check, .env template, install script, coherence
+    --package | default=None | An importable package whose assembler() (or ASSEMBLER) gives the arms an assembly would use
+    --scope | default=None | The registry scope whose declared arms to report (default: the configured package)
+    --solution | action=append | Only this solution id (repeatable)
+    --all-arms | action=store_true | Every named arm, not only the selected ones
+    --arm | action=append metavar=SOLUTION=NAME | Use this arm for a solution instead of the package default (repeatable)
+    --check | action=store_true | Check against the process environment; exit 1 when a required one is unmet
+    --coherence | action=store_true | Check that the selected implementations' requirements resolve together; exit 1 with the proposed fix if not
+    --online | action=store_true | With --coherence, ask pip for a dry run in a temporary virtualenv (network)
+    --probe | action=store_true | With --check, call each requirement's declared cheap probe (network)
+    --offline | action=store_true | Never touch the network, whatever else is asked
     --json | action=store_true |
-    --env-template | default=None metavar=FILE | write a .env template (secrets blank)
-    --env-file | default=None metavar=FILE | add the missing variables, commented out, to this env file (never overwrites; mode 600)
-    --install-script | default=None metavar=FILE | write an install script
-install | | install only what the solutions in use need (dry run unless --yes)
+    --env-template | default=None metavar=FILE | Write a .env template (secrets blank)
+    --env-file | default=None metavar=FILE | Add the missing variables, commented out, to this env file (never overwrites; mode 600)
+    --install-script | default=None metavar=FILE | Write an install script
+install | | Install only what the solutions in use need (dry run unless --yes)
     --package | default=None |
     --scope | default=None |
-    --solution | action=append | a solution id to install for (repeatable); default: what a default assembly would use
-    --assembly | action=store_true | what a default assembly would use (the default when no --solution is given)
-    --all-arms | action=store_true | every named arm of the solutions, not only the selected ones
-    --arm | action=append metavar=SOLUTION=NAME | use this arm for a solution instead of the package default (repeatable)
-    --project | default=. | the project folder; isolated environments go under <project>/.esoi/venvs
-    --yes | action=store_true | actually run the plan (pip in the current environment, and the files inside the package)
+    --solution | action=append | A solution id to install for (repeatable); default: what a default assembly would use
+    --assembly | action=store_true | What a default assembly would use (the default when no --solution is given)
+    --all-arms | action=store_true | Every named arm of the solutions, not only the selected ones
+    --arm | action=append metavar=SOLUTION=NAME | Use this arm for a solution instead of the package default (repeatable)
+    --project | default=. | The project folder; isolated environments go under <project>/.esoi/venvs
+    --yes | action=store_true | Actually run the plan (pip in the current environment, and the files inside the package)
     --json | action=store_true |
-consumer | | check a consuming repository
+consumer | | Check a consuming repository
     action | choices=check |
     --registry | required=True |
     --root | default=. |
-    --library | default=None | the importable library (default: [consumer] library)
+    --library | default=None | The importable library (default: [consumer] library)
     --requirements | default=None |
     --solutions | default=None |
     --results | default=None |
     --fail-on-lag | action=store_true |
-follow | | compare the parent repository's current selections with this one's lock and overrides, judged on this repository's own metric (advice only)
-    --parent | default= metavar=PACKAGE_OR_PATH | the parent's specification folder or esoi_selection.json, or an importable package with an assembler() (default: [parent] in the configuration)
-    --solution | action=append | only this solution id (repeatable)
-    --plan | action=store_true | print only what would be run; run nothing
-    --run-free | action=store_true | record the arms that are free (offline, no model); a paid arm is never run
-    --lock | default=esoi.lock.json | this repository's lock file (default: esoi.lock.json)
+follow | | Compare the parent repository's current selections with this one's lock and overrides, judged on this repository's own metric (advice only)
+    --parent | default= metavar=PACKAGE_OR_PATH | The parent's specification folder or esoi_selection.json, or an importable package with an assembler() (default: [parent] in the configuration)
+    --solution | action=append | Only this solution id (repeatable)
+    --plan | action=store_true | Print only what would be run; run nothing
+    --run-free | action=store_true | Record the arms that are free (offline, no model); a paid arm is never run
+    --lock | default=esoi.lock.json | This repository's lock file (default: esoi.lock.json)
     --json | action=store_true |
 """
 

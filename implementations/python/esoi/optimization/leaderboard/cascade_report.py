@@ -43,11 +43,11 @@ def public_lines(config, registry, solution_id: str, graded, stages: List[Stage]
             continue
         met, why = evidence_grading.public_stage_met(found)
         gate = f" [public stage {'satisfied' if met else 'not satisfied'}: {why}]" if stage else ""
-        say(f"  public evidence for {impl} (others' measurements, not our result){gate}")
+        say(f"  Public evidence for {impl} (others' measurements, not our result){gate}")
         for estimate in found:
             say(f"    {estimate.line()}")
             if estimate.needs_own_run:
-                say(f"      to settle it: {estimate.settle}")
+                say(f"      To settle it: {estimate.settle}")
 
 
 def report_standings(config, stages, standing, decision, chosen: str, say: Callable[[str], None]) -> int:
@@ -58,15 +58,15 @@ def report_standings(config, stages, standing, decision, chosen: str, say: Calla
                                        + (f" (expired: {s.expired[i][1]})" if i in s.expired else "")
                                        for i, stage in enumerate(stages) if not stage.unrun))
     for note in decision.notes:
-        say(f"  note: {note}")
+        say(f"  Note: {note}")
     if not decision.winner:
         return 0
     latest = stages[max(st.reached for st in standing.values())].name
     deciding = f"decided at {decision.sufficient}, the tier stated as sufficient for switching; latest stage run: {latest}" if decision.sufficient \
         else f"latest stage run: {stages[decision.stage].name}"
-    say(f"  chosen by the cascade (the metric's reading, not the selection, which is the line below): {decision.winner} ({deciding})")
+    say(f"  Chosen by the cascade (the metric's reading, not the selection, which is the line below): {decision.winner} ({deciding})")
     if decision.why:
-        say(f"  why it stands: {decision.why}")
+        say(f"  Why it stands: {decision.why}")
     for line in challenger_lines(stages, standing, decision):
         say(f"  {line}")
     return int(bool(chosen and chosen != decision.winner))
@@ -94,10 +94,10 @@ def report_next_stages(config, stages, standing, component: str, chosen: str, sa
         gate = inherited_gate.inherited_gate(config, component, impl) if any(st.inherited for st in stages) else None
         index, why = next_stage(stages, s, selected, config.evaluation, gate)
         if index is None:
-            say(f"  next for {impl}: nothing ({why})")
+            say(f"  Next for {impl}: nothing ({why})")
             continue
         extra = f"; also check: {stages[index].when}" if stages[index].when else ""
-        say(f"  next for {impl}: {stages[index].name} ({why}): {run_command(component, impl, stages[index])}{extra}")
+        say(f"  Next for {impl}: {stages[index].name} ({why}): {run_command(component, impl, stages[index])}{extra}")
 
 
 def metric_arm(config, loaded, metric: dict, owners: List[str]) -> Tuple[str, str]:
@@ -128,18 +128,18 @@ def report_metric(run: CascadeRun, metric: dict, stages, errors, owners: List[st
     named = [f"{s.name} (tier {label(t)}{', ' + s.by if s.by else ''})" if t is not None else s.name for s, t in zip(stages, stage_tiers(stages))]
     say(f"{metric.get('metric_id', '')}: {' > '.join(named) or '(no valid stage)'}")
     for line in errors:
-        say(f"  problem: {line}")
+        say(f"  Problem: {line}")
     for line in expectation_notes(stages):
-        say(f"  note: {line}")
+        say(f"  Note: {line}")
     unbarred = [s.name for s in stages if not s.public and not (s.unrun and not s.idea) and s.gate != "all-pass" and s.min_pass_rate is None]
     if unbarred:
-        say(f"  tiers: {', '.join(unbarred)} state no absolute bar (gate=all-pass or min-pass-rate), so no implementation passes their tier; "
+        say(f"  Tiers: {', '.join(unbarred)} state no absolute bar (gate=all-pass or min-pass-rate), so no implementation passes their tier; "
             "write one where the tier should gate work")
     for owner in owners:
         public_lines(config, loaded, owner, run.graded, stages, say)
     component, chosen = metric_arm(config, loaded, metric, owners)
     if not stages or not component or component not in history:
-        say("  no results yet: every stage is not run" if stages else "  fix the list to read it")
+        say("  No results yet: every stage is not run" if stages else "  Fix the list to read it")
         return 0
     standing, decision = decision_for(config, component, stages, history[component], lambda row: stale_reason(config, component, row, True), run.today, chosen,
                                       sufficient=switching_policy.sufficient_tier_for(config, owners, metric))
@@ -179,5 +179,5 @@ def run_cli(config, solution: str = "", strict: bool = False, say: Callable[[str
             if chosen_line := selection_line.line(config, owner, loaded):
                 say(f"  {chosen_line}")
     if solution and not found:
-        say(f"no cascading conditionals are recorded for {solution}")
+        say(f"No cascading conditionals are recorded for {solution}")
     return 1 if strict and behind else 0

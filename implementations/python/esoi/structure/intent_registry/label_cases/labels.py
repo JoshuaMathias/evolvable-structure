@@ -6,6 +6,7 @@ from __future__ import annotations
 import datetime
 from typing import List, Optional, Tuple
 
+from esoi.terminal_text import amount
 from esoi.optimization.measurement_harness import case_corrections
 from esoi.optimization.measurement_harness.case_loading import load_cases, written_cases
 from esoi.optimization.measurement_harness.component_folder import discover_components, prepare_path
@@ -52,7 +53,7 @@ def sheet(config: Config, component: str) -> Tuple[List[str], Optional[str]]:
         return [], f"{component!r} has cases that cannot be read ({type(error).__name__}: {error})"
     rows = case_corrections.read(config.evaluation / component)
     seen = {r["case_id"]: r for r in rows}
-    lines = [f"{len(cases)} case(s) of {component}; a person has looked at {len(seen)} of {len(cases)}." +
+    lines = [f"{amount(len(cases), 'case')} of {component}; a person has looked at {len(seen)} of {len(cases)}." +
              (f" Whose job: the owner of the intent the cases measure (`esoi next` names the owner; `esoi away` and `--stand-in` say who covers). To start: `esoi labels {component} --confirm CASE --why WHERE --by NAME --apply` for a label that is right, `--correct` for one that is not:" if not seen else " Whose job: the owner of the intent the cases measure:")]
     for c in cases:
         label = c.get("expect") if c.get("expect") is not None else {k: v for k, v in c.items() if k not in ("id", "kind", "area", "args", "heldout", "gate")}
@@ -75,10 +76,10 @@ def correct(config: Config, component: str, case: str, field: str, value: str, w
     if not field.startswith("+") and field != case_corrections.INCLUDE and not case_corrections.has(cases[case], field):
         return [], f"{field!r} is not a field of {case}; a field the case lacks is added with a leading + (for example +expect.contains)"
     row = {"case_id": case, "field": field, "value": value, "judge": "human", "by": by.strip(), "evidence": why.strip(), "date": datetime.date.today().isoformat(), "role": "owner"}
-    lines = [f"{'wrote' if apply else 'would write (add --apply to write)'} {component} {case}: {field} = {value} by {by.strip()} ({why.strip()})"]
+    lines = [f"{'Wrote' if apply else 'Would write (add --apply to write)'} {component} {case}: {field} = {value} by {by.strip()} ({why.strip()})"]
     if apply:
         path = config.evaluation / component / case_corrections.FILE
         rows = case_corrections.read(config.evaluation / component)
         write_csv(path, list(case_corrections.FIELDS), rows + [row])
-        lines.append("  the correction stales earlier results of this component (it is part of the case set): rerun with `esoi run`")
+        lines.append("  The correction stales earlier results of this component (it is part of the case set): rerun with `esoi run`")
     return lines, None

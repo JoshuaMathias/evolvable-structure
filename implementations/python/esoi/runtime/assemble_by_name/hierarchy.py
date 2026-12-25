@@ -85,7 +85,7 @@ class Explanation:
         out = [head]
         out.extend(layer_line(layer, layer is won) for layer in self.layers)
         if self.overrides_parent:
-            out.append(f"  overrides the parent default {self.parent_default}" +
+            out.append(f"  Overrides the parent default {self.parent_default}" +
                        ("" if won and won.reasons else "; no reason recorded"))
         return out
 

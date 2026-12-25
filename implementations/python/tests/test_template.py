@@ -56,7 +56,7 @@ def test_lines_indented_under_a_field_are_guidance_for_that_field_not_new_fields
 
 def test_a_missing_block_parses_to_nothing():
     rows, notes = template.parse("# nothing\n")
-    assert rows == [] and "no 'Intent specification' block" in notes[0]
+    assert rows == [] and "No 'Intent specification' block" in notes[0]
 
 
 def test_the_shipped_copy_matches_what_the_parser_makes_of_its_own_rows():

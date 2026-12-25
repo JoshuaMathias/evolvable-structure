@@ -16,10 +16,10 @@ from esoi.structure.intent_registry.config import Config
 #: The findings that wait for words or a first run, never for a correction. Each is matched whole, so a finding nobody listed here is a failure.
 TO_WRITE = tuple(re.compile(pattern) for pattern in (
     r"^S26 R1 \S+\.csv: no specifications$",
-    r"^S26 R2 .+: template field\(s\) not filled: .+$",
+    r"^S26 R2 .+: template fields? not filled: .+$",
     r"^S26 R2 .+: command is empty$",
     r"^S26 R3 .+: (no solution addresses this problem|no ideal opposes this problem|opposes no problem|addresses no problem|has no ideal|has no metric|measures no solution)$",
-    r"^S28 .+: template field\(s\) not filled: .+$",
+    r"^S28 .+: template fields? not filled: .+$",
     r"^S28 .+: holds 0 rows; .+$",
     r"^S20 .+: `(problem_ids|ideal_ids|metric_ids|selected)` is empty \(.+$",
     r"^S70 .+: it does not bind the required parameter .+$",

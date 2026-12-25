@@ -107,4 +107,4 @@ def write(config: Config, registry: Registry, say: Callable[[str], None] = print
     made = page(config, registry)
     if made and (not made[0].exists() or made[0].read_text(encoding="utf-8") != made[1]):
         made[0].write_text(made[1], encoding="utf-8")
-        say(f"wrote {made[0].relative_to(config.root)}")
+        say(f"Wrote {made[0].relative_to(config.root)}")

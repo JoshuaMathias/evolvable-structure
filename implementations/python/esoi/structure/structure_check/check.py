@@ -21,6 +21,7 @@ from dataclasses import replace
 from pathlib import Path
 from typing import Callable, List, Optional, Tuple
 
+from esoi.terminal_text import amount, failure
 from esoi.structure.intent_registry import intents, project_code, tables
 from esoi.optimization.leaderboard import results_log
 from esoi.understanding.readable_specs.interface import readme_write
@@ -223,22 +224,22 @@ def write_docs(config: Config, say: Callable[[str], None] = print) -> None:
 def advisory_lines(advisory: List[str], findings: bool, draft: bool = False) -> List[str]:
     """The to-do summary of the advisory findings: a count per rule, then every line (``findings``) or how to list them. In a ``draft`` they are only advice for later, so one line says so."""
     if not advisory:
-        return ["to do: no findings of the advisory rules"] if findings else []
+        return ["To do: no findings of the advisory rules"] if findings else []
     if draft and not findings:
-        return [f"advice: {len(advisory)} suggestion(s) for later, none needed now; `esoi check --findings` lists them"]
+        return [f"Advice: {amount(len(advisory), 'suggestion')} for later, none needed now; `esoi check --findings` lists them"]
     counts: dict = {}
     for line in advisory:
         counts[rule_id(line)] = counts.get(rule_id(line), 0) + 1
     total = ", ".join(f"{rule} {n}" for rule, n in sorted(counts.items()))
-    head = f"to do: {len(advisory)} finding(s) of the advisory rules ({total}); they inform and never fail the check"
-    return [head] + (["  " + line for line in advisory] if findings else ["  list them with `esoi check --findings`"])
+    head = f"To do: {amount(len(advisory), 'finding')} of the advisory rules ({total}); they inform and never fail the check"
+    return [head] + (["  " + line for line in advisory] if findings else ["  List them with `esoi check --findings`"])
 
 
 def information_lines(information: List[str], listed: bool) -> List[str]:
     """One short line with the count of stale results nothing depends on (never part of the to-do count), then each one when ``listed``."""
     if not information:
         return []
-    head = f"info: {len(information)} recorded result(s) describe older code; `esoi run --stale --plan` lists them"
+    head = f"Info: {amount(len(information), 'recorded result')} of older code; `esoi run --stale --plan` lists them"
     return [head] + (["  " + line for line in information] if listed else [])
 
 
@@ -272,10 +273,10 @@ def report_lost(config: Config, gone: List[str], others: List[str], findings: bo
     for line in gone:
         say(line)
     if others:
-        say(f"held back: {len(others)} other finding(s), which follow from the missing rows or can only be judged once they are back" + (":" if findings else "; `esoi check --findings` lists them"))
+        say(f"Held back: {amount(len(others), 'other finding')}, which follow from the missing rows or can only be judged once they are back" + (":" if findings else "; `esoi check --findings` lists them"))
         for line in others if findings else ():
             say("  " + line)
-    say(f"Structure check: FAIL, {len(gone)} problem(s)")
+    say(f"Structure check: FAIL, {amount(len(gone), 'problem')}")
     return 1
 
 
@@ -286,7 +287,7 @@ def draft_lines(config: Config, waiting: List[str], pages: List[str], listed: bo
     out = [f"To write: {len(waiting)} (not wrong, only not written yet" + ("):" if listed else "; `esoi check --findings` lists them)")] + ["  " + line for line in waiting if listed]
     out += ["  The next one: " + line if n == 0 else "  " + line for n, line in enumerate(to_write.next_words(config))]
     if pages:
-        out += [f"Pages: {len(pages)} generated page(s) are older than your last change; `esoi check --write-docs` writes them again"] + ["  " + line for line in pages if listed]
+        out += [f"Pages: {amount(len(pages), 'generated page')} older than your last change; `esoi check --write-docs` writes them again"] + ["  " + line for line in pages if listed]
     return out
 
 
@@ -312,17 +313,17 @@ def run_cli(config: Config, strict: bool, write: bool, say: Callable[[str], None
         return 1 if bad else 0
     for harm in harms:   # what hurt someone comes before anything about the specifications
         say(harm.text)
-        say(f"  stop it: {harm.stop}")
-        say(f"  keep it: {harm.keep}")
+        say(f"  Stop it: {harm.stop}")
+        say(f"  Keep it: {harm.keep}")
     if changed:   # git is the audit trail of what people note, so a line that changed is named; whether that was right is theirs to say
-        say(f"results noted by hand that changed since they were last committed: {len(changed)}. If that was meant, commit them with the reason; if not, `git diff {config.results}` shows the lines")
+        say(f"Results noted by hand that changed since they were last committed: {len(changed)}. If that was meant, commit them with the reason; if not, `git diff {config.results}` shows the lines")
         for text in changed:
             say(f"  {text}")
     if not config.has_code and not rules:   # people carry this out, not a program: plain words, and the rest only when asked for
         from esoi.structure.intent_registry.lifecycle import lifecycle
         for line in plain_findings.report(bad, waiting, pages, advisory, findings, to_write.next_words(config) if waiting else [], lifecycle.overridden(config)):
             say(line)
-        say(f"Structure check: {'FAIL, ' + str(len(bad)) + ' problem(s)' if bad else 'ok'}" + (f", {len(plain_findings.once(waiting))} still to write" if waiting else "") + (f", {len(harms)} harm(s) from a way in use to decide on" if harms else ""))
+        say(f"Structure check: {'FAIL, ' + amount(len(bad), 'problem') if bad else 'ok'}" + (f", {len(plain_findings.once(waiting))} still to write" if waiting else "") + (f", {amount(len(harms), 'harm')} from a way in use to decide on" if harms else ""))
         return 1 if bad else 0
     for line in bad:
         say(line)
@@ -337,10 +338,10 @@ def run_cli(config: Config, strict: bool, write: bool, say: Callable[[str], None
     from esoi.runtime.run_a_solution_flow import run_records as _records
     quiet = bool(waiting) and not findings   # a draft is told what to write next, not the counts of a project that runs
     if _records.fallback_count(config.root) or (config.has_code and not quiet):   # nothing runs in a project without software
-        say(f"info: silent fallbacks: {_records.fallback_count(config.root)} (target 0; each one is a run of the declared implementation in place of the selected one, taken with --fallback and logged in .esoi_cache/fallbacks.json)")
+        say(f"Info: silent fallbacks: {_records.fallback_count(config.root)} (target 0; each one is a run of the declared implementation in place of the selected one, taken with --fallback and logged in .esoi_cache/fallbacks.json)")
     from esoi.structure.intent_registry.lifecycle import lifecycle
     if lifecycle.overridden(config):
-        say(f"info: {lifecycle.overridden(config)} finding(s) overridden by an owner (waivers recorded as overrides: who, when, why in the intent's knowledge)")
+        say(f"Info: {amount(lifecycle.overridden(config), 'finding')} overridden by an owner (waivers recorded as overrides: who, when, why in the intent's knowledge)")
     from esoi.structure.intent_registry.registry import load as load_registry
     from esoi.structure.library_adoption import evolvability
     if not quiet and (line := evolvability.information(config, load_registry(config))):
@@ -349,10 +350,10 @@ def run_cli(config: Config, strict: bool, write: bool, say: Callable[[str], None
     for line in report.information(config.root, load_registry(config).every_solution()):
         say(line)
     if reused:
-        say(f"info: {reused} of {total} rule groups unchanged since the last check; `esoi check --full` runs all of them")
+        say(f"Info: {reused} of {total} rule groups unchanged since the last check; `esoi check --full` runs all of them")
     for line in (reused_notes(config, full)[0] if config.cache else notes(config)):
         say(line)
-    say(f"Structure check: {'FAIL, ' + str(len(bad)) + ' problem(s)' if bad else 'ok'}" + (f", {len(waiting)} still to write" if waiting else "") + (f", {len(harms)} harm(s) from a way in use to decide on" if harms else ""))
+    say(f"Structure check: {'FAIL, ' + amount(len(bad), 'problem') if bad else 'ok'}" + (f", {len(waiting)} still to write" if waiting else "") + (f", {amount(len(harms), 'harm')} from a way in use to decide on" if harms else ""))
     return 1 if bad else 0
 
 
@@ -361,7 +362,7 @@ def run_cli_without_code(config: Config, strict: bool, write: bool, say: Callabl
     """``run_cli`` for a project whose code must not run (``esoi check --no-code``, ``project_code``): nothing remembered from an earlier check
     is read or written, and the report ends by naming what was not checked for it."""
     if write:
-        say("esoi: --write-docs runs the project's code, so it can't be used with --no-code")
+        say(failure("--write-docs runs the project's code, so it can't be used with --no-code"))
         return 2
     lines: List[str] = []
     with project_code.withheld_from(config.root):
@@ -373,5 +374,5 @@ def run_cli_without_code(config: Config, strict: bool, write: bool, say: Callabl
         return code
     for line in lines[:-1] + [f"not run (--no-code): {what}" for what in skipped]:
         say(line)
-    say(lines[-1] + (f", {len(skipped)} part(s) not checked because they need the project's code" if skipped else ""))
+    say(lines[-1] + (f", {amount(len(skipped), 'part')} not checked because they need the project's code" if skipped else ""))
     return code

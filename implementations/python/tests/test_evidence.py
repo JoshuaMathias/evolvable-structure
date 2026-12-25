@@ -266,6 +266,6 @@ def test_the_cascade_shows_public_evidence_per_implementation_labelled_and_never
     stages, _ = cascade_stages.parse("public [real=no] > offline [sample=full | real=no]")
     cascade_report.public_lines(config, registry, "s", found, stages, out.append)
     text = "\n".join(out)
-    assert "public evidence for Lexical-Only (others' measurements, not our result)" in text
+    assert "Public evidence for Lexical-Only (others' measurements, not our result)" in text
     assert "public stage satisfied" in text and "public stage not satisfied" in text   # the vendor-only alias reads D
-    assert "public evidence for alpha" not in text
+    assert "Public evidence for alpha" not in text

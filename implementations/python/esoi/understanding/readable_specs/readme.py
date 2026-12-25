@@ -80,7 +80,7 @@ def write(config: Config, registry: Registry, say: Callable[[str], None] = print
     for path, text in pages(config, registry):
         if not path.exists() or path.read_text(encoding="utf-8") != text:
             path.write_text(text, encoding="utf-8")
-            say(f"wrote {path.relative_to(config.root)}")
+            say(f"Wrote {path.relative_to(config.root)}")
             count += 1
     return count
 
@@ -89,7 +89,7 @@ def run_cli(config: Config, check: bool = False, say: Callable[[str], None] = pr
     """``esoi readmes [--check]``: write each intent folder's README, or with ``check`` list the stale ones (exit 1)."""
     from esoi.structure.intent_registry import registry as registry_module
     if not config.intent_mode:
-        say("no intents here (the legacy layout has no intent folders), so there is no README to write")
+        say("No intents here (the legacy layout has no intent folders), so there is no README to write")
         return 0
     loaded = registry_module.load(config)
     if check:
@@ -97,7 +97,7 @@ def run_cli(config: Config, check: bool = False, say: Callable[[str], None] = pr
         for path in late:
             say(f"{path.relative_to(config.root)}: out of date (run `esoi readmes`)")
         if not late:
-            say("esoi readmes ok")
+            say("READMEs: ok")
         return 1 if late else 0
     write(config, loaded, say)
     return 0

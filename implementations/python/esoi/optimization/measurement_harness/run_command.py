@@ -4,6 +4,7 @@ from __future__ import annotations
 import importlib
 from typing import Callable, List
 
+from esoi.terminal_text import failure
 from esoi.optimization.measurement_harness.agent_trial import agent_trial, asks_for_trial
 from esoi.optimization.measurement_harness.component_folder import discover_components, prepare_path
 from esoi.optimization.measurement_harness.rerun_stale import rerun_stale
@@ -25,11 +26,11 @@ def run_cli(argv: List[str], config: Config, say: Callable[[str], None] = print)
                                for_decision="--for-decision" in argv)
     components = discover_components(config)
     if argv and not argv[0].startswith("-") and (lacking := what_is_missing(config, argv[0], components)):
-        say(f"esoi run: {lacking}")
+        say(failure(f"{lacking}"))
         return 2
     if not argv or argv[0] not in components:
         say("usage: esoi run <component> --impl <name> [--only IDS|PATTERN | --failed] [--sample N] [--max-calls N] [--cassette DIR [--cassette-only]] [--keep-going REASON] [--fallback] [--fresh] [--record] [--differs WHAT] [--force REASON]  |  esoi run <component> --impl <name> --brief [--scenario ID] | --submit FILE (an arm an agent carries out)  |  esoi run --stale [--plan] [--full] [--for-decision | --all] [--include-paid | --include COMPONENT/IMPL]")
-        say("components: " + (", ".join(components) or "none found under " + config.evaluation_dir))
+        say("Components: " + (", ".join(components) or "none found under " + config.evaluation_dir))
         return 2
     score = importlib.import_module(f"{argv[0]}.score")
     if "--impl" not in argv and not any(a.startswith("--impl=") for a in argv):   # no implementation named: the selected one runs, and what it is said plainly
@@ -46,14 +47,14 @@ def run_cli(argv: List[str], config: Config, say: Callable[[str], None] = print)
             except Exception:
                 if "--fallback" not in argv:   # the owner's choice has no code: running another would silently ignore it
                     how = (f"its code is only the stub in {chosen['stub']}: write it there" if chosen.get("stub") else f"add code: `esoi new implementation {chosen.get('solution', 'SOLUTION')} {chosen['id']} --apply`")
-                    say(f"esoi run: the selected implementation {chosen['id']} has no code. To make it run, {how}; `--fallback` runs {chosen['runs'] or chosen['declared'] or 'the declared one'} instead")
+                    say(failure(f"The selected implementation {chosen['id']} has no code. To make it run, {how}; `--fallback` runs {chosen['runs'] or chosen['declared'] or 'the declared one'} instead"))
                     return 2
                 ran = chosen["runs"] or chosen["declared"] or chosen["id"]
                 note = f"selected {chosen['id']} has no code; ran {ran} instead (--fallback, logged: silent fallbacks target 0)"
                 from esoi.runtime.run_a_solution_flow import run_records
                 run_records.record_fallback(chosen.get("solution", ""), chosen["id"], ran, config.root)
             argv = [a for a in argv if a != "--fallback"]
-            say(note or f"no --impl given: running the selected implementation, {ran} ({chosen['source']})")
+            say(note or f"No --impl given: running the selected implementation, {ran} ({chosen['source']})")
             argv = [argv[0], "--impl", ran] + argv[1:]
     try:
         if asks_for_trial(argv[1:]):   # an arm an agent carries out: its brief, or the agent's result
@@ -63,24 +64,24 @@ def run_cli(argv: List[str], config: Config, say: Callable[[str], None] = print)
         if run_log.is_outage(outcome[0]):   # nothing was measured, so a script must not go on as if it was
             return 1
     except (NothingDue, PendingNetwork) as exc:   # informs; it is not a failure
-        say(f"esoi run: {exc}")
+        say(f"{exc}")
         return 0
     except TierNotReached as exc:   # refused before anything ran: not a failure of the solution
-        say(f"esoi run: {exc}")
+        say(failure(f"{exc}"))
         return 2
     except SetupError as exc:   # a file of the measurement, not the implementation: no failure to recover from
-        say(f"esoi run: {exc}")
+        say(failure(f"{exc}"))
         return 2
     except RunError as exc:
         record_run_failure(config, argv, exc)
-        say(f"esoi run: {exc}")
+        say(failure(f"{exc}"))
         return 2
     except ModuleNotFoundError as exc:
         record_run_failure(config, argv, exc)   # an implementation folder that is not there yet: say what to add, not a traceback
         name = exc.name or ""
         if name.startswith(argv[0] + ".") or name == argv[0]:
             impl = argv[argv.index("--impl") + 1] if "--impl" in argv and argv.index("--impl") + 1 < len(argv) else "NAME"
-            say(f"esoi run: {argv[0]} has no code for the implementation {impl!r} yet ({name} is missing): add {config.evaluation_dir}/{argv[0]}/impls/{impl}.py with a `build(meter)` that returns a function of (kind, args), "
+            say(f"{argv[0]} has no code for the implementation {impl!r} yet ({name} is missing): add {config.evaluation_dir}/{argv[0]}/impls/{impl}.py with a `build(meter)` that returns a function of (kind, args), "
                 f"or declare it in the code with `@implementation` and run `esoi specs sync`")
             return 2
         raise
@@ -88,7 +89,7 @@ def run_cli(argv: List[str], config: Config, say: Callable[[str], None] = print)
         raise   # the reader of the output went away: not a failure of the solution
     except Exception as exc:   # an arm that crashed: a plain line and a failure record, so `esoi next SOLUTION` returns the recovery
         record_run_failure(config, argv, exc)
-        say(f"esoi run: {argv[0]} stopped on {type(exc).__name__}: {exc}. It is recorded as a failure of the solution it measures: `esoi next SOLUTION_ID` offers retry, see the failure, or roll back the change")
+        say(failure(f"{argv[0]} stopped on {type(exc).__name__}: {exc}. It is recorded as a failure of the solution it measures: `esoi next SOLUTION_ID` offers retry, see the failure, or roll back the change"))
         return 2
     return 0
 

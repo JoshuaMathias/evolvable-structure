@@ -166,7 +166,7 @@ def write(config: Config, say=print) -> int:
     late = stale(config)
     for path in late:
         path.write_text(render(config), encoding="utf-8")
-        say(f"wrote {path.relative_to(config.root)}")
+        say(f"Wrote {path.relative_to(config.root)}")
     return len(late)
 
 
@@ -197,5 +197,5 @@ def refresh_skill_source(config: Config, skill_dir: Path, say=print) -> int:
         say(f"{path} already current")
         return 0
     path.write_text(text, encoding="utf-8")
-    say(f"wrote {path}")
+    say(f"Wrote {path}")
     return 1

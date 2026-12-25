@@ -18,6 +18,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, List
 
+from esoi.terminal_text import amount
 from esoi.understanding.spec_search.standards_nav import (WAIVER, Check, Standard, find_root, glob_to_regex, lint, load, matches,
                                                            standards_dir)
 
@@ -164,7 +165,7 @@ def check_tree(root: Path, standard: str) -> str:
             findings += [Finding(std.id, file, n, check.message.split(".")[0]) for n in found if not waived(std.id, lines[n])]
     broken = {f.file for f in findings}
     share = 1 - len(broken) / len(files) if files else 1.0
-    return "\n".join([*map(str, findings), f"{len(findings)} finding(s) in {len(broken)} of {len(files)} files; share of files with none: {share:.3f}"])
+    return "\n".join([*map(str, findings), f"{amount(len(findings), 'finding')} in {len(broken)} of {len(files)} files; share of files with none: {share:.3f}"])
 
 
 def untested(std, check, in_scope: List[str], staged: List[str], diff: dict) -> bool:
@@ -261,11 +262,11 @@ def report(findings: List[Finding]) -> str:
     stops, warns = blocking(findings), [f for f in findings if not f.blocks]
     lines: List[str] = []
     if stops:
-        lines += [f"{len(stops)} standards finding(s) in the lines this commit adds:", *[f"  {f}" for f in stops],
+        lines += [f"{amount(len(stops), 'standards finding')} in the lines this commit adds:", *[f"  {f}" for f in stops],
                   f"Fix them, or waive one at its line with `{WAIVER} <standard id> <reason in three or more words>` "
                   "(a missing test is waived on any changed line of the module with `standards-waive: <standard id> no-test <reason>`)."]
     if warns:
-        lines += [f"WARNING: {len(warns)} screen(s) with no current passing rating. Nothing is blocked: the project's records keep them listed until they pass.", *[f"  {f}" for f in warns]]
+        lines += [f"WARNING: {amount(len(warns), 'screen')} with no current passing rating. Nothing is blocked: the project's records keep them listed until they pass.", *[f"  {f}" for f in warns]]
     return "\n".join(lines)
 
 

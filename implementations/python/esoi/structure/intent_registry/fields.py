@@ -35,6 +35,7 @@ import re
 from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Tuple
 
+from esoi.terminal_text import amount
 from esoi.structure.intent_registry.tables import SEP, read_csv, read_header, write_csv
 
 Row = Dict[str, str]
@@ -290,7 +291,7 @@ def migrate_folder(folder: Path, apply: bool = True) -> List[str]:
         new_header = migrated_header(entity, header)
         if apply:
             write_csv(path, new_header, rows)
-        done.append(f"{path}: {len(rows)} specification(s), columns {', '.join(c for c in new_header if c not in header) or 'unchanged'}"
+        done.append(f"{path}: {amount(len(rows), 'specification')}, columns {', '.join(c for c in new_header if c not in header) or 'unchanged'}"
                     + ("" if apply else " (dry run)"))
     return done + applied_reasons(Path(folder), apply)
 
@@ -312,7 +313,7 @@ def applied_reasons(folder: Path, apply: bool = True) -> List[str]:
     rows = [{**dict.fromkeys(new, ""), **r} for r in read_csv(path)]
     if apply:
         write_csv(path, wanted, rows)
-    return [f"{path}: {len(rows)} applied solution(s), columns {', '.join(new)}" + ("" if apply else " (dry run)")]
+    return [f"{path}: {amount(len(rows), 'applied solution')}, columns {', '.join(new)}" + ("" if apply else " (dry run)")]
 
 
 def migrate_tree(folders: Iterable[Path], apply: bool = True) -> List[str]:
@@ -431,5 +432,5 @@ def fill_ideal_solutions(folders: List[Path], apply: bool = True) -> List[str]:
         if changed:
             if apply:
                 write_csv(path, read_header(path), rows)
-            done.append(f"{path}: solution_ids filled for {len(changed)} ideal(s)" + ("" if apply else " (dry run)"))
+            done.append(f"{path}: solution_ids filled for {amount(len(changed), 'ideal')}" + ("" if apply else " (dry run)"))
     return done

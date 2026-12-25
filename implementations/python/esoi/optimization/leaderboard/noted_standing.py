@@ -18,6 +18,7 @@ from dataclasses import dataclass, field, replace
 from itertools import combinations
 from typing import Any, Dict, List, Optional, Tuple
 
+from esoi.terminal_text import amount
 from esoi.optimization.leaderboard import cascade_stages
 from esoi.optimization.leaderboard.noted_by_hand import (NUMBER, ONLY_THERE, SHARES, Row, Try, answers, bare, component_of, changed_since, counts_in_words, direction_in_words, figure, percent, plain, plainly_pass_or_fail,
                                                          says_how_it_went, stands_for, STOOD_FOR, tries, visions_of, words_of)
@@ -348,7 +349,7 @@ class Comparison:
             out += one.places(self.crossed, self.there, one.verdict.ahead if one.verdict else "")
         for one in self.standings:
             out += self.table(one, selected, reasons)
-        return out + self.how_sure() + ([f"  note: {CAUTION}"] if reasons and self.ahead and len(self.main.held) > 1 else [])
+        return out + self.how_sure() + ([f"  Note: {CAUTION}"] if reasons and self.ahead and len(self.main.held) > 1 else [])
 
     @property
     def unknown_prevention(self) -> str:
@@ -371,7 +372,7 @@ class Comparison:
 
     def how_sure(self) -> List[str]:
         """How sure the comparison is, one line for each metric, which it names when there are several."""
-        return [f"  how sure{f', “{one.words}”' if len(self.standings) > 1 else ''}: {(one.verdict or self.verdict).text}" for one in self.standings]
+        return [f"  How sure{f', “{one.words}”' if len(self.standings) > 1 else ''}: {(one.verdict or self.verdict).text}" for one in self.standings]
 
     def table(self, one: Standing, selected: str, reasons: bool) -> List[str]:
         better = f"{one.direction} counts as better ({one.why_direction})" if one.direction else "which way is better isn't known yet"
@@ -386,19 +387,19 @@ class Comparison:
                 out += [f"      and {len(one.held[impl]) - SHOWN} earlier"] if len(one.held[impl]) > SHOWN else []
         out += [f"  {line}" for impl in one.held if (line := one.not_shown_safe(impl))]
         if one.problem:
-            out.append(f"  not ranked: {one.problem}")
+            out.append(f"  Not ranked: {one.problem}")
         for impl in sorted({t.impl for t in one.aside}):
             old = [t for t in one.aside if t.impl == impl]
             words = one.stood_for(old[-1])
             under = (f"noted under other words (“{old[-1].measures}”)" if set(words) == {"measures"} else f"from before, when {' and '.join(f'{STOOD_FOR[k]} “{v}”' for k, v in words.items())}")
-            out.append(f"  set aside: {len(old)} result{'s' if len(old) > 1 else ''} of {impl} {under}: {', '.join(t.said for t in old[-SHOWN:])}. Not averaged with new ones. If they still count: "
+            out.append(f"  Set aside: {len(old)} result{'s' if len(old) > 1 else ''} of {impl} {under}: {', '.join(t.said for t in old[-SHOWN:])}. Not averaged with new ones. If they still count: "
                        f"`esoi attest {self.solution_id} {impl} --reason \"WHY THEY STILL COUNT\"`")
         votes = [t for found in one.held.values() for t in found if t.result.of]
         if votes:
             tried = [t for t in votes if not t.each]
             example = (tried or votes)[-1]
-            out.append(f"  counted as: {example.said} is one try, not {figure(example.result.of)} separate answers" + (f"; {len(votes) - len(tried)} other(s) as separate answers" if len(tried) < len(votes) else "")
-                       + ". If it was a vote or the like, repeat the same note with --each-separate added, which replaces it" if tried else f"  counted as: {example.said} is {figure(example.result.of)} separate answers, as noted")
+            out.append(f"  Counted as: {example.said} is one try, not {figure(example.result.of)} separate answers" + (f"; {amount(len(votes) - len(tried), 'other')} as separate answers" if len(tried) < len(votes) else "")
+                       + ". If it was a vote or the like, repeat the same note with --each-separate added, which replaces it" if tried else f"  Counted as: {example.said} is {figure(example.result.of)} separate answers, as noted")
         return out
 
 
@@ -443,7 +444,7 @@ def person_reasons(standings: List[Standing], crossed: Dict[str, List[Try]], sho
         if waiting := [s.name for s in one.stages if s.by == "human"]:
             out.append(f"“{one.words}” asks for a person's decision (stage {', '.join(waiting)})")
         if len(standings) > 1 and not one.guarded:
-            out.append(f"no {'limit' if one.kind == NUMBER else 'floor'} is written for “{one.words}”, so only people can weigh it against the other: `{one.limit_command()}` writes one")
+            out.append(f"No {'limit' if one.kind == NUMBER else 'floor'} is written for “{one.words}”, so only people can weigh it against the other: `{one.limit_command()}` writes one")
         out += [line for impl in one.held if impl not in crossed and (line := one.not_shown_safe(impl))]
     if len(leaders := {one.verdict.ahead: one.words for one in standings if one.verdict and one.verdict.ahead and len(one.held) > 1}) > 1:
         out.insert(len(crossed), "one is traded for the other: " + ", ".join(f"{impl} is ahead on “{words}”" for impl, words in leaders.items()))

@@ -24,7 +24,7 @@ def plan_text(selected: Plan, members: Sequence[Member] = ()) -> str:
     lines += [f"substitution: {one.text()}" for one in selected.substitutions]
     lines += [f"CONFLICT {one}" for one in selected.conflicts]
     lines += [f"option: {text}" for text in selected.options]
-    lines.append("nothing to install" if selected.empty and not selected.conflicts else "would run:")
+    lines.append("Nothing to install" if selected.empty and not selected.conflicts else "Would run:")
     lines += run_lines(selected)
     lines += [f"you must install: {text}" for text in selected.binaries]
     lines += [f"you must provide: {text}" for text in selected.missing]

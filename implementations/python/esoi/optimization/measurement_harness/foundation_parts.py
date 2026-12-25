@@ -42,6 +42,7 @@ import time
 from dataclasses import dataclass, field
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
+from esoi.terminal_text import amount
 from esoi.optimization.leaderboard import case_identity, results_log
 from esoi.optimization.measurement_harness import arm_loading, balance, case_loading, component_folder, run_errors
 from esoi.optimization.when_metrics_are_run.interface import BudgetExceeded
@@ -137,7 +138,7 @@ def run_part(f: Foundation, arm: str, consumer: Consumer, reason: str) -> Option
     fn = arm_loading.load_impl(arm, f.target, fconf)(meter) if arm else adapter(f.name, consumer.fn) if adapter is not None else None
     if fn is None:
         return None
-    say(f"{f.name}: running {len(cases)} foundation case(s) through {f.root.name}'s {f.target} scorer ({reason})")
+    say(f"{f.name}: running {amount(len(cases), 'foundation case')} through {f.root.name}'s {f.target} scorer ({reason})")
     spent = dict(calls=meter.calls, tin=meter.tokens_in, tout=meter.tokens_out, cost=meter.cost_usd)
     started = time.time()
     rows = [score_one(score, fn, case, meter) for case in cases]
@@ -157,7 +158,7 @@ def measure(config: Config, component: str, impl: str, consumer: Consumer) -> Li
             continue
         found, why = recorded_part(f, arm) if arm else (None, "the arm names no foundation arm, so it is measured by the foundation's scorer")
         if found is not None:
-            say(f"{f.name}: reused {found.cases} case(s) of {f.root.name}'s {f.target} for {arm} ({found.identity}); none run again")
+            say(f"{f.name}: reused {amount(found.cases, 'case')} of {f.root.name}'s {f.target} for {arm} ({found.identity}); none run again")
             parts.append(found)
         elif f.on_stale == "report":
             raise run_errors.RunError(f"the foundation {f.name} cannot be reused: {why} (on_stale = report, so nothing is run; "

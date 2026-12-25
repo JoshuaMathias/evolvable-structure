@@ -10,6 +10,7 @@ import re
 from pathlib import Path
 from typing import List, Optional, Tuple
 
+from esoi.terminal_text import failure
 from esoi.structure.intent_registry import intents
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.specify_from_code import declarations
@@ -112,7 +113,7 @@ def plan(config: Config, name: str, vision: str, owner: str = "", under: Optiona
             header = specs_edit.header_for(entity) if entity in specs_edit.TYPES else declarations.table_rows(folder, file, key, template, entity)[0]
             write_csv(folder / file, header, [])
     placed = ("a holding intent for loose specifications: move them out with `esoi specs move ID --to INTENT`; it implements nothing and is tracked, not a failure" if unplaced and not first else parent_note if parent_note else f"the project's first intent, so its top intent" if first else "an equal of the others, with no parent" if peer else f"placed in the folder of {top.intent_id if top else 'the structure folder'}, implements nothing yet")
-    who = ("recorded in human_written_fields: " + ("the words count as the AI's until the owner edits them (an edit by a person adds the field)" if by == "ai" else "the words are the owner's")
+    who = (("the words count as the AI's until the owner edits them" if by == "ai" else "the words are recorded as the owner's")
            if "human_written_fields" in columns else "this project's intent.csv has no human_written_fields column, so who chose the words is not recorded")
     return folder, written, iid, "; ".join(part for part in (how, placed, who) if part)
 
@@ -141,7 +142,7 @@ def below_whom(config: Config, iid: str, folder: Path, apply: bool) -> str:
         return "it has no parent"
     owners = ", ".join(owners_of(above))
     equal = f"`esoi place {iid} --solution {intents.NO_PARENT} --apply`" if apply else "add --peer"
-    return (f"it is placed below {above.intent_id}: when its own owners can't agree, " + (f"the owner of {above.intent_id} decides ({owners})" if owners else f"an owner of {above.intent_id} would decide")
+    return (f"It is placed below {above.intent_id}: when its own owners can't agree, " + (f"the owner of {above.intent_id} decides ({owners})" if owners else f"an owner of {above.intent_id} would decide")
             + f". If it is an equal of {above.intent_id} and nobody there should decide for it: {equal}")
 
 
@@ -149,22 +150,22 @@ def run_cli(config: Config, name: str, vision: str, owner: str, under: Optional[
     try:
         folder, written, iid, note = plan(config, name or "", vision or "", owner or "", under, apply, given_id or "", if_missing, by, unplaced, implements or "", peer)
     except ValueError as exc:
-        say(f"esoi: {exc}")
+        say(failure(f"{exc}"))
         return 2
     if not written:
-        say(f"esoi: {note}")
+        say(failure(f"{note}"))
         return 0
     if apply and implements:
         register_implementation(config, implements, iid)
-    say(f"{'wrote' if apply else 'would write (add --apply to write)'} the intent {iid} in {folder} ({note}):")
+    say(f"{'Wrote' if apply else 'Would write (add --apply to write)'} the intent {iid} in {folder} ({note}):")
     for line in written:
         say(f"  {line}")
     if apply and str(folder.resolve()) == str(Path(config.structure).resolve()):   # the project's first intent: its pages are written with it, so a new project starts in step
         from esoi.structure.structure_check.interface import write_docs
         write_docs(config, say=lambda text: None)
-        say("  and the pages that show them (README.md, SPECS.md)")
-        say("next: `esoi next` asks what gets in the way")
+        say("  And the pages that show them (README.md, SPECS.md)")
+        say("Next: `esoi next` asks what gets in the way")
     elif not implements and not unplaced and not peer:
-        say("its link to a solution it serves is recorded later by the Specify loop")
+        say("Its link to a solution it serves is recorded later by the Specify loop")
         say(below_whom(config, iid, folder, apply))
     return 0

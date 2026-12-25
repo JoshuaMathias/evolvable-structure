@@ -47,7 +47,7 @@ def not_run(row: Mapping[str, Any]) -> Optional[Tuple[int, int]]:
 
 
 def why_failed(row: Mapping[str, Any]) -> str:
-    """Why a result fails a gate (``failed gate case(s) a, b``), or an empty string when it records no failed gate case."""
+    """Why a result fails a gate (``failed gate cases a, b``), or an empty string when it records no failed gate case."""
     ids = failed_ids(row)
     return f"failed gate case{'s' if len(ids) > 1 else ''} {', '.join(ids)}" if ids else ""
 

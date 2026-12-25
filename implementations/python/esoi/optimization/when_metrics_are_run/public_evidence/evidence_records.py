@@ -119,7 +119,7 @@ def shape_problems(cell: Dict[str, str]) -> Dict[str, str]:
     if cell["n"] and not (cell["n"].isdigit() and int(cell["n"]) > 0):
         found["n"] = f"is {cell['n']!r}, not a positive whole number (leave it empty when unstated)"
     if cell["source_url"] and not re.match(r"^https?://\S+$", cell["source_url"]):
-        found["source_url"] = "is not an http(s) link"
+        found["source_url"] = "is not a web address (http or https)"
     found.update(date_problems(cell))
     return found
 

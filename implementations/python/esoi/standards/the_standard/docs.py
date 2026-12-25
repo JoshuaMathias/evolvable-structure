@@ -15,6 +15,7 @@ import tempfile
 import tomllib
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence, Tuple
+from esoi.terminal_text import amount, failure
 
 CATEGORIES: Tuple[Tuple[str, str], ...] = (("tutorials", "Tutorials"), ("how-to", "How-to guides"),
                                            ("explanation", "Explanation"), ("reference", "Reference"))
@@ -190,7 +191,7 @@ def push_wiki(out: Path, wiki_url: str, message: str = "Regenerate the wiki from
             (clone / page.name).write_text(page.read_text(encoding="utf-8"), encoding="utf-8")
         subprocess.run(["git", "-C", str(clone), "add", "-A"], check=True)
         if not subprocess.run(["git", "-C", str(clone), "status", "--porcelain"], capture_output=True, text=True, check=True).stdout.strip():
-            print("the wiki is already current")
+            print("The wiki is already current")
             return 0
         subprocess.run(["git", "-C", str(clone), "commit", "-m", message], check=True)
         subprocess.run(["git", "-C", str(clone), "push"], check=True)
@@ -213,7 +214,7 @@ def run_cli(args: object, root: Path, say=print) -> int:
         problems = check(root, docs)
         for problem in problems:
             say(problem)
-        say("esoi docs ok" if not problems else f"{len(problems)} docs problem(s)")
+        say("Docs: ok" if not problems else f"{amount(len(problems), 'docs problem')}")
         return 1 if problems else 0
     return run_wiki(args, root, docs, say)
 
@@ -222,16 +223,16 @@ def run_wiki(args: object, root: Path, docs: str, say=print) -> int:
     """``esoi docs wiki``: build the wiki pages and, when asked, push them."""
     url = args.repo_url or remote_url(root)
     if not url:
-        say("esoi docs wiki: pass --repo-url (no origin remote to read it from)")
+        say(failure("Pass --repo-url (no origin remote to read it from)"))
         return 2
     try:
         count, missing = build_wiki(root, Path(args.out), url, args.branch, docs, tuple(args.extra or configured_extra(root)))
     except ValueError as error:
-        say(f"esoi docs wiki: {error}")
+        say(failure(f"{error}"))
         return 2
-    say(f"wrote {count} page(s) and the sidebar to {args.out}")
+    say(f"Wrote {amount(count, 'page')} and the sidebar to {args.out}")
     if missing:
-        say("not linked from the start page: " + ", ".join(missing))
+        say("Not linked from the start page: " + ", ".join(missing))
     if args.push:
         push_wiki(Path(args.out), args.push)
     return 1 if args.check and missing else 0

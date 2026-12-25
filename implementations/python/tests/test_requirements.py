@@ -602,7 +602,7 @@ def test_plan_is_dry_by_default_through_the_cli(toy, capsys, monkeypatch):
     monkeypatch.setattr(execution, "execute", lambda *a, **k: called.append(1))
     code = cli.main(["install", "--package", "esoireq_cli", "--solution", "seat-a", "--arm", "seat-a=alpha"])
     out = capsys.readouterr()
-    assert called == [] and code == 1 and "dry run" in out.err and "closure:" in out.out
+    assert called == [] and code == 1 and "Dry run" in out.err and "closure:" in out.out
 
 
 def test_requirements_cli_exit_codes_and_json(toy, capsys, monkeypatch):

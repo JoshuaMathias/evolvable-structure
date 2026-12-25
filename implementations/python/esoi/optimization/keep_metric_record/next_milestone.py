@@ -29,6 +29,7 @@ import re
 from dataclasses import replace
 from typing import Any, Dict, List, Optional, Tuple
 
+from esoi.terminal_text import amount, failure, sentence
 from esoi.structure.intent_registry import milestones
 from esoi.structure.intent_registry.milestones import Milestone
 from esoi.structure.intent_registry.tables import inherited
@@ -106,7 +107,7 @@ def application(config, loaded, metric: Dict[str, str], stage, component: str, a
     left = remaining_cases(config, component, arm) if stage.applies else []
     out: Dict[str, Any] = {"perspective": perspective, "holder": holder, "applies": applied, "parameters": params, "remaining": left}
     shown = f" (parameters: {', '.join(f'{k}={v}' for k, v in params.items())})" if params else ""
-    part = f" to the {len(left)} part(s) without a passing result ({', '.join(left[:6])}{' ...' if len(left) > 6 else ''})" if left else ""
+    part = f" to the {amount(len(left), 'part')} without a passing result ({', '.join(left[:6])}{' ...' if len(left) > 6 else ''})" if left else ""
     base = f"{what}: apply {applied}{shown}{part}; perspective {who}, held by {by_whom}"
     if perspective["kind"] == DEFAULT_PERSPECTIVE and holder["type"] == DEFAULT_HOLDER:
         out["text"] = f"{base}, no one is needed: {command}"
@@ -471,7 +472,7 @@ def review_act(config, scope: str) -> Optional[Dict[str, Any]]:
     first = open_[0]
     heading = (f"{first['changed'][12:]} says ESOI was applied wrongly on {scope}: {first['why']}." if first["changed"].startswith("feedback-by-") else f"{scope} depends on {first['changed']}, which changed ({first['why']}).")
     text = (f"{heading} Look at it: `esoi specs show {scope}` and `esoi why {scope}` show what it rests on; change what no longer fits with `esoi specs set`; then close the review with "
-            f"`esoi reviewed {scope} --of {first['changed']} --why \"WHAT YOU DECIDED\" --apply`." + (f" ({len(open_) - 1} more change(s) wait.)" if len(open_) > 1 else ""))
+            f"`esoi reviewed {scope} --of {first['changed']} --why \"WHAT YOU DECIDED\" --apply`." + (f" (After it: {amount(len(open_) - 1, 'more change')}.)" if len(open_) > 1 else ""))
     close = f'esoi reviewed {scope} --of {first["changed"]} --why "WHAT YOU DECIDED" --apply'
     choices = [{"id": "see-why", "label": "See what it rests on", "command": f"esoi why {scope}"},
                {"id": "correct-a-field", "label": "Change a field that no longer fits (a dry run first; add --apply)", "command": f'esoi specs write {scope} FIELD "TEXT"'},
@@ -762,7 +763,7 @@ def flow_outcome_act(config, intent_id: str) -> Optional[Dict[str, Any]]:
                    {"id": "lower-scope", "label": "Lower the scope", "command": f"esoi run-flow {intent_id}"}, {"id": "ask-owner", "label": "Ask the owner", "command": f"esoi next {intent_id}"}]
     else:
         loop = next((lp for lp in record.get("loops", []) if lp.get("stopped") == "limit-reached"), {})
-        text = (f"the flow of {intent_id} stopped at a loop limit: `{loop.get('stopping_rule')}` was not met after {loop.get('iterations')} iteration(s). The owner decides: accept where it stands, "
+        text = (f"the flow of {intent_id} stopped at a loop limit: `{loop.get('stopping_rule')}` was not met after {amount(loop.get('iterations'), 'iteration')}. The owner decides: accept where it stands, "
                 f"raise the maximum in the flow, or change the rule. Done: {', '.join(done) or 'nothing'}. To accept where it stands: `esoi accept {intent_id} --why TEXT --by NAME --apply`.")
         step = (record.get("pause") or {}).get("step") or loop.get("step") or "STEP"
         choices = [{"id": "continue", "label": "Go on, up to twice the limit", "command": f"esoi run-flow {intent_id} --answer {step}=continue --apply"},
@@ -922,10 +923,10 @@ def render(loaded, result: Dict[str, Any]) -> List[str]:
     if result["kind"] == "milestone":
         return [result["error"]] if "error" in result else block(loaded, result["milestone"], heading_of(result["milestone"], "Milestone"))
     if result["kind"] in ("entry", "choose-intent", "entry-routed"):
-        return [result["act"]["text"]]
+        return [sentence(result["act"]["text"])]
     if result["kind"] == "solution":
         if result.get("act") and (not result.get("milestone") or result["act"]["kind"] in ("form-metric", "recover", "advance-solution", "review-after-change", "write-code", "owner-unavailable", "specify-metric-field", "harm-in-use")):
-            return [result["act"]["text"]]
+            return [sentence(result["act"]["text"])]
         if not result.get("milestone"):
             return [f"{result['solution_id']}: no milestone left to work on (every one is met or archived, or none is written)"]
         out = block(loaded, result["milestone"], heading_of(result["milestone"]))
@@ -938,7 +939,7 @@ def render(loaded, result: Dict[str, Any]) -> List[str]:
     elif result.get("has_container"):
         out += ["(the containing solution has no milestone left to inform priorities)", ""]
     if result.get("act") and result["act"]["kind"] in (*options.STEP_OF, "harm-in-use", "place-intent", "owners-disagree", "specify-field", "specify-loop-complete", "recover", "resume-or-lower-scope", "limit-reached", "budget-unmeasurable", "paid-refused", "owner-unavailable", "advance-solution", "review-after-change", "write-code"):
-        return out + [f"Intent: {result['intent_name']}", "", result["act"]["text"]]
+        return out + [f"Intent: {result['intent_name']}", "", sentence(result["act"]["text"])]
     if result.get("act"):
         return out + [f"Intent: {result['intent_name']}", "", f"Next act: {result['act']['text']}"] + unplaced_line(result)
     if not result["next"]:
@@ -1055,7 +1056,7 @@ def also_lines(config, loaded, ident: str, row: Optional[Dict[str, str]], person
     from esoi.runtime.run_a_solution_flow import run_records as _fallbacks
     taken = _fallbacks.fallback_count(config.root)
     if row is not None and taken:   # the declared implementation ran in place of the selected one: counted, target 0
-        out.append({"id": "silent-fallbacks", "text": f"silent fallbacks: {taken} (target 0): the declared implementation ran in place of a selected one without code {taken} time(s), each logged in .esoi_cache/fallbacks.json; write the code (`esoi new implementation SOLUTION NAME --apply`) so none is needed:", "command": ""})
+        out.append({"id": "silent-fallbacks", "text": f"Silent fallbacks: {taken} (target 0): the declared implementation ran in place of a selected one without code {amount(taken, 'time')}, each logged in .esoi_cache/fallbacks.json; write the code (`esoi new implementation SOLUTION NAME --apply`) so none is needed:", "command": ""})
     if row is not None and (row.get("human_written_fields") or "").strip():   # a person wrote some of its fields: an AI that writes again keeps them
         mine = row["human_written_fields"].split(";")[0]
         out.append({"id": "re-apply-keeping-owner-text", "text": f"{ident}.{mine} holds the owner's own words; an AI that writes the specification again keeps them (`esoi specs write` refuses to overwrite a field a person wrote), so re-apply with:", "command": f'esoi specs write {ident} FIELD "TEXT" --mode upsert --by ai --apply'})
@@ -1094,7 +1095,7 @@ def also_lines(config, loaded, ident: str, row: Optional[Dict[str, str]], person
     if changed:
         found, _ = trace.dependents(config, changed[0])
         if found:
-            out.append({"id": "recheck-dependents", "text": f"{changed[0]} was changed by a person and {len(found)} specification(s) depend on it; review them (`esoi affects {changed[0]}` lists them), and rerun what is derived from it (`esoi run --stale --plan` lists the recorded results that no longer describe the code):", "command": f"esoi affects {changed[0]} --why TEXT --apply"})
+            out.append({"id": "recheck-dependents", "text": f"{changed[0]} was changed by a person. {amount(len(found), 'specification')} to review, because of it (`esoi affects {changed[0]}` lists them), and rerun what is derived from it (`esoi run --stale --plan` lists the recorded results that no longer describe the code):", "command": f"esoi affects {changed[0]} --why TEXT --apply"})
     if held is not None:   # an owner who is away decides nothing meanwhile: the acts that need that decision wait, said once
         from esoi.structure.intent_registry.lifecycle import lifecycle as lifecycle_module
         from esoi.structure.intent_registry.place_intent import owners_of as owners_listed
@@ -1176,7 +1177,7 @@ def run_cli(config, argument: str = "", as_json: bool = False, all_solutions: bo
     if focus and not argument:   # a focus scopes `next` to that solution or intent, whoever asks, and says so
         argument = focus
         if not as_json:
-            say(f"focus: {focus}")
+            say(f"Focus: {focus}")
     from esoi.structure.intent_registry.record_the_latest_interaction import interactions
     if person:   # the caller names who is asking (an opaque key) and, as a parameter, what to focus on; the last focus is only the default
         record = interactions.store_for(config).load(person)
@@ -1213,10 +1214,10 @@ def run_cli(config, argument: str = "", as_json: bool = False, all_solutions: bo
             result["saved"] = saved
         if not as_json and next_step.who_writes() == "ai":      # the same first step as without --all, then what else there is
             say("\n".join([*next_step.lines(result, "", False), "Or:"]))
-        say(json.dumps(result, indent=1, ensure_ascii=False) if as_json else result["act"]["text"])
+        say(json.dumps(result, indent=1, ensure_ascii=False) if as_json else sentence(result["act"]["text"]))
         return 0
     if kind == "error":
-        say(f"esoi next: {subject}")
+        say(f"{subject}")
         return 0 if (" is a " in subject or " is an " in subject) and "`esoi next` takes" in subject else 2   # a problem or an ideal id is answered (what to run), not an error
     comes_first = ""
     if kind == "choose":
@@ -1371,7 +1372,7 @@ def run_cli(config, argument: str = "", as_json: bool = False, all_solutions: bo
                 singular = {"problems": "problem", "ideals": "ideal", "solutions": "solution"}.get(act["parameters"]["specification_type"], "problem")
                 act["kind"], act["holder"] = "propose-one-liners", {"type": "ai or human", "name": "whoever applies it"}
                 act["command"] = f'esoi apply --to {subject.intent_id} "LINE" "LINE"' if singular == "solution" else f'esoi specs add {subject.intent_id} {singular} "ONE-LINER" --apply'
-                act["text"] = (f"{len(material)} imported paragraph(s) of material wait for this intent: " + "; ".join(m[:70].rstrip(".") for m in material[:5]) + (" ..." if len(material) > 5 else "") +
+                act["text"] = (f"{amount(len(material), 'imported paragraph')} of material wait for this intent: " + "; ".join(m[:70].rstrip(".") for m in material[:5]) + (" ..." if len(material) > 5 else "") +
                                f". Propose the {singular} one-liners from them: whoever applies it (an AI or the owner) {'drafts them all at once with' if singular == 'solution' else 'writes each with'} `{act['command'].removesuffix(' --apply')}` "
                                f"({'it finds what already does each' if singular == 'solution' else 'a dry run; add --apply to write'}), and the owner keeps, cuts or rewords them. Reading the paragraphs for meaning is a judgement for a model or the owner."
                                + (f" This intent has a flow that converges many suggestions to the set to keep: `esoi run-flow {subject.intent_id} --apply` (each judgment waits for a person, or goes to the model arm ESOI_ASK_MODEL)." if any(i.intent_id == subject.intent_id and flow_file(i.folder) for i in __import__("esoi.structure.intent_registry.intents", fromlist=["x"]).discover(config)) else ""))
@@ -1429,17 +1430,17 @@ def write_work(config, argument: str, by: str, work: Optional[str] = None, artif
     from esoi.structure.intent_registry import artifacts, milestone_work
     mid, error = target_milestone_id(config, argument)
     if error:
-        say(f"esoi next: {error}")
+        say(failure(f"{error}"))
         return 2
     if artifacts_cell is not None:
         bad = artifacts.unresolved(artifacts_cell, lambda p: (config.root / p).exists())
         if bad:
-            say(f"esoi next: latest_artifacts path {bad!r} does not exist")
+            say(failure(f"The latest_artifacts path {bad!r} does not exist"))
             return 2
     sid, _ = milestones.split_id(mid)
     folder = work_folder(config, sid)
     if folder is None:
-        say(f"esoi next: no solution {sid!r}")
+        say(failure(f"No solution {sid!r}"))
         return 2
     milestone_work.write(folder, mid, by, work, artifacts_cell)
     say(f"{mid}: latest work updated ({by}, {milestone_work.moment()})")
@@ -1454,28 +1455,28 @@ def set_field(config, ident: str, name: str, value: str, by: str = "person", rep
     from esoi.structure.intent_registry import rowedit
     sid, key = milestones.split_id(ident)
     if not sid:
-        say(f"esoi next: {ident!r} is not a milestone id (<solution id>#<key>)")
+        say(failure(f"{ident!r} is not a milestone id (<solution id>#<key>)"))
         return 2
     kind, subject, loaded = resolve(config, ident)
     if kind != "milestone":
-        say(f"esoi next: {subject}")
+        say(failure(f"{subject}"))
         return 2
     row = subject[0]
     found, _, structured = milestones.of_row(row)
     if not structured:
-        say(f"esoi next: {sid}'s milestones are still prose; run `esoi milestones migrate` first")
+        say(failure(f"{sid}'s milestones are still prose; run `esoi milestones migrate` first"))
         return 2
     if key not in [m.key for m in found]:
-        say(f"esoi next: {sid} has no milestone {key!r} (its keys: {', '.join(m.key for m in found)})")
+        say(failure(f"{sid} has no milestone {key!r} (its keys: {', '.join(m.key for m in found)})"))
         return 2
     if value and not (milestones.MOMENT.match(value)):
-        say(f"esoi next: {value!r} is not a date (YYYY-MM-DD) or a date and minute (YYYY-MM-DDTHH:MM)")
+        say(failure(f"{value!r} is not a date (YYYY-MM-DD) or a date and minute (YYYY-MM-DDTHH:MM)"))
         return 2
     changed = [replace(m, **{name: value}) if m.key == key else m for m in found]
     try:
         _, done = rowedit.set_fields(config, sid, {"milestones": milestones.cell_of(changed)}, by, replace_human)
     except (rowedit.UnknownField, KeyError, ValueError) as exc:   # ValueError covers HumanFieldProtected
-        say(f"esoi next: {exc}")
+        say(failure(f"{exc}"))
         return 2
     say(f"{ident}: {name} " + (f"set to {value}" if value else "cleared") if done else f"{ident}: {name} already {value or 'empty'}; nothing written")
     return 0

@@ -160,7 +160,7 @@
   },
   "expect": {
    "contains": [
-    "matched 0 time(s)"
+    "matched 0 times"
    ],
    "eq": {
     "files": []
@@ -568,7 +568,7 @@
     "installed": true
    },
    "contains": [
-    "installed"
+    "Installed"
    ]
   }
  },
@@ -588,7 +588,7 @@
     "installed": true
    },
    "contains": [
-    "already installed"
+    "Already installed"
    ]
   }
  },
@@ -628,7 +628,7 @@
     "installed": true
    },
    "contains": [
-    "installed"
+    "Installed"
    ]
   }
  },
@@ -648,7 +648,7 @@
     "installed": true
    },
    "contains": [
-    "installed"
+    "Installed"
    ]
   }
  }

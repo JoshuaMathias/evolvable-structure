@@ -37,6 +37,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Dict, Iterable, Iterator, List, Optional, Sequence, Tuple
 
+from esoi.terminal_text import amount, failure
 from esoi.structure.intent_registry.tables import SKIP_DIRS
 
 PLACEHOLDER_USERS = {"user", "you", "me", "name", "username", "someone", "example", "runner", "alice", "bob", "foo"}
@@ -338,7 +339,7 @@ def run_cli(root: Path, staged: bool, history: bool, allow: Allowances, say=prin
         if history:
             findings += scan_history(root.resolve(), allow, unscanned)
     except HygieneError as exc:
-        say(f"esoi hygiene: {exc}")
+        say(failure(f"{exc}"))
         return 2
     for finding in findings:
         say(str(finding))
@@ -346,6 +347,6 @@ def run_cli(root: Path, staged: bool, history: bool, allow: Allowances, say=prin
         say(line)
     say(f"Looked for: {', '.join(checked_shapes(allow))} (`esoi hygiene --shapes` describes each)")
     say("A clean scan is no proof that nothing private is here: a dedicated scanner such as gitleaks knows many more shapes")
-    verdict = f"FAIL, {len(findings)} finding(s)" if findings else "clean"
+    verdict = f"FAIL, {amount(len(findings), 'finding')}" if findings else "clean"
     say(f"Hygiene scan: {verdict}" + (f", {len(unscanned)} file{'s' if len(unscanned) > 1 else ''} not scanned" if unscanned else ""))
     return 1 if findings else 0

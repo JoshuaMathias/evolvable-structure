@@ -26,7 +26,7 @@ def lines(report: Dict[str, Any], shown: int = OFFENDERS_SHOWN) -> List[str]:
     out = [f"structure quality {number} ({report['verdict'].replace('_', ' ')}; reference line {REFERENCE_LINE:.2f}, from {len(REFERENCE_STATES)} measured kept structures "
            f"scoring {min(REFERENCE_STATES.values()):.2f} to {max(REFERENCE_STATES.values()):.2f}) at stage {report['stage']}: "
            f"{report['files']} files in {report['units']} units",
-           f"  measured: {', '.join(report['measured']) or 'nothing'} ({report['measured_weight']:.2f} of the weight)"
+           f"  Measured: {', '.join(report['measured']) or 'nothing'} ({report['measured_weight']:.2f} of the weight)"
            + (f"; not measured: {', '.join(report['not_measured'])}, their weight shared out over the measured ones in proportion" if report["not_measured"] else "")]
     for name, weight in WEIGHTS.items():
         out += dimension_lines(name, weight, report["dimensions"][name], shown)

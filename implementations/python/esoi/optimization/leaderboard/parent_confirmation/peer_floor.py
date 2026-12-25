@@ -7,6 +7,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Callable, Dict, List, Optional, Tuple, Union
 
+from esoi.terminal_text import plural
 from esoi.runtime.implementation_selection import variants
 
 Row = Dict[str, str]
@@ -107,7 +108,7 @@ def unmet_one(name: str, floor: Union[float, str, None], runs: int, impl: str, r
     if row is None or found is None:
         return f"no counting {component} run with {key}={impl}" if key else f"no counting {component} result"
     if int(float(row.get("runs") or 1)) < runs:
-        return f"{int(float(row.get('runs') or 1))} counting {component} run(s), {runs} needed"
+        return f"{int(float(row.get('runs') or 1))} counting {component} {plural('run', int(float(row.get('runs') or 1)))}, {runs} needed"
     if floor not in (None, reading.peer) and found[0] / found[1] < floor:
         return f"{component} pass rate {found[0] / found[1]:.3g} is below the floor {floor:g}"
     return below_peer(component, key, impl, found, have, alpha, reading) if floor == reading.peer else ""

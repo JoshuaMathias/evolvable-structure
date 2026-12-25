@@ -18,6 +18,7 @@ from fnmatch import fnmatch
 from pathlib import Path
 from typing import Callable, Dict, List, Optional, Set, Tuple
 
+from esoi.terminal_text import failure
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.parsed_source import decorator_calls, first_string, nodes_of, tree_of
 from esoi.structure.intent_registry.registry import Registry
@@ -175,7 +176,7 @@ def run_cli(config: Config, registry: Registry, about: str = "", as_json: bool =
     parts = read(config, registry)
     chosen = [p for p in parts if not about or about in (p.name, p.solution) or p.file == about or p.file.endswith("/" + about.lstrip("./"))]
     if not chosen:
-        say(f"esoi: no function or class here is in a file, belongs to a solution or has the name {about!r}")
+        say(failure(f"No function or class here is in a file, belongs to a solution or has the name {about!r}"))
         return 2
     if as_json:
         say(json.dumps([asdict(p) for p in chosen], indent=1))

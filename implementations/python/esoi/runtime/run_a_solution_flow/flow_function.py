@@ -26,6 +26,7 @@ import time
 from contextlib import contextmanager
 from typing import Any, Callable, Dict, Iterator, List, Mapping, Optional, Sequence, Set, Tuple, Union
 
+from esoi.terminal_text import amount
 from esoi.runtime.implementation_selection import running_system
 from esoi.runtime.implementation_selection.declare import Solution
 from esoi.runtime.assemble_by_name.needs_by_call import varies_beneath
@@ -348,7 +349,7 @@ class FunctionRun(Run):
             while True:
                 if n >= limit:
                     if not answer:
-                        question = f"the rule `{row['stopping_rule']}` was not met after {n} iteration(s): go on (up to twice the limit) or stop here?"
+                        question = f"the rule `{row['stopping_rule']}` was not met after {amount(n, 'iteration')}: go on (up to twice the limit) or stop here?"
                         offered = {"continue": f"go on, up to {2 * base} iterations", "stop": "accept where it stands and go on past the loop"}
                         key = self.question_of("at_most", slot, question, None, offered)
                         answer = str(self.answers.get(key, "")).strip().lower()
@@ -362,7 +363,7 @@ class FunctionRun(Run):
                         row.update(stopped="limit-reached", limit=limit, then="stop and ask the owner")
                         self.current = [slot]
                         raise self.wait("limit-reached", slot, key, question, None, offered,
-                                        why=f"{slot}: the rule `{row['stopping_rule']}` was not met after {limit} iteration(s); the owner is asked: `esoi run-flow {self.intent} --answer {slot}=continue|stop --apply`")
+                                        why=f"{slot}: the rule `{row['stopping_rule']}` was not met after {amount(limit, 'iteration')}; the owner is asked: `esoi run-flow {self.intent} --answer {slot}=continue|stop --apply`")
                 yield n
                 n += 1
                 row["iterations"] = n

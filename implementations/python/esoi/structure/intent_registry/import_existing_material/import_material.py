@@ -17,6 +17,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import List, Optional, Tuple
 
+from esoi.terminal_text import amount
 from esoi.structure.intent_registry import intents
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.import_existing_material import read_document
@@ -154,25 +155,25 @@ def import_document(config: Config, intent_id: str, source: str, by: str = "pers
     found = [Passage(i, "list item") for i in list_items(text, marker)] if items else passages(text)
     if not found:
         return [], f"no {'list items' + (f' with {marker!r}' if marker else '') if items else 'text'} found in {path.name}, so there is nothing to import"
-    counts = ", ".join(f"{n} {unit}(s)" for unit in UNITS if (n := sum(p.unit == unit for p in found)))
-    lines = [f"{'imported' if apply else 'would import (add --apply to write)'} {counts} of {path.name} (digest {digest}) as knowledge on {intent_id}; no specification is written"]
+    counts = ", ".join(amount(n, unit) for unit in UNITS if (n := sum(p.unit == unit for p in found)))
+    lines = [f"{'Imported' if apply else 'Would import (add --apply to write)'} {counts} of {path.name} (digest {digest}) as knowledge on {intent_id}; no specification is written"]
     lines += [f"  {note}" for note in notes]
     if items:
-        lines.append("  only list items" + (f" with {marker!r}" if marker else "") + " were taken; the rest of the document was not (leave out --items to bring in all of it)")
+        lines.append("  Only list items" + (f" with {marker!r}" if marker else "") + " were taken; the rest of the document was not (leave out --items to bring in all of it)")
     else:
-        lines.append(f"  every word is kept: each list item and table row is one item, and a paragraph over {LONG} characters is split where a sentence ends"
+        lines.append(f"  Every word is kept: each list item and table row is one item, and a paragraph over {LONG} characters is split where a sentence ends"
                      + ("; headings are kept with the items below them" if any(p.under for p in found) else ""))
     lines += [f"  {p.unit} {n}: {textwrap.shorten(p.text, 90, placeholder=' ...')}" for n, p in enumerate(found[:5], 1)] + ([f"  ... and {len(found) - 5} more (shown shortened, kept whole)"] if len(found) > 5 else [])
     if not apply:
         command = f"esoi import {intent_id} --from {shlex.quote(source)}" + (" --items" if items else "") + (f" --marker {shlex.quote(marker)}" if marker else "") + " --apply"
-        return lines + [f"next: `{command}` writes them"], None
+        return lines + [f"Next: `{command}` writes them"], None
     from esoi.understanding.solution_consideration import knowledge
     today = datetime.date.today().isoformat()
     made = knowledge.add_all(config, [{"claim": p.text, "kind": "perspective", "source": f"file:{path.name} sha:{digest} {p.unit} {n}, imported {today} by {by}", "context": p.under,
                                        "solution_ids": [intent_id], "perspective": by} for n, p in enumerate(found, 1)])
     added = sum(created for _, created in made)
     lines.append(f"  {added} new, {len(found) - added} already held and kept")
-    lines.append(f"next: `esoi next {intent_id}` asks for the first one-liners, which a model or the owner can draw from this; `esoi knowledge list --intent {intent_id}` lists it at any time")
+    lines.append(f"Next: `esoi next {intent_id}` asks for the first one-liners, which a model or the owner can draw from this; `esoi knowledge list --intent {intent_id}` lists it at any time")
     return lines, None
 
 
@@ -199,9 +200,9 @@ def retrofit(path: str, intent_id: str = "", apply: bool = False) -> Tuple[List[
     components = structure / "components.csv"
     have = {r.get("component_id") for r in read_csv(components)} if components.is_file() else set()
     new = [(n, c) for n, c in found if n not in have]
-    lines = [f"{'wrote' if apply else 'would write (add --apply to write)'} for {root}: " + ("a clean esoi.toml and an empty esoi/intent.csv (kept if present), " if not (root / "esoi.toml").is_file() else "") +
-             f"{len(new)} component row(s), one per folder, with a path and no role (what a folder is for is the owner's to say):"]
-    lines += [f"  {'*' if n == 'project' and not (root / 'project').is_dir() else n + '/**'} ({c} file(s))" for n, c in new]
+    lines = [f"{'Wrote' if apply else 'Would write (add --apply to write)'} for {root}: " + ("a clean esoi.toml and an empty esoi/intent.csv (kept if present), " if not (root / "esoi.toml").is_file() else "") +
+             f"{amount(len(new), 'component row')}, one per folder, with a path and no role (what a folder is for is the owner's to say):"]
+    lines += [f"  {'*' if n == 'project' and not (root / 'project').is_dir() else n + '/**'} ({amount(c, 'file')})" for n, c in new]
     if apply:
         init_bare(root, False, say=lambda t: None)
         header = read_header(components) if components.is_file() else ["component_id", "name", "layer", "path", "role", "solutions", "documents"]
@@ -218,8 +219,8 @@ def retrofit(path: str, intent_id: str = "", apply: bool = False) -> Tuple[List[
             loaded = config_module.load(root)
             cfg = loaded[0] if isinstance(loaded, tuple) else loaded
             if any(i.intent_id == intent_id for i in intents.discover(cfg)):
-                knowledge.add(cfg, {"claim": f"retrofitted from {root.name}: {sum(c for _, c in found)} file(s) in {len(found)} folder(s), each folder a component with no role yet", "kind": "perspective",
+                knowledge.add(cfg, {"claim": f"retrofitted from {root.name}: {amount(sum(c for _, c in found), 'file')} in {amount(len(found), 'folder')}, each folder a component with no role yet", "kind": "perspective",
                                     "source": f"retrofit {datetime.date.today().isoformat()}", "solution_ids": [intent_id], "perspective": "person"})
-                lines.append(f"  recorded the source on {intent_id}")
-    lines.append("next: `esoi intent add NAME --vision TEXT --apply` for the project's intent (or `esoi next`), then say what each folder is for: `esoi components set COMPONENT role \"TEXT\" --apply`; in depth, which solution each part serves, is for a model or the owner")
+                lines.append(f"  Recorded the source on {intent_id}")
+    lines.append("Next: `esoi intent add NAME --vision TEXT --apply` for the project's intent (or `esoi next`), then say what each folder is for: `esoi components set COMPONENT role \"TEXT\" --apply`; in depth, which solution each part serves, is for a model or the owner")
     return lines, None

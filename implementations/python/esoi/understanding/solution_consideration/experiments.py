@@ -22,6 +22,7 @@ from __future__ import annotations
 import datetime
 from typing import Dict, List, Mapping, Optional, Tuple
 
+from esoi.terminal_text import plural
 from esoi.structure.intent_registry import intents
 from esoi.structure.intent_registry.tables import read_csv
 
@@ -130,7 +131,7 @@ def advice(config, on: Optional[datetime.date] = None) -> List[Tuple[str, str]]:
         for rank in sorted({n for n, _ in ranks if n}):
             same = [i for n, i in ranks if n == rank]
             if len(same) > 1:
-                out.append((same[0], f"shares priority {rank} with running experiment(s) {', '.join(same[1:])}: the order is what directs attention first"))
+                out.append((same[0], f"shares priority {rank} with {plural('running experiment', same[1:])} {', '.join(same[1:])}: the order is what directs attention first"))
     live = [r for r in every if (r.get("status") or "").strip() in ("running", "reevaluating") and (r.get("owners") or "").strip()]
     for n, first in enumerate(live):
         for second in live[n + 1:]:
