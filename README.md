@@ -10,6 +10,14 @@ In plain words: say what you want and what gets in the way, write down at least 
 
 ![ESOI at a glance: an intent holds a problem, an ideal, a solution, its implementations and the metric that picks the best one](docs/assets/esoi-structure.svg)
 
+# Does it work?
+
+**Does telling AI agents to use ESOI make their work better over several sessions than a good one-page instructions file?** Not on programming contest problems, for ESOI as it was on 24 December 2026: its programs did better on 38% of the test cases, where 50% is equal, so the claim is withdrawn for such work.
+
+[![Thirty problems, each a dot at the share of test cases ESOI's program won: a mean of 38 percent, with a 95 percent interval of 28 to 49](research/open-ended-progress/problems.svg)](research/open-ended-progress/report.md)
+
+Click the chart for the report. [All studies](research/README.md), of which none has shown an advantage yet.
+
 # Quick Start
 
 Install the skill in Claude Code, so your AI agent applies the principles (other ways: [Install the skill](docs/how-to/install-the-skill.md)):

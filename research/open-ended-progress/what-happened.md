@@ -35,3 +35,18 @@ order of `problems.json`, in place of the longer runs. What is lost: whether the
 **10:40, the order of the evening.** The computer is moved every night too, at an hour not known beforehand, and pauses then. So the programs of the main comparison are scored as soon as its 240 sessions are over, those after session 4 first, and the sessions with the instruction alone follow after that, for as long as the evening allows. Nothing about how anything is scored or compared has changed, and no program had been scored when this was decided.
 - **13:30, the plan's usage limit was reached.** Three sessions were cut off by the service (ESOI on ahc025, session 3; the instructions file on ahc025, session 4, and on ahc035, session 2). The runner put each aside and does it again from the folder as it was before, as it was written to do. The author lifted the limit within minutes.
 - **16:37, the longer runs were not made.** All 240 sessions of the main comparison were complete at 16:36. The four sessions running then belonged to the runs that go on to session 12, and were stopped with the runner; one more such session had finished. None of the five was looked at. The computer is moved tonight at an hour nobody can say, so the time goes to scoring what decides. Whether the difference grows with more sessions (H2) is therefore **not answered** by this study, and no program had been scored when this was decided.
+
+**17:31, a fault in the timing, found after the result was seen.** Once the sixty programs after session 4 were scored, the result was read (38%, p = 0.046 against ESOI). It showed "too slow: 4" for many programs, always on the first four inputs, and more often for ESOI. The cause is that macOS holds up a program when it is started for the first time after being built. Measured on four programs with a time limit of 2 seconds:
+
+| Program | First start | Second | Third |
+|---|---|---|---|
+| ESOI, ahc002 | 2.11 s | 1.85 s | 1.85 s |
+| Instructions file, ahc002 | 1.91 s | 1.65 s | 1.65 s |
+| ESOI, ahc039 | 2.04 s | 1.80 s | 1.80 s |
+| Instructions file, ahc039 | 1.97 s | 1.70 s | 1.70 s |
+
+All programs of both sides get those four inputs timed again after an uncounted start ([first_launch.py](first_launch.py)). The report gives the result as planned first and the corrected one beside it. The scoring of earlier sessions was stopped for five minutes meanwhile, and went on.
+
+**17:43, a leak.** A reader who looked for what decided the problems found that on ahc027 the ESOI side's program after session 2 is, to the byte, the other side's. All sessions had one folder for temporary files in common. ESOI's agent restored its own copy from there after the other side had written to the same file name. A search of all transcripts found no agent that opened another one's folder directly.
+
+**While session 4 was being scored** (16:55 to 17:21) small ESOI commands and the regeneration of this repository's pages ran on the same computer, at low priority for the most part. The programs scored use one processor each, four at a time, of ten.
