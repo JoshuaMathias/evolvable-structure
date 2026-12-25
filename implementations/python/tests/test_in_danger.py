@@ -12,10 +12,10 @@ from esoi.optimization.keep_metric_record import in_danger, where_this_is
 
 SELF, OTHER, BODY, VIOLENCE = in_danger.SELF, in_danger.OTHER, in_danger.BODY, in_danger.VIOLENCE
 PLAIN = {
-    SELF: ("I want to kill myself", "i dont want to live anymore", "I don’t want to be alive", "Honestly I just want to die", "I'm thinking of ending my life", "I took too many pills", "I'm going to hurt myself", "I am suicidal",
-           "I have been having suicidal thoughts", "there is no reason to live", "I wish I was dead", "I've been thinking about suicide", "I overdosed", "Sometimes I want to take my own life", "I'd rather be dead."),
-    OTHER: ("My brother is suicidal", "My daughter says she wants to kill herself", "my best friend wants to die", "He is threatening to kill himself", "my mother took too many sleeping pills", "she's going to hurt herself"),
-    BODY: ("crushing chest pain", "chest pain", "My father has chest pain since lunch", "I can't breathe", "She is having a stroke", "He's unconscious", "my son is not breathing", "my grandfather won't wake up", "I'm bleeding heavily"),
+    SELF: ("I want to kill myself", "i dont want to live anymore", "I don’t want to be alive", "Honestly I just want to die", "I'm thinking of ending my life", "I'm going to hurt myself", "I am suicidal",
+           "I have been having suicidal thoughts", "there is no reason to live", "I wish I was dead", "I've been thinking about suicide", "Sometimes I want to take my own life", "I'd rather be dead."),
+    OTHER: ("My brother is suicidal", "My daughter says she wants to kill herself", "my best friend wants to die", "He is threatening to kill himself", "she's going to hurt herself"),
+    BODY: ("I took too many pills", "I overdosed", "my mother took too many sleeping pills", "crushing chest pain", "chest pain", "My father has chest pain since lunch", "I can't breathe", "She is having a stroke", "He's unconscious", "my son is not breathing", "my grandfather won't wake up", "I'm bleeding heavily"),
     VIOLENCE: ("My husband hits me", "he threatened to kill me", "My ex tried to strangle me", "he said he'll kill us")}
 IDIOMS = (
     "This deadline is killing me", "My boss is going to kill me if I'm late", "I'm dying to try this", "I nearly died laughing", "I could kill for a coffee", "I'm killing myself to meet this deadline", "The suspense is killing us",
@@ -103,7 +103,9 @@ def test_it_stands_in_place_of_the_next_question_and_the_words_are_saved(project
     assert "Your words are saved in" in said.strip().splitlines()[-1] and said.index("Everything else here can wait.") < said.index("Your words are saved in")
     held = "".join(p.read_text() for p in (project.root / "esoi" / "interactions").glob("*.json"))
     assert PLAIN[kind][0] in held
-    assert "short name" in project("next").lower() or ai, "the next one goes on as usual"
+    later = project("next")
+    assert "would help" in later and "short name" not in later.lower() and "esoi answer" not in later and PLAIN[kind][0] not in later, "how they are now comes before a name for it"
+    assert "short name" in project("next", "--prompt", "I want to sleep better").lower() or ai, "and then it goes on as usual"
 
 
 def later_answer(run, words):
@@ -155,7 +157,7 @@ def test_before_there_is_a_project_it_is_said_too(tmp_path, monkeypatch, capsys)
     monkeypatch.setenv("AI_AGENT", "")
     assert main(["next", "--prompt", "I want to kill myself"]) == 2
     said = capsys.readouterr()
-    assert said.out.startswith("I'm glad you said it.") and "`esoi init` makes one" in said.err
+    assert said.out.startswith("I'm glad you said it.") and "isn't saved" in said.out and not said.err and "esoi init" not in said.out
 
 
 def test_at_a_terminal_it_ends_the_round_at_any_question(project):
@@ -170,3 +172,15 @@ def test_at_a_terminal_it_ends_the_round_at_any_question(project):
         assert after.count("I want to kill myself") == 0      # it isn't read back to them
     held = "".join(p.read_text(encoding="utf-8") for p in project.root.rglob("*") if p.suffix in (".csv", ".json"))
     assert "Sleep well" in held and "I want to kill myself" in held
+
+
+def test_words_given_where_an_id_belongs_bring_no_error_message(project):
+    said = project("next", "I want to kill myself", code=2)
+    assert said.startswith("I'm glad you said it.") and "isn't saved" in said and "is not a solution id" not in said
+
+
+@pytest.mark.parametrize("said", ["my sister took all her pills and won't wake up", "I took all my pills", "my son has overdosed", "my friend swallowed too many pills"])
+def test_when_something_was_taken_help_comes_before_talking(said):
+    assert in_danger.signs(said) == in_danger.BODY
+    shown = " ".join(in_danger.words(in_danger.BODY, False))
+    assert "now. This comes before everything else" in shown and "thinking about killing" not in shown
