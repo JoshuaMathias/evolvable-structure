@@ -139,7 +139,7 @@
 
 ### the-standard:documentation-folder
 
-<!-- esoi-base: name=c65e0bc5 description=8aa3263f advantages=a314e4ea disadvantages=7bf23774 artifacts=3d002f05 solution_id=bab5b2e1 uses_solution_ids=94a4959f -->
+<!-- esoi-base: name=c65e0bc5 description=8aa3263f advantages=a314e4ea disadvantages=7bf23774 artifacts=bf2d6605 solution_id=bab5b2e1 uses_solution_ids=94a4959f -->
 
 **Name:** Documentation by Reader Need
 
@@ -153,7 +153,8 @@
 - [implementations/python/esoi/standards/the_standard/interface.py::DocumentationFolder](interface.py)
 - [docs/](../../../../../docs) | the pages, in their four kinds
 - [docs/reference/templates/](../../../../../docs/reference/templates) | the reference generated from the author's words
-- $ esoi init | writes a small worked example into a new project as a starting point
+- $ esoi init | starts a new project with only what is needed to begin
+- $ esoi init --example | writes a small worked example to run and change
 - $ esoi docs check | verifies that every page sits in its kind and every link resolves
 - $ esoi docs wiki | writes the pages for reading outside the repository
 

@@ -1,4 +1,4 @@
-"""The world of the metric-record evaluation and its tests: a throwaway repository, ``esoi init``'s example once measured (``measured_example``: specifications, a
+"""The world of the metric-record evaluation and its tests: a throwaway repository, ``esoi init --example``'s example once measured (``measured_example``: specifications, a
 recorded run, an evaluation component), the edits a case makes to it, fake meters, and a spy on the processes an arm would start.
 
 ``run_case(kind, args, strategy)`` builds the world a case describes, calls ``strategy.<kind>(world, args)`` and returns its

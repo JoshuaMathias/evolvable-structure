@@ -6,7 +6,7 @@ A table is text. A line that starts at the left edge is a command, ``name | opti
 ``key=value`` pairs. The keys are a closed list, and a value is read by what its key means, never by how it looks:
 
 * an argument takes ``action``, ``default``, ``choices`` (a comma list, each read by the argument's ``type``), ``type`` (``int``), ``nargs`` (``?``, ``*``, ``+``,
-  ``REMAINDER`` or a whole number), ``metavar`` (a comma pair makes a tuple), ``dest``, ``required`` (``True`` or ``False``), and ``group=NAME`` to put arguments in one
+  ``REMAINDER`` or a whole number), ``metavar`` (a comma pair makes a tuple), ``dest``, ``required`` (``True`` or ``False``), ``hidden`` (``True``: accepted and not shown in the help), and ``group=NAME`` to put arguments in one
   mutually exclusive group;
 * ``default`` is the text after the ``=`` (empty for the empty string, so ``default=8`` is ``"8"`` and ``type=int`` makes ``argparse`` turn it into 8), except the two words
   ``None`` and ``[]``, which are those values, and ``person-or-ai``, which is ``ai`` when an AI agent runs the command and ``person`` otherwise (``who_writes``);
@@ -21,7 +21,7 @@ import argparse
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
 TYPES = {"int": int}
-ARGUMENT_KEYS = ("action", "default", "choices", "type", "nargs", "metavar", "dest", "required", "group")
+ARGUMENT_KEYS = ("action", "default", "choices", "type", "nargs", "metavar", "dest", "required", "group", "hidden")
 COMMAND_KEYS = ("add_help", "needs_config", "aliases")
 NARGS_WORDS = {"?": "?", "*": "*", "+": "+", "REMAINDER": argparse.REMAINDER}
 DEFAULT_WORDS = {"None": None, "[]": []}
@@ -71,7 +71,7 @@ def default_of(text: str, options: Dict[str, Any]) -> Any:
 
 
 READERS: Dict[str, Callable[[str, Dict[str, Any]], Any]] = {
-    "required": boolean, "add_help": boolean, "needs_config": boolean, "type": type_of, "nargs": nargs_of, "choices": choices_of,
+    "required": boolean, "hidden": boolean, "add_help": boolean, "needs_config": boolean, "type": type_of, "nargs": nargs_of, "choices": choices_of,
     "metavar": metavar_of, "default": default_of,
 }
 
@@ -109,7 +109,9 @@ def add_argument(parser: argparse.ArgumentParser, line: str, groups: Dict[str, A
         if name not in groups:
             groups[name] = parser.add_mutually_exclusive_group()
         target = groups[name]
-    if help_text:
+    if options.pop("hidden", False):
+        options["help"] = argparse.SUPPRESS
+    elif help_text:
         options["help"] = help_text
     target.add_argument(*flags.split(","), **options)
 

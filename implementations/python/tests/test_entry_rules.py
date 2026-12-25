@@ -1,4 +1,4 @@
-"""Rules S36 to S38 (and the entry parts of S37): opt-in, advisory, each broken in turn on the scaffold `esoi init` writes."""
+"""Rules S36 to S38 (and the entry parts of S37): opt-in, advisory, each broken in turn on the scaffold `esoi init --example` writes."""
 import json
 import os
 import shutil

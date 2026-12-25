@@ -138,7 +138,7 @@ def test_a_value_stated_elsewhere_is_shown_and_neither_asked_nor_kept(tmp_path):
 
 @pytest.fixture
 def project(tmp_path, monkeypatch, capsys):
-    main(["init", str(tmp_path), "--no-example"])
+    main(["init", str(tmp_path)])
     monkeypatch.chdir(tmp_path)
     main(["intent", "add", "Rest", "--vision", "I wake up rested.", "--owner", "Sam", "--by", "person", "--apply"])
     lines = [{"answer": "Sleep enough on work nights", "new": {k: v for k, v in HABIT.items()}, "values": {"habit": "eight hours in bed"}}, {"solution": "habit", "values": ALL}]

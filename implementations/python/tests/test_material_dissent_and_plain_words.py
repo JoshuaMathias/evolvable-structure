@@ -20,7 +20,7 @@ def cli(tmp_path, capsys):
         code = main(["--config", str(tmp_path), *argv])
         said = capsys.readouterr()
         return code, said.out + said.err
-    main(["init", str(tmp_path), "--no-example"])
+    main(["init", str(tmp_path)])
     run("intent", "add", "Flood ready", "--vision", "Nobody is surprised by the river.", "--owner", "Ana;Ben", "--by", "person", "--apply")
     run("new", "solution", "warn-people", "Warn people in time", "--apply")
     run("new", "metric", "warn-people", "Share of people warned", "--apply")

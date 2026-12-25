@@ -1,6 +1,7 @@
 """The ``esoi`` command line. Each subcommand is a thin call into the module that owns the behaviour.
 
-    esoi init [DIR] [--package NAME]       start a project: a working example, and the words only you can write left empty
+    esoi init [DIR] [--package NAME]       start a project: esoi.toml and the folder esoi/, and nothing else
+    esoi init [DIR] --example              a small working example to run and change, with its code, cases and specifications
     esoi next [ID] [--all | --json]        the one next step, as a question and the command that answers it; --all prints everything known about it
     esoi check [--strict] [--findings] [--for-decision] [--write-docs] [--full]   run every rule (esoi rules lists them)
     esoi rules [--markdown]                list the rules and what each one means
@@ -51,7 +52,6 @@
     esoi specs add INTENT metric "TEXT" --solution ID [--apply]   a solution's metric and its cases file scaffold (dry run without --apply)
     esoi intent design NAME --vision TEXT [--areas "A;B"] [--apply]   the integrated self: one top intent, a solution per area, a placed intent per area
     esoi next --prompt TEXT                the prompt as the answer to the entry question, and the route it takes
-    esoi init [DIR] --no-example           a clean esoi.toml and an empty esoi/intent.csv for a project that is not software
     esoi intent add NAME --vision TEXT [--owner NAME] [--under PATH] [--apply]   a further top-level intent: its own folder, no example (dry run without --apply)
     esoi spec index [--out FILE]|find TEXT [-k N] [--expand N]|show ID [--tier 0|1|2]|related ID [--depth N]|intent [ID] [--cache FILE]   the specification index: find the few specifications a new use case needs
     esoi spec prompt SOLUTION [--task T] [--budget N] [--with CSV] [--json]   the prompt for one solution's own consideration, formed from its network of specifications
@@ -120,7 +120,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         except config_module.ConfigError as exc:
             print(f"Error: {exc}", file=sys.stderr)
             if getattr(args, "prompt", None):
-                print("Your words are not saved, because there is no project here yet. `esoi init --no-example` makes one; then give them again.", file=sys.stderr)
+                print("Your words are not saved, because there is no project here yet. `esoi init` makes one; then give them again.", file=sys.stderr)
             return 2
     return args.handler(config, args)
 

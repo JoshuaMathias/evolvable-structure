@@ -481,7 +481,7 @@ def test_prompt_routing_specs_add_and_move_owners_and_the_bare_init(tmp_path):
     from esoi.structure.intent_registry import add_intent, config as config_module, place_intent, specs_edit
     from esoi.understanding.solution_consideration import knowledge
     init_bare(tmp_path, say=lambda t: None)
-    assert "package" not in (tmp_path / "esoi.toml").read_text(encoding="utf-8").replace("# ", "").split("records")[0].replace("project", "")   # a clean file: no package, no code
+    assert not any(line.startswith("package") for line in (tmp_path / "esoi.toml").read_text(encoding="utf-8").splitlines())   # a clean file: no package, no code
     found = config_module.load(tmp_path)
     cfg = found[0] if isinstance(found, tuple) else found
     out = []

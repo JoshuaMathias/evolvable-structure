@@ -74,7 +74,7 @@ When a choice changes people's hours, pay, load or safety, they agree on what "b
 If you like a terminal, or your AI does it for you, nine short commands keep what you want, the two ways, what you look at and the results, and do the comparing. The other lines stay on your paper, or `esoi next` asks for them one at a time. Nothing in them is code.
 
 ```bash
-esoi init --no-example
+esoi init
 esoi intent add sell-bread --vision "Neighbours buy my bread every week" --apply
 esoi new solution find-buyers "Find people who buy bread" --apply
 esoi new implementation find-buyers "Ask ten customers" --apply

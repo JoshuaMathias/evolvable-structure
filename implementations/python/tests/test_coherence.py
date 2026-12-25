@@ -1,5 +1,5 @@
 """esoi.structure.structure_check.coherence's paragraph check (rule S39): an edge counts only when one clause names the user before the used with words of
-its own; lists of names, used-first wording and one template per edge fail. Runs on the scaffold `esoi init` writes."""
+its own; lists of names, used-first wording and one template per edge fail. Runs on the scaffold `esoi init --example` writes."""
 import csv
 from pathlib import Path
 

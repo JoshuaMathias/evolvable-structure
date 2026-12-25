@@ -51,7 +51,7 @@ def test_select_needs_a_table(repo, capsys):
 def test_init_and_hygiene(tmp_path, capsys):
     target = tmp_path / "fresh"
     target.mkdir()
-    assert cli.main(["init", str(target), "--package", "fresh_pkg"]) == 0
+    assert cli.main(["init", str(target), "--example", "--package", "fresh_pkg"]) == 0
     assert (target / "esoi.toml").exists() and "esoi run greet_a_person --impl plain --record" in capsys.readouterr().out
     os.system(f"git -C {target} init -q && git -C {target} add -A")
     assert cli.main(["hygiene", "--root", str(target)]) == 0

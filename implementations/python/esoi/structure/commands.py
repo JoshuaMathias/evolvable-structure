@@ -12,9 +12,12 @@ from esoi import command_table
 def run_check(config, args: argparse.Namespace) -> int:
     from esoi.structure.structure_check.interface import check_run_cli, check_run_cli_without_code
     from esoi.structure.intent_registry import intents
+    from esoi.structure.intent_registry.specify_from_code.package_of_code import not_read_yet
     with intents.session():
         if args.no_code:
             return check_run_cli_without_code(config, args.strict, args.write_docs, findings=args.findings, for_decision=args.for_decision, as_json=args.json, rules=args.rules)
+        if not args.json and (note := not_read_yet(config)):
+            print(note + "\n")
         return check_run_cli(config, args.strict, args.write_docs, findings=args.findings, for_decision=args.for_decision, full=args.full, as_json=args.json, rules=args.rules)
 
 
@@ -430,7 +433,11 @@ def run_intent(config, args: argparse.Namespace) -> int:
 
 def specs_sync(config, args: argparse.Namespace) -> int:
     from esoi.structure.intent_registry.specify_from_code import declarations
+    from esoi.structure.intent_registry.specify_from_code.package_of_code import not_read_yet
     from esoi.structure.intent_registry import registry
+    if note := not_read_yet(config):
+        print(note)
+        return 0
     try:
         done = declarations.sync(config, registry.load(config), declarations.scan(config), args.intent, not args.dry_run, args.start_over)
     except ValueError as exc:
@@ -671,7 +678,8 @@ def run_new(config, args: argparse.Namespace) -> int:
         print(f"esoi: {exc}", file=sys.stderr)
         if "configured package" in str(exc):
             top = next((i.intent_id for i in __import__("esoi.structure.intent_registry.intents", fromlist=["x"]).discover(config) if i.is_top and i.intent_id), "") or "mine"
-            name = top.replace("-", "_")
+            from esoi.structure.intent_registry.specify_from_code.package_of_code import packages
+            name = next((found for found, _ in packages(config.root)), top.replace("-", "_"))
             print(f"esoi: not code? Say in words what it is for, and nothing else is needed: `esoi new solution {args.id} \"WHAT IT IS FOR\" --apply`", file=sys.stderr)
             print(f"esoi: a solution's code lives in a package: add one with `echo 'package = \"{name}\"' >> esoi.toml` and `mkdir {name}`, then run `esoi new solution {args.id}` again", file=sys.stderr)
         return 2
@@ -684,6 +692,9 @@ def run_new(config, args: argparse.Namespace) -> int:
         return 0
     if args.name and not config.package_dir:
         print(f"next: add at least two ways to do it, in words: `esoi new implementation {args.id} \"WORDS\" --apply`; what to look at, now or later: `esoi new metric {args.id} \"WHAT TELLS YOU IT WORKS\" --apply`")
+        from esoi.structure.intent_registry.specify_from_code.package_of_code import how_to_name_it
+        if note := how_to_name_it(config):
+            print("\n" + note)
         return 0
     if args.name:
         print(f"next: write its code, then `esoi check --write-docs`. One line is enough for a small part. When you want to improve it on purpose: "

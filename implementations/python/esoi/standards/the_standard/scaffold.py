@@ -1,4 +1,5 @@
-"""``esoi init``: write a small repository as a starting point: a working example, and the words only you can write left empty.
+"""``esoi init``: start a project. ``init_bare`` writes the default, only what is needed to begin: ``esoi.toml`` and the folder of the specifications, with an intent
+still to write. ``init`` writes ``esoi init --example``: a small working example, and the words only you can write left empty.
 
 The example is a top intent holding three solutions: ``project-purpose``, the single solution at the top whose
 implementation builds on the other two; ``project-structure``, the evolvable structure the project applies, whose
@@ -26,8 +27,9 @@ from typing import Dict, List
 from esoi.optimization.measurement_harness.record_result import RESULT_COLUMNS
 from esoi.structure.structure_check.interface import write_docs
 from esoi.structure.intent_registry.template_sync.interface import bundled_stamp, template_version
-from esoi.structure.intent_registry.config import DEFAULT_STRUCTURE_DIR, from_mapping, load
+from esoi.structure.intent_registry.config import DEFAULT_STRUCTURE_DIR, Config, from_mapping, load
 from esoi.structure.intent_registry.fields import format_tags
+from esoi.structure.intent_registry.specify_from_code.package_of_code import package_setting
 from esoi.structure.intent_registry.specs import FILES, TEMPLATE_DATA, fields, load_template
 from esoi.structure.intent_registry.tables import render_csv
 
@@ -341,27 +343,41 @@ def files_for(package: str, template) -> Dict[str, str]:
     return out
 
 
-BARE_CONFIG = """# esoi configuration for a project that is not software: its intents and specifications, and no code. Every key is optional.
-records.template_version = {version}
+BARE_CONFIG = """# esoi configuration for this project. Every key is optional; see the esoi documentation.
+{package}records.template_version = {version}
+"""
+# Without a package the file says where one goes, so a project that has code, now or later, finds the line it needs.
+NO_PACKAGE = """# If the project has Python code, name the folder of its package, so esoi reads the solutions the code declares:
+# package = "my_package"
 """
 INTENT_HEADER = "intent_id,name,vision_statement,opportunities,owner,background,solution_coherence,solution_diagram,implements\n"
 
 
-def init_bare(root: Path, force: bool = False, say=print) -> List[str]:
-    """``esoi init --no-example``: a clean ``esoi.toml`` and an empty ``esoi/intent.csv`` (a header only), with no example solution, no code and no evaluation folder, for an owner whose
-    intents are not software. The first intent is then added with ``esoi intent add NAME --vision TEXT --apply``."""
+def write_pages(config: Config, force: bool) -> None:
+    """The pages that show the specifications, so a new project starts in step with them. A file that was there before is kept as it was, unless ``force``."""
+    folder = config.structure
+    before = {} if force or not folder.is_dir() else {path: path.read_bytes() for path in folder.rglob("*") if path.is_file()}
+    write_docs(config, say=lambda text: None)
+    for path, content in before.items():
+        if path.read_bytes() != content:
+            path.write_bytes(content)
+
+
+def init_bare(root: Path, force: bool = False, say=print, package: str = "") -> List[str]:
+    """``esoi init``: a clean ``esoi.toml`` and an empty ``esoi/intent.csv`` (a header only), with no example, no code and no evaluation folder, for every kind of project.
+    ``package`` names the Python package of a project with code. The first intent is then written with ``esoi next``."""
     root = Path(root).resolve()
     written = []
-    for rel, text in (("esoi.toml", BARE_CONFIG.format(version=max(template_version(bundled_stamp()), 1))), (f"{DEFAULT_STRUCTURE_DIR}/intent.csv", INTENT_HEADER)):
+    config_text = BARE_CONFIG.format(version=max(template_version(bundled_stamp()), 1), package=package_setting(root, package) + "\n" if package else NO_PACKAGE)
+    for rel, text in (("esoi.toml", config_text), (f"{DEFAULT_STRUCTURE_DIR}/intent.csv", INTENT_HEADER)):
         path = root / rel
         if path.exists() and not force:
-            say(f"kept existing {rel}")
+            say(f"Kept the {rel} that was there.")
             continue
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8")
         written.append(rel)
-    write_docs(load(root), say=lambda text: None)   # the pages that show the specifications, so a new project starts in step with them
-    say(f"wrote {len(written)} file(s) under {root}")
+    write_pages(load(root), force)
     return written
 
 
@@ -382,8 +398,7 @@ def init(root: Path, package: str = "", force: bool = False, say=print) -> List[
         path.write_text(text, encoding="utf-8")
         written.append(rel)
     config = from_mapping({"package": package, "layers": ["core"], "structure_dir": DEFAULT_STRUCTURE_DIR}, root)
-    write_docs(config, say=lambda text: None)
+    write_pages(config, force)
     for rel in skipped:
-        say(f"kept existing {rel}")
-    say(f"wrote {len(written)} file(s) under {root}")
+        say(f"Kept the {rel} that was there.")
     return written

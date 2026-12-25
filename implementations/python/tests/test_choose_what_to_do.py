@@ -28,7 +28,7 @@ INTENT = "energy-after-work"
 
 @pytest.fixture
 def say(tmp_path, monkeypatch, capsys):
-    main(["init", str(tmp_path), "--no-example"])
+    main(["init", str(tmp_path)])
     monkeypatch.chdir(tmp_path)
     monkeypatch.setenv("AI_AGENT", "test")
     capsys.readouterr()

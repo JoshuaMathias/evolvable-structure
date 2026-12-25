@@ -34,7 +34,7 @@ Edit the CSV, never this file. The rules are listed by `esoi rules`.
 | Review Tracker Builder | `tracker` | tools | Building the review tracker tabs and syncing them with a sheet. | review-tracker |
 | Integration Registry Check | `consumer` | tools | Checking a consuming repository's integration registry. | consumer-check |
 | Public Hygiene Scan | `hygiene` | tools | Scanning a public repository for secrets and private data. | structure-check |
-| Example Repository Scaffold | `scaffold` | tools | Writing the starting project that the init command produces. | structure-check |
+| Example Repository Scaffold | `scaffold` | tools | Writing what the init command starts a project with and its working example. | structure-check |
 | Command Line | `command-line` | cli | The esoi command, a thin call into the module that owns each behaviour. | structure-check, measurement-harness, leaderboard, review-tracker, consumer-check, template-sync, specify-from-code, promote-the-winner, implementation-selection |
 | Python Tests | `python-tests` | tests | Offline tests that pin each module. | structure-check |
 | Structure Check Cases | `eval-check-the-structure` | evaluation | Mutation cases for the whole check. | structure-check |

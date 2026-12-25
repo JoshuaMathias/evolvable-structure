@@ -38,7 +38,7 @@ pip install esoi
 Start a project with a small example to run and change, in a new folder:
 
 ```bash
-esoi init                                       # your own project without the example: esoi init --no-example
+esoi init --example                             # your own project: only `esoi init`, then `esoi next`
 git init && git add . && git commit -m Start    # so a result can name the code it measured
 ```
 

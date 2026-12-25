@@ -53,20 +53,42 @@ The selection table (below) is the advanced layer underneath. `esoi new solution
 
 ## A new repository
 
+`esoi init` starts your project with only what is needed: `esoi.toml` and the folder `esoi/`, whether or not it is software. It never overwrites a file that is there.
+
 ```bash
-esoi init                                  # writes a small example (specifications in esoi/); the check names what only you can write
+esoi init
+esoi next                                  # one question at a time, starting with what is on your mind
+```
+
+When the project has Python code, name its package at the top of `esoi.toml`, so esoi reads what the code declares. `esoi check` and `esoi next` say so once they find a declaration:
+
+```toml
+package = "shop"
+package_dir = "src/shop"                   # only when the folder isn't at the root
+```
+
+```bash
+esoi specs sync                            # records the solutions and implementations the code declares
+esoi new solution ship-an-order --apply    # or starts one: its specifications, code and first case
+esoi new metric price-an-order "Share of orders priced right" --apply   # the cases of a solution that has none
+```
+
+To see all of it working first, write the example into a folder of its own:
+
+```bash
+esoi init --example esoi-example && cd esoi-example
 git init && git add . && git commit -m "esoi example"
 esoi run greet_a_person --impl plain --record
-esoi check --strict
+esoi check                                 # names what only you can write; with --strict it fails until that is written
 esoi leaderboard
 ```
 
-Rename the example's parts, replace its text with your own intent, and keep running `esoi check`. The example is a top intent (a folder with an `intent.csv`) holding a single top solution, `project-purpose`, and the solutions it builds on: the evolvable structure the project applies (`project-structure`) and a stand-in for your own work (`greet-a-person`). The check names, until you fill them, the top intent's name and vision statement (why your project exists, in your words) and the top solution (what it is for).
+The example is a top intent (a folder with an `intent.csv`) holding a single top solution, `project-purpose`, and the solutions it builds on: the evolvable structure the project applies (`project-structure`) and a stand-in for your own work (`greet-a-person`). The check names, until you fill them, the top intent's name and vision statement (why your project exists, in your words) and the top solution (what it is for). To make it your own project, rename its parts and replace its text.
 
 ## An existing repository
 
-1. Write `esoi.toml` at the root (see the [configuration reference](../../implementations/python/docs/configuration.md)):
-   at least the package name and its layers.
+1. Run `esoi init` at the root: it writes `esoi.toml` and `esoi/` and leaves your files alone. Then complete `esoi.toml` (see the [configuration reference](../../implementations/python/docs/configuration.md)):
+   at least the package name, and the layers of your code.
 2. Write `components.csv` first: every file in exactly one component. `esoi check` names the files that are not.
 3. Write the top intent (`intent.csv`: name and vision statement), then its solutions, with a gap noted where no metric
    exists yet. Problems and solutions need not pair up: a problem can need several solutions, and a solution can address
@@ -169,4 +191,4 @@ tells you whether they are stale; a new field appears as a missing column in you
 | `esoi specs sync [--intent ID] [--dry-run]` | Writes the rows the code declares and the specifications lack |
 | `esoi new solution <id> ["WHAT IT IS FOR"] [--intent ID]` | With the sentence, one line that has nothing to fix yet; without it, writes the specifications, a code skeleton with the decorators and an evaluation folder for a new solution |
 | `esoi projects init\|add\|list\|check\|index\|where` | Keeps a local index of the projects ESOI is applied to ([local-index.md](../explanation/local-index.md)) |
-| `esoi init` | Writes the example; the check then names only what you alone can write |
+| `esoi init` | Starts a project: `esoi.toml` and the folder `esoi/`; with `--example`, a small working example |

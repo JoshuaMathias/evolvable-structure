@@ -27,16 +27,26 @@ from esoi.structure.intent_registry import intents
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.intents import Intent
 from esoi.structure.intent_registry.registry import Registry
-from esoi.understanding.readable_specs.readme_view import FILE, View, layout_of, view_of
+from esoi.understanding.readable_specs.readme_view import FILE, NOTE, View, layout_of, one_line, view_of
 from esoi.understanding.readable_specs.readme_intent_page import render_full, render_glance, render_links
 from esoi.understanding.readable_specs.readme_folder_page import arm_pages, render_folder
 
 RENDERERS: Dict[str, Callable[[Registry, Intent, View], str]] = {"glance": render_glance, "full": render_full, "links": render_links}
 
 
+NOTHING_YET = f"""# The intent of this project
+
+Nothing is written here yet. `esoi next` asks for it, one question at a time, and this page then shows the answers.
+
+{NOTE}
+"""
+
+
 def render(registry: Registry, intent: Intent, view: Optional[View] = None, layout: Optional[str] = None) -> str:
     """The README of one intent folder in the repository's layout (``layout`` overrides it)."""
     view = view or View()
+    if not intent.intent_id and not one_line(intent.row.get("name", "")):   # `esoi init` writes the file before anybody has said what the project is for
+        return NOTHING_YET
     return RENDERERS[layout_of(view.config, layout)](registry, intent, view)
 
 

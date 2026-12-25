@@ -45,7 +45,7 @@ def test_an_earlier_answer_is_replaced_only_when_they_mean_it():
 
 @pytest.fixture
 def say(tmp_path, monkeypatch, capsys):
-    main(["init", str(tmp_path), "--no-example"])
+    main(["init", str(tmp_path)])
     monkeypatch.chdir(tmp_path)
     monkeypatch.setenv("AI_AGENT", "test")
     capsys.readouterr()

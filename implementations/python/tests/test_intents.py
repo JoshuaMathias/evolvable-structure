@@ -338,7 +338,7 @@ def test_s46_covers_problems_and_components_and_the_scaffold_names_them(repo):
     from esoi.structure.intent_registry import config, tables
     cfg = config.load(repo)
     problems = tables.read_csv(cfg.structure / "problems.csv")
-    assert all(r["name"] for r in problems)                                   # esoi init scaffolds a name
+    assert all(r["name"] for r in problems)                                   # esoi init --example scaffolds a name
     components = tables.read_csv(cfg.structure / "components.csv")
     assert all(r["name"] for r in components) and "name" in tables.read_header(cfg.structure / "components.csv")
     path = cfg.structure / "components.csv"

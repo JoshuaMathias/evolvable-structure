@@ -2,32 +2,47 @@
 from __future__ import annotations
 
 import argparse
+import shlex
 import sys
 from pathlib import Path
 
 from esoi import command_table
 
 
+def project_file(folder: Path) -> str:
+    """The file that makes a folder an ESOI project already: its ``esoi.toml``, or a ``pyproject.toml`` with a ``[tool.esoi]`` table. Empty when there is none."""
+    from esoi.structure.intent_registry import config as config_module
+    found = config_module.find(folder) if folder.is_dir() else None
+    return found.name if found is not None and found.parent == folder.resolve() else ""
+
+
 def run_init(config, args: argparse.Namespace) -> int:
-    from esoi.standards.the_standard.interface import init
+    from esoi.standards.the_standard.scaffold import init, init_bare, python_name
     target = Path(args.dir)
     named = getattr(args, "config", None)
     if str(args.dir) == "." and named:   # `esoi --config DIR init`: DIR is the folder to write into (never its parent)
         target = Path(named)
         if not target.is_dir():
-            print(f"esoi: {named} is not a folder that exists: create it first (`mkdir`), or name it as `esoi init DIR`", file=sys.stderr)
+            print(f"{named} is not a folder that exists. Create it first (`mkdir`), or name it as `esoi init DIR`.", file=sys.stderr)
             return 2
-    args.dir = str(target)
-    if args.no_example:
-        from esoi.standards.the_standard.scaffold import init_bare
-        init_bare(Path(args.dir), args.force)
-        print("next: `esoi next` asks one question at a time, starting with what is on your mind")
+    root = target.resolve()
+    if (held := project_file(target)) and not args.force:   # as `git init` does: a second one is no mistake, and changes nothing
+        print(f"{root} is already an ESOI project ({held}), so nothing was changed." + (" The example needs a new folder: `esoi init --example FOLDER`." if args.example else ""))
         return 0
-    init(Path(args.dir), args.package, args.force)
-    print("next: git init && git add . && git commit -m Start, so a result can name the code it measured; then measure both ways of greeting:\n"
-          "  esoi run greet_a_person --impl plain --record\n  esoi run greet_a_person --impl greet --record\n  esoi select --promote\n"
-          "your own project: `esoi next` asks what it is for\n"
-          "to set the example aside, now or later: `esoi retire greet-a-person --why \"only the example\" --apply` (its code and cases stay in place until you delete them)")
+    go_there = "" if root == Path.cwd().resolve() else f"  cd {shlex.quote(str(target))}\n"
+    if not args.example:
+        init_bare(target, args.force, package=args.package if args.package.isidentifier() else python_name(args.package) if args.package else "")
+        print(f"Started an ESOI project in {root}: esoi.toml and the folder esoi/, with nothing to describe yet.\n\n"
+              f"Next, answer one question at a time:\n{go_there}  esoi next\n\n"
+              "To see a working example, in a folder of its own:\n  esoi init --example ../esoi-example")
+        return 0
+    init(target, args.package, args.force)
+    print(f"Made a working example in {root}: a small package, its tests and cases, and its specifications in esoi/.\n\n"
+          f"Next, commit it, so a result can name the code it measured, and compare its two ways of greeting:\n{go_there}"
+          "  git init && git add . && git commit -m Start\n"
+          "  esoi run greet_a_person --impl plain --record\n  esoi run greet_a_person --impl greet --record\n  esoi select --promote\n\n"
+          "To make it your own project, answer one question at a time:\n  esoi next\n\n"
+          "To set the example aside, now or later (its code and cases stay until you delete them):\n  esoi retire greet-a-person --why \"only the example\" --apply")
     return 0
 
 
@@ -451,11 +466,12 @@ def run_projects(config, args: argparse.Namespace) -> int:
 
 
 TABLE = """
-init | needs_config=False | start a project: a working example, and the words only you can write left empty
-    dir | nargs=? default=. |
-    --no-example | action=store_true | for a project that is not software: write only esoi.toml and an empty esoi/intent.csv (no example solution, code or evaluation folder)
-    --package | default= | the package name (default: the folder name)
-    --force | action=store_true | overwrite files that exist
+init | needs_config=False | Start a project: esoi.toml and the folder esoi/, nothing else (with --example: a small working example)
+    dir | nargs=? default=. | The folder of the project (default: this one)
+    --example | action=store_true | Write a small working example to run and change: a package, its tests, cases and specifications
+    --no-example | action=store_true hidden=True |
+    --package | default= | The name of the project's Python package; with --example, the package to write (default: the folder's name)
+    --force | action=store_true | Overwrite files that exist
 skill | | the public copy of the author's skill
     action | choices=sync,check,install,refresh-examples |
     --source | default=None | sync, check, refresh-examples: the author's skill folder (else $ESOI_SKILL_SOURCE)

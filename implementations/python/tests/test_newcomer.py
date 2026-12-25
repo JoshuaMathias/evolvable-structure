@@ -1,4 +1,4 @@
-"""A newcomer's whole path, through the command line and the package it writes, with nothing done by hand but typing: from `esoi init` to a finished flow."""
+"""A newcomer's whole path, through the command line and the package it writes, with nothing done by hand but typing: from `esoi init --example` to a finished flow."""
 import csv
 import json
 import os
@@ -35,7 +35,7 @@ def order(folder, ok=True):
 
 @pytest.fixture
 def project(tmp_path):
-    esoi(tmp_path, "init", ".", "--package", "trial")
+    esoi(tmp_path, "init", ".", "--example", "--package", "trial")
     return tmp_path
 
 
@@ -381,7 +381,7 @@ def blocks(page):
 @pytest.mark.parametrize("inside", ["a project", "no project"])
 def test_the_first_code_a_page_shows_runs_when_it_is_pasted(tmp_path, page, then, says, inside):
     if inside == "a project":
-        esoi(tmp_path, "init", ".", "--package", "trial")
+        esoi(tmp_path, "init", ".", "--example", "--package", "trial")
     (tmp_path / "pasted.py").write_text(blocks(page)[0] + "\n\n" + then + "\n")
     assert says in command(tmp_path, "pasted.py")
 
@@ -390,7 +390,7 @@ def test_the_two_ways_the_readme_shows_need_a_choice_and_the_project_makes_it(tm
     (tmp_path / "pasted.py").write_text(blocks("README.md")[0] + '\n\nprint(greet("Ada"))\n')
     said = command(tmp_path, "pasted.py", ok=False)   # two ways and nothing that chose: neither runs unasked, and the error says what to write
     assert "choices: greet, plain" in said and "using='greet'" in said
-    esoi(tmp_path, "init", ".", "--package", "trial")
+    esoi(tmp_path, "init", ".", "--example", "--package", "trial")
     assert "Hello, Ada!" in command(tmp_path, "pasted.py")   # the project's specifications choose
 
 

@@ -10,7 +10,7 @@ KINDS = {
     "repo": "this repository itself, with its own intent and its specifications",
     "empty": "a folder with esoi configured and no intent at all: a person who has stated nothing yet",
     "intent-only": "a folder with one intent (a name and a vision) and no problems, ideals, solutions, implementations or metrics",
-    "scaffold": "a small populated intent made by `esoi init`: one solution, two implementations, one metric, no recorded result",
+    "scaffold": "a small populated intent made by `esoi init --example`: one solution, two implementations, one metric, no recorded result",
     "scaffold-run": "the scaffold with both implementations run and recorded, so the leaderboard shows one ahead of the other",
 }
 INTENT_HEADER = "intent_id,name,vision_statement,opportunities,owner,background,solution_coherence,solution_diagram,implements\n"
@@ -49,7 +49,7 @@ def build(kind: str) -> Path:
         row = "fixture,My project,A project whose owner wants to design it well.,,,,,,\n" if kind == "intent-only" else ""
         (folder / "esoi" / "intent.csv").write_text(INTENT_HEADER + row, encoding="utf-8")
     else:
-        esoi(folder, "init", ".", "--package", "fixture")
+        esoi(folder, "init", ".", "--example", "--package", "fixture")
         if kind == "scaffold-run":
             for arm in ("live", "shout"):
                 esoi(folder, "run", "greet_a_person", "--impl", arm, "--record", "--keep-going")

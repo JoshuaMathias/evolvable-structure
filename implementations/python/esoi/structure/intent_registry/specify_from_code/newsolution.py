@@ -113,13 +113,13 @@ def write_components(config: Config, folder: Path, sid: str, fn: str, module: st
 
 
 def first_components(config: Config, columns: List[str], layer: str, sid: str) -> List[Dict[str, str]]:
-    """The component rows of a project that has none, as ``esoi init`` writes them: from the first row on, every file belongs to a component (S1), so the files
+    """The component rows of a project that has none, as ``esoi init --example`` writes them: from the first row on, every file belongs to a component (S1), so the files
     that are there already are placed with it."""
     places = [("package", layer, f"{config.package_dir}/**", "The package's code."), ("evaluation", "evaluation", f"{config.evaluation_dir.split('/')[0]}/**", "Cases, scorers and implementations the harness runs."),
               ("tests", "tests", "tests/**", "Tests that pin the package."), ("structure-registry", "docs", f"{config.structure_dir}/**", "The intent specifications and the placement map."),
               ("project-files", "docs", "*", "Files at the repository root.")]
     return [declarations.blank(columns, component_id=cid, layer=where, path=path, role=role, solutions=sid) for cid, where, path, role in places
-            if cid != "tests" or (config.root / "tests").is_dir()]
+            if cid != "tests" or any(p.is_file() for p in (config.root / "tests").rglob("*"))]
 
 
 def code_module(config: Config, fn: str, folder: Path, beside: bool) -> str:

@@ -49,7 +49,7 @@ greet("Ada", using="plain")                  # or by name for one call
 ```
 
 ```bash
-esoi init                   # scaffold a small example repository; the check then lists only what you alone can write
+esoi init --example         # a small working example in a new folder (your own project: only `esoi init`, then `esoi next`)
 esoi check                  # every rule; --strict also rejects results recorded on uncommitted code
 esoi specs sync           # the specifications follow what the code declares
 esoi run greet_a_person --impl plain --record   # measure

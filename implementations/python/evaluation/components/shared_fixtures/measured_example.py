@@ -1,5 +1,5 @@
-"""The example of ``esoi init`` after somebody has measured it, for the evaluation cases and tests of what comes after measuring: a selected implementation the package ships (``live`` in the harness), a rival
-(``shout``) kept as an arm of its own, and a recorded result for each. ``esoi init`` itself records nothing, so a new project claims no result it has not seen."""
+"""The example of ``esoi init --example`` after somebody has measured it, for the evaluation cases and tests of what comes after measuring: a selected implementation the package ships (``live`` in the harness), a rival
+(``shout``) kept as an arm of its own, and a recorded result for each. ``esoi init --example`` itself records nothing, so a new project claims no result it has not seen."""
 from pathlib import Path
 
 from esoi.optimization.leaderboard import case_identity
@@ -55,7 +55,7 @@ def init(root, package="", force=False, say=print):
 
 
 def measure(root, written=()):
-    """Turn the example ``esoi init`` wrote under ``root`` into the measured one."""
+    """Turn the example ``esoi init --example`` wrote under ``root`` into the measured one."""
     root = Path(root).resolve()
     cfg = config.load(root)
     code = root / cfg.package / "greet.py"

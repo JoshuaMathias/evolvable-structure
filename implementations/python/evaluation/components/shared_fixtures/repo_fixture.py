@@ -1,6 +1,6 @@
 """Synthetic fixture repositories for the structure evaluations (no real data, public-repo safe).
 
-``baseline_repo(dest)`` writes a small repository that follows every rule: ``esoi init``'s example once measured
+``baseline_repo(dest)`` writes a small repository that follows every rule: ``esoi init --example``'s example once measured
 (``measured_example``), plus a port with
 a selection table, an adapters layer, an overall network and generated docs. ``apply_edits(root, edits)`` injects one
 known violation as a few declarative edits. ``fresh_repo(edits)`` copies the clean baseline (built once per process)
@@ -70,7 +70,7 @@ def set_cell(root: Path, rel: str, key_col: str, key: str, col: str, value: str)
 
 
 def baseline_repo(dest: Path) -> Path:
-    """The clean fixture: ``esoi init``'s example once measured, plus a port, a selection table, an adapters layer, then generated docs."""
+    """The clean fixture: ``esoi init --example``'s example once measured, plus a port, a selection table, an adapters layer, then generated docs."""
     root = Path(dest)
     root.mkdir(parents=True, exist_ok=True)
     init(root, "demo", say=lambda text: None)

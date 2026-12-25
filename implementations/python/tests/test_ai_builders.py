@@ -27,7 +27,7 @@ def test_each_agent_is_known_by_what_it_sets(name):
 
 
 def test_what_an_ai_sets_is_not_marked_as_a_persons_unless_it_says_so(cli, tmp_path, monkeypatch):  # noqa: F811
-    cli("init", ".", "--package", "trial")
+    cli("init", ".", "--example", "--package", "trial")
     problems, one = tmp_path / "esoi/problems.csv", "greeting-by-hand"
     monkeypatch.setenv("CLAUDECODE", "1")
     cli("specs", "set", one, "description", "Words of an AI.")
@@ -42,7 +42,7 @@ def test_what_an_ai_sets_is_not_marked_as_a_persons_unless_it_says_so(cli, tmp_p
 
 
 def test_an_ais_page_edits_and_retiring_are_its_own(cli, tmp_path, monkeypatch):  # noqa: F811
-    cli("init", ".", "--package", "trial")
+    cli("init", ".", "--example", "--package", "trial")
     cli("check", "--write-docs")
     monkeypatch.setenv("CURSOR_AGENT", "1")
     page = tmp_path / "esoi/SPECS.md"
@@ -60,7 +60,7 @@ def test_an_ais_page_edits_and_retiring_are_its_own(cli, tmp_path, monkeypatch):
 
 
 def test_the_first_new_solution_of_a_project_leaves_nothing_wrong(cli, tmp_path):  # noqa: F811
-    cli("init", ".", "--no-example")
+    cli("init", ".")
     (tmp_path / "mine").mkdir()
     (tmp_path / "esoi.toml").write_text((tmp_path / "esoi.toml").read_text() + 'package = "mine"\n')
     cli("intent", "add", "Mail", "--vision", "Mail is sorted", "--apply")
@@ -78,7 +78,7 @@ def test_the_first_new_solution_of_a_project_leaves_nothing_wrong(cli, tmp_path)
 
 
 def test_a_new_solution_of_an_intent_below_belongs_to_the_components_there_are(cli, tmp_path):  # noqa: F811
-    cli("init", ".", "--package", "trial")
+    cli("init", ".", "--example", "--package", "trial")
     cli("intent", "add", "Keep fit", "--vision", "I am fit", "--apply")
     cli("new", "solution", "walk-daily", "--intent", "keep-fit", "--apply")
     cli("check", "--write-docs")
@@ -110,7 +110,7 @@ def test_a_finding_prints_one_step_with_its_own_ids(line, step):
 
 
 def test_the_stages_a_step_proposes_can_be_read_and_the_naive_module_can_be_run(cli, tmp_path):  # noqa: F811
-    cli("init", ".", "--package", "trial")
+    cli("init", ".", "--example", "--package", "trial")
     said = correcting_steps.exact_step("S32 metrics.csv greeting-pass-rate: no stage")
     cli("specs", "set", "greeting-pass-rate", "cascading_conditionals", re.search(r'"(.+)"', said).group(1))
     assert not [line for line in check.check(config.load(tmp_path)) if line.startswith("S32")]
@@ -140,7 +140,7 @@ def outcomes(said):
 @pytest.mark.parametrize("where", ["words.txt", "trial/greet.py"])
 def test_a_failure_is_not_kept_once_what_made_it_fail_is_mended(tmp_path, where):
     """The version of an implementation is its code: a file it reads can be mended without any version showing it, so a failing case is always run again."""
-    esoi(tmp_path, "init", ".", "--package", "trial")
+    esoi(tmp_path, "init", ".", "--example", "--package", "trial")
     code, words = tmp_path / "trial/greet.py", tmp_path / "words.txt"
     words.write_text("Bye")
     code.write_text(code.read_text().replace('return f"Hello, {name}!"', f'return open({str(words)!r}).read() + f", {{name}}!"'))
@@ -155,7 +155,7 @@ def test_a_failure_is_not_kept_once_what_made_it_fail_is_mended(tmp_path, where)
 
 
 def test_a_name_given_to_other_code_does_not_keep_its_results(tmp_path):
-    esoi(tmp_path, "init", ".", "--package", "trial")
+    esoi(tmp_path, "init", ".", "--example", "--package", "trial")
     code = tmp_path / "trial/greet.py"
     run = ("run", "greet_a_person", "--impl", "plain", "--keep-going", "--force", "to see all")
     assert outcomes(esoi(tmp_path, *run))["G-3"] == ("FAIL", False)
@@ -166,7 +166,7 @@ def test_a_name_given_to_other_code_does_not_keep_its_results(tmp_path):
 
 
 def test_init_says_how_the_example_is_set_aside_and_that_is_all_it_takes(cli, tmp_path):  # noqa: F811
-    said = cli("init", ".", "--package", "trial")
+    said = cli("init", ".", "--example", "--package", "trial")
     assert 'esoi retire greet-a-person --why "only the example" --apply' in said
     cli("retire", "greet-a-person", "--why", "only the example", "--apply")
     cli("check", "--write-docs")

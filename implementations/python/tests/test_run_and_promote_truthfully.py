@@ -48,7 +48,7 @@ class Project:
 @pytest.fixture
 def shop(tmp_path):
     project = Project(tmp_path / "shop")
-    done = subprocess.run([sys.executable, "-m", "esoi", "init", str(project.root)], capture_output=True, text=True)
+    done = subprocess.run([sys.executable, "-m", "esoi", "init", "--example", str(project.root)], capture_output=True, text=True)
     assert done.returncode == 0, done.stderr
     subprocess.run(["git", "init", "-q"], cwd=project.root, check=True)
     project.commit()

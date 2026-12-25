@@ -72,7 +72,12 @@ def run_next_unguarded(config, args: argparse.Namespace) -> int:
         with intents.session():
             return next_focus.run_cli(config, args.subject, args.json)
     with intents.session():   # the specification folders are found once for the whole answer (finding them globs the tree, and `next` asks for them hundreds of times)
-        return next_milestone.run_cli(config, args.subject, args.json, args.all, prompt=args.prompt, person=args.person, focus=args.focus, brief=not (args.all or args.json), rules=args.rules)
+        code = next_milestone.run_cli(config, args.subject, args.json, args.all, prompt=args.prompt, person=args.person, focus=args.focus, brief=not (args.all or args.json), rules=args.rules)
+    if not args.json:
+        from esoi.structure.intent_registry.specify_from_code.package_of_code import not_read_yet
+        if note := not_read_yet(config):
+            print("\n" + note)
+    return code
 
 
 def run_evidence(config, args: argparse.Namespace) -> int:
