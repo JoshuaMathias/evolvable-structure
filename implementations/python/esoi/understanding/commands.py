@@ -39,13 +39,17 @@ def run_init(config, args: argparse.Namespace) -> int:
               "  Before you plan or change anything, read \"Already decided\" in esoi/README.md, and don't start on what was ruled out.\n\n"
               "To see a working example, in a folder of its own:\n  esoi init --example ../esoi-example")
         return 0
+    mixed = target / python_name(args.package or root.name)
+    if any(mixed.glob("*.py")) and not args.force:
+        print(failure(f"The package {mixed.name} is yours already, and the example would be mixed into it. Give the example a folder of its own: `esoi init --example ../esoi-example`. To describe what you have: `esoi init`"), file=sys.stderr)
+        return 2
     init(target, args.package, args.force)
     print(f"Made a working example in {root}: a small package, its tests and cases, and its specifications in esoi/.\n\n"
           f"Next, commit it, so a result can name the code it measured, and compare its two ways of greeting:\n{go_there}"
           "  git init && git add . && git commit -m Start\n"
           "  esoi run greet_a_person --impl plain --record\n  esoi run greet_a_person --impl greet --record\n  esoi select --promote\n\n"
           "To make it your own project, answer one question at a time:\n  esoi next\n\n"
-          "To set the example aside, now or later (its code and cases stay until you delete them):\n  esoi retire greet-a-person --why \"only the example\" --apply")
+          "To set the example aside, now or later (it is no longer ranked, selected or checked; its code and cases stay until you delete them):\n  esoi retire greet-a-person --why \"only the example\" --apply")
     return 0
 
 

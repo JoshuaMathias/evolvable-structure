@@ -36,6 +36,8 @@ Part of [Pragmatic Understanding](../README.md)
 | 1 | Stated Tags and Conditions (`stated_and_conditions`) | 100% (11 of 11 cases) | free | selected |
 | 2 | Stated Tags (`stated_only`) | 45% (5 of 11 cases) | free |  |
 
+How sure: not yet. The lead of `stated_and_conditions` over `stated_only` could be chance, and more cases would settle it.
+
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-find-the-risk-tags)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 

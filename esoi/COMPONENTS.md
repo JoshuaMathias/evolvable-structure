@@ -207,3 +207,6 @@ Edit the CSV, never this file. The rules are listed by `esoi rules`.
 | Planning in Periods Cases | `eval-plan-in-periods` | evaluation | Where milestones with the goals planned toward them are collected as cases. | plan-toward-a-milestone-in-periods |
 | Reviews by a Hundred Skeptics | `eval-would-they-use-it` | evaluation | A hundred perspectives, what each found when they looked at the repository with an AI of their own, and how they are asked again. | understand-next-focus |
 | Studies of ESOI | `research` | evaluation | Studies that set ESOI beside its alternatives: the protocol written first, what runs it, the reviews and the report. | evolve-without-breaking-dependents |
+| Names of the Settings | `setting-names` | core | The names of the settings in esoi.toml, so that a mistyped one is an error, and which tables change nothing because what they name isn't there or wasn't used. | intent-registry |
+| Days in the Calendar | `days` | core | Whether a written day exists, asked before any row is saved, so that no command keeps the thirteenth month or 30 February. | intent-registry |
+| Tried in Order | `tried-in-order` | core | Says when every try of one way came before every try of another, so that the time or the order may explain the gap. | leaderboard, implementation-selection |

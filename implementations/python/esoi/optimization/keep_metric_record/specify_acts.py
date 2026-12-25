@@ -90,14 +90,19 @@ LONG_WAIT = 365   # days: when a comparison would take longer, the first try of 
 
 
 def question_before_trying(config, sid: str, asks: Sequence[str] = tuple(QUESTIONS)) -> Optional[Dict[str, Any]]:
-    """The first question of ``asks`` nobody has answered yet before a way is tried: who it is for and who decides, what must not happen, and how often it can be tried. Each can be skipped."""
+    """The first question of ``asks`` nobody has answered yet before a way is tried: who it is for and who decides, what must not happen, and how often it can be tried. Each can be skipped.
+    None once a way was tried and one is chosen: then it is too late to ask."""
     from esoi.optimization.leaderboard import noted_by_hand
+    from esoi.optimization.leaderboard.selected_implementation import selected_implementation
+    tried = bool(noted_by_hand.tries(config, sid))
+    if tried and (selected_implementation(config, sid) or {}).get("id"):
+        return None
     answered = noted_by_hand.answers(config, sid)
     key = next((k for k in asks if k not in answered), "")
     if not key:
         return None
     asked, after = QUESTIONS[key]
-    question = f"Before you try it: {asked} (To leave it out, answer skip.)"
+    question = f"Before {'the next try' if tried else 'you try it'}: {asked} (To leave it out, answer skip.)"
     command = f'esoi knowledge add --solution {sid} --claim "{noted_by_hand.ASKED[key]}: YOUR ANSWER" --source "person: in their own words" --apply'
     return {"kind": "add-alternative", "solution": sid, "asks": key, "question": question, "command": command, "after": after, "holder": {"type": "", "name": ""}, "text": f"{question} `{command}`"}
 

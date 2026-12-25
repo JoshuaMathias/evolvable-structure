@@ -92,7 +92,7 @@ To be reminded of the day you look again, write it into the reason of your choic
 
 ### When you can't measure within the hour
 
-Most things outside software can't be run ten times. Then a case is one real event: a customer you talked to, a week, a planting. Decide beforehand what you look at, when, and which result would make you choose the other way. Give both ways a fair chance: similar customers, the same season, half of the good district each. Otherwise the winner may only have had the better district. The same holds in a life: the support you turn to on the hardest days will always look worse in the count.
+Most things outside software can't be run ten times. Then a case is one real event: a customer you talked to, a week, a planting. Decide beforehand what you look at, when, and which result would make you choose the other way. Give both ways a fair chance: similar customers, the same season, half of the good district each, and half of them the other way first. Otherwise the winner may only have had the better district, or the better month. When each way is tried with other people, count both groups ("65 of 84"); `esoi attest` compares them when you add `--each-separate`. The same holds in a life: the support you turn to on the hardest days will always look worse in the count.
 
 **Something you learn can't be unlearned**, so taking turns doesn't work for studying. Split the topics: one way for half of them, the other for the rest, then test yourself on both.
 
@@ -108,7 +108,7 @@ Three events are a hint and not a proof, so write down how sure you are.
 ### When you can choose only once
 
 Leaving a profession or selling a house can't be tried twice. Measure what comes before it: talk to three people who did it, live for a month on the new income, ask what you would regret. Keep what can be undone open as long as it costs little, and say who
-else has to agree. When you choose between several things once, write for each: what it would let you decide or do, how likely that is, what it costs if you are wrong, and the cheapest look at it you could take first. When a body or a contract sets the date and not you, begin the next thing small while the present one still pays. When health, law or a lot of money is at stake, ask someone who answers for it.
+else has to agree. When you choose between several things once, write for each: what it would let you decide or do, how likely that is, what it costs if you are wrong, and the cheapest look at it you could take first. [Choose what comes first](choose-what-comes-first.md) does this for a whole list, and with the tools [an idea can be rated before it is built](../explanation/first-stage-needs-no-model.md#rate-ideas-before-anything-is-built). When a body or a contract sets the date and not you, begin the next thing small while the present one still pays. When health, law or a lot of money is at stake, ask someone who answers for it.
 
 ## The longer form
 
@@ -140,14 +140,14 @@ write that solution's id on the implementation.
 
 ### 3. Make the metric real
 
-Write five to ten cases: an input and what a good output looks like. Run each implementation on them, by hand if need be,
-and record one row for each in a table with four columns: the date, which way, how it went ("4 of 5"), and what happened. When you change the cases, begin a new table, because
-results on different cases can't be compared. The tools keep more columns and fill them in themselves.
+Write five to ten cases: an input and what a good output looks like. If there are fewer, such as four classes, use all of them and try both ways in each. Run each implementation on them, by hand if need be,
+and record one row for each in a table with four columns: the date, which way, how it went ("4 of 5"), and what happened. When you change the cases, begin a new table. Two groups of different people can still be
+compared, when they are alike and each person counts once. If you can build only one of the ways, don't build them all to compare: see [When you can choose only once](#when-you-can-choose-only-once).
 
 ### 4. Decide and write it down
 
-Mark the implementation you chose and why: it won, it tied and you kept it for a stated reason, or it lost and you are
-keeping it anyway until a named decision. Put that in `selected` and `selected_by` on the solution.
+Mark the way you chose and why: it won, it tied and you kept it for a stated reason, or it lost and you are
+keeping it anyway until a named decision. Put that under "Which way is chosen" on the solution. "Not decided yet" is an answer too: leave the way empty, and write what you are waiting for and the day you look again.
 
 ### 5. Make it a habit
 
