@@ -2,12 +2,13 @@
 
 ## Unreleased
 
-- `esoi run` refuses the cases of a tier while an earlier stage of the component's metric has not passed for the implementation, also
-  when `--only`, `--sample` or `--failed` names them, and prints the command that runs that stage; `--force "reason"` overrides it and
-  is recorded. `esoi cascade` now prints `--only` in the command of an `only:` stage.
+## 0.20.0 (2026-12-24)
 
 Template version 16. To take it up: `esoi fields migrate --apply`, `esoi migrate approaches`, `esoi version --record`, `esoi check --write-docs`. Until the version is recorded, `esoi check` names it (S34), and everything runs as before.
 
+- `esoi run` refuses the cases of a tier while an earlier stage of the component's metric has not passed for the implementation, also
+  when `--only`, `--sample` or `--failed` names them, and prints the command that runs that stage; `--force "reason"` overrides it and
+  is recorded. `esoi cascade` now prints `--only` in the command of an `only:` stage.
 - **A solution can say who normally carries it out** (`operator`, written `Ana (human)`): pages and `esoi next` show it, `required` says that nobody else can, and a list or lists in a list say who is needed. Empty is always fine. A project adds its own types with `[records] operator_types`. See [Operator](docs/reference/operator.md).
 - **A solution inherits from the one it specializes**: every field it leaves empty, the metric when it states none, and the current best implementation until it selects its own. It specializes one solution. What is inherited is shown with where it comes from and never written into its files. See [A solution inherits from the one it specializes](docs/explanation/a-solution-inherits-from-the-one-it-specializes.md).
 - **Building with a solution is applying it, never specializing it.** An implementation names the approach that keeps it changeable, such as `evolve-python-code`, among its dependencies (`uses_solution_ids`). ESOI's docs taught to name it in the solution's `specializes`, which was a mistake. `esoi migrate approaches` moves yours (`--dry-run` shows how, `--keep ID` leaves one that is itself an approach). A solution counts as an approach when what it specializes leads to `evolve-without-breaking-dependents`, whatever its id is. Move yours before `esoi version --record`: once version 16 is recorded, a parent always is the general kind. Until then your project works as before, and `esoi check` says how many there are.
