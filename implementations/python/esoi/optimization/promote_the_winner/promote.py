@@ -383,6 +383,8 @@ def judge_choice(subject: Subject, choice: Choice) -> Proposal:
             return Proposal(sid, "held", current, "", f"{current} stays: {apart}. {measure_again(subject, winner)}")
         proposal.reason = "no run of the two on the same cases and sample"
         return proposal
+    if reason := written_reason_to_stay(subject.registry, sid, winner):
+        return Proposal(sid, "held", current, "", f"{current} stays, for the reason written in waivers.csv: {reason} Remove that waiver once it no longer holds, and {winner} is promoted")
     own, rival = choice.pair
     chosen_on = chosen_on_text(own, rival, current, winner, fraction)
     own, rival = held_out_parts.whole_row(own), held_out_parts.whole_row(rival)
@@ -400,6 +402,12 @@ def judge_choice(subject: Subject, choice: Choice) -> Proposal:
     proposal.selected_by = (cascade_evidence if choice.via_cascade else evidence)(own, rival, current, winner, today, reason)
     proposal.offer = choice.offer
     return left_by_changed_cases(subject, finish_switch(proposal, solution, selected), rival)
+
+
+def written_reason_to_stay(registry: Registry, solution_id: str, winner: str) -> str:
+    """Why the waivers excuse that the winner isn't selected (rule S10 for this winner, S33 for the solution), blank when none does: what somebody wrote down is not switched over."""
+    excused = {("S10", f"{solution_id}:{winner}"), ("S33", solution_id)}
+    return next((reason for w in registry.waivers if (w.get("rule", ""), w.get("path", "")) in excused and (reason := " ".join(w.get("reason", "").split()))), "")
 
 
 def left_by_changed_cases(subject: Subject, proposal: Proposal, rival: Row) -> Proposal:

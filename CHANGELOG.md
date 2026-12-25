@@ -4,6 +4,7 @@ What a project built on ESOI notices, and what it has to do. One entry says one 
 
 ## Unreleased
 
+- **`esoi select --promote` leaves a selection alone when `waivers.csv` says why** (rule S10 for the implementation that is ahead, or S33 for the solution), and prints that reason. Before, it switched over what somebody had written down. Remove the waiver once its reason no longer holds, and the next promotion switches.
 - **A session with an AI has two pages** (`esoi session status SOLUTION --page FILE`, `esoi session answers --person KEY --page FILE`): one mainly for the AI, with what the work serves and the milestone it has reached, renewed from the specifications; one mainly for you, with your prompt and each question `esoi next` asked and its answer. What either side wrote stays (`docs/how-to/see-where-a-session-stands.md`).
 - A tier 1 rating on the specification-quality scale, kept under an implementation's full id, now counts for `esoi run C --impl NAME`, which knows it by its last part.
 - **`esoi select SOLUTION` answers in seconds in a repository with many recorded results.** It found the specification folders again for every result; it now finds them once, as `esoi check` does.

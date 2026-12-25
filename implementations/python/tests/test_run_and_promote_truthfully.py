@@ -285,3 +285,20 @@ def test_a_reversal_that_rests_on_removed_cases_is_left_to_a_person(shop):
         said = shop.esoi("select", "--promote", "greet-a-person", *more)[1]
         assert "removed G-3, G-4, G-5; added N-1; on the earlier cases greet had 5/5 and plain 2/5" in said and "A person decides: `esoi override" in said
         assert shop.call() == "Hello, Ada!"
+
+
+@pytest.mark.parametrize("rule, path", [("S10", "greet-a-person:greet"), ("S33", "greet-a-person")])
+def test_a_written_reason_not_to_switch_is_kept_until_it_is_removed(shop, rule, path):
+    shop.select("plain")
+    waivers = shop.root / "esoi" / "waivers.csv"
+    before = waivers.read_text() if waivers.is_file() else None
+    waivers.write_text((before or "rule,path,reason\n").rstrip("\n") + f"\n{rule},{path},Greet fails without a name and no case has that.\n")
+    shop.commit()
+    shop.run("plain", "greet")
+    _, said = shop.esoi("select", "greet-a-person", "--promote")
+    assert "plain stays" in said and "Greet fails without a name" in said and "waivers.csv" in said, said
+    chosen = shop.root / "esoi" / "solutions.csv"
+    assert "promoted 20" not in chosen.read_text()
+    waivers.write_text(before or "rule,path,reason\n")
+    _, said = shop.esoi("select", "greet-a-person", "--promote")
+    assert "plain stays" not in said and "promoted 20" in chosen.read_text(), said
