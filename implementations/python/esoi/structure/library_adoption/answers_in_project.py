@@ -16,6 +16,7 @@ from pathlib import Path
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 
 from esoi.structure.intent_registry import rowedit
+from esoi.structure.intent_registry.record_the_latest_interaction import interactions
 from esoi.structure.intent_registry.tables import id_of
 from esoi.structure.library_adoption import apply_to_intent as applying
 from esoi.structure.library_adoption import exact_fields as fields
@@ -324,7 +325,7 @@ def exact_gap(project: Project, intent_id: str, gap: Mapping[str, Any], numbers:
 
 
 def as_data(project: Project, intent_id: str, record: Record) -> Dict[str, Any]:
-    """All of it as data: what they said, what is understood, what differs from an earlier answer, what is open, the solutions there are to choose from, and the form an answer has."""
+    """All of it as data: what they said, what is understood, what differs from an earlier answer, what is open, the solutions there are to choose from, how to read their words against it, and the form an answer has."""
     pool = {o: applying.presented(r) for o, r in project.pool().items() if not o.startswith("@esoi/")}
     near = applying.candidates_for(record.said[-3:], project.pool()) if record.said else []
     from esoi.structure.library_adoption import confirm_screen
@@ -335,7 +336,7 @@ def as_data(project: Project, intent_id: str, record: Record) -> Dict[str, Any]:
     return {"intent": intent_id, "said": record.said, "understood": all_items(project, intent_id, record) if there else [], "differs": changes_of(project, intent_id, record) if there else [],
             "open": [exact_gap(project, intent_id, o, numbers) for o in (still_open(project, intent_id, record) if there else [{"about": "intent", "field": f, "asks": a, "needed": True} for f, a in INTENT_FIELDS.items()] +
             [{"about": k, "asks": TEXTS[k][3], "needed": False} for k in ("problem", "ideal")] + [{"about": "solution", "asks": "what to do, one line for each thing it takes", "needed": True}])],
-            "solutions_here": {**pool, **{c["solution"]: {**{k: v for k, v in c.items() if k not in ("solution", "likelihood")}, **({"learned": pool[c["solution"]]["learned"]} if "learned" in pool.get(c["solution"], {}) else {})} for f in near for c in f["candidates"]}}, "answer_with": SHAPE}
+            "solutions_here": {**pool, **{c["solution"]: {**{k: v for k, v in c.items() if k not in ("solution", "likelihood")}, **({"learned": pool[c["solution"]]["learned"]} if "learned" in pool.get(c["solution"], {}) else {})} for f in near for c in f["candidates"]}}, "how": list(HOW), "answer_with": SHAPE}
 
 
 def of_intent(project: Project, intent_id: str, found: Sequence[Dict[str, Any]]) -> List[Dict[str, Any]]:
@@ -417,8 +418,9 @@ def next_act(config: Any, loaded: Any, intent_id: str, person: str = "") -> Opti
 class Taking:
     """One call: everything is checked first, then all of it is written."""
 
-    def __init__(self, config: Any, intent_id: str, given: Mapping[str, Any], person: str = "", by: str = PERSON) -> None:
-        self.config, self.record, self.given, self.by = config, Record(config, person), given, by
+    def __init__(self, config: Any, intent_id: str, given: Mapping[str, Any], person: str = "", by: str = PERSON, vouched: bool = False) -> None:
+        """``vouched``: the person themself is known to be saying this (they said so, or are typing it). Without it, what is kept or cut needs their words in ``said``."""
+        self.config, self.record, self.given, self.by, self.vouched = config, Record(config, person), given, by, vouched
         self.record.hear(in_words(given.get("said")))
         self.intent_id, self.person = intent_id, person
         self.done: List[str] = []
@@ -505,7 +507,7 @@ class Taking:
         if self.person and owners and self.person not in owners:
             if self.given.get("keep") or self.given.get("cut") or any(a.stated and a.about != "outcome" for a in self.answers):
                 problems.append(f"what {self.intent_id} keeps is for {' or '.join(owners)} to say. Give what {self.person} says as implied, with their words: it is shown to the owner as a draft")
-        if (self.given.get("keep") or self.given.get("cut")) and self.by != PERSON and not in_words(self.given.get("said")):
+        if (self.given.get("keep") or self.given.get("cut")) and not self.vouched and not in_words(self.given.get("said")):
             problems.append("what an intent keeps is for its owner to say: give their reply in \"said\", or, when they said it, --by person")
 
     def held(self) -> Dict[Tuple[str, str], Held]:
@@ -707,8 +709,15 @@ class Taking:
         new = [f"{i['id']}|{i['field']}" for i in understood(self.project, self.intent_id, self.record) if i["origin"] == STATED and before.get((i["id"], i["field"])) != i["answer"]]
         for name, found in (("numbers", {"|".join(key): n for key, n in confirm_screen.numbers(self.project, self.intent_id, self.record).items()}), ("letters", confirm_screen.letters(self.project, self.intent_id, self.record)), ("told", new)):
             self.record.data.setdefault(name, {})[self.intent_id] = found
+        self.close_acts()
         self.record.save()
         return self.done
+
+    def close_acts(self) -> None:
+        """What was shown about this intent is answered now, so it is not listed as open any longer."""
+        for entry in self.record.data.get("acts", []):
+            if entry.get("scope") == self.intent_id and entry.get("status") == "open" and entry.get("act", {}).get("screen"):
+                entry.update(status="answered", answered_by=self.person or self.record.key, answer="answered", answered=interactions.now())
 
     def set_certainty(self, one: Answer) -> None:
         """How sure they are now: of a line on its row, of one value with that value."""
@@ -961,6 +970,10 @@ def handed_over(config: Any, intent_id: str, person: str) -> str:
 
 def run_cli(config: Any, args: Any, say: Any = print) -> int:
     from esoi.optimization.keep_metric_record import next_milestone
+    from esoi.structure.intent_registry.who_writes import who_writes
+    by = args.by or who_writes()
+    # A person is assumed only where one can be: they say so, or they are typing at a terminal that no agent runs. A program without an agent's variable is neither.
+    vouched = args.by == PERSON or (by == PERSON and bool(sys.stdin) and sys.stdin.isatty())
     try:
         given = given_in(args.given)
         for key, value in (("said", args.said), ("keep", args.keep), ("cut", args.cut)):
@@ -993,7 +1006,7 @@ def run_cli(config: Any, args: Any, say: Any = print) -> int:
             project = Project(config)
             say(json.dumps(as_data(project, intent_id, record), indent=1, ensure_ascii=False) if args.json else "\n".join(show(project, intent_id, record)))
             return 0
-        taken = Taking(config, intent_id, given, args.person, PERSON if args.by == "person" else DRAFT)
+        taken = Taking(config, intent_id, given, args.person, PERSON if by == PERSON else DRAFT, vouched)
         if not args.apply:
             say(f"All of it can be written: {len(taken.answers)} answer(s) for {taken.intent_id}" + (f"; {len(taken.sorted.differs)} differ(s) from an earlier answer and will be asked" if taken.sorted.differs else "") + ". Nothing is written yet: add --apply")
             return 0

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- `esoi answer` keeps or cuts only with the person's words in `said`, `--by person`, or a person typing at a terminal (a program with no AI agent's variable set was taken for the person). Each question or line of an intent has an act id of its own, and an answered or replaced one is no longer listed by `esoi pending`.
+- `esoi answer --json` gives `how` (the instructions the plain screen prints), so a program that has a model read the words has both them and the form.
+
 ## 0.20.0 (2026-12-24)
 
 Template version 16. To take it up: `esoi fields migrate --apply`, `esoi migrate approaches`, `esoi version --record`, `esoi check --write-docs`. Until the version is recorded, `esoi check` names it (S34), and everything runs as before.

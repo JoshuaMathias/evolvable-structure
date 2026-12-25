@@ -1,5 +1,6 @@
 """Many answers taken at once from what somebody said: where each comes from, what is asked, what is never asked again, and how it goes on to somebody doing it."""
 import csv
+import io
 import json
 import re
 from pathlib import Path
@@ -50,10 +51,10 @@ def say(tmp_path, monkeypatch, capsys):
     monkeypatch.setenv("AI_AGENT", "test")
     capsys.readouterr()
 
-    def run(*args, given=None):
+    def run(*args, given=None, person=""):
         if given is not None:
             (tmp_path / "given.json").write_text(json.dumps(given))
-            args = (*args, "--from", "given.json", "--apply")
+            args = (*args, "--from", "given.json", "--apply", *(["--person", person] if person else []))
         code = main(list(args))
         out = capsys.readouterr()
         return code, out.out + out.err
@@ -122,6 +123,35 @@ def test_only_the_owner_keeps_and_everything_is_written_or_nothing(say):
     assert say("answer", "--keep", "all", "--said", "sure", "--person", "Ana", "--apply")[0] == 0
 
 
+def test_a_program_cannot_keep_or_cut_without_their_words_though_no_agent_variable_says_it_is_one(say, monkeypatch):
+    say("next", "--prompt", SAID)
+    say("answer", given={"answers": FIRST})
+    from esoi.structure.intent_registry.who_writes import AGENT_VARIABLES
+    for name in AGENT_VARIABLES:
+        monkeypatch.delenv(name, raising=False)
+    monkeypatch.setattr("sys.stdin", io.StringIO(""))      # nobody is typing
+    for words in ({"keep": "all"}, {"cut": ["A"]}):
+        code, why = say("answer", given=words)
+        assert code == 2 and "for its owner to say" in why
+    assert say("answer", "--keep", "all", "--apply")[0] == 2
+    typed = io.StringIO("")
+    typed.isatty = lambda: True
+    monkeypatch.setattr("sys.stdin", typed)      # a person at a terminal
+    assert say("answer", "--keep", "all", "--apply")[0] == 0
+
+
+def test_the_next_question_of_an_intent_is_another_act_and_what_is_answered_is_not_left_open(say):
+    say("next", "--prompt", SAID)
+    say("answer", given={"answers": [{**a, "values": {"asleep_by": "11 pm"}} if a["about"] == "solution" else a for a in FIRST]})
+    say("answer", "--keep", "all", "--said", "yes", "--person", "pat", "--apply")
+    ident = "asleep-by-11-on-work-nights"
+    first = json.loads(say("next", "--json", "--person", "pat")[1])["act"]
+    say("answer", given={"said": "work nights", "answers": [{"about": ident, "field": "nights", "answer": "work nights", "origin": "stated", "words": "work nights"}]}, person="pat")
+    second = json.loads(say("next", "--json", "--person", "pat")[1])["act"]
+    assert first["kind"] == second["kind"] == "answer-application-question" and first["question"] != second["question"] and first["act_id"] != second["act_id"]
+    assert [a["id"] for a in json.loads(say("pending", "--json", "--person", "pat")[1])] == [second["act_id"]]
+
+
 def test_a_required_operator_is_waited_for_and_an_automation_is_run(say):
     say("next", "--prompt", SAID)
     for who, expected in (("Ana (human, required)", "Only they can do it, so wait for them"), ("phone (automation)", "nobody needs to be asked")):
@@ -132,7 +162,7 @@ def test_a_required_operator_is_waited_for_and_an_automation_is_run(say):
             say("answer", given={"answers": [{"about": "asleep-by-11-on-work-nights", "field": "operator", "answer": who, "origin": "stated", "words": "my phone", "change": True}], "said": "no, my phone"})
         assert expected in say("answer", "--keep", "all", "--said", "yes", "--apply")[1]
     data = json.loads(say("answer", "--json")[1])
-    assert {"intent", "said", "understood", "differs", "open", "solutions_here", "answer_with"} == set(data) and all(i["origin"] in (*taking.ORIGINS, "") for i in data["understood"])
+    assert {"intent", "said", "understood", "differs", "open", "solutions_here", "how", "answer_with"} == set(data) and data["how"][0].startswith("Read everything they said") and all(i["origin"] in (*taking.ORIGINS, "") for i in data["understood"])
 
 
 def test_what_they_do_not_know_is_not_asked_again(say):

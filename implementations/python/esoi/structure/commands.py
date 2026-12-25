@@ -835,7 +835,7 @@ answer | | everything open for an intent, and many answers taken back at once fr
     --learned | default= metavar=ID=TEXT | something to know the next time a line is carried out
     --new | action=store_true | this begins a new intent, beside those there are
     --person | default= | the opaque key of the person who said it
-    --by | choices=person,ai default=person-or-ai | who runs the command (left out: ai when an AI agent runs it; what an intent keeps then needs the owner's words in `said`)
+    --by | choices=person,ai default= | who runs the command (left out: ai when an AI agent runs it, else a person); what an intent keeps or cuts needs the owner's words in `said`, unless --by person or a person types it at a terminal
     --json | action=store_true | as data
     --apply | action=store_true | write it (a dry run without it)
 new | | create something new from one command
