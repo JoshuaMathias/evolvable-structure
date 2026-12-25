@@ -44,7 +44,7 @@ from esoi.optimization.leaderboard.case_identity import cases_digest
 from esoi.optimization.measurement_harness import balance
 from esoi.optimization.measurement_harness.resource_metering.interface import cassette as cassettes
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import builds_on
-from esoi.optimization.measurement_harness.arm_loading import load_impl
+from esoi.optimization.measurement_harness.arm_loading import load_impl, spelled
 from esoi.optimization.measurement_harness.resource_metering.interface import CallMeter
 from esoi.optimization.measurement_harness.case_choice import SPEND_STOP, Choice, Request, choose
 from esoi.optimization.measurement_harness.case_loading import load_cases
@@ -274,6 +274,7 @@ def open_run(component: str, argv: List[str], config: Config, say: Callable[[str
         circumstances.check_fields(circs, cases)
     except ValueError as exc:
         raise RunError(str(exc)) from exc
+    args.impl = spelled(config, component, args.impl)
     impl = args.impl if ":" in args.impl else variants.canonical(args.impl)   # one spelling of a variant in every specification
     refuse_offline_network(config, component, impl)
     target = Target(config, component, impl, cases_digest(component, config.evaluation))

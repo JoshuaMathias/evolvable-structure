@@ -141,6 +141,9 @@ def understood(argv: List[str]) -> Tuple[argparse.Namespace, Any, bool]:
         try:
             config = config_module.load(args.config)
         except config_module.ConfigError as exc:
+            from esoi.optimization.keep_metric_record import in_danger
+            if danger := in_danger.told_in(args):
+                print("\n".join(in_danger.shown(danger)) + "\n", flush=True)
             print(failure(exc), file=sys.stderr)
             if getattr(args, "prompt", None):
                 print(failure("Your words are not saved, because there is no project here yet. `esoi init` makes one; then give them again."), file=sys.stderr)
@@ -154,7 +157,11 @@ def main(argv: Optional[List[str]] = None) -> int:
         args, config, goes_on = understood(sys.argv[1:] if argv is None else list(argv))
     if not goes_on:
         return 2
+    from esoi.optimization.keep_metric_record import in_danger
     from esoi.understanding.readable_specs import keep_current
+    if danger := in_danger.told_in(args):      # a life comes first, whatever was asked
+        with screen.dressed(), keep_current.following(config):
+            return in_danger.answered(danger, lambda: args.handler(config, args), getattr(args, "json", False), getattr(args, "apply", True))
     if getattr(args, "json", False):      # data is printed as it is
         with keep_current.following(config):
             return args.handler(config, args)

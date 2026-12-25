@@ -12,7 +12,7 @@ import sys
 from dataclasses import replace
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
-from esoi.optimization.keep_metric_record import next_step
+from esoi.optimization.keep_metric_record import in_danger, next_step
 from esoi.structure.intent_registry.who_writes import who_writes
 from esoi.structure.library_adoption import screen
 from esoi.structure.library_adoption.applied import PACKAGE
@@ -111,6 +111,7 @@ class Round:
         self.before = ["--config", config_path] if config_path else []
         self.at: Any = None      # the step whose head was printed last
         self.printed = 0      # how many lines the open question takes
+        self.stopped = False      # whether what they wrote comes before every other question
         self.apart = False      # whether an empty line comes before the next question
 
     def show(self, *pieces: Piece) -> None:
@@ -133,6 +134,8 @@ class Round:
         texts: List[str] = []
         while text := self.typed():
             texts.append(text)
+            if in_danger.signs(text):      # the list can wait
+                break
         return texts
 
     def saved(self, words: List[str]) -> bool:
@@ -146,6 +149,9 @@ class Round:
         if code:
             said = [line for line in (err.getvalue() or out.getvalue()).splitlines() if line.strip()] or ["That could not be saved"]
             self.show(Piece("failed", re.sub(r"^esoi [a-z -]*: error: ", "", said[-1] if said[0].startswith("usage") else said[0])))
+        elif any(in_danger.signs(word) for word in words):      # it is saved, and what comes first stands in place of the next question
+            print("\n" + out.getvalue().rstrip())
+            self.stopped = True
         return not code
 
     def settled(self, answers: List[Tuple[str, str]], again: bool = False) -> None:
@@ -163,6 +169,8 @@ class Round:
                 self.apart = True
                 texts = self.several()
                 if not texts or self.saved(questions[0].several(texts)):
+                    if self.stopped:
+                        return False
                     self.settled([(questions[0].label, text) for text in texts])
                     return bool(texts)
                 continue
@@ -180,6 +188,8 @@ class Round:
                 given.append((ask.label, found.pop("", text)))
                 answers.update(found)
             if self.saved(step.filled(answers)[1:]):
+                if self.stopped:
+                    return False
                 self.settled(given)
                 return True
 
@@ -198,6 +208,8 @@ class Round:
                 self.run([*self.before, "answer", act["intent"], *words])
                 self.show()
             elif self.saved(["answer", act["intent"], *words]):
+                if self.stopped:
+                    return False
                 self.settled(settled_by(act, label, text, words), again=True)
                 return True
         return False
@@ -240,6 +252,8 @@ class Round:
                 return 0
             last, self.printed = step, 0
             if not (self.reply(act) if replies else self.ask(step, step.questions() or step.outcome)):
+                if self.stopped:
+                    return 0
                 print()
                 self.show(Piece("note", "To go on, any time: esoi next"))
                 return 0

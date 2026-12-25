@@ -94,7 +94,7 @@ def standing_override(config, solution_id: str, selected: str) -> Optional[Dict[
 def same(one: str, other: str) -> bool:
     """Whether two names mean one implementation: case, dashes and underscores don't count, as in a call."""
     from esoi.runtime.implementation_selection.selection_registry import key
-    return key(one) == key(other)
+    return re.sub(r"[-_\s]+", "-", key(one)) == re.sub(r"[-_\s]+", "-", key(other))
 
 
 def what_a_call_runs(config, solution_id: str) -> Dict[str, str]:

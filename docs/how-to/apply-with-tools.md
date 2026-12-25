@@ -105,6 +105,25 @@ The example is a top intent (a folder with an `intent.csv`) holding a single top
    with a reason. Waivers can only shrink: the check reports one that no longer applies.
 6. Add your own rules as a plugin when a mistake has happened twice.
 
+## When a case is more than right or wrong
+
+A forecast that is off by 2 mm is better than one that is off by 8, and "passed" doesn't show it. Give each case a score between 0 and 1, where 1 is best, in the `score.py` of the component:
+
+```python
+def score_case(fn, case):
+    error = abs(fn(case["kind"], case["args"]) - case["expect"])          # in mm
+    return {"ok": error <= 10, "score": max(0, 1 - error / 10)}           # exact is 1, and 10 mm or more is 0
+```
+
+`score` is how well it did, and `ok` is whether it is acceptable at all. Then say in `esoi.toml` that the scores decide:
+
+```toml
+[balance.forecast_the_depth]
+weights = { accuracy = 1 }
+```
+
+`esoi run forecast_the_depth --impl NAME --record` records the average score, and `esoi leaderboard` compares the implementations case by case on it ([how sure that is](../explanation/choosing-by-metric.md)). To let cost and time count too, give them a weight and a budget ([one number](write-a-cascade-that-stays-one-number.md)).
+
 ## When to run what
 
 Run a metric when what it teaches is worth its cost: run the part you changed while you work, and measure for a decision when a

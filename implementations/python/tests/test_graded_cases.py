@@ -2,6 +2,10 @@
 from __future__ import annotations
 
 import json
+import re
+import shlex
+import sys
+from pathlib import Path
 
 import pytest
 
@@ -86,3 +90,32 @@ def test_runs_from_before_the_scores_decided_are_not_pooled_with_the_ones_after(
     assert float(stage_standings.pooled_row([before, *after])["balanced"]) == pytest.approx(0.85)
     assert stage_standings.pooled_row([before, after[0]])["balanced"] == "0.8"
     assert stage_standings.pooled_row([before, before])["balanced"] == ""
+
+
+def test_the_page_that_says_how_to_score_a_case_works_as_it_is_written(measured, tmp_path):
+    page = (Path(__file__).parents[3] / "docs" / "how-to" / "apply-with-tools.md").read_text(encoding="utf-8")
+    part = page[page.index("## When a case is more than right or wrong"):page.index("## When to run what")]
+    scorer, table = (re.search(rf"```{kind}\n(.*?)```", part, re.S)[1] for kind in ("python", "toml"))
+    config, _ = measured("\n" + table.replace("forecast_the_depth", "greet_a_person"))
+    component = tmp_path / "evaluation" / "components" / "greet_a_person"
+    (component / "score.py").write_text(scorer)
+    (component / "cases.json").write_text(json.dumps([{"id": f"c{n}", "kind": "k", "size": n, "args": {"n": n}, "expect": n} for n in range(1, 21)]))
+    for name, off in (("near", 2), ("far", 8)):
+        (component / "impls" / f"{name}.py").write_text(f"def build(meter):\n    return lambda kind, args: args['n'] + {off}\n")
+        for module in [m for m in sys.modules if m.startswith("greet_a_person")]:
+            del sys.modules[module]
+        assert main(["run", "greet_a_person", "--impl", name, "--record"]) == 0
+    found = compared(config)
+    assert found.significant and found.disagree == 20 and "near 0.8 against far 0.2" in found.text
+
+
+def test_the_counted_results_in_the_guide_by_hand_count_as_they_read(tmp_path, monkeypatch, capsys):
+    page = (Path(__file__).parents[3] / "docs" / "how-to" / "apply-by-hand.md").read_text(encoding="utf-8")
+    monkeypatch.chdir(tmp_path)
+    commands = re.search(r"```bash\n(esoi init\n.*?)```", page, re.S)[1].splitlines()
+    for command in commands:
+        capsys.readouterr()
+        assert main(shlex.split(command)[1:]) == 0, command
+    said = capsys.readouterr().out
+    counted = re.findall(r"--result (\d+)/(\d+)", page[page.index("```bash\nesoi init"):])
+    assert counted and all(f"{part} of {of}" in said for part, of in counted) and "is one try" not in said
