@@ -1,7 +1,7 @@
 # Assemble a solution and get its environment ready
 
 In this tutorial you declare what two implementations need from their environment, ask `esoi` what is missing, and generate
-the files that fix it. It takes about ten minutes, needs only Python 3.9 or later and the `esoi` package, and uses no network.
+the files that fix it. It takes about ten minutes, needs only Python 3.11 or later and the `esoi` package, and uses no network.
 
 ## 1. Write a tiny package
 

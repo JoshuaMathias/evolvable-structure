@@ -3,6 +3,8 @@
 For an AI (or a person) who applies ESOI to someone else's situation: a project, something they want to begin, or their life as it is. They don't have to know that ESOI exists. What they get is their attention
 on what matters most now, and a small structure that still serves them when things change. The words in `SKILL.md` say what each part means; this page says how to use them on one person's behalf.
 
+**Where ESOI stops.** In danger or in a crisis it is no help: call the emergency number, a helpline or someone you trust, now. Where health, safety, law or a lot of money is at stake, the person who answers for it decides, and not a number. Trying ways out on people needs their consent, and with patients, pupils or a study often an ethics review before you begin; comparing cases that are already over is safer. Leave out private names, also when you paste a list into an AI: "child A" is enough. ESOI doesn't tell you whether what you want is worth wanting. And what you hope for colours what you see, so look at a sign that you don't judge yourself, and look again once the new has worn off.
+
 ## Ask first, once
 
 When you can ask before you answer, send one short message with at most three questions, each answerable in a sentence, and only what would change your answer. Usually: what they have in hand (the six

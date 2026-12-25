@@ -8,7 +8,7 @@ things improve, and it changes with you when your intent does.
 Both AI and humans tend to not be very good at applying structure. With ESOI, AI and humans complement each other in a way that keeps getting better over time.
 
 It works for any conscious intention with more than one way to serve it: a product, code, a course, a coaching program,
-a team process, or a personal schedule. See [What ESOI is](explanation/what-is-esoi.md), with what is shown so far and what isn't.
+a team process, or a personal schedule. See [What ESOI is](explanation/what-is-esoi.md), with [where it stops](explanation/what-is-esoi.md#where-esoi-stops) and [what is shown so far](explanation/what-is-esoi.md#what-is-shown-so-far-and-what-isnt).
 
 Not a programmer? Begin with [seven lines by hand](how-to/apply-by-hand.md).
 
@@ -37,7 +37,7 @@ Steps for a task you already know you want to do.
 - [Judge a screen before anyone is shown it](how-to/judge-a-screen.md): three questions asked of its pictures, and a commit check that a changed screen has a current passing rating.
 - [Set the interpretive framework once](how-to/set-the-interpretive-framework.md): where the philosophy and assumptions are set (the caller's layer, else the project's, else the author's), how a call carries them, and how a changed assumption makes dependent judgements recompute.
 - [Migrate to intents](how-to/migrate-to-intents.md): from the two-level overall layout.
-- [Migrate from esoi 0.3 to 0.4](how-to/migrate-from-0.x.md): the public API, the commands and where every module went.
+- [Migrate from esoi 0.3 to 0.4](how-to/migrate-from-0.x.md): the public API and the commands.
 - [Install the skill](how-to/install-the-skill.md): give an AI agent the principles.
 - [Search specifications and items together](how-to/search-specs-and-items.md)
 - [Use public evidence](how-to/use-public-evidence.md)
@@ -115,7 +115,7 @@ Why it is built this way. Start with the idea, then the pieces.
 - [What belongs in the library and what stays in an application](explanation/what-belongs-where.md): the test, with a table.
 - [How a solution is applied, from start to finish](explanation/how-a-solution-is-applied-from-start-to-finish.md): the solution flow for the next interface with the specification writing flow nested in it, what is built, and the decisions waiting for the author.
 - [Versioning](explanation/versioning.md): the package version, the skill and template stamp, and the template version a repository records (rule S34).
-- [Where each part of esoi lives](explanation/layout-of-esoi.md): the four containers, the rule for a solution folder, and where each old module went.
+- [Where each part of esoi lives](explanation/layout-of-esoi.md): the six containers and the rule for a solution folder.
 - [Applying ESOI beyond code](explanation/beyond-code.md)
 - [ESOI applied to AI behaviour](explanation/esoi-for-ai.md)
 - [The definitions, templates and principles, in Joshua Mathias's words](explanation/from-the-skill.md)

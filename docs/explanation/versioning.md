@@ -15,7 +15,7 @@ is at least a minor bump, because an adopting repository may need to act on it. 
 what a repository must do. A major bump removes or renames something an adopter relies on without a migration.
 
 Each `CHANGELOG.md` release section opens with the skill commit its template came from and the template version, so a
-reader can tell which wording of ESOI a release carries. `## Unreleased` collects entries until a release; releasing means
+reader can tell which wording of ESOI a release carries. An entry says one change in at most 700 characters, with what a project has to do; the reasons stay in the commit. `## Unreleased` collects entries until a release; releasing means
 renaming it to the version, adding that opening line, bumping `pyproject.toml` and `__version__` in the same commit, and
 starting a new empty `## Unreleased`. Tagging is a separate decision of the library's owner, and the tag is what publishes:
 pushing the tag `v<version>` (`git tag v0.7.0 && git push origin v0.7.0`) runs `.github/workflows/publish.yml`, which

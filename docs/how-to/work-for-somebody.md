@@ -2,6 +2,8 @@
 
 For an AI, or a person, who does lasting work for someone else: an owner, a teacher, a friend. They want their thing done well. They didn't ask for a method, so they should notice ESOI only by how well the work holds up.
 
+**Where ESOI stops.** In danger or in a crisis it is no help: call the emergency number, a helpline or someone you trust, now. Where health, safety, law or a lot of money is at stake, the person who answers for it decides, and not a number. Trying ways out on people needs their consent, and with patients, pupils or a study often an ethics review before you begin; comparing cases that are already over is safer. Leave out private names, also when you paste a list into an AI: "child A" is enough. ESOI doesn't tell you whether what you want is worth wanting. And what you hope for colours what you see, so look at a sign that you don't judge yourself, and look again once the new has worn off.
+
 ## 1. Begin with where they will use it
 
 Before you make or change anything, name the next three or four moments in which they will need this: a call they must answer, a talk they dread, a page somebody waits for, a morning with no time. Take the ones they haven't mentioned too. Their situation tells you.

@@ -15,6 +15,8 @@ called, so replacing an implementation changes no caller.
 - **Keep the structure sound.** `esoi check` verifies the repository against its own specifications, and `esoi hygiene`
   scans for secrets and private data before a public push.
 
+No study has shown an advantage of ESOI yet: [what is shown so far](https://github.com/JoshuaMathias/evolvable-structure/blob/main/docs/explanation/what-is-esoi.md#what-is-shown-so-far-and-what-isnt), and [where ESOI stops](https://github.com/JoshuaMathias/evolvable-structure/blob/main/docs/explanation/what-is-esoi.md#where-esoi-stops).
+
 Python 3.11 or later. The core has no dependencies. Apache-2.0.
 
 ## Install

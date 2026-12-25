@@ -7,6 +7,8 @@ not a form to fill in: leave out an item only because it does not apply, and say
 
 ## The metric is the judgment, so it must hold the whole judgment
 
+This holds where a program measures the results. Results that a person notes by hand never select anything: there the metric proposes and [a person decides](../reference/attest.md#when-the-results-choose-and-when-a-person-does).
+
 The authoritative metric of an intent, and every condition in its cascade, is applied automatically: the arm it ranks first is
 selected and runs, with no person looking at the choice. So the metric is not a scoreboard beside the decision; it is the decision.
 It has to say, in a form a tool can check, everything a careful, critical person would weigh when choosing what is best: the

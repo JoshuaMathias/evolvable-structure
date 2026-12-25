@@ -1,11 +1,14 @@
 # Research on ESOI
 
-Each study has its question, method and analysis written down before its results can be known, and is published whichever way it goes. The people and reviewers in it are played by AI unless it says otherwise.
+Each study in this folder has its question, method and analysis written down before its results can be known, and is published whichever way it goes. The people and judges in all four are played by AI. No study has shown an advantage of ESOI yet.
 
-| Study | Question, in short | State on 24 December 2026 |
+| Study | Question, in short | Result, as of 24 December 2026 |
 |---|---|---|
-| [Open-ended progress](open-ended-progress/protocol.md) | Do AI agents that are told to keep using ESOI do better work over many sessions than with a good instructions file? | **Done: no, the claim is withdrawn.** ESOI's programs did better on 38% of the test cases (28 to 49; 50 is equal), and cost more. [Report](open-ended-progress/report.md) |
-| [The same instruction](carrying-an-instruction/protocol.md) | Given the same instruction from a person, does ESOI lead to work that is worth more later, to better choices of what to do next, and to less correcting? Does the structure last? | **Done: no advantage.** 9 of 30 preferred the work with ESOI, 14 the work without, 7 tied. [Report](carrying-an-instruction/report.md) |
-| [Changing requirements](changing-requirements/protocol.md) | Does ESOI help when what is asked keeps changing? | Draft with a small pilot that proves nothing |
+| [Open-ended progress](open-ended-progress/report.md) | Do AI agents that are told to keep using ESOI do better work over many sessions than with a good instructions file? | **ESOI's programs did better on 38% of the test cases, where 50% is equal** (interval 28% to 49%), and cost more. The claim is withdrawn for such work. |
+| [The same instruction](carrying-an-instruction/report.md) | Given the same instruction from a person, does ESOI lead to work that is worth more later, to better choices of what to do next, and to less correcting? | **9 of 30 preferred the work with ESOI, 14 the work without it**, 7 were undecided. The claim is withdrawn for such work. [A page written to repair it](../docs/how-to/work-for-somebody.md) isn't shown to help either. |
+| [Advice on what to do next](../implementations/python/evaluation/components/attention_where_it_matters/) | Does our [guide for helpers](../docs/how-to/help-someone-see-what-to-do-next.md) make an AI's advice on somebody's life or work better? | **4 of 30 were likely to be helped with our guide, 9 of 30 without it**, with equal averages. The judges gave nearly all answers of both kinds the same level, so this could hardly have shown a small difference. |
+| [AI skeptics](../implementations/python/evaluation/components/would_they_use_it/) | Would people who doubt ESOI, each with a case of their own, use it and be better off than with their usual way? | **None of 30 AI skeptics would yet choose it over their usual way; 7 would try it on something small.** 11 were content with their usual way by the same bar, 19 said that ESOI isn't for them, and 4 that something has to change first. Four earlier rounds with 48 others ended the same way. |
 
-Beside these, [AI skeptics try ESOI and decide whether they would use it](../implementations/python/evaluation/components/would_they_use_it/). How to do the same for your own project: [Show whether a project is worth using](../docs/how-to/show-whether-a-project-is-worth-it.md).
+Not finished: [Changing requirements](changing-requirements/protocol.md) asks whether ESOI helps when what is asked keeps changing. It is a draft with a small pilot that proves nothing.
+
+How to do the same for your own project: [Show whether a project is worth using](../docs/how-to/show-whether-a-project-is-worth-it.md).

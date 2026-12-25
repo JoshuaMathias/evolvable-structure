@@ -1,6 +1,6 @@
 # Protocol: does ESOI help an AI keep software working while its requirements change?
 
-Written on 24 December 2026, before any run of the main study. The hash of this file and the time are kept in `protocol.sha256`. It isn't registered with a third party. Anything done differently later is listed in the report under "Changes to the protocol".
+Written on 24 December 2026, before any run of the main study. **This plan is a draft and isn't frozen yet**: before the first run that counts, its hash and the time are written to a file `protocol.sha256` beside it. It isn't registered with a third party. Anything done differently later is listed in the report under "Changes to the protocol".
 
 ## Question
 
