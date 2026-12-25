@@ -32,7 +32,7 @@ class Scope:
     shared_components: Set[str] = field(default_factory=set)   # components that serve other solutions too: their files are not this arm's alone
     shared: Set[str] = field(default_factory=set)      # helper files another implementation's closure imports too: nobody's own code
     names: Dict[str, Set[str]] = field(default_factory=dict)          # what the arm's code uses of each package's ``__init__`` and no other implementation does
-    shared_names: Set[str] = field(default_factory=set)               # each ``__init__`` of which it uses only names that others use too
+    shared_names: Dict[str, Set[str]] = field(default_factory=dict)   # what it uses of each ``__init__`` that others use too
 
     def names_of(self, path: str) -> FrozenSet[str]:
         """The names to compare in a changed ``__init__``; none for any other file, and where the scan was not complete, so that the whole file is compared."""
@@ -40,7 +40,7 @@ class Scope:
 
     def read(self) -> Set[str]:
         """Every file the scope rests on."""
-        return (self.closure or set()) | set(self.names) | self.shared_names
+        return (self.closure or set()) | set(self.names) | set(self.shared_names)
 
 
 def forget() -> None:
@@ -130,7 +130,7 @@ def add_import_closure(scope: Scope, config: Config, index, starts, root) -> Non
         for init, names in world.names.get(rel, {}).items():
             used.setdefault(init, set()).update(names)
     scope.names = {init: mine for init, names in used.items() if (mine := {n for n in names if not world.importers[f"{init}::{n}"] - scope.own_files})}
-    scope.shared_names = set(used) - set(scope.names)
+    scope.shared_names = {init: rest for init, names in used.items() if (rest := names - scope.names.get(init, set()))}
 
 
 def first_match(patterns: List[Tuple[re.Pattern, str]], path: str) -> str:

@@ -125,7 +125,7 @@ def say_component(report: Report, comp: Component) -> int:
     if not sel:
         return 0
     say_comparisons(report, comp)
-    return say_drop(report, comp) + say_own_age(report, comp) + say_scorers(report, comp) + say_flags(report, comp)
+    return say_drop(report, comp) + say_own_age(report, comp) + say_scorers(report, comp) + say_shared(report, comp) + say_flags(report, comp)
 
 
 def say_drop(report: Report, comp: Component) -> int:
@@ -163,6 +163,20 @@ def say_scorers(report: Report, comp: Component) -> int:
     report.say(f"  ~ the scorer (score.py, or code that it uses) changed since {', '.join(arm for arm, _ in older)} {'was' if len(older) == 1 else 'were'} scored; score again before trusting the verdict: "
                + ", ".join(f"`esoi run {comp.name} --impl {arm} --record`" for arm, _ in older))
     return int(counted)
+
+
+def say_shared(report: Report, comp: Component) -> int:
+    """Print which shared code changed since current results were scored. It never counts: the change reaches every implementation that uses the code."""
+    if report.stale is None:
+        return 0
+    from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import files_named, measure_again, shared_changes
+    found = {impl: files for impl, row in sorted(comp.rows.items())
+             if not arm_kind(row, report.config.evaluation) and (files := shared_changes(report.config, comp.name, row)) and not report.stale(report.config, comp.name, row, True)}
+    if found:
+        files = sorted({path for paths in found.values() for path in paths})
+        report.say(f"  = {files_named(files)}, which several implementations use, changed since {', '.join(found)} {'was' if len(found) == 1 else 'were'} scored, so the numbers may have moved; measure again: "
+                   + ", ".join(measure_again(comp.name, impl) for impl in found))
+    return 0
 
 
 def cascade_challengers(config: Config, registry, comp: Component, stale) -> tuple:

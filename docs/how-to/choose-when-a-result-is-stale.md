@@ -32,7 +32,9 @@ that is not Python or that imports a module by a computed name (the files the sc
 and either becomes `repo_wide` for a component with no entry in the ownership map.
 
 Two limits to know. Under `import_closure`, a change in a helper that two or more arms import makes none of them stale, on purpose: it is nobody's own code, and
-one shared edit would otherwise ask for every measurement again. The same holds for one name of a package's `__init__.py` that several arms use. And a module that an arm loads only by a name computed at run time, and that another component owns, is not seen by
+one shared edit would otherwise ask for every measurement again. The same holds for one name of a package's `__init__.py` that several arms use.
+The comparison between them may still stand, but the numbers may have moved, so `esoi run --stale --plan`, `esoi stale --explain` and `esoi leaderboard` name the file and the command that measures again
+(`esoi run <component> --impl <arm> --fresh --record`); nothing fails on it. `esoi run --stale --all` measures these again where the last run cost nothing and took at most a minute. And a module that an arm loads only by a name computed at run time, and that another component owns, is not seen by
 either narrow rule. An arm that does this (a plugin loader, an implementation chosen from the specifications) is best served by
 `staleness_rule = "repo_wide"` until the loader's targets are listed in the component that owns the arm.
 

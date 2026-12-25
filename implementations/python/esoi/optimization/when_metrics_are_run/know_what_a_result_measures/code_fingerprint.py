@@ -18,6 +18,7 @@ from esoi.optimization.when_metrics_are_run.know_what_a_result_measures import g
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.stale_scope import judge, scope_for
 
 COLUMN = "code_fingerprint"
+SHARED = "shared"   # the entry of the code that other implementations use too, which makes nothing stale (``shared_code``)
 MADE_AS = "v1"   # raise it when the same code would give another fingerprint: one of another version says nothing
 
 
@@ -97,13 +98,15 @@ def judged_without_history(config: Config, component: str, impl: str, sha: str, 
 
 
 def recorded_fingerprint(config: Config, component: str, impl: str, git_sha: str) -> str:
-    """What a new row stores: the arm's ``fingerprint``, and ``;entry=tree`` for each folder of code in another repository, by git's own id of what it holds. Blank for uncommitted code, which
+    """What a new row stores: the arm's ``fingerprint``, ``;shared=digest`` for the code it shares with others, and ``;entry=tree`` for each folder of code in another repository, by git's own id of what it holds. Blank for uncommitted code, which
     counts for nothing later."""
     from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.code_provenance import external_code_paths
     if git_sha.endswith("-dirty") or git_sha.startswith("unversioned:"):
         return ""
+    from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.shared_code import shared_digest
     own = fingerprint(config, component, impl)
-    return own + "".join(f";{entry}={tree}" for entry, repo, inside in external_code_paths(config) if (tree := tree_now(repo, inside))) if own else ""
+    shared = f";{SHARED}={digest}" if own and (digest := shared_digest(config, component, impl)) else ""
+    return own + shared + "".join(f";{entry}={tree}" for entry, repo, inside in external_code_paths(config) if (tree := tree_now(repo, inside))) if own else ""
 
 
 def tree_now(repo: Path, inside: str) -> str:

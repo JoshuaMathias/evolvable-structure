@@ -225,6 +225,7 @@ def explain_cli(config: Config, component: str, say=print, rule: str = "") -> in
     """``esoi stale --explain COMPONENT [--rule RULE]``: for each recorded arm of the component, the rule in force, the files changed
     since its row's commit that count and who owns them, and the ones that are ignored and who owns those."""
     from esoi.optimization.leaderboard import results_log
+    from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.shared_code import shared_note
     arms = results_log.latest_results(config.results_path, whole=True).get(component)
     if not arms:
         say(f"{component}: no recorded result, so nothing can be stale (a selected arm with no row is advice from esoi check)")
@@ -232,10 +233,15 @@ def explain_cli(config: Config, component: str, say=print, rule: str = "") -> in
     for impl, row in sorted(arms.items()):
         sha = row.get("git_sha", "")
         found = explain(config, component, impl, sha, rule or None) if sha else None
+        shared = shared_note(config, component, row) if not rule else ""
         if found is None:
             why = code_fingerprint.judged_without_history(config, component, impl, sha, row.get(code_fingerprint.COLUMN, "")) if sha else "it names no commit, so no file can be compared"
             say(f"{component}/{impl}: {why or f'recorded at {sha}, which is not known here; the stored fingerprint of the code shows that nothing it measures changed'}")
+            if shared and not why:
+                say(f"  Shared: {shared}")
             continue
         say(f"{component}/{impl}: recorded at {sha}; rule {found['rule'][0]}" + (f" ({found['rule'][1]})" if found["rule"][1] else ""))
         say_changes(found, say)
+        if shared:
+            say(f"  Shared: {shared}")
     return 0
