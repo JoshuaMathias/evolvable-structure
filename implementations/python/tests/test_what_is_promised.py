@@ -253,6 +253,14 @@ def test_a_result_that_no_longer_counts_is_the_reason_given(example):
     assert "no longer counts" in example("leaderboard")
 
 
+def test_results_written_in_by_hand_are_not_sent_to_a_run(example):
+    log = example.root / "evaluation/components/results.csv"
+    write_csv(log, read_header(log), [{**r, "git_sha": ""} for r in read_csv(log)])
+    (example.root / "evaluation/components/greet_a_person/score.py").rename(example.root / "scorer-kept.txt")
+    said = example("select", "--promote", code=None)
+    assert "esoi attest greet-a-person WAY" in said and "commit the code" not in said
+
+
 def test_an_empty_command_is_named_where_the_results_are(example):
     table = next(p for p in example.root.rglob("metrics.csv") if any("greet_a_person" in (r.get("command") or "") for r in read_csv(p)))
     write_csv(table, read_header(table), [{**r, "command": ""} for r in read_csv(table)])

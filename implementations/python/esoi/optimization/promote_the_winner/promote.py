@@ -306,6 +306,9 @@ def block_reason(subject: Subject, choice: Choice, own: Row, rival: Row) -> str:
 
 def measure_again(subject: Subject, winner: str) -> str:
     """What to do when a result of the two doesn't count yet, with the commands to paste."""
+    config, sid = subject.config, subject.solution["solution_id"]
+    if not (config.root / config.evaluation_dir / subject.component / "score.py").is_file():   # nothing to run: somebody wrote the results in
+        return f"These results were written in by hand, without a scorer. Next: `esoi attest {sid} WAY --result PASSED/TOTAL --each-separate` for each way, and then a person chooses"
     runs = " and ".join(f"`esoi run {subject.component} --impl {impl} --record`" for impl in (subject.current, winner) if impl)
     return f"Next: commit the code, then {runs}, then `esoi select --promote {subject.solution['solution_id']}`"
 
