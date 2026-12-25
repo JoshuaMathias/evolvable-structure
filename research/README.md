@@ -4,7 +4,7 @@ Each study has its question, method and analysis written down before its results
 
 | Study | Question, in short | State on 24 December 2026 |
 |---|---|---|
-| [Open-ended progress](open-ended-progress/protocol.md) | Do AI agents that are told to keep using ESOI do better work over many sessions than with a good instructions file? | Frozen and running. [What happened so far](open-ended-progress/what-happened.md) |
+| [Open-ended progress](open-ended-progress/protocol.md) | Do AI agents that are told to keep using ESOI do better work over many sessions than with a good instructions file? | **Done: no, the claim is withdrawn.** ESOI's programs did better on 38% of the test cases (28 to 49; 50 is equal), and cost more. [Report](open-ended-progress/report.md) |
 | [The same instruction](carrying-an-instruction/protocol.md) | Given the same instruction from a person, does ESOI lead to work that is worth more later, to better choices of what to do next, and to less correcting? Does the structure last? | **Done: no advantage.** 9 of 30 preferred the work with ESOI, 14 the work without, 7 tied. [Report](carrying-an-instruction/report.md) |
 | [Changing requirements](changing-requirements/protocol.md) | Does ESOI help when what is asked keeps changing? | Draft with a small pilot that proves nothing |
 
