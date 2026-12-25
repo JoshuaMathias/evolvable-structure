@@ -312,3 +312,11 @@ def test_the_changelog_says_what_changed_in_a_few_lines():
     assert news.startswith("Unreleased")
     long = [line[:80] for line in news.splitlines() if len(line) > 700 and not line.lstrip().startswith("|")]
     assert not long, f"say each change in at most 700 characters, and leave the reasons to the commit: {long}"
+
+
+def test_nothing_is_published_before_the_tests_and_the_checks_passed():
+    """What ESOI recommends to others holds for its own release. A failing step ends the job, so the order is what counts."""
+    job = read(".github/workflows/publish.yml")
+    steps = [job.find(step) for step in ("python -m pytest implementations/python/tests", "esoi check", "esoi hygiene", "gh-action-pypi-publish")]
+    assert -1 not in steps and steps == sorted(steps), "test, check and scan before the upload"
+    assert "continue-on-error" not in job and "|| true" not in job

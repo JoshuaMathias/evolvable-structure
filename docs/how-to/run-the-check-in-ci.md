@@ -2,7 +2,7 @@
 
 Use this if you want your own repository's tests, structure check and hygiene scan to run on a hosting service's pull requests and pushes.
 It is an example to copy, not something every project needs: ESOI runs the same commands by hand (`esoi check`, `esoi hygiene`), and this
-repository runs no workflow of its own, so editing a README starts no process.
+repository runs them in a workflow only when a version is tagged, before it is published, so editing a README starts no process.
 
 ## The example (GitHub Actions)
 
