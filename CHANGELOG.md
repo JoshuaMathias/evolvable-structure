@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **`esoi check` finishes sooner after a change, and finds the same.** What a file says is worked out once for each content and kept in `.esoi_cache/`, the comparison of a recorded result's
+  commit with the code is kept too, and the example of a solution runs again only when the change can reach it (Python 3.12 or later). Failing examples run again until they failed the same way
+  twice. `esoi check --full` works everything out again.
+- **`esoi affects --tests` prints the test files your changes can reach**, for `esoi affects --tests | xargs -r python -m pytest`. The whole suite stays for before a push. See
+  [While you develop](docs/how-to/run-the-check-in-ci.md#while-you-develop-only-what-the-change-can-reach).
+
 ## 0.20.0 (2026-12-24)
 
 Template version 16. To take it up: `esoi fields migrate --apply`, `esoi migrate approaches`, `esoi version --record`, `esoi check --write-docs`. Until the version is recorded, `esoi check` names it (S34), and everything runs as before.

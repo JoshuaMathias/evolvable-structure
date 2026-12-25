@@ -8,7 +8,7 @@ from esoi.structure.intent_registry import artifacts
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.registry import Registry, harness_arms
 from esoi.optimization.leaderboard import noted_by_hand
-from esoi.optimization.leaderboard.results_log import Row, all_results
+from esoi.optimization.leaderboard.results_log import Row, held_results
 
 
 def chosen_name(row: Row, registry: Optional[Registry]) -> str:
@@ -17,10 +17,10 @@ def chosen_name(row: Row, registry: Optional[Registry]) -> str:
     if not cell:
         return ""
     sid = row.get("solution_id", "")
-    records = {r.get("implementation_id", ""): r for r in (registry.implementations if registry is not None else [])}
     if "::" in cell:   # ``file.py::name``
         return cell.split("::", 1)[1].strip()
-    by_path = next((i.split(":", 1)[-1] for i, r in records.items() if i.startswith(f"{sid}:") and (artifacts.code_of(r)).strip() == cell), "")
+    records = {i: r for r in (registry.implementations if registry is not None else []) if (i := r.get("implementation_id", "")).startswith(f"{sid}:")}
+    by_path = next((i.split(":", 1)[-1] for i, r in records.items() if artifacts.code_of(r).strip() == cell), "")
     return by_path or cell.split(":", 1)[-1]
 
 
@@ -37,7 +37,7 @@ def selected_arm(config: Config, row: Row, component: str = "", registry: Option
     component = component or arms[0][0]
     listed = [impl for comp, impl in arms if comp == component]
     chosen = chosen_name(row, registry)
-    known = chosen in listed or chosen in all_results(config.results_path).get(component, {})
+    known = chosen in listed or chosen in held_results(config.results_path).get(component, {})
     return component, chosen if chosen and known else (listed[0] if listed else "")
 
 

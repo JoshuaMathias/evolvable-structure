@@ -7,6 +7,7 @@ from typing import Optional
 
 from esoi.runtime.implementation_selection.variants import base_of
 from esoi.optimization.leaderboard.results_log import Row
+from esoi.structure.intent_registry.tables import once_per_snapshot
 
 
 def invariant_reason(component: str, eval_dir: Optional[Path] = None) -> str:
@@ -30,7 +31,11 @@ def arm_kind(row: Row, eval_dir: Optional[Path] = None) -> str:
     ``alternative``, or ``""`` for live code. Shown beside every row so a reader can tell a rival from a reference."""
     if eval_dir is None:
         return ""
-    path = Path(eval_dir) / row.get("component", "") / "impls" / (base_of(row["impl"]) + ".py")
+    return once_per_snapshot(("arm kind", str(eval_dir), row.get("component", ""), row["impl"]), lambda: marked_kind(Path(eval_dir) / row.get("component", "") / "impls" / (base_of(row["impl"]) + ".py")))
+
+
+def marked_kind(path: Path) -> str:
+    """The kind the module's docstring opens with, or ``""``."""
     if not path.is_file():
         return ""
     found = ARM_MARKER.match(path.read_text(encoding="utf-8"))

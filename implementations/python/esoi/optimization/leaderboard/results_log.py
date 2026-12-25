@@ -47,13 +47,19 @@ def all_results(path: Path, slices: bool = False, stopped: bool = False) -> Dict
     Derived slice rows are left out unless ``slices`` is true (``slice_results`` reads those), and stopped runs unless ``stopped`` is true
     (then only they are returned: ``is_stopped``). The log is read again only after it
     changes (a run asks for it hundreds of times); every call returns rows of its own, so a caller may edit what it gets."""
-    if not Path(path).exists():
+    return {comp: {impl: [dict(r) for r in history] for impl, history in impls.items()} for comp, impls in held_results(path, slices, stopped).items()}
+
+
+def held_results(path: Path, slices: bool = False, stopped: bool = False) -> Dict[str, Dict[str, List[Row]]]:
+    """``all_results`` without a copy, for a caller that only reads."""
+    try:
+        info = Path(path).stat()
+    except OSError:
         return {}
-    info = Path(path).stat()
     key = (str(path), info.st_mtime_ns, info.st_size, slices, stopped)
     if key not in READ:
         READ[key] = read_results(path, slices, stopped)
-    return {comp: {impl: [dict(r) for r in history] for impl, history in impls.items()} for comp, impls in READ[key].items()}
+    return READ[key]
 
 
 def read_results(path: Path, slices: bool, stopped: bool = False) -> Dict[str, Dict[str, List[Row]]]:

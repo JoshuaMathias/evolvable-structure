@@ -14,6 +14,7 @@ WORD = re.compile(r"[A-Za-z][A-Za-z'-]*")
 SOLUTION_NAMES: Dict[str, str] = {}   # {solution id: display name} of the repository being checked (set by ``check``), so a name inside a longer name is read as the longer one
 
 
+@lru_cache(maxsize=4096)
 def phrase(name: str) -> "re.Pattern":
     """A display name as a whole phrase: case-insensitive, any run of spaces, not inside a longer word."""
     return re.compile(r"(?<![\w-])" + r"\s+".join(re.escape(word) for word in name.split()) + r"(?![\w-])", re.IGNORECASE)
@@ -31,11 +32,16 @@ def position(sid: str, row: Dict[str, str], text: str) -> int:
     found = id_pattern(sid).search(text)
     best = found.start() if found else -1
     name = " ".join((row.get("name") or "").split())
-    if name:
+    if name and all(word in folded(text) for word in folded(name).split()):   # blanking out longer names adds no word, so a text without them all can't name it
         hit = phrase(name).search(masked_by_longer_names(sid, name, text))
         if hit and (best < 0 or hit.start() < best):
             best = hit.start()
     return best
+
+
+@lru_cache(maxsize=1024)
+def folded(text: str) -> str:
+    return text.casefold()
 
 
 def masked_by_longer_names(sid: str, name: str, text: str) -> str:
@@ -79,8 +85,7 @@ def reaches(uses: Dict[str, List[str]], start: str, goal: str) -> bool:
 
 def named_in(text: str, every_solution: Dict[str, Dict[str, str]], candidates) -> List[Tuple[int, str]]:
     """(position, id) of each candidate solution that ``text`` names, in the order they appear."""
-    return sorted((position(sid, every_solution[sid], text), sid) for sid in candidates
-                  if position(sid, every_solution[sid], text) >= 0)
+    return sorted((at, sid) for sid in candidates if (at := position(sid, every_solution[sid], text)) >= 0)
 
 
 def clause_subjects(parts: List[str], every_solution: Dict[str, Dict[str, str]], candidates) -> List[str]:

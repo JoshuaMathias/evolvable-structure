@@ -3,9 +3,10 @@ from __future__ import annotations
 
 import ast
 from pathlib import Path
-from typing import Dict, Optional
+from typing import Dict, List, Optional
 
 from esoi.runtime.implementation_selection import variants
+from esoi.structure.intent_registry import kept_facts
 from esoi.structure.intent_registry.config import Config
 
 
@@ -18,12 +19,19 @@ SIMULATED_MODEL = "simulated"   # the model recorded for an arm that declares SI
 
 def declares_constant(path: Path, name: str) -> bool:
     """Whether a module sets ``<name> = True`` at module level (the markers ``PAID`` and ``SIMULATED``)."""
-    try:
-        tree = ast.parse(path.read_text(encoding="utf-8"))
-    except (OSError, SyntaxError, UnicodeDecodeError):
-        return False
-    return any(isinstance(n, ast.Assign) and any(isinstance(t, ast.Name) and t.id == name for t in n.targets)
-               and isinstance(n.value, ast.Constant) and n.value.value is True for n in tree.body)
+    return name in true_constants(path)
+
+
+def true_constants(path: Path) -> List[str]:
+    """The names a module sets to ``True`` at module level, worked out once per content; none when it can't be read or does not parse."""
+    def work_out() -> List[str]:
+        try:
+            tree = ast.parse(path.read_text(encoding="utf-8"))
+        except (OSError, SyntaxError, UnicodeDecodeError):
+            return []
+        return sorted({t.id for n in tree.body if isinstance(n, ast.Assign) and isinstance(n.value, ast.Constant) and n.value.value is True
+                       for t in n.targets if isinstance(t, ast.Name)})
+    return kept_facts.of_file("true constants", path, work_out, [__file__])
 
 
 def declares_paid(path: Path) -> bool:

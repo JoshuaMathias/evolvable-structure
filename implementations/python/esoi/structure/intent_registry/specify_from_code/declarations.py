@@ -17,16 +17,16 @@ from __future__ import annotations
 
 import ast
 import subprocess
-from dataclasses import dataclass, field
+from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-from esoi.structure.intent_registry import artifacts, intents, lost_files
+from esoi.structure.intent_registry import artifacts, intents, kept_facts, lost_files
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.parsed_source import nodes_of, tree_of
 from esoi.structure.intent_registry.specs import TEMPLATE_DATA, fields, load_template
 from esoi.structure.intent_registry.registry import Registry
-from esoi.structure.intent_registry.tables import ids, read_csv, read_header, write_csv
+from esoi.structure.intent_registry.tables import ids, once_per_snapshot, read_csv, read_header, write_csv
 
 DECORATORS = {"solution", "implementation"}
 SKIP_PARTS = {"vendor", "__pycache__", "build", "dist", ".venv"}
@@ -46,6 +46,7 @@ class SolutionDecl:
     entry: str = ""     # the ``entry`` keyword: the method the one-line call runs
     example: object = None   # the ``example`` keyword when it is a literal the call accepts offline (shown in the README)
     has_example: bool = False
+    example_text: str = ""   # the example as the code writes it, which gives the same value again
 
 
 @dataclass
@@ -133,7 +134,7 @@ def solution_decl(sid: str, rel: str, node: ast.AST, call: ast.Call, purpose: st
                         node.name if isinstance(node, ast.ClassDef) else "",
                         string_arg(keywords["kind"]) or "" if "kind" in keywords else "",
                         string_arg(keywords["entry"]) or "" if "entry" in keywords else "",
-                        example, has_example)
+                        example, has_example, ast.unparse(keywords["example"]) if has_example else "")
 
 
 def implementation_decl(sid: str, rel: str, node: ast.AST, call: ast.Call, purpose: str) -> ImplementationDecl:
@@ -181,6 +182,10 @@ def scan_tree(rel: str, tree: Optional[ast.Module], out: Declared) -> None:
 
 def code_files(config: Config) -> List[str]:
     """The Python files of the measured code that lie inside the repository, repository-relative."""
+    return list(once_per_snapshot(("code files", str(config.root), tuple(config.code_paths)), lambda: found_code_files(config)))
+
+
+def found_code_files(config: Config) -> List[str]:
     found: List[str] = []
     for entry in config.code_paths:
         base = (config.root / entry).resolve()
@@ -200,8 +205,22 @@ def scan(config: Config, files: Optional[List[str]] = None) -> Declared:
     for rel in files if files is not None else code_files(config):
         path = config.root / rel
         if path.is_file():
-            scan_tree(rel, tree_of(path), out)
+            found = declared_in(path, rel)
+            out.solutions.update(found.solutions)
+            out.implementations.update(found.implementations)
     return out
+
+
+def declared_in(path: Path, rel: str) -> Declared:
+    """What one file declares, worked out once per content. An example comes back from its source text, because JSON would turn a tuple into a list."""
+    def work_out() -> Dict[str, List[Dict[str, Any]]]:
+        found = Declared()
+        scan_tree(rel, tree_of(path), found)
+        return {"solutions": [{**asdict(d), "example": None} for d in found.solutions.values()],
+                "implementations": [asdict(d) for d in found.implementations.values()]}
+    rows = kept_facts.of_file("declarations", path, work_out, [__file__], rel)
+    return Declared({row["solution_id"]: SolutionDecl(**{**row, "example": ast.literal_eval(row["example_text"]) if row["has_example"] else None}) for row in rows["solutions"]},
+                    {(row["solution_id"], row["name"]): ImplementationDecl(**row) for row in rows["implementations"]})
 
 
 def spec_of(decl: ImplementationDecl, sid: str, spec_rows, declared: Declared):

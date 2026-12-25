@@ -75,7 +75,7 @@ class Context:
     local: Any = field(default_factory=threading.local, repr=False)   # the waivers the running thread's group has used (``recording``)
     shared: Dict[str, Any] = field(default_factory=dict)   # results one rule worked out for the others of this check (``once``)
     chain: str = ""   # the digest of what an entry check reads beyond the project's files, worked out once per check
-    background: Dict[str, Future] = field(default_factory=dict)   # checks started before the rules run, by name (``entry_rules.start_background``)
+    background: Dict[str, Tuple[Any, Future]] = field(default_factory=dict)   # checks started before the rules run, by name (``entry_rules.start_background``)
 
     @property
     def root(self) -> Path:

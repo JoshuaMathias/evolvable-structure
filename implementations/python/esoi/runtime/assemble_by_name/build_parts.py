@@ -7,6 +7,7 @@ import logging
 from dataclasses import replace
 from typing import Any, Dict, Iterator, List, Mapping, Optional, Tuple
 
+from esoi.runtime.assemble_by_name import entry_trace
 from esoi.runtime.assemble_by_name.arm_inspection import builder_of, config_hash, package_version
 from esoi.runtime.assemble_by_name.assembly import Assembly
 from esoi.runtime.assemble_by_name.assembly_config import AssemblyConfig
@@ -49,12 +50,14 @@ def share_entry(obj: Any, name: str, part: Any) -> None:
         except TypeError:
             return method(*args, **kwargs)
         if key in SHARED:
+            entry_trace.again(key)
             raised, held = SHARED[key]
             if raised:
                 raise held
             return held
         try:
-            value = method(*args, **kwargs)
+            with entry_trace.part(key):
+                value = method(*args, **kwargs)
         except Exception as error:
             SHARED[key] = (True, error)
             raise
@@ -127,6 +130,7 @@ def construct(assembler: Any, cfg: AssemblyConfig, sid: str, picked: Any, chain:
     (lazily where declared) and injected, a class or factory called, anything else taken as the instance. The solutions its code calls are
     built first, so an unmet one is refused here. An implementation of a function solution is the part itself: its options and the parts it is
     handed are fixed, and it runs inside the system."""
+    entry_trace.built(sid)
     base, variant_options = variants.split(picked.name)    # a selected variant (arm@option=value) is its base arm with options
     target = assembler.load(sid, base)
     options = {**variant_options, **dict(cfg.options.get(sid, {}))}

@@ -15,6 +15,7 @@ import subprocess
 import sys
 import unicodedata
 from contextlib import contextmanager
+from functools import lru_cache
 from pathlib import Path
 from typing import Callable, Dict, Iterator, List, Mapping, Tuple, TypeVar
 
@@ -270,7 +271,13 @@ def is_command(text: str, pattern: str = DEFAULT_METRIC_COMMAND) -> bool:
 
 def ids(cell: str) -> List[str]:
     """The ``;``-separated entries of a cell, stripped, empties dropped."""
-    return [part.strip() for part in (cell or "").split(SEP) if part.strip()]
+    return list(entries(cell or ""))
+
+
+@lru_cache(maxsize=65536)
+def entries(cell: str) -> Tuple[str, ...]:
+    """The entries of one cell, split once for however many rules ask."""
+    return tuple(part.strip() for part in cell.split(SEP) if part.strip())
 
 
 def glob_source(pattern: str) -> str:
@@ -288,6 +295,7 @@ def glob_source(pattern: str) -> str:
     return out
 
 
+@lru_cache(maxsize=4096)
 def glob_re(pattern: str) -> "re.Pattern[str]":
     """``*`` stays inside a path segment, ``**`` crosses segments, ``?`` is one character."""
     return re.compile(glob_source(pattern) + r"\Z")
@@ -306,6 +314,11 @@ def repo_files(root: Path) -> List[str]:
         if path.is_file() and not (set(rel.parts) & SKIP_DIRS):
             found.append(rel.as_posix())
     return sorted(found)
+
+
+def matching_files(files: List[str], pattern: str) -> List[str]:
+    """The files a path glob matches, in the order given; worked out once in a snapshot for one list of files (held with the answer, so its identity stands for it)."""
+    return once_per_snapshot(("files of a glob", id(files), pattern), lambda: (files, [f for f in files if glob_re(pattern).match(f)]))[1]
 
 
 UNWRITTEN = re.compile(r"^\s*unconfirmed(?:, from the call)?:\s*(?:for [\w .']+? to confirm\.?\s*)?", re.I)

@@ -10,7 +10,7 @@ from typing import Dict, List, Optional, Set, Tuple
 
 from esoi.structure.intent_registry import artifacts
 from esoi.structure.intent_registry.config import Config, STALENESS_RULES
-from esoi.structure.intent_registry.tables import glob_source, ids as cells
+from esoi.structure.intent_registry.tables import glob_source, ids as cells, once_per_snapshot
 
 
 RULES = STALENESS_RULES
@@ -50,6 +50,11 @@ SIGNED_FILES = ("components.csv", "implementations.csv", "solutions.csv", "metri
 
 
 def signature(config: Config) -> tuple:
+    """``signature_now``, asked once per snapshot, in which no specification changes."""
+    return once_per_snapshot(("specification signature", str(getattr(config, "root", ""))), lambda: signature_now(config))
+
+
+def signature_now(config: Config) -> tuple:
     """Each specification file the index reads, with its modification time and size. Asked many times per command, so it stats plain path strings
     (one ``os.stat`` per file, no ``Path`` objects) and a file that is not there is one failed stat."""
     found = []
@@ -81,9 +86,11 @@ def data_patterns(config: Config) -> List[Tuple[re.Pattern, str]]:
 
 def data_of(config: Config, path: str) -> List[str]:
     """The components that list a data file kept outside the measured code for one of their solutions; empty for a page, a test and any other file."""
-    if not path.strip() or inside_measured(config, path) or path.endswith(".md"):
-        return []
-    return [cid for pattern, cid in data_patterns(config) if pattern.match(path)]
+    def listed_by() -> List[str]:
+        if not path.strip() or inside_measured(config, path) or path.endswith(".md"):
+            return []
+        return [cid for pattern, cid in data_patterns(config) if pattern.match(path)]
+    return once_per_snapshot(("data of", str(config.root), path), listed_by)   # every arm asks about the same changed files
 
 
 def index_of(config: Config) -> Index:
