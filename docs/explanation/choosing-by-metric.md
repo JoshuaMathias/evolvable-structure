@@ -68,7 +68,7 @@ the question a scientist would:
 
 1. **Look only at the cases where the two arms differ.** A case both handle the same way says nothing about which is better.
 2. **Is the split of those cases one that a fair coin would rarely give?** For pass or fail per case this is the exact paired McNemar test. For a
-   metric that is a score per case (the balanced score), it is the exact sign test on the paired scores. The test is two-sided: the arm that leads
+   metric that is a score per case (the balanced score), it is the exact sign test on the paired scores: when the scorer gives every case a `score` between 0 and 1, those are what is compared. The test is two-sided: the arm that leads
    is read from the same data, so the p-value allows for a lead either way (4 cases to 0 gives p=0.125, not 0.0625). With several rivals,
    Holm's correction raises the p-values so that looking at many rivals does not manufacture a significant lead. Looking again at another
    sample size of the same cases also costs: the significance level, 0.05 by default, is shared among the looks, and p must be below

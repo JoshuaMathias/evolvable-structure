@@ -104,6 +104,16 @@ def disagreements(per_case: Optional[List[Row]], own: Row, rival: Row) -> Option
     return (ahead, behind, len(a), "exact McNemar test" if most < 2 else f"exact sign test on each case's pass rate over {most} runs")
 
 
+def scores_unused(per_case: Optional[List[Row]], own: Row, rival: Row) -> str:
+    """What is said beside a test of pass or fail when the cases have graded scores that differ, and nobody said that those decide; blank otherwise."""
+    a, b = (None, None) if has_balanced(own, rival) else (case_numbers(per_case, own), case_numbers(per_case, rival))
+    differ = sum(abs(a[c] - b[c]) > 1e-9 for c in a) if same_cases(a, b) else 0
+    if not differ:
+        return ""
+    return (f"; their scores differ on {differ} of {len(a)} cases, and only pass or fail decides: to decide by the scores, set `weights = {{ accuracy = 1 }}` under "
+            f"[balance.{own['component']}] in esoi.toml and record both again")
+
+
 def has_balanced(own: Row, rival: Row) -> bool:
     """Whether either row carries a balanced score."""
     return bool(str(own.get("balanced") or rival.get("balanced") or "").strip())
@@ -149,6 +159,7 @@ class PairTest:
     test: str
     counted: str
     paired: bool
+    unused: str = ""     # graded scores that differ and decide nothing (``scores_unused``)
 
     def shows(self, toward: int) -> bool:
         """Whether the test shows the rival (1) or the selected arm (-1) better: the cases must favour that arm, not only differ."""
@@ -223,7 +234,7 @@ def exact_test_of(per_case: Optional[List[Row]], own: Row, rival: Row, policy: P
         most = max(runs_of(own), runs_of(rival))
         newest = f", counting the newest of up to {most} runs of a case" if most > 1 and "runs" not in test else ""
         return PairTest(two, policy.alpha, (ahead > behind) - (ahead < behind), ahead + behind, shared, test.replace("exact", "two-sided exact"),
-                        f"{ahead + behind} of {shared} cases disagree{newest}", True)
+                        f"{ahead + behind} of {shared} cases disagree{newest}{scores_unused(per_case, own, rival)}", True, scores_unused(per_case, own, rival))
     agg = aggregate_counts(own, rival) if not policy.holdout else None
     if agg is None:
         return None
@@ -278,7 +289,7 @@ def tested_decision(own: Row, rival: Row, selected: str, policy: Policy, found: 
         return Decision(name, "incumbent", "significance", f"{selected} is better than {name} ({figures}; {tested})", *args, significant=True)
     if mine > theirs:
         return Decision(name, "incumbent", "significance", f"{selected} leads {name} ({figures}; best guess, not yet significant, {tested})", *args)
-    return Decision(name, "tie", "significance", f"{name} is exactly equal to {selected} on the metric ({figures}), so {selected} stays", *args)
+    return Decision(name, "tie", "significance", f"{name} is exactly equal to {selected} on the metric ({figures}), so {selected} stays{found.unused}", *args)
 
 
 def challengers(rows: Rows, selected: str, eval_dir: Optional[Path] = None,

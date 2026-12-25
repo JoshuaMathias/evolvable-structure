@@ -1380,6 +1380,15 @@ def run_cli(config, argument: str = "", as_json: bool = False, all_solutions: bo
                                f". Propose the {singular} one-liners from them: whoever applies it (an AI or the owner) {'drafts them all at once with' if singular == 'solution' else 'writes each with'} `{act['command'].removesuffix(' --apply')}` "
                                f"({'it finds what already does each' if singular == 'solution' else 'a dry run; add --apply to write'}), and the owner keeps, cuts or rewords them. Reading the paragraphs for meaning is a judgement for a model or the owner."
                                + (f" This intent has a flow that converges many suggestions to the set to keep: `esoi run-flow {subject.intent_id} --apply` (each judgment waits for a person, or goes to the model arm ESOI_ASK_MODEL)." if any(i.intent_id == subject.intent_id and flow_file(i.folder) for i in __import__("esoi.structure.intent_registry.intents", fromlist=["x"]).discover(config)) else ""))
+    if not result.get("error"):      # a day that has come speaks before anything else, and what comes next is said after it
+        from esoi.understanding.solution_consideration import look_again
+        asked = json.dumps(result.get("act") or {}, ensure_ascii=False)
+        row = subject if kind == "solution" else subject[0] if kind == "milestone" else {}
+        due = [one for one in look_again.within(look_again.passed(config, loaded, with_experiments=False), [subject.intent_id] if argument and kind == "intent" else None, row.get("solution_id", "")) if one.day not in asked]
+        if due:
+            result["look_again"] = [{"id": one.ident, "day": one.day, "text": one.text, "commands": list(one.answer)} for one in due]
+            if not as_json and show is None:      # at a terminal the screen shows them (``answer_in_place``)
+                say("\n".join(look_again.lines(due)) + "\n")
     if comes_first:
         result["comes_first"] = comes_first
     if said_before:

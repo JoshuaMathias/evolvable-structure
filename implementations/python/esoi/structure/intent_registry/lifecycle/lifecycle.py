@@ -74,6 +74,8 @@ def stamp() -> str:
 def record(config: Config, intent_id: str, claim: str, by: str, kind: str = "lesson", through: str = "") -> None:
     from esoi.understanding.solution_consideration import knowledge
     knowledge.add(config, {"claim": f"{claim} @ {stamp()}", "kind": kind, "source": f"person:{by}, {today()}{through}", "solution_ids": [intent_id], "perspective": by})
+    if kind == "override":
+        knowledge.close_replaced(config)
 
 
 def absences(config: Config, intent_id: str) -> Dict[str, Dict[str, str]]:
@@ -217,7 +219,7 @@ def retire(config: Config, ident: str, why: str, into: str = "", by: str = "pers
     owner_intent = holder_intent(config, found) or (ident if found.kind == "intent" else None)
     scope = (into if into and found.kind == "solution" else None) or owner_intent
     if scope:
-        record(config, scope, f"{'merged' if into else 'retired'} {found.kind} {ident}" + (f" into {into}" if into else "") + f": {why.strip()}", by)
+        record(config, scope, f"{'merged' if into else 'retired'} {found.kind} {ident}" + (f" into {into}" if into else "") + f": {why.strip()}", by, through=", written down by an AI agent" if agent_variable() and by not in ("person", "ai") else "")
         lines.append(f"  Recorded why on {scope}")
     return lines, None
 
@@ -338,6 +340,45 @@ def override_selection(config: Config, solution: str, implementation: str, why: 
 def same_way(one: str, other: str) -> bool:
     from esoi.optimization.leaderboard.selected_implementation import same
     return same(one, other)
+
+
+def rule_out(config: Config, solution: str, said: List[str], why: str, by: str = "person", apply: bool = False, instead: str = "") -> Tuple[List[str], Optional[str]]:
+    """Keep that a way was ruled out, and why, each of ``said`` as ``WHAT: WHY`` (or ``WHAT``, with the reason in ``why``). It is an implementation that is retired: the one that is recorded, else one
+    that is added in those words. So ``esoi find`` and the pages say it, and nothing chooses it. ``instead`` is the way chosen in the same command."""
+    from esoi.structure.intent_registry import admit
+    if refused := not_a_person(by):
+        return [], f"ruling something out is a person's: {refused}"
+    found = rowedit.locate(config, solution)
+    if found is None or found.kind != "solution":
+        return [], f"{solution!r} is not a solution here"
+    if refused := not_theirs(config, holder_intent(config, found), by):
+        return [], refused
+    wanted = [(what.strip(), reason.strip() or why.strip()) for what, _, reason in (one.partition(": ") for one in said)]
+    if unsaid := [what for what, reason in wanted if not what or not reason]:
+        return [], f"say why {unsaid[0] or 'it'} was ruled out: --ruled-out \"WHAT: WHY\""
+    lines: List[str] = []
+    for what, reason in wanted:
+        loaded = registry.load(config)
+        key = admit.alternative_key(loaded, solution, what)
+        row = next((i for i in loaded.implementations if i.get("implementation_id") == f"{solution}:{key}"), None) if key else None
+        if instead and same_way(key or admit.slug(what), admit.alternative_key(loaded, solution, instead) or instead):
+            return lines, f"{what} is the way chosen in the same command, so it can't be ruled out"
+        if row is not None and is_archived(row):
+            lines.append(f"{what} is ruled out already ({row['archived']})")
+            continue
+        if row is not None and way_in_use(config, rowedit.locate(config, row["implementation_id"])) and not (instead and not apply):
+            return lines, f"{what} is the way in use for {solution}. Choose another in the same command: `esoi override {solution} --implementation NAME --why TEXT --ruled-out \"{what}: WHY\" --apply`"
+        if apply:
+            if row is None:
+                admit.admit(config, loaded, solution, what, what)
+                key = admit.slug(what)
+            _, error = retire(config, f"{solution}:{key}", reason, by=by, apply=True)
+            if error:
+                return lines, error
+        lines.append(f"{'Ruled out' if apply else 'Would rule out (add --apply to write)'} for {solution}: {what}, because: {reason}")
+    if apply:
+        lines.append("  `esoi find` and esoi/README.md say so from now on" + (" (the page after `esoi check --write-docs`)" if config.has_code else ""))
+    return lines, None
 
 
 def lift_override(config: Config, solution: str, why: str, by: str = "person", apply: bool = False, agreed_by: str = "") -> Tuple[List[str], Optional[str]]:

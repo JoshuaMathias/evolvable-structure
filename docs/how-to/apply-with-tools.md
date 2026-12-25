@@ -103,6 +103,25 @@ The example is a top intent (a folder with an `intent.csv`) holding a single top
    with a reason. Waivers can only shrink: the check reports one that no longer applies.
 6. Add your own rules as a plugin when a mistake has happened twice.
 
+## When a case is more than right or wrong
+
+A forecast that is off by 2 mm is better than one that is off by 8, and "passed" doesn't show it. Give each case a score between 0 and 1, where 1 is best, in the `score.py` of the component:
+
+```python
+def score_case(fn, case):
+    error = abs(fn(case["kind"], case["args"]) - case["expect"])          # in mm
+    return {"ok": error <= 10, "score": max(0, 1 - error / 10)}           # exact is 1, and 10 mm or more is 0
+```
+
+`score` is how well it did, and `ok` is whether it is acceptable at all. Then say in `esoi.toml` that the scores decide:
+
+```toml
+[balance.forecast_the_depth]
+weights = { accuracy = 1 }
+```
+
+`esoi run forecast_the_depth --impl NAME --record` records the average score, and `esoi leaderboard` compares the implementations case by case on it ([how sure that is](../explanation/choosing-by-metric.md)). To let cost and time count too, give them a weight and a budget ([one number](write-a-cascade-that-stays-one-number.md)).
+
 ## When to run what
 
 Run a metric when what it teaches is worth its cost: run the part you changed while you work, and measure for a decision when a
@@ -183,7 +202,7 @@ tells you whether they are stale; a new field appears as a missing column in you
 | `esoi specs group A B --under PARENT [--apply]`, `esoi new implementation SOLUTION NAME [--apply]`, `esoi run COMPONENT [--fallback]` | Move up to three intents under a parent; write an implementation stub and its specification row; `esoi run` without `--impl` refuses when the selected implementation is only a stub, and `--fallback` runs the declared one |
 | `esoi components set ID role\|path "TEXT" [--apply]` | Say what a component is for (a role is the owner's to say) or create one with a path; `esoi retrofit` writes the component rows |
 | `esoi new solution ID ["WHAT IT IS FOR"] [--apply]`, `esoi knowledge add ... [--apply]` | Both are dry runs until `--apply`; knowledge added with `--solution ID` is listed on that solution's page |
-| `esoi find TEXT [--json]` | Finds a solution by words; on a poor match prints the create route |
+| `esoi find TEXT [--json]` | Finds a solution by words, with what is decided about it and what was ruled out; on a poor match prints the create route |
 | `esoi next --prompt TEXT` | With text that is not "I don't know", returns an `interpret-request` act: find, learn, new-intention, whole-life, each with its exact command. The words are saved, and `esoi next` goes on from them |
 | `esoi interpret`, `esoi learn`, `esoi feedback`, `esoi labels`, `esoi import`, `esoi retrofit` | Offer the open acts for a free-text answer, explain a topic once (six specification types, then the principles), record feedback as a review, review a metric's case labels, import a document (text, Markdown or .docx) as knowledge, every word kept, and write component rows for an existing project |
 | `esoi select <solution>` | Shows which implementation runs and which layer of the cascade chose it |

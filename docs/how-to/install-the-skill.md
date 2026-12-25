@@ -6,6 +6,14 @@ It needs no repository checkout, no Python and no knowledge of any other project
 
 **What it costs.** Your agent reads more and writes more down. In [our study of long work](../../research/carrying-an-instruction/report.md) a session with ESOI cost about 60% more money and took 22% more time.
 
+**The part that costs almost nothing** needs no skill. A project's `esoi/README.md` begins with what is decided already, why, and what was ruled out. To have every new session read it first, add this line to the project's own `CLAUDE.md` or `AGENTS.md`:
+
+```
+Before you plan or change anything, read "Already decided" in esoi/README.md, and don't start on what was ruled out.
+```
+
+To keep a decision there, with what was ruled out: `esoi override SOLUTION --implementation NAME --why "WHY" --ruled-out "SQLite: it needs a server" --by NAME --apply`.
+
 ## 1. Claude Code plugin marketplace
 
 ```

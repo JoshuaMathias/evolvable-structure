@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from pathlib import Path
 from typing import List, Optional
-from esoi.understanding.readable_specs import diagram, readme_adopted, readme_applied, readme_definitions, readme_intent_fields, readme_links, readme_solution_block as solution_block, readme_top_implementations, readme_trail
+from esoi.understanding.readable_specs import already_decided, diagram, readme_adopted, readme_applied, readme_definitions, readme_intent_fields, readme_links, readme_solution_block as solution_block, readme_top_implementations, readme_trail
 from esoi.structure.intent_registry import authorship, one_liner
 from esoi.structure.intent_registry.intents import Intent
 from esoi.structure.intent_registry.registry import Registry
@@ -69,7 +69,7 @@ def code_view(registry: Registry, intent: Intent, view: Optional[View] = None) -
         params = [f"{i.name}={i.name}" for i in got["parameters"] or []] if got["parameters"] is not None else ["..."]
         call = f"{r.get('solution_id', '').replace('-', '_')}({', '.join(ins + params)})"
         lines.append(f"{', '.join(outs)} = {call}" if outs else call)
-    lines += applied_lines(registry, intent, view)
+    lines = list(dict.fromkeys(lines + applied_lines(registry, intent, view)))   # a solution the intent both holds and applies is one call
     return ["## Code view", "", "Each solution as a function call: inputs by position, parameters by name, outputs on the left.", "", "```python"] + lines + ["```", ""] if lines else []
 
 
@@ -250,7 +250,7 @@ def render_full(registry: Registry, intent: Intent, view: View) -> str:
     lines = heading(intent, view)
     if not intent.is_top:
         lines += [f"This sub-intent {arising(intent)} of its parent intent `{intent.parent}`.", ""]
-    lines += readme_intent_fields.lines(view, intent)
+    lines += readme_intent_fields.lines(view, intent) + already_decided.page_section(view, registry, intent)
     if intent.row.get("solution_coherence", "").strip():
         lines += ["## How the solutions fit together", "", one_line(intent.row["solution_coherence"]), ""]
     lines += running_experiments(view, intent) + readme_adopted.lines(view, registry, intent)
@@ -280,7 +280,7 @@ def render_glance(registry: Registry, intent: Intent, view: View) -> str:
     lines = heading(intent, view)
     if not intent.is_top:
         lines += [arises(view, intent), ""]
-    lines += readme_intent_fields.lines(view, intent)
+    lines += readme_intent_fields.lines(view, intent) + already_decided.page_section(view, registry, intent)
     if intent.row.get("solution_coherence", "").strip():
         lines += ["## How the solutions fit together", "", one_line(intent.row["solution_coherence"]), ""]
     lines += readme_definitions.lines(view, intent.folder, intent.intent_id)

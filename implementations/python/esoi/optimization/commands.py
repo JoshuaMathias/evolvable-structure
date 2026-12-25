@@ -121,12 +121,20 @@ def explain_selection(config, args: argparse.Namespace) -> int:
                 for line in noted_standing.report(config, args.solution, loaded, reasons=True):
                     print(line)
                 return 0
+    if not args.name and not selection_cascade.names(args.solution, environ):      # chosen by its results, and no code declares it: that is an answer, and what would make it callable comes after it
+        from esoi.optimization.leaderboard.selected_implementation import selected_implementation
+        found = selected_implementation(config, args.solution)
+        if found and found["id"]:
+            say_selection_line(config, args.solution)
+            if "declare it" in found["note"]:
+                print(f"  To make it run by name: `@implementation(\"{args.solution}\", \"{found['id']}\")` above its function, then `esoi specs sync`")
+            return 0
     try:
         picked = selection_cascade.choose(args.solution, args.name, environ)
-    except selection_registry.SelectionError:
+    except selection_registry.SelectionError as exc:
         if config.selection_table:
             Selector.from_config(config).chosen_name(args.solution, args.name)   # says "no selection table entry ..."
-        if not args.name:
+        if not args.name and "unknown implementation" not in str(exc):      # that one is answered where it is caught, with the same line
             say_selection_line(config, args.solution)
         raise
     from esoi.optimization.leaderboard import selection_line

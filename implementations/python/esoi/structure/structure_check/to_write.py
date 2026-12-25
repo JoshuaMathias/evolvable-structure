@@ -55,4 +55,4 @@ def next_words(config: Config) -> List[str]:
         return [f"{SHOWN_THERE[act['kind']]}: `esoi next`"]
     said: List[str] = []
     next_milestone.run_cli(config, say=said.append, brief=True)
-    return said[:-1]   # without the line about what comes after
+    return [line for line in said[:-1] if "the day set to look again" not in line]   # without the line about what comes after, and the days `esoi check` says itself

@@ -323,14 +323,18 @@ def run_cli(config: Config, strict: bool, write: bool, say: Callable[[str], None
     from esoi.optimization.leaderboard.noted_standing import harms_in_use
     from esoi.optimization.leaderboard.noted_by_hand import changed_since_commit
     harms, changed = harms_in_use(config), changed_since_commit(config)
+    from esoi.understanding.solution_consideration import look_again
+    passed = [one for one in look_again.passed(config, with_experiments=not config.has_code) if not any(one.ident in line for line in bad)]   # in a project with code the notes at the end name the experiments
     if as_json:
         import json
-        say(json.dumps({"harms_in_use": [h.text for h in harms], "notes_changed": changed, "problems": bad, "to_write": waiting, "pages_to_write": pages, "advisory": advisory, "fixes": fixes_json(bad + waiting + pages + advisory), "ok": not bad}, indent=1, ensure_ascii=False))
+        say(json.dumps({"harms_in_use": [h.text for h in harms], "notes_changed": changed, "look_again": [{"id": one.ident, "day": one.day, "text": one.text, "commands": list(one.answer)} for one in passed], "problems": bad, "to_write": waiting, "pages_to_write": pages, "advisory": advisory, "fixes": fixes_json(bad + waiting + pages + advisory), "ok": not bad}, indent=1, ensure_ascii=False))
         return 1 if bad else 0
     for harm in harms:   # what hurt someone comes before anything about the specifications
         say(harm.text)
         say(f"  Stop it: {harm.stop}")
         say(f"  Keep it: {harm.keep}")
+    for line in look_again.lines(passed):
+        say(line)
     if changed:   # git is the audit trail of what people note, so a line that changed is named; whether that was right is theirs to say
         say(f"Results noted by hand that changed since they were last committed: {len(changed)}. If that was meant, commit them with the reason; if not, `git diff {config.results}` shows the lines")
         for text in changed:

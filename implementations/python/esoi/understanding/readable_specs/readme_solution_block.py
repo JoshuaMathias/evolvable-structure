@@ -14,7 +14,7 @@ from esoi.structure.intent_registry.registry import Registry
 from esoi.structure.intent_registry.specs import is_archived
 from esoi.structure.intent_registry.tables import ids
 from esoi.structure.library_adoption import inheritance
-from esoi.understanding.readable_specs import readme_links, readme_top_implementations
+from esoi.understanding.readable_specs import already_decided, readme_links, readme_top_implementations
 from esoi.understanding.readable_specs.readme_view import View, by_people, entry_call, impl_label, impl_row, one_line, recorded_call
 
 NO_FORMULA = "No formula is written yet"
@@ -36,6 +36,8 @@ def implementation_line(registry: Registry, view: View, folder: Path, solution: 
     row, label = impl_row(registry, sid, picked), "Way in use" if by_people(view) else "Selected implementation"
     if is_archived(row):
         label += " (retired: choose another)"
+    if not picked and (settled := already_decided.of_view(view, registry).get(sid)) and settled.what:   # an answer in words is the decision: nothing is left to select
+        return f"- **Decided:** {one_line(already_decided.because(settled.what, settled.why))}"
     if row is None:
         return f"- **{label}:** {impl_label(registry, sid, picked) if picked or not by_people(view) else 'None chosen yet'}{who_chose(solution)}"
     return f"- **{label}:** {readme_links.entry(view, folder, row, 'implementation_id')}{who_chose(solution)}"
@@ -196,7 +198,7 @@ def block(registry: Registry, view: View, folder: Path, solution: Dict[str, str]
     lines += connection_lines(registry, view, folder, solution)
     if not by_people(view) or recorded_call(solution):
         lines.append(f"- **Entry call:** {entry_call(view, view.config.package if view.config else '', sid, solution)}")
-    if not by_people(view) or solution.get("selected") or solution.get(inheritance.BEST) or any(r.get("solution_id") == sid for r in registry.implementations):
+    if not by_people(view) or solution.get("selected") or sid in already_decided.of_view(view, registry) or solution.get(inheritance.BEST) or any(r.get("solution_id") == sid for r in registry.implementations):
         lines.append(implementation_line(registry, view, folder, solution))
     lines += ways_lines(registry, view, folder, solution)
     lines += chosen_differently(view, sid)

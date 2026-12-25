@@ -199,12 +199,12 @@ def totals(own: Dict[str, Any], own_cost: Any, parts: List[Part], passed: float,
                 builds_on=";".join(column("identity")))
 
 
-def blend(own: Dict[str, Any], own_cost: Any, parts: List[Part], foundations: List[Foundation], table: Optional[Dict[str, Any]]) -> Dict[str, Any]:
+def blend(own: Dict[str, Any], own_cost: Any, parts: List[Part], foundations: List[Foundation], table: Optional[Dict[str, Any]], credit: Optional[float] = None) -> Dict[str, Any]:
     """The composed summary fields: parts and the consumer's own cases weighted by share (shares renormalised over the parts present), then
-    folded by the consumer's ``[balance.<component>]``. ``own`` is the consumer's own run summary (``cases``, ``passed``, ``seconds`` ...)."""
+    folded by the consumer's ``[balance.<component>]``. ``own`` is the consumer's own run summary (``cases``, ``passed``, ``seconds`` ...), and ``credit`` the sum of its graded scores."""
     shares = part_shares(own, parts, foundations)
     cases = own["cases"] + sum(p.cases for p in parts)
-    accuracy = weighted_per_case(shares, own["cases"], own["passed"], parts, lambda p: p.passed)
+    accuracy = weighted_per_case(shares, own["cases"], own["passed"] if credit is None else credit, parts, lambda p: p.passed)
     unknown = (own["cases"] and own_cost == "") or any(p.cost == "" for p in parts)
     cost_pc = None if unknown else weighted_per_case(shares, own["cases"], float(own_cost or 0), parts, lambda p: float(p.cost))
     seconds_pc = weighted_per_case(shares, own["cases"], own["seconds"], parts, lambda p: p.seconds)

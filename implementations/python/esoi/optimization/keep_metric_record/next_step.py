@@ -16,6 +16,7 @@ from esoi.terminal_text import amount, sentence
 from esoi.structure.intent_registry.who_writes import who_writes
 from esoi.structure.library_adoption import exact_fields as fields
 from esoi.structure.library_adoption import options
+from esoi.optimization.keep_metric_record import in_danger, where_this_is
 from esoi.structure.library_adoption import screen
 from esoi.structure.library_adoption.screen import Piece
 
@@ -147,6 +148,8 @@ def prompt_step(act: Dict[str, Any], begun: bool) -> Step:
     if act["kind"] == "entry-routed":   # nothing came to mind: begin with the whole
         return Step("That is fine. What are the main areas of your life, such as health, work and family?",
                     'esoi intent design "MY LIFE" --vision "HOW IT IS WHEN IT GOES WELL" --areas "Health;Work;Family" --apply', "one area to begin with")
+    if danger := in_danger.signs(said):      # what they wrote last told of danger: how they are now comes before any name for it
+        return Step(in_danger.afterwards(danger, who_writes() == "ai", where_this_is.country()), f'esoi next --prompt "{ANSWER}"', "")
     chosen = next((c for c in act.get("choices", []) if c["id"] == act.get("chosen")), None)
     if chosen and chosen["id"] != "new-intention" and (begun or act.get("holder", {}).get("type") == "ai"):
         return Step(f'You said: "{said}". The closest to it: {chosen["name"]}.', chosen["command"], "")
