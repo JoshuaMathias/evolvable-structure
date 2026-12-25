@@ -17,10 +17,10 @@ If your AI can read this repository, add: "Follow docs/how-to/help-someone-see-w
 ## By hand
 
 1. **Say what it is all for**, in one sentence. If two of the things serve different purposes, say which purpose matters more this month. That is yours to decide, or the person's you do it for.
-2. **List everything, one line each.** Beside each write four things: what it does for that purpose, what else waits on it, what happens if it is a month late, and how long it takes.
+2. **List everything, one line each.** Beside each write five things: what it does for that purpose, what else waits on it, what it waits for itself and until when (material, an answer, money), what happens if it is a month late, and how long it takes. Add up the time and compare it with the time there is. When it doesn't fit, more has to go in step 3, or a date has to move, and those concerned hear it now.
 3. **Cross out** what does little for the purpose, also when somebody would miss it. Wanting less is a good reason too.
 4. **Anything with a date that costs you your home, power, food, health, a child's safety or your right to be somewhere goes first**, today, also when it is only a phone call.
-5. **Then pick the one that most of the others wait on.** If none does, pick what gets worst when it is late. If that is even too, pick the shortest.
+5. **Then pick the one that most of the others wait on, among those that can begin.** For one that waits itself, the thing to do is to ask for what it waits for, with a date. If none does, pick what gets worst when it is late. If that is even too, pick the shortest.
 6. **Cut it down to something you can start today.** Often it is a question to somebody.
 7. **Tell those who wait** when you will look at theirs, and tell the others no, today and kindly: "Thank you for asking me. I can't do this one, and I would rather say it now than late."
 8. **Write down when you will look again**, and what would make you change the order. Put the one thing where you will trip over it, and set an alarm on your phone now with those words as its text. Paper doesn't remind anybody.
@@ -44,7 +44,7 @@ For: *fewer patients wait longer than they should.* The analyst and the head of 
 | Surgery: cancelled operations | Much | Nothing | Goes on as now | 5 days |
 | Everyone: which visits table is right | Nothing by itself | **All three** | All three may be wrong | 1 day |
 
-First comes the table nobody asked for loudest, because the other three rest on it. Then emergency, surgery, finance. Finance hears today that theirs comes in February, in time for the budget. The list hangs where all four can see it, with the
+First comes the table nobody asked for loudest, because the other three rest on it. Then emergency, surgery, finance. None of the four waits for anything from outside, and together they take 16 days, which is well before the budget in March. Finance hears today that theirs comes in February. The list hangs where all four can see it, with the
 reasons, and the head of operations is the one who can change the order. The analyst looks again when the emergency report is out, or when somebody's date changes.
 
 ## Example: eight questions and one thesis
