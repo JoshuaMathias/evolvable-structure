@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Dict, Mapping, Tuple
 
-from esoi.structure.intent_registry import artifacts
+from esoi.structure.intent_registry import artifacts, intents, tables
 from esoi.optimization.leaderboard.interface import lock_evidence_specs_evidence
 from esoi.runtime.assemble_by_name import hierarchy
 from esoi.structure.intent_registry.interface import AssemblyError
@@ -62,6 +62,14 @@ def read_specs(root: Path) -> Packaged:
         raise AssemblyError(f"specifications folder {root} has no esoi.toml; it is never looked for in a parent folder")
     try:
         cfg = config_module.load(file)
+    except Exception as error:
+        raise AssemblyError(f"the specifications in {root} cannot be loaded ({type(error).__name__}: {error})") from error
+    with intents.session(), tables.snapshot():      # it only reads the project, and every solution's verdict asks much the same of it
+        return read_from(root, cfg)
+
+
+def read_from(root: Path, cfg: Any) -> Packaged:
+    try:
         loaded = registry_module.load(cfg)
         defaults = {r["solution_id"]: selection_registry.key(name) for r in loaded.every_solution()
                     if r.get("solution_id") and (name := default_name(r, loaded.implementations))}

@@ -72,3 +72,14 @@ def test_a_call_that_holds_an_object_always_runs_since_only_its_address_names_it
 def test_a_solution_that_changes_something_is_never_answered_from_a_kept_output(tmp_path, monkeypatch):
     call, runs = acting(tmp_path, monkeypatch, "write-with-plain-options", keep="never")
     assert call({"url": "u"})["status"] == "applied" and call({"url": "u"})["status"] == "already there" and len(runs) == 2
+
+
+def test_a_run_finds_the_specification_folders_once_however_many_solutions_it_judges(monkeypatch):
+    from pathlib import Path
+
+    from esoi.runtime.assemble_by_name import packaged_specs
+    from esoi.structure.intent_registry import intents
+    found, located = [], intents.located
+    monkeypatch.setattr(intents, "located", lambda config: found.append(1) or located(config))
+    packaged_specs.read_specs(Path(__file__).resolve().parents[3])
+    assert len(found) == 1, f"the folders were searched {len(found)} times; each search reads the whole tree"
