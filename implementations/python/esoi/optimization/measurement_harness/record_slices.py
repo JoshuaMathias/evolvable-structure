@@ -25,15 +25,15 @@ def cost_weights(rows: List[Dict[str, Any]]) -> List[float]:
 
 def case_balanced_scores(config: Config, component: str, summary: Dict[str, Any], rows: List[Dict[str, Any]]) -> List[float]:
     """The balanced score of each case of a run (``balance.case_scores``): the run's cost shared out by tokens (by model calls, else
-    equally, when no tokens were counted). Empty when the component sets no balance or the price is unknown, as for the run's own
-    balanced score."""
+    equally, when no tokens were counted). Where the scorer grades every case, a case's graded score is its accuracy, as in the run's own balanced score. Empty when the component
+    sets no balance or a price that counts is unknown, as for the run's own."""
     cost = run_cost(config, summary, summary.get("model"))
     table = config.balance.get(component)
-    if table is None or cost == "" or cost is None or not rows:
+    if table is None or not rows or (cost in ("", None) and balance.weights_of(table)["cost"]):
         return []
     weights = cost_weights(rows)
-    share = [float(cost) * w / sum(weights) for w in weights]
-    return balance.case_scores([bool(r["ok"]) for r in rows], share, [float(r["seconds"]) for r in rows], table)
+    share = [float(cost or 0) * w / sum(weights) for w in weights]
+    return balance.case_scores(balance.grades(rows) or [1.0 if r["ok"] else 0.0 for r in rows], share, [float(r["seconds"]) for r in rows], table)
 
 
 def record_slices(config: Config, component: str, circs: List[Circumstance], summary: Dict[str, Any],
@@ -43,7 +43,7 @@ def record_slices(config: Config, component: str, circs: List[Circumstance], sum
     the leaderboard's paired test needs each case's outcome; a component with no circumstances gets no derived rows). A slice costs no model call: it is a sum over the cases the run already scored."""
     key = dict(component=component, impl=summary["impl"], cases_sha=cases_digest(component, config.evaluation),
                circumstances_sha=digest(circs) if circs else "", sample=summary["sample"])
-    scores = case_balanced_scores(config, component, summary, rows)
+    scores = case_balanced_scores(config, component, summary, rows) or ([] if component in config.balance else balance.grades(rows))      # with no balance they decide nothing, and the leaderboard says so
     write_per_case(config, [dict(key, case_id=str(c["id"]), heldout="yes" if c.get("heldout") else "", ok="1" if r["ok"] else "0",
                                  calls=r["calls"], tokens_in=r["tokens_in"], tokens_out=r["tokens_out"], seconds=r["seconds"],
                                  circumstances=";".join(case_circumstances(circs, c)),
@@ -93,6 +93,7 @@ def slice_row(config: Config, component: str, scored: Scored, cid: str, found: L
     for stale_key in ("balanced", "accuracy", "cost_per_case", "seconds_per_case") + gate_cases.COLUMNS:
         piece.pop(stale_key, None)
     piece.update(gate_cases.fields([cases[i] for i in found], [cases[i] for i in found], part))   # a slice fails a gate case it holds
-    piece.update(balance.balanced(piece["passed"], piece["cases"], run_cost(config, piece, piece["model"]), piece["seconds"],
+    credit = balance.graded_credit(part)
+    piece.update(balance.balanced(piece["passed"] if credit is None else credit, piece["cases"], run_cost(config, piece, piece["model"]), piece["seconds"],
                                   config.balance.get(component)))
     return piece

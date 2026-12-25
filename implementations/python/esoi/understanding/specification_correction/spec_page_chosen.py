@@ -14,7 +14,7 @@ so the staleness check covers it. Standard library only.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Dict, List, Optional
 
@@ -23,6 +23,7 @@ from esoi.optimization.leaderboard.arm_selection import implementation_of_arm
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.registry import Registry, first_arm, harness_arms
 from esoi.structure.library_adoption import inheritance
+from esoi.understanding.readable_specs import already_decided
 from esoi.understanding.specification_correction import spec_page as rp
 
 
@@ -46,6 +47,8 @@ class Chosen:
     status: str = ""              # "" (plain), "kept" (the chosen one is a kept incumbent) or "challenger" (leader names a challenger)
     parent: str = ""              # the solution the chosen implementation is inherited from, when it is
     inherited: str = ""           # what else the solution takes from the one it specializes, in words
+    decided: str = ""             # what a person decided where no way is selected: an answer they are sure of
+    settled: List[str] = field(default_factory=list)   # what was ruled out, and what must not happen (``already_decided``)
 
     def shown(self, index: rp.Index, folder: Path, key: str) -> str:
         """An implementation as a link to its section by its name, or its key in code marks when the page index does not hold it."""
@@ -67,6 +70,8 @@ class Chosen:
         else:
             sufficient = f" at {self.tier}, the tier stated as sufficient for switching," if self.tier else ""
             note = f" The metric's leader{sufficient} is {self.shown(index, folder, self.leader)}."
+        if not self.chosen and self.decided:
+            return f"> {self.decided}." + note
         if not self.chosen:
             return "> No implementation is selected yet." + note
         return f"> Chosen now: {self.shown(index, folder, self.chosen)} ({self.why})." + note
@@ -130,6 +135,9 @@ def chosen_lines(config: Config, registry: Registry, index: rp.Index, pages: Lis
                               by_metric if by_metric != selected else "")
         else:
             out[sid] = Chosen(folder_of[sid], sid, by_metric, leads)
+    for sid, one in already_decided.decisions(config, registry).items():
+        if sid in out:
+            out[sid].decided, out[sid].settled = one.chosen if one.what else "", one.lines()[bool(one.what) + bool(one.in_use):]
     for row in registry.every_solution():
         held = out.get(row.get("solution_id", ""))
         if held is None or not row.get("specializes"):

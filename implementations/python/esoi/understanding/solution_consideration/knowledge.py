@@ -42,11 +42,11 @@ EVENT_KINDS = ("away", "review", "reviewed", "override", "archived")
 LEGACY_PREFIX = {"AWAY ": "away", "REVIEWED ": "reviewed", "REVIEW ": "review"}   # claims written before the kinds existed: still read as the events they are
 
 
-def archived_ids(config) -> dict:
+def archived_ids(config, items=None) -> dict:
     """``{specification id: "date: reason"}`` of the specifications retired by a knowledge item of kind ``archived`` (the claim is `ID: DATE: REASON`). Retiring writes this, not a column: a column on a
     specification file is a field of the template, which only its owner writes."""
     found = {}
-    for item in all_items(config):
+    for item in all_items(config) if items is None else items:
         kind, body = event_of(item)
         if kind == "archived":
             ident, _, rest = body.partition(": ")
@@ -65,6 +65,38 @@ def event_of(item) -> tuple:
         if body.startswith(prefix):
             return legacy, body[len(prefix):]
     return kind, body
+
+
+CHOICE = re.compile(r"owner (?P<what>override on|lifted the override on|differs on) (?P<sid>[^\s:]+):")
+
+
+def replaced(held: Sequence[Mapping[str, str]]) -> Dict[str, str]:
+    """``{knowledge id: the id of what replaced it}`` of the records of an owner's choice (``esoi override``) that hold no longer: each choice for a solution, and each lifting of one, replaces what was
+    recorded for it before. A co-owner's other choice is replaced by their own next one. So a choice that was withdrawn or corrected never reads as current."""
+    last: Dict[Tuple[str, str], str] = {}
+    out: Dict[str, str] = {}
+    for row in sorted(held, key=lambda r: str(r.get("claim", "")).rpartition(" @ ")[2]):
+        kind, body = event_of(row)
+        found = CHOICE.match(body) if kind == "override" else None
+        ident = (row.get("knowledge_id") or "").strip()
+        if not found or not ident or (row.get("status") or "active").strip().lower() != "active":
+            continue
+        differs = found["what"] == "differs on"
+        key = (found["sid"], str(row.get("perspective", "")).strip().casefold() if differs else "")
+        for old in [k for k in last if k == key or (not differs and found["what"].startswith("lifted") and k[0] == key[0])]:
+            out[last.pop(old)] = ident
+        last[key] = ident
+    return out
+
+
+def close_replaced(config) -> None:
+    """Write in ``knowledge.csv`` which records of a choice hold no longer, and what replaced each, so that the file itself reads right."""
+    later = replaced(rows(config))
+    for folder in {r["folder"] for r in rows(config) if r.get("knowledge_id") in later} if later else ():
+        held = [investigations.renamed(r) for r in read_csv(Path(folder) / FILE)]
+        write_csv(Path(folder) / FILE, COLUMNS, [{**r, "status": "superseded", "status_by": later[r["knowledge_id"]]} if r.get("knowledge_id") in later else r for r in held])
+
+
 STATUSES = ("active", "superseded", "contradicted", "expired")
 SOURCE_WEIGHT = {"person": 4.0, "result": 3.5, "mistake": 3.0, "evidence": 2.0, "other": 1.0, "field": 0.5}
 GRADE_WEIGHT = {"A": 3.0, "B": 2.5, "C": 2.0, "D": 1.0}
@@ -156,7 +188,9 @@ def all_items(config, registry=None, on: Optional[datetime.date] = None) -> List
     from esoi.structure.intent_registry import registry as registry_module
     loaded = registry or registry_module.load(config)
     on = on or today()
-    found = [item_of(r, on) for r in rows(config)]
+    held = rows(config)
+    later = replaced(held)
+    found = [item_of({**r, "status": "superseded", "status_by": later[r["knowledge_id"]]} if r.get("knowledge_id") in later else r, on) for r in held]
     for solution in loaded.every_solution():
         found += [item_of(r, on) for r in field_items(solution)]
     return found

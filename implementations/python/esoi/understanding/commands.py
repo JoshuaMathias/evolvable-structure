@@ -35,6 +35,8 @@ def run_init(config, args: argparse.Namespace) -> int:
         init_bare(target, args.force, package=args.package if args.package.isidentifier() else python_name(args.package) if args.package else "")
         print(f"Started an ESOI project in {root}: esoi.toml and the folder esoi/, with nothing to describe yet.\n\n"
               f"Next, answer one question at a time:\n{go_there}  esoi next\n\n"
+              "Do AI sessions work here too? Add this line to CLAUDE.md or AGENTS.md, so that each one sees what is decided:\n"
+              "  Before you plan or change anything, read \"Already decided\" in esoi/README.md, and don't start on what was ruled out.\n\n"
               "To see a working example, in a folder of its own:\n  esoi init --example ../esoi-example")
         return 0
     init(target, args.package, args.force)
@@ -338,9 +340,9 @@ def route_by_act(text: str, found: list):
     return found, hits
 
 
-def with_vocabulary(config, entries: list) -> list:
+def with_vocabulary(config, entries: list, decided: dict) -> list:
     """Each solution entry with ``vocab``: the words of its description, usage notes, inputs, outputs and effects and of its implementations' descriptions (where the commands it carries are written), so a
-    request in the words of how it is used finds it. The same rule for every solution; nothing is written per request."""
+    request in the words of how it is used finds it, and what was decided about it (``decided``). The same rule for every solution; nothing is written per request."""
     from esoi.structure.intent_registry import registry as registry_module
     loaded = registry_module.load(config)
     impls: dict = {}
@@ -355,6 +357,7 @@ def with_vocabulary(config, entries: list) -> list:
             continue
         acts = " ".join(a.replace("-", " ") for a, sid in ACT_ALIASES.items() if sid == e["id"])   # the acts `esoi next` returns that this solution carries out
         vocab = " ".join([str(row.get(k, "")) for k in ("description", "usage_notes", "inputs", "outputs", "effects", "measures_of_success")] + impls.get(e["id"], []) + [acts])
+        vocab += "".join(" " + line for line in decided[e["id"]].lines()) if e["id"] in decided else ""   # a job that was ruled out finds the decision about it
         out.append(dict(e, vocab=vocab, command_bearing="esoi " in vocab))
     return out
 
@@ -369,7 +372,11 @@ def run_find_unguarded(config, args: argparse.Namespace) -> int:
     from esoi.understanding.solution_consideration.knowledge import archived_ids
     retired = archived_ids(config)
     index = dict(index, entries=[e for e in index["entries"] if e["id"] not in retired])   # a retired specification is not offered as a candidate
-    index = dict(index, entries=with_vocabulary(config, index["entries"]))
+    from esoi.structure.intent_registry import registry as registry_module
+    from esoi.understanding.readable_specs import already_decided
+    loaded = registry_module.load(config)
+    decided = already_decided.decisions(config, loaded)
+    index = dict(index, entries=with_vocabulary(config, index["entries"], decided))
     adopted = True
     try:
         finder = find_applicable.adopted()
@@ -394,20 +401,33 @@ def run_find_unguarded(config, args: argparse.Namespace) -> int:
     poor = not found or (max(c["likelihood"] for c in found) < POOR_MATCH and not clear)   # a poor match is not an answer: the way to create one is named beside the candidates
     nothing["new_solution_dry_run"] = f'esoi new solution SOLUTION_ID'
     nothing["new_intention_dry_run"] = f'esoi intent add NAME --vision "{args.text}"'
+    said = already_decided.settled_for(args.text, [c["id"] for c in found], decided, config, loaded)
+    settled = bool(said.ruled_out or said.noted or said.decided and not poor)
+    found = [dict(c, decided=said.by_candidate[c["id"]]) if c["id"] in said.by_candidate else c for c in found]
     if args.json:
-        print(json.dumps({"finder": "adopted" if adopted else "lexical", "candidates": found, "act": nothing if poor else None, "otherwise": nothing, "poor_match": poor, "life_design": life_route if life else None}, indent=1))
+        print(json.dumps({"finder": "adopted" if adopted else "lexical", "candidates": found, "act": nothing if poor and not settled else None, "ruled_out": said.ruled_out, "noted": said.noted, "otherwise": nothing, "poor_match": poor, "life_design": life_route if life else None}, indent=1))
         return 0
     print(f"Candidates for {args.text!r}, found by {how}:")
     for c in found:
         print(f"  {c['likelihood']:.2f}  {c['id']}: {by_id[c['id']].get('title', '')}" + (f"  (handled by the act `{c['act']}`: `esoi next INTENT_OR_SOLUTION_ID` returns it" + (f"; the command: `{ACT_COMMANDS[c['act']]}`" if c["act"] in ACT_COMMANDS else " with its exact command") + ")" if c.get("act") else ""))
+        for line in c.get("decided", ()):
+            print(f"        {line}")
     if not found:
         print("  None")
+    if settled:
+        if said.ruled_out:
+            print("\n".join(["This was ruled out already:", *(f"  {line}" for line in said.ruled_out), "Don't start on it. If something has changed, ask whoever decided; they change it with `esoi override`."]))
+        if said.noted:
+            print("\n".join(["Already noted about this. Read it before you start:", *(f"  {line}" for line in said.noted)]))
+        if not said.ruled_out and not said.noted:
+            print("This is decided already, so there is nothing to create or to choose. To change it, whoever decided uses `esoi override`.")
+        return 0
     if found and not poor:
         print(f"To use one instead of writing it again: `esoi apply SOLUTION_ID --to {nothing['command'].split()[3]}` shows its question and its parameters")
     if life:
         print(f"This is about a life, its areas or its balance: that is Life Design (Specify an integrated self). Run: `{life_route}`")
     if poor:
-        print(("" if not found else f"The best match is below {POOR_MATCH:.2f}, so it is probably not what you want. ") + sentence(nothing["text"]).rstrip(". ") +
+        print(("" if not found else "If what is decided above covers it, there is nothing to create. If not: " if said.by_candidate else f"The best match is below {POOR_MATCH:.2f}, so it is probably not what you want. ") + sentence(nothing["text"]).rstrip(". ") +
               f". Or: a new solution with code, `{nothing['new_solution_dry_run']}` (a dry run; add --apply), or a new intention, `{nothing['new_intention_dry_run']}` (a dry run; add --apply). "
               "Which fits is for you or a model to choose; ESOI reads no words.")
     return 0
@@ -557,7 +577,7 @@ knowledge | | Knowledge specifications: one row per piece of knowledge, linked t
     action | nargs=? default=list choices=list,add,migrate,cards | What to do (default: list)
     --solution | default= | For list: only this solution's; add: the solution it is known about, whose page then lists it; cards: the solution whose cards to export
     --intent | default= | For add: attach the item to an intent instead (what exists already for a project under way, before any solution exists); list: only this intent's
-    --claim | default= | For add: what is known, in one sentence
+    --claim | default= | For add: what is known, in one sentence. A way that was ruled out goes with `esoi override SOLUTION --ruled-out "WHAT: WHY"`
     --kind | default= | For add: a chosen assumption, a best guess (the default), evidence, a theory, a perspective or a lesson
     --source | default= | For add: where it comes from, so another person can check it, written result:<component>/<arm>@<date>, url:<address> grade <A-D>, person:<who>, <date>: "<words>", or mistake:<id>
     --perspective | default= | For add: from whose perspective it holds (optional)

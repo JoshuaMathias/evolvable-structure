@@ -19,7 +19,7 @@ from itertools import combinations
 from typing import Any, Callable, Dict, List, Optional, Set, Tuple
 
 from esoi.terminal_text import amount
-from esoi.optimization.leaderboard import asked_before_a_number, cascade_stages
+from esoi.optimization.leaderboard import asked_before_a_number, cascade_stages, limits_in_words
 from esoi.optimization.leaderboard.noted_by_hand import (NUMBER, ONLY_THERE, SHARES, Row, Try, answers, bare, component_of, changed_since, counts_in_words, direction_in_words, figure, percent, plain, plainly_pass_or_fail, read_result,
                                                          said_otherwise, says_how_it_went, stands_for, tries, visions_of, was_said, words_of)
 from esoi.optimization.leaderboard.stats import highest_share
@@ -340,6 +340,7 @@ class Comparison:
     there: Dict[str, List[Try]] = field(default_factory=dict)   # lines crossed that rule an alternative out only where it happened
     never: str = ""                # what must not happen to anyone, as a person answered it
     retired: Set[str] = field(default_factory=set)   # shown with what was noted, and no choice any more
+    unchecked: List[str] = field(default_factory=list)   # a limit that stands only in words, and the command that has it checked (`limits_in_words`)
 
     @property
     def main(self) -> Standing:
@@ -360,7 +361,7 @@ class Comparison:
             out += one.places(self.crossed, self.there, one.verdict.ahead if one.verdict else "")
         for one in self.standings:
             out += self.table(one, selected, reasons)
-        return out + self.how_sure() + ([f"  Note: {CAUTION}"] if reasons and self.ahead and len(self.main.held) > 1 else [])
+        return out + self.how_sure() + self.unchecked + ([f"  Note: {CAUTION}"] if reasons and self.ahead and len(self.main.held) > 1 else [])
 
     @property
     def unknown_prevention(self) -> str:
@@ -523,7 +524,7 @@ def comparison(config: Any, solution_id: str, loaded: Any = None) -> Optional[Co
     reasons = person_reasons(standings, crossed, short, verdict)
     reasons[len(crossed):len(crossed)] = [f"{impl} is ruled out at {', '.join(sorted({t.condition for t in found}))} ({'; '.join(t.crossed.removesuffix(ONLY_THERE) for t in found)}), so it can't be the one way for every place"
                                           for impl, found in sorted(there.items()) if impl not in crossed]
-    return Comparison(solution_id, standings, crossed, short, verdict, reasons, there, never, retired)
+    return Comparison(solution_id, standings, crossed, short, verdict, reasons, there, never, retired, limits_in_words.unchecked(config, loaded, solution_id, main))
 
 
 @dataclass(frozen=True)

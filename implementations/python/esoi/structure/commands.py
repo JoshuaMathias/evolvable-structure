@@ -197,7 +197,13 @@ def run_override(config, args: argparse.Namespace) -> int:
     from esoi.structure.intent_registry.lifecycle import lifecycle
     if args.lift:
         return print_lines(*lifecycle.lift_override(config, args.solution, args.why, args.by, args.apply, args.agreed_by))
-    return print_lines(*lifecycle.override_selection(config, args.solution, args.implementation, args.why, args.by, args.apply, args.agreed_by))
+    if args.implementation or not args.ruled_out:
+        if args.ruled_out and (error := lifecycle.rule_out(config, args.solution, args.ruled_out, "", args.by, False, args.implementation)[1]):   # nothing is written when half of it can't be
+            return print_lines([], error)
+        code = print_lines(*lifecycle.override_selection(config, args.solution, args.implementation, args.why, args.by, args.apply, args.agreed_by))
+        if code or not args.ruled_out:
+            return code
+    return print_lines(*lifecycle.rule_out(config, args.solution, args.ruled_out, "" if args.implementation else args.why, args.by, args.apply, args.implementation))
 
 
 def new_flow_function(config, found, args: argparse.Namespace) -> int:
@@ -976,6 +982,7 @@ retire | | Retire a specification (archived, with a reason), or merge it into an
 override | | The owner chooses an implementation the metric did not select, with why recorded; it holds until a person lifts it, and later results only propose a switch (a dry run without --apply)
     solution | |
     --implementation | default= | The implementation the owner chooses
+    --ruled-out | action=append default=[] metavar=WHAT:WHY | What was ruled out and why, such as "SQLite: it needs a server" (repeatable; with or without --implementation). Every page and `esoi find` then say so
     --lift | action=store_true | End the override that holds, so that the results decide again
     --why | default= | Why (needed with --apply, and recorded)
     --by | default=person-or-ai | The name of the person who decides: an owner of the intent, or a stand-in the owner let choose (`esoi away --may-choose`); an AI agent that runs the command has to name them, and is never recorded as a person

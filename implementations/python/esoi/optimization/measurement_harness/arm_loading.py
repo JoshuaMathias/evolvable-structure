@@ -87,10 +87,33 @@ def check_parameters(fn: Callable, params: Dict[str, Any], name: str) -> Callabl
     return fn
 
 
+def arm_files(config: Config, component: str) -> List[str]:
+    """The implementations with a file in the component's ``impls``."""
+    folder = config.evaluation / component / "impls"
+    return sorted(m.name for m in pkgutil.iter_modules([str(folder)])) if folder.is_dir() else []
+
+
+def spelled(config: Config, component: str, impl: str) -> str:
+    """The implementation as it is known here, however it was typed: ``as-now`` for a file ``as_now.py``, and the other way round. What several names or none could mean is left as it is.
+    The code of the project is read only for a name that no file has."""
+    from esoi.optimization.leaderboard.selected_implementation import same
+    if ":" in impl:
+        return impl
+    name, at, rest = impl.partition("@")
+    for known in (arm_files, declared_targets):
+        names = list(known(config, component))
+        alike = [name] if name in names else [one for one in names if same(one, name)]
+        if alike:
+            return alike[0] + at + rest if len(alike) == 1 else impl
+    return impl
+
+
 def without_a_metric(config: Config, component: str) -> str:
     """What to do when the component stands for a solution that no metric measures yet, so that no implementation of it can be found; empty otherwise."""
     from esoi.structure.intent_registry import registry
     from esoi.structure.intent_registry.registry import harness_arms
+    if (config.evaluation / component / "impls").is_dir():      # there is something that measures it: only the name is wrong
+        return ""
     rows = registry.load(config).every_solution()
     if any(component in [c for c, _ in harness_arms(config, r.get("metric_command", ""))] for r in rows):
         return ""
@@ -117,10 +140,7 @@ def load_impl(spec: str, component: str, config: Optional[Config] = None) -> Cal
         declared = declared_build(config, component, spec) if config is not None else None
         if declared is not None:
             return declared
-        try:
-            known = sorted(m.name for m in pkgutil.iter_modules(importlib.import_module(f"{component}.impls").__path__))
-        except ModuleNotFoundError:
-            known = []
+        known = arm_files(config, component) if config is not None else []
         if config is not None:
             known += sorted(name for name in declared_targets(config, component) if name not in known)
         if config is not None and (missing := without_a_metric(config, component)):

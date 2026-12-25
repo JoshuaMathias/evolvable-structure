@@ -81,12 +81,14 @@ esoi new solution find-buyers "Find people who buy bread" --apply
 esoi new implementation find-buyers "Ask ten customers" --apply
 esoi new implementation find-buyers "Tuesday market" --apply
 esoi new metric find-buyers "Share of people asked who buy" --apply
-esoi attest find-buyers "Tuesday market" --result 8/10 --reason "eight of ten who stopped bought"
-esoi attest find-buyers "Ask ten customers" --result 30% --reason "three said yes"
+esoi attest find-buyers "Tuesday market" --result 8/10 --each-separate --reason "eight of ten who stopped bought"
+esoi attest find-buyers "Ask ten customers" --result 3/10 --each-separate --reason "three of ten said yes"
 esoi select --promote find-buyers
 ```
 
-The last one says which way is ahead and how sure that is. One try of each says little, and however clear the numbers are, it only suggests: it shows both with your notes, and you decide. When something happened that must not, add `--crossed "WHAT"` to the result: that way is then never chosen by its number. When something only happened meanwhile, and the way didn't cause it, say `--happened "WHAT"` instead: it is kept beside the result. When less is better, say `--lower-is-better`. To choose yourself, say why, and it holds until you change it: `esoi override find-buyers --implementation "Ask ten customers" --why "felt better" --apply`. An AI that runs this for you has to add `--by` with the name of the person who decided.
+The last one says which way is ahead and how sure that is. `--each-separate` says that the ten are ten people, who answered each for themselves, so they count as ten. Leave it out when one event gave the number, such as 8 of 10 points on one evening: then it is one try, and one try of each says little. However clear the numbers are, it only suggests: it shows both with your notes, and you decide. When something happened that must not, add `--crossed "WHAT"` to the result: that way is then never chosen by its number. When something only happened meanwhile, and the way didn't cause it, say `--happened "WHAT"` instead: it is kept beside the result. When less is better, say `--lower-is-better`. To choose yourself, say why, and it holds until you change it: `esoi override find-buyers --implementation "Ask ten customers" --why "felt better" --apply`. Add `--ruled-out "Flyers: nobody read them"` to keep what you decided against, so nobody proposes it again. An AI that runs this for you has to add `--by` with the name of the person who decided.
+
+To be reminded of the day you look again, write it into the reason of your choice (`--why "it is free. Look again on 25 January 2027"`) or give it when `esoi next` asks how often you can try. From that day on, `esoi next` and `esoi check` begin with it until you answer.
 
 ### When you can't measure within the hour
 
@@ -98,7 +100,7 @@ Most things outside software can't be run ten times. Then a case is one real eve
 
 **One long relationship**, between two people or two countries, has no second case. Keep both ways going, write down each turn and what followed, and don't name a winner.
 
-**Neither may be enough.** Besides which way is better, write the amount below which neither counts: what a month or an hour has to bring, your own time included.
+**Neither may be enough.** Besides which way is better, write the amount below which neither counts: what a month or an hour has to bring, your own time included. The program compares numbers and no sentences: where such an amount stands only in words, `esoi select --promote` quotes it as not checked yet, with the command that gives it as a number.
 
 Ask also who gains if the number rises, and how they could raise it without the result. If that is easy, let someone else keep a second sign.
 Three events are a hint and not a proof, so write down how sure you are.
