@@ -29,7 +29,7 @@ $ esoi apply measure-daily-streak --to sleep-well --set "done_definition=in bed 
 
 ## The whole list of an intent
 
-From what somebody said, `esoi answer` does all of this in one call, together with the name, the problem, the ideal, how to tell that it works and the ways to do it ([the flow](../explanation/how-a-solution-is-applied-from-start-to-finish.md#from-what-somebody-says-to-somebody-doing-it)). For a list of solutions alone:
+From what somebody said, `esoi answer` does all of this in one call, together with the name, the problem, the ideal, how to tell that it works and the ways to do it ([the flow](../explanation/how-a-solution-is-applied-from-start-to-finish.md#from-what-somebody-says-to-somebody-doing-it)). For a list of solutions alone: Several things they could do are options there: they choose one before anything is asked about it. A list drafted with `esoi apply` is shown as a whole instead.
 
 This is how Brainstorm specifications (`brainstorm-specifications`) is carried out for solutions: what exists is applied, and only the rest is new. An intent's solutions are drafted at once, one line each in the owner's words. The line is the answer to the application question of the solution it applies, so the same solution can serve several lines.
 
@@ -64,6 +64,7 @@ The one-liner of an applied solution is the first line or sentence of its answer
 | `version_policy` | `latest`, or `pinned:<version>`. Empty means `latest`; use `pinned` for a solution another person shared outside a library |
 | `implementation_id` | Empty: selection picks the best implementation for the context |
 | `parameters` | JSON: the value of each interface item, `{"pace": "weekly", "abilities": {"from": "abilities"}}`; `{"from": name}` passes down a parameter of the solution that contains the intent |
+| `state` | `option` for a line that could be done and was not chosen, so nobody is asked about it; empty otherwise. `esoi answer` writes it |
 | `sources`, `by`, `certainty`, `application_answer` | The per-use answer, shaped like an ESOI application's use record: where each value came from (`stated`, `known`, `default`, `inferred`), who gave it (`person` or `ai draft`), how sure the person is, where they said it (a level of the named scale `certainty`; none for a draft the person has not seen), and the answer in their words |
 | `operator` | Who carries out this use, as `name (type)`; only when the intent says it itself. Otherwise the solution's own `operator` holds |
 | `serves_problem_ids`, `serves_ideal_ids` | Which of the intent's own problems and ideals this use serves |

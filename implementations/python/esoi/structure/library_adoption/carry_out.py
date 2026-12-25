@@ -11,8 +11,10 @@ from esoi.optimization.leaderboard import noted_by_hand, tiers
 from esoi.structure.intent_registry import operators
 from esoi.structure.intent_registry.who_writes import who_writes
 from esoi.structure.library_adoption import answers_in_project as answers
+from esoi.structure.library_adoption import choose_screen
 from esoi.structure.library_adoption import confirm_screen
 from esoi.structure.library_adoption import exact_fields as fields
+from esoi.structure.library_adoption import options
 from esoi.structure.library_adoption.screen import Piece, as_data as screen_data, plain, table
 from esoi.structure.library_adoption.apply_in_project import LEVELS, YOURS, Project, answer_command
 from esoi.structure.library_adoption.apply_to_intent import ANSWER, Application
@@ -23,19 +25,31 @@ OWNER = {"type": "human", "name": "the intent's owner"}
 
 def of_intent(config: Any, loaded: Any, intent_id: str, person: str = "", use_now: bool = True) -> Optional[Dict[str, Any]]:
     """The act of an intent that applies solutions: what its owner is shown and asked, then what is carried out (unless ``use_now`` is false). None when it applies none, or nothing of it waits."""
+    project, record = Project(config, loaded), answers.Record(config, person)
+    if intent_id not in project.intents:
+        return None
+    if (act := choose_screen.of_intent(project, intent_id, record, person)) is not None:      # what to do is chosen before anything is asked about it
+        return stepped(act)
     if shown := answers.next_act(config, loaded, intent_id, person):
-        return shown
+        shown = choose_screen.for_somebody_else(project, intent_id, person, shown)
+        return stepped(shown if not shown["question"] else choose_screen.with_mention(project, intent_id, record, shown))
     if not any(r.get("intent_id") == intent_id for r in loaded.applied):
         return None
-    project = Project(config, loaded)
-    return asked(project, intent_id, person) or (look_back(project, intent_id, person) or carry_out_act(config, loaded, intent_id, person) if use_now else None)
+    act = asked(project, intent_id, person) or (look_back(project, intent_id, person) or carry_out_act(config, loaded, intent_id, person) if use_now else None)
+    return stepped(choose_screen.with_mention(project, intent_id, record, act))
+
+
+def stepped(act: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+    """The act with the step it belongs to, of the seven (``options.STEPS``)."""
+    step = options.STEPS[options.STEP_OF[act["kind"]]] if act else None
+    return {**act, "step": {"number": step.number, "name": step.name}} if act and step else act
 
 
 def asked(project: Project, intent_id: str, person: str = "") -> Optional[Dict[str, Any]]:
     """What the first line that isn't settled still needs, asked in the words of its solution's question."""
     record = answers.Record(project.config, person)
-    going = {str(a.row["applied_id"]) for a in answers.ready(project, intent_id, record)}
-    found = [a for a in answers.readable(project, intent_id) if a.waits_for == ANSWER and a.row["applied_id"] not in going]
+    going = {str(a.row["applied_id"]) for a in answers.ready(project, intent_id, record)} | options.held_back(project, intent_id, record)
+    found = [a for a in answers.lines_of(project, intent_id) if a.waits_for == ANSWER and a.row["applied_id"] not in going]
     if not found:
         return None
     one = found[0]
@@ -86,8 +100,11 @@ def learned(project: Project, one: Application) -> List[str]:
 def in_order(project: Project, solution_id: str, applied_id: str, ways: Sequence[Tuple[str, str]], record: answers.Record, all_seen: bool = False) -> List[Tuple[str, str, str]]:
     """``(key, words, how it went last)`` of each way the owner has not still to see, the one to use now first: one that worked, then one nobody tried, then those that failed, the longest ago first."""
     went = {t.impl: (n, "worked" if noted_by_hand.went_well(t) else "didn't work") for n, t in enumerate(noted_by_hand.tries(project.config, solution_id))}
-    found = [(k, w, went[k][1] if k in went else "") for k, w in ways if all_seen or record.of(applied_id, f"way {k}").get("seen", True)]
-    return sorted(found, key=lambda f: ({"worked": 0, "": 1}.get(f[2], 2), went[f[0]][0] if f[2] == "didn't work" else 0))
+    kept = next((k for k in record.choosing.all.values() if applied_id in k.get("lines", [])), {})
+    away, order = kept.get("ways", {}), kept.get("ways_order", {}).get(applied_id, [])      # what was set aside, and how the ways compared
+    found = [(k, w, went[k][1] if k in went else "") for k, w in ways if (all_seen or record.of(applied_id, f"way {k}").get("seen", True)) and f"{applied_id}:{k}" not in away]
+    place = lambda k: order.index(f"{applied_id}:{k}") if f"{applied_id}:{k}" in order else len(order)      # noqa: E731
+    return sorted(found, key=lambda f: ({"worked": 0, "": 1}.get(f[2], 2), went[f[0]][0] if f[2] == "didn't work" else place(f[0])))
 
 
 def values_to_say(one: Application) -> List[Tuple[str, str]]:
@@ -126,7 +143,7 @@ LABELS = {"Who does it": "Who does it", "Applies": "Solution it applies", "To do
 WHO = {"wait": "{who}. Only they can do it, so wait for them", "run": "{who}. It does this by itself, so nobody needs to be asked", "anyone": "{who}"}
 
 
-def screen_of(found: Dict[str, Any]) -> List[Piece]:
+def screen_of(found: Dict[str, Any], others: int = 0) -> List[Piece]:
     """The line as it is handed over: what to do, who does it, and everything about it, each behind a label and with the field it comes from; then how to say how it went."""
     items = {i["label"]: i for i in found["items"]}
     first, tells = ("To do", "Who does it", "Applies"), items.get("How to tell")
@@ -136,7 +153,9 @@ def screen_of(found: Dict[str, Any]) -> List[Piece]:
         rows.append(Piece("answer" if i["label"] == "To do" else "row", text, f"[Result of {fields.shown(i['result_of']).strip('[]')}]" if "result_of" in i else fields.shown(i["field"]), fields.capital(LABELS.get(i["label"], i["label"]))))
         rows += [Piece("row", fields.capital(w), label="Didn't work before") for w in i.get("before", [])]
     out = [Piece("heading", f"TO {'TRY OUT' if 'Certainty' in items else 'DO'} {'NEXT TIME' if 'Last time' in items else 'NOW'}"), *table(rows), Piece("heading", "AFTERWARDS, SAY HOW IT WENT")]
-    return out + (table([Piece("row", fields.capital(tells["value"]), fields.shown(tells["field"]), "How to tell that it works")]) if tells else [])
+    after = [Piece("row", fields.capital(tells["value"]), fields.shown(tells["field"]), "How to tell that it works")] if tells else []
+    after += [Piece("row", f"Say so and why: {'another option is' if others == 1 else f'{others} other options are'} kept", label="If it was the wrong choice")] if others else []
+    return out + table(after)
 
 
 def elsewhere(config: Any, project: Project, intent_id: str, person: str) -> List[Piece]:
@@ -158,7 +177,8 @@ def carry_out_act(config: Any, loaded: Any, intent_id: str, person: str = "") ->
     first, rest = uses[0], uses[1:]
     ideas = [u for u in rest if any(i["label"] == "Certainty" for i in u["items"])]
     also = [Piece("row", fields.capital(u["line"]), fields.shown(u["items"][2]["field"]), "" if n else label) for label, found in (("Ready to be done", [u for u in rest if u not in ideas]), ("Ready to be tried out", ideas)) for n, u in enumerate(found)] + elsewhere(config, project, intent_id, person)
-    pieces = screen_of(first) + ([Piece("heading", "ALSO WAITING"), *table(also)] if also else [])
+    others = [o for o in record.choosing.options(project, intent_id, record) if o.ident not in record.choosing.chosen(project, intent_id) and not o.before] if record.choosing.known(intent_id, project) else []
+    pieces = screen_of(first, len(others)) + ([Piece("heading", "ALSO WAITING"), *table(also)] if also else [])
     question = "\n".join(plain(pieces))
     if who_writes() == "ai":
         command = f'esoi answer {intent_id} --went {first["applied_as"]}{":" + first["ways"][0]["id"] if len(first["ways"]) > 1 else ""}=pass --said "WHAT HAPPENED" --apply'
@@ -188,12 +208,20 @@ def look_back(project: Project, intent_id: str, person: str = "") -> Optional[Di
               Piece("heading", "WHAT SHOULD CHANGE?"), *table([*(Piece("row", f"Now: {fields.capital(i['value'])}", fields.shown(i["field"]), f"Another value for {i['label']}?") for i in values),
                                                                Piece("row", f"Now: {fields.capital(answers.filled(one, way))}" if way else "Nothing yet", fields.shown(open_now[0]["also_fills"][0]), "Another way to do it?"),
                                                                Piece("row", f"Now: {'; '.join(fields.capital(k) for k in known)}" if (known := learned(project, one)) else "Nothing yet", fields.shown(open_now[1]["field"]), "Something to know next time?")])]
+    kept = record.choosing.known(intent_id, project)
+    others = [o for o in record.choosing.options(project, intent_id, record) if o.ident != last["id"] and not o.before] if kept else []
+    here = "" if len(project.intents) == 1 else f" {intent_id}"
+    if kept:
+        pieces += [Piece("heading", "WAS IT THE RIGHT CHOICE?"), *table([Piece("row", "Do it again with a change from above", label="Yes"),
+                                                                         Piece("row", f"{'What else could be done is looked for' if not others else 'The other option comes back' if len(others) == 1 else f'The other {len(others)} options come back'}", label="No")])]
     if who_writes() == "ai":
         pieces.append(Piece("note", "Work it out from what happened. What its owner chose stays until they say otherwise: a suggestion to change it is shown to them.", group=True))
         command = f"esoi answer {intent_id} --from FILE --apply"
     else:
-        command = f'esoi answer{"" if len(project.intents) == 1 else " " + intent_id} --learned "{YOURS}" --apply'
+        command = f'esoi answer{here} --learned "{YOURS}" --apply'
+        pieces += [Piece("command", f'esoi answer{here} --wrong "WHY" --apply', label="The wrong choice:", column=19, group=True), Piece("command", command, label="Learned:", column=19)] if kept else []
     question = "\n".join(plain(pieces))
-    return {"kind": "look-back", "intent": intent_id, "applied_id": last["id"], "question": question, "screen": screen_data(pieces), "command": command, "holder": {"type": "", "name": ""}, "after": "doing it again with the change", "items": [*items, *values, *open_now],
-            "choices": [{"id": "learned", "label": "Something to know next time", "command": f'esoi answer {intent_id} --learned {last["id"]}="WHAT YOU LEARNED" --apply'},
+    return {"kind": "look-back", "intent": intent_id, "applied_id": last["id"], "question": question, "screen": screen_data(pieces), "command": command, "holder": {"type": "", "name": ""}, "after": "doing it again with the change", "items": [*items, *values, *open_now], "asks": ["Did it work?", "Was it the right choice?"], "other_options": [o.ident for o in others],
+            "choices": [*([{"id": "wrong-choice", "label": "It was the wrong choice", "command": f'esoi answer {intent_id} --wrong "WHY" --said "THEIR WORDS" --apply'}] if kept else []),
+                        {"id": "learned", "label": "Something to know next time", "command": f'esoi answer {intent_id} --learned {last["id"]}="WHAT YOU LEARNED" --apply'},
                         *({"id": f"value-{i['field']['part']}", "label": f"Another value for {i['label']}", "command": f'esoi apply {last["id"]} --to {intent_id} --set {i["field"]["part"]}="{YOURS}" --by person --apply'} for i in values)], "text": f"{question} `{command}`"}

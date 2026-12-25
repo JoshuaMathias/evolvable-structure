@@ -12,6 +12,7 @@ import json
 import re
 import sys
 from dataclasses import replace
+from functools import cached_property
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 
@@ -20,6 +21,7 @@ from esoi.structure.intent_registry.tables import id_of
 from esoi.structure.library_adoption import apply_to_intent as applying
 from esoi.structure.library_adoption import exact_fields as fields
 from esoi.structure.library_adoption import take_answers as taking
+from esoi.structure.library_adoption import take_choice
 from esoi.structure.library_adoption.applied import OPERATOR
 from esoi.structure.library_adoption.screen import Piece, as_data as screen_data, lines as screen_lines, plain as plain_lines
 from esoi.structure.library_adoption.apply_in_project import NotThere, Project, set_of_new, solution_of as solution_id_of
@@ -33,7 +35,11 @@ OWN_WORDS = {**{f: said for f, said in INTENT_FIELDS.items()}, **{field: said fo
 #: The same, said to the owner.
 TO_OWNER = {"": "to do", "name": "the name", "vision_statement": "For", "description": "In the way", "state_description": "You would notice", "works when": "How to tell", OPERATOR: "Who does it"}
 OUTCOMES = "outcomes"
-SHAPE = {"said": "THEIR WORDS, AS THEY ARE", "keep": "all, or the ids they want", "cut": ["ids they don't want"], "answers": [
+OWNER_NAME = "the intent's owner"
+SHAPE = {"said": "THEIR WORDS, AS THEY ARE", "keep": "all, or the ids they want", "cut": ["ids they don't want"], "choose": "what they will do, of several options: its number, id or their own words",
+         "options": [{"answer": "something else that could be done", "fills": fields.fills(("solution", "application_answer"))}],
+         "compare": [{"option": "THE BEST OF THEM", "why": "why it comes first", "fills": fields.fills(("solution", "knowledge"))}, {"option": "THE STRONGEST OTHER", "first_if": "what would make it come first"}],
+         "rests_on": ["the id of what else the choice depends on"], "choice": {"was": "wrong, reached or again, of what was chosen before", "why": "what shows it"}, "answers": [
     {"about": "intent", "field": "name", "fills": fields.fills(("intent", "name")), "answer": "...", "origin": "stated, implied or suggested", "words": "the words of theirs it came from"},
     {"about": "intent", "field": "vision_statement", "fills": fields.fills(("intent", "vision_statement")), "answer": "..."},
     {"about": "problem", "fills": fields.fills(("problem", "description"), ("problem", "name")), "answer": "..."}, {"about": "ideal", "fills": fields.fills(("ideal", "state_description"), ("ideal", "name")), "answer": "..."},
@@ -47,7 +53,8 @@ SHAPE = {"said": "THEIR WORDS, AS THEY ARE", "keep": "all, or the ids they want"
     {"about": "AN ID", "field": "A PARAMETER, or the field as it is named here", "fills": "that field", "answer": "a changed value", "change": True},
     {"about": "outcome", "for": "THE LINE", "field": "THE WAY, when it was another than the one handed over", "fills": f"none: a result of {fields.fills(('metric', 'formula'))}", "answer": "pass, fail, 4 out of 5, or a number",
      "better": "higher or lower, for a number whose measure doesn't say it"},
-    {"about": "knowledge", "for": "THE LINE", "fills": fields.fills(("solution", "knowledge")), "answer": "what was learned; with \"field\": \"here\", what is true only for this line; \"never\", what must not happen"}]}
+    {"about": "knowledge", "for": "THE LINE", "fills": fields.fills(("solution", "knowledge")), "answer": "what was learned; with \"field\": \"here\", what is true only for this line; \"never\", what must not happen"},
+    {"about": "dropped", "for": "THE LINE", "field": "A WAY that was tried and isn't used any more", "fills": fields.fills(("implementation", "disadvantages")), "answer": "why", "tried": "what was tried, and over which range", "first_if": "what would make it worth another try"}]}
 
 
 # ---- what was said, kept beside the answers -----------------------------------------------------------------------------------------------------------------------------------------------
@@ -63,6 +70,13 @@ class Record:
         self.answers: List[Dict[str, Any]] = self.data.setdefault("answers", [])
         self.differs: List[Dict[str, Any]] = self.data.setdefault("differs", [])
         self.outcomes: List[Dict[str, Any]] = self.data.setdefault(OUTCOMES, [])
+        self.shared, self.config = self.key == NOBODY_NAMED, config      # what no person has to themselves is kept there
+
+    @cached_property
+    def choosing(self) -> Any:
+        """The options, their comparison and the choice, which all owners share (``options``)."""
+        from esoi.structure.library_adoption import options
+        return options.Choosing(self.config, self)
 
     @property
     def said(self) -> List[str]:
@@ -102,8 +116,9 @@ class Record:
         self.outcomes[:] = [o for o in self.outcomes if o["id"] != ident]
 
     def save(self) -> None:
-        self.data["revision"] = int(self.data.get("revision") or 0) + 1
-        self.store.save(self.key, self.data)
+        for one in [self] if self.shared or "choosing" not in self.__dict__ else [self, self.choosing.record]:
+            one.data["revision"] = int(one.data.get("revision") or 0) + 1
+            one.store.save(one.key, one.data)
 
 
 # ---- what is understood, and what is open -------------------------------------------------------------------------------------------------------------------------------------------------
@@ -116,9 +131,11 @@ def texts_of(project: Project, intent_id: str) -> List[Tuple[str, str, str, Dict
     return out + [(kind, r.get(key, ""), field, r) for kind, (file, key, field, _) in TEXTS.items() for r in (read_csv(Path(intent.folder) / file) if (Path(intent.folder) / file).is_file() else [])]
 
 
-def understood(project: Project, intent_id: str, record: Record) -> List[Dict[str, Any]]:
-    """Everything held for the intent, each with where it comes from, the words behind it and whether the person has seen it."""
+def understood(project: Project, intent_id: str, record: Record, every: bool = False) -> List[Dict[str, Any]]:
+    """Everything held for the intent, each with where it comes from, the words behind it and whether the person has seen it. An option that wasn't chosen is left out, unless ``every``: nothing is asked about it."""
+    from esoi.structure.library_adoption import options
     out: List[Dict[str, Any]] = []
+    back = set() if every else options.held_back(project, intent_id, record)
 
     def add(kind: str, ident: str, field: str, answer: str, label: str, seen: bool, line: str = "", fallback: str = taking.SUGGESTED) -> None:
         noted = record.of(ident, field)
@@ -128,8 +145,13 @@ def understood(project: Project, intent_id: str, record: Record) -> List[Dict[st
         text, noted = (row.get(field) or "").strip(), record.of(ident, field)
         if text:
             add(kind, ident, field, text, OWN_WORDS[field], bool(noted.get("seen", True)) or noted.get("answer") != in_words(text))
-    for one in readable(project, intent_id):
+    for one in (a for a in readable(project, intent_id) if a.row["applied_id"] not in back):
         ident, line = str(one.row["applied_id"]), short_line(one)
+        if step := options.is_step(one.row):      # who does a step, with the limits they were given
+            limits = (record.choosing.of(intent_id).get("limits") or {}).get(str(step), "")
+            add("step", ident, OPERATOR, str(one.row[OPERATOR]), "who does a step", not one.drafted)
+            out[-1].update({"question": options.ASKS_WHO[step], "reads": f"{one.row[OPERATOR]}: {limits}" if limits else str(one.row[OPERATOR])})
+            continue
         add("solution", ident, "", line, "what to do", not one.drafted)
         for c in one.choices:
             if c.held and not c.where:
@@ -215,6 +237,12 @@ def readable(project: Project, intent_id: str) -> List[Application]:
     return [a for a in project.applications(intent_id) if a.applied.read_through]
 
 
+def lines_of(project: Project, intent_id: str) -> List[Application]:
+    """The lines of what to do: without those that only say who does a step (``options.is_step``)."""
+    from esoi.structure.library_adoption import options
+    return [a for a in readable(project, intent_id) if not options.is_step(a.row)]
+
+
 def short_line(one: Application) -> str:
     return one.answer or one.line
 
@@ -224,10 +252,12 @@ def still_open(project: Project, intent_id: str, record: Record) -> List[Dict[st
     texts = texts_of(project, intent_id)
     out = [{"about": "intent", "field": f, "asks": INTENT_FIELDS[f], "needed": True} for _, _, f, row in texts[:len(INTENT_FIELDS)] if not (row.get(f) or "").strip()]
     out += [{"about": kind, "asks": asks, "needed": False} for kind, (_, _, _, asks) in TEXTS.items() if kind != "metric" and not any(k == kind for k, *_ in texts)]
-    lines = readable(project, intent_id)
+    from esoi.structure.library_adoption import options
+    lines = lines_of(project, intent_id)
+    back = options.held_back(project, intent_id, record)
     if not lines and not any(r.get("intent_id") == intent_id for r in project.loaded.every_solution()):
         out.append({"about": "solution", "asks": "what to do, one line for each thing it takes", "needed": True})
-    for one in lines:
+    for one in (a for a in lines if a.row["applied_id"] not in back):
         ident = str(one.row["applied_id"])
         out += [{"about": ident, "line": short_line(one), "field": c.name, "asks": c.description or c.name.replace("_", " "), "question": one.question, "options": c.options, "needed": True,
                  **({"unknown": True} if record.of(ident, c.name).get("certainty") else {})} for c in one.open]
@@ -279,7 +309,7 @@ def all_items(project: Project, intent_id: str, record: Record) -> List[Dict[str
     from esoi.structure.library_adoption import confirm_screen
     lines, out = {str(a.row["applied_id"]): a for a in readable(project, intent_id)}, []
     numbers, letters = confirm_screen.numbers(project, intent_id, record), confirm_screen.letters(project, intent_id, record)
-    for found in understood(project, intent_id, record):
+    for found in understood(project, intent_id, record, every=True):
         out.append(exactly(found, numbers.get((found["id"], found["field"]), 0), letters.get(found["id"], "")))
         if found["kind"] == "solution":
             one = lines[found["id"]]
@@ -347,6 +377,9 @@ HOW = ("Read everything they said against everything that is open, and give back
        "- Stated: they would say \"yes, that is what I said\". How sure they are goes with a line of what to do or one of its values (\"certainty\"), where their words show it (\"that's settled\" is Decided, \"I'd love to\" Leaning, \"maybe\" Guessing, one of several \"Between a few\" with all of them in \"answer\", \"no idea\" Open), with the words that show it in \"certainty_words\", and leave it out otherwise. When they say later how sure they are (\"B is definite\"), that alone is an answer: \"about\": \"B\", \"certainty\": \"Decided\", and their words.",
        "- Implied: worked out from their words, given in \"words\". suggested: nothing they said is behind it. Both are drafts until they have seen them.",
        "- \"fills\" says which field of ESOI each answer goes to; it can be left out. Something that is there already is named by its id: \"applied_as\" for a line, \"field.id\" for a problem or an ideal, and its field or part.",
+       "- Several things they could do are options until they say which one they will do: \"I'd love to\" and \"maybe\" are options, and \"I will\" is a choice. Give each as a line, and what nobody mentioned in \"options\", with one sentence. Nothing more is asked about an option they didn't choose.",
+       "- \"Compare\" puts the best few in order: is it better than the best other thing they could do now? The first says why, and each other what would make it come first. Don't call one the best without it.",
+       "- \"Choose\" is what they picked, and goes together with everything else in the same reply: \"2, but at noon\" is a choice and an answer.",
        "- For what to do, take a solution that is here (\"solution\"), with \"values\" for its parameters; where none fits, describe one others could use too (\"new\"): what is true only here is a value or an input, never part of its name. In brackets behind each parameter stands the question the person is asked for it, in their terms and with its question mark: \"length (How long will it take?)\".",
        "- What waits for them has a \"number\" and each line a \"letter\", which stay the same: \"7: as long as it takes, drop B\" is an answer with \"about\": 7, and \"cut\": [\"B\"]. A number is that one answer; a letter is the line with all its answers.",
        "- Keep and cut are what they chose. \"Sleep and the walk\", when three were shown, keeps two and cuts the third; a plain yes keeps \"all\". One they only don't mention is neither kept nor cut: leave it out, and it is shown to them once more later.",
@@ -388,7 +421,9 @@ def adds(value: str, line: str) -> bool:
 
 def ready(project: Project, intent_id: str, record: Record) -> List[Application]:
     """The lines somebody can carry out: wanted by the owner, with nothing open. A draft value the owner passed over is used as it is until they say otherwise."""
-    return [a for a in readable(project, intent_id) if not a.waits_for or (a.wanted and not a.open and record.passed_over(str(a.row["applied_id"]), ever=True))]
+    from esoi.structure.library_adoption import options
+    back = options.held_back(project, intent_id, record)
+    return [a for a in lines_of(project, intent_id) if a.row["applied_id"] not in back and (not a.waits_for or (a.wanted and not a.open and record.passed_over(str(a.row["applied_id"]), ever=True)))]
 
 
 def next_act(config: Any, loaded: Any, intent_id: str, person: str = "") -> Optional[Dict[str, Any]]:
@@ -405,7 +440,7 @@ def next_act(config: Any, loaded: Any, intent_id: str, person: str = "") -> Opti
     question = "\n".join(plain_lines(pieces))
     keep, reply = f"esoi answer{here} --keep all --apply", f"esoi answer {intent_id} --from FILE --apply"
     cut = next((i["id"] for i in understood(project, intent_id, record) if not i["seen"] and i["kind"] == "solution"), "ID")
-    return {"kind": "keep-applied", "intent": intent_id, "question": question, "screen": screen_data(pieces), "command": command, "holder": {"type": "human", "name": "the intent's owner"}, "after": confirm_screen.what_follows(project, intent_id, record),
+    return {"kind": "keep-applied", "intent": intent_id, "question": question, "screen": screen_data(pieces), "command": command, "holder": {"type": "human", "name": OWNER_NAME}, "after": confirm_screen.what_follows(project, intent_id, record),
             "understood": all_items(project, intent_id, record), "differs": changes_of(project, intent_id, record),
             "open": [exact_gap(project, intent_id, o, confirm_screen.numbers(project, intent_id, record)) for o in still_open(project, intent_id, record)],
             "choices": [{"id": "keep", "label": "Yes to all of it", "command": keep}, {"id": "cut", "label": "All but some", "command": f"esoi answer{here} --keep all --cut {cut} --apply"},
@@ -425,10 +460,13 @@ class Taking:
         self.cut_parts: List[Tuple[str, str]] = []
         self.kept_parts: List[Tuple[str, str]] = []
         self.sure: List[Answer] = []      # how sure they are of something that is there, said by itself
-        self.answers, problems = taking.read(given.get("answers") or [], self.record.said)
-        if not all(k in ("said", "keep", "cut", "answers") for k in given):
-            problems.append(f"{', '.join(sorted(set(given) - {'said', 'keep', 'cut', 'answers'}))} is not known; there are said, keep, cut and answers")
         self.project = Project(config)
+        self.choice = take_choice.Choice(self, dict(given))
+        self.choice.remember_numbers()
+        self.answers, problems = taking.read(self.choice.expand(given.get("answers") or []), self.record.said)
+        there = ("said", "keep", "cut", "answers", *take_choice.KEYS)
+        if unknown := sorted(set(given) - set(there)):
+            problems.append(f"{', '.join(unknown)} is not known; there are {', '.join(there)}")
         self.new = self.new_intent(problems) if not intent_id else None
         if self.new:
             self.intent_id = self.new[0]
@@ -490,6 +528,8 @@ class Taking:
                     problems.append(f"{said} isn't answered yet, so there is nothing to drop")
                 elif key[0] == self.intent_id:
                     problems.append(f"{said} is needed: say what it is instead ({fields.shown(*now[key]['places'])})")
+                elif key[0] in lines and key[1].startswith("way ") and key[1][4:] in ways_before(self.project, next(a for a in readable(self.project, self.intent_id) if a.row["applied_id"] == key[0])):
+                    problems.append(f'{said} was tried, so it is set aside and not dropped: an answer with "about": "dropped", "for": "{key[0]}", "field": "{key[1][4:]}", why in "answer", what was tried and over which range in "tried", and what would make it worth another try in "first_if"')
                 elif key[0] in lines and key[1]:
                     self.cut_parts.append(key)
                 else:
@@ -502,14 +542,20 @@ class Taking:
         """Only an owner says what is kept: anyone else's answers are suggestions to them."""
         from esoi.structure.intent_registry.place_intent import owners_of
         owners = owners_of(self.project.intents[self.intent_id]) if not self.new and self.intent_id in self.project.intents else []
-        if self.person and owners and self.person not in owners:
-            if self.given.get("keep") or self.given.get("cut") or any(a.stated and a.about != "outcome" for a in self.answers):
+        self.choice.who(problems, owners)
+        from esoi.structure.library_adoption import options
+        if self.person and owners and not options.doer(self.project, self.intent_id, 5).may(self.person, owners, True):      # theirs too, where the owner handed it to them
+            if self.given.get("keep") or self.given.get("cut") or any(a.stated and a.about != "outcome" and taking.plain(a.text) not in self.choice.expanded for a in self.answers):
                 problems.append(f"what {self.intent_id} keeps is for {' or '.join(owners)} to say. Give what {self.person} says as implied, with their words: it is shown to the owner as a draft")
         if (self.given.get("keep") or self.given.get("cut")) and self.by != PERSON and not in_words(self.given.get("said")):
             problems.append("what an intent keeps is for its owner to say: give their reply in \"said\", or, when they said it, --by person")
 
+    def places_of_line(self, named: str) -> str:
+        """The id of the line an answer goes with, named by its id or its words; the only one there is when it names none."""
+        return self.places.get(named) or self.places.get(taking.plain(named)) or (next(iter(self.places.values())) if not named and len(set(self.places.values())) == 1 else "")
+
     def held(self) -> Dict[Tuple[str, str], Held]:
-        return {} if self.new else {(i["id"], i["field"]): Held(i["answer"], i["seen"], i["words"]) for i in understood(self.project, self.intent_id, self.record)}
+        return {} if self.new else {(i["id"], i["field"]): Held(i["answer"], i["seen"], i["words"]) for i in understood(self.project, self.intent_id, self.record, every=True)}
 
     def prepare(self, problems: List[str]) -> None:
         mine = {} if self.new else {str(a.row["applied_id"]): a for a in readable(self.project, self.intent_id)}
@@ -547,14 +593,16 @@ class Taking:
                 continue
             if a.about in ("problem", "ideal"):
                 self.adds.append(a)
-            elif a.about in ("measure", "way", "outcome", "knowledge"):
-                line = self.places.get(a.belongs) or self.places.get(taking.plain(a.belongs)) or (next(iter(by_words.values())) if not a.belongs and len(set(by_words.values())) == 1 else "")
+            elif a.about in ("measure", "way", "outcome", "knowledge", "dropped"):
+                line = self.places_of_line(a.belongs)
                 if not line and taking.plain(a.belongs) in coming:      # what is wrong with that line is said already
                     continue
                 if not line:
                     problems.append(f'"{a.text}": say in "for" which line it goes with: {", ".join(dict.fromkeys(by_words.values())) or "there is none yet"}')
                 if a.about == "outcome" and line in mine:
                     a = replace(a, field=self.way_used(a, mine[line], problems))
+                if a.about == "dropped" and line:
+                    a = self.dropped(a, mine.get(line), problems)
                 self.adds.append(replace(a, belongs=line))
                 if a.about in ("measure", "way") and line:
                     one = mine.get(line) or next((o for o in self.lines.applications if o.row["applied_id"] == line), None)
@@ -574,6 +622,11 @@ class Taking:
                 if field == OPERATOR:
                     problems += [f'"{a.text}": {p}' for p in applying.operator_problems(a.text, self.config.operator_types)]
                 self.changes.append(replace(a, about=ident, field=field))
+        open_before = not self.new and self.record.choosing.known(self.intent_id, self.project) and not self.record.choosing.chosen(self.project, self.intent_id)      # the options were shown, and not yet what they told
+        self.told_before = {} if self.new or open_before else {(i["id"], i["field"]): i["answer"] for i in understood(self.project, self.intent_id, self.record) if i["origin"] == STATED}
+        self.choice.check(problems)
+        if problems:
+            return
         held = self.held()
         for key in self.saw():
             if key in held:
@@ -583,7 +636,7 @@ class Taking:
                          if d["origin"] != STATED and (d["id"], d["field"]) not in answered and d["id"] not in self.cut and (self.wants_all or d["id"] in self.kept or (d["id"], d["field"]) in self.kept_parts)]      # a yes to a suggested change makes it
         replied = bool(in_words(self.given.get("said"))) and any(k in self.given for k in ("keep", "cut")) or any(a.stated for a in [*self.changes, *self.sure])
         touched = {*self.cut, *(i for i, _ in self.cut_parts), *(i for i, _ in self.saw()), *(a.about for a in [*self.changes, *self.sure])}
-        self.unmentioned = [] if self.new or not replied else list(dict.fromkeys(i["id"] for i in understood(self.project, self.intent_id, self.record) if not i["seen"] and i["id"] not in touched and not self.record.passed_over(i["id"])))
+        self.unmentioned = [] if self.new or open_before or not replied else list(dict.fromkeys(i["id"] for i in understood(self.project, self.intent_id, self.record) if not i["seen"] and i["id"] not in touched and not self.record.passed_over(i["id"])))
         self.sorted = taking.sort(self.changes, held, [(d["id"], d["field"]) for d in self.record.differs])
 
     def way_used(self, one: Answer, applied: Application, problems: List[str]) -> str:
@@ -613,6 +666,17 @@ class Taking:
             if not known and (read.kind != noted_by_hand.SHARE or noted_by_hand.may_be_turned(words)):
                 problems.append(f'"{one.text}": is more of it better or worse{f" for {words!r}" if words else ""}? Add "better": "higher" or "lower" to it')
         return way or handed
+
+    def dropped(self, one: Answer, applied: Optional[Application], problems: List[str]) -> Answer:
+        """A way that is set aside keeps what was tried, over which range, and what would make it worth another try: a good way isn't lost to one weak test."""
+        own = own_solution(self.project, applied) if applied else None
+        ways = ways_of(self.project, own["solution_id"]) if own else []
+        way = next((k for k, words in ways if taking.plain(one.field) in (taking.plain(k), taking.plain(words))), "")
+        if not way:
+            problems.append(f"{one.field!r} is no way to do it; there are {'; '.join(k for k, _ in ways) or 'none yet'}")
+        if not in_words(one.more.get("tried")) or not in_words(one.more.get("first_if")):
+            problems.append(f'"{one.field}" is set aside only with what was tried and over which range ("tried"), and what would make it worth another try ("first_if")')
+        return replace(one, field=way)
 
     def saw(self) -> List[Tuple[str, str]]:
         """What a yes covers: everything that was waiting, or only the lines and sentences that were named."""
@@ -666,11 +730,13 @@ class Taking:
         if self.new:
             self.write_intent()
         self.project = Project(self.config)
+        self.choice.accept()
+        self.project = Project(self.config)
         saw = self.saw()
-        before = {} if self.new else {(i["id"], i["field"]): i["answer"] for i in understood(self.project, self.intent_id, self.record) if i["origin"] == STATED}
         self.saw_lines = set(saw)
         for ident, field in saw:
             self.confirm(ident, field)
+        self.choice.cut(self.cut)
         for ident in self.cut:
             self.remove(ident)
         for ident, field in self.cut_parts:
@@ -694,7 +760,7 @@ class Taking:
                 self.done.append(f"to do: {a.text}")
         self.project = Project(self.config)
         for one in (a for a in self.adds if a.about not in ("problem", "ideal")):
-            {"measure": self.add_measure, "way": self.add_way, "outcome": self.add_outcome, "knowledge": self.add_knowledge}[one.about](one)
+            {"measure": self.add_measure, "way": self.add_way, "outcome": self.add_outcome, "knowledge": self.add_knowledge, "dropped": self.set_aside}[one.about](one)
         for ident in self.unmentioned:
             self.record.pass_over(ident)
         for one, held in self.sorted.differs:
@@ -703,8 +769,11 @@ class Taking:
         for one in self.sorted.unknown:
             self.record.note(one.about, one)
         self.project = Project(self.config)
+        self.choice.write()
+        self.done += self.choice.done
+        self.project = Project(self.config)
         from esoi.structure.library_adoption import confirm_screen
-        new = [f"{i['id']}|{i['field']}" for i in understood(self.project, self.intent_id, self.record) if i["origin"] == STATED and before.get((i["id"], i["field"])) != i["answer"]]
+        new = [f"{i['id']}|{i['field']}" for i in understood(self.project, self.intent_id, self.record) if i["origin"] == STATED and self.told_before.get((i["id"], i["field"])) != i["answer"]]
         for name, found in (("numbers", {"|".join(key): n for key, n in confirm_screen.numbers(self.project, self.intent_id, self.record).items()}), ("letters", confirm_screen.letters(self.project, self.intent_id, self.record)), ("told", new)):
             self.record.data.setdefault(name, {})[self.intent_id] = found
         self.record.save()
@@ -848,6 +917,13 @@ class Taking:
         self.record.note(one.belongs, Answer(one.belongs, f"way {key}", one.answer, one.origin, one.words, one.certainty))
         self.done.append(f"a way to do it: {filled(self.line(one.belongs)[0], one.text)}")
 
+    def set_aside(self, one: Answer) -> None:
+        from esoi.structure.library_adoption import options
+        kept = self.record.choosing.begin(self.project, self.intent_id)
+        kept["ways"][f"{one.belongs}:{one.field}"] = {"why": one.text, "tried": in_words(one.more["tried"]), "first_if": in_words(one.more["first_if"]), "when": options.today()}
+        self.look(one.belongs)
+        self.done.append(f"set aside: {one.field}")
+
     def look(self, ident: str) -> None:
         for o in self.record.outcomes:
             o["looked"] = o["looked"] or o["id"] == ident
@@ -960,6 +1036,7 @@ def handed_over(config: Any, intent_id: str, person: str) -> str:
 
 
 def run_cli(config: Any, args: Any, say: Any = print) -> int:
+    from esoi.structure.library_adoption import options
     from esoi.optimization.keep_metric_record import next_milestone
     try:
         given = given_in(args.given)
@@ -987,8 +1064,22 @@ def run_cli(config: Any, args: Any, say: Any = print) -> int:
                 given["said"] = words
                 named, _, way = named.partition(":")
                 given.setdefault("answers", []).append({"about": about, "for": named.strip(), **({"field": way.strip()} if way.strip() else {}), "answer": text.strip(), "origin": STATED, "words": words})
+        for text in args.choose:
+            given.setdefault("choose", []).append(text)
+        for was, text in ((options.WRONG, args.wrong), (options.REACHED, args.reached), (options.AGAIN, args.again)):
+            if text:
+                given["choice"] = {"was": was, "why": text}
+        if args.choose or args.wrong or args.reached or args.again:
+            given["said"] = in_words(given.get("said")) or "; ".join(t for t in (*args.choose, args.wrong, args.reached, args.again) if t)
         record = Record(config, args.person)
         intent_id = "" if args.new else intent_meant(config, args.intent, record)
+        if args.options is not None:
+            from esoi.structure.library_adoption import choose_screen
+            pieces, items = choose_screen.every_option(Project(config), intent_id, record, " ".join(args.options))
+            say(json.dumps({"intent": intent_id, "options": items}, indent=1, ensure_ascii=False) if args.json else "\n".join(screen_lines(pieces)))
+            return 0
+        if args.does_it:
+            take_choice.does_it(Project(config), intent_id, record, given, args.does_it)
         if not given:
             project = Project(config)
             say(json.dumps(as_data(project, intent_id, record), indent=1, ensure_ascii=False) if args.json else "\n".join(show(project, intent_id, record)))

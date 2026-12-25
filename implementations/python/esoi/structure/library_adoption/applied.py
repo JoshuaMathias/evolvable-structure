@@ -52,8 +52,10 @@ COLUMNS = ("applied_id", "intent_id", "kind", "origin", "version_policy", "imple
            "serves_problem_ids", "serves_ideal_ids", "serves_solution_id", "knowledge_ids")
 #: Who carries out this use, where the applying intent says it itself: it stands in place of the origin's `operator`, which stays as it is. Written only when it is said.
 OPERATOR = "operator"
+#: ``option`` for a line that could be done and wasn't chosen, so that nobody asks about it or carries it out; empty for every other. ``esoi answer`` writes it.
+STATE, OPTION = "state", "option"
 #: Columns a row of the file may also carry besides ``COLUMNS``: the review marks every specification file has.
-MARKS = (OPERATOR, "reviewed_by", "human_written_fields")
+MARKS = (OPERATOR, STATE, "reviewed_by", "human_written_fields")
 KINDS = ("solution", "measure")
 #: Where a value came from, and who gave the answer: the words of an ESOI application's ``use_record``. A person's answer carries a
 #: certainty on ESOI's named scale ``certainty`` when it is known; an AI draft the person has not seen has none.

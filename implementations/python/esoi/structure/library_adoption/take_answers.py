@@ -21,7 +21,7 @@ from typing import Any, Dict, Iterable, List, Mapping, Sequence, Tuple
 STATED, IMPLIED, SUGGESTED = "stated", "implied", "suggested"
 ORIGINS = (STATED, IMPLIED, SUGGESTED)
 OPEN = "Open"
-KEYS = ("about", "field", "for", "answer", "origin", "words", "certainty", "certainty_words", "change", "solution", "new", "values", "operator", "problems", "ideals", "better", "fills", "new fills", "values fills", "operator fills", "certainty fills", "problems and ideals fill")      # what ends in fills only says which field it is
+KEYS = ("about", "field", "for", "answer", "origin", "words", "certainty", "certainty_words", "change", "solution", "new", "values", "operator", "problems", "ideals", "better", "tried", "first_if", "fills", "new fills", "values fills", "operator fills", "certainty fills", "problems and ideals fill")      # what ends in fills only says which field it is
 PART_KEYS = ("answer", "origin", "words", "certainty", "certainty_words")
 
 
@@ -131,7 +131,7 @@ def read(given: Iterable[Mapping[str, Any]], said: Sequence[str]) -> Tuple[List[
             problems.append(f"{where}: say in \"about\" what it answers")
             continue
         one = Answer(str(item["about"]).strip(), str(item.get("field") or "").strip(), item.get("answer") if item.get("answer") is not None else "", str(item.get("origin") or "").strip(), in_words(item.get("words")),
-                     in_words(item.get("certainty")), in_words(item.get("certainty_words")), bool(item.get("change")), str(item.get("for") or "").strip(), {k: item[k] for k in ("solution", "new", "problems", "ideals", "better") if item.get(k)})
+                     in_words(item.get("certainty")), in_words(item.get("certainty_words")), bool(item.get("change")), str(item.get("for") or "").strip(), {k: item[k] for k in ("solution", "new", "problems", "ideals", "better", "tried", "first_if") if item.get(k)})
         one, wrong = checked(one, where, said)
         parts: Dict[str, Answer] = {}
         for name, value in {**(item.get("values") or {}), **({"operator": item["operator"]} if item.get("operator") else {})}.items():

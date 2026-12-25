@@ -8,7 +8,7 @@
 
 ### apply-solution
 
-<!-- esoi-base: name=23a505c9 approach=ba8a6099 purpose=98bda3ea description=d3a71c59 out_of_scope=9af9b1c0 measures_of_success=caba458b milestones=90ac1b90 inputs=3d523e46 outputs=6bfd9e2e usage_notes=664c6a21 problem_ids=8e2ffc27 ideal_ids=6170bc12 metric_ids=d408b402 interface_name=d301a8d0 implementations=55791829 selected=3e2a3193 authoritative_metric_id=d408b402 milestones_sentence=1a0364c3 -->
+<!-- esoi-base: name=23a505c9 approach=ba8a6099 purpose=98bda3ea description=d3a71c59 out_of_scope=9af9b1c0 measures_of_success=caba458b milestones=90ac1b90 inputs=3d523e46 outputs=6bfd9e2e usage_notes=664c6a21 operator=49a7caaf problem_ids=8e2ffc27 ideal_ids=6170bc12 metric_ids=d408b402 interface_name=d301a8d0 implementations=55791829 selected=3e2a3193 authoritative_metric_id=d408b402 milestones_sentence=1a0364c3 -->
 
 > Chosen now: [Applied Row Read Through to Its Origin](#apply-solutionapplied-row) (it is the one selected).
 
@@ -33,6 +33,8 @@
 **Outputs:** applied_solution (the solution as one of the intent's solutions, with its parameter values and origin)
 
 **Usage notes:** Decide first whether a solution applies, with Find an applicable solution; then apply it here. It asks no question of its own: it presents the application question of the solution being applied, once, when that solution is added to an intent. Only a required parameter that is still open is asked for, and its inputs are asked for at each use, never here. When building an intent, take what its owner says, in any order, and fill in all it answers at once: every line with its values, how it is done, who does it and how to tell that it works, each with where it comes from. The owner sees all of it together and keeps, cuts, changes or adds in one reply. Only a required parameter that is still open after that is asked for, one solution at a time. How sure they are is kept where their words show it. What several of them need is asked once, at the solution that contains the intent. What belongs to one person or case is a parameter value or an input, never part of a solution's name. What is learned later changes a value, the implementation or the solution's knowledge; nothing keeps a diary.
+
+**Operator:** the intent's owner (human)
 
 **Problem ids:**
 - [prob-duplicate-solution](../../SPECS.md#prob-duplicate-solution) (Duplicate solution)

@@ -42,7 +42,8 @@ def divided(bad: List[str], complete: bool) -> Tuple[List[str], List[str], List[
     return [line for line in bad if line not in held], waiting, pages
 
 
-SHOWN_THERE = {"keep-applied": "Answers wait for the owner's yes", "answer-application-question": "A question about what to do waits for its answer", "carry-out": "Something is ready to be done",
+SHOWN_THERE = {"gather-options": "What else could be done is open", "compare-options": "Options wait to be compared", "choose-option": "Several options wait for a choice", "apply-option": "What was chosen needs a solution that does it",
+               "keep-applied": "Answers wait for the owner's yes", "answer-application-question": "A question about what to do waits for its answer", "carry-out": "Something is ready to be done",
                "look-back": "Something didn't work, and what follows from it is open"}
 
 

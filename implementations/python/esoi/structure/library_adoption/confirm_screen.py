@@ -67,7 +67,7 @@ def letters(project: Project, intent_id: str, record: Any) -> Dict[str, str]:
     """The letter of each line of what to do. It stays with its line, and no other line is given it."""
     out = dict(record.data.get("letters", {}).get(intent_id, {}))
     n = len(out)
-    for ident in (str(a.row["applied_id"]) for a in held.readable(project, intent_id)):
+    for ident in (str(a.row["applied_id"]) for a in held.lines_of(project, intent_id)):
         if ident not in out:
             out[ident] = chr(65 + n % 26) * (n // 26 + 1)
             n += 1
@@ -82,7 +82,9 @@ def shown_items(project: Project, intent_id: str, record: Any) -> List[Dict[str,
 
 
 def differing(project: Project, intent_id: str, record: Any, stated: bool) -> List[Dict[str, Any]]:
-    return [d for d in held.of_intent(project, intent_id, record.differs) if (d["origin"] == STATED) == stated]
+    from esoi.structure.library_adoption import options
+    back = options.held_back(project, intent_id, record)
+    return [d for d in held.of_intent(project, intent_id, record.differs) if (d["origin"] == STATED) == stated and d["id"] not in back]
 
 
 def to_check(project: Project, intent_id: str, record: Any) -> List[Dict[str, Any]]:
@@ -101,8 +103,8 @@ def to_check(project: Project, intent_id: str, record: Any) -> List[Dict[str, An
 def to_answer(project: Project, intent_id: str, record: Any) -> List[Tuple[Application, List[str], str]]:
     """What a line needs before anybody can carry it out, but for what they said they don't know."""
     needed = {(o["about"], o["field"]) for o in held.still_open(project, intent_id, record) if o["needed"] and o.get("line") and not o.get("unknown")}
-    passed = {str(a.row["applied_id"]) for a in held.readable(project, intent_id)} - {i["id"] for i in shown_items(project, intent_id, record)}
-    return [(a, names, question) for a in held.readable(project, intent_id) if a.row["applied_id"] not in passed for names, question in asked_of(a) if any((a.row["applied_id"], n) in needed for n in names)]
+    passed = {str(a.row["applied_id"]) for a in held.lines_of(project, intent_id)} - {i["id"] for i in shown_items(project, intent_id, record)}
+    return [(a, names, question) for a in held.lines_of(project, intent_id) if a.row["applied_id"] not in passed for names, question in asked_of(a) if any((a.row["applied_id"], n) in needed for n in names)]
 
 
 def numbers(project: Project, intent_id: str, record: Any) -> Dict[Key, int]:
@@ -120,14 +122,14 @@ def numbers(project: Project, intent_id: str, record: Any) -> Dict[Key, int]:
 
 def told(project: Project, intent_id: str, record: Any, items: Sequence[Mapping[str, Any]]) -> List[Piece]:
     """What they stated: all of it the first time, later what is new."""
-    lines, letter = {str(a.row["applied_id"]): a for a in held.readable(project, intent_id)}, letters(project, intent_id, record)
+    lines, letter = {str(a.row["applied_id"]): a for a in held.lines_of(project, intent_id)}, letters(project, intent_id, record)
     new = record.data.get("told", {}).get(intent_id)
     again = any(i["seen"] and i["origin"] != STATED for i in items) or bool(record.data.get("passed"))
     mine = [i for i in items if i["seen"] and i["origin"] == STATED and not (i["kind"] in ("way", "sign") and record.of(i["id"], i["field"]).get("origin") != STATED)]
     mine = [i for i in mine if (not again or new is None or f"{i['id']}|{i['field']}" in new) and not (i["kind"] == "value" and not held.adds(i["answer"], held.short_line(lines[i["id"]])))]
     rows, last = [], ""
     for i in sorted(mine, key=lambda i: 2 if i.get("line") else int(i["kind"] == "solution")):
-        question = question_of(i["field"], lines.get(i["id"])) + (f" ({letter[i['id']]})" if i.get("line") and len(lines) > 1 else "")
+        question = i.get("question") or question_of(i["field"], lines.get(i["id"])) + (f" ({letter[i['id']]})" if i.get("line") and len(lines) > 1 else "")
         sure = sureness(i["certainty"], i["certainty_words"])
         rows.append(Piece("row", fields.capital(i["reads"]), fields.shown(i["places"][0]), "" if question == last else question, number=f"{letter[i['id']]}." if i["kind"] == "solution" else ""))
         if sure:
@@ -145,14 +147,14 @@ def entry(number: Any, question: str, place: str, answers: Sequence[Tuple[str, s
 
 def check(project: Project, intent_id: str, record: Any, number: Mapping[Key, int]) -> List[Piece]:
     found = to_check(project, intent_id, record)
-    lines, letter = {str(a.row["applied_id"]): a for a in held.readable(project, intent_id)}, letters(project, intent_id, record)
+    lines, letter = {str(a.row["applied_id"]): a for a in held.lines_of(project, intent_id)}, letters(project, intent_id, record)
     out, group = [Piece("heading", counted(CHECK, len(found)))] if found else [], None
     for i in found:
         about, line = i["id"] if i["id"] in lines else "", lines.get(i["id"])
         if about != group:
             out.append(Piece("group", f"About {letter[about]}: {fields.capital(held.short_line(line))}" if line else GOAL))
         answers = [("Answer", i.get("reads", i["answer"])), ("Before", i.get("before", "")), ("From", i["words"])]
-        out += entry(number[(i["id"], i["field"])], question_of(i["field"], line, i["origin"] == held.taking.SUGGESTED), fields.shown(i["places"][0]), answers)
+        out += entry(number[(i["id"], i["field"])], i.get("question") or question_of(i["field"], line, i["origin"] == held.taking.SUGGESTED), fields.shown(i["places"][0]), answers)
         group = about
     return out
 
@@ -174,7 +176,7 @@ def questions(project: Project, intent_id: str, record: Any, number: Mapping[Key
 def blocks(project: Project, intent_id: str, record: Any, asks: bool = True) -> List[Piece]:
     """Everything there is to read, in its order. Without ``asks``, only what is held."""
     items, number = shown_items(project, intent_id, record), numbers(project, intent_id, record)
-    lines, letter = {str(a.row["applied_id"]): a for a in held.readable(project, intent_id)}, letters(project, intent_id, record)
+    lines, letter = {str(a.row["applied_id"]): a for a in held.lines_of(project, intent_id)}, letters(project, intent_id, record)
     out: List[Piece] = []
     for n, d in enumerate(differing(project, intent_id, record, True)):
         about = f" ({letter[d['id']]}: {fields.capital(held.short_line(lines[d['id']]))})" if d["id"] in lines else ""
@@ -195,7 +197,9 @@ def blocks(project: Project, intent_id: str, record: Any, asks: bool = True) -> 
 def what_follows(project: Project, intent_id: str, record: Any) -> str:
     """What happens once they said yes: who starts, and with which line."""
     from esoi.structure.library_adoption import carry_out
-    lines = sorted(held.readable(project, intent_id), key=lambda a: carry_out.certainty_of(a) < 0.5)      # in the order they were given, what is only an idea last
+    from esoi.structure.library_adoption import options
+    back = options.held_back(project, intent_id, record)
+    lines = sorted((a for a in held.lines_of(project, intent_id) if a.row["applied_id"] not in back), key=lambda a: carry_out.certainty_of(a) < 0.5)      # in the order they were given, what is only an idea last
     if not lines:
         return "you say what you could do about it"
     who, letter = carry_out.recipient(lines[0], project.config.operator_types), letters(project, intent_id, record)[str(lines[0].row["applied_id"])]
@@ -211,7 +215,7 @@ def confirm(project: Project, intent_id: str, record: Any, by_ai: bool, here: st
     last = number[((found or two)[-1]["id"], (found or two)[-1]["field"])]
     letter = letters(project, intent_id, record)
     lines = [letter[i["id"]] for i in found if i["id"] in letter]
-    drop = lines[-1] if len(held.readable(project, intent_id)) > 1 and lines else ""
+    drop = lines[-1] if len({i["id"] for i in held.understood(project, intent_id, record) if i["kind"] == "solution"}) > 1 and lines else ""
     out = blocks(project, intent_id, record)
     if by_ai:
         examples = ['"All good"'] * bool(found and not two) + [f'"{last}: your own answer{", drop " + drop if drop else ""}"']

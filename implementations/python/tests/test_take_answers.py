@@ -156,7 +156,7 @@ def test_after_a_failure_the_new_way_the_owner_kept_comes_first(say):
 WALK = {"about": "solution", "answer": "Walk home", "new": {"name": "Mark the end of work", "purpose": "Leaves work behind.", "application_question": "What do you do to leave work behind?", "parameters": "activity (what marks the end)", "inputs": "day (how it went)"}, "values": {"activity": "a walk home"}}
 
 
-def test_what_they_do_not_mention_is_neither_kept_nor_cut_and_comes_back_once_later(say):
+def test_what_they_do_not_mention_is_neither_kept_nor_cut_and_stays_an_option(say):
     say("next", "--prompt", SAID)
     say("answer", given={"answers": [*FIRST, WALK]})
     assert ("walk-home", "Solution", "Application Answer", "") in say.held(True)
@@ -164,9 +164,8 @@ def test_what_they_do_not_mention_is_neither_kept_nor_cut_and_comes_back_once_la
     handed = say("answer", given={"said": "the sleep one is good", "keep": [ident, "energy-after-work"]})[1]
     assert "TO DO NOW" in handed and "Walk home" not in handed and "walk-home" in (say.folder / "esoi" / "applied_solutions.csv").read_text()
     later = say("answer", "--went", f"{ident}=pass", "--said", "slept", "--apply")[1]
-    assert "Walk home" in later and "Now, for" not in later
-    assert "TO DO NEXT TIME" in say("answer", given={"said": "sleep is fine", "keep": [ident]})[1]
-    assert "Walk home" not in say("answer", "--went", f"{ident}=pass", "--said", "slept", "--apply")[1]
+    assert "Walk home" not in later and "TO DO NEXT TIME" in later      # it stays an option, and isn't shown each time
+    assert "Walk home" in say("answer", "--options")[1]
 
 
 def test_with_nobody_to_read_them_the_words_are_the_value(say, monkeypatch):
@@ -251,11 +250,13 @@ def test_what_was_learned_for_one_use_stays_there_and_a_second_intent_takes_what
 
 def test_a_reply_can_name_what_waits_by_its_number(say):
     say("next", "--prompt", SAID)
-    say("answer", given={"answers": [*FIRST, WALK]})
+    say("answer", given={"answers": [*FIRST, WALK], "choose": [LINE["answer"]]})      # the options stay unasked until they are chosen
+    assert not any(k[0] == "walk-home" and "number" in i for k, i in say.held(True).items())
+    say("answer", given={"said": "and the walk", "choose": [LINE["answer"], "Walk home"]})
     numbers = {k: i["number"] for k, i in say.held(True).items() if "number" in i}
     assert len(set(numbers.values())) == len(numbers)
     ident = "asleep-by-11-on-work-nights"
-    wind, way, walk = numbers[(ident, "Solution", "Parameters", "wind_down")], numbers[(ident, "Implementation", "Description", "")], numbers[("walk-home", "Solution", "Application Answer", "")]
+    wind, way, walk = numbers[(ident, "Solution", "Parameters", "wind_down")], numbers[(ident, "Implementation", "Description", "")], "B"
     assert "no" in say("answer", given={"said": "drop 99", "cut": [99]})[1] and ("walk-home", "Solution", "Application Answer", "") in say.held()
     assert say("answer", given={"said": f"{wind}: a bath, drop {way} and {walk}", "cut": [way, walk], "answers": [{"about": wind, "answer": "a bath", "origin": "stated", "words": "a bath"}]})[0] == 0
     now = say.held()
@@ -346,7 +347,8 @@ def test_only_a_person_at_a_terminal_gets_it_styled():
 def test_the_screen_to_confirm(say):
     """What they said needs no yes; what was worked out or suggested is counted, and each has its number, its question, its answer, its field and where it came from."""
     say("next", "--prompt", SAID)
-    say("answer", given={"answers": [*FIRST, WALK]})
+    say("answer", given={"answers": [*FIRST, {**WALK, "values": {"activity": "music on"}}]})
+    say("answer", given={"said": "both", "choose": ["1", "2"]})
     text = "\n".join(line for line in say("next")[1].splitlines())
     told, checks = text.split("WHAT YOU TOLD ME")[1].split("PLEASE CHECK THESE ")
     waiting = [k for k in say.held(True)]
@@ -390,7 +392,7 @@ def test_a_phrase_that_is_no_question_is_shown_as_a_label(say):
 def test_what_is_only_an_idea_comes_after_what_is_sure_and_is_tried_out(say):
     say("next", "--prompt", SAID)
     idea = {**{k: v for k, v in WALK.items() if k != "origin"}, "origin": "stated", "words": "maybe walk a bit before I get home", "certainty": "Guessing", "certainty_words": "maybe"}
-    shown = say("answer", given={"answers": [idea, *FIRST]})[1]      # said first, and still not the one to start with
+    shown = say("answer", given={"said": "both of them", "answers": [idea, *FIRST], "choose": "all"})[1]      # said first, and still not the one to start with
     told = shown.split("PLEASE CHECK")[0]
     assert 'Certainty: Just an idea so far ("maybe") [Solution: Certainty]' in told and "Certainty: Leaning [Solution: Certainty]" in told and "From:" not in told and "After that: You start with B" in shown
     handed = say("answer", "--keep", "all", "--said", "yes", "--apply")[1]

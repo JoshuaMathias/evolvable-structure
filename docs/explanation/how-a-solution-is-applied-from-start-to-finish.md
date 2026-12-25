@@ -4,18 +4,25 @@ Whatever an intent owner or an actor (proposed: end user) needs to do on an inte
 
 ## From what somebody says to somebody doing it
 
-A person says what is on their mind, in any order and as much as they like. Everything it answers is filled in at once, they see all of it together, and the next thing that happens is that somebody does something.
+A person says what is on their mind, in any order and as much as they like. Everything it answers is filled in at once. Where several things could be done, they are compared and the person chooses before anything is asked about one of them. Then somebody does something, and it is looked back at.
 
-| Step | What goes in | What comes out | Who |
-|---|---|---|---|
-| Say what is on your mind | Anything: what gets in the way, how it would be, what you might do | Your words, kept as they are | The intent's owner, and nobody else |
-| Fill in what it says | Those words, everything that is open, the solutions there are | Name, vision, problem, ideal, what to do with its values, how, who does it, how to tell that it works, each with where it comes from | Anyone |
-| Confirm, change or add | All of that, shown together | One reply, however short or long | The intent's owner, and nobody else |
-| Take the reply apart | The reply, everything that is open or drafted | Every change it means, written in one go; a contradiction is shown with both answers | Anyone |
-| Carry it out | The line, its values, how, the usage notes, and the inputs, which are explained and given each time | Whether it worked, and what happened | The solution's operator |
-| Look at what didn't work | What happened | Another value, another way, or something to know next time | Anyone; the owner, when what they chose would change |
+| Step | What goes in | What comes out | Who can do it | Done again when |
+|---|---|---|---|---|
+| 1 Gather | What was said, everything that is open, the solutions there are | Every option in one list: a line, a planned step, a solution of this project or a library, another way, an idea nobody had. What the words say about each is filled in | Anyone | The choice was wrong, is reached or no longer holds, or its owner asks |
+| 2 Show | The options and how they compare | The best few, and how many more there are | ESOI shows it, by itself | Each time something is to be chosen |
+| 3 Compare | The options, what is known of the person | The best few in order: why the first comes first, what would make each other one come first | Anyone who knows the person | A problem or an ideal changes; for something new, only that against what was chosen |
+| 4 Choose | The best few, or all of them | What they will do, by number or in their own words | The intent's owner, or whoever they hand it to | What the choice rests on changes, or something new comes before it |
+| 5 Apply | The chosen one, with what their words say about its values, how, who does it and how to tell that it works | Their answers, shown together and confirmed, changed or added to in one reply; a contradiction is shown with both answers | Anyone works them out; the intent's owner confirms | A value is still open, contradicts what they said, or would change |
+| 6 Run | The line, its values, how, the usage notes, and the inputs, which are explained and given each time | Whether it worked, and what happened | The solution's operator | Every time: many times for one choice |
+| 7 Look back | What happened | Another value, another way or something to know next time; or it was the wrong choice, and the other options come back | Anyone; the owner, when what they chose would change | It didn't work, or its owner says that the choice was wrong or is reached |
 
-ESOI says what each step takes and gives, and which need the person's own meaning. It doesn't say who works out the others: an application, an assistant, a program or a person. A project says it for itself with the [operator](../reference/operator.md) field, for one use of a solution too.
+**Nobody does all seven each time.** What each step gives is kept, with what it rests on, and used again while that holds. `esoi next` goes to the first step whose result is missing or no longer holds, names it (`step` in the data), and says in one line why something is asked again: "Your choice from Monday no longer holds: "My shift ends at 11" is now "My shift ends at 6"." So on most days the person sees their own part of step 6, or nothing at all. A choice rests on the problems and ideals its line serves (all of them where it names none), and on what else it was said to rest on (`rests_on`). The options, their comparison and the reasons are kept in `esoi/interactions/`, for all owners who share that store; that a line is only an option is in `applied_solutions.csv` too (`state`), so every copy of the project knows what was chosen.
+
+**Choosing costs no turn when there is nothing to choose.** With one option, or when the person plainly said what they will do ("I will", or Decided), the flow goes on to step 5. "I'd love to" and "maybe" are options. If a comparison puts something else first, that is said once, in one line.
+
+**Nothing is recommended without its reason,** the strongest other option and how many were compared. While nothing was, the screen says "Not compared with anything else yet." What wasn't chosen is kept with its reason and what would make it come first: `esoi answer --options` shows all of it. A way that was tried is set aside only with what was tried, over which range, and what would make it worth another try.
+
+**Who does a step** is said by the [operator](../reference/operator.md) of the solution that carries it out: `brainstorm-specifications` (1), `readable-specs` (2), `understand-next-focus` (3), `approach-choice` (4), `apply-solution` (5), the chosen solution itself (6) and `keep-metric-record` (7). ESOI names one for steps 4 and 5, the intent's owner; an empty one means anyone. The owner sets another by applying that solution to the intent with an operator, in any words that set its limits: "Ana chooses, as long as it costs nothing". Then Ana is asked and the owner isn't. An automation does its step by itself, and nobody is asked. ESOI itself calls no model.
 
 **Where an answer comes from decides what happens to it.**
 
@@ -25,17 +32,34 @@ ESOI says what each step takes and gives, and which need the person's own meanin
 | Implied | Worked out from their words | Shown with those words until they say something about it |
 | Suggested | Nothing they said is behind it | Shown as a suggestion |
 
-How sure they are is kept where their words show it, and shown beneath what they said with those words: `Certainty: Just an idea so far ("maybe")`. "B is definite" changes it (`esoi answer --certainty B=Decided`). What is only an idea comes after what is sure, and is handed over as something to try out. A draft has no certainty until they have seen it. "I don't know" is an answer too: the same isn't asked again, and options are suggested. What they said nothing about in their reply is neither kept nor cut, and comes back once, later.
+How sure they are is kept where their words show it, and shown beneath what they said with those words: `Certainty: Just an idea so far ("maybe")`. "B is definite" changes it (`esoi answer --certainty B=Decided`). What is only an idea comes after what is sure, and is handed over as something to try out. A draft has no certainty until they have seen it. "I don't know" is an answer too: the same isn't asked again, and options are suggested. An answer they said nothing about in their reply is neither kept nor cut, and comes back once, later. An option they said nothing about stays an option.
 
 **Every item says the exact field it fills.** A line that is shown has its field behind it, such as `[Solution: Parameters, wind down]`, by the name the template gives it. In the data (`--json`) an item is `label`, `value`, `field` (`type`, `id`, `field`, `part`), `applied_as`, `origin`, `words` and `certainty`; where it fills more than one field, `also_fills` names the others. The one item without a field is how something went: it says which metric it is a `result_of`.
 
-**How the screen is read.** What they said comes first and needs no yes. What was worked out or suggested follows, counted, each as a question with its answer, and `From:` with their words where it was worked out from them. Without a `From:` it is a suggestion. A parameter is asked in the words behind its name, so write them as a question to the person: `length (How long will it take?)`. A measure of success names a parameter in braces, `Nights a week asleep by {asleep_by}`, and is read with this use's value. Something they said in two ways comes before everything else, with both sayings. Lines of what to do have a letter and answers a number, which stay the same, so that a reply can be "7: as long as it takes, drop B". A person at a terminal sees it styled and wrapped to the window (`NO_COLOR` turns that off); a file, a pipe and an AI agent get the same words as plain text.
+**How the screen is read.** What they said comes first and needs no yes. What was worked out or suggested follows, counted, each as a question with its answer, and `From:` with their words where it was worked out from them. Without a `From:` it is a suggestion. A parameter is asked in the words behind its name, so write them as a question to the person: `length (How long will it take?)`. A measure of success names a parameter in braces, `Nights a week asleep by {asleep_by}`, and is read with this use's value. Something they said in two ways comes before everything else, with both sayings. Lines of what to do have a letter and answers a number, which stay the same, so that a reply can be "4: a bath, drop 5". A person at a terminal sees it styled and wrapped to the window (`NO_COLOR` turns that off); a file, a pipe and an AI agent get the same words as plain text.
 
-**Who is prompted, and when.** The owner: at the start, once for everything understood, and again only for what is still open, contradicts what they said, or would change what they chose. The operator: when a line is ready, with what to know this time. A required operator is waited for. An automation does it by itself, and nobody is asked; until it runs, whoever sets it up is the operator. Without an operator, anyone can do it.
+**Who is prompted, and when.** The owner: to choose, where there are several options, once for everything understood of the chosen one, and again only for what is still open, contradicts what they said, or would change what they chose. The operator: when a line is ready, with what to know this time. A required operator is waited for. An automation does it by itself, and nobody is asked; until it runs, whoever sets it up is the operator. Without an operator, anyone can do it.
 
 ### An example
 
-Somebody says: "I'm wiped after work, mostly because I'm on my phone till 1. I'd love to be asleep by 11 on work nights, and maybe walk a bit before I get home." They are shown:
+Somebody says: "I'm wiped after work, mostly because I'm on my phone till 1. I'd love to be asleep by 11 on work nights, and maybe walk a bit before I get home." Those are two options. Whoever reads it adds others, compares the best, and they are shown:
+
+```
+NEXT, OUT OF 5 OPTIONS
+
+  1  Asleep by 11 on work nights [Solution: Application Answer]
+     Why:              The other options work better once you are rested [Solution: Knowledge]
+  2  Walk a bit before I get home [Solution: Application Answer]
+     Comes first if:   You already sleep enough [Solution: Knowledge]
+  3  Ask about a different shift [Solution: Application Answer]
+     Comes first if:   Two weeks of better sleep change nothing [Solution: Knowledge]
+
+Compared with each other: 3 of the 5.
+
+What will you do? Reply with a number, or in your own words. "Show all" lists the other 2.
+```
+
+They answer "1". Only what that one still needs is shown. "1, but by midnight" or "1, and all good" would do both at once:
 
 ```
 WHAT YOU TOLD ME
@@ -43,10 +67,8 @@ WHAT YOU TOLD ME
   What gets in the way?   I'm on my phone till 1, so I'm wiped after work [Problem: Description]
   What will you do?       A. Asleep by 11 on work nights [Solution: Application Answer]
                              Certainty: Leaning ("I'd love to") [Solution: Certainty]
-                          B. Walk a bit before I get home [Solution: Application Answer]
-                             Certainty: Just an idea so far ("maybe") [Solution: Certainty]
 
-PLEASE CHECK THESE 7 ANSWERS
+PLEASE CHECK THESE 6 ANSWERS
 
 About your goal overall
 
@@ -74,12 +96,7 @@ About A: Asleep by 11 on work nights
      Answer: Nights a week asleep by 11 pm
      From:   "asleep by 11 on work nights"
 
-About B: Walk a bit before I get home
-
-  7  How long will it take? [Solution: Parameters, length]
-     Answer: 15 minutes
-
-Reply in your own words, for example: "All good", or "7: your own answer, drop B".
+Reply in your own words, for example: "All good", or "6: your own answer".
 ```
 
 They answer "All good", and whoever does it is handed:
@@ -96,25 +113,32 @@ TO DO NOW
 
 AFTERWARDS, SAY HOW IT WENT
 
-  How to tell that it works   Nights a week asleep by 11 pm [Solution: Measures of Success]
-
-ALSO WAITING
-
-  Ready to be tried out   Walk a bit before I get home [Solution: Application Answer]
+  How to tell that it works    Nights a week asleep by 11 pm [Solution: Measures of Success]
+  If it was the wrong choice   Say so and why: 4 other options are kept
 ```
 
-It didn't: "Phone was in the kitchen but I got it at one." What follows is kept with the solution, a new way to do it and something to know next time, and the new way comes first the next time. When the same solution is applied in another intent, the way that worked and what was learned come along. What is true for one use only (`"field": "here"`) stays with it, and what must never happen (`"field": "never"`) is shown to whoever does it, each time. A person who works alone, with nobody to read their words, is asked one short question at a time instead, and answers what is shown by its number: `esoi answer --answer 7="As long as it takes" --cut B --keep all --apply`.
+It didn't: "Phone was in the kitchen but I got it at one." Two things are asked: what should change, and whether it was the right choice. If it wasn't (`esoi answer --wrong "WHY" --apply`), the other options come back, with what they learned. If it was, what follows is kept with the solution, a new way to do it and something to know next time, and the new way comes first the next time. When the same solution is applied in another intent, the way that worked and what was learned come along. What is true for one use only (`"field": "here"`) stays with it, and what must never happen (`"field": "never"`) is shown to whoever does it, each time. A person who works alone, with nobody to read their words, is asked one short question at a time instead, and answers what is shown by its number: `esoi answer --choose 1 --apply`, then `esoi answer --answer 4="A bath" --cut 5 --keep all --apply`.
 
 ### The call
 
 `esoi answer INTENT` prints what is understood and open, with the form of an answer; `--json` gives it as data. `esoi answer INTENT --from FILE --apply` takes the answers back, from any caller. All of it is checked first, and written together or not at all. The words an answer came from have to be found in what the person said.
 
 ```json
-{"said": "7: as long as it takes. No kitchen, and my phone keeps me up. The rest is good.", "keep": "all", "cut": [5],
- "answers": [{"about": 7, "answer": "As long as it takes", "origin": "stated", "words": "as long as it takes"},
+{"said": "1. A bath, not the phone rule. No kitchen, and my phone keeps me up. The rest is good.", "choose": 1, "keep": "all", "cut": [5],
+ "answers": [{"about": 4, "answer": "A bath", "origin": "stated", "words": "a bath"},
              {"about": "problem", "answer": "My phone keeps me up", "origin": "stated", "words": "my phone keeps me up"},
              {"about": "way", "for": "A", "answer": "Lend the phone out overnight", "origin": "suggested"}]}
 ```
+
+The same reply can bring `options`, a comparison (`compare`), what the choice rests on (`rests_on`) and what became of an earlier one (`choice`):
+
+```json
+{"options": [{"answer": "Ask about a different shift"}],
+ "compare": [{"option": "Asleep by 11 on work nights", "why": "The other options work better once you are rested"},
+             {"option": "Ask about a different shift", "first_if": "Two weeks of better sleep change nothing"}]}
+```
+
+The acts of `esoi next --json` say what is asked: `gather-options`, `compare-options` and `choose-option`, `apply-option` for a chosen idea that no solution does yet, then `keep-applied`, `answer-application-question`, `carry-out` and `look-back`. Each has its `step`, its `holder`, `how` that one is asked where it differs (`run`: nobody is; `wait`: somebody else is waited for) and, for the first three, the `options`. An act with an empty `question` asks nobody who reads it.
 
 What a person said is kept in `esoi/interactions/`, which version control leaves out unless its `.gitignore` is emptied. How each try went is kept with the project's other results.
 

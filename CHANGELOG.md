@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **What to do is chosen before it is applied.** Several things somebody could do are options now: they are gathered, compared and shown, the best few first with the reason and what would make each other one come first, and the owner chooses by number or in their own words. Only then is anything asked, and only about what was chosen. One option, or a plain "I will", costs no extra turn. What wasn't chosen is kept (`esoi answer --options`). See [the seven steps](docs/explanation/how-a-solution-is-applied-from-start-to-finish.md#from-what-somebody-says-to-somebody-doing-it).
+- **Looking back asks two things**: did it work, and was it the right choice? `esoi answer --wrong WHY` brings the other options back, `--reached` says that what was chosen is done, and `--again` chooses anew. A way that was tried is set aside only with what was tried, over which range, and what would make it worth another try.
+- **Nothing settled is asked again.** The options, the comparison and the choice are kept for all owners with what they rest on, and `esoi next` goes to the first step that is missing or no longer holds, saying why. A line that wasn't chosen is marked in `applied_solutions.csv` (`state`: `option`). A new option voids no choice: it is compared, and shown only when it comes first.
+- **Each step has an operator**, the one of the solution that carries it out. The intent's owner chooses and confirms (`approach-choice` and `apply-solution` name them now), and can hand a step to somebody else or to an automation.
+- **A project built on ESOI** has to do this: `esoi next --json` can return four new acts, `gather-options`, `compare-options`, `choose-option` and `apply-option`, each answered with `esoi answer`. Every act of this flow has `step`. When it is somebody else's or an automation's, `question` is empty: show it, and don't ask it; `keep-applied` does so too for a `--person` who isn't an owner. An intent whose lines were written before goes on as it was. A program that only sends `keep: all` still gets what it got, since a yes to everything chooses everything, but options that a reply doesn't name are no longer shown again under "Also waiting" or asked about once more.
+
 ## 0.20.0 (2026-12-24)
 
 Template version 16. To take it up: `esoi fields migrate --apply`, `esoi migrate approaches`, `esoi version --record`, `esoi check --write-docs`. Until the version is recorded, `esoi check` names it (S34), and everything runs as before.
