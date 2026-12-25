@@ -11,7 +11,7 @@ a measurement pick the best.
 | **Problem** | What is in the way: a challenge, or how the ideal is not reached. | Readers stop opening it after a month. |
 | **Ideal** | The future state you want, in one dimension. | Most readers open it every week. |
 | **Solution** | How one or more problems can be addressed: what has to be done and what makes it good, and not which way it is carried out. | Give each issue a reason to be opened. |
-| **Implementation** | One built way of doing it. A solution has two or more, so there is a choice. | A: one story per issue. B: three short tips. |
+| **Implementation** | One built way of doing it. With two or more there is a choice; with one, there is nothing to choose between yet. | A: one story per issue. B: three short tips. |
 | **Metric** | How to measure the distance between an implementation and the ideal. | Share of readers who open 4 issues in a row. |
 
 The **intent** is the container: a name and a vision statement. The five specifications live inside it.
@@ -67,17 +67,24 @@ One intent, one problem, one ideal, one solution with two implementations, one m
   orients you.
 - **One word, one meaning**: every term is defined once in the [glossary](glossary.md), with the software word beside it.
 
+## Where ESOI stops
+
+**Where ESOI stops.** In danger or in a crisis it is no help: call the emergency number, a helpline or someone you trust, now. Where health, safety, law or a lot of money is at stake, the person who answers for it decides, and not a number. Trying ways out on people needs their consent, and with patients, pupils or a study often an ethics review before you begin; comparing cases that are already over is safer. Leave out private names, also when you paste a list into an AI: "child A" is enough. ESOI doesn't tell you whether what you want is worth wanting. And what you hope for colours what you see, so look at a sign that you don't judge yourself, and look again once the new has worn off.
+
 ## What is shown so far, and what isn't
 
 ESOI doesn't make a choice right. It keeps your alternatives, measures them on cases you chose and uses the one that did best, which with few cases is a good guess
 and is marked as one. A poor metric picks a poor winner.
 
-Whether people are better off with it is measured, and the results so far are kept with their limits
-([the metrics](../../implementations/python/esoi/optimization/keep_metric_record/SPECS.md)):
+Whether people are better off with it is measured. These are all the finished studies, and none has shown an advantage yet:
 
-- **As advice on what to do next in someone's life or work, no advantage is shown.** Thirty AI judges, each playing one person, rated an AI that followed our
-  [guide](../how-to/help-someone-see-what-to-do-next.md) and the same AI without it. Four of thirty were likely to be helped with the guide and nine without; the averages were the same.
-- **Skeptics mostly wouldn't use it yet.** AI reviewers, each playing a person with a case of their own and a way they are used to, try a copy of this repository and decide. On 24 December 2026 we asked thirty of them about one version, once. The bar, set before, was 27 of 30 likely to use it and be better off. **None of the thirty reached it, against eleven for their
-  usual way.** Seven would try it on something small, nineteen said it isn't for them, and four said something has to change first. Most of them found it honest and easy to leave (0.84 and 0.93 of 1) and saw too little that it does for them that their usual way doesn't (0.31). Four earlier rounds with 48 others, held to find faults, ended the same way. [Every review](../../implementations/python/evaluation/components/would_they_use_it/reviews.json).
-- **No person outside the author's own projects has been measured.** The judges are AI of one family, so they share blind spots.
+| Study | Question, in short | Result, as of 24 December 2026 |
+|---|---|---|
+| [Open-ended progress](../../research/open-ended-progress/report.md) | Do AI agents that are told to keep using ESOI do better work over many sessions than with a good instructions file? | **ESOI's programs did better on 38% of the test cases, where 50% is equal** (interval 28% to 49%), and cost more. The claim is withdrawn for such work. |
+| [The same instruction](../../research/carrying-an-instruction/report.md) | Given the same instruction from a person, does ESOI lead to work that is worth more later, to better choices of what to do next, and to less correcting? | **9 of 30 preferred the work with ESOI, 14 the work without it**, 7 were undecided. The claim is withdrawn for such work. [A page written to repair it](../how-to/work-for-somebody.md) isn't shown to help either. |
+| [Advice on what to do next](../../implementations/python/evaluation/components/attention_where_it_matters/) | Does our [guide for helpers](../how-to/help-someone-see-what-to-do-next.md) make an AI's advice on somebody's life or work better? | **4 of 30 were likely to be helped with our guide, 9 of 30 without it**, with equal averages. The judges gave nearly all answers of both kinds the same level, so this could hardly have shown a small difference. |
+| [AI skeptics](../../implementations/python/evaluation/components/would_they_use_it/) | Would people who doubt ESOI, each with a case of their own, use it and be better off than with their usual way? | **None of 30 AI skeptics would yet choose it over their usual way; 7 would try it on something small.** 11 were content with their usual way by the same bar, 19 said that ESOI isn't for them, and 4 that something has to change first. Four earlier rounds with 48 others ended the same way. |
+
+- **The people and judges in them are AI of one family**, so they share blind spots. No person outside the author's own projects has been measured.
+- **What the skeptics were asked is whether they would adopt ESOI.** We ask them for a second thing too: which flaws they find that we would mend had we thought of them ourselves. The last round still brought new ones, by an AI's judgement of what we would say. We don't expect everyone to want ESOI.
 - **In code**, the cost is known: a call through a solution takes a few millionths of a second longer, and a program that does real work is about 1% slower.

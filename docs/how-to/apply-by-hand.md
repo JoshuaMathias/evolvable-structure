@@ -2,6 +2,8 @@
 
 No tools are needed: a sheet of paper is enough to begin. Start with the short form. Go on to the longer one only when more people or more alternatives depend on it.
 
+**Where ESOI stops.** In danger or in a crisis it is no help: call the emergency number, a helpline or someone you trust, now. Where health, safety, law or a lot of money is at stake, the person who answers for it decides, and not a number. Trying ways out on people needs their consent, and with patients, pupils or a study often an ethics review before you begin; comparing cases that are already over is safer. Leave out private names, also when you paste a list into an AI: "child A" is enough. ESOI doesn't tell you whether what you want is worth wanting. And what you hope for colours what you see, so look at a sign that you don't judge yourself, and look again once the new has worn off.
+
 ## When to skip this
 
 - **You don't lack a way, you have too many things to do.** [Choose what comes first](choose-what-comes-first.md).
@@ -13,7 +15,6 @@ No tools are needed: a sheet of paper is enough to begin. Start with the short f
 - **There is one exam, and soon.** Don't compare ways to study. Mix them and begin with what you are least sure of. Being scared before it is common, and a small start helps more than a better method.
 - **You don't know yet what you want.** Then line 1 can't be filled in, and that is fine. For a few weeks note what you look forward to and what you put off, spend a day with two people who live differently, and try the cheapest piece of what drew you. Come back when a sentence wants to be written.
 - **Something keeps you safe or well**: a treatment, a medicine, meetings, a sponsor. Don't test it against something else. Keep it, add to it, and ask the people who treat or know you.
-- **It is an emergency, or a very bad day.** This is no help in a crisis. Call the person you call, or a local helpline.
 
 On a day with little energy three lines are enough: what matters today, what I drop, and how I will know to stop. Doing nothing new is a valid result.
 
@@ -27,7 +28,7 @@ On a day with little energy three lines are enough: what matters today, what I d
 6. **How I will tell which is better**: one thing to look at, and when. **And what must not happen** to anyone, whatever that one thing says.
 7. **The cheapest thing I can do today** that would tell me something.
 
-When the day comes, write down what you saw and which way you chose. Change only the line that turned out wrong; the rest still stands. That is all of ESOI in small.
+When the day comes, write down what you saw and which way you chose. Then change the line that turned out wrong, and look again at everything that rests on it. When it is line 1, that is lines 3 to 6 and what you saw so far, because it answered another question. What doesn't rest on it still stands. That is all of ESOI in small.
 
 A better number never makes up for what must not happen. If nine of ten finish the new form faster and a blind person can't use it at all, the new form has lost, not won.
 
@@ -138,9 +139,8 @@ write that solution's id on the implementation.
 ### 3. Make the metric real
 
 Write five to ten cases: an input and what a good output looks like. Run each implementation on them, by hand if need be,
-and record one row in a results table with the date, the implementation, cases passed out of cases run, the version of the
-thing measured, and a short fingerprint of the case file (a file hash, or a version number you bump when cases change).
-The columns are in [spec-headers/results.csv](../reference/templates/spec-headers/results.csv).
+and record one row for each in a table with four columns: the date, which way, how it went ("4 of 5"), and what happened. When you change the cases, begin a new table, because
+results on different cases can't be compared. The tools keep more columns and fill them in themselves.
 
 ### 4. Decide and write it down
 
