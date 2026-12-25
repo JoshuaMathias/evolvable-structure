@@ -38,7 +38,7 @@ def at_a_terminal(folder: Path, *args: str, typed=(), **environ: str):
             if not got:
                 break
             out += got
-        elif re.sub(rb"\x1b\[[0-9;]*m|[\x01\x02]", b"", out).endswith(("\n› ".encode(), b"\n> ")):
+        elif re.search("[\r\n](›|>) $".encode(), re.sub(rb"\x1b\[[0-9;?]*[A-Za-z]|[\x01\x02]", b"", out)):
             text = typed.pop(0) if typed else b"\x04"
             os.write(terminal, text if isinstance(text, bytes) else text.encode() + b"\r")
             out += b"\n"
@@ -48,7 +48,7 @@ def at_a_terminal(folder: Path, *args: str, typed=(), **environ: str):
 
 
 def words(shown: str) -> str:
-    return re.sub(r"\x1b\[[0-9;]*[A-Za-z]|[\x01\x02\r]", "", shown)
+    return re.sub(r"[›>] \r(?=[›>] )|\r", "", re.sub(r"\x1b\[[0-9;?]*[A-Za-z]|[\x01\x02]", "", shown))      # GNU readline draws the prompt twice
 
 
 @pytest.fixture
