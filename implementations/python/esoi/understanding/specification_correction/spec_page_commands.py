@@ -23,6 +23,7 @@ from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.specs import HUMAN_COLUMN
 from esoi.structure.intent_registry.rowedit import KINDS, UnknownField, Located, locate, set_fields, valid_fields, write_changes
 from esoi.structure.intent_registry.tables import read_csv
+from esoi.structure.intent_registry.who_writes import agent_variable
 from esoi.understanding.readable_specs import spec_fields as rf
 from esoi.understanding.readable_specs import spec_knowledge
 from esoi.understanding.specification_correction import spec_page as rp
@@ -90,12 +91,16 @@ def show(config: Config, ident: str, out: str, say: Say = print) -> int:
 
 
 def findings(problems: Callable[[], List[str]], idents: List[str], say: Say) -> None:
-    """Print the specification checks (``problems`` runs them) that name a touched specification (advisory: the write has already happened)."""
+    """Say what is wrong on a touched specification (``problems`` runs the checks), in plain words, and how much of it is only not written yet. The write has already happened."""
+    from esoi.structure.structure_check import plain_findings, to_write
     lines = [line for line in problems() if any(re.search(rf"(?<![\w-]){re.escape(i)}(?![\w-])", line) for i in idents)]
-    for line in lines:
-        say(f"  Check: {line}")
-    if not lines:
-        say("  Check: the specification checks find nothing on it")
+    wrong, waiting, _ = to_write.divided([line if line.startswith("S") else f"S26 {line}" for line in lines], False)
+    for line in plain_findings.once(wrong):
+        say(f"  To look at: {line}")
+    if waiting:
+        say(f"  Saved. {amount(len(plain_findings.once(waiting)), 'thing')} about it can still be written, when it matters: `esoi check --findings`")
+    elif not wrong:
+        say("  Saved. Nothing is missing on it")
 
 
 def nearest_ids(config: Config, ident: str) -> str:
@@ -127,8 +132,8 @@ def set_field(config: Config, ident: str, field: str, value: str, from_file: str
         say(failure(f"{exc}"))
         return 2
     for name, (old, new) in done.items():
-        ways = [f"`esoi specs set {ident} {name} {shlex.quote(old)} --by person`"] if len(old) <= 300 else []    # as it can be pasted; a long text is put back by its history
-        ways += [f"`esoi rollback {ident} --field {name} --why TEXT --apply`"] if old.strip() else []
+        ways = [f"`esoi specs set {ident} {name} {shlex.quote(old)} --by {whose_words(found, name, by)}`"] if len(old) <= 300 else []    # as it can be pasted; a long text is put back by its history
+        ways += [f"`esoi rollback {ident} --field {name} --why TEXT{' --by NAME' if agent_variable() else ''} --apply`"] if old.strip() and by == "person" else []
         say(f"{ident}: {rf.label_of(name)} changed in {found.path.relative_to(config.root)} (`esoi specs set` writes at once)\n  Was: {old[:100]}\n  Now: {new[:100]}\n  To undo: " + " or ".join(ways))
         if (name.endswith("_ids") or ";" in old or ";" in new) and old.strip():   # a list is written whole: say so, so an entry is not lost unseen
             say(f"  Note: a list is replaced whole, not added to; to add an entry, write the old entries too ({old[:100]})")
@@ -137,6 +142,15 @@ def set_field(config: Config, ident: str, field: str, value: str, from_file: str
         return 0
     findings(problems, [ident], say)
     return 0
+
+
+def whose_words(found: Located, name: str, by: str) -> str:
+    """What goes after ``--by`` to put a text back as whoever wrote it: its own author, never somebody it wasn't."""
+    if name in authorship.listed(found.row.get(HUMAN_COLUMN)):
+        return "NAME" if agent_variable() else "person"
+    if not (found.row.get(name) or "").strip() or not authorship.is_text(name):      # nobody's words
+        return "NAME" if agent_variable() and by == "person" else by
+    return "ai" + (" --replace-human" if by == "person" else "")
 
 
 def edit_text(config: Config, ident: str, text: str, prefer: str, by: str, problems: Callable[[], List[str]], say: Say, replace_human: bool = False) -> int:

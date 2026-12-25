@@ -34,8 +34,8 @@ def plan(config: Config, ident: str, field: str = "", why: str = "", apply: bool
     found = rowedit.locate(config, ident)
     if found is None:
         return [], f"{ident!r} is not a specification here (`esoi specs where ID` finds one)"
-    if by != "person":
-        return [], "a rollback is a person's: --by person. An AI does not roll back because a person answers until an AI rollback exists (what an AI wrote has only git history: a dry run prints the git commands)"
+    if by.strip().lower() in ("", "ai"):
+        return [], "a rollback is a person's: --by NAME. An AI does not roll back because a person answers until an AI rollback exists (what an AI wrote has only git history: a dry run prints the git commands)"
     allrows = [r for r in corrections.read(config) if r["spec_id"] == ident and r.get("source") != "rollback"]
     events = [r for r in allrows if r["field"].startswith("(")]
     if events and not field and (not allrows or allrows[-1] is events[-1] or not [r for r in allrows if not r["field"].startswith("(")]):   # the latest thing esoi wrote to it was an add, a move or a retirement
@@ -47,7 +47,7 @@ def plan(config: Config, ident: str, field: str = "", why: str = "", apply: bool
             if apply:
                 if not why.strip():
                     return [], "a rollback records why: pass --why TEXT"
-                more, error = retire_spec(config, ident, why, "", by, True)
+                more, error = retire_spec(config, ident, why, "", "person", True)
                 return lines + more, error
             return lines + ["  Add --apply and --why TEXT to retire it"], None
         if last["field"] == "(moved)":
@@ -74,10 +74,9 @@ def plan(config: Config, ident: str, field: str = "", why: str = "", apply: bool
         return lines, None
     if not why.strip():
         return [], "a rollback records why: pass --why TEXT"
-    if by != "person":
-        return [], "a rollback is a person's: --by person (an AI does not roll back, and an AI's own change has only git history, read with the commands the dry run prints)"
+
     try:
-        rowedit.write_changes(config, found, {fld: target}, by, source="rollback", replace_human=force and by == "ai")
+        rowedit.write_changes(config, found, {fld: target}, "person", source="rollback")
     except ValueError as error:
         return [], f"{error}"
     from esoi.structure.intent_registry import intents

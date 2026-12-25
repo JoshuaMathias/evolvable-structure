@@ -197,6 +197,8 @@ def go_and_try_act(config, loaded, row: Dict[str, str]) -> Optional[Dict[str, An
     if chosen in noted:
         question = f"Nothing more to write: go and do it, this way: {title.get(chosen, chosen)}, which was chosen. Then note how it went.{guard}" + (f" Look again on {look}." if look > datetime.date.today().isoformat() and kind == "date" else "")
         command, after, look = note_it.format(sid, chosen), "", look if kind == "date" else ""
+    elif found and (asks := found.verdict.asks):
+        return {"kind": "add-alternative", "solution": sid, "asks": asks.label, "question": asks.question, "command": asks.command, "after": "how sure the comparison is, and the choice", "holder": {"type": "", "name": ""}, "text": asks.text}
     elif not left:
         question, command, after = f"Every way crossed a line ({', '.join(title.get(w, w) for w in crossed)}). Don't go on with any of them before whoever decides has looked at it. What else could you do?", f'esoi new implementation {sid} "YOUR ANSWER" --apply', ""
     elif kind == "once":

@@ -573,15 +573,13 @@ ROUTES = ({"id": "new-intention", "text": "a new intention: its own top-level in
           {"id": "unmatched", "text": "anything else: one clarifying question, then an unplaced new intention"})
 
 
-NOT_KNOWN_YET = re.compile(r"\b(?:do not|don'?t|dont|not sure|no idea|unsure)\b(?: \w+){0,3}? what (?:(?:i|we)(?:'d)?(?: \w+){0,2} (?:want|wish|like)\b|to do (?:next|with my life)\b)")   # "I don't know what I want", and what follows it
-
-
 def prompt_act(loaded, text: str, config=None, person: str = "") -> Dict[str, Any]:
     """A free-text prompt bound to the entry question as the ``top_of_mind`` answer. Empty, "I don't know" and the like go straight to Life Design. Anything else becomes the ``interpret-request`` act: the
     candidates (the person's open acts, the intents and solutions, `esoi find`, `esoi learn`, a new intention), each with an id and its exact command, and the holder named: the classifier the caller configured
-    (ESOI_CLASSIFIER, refused when paid and not approved) or the person. Nothing here reads the words, except that someone who says they don't know what they want is not asked to name it: they
-    are told what to notice and whom to ask (``notice-first``)."""
+    (ESOI_CLASSIFIER, refused when paid and not approved) or the person. Nothing here reads the words, except that someone who says they don't know what they want, or that it is too much, is not asked
+    to name it (``first_words``)."""
     import os
+    from esoi.optimization.keep_metric_record import first_words
     entry = entry_act(loaded)
     said = " ".join((text or "").split())
     unknown = said.lower().strip(" .!?") in ("", "i don't know", "i dont know", "dont know", "don't know", "not sure", "no idea", "idk")
@@ -589,11 +587,8 @@ def prompt_act(loaded, text: str, config=None, person: str = "") -> Dict[str, An
     if unknown:
         return {"kind": "entry-routed", "route": "life-design", **base, "holder": {"type": "", "name": ""}, "applies_next": entry["default"],
                 "text": f"your answer to \"{entry['question']}\" was empty or not known, so the route is Life Design: apply Specify an integrated self ({entry['default']})." + HOLDER_TEXT}
-    if NOT_KNOWN_YET.search(said.lower().replace("’", "'")):
-        command = 'esoi next --prompt "WHAT YOU NOTICED"'
-        question = ("That is fine, and nothing needs a name yet. For two weeks, write down each evening what you looked forward to and what you put off. Ask two people whose days draw you what an ordinary day is like, "
-                    "and what they gave up for it. Then try the smallest piece of it for a day. When a sentence about what you want comes by itself, come back with it.")
-        return {"kind": "entry-routed", "route": "notice-first", **base, "question": question, "command": command, "holder": {"type": "", "name": ""}, "text": f"{question} `{command}`"}
+    if (act := first_words.unnamed_act(said, base)) is not None:
+        return act
     classifier = os.environ.get("ESOI_CLASSIFIER", "").strip()
     holder = {"type": "ai", "name": classifier} if classifier else {"type": "human", "name": person or "the person asking"}
     choices: List[Dict[str, Any]] = []

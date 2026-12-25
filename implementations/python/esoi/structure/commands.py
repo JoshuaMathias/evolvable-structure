@@ -372,8 +372,10 @@ def run_focus(config, args: argparse.Namespace) -> int:
 
 
 def run_rollback(config, args: argparse.Namespace) -> int:
+    from esoi.structure.intent_registry import authorship
     from esoi.structure.intent_registry.roll_back_a_change import rollback
-    return rollback.run_cli(config, args.id, args.field, args.why, args.apply, by=args.by, force=args.force)
+    with authorship.words_of(args.by if args.by not in ("person", "ai") else ""):
+        return rollback.run_cli(config, args.id, args.field, args.why, args.apply, by=args.by, force=args.force)
 
 
 def run_run_flow(config, args: argparse.Namespace) -> int:
@@ -442,7 +444,8 @@ def specs_sync(config, args: argparse.Namespace) -> int:
     from esoi.structure.intent_registry.specify_from_code import declarations
     from esoi.structure.intent_registry.specify_from_code.package_of_code import not_read_yet
     from esoi.structure.intent_registry import registry
-    if note := not_read_yet(config):
+    note = not_read_yet(config, everywhere=True)
+    if note and not config.has_code:
         print(note)
         return 0
     try:
@@ -454,7 +457,11 @@ def specs_sync(config, args: argparse.Namespace) -> int:
         print(line)
     for line in declarations.selected_but_gone(registry.load(config), declarations.scan(config)):
         print(line)
-    print((f"{amount(len(done), 'change')}" + (" (dry run)" if args.dry_run else ", now fill the text only a person can write; `esoi check` names it") if done else "Specifications already match the declarations"))
+    print((f"{amount(len(done), 'change')}" + (" (dry run)" if args.dry_run else ", now fill the text only a person can write; `esoi check` names it") if done
+          else f"Specifications already match the declarations in {amount(len(read), 'file')} of code" if (read := declarations.code_files(config))
+          else "No code was read, so there is nothing to compare. If this project has code, name it in esoi.toml: `package = \"NAME\"`, or `code_paths = [\"FOLDER\"]`"))
+    if note:
+        print(note)
     return 0
 
 
@@ -538,7 +545,15 @@ def run_corrections(config, args: argparse.Namespace) -> int:
 
 
 def run_spec_pages(config, args: argparse.Namespace) -> int:
-    """``esoi specs where|show|set|edit|pages|apply``: one specification by id, and the pages that show the specifications as documents."""
+    """``esoi specs where|show|set|edit|pages|apply``: one specification by id, and the pages that show the specifications as documents. A name after ``--by`` writes as a person, and is whose words they are."""
+    from esoi.structure.intent_registry import authorship
+    named = args.by if args.by not in ("person", "ai") else ""
+    args.by = "person" if named else args.by
+    with authorship.words_of(named):
+        return spec_page_action(config, args, named)
+
+
+def spec_page_action(config, args: argparse.Namespace, named: str) -> int:
     from esoi.understanding.specification_correction.interface import spec_commands as commands
     if args.action in ("where", "show", "set", "edit") and not args.target:
         print(failure(f"`esoi specs {args.action}` needs the id of a specification"), file=sys.stderr)
@@ -580,8 +595,6 @@ def run_spec_pages(config, args: argparse.Namespace) -> int:
             print(failure("`esoi specs set` needs ID FIELD VALUE (or --from-file FILE)"), file=sys.stderr)
             return 2
         from esoi.structure.intent_registry import owner_fields
-        named = args.by if args.by not in ("person", "ai") else ""   # a name: an owner of the intent writes as a person and is recorded
-        by = "person" if named else args.by
         text = args.value if args.value is not None else open(args.from_file, encoding="utf-8").read()
         if args.agreed_by and not (named and args.confirm):
             print(failure("--agreed-by goes with --confirm and --by NAME"), file=sys.stderr)
@@ -592,7 +605,7 @@ def run_spec_pages(config, args: argparse.Namespace) -> int:
                 print(message)
             if not write:
                 return 0 if "is held as a proposal" in message else 2
-        code = commands.set_field(config, args.target, args.field, args.value, args.from_file, by, problems, replace_human=args.replace_human)
+        code = commands.set_field(config, args.target, args.field, args.value, args.from_file, args.by, problems, replace_human=args.replace_human)
         if code == 0:
             from esoi.structure.intent_registry.review_the_impact_of_a_change import trace
             found, _ = trace.dependents(config, args.target)
@@ -1005,7 +1018,7 @@ rollback | | Put a specification's field one step back, to the text before the l
     id | | The specification (an intent id too)
     --field | default= | The field (default: the latest changed)
     --why | default= | For why: recorded on the intent
-    --by | choices=person default=person | A person rolls it back; an AI does not, until an AI rollback exists (the ruling: a person answers)
+    --by | default=person | The person who rolls it back, by name; an AI does not, and one that runs the command for a person names them
     --force | action=store_true | Roll back although the field changed since the last recorded change (needs --why)
     --apply | action=store_true | Write it
 run-flow | | Run an intent's flow, a dry run without --apply. A flow is a function marked @flow in flow.py of the intent's folder (`esoi flow new INTENT` writes a starter), or data in flow.json. In flow.json, steps (each has an id and one of): bind {"bind": {"n": "n + 1"}}; if {"if": "n > 2", "then": [..], "else": [..]}; for_each {"for_each": "items", "as": "item", "do": [..]}; repeat_until {"repeat_until": "n > 5", "max": 3, "do": [..]}; pause {"pause": "Keep it?", "show": "item", "choices": [{"id": "yes"}], "role": "owner"} (role: who is asked, the intent's owner by default, or a person key); ask_model {"ask_model": "'Group'", "data": "items"}; call {"call": "solution-id", "input": "{'name': who}", "as": "out"}. `esoi learn flows` prints the grammar. Model for ask_model steps: ESOI_ASK_MODEL=esoi.ask_model_claude:ask (Claude Code CLI, no API key; one call each, 120 s limit); for free words ESOI_CLASSIFIER=esoi.ask_model_claude:classify

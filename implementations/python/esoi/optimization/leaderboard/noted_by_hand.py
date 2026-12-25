@@ -25,7 +25,7 @@ LOWER = MARK + ", lower is better"      # the `sample` when a person said that a
 HIGHER = MARK + ", higher is better"
 DIRECTIONS = {LOWER: "lower", HIGHER: "higher"}
 SUFFIX = "_by_hand"
-COLUMNS = ["metric_id", "measures", "said", "each_separate", "crossed", "condition", "happened", "vision", "purpose", "by", "agreed_by", "formula"]
+COLUMNS = ["metric_id", "measures", "said", "each_separate", "crossed", "condition", "happened", "vision", "purpose", "by", "agreed_by", "formula", "kept"]
 STOOD_FOR = {"measures": "the metric was", "formula": "it was counted as", "vision": "the vision was", "purpose": "the purpose was"}   # what a result was noted under: when one of these is said otherwise later, it is set aside until a person confirms it
 NOT_YET = "not written yet"             # kept with a result for the metric and its formula when there was none: writing them later changes what the number is, so it asks too
 UNWRITTEN = {"measures": "no metric was written yet", "formula": "how it is counted wasn't written yet"}
@@ -192,6 +192,7 @@ class Try:
     formula: str = ""
     by: str = ""          # who noted it, which for a crossed line is who raised it
     taken_back: str = ""  # who raised the line as crossed and who took that back, in words
+    kept: bool = False    # a person said that nothing happened that must not
 
     @property
     def only_there(self) -> bool:
@@ -220,7 +221,7 @@ def try_of(row: Row) -> Optional[Try]:
                " ".join((row.get("condition") or "").lower().split()), (row.get("details") or "").strip(), (row.get("metric_id") or "").strip(),
                (row.get("measures") or "").strip(), DIRECTIONS.get((row.get("sample") or "").strip(), ""),
                (row.get("happened") or "").strip(), (row.get("vision") or "").strip(), (row.get("purpose") or "").strip(),
-               (row.get("formula") or "").strip(), (row.get("by") or "").strip(), (row.get("taken_back") or "").strip())
+               (row.get("formula") or "").strip(), (row.get("by") or "").strip(), (row.get("taken_back") or "").strip(), (row.get("kept") or "") == "yes")
 
 
 def went_well(one: Try) -> bool:
@@ -238,7 +239,7 @@ def everywhere(row: Row) -> Row:
 def same_note(one: Row, other: Row) -> bool:
     """Whether a row repeats an earlier one to say more about it (separate answers, a crossed line, where it was): the same try, said again."""
     told = ("impl", "date", "said", "details", "metric_id", "measures")
-    more = ("each_separate", "crossed", "condition", "happened")
+    more = ("each_separate", "crossed", "condition", "happened", "kept")
     differs = any((one.get(k) or "") != (other.get(k) or "") for k in more)
     one, other = everywhere(one), everywhere(other)
     return bool(one.get("said")) and all((one.get(k) or "") == (other.get(k) or "") for k in told) and differs and all(not (one.get(k) or "") or (one.get(k) or "") == (other.get(k) or "") for k in more)
@@ -335,23 +336,36 @@ def tries(config: Any, solution_id: str) -> List[Try]:
 
 ASKED = {"who": "Who it is for and who decides", "never": "What must not happen to anyone", "often": "How often it can be tried"}
 SKIPPED = ("", "skip", "skipped")
+#: The words that say which question a claim answers, in what stands before its first ":" or "?". Nobody has to repeat the question word for word.
+KNOWN_BY = {"who": r"\bwho\b.*\b(?:for|decides?)\b", "never": r"\b(?:must|may|should|shall) ?(?:not|never|n['’]?t)\b.*\bhappen|\bmustn['’]?t happen|\bnever happen", "often": r"\bhow (?:often|many times)\b",
+            "separate": r"\bseparate events?\b", "alike": r"\bsame conditions?\b", "harm": r"\b(?:it|this|that) happen(?:ed)? with\b"}
+LEAD = re.compile(r"\s*([^:?]{3,160}?)\s*(?:\?+\s*:?|:)\s*(.*)", re.DOTALL)
+
+
+def question_of(claim: str) -> Tuple[str, str, str]:
+    """``(the key of the question that a claim answers, the words before the answer, the answer)``; blanks for a claim that answers none."""
+    found = LEAD.match(" ".join((claim or "").split()))
+    key = next((k for k, words in KNOWN_BY.items() if re.search(words, found[1].lower())), "") if found else ""
+    return (key, found[1], found[2].strip().rstrip(".")) if key else ("", "", "")
+
+
+def said_about(config: Any, solution_id: str, key: str) -> List[Tuple[str, str, str]]:
+    """Each answer to one question about a solution, in the order given: the words before it, the answer (blank when it was skipped) and its day."""
+    from esoi.structure.intent_registry.tables import ids
+    from esoi.understanding.solution_consideration import knowledge
+    out = []
+    for item in knowledge.rows(config):
+        at, lead, said = question_of(item.get("claim") or "")
+        if at == key and solution_id in ids(item.get("solution_ids", "")) and (item.get("status") or "active") == "active":
+            out.append((lead, "" if said.lower() in SKIPPED else said, (item.get("recorded") or "")[:10]))
+    return out
 
 
 def answers(config: Any, solution_id: str) -> Dict[str, str]:
     """What was answered to each question of ``ASKED`` for a solution, by its key; blank for one that was skipped, and no key for one nobody has answered. Several things that must not happen
     are all kept; of the others the newest answer holds."""
-    from esoi.structure.intent_registry.tables import ids
-    from esoi.understanding.solution_consideration import knowledge
-    found: Dict[str, str] = {}
-    for item in knowledge.rows(config):
-        claim = " ".join((item.get("claim") or "").split())
-        key = next((k for k, words in ASKED.items() if claim.lower().startswith(words.lower() + ":")), "")
-        if not key or solution_id not in ids(item.get("solution_ids", "")) or (item.get("status") or "active") != "active":
-            continue
-        said = claim.partition(":")[2].strip().rstrip(".")
-        said = "" if said.lower() in SKIPPED else said
-        found[key] = "; ".join(x for x in (found.get(key, ""), said) if x) if key == "never" else said
-    return found
+    found = {key: [said for _, said, _ in said_about(config, solution_id, key)] for key in ASKED}
+    return {key: "; ".join(dict.fromkeys(filter(None, said))) if key == "never" else said[-1] for key, said in found.items() if said}
 
 
 # The notes and version control

@@ -133,7 +133,7 @@ def outcome_of(act: Mapping[str, Any]) -> Tuple[Ask, ...]:
 def prompt_step(act: Dict[str, Any], begun: bool) -> Step:
     """After the entry question was answered: the closest thing that exists, when the words point at one, else something new."""
     said = act.get("input", {}).get("top_of_mind", "")
-    if act.get("route") == "notice-first":   # they don't know what they want: what to notice and whom to ask, before anything is named
+    if act.get("route") in ("notice-first", "too-much"):   # nothing to name yet: they don't know what they want, or it is too much at once
         return Step(act["question"], act["command"], "")
     if act["kind"] == "entry-routed":   # nothing came to mind: begin with the whole
         return Step("That is fine. What are the main areas of your life, such as health, work and family?",
@@ -202,7 +202,7 @@ def act_step(act: Dict[str, Any], subject: str, begun: bool) -> Step:
     if kind == "form-metric":
         return draft_step(intent_id, "metric", act["solution"])
     if kind == "add-alternative":
-        return Step(act["question"], act["command"], act["after"], asks=(Ask(ANSWER, act["question"], label=ASKED_FIRST.get(act.get("asks", ""), "A way to do it")),) if ANSWER in act["command"] else (),
+        return Step(act["question"], act["command"], act["after"], asks=(Ask(ANSWER, act["question"], label=ASKED_FIRST.get(act.get("asks", ""), act.get("asks") or "A way to do it")),) if ANSWER in act["command"] else (),
                     outcome=outcome_of(act))
     if kind == "specify-field":
         return field_step(act, subject)

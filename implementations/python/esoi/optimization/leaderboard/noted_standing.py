@@ -16,10 +16,10 @@ import math
 import random
 from dataclasses import dataclass, field, replace
 from itertools import combinations
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from esoi.terminal_text import amount
-from esoi.optimization.leaderboard import cascade_stages
+from esoi.optimization.leaderboard import asked_before_a_number, cascade_stages
 from esoi.optimization.leaderboard.noted_by_hand import (NUMBER, ONLY_THERE, SHARES, Row, Try, answers, bare, component_of, changed_since, counts_in_words, direction_in_words, figure, percent, plain, plainly_pass_or_fail, read_result,
                                                          said_otherwise, says_how_it_went, stands_for, tries, visions_of, was_said, words_of)
 from esoi.optimization.leaderboard.stats import highest_share
@@ -94,6 +94,7 @@ class Verdict:
     sure: bool
     text: str
     fair: bool = True
+    asks: Optional[asked_before_a_number.Open] = None   # what has to be known before the numbers say more
 
 
 def average(values: Values) -> float:
@@ -109,8 +110,8 @@ def named(condition: str) -> str:
     return condition or "no condition noted"
 
 
-def compare(held: Dict[str, List[Try]], direction: str, alpha: float = SURE) -> Verdict:
-    """The verdict on the alternatives' counted tries; ``direction`` is ``lower`` or ``higher``, blank when nobody has said which."""
+def compare(held: Dict[str, List[Try]], direction: str, alpha: float = SURE, gate: Callable[[Dict[str, List[Try]]], asked_before_a_number.Gate] = asked_before_a_number.Gate) -> Verdict:
+    """The verdict on the alternatives' counted tries; ``direction`` is ``lower`` or ``higher``, blank when nobody has said which. ``gate`` says what has to be known before a figure is given for them."""
     if not held:
         return Verdict("", False, "nothing to compare yet")
     if not direction:
@@ -131,12 +132,19 @@ def compare(held: Dict[str, List[Try]], direction: str, alpha: float = SURE) -> 
         return Verdict("", False, f"{best} and {second} are level: note more results, or choose by what you care about." + note)
     rivals = len(ranked) - 1
     pairs = {impl: list(zip(parts[best], parts[impl])) for impl in ranked[1:]}
+    if max(least_chance(p) for p in pairs.values()) * rivals >= alpha:
+        return Verdict(best, False, f"can't tell yet: {best} is ahead, but with so few results any gap could be chance. {how_many_more(pairs, rivals, alpha)}" + note)
+    passed = gate({impl: [t for t in found if t.condition in shared] for impl, found in held.items()})
+    if passed.asks:
+        return Verdict(best, False, f"{best} is ahead so far, and how sure that is can't be said before this is known. {passed.asks.text}" + note, asks=passed.asks)
+    if passed.unfair:
+        return Verdict("", False, f"this comparison isn't fair, because the ways were not tried under the same conditions ({passed.unfair}). Say with each result where it was tried (--where), and compare them under the same one", False)
+    if passed.held is not held and sum(map(len, passed.held.values())) < sum(len([t for t in found if t.condition in shared]) for found in held.values()):   # one event noted several times counts once
+        return compare(passed.held, direction, alpha)
     odds = min(1.0, max(chance_within(p) for p in pairs.values()) * rivals)   # the least certain of the comparisons, corrected for how many there are
     if odds < alpha:
         times = max(1, round(odds * 100))
         return Verdict(best, True, f"{best} is ahead, and chance alone would rarely give a gap this large ({'less than once' if odds < 0.005 else f'about {times} time' + ('s' if times > 1 else '')} in 100)." + note)
-    if max(least_chance(p) for p in pairs.values()) * rivals >= alpha:
-        return Verdict(best, False, f"can't tell yet: {best} is ahead, but with so few results any gap could be chance. {how_many_more(pairs, rivals, alpha)}" + note)
     return Verdict(best, False, f"can't tell yet: {best} is ahead, but chance alone would give a gap this large about {round(odds * 100)} times in 100. More results would settle it." + note)
 
 
@@ -234,7 +242,8 @@ class Standing:
         highest = highest_share(wrong, cases)
         if highest <= 1 - (1.0 if every else self.floor):
             return ""
-        return f"{impl} is not shown safe yet on “{self.words}”: it went wrong {wrong} time{'s' if wrong != 1 else ''} in {cases}, and with so few cases the true share could still be as high as {percent(highest)}"
+        return f"{impl} is not shown safe yet on “{self.words}”: it went wrong {wrong} time{'s' if wrong != 1 else ''} in {cases}, and with so few cases the true share could still be as high as {percent(highest)}" + (
+            ". A floor is about single cases, so each of them counts here; between the ways each note is one try" if any(t.result.of > 1 and not t.each for t in found) else "")
 
     def places(self, out: Dict[str, List[Try]], there: Dict[str, List[Try]], ahead: str) -> List[str]:
         """Who leads at each place or time where results were noted, when there are several, and which places go the other way than the whole. An alternative struck out everywhere (``out``) never leads, but what it gave there is said."""
@@ -357,7 +366,7 @@ class Comparison:
         others = [impl for impl in dict.fromkeys(i for one in self.standings for i in one.held) if impl not in self.crossed and impl not in self.there]
         if not others or not (self.crossed or self.there):
             return ""
-        return f"It is not known whether {' or '.join(others)} would have prevented that. Ask it before you choose {'that way' if len(others) == 1 else 'one of them'}."
+        return f"It is not known whether {' or '.join(others)} would have prevented that. Ask those who were there before you choose {others[0] if len(others) == 1 else 'one of them'}."
 
     @property
     def proposed(self) -> str:
@@ -425,7 +434,7 @@ def in_words(found: List[Try], unit: str = "", direction: str = "") -> str:
             return f"{figure(sum(values), unit)} in {len(values)} {'try' if len(values) == 1 else 'tries'}"
         return f"{figure(sum(values))} of {len(values)}" + (" went well" if direction != "lower" else "")
     mean = figure(average(values), unit) if any(t.result.kind == NUMBER for t in found) else percent(average(values))
-    return f"{mean}" + (" on average" if len(found) > 1 else "") + f" ({count}: {said})"
+    return f"{mean}" + (" on average" if len(found) > 1 else "") + f" ({count}: {said})" + asked_before_a_number.pooled(found)
 
 
 def person_reasons(standings: List[Standing], crossed: Dict[str, List[Try]], short: Dict[str, List[str]], verdict: Verdict) -> List[str]:
@@ -450,6 +459,8 @@ def person_reasons(standings: List[Standing], crossed: Dict[str, List[Try]], sho
         out.insert(len(crossed), "one is traded for the other: " + ", ".join(f"{impl} is ahead on “{words}”" for impl, words in leaders.items()))
     if short and not main.problem:
         out.append("not every alternative passes: " + "; ".join(f"{impl} {why[0]}" for impl, why in sorted(short.items()) if impl not in crossed) if set(short) - set(crossed) else "")
+    if verdict.asks:
+        out.append(f"one thing has to be known first ({verdict.asks.label[:1].lower()}{verdict.asks.label[1:]}), as asked above")
     if not verdict.sure and not out and main.direction:
         out.append("the numbers can't tell yet" if verdict.fair else "the comparison isn't fair")
     return [reason for reason in out if reason]
@@ -491,6 +502,10 @@ def comparison(config: Any, solution_id: str, loaded: Any = None) -> Optional[Co
         """The results of the alternatives not struck out, without those of a place where one is ruled out."""
         kept = {impl: [t for t in found if (impl, t.condition) not in barred] for impl, found in one.held.items() if impl not in crossed}
         return {impl: found for impl, found in kept.items() if found}
+    never, alpha = answers(config, solution_id).get("never", ""), policy_for(config, solution_id).alpha
+
+    def gate(held: Dict[str, List[Try]]) -> asked_before_a_number.Gate:
+        return asked_before_a_number.gate(config, solution_id, held, never)
     left = {impl: found for impl, found in allowed(main).items() if impl not in short}
     if main.problem:
         verdict = Verdict("", False, f"not ranked: {main.problem}")
@@ -499,14 +514,14 @@ def comparison(config: Any, solution_id: str, loaded: Any = None) -> Optional[Co
     elif len(left) == 1 and len(main.held) > 1:
         verdict = Verdict(next(iter(left)), False, f"{next(iter(left))} is the only one left to choose, so there is nothing to compare it with")
     else:
-        verdict = compare(left, main.direction, policy_for(config, solution_id).alpha)
+        verdict = compare(left, main.direction, alpha, gate)
     for one in standings:
         one.verdict = verdict if one is main else Verdict("", False, f"not ranked: {one.problem}") if one.problem else compare(
-            allowed(one), one.direction, policy_for(config, solution_id).alpha)
+            allowed(one), one.direction, alpha, gate)
     reasons = person_reasons(standings, crossed, short, verdict)
     reasons[len(crossed):len(crossed)] = [f"{impl} is ruled out at {', '.join(sorted({t.condition for t in found}))} ({'; '.join(t.crossed.removesuffix(ONLY_THERE) for t in found)}), so it can't be the one way for every place"
                                           for impl, found in sorted(there.items()) if impl not in crossed]
-    return Comparison(solution_id, standings, crossed, short, verdict, reasons, there, answers(config, solution_id).get("never", ""))
+    return Comparison(solution_id, standings, crossed, short, verdict, reasons, there, never)
 
 
 @dataclass(frozen=True)

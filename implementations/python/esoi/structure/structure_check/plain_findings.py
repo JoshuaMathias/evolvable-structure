@@ -11,7 +11,7 @@ from typing import Dict, List, Sequence
 from esoi.terminal_text import amount
 from esoi.structure.structure_check.correcting_steps import FIXES, exact_step, fix_codes
 
-CODE = re.compile(r"^S\d+ (?:R\d+ )?")
+CODE = re.compile(r"^(?:S\d+ )?(?:R\d+ )?")
 SAID: Dict[str, str] = {"no solution addresses this problem": "no way to solve this problem is written yet", "no ideal opposes this problem": "how it is once this problem is gone is not written yet",
                         "opposes no problem": "not linked to a problem yet", "addresses no problem": "not linked to a problem yet", "has no ideal": "not linked to an ideal yet (how it is once it goes well)",
                         "has no metric": "nothing says yet how to tell that it works", "measures no solution": "not linked to what it measures yet", "command is empty": "no command is written yet"}

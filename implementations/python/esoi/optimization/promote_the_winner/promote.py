@@ -31,6 +31,7 @@ import os
 from dataclasses import dataclass, field
 from typing import Callable, Dict, List, Optional
 
+from esoi.terminal_text import failure
 from esoi.structure.intent_registry import artifacts
 from esoi.optimization.leaderboard import arm_selection, case_identity, gate_cases, noted_by_hand, noted_standing, ranking, results_log, rival_decisions, structure_tie, switching_policy, cascade_stages
 from esoi.optimization.leaderboard import tiers
@@ -605,15 +606,31 @@ def show_and_apply(config: Config, registry: Registry, p: Proposal, dry_run: boo
     return 0
 
 
+def nothing_to_promote(config: Config, registry: Registry, solution_id: str) -> str:
+    """Why there is no proposal, as it is: nothing chosen, nothing noted or measured, or no rival that is ahead."""
+    rows = [r for r in registry.every_solution() if solution_id in ("", r.get("solution_id"))]
+    results = results_log.all_results(config.results_path)
+    ways = [(r.get("implementation_id") or "").split(":", 1)[-1] for r in registry.implementations if r.get("solution_id") == solution_id]
+    noted = f"Note how a try went: `esoi attest {solution_id or 'SOLUTION'} {ways[0] if ways else 'WAY'} --result pass --reason \"WHAT HAPPENED\"`" + (", or record a run: `esoi run COMPONENT --impl NAME --record`" if config.has_code else "")
+    own = {solution_id.replace("-", "_"), noted_by_hand.component_of(solution_id),
+           *(c for m in registry.metrics if solution_id in ids(m.get("solution_ids", "")) for c, _ in arm_selection.harness_arms(config, m.get("command", "")))} if solution_id else set(results)
+    if not any(results.get(c) for c in own) and not any((r.get("selected") or "").strip() for r in rows):
+        return f"Nothing is noted or measured yet{f' for {solution_id}' if solution_id else ''}, and nothing is chosen. {noted}"
+    return "No rival clearly beats a selected implementation: nothing to promote" if any((r.get("selected") or "").strip() for r in rows) else "Nothing is chosen yet, and no result is clearly ahead: nothing to promote"
+
+
 def run_cli(config: Config, solution_id: str = "", dry_run: bool = False, apply_proposals: bool = False, say: Callable[[str], None] = print) -> int:
     """Print each proposal; apply those the policy allows, and say why what is ahead is not promoted and what to do. Exit 1 when a rival wins and nothing could be applied, except
     that a choice which hand-noted results leave to a person is an answer, not a failure (exit 0)."""
     from esoi.structure.intent_registry import registry as registry_module
     from esoi.understanding.review_tracker.interface import tracker
     registry = registry_module.load(config)
+    if solution_id and solution_id not in {r.get("solution_id") for r in registry.every_solution()}:
+        say(failure(f"{solution_id!r} is not a solution here; the solutions are: {', '.join(r['solution_id'] for r in registry.every_solution()[:12]) or 'none yet'}"))
+        return 2
     proposals = [p for p in propose(config, registry, explain=True) if not solution_id or p.solution_id == solution_id]
     if not proposals:
-        say("No rival clearly beats a selected implementation: nothing to promote")
+        say(nothing_to_promote(config, registry, solution_id))
         return 0
     if not solution_id and all(p.shown and p.status == "held" for p in proposals):
         say("Nothing to promote: what is selected is ahead on the results noted by hand, or they can't tell")

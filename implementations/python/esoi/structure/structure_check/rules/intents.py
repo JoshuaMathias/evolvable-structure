@@ -58,12 +58,12 @@ HANDLE_STYLE = re.compile(r"^[a-z0-9]+(?:[-_][a-z0-9]+)+$")
 
 
 def handle_reason(ident: str, name: str) -> str:
-    """Why a name is a handle (missing, the id again or with a suffix, written like an id), or an empty string when it is a name."""
+    """Why a name is a handle (missing, the id again or with a suffix, written like an id), or an empty string when it is a name. ``Farmers`` is a name, although its id, made from it, is ``farmers``."""
     tail = ident.split(":", 1)[-1].lower()
     low = name.lower()
     if not name:
         return "is missing"
-    if low in (ident.lower(), tail) or low.startswith(ident.lower() + ":") or low.startswith(ident.lower() + " (") \
+    if name in (ident, tail) or (low in (ident.lower(), tail) and not name[:1].isupper()) or low.startswith(ident.lower() + ":") or low.startswith(ident.lower() + " (") \
             or low.startswith(tail + ":"):
         return "is the id again, or the id with a suffix"
     if HANDLE_STYLE.match(name):
