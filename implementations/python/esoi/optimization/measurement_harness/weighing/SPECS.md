@@ -8,9 +8,9 @@
 
 ### weighing-metric-parts
 
-<!-- esoi-base: name=50d3a2c0 approach=598c85cc purpose=930f803a description=6d08f091 out_of_scope=de15c7b7 measures_of_success=197caf5a milestones=0f1c610d limitations=30757c62 knowledge=630939c2 parameters=049926ac inputs=75b6f973 outputs=98eea5cc effects=e3f5e815 usage_notes=e8779cd4 application_question=3dc3c70c problem_ids=62237ad3 ideal_ids=b291b8f0 metric_ids=442ecabc interface_name=8fa8fa5c implementations=7a497214 selected=3419d588 authoritative_metric_id=442ecabc milestones_sentence=184eef03 selected_by=286fecbf -->
+<!-- esoi-base: name=50d3a2c0 approach=598c85cc purpose=930f803a description=6d08f091 out_of_scope=de15c7b7 measures_of_success=197caf5a milestones=0f1c610d limitations=30757c62 knowledge=630939c2 parameters=049926ac inputs=75b6f973 outputs=98eea5cc effects=e3f5e815 usage_notes=e8779cd4 application_question=3dc3c70c problem_ids=62237ad3 ideal_ids=b291b8f0 metric_ids=442ecabc interface_name=8fa8fa5c implementations=7a497214 selected=277a283f authoritative_metric_id=442ecabc milestones_sentence=184eef03 -->
 
-> Chosen now: [Stated Pairwise Priorities](#weighing-metric-partsstated-priorities) (it is the one selected and the metric determines it best, 9 of 9 cases).
+> Chosen now: [Priorities to Weights](#weighing-metric-partspriorities-to-weights) (it is the one selected). [Stated Pairwise Priorities](#weighing-metric-partsstated-priorities) is a challenger at form.
 
 **Name:** Weigh metric parts
 
@@ -98,11 +98,9 @@
 - [outcome-fitted](#weighing-metric-partsoutcome-fitted) (Outcome-Fitted Weights)
 - [framework-judged](#weighing-metric-partsframework-judged) (Weights Judged by the Framework)
 
-**Selected:** [stated-priorities](#weighing-metric-partsstated-priorities) (Stated Pairwise Priorities)
+**Selected:** [priorities-to-weights](#weighing-metric-partspriorities-to-weights) (Priorities to Weights)
 
 **Authoritative metric id:** [metric-weighing](#metric-for-weigh-metric-parts)
-
-**Selected by:** promoted 2026-12-25 by esoi select --promote on the solution's metric cascade: stated-priorities is chosen over priorities-to-weights by the latest stage run; at their latest shared stage (cases_sha 6bcd6820) stated-priorities 9/9 run 2026-12-23 at 64f22ee1; priorities-to-weights 8/9 run 2026-12-23 at 64f22ee1; rule: two-sided paired test: best guess, not yet significant: stated-priorities leads priorities-to-weights (stated-priorities 1 (95% 0.70 to 1.00) against priorities-to-weights 0.889 (95% 0.57 to 0.98), difference +0.111; two-sided exact McNemar test, Holm-adjusted p=1, 1 of 9 cases disagree); more cases would settle it
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
