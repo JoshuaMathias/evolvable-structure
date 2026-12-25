@@ -61,7 +61,7 @@ def test_a_missing_block_parses_to_nothing():
 
 def test_the_shipped_copy_matches_what_the_parser_makes_of_its_own_rows():
     shipped = specs.load_template()
-    assert set(shipped) == set(template.ENTITIES)
+    assert set(shipped) == {*template.ENTITIES, "applied_solution", "application"}      # and the fields of a link that is a row of its own
     assert "who_has_it" in [r["field_key"] for r in shipped["problem"]]
 
 

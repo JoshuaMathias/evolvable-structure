@@ -170,7 +170,80 @@ def test_the_next_day_nothing_that_is_settled_is_asked_again(say, monkeypatch):
     assert "Asleep by midnight" in first
 
 
-def test_a_changed_input_reopens_only_what_rests_on_it(say):
+def rows(say, name="applied_solutions"):
+    from esoi.structure.intent_registry.tables import read_csv
+    return {next(iter(r.values())): r for r in read_csv(say.folder / "esoi" / f"{name}.csv")}
+
+
+def shared(say):
+    return json.loads((say.folder / "esoi" / "interactions" / "anonymous.json").read_text())["choosing"][INTENT]
+
+
+def test_the_reason_of_a_choice_is_kept_with_its_line_and_not_twice(say):
+    running(say)
+    kept = rows(say)
+    assert kept[SLEEPS]["reason"] == ('The other options work better once you are rested. It was chosen instead of "Walk a bit first" (comes first if: You already sleep enough) and "Ask about a different shift" '
+                                      '(comes first if: Two weeks of better sleep change nothing).')
+    assert not kept[SLEEPS].get("human_written_fields") and not kept[WALKS]["reason"] and "why" not in shared(say)["notes"][SLEEPS] and not shared(say)["choice"]["reasons"]
+    assert "work better once" not in say("next")[1] and "work better once" in say("answer", "--options")[1]      # not on the daily screen
+    (say.folder / "esoi" / "interactions" / "anonymous.json").rename(say.folder / "elsewhere.json")
+    assert "work better once" in say("answer", "--options")[1] and "S70" not in say("check", "--findings")[1]
+
+
+def test_their_own_reason_is_kept_as_theirs_and_one_worked_out_is_not(say):
+    compared(say)
+    code, shown = say("answer", given={"said": "the walk, because sleep comes by itself then", "choose": "2", "reason": "sleep comes by itself then", "keep": "all"})
+    assert code == 0 and rows(say)[WALKS]["reason"] == "sleep comes by itself then" and rows(say)[WALKS]["human_written_fields"] == "reason", shown
+    assert "Why (own words):  Sleep comes by itself then [Applied solution: Reason]" in say("answer", "--options")[1]
+    say("answer", "--again", "I changed my mind", "--apply")
+    say("answer", given={"said": "ok, the shift then", "choose": ASKS, "reason": "They expect a walk to change little"})
+    now = rows(say)
+    assert now[ASKS]["reason"] == "They expect a walk to change little" and "reason" not in now[ASKS]["human_written_fields"] and not now[WALKS]["reason"] and shared(say)["notes"][WALKS]["said"] == "sleep comes by itself then"
+
+
+def test_a_choice_against_the_comparison_says_so_and_nothing_compared_gives_no_reason(say):
+    compared(say)
+    say("answer", "--choose", "2", "--said", "2", "--apply")
+    assert rows(say)[WALKS]["reason"] == 'It was chosen instead of "Asleep by midnight", which came before it when they were compared: The other options work better once you are rested.'
+    say("answer", "--again", "Too cold", "--apply")
+    say.person()
+    say("answer", "--choose", "2", "--because", "I like it", "--apply")
+    assert [(r["reason"], r["human_written_fields"]) for r in rows(say).values() if r["reason"]] == [("I like it", "reason")]
+
+
+def test_a_choice_without_a_comparison_has_no_made_up_reason(say):
+    say("answer", given={"answers": [*GOAL, SLEEP, WALK]})
+    say("answer", "--choose", "1", "--said", "1", "--apply")
+    assert not any(r.get("reason") for r in rows(say).values())
+
+
+def test_the_reason_of_an_idea_waits_for_its_line(say):
+    compared(say)
+    say("answer", given={"options": [{"answer": "Take the tram home"}], "compare": [{"option": "take-the-tram-home", "why": "No more late drives"}, {"option": SLEEPS, "first_if": "The tram is late"}]})
+    say("answer", given={"said": "the tram", "choose": "take-the-tram-home"})
+    assert "No more late drives" in shared(say)["choice"]["reasons"]["take-the-tram-home"]["text"]
+    say("answer", given={"answers": [line("Take the tram home", "the tram", "Go home without driving", "")]})
+    kept = next(r for r in rows(say).values() if r["application_answer"] == "Take the tram home")
+    assert kept["reason"].startswith('No more late drives. It was chosen instead of "Asleep by midnight" (comes first if: The tram is late)') and not shared(say)["choice"]["reasons"]
+
+
+def test_the_reason_of_an_answer_is_another_field_and_informs_the_next_answer(say):
+    words = "asleep by midnight on work nights, since the alarm is at eight. "
+    code, shown = say("answer", given={"said": words, "answers": [*GOAL, {**SLEEP, "certainty": "Decided", "answer_reason": "since the alarm is at eight"}]})
+    row = rows(say)[SLEEPS]
+    assert code == 0 and row["answer_reason"] == "since the alarm is at eight" and not row["reason"] and row["human_written_fields"] == "answer_reason", shown
+    assert "alarm" not in say("next")[1].partition("PLEASE CHECK")[2] and "Why this answer:  Since the alarm is at eight [Application: Reason]" in say("answer", "--options")[1]
+    data = json.loads(say("answer", "--json")[1])
+    assert {"Why this answer"} == {i["label"] for i in data["understood"] if (i["field"]["type"], i["field"]["field"]) == ("Application", "Reason")}
+    assert data["solutions_here"][f"@intent:{INTENT}/keep-a-set-bedtime"]["answers_before"] == [{"answer": "Asleep by midnight", "answer_reason": "since the alarm is at eight"}]
+    say("answer", given={"said": "make it eleven", "answers": [{"about": SLEEPS, "answer": "Asleep by eleven", "origin": "stated", "words": "make it eleven", "change": True}]})
+    assert not rows(say)[SLEEPS]["answer_reason"]      # it was the reason of the other answer
+    say("answer", given={"said": "eleven because of the dog", "answers": [{"about": SLEEPS, "field": "answer_reason", "answer": "because of the dog", "origin": "stated", "words": "eleven because of the dog"}]})
+    assert rows(say)[SLEEPS]["answer_reason"] == "because of the dog"
+    assert "a reason comes from what they said" in say("answer", given={"answers": [{**WALK, "origin": "suggested", "words": "", "certainty": "", "reason": "It is healthy"}]})[1]
+
+
+def test_a_reworded_text_asks_once_whether_the_choice_is_still_right(say):
     running(say)
     problems = (say.folder / "esoi" / "problems.csv").read_text()
     say("specs", "add", INTENT, "problem", "The tram is loud", "--by", "person", "--apply")
@@ -178,10 +251,22 @@ def test_a_changed_input_reopens_only_what_rests_on_it(say):
     assert say.act()["kind"] == "carry-out"      # nothing the choice rests on
     ident = next(row.split(",")[0] for row in problems.splitlines() if "My shift ends at 11" in row)
     changed = say("answer", given={"said": "my shift ends at 6 now", "answers": [{"about": ident, "answer": "My shift ends at 6", "origin": "stated", "words": "my shift ends at 6 now", "change": True}]})[1]
-    assert 'no longer holds: "My shift ends at 11" is now "My shift ends at 6"' in changed
-    assert say.act()["kind"] == "gather-options"
+    asks = 'You changed the wording of "My shift ends at 6". Is your choice still right?'
+    assert changed.count(asks) == 1 and say.act()["kind"] == "carry-out" and asks in say.act()["question"]
     say.person()
-    assert say.act()["kind"] == "choose-option" and "no longer holds" in say("next")[1]
+    assert f'{asks} If not: esoi answer --again "WHY" --apply' in say("next")[1]
+    say.person(False)
+    say("answer", "--went", "pass", "--said", "slept", "--apply")
+    assert "Is your choice still right" not in say("next")[1] and say.act()["kind"] == "carry-out"
+    say("answer", "--again", "I am home by seven now", "--apply")
+    assert say.act()["kind"] == "gather-options"
+
+
+def test_a_problem_that_is_gone_reopens_the_choice(say):
+    running(say)
+    ident = next(iter(rows(say, "problems")))
+    say("answer", "--cut", ident, "--said", "that is solved", "--apply")
+    assert say.act()["kind"] == "gather-options" and 'no longer holds: "My shift ends at 11" is no longer there' in say("next")[1]
 
 
 def test_a_new_option_voids_no_choice_and_is_shown_only_when_it_would_beat_it(say):
@@ -237,7 +322,8 @@ def test_a_way_that_was_tried_is_dropped_only_with_what_was_tried_and_when_to_tr
     act = say.act()
     assert act["kind"] == "carry-out" and [w["id"] for w in act["uses"][0]["ways"]] == ["read-in-bed"]
     ways = say("answer", "--options", SLEEPS)[1]
-    assert "One night, from 11 to 1" in ways and "There is a lock on the kitchen" in ways
+    assert "I fetch it. Tried: One night, from 11 to 1. Worth another try if: There is a lock on the kitchen. [Implementation: Disadvantages]" in ways and "Set aside:" in ways
+    assert rows(say, "implementations")["keep-a-set-bedtime:phone-in-the-kitchen"]["disadvantages"].startswith("I fetch it. Tried: One night")
 
 
 def test_a_milestone_that_is_reached_leads_back_to_the_options(say):
@@ -284,6 +370,9 @@ def test_the_ways_of_one_line_are_compared_and_chosen_like_options(say):
     assert say.act()["uses"][0]["ways"][0]["id"] == "phone-in-the-kitchen"
     code, shown = say("answer", given={"compare": [{"option": f"{SLEEPS}:read-in-bed", "why": "It needs no kitchen"}, {"option": f"{SLEEPS}:phone-in-the-kitchen", "first_if": "The book is dull"}]})
     assert code == 0 and "Read in bed" in shown and say.act()["uses"][0]["ways"][0]["id"] == "read-in-bed"
+    ways = rows(say, "implementations")
+    assert ways["keep-a-set-bedtime:read-in-bed"]["advantages"] == "It needs no kitchen." and ways["keep-a-set-bedtime:phone-in-the-kitchen"]["disadvantages"] == "Comes first if: The book is dull."
+    assert not any(r.get("reason") for r in rows(say).values()) and "It needs no kitchen. [Implementation: Advantages]" in say("answer", "--options", SLEEPS)[1]
     code, shown = say("answer", "--choose", f"{SLEEPS}:phone-in-the-kitchen", "--said", "the kitchen", "--apply")
     assert code == 0 and say.act()["uses"][0]["ways"][0]["id"] == "phone-in-the-kitchen", shown
 

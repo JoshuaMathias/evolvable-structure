@@ -292,7 +292,27 @@ def migrate_folder(folder: Path, apply: bool = True) -> List[str]:
             write_csv(path, new_header, rows)
         done.append(f"{path}: {len(rows)} specification(s), columns {', '.join(c for c in new_header if c not in header) or 'unchanged'}"
                     + ("" if apply else " (dry run)"))
-    return done
+    return done + applied_reasons(Path(folder), apply)
+
+
+def applied_reasons(folder: Path, apply: bool = True) -> List[str]:
+    """Add the two optional reasons (template 17) to the folder's ``applied_solutions.csv``, each in its place among ``applied.COLUMNS`` and empty."""
+    from esoi.structure.library_adoption import applied
+    path = folder / applied.FILE
+    if not path.is_file():
+        return []
+    header, order = read_header(path), list(applied.COLUMNS)
+    new = [c for c in (applied.REASON, applied.ANSWER_REASON) if c not in header]
+    if not new:
+        return []
+    wanted = list(header)
+    for column in new:
+        before = [wanted.index(c) for c in order[:order.index(column)] if c in wanted]
+        wanted.insert(max(before, default=-1) + 1, column)
+    rows = [{**dict.fromkeys(new, ""), **r} for r in read_csv(path)]
+    if apply:
+        write_csv(path, wanted, rows)
+    return [f"{path}: {len(rows)} applied solution(s), columns {', '.join(new)}" + ("" if apply else " (dry run)")]
 
 
 def migrate_tree(folders: Iterable[Path], apply: bool = True) -> List[str]:

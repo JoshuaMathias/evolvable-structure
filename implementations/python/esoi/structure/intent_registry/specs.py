@@ -279,6 +279,11 @@ def load_template(path: Optional[Path] = None) -> Template:
     return out
 
 
+def types(template: Template) -> Template:
+    """The rows of the specification types alone, without those of a link that is a row of its own (``applied_solution`` and its ``application``: fields of one use, not a type somebody writes)."""
+    return {entity: rows for entity, rows in template.items() if any(r["group"] != "edge" for r in rows)}
+
+
 def fields(template: Template, entity: str, interface_required: bool) -> List[str]:
     """The field keys a specification of ``entity`` must carry and fill."""
     groups = {"specify"} | ({"interface"} if interface_required else set())

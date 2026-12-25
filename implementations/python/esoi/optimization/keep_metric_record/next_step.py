@@ -23,7 +23,7 @@ DRAFT = {"problem": ("What gets in the way of this now?", "how it is once this g
 ONE_OF = {"problems": "problem", "ideals": "ideal", "solutions": "solution"}
 ANSWER = "YOUR ANSWER"
 OPEN_FIRST = (("a name", "intent", "name"), ("what it is all for", "intent", "vision_statement"), ("what gets in the way", "problem", "description"), ("what they would notice once it goes well", "ideal", "state_description"),
-              ("what to do", "solution", "application_answer"), ("with what values", "solution", "parameters"), ("who does it", "solution", "operator"), ("how to tell that it works", "solution", "measures_of_success"))
+              ("what to do", "application", "answer"), ("with what values", "application", "arguments"), ("who does it", "applied_solution", "operator"), ("how to tell that it works", "solution", "measures_of_success"))
 ALL_AT_ONCE = (f"Hold it against everything that is open ({', '.join(f'{label} {fields.shown(fields.exact(entity, key))}' for label, entity, key in OPEN_FIRST)}) and fill in "
                "all it says or implies at once. `esoi answer` shows the form.")
 #: The field each line of the first draft fills.

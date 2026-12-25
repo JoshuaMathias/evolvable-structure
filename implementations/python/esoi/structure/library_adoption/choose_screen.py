@@ -14,23 +14,26 @@ from esoi.structure.library_adoption import answers_in_project as answers
 from esoi.structure.library_adoption import apply_to_intent as applying
 from esoi.structure.library_adoption import exact_fields as fields
 from esoi.structure.library_adoption import options as choosing
+from esoi.structure.library_adoption.applied import ANSWER_REASON, REASON
 from esoi.structure.library_adoption.apply_in_project import Project
 from esoi.structure.library_adoption.options import STEPS, Doer, Option
 from esoi.structure.library_adoption.screen import Piece, as_data as screen_data, plain, table
 
+OWN = "Why (own words):"      # as whoever chose it, or wants it, said it
 BEST = 3      # how many options are shown; one more is shown too when it is the only one left
 QUESTION = "Which is better than the best other thing they could do now, and why?"
-KNOWN = ("solution", "knowledge")      # the field that why one option comes before another belongs to
-FORM = {"options": [{"answer": "SOMETHING ELSE THAT COULD BE DONE", "fills": fields.fills(("solution", "application_answer")), "words": "their words, where it came from them", "solution": "one that does it, or \"new\" as for an answer; both can be left out"}],
-        "compare": [{"option": "AN OPTION, the best first", "why": "why it comes first", "fills": fields.fills(KNOWN)}, {"option": "THE STRONGEST OTHER", "first_if": "what would make it come first", "fills": fields.fills(KNOWN)}]}
+WHY = ("applied_solution", "reason")      # the field that why one option comes before another belongs to: a draft of it until something is chosen
+FORM = {"options": [{"answer": "SOMETHING ELSE THAT COULD BE DONE", "fills": fields.fills(("application", "answer")), "words": "their words, where it came from them", "solution": "one that does it, or \"new\" as for an answer; both can be left out"}],
+        "compare": [{"option": "AN OPTION, the best first", "why": "why it comes first", "fills": fields.fills(WHY)}, {"option": "THE STRONGEST OTHER", "first_if": "what would make it come first", "fills": fields.fills(WHY)}]}
 
 
 def reasons(o: Option) -> List[Piece]:
-    place = fields.shown(fields.exact("solution", "knowledge", o.ident))
-    rows = [(label, o.note.get(key, "")) for label, key in (("Why:", "why"), ("Comes first if:", "first_if"))]
-    if o.before:
-        rows = [("Chosen before:", {choosing.WRONG: "The wrong choice. ", choosing.REACHED: "Reached. "}.get(o.before["verdict"], "") + fields.capital(o.before["why"])), rows[1]]
-    return [Piece("row", fields.capital(text), place, label, column=18, indent=5) for label, text in rows if text]
+    place = fields.shown(fields.exact(*WHY, o.ident))
+    out = [Piece("row", fields.capital(text), place, label, column=18, indent=5) for label, text in ((OWN, o.note.get("said", "")), ("Why:", o.note.get("why", "")), ("Comes first if:", o.note.get("first_if", ""))) if text]
+    if o.before:      # what became of it is no reason for it, and is kept with the choices
+        became = {choosing.WRONG: "The wrong choice. ", choosing.REACHED: "Reached. "}.get(o.before["verdict"], "") + fields.capital(o.before["why"])
+        out = [Piece("row", became, "", "Chosen before:", column=18, indent=5), *(p for p in out if p.label == "Comes first if:")]
+    return out
 
 
 def entry(n: int, o: Option, first: bool) -> List[Piece]:
@@ -172,10 +175,26 @@ def mention(project: Project, intent_id: str, record: Any) -> List[Piece]:
     """One line on an option that comes before what they said they would do, until it was shown once."""
     choice = record.choosing.of(intent_id).get("choice") or {}
     found = record.choosing.better(project, intent_id, record) if choice.get("how") == "said" and record.choosing.known(intent_id, project) else []
-    return [Piece("note", f"Maybe better: {fields.capital(found[0].answer)}. {fields.capital(found[0].note.get('why') or 'It came first when they were compared')}. Say so if you want it instead.", group=True)] if found else []
+    return [Piece("note", f"Maybe better: {fields.capital(found[0].answer)}. {fields.capital(found[0].note.get('why') or 'It came first when they were compared')}. Say so if you want it instead.", fields.shown(fields.exact(*WHY, found[0].place["id"])), group=True)] if found else []
+
+
+def still_right(project: Project, intent_id: str, record: Any) -> List[Piece]:
+    """One line that asks whether a choice is still right after something it rests on was reworded. The choice goes on meanwhile."""
+    texts = [f'"{fields.capital(t)}"' for t in record.choosing.reworded(project, intent_id, record).values()] if record.choosing.known(intent_id, project) else []
+    here = "" if len(project.intents) == 1 else f" {intent_id}"
+    how = "" if who_writes() == "ai" else f' If not: esoi answer{here} --again "WHY" --apply'
+    return [Piece("note", f"You changed the wording of {' and '.join(texts)}. Is your choice still right?{how}", group=True)] if texts else []
+
+
+def asking(project: Project, intent_id: str, record: Any, found: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+    """What is shown next, with the question whether the choice is still right where something it rests on was reworded."""
+    if found and found.get("question") and (asks := still_right(project, intent_id, record)):
+        found = {**found, "screen": [*found["screen"], *screen_data(asks)], "question": f"{found['question']}\n\n{asks[0].text}", "still_right": sorted(record.choosing.reworded(project, intent_id, record))}
+    return found
 
 
 def with_mention(project: Project, intent_id: str, record: Any, found: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+    found = asking(project, intent_id, record, found)
     if found and (more := mention(project, intent_id, record)):
         found = {**found, "screen": [*found["screen"], *screen_data(more)], "question": f"{found['question']}\n\n{more[0].text}", "mentions": [o.ident for o in record.choosing.better(project, intent_id, record)[:1]]}
     return found
@@ -202,7 +221,8 @@ def every_option(project: Project, intent_id: str, record: Any, line: str = "") 
     for n, o in enumerate(found, 1):
         said = reasons(o) or ([] if o.ident in order else [Piece("row", "Not compared yet", label="How it compares:", column=18, indent=5)])
         when = (kept.get("choice") or {}).get("when")
-        pieces += [Piece("answer", fields.capital(o.answer), fields.shown(o.place), number=str(n), indent=2, group=n > 1), *([Piece("row", fields.capital(choosing.day(when)) if when else "Yes", label="Chosen:", column=18, indent=5)] if o.ident in chosen else []), *said]
+        pieces += [Piece("answer", fields.capital(o.answer), fields.shown(o.place), number=str(n), indent=2, group=n > 1), *([Piece("row", fields.capital(choosing.day(when)) if when else "Yes", label="Chosen:", column=18, indent=5)] if o.ident in chosen else []), *said,
+                   *([Piece("row", fields.capital(o.answer_reason), fields.shown(fields.exact("application", "reason", o.ident)), "Why this answer:", column=18, indent=5)] if o.answer_reason else [])]
     return pieces, items(project, intent_id, record, found)
 
 
@@ -217,11 +237,13 @@ def every_way(project: Project, intent_id: str, record: Any, line: str) -> Tuple
     pieces, out = [Piece("heading", f"ALL {len(ways)} WAYS TO DO IT" if len(ways) != 1 else "THE ONE WAY SO FAR"), Piece("group", fields.capital(answers.short_line(one)))], []
     for n, (key, words) in enumerate(ways, 1):
         gone, place = away.get(f"{line}:{key}", {}), fields.exact("implementation", "description", f"{own['solution_id']}:{key}")
-        rows = [("In use:", "It comes first now" if key == next(iter(using), "") else ""), ("Last time:", (using.get(key) or {}).get("last", "")), ("Set aside:", gone.get("why", "")), ("What was tried:", gone.get("tried", "")), ("Worth a try if:", gone.get("first_if", ""))]
+        spec = next((i for i in project.loaded.implementations if i.get("implementation_id") == place["id"]), {})
+        rows = [("In use:", "It comes first now" if key == next(iter(using), "") else "", ""), ("Last time:", (using.get(key) or {}).get("last", ""), ""), ("Set aside:", choosing.day(gone["when"]) if gone else "", ""),
+                *((f"{fields.named(f)}:", " ".join((spec.get(f) or "").split()), fields.shown(fields.exact("implementation", f, place["id"]))) for f in ("advantages", "disadvantages"))]
         pieces += [Piece("answer", fields.capital(answers.filled(one, words)), fields.shown(place), number=str(n), indent=2, group=n > 1),
-                   *(Piece("row", fields.capital(text), fields.shown(fields.exact("implementation", "disadvantages", place["id"])) if label in ("Set aside:", "What was tried:", "Worth a try if:") else "", label, column=18, indent=5) for label, text in rows if text)]
-        out.append(fields.item("Way", words, place, line, id=f"{line}:{key}", number=n, kind="way", **({"set_aside": gone} if gone else {})))
+                   *(Piece("row", fields.capital(text), field, label, column=18, indent=5) for label, text, field in rows if text)]
+        out.append(fields.item("Way", words, place, line, id=f"{line}:{key}", number=n, kind="way", **({"set_aside": gone} if gone else {}), **{f: spec[f] for f in ("advantages", "disadvantages") if (spec.get(f) or "").strip()}))
     return pieces, out
 
 
-__all__ = ["BEST", "STEPS", "compare", "every_option", "gather", "of_intent", "with_mention"]
+__all__ = ["BEST", "STEPS", "asking", "compare", "every_option", "gather", "of_intent", "with_mention"]

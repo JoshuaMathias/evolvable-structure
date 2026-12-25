@@ -1,7 +1,7 @@
 """Which field of ESOI something fills: every item that is asked, shown, drafted, confirmed, changed or handed over says it, so it is always possible to know.
 
 An item is ``{"label", "value", "field": {"type", "id", "field", "part"}, "applied_as", "origin", "words", "certainty"}`` (``item``). ``label`` is the plain word a person reads and ``field`` the exact place: the
-type of the specification, its id (or the id it will get), the field as the template names it, and the part of it where the field holds several (the name of one parameter or input). ``applied_as`` is the id
+type of the specification, or ``Applied solution`` and ``Application`` for what belongs to one use of a solution; its id (or the id it will get; for a use, its ``applied_id``), the field as the template names it, and the part of it where the field holds several (the name of one parameter or input). ``applied_as`` is the id
 of the applied line it goes with. The names of these keys and how a field is printed (``shown``) stand here alone, so another form is a change in one place.
 
 A field that isn't in the template can't be named (``exact`` refuses it). One thing fills none: a result, which is recorded for a metric. Its item says what it is a ``result_of``."""
@@ -33,7 +33,7 @@ def named(key: str) -> str:
 def exact(entity: str, key: str, ident: str = "", part: str = "") -> Field:
     if (entity, key) not in template():
         raise KeyError(f"{entity} has no field {key!r} in the template")
-    return {"type": entity.capitalize(), "id": ident, "field": named(key), "part": part}
+    return {"type": capital(entity.replace("_", " ")), "id": ident, "field": named(key), "part": part}
 
 
 def item(label: str, value: Any, field: Mapping[str, str], applied_as: str = "", origin: str = "", words: str = "", certainty: str = "", **more: Any) -> Dict[str, Any]:
@@ -57,7 +57,7 @@ def said(label: str, value: Any) -> str:
 
 
 def shown(*fields: Mapping[str, str]) -> str:
-    """The exact fields as they are printed behind a plain label: ``[Solution: Parameters, wind down]``. The part is in words here, and by its exact name in the data."""
+    """The exact fields as they are printed behind a plain label: ``[Application: Arguments, wind down]``. The part is in words here, and by its exact name in the data."""
     by_type: Dict[str, List[str]] = {}
     for f in fields:
         by_type.setdefault(f["type"], []).append(f["field"] + (f", {f['part'].replace('_', ' ')}" if f["part"] else ""))
@@ -65,5 +65,5 @@ def shown(*fields: Mapping[str, str]) -> str:
 
 
 def fills(*places: Sequence[str]) -> str:
-    """The same for a form, where no id is known yet: ``fills(("solution", "application_answer"))``."""
+    """The same for a form, where no id is known yet: ``fills(("application", "answer"))``."""
     return shown(*(exact(*p) for p in places)).strip("[]")

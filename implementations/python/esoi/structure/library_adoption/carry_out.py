@@ -29,7 +29,7 @@ def of_intent(config: Any, loaded: Any, intent_id: str, person: str = "", use_no
     if intent_id not in project.intents:
         return None
     if (act := choose_screen.of_intent(project, intent_id, record, person)) is not None:      # what to do is chosen before anything is asked about it
-        return stepped(act)
+        return stepped(choose_screen.asking(project, intent_id, record, act))
     if shown := answers.next_act(config, loaded, intent_id, person):
         shown = choose_screen.for_somebody_else(project, intent_id, person, shown)
         return stepped(shown if not shown["question"] else choose_screen.with_mention(project, intent_id, record, shown))
@@ -53,17 +53,17 @@ def asked(project: Project, intent_id: str, person: str = "") -> Optional[Dict[s
     if not found:
         return None
     one = found[0]
-    ident, solution = str(one.row["applied_id"]), answers.solution_id_of(one)
-    places = [fields.exact("solution", "parameters", solution, c.name) for c in one.open]
+    ident = str(one.row["applied_id"])
+    places = [fields.exact("application", "arguments", ident, c.name) for c in one.open]
     numbers = confirm_screen.numbers(project, intent_id, record)
     pieces = confirm_screen.questions(project, intent_id, record, numbers, ident, "TO DECIDE BY WHOEVER CARRIES IT OUT" if one.for_ai else "") or [
-        Piece("heading", confirm_screen.ANSWER_THIS[0]), *confirm_screen.entry("", one.question or f"What does {one.name} take here?", fields.shown(fields.exact("solution", "application_answer", solution)), [])]
+        Piece("heading", confirm_screen.ANSWER_THIS[0]), *confirm_screen.entry("", one.question or f"What does {one.name} take here?", fields.shown(fields.exact("application", "answer", ident)), [])]
     question = "\n".join(plain(pieces))
     command, left = answer_command(one, intent_id), len(found) - 1
     return {"kind": "answer-application-question", "intent": intent_id, "applied_id": one.row["applied_id"], "applies": one.row["origin"], "question": question, "screen": screen_data(pieces), "command": command,
             "holder": {"type": "", "name": "whoever carries it out"} if one.for_ai else OWNER, "after": f"the same for {left} more" if left else "carrying it out", "text": f"{question} `{command}` ({LEVELS})",
             "items": [fields.item(c.name.replace("_", " "), "", place, ident, question=c.description, options=c.options) for c, place in zip(one.open, places)] or
-            [fields.item("what they answer", "", fields.exact("solution", "application_answer", solution), ident)]}
+            [fields.item("what they answer", "", fields.exact("application", "answer", ident), ident)]}
 
 
 def certainty_of(one: Application) -> float:
@@ -124,12 +124,12 @@ def use(project: Project, one: Application, tried: int, record: answers.Record, 
     last = next((o for o in reversed(record.outcomes) if o["id"] == ident), None)
     failed = [w for _, w, went in ways[1:] if went == "didn't work"]
     way = f"{solution}:{ways[0][0]}" if ways else ""
-    items = [fields.item("Who does it", one.said("operator"), fields.exact("solution", "operator", solution), ident), fields.item("Applies", one.name, fields.exact("solution", "name", solution), ident),
-             fields.item("To do", answers.short_line(one), fields.exact("solution", "application_answer", solution), ident)]
+    items = [fields.item("Who does it", one.said("operator"), answers.who_field(one), ident), fields.item("Applies", one.name, fields.exact("solution", "name", solution), ident),
+             fields.item("To do", answers.short_line(one), fields.exact("application", "answer", ident), ident)]
     items += [fields.result("Last time", f"{SAID.get(last['result'].lower(), last['result'])} ({last['when']})", metric, ident, last["words"])] if last else []
     if certainty_of(one) < 0.5:
-        items.append(fields.item("Certainty", confirm_screen.sureness(one.row.get("certainty"), record.of(ident, "").get("certainty_words", "")), fields.exact("solution", "certainty", solution), ident))
-    items += [fields.item("Enough proof" if name.endswith("tier") else name.replace("_", " "), words, fields.exact("solution", "parameters", solution, name), ident) for name, words in values_to_say(one)]
+        items.append(fields.item("Certainty", confirm_screen.sureness(one.row.get("certainty"), record.of(ident, "").get("certainty_words", "")), fields.exact("application", "certainty", ident), ident))
+    items += [fields.item("Enough proof" if name.endswith("tier") else name.replace("_", " "), words, fields.exact("application", "arguments", ident, name), ident) for name, words in values_to_say(one)]
     items += [fields.item("How", answers.filled(one, ways[0][1]), fields.exact("implementation", "description", way), ident, before=[answers.filled(one, w) for w in failed], also_fills=[fields.exact("implementation", "name", way)])] if ways else []
     items += [fields.item("What to know about it", one.said("usage_notes"), fields.exact("solution", "usage_notes", solution), ident)] if one.said("usage_notes") else []
     items += [fields.item("To know this time", i.description or i.name.replace("_", " "), fields.exact("solution", "inputs", solution, i.name), ident) for i in one.inputs]
@@ -197,8 +197,8 @@ def look_back(project: Project, intent_id: str, person: str = "") -> Optional[Di
         return None
     one = mine[last["id"]]
     solution, metric = answers.solution_id_of(one), answers.metric_of(project, one)
-    items = [fields.result("How it went", SAID.get(last["result"].lower(), last["result"]), metric, last["id"], last["words"]), fields.item("To do", answers.short_line(one), fields.exact("solution", "application_answer", solution), last["id"])]
-    values = [fields.item(c.name.replace("_", " "), c.shown(), fields.exact("solution", "parameters", solution, c.name), last["id"]) for c in one.choices if c.held]
+    items = [fields.result("How it went", SAID.get(last["result"].lower(), last["result"]), metric, last["id"], last["words"]), fields.item("To do", answers.short_line(one), fields.exact("application", "answer", last["id"]), last["id"])]
+    values = [fields.item(c.name.replace("_", " "), c.shown(), fields.exact("application", "arguments", last["id"], c.name), last["id"]) for c in one.choices if c.held]
     open_now = [fields.item("Another way to do it", "", fields.exact("implementation", "name", solution), last["id"], also_fills=[fields.exact("implementation", "description", solution)]),
                 fields.item("Something to know next time", "", fields.exact("solution", "knowledge", solution), last["id"])]
     own = answers.own_solution(project, one)

@@ -133,7 +133,7 @@ def told(project: Project, intent_id: str, record: Any, items: Sequence[Mapping[
         sure = sureness(i["certainty"], i["certainty_words"])
         rows.append(Piece("row", fields.capital(i["reads"]), fields.shown(i["places"][0]), "" if question == last else question, number=f"{letter[i['id']]}." if i["kind"] == "solution" else ""))
         if sure:
-            rows.append(Piece("suggestion", f"Certainty: {sure}", fields.shown(fields.exact("solution", "certainty", i["places"][0]["id"])), number=" " if i["kind"] == "solution" else ""))
+            rows.append(Piece("suggestion", f"Certainty: {sure}", fields.shown(fields.exact("application", "certainty", i["id"])), number=" " if i["kind"] == "solution" else ""))
         last = question
     return [Piece("heading", TOLD), *table(rows)] if rows else []
 
@@ -164,11 +164,11 @@ def questions(project: Project, intent_id: str, record: Any, number: Mapping[Key
     found, letter = [f for f in to_answer(project, intent_id, record) if only in ("", f[0].row["applied_id"])], letters(project, intent_id, record)
     out, group = [Piece("heading", heading or counted(ANSWER_THIS, len(found)))] if found else [], ""
     for line, names, question in found:
-        ident, solution = str(line.row["applied_id"]), held.solution_id_of(line)
+        ident = str(line.row["applied_id"])
         if ident != group:
             out.append(Piece("group", f"About {letter[ident]}: {fields.capital(held.short_line(line))}"))
         still = "; ".join(fields.capital(c.description or c.name.replace("_", " ")) for c in line.open) if len(names) > 1 or (line.answer and question == line.question) else ""
-        out += entry(number.get((ident, names[0])) if len(names) == 1 else "", question, fields.shown(*(fields.exact("solution", "parameters", solution, n) for n in names)), [("Needs", still)])
+        out += entry(number.get((ident, names[0])) if len(names) == 1 else "", question, fields.shown(*(fields.exact("application", "arguments", ident, n) for n in names)), [("Needs", still)])
         group = ident
     return out
 

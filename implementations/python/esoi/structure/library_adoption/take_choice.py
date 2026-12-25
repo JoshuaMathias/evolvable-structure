@@ -2,8 +2,9 @@
 writes after; nothing here is kept before all of the reply is found right.
 
 * ``options``: more that could be done, each in the form of an answer about what to do, as short as its one line;
-* ``compare``: the best few in order, the first with ``why`` it comes first and each other with ``first_if``, what would make it come first. ``LINE:WAY`` in place of an option compares the ways to do one line;
-* ``choose``: a number, an id or their own words, or several. ``rests_on`` names what else the choice depends on;
+* ``compare``: the best few in order, the first with ``why`` it comes first and each other with ``first_if``, what would make it come first. ``LINE:WAY`` in place of an option compares the ways to do one line, and what is said of a way is kept with it: its
+  advantages and disadvantages;
+* ``choose``: a number, an id or their own words, or several. ``rests_on`` names what else the choice depends on, and ``reason`` says why they chose it, where their words do;
 * ``choice``: what became of the one before (``was``: wrong, reached or again) and ``why``."""
 from __future__ import annotations
 
@@ -11,11 +12,12 @@ from typing import Any, Dict, List, Mapping, Sequence, Tuple
 
 from esoi.structure.library_adoption import options as choosing
 from esoi.structure.library_adoption import take_answers as taking
+from esoi.structure.library_adoption.applied import REASON
 from esoi.structure.library_adoption.apply_to_intent import PERSON
 from esoi.structure.library_adoption.options import AGAIN, VERDICTS, Option
 from esoi.structure.library_adoption.take_answers import STATED, Answer, in_words, plain
 
-KEYS = ("options", "compare", "choose", "rests_on", "choice")
+KEYS = ("options", "compare", "choose", "reason", "rests_on", "choice")
 LINE_KEYS = ("solution", "new", "values", "operator", "problems", "ideals")
 BROUGHT = ("answer", "origin", "words", "fills", *LINE_KEYS)
 COMPARED = ("option", "why", "first_if", "fills")
@@ -39,6 +41,8 @@ class Choice:
         self.expanded: set = set()      # the lines that a choice adds, which nobody else has to be asked for
         self.done: List[str] = []
         self.mentioned: List[str] = []
+        self.reworded: Dict[str, str] = {}
+        self.said_of_ways: List[Dict[str, Any]] = []
 
     @property
     def kept(self) -> Any:
@@ -77,6 +81,7 @@ class Choice:
         if not (new or any(given.get(k) for k in KEYS) or self.kept.known(of.intent_id, of.project)):
             return
         if self.there and self.kept.known(of.intent_id, of.project):
+            self.reworded = self.kept.reworded(of.project, of.intent_id, of.record)
             self.mentioned = [o.ident for o in self.kept.better(of.project, of.intent_id, of.record)]
         kept = self.kept.begin(of.project, of.intent_id)
         for a, o in zip((a for a in of.answers if a.about == "solution"), of.lines.applications):
@@ -139,7 +144,7 @@ class Choice:
             kept["ideas"].remove(idea)
             for held in ((kept.get("choice") or {}).get("chosen", []), (kept.get("comparison") or {}).get("order", []), (kept.get("comparison") or {}).get("looked_at", []), (kept.get("choice") or {}).get("known", [])):
                 held[:] = [ident if i == idea["id"] else i for i in held]
-            for held in (kept["notes"], kept["past"]):
+            for held in (kept["notes"], kept["past"], (kept.get("choice") or {}).get("reasons", {})):
                 if idea["id"] in held:
                     held[ident] = held.pop(idea["id"])
 
@@ -180,7 +185,7 @@ class Choice:
             return
         if ways:
             kept["ways_order"] = {**kept.get("ways_order", {}), ways[0]: [f["ident"] for f in out]}
-            kept["notes"].update({f["ident"]: {k: in_words(f[k]) for k in ("why", "first_if") if f.get(k)} for f in out})
+            self.said_of_ways = out
             self.done.append(f"compared {len(out)} ways of {ways[0]}")
             return
         chosen = [c for c in self.kept.chosen(self.of.project, self.of.intent_id) if c in {o.ident for o in found}] if self.there else []
@@ -193,7 +198,9 @@ class Choice:
     def chosen(self, kept: Dict[str, Any], found: Sequence[Option], shown: Sequence[Option], new: Sequence[Tuple[str, Answer]], problems: List[str]) -> None:
         """What they do now: what they named, else what they plainly said or said yes to."""
         from esoi.structure.library_adoption import confirm_screen
-        of, idents = self.of, []
+        of, idents, own = self.of, [], in_words(self.given.get("reason"))
+        if own and not self.asked:
+            problems.append('"reason" says why they chose something, so it goes with "choose"; for a line that is there already, give an answer with its id as "about" and the reason in "reason"')
         self.pick_ways: List[Tuple[str, str]] = []
         letters = {letter: i for i, letter in confirm_screen.letters(of.project, of.intent_id, of.record).items()} if self.there else {}
         for token in self.asked:
@@ -215,7 +222,7 @@ class Choice:
                 idents.append(one.ident)
         if self.asked and not problems:
             if idents:
-                self.kept.choose(of.intent_id, list(dict.fromkeys(idents)), "chosen", taking_list(self.given.get("rests_on")), {"by": of.person or of.by, "words": in_words(self.given.get("said")), "out_of": len(found)})
+                self.kept.choose(of.intent_id, list(dict.fromkeys(idents)), "chosen", taking_list(self.given.get("rests_on")), {"by": of.person or of.by, "words": in_words(self.given.get("said")), "out_of": len(found), "reasons": self.why(idents, found, own)})
                 self.done.append(f"chosen: {'; '.join(o.answer for o in found if o.ident in idents) or in_words(self.given['choose'])}")
             return
         now = [c for c in self.kept.chosen(of.project, of.intent_id)] if not kept.get("again") else []
@@ -226,7 +233,20 @@ class Choice:
         more = [i for i in dict.fromkeys([*said, *(d for d in did if d in lines), *yes]) if i not in now and i not in of.cut]
         if more:
             before = (kept.get("choice") or {}).get("how")
-            self.kept.choose(of.intent_id, [*now, *more], "chosen" if yes or before == "chosen" else "said", (kept.get("choice") or {}).get("on", []), {"by": of.person or of.by, "words": in_words(self.given.get("said"))})
+            self.kept.choose(of.intent_id, [*now, *more], "chosen" if yes or before == "chosen" else "said", (kept.get("choice") or {}).get("on", []), {"by": of.person or of.by, "words": in_words(self.given.get("said")), "reasons": self.why([i for i in more if i in yes], found, "")})
+
+    def own_words(self, text: str) -> bool:
+        """Whether a reason is theirs as it stands. One that somebody worked out is kept too, and not marked as theirs."""
+        return taking.said_so(text, self.of.record.said)
+
+    def why(self, idents: Sequence[str], found: Sequence[Option], own: str) -> Dict[str, Dict[str, Any]]:
+        """The reason of each thing that was chosen: the one they gave, now or when they brought it, else what the comparison says."""
+        notes, out = self.kept.of(self.of.intent_id).get("notes", {}), {}
+        for ident in idents:
+            given = own or notes.get(ident, {}).get("said", "")
+            if text := given or self.kept.reason_of(self.of.intent_id, ident, idents, found):
+                out[ident] = {"text": text, "theirs": bool(given) and self.own_words(given)}
+        return out
 
     # -- writing
 
@@ -259,9 +279,35 @@ class Choice:
             row = next(r for r in of.project.rows_of(of.intent_id) if r["applied_id"] == line)
             rowedit.edit_row(of.project.folder(of.intent_id), "applied_solutions.csv", "applied_id", line, {"implementation_id": f"{str(row['origin']).rpartition('/')[2]}:{way}"})
             self.done.append(f"the way to do {line}: {way}")
+        for one in self.said_of_ways:
+            line, _, way = one["ident"].partition(":")
+            for column, text in (("advantages", in_words(one.get("why"))), ("disadvantages", f"Comes first if: {in_words(one.get('first_if'))}" if one.get("first_if") else "")):
+                of.say_of_way(line, way, column, text)
         kept = self.kept.of(of.intent_id)
+        self.write_reasons(kept)
+        self.kept.was_asked(of.intent_id, self.reworded)
         kept["mentioned"] = list(dict.fromkeys([*kept.get("mentioned", []), *self.mentioned]))
         self.kept.settle(of.project, of.intent_id, of.record)
+
+    def write_reasons(self, kept: Dict[str, Any]) -> None:
+        """The reason of what was chosen goes to its line, and from there it travels with the project. A line that another choice replaced gives its reason back: it is a draft again."""
+        of = self.of
+        rows = {str(r["applied_id"]): r for r in of.project.rows_of(of.intent_id)}
+        chosen, waiting = self.kept.chosen(of.project, of.intent_id), (kept.get("choice") or {}).get("reasons", {})
+        new = [str(o.row["applied_id"]) for o in of.lines.applications]
+        for a, ident in [*zip((a for a in of.answers if a.about == "solution"), new), *((a, a.about) for a in of.whys)]:      # said of one line, whether or not it is what they do
+            if text := a.reasons.get(REASON, ""):
+                (waiting if ident in chosen else kept.setdefault("notes", {}).setdefault(ident, {})).update({ident: {"text": text, "theirs": self.own_words(text)}} if ident in chosen else {"said": text})
+        for ident in [i for i in waiting if i in rows]:
+            one = waiting.pop(ident)
+            if one["theirs"] or not choosing.theirs(rows[ident], REASON):      # their own words are replaced by their own words only
+                of.project.say_why(of.intent_id, ident, REASON, one["text"], one["theirs"])
+            for key in ("why", "said"):
+                kept["notes"].get(ident, {}).pop(key, None)
+        for ident, row in rows.items():
+            if chosen and ident not in [*chosen, *kept["past"]] and row.get(REASON):
+                kept["notes"].setdefault(ident, {})["said" if choosing.theirs(row, REASON) else "why"] = row[REASON]
+                of.project.say_why(of.intent_id, ident, REASON, "")
 
     def who(self, problems: List[str], owners: Sequence[str]) -> None:
         """Only whoever the choice is for makes it: the intent's owner, unless they handed it over."""

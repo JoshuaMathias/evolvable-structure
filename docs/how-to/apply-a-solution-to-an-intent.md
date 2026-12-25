@@ -56,19 +56,25 @@ The one-liner of an applied solution is the first line or sentence of its answer
 
 ## The row
 
-| Column | Meaning |
-|---|---|
-| `applied_id`, `intent_id` | The row's id and the applying intent |
-| `kind` | `solution` (one of the intent's solutions) or `measure` (carries one measuring solution's parameters for the solution in `serves_solution_id`) |
-| `origin` | `@<library>/<solution>` (the same grammar and chains as `adopts`), `@esoi/<solution>` (a solution of the installed package) or `@intent:<intent>/<solution>` |
-| `version_policy` | `latest`, or `pinned:<version>`. Empty means `latest`; use `pinned` for a solution another person shared outside a library |
-| `implementation_id` | Empty: selection picks the best implementation for the context |
-| `parameters` | JSON: the value of each interface item, `{"pace": "weekly", "abilities": {"from": "abilities"}}`; `{"from": name}` passes down a parameter of the solution that contains the intent |
-| `state` | `option` for a line that could be done and was not chosen, so nobody is asked about it; empty otherwise. `esoi answer` writes it |
-| `sources`, `by`, `certainty`, `application_answer` | The per-use answer, shaped like an ESOI application's use record: where each value came from (`stated`, `known`, `default`, `inferred`), who gave it (`person` or `ai draft`), how sure the person is, where they said it (a level of the named scale `certainty`; none for a draft the person has not seen), and the answer in their words |
-| `operator` | Who carries out this use, as `name (type)`; only when the intent says it itself. Otherwise the solution's own `operator` holds |
-| `serves_problem_ids`, `serves_ideal_ids` | Which of the intent's own problems and ideals this use serves |
-| `knowledge_ids` | Reserved |
+The author's template defines the fields of a use beneath the solution's connection to the intent it is applied to. They are fields of the use and not of the solution, and every one is optional. An intent may apply one solution more than once: one row each.
+
+| Column | Field | Meaning |
+|---|---|---|
+| `applied_id`, `intent_id` | | The row's id and the applying intent |
+| `kind` | | `solution` (one of the intent's solutions) or `measure` (carries one measuring solution's parameters for the solution in `serves_solution_id`) |
+| `origin` | | `@<library>/<solution>` (the same grammar and chains as `adopts`), `@esoi/<solution>` (a solution of the installed package) or `@intent:<intent>/<solution>` |
+| `version_policy` | | `latest`, or `pinned:<version>`. Empty means `latest`; use `pinned` for a solution another person shared outside a library |
+| `reason` | Applied solution: Reason | Why this solution was chosen for this intent, instead of other solutions. Choosing with `esoi answer` writes it |
+| `operator` | Applied solution: Operator | Who carries out this use, as `name (type)`, if it is somebody else than the solution's own `operator` |
+| `implementation_id` | Applied solution: Implementation | Which implementation is used here. Empty: the current best |
+| `application_answer` | Application: Answer | What they answered, in their words. Its first sentence is the one-liner of the use |
+| `parameters` | Application: Arguments | JSON: the value of each parameter, `{"pace": "weekly", "abilities": {"from": "abilities"}}`; `{"from": name}` passes down a parameter of the solution that contains the intent. The column and the key in the data keep the name `parameters`, so that nothing that reads them breaks; screens say Arguments |
+| `certainty` | Application: Certainty | How sure the person is, where they said it (a level of the named scale `certainty`; none for a draft the person has not seen) |
+| `answer_reason` | Application: Reason | Why the answer is this one, instead of others. Not shown by itself; it informs later answers |
+| `sources`, `by` | | Where each value came from (`stated`, `known`, `default`, `inferred`), and who gave the answer (`person` or `ai draft`) |
+| `state` | | `option` for a line that could be done and was not chosen, so nobody is asked about it; empty otherwise. `esoi answer` writes it |
+| `serves_problem_ids`, `serves_ideal_ids` | | Which of the intent's own problems and ideals this use serves |
+| `knowledge_ids` | | Reserved |
 
 A metric may name a `measure` row in its `measuring_solution_ids`.
 

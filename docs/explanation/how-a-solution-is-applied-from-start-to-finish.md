@@ -11,16 +11,22 @@ A person says what is on their mind, in any order and as much as they like. Ever
 | 1 Gather | What was said, everything that is open, the solutions there are | Every option in one list: a line, a planned step, a solution of this project or a library, another way, an idea nobody had. What the words say about each is filled in | Anyone | The choice was wrong, is reached or no longer holds, or its owner asks |
 | 2 Show | The options and how they compare | The best few, and how many more there are | ESOI shows it, by itself | Each time something is to be chosen |
 | 3 Compare | The options, what is known of the person | The best few in order: why the first comes first, what would make each other one come first | Anyone who knows the person | A problem or an ideal changes; for something new, only that against what was chosen |
-| 4 Choose | The best few, or all of them | What they will do, by number or in their own words | The intent's owner, or whoever they hand it to | What the choice rests on changes, or something new comes before it |
+| 4 Choose | The best few, or all of them | What they will do, by number or in their own words | The intent's owner, or whoever they hand it to | What the choice rests on is gone, its owner says it is no longer right, or something new comes before it |
 | 5 Apply | The chosen one, with what their words say about its values, how, who does it and how to tell that it works | Their answers, shown together and confirmed, changed or added to in one reply; a contradiction is shown with both answers | Anyone works them out; the intent's owner confirms | A value is still open, contradicts what they said, or would change |
 | 6 Run | The line, its values, how, the usage notes, and the inputs, which are explained and given each time | Whether it worked, and what happened | The solution's operator | Every time: many times for one choice |
 | 7 Look back | What happened | Another value, another way or something to know next time; or it was the wrong choice, and the other options come back | Anyone; the owner, when what they chose would change | It didn't work, or its owner says that the choice was wrong or is reached |
 
-**Nobody does all seven each time.** What each step gives is kept, with what it rests on, and used again while that holds. `esoi next` goes to the first step whose result is missing or no longer holds, names it (`step` in the data), and says in one line why something is asked again: "Your choice from Monday no longer holds: "My shift ends at 11" is now "My shift ends at 6"." So on most days the person sees their own part of step 6, or nothing at all. A choice rests on the problems and ideals its line serves (all of them where it names none), and on what else it was said to rest on (`rests_on`). The options, their comparison and the reasons are kept in `esoi/interactions/`, for all owners who share that store; that a line is only an option is in `applied_solutions.csv` too (`state`), so every copy of the project knows what was chosen.
+**Nobody does all seven each time.** What each step gives is kept, with what it rests on, and used again while that holds. `esoi next` goes to the first step whose result is missing or no longer holds, names it (`step` in the data), and says in one line why something is asked again: "Your choice from Monday no longer holds: "My shift ends at 11" is no longer there." When a text it rests on was only reworded, the choice goes on, and the next screen asks once: "You changed the wording of "My shift ends at 6". Is your choice still right?" So on most days the person sees their own part of step 6, or nothing at all. A choice rests on the problems and ideals its line serves (all of them where it names none), and on what else it was said to rest on (`rests_on`). The options and their comparison are kept in `esoi/interactions/`, for all owners who share that store; that a line is only an option is in `applied_solutions.csv` too (`state`), so every copy of the project knows what was chosen.
 
 **Choosing costs no turn when there is nothing to choose.** With one option, or when the person plainly said what they will do ("I will", or Decided), the flow goes on to step 5. "I'd love to" and "maybe" are options. If a comparison puts something else first, that is said once, in one line.
 
 **Nothing is recommended without its reason,** the strongest other option and how many were compared. While nothing was, the screen says "Not compared with anything else yet." What wasn't chosen is kept with its reason and what would make it come first: `esoi answer --options` shows all of it. A way that was tried is set aside only with what was tried, over which range, and what would make it worth another try.
+
+**Why it was chosen is kept with the choice.** Before the choice, `Why` and `Comes first if` are drafts of one field, `[Applied solution: Reason]`. Afterwards the reason stands in the `reason` column of the line in `applied_solutions.csv` and travels with the project: why this one comes first, what it was chosen instead of, and what would have made the strongest others come first. When the person gave a reason of their own (`reason` beside `choose`, or `--because`), their words are kept instead and marked as theirs (`human_written_fields`); one that somebody else worked out is not. When nothing was compared and nobody said why, it stays empty.
+
+**Why the answer is this one is another field**, `[Application: Reason]`, in the column `answer_reason`: "Noon, since lunch is free" is a reason for noon, and not for walking. It isn't shown by itself. `esoi answer --options` shows it, `--json` has it, and whoever drafts an answer for the same solution later gets the earlier ones with their reasons (`answers_before`).
+
+**Ways are compared too, and have neither reason.** A way is an implementation, one of the alternatives that carry out the same solution. What speaks for it and against it, and what was tried over which range, goes to its Advantages and Disadvantages.
 
 **Who does a step** is said by the [operator](../reference/operator.md) of the solution that carries it out: `brainstorm-specifications` (1), `readable-specs` (2), `understand-next-focus` (3), `approach-choice` (4), `apply-solution` (5), the chosen solution itself (6) and `keep-metric-record` (7). ESOI names one for steps 4 and 5, the intent's owner; an empty one means anyone. The owner sets another by applying that solution to the intent with an operator, in any words that set its limits: "Ana chooses, as long as it costs nothing". Then Ana is asked and the owner isn't. An automation does its step by itself, and nobody is asked. ESOI itself calls no model.
 
@@ -34,7 +40,7 @@ A person says what is on their mind, in any order and as much as they like. Ever
 
 How sure they are is kept where their words show it, and shown beneath what they said with those words: `Certainty: Just an idea so far ("maybe")`. "B is definite" changes it (`esoi answer --certainty B=Decided`). What is only an idea comes after what is sure, and is handed over as something to try out. A draft has no certainty until they have seen it. "I don't know" is an answer too: the same isn't asked again, and options are suggested. An answer they said nothing about in their reply is neither kept nor cut, and comes back once, later. An option they said nothing about stays an option.
 
-**Every item says the exact field it fills.** A line that is shown has its field behind it, such as `[Solution: Parameters, wind down]`, by the name the template gives it. In the data (`--json`) an item is `label`, `value`, `field` (`type`, `id`, `field`, `part`), `applied_as`, `origin`, `words` and `certainty`; where it fills more than one field, `also_fills` names the others. The one item without a field is how something went: it says which metric it is a `result_of`.
+**Every item says the exact field it fills.** A line that is shown has its field behind it, such as `[Application: Arguments, wind down]`, by the name the template gives it. `Solution` stands for what the solution itself holds, for everyone who applies it. What belongs to this one use of it is a field of the `Application` (Answer, Arguments, Certainty, Reason) or of the `Applied solution` (Reason, Operator, Implementation), and the `id` in the data is then the `applied_id` of its [row](../how-to/apply-a-solution-to-an-intent.md#the-row). An intent can apply one solution more than once, with one row each. In the data (`--json`) an item is `label`, `value`, `field` (`type`, `id`, `field`, `part`), `applied_as`, `origin`, `words` and `certainty`; where it fills more than one field, `also_fills` names the others. The one item without a field is how something went: it says which metric it is a `result_of`.
 
 **How the screen is read.** What they said comes first and needs no yes. What was worked out or suggested follows, counted, each as a question with its answer, and `From:` with their words where it was worked out from them. Without a `From:` it is a suggestion. A parameter is asked in the words behind its name, so write them as a question to the person: `length (How long will it take?)`. A measure of success names a parameter in braces, `Nights a week asleep by {asleep_by}`, and is read with this use's value. Something they said in two ways comes before everything else, with both sayings. Lines of what to do have a letter and answers a number, which stay the same, so that a reply can be "4: a bath, drop 5". A person at a terminal sees it styled and wrapped to the window (`NO_COLOR` turns that off); a file, a pipe and an AI agent get the same words as plain text.
 
@@ -47,12 +53,12 @@ Somebody says: "I'm wiped after work, mostly because I'm on my phone till 1. I'd
 ```
 NEXT, OUT OF 5 OPTIONS
 
-  1  Asleep by 11 on work nights [Solution: Application Answer]
-     Why:              The other options work better once you are rested [Solution: Knowledge]
-  2  Walk a bit before I get home [Solution: Application Answer]
-     Comes first if:   You already sleep enough [Solution: Knowledge]
-  3  Ask about a different shift [Solution: Application Answer]
-     Comes first if:   Two weeks of better sleep change nothing [Solution: Knowledge]
+  1  Asleep by 11 on work nights [Application: Answer]
+     Why:              The other options work better once you are rested [Applied solution: Reason]
+  2  Walk a bit before I get home [Application: Answer]
+     Comes first if:   You already sleep enough [Applied solution: Reason]
+  3  Ask about a different shift [Application: Answer]
+     Comes first if:   Two weeks of better sleep change nothing [Applied solution: Reason]
 
 Compared with each other: 3 of the 5.
 
@@ -65,8 +71,8 @@ They answer "1". Only what that one still needs is shown. "1, but by midnight" o
 WHAT YOU TOLD ME
 
   What gets in the way?   I'm on my phone till 1, so I'm wiped after work [Problem: Description]
-  What will you do?       A. Asleep by 11 on work nights [Solution: Application Answer]
-                             Certainty: Leaning ("I'd love to") [Solution: Certainty]
+  What will you do?       A. Asleep by 11 on work nights [Application: Answer]
+                             Certainty: Leaning ("I'd love to") [Application: Certainty]
 
 PLEASE CHECK THESE 6 ANSWERS
 
@@ -85,7 +91,7 @@ About your goal overall
 
 About A: Asleep by 11 on work nights
 
-  4  How will you wind down? [Solution: Parameters, wind down]
+  4  How will you wind down? [Application: Arguments, wind down]
      Answer: Phone out of the bedroom at 10:30 pm
      From:   "I'm on my phone till 1"
 
@@ -104,10 +110,10 @@ They answer "All good", and whoever does it is handed:
 ```
 TO DO NOW
 
-  What to do            Asleep by 11 on work nights [Solution: Application Answer]
+  What to do            Asleep by 11 on work nights [Application: Answer]
   Who does it           Anyone [Solution: Operator]
   Solution it applies   Keep a set bedtime [Solution: Name]
-  Wind down             Phone out of the bedroom at 10:30 pm [Solution: Parameters, wind down]
+  Wind down             Phone out of the bedroom at 10:30 pm [Application: Arguments, wind down]
   How to do it          Leave the phone charging in the kitchen [Implementation: Description]
   Find out this time    Whether anything makes tonight different [Solution: Inputs, tonight]
 

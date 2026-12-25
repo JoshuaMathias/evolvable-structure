@@ -104,7 +104,7 @@ _Other information on when and how to use the solution_
 
 ## Application question (optional)
 
-_What question would prompt the end user or intent owner to choose values for the parameters of the solution's interface? (e.g. "What is your unifying technique?") This is not for asking about inputs. The question should be direct, simple and unique to the particular solution, not a research question. This is how humans interacting with ESOI specify their choices and their uncertainties open to experimentation, and for technical solutions it translates to a function call. Consider the purpose and approach fields when answering. The below fields are not part of the solution's spec as there can be many answers; instead, end users of solutions may specify them per use of the solution:_
+_What question would prompt the end user or intent owner to choose values for the parameters of the solution's interface? (e.g. "What is your unifying technique?") This is not for asking about inputs. The question should be direct, simple and unique to the particular solution, not a research question. This is how humans interacting with ESOI specify their choices and their uncertainties open to experimentation, and for technical solutions it translates to a function call. Consider the purpose and approach fields when answering. End users who apply solutions to different intents specify values per use of the solution; see edge fields on connecting intents._
 
 <!-- your answer -->
 
@@ -120,12 +120,17 @@ _A unique identifier to a solution from which this solution inherits all fields,
 
 <!-- your answer -->
 
-## Recorded per use, not in the specification
+## Recorded where it is applied to an intent
 
-These are not fields of the specification; whoever uses the solution may record them per use.
+These belong to one use of the solution, not to its specification. Each is optional and a column of the row that applies it, in `applied_solutions.csv`.
 
-- Application answer: This is used as the one-liner when a solution is applied to a new structure; however, it can be detailed as needed.
-- Certainty: Certainty
+- Applied solution: Reason (`reason`): Why was this solution chosen, instead of other solutions?
+- Application: Answer (`application_answer`): This is used as the one-liner when a solution is applied to a new structure; however, it can be detailed as needed.
+- Application: Arguments (`parameters`): For each parameter, what is its value? (A dictionary)
+- Application: Certainty (`certainty`): Confidence in the answer.
+- Application: Reason (`answer_reason`): Why was this answer chosen, instead of others? Not shown to humans by default, but filled when available to inform future answers.
+- Applied solution: Operator (`operator`): Who carries out the solution, if different than the solution's default operator?
+- Applied solution: Implementation (`implementation_id`): Which implementation is used for the intent, if not automatically the current best?
 
 ## What it is not
 
@@ -133,4 +138,4 @@ Fully functional code or solution, but it can be an abstract class, template, or
 
 ## Connects to
 
-Implementations that build what the solution defines Metrics that define and implement the solution's measures of success *Limitations* edge field (optional): What about the solution's measures of success is not measured by the metric? Problems the solution addresses Ideals the solution works towards *Limitations* edge field (optional): What about the ideal is not within the solution's scope of measurement?
+Implementations that build what the solution defines Metrics that define and implement the solution's measures of success *Limitations* edge field (optional): What about the solution's measures of success is not measured by the metric? Problems the solution addresses Ideals the solution works towards *Limitations* edge field (optional): What about the ideal is not within the solution's scope of measurement? Intents the solution is applied to

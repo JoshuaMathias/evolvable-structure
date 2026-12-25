@@ -5,7 +5,11 @@ in the project's interaction store, for all of its owners, together with the tex
 
 * the comparison rests on the problems and ideals of the intent;
 * the choice rests on the problems and ideals its line serves (all of them when it names none), and on whatever else it was said to rest on;
+* a text that was reworded doesn't void a choice: its owner is asked once whether it is still right, and it goes on until they say no;
 * a new option voids neither. It is compared, and shown only when it comes before what was chosen.
+
+Why an option comes first, and what would make another one, are drafts of one field until something is chosen: the ``reason`` of the line that applies it (``applied_solutions.csv``). From then on the
+reason is written there and travels with the project, and the store keeps only what isn't in it.
 
 An intent whose options never came through here has none of this: it goes on as it did."""
 from __future__ import annotations
@@ -15,12 +19,13 @@ from dataclasses import dataclass, field, replace
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Set, Tuple
 
 from esoi.structure.library_adoption import exact_fields as fields
-from esoi.structure.library_adoption.applied import OPERATOR, OPTION, PACKAGE, STATE, certainty_number, package_solutions, parse_origin
+from esoi.structure.library_adoption.applied import ANSWER_REASON, OPERATOR, OPTION, PACKAGE, REASON, STATE, certainty_number, package_solutions, parse_origin
 from esoi.structure.library_adoption.take_answers import STATED, SUGGESTED, in_words, plain
 
 KEPT = "choosing"      # the key of the record that holds what is saved
 WRONG, REACHED, AGAIN = "wrong", "reached", "again"
 VERDICTS = (WRONG, REACHED, AGAIN)
+STRONGEST = 2      # how many of the others a reason names
 SURE = 0.9      # said without a doubt, or called decided: they plainly said what they will do
 
 
@@ -60,7 +65,8 @@ class Option:
     certainty: str = ""
     by: str = ""
     line: Dict[str, Any] = field(default_factory=dict)      # what an idea brings along to apply it with
-    note: Dict[str, str] = field(default_factory=dict)      # why it comes first, or what would make it come first
+    note: Dict[str, str] = field(default_factory=dict)      # the reason: ``why`` it comes first, ``said`` in the own words of whoever chooses, or what would make it come first (``first_if``)
+    answer_reason: str = ""      # why the answer of a line is this one; in the data, and shown on request
     before: Dict[str, str] = field(default_factory=dict)      # that it was chosen before, and what became of it
 
 
@@ -144,20 +150,23 @@ class Choosing:
     def options(self, project: Any, intent_id: str, record: Any) -> List[Option]:
         """Everything that could be done, the best first where it was compared, then in the order it came; what was chosen and turned out wrong or done is last."""
         from esoi.structure.library_adoption import answers_in_project as held
-        kept, out, applied = self.of(intent_id), [], set()
+        kept, out, applied, reasons, chosen = self.of(intent_id), [], set(), {}, self.chosen(project, intent_id)
         for one in held.readable(project, intent_id):
             applied.add(held.solution_id_of(one).rpartition("/")[2])
             if is_step(one.row):
                 continue
             ident = str(one.row["applied_id"])
             noted = record.of(ident, "")
-            out.append(Option(ident, held.short_line(one), "line", fields.exact("solution", "application_answer", held.solution_id_of(one)), noted.get("origin") or (STATED if one.wanted else SUGGESTED), noted.get("words", ""), str(one.row.get("certainty") or "")))
+            reasons[ident] = {"said" if theirs(one.row, REASON) else "why": str(one.row.get(REASON) or "")}
+            out.append(Option(ident, held.short_line(one), "line", fields.exact("application", "answer", ident), noted.get("origin") or (STATED if one.wanted else SUGGESTED), noted.get("words", ""), str(one.row.get("certainty") or ""), answer_reason=str(one.row.get(ANSWER_REASON) or "")))
         there, done = {plain(o.answer) for o in out}, self.done_by_hand(project, intent_id)
-        out += [Option(i["id"], i["answer"], "idea", fields.exact("solution", "application_answer", i["id"]), i["origin"], i["words"], "", i.get("by", ""), i.get("line") or {}) for i in kept.get("ideas", []) if plain(i["answer"]) not in there and i["id"] not in done]
+        out += [Option(i["id"], i["answer"], "idea", fields.exact("application", "answer", i["id"]), i["origin"], i["words"], "", i.get("by", ""), i.get("line") or {}) for i in kept.get("ideas", []) if plain(i["answer"]) not in there and i["id"] not in done]
         out += [o for o in planned(self.config, project, intent_id) if o.ident not in applied and o.ident not in kept.get("cut", [])]
         order = (kept.get("comparison") or {}).get("order", [])
         for o in out:
-            o.note, o.before = dict(kept.get("notes", {}).get(o.ident, {})), dict(kept.get("past", {}).get(o.ident, {}))
+            draft, written = dict(kept.get("notes", {}).get(o.ident, {})), {k: v for k, v in reasons.get(o.ident, {}).items() if v}
+            o.note = {**draft, **written} if o.ident in chosen or not (draft.get("why") or draft.get("said")) else draft      # what was chosen has its reason; a draft for the next choice is newer than an earlier one
+            o.before = dict(kept.get("past", {}).get(o.ident, {}))
         return sorted(out, key=lambda o: (bool(o.before), order.index(o.ident) if o.ident in order else len(order)))
 
     def named(self, options: Sequence[Option], said: Any) -> Optional[Option]:
@@ -191,6 +200,26 @@ class Choosing:
             if digest(now[key][0]) != was["digest"] and was.get("seen", True):      # a draft its owner put right was no change
                 return f'"{fields.capital(was["text"])}" is now "{fields.capital(now[key][0])}"'
         return ""
+
+    def gone(self, project: Any, intent_id: str, record: Any, rests: Mapping[str, Mapping[str, Any]]) -> str:
+        """The first text something was built on that isn't there any more, in words."""
+        now = texts(project, intent_id, record) if rests else {}
+        return next((f'"{fields.capital(was["text"])}" is no longer there' for key, was in rests.items() if key not in now), "")
+
+    def reworded(self, project: Any, intent_id: str, record: Any) -> Dict[str, str]:
+        """``{key: the text now}`` of what the choice rests on and says something else since. The choice goes on: its owner is asked once whether it is still right."""
+        rests = (self.of(intent_id).get("choice") or {}).get("rests") or {}
+        if not rests or not self.holds(project, intent_id, record):
+            return {}
+        now = texts(project, intent_id, record)
+        return {key: now[key][0] for key, was in rests.items() if key in now and was.get("seen", True) and digest(now[key][0]) != was["digest"]}
+
+    def was_asked(self, intent_id: str, reworded: Mapping[str, str]) -> None:
+        """They were asked about these wordings and said nothing against the choice: it rests on them now."""
+        rests = (self.of(intent_id).get("choice") or {}).get("rests") or {}
+        for key, text in reworded.items():
+            if key in rests:
+                rests[key].update({"text": text, "digest": digest(text)})
 
     def refresh(self, project: Any, intent_id: str, record: Any) -> None:
         """What nobody had confirmed when something was built on it is taken as it is now."""
@@ -229,7 +258,7 @@ class Choosing:
             return str(kept["again"])
         if not self.chosen(project, intent_id) or not choice:
             return ""
-        if why := self.changed(project, intent_id, record, choice.get("rests") or {}):
+        if why := self.gone(project, intent_id, record, choice.get("rests") or {}):
             return f"Your choice from {day(choice['when'])} no longer holds: {why}."
         done = reached(project, choice.get("chosen", []))
         return f'"{fields.capital(done)}" is reached, so what comes next is open.' if done and done not in choice.get("reached", []) else ""
@@ -238,14 +267,30 @@ class Choosing:
         return bool(self.chosen(project, intent_id)) and not self.reopened(project, intent_id, record)
 
     def choose(self, intent_id: str, idents: Sequence[str], how: str, on: Sequence[str], more: Mapping[str, Any]) -> None:
-        """``how``: ``chosen`` among the options, or ``said``: they plainly said what they will do, so another option is only mentioned."""
+        """``how``: ``chosen`` among the options, or ``said``: they plainly said what they will do, so another option is only mentioned. ``reasons`` in ``more`` wait here until they are written with their lines."""
         kept = self.all[intent_id]
         kept.pop("again", None)
         for ident in idents:
             kept.setdefault("past", {}).pop(ident, None)
         if kept.get("gathered"):
             kept["gathered"]["used"] = True      # when the choice opens again, what else there is is looked for anew
-        kept["choice"] = {"chosen": list(idents), "how": how, "when": today(), "on": list(on), "rests": None, **more}
+        waiting = {i: r for i, r in ((kept.get("choice") or {}).get("reasons") or {}).items() if i in idents}
+        kept["choice"] = {"chosen": list(idents), "how": how, "when": today(), "on": list(on), "rests": None, **more, "reasons": {**waiting, **more.get("reasons", {})}}
+
+    def reason_of(self, intent_id: str, ident: str, chosen: Sequence[str], options: Sequence[Option]) -> str:
+        """Why ``ident`` was chosen, from the comparison it was chosen by: why it comes first, and what would have made the strongest others come first. When it didn't come first, that is said. Empty when
+        it was compared with nothing: a reason is never made up."""
+        kept = self.of(intent_id)
+        order, notes, answers = (kept.get("comparison") or {}).get("order", []), kept.get("notes", {}), {o.ident: o.answer for o in options if not o.before}
+        others = [i for i in order if i in answers and i not in chosen]
+        if ident not in order or not others:
+            return sentence(notes.get(ident, {}).get("why", "")) if ident in order else ""
+        if order.index(others[0]) < order.index(ident):
+            why = notes.get(others[0], {}).get("why", "")
+            return f'It was chosen instead of "{fields.capital(answers[others[0]])}", which came before it when they were compared' + (f": {sentence(why)}" if why else ".")
+        why = notes.get(ident, {}).get("why", "")
+        strongest = [f'"{fields.capital(answers[i])}"' + (f" (comes first if: {first.rstrip('.')})" if (first := notes.get(i, {}).get("first_if", "")) else "") for i in others[:STRONGEST]]
+        return f"{sentence(why)} It was chosen instead of {' and '.join(strongest)}." if why else ""
 
     def settle(self, project: Any, intent_id: str, record: Any) -> None:
         """What the choice, the comparison and the gathering rest on, once everything of the same reply is written."""
@@ -296,7 +341,8 @@ class Choosing:
         order = [f["ident"] for f in found]
         earlier = (kept.get("comparison") or {}).get("order", [])
         kept["comparison"] = {"order": order + [i for i in earlier if i not in order], "looked_at": list(looked_at), "by": by, "when": today(), "rests": None}
-        kept.setdefault("notes", {}).update({f["ident"]: {k: in_words(f.get(k)) for k in ("why", "first_if") if in_words(f.get(k))} for f in found})
+        notes = kept.setdefault("notes", {})
+        notes.update({f["ident"]: {**{k: v for k, v in notes.get(f["ident"], {}).items() if k == "said"}, **{k: in_words(f.get(k)) for k in ("why", "first_if") if in_words(f.get(k))}} for f in found})
         if (kept.get("gathered") or {"used": True}).get("used"):      # whoever compares has looked at what there is
             kept["gathered"] = {"when": today(), "by": by, "rests": None}
 
@@ -313,6 +359,19 @@ class Choosing:
         first = min(order.index(c) for c in chosen if c in order)
         said = (kept.get("choice") or {}).get("how") != "chosen"
         return [o for o in self.options(project, intent_id, record) if o.ident in order[:first] and not o.before and (said or o.ident not in known) and o.ident not in kept.get("mentioned", [])]
+
+
+def theirs(row: Mapping[str, Any], column: str) -> bool:
+    """Whether a text of a row is in the own words of whoever it is for."""
+    from esoi.structure.intent_registry.specs import HUMAN_COLUMN
+    from esoi.structure.intent_registry.tables import ids
+    return column in ids(str(row.get(HUMAN_COLUMN) or ""))
+
+
+def sentence(text: str) -> str:
+    """A text as a sentence of its own."""
+    text = fields.capital(" ".join(text.split()))
+    return text if not text or text[-1] in ".!?" else f"{text}."
 
 
 def digest(text: str) -> str:
@@ -375,7 +434,8 @@ def held_back(project: Any, intent_id: str, record: Any) -> Set[str]:
 
 def as_items(options: Sequence[Option], chosen: Sequence[str], order: Sequence[str]) -> List[Dict[str, Any]]:
     """The options as data: each with its number, its id, the field it fills and what is known of how it compares."""
-    return [fields.item("Option", o.answer, o.place, o.ident if o.kind == "line" else "", o.origin, o.words, o.certainty, id=o.ident, number=n, kind=o.kind, chosen=o.ident in chosen, compared=o.ident in order, why=o.note.get("why", ""), first_if=o.note.get("first_if", ""),
+    return [fields.item("Option", o.answer, o.place, o.ident if o.kind == "line" else "", o.origin, o.words, o.certainty, id=o.ident, number=n, kind=o.kind, chosen=o.ident in chosen, compared=o.ident in order, why=o.note.get("said") or o.note.get("why", ""), first_if=o.note.get("first_if", ""), reason_field=fields.exact("applied_solution", "reason", o.ident),
+                        **({"why_in_own_words": True} if o.note.get("said") else {}), **({"answer_reason": o.answer_reason} if o.answer_reason else {}),
                         **({"before": o.before} if o.before else {})) for n, o in enumerate(options, 1)]
 
 

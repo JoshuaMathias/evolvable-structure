@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
 
 from esoi.structure.intent_registry import intents, operators, rowedit
+from esoi.structure.intent_registry.specs import HUMAN_COLUMN
 from esoi.structure.intent_registry.tables import id_of, read_csv
 from esoi.structure.intent_registry.who_writes import who_writes
 from esoi.structure.library_adoption import exact_fields as fields
@@ -99,13 +100,26 @@ class Project:
 
     def keep(self, one: Application) -> None:
         """Write the row: a new one is added, one that is there changes in place."""
-        folder, cells = self.folder(str(one.row["intent_id"])), {c: "" if one.row.get(c) is None else str(one.row.get(c)) for c in (*rows.COLUMNS, *([rows.OPERATOR] if one.row.get(rows.OPERATOR) else []))}
+        folder = self.folder(str(one.row["intent_id"]))
+        optional = (rows.REASON, rows.ANSWER_REASON)
+        said = [c for c in (rows.OPERATOR, *optional) if one.row.get(c)]
+        cells = {c: "" if one.row.get(c) is None else str(one.row.get(c)) for c in dict.fromkeys([*(c for c in rows.COLUMNS if c not in optional), *said])}
         there = [r.get(rows.KEY) for r in read_csv(folder / rows.FILE)] if (folder / rows.FILE).is_file() else []
         if one.row[rows.KEY] in there:
             rowedit.edit_row(folder, rows.FILE, rows.KEY, str(one.row[rows.KEY]), cells)
         else:
             rowedit.add_row(folder, rows.FILE, list(rows.COLUMNS), cells)
             rowedit.edit_row(folder, rows.FILE, rows.KEY, str(one.row[rows.KEY]), cells)      # a column the file didn't have yet
+
+    def by_row(self, intent_id: str, applied_id: str) -> Mapping[str, Any]:
+        return next((r for r in self.rows_of(intent_id) if r[rows.KEY] == applied_id), {})
+
+    def say_why(self, intent_id: str, applied_id: str, column: str, text: str, theirs: bool = False) -> None:
+        """Write one of the two reasons of a row (``reason``, ``answer_reason``), marked as the person's own words where it is that (``theirs``); an empty text takes it out."""
+        from esoi.structure.intent_registry.tables import ids
+        row = next(r for r in read_csv(self.folder(intent_id) / rows.FILE) if r.get(rows.KEY) == applied_id)
+        marks = [f for f in ids(row.get(HUMAN_COLUMN, "")) if f != column] + ([column] if theirs and text else [])
+        rowedit.edit_row(self.folder(intent_id), rows.FILE, rows.KEY, applied_id, {column: text, **({HUMAN_COLUMN: ";".join(marks)} if marks or row.get(HUMAN_COLUMN) else {})})
 
     def write_set(self, intent_id: str, drafted: DraftedSet) -> None:
         from esoi.structure.intent_registry import specs_edit
@@ -147,7 +161,7 @@ def choice_lines(one: Application) -> List[Piece]:
     for c in one.choices:
         now = fields.capital(c.shown()) + (f" (stated in {c.where})" if c.where else " (a draft)" if c.draft else "") if c.held else "Not answered yet" if c.required else fields.capital(c.default) or "Left out unless you say otherwise"
         choices = f". One of: {', '.join(c.options)}" if c.options else ""
-        out += [Piece("row", f"{fields.capital(c.description or 'any value')}{choices} (--set {c.name}=VALUE)", fields.shown(fields.exact("solution", "parameters", solution_of(one), c.name)), fields.capital(c.name.replace("_", " "))),
+        out += [Piece("row", f"{fields.capital(c.description or 'any value')}{choices} (--set {c.name}=VALUE)", fields.shown(fields.exact("application", "arguments", str(one.row["applied_id"]), c.name)), fields.capital(c.name.replace("_", " "))),
                 Piece("row", now, label="  Now")]
     return table(out)
 
@@ -156,7 +170,7 @@ def shown(one: Application, intent_id: str, types: Sequence[str] = ()) -> List[P
     """An application as a person reads it: their words first, then what it is for, its question with every parameter, and what is given at each use, each with the field it fills."""
     def row(label: str, text: str, key: str, part: str = "") -> Piece:
         return Piece("row", fields.capital(text), fields.shown(fields.exact("solution", key, solution_of(one), part)), label)
-    rows = [row("What to do", one.answer, "application_answer")] if one.answer else []
+    rows = [Piece("row", fields.capital(one.answer), fields.shown(fields.exact("application", "answer", str(one.row["applied_id"]))), "What to do")] if one.answer else []
     rows += [row("Solution it applies", one.name, "name")]
     rows += [row("What it is for", one.said("purpose"), "purpose")] if one.said("purpose") else []
     rows += [row("What it asks once", one.question, "application_question")] if one.question else []
@@ -218,11 +232,11 @@ def marked(one: Application, drafted: DraftedSet) -> str:
 def set_report(drafted: DraftedSet, intent_id: str, done: bool) -> List[str]:
     out = [f"{'Wrote' if done else 'Would write'} {len(drafted.applications)} line(s) for {intent_id}" + (f" and {len(drafted.new_solutions)} new solution(s)" if drafted.new_solutions else "")]
     for one in drafted.applications:
-        def place(key: str, part: str = "", solution: str = solution_of(one)) -> str:
-            return fields.shown(fields.exact("solution", key, solution, part))
-        out.append(f"- {fields.capital(one.label)} ({marked(one, drafted)}) {place('application_answer')}")
-        out += [f"  {fields.said(c.name.replace('_', ' '), c.shown())} {place('parameters', c.name)}" for c in one.choices if c.held]
-        out += [f"  Asked later: {fields.capital(c.name.replace('_', ' '))} {place('parameters', c.name)}" for c in one.open]
+        def place(key: str, part: str = "", ident: str = str(one.row["applied_id"])) -> str:
+            return fields.shown(fields.exact("application", key, ident, part))
+        out.append(f"- {fields.capital(one.label)} ({marked(one, drafted)}) {place('answer')}")
+        out += [f"  {fields.said(c.name.replace('_', ' '), c.shown())} {place('arguments', c.name)}" for c in one.choices if c.held]
+        out += [f"  Asked later: {fields.capital(c.name.replace('_', ' '))} {place('arguments', c.name)}" for c in one.open]
     out += [f"New: {n['name']} ({n['solution_id']}): {n['purpose']}" for n in drafted.new_solutions]
     return out + [f"Note: {n}" for n in drafted.notes]
 
@@ -271,8 +285,8 @@ def use_of(project: Project, intent_id: str, named: str, answer: Optional[str] =
 
 def as_data(one: Application) -> Dict[str, Any]:
     return {"row": one.row, "one_liner": one.line, "name": one.name, "purpose": one.said("purpose"), "question": one.question, "waits_for": one.waits_for, "problems": one.problems,
-            "field": fields.exact("solution", "application_answer", solution_of(one)),
-            "parameters": [{"name": c.name, "field": fields.exact("solution", "parameters", solution_of(one), c.name), "description": c.description, "required": c.required, "value": c.value, "draft": c.draft and c.held, "default": c.default, "options": c.options, "stated_in": c.where} for c in one.choices],
+            "field": fields.exact("application", "answer", str(one.row["applied_id"])),
+            "parameters": [{"name": c.name, "field": fields.exact("application", "arguments", str(one.row["applied_id"]), c.name), "description": c.description, "required": c.required, "value": c.value, "draft": c.draft and c.held, "default": c.default, "options": c.options, "stated_in": c.where} for c in one.choices],
             "inputs": {i.name: i.description for i in one.inputs}}
 
 

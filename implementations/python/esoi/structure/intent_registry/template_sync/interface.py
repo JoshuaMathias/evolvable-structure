@@ -23,6 +23,7 @@ class TemplateParser:
     """Reads the template from the parsed copy the repository keeps beside its specifications."""
 
     def fields(self, project: str) -> Dict[str, int]:
+        from esoi.structure.intent_registry import specs
         from esoi.structure.intent_registry.template_sync import template
         cfg, found = load_project(project)
-        return {entity: len(rows) for entity, rows in template.load_for(cfg).items()}
+        return {entity: len(rows) for entity, rows in specs.types(template.load_for(cfg)).items()}

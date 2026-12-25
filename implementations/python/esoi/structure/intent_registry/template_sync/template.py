@@ -7,7 +7,7 @@ the Intent item after an introducing line; both are one block here. An older SKI
 "Intent template definitions" without the Intent item; that heading is still read. The author refines that text, so
 it is read here instead of being copied. The parsed form is ``esoi_template.csv`` with the columns
 ``entity, field_key, question, group, required``; groups are ``specify`` (a required column of that entity's
-specifications), ``interface`` (optional: the children of the ``Interface (optional):`` line, or of an older ``If technology, specify interface details:`` header; the group sits where the template places it and has no row of its own) ``use`` (optional, recorded per use of the thing, not a column of its specification), ``measuring`` (the prompts a SOLUTION uses when it carries out a metric; not columns of the metric) and ``meta`` (the definition, "What it's
+specifications), ``interface`` (optional: the children of the ``Interface (optional):`` line, or of an older ``If technology, specify interface details:`` header; the group sits where the template places it and has no row of its own) ``use`` (optional, recorded per use of the thing, not a column of its specification), ``edge`` (a field of a link that is a row of its own, such as the ``reason`` of an applied solution; a column there), ``measuring`` (the prompts a SOLUTION uses when it carries out a metric; not columns of the metric) and ``meta`` (the definition, "What it's
 not" and "Connects to" text, not a column).
 
 Field keys are snake_case of the label (``Measures of Success`` -> ``measures_of_success``). A bare question has no label,
@@ -23,15 +23,20 @@ A field line that ends in a colon and asks nothing (``The solution's metric:``) 
 (``Record: ...``). A header that names ``prompts for solutions`` (``GROUPS``) makes its fields group ``measuring``; any other group's fields are
 ordinary ``specify`` fields.
 
-A bare label indented under a field line, with no question (``Application Answer (optional)`` under ``Application Question``), is a field of its
+A bare label indented under a field line, with no question, is a field of its
 own, unless the guidance of the field above says they are not part of its specification (``PER_USE``: "not part of the solution's spec"; the author's words for what an end user specifies per use): then they are group ``use``,
-optional, with no column in the specifications (the application question's ``application_answer`` and ``certainty``), kept in the template csv so the docs can show them. A deeper line with a colon is guidance for the
+optional, with no column in the specifications, kept in the template csv so the docs can show them. A deeper line with a colon is guidance for the
 field above it (the milestone's end condition, met and target time stay inside the ``milestones`` text).
 
 A field line written ``Name (optional): ...`` is optional: its row has ``required`` = ``no`` (an interface field is always
 ``no``), the generated spec-headers still list its column, and the checks (S26) neither demand it nor its text.
 A field line written ``Name (one-liner): ...`` the type's one-liner: its row has ``one_liner`` = ``yes``; lists show it beside the name and writers are given
 the guidance of ``one_liner.py`` (never a length check). Markers combine (``Name (optional, one-liner): ...``) and may carry a note after a semicolon.
+
+A field of a link belongs to neither end of it. Whatever stands beneath a link under ``Connects to`` is one, by its place: ``Reason (optional): Why ...?`` as well as ``*Reason* edge field (optional): Why ...?``. A line there
+that asks nothing (``Application (optional):``) is a group, one level deep, and the lines beneath it are its fields. A link that is a row of its own (``EDGE_ROWS``: an applied solution) gives rows of group ``edge``, of the entity
+``applied_solution``, or of the group's name (``application``): ``edges.ROW_COLUMNS`` says in which column of ``applied_solutions.csv`` each is kept. Any other link is a list of ids in a cell, and its edge field is the column
+``<link column>_<field>`` beside it: it needs no row here, stays in the text of ``connects_to``, and ``edges.py`` reads it there.
 
 A field another entity defines is recorded, not copied: when an item's note says that its ``name and purpose fields are the same
 as solution's fields``, those rows carry ``same_as`` = ``solution.name`` and ``solution.purpose`` (a metric that is a solution
@@ -49,6 +54,7 @@ from typing import Dict, List, Optional, Tuple
 
 from esoi.structure.intent_registry import one_liner
 from esoi.structure.intent_registry.config import Config
+from esoi.structure.intent_registry.edges import row_column
 from esoi.structure.intent_registry.tables import render_csv
 
 ENTITIES = ["intent", "problem", "ideal", "solution", "implementation", "metric"]
@@ -77,6 +83,10 @@ INTERFACE = re.compile(r"^interface\s*(?:\([^)]*\))?\s*:?\s*$", re.I)   # "Inter
 HEADER = re.compile(r"^(specify|if technology[^:]*|what it'?s not|connects to)\s*:\s*(.*)$", re.I)
 ITEM = re.compile(r"^-\s+(?:[A-Z][a-z]+\s+)?\*\*(\w[\w ]*)\*\*\s*:\s*(.*)$")   # "- Motivating **Problem**:": an adjective may precede the bold template name
 LABELLED = re.compile(r"^([A-Z][A-Za-z]*(?: [A-Za-z]+){0,3}):\s*(.*)$")
+EDGE = re.compile(r"^\*?([A-Z]\w*(?: \w+){0,3}?)\*?\s*(?:edge field\s*)?(\([^)]*\))?\s*:\s*(.*)$")   # "*Reason* edge field (optional): Why ...?", or as well "Reason (optional): Why ...?"
+LINK = re.compile(r"\*\*(\w[\w ]*)\*\*")   # the kind of specification a line under "Connects to" links to
+#: The links that are a row of their own, by ``(entity, kind it links to)``, with the name of that row: their edge fields are fields of it. An applied solution is the link of a solution to the intent it is applied to.
+EDGE_ROWS = {("solution", "intents"): "applied_solution"}
 GROUP_LINE = re.compile(r"^[^:?]{3,120}:$")   # a field line that ends in a colon and asks nothing: the header of a group of fields
 #: Group headers the template writes under a ``Specify`` list: (regex on the lowercased header, row group). A group that is not listed holds ordinary specify fields.
 GROUPS = [(re.compile(r"prompts for solutions"), "measuring")]
@@ -173,6 +183,35 @@ def open_interface(current: dict, state: dict, indent: int) -> None:
     state["field_indent"] = state["indent"]
 
 
+def note_connection(current: dict, state: dict, stripped: str, indent: int) -> None:
+    """Keep a line under "Connects to". A line that names a kind in bold is a link. What stands beneath it is a field of that link, by its place alone; one without a question of its own is a group, and the lines beneath it are
+    its fields. A line deeper than a field is guidance for it."""
+    link, field = LINK.search(stripped), EDGE.match(stripped)
+    if state["edge_of"] is None or indent <= state["edge_of"][1]:
+        state.update(edge_of=(link.group(1).lower(), indent) if link else None, edge_group=None, edge_at=-1)
+        current["connects"].append(stripped)
+        return
+    if state["edge_group"] and indent <= state["edge_group"][1]:
+        state.update(edge_group=None, edge_at=-1)
+    row = EDGE_ROWS.get((current["entity"], state["edge_of"][0]), "")
+    if field is None or field.group(1) == "Note" or 0 <= state["edge_at"] < indent:
+        held = current["edges"] if row and current["edges"] and state["edge_at"] >= 0 else None
+        if held:
+            held[-1] = (held[-1][0], f"{held[-1][1]} {stripped}")
+        elif not row:
+            current["connects"].append(stripped)
+        return
+    name, marks, question = field.group(1), field.group(2) or "(optional)", field.group(3).strip()
+    if not question and state["edge_group"] is None:
+        state.update(edge_group=(snake(name), indent), edge_at=-1)
+        return
+    state["edge_at"], group = indent, state["edge_group"][0] if state["edge_group"] else ""
+    if row:
+        current["edges"].append((group or row, f"{name} {marks}: {question or name}"))
+    else:      # a column beside the link's ids, which ``edges.py`` reads from this text
+        current["connects"].append(f"*{f'{group}_{snake(name)}' if group else name}* edge field {marks}: {question or name}")
+
+
 def add_to_section(current: dict, state: dict, raw: str, line: str, stripped: str) -> None:
     """Add a field line, or a continuation of the definition, to the item being read."""
     section = state["section"]
@@ -216,7 +255,9 @@ def add_to_section(current: dict, state: dict, raw: str, line: str, stripped: st
         current[section].append(stripped)             # deeper, a bare label such as ``Application Answer (optional)``: a field of its own
     elif section in ("specify", "interface") and current[section] and indent > state["indent"] >= 0:
         current[section][-1] += " " + stripped        # deeper than its field line: guidance for that field
-    elif section in ("specify", "interface", "not", "connects"):
+    elif section == "connects":
+        note_connection(current, state, stripped, indent)
+    elif section in ("specify", "interface", "not"):
         current[section].append(stripped)
         state["indent"] = indent
     elif section == "definition":
@@ -233,7 +274,7 @@ def read_line(items: List[dict], state: dict, raw: str) -> None:
     item = ITEM.match(line) if top_level else None
     if item:
         state["current"] = {"entity": item.group(1).strip().lower(), "definition": item.group(2).strip(),
-                            "specify": [], "interface": [], "not": [], "connects": [], "use": [], "empty": 0, "interface_at": None, "groups": {}}
+                            "specify": [], "interface": [], "not": [], "connects": [], "use": [], "empty": 0, "interface_at": None, "groups": {}, "edges": []}
         items.append(state["current"])
         state["section"] = "definition"
         return
@@ -246,6 +287,7 @@ def read_line(items: List[dict], state: dict, raw: str) -> None:
         state["section"] = section_of(header.group(1).lower())
         state["group"] = None
         state["group_indent"] = -1
+        state.update(edge_of=None, edge_group=None, edge_at=-1)
         if state["section"] == "interface":
             current["interface_at"] = len(current["specify"])
         if header.group(2).strip() and state["section"] in ("not", "connects"):
@@ -265,6 +307,11 @@ def said_per_use(row: Dict[str, str]) -> str:
     return name if row["question"].lower() == name.lower() else f"{name} ({row['question'].rstrip('.')})"
 
 
+def edge_name(row: Dict[str, str]) -> str:
+    """A field of a link by its whole name: ``Application: Arguments``."""
+    return f"{row['entity'].replace('_', ' ').capitalize()}: {row['field_key'].replace('_', ' ').capitalize()}"
+
+
 def question_row(entity: str, group: str, text: str, keys: set, notes: List[str]) -> Optional[Dict[str, str]]:
     """The template row of one question, or None for a duplicate key (noted); a guessed key is noted too."""
     text, flags = split_markers(text)
@@ -277,7 +324,7 @@ def question_row(entity: str, group: str, text: str, keys: set, notes: List[str]
         notes.append(f"{entity}: bare question {question!r} has no entry in BARE_KEYS; key {key!r} guessed")
     return {"entity": entity, "field_key": key, "question": question, "group": group,
             "required": "yes" if group == "specify" and "optional" not in flags else "no",   # a measuring-solution prompt is a solution's field, never required of the metric
-            "one_liner": "yes" if "one-liner" in flags or (group == "use" and USED_AS_ONE_LINER.search(question)) else "no", "same_as": ""}
+            "one_liner": "yes" if "one-liner" in flags or (group in ("use", "edge") and USED_AS_ONE_LINER.search(question)) else "no", "same_as": ""}
 
 
 def meta_row(entity: str, key: str, text: str) -> Dict[str, str]:
@@ -328,6 +375,8 @@ def item_rows(item: dict, notes: List[str]) -> List[Dict[str, str]]:
     mark_shared(rows, rows[0]["question"])
     if item["empty"]:
         notes.append(f"{entity}: {item['empty']} empty bullet(s) skipped (section unfinished)")
+    keys_of: Dict[str, set] = {}
+    edges = [r for of, text in item.get("edges", []) if (r := question_row(of, "edge", text, keys_of.setdefault(of, set()), notes)) is not None]
     required = [r for r in rows if r["group"] == "specify" and r["required"] == "yes"]
     optional_specify = [r for r in rows if r["group"] == "specify" and r["required"] != "yes"]
     optional = [r for r in rows if r["group"] == "interface"]
@@ -335,8 +384,9 @@ def item_rows(item: dict, notes: List[str]) -> List[Dict[str, str]]:
     measuring = [r for r in rows if r["group"] == "measuring"]
     notes.append(f"{entity}: {len(required)} required field(s), {len(optional_specify)} optional specify field(s), {len(optional)} interface field(s)"
                  + (f", {len(per_use)} per-use field(s)" if per_use else "")
+                 + (f", {len(edges)} field(s) of a link that is a row of its own" if edges else "")
                  + (f", {len(measuring)} measuring-solution prompt(s)" if measuring else ""))
-    return rows
+    return rows + edges
 
 
 def parse(skill_text: str) -> Tuple[List[Dict[str, str]], List[str]]:
@@ -347,7 +397,7 @@ def parse(skill_text: str) -> Tuple[List[Dict[str, str]], List[str]]:
     if not block:
         return rows, ["no 'Intent specification' block found"]
     items: List[dict] = []
-    state = {"current": None, "section": "", "indent": -1, "group_indent": -1, "field_indent": -1, "group": None}
+    state = {"current": None, "section": "", "indent": -1, "group_indent": -1, "field_indent": -1, "group": None, "edge_of": None, "edge_group": None, "edge_at": -1}
     for raw in block:
         if raw.strip():
             read_line(items, state, raw)
@@ -389,6 +439,10 @@ def render_section(rows: List[Dict[str, str]]) -> str:
         if per_use:
             out.append("")
             out.append("Recorded per use, not in the specification: " + "; ".join(said_per_use(r) for r in per_use) + ".")
+        edges = [r for r in rows if r["group"] == "edge"] if entity in {of for of, _ in EDGE_ROWS} else []
+        if edges:
+            out += ["", f"Recorded where the {entity} is applied to an intent, not in the specification. Every field is optional and a column of `applied_solutions.csv`:", "", "| Field | Column | Question |", "|---|---|---|"]
+            out += [f"| {edge_name(r)} | `{row_column(r['entity'], r['field_key'])}` | {r['question'].replace('|', '/')} |" for r in edges]
         for key, label in (("what_it_is_not", "What it is not"), ("connects_to", "Connects to")):
             if key in meta:
                 out.append("")

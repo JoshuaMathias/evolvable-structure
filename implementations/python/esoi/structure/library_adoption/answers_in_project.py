@@ -22,7 +22,7 @@ from esoi.structure.library_adoption import apply_to_intent as applying
 from esoi.structure.library_adoption import exact_fields as fields
 from esoi.structure.library_adoption import take_answers as taking
 from esoi.structure.library_adoption import take_choice
-from esoi.structure.library_adoption.applied import OPERATOR
+from esoi.structure.library_adoption.applied import ANSWER_REASON, OPERATOR, REASON
 from esoi.structure.library_adoption.screen import Piece, as_data as screen_data, lines as screen_lines, plain as plain_lines
 from esoi.structure.library_adoption.apply_in_project import NotThere, Project, set_of_new, solution_of as solution_id_of
 from esoi.structure.library_adoption.apply_to_intent import DRAFT, INFERRED, PERSON, STATED, Application
@@ -36,17 +36,18 @@ OWN_WORDS = {**{f: said for f, said in INTENT_FIELDS.items()}, **{field: said fo
 TO_OWNER = {"": "to do", "name": "the name", "vision_statement": "For", "description": "In the way", "state_description": "You would notice", "works when": "How to tell", OPERATOR: "Who does it"}
 OUTCOMES = "outcomes"
 OWNER_NAME = "the intent's owner"
-SHAPE = {"said": "THEIR WORDS, AS THEY ARE", "keep": "all, or the ids they want", "cut": ["ids they don't want"], "choose": "what they will do, of several options: its number, id or their own words",
-         "options": [{"answer": "something else that could be done", "fills": fields.fills(("solution", "application_answer"))}],
-         "compare": [{"option": "THE BEST OF THEM", "why": "why it comes first", "fills": fields.fills(("solution", "knowledge"))}, {"option": "THE STRONGEST OTHER", "first_if": "what would make it come first"}],
+SHAPE = {"said": "THEIR WORDS, AS THEY ARE", "keep": "all, or the ids they want", "cut": ["ids they don't want"], "choose": "what they will do, of several options: its number, id or their own words", "reason": "why they chose it, only where they said why", "reason fills": fields.fills(("applied_solution", "reason")),
+         "options": [{"answer": "something else that could be done", "fills": fields.fills(("application", "answer"))}],
+         "compare": [{"option": "THE BEST OF THEM", "why": "why it comes first", "fills": fields.fills(("applied_solution", "reason"))}, {"option": "THE STRONGEST OTHER", "first_if": "what would make it come first", "fills": fields.fills(("applied_solution", "reason"))}],
          "rests_on": ["the id of what else the choice depends on"], "choice": {"was": "wrong, reached or again, of what was chosen before", "why": "what shows it"}, "answers": [
     {"about": "intent", "field": "name", "fills": fields.fills(("intent", "name")), "answer": "...", "origin": "stated, implied or suggested", "words": "the words of theirs it came from"},
     {"about": "intent", "field": "vision_statement", "fills": fields.fills(("intent", "vision_statement")), "answer": "..."},
     {"about": "problem", "fills": fields.fills(("problem", "description"), ("problem", "name")), "answer": "..."}, {"about": "ideal", "fills": fields.fills(("ideal", "state_description"), ("ideal", "name")), "answer": "..."},
-    {"about": "solution", "fills": fields.fills(("solution", "application_answer")), "answer": "THE LINE", "solution": "one that is here already, or",
+    {"about": "solution", "fills": fields.fills(("application", "answer")), "answer": "THE LINE", "solution": "one that is here already, or",
      "new": {"name": "", "purpose": "", "application_question": "", "parameters": ["wind_down (How will you wind down?)"], "inputs": ["name (what to know each time, in words anyone understands)"]}, "new fills": "the fields of the Solution with the same names",
-     "values": {"PARAMETER": "a value from the same words", "ANOTHER": {"answer": "...", "origin": "suggested"}}, "values fills": fields.fills(("solution", "parameters")),
-     "operator": "name (type)", "operator fills": fields.fills(("solution", "operator")), "certainty": "only where their words show it", "certainty_words": "the words that show it", "certainty fills": fields.fills(("solution", "certainty")),
+     "values": {"PARAMETER": "a value from the same words", "ANOTHER": {"answer": "...", "origin": "suggested"}}, "values fills": fields.fills(("application", "arguments")),
+     "operator": "name (type)", "operator fills": fields.fills(("applied_solution", "operator")), "certainty": "only where their words show it", "certainty_words": "the words that show it", "certainty fills": fields.fills(("application", "certainty")),
+     "reason": "why this solution and not another, only where their words say it", "reason fills": fields.fills(("applied_solution", "reason")), "answer_reason": "why this answer and not another, only where their words say it", "answer_reason fills": fields.fills(("application", "reason")),
      "problems": ["the problem it addresses, by its words or id"], "ideals": ["the ideal it works toward"], "problems and ideals fill": fields.fills(("solution", "connects_to"))},
     {"about": "measure", "for": "THE LINE", "fills": fields.fills(("solution", "measures_of_success"), ("metric", "purpose")), "answer": "what to notice or count, as in \"Evenings that dinner is on time\""},
     {"about": "way", "for": "THE LINE", "fills": fields.fills(("implementation", "name"), ("implementation", "description")), "answer": "one way to do it"},
@@ -196,9 +197,9 @@ def places_of(project: Project, intent_id: str, ident: str, field: str, kind: st
         return [fields.exact(kind, field or TEXTS[kind][2], ident), fields.exact(kind, "name", ident)]
     solution = solution_id_of(one)
     if field == "":
-        return [fields.exact("solution", "application_answer", solution)]
+        return [fields.exact("application", "answer", ident)]
     if field == OPERATOR:
-        return [fields.exact("solution", "operator", solution)]
+        return [fields.exact("applied_solution", "operator", ident)]
     if field == "works when":
         if one.said("measures_of_success").strip():
             return [fields.exact("solution", "measures_of_success", solution)]
@@ -206,7 +207,12 @@ def places_of(project: Project, intent_id: str, ident: str, field: str, kind: st
     if field.startswith("way"):
         way = f"{solution}:{field[4:]}" if field[4:] else solution
         return [fields.exact("implementation", "description", way), fields.exact("implementation", "name", way)]
-    return [fields.exact("solution", "parameters", solution, field)]
+    return [fields.exact("application", "arguments", ident, field)]
+
+
+def who_field(one: Application) -> fields.Field:
+    """Who does it: the operator of this use where it names its own, else the solution's."""
+    return fields.exact("applied_solution", "operator", str(one.row["applied_id"])) if str(one.row.get(OPERATOR) or "").strip() else fields.exact("solution", "operator", solution_id_of(one))
 
 
 def metric_of(project: Project, one: Application) -> str:
@@ -307,6 +313,7 @@ def lessons_here(project: Project) -> Dict[str, List[str]]:
 def all_items(project: Project, intent_id: str, record: Record) -> List[Dict[str, Any]]:
     """Everything held for the intent as items: what is understood, what each line applies and serves, and the fields of each solution that was written for it."""
     from esoi.structure.library_adoption import confirm_screen
+    from esoi.structure.library_adoption import options
     lines, out = {str(a.row["applied_id"]): a for a in readable(project, intent_id)}, []
     numbers, letters = confirm_screen.numbers(project, intent_id, record), confirm_screen.letters(project, intent_id, record)
     for found in understood(project, intent_id, record, every=True):
@@ -315,6 +322,7 @@ def all_items(project: Project, intent_id: str, record: Record) -> List[Dict[str
             one = lines[found["id"]]
             own = own_solution(project, one)
             out += served(project, intent_id, one)
+            out += [fields.item(label, in_words(one.row.get(c)), fields.exact(entity, "reason", found["id"]), found["id"], in_own_words=options.theirs(one.row, c)) for label, c, entity in (("Why this solution", REASON, "applied_solution"), ("Why this answer", ANSWER_REASON, "application")) if one.row.get(c)]
             out += [fields.item(fields.named(f).lower(), own[f], fields.exact("solution", f, own["solution_id"]), found["id"], seen=True) for f in applying.NEW_FIELDS if own and f not in ("solution_id", "name") and (own.get(f) or "").strip()]
     return out
 
@@ -340,7 +348,7 @@ def exact_gap(project: Project, intent_id: str, gap: Mapping[str, Any], numbers:
     elif about in ("problem", "ideal"):
         places = [fields.exact(about, TEXTS[about][2]), fields.exact(about, "name")]
     elif about == "solution":
-        places = [fields.exact("solution", "application_answer")]
+        places = [fields.exact("application", "answer")]
     elif about == "measure":
         places = [fields.exact("solution", "measures_of_success", gap["solution"]), fields.exact("metric", "purpose", f"metric-{gap['solution']}")]
     elif gap.get("field") == "serves":
@@ -353,6 +361,15 @@ def exact_gap(project: Project, intent_id: str, gap: Mapping[str, Any], numbers:
     return fields.item(gap["asks"], "", places[0], line, about=about, needed=gap["needed"], **more, **({"also_fills": places[1:]} if places[1:] else {}))
 
 
+def answers_before(project: Project) -> Dict[str, List[Dict[str, str]]]:
+    """The answers each solution was applied with here that have a reason, for whoever drafts the next one."""
+    out: Dict[str, List[Dict[str, str]]] = {}
+    for r in project.loaded.applied:
+        if reason := in_words(r.get(ANSWER_REASON)):
+            out.setdefault(str(r.get("origin") or "").rpartition("/")[2], []).append({"answer": in_words(r.get("application_answer")), ANSWER_REASON: reason})
+    return out
+
+
 def as_data(project: Project, intent_id: str, record: Record) -> Dict[str, Any]:
     """All of it as data: what they said, what is understood, what differs from an earlier answer, what is open, the solutions there are to choose from, and the form an answer has."""
     pool = {o: applying.presented(r) for o, r in project.pool().items() if not o.startswith("@esoi/")}
@@ -360,12 +377,13 @@ def as_data(project: Project, intent_id: str, record: Record) -> Dict[str, Any]:
     from esoi.structure.library_adoption import confirm_screen
     there = bool(intent_id)
     numbers = confirm_screen.numbers(project, intent_id, record) if there else {}
-    lessons = lessons_here(project)
-    pool = {o: {**s, **({"learned": lessons[o.split("/")[-1]]} if o.split("/")[-1] in lessons else {})} for o, s in pool.items()}
+    known = {"learned": lessons_here(project), "answers_before": answers_before(project)}
+    more = {o: {k: held[o.split("/")[-1]] for k, held in known.items() if o.split("/")[-1] in held} for o in {*pool, *(c["solution"] for f in near for c in f["candidates"])}}
+    pool = {o: {**s, **more[o]} for o, s in pool.items()}
     return {"intent": intent_id, "said": record.said, "understood": all_items(project, intent_id, record) if there else [], "differs": changes_of(project, intent_id, record) if there else [],
             "open": [exact_gap(project, intent_id, o, numbers) for o in (still_open(project, intent_id, record) if there else [{"about": "intent", "field": f, "asks": a, "needed": True} for f, a in INTENT_FIELDS.items()] +
             [{"about": k, "asks": TEXTS[k][3], "needed": False} for k in ("problem", "ideal")] + [{"about": "solution", "asks": "what to do, one line for each thing it takes", "needed": True}])],
-            "solutions_here": {**pool, **{c["solution"]: {**{k: v for k, v in c.items() if k not in ("solution", "likelihood")}, **({"learned": pool[c["solution"]]["learned"]} if "learned" in pool.get(c["solution"], {}) else {})} for f in near for c in f["candidates"]}}, "answer_with": SHAPE}
+            "solutions_here": {**pool, **{c["solution"]: {**{k: v for k, v in c.items() if k not in ("solution", "likelihood")}, **more[c["solution"]]} for f in near for c in f["candidates"]}}, "answer_with": SHAPE}
 
 
 def of_intent(project: Project, intent_id: str, found: Sequence[Dict[str, Any]]) -> List[Dict[str, Any]]:
@@ -380,6 +398,7 @@ HOW = ("Read everything they said against everything that is open, and give back
        "- Several things they could do are options until they say which one they will do: \"I'd love to\" and \"maybe\" are options, and \"I will\" is a choice. Give each as a line, and what nobody mentioned in \"options\", with one sentence. Nothing more is asked about an option they didn't choose.",
        "- \"Compare\" puts the best few in order: is it better than the best other thing they could do now? The first says why, and each other what would make it come first. Don't call one the best without it.",
        "- \"Choose\" is what they picked, and goes together with everything else in the same reply: \"2, but at noon\" is a choice and an answer.",
+       "- Why they choose it goes with that, when they say why, in their words: \"reason\" is why this solution and not another (\"the walk, because sleep comes by itself then\"), and \"answer_reason\", with a line of what to do, why this answer and not another (\"noon, since lunch is free\"). Leave out what they didn't say. \"Answers_before\" of a solution holds earlier answers with their reasons: read them before you suggest one.",
        "- For what to do, take a solution that is here (\"solution\"), with \"values\" for its parameters; where none fits, describe one others could use too (\"new\"): what is true only here is a value or an input, never part of its name. In brackets behind each parameter stands the question the person is asked for it, in their terms and with its question mark: \"length (How long will it take?)\".",
        "- What waits for them has a \"number\" and each line a \"letter\", which stay the same: \"7: as long as it takes, drop B\" is an answer with \"about\": 7, and \"cut\": [\"B\"]. A number is that one answer; a letter is the line with all its answers.",
        "- Keep and cut are what they chose. \"Sleep and the walk\", when three were shown, keeps two and cuts the third; a plain yes keeps \"all\". One they only don't mention is neither kept nor cut: leave it out, and it is shown to them once more later.",
@@ -459,6 +478,7 @@ class Taking:
         self.done: List[str] = []
         self.cut_parts: List[Tuple[str, str]] = []
         self.kept_parts: List[Tuple[str, str]] = []
+        self.whys: List[Answer] = []      # why, of something that is there, said by itself or with a change
         self.sure: List[Answer] = []      # how sure they are of something that is there, said by itself
         self.project = Project(config)
         self.choice = take_choice.Choice(self, dict(given))
@@ -575,13 +595,21 @@ class Taking:
         self.lines = self.draft_lines(new_lines, problems)
         for a, one in zip(new_lines, self.lines.applications if not problems else []):
             by_words[taking.plain(a.text)] = str(one.row["applied_id"])
-        problems += [f'"{a.text or a.about}": ESOI has no field for how sure they are of this; {fields.shown(fields.exact("solution", "certainty"))} goes with a line of what to do or its values. Leave certainty out'
+        problems += [f'"{a.text or a.about}": ESOI has no field for how sure they are of this; {fields.shown(fields.exact("application", "certainty"))} goes with a line of what to do or its values. Leave certainty out'
                      for a in self.answers if a.certainty and not a.unknown and a.about != "solution" and there.get(a.about, by_words.get(taking.plain(a.about))) not in mine]
         self.changes: List[Answer] = []
         self.adds: List[Answer] = []
         self.places = {**{w: i for w, i in by_words.items()}, **{i: i for i in by_words.values()}}
         for a in self.answers:
             if a.about == "solution" or (self.new and a.about == "intent"):
+                continue
+            if a.reasons:
+                ident = there.get(a.about) or by_words.get(taking.plain(a.about), "")
+                if ident in mine:
+                    self.whys.append(replace(a, about=ident))
+                else:
+                    problems.append(f"{a.about!r}: a reason goes with a line of what to do: {', '.join(mine) or 'there is none yet'}")
+            if a.only_why:
                 continue
             if a.only_sure:
                 ident = there.get(a.about) or by_words.get(taking.plain(a.about), "")
@@ -614,7 +642,7 @@ class Taking:
                 if not ident:
                     problems.append(f"{a.about!r} is not among what {self.intent_id} holds: {', '.join([*mine, *ids]) or 'nothing yet'}")
                     continue
-                field = a.field.strip().lower().replace(" ", "_") if a.field.strip().lower().replace(" ", "_") in (*INTENT_FIELDS, *ids.values(), OPERATOR) else "" if a.field.lower() in ("application answer", "application_answer") else a.field
+                field = a.field.strip().lower().replace(" ", "_") if a.field.strip().lower().replace(" ", "_") in (*INTENT_FIELDS, *ids.values(), OPERATOR) else "" if a.field.lower() in ("application: answer", "application answer", "application_answer") else a.field
                 field = field or ids.get(ident, "")
                 known = [c.name for c in mine[ident].choices] + ["", OPERATOR] if ident in mine else [*INTENT_FIELDS, *(f for f in ids.values())]
                 if field not in known:
@@ -750,9 +778,10 @@ class Taking:
         for n, one in enumerate(self.answers):
             if one.about in ("problem", "ideal"):
                 self.add_text(one, self.planned[n])
+        new_lines = [a for a in self.answers if a.about == "solution"]
         if self.lines.applications:
             self.project.write_set(self.intent_id, self.lines)
-            for a, one in zip((a for a in self.answers if a.about == "solution"), self.lines.applications):
+            for a, one in zip(new_lines, self.lines.applications):
                 ident = str(one.row["applied_id"])
                 self.record.note(ident, Answer(ident, "", a.text, a.origin, a.words, a.certainty, a.certainty_words))
                 for name, part in a.more["parts"].items():
@@ -768,6 +797,9 @@ class Taking:
             self.done.append(f"to ask: {one.text} differs from {in_words(held.answer)}")
         for one in self.sorted.unknown:
             self.record.note(one.about, one)
+        for ident, one in [*((str(o.row["applied_id"]), a) for a, o in zip(new_lines, self.lines.applications)), *((a.about, a) for a in self.whys)]:
+            if text := one.reasons.get(ANSWER_REASON):
+                self.project.say_why(self.intent_id, ident, ANSWER_REASON, text, taking.said_so(text, self.record.said))
         self.project = Project(self.config)
         self.choice.write()
         self.done += self.choice.done
@@ -867,7 +899,11 @@ class Taking:
             found = applying.apply_to_intent(row["origin"], self.intent_id, self.project.lookup, held=row, by=PERSON if theirs and (row.get("by") == PERSON or not one.field) else DRAFT, **said, **known)
             if found.problems:
                 raise NotThere("; ".join(found.problems))
+            before = in_words(self.project.by_row(self.intent_id, one.about).get("application_answer"))
             self.project.keep(found)
+            if not one.field and taking.plain(before) != taking.plain(one.text) and row.get(ANSWER_REASON):      # it was the reason of another answer
+                self.project.say_why(self.intent_id, one.about, ANSWER_REASON, "")
+                found.row[ANSWER_REASON] = ""
             self.project.loaded.applied[:] = [{**r, **{k: str(v or "") for k, v in found.row.items()}} if r.get("applied_id") == one.about else r for r in self.project.loaded.applied]
             for o in self.record.outcomes:
                 o["looked"] = o["looked"] or o["id"] == one.about
@@ -920,9 +956,19 @@ class Taking:
     def set_aside(self, one: Answer) -> None:
         from esoi.structure.library_adoption import options
         kept = self.record.choosing.begin(self.project, self.intent_id)
-        kept["ways"][f"{one.belongs}:{one.field}"] = {"why": one.text, "tried": in_words(one.more["tried"]), "first_if": in_words(one.more["first_if"]), "when": options.today()}
+        kept["ways"][f"{one.belongs}:{one.field}"] = {"when": options.today()}      # why is a fact about the way, and is kept with it
+        self.say_of_way(one.belongs, one.field, "disadvantages", f"{options.sentence(one.text)} Tried: {options.sentence(in_words(one.more['tried']))} Worth another try if: {options.sentence(in_words(one.more['first_if']))}")
         self.look(one.belongs)
         self.done.append(f"set aside: {one.field}")
+
+    def say_of_way(self, line: str, way: str, column: str, text: str) -> None:
+        """Add to the advantages or disadvantages of a way to do a line, where its specification stands."""
+        from esoi.structure.library_adoption.options import sentence
+        _, own = self.line(line)
+        found = rowedit.locate(self.config, f"{own['solution_id']}:{way}") if own and text else None
+        there = " ".join((found.row.get(column) or "").split()) if found else ""
+        if found and taking.plain(text) not in taking.plain(there):
+            rowedit.write_changes(self.config, found, {column: f"{sentence(there)} {sentence(text)}".strip()}, "ai", replace_human=True)      # put together, so not one person's wording any more
 
     def look(self, ident: str) -> None:
         for o in self.record.outcomes:
@@ -1069,8 +1115,10 @@ def run_cli(config: Any, args: Any, say: Any = print) -> int:
         for was, text in ((options.WRONG, args.wrong), (options.REACHED, args.reached), (options.AGAIN, args.again)):
             if text:
                 given["choice"] = {"was": was, "why": text}
+        if args.because:
+            given["reason"] = args.because
         if args.choose or args.wrong or args.reached or args.again:
-            given["said"] = in_words(given.get("said")) or "; ".join(t for t in (*args.choose, args.wrong, args.reached, args.again) if t)
+            given["said"] = in_words(given.get("said")) or "; ".join(t for t in (*args.choose, args.wrong, args.reached, args.again, args.because) if t)
         record = Record(config, args.person)
         intent_id = "" if args.new else intent_meant(config, args.intent, record)
         if args.options is not None:
