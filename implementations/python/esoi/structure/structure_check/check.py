@@ -177,7 +177,16 @@ def reused_notes(config: Config, full: bool = False) -> Tuple[List[str], bool]:
 
 
 def note_lines(config: Config) -> List[str]:
-    return ([LEGACY_NOTE] if config.overall and not config.intent_mode else []) + version_note(config) + cascade_notes(config) + coherence_notes(config) + investigation_notes(config)
+    return ([LEGACY_NOTE] if config.overall and not config.intent_mode else []) + version_note(config) + cascade_notes(config) + coherence_notes(config) + investigation_notes(config) + setting_notes(config)
+
+
+def setting_notes(config: Config) -> List[str]:
+    """One note per table of ``esoi.toml`` that has no effect (``settings_in_use``)."""
+    from esoi.optimization.leaderboard import settings_in_use
+    try:
+        return [f"note: esoi.toml: {line}" for line in settings_in_use.unused(config, load_registry(config))]
+    except Exception:   # noqa: BLE001  a note must never be the reason the check fails
+        return []
 
 
 def investigation_notes(config: Config) -> List[str]:

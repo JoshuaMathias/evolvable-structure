@@ -4,7 +4,7 @@
 What is read from a milestone's text, and what is left alone:
 
 * the numbering splits the cell (a list that starts at ``1.`` and runs 1, 2, 3; any other cell is one milestone);
-* ``[met: DATE]``, ``[met]`` is not a date, ``Met: DATE`` and ``Met: Not yet`` at the end of a milestone move into ``met`` (or into nothing, for not yet);
+* ``[met: DATE]``, ``[met]`` is not a date, ``Met: DATE`` and ``Met: Not yet`` at the end of a milestone move into ``met`` (or into nothing, for not yet), and ``Target completion time: DATE`` there into ``target``;
 * ``Tier N of <Metric name> passes``, ``Tier N passes``, ``The final tier`` and ``The <stage> tier of <Metric name> passes`` name the metric and the tier; the
   statement keeps those words. A metric name is matched to the solution's metrics (its ``metric_ids``, or a metric that lists it), and a tier or stage that the
   metric's cascade does not have is reported instead of written, so the converted specifications still pass the check;
@@ -22,11 +22,13 @@ from pathlib import Path
 from typing import Callable, Dict, List, Optional, Sequence, Tuple
 
 from esoi.terminal_text import amount
-from esoi.structure.intent_registry import fields, milestones
+from esoi.structure.intent_registry import days, fields, milestones
 from esoi.structure.intent_registry.milestones import MetricRef, Milestone
 from esoi.structure.intent_registry.tables import ids, read_csv, read_header, write_csv
 
 MET_AT_END = re.compile(r"\s*\bMet:\s*(Not yet|\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2})?)\s*\.?\s*$", re.I)
+TARGET_AT_END = re.compile(r"\s*\bTarget(?: completion time)?:\s*(\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2})?)\s*\.?\s*$", re.I)
+TARGET_ANYWHERE = re.compile(r"\bTarget completion time:\s*\S", re.I)
 MET_ANYWHERE = re.compile(r"\bMet:\s*\S", re.I)
 TIER_OF = re.compile(r"^Tier\s+(\d+)\s+of\s+(.+?)\s+passes\b")
 TIER_PASSES = re.compile(r"^Tier\s+(\d+)\b")
@@ -73,8 +75,8 @@ def split(cell: str) -> Tuple[List[Dict[str, object]], List[str]]:
     for i, m in enumerate(items, 1):
         if m["met"] and not m["met_on"]:
             problems.append(f"milestone {i} says [met] with no date")
-        elif m["met_on"] and not milestones.MOMENT.match(str(m["met_on"])):
-            problems.append(f"milestone {i} says [met: {m['met_on']}], which is not a date")
+        elif m["met_on"] and not days.is_moment(str(m["met_on"])):
+            problems.append(f"milestone {i} says [met: {m['met_on']}], which is not a date in the calendar")
     return items, problems
 
 
@@ -130,11 +132,14 @@ def convert(cell: str, solution: Dict[str, str], metrics: Sequence[Dict[str, str
     last = default
     keys: List[str] = []
     for position, item in enumerate(items, 1):
-        text, met = str(item["text"]), str(item["met_on"])
-        end = MET_AT_END.search(text)
-        if end:
-            text = MET_AT_END.sub("", text).strip()
-            met = "" if end.group(1).lower() == "not yet" else end.group(1)
+        text, met, target = str(item["text"]), str(item["met_on"]), ""
+        while end := MET_AT_END.search(text) or TARGET_AT_END.search(text):      # the two stand at the end, in either order
+            said = "" if end.group(1).lower() == "not yet" else end.group(1)
+            met, target = (met, said) if end.re is TARGET_AT_END else (said, target)
+            text = text[:end.start()].strip()
+        if wrong := [day for day in (met, target) if day and not days.is_moment(day)]:
+            out.unparsed.append(f"milestone {position} names {wrong[0]}, which is not a date in the calendar")
+            continue
         if MET_ANYWHERE.search(text):
             out.unparsed.append(f"milestone {position} holds `Met:` that is not at its end as `Met: DATE` or `Met: Not yet`")
             continue
@@ -142,9 +147,11 @@ def convert(cell: str, solution: Dict[str, str], metrics: Sequence[Dict[str, str
         last = metric or last
         if note:
             out.untranslated.append(f"milestone {position} {note}")
+        if TARGET_ANYWHERE.search(text):
+            out.untranslated.append(f"milestone {position} names a target completion time that is no day written YYYY-MM-DD, so it stays in its words; set it with `esoi next --target {sid}#{key_of(text, keys)} YYYY-MM-DD`")
         key = key_of(text, keys)
         keys.append(key)
-        out.milestones.append(Milestone(key, text, refs, met))
+        out.milestones.append(Milestone(key, text, refs, met, target))
     return out
 
 

@@ -1468,7 +1468,7 @@ def write_work(config, argument: str, by: str, work: Optional[str] = None, artif
 def set_field(config, ident: str, name: str, value: str, by: str = "person", replace_human: bool = False, say=print) -> int:
     """``esoi next --target ID DATE`` / ``--met ID DATE``: write one parameter of one milestone through the specifications path (so ``human_written_fields`` is respected).
     An empty value clears it."""
-    from esoi.structure.intent_registry import rowedit
+    from esoi.structure.intent_registry import days, rowedit
     sid, key = milestones.split_id(ident)
     if not sid:
         say(failure(f"{ident!r} is not a milestone id (<solution id>#<key>)"))
@@ -1485,8 +1485,8 @@ def set_field(config, ident: str, name: str, value: str, by: str = "person", rep
     if key not in [m.key for m in found]:
         say(failure(f"{sid} has no milestone {key!r} (its keys: {', '.join(m.key for m in found)})"))
         return 2
-    if value and not (milestones.MOMENT.match(value)):
-        say(failure(f"{value!r} is not a date (YYYY-MM-DD) or a date and minute (YYYY-MM-DDTHH:MM)"))
+    if value and not days.is_moment(value):
+        say(failure(f"{value!r} is not a date in the calendar (YYYY-MM-DD), or a day and minute (YYYY-MM-DDTHH:MM)"))
         return 2
     changed = [replace(m, **{name: value}) if m.key == key else m for m in found]
     try:
