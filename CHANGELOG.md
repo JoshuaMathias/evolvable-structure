@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.21.0 (2026-12-25)
+
 Template version 17. To take it up: `esoi fields migrate --apply`, `esoi version --record`, `esoi check --write-docs`. The first adds two optional columns to your `applied_solutions.csv` files. Until the version is recorded, `esoi check` names it (S34), and everything runs as before.
 
 - **What belongs to one use of a solution is a field of that use**, no longer of the solution. The template names these fields beneath the solution's connection to the intent it is applied to: the applied solution's Reason, Operator and Implementation, and its Application with Answer, Arguments, Certainty and Reason. All are optional, and all are columns of `applied_solutions.csv`. The columns that were there keep their names: `application_answer`, `certainty`, `operator`, `implementation_id`, and `parameters` for the Arguments. See [the row](docs/how-to/apply-a-solution-to-an-intent.md#the-row).
