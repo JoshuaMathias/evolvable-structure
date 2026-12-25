@@ -27,6 +27,10 @@ Template version 17. To take it up: `esoi fields migrate --apply`, `esoi version
   twice. `esoi check --full` works everything out again.
 - **`esoi affects --tests` prints the test files your changes can reach**, for `esoi affects --tests | xargs -r python -m pytest`. The whole suite stays for before a push. See
   [While you develop](docs/how-to/run-the-check-in-ci.md#while-you-develop-only-what-the-change-can-reach).
+- `esoi answer --may-decide`: a caller with its own access rule states that this person may keep and cut though another is named as owner, which says whose perspective the intent is. Keep and cut still need their words; off by default.
+- `esoi answer` takes a new wording of a way to do a line, or of how to tell that it works, by the number shown with it (it was refused as something the line has not got).
+- `esoi answer` keeps or cuts only with the person's words in `said`, `--by person`, or a person typing at a terminal (a program with no AI agent's variable set was taken for the person). Each question or line of an intent has an act id of its own, and an answered or replaced one is no longer listed by `esoi pending`.
+- `esoi answer --json` gives `how` (the instructions the plain screen prints), so a program that has a model read the words has both them and the form.
 
 ## 0.20.0 (2026-12-24)
 

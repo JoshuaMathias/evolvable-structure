@@ -314,7 +314,7 @@ class Choice:
         if not (self.asked or self.given.get("choice")) or not self.there:
             return
         who = choosing.doer(self.of.project, self.of.intent_id, 4)
-        if not who.may(self.of.person, owners, self.of.by == PERSON):
+        if not self.of.may_decide and not who.may(self.of.person, owners, self.of.by == PERSON):
             problems.append(f"what to do next is for {who.said if who.how != 'owner' else ' or '.join(owners)} to choose. What {self.of.person or 'anyone else'} would do can be brought as an option: \"options\"")
         elif who.type in ("", "human") and self.of.by != PERSON and not in_words(self.given.get("said")):
             problems.append("a choice is a person's to make: give their reply in \"said\", or, when they said it, --by person")

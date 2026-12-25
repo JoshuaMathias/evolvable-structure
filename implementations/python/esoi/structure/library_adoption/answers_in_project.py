@@ -17,6 +17,7 @@ from pathlib import Path
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 
 from esoi.structure.intent_registry import rowedit
+from esoi.structure.intent_registry.record_the_latest_interaction import interactions
 from esoi.structure.intent_registry.tables import id_of
 from esoi.structure.library_adoption import apply_to_intent as applying
 from esoi.structure.library_adoption import exact_fields as fields
@@ -371,7 +372,7 @@ def answers_before(project: Project) -> Dict[str, List[Dict[str, str]]]:
 
 
 def as_data(project: Project, intent_id: str, record: Record) -> Dict[str, Any]:
-    """All of it as data: what they said, what is understood, what differs from an earlier answer, what is open, the solutions there are to choose from, and the form an answer has."""
+    """All of it as data: what they said, what is understood, what differs from an earlier answer, what is open, the solutions there are to choose from, how to read their words against it, and the form an answer has."""
     pool = {o: applying.presented(r) for o, r in project.pool().items() if not o.startswith("@esoi/")}
     near = applying.candidates_for(record.said[-3:], project.pool()) if record.said else []
     from esoi.structure.library_adoption import confirm_screen
@@ -383,7 +384,7 @@ def as_data(project: Project, intent_id: str, record: Record) -> Dict[str, Any]:
     return {"intent": intent_id, "said": record.said, "understood": all_items(project, intent_id, record) if there else [], "differs": changes_of(project, intent_id, record) if there else [],
             "open": [exact_gap(project, intent_id, o, numbers) for o in (still_open(project, intent_id, record) if there else [{"about": "intent", "field": f, "asks": a, "needed": True} for f, a in INTENT_FIELDS.items()] +
             [{"about": k, "asks": TEXTS[k][3], "needed": False} for k in ("problem", "ideal")] + [{"about": "solution", "asks": "what to do, one line for each thing it takes", "needed": True}])],
-            "solutions_here": {**pool, **{c["solution"]: {**{k: v for k, v in c.items() if k not in ("solution", "likelihood")}, **more[c["solution"]]} for f in near for c in f["candidates"]}}, "answer_with": SHAPE}
+            "solutions_here": {**pool, **{c["solution"]: {**{k: v for k, v in c.items() if k not in ("solution", "likelihood")}, **more[c["solution"]]} for f in near for c in f["candidates"]}}, "how": list(HOW), "answer_with": SHAPE}
 
 
 def of_intent(project: Project, intent_id: str, found: Sequence[Dict[str, Any]]) -> List[Dict[str, Any]]:
@@ -471,10 +472,12 @@ def next_act(config: Any, loaded: Any, intent_id: str, person: str = "") -> Opti
 class Taking:
     """One call: everything is checked first, then all of it is written."""
 
-    def __init__(self, config: Any, intent_id: str, given: Mapping[str, Any], person: str = "", by: str = PERSON) -> None:
-        self.config, self.record, self.given, self.by = config, Record(config, person), given, by
+    def __init__(self, config: Any, intent_id: str, given: Mapping[str, Any], person: str = "", by: str = PERSON, vouched: bool = False, may_decide: bool = False) -> None:
+        """``vouched``: the person themself is known to be saying this (they said so, or are typing it). Without it, what is kept or cut needs their words in ``said``.
+        ``may_decide``: the caller states that this person may decide what is kept, whoever the owner is."""
+        self.config, self.record, self.given, self.by, self.vouched = config, Record(config, person), given, by, vouched
         self.record.hear(in_words(given.get("said")))
-        self.intent_id, self.person = intent_id, person
+        self.intent_id, self.person, self.may_decide = intent_id, person, may_decide
         self.done: List[str] = []
         self.cut_parts: List[Tuple[str, str]] = []
         self.kept_parts: List[Tuple[str, str]] = []
@@ -559,15 +562,15 @@ class Taking:
         self.given = given
 
     def check_who(self, problems: List[str]) -> None:
-        """Only an owner says what is kept: anyone else's answers are suggestions to them."""
+        """Only an owner says what is kept, unless the caller states that this person may decide: else their answers are suggestions to the owner."""
         from esoi.structure.intent_registry.place_intent import owners_of
         owners = owners_of(self.project.intents[self.intent_id]) if not self.new and self.intent_id in self.project.intents else []
         self.choice.who(problems, owners)
         from esoi.structure.library_adoption import options
-        if self.person and owners and not options.doer(self.project, self.intent_id, 5).may(self.person, owners, True):      # theirs too, where the owner handed it to them
+        if self.person and owners and not self.may_decide and not options.doer(self.project, self.intent_id, 5).may(self.person, owners, True):      # theirs too, where the owner handed it to them
             if self.given.get("keep") or self.given.get("cut") or any(a.stated and a.about != "outcome" and taking.plain(a.text) not in self.choice.expanded for a in self.answers):
                 problems.append(f"what {self.intent_id} keeps is for {' or '.join(owners)} to say. Give what {self.person} says as implied, with their words: it is shown to the owner as a draft")
-        if (self.given.get("keep") or self.given.get("cut")) and self.by != PERSON and not in_words(self.given.get("said")):
+        if (self.given.get("keep") or self.given.get("cut")) and not self.vouched and not in_words(self.given.get("said")):
             problems.append("what an intent keeps is for its owner to say: give their reply in \"said\", or, when they said it, --by person")
 
     def places_of_line(self, named: str) -> str:
@@ -645,6 +648,7 @@ class Taking:
                 field = a.field.strip().lower().replace(" ", "_") if a.field.strip().lower().replace(" ", "_") in (*INTENT_FIELDS, *ids.values(), OPERATOR) else "" if a.field.lower() in ("application: answer", "application answer", "application_answer") else a.field
                 field = field or ids.get(ident, "")
                 known = [c.name for c in mine[ident].choices] + ["", OPERATOR] if ident in mine else [*INTENT_FIELDS, *(f for f in ids.values())]
+                known += [f for i, f in self.held() if i == ident and of_its_solution(f)]      # a way and how to tell are shown with a number too
                 if field not in known:
                     problems.append(f"{ident} has no {field!r}; there {'are' if len(known) > 1 else 'is'} {', '.join(k for k in known if k)}")
                 if field == OPERATOR:
@@ -808,8 +812,15 @@ class Taking:
         new = [f"{i['id']}|{i['field']}" for i in understood(self.project, self.intent_id, self.record) if i["origin"] == STATED and self.told_before.get((i["id"], i["field"])) != i["answer"]]
         for name, found in (("numbers", {"|".join(key): n for key, n in confirm_screen.numbers(self.project, self.intent_id, self.record).items()}), ("letters", confirm_screen.letters(self.project, self.intent_id, self.record)), ("told", new)):
             self.record.data.setdefault(name, {})[self.intent_id] = found
+        self.close_acts()
         self.record.save()
         return self.done
+
+    def close_acts(self) -> None:
+        """What was shown about this intent is answered now, so it is not listed as open any longer."""
+        for entry in self.record.data.get("acts", []):
+            if entry.get("scope") == self.intent_id and entry.get("status") == "open" and entry.get("act", {}).get("screen"):
+                entry.update(status="answered", answered_by=self.person or self.record.key, answer="answered", answered=interactions.now())
 
     def set_certainty(self, one: Answer) -> None:
         """How sure they are now: of a line on its row, of one value with that value."""
@@ -888,6 +899,9 @@ class Taking:
 
     def change(self, one: Answer, accepted: bool = False) -> None:
         theirs = one.stated or accepted
+        if of_its_solution(one.field):
+            self.change_solution(one, accepted)
+            return
         row = next((r for r in self.project.rows_of(self.intent_id) if r["applied_id"] == one.about), None)
         if row is None:
             changes = {one.field: one.text, **({"name": one.text} if one.field in ("description", "state_description") else {})}
@@ -909,6 +923,18 @@ class Taking:
                 o["looked"] = o["looked"] or o["id"] == one.about
         self.record.note(one.about, one, accepted)
         self.done.append(f"{one.about}{', ' + one.field.replace('_', ' ') if one.field else ''}: {one.text}")
+
+    def change_solution(self, one: Answer, accepted: bool) -> None:
+        """Another wording of a way to do a line, or of how to tell that it works: both are its solution's."""
+        _, own = self.line(one.about)
+        if own is None:
+            self.done.append(f"not kept: {one.text}. How {one.about} is done and judged is its library's")
+            return
+        ident, field = (own["solution_id"], "measures_of_success") if one.field == "works when" else (f"{own['solution_id']}:{one.field[4:]}", "name")
+        rowedit.set_fields(self.config, ident, {field: one.text}, self.verbatim(one), one.stated or accepted)
+        self.project = Project(self.config)
+        self.record.note(one.about, one, accepted)
+        self.done.append(f"{one.about}, {'how to tell' if one.field == 'works when' else 'a way to do it'}: {one.text}")
 
     def add_text(self, one: Answer, ident: str) -> None:
         from esoi.structure.intent_registry import specs_edit
@@ -1004,6 +1030,11 @@ class Taking:
         self.done.append(f"how {one.belongs} went: {one.text}")
 
 
+def of_its_solution(field: str) -> bool:
+    """Whether what is shown under this name for a line is a field of its solution and not a value of this use."""
+    return field == "works when" or field.startswith("way ")
+
+
 def note_use(config: Any, applied_id: str, result: str, words: str, by: str) -> None:
     """Keep how one use of an applied solution went with the project's other results, under the id of the applied row."""
     import datetime
@@ -1084,6 +1115,10 @@ def handed_over(config: Any, intent_id: str, person: str) -> str:
 def run_cli(config: Any, args: Any, say: Any = print) -> int:
     from esoi.structure.library_adoption import options
     from esoi.optimization.keep_metric_record import next_milestone
+    from esoi.structure.intent_registry.who_writes import who_writes
+    by = args.by or who_writes()
+    # A person is assumed only where one can be: they say so, or they are typing at a terminal that no agent runs. A program without an agent's variable is neither.
+    vouched = args.by == PERSON or (by == PERSON and bool(sys.stdin) and sys.stdin.isatty())
     try:
         given = given_in(args.given)
         for key, value in (("said", args.said), ("keep", args.keep), ("cut", args.cut)):
@@ -1132,7 +1167,7 @@ def run_cli(config: Any, args: Any, say: Any = print) -> int:
             project = Project(config)
             say(json.dumps(as_data(project, intent_id, record), indent=1, ensure_ascii=False) if args.json else "\n".join(show(project, intent_id, record)))
             return 0
-        taken = Taking(config, intent_id, given, args.person, PERSON if args.by == "person" else DRAFT)
+        taken = Taking(config, intent_id, given, args.person, PERSON if by == PERSON else DRAFT, vouched, args.may_decide)
         if not args.apply:
             say(f"All of it can be written: {len(taken.answers)} answer(s) for {taken.intent_id}" + (f"; {len(taken.sorted.differs)} differ(s) from an earlier answer and will be asked" if taken.sorted.differs else "") + ". Nothing is written yet: add --apply")
             return 0
