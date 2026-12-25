@@ -4,6 +4,7 @@ What a project built on ESOI notices, and what it has to do. One entry says one 
 
 ## Unreleased
 
+- **`[balance.COMPONENT.own]` holds the settings that only your own scorer reads**, such as the weights of its checks. ESOI never reads them. Since a setting that ESOI doesn't know is an error, move such settings there from `[balance.COMPONENT]`.
 - **A session with an AI has two pages** (`esoi session status SOLUTION --page FILE`, `esoi session answers --person KEY --page FILE`): one mainly for the AI, with what the work serves and the milestone it has reached, renewed from the specifications; one mainly for you, with your prompt and each question `esoi next` asked and its answer. What either side wrote stays (`docs/how-to/see-where-a-session-stands.md`).
 - A tier 1 rating on the specification-quality scale, kept under an implementation's full id, now counts for `esoi run C --impl NAME`, which knows it by its last part.
 - **`esoi select SOLUTION` answers in seconds in a repository with many recorded results.** It found the specification folders again for every result; it now finds them once, as `esoi check` does.

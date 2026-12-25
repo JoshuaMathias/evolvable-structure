@@ -4,7 +4,8 @@ Why: [a cascade runs one criterion](../explanation/a-cascade-runs-one-criterion.
 
 1. **Write the number.** In `esoi.toml` add `[balance.<component>]` with `weights` for accuracy, cost and time (they sum to 1) and the
    budgets `cost_per_case_usd` and `seconds_per_case`. If size matters, make it part of what the scorer counts as a miss. Commit this
-   before the first run; every row records `balanced`.
+   before the first run; every row records `balanced`. Settings that only your own scorer reads, such as the weights of
+   its checks, go in `[balance.<component>.own]`.
 2. **Pool the cases.** Put every kind of case (single-file lookup, topic needs, real requests) in the component's case set, one `source`
    per kind, in the proportion real inputs occur. Take the proportion from a sample of real inputs, not from what is easy to write.
 3. **List the stages as fidelity.** In the metric's `cascading_conditionals`, order stages by cost: a free proxy or a unit test
