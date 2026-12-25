@@ -227,7 +227,7 @@ def test_the_run_log_notes_the_scorer(project):
 def test_repeated_runs_of_two_scorers_never_choose_between_two_implementations(project):
     """The choice that counts every run of the same code keeps apart what two scorers gave."""
     (project.folder / "impls" / "shout.py").write_text("def build(meter):\n    return lambda name: 'HELLO, ' + name\n")
-    commit(project.root)
+    project.score('got == "HELLO"')
     for _ in range(2):
         project.run("live", "--record", "--fresh")
     project.score('got.isupper() or got == "HELLO, Ada"')
