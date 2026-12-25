@@ -1218,7 +1218,7 @@ def run_cli(config, argument: str = "", as_json: bool = False, all_solutions: bo
     if kind == "error":
         say(f"{subject}")
         return 0 if (" is a " in subject or " is an " in subject) and "`esoi next` takes" in subject else 2   # a problem or an ideal id is answered (what to run), not an error
-    comes_first = ""
+    comes_first, alone = "", show is not None and not config.has_code      # a person answers at a terminal, with nobody to fill in the rest
     if kind == "choose":
         asks, chosen_first, comes_first = several_intents_act(config, loaded, subject)
         kind, subject = ("choose", subject) if asks else ("intent", chosen_first)
@@ -1307,7 +1307,7 @@ def run_cli(config, argument: str = "", as_json: bool = False, all_solutions: bo
             result["act"] = disagree
         elif overdue := experiments.reevaluate_act(config, subject.intent_id, subject.is_top):
             result["act"] = overdue
-        elif waits := carry_out.of_intent(config, loaded, subject.intent_id, person, brief or not config.has_code):      # what was understood and what is open of it, then one line to carry out
+        elif waits := carry_out.of_intent(config, loaded, subject.intent_id, person, brief or not config.has_code, alone):      # what was understood and what is open of it, then one line to carry out
             result["act"] = waits
         elif (subject in unplaced or (subject.intent_id in tree and tree[subject.intent_id] in unplaced)) and not (brief and not intent_solutions(loaded, subject.parent)):   # with nothing to connect it to yet, its own first line comes before
             result["act"] = place_intent_act(loaded, tree[subject.intent_id], tree)
@@ -1330,8 +1330,10 @@ def run_cli(config, argument: str = "", as_json: bool = False, all_solutions: bo
                 result["also"].append({"id": item["id"], "text": f"{item['text']} Or override it as the owner: `{item['override']}`.", "command": item["command"]})
         result["also"] = capped(result["also"], subject.intent_id, all_solutions or as_json)
         missing, have = first_missing_type(loaded, subject.intent_id)
+        if alone and missing == "ideals" and not intent_solutions(loaded, subject.intent_id) and (subject.row.get("vision_statement") or "").strip():
+            missing = "solutions"      # the vision says already how it is once it goes well
         if "act" not in result and missing and (have == 0 or not result["next"]):   # with solutions that have milestones the next milestone is the act, as before
-            result["act"] = specify_first_type_act(loaded, missing, have, subject.intent_id)
+            result["act"] = {**specify_first_type_act(loaded, missing, have, subject.intent_id), **({"alone": True} if alone else {})}
 
     from esoi.optimization.leaderboard.noted_standing import harms_in_use
     if isinstance(result, dict) and (harms := harms_in_use(config, loaded)):   # what hurt someone while the way in use was used comes before any other act
@@ -1363,7 +1365,7 @@ def run_cli(config, argument: str = "", as_json: bool = False, all_solutions: bo
         given["act_id"] = entry["id"]
         given["text"] += f" Act {entry['id']}: {given['holder']['name']} answers or defers it with `esoi defer {entry['id']} --person {shlex.quote(given['holder']['name'])} --until YYYY-MM-DD --why TEXT`; `esoi pending --person {shlex.quote(given['holder']['name'])}` lists it."
     if not person and isinstance(result, dict) and (shown := act_of(result)) and shown.get("kind") in ("waiting-for-person", "owners-disagree", "review-after-change", "owner-unavailable") and isinstance(shown.get("text"), str):
-        shown["text"] += " (Not recorded for anyone: `esoi next --person KEY` records it, lists it under `esoi pending --person KEY` and lets that person put it off with `esoi defer ACT --person KEY`.)"
+        shown["text"] += " (Not recorded for anyone: `esoi next --person KEY` records it, lists it under `esoi pending --person KEY` and lets that person put it off with `esoi defer ACT --person KEY --until YYYY-MM-DD --why TEXT`.)"
     act = result.get("act") if isinstance(result, dict) else None
     if act and act.get("kind") in ("place-intent", "specify-first-type", "specify-next-type") and kind == "intent":
         if material := existing_material(config, subject.intent_id):   # what exists already, read by the entry

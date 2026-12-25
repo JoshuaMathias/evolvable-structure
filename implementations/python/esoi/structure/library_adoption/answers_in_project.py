@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 
 from esoi.terminal_text import amount, failure, sentence
-from esoi.structure.intent_registry import rowedit
+from esoi.structure.intent_registry import authorship, rowedit
 from esoi.structure.intent_registry.record_the_latest_interaction import interactions
 from esoi.structure.intent_registry.tables import id_of
 from esoi.structure.library_adoption import apply_to_intent as applying
@@ -1152,6 +1152,8 @@ def run_cli(config: Any, args: Any, say: Any = print) -> int:
                 given["said"] = words
                 named, _, way = named.partition(":")
                 given.setdefault("answers", []).append({"about": about, "for": named.strip(), **({"field": way.strip()} if way.strip() else {}), "answer": text.strip(), "origin": STATED, "words": words})
+        for text in args.option:
+            given.setdefault("options", []).append({"answer": text, "origin": STATED, "words": text})
         for text in args.choose:
             given.setdefault("choose", []).append(text)
         for was, text in ((options.WRONG, args.wrong), (options.REACHED, args.reached), (options.AGAIN, args.again)):
@@ -1159,8 +1161,8 @@ def run_cli(config: Any, args: Any, say: Any = print) -> int:
                 given["choice"] = {"was": was, "why": text}
         if args.because:
             given["reason"] = args.because
-        if args.choose or args.wrong or args.reached or args.again:
-            given["said"] = in_words(given.get("said")) or "; ".join(t for t in (*args.choose, args.wrong, args.reached, args.again, args.because) if t)
+        if args.option or args.choose or args.wrong or args.reached or args.again:
+            given["said"] = in_words(given.get("said")) or "; ".join(t for t in (*args.option, *args.choose, args.wrong, args.reached, args.again, args.because) if t)
         record = Record(config, args.person)
         intent_id = "" if args.new else intent_meant(config, args.intent, record)
         if args.options is not None:
@@ -1178,7 +1180,8 @@ def run_cli(config: Any, args: Any, say: Any = print) -> int:
         if not args.apply:
             say(f"All of it can be written: {amount(len(taken.answers), 'answer')} for {taken.intent_id}" + (f"; {len(taken.sorted.differs)} {'differs' if len(taken.sorted.differs) == 1 else 'differ'} from an earlier answer and will be asked" if taken.sorted.differs else "") + ". Nothing is written yet: add --apply")
             return 0
-        done = taken.write()
+        with authorship.words_of(args.person or "whoever said it"):      # what they said is held against each answer, so it is known whose words these are
+            done = taken.write()
     except NotThere as error:
         print(failure(f"{error}"), file=sys.stderr)
         return 2

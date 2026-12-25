@@ -17,8 +17,9 @@ from esoi.optimization.keep_metric_record import answer_in_place, next_step
 
 pty = pytest.importorskip("pty")      # Windows has none
 PERSON = {"PATH": os.environ.get("PATH", ""), "TERM": "xterm", "LANG": "C.UTF-8", "PYTHONIOENCODING": "utf-8", "PYTHONPATH": str(Path(esoi.__file__).parents[1])}
-ANSWERS = ("I want to sleep better", "Sleep well", "I wake up rested", "Work goes round in my head", "I fall asleep within ten minutes", "Write down what is on my mind", "Nights I fall asleep at once",
-           "On paper", "In a note on my phone", "For me", "skip", "Every day")
+ANSWERS = ("I want to sleep better", "Sleep well", "I wake up rested", "Work goes round in my head", "Write down what is on my mind", "Walk after dinner", "Ask for fewer late shifts", "",
+           "2, because I can start tonight", "Nights I fall asleep at once", "Nobody is woken")
+OPTIONS = ANSWERS[4:7]
 
 
 def at_a_terminal(folder: Path, *args: str, typed=(), **environ: str):
@@ -57,23 +58,49 @@ def project(tmp_path):
     return tmp_path
 
 
-def test_every_question_is_answered_where_it_stands_until_there_is_something_to_do(project):
+def test_a_person_alone_gathers_chooses_and_does_in_eight_questions(project):
     code, shown = at_a_terminal(project, "next", typed=ANSWERS)
     said = words(shown)
-    assert code == 0 and "Traceback" not in said
-    assert said.count(answer_in_place.HINT) == 1 and "Nothing more to write: go and do it" in said
-    assert all(re.search(rf"✓ [A-Z][a-z ]+ {re.escape(answer)}\n", said) for answer in ANSWERS)
+    assert code == 0 and "Traceback" not in said and "✗" not in said
+    asked = re.findall(r"^\? .+", said, re.M)
+    assert len(asked) == 8, asked      # it was 12, and no choice was among them
+    order = [said.index(part) for part in ("What gets in the way", "What could you do about it?", "Next, out of 3 options", "better than the best other thing", "How will you tell that it works?", "What must not happen", "To do now")]
+    assert order == sorted(order) and said.count(answer_in_place.HINT) == 1
+    assert all(f"✓ You could do        {one}\n" in said for one in OPTIONS) and "✓ To do               Walk after dinner\n✓ Because             I can start tonight\n" in said
+    done = said[said.index("To do now"):]
+    assert re.search(r"What to do +Walk after dinner", done) and re.search(r"Must not happen +Nobody is woken", done) and re.search(r"It works when +Nights I fall asleep", done) and "Solution it applies" not in done
     assert "YOUR ANSWER" not in said and "--apply" not in said and said.endswith("  esoi next\n")      # a question that is answered here needs no command
     held = "".join(p.read_text(encoding="utf-8") for p in (project / "esoi").glob("*.csv"))
-    assert all(answer in held for answer in ANSWERS[1:9])
+    assert all(answer in held for answer in (*ANSWERS[1:4], ANSWERS[5], "I can start tonight", *ANSWERS[9:]))
 
 
-def test_who_comes_back_is_asked_how_it_went(project):
+def test_one_thing_to_do_is_no_choice(project):
+    said = words(at_a_terminal(project, "next", typed=(*ANSWERS[:4], "Walk", "", *ANSWERS[9:]))[1])
+    assert "best other thing" not in said and "options" not in said and re.search(r"What to do +Walk", said) and len(re.findall(r"^\? ", said, re.M)) == 7
+
+
+def test_who_comes_back_is_asked_how_it_went_and_the_others_come_back_after_a_wrong_choice(project):
     at_a_terminal(project, "next", typed=ANSWERS)
-    code, shown = at_a_terminal(project, "next", typed=("5", "2", "so so", "it worked, I slept at once", "more"))
+    code, shown = at_a_terminal(project, "next", typed=("so so", "it didn't work, it rained", "wrong: it always rains here", "3, since I asked already"))
     said = words(shown)
-    assert code == 0 and said.count(answer_in_place.NOT_UNDERSTOOD) == 2 and "✓ How it went         it worked, I slept at once\n" in said and "✓ What you did        In a note on my phone\n" in said
-    assert "Fewer tries so far: On paper" in said and any("I slept at once" in p.read_text(encoding="utf-8") for p in project.rglob("*.csv"))
+    assert code == 0 and said.count(answer_in_place.NOT_UNDERSTOOD) == 1 and "✓ How it went         it didn't work, it rained\n" in said
+    assert "Chosen before:" in said and "What will" not in said and "✓ To do               " in said
+    assert any("it rained" in p.read_text(encoding="utf-8") for p in project.rglob("*.csv"))
+
+
+def test_ways_to_try_are_handed_over_in_the_same_table(project):
+    run = lambda *args: subprocess.run([sys.executable, "-m", "esoi", *args], cwd=project, env={**PERSON, "HOME": str(project)}, capture_output=True, text=True).stdout  # noqa: E731
+    run("intent", "add", "Bread", "--vision", "Everybody eats", "--apply")
+    run("new", "solution", "sell", "Sell bread", "--apply")
+    for way in ("At the market", "At the door"):
+        run("new", "implementation", "sell", way, "--apply")
+    run("new", "metric", "sell", "Share of people asked who buy", "--apply")
+    for claim in ("Who it is for and who decides: me", "What must not happen: No bread is thrown away", "How often it can be tried: every day"):
+        run("knowledge", "add", "--solution", "sell", "--claim", claim, "--source", "person: me", "--apply")
+    said = words(at_a_terminal(project, "next", typed=("5", "2", "it worked, they bought two"))[1])
+    assert re.search(r"To do now\n\n +What to do +Sell bread\n +Ways to try +At the market\n +At the door\n", said), said
+    assert re.search(r"Must not happen +No bread is thrown away\n", said) and "Stop if" not in said and "Nobody has chosen" not in said
+    assert "✓ What you did        At the door\n" in said and "At the door (1 try so far)" in said
 
 
 @pytest.mark.parametrize("leave", ["", b"\x04", b"\x03"])
@@ -107,6 +134,9 @@ def test_what_can_be_typed_at_a_screen_and_nothing_is_guessed():
     assert answer_in_place.checked(act, "All good") == ["--keep", "all", "--apply"]
     assert answer_in_place.checked(act, "2: at noon, or later; drop b, all good") == ["--answer", "2=at noon, or later", "--cut", "B", "--keep", "all", "--apply"]
     assert answer_in_place.checked(act, "I am not sure about the second") == [] and answer_in_place.looked_back(act, "it was nice") == []
+    for text, words_ in (("2, because it is near", ["2", "--because", "it is near"]), ("2 because it is near", ["2", "--because", "it is near"]), ("2: near", ["2", "--because", "near"]), ("2.", ["2"]), ("1, 3", ["1, 3"]),
+                         ("2 glasses of water", ["2 glasses of water"]), ("Something else, because I can", ["Something else, because I can"])):
+        assert answer_in_place.choice(act, text) == ["--choose", *words_, "--apply"], text
     assert answer_in_place.choice(act, "2") == ["--choose", "2", "--apply"] and answer_in_place.choice(act, "all") == ["--options"]
     assert answer_in_place.done_by(act, "walk") == ["--does-it", "@lib/walk", "--apply"] and answer_in_place.looked_back(act, "wrong: too late") == ["--wrong", "too late", "--apply"]
     assert answer_in_place.example(act) == "3: your own answer. Or drop one: drop B"

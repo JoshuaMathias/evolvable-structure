@@ -193,7 +193,9 @@ def block(registry: Registry, view: View, folder: Path, solution: Dict[str, str]
     lines += connection_lines(registry, view, folder, solution)
     if not by_people(view) or recorded_call(solution):
         lines.append(f"- **Entry call:** {entry_call(view, view.config.package if view.config else '', sid, solution)}")
-    lines += [implementation_line(registry, view, folder, solution), *ways_lines(registry, view, folder, solution)]
+    if not by_people(view) or solution.get("selected") or solution.get(inheritance.BEST) or any(r.get("solution_id") == sid for r in registry.implementations):
+        lines.append(implementation_line(registry, view, folder, solution))
+    lines += ways_lines(registry, view, folder, solution)
     lines += chosen_differently(view, sid)
     if latest and (said := latest_result(registry, view, solution)):   # for a page that shows no table of results for it
         lines.append(said)

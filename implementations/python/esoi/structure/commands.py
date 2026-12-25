@@ -874,6 +874,7 @@ answer | | Everything open for an intent, and many answers taken back at once fr
     --answer | action=append default=[] metavar=NUMBER=ANSWER | The owner's own answer to something that is shown with a number (repeatable)
     --certainty | action=append default=[] metavar=LETTER=LEVEL | How sure the owner is of a line or a value now: Open, Guessing, "Between a few", Leaning or Decided (repeatable)
     --choose | action=append default=[] metavar=OPTION | What they will do, of several options: its number, its id or their own words (repeatable)
+    --option | action=append default=[] metavar=TEXT | Something that could be done, as they say it (repeatable): shown beside the others, to choose from
     --because | default= metavar=WHY | Why they chose it, with --choose: kept as they said it, as the reason of that solution in this intent
     --options | nargs=* default=None metavar=LINE | Show every option of the intent with what is known of it, or every way to do one line
     --does-it | default= metavar=SOLUTION | Which solution does what was chosen: one that is here already (its id or @library/id), or what a new one is for, in words that fit others too

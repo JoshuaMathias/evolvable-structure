@@ -827,7 +827,8 @@ def problem(spec: str, root: Optional[Path] = None) -> str:
         return f"the scale states no {', '.join(scale.missing())}: a rater must know what is rated, from what, and why the levels are these"
     if scale.questions and not scale.weights_because:
         return "the scale weights its questions without `weights because:`, so the weights are numbers whose meaning nothing states"
-    if other := named_beside_no_weight(scale):
+    taken_over = scale.source not in NAMED and any(scale.weights_because in spec for spec in NAMED.values())      # the reason of the scale it builds on, which may ask more than it does
+    if not taken_over and (other := named_beside_no_weight(scale)):
         return f"`weights because:` gives the reason for a weight of {other}, and no question has it: write the reason for the weights as they are now"
     standard = standard_problem(scale) or building_problem(scale)
     if standard:

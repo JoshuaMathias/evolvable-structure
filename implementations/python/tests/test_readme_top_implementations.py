@@ -10,7 +10,7 @@ def row(impl, passed, cost="0.2"):
 
 
 def setup(tmp_path, rows, selected="d"):
-    cfg = Config(root=tmp_path)
+    cfg = Config(root=tmp_path, code_paths=["src"])
     reg = Registry(solutions=[{"solution_id": "s", "name": "S", "selected": selected, "metric": "Quality"}],
                    implementations=[{"implementation_id": f"s:{n}", "solution_id": "s", "name": f"Arm {n}"} for n in "abcd"],
                    metrics=[{"metric_id": "m", "name": "Quality", "purpose": "Whether the answer is right. More words.", "command": "esoi run comp --impl a"}])

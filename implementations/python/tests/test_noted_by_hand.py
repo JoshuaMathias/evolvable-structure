@@ -544,7 +544,7 @@ def test_before_it_says_go_next_asks_who_decides_what_must_not_happen_and_how_of
         assert asks in said and "answer skip" in said and "go and do it" not in said
         answer(bread, key, {"who": "skip", "never": "Someone falls ill", "often": "twice a week"}[key])
     said = bread("next")[1]
-    assert "go and do it" in said and "Stop if this happens: Someone falls ill" in said
+    assert "go and do it" in said and "Must not happen: Someone falls ill" in said
     said = note(bread, "Tuesday market", "9/10")
     assert "must not happen: Someone falls ill" in said and "Did anything happen that must not (Someone falls ill)?" in said and "--crossed" in said and "--happened" in said
 

@@ -419,7 +419,7 @@ def test_milestones_that_are_all_met_lead_back_to_the_options(say):
     running(say)
     say("specs", "set", "keep-a-set-bedtime", "milestones", "one-week > one-month", "--by", "person")
     assert say.act()["kind"] == "carry-out"
-    say("specs", "set", "keep-a-set-bedtime", "milestones", "one-week [met=2026-10-01] > one-month [met=2026-11-01]", "--by", "person")
+    say("specs", "set", "keep-a-set-bedtime", "milestones", "one-week [met=2026-10-01] > one-month [met=2026-11-01]", "--by", "Ana")
     assert say.act()["kind"] == "gather-options" and '"Asleep by midnight" is reached' in say("next")[1]
 
 

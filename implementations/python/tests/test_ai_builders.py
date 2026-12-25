@@ -35,7 +35,7 @@ def test_what_an_ai_sets_is_not_marked_as_a_persons_unless_it_says_so(cli, tmp_p
     cli("specs", "set", one, "description", "Words of a person.", "--by", "person")
     assert "description" in written_by_a_person(problems, "problem_id", one)
     said = cli("specs", "set", one, "description", "Words of an AI again.", code=2)
-    assert "--by person" in said and "Words of a person." in problems.read_text()
+    assert "--by NAME" in said and "Words of a person." in problems.read_text()
     monkeypatch.delenv("CLAUDECODE")
     cli("specs", "set", one, "significance", "Typed by a person.")
     assert "significance" in written_by_a_person(problems, "problem_id", one)

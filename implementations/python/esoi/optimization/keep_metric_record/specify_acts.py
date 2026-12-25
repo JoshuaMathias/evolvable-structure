@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import datetime
 import re
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from esoi.terminal_text import amount
 from esoi.structure.intent_registry.specs import checked_fields, load_template
@@ -89,11 +89,11 @@ COUNTED = {"once": 1, "one": 1, "twice": 2, "two": 2, "three": 3, "four": 4, "fi
 LONG_WAIT = 365   # days: when a comparison would take longer, the first try of each way is looked at instead
 
 
-def question_before_trying(config, sid: str) -> Optional[Dict[str, Any]]:
-    """The first question nobody has answered yet before a way is tried: who it is for and who decides, what must not happen, and how often it can be tried. Each can be skipped."""
+def question_before_trying(config, sid: str, asks: Sequence[str] = tuple(QUESTIONS)) -> Optional[Dict[str, Any]]:
+    """The first question of ``asks`` nobody has answered yet before a way is tried: who it is for and who decides, what must not happen, and how often it can be tried. Each can be skipped."""
     from esoi.optimization.leaderboard import noted_by_hand
     answered = noted_by_hand.answers(config, sid)
-    key = next((k for k in QUESTIONS if k not in answered), "")
+    key = next((k for k in asks if k not in answered), "")
     if not key:
         return None
     asked, after = QUESTIONS[key]
@@ -168,6 +168,16 @@ def in_turn(noted: Dict[str, int], left: List[str], title: Dict[str, str]) -> Tu
     return f"Nobody has chosen a way yet, so try {'both' if len(left) == 2 else 'all of them'} in turn. Fewer tries so far: {' and '.join(title.get(w, w) for w in behind)} (tries: {counts}). {first}", behind[0] if len(behind) == 1 else "THE-WAY-YOU-TRIED"
 
 
+def to_do_now(row: Dict[str, str], ways: List[str], noted: Dict[str, int], title: Dict[str, str], careful: str, when: str, never: str) -> List[Dict[str, Any]]:
+    """What to do now as a person sees it: the same table as for something an intent applies (``carry_out.screen_of``), each thing behind its name and their words as they are."""
+    from esoi.structure.library_adoption.screen import Piece, as_data, table
+    rows = [Piece("answer", (row.get("purpose") or row.get("name") or row["solution_id"]).strip(), label="What to do")]
+    rows += [Piece("row", title.get(way, way) + (f" ({amount(noted[way], "try")} so far)" if noted.get(way) else ""), label="" if n else "How to do it" if len(ways) == 1 else "Ways to try") for n, way in enumerate(ways)]
+    rows += [Piece("row", "In any order you like, each about as often" if len(ways) == 2 else "In any order you like, all about as often", label="In turn")] if len(ways) > 1 else []
+    rows += [Piece("row", text, label=label) for label, text in (("Go carefully", careful), ("Must not happen", never), ("When to look", when.removeprefix("Look again ").replace("on ", "On ", 1) if when.startswith("Look again on ") else when)) if text]
+    return as_data([Piece("heading", "TO DO NOW"), *table(rows)])
+
+
 def go_and_try_act(config, loaded, row: Dict[str, str]) -> Optional[Dict[str, Any]]:
     """For a solution that people carry out, with two ways and a sign: what to ask first, then to try the ways in turn and when to look, or that it is time to look. None while a way or the sign is
     missing. It never advises a way: until a person has chosen, it only says which has fewer tries."""
@@ -191,7 +201,7 @@ def go_and_try_act(config, loaded, row: Dict[str, str]) -> Optional[Dict[str, An
     title = {i["implementation_id"].split(":", 1)[-1]: (i.get("name") or i["implementation_id"]).strip() for i in loaded.implementations if i.get("solution_id") == sid}
     kind, look, when = when_to_look(config, sid, sum(max(0, noted_standing.LEAST_TRIES - noted[way]) for way in left), len(left))
     never = noted_by_hand.answers(config, sid).get("never", "")
-    guard = f" Stop if this happens: {never}." if never else ""
+    guard = f" Must not happen: {never.rstrip('.')}." if never else ""
     choose = f"esoi override {sid} --implementation NAME --why TEXT --by NAME --apply"
     side_by_side, note_it = f"esoi select --promote {sid}", 'esoi attest {} {} --result ' + ("NUMBER" if found and found.main.kind == noted_by_hand.NUMBER else "pass") + ' --reason "WHAT HAPPENED"'
     if chosen in noted:
@@ -215,7 +225,9 @@ def go_and_try_act(config, loaded, row: Dict[str, str]) -> Optional[Dict[str, An
             turn, way = in_turn(noted, left, title)
         question = f"Nothing more to write: go and do it. {turn} Then note how it went. {when}{guard}"
         command, after = note_it.format(sid, way), f"`{side_by_side}` shows them side by side"
-    return {"kind": "add-alternative", "solution": sid, "question": question, "command": command, "after": after, "look_on": look, "tries": noted, "ways": {way: title.get(way, way) for way in left}, "undirected": noted_standing.undirected(config, sid, loaded, found), "holder": {"type": "", "name": ""}, "text": f"{question} `{command}`"}
+    doing = question.startswith("Nothing more to write")
+    shown = to_do_now(row, [chosen] if chosen in noted else left, noted, title, "" if len(left) > 1 or chosen in noted else turn, when if chosen not in noted or kind == "date" else "", never) if doing else []
+    return {"kind": "add-alternative", "solution": sid, **({"screen": shown} if shown else {}), "question": question, "command": command, "after": after, "look_on": look, "tries": noted, "ways": {way: title.get(way, way) for way in left}, "undirected": noted_standing.undirected(config, sid, loaded, found), "holder": {"type": "", "name": ""}, "text": f"{question} `{command}`"}
 
 
 def alternative_act(config, loaded, row: Dict[str, str]) -> Optional[Dict[str, Any]]:
