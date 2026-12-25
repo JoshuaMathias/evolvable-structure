@@ -73,3 +73,17 @@ def test_a_solution_with_one_implementation_and_no_selected_cell_has_it_selected
              {"solution_id": "b", "implementation_id": "b:two"}, {"solution_id": "c", "implementation_id": "c:y"}]
     select_only_implementations(rows, impls)
     assert [r["selected"] for r in rows] == ["one", "", "x"]
+
+
+def test_explaining_a_selection_finds_the_specification_folders_once(monkeypatch):
+    """Every recorded result's staleness asks for the folders; without one shared state a repository with many results waited minutes for a read-only answer."""
+    import argparse
+    from types import SimpleNamespace
+    from esoi.optimization import commands
+    from esoi.structure.intent_registry import intents, tables
+    held = []
+    monkeypatch.setattr(commands, "explain_selection", lambda config, args: held.append((intents.OPEN[0] > 0, tables.HOLDING_SNAPSHOT[0] > 0)) or 0)
+    args = argparse.Namespace(promote=False, snapshot="", standalone="", solution="pick", name="")
+    assert commands.run_select(SimpleNamespace(root="/nowhere", cache="", records={}), args) == 0
+    assert held == [(True, True)]
+    assert not intents.OPEN[0] and not tables.HOLDING_SNAPSHOT[0]
