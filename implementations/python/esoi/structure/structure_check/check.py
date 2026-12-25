@@ -21,7 +21,7 @@ from dataclasses import replace
 from pathlib import Path
 from typing import Callable, List, Optional, Tuple
 
-from esoi.structure.intent_registry import intents, project_code, tables
+from esoi.structure.intent_registry import intents, project_code
 from esoi.optimization.leaderboard import results_log
 from esoi.understanding.readable_specs.interface import readme_write
 from esoi.structure.structure_check import plain_findings, rules, to_write
@@ -32,7 +32,7 @@ from esoi.understanding.review_tracker.interface import tracker_write
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.registry import load as load_registry
 from esoi.structure.structure_check.rules import entry_rules, group_cache
-from esoi.structure.structure_check.rules.base import Context
+from esoi.structure.structure_check.rules.base import Context, RuleGroup
 from esoi.structure.structure_check.rules.generated import render_components_doc
 from esoi.runtime.implementation_selection.select import load_table
 from esoi.structure.intent_registry.tables import repo_files
@@ -80,7 +80,7 @@ def check_reusing(config: Config, strict: bool = False, files: Optional[List[str
                   reuse: bool = True, full: bool = False) -> Tuple[List[str], List[str], List[str], Tuple[int, int]]:
     """``check_report`` and ``(groups reused, groups in the check)``. With ``reuse`` a group whose inputs match the last check is
     replayed instead of run; ``full`` runs every group and refreshes what is remembered."""
-    with intents.session(), tables.snapshot():   # the specification folders are found once for the whole check (finding them globs the tree), and the tree is judged as one snapshot
+    with intents.one_state(config, read=not full):
         return check_in_session(config, strict, files, for_decision, reuse, full)
 
 
@@ -98,6 +98,12 @@ def waiver_problems(ctx: Context) -> List[str]:
     return bad
 
 
+def run_order(groups: List[RuleGroup]) -> List[int]:
+    """The positions of the groups in the order they run: the group that waits on child processes after the other built-in ones, which so run meanwhile, and a project's own rules after both."""
+    own = {id(group) for group in rules.BUILTIN}
+    return sorted(range(len(groups)), key=lambda index: (id(groups[index]) not in own, groups[index] is entry_rules.GROUP))
+
+
 def check_in_session(config: Config, strict: bool, files: Optional[List[str]], for_decision: bool = False, reuse: bool = False,
                      full: bool = False) -> Tuple[List[str], List[str], List[str], Tuple[int, int]]:
     """``check_reusing`` inside an open ``intents.session``."""
@@ -113,8 +119,10 @@ def check_in_session(config: Config, strict: bool, files: Optional[List[str]], f
         plan.append((group, name, key, store.hit(name, key) if key and not full else None))
     if any(found is None and group is entry_rules.GROUP for group, _, _, found in plan):
         entry_rules.start_background(ctx)   # the entry checks wait on child processes: they run beside the other rules
-    bad: List[str] = []
-    for group, name, key, found in plan:
+    said: List[Tuple[List[str], List[str], List[str]]] = [([], [], [])] * len(plan)   # problems, advisory and information lines of each group, in the order of the groups
+    for index in run_order([group for group, *_ in plan]):
+        group, name, key, found = plan[index]
+        advisory, stale = len(ctx.advisory), len(ctx.stale_info)
         if found is not None:
             lines = group_cache.replay(ctx, found)
         elif key:
@@ -123,8 +131,11 @@ def check_in_session(config: Config, strict: bool, files: Optional[List[str]], f
             lines = effect["problems"]
         else:
             lines = group.run(ctx)
-        bad.extend(line for line in lines if not config.is_disabled(rule_id(line)))
-    wait(list(ctx.background.values()))   # a started check no rule collected still ends before the check does
+        said[index] = ([line for line in lines if not config.is_disabled(rule_id(line))], ctx.advisory[advisory:], ctx.stale_info[stale:])
+    bad = [line for lines, _, _ in said for line in lines]
+    ctx.advisory[:] = [line for _, lines, _ in said for line in lines]
+    ctx.stale_info[:] = [line for _, _, lines in said for line in lines]
+    wait([answer for _, answer in ctx.background.values()])   # a started check no rule collected still ends before the check does
     advisory_all = list(ctx.advisory)
     for w in ctx.registry.waivers:   # an owner's override (a waiver that records who made it) suppresses the open finding it names, whatever rule found it
         if not (w.get("by") or "").strip():
@@ -349,7 +360,7 @@ def run_cli(config: Config, strict: bool, write: bool, say: Callable[[str], None
     for line in report.information(config.root, load_registry(config).every_solution()):
         say(line)
     if reused:
-        say(f"info: {reused} of {total} rule groups unchanged since the last check; `esoi check --full` runs all of them")
+        say(f"info: {reused} of {total} rule groups unchanged since the last check; `esoi check --full` runs all of them. Tests: `esoi affects --tests` names those your change can reach")
     for line in (reused_notes(config, full)[0] if config.cache else notes(config)):
         say(line)
     say(f"Structure check: {'FAIL, ' + str(len(bad)) + ' problem(s)' if bad else 'ok'}" + (f", {len(waiting)} still to write" if waiting else "") + (f", {len(harms)} harm(s) from a way in use to decide on" if harms else ""))

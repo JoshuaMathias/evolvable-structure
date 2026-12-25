@@ -29,6 +29,7 @@ from esoi.structure.intent_registry import artifacts
 from esoi.structure.intent_registry import intents
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.import_base import statement_modules
+from esoi.structure.intent_registry import kept_facts
 from esoi.structure.intent_registry.parsed_source import nodes_of, tree_of
 from esoi.structure.intent_registry.specs import FILES
 from esoi.structure.intent_registry.tables import ids, read_csv, read_header, write_csv
@@ -124,22 +125,20 @@ def package_files(config: Config) -> Dict[str, str]:
 def import_graph(config: Config) -> Dict[str, Set[str]]:
     """{file: files of the package it imports directly}, read from the syntax trees (nothing is run). A file that does not parse
     imports nothing here."""
-    import ast
     modules = package_files(config)
-    by_file = {v: k for k, v in modules.items()}
     graph: Dict[str, Set[str]] = {}
     for dotted, rel in modules.items():
-        tree = tree_of(config.root / rel)
-        if tree is None:
-            graph[rel] = set()
-            continue
-        is_pkg = rel.endswith("__init__.py")
-        found: Set[str] = set()
-        for node in nodes_of(tree):
-            found.update(modules[n] for n in statement_modules(node, dotted.split(".") if is_pkg else dotted.split(".")[:-1]) if n in modules)
-        found.discard(rel)
-        graph[rel] = found
+        package = dotted.split(".") if rel.endswith("__init__.py") else dotted.split(".")[:-1]
+        graph[rel] = {modules[name] for name in imported_modules(config.root / rel, package) if name in modules} - {rel}
     return graph
+
+
+def imported_modules(path: Path, package: List[str]) -> List[str]:
+    """Every module name the import statements of a file may refer to, for a file of the package ``package`` (its dotted parts); none when it does not parse."""
+    def work_out() -> List[str]:
+        tree = tree_of(path)
+        return sorted({name for node in nodes_of(tree) for name in statement_modules(node, package)}) if tree is not None else []
+    return kept_facts.of_file("imported modules", path, work_out, [__file__, statement_modules.__code__.co_filename], package)
 
 
 def host_for(allowed: Set[Path], folder: Optional[Path], root: Path) -> Optional[Path]:

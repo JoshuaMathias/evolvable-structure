@@ -33,6 +33,7 @@ from typing import Any, Callable, List, Mapping, Optional, Tuple, Type, TypeVar,
 from esoi.runtime.assemble_by_name.entry_types import EntryError, Pending
 from esoi.runtime.assemble_by_name.intent_map import intent_target, library_only, packaged_map, specs_root, tree
 from esoi.runtime.assemble_by_name.needs_by_call import code_used, values_used
+from esoi.runtime.assemble_by_name.pending_needs import pending_for
 from esoi.runtime.assemble_by_name.seat_blockers import blockers
 from esoi.runtime.assemble_by_name.target_lookup import declared, locate, solution_of
 from esoi.runtime.implementation_selection import call_context, declare
@@ -72,7 +73,7 @@ def build_handle(assembler: Any, sid: str, env: Mapping[str, str], chosen: Mappi
     from esoi.runtime.assemble_by_name.assembly_config import AssemblyConfig
     cfg = AssemblyConfig(selections=dict(chosen), options=dict(options or {}), consumer_environ=dict(env), lock=lock, share_entries=sharing_entries())
     given = dict(provided or {})
-    pending = assembler.pending_needs(cfg, given)          # what nothing can build yet, each with the line saying why
+    pending = pending_for(assembler, cfg, given)          # what nothing can build yet, each with the line saying why
     lines, reasons = blockers(assembler, cfg, pending, sid, given)
     if lines:
         raise Pending(sid, lines, reasons)
@@ -177,14 +178,14 @@ def kept_answer(sid: str, entry: Any, input: Any, chosen: Mapping[str, str], opt
                 implementation: Callable[[], Any], compute: Callable[[], Any], beneath: Callable[[], List[Tuple[str, List[Any], List[Any]]]] = lambda: []) -> Any:
     """The answer of an ``event`` or ``evaluate`` solution, kept: the same solution, implementation version, input and parameters (the arms chosen, the
     options and the interpretive framework) are answered from the kept output (``esoi.runtime.reuse_outputs.reuse``); a changed input, parameter or implementation computes
-    again and replaces it. ``ESOI_REUSE=never`` turns it off, and so does ``keep="never"`` on the declaration of the solution, or of any
+    again and replaces it. An entry check runs the example itself, since a kept answer would say it still works. ``ESOI_REUSE=never`` turns it off, and so does ``keep="never"`` on the declaration of the solution, or of any
     solution a run of it calls, for one whose result can vary or that changes something. An answer that can't be written
     down and read back as it was (``kept_values``) is returned without being kept, and so is one of code that changed its input, and every answer to a call whose input or options hold something that is not data (a client, a function): such a thing can only be named by
     its address in memory, which another object may have later, and the kept answer would then be given to a different call."""
     from esoi.runtime.reuse_outputs import reuse
     from esoi.runtime.run_a_solution_flow import kept_values
     LAST["reused"] = False
-    if entry.kind not in ("event", "evaluate") or entry.keep == "never" or (env.get("ESOI_REUSE", "") or "").strip().lower() == "never":
+    if entry.kind not in ("event", "evaluate") or entry.keep == "never" or os.environ.get("ESOI_IN_ENTRY_CHECK") or (env.get("ESOI_REUSE", "") or "").strip().lower() == "never":
         return compute()
     try:
         asked, given = kept_values.encode(input), kept_values.encode(dict(options or {}))      # NotKept here means the call holds something that is not data, so nothing names it reliably

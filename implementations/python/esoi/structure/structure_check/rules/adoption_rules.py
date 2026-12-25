@@ -21,6 +21,7 @@ from typing import Dict, List, Optional
 from esoi.structure.intent_registry import artifacts
 from esoi.structure.intent_registry.tables import general_of
 from esoi.structure.library_adoption.interface import Libraries, Reference, follow, references, unresolved
+from esoi.structure.intent_registry import kept_facts
 from esoi.structure.intent_registry.parsed_source import decorator_calls, nodes_of, tree_of
 from esoi.structure.structure_check.rules.base import Context, RuleGroup
 from esoi.structure.structure_quality.interface import OVERLAP, OVERLAP_WORDS, content
@@ -96,15 +97,15 @@ def overlap_lines(ctx: Context, lib, own: dict, theirs: list) -> List[str]:
 def declared_for(path_text: str, ctx: Context) -> Optional[set]:
     """The solution ids the module at ``path_text`` declares an implementation of with ``@implementation("<id>", ...)``; None when it cannot be read."""
     path = ctx.root / path_text.partition("::")[0].strip()
-    tree = tree_of(path)
-    if tree is None:
-        return None
-    found = set()
-    for node in nodes_of(tree):
-        for deco in decorator_calls(node, "implementation"):
-            if deco.args and isinstance(deco.args[0], ast.Constant):
-                found.add(str(deco.args[0].value))
-    return found
+
+    def work_out() -> Optional[List[str]]:
+        tree = tree_of(path)
+        if tree is None:
+            return None
+        calls = [deco for node in nodes_of(tree) for deco in decorator_calls(node, "implementation")]
+        return sorted({str(deco.args[0].value) for deco in calls if deco.args and isinstance(deco.args[0], ast.Constant)})
+    found = kept_facts.of_file("implementations declared", path, work_out, [__file__, decorator_calls.__code__.co_filename])
+    return None if found is None else set(found)
 
 
 def arms(ctx: Context, refs: Dict[str, Reference]) -> List[str]:

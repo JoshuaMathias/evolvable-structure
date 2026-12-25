@@ -22,6 +22,11 @@ Template version 17. To take it up: `esoi fields migrate --apply`, `esoi version
 
   `Solution`, `Parameters` is left only where a solution's own parameters are described, and `Solution`, `Operator` where the solution's own holds. The solution of a use is in its item `Applies`. New are `Applied solution`, `Reason` and `Application`, `Reason`. The keys of what you send (`values`, `operator`, `certainty`) and the keys `row` and `parameters` of the data are as before. In `esoi_template.csv` the rows `solution,application_answer` and `solution,certainty` are now rows of `application`, and there are rows of `applied_solution`, all in the group `edge`.
 - **A project built on ESOI** has to do this: `esoi next --json` can return four new acts, `gather-options`, `compare-options`, `choose-option` and `apply-option`, each answered with `esoi answer`. A choice can come with `reason`, a line of what to do with `reason` and `answer_reason` (only where their words give one), and any act can have `still_right`: the question about a changed wording, which is part of `question` already. Every act of this flow has `step`. When it is somebody else's or an automation's, `question` is empty: show it, and don't ask it; `keep-applied` does so too for a `--person` who isn't an owner. An intent whose lines were written before goes on as it was. A program that only sends `keep: all` still gets what it got, since a yes to everything chooses everything, but options that a reply doesn't name are no longer shown again under "Also waiting" or asked about once more.
+- **`esoi check` finishes sooner after a change, and finds the same.** What a file says is worked out once for each content and kept in `.esoi_cache/`, the comparison of a recorded result's
+  commit with the code is kept too, and the example of a solution runs again only when the change can reach it (Python 3.12 or later). Failing examples run again until they failed the same way
+  twice. `esoi check --full` works everything out again.
+- **`esoi affects --tests` prints the test files your changes can reach**, for `esoi affects --tests | xargs -r python -m pytest`. The whole suite stays for before a push. See
+  [While you develop](docs/how-to/run-the-check-in-ci.md#while-you-develop-only-what-the-change-can-reach).
 
 ## 0.20.0 (2026-12-24)
 

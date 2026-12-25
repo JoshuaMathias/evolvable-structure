@@ -1,6 +1,7 @@
 """The entry of ESOI User Interface: Apply the framework to a project. ``esoi.run("apply-framework", ".")`` calls the other five sub-intents in the
 order the work happens, each through its one-line entry: Standards, Understanding, Structure, Optimization, Runtime."""
 import re
+from pathlib import Path
 from typing import Any, Dict, List, Mapping, Optional, Protocol, Tuple, runtime_checkable
 
 from esoi.optimization.interface import Optimizing
@@ -9,6 +10,7 @@ from esoi.runtime.implementation_selection.declare import implementation, soluti
 from esoi.standards.interface import Standards
 from esoi.structure.interface import Structuring
 from esoi.structure.intent_registry import intents
+from esoi.structure.intent_registry.config import load
 from esoi.ui.the_steps.interface import TheSteps
 from esoi.understanding.interface import Understanding
 from esoi.runtime.interface import review_runtime
@@ -121,7 +123,7 @@ class EsoiUserInterface:
         self.standards, self.understanding, self.structure, self.optimization = standards, understanding, structure, optimization
 
     def review(self, project: str) -> Dict[str, Any]:
-        with intents.session():    # the specification folders are found once for the whole review
+        with intents.one_state(load(Path(project))):    # every part only reads the project, and they ask much the same of it
             parts = {"standards": self.standards.review(project), "understanding": self.understanding.review(project), "structure": self.structure.review(project),
                      "optimization": self.optimization.review(project), "runtime": review_runtime(),
                      "ui": {"the-steps": self.steps.describe(project)}}
@@ -138,6 +140,4 @@ class DocumentsOnly:
     def review(self, project: str) -> Dict[str, Any]:
         parts = {"understanding": self.understanding.review(project)}
         from esoi.optimization.keep_metric_record.next_milestone import next_priority
-        from pathlib import Path
-        from esoi.structure.intent_registry.config import load
         return {**parts, "root_structure": root_structure(project, parts), **step_and_intent(next_priority(load(Path(project))))}

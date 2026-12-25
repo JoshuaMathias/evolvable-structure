@@ -16,8 +16,9 @@ import sys
 import textwrap
 from types import FunctionType, GenericAlias, ModuleType, UnionType
 from weakref import WeakKeyDictionary
-from typing import Any, Dict, Iterator, List, Mapping, NamedTuple, Optional, Set, Tuple
+from typing import Any, Dict, FrozenSet, Iterator, List, Mapping, NamedTuple, Optional, Set, Tuple
 
+from esoi.runtime.assemble_by_name import entry_trace
 from esoi.runtime.implementation_selection import settings
 from esoi.runtime.implementation_selection.declare import Solution, resolve
 from esoi.runtime.implementation_selection.rests_on import classes_of
@@ -26,6 +27,7 @@ from esoi.structure.intent_registry.interface import AssemblyError
 DECLARED = "esoi_needs"    # the attribute ``@implementation(..., needs=...)`` leaves on the implementation
 INERT = (logging.Logger, GenericAlias, UnionType)    # what code names without an answer resting on it
 READ: Dict[Any, Tuple[Set[Tuple[str, str]], List[Any]]] = {}    # one function or class -> (interfaces it names, package code it uses)
+WALKED: Dict[Tuple[Any, Tuple[str, ...]], Tuple[FrozenSet[Tuple[str, str]], FrozenSet[Any]]] = {}    # what ``walk`` found from one of them on, by the modules left out
 
 
 def called_solutions(target: Any) -> Set[Tuple[str, str]]:
@@ -88,6 +90,10 @@ def walk(target: Any, apart: Tuple[str, ...] = ()) -> Tuple[Set[Tuple[str, str]]
     """The interfaces named and the code used, from ``target`` on."""
     if not (inspect.isclass(target) or inspect.isfunction(target)):
         return set(), set()
+    if (target, apart) in WALKED:    # each function and class is read once (``READ``), so the way through them never changes either
+        found, seen = WALKED[target, apart]
+        entry_trace.looked_at(seen)
+        return set(found), set(seen)
     package = target.__module__.split(".")[0]
     found: Set[Tuple[str, str]] = set()
     seen: Set[Any] = set()
@@ -100,6 +106,8 @@ def walk(target: Any, apart: Tuple[str, ...] = ()) -> Tuple[Set[Tuple[str, str]]
         named, used = read(one)
         found |= named
         todo.extend(other for other in used if other.__module__.split(".")[0] == package and other.__module__ not in apart)
+    WALKED[target, apart] = (frozenset(found), frozenset(seen))
+    entry_trace.looked_at(seen)
     return found, seen
 
 

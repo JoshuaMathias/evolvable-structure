@@ -7,6 +7,7 @@ from typing import Any, Dict
 
 from esoi.runtime.assemble_by_name.lazy_need import Lazy
 from esoi.structure.intent_registry import intents
+from esoi.structure.intent_registry.config import load
 from esoi.runtime.implementation_selection.declare import implementation
 from esoi.structure.interface import Structuring
 from esoi.structure.intent_registry.interface import IntentRegistering
@@ -39,7 +40,7 @@ class StructureFlow:
             return {"skipped": str(error)}
 
     def review(self, project: str) -> Dict[str, Any]:
-        with intents.session():    # the specification folders are found once for the whole review
+        with intents.one_state(load(Path(project))):    # every part only reads the project, and they ask much the same of it
             report: Dict[str, Any] = {
                 "intent-registry": self.registry.count(project),
                 "ownership-map": self.ownership.unowned(project),
@@ -60,7 +61,6 @@ class StructureFlow:
             except ImportError:
                 report["coherence_passed"] = None
             from esoi.optimization.keep_metric_record.next_milestone import next_priority
-            from esoi.structure.intent_registry.config import load
             report["esoi_status"] = {"passes": not problems, "problems": problems, "files_of_no_solution": report["ownership-map"]}
             report["next_priority"] = next_priority(load(Path(project)))   # the same answer as `esoi next`
             return report

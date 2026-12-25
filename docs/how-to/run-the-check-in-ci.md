@@ -41,6 +41,23 @@ jobs:
         run: esoi check --strict || echo "::warning::esoi check --strict reported stale results or structure findings, see the log above"
 ```
 
+## While you develop: only what the change can reach
+
+The whole suite and a check from nothing belong before a push and here, in continuous integration. In between, one changed file should cost one file:
+
+```bash
+esoi check                                              # remembers what it worked out about every file that did not change
+esoi affects --tests | xargs -r python -m pytest -q     # the tests your uncommitted changes can reach
+esoi affects --tests --since origin/main | xargs -r python -m pytest -q    # the same for a whole branch
+```
+
+- `esoi check` always reports every finding. It keeps what a file says under the file's content, and it runs an example of a solution again only when the change can reach it: a function
+  the example ran, a file it read, a module it can import, the specifications, the configuration or the installed packages. `esoi check --full` works everything out again, and a
+  runner that starts without `.esoi_cache/` does so by itself. Knowing what an example ran takes Python 3.12 or later; before that every example runs after each change.
+- `esoi affects --tests` prints the test files that import a changed file, directly or not, that name a solution whose implementation rests on it, or that name a changed document or table. It runs nothing and reads only what the
+  files say, so a path put together from parts, or a module loaded by a name that is worked out, escapes it. That is why the whole suite still runs before a push.
+- With nothing to run, `xargs -r` starts nothing; `pytest $(esoi affects --tests)` would run everything then.
+
 ## What it does
 
 - It runs your tests, then `esoi check` (a structure problem fails the job; advisory findings are printed and exit 0), then `esoi hygiene`.

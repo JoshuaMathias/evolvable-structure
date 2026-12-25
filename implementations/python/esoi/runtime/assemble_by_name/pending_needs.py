@@ -2,38 +2,92 @@
 from __future__ import annotations
 
 import inspect
+from dataclasses import replace
 from typing import Any, Callable, Dict, List, Mapping, Optional
 
 from esoi.runtime.assemble_by_name.environment_needs import checking, declarations
+from esoi.runtime.assemble_by_name import entry_trace
 from esoi.runtime.assemble_by_name.arm_inspection import builder_of
 from esoi.runtime.assemble_by_name.assembly_config import AssemblyConfig
 from esoi.runtime.assemble_by_name.environ_options import environ_fill, environ_lacking
+from esoi.runtime.implementation_selection import selection_registry
+
+PENDING: Dict[Any, "Pending"] = {}   # what ``pending_for`` hands to every id with the same choices, for the running entry check only
+
+
+class Pending:
+    """``{solution_id: one line}`` for each solution that cannot be built from defaults alone, worked out when it is asked for (see ``pending_needs``)."""
+
+    def __init__(self, assembler: Any, config: AssemblyConfig, provided: Mapping[str, Any]):
+        assembler.prepare()
+        self.assembler, self.config, self.provided = assembler, config, provided
+        self.found: Dict[str, str] = {}
+        self.state: Dict[str, bool] = {}
+
+    def can_be_built(self, sid: str) -> bool:
+        if sid in self.state:
+            return self.state[sid]
+        self.state[sid] = True   # a cycle is left for assemble to name
+        if sid in self.provided:
+            return True
+        try:
+            picked = self.assembler.pick(sid, None, self.config)
+        except Exception:
+            del self.state[sid]    # the next to ask gets the error too
+            raise
+        line = no_arm_line(self.assembler, sid) if picked is None else pending_line(self.assembler, self.config, sid, picked.name, self.can_be_built)
+        if line:
+            self.found[sid] = line
+        self.state[sid] = sid not in self.found
+        return self.state[sid]
+
+    def __contains__(self, sid: str) -> bool:
+        if sid in self.state:
+            return not self.state[sid]
+        with entry_trace.apart():    # which seats wait and why is recorded for the ones an id reaches (``seat_blockers``)
+            return not self.can_be_built(sid)
+
+    def __getitem__(self, sid: str) -> str:
+        return self.found[sid]
+
+    def named_in(self, line: str) -> List[str]:
+        """The pending solutions a line speaks of, in the order they were found."""
+        among = [sid for sid in self.assembler.visible() if sid in line and sid in self]
+        return [sid for sid in self.found if sid in among]
+
+
+def pending_for(assembler: Any, config: AssemblyConfig, provided: Mapping[str, Any]) -> Pending:
+    """What is pending, for a caller that builds one solution: only what that one reaches is worked out. As for all of them (``pending_needs``), a name a layer supplies that is unknown raises,
+    whichever solution it is for. In an entry check the ids that make the same choices share one answer; a choice that names what would be picked anyway is no difference."""
+    if not config.share_entries or provided or config.lock is not None or config.selection_environ or config.names:
+        return checked(Pending(assembler, config, provided))
+    plain, differs = replace(config, selections={}), {}
+    for sid, name in config.selections.items():
+        usual = assembler.pick(sid, None, plain)
+        if usual is None or usual.name != name:
+            differs[sid] = name
+    key = (id(assembler), len(selection_registry.REGISTRY), repr(sorted(differs.items())), repr(sorted(config.options.items())), repr(sorted(config.consumer_environ.items())))
+    if key not in PENDING:
+        PENDING[key] = checked(Pending(assembler, replace(config, selections=differs), provided))
+    return PENDING[key]
+
+
+def checked(pending: Pending) -> Pending:
+    """``pending`` once every solution's choice was looked up, so that a mistake in any of them is raised."""
+    for sid in pending.assembler.visible():
+        if sid not in pending.provided:
+            pending.assembler.pick(sid, None, pending.config)
+    return pending
 
 
 def pending_needs(assembler: Any, config: AssemblyConfig, provided: Mapping[str, Any]) -> Dict[str, str]:
     """``{solution_id: one line}`` for each solution of the scope that cannot be built from defaults alone: no layer names an
     arm, the arm cannot be loaded, it needs a constructor argument that is not a solution (pass it in ``options``), or it needs
     a solution that is itself pending. A name a layer supplies that is unknown still raises: that is the caller's mistake."""
-    assembler.prepare()
-    found: Dict[str, str] = {}
-    state: Dict[str, bool] = {}
-
-    def check(sid: str) -> bool:
-        if sid in state:
-            return state[sid]
-        state[sid] = True   # a cycle is left for assemble to name
-        if sid in provided:
-            return True
-        picked = assembler.pick(sid, None, config)
-        line = no_arm_line(assembler, sid) if picked is None else pending_line(assembler, config, sid, picked.name, check)
-        if line:
-            found[sid] = line
-        state[sid] = sid not in found
-        return state[sid]
-
+    pending = Pending(assembler, config, provided)
     for sid in assembler.visible():
-        check(sid)
-    return found
+        pending.can_be_built(sid)
+    return pending.found
 
 
 def no_arm_line(assembler: Any, sid: str) -> str:

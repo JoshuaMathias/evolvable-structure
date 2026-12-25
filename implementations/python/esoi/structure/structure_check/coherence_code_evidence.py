@@ -5,16 +5,17 @@ import ast
 import os
 import posixpath
 import re
+import sys
 import urllib.parse
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
-from typing import Dict, List, Optional, Set, Tuple
+from typing import Any, Callable, Dict, List, Optional, Sequence, Set, Tuple
 
-from esoi.structure.intent_registry import artifacts
+from esoi.structure.intent_registry import artifacts, kept_facts
 from esoi.structure.intent_registry.import_base import import_base, statement_modules
 from esoi.structure.intent_registry.parsed_source import decorator_calls, first_string, nodes_of, tree_of
 from esoi.structure.intent_registry.tables import glob_re
-from esoi.structure.structure_check.coherence_paragraph import id_pattern, position
+from esoi.structure.structure_check.coherence_paragraph import id_pattern
 from esoi.structure.structure_check.coherence_specs import ids
 
 DOCUMENT_SUFFIXES = (".md", ".markdown", ".mdx")
@@ -41,13 +42,6 @@ def dotted_name(package: str, pkg_dir: Path, file: Path) -> str:
     """The dotted module name of a source file in the package folder (a package's ``__init__`` is the package itself)."""
     parts = [package] + list(file.relative_to(pkg_dir).with_suffix("").parts)
     return ".".join(parts[:-1] if parts[-1] == "__init__" else parts)
-
-
-def annotated_with(arg: ast.arg, names: List[str]) -> bool:
-    """Whether a parameter's annotation names one of the given classes."""
-    if arg.annotation is None:
-        return False
-    return bool(set(names) & set(ast.unparse(arg.annotation).replace("'", "").replace('"', "").split(".")))
 
 
 def walk_tops(tops) -> List[ast.AST]:
@@ -92,6 +86,86 @@ def executable_tokens(text: str, tree, nodes=None) -> List[str]:
     return [t for t in tokens if t is not None]
 
 
+ID_WORD = re.compile(r"(?<![\w@/-])[\w-]+")   # a run of letters, digits and dashes that ``id_pattern`` could find an id in
+NAME_WORD = re.compile(r"\w+")
+
+
+class Words:
+    """What a stretch of executable code names: every word an id could be and every identifier, so asking whether it names something is one lookup.
+    ``text`` gives the tokens themselves, for the rare name that is no single word."""
+
+    def __init__(self, ids: Set[str], names: Set[str], text: Callable[[], str]):
+        self.ids, self.names, self.text = ids, names, text
+
+    def name_id(self, solution_id: str) -> bool:
+        """Whether ``id_pattern(solution_id)`` matches."""
+        return solution_id in self.ids if ID_WORD.fullmatch(solution_id) else id_pattern(solution_id).search(self.text()) is not None
+
+    def name_any(self, names: Sequence[str]) -> bool:
+        """Whether one of the names stands in the code as a whole word."""
+        plain = [name for name in names if NAME_WORD.fullmatch(name)]
+        others = [name for name in names if not NAME_WORD.fullmatch(name)]
+        return not self.names.isdisjoint(plain) or (bool(others) and re.search(r"\b(?:" + "|".join(re.escape(name) for name in others) + r")\b", self.text()) is not None)
+
+
+def words_of(tokens: List[str]) -> Dict[str, List[str]]:
+    return {"ids": sorted({word for token in tokens for word in ID_WORD.findall(token)}), "names": sorted({word for token in tokens for word in NAME_WORD.findall(token)})}
+
+
+def annotation_parts(arg: ast.arg) -> List[str]:
+    """The dotted parts of a parameter's annotation, a quoted one read as its text; none when it has none."""
+    return [] if arg.annotation is None else ast.unparse(arg.annotation).replace("'", "").replace('"', "").split(".")
+
+
+def stretch_facts(text: str, tree, tops: Optional[List[ast.AST]], package: List[str]) -> Dict[str, Any]:
+    """What the evidence asks of a module (``tops`` None) or of some of its classes: the words, the modules imported, the names taken from each, and the
+    annotations of the constructors' parameters."""
+    out: Dict[str, Any] = {**words_of(executable_tokens(text, tree, tops)), "imports": [], "taken": {}, "needs": []}
+    if tree is None:
+        return out
+    found: Set[str] = set()
+    taken: Dict[str, Set[str]] = defaultdict(set)
+    for node in walk_tops(tops if tops is not None else [tree]):
+        found.update(statement_modules(node, package))
+        if isinstance(node, ast.ImportFrom):
+            taken[import_base(package, node.level, node.module)].update(a.name for a in node.names)
+        elif isinstance(node, ast.FunctionDef) and node.name == "__init__":
+            out["needs"] += [parts for arg in node.args.args + node.args.kwonlyargs if (parts := annotation_parts(arg))]
+    return {**out, "imports": sorted(found), "taken": {base: sorted(names) for base, names in sorted(taken.items())}}
+
+
+def module_facts(path: Path, dotted: str) -> Dict[str, Any]:
+    """Everything the evidence asks of one module, worked out once per content: the whole of it (``module``), each solution's own classes (``regions``), and
+    what its text declares."""
+    package = dotted.split(".") if path.name == "__init__.py" else dotted.split(".")[:-1]
+
+    def work_out() -> Dict[str, Any]:
+        text = path.read_text(encoding="utf-8", errors="replace")
+        tree = tree_of(path)
+        classes: Dict[str, list] = defaultdict(list)
+        for node in (tree.body if tree is not None else []):
+            if owner := declared_owner(node):
+                classes[owner].append(node)
+        return {"parses": tree is not None, "module": stretch_facts(text, tree, None, package),
+                "regions": {sid: {**stretch_facts(text, tree, tops, package), "classes": [getattr(node, "name", "") for node in tops]} for sid, tops in classes.items()},
+                "implements": sorted(set(re.findall(r"@implementation\(\s*[\"']([\w.-]+)[\"']", text))), "declares": sorted(set(re.findall(r"@solution\(\s*[\"']([\w.-]+)[\"']", text))),
+                "assembles": "Assembler(" in text or "assemble_defaults(" in text}
+    return kept_facts.of_file("code evidence", path, work_out, SOURCES, package)
+
+
+def code_names(config, rel: str, solution_id: str, interface: str) -> bool:
+    """Whether the executable code of a Python file of the project names the solution by its id or its interface; no for a file that does not parse."""
+    path = config.root / rel
+    package = config.root / (config.package_dir or config.package or "")
+    facts = module_facts(path, dotted_name(config.package, package, path) if config.package and path.is_relative_to(package) else path.stem)
+    found = facts["module"]
+    words = Words(set(found["ids"]), set(found["names"]), lambda: "\n".join(executable_tokens(path.read_text(encoding="utf-8", errors="replace"), tree_of(path))))
+    return facts["parses"] and (words.name_id(solution_id) or bool(interface) and words.name_any([interface]))
+
+
+SOURCES = [__file__, *(sys.modules[one.__module__].__file__ or "" for one in (id_pattern, import_base, decorator_calls))]   # the code these facts are worked out by
+
+
 def document_targets(text: str) -> List[str]:
     """The relative targets a markdown document links to or includes: inline and reference links, images, and include directives
     (``{{#include path}}``, ``{% include path %}``, ``!include path``). Fenced code, inline code and HTML comments are not links
@@ -122,44 +196,38 @@ class Code:
         self.root = cfg.root
         self.by_path: Optional[Dict[Path, str]] = None   # module by resolved file path, built when first asked (``module_of``)
         self.read_package(cfg)
-        self.imports: Dict[str, Set[str]] = {m: self.imports_of(m) for m in self.files}
-        self.index_regions()
+        self.imports: Dict[str, Set[str]] = {m: self.inside(facts["module"]) for m, facts in self.facts.items()}
         self.map_modules(solutions, implementations)
-        self.shared = {m for m in self.files if sum(1 for sid in self.modules if m in self.modules[sid]) > 1}
-        self.read_regions()
+        self.shared = {m for m, n in Counter(m for modules in self.modules.values() for m in modules).items() if n > 1 and m in self.files}
         self.owned = self.ownership(cfg, components)
         self.documents = self.document_files(cfg)
         self.document_owners = self.document_ownership(cfg, components, selected)
         self.links: Dict[str, Set[str]] = {d: self.links_of(d) for d in self.document_owners}
         self.read_declarations(solutions, selected)
+        self.words: Dict[Tuple[str, Tuple[str, ...]], Words] = {}   # what one user's code names over a set of modules (see ``names_interface``)
+        self.held: Dict[str, Dict[str, Set[str]]] = {}   # the maps of owners turned round (see ``inverted``)
+        self.importers: Dict[frozenset, Set[str]] = {}   # the modules that import one of a set of modules (see ``bridged_by_third``)
 
     def read_declarations(self, solutions: Dict[str, Dict[str, str]], selected: Dict[str, Dict[str, str]]) -> None:
         """What the solutions and selected implementations declare: selected modules, interface names, @solution ids, assemblers."""
         self.selected_module = {sid: self.module_of(artifacts.code_of(r)) for sid, r in selected.items() if r}
         self.interface: Dict[str, List[str]] = {sid: ids(r.get("interface_name") or "") for sid, r in solutions.items()}   # every name of the cell, never the cell as one string
-        self.declared = {sid for text in self.source.values() for sid in re.findall(r"@solution\(\s*[\"']([\w.-]+)[\"']", text)}
-        self.assemblers = {m for m, text in self.source.items() if "Assembler(" in text or "assemble_defaults(" in text}
+        self.declared = {sid for facts in self.facts.values() for sid in facts["declares"]}
+        self.assemblers = {m for m, facts in self.facts.items() if facts["assembles"]}
 
     def read_package(self, cfg) -> None:
-        """Find the package's modules and read their source, syntax trees and executable tokens."""
+        """Find the package's modules and what each one's source says (``module_facts``)."""
         pkg_dir = cfg.root / (cfg.package_dir or cfg.package or "")
         self.files: Dict[str, Path] = {}
         if cfg.package and pkg_dir.is_dir():
             for f in pkg_dir.rglob("*.py"):
                 if "__pycache__" not in f.parts:
                     self.files[dotted_name(cfg.package, pkg_dir, f)] = f
-        self.source = {m: f.read_text(encoding="utf-8", errors="replace") for m, f in self.files.items()}
-        self.trees = {m: tree_of(self.files[m]) for m in self.source}
-        self.tokens = {m: executable_tokens(text, self.trees[m]) for m, text in self.source.items()}
+        self.facts: Dict[str, Dict[str, Any]] = {m: module_facts(f, m) for m, f in self.files.items()}
 
-    def index_regions(self) -> None:
-        """Index the classes each module declares for a solution: (module, solution id) to the class nodes."""
-        self.region_nodes: Dict[Tuple[str, str], list] = defaultdict(list)    # (module, solution id) -> the classes it declares there
-        for m, tree in self.trees.items():
-            for node in (tree.body if tree is not None else []):
-                owner = declared_owner(node)
-                if owner:
-                    self.region_nodes[(m, owner)].append(node)
+    def inside(self, stretch: Dict[str, Any]) -> Set[str]:
+        """The modules of the package a stretch of code imports."""
+        return {m for m in stretch["imports"] if m in self.files}
 
     def map_modules(self, solutions, implementations) -> None:
         """Map each solution to the modules its implementation specifications and ``@implementation`` declarations name."""
@@ -168,20 +236,10 @@ class Code:
             module = self.module_of(artifacts.code_of(row))
             if module and row.get("solution_id"):   # a row of a file with no solution_id column names no solution to map
                 self.modules[row["solution_id"]].add(module)
-        for m, text in self.source.items():
-            for sid in re.findall(r"@implementation\(\s*[\"']([\w.-]+)[\"']", text):
+        for m, facts in self.facts.items():
+            for sid in facts["implements"]:
                 if sid in solutions:
                     self.modules[sid].add(m)
-
-    def read_regions(self) -> None:
-        """Tokens and imports of each solution's own classes, in the modules several solutions share."""
-        self.region_tokens: Dict[Tuple[str, str], List[str]] = {}
-        self.joined: Dict[Tuple[str, Tuple[str, ...]], str] = {}   # one user's executable tokens over a set of modules, newline-joined (see ``names_interface``)
-        self.region_imports: Dict[Tuple[str, str], Set[str]] = {}
-        for (m, sid), nodes in self.region_nodes.items():
-            if m in self.shared:
-                self.region_tokens[(m, sid)] = executable_tokens(self.source[m], self.trees[m], nodes)
-                self.region_imports[(m, sid)] = self.imports_of(m, nodes)
 
     def ownership(self, cfg, components) -> Dict[str, Set[str]]:
         """{module: solutions its components.csv rows list}, by the same path globs the structure check uses. The package's own
@@ -238,18 +296,29 @@ class Code:
         return out
 
     def documents_of(self, solution: str) -> Set[str]:
-        return {d for d, owners in self.document_owners.items() if solution in owners}
+        return self.inverted("documents", self.document_owners).get(solution, set())
+
+    def inverted(self, name: str, owners_of: Dict[str, Set[str]]) -> Dict[str, Set[str]]:
+        """``{solution: what it owns}`` of a map of what each file's owners are, turned round once."""
+        if name not in self.held:
+            self.held[name] = {}
+            for one, owners in owners_of.items():
+                for solution in owners:
+                    self.held[name].setdefault(solution, set()).add(one)
+        return self.held[name]
 
     def linked(self, user: str, used: str) -> bool:
         """A document that only ``user`` owns links to or includes a document that only ``used`` owns. Both ends must be one
         solution's alone: a document several solutions own (a whole ``docs/**`` folder, say) does not say which of them a link
         means, so it is no evidence on either side."""
         mine = {d for d in self.documents_of(user) if self.document_owners[d] == {user}}
+        if not mine:
+            return False
         theirs = {d for d in self.documents_of(used) if self.document_owners[d] == {used}}
         return any(self.links[d] & theirs for d in mine)
 
     def owned_by(self, solution: str) -> Set[str]:
-        return {m for m, owners in self.owned.items() if solution in owners}
+        return self.inverted("modules", self.owned).get(solution, set())
 
     def module_of(self, filepath: str) -> str:
         filepath = (filepath or "").strip().split("::")[0]
@@ -262,33 +331,20 @@ class Code:
         full = (self.root / filepath).resolve()
         return self.by_path.get(full, "")
 
-    def own_tokens(self, solution: str, module: str) -> List[str]:
-        """The executable tokens of ``solution`` in ``module``: the whole module, or, in a module several solutions share, only
-        the classes that solution declares there (a module shared by solutions with no class of this one is scored whole)."""
-        return self.region_tokens.get((module, solution), self.tokens[module])
+    def own_code(self, solution: str, module: str) -> Dict[str, Any]:
+        """What the code of ``solution`` in ``module`` says: the whole module, or, in a module several solutions share, only the classes that solution
+        declares there (a module shared by solutions with no class of this one is scored whole)."""
+        facts = self.facts[module]
+        return facts["regions"].get(solution, facts["module"]) if module in self.shared else facts["module"]
 
     def own_imports(self, solution: str, module: str) -> Set[str]:
-        return self.region_imports.get((module, solution), self.imports[module])
-
-    def imports_of(self, module: str, nodes=None) -> Set[str]:
-        tree = self.trees.get(module)
-        if tree is None:
-            return set()
-        out: Set[str] = set()
-        package = module.split(".") if self.files[module].name == "__init__.py" else module.split(".")[:-1]
-        for node in walk_tops(nodes if nodes is not None else [tree]):
-            out.update(statement_modules(node, package))
-        return {m for m in out if m in self.files}
+        found = self.own_code(solution, module)
+        return self.imports[module] if found is self.facts[module]["module"] else self.inside(found)
 
     def typed_need(self, user: str, used: str) -> bool:
         """The user's selected implementation module has a constructor parameter annotated with the used's interface class."""
         names, module = self.interface.get(used, []), self.selected_module.get(user, "")
-        tree = self.trees.get(module) if module else None
-        if not names or tree is None:
-            return False
-        own = self.region_nodes.get((module, user)) if module in self.shared else None
-        inits = (n for n in walk_tops(own or [tree]) if isinstance(n, ast.FunctionDef) and n.name == "__init__")
-        return any(annotated_with(arg, names) for node in inits for arg in node.args.args + node.args.kwonlyargs)
+        return bool(names and module) and any(set(names) & set(parts) for parts in self.own_code(user, module)["needs"])
 
     def imported_by(self, user: str, module: str, used: str, used_modules: Set[str]) -> bool:
         """``user``'s part of ``module`` imports a module of ``used``. A module the used shares with other solutions counts only when
@@ -296,33 +352,27 @@ class Code:
         for target in self.own_imports(user, module) & used_modules:
             if target not in self.shared:
                 return True
-            wanted = set(self.interface.get(used, [])) | {getattr(n, "name", "") for n in self.region_nodes.get((target, used), [])}
-            if self.names_imported(user, module, target) & (wanted - {""}):
+            wanted = set(self.interface.get(used, [])) | set(self.facts[target]["regions"].get(used, {}).get("classes", []))
+            if set(self.own_code(user, module)["taken"].get(target, [])) & (wanted - {""}):
                 return True
         return False
 
-    def names_imported(self, user: str, module: str, target: str) -> Set[str]:
-        """The names ``user``'s part of ``module`` imports from ``target``."""
-        tree = self.trees.get(module)
-        nodes = self.region_nodes.get((module, user)) if module in self.shared else None
-        out: Set[str] = set()
-        package = module.split(".") if self.files[module].name == "__init__.py" else module.split(".")[:-1]
-        for node in walk_tops([top for top in (nodes or [tree]) if top is not None]):
-            if isinstance(node, ast.ImportFrom) and import_base(package, node.level, node.module) == target:
-                out.update(a.name for a in node.names)
-        return out
-
     def names_interface(self, user: str, used: str, modules: Set[str]) -> bool:
-        """Executable code of a module of the user names the used's id or its interface class. The user's tokens are searched as one
-        newline-joined text (a name holds no newline, so a match never spans two tokens and the lookarounds see a newline as they see
-        a token's end), once per user and module set instead of once per token."""
+        """Executable code of a module of the user names the used's id or its interface class. The words of the user's code are gathered once per set of modules."""
         key = (user, tuple(sorted(modules)))
-        if key not in self.joined:
-            self.joined[key] = "\n".join(token for m in key[1] for token in self.own_tokens(user, m))
-        text = self.joined[key]
-        names = self.interface.get(used, [])
-        return (id_pattern(used).search(text) is not None
-                or (bool(names) and re.search(r"\b(?:" + "|".join(re.escape(name) for name in names) + r")\b", text) is not None))
+        if key not in self.words:
+            parts = [self.own_code(user, m) for m in key[1]]
+            self.words[key] = Words({word for part in parts for word in part["ids"]}, {word for part in parts for word in part["names"]}, lambda: self.text_of(*key))
+        return self.words[key].name_id(used) or self.words[key].name_any(self.interface.get(used, []))
+
+    def text_of(self, user: str, modules: Tuple[str, ...]) -> str:
+        """The executable tokens of the user's code in the modules, one a line (a name holds no newline, so a match never spans two tokens)."""
+        out: List[str] = []
+        for m in modules:
+            tree = tree_of(self.files[m])
+            tops = [node for node in tree.body if declared_owner(node) == user] if tree is not None and m in self.shared else []
+            out += executable_tokens(self.files[m].read_text(encoding="utf-8", errors="replace"), tree, tops or None)
+        return "\n".join(out)
 
     def weak_evidence(self, user: str, used: str, mu: Set[str], mc: Set[str]) -> str:
         """The weak evidence (W1 to W3) that ``user`` uses ``used``, or ''."""
@@ -332,9 +382,15 @@ class Code:
             return "W2"
         return "W3" if self.bridged_by_third(mu, mc) else ""
 
+    def importers_of(self, modules: Set[str]) -> Set[str]:
+        key = frozenset(modules)
+        if key not in self.importers:
+            self.importers[key] = {m for m, imported in self.imports.items() if imported & key}
+        return self.importers[key]
+
     def bridged_by_third(self, mu: Set[str], mc: Set[str]) -> bool:
         """Whether a module outside both sets imports from each of them."""
-        return any(w not in mu and w not in mc and imported & mu and imported & mc for w, imported in self.imports.items())
+        return bool((self.importers_of(mu) & self.importers_of(mc)) - mu - mc)
 
     def evidence(self, user: str, used: str) -> str:
         """The strongest evidence that ``user`` uses ``used`` (E1 to E5, then W1, W2, W3), '' for none, 'n/a' when either end
@@ -364,9 +420,12 @@ class Code:
         says whose a module is; a module owned by several solutions, a chain through someone else's module and the package
         ``__init__`` are not evidence, because there the import does not say which solution is meant."""
         mine = self.owned_by(user)
+        between = [x for x in self.own_imports(user, module) & mine if x != module and self.imports.get(x)]
+        if not between:
+            return False
         theirs = {m for m in self.owned_by(used) if self.owned[m] == {used}} | {m for m in used_modules if m not in self.shared}
-        theirs -= self.owned_by(user)
-        return any(self.imports.get(x, set()) & theirs for x in self.own_imports(user, module) if x in mine and x != module)
+        theirs -= mine
+        return any(self.imports[x] & theirs for x in between)
 
     def import_edges(self, among: Set[str]) -> Set[Tuple[str, str]]:
         return {(a, b) for a in among for b in among

@@ -125,6 +125,12 @@ def run_why(config, args: argparse.Namespace) -> int:
 
 
 def run_affects(config, args: argparse.Namespace) -> int:
+    if args.tests:
+        from esoi.structure.intent_registry.review_the_impact_of_a_change import tests_reached
+        return tests_reached.run_cli(config, args.id, args.since)
+    if not args.id:
+        print("esoi: name the specification that changed, `esoi affects ID`, or ask for the test files that changed code can reach, `esoi affects --tests`", file=sys.stderr)
+        return 2
     from esoi.structure.intent_registry.review_the_impact_of_a_change import trace
     from esoi.structure.intent_registry import intents
     with intents.session():   # the specification folders are found once: every review written below would otherwise search the tree again
@@ -861,8 +867,10 @@ components | | change one field of a component's row in components.csv (a dry ru
 why | | why a specification is as it is: the trace up through its problems, ideals, parents, metric, the solution it specializes and the selected implementation, with the knowledge recorded at each step, to where it rests on nothing above
     id | |
     --json | action=store_true | as data
-affects | | what must be looked at when a specification changes: the dependents, nearest first, each with the command that reviews it (a dry run; --apply --why records a review on each)
-    id | |
+affects | | what must be looked at when a specification changes: the dependents, nearest first, each with the command that reviews it (a dry run; --apply --why records a review on each); with --tests, the test files that changed code can reach
+    id | nargs=? default= | the specification that changed (with --tests: one changed file, instead of all that git finds changed)
+    --tests | action=store_true | print the test files that the changed files can reach, one per line, for `esoi affects --tests | xargs -r python -m pytest`
+    --since | default=HEAD | with --tests: changed since this commit (default: what is not committed yet)
     --why | default= | why it changed (recorded on each dependent)
     --by | choices=person,ai default=person-or-ai | who records it (left out: ai when an AI agent runs the command, else person)
     --apply | action=store_true | record it

@@ -10,7 +10,7 @@ from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.intents import Intent
 from esoi.structure.intent_registry.registry import Registry
 from esoi.structure.intent_registry.interface import CAP, implemented_by
-from esoi.structure.intent_registry.tables import read_csv
+from esoi.structure.intent_registry.tables import once_per_snapshot, read_csv
 from esoi.understanding.readable_specs.readme_view import ARM_NOTE, FILE, FOLDER_NOTE, SPEC_FILES, SPECS_LINE, View, entry_call, first_sentence, impl_label, leader, link, list_item, metric_names, mine, named, one_line
 
 def ids_in(folder: Path, name: str, key: str) -> List[str]:
@@ -36,7 +36,8 @@ def implemented_line(registry: Registry, view: View, folder: Path, solution_id: 
     if not files:
         return []
     root = view.config.root
-    files = sorted(files, key=lambda f: folder.resolve() not in (root / f).resolve().parents)
+    here = folder.resolve()
+    files = sorted(files, key=lambda f: here not in once_per_snapshot(("folders above", str(root), f), lambda f=f: frozenset((root / f).resolve().parents)))
     shown = [f"[`{f}`]({link(folder, root / f)})" for f in files[:CAP]]
     rest = len(files) - len(shown)
     return ["- Implemented by: " + ", ".join(shown) + (f" and {rest} more" if rest > 0 else "")]

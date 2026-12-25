@@ -25,7 +25,7 @@ from typing import Dict, List, Optional, Set, Tuple
 from esoi.structure.intent_registry import artifacts
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.intents import SPEC_FILES
-from esoi.structure.intent_registry.tables import glob_re, ids, read_csv, repo_files
+from esoi.structure.intent_registry.tables import ids, matching_files, once_per_snapshot, read_csv, repo_files
 
 REFERENCE_SUFFIXES = {".csv", ".tsv", ".md", ".txt"}
 PATH_COLUMNS = ("artifacts", "filepath", "path", "paths", "file", "files")
@@ -94,10 +94,10 @@ def unresolved(config: Config, form: Form) -> List[str]:
 def component_files(config: Config, registry, solution_id: str, files: Optional[List[str]] = None) -> List[str]:
     """The files the ownership map assigns to a solution: those matched by the ``path`` globs of every component that names it."""
     files = repo_files(config.root) if files is None else files
-    patterns = [glob_re(p.strip()) for c in registry.components if solution_id in ids(c.get("solutions", ""))
+    patterns = [p.strip() for c in registry.components if solution_id in ids(c.get("solutions", ""))
                 for p in c.get("path", "").split(";") if p.strip()]
     generated = {"README.md", "SPECS.md", "diagram.md", "intent.csv", *SPEC_FILES}   # what the library writes or reads as specifications is not an implementation
-    return sorted(f for f in files if f.rsplit("/", 1)[-1] not in generated and any(p.match(f) for p in patterns))
+    return sorted({f for p in patterns for f in matching_files(files, p) if f.rsplit("/", 1)[-1] not in generated})
 
 
 def refs_of(row: Dict[str, str]) -> List[str]:
@@ -122,7 +122,7 @@ def implemented_by(config: Config, registry, solution_id: str, declared=None, fi
         if sid == solution_id:
             found.add(decl.file)
     found.update(component_files(config, registry, solution_id, files))
-    return sorted(f for f in found if (config.root / f).is_file())
+    return sorted(f for f in found if once_per_snapshot(("is file", f"{config.root}/{f}"), (config.root / f).is_file))
 
 
 def problems(config: Config, registry, declared=None) -> List[Tuple[str, str]]:

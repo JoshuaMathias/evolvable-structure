@@ -184,8 +184,14 @@ def every_spec(config, loaded) -> List[Tuple[str, Dict[str, str]]]:
 
 def any_spec(config, loaded, arm: str) -> Tuple[str, Optional[Dict[str, str]]]:
     """``(entity, row)`` with the id ``arm``, or ``("", None)``."""
-    keys = dict(ENTITY_KEYS)
-    return next(((entity, row) for entity, row in every_spec(config, loaded) if (row.get(keys[entity]) or "").strip() == arm), ("", None))
+    from esoi.structure.intent_registry.tables import once_per_snapshot
+
+    def by_id() -> Tuple[Dict[str, Tuple[str, Dict[str, str]]], object]:
+        keys, found = dict(ENTITY_KEYS), {}
+        for entity, row in every_spec(config, loaded):
+            found.setdefault((row.get(keys[entity]) or "").strip(), (entity, row))
+        return found, loaded   # held with its registry, whose identity is the key
+    return once_per_snapshot(("specifications by id", str(config.root), id(loaded)), by_id)[0].get(arm, ("", None))
 
 
 def rated_spec(loaded, metric: Dict[str, str], arm: str, config=None) -> Optional[Dict[str, str]]:
