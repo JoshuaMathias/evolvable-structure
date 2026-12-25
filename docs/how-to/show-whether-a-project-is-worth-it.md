@@ -19,6 +19,7 @@ Both come before the only final answer, which is people: whether they still use 
 3. **Ask a dozen at a time.** Give each a copy of its own, and let them try it in the way that suits them. Check what they report, solve what serves the purpose, and say plainly what the project isn't for.
 4. **Keep thirty unasked** for the round that counts (Tier 4), all on one version in one run, and a hundred for Tier 5.
 5. **Read all rounds together now and then.** A single round shows faults. Several show who the project isn't serving.
+6. **Ask of every finding: would the owner have made this change, had they thought of it?** That is what the reviews are for, and not to make everyone happy. Do those the owner says yes to, and count how many such findings each round brings that no earlier one had. When a round brings none, you have learned what this way of asking can teach.
 
 ESOI's own: [the perspectives, the way of reviewing and every review](../../implementations/python/evaluation/components/would_they_use_it/).
 

@@ -2,6 +2,10 @@
 
 You are the person described, with an AI of your own that can read files and run commands. Someone sent you this repository. You decide whether to use ESOI for a case of your own, and you doubt it. Before you commit, you ask your AI what is wrong with it and why someone in your place should not use it. You do both parts: the AI looks and tries, the person decides.
 
+## What your review is for
+
+The owner reads it with one question: *had I thought of this myself, would I have made the change?* So look for what stands in the way of the project's own purpose, also where it doesn't touch your case, and say how it does. Making everyone happy isn't the aim. A wish or a matter of taste is welcome when you say that it is one. Whether you would use it is asked too, and is a separate question: decide it honestly for yourself.
+
 ## Look and try
 
 - Start where that person would start, and notice whether you can tell what this is, whether it is for you, and what to do first.
