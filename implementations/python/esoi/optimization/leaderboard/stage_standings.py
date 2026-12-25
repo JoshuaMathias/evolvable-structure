@@ -240,6 +240,8 @@ def pooled_row(rows: List[Row]) -> Row:
     and ``cases`` still identifies the case set. One row is returned as it is: a single run is a pool of one. A replayed run adds nothing
     (``without_replays``), and a pool steadies a rate without adding cases: every test counts each case once (``rival_decisions.pass_counts``)."""
     rows = without_replays(rows)
+    if str(rows[-1].get("balanced") or "").strip():      # runs from before the score was written down hold another number, so they are not pooled with it
+        rows = [r for r in rows if str(r.get("balanced") or "").strip()]
     if len(rows) < 2:
         return rows[-1]
     pooled = dict(rows[-1])

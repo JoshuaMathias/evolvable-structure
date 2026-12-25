@@ -144,16 +144,16 @@ def score_summary(run: Run, summary: Dict[str, Any], parts: list, rows: list) ->
     """Add the balanced score (blended with the foundation's parts when there are any); returns the run's totals."""
     config, component, builds = run.config, run.component, run.builds
     cost = run_cost(config, summary, summary["model"])
-    if parts:
-        summary.update(foundation_parts.blend(summary, cost, parts, builds, config.balance.get(component)))
-        return Totals(summary["passed"], summary["cases"], run_cost(config, summary, summary["model"]))
     credit = balance.graded_credit(rows)
+    if parts:
+        summary.update(foundation_parts.blend(summary, cost, parts, builds, config.balance.get(component), credit))
+        return Totals(summary["passed"], summary["cases"], run_cost(config, summary, summary["model"]))
     summary.update(balance.balanced(summary["passed"] if credit is None else credit, len(rows), cost, summary["seconds"],
                                     config.balance.get(component)))
     return Totals(summary["passed"], len(rows), cost)
 
 
-def say_totals(run: Run, summary: Dict[str, Any], totals: Totals, parts: list) -> None:
+def say_totals(run: Run, summary: Dict[str, Any], totals: Totals, parts: list, rows: list) -> None:
     """Print the run's headline line and the notes that explain how to read it."""
     say, component, (passed, total, cost) = run.say, run.component, totals
     say(f"\nComponent {component} / {run.args.impl}: {passed}/{total} passed (dev {summary['dev']}, held-out "
@@ -171,8 +171,12 @@ def say_totals(run: Run, summary: Dict[str, Any], totals: Totals, parts: list) -
     elif missing := gate_cases.not_run(summary):
         say(f"Note: only {missing[0]} of {missing[1]} gate cases were run, so the gates are not shown to hold; an arm is promoted only on a run of every gate case")
     if "balanced" in summary:
-        say(f"Balanced score {summary['balanced']} = accuracy {summary['accuracy']}, ${summary['cost_per_case']}/case, "
+        priced = f"${summary['cost_per_case']}/case" if summary["cost_per_case"] != "" else "cost unknown"
+        say(f"Balanced score {summary['balanced']} = accuracy {summary['accuracy']}, {priced}, "
             f"{summary['seconds_per_case']}s/case (weights and budgets: [balance.{component}] in the configuration)")
+    elif (found := balance.grades(rows)) and component not in run.config.balance and any(g != bool(r["ok"]) for g, r in zip(found, rows)):
+        say(f"Note: each case has a score of its own, {sum(found) / len(found):.4g} on average, and only pass or fail decides yet. To decide by the scores, write in esoi.toml, then run each implementation again:")
+        say(balance.by_score(component))
 
 
 def add_component_headline(summary: Dict[str, Any], score: Any, rows: list, component: str, say: Callable[[str], None]) -> None:
@@ -363,7 +367,7 @@ def run_component(component: str, scorer: Callable, argv: List[str], config: Con
     log.end("done" if not stopped else stopped.replace("stopped at", "stopped: at"))
     summary = build_summary(run, rows, reused, own_at, started, meter)
     totals = score_summary(run, summary, parts, rows)
-    say_totals(run, summary, totals, parts)
+    say_totals(run, summary, totals, parts, rows)
     add_component_headline(summary, score, rows, component, say)
     notes += tell_raised(run, summary, rows, stopped)
     if args.record:

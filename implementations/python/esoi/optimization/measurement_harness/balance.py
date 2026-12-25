@@ -36,57 +36,68 @@ def weights_of(table: Optional[Mapping[str, Any]]) -> Dict[str, float]:
         raise ValueError("balance has no weights: none are assumed. Decide them with the solution weighing-metric-parts (esoi.run('weighing-metric-parts', "
                          "parts=['accuracy', 'cost', 'time'], evidence=...): stated priorities, ideal derived or outcome fitted) and write the result, with its "
                          "source, into the table")
-    weights = {k: float(v) for k, v in stated.items()}
+    weights = {**dict.fromkeys(PARTS, 0.0), **{k: float(v) for k, v in stated.items()}}      # a part that isn't named counts nothing
     if set(weights) != set(PARTS) or abs(sum(weights.values()) - 1.0) > 1e-6:
-        raise ValueError(f"balance weights need accuracy, cost and time summing to 1, got {weights}")
+        raise ValueError(f"balance weights need accuracy, cost and time summing to 1 (a part left out counts nothing), got {weights}")
     return weights
 
 
 def settings(table: Optional[Mapping[str, Any]]) -> Optional[Dict[str, Any]]:
     """The validated ``[balance.<component>]`` table, or None when there is none. Raises ValueError for a table with no weights (none are assumed; see
-    ``weights_of``), weights that do not sum to 1, or a budget that is not positive. ``source`` is how the weights were decided, when the table records it."""
+    ``weights_of``), weights that do not sum to 1, or no budget above zero for cost or time that counts. ``source`` is how the weights were decided, when the table records it."""
     if not table:
         return None
     weights = weights_of(table)
     cost_budget = float(table.get("cost_per_case_usd", 0))
     seconds_budget = float(table.get("seconds_per_case", 0))
-    if cost_budget <= 0 or seconds_budget <= 0:
-        raise ValueError("balance needs cost_per_case_usd and seconds_per_case budgets above zero")
-    return {"weights": weights, "cost_per_case_usd": cost_budget, "seconds_per_case": seconds_budget, "source": str(table.get("source", ""))}
+    if (weights["cost"] and cost_budget <= 0) or (weights["time"] and seconds_budget <= 0):
+        raise ValueError("balance needs cost_per_case_usd and seconds_per_case budgets above zero for the parts that count")
+    return {"weights": weights, "cost_per_case_usd": cost_budget or 1.0, "seconds_per_case": seconds_budget or 1.0, "source": str(table.get("source", ""))}
 
 
 def balanced(passed: int, cases: int, cost_usd: Any, seconds: float, table: Optional[Mapping[str, Any]]) -> Dict[str, Any]:
     """``{accuracy, cost_per_case, seconds_per_case, balanced}`` for one run, or ``{}`` when the component sets no balance
-    or the cost is unknown (a score never treats an unknown price as free)."""
+    or a cost that counts is unknown (a score never treats an unknown price as free)."""
     cfg = settings(table)
-    if cfg is None or cases <= 0 or cost_usd == "" or cost_usd is None:
+    unknown = cost_usd == "" or cost_usd is None
+    if cfg is None or cases <= 0 or (unknown and cfg["weights"]["cost"]):
         return {}
     accuracy = passed / cases
-    per_cost, per_time = float(cost_usd) / cases, float(seconds) / cases
+    per_cost, per_time = 0.0 if unknown else float(cost_usd) / cases, float(seconds) / cases
     w = cfg["weights"]
     score = (w["accuracy"] * accuracy + w["cost"] * clamp(1 - per_cost / cfg["cost_per_case_usd"])
              + w["time"] * clamp(1 - per_time / cfg["seconds_per_case"]))
-    return {"accuracy": round(accuracy, 4), "cost_per_case": round(per_cost, 6), "seconds_per_case": round(per_time, 2),
+    return {"accuracy": round(accuracy, 4), "cost_per_case": "" if unknown else round(per_cost, 6), "seconds_per_case": round(per_time, 2),
             "balanced": round(score, 4)}
 
 
-def graded_credit(rows: Sequence[Mapping[str, Any]]) -> Optional[float]:
-    """The accuracy credit of a run whose scorer grades every case (a ``score`` between 0 and 1 on each row, such as an F-score of a
-    multi-label case): the sum of the scores, so ``balanced`` takes the mean score as its accuracy. ``None`` when any row has no
-    score, and the accuracy is then the share of cases passed."""
+def by_score(component: str) -> str:
+    """The lines for the configuration that make the graded score of each case decide, and nothing else."""
+    return f"  [balance.{component}]\n  weights = {{ accuracy = 1 }}"
+
+
+def grades(rows: Sequence[Mapping[str, Any]]) -> Optional[List[float]]:
+    """The graded ``score`` of each case, between 0 and 1, or ``None`` unless the scorer grades every one."""
     found = [row.get("score") for row in rows]
     if not found or any(not isinstance(v, (int, float)) or isinstance(v, bool) or not 0 <= v <= 1 for v in found):
         return None
-    return float(sum(found))
+    return [float(v) for v in found]
 
 
-def case_scores(oks: Sequence[bool], costs: Sequence[float], seconds: Sequence[float], table: Optional[Mapping[str, Any]]) -> List[float]:
-    """The balanced score of each case on its own (accuracy 0 or 1, that case's share of the cost and its own seconds, against the
+def graded_credit(rows: Sequence[Mapping[str, Any]]) -> Optional[float]:
+    """The accuracy credit of a run whose scorer grades every case (such as an F-score of a multi-label case): the sum of the scores, so ``balanced`` takes the mean score as its accuracy.
+    ``None`` when any row has no score, and the accuracy is then the share of cases passed."""
+    found = grades(rows)
+    return None if found is None else float(sum(found))
+
+
+def case_scores(accuracies: Sequence[float], costs: Sequence[float], seconds: Sequence[float], table: Optional[Mapping[str, Any]]) -> List[float]:
+    """The balanced score of each case on its own (its graded score, or 1 when it passed and 0 when not; that case's share of the cost and its own seconds, against the
     same budgets and weights as ``balanced``), or ``[]`` when the component sets no balance. These are the per-case numbers the
     leaderboard's exact sign test compares when a solution's authoritative metric is the balanced score."""
     cfg = settings(table)
     if cfg is None:
         return []
     w = cfg["weights"]
-    return [round(w["accuracy"] * (1.0 if ok else 0.0) + w["cost"] * clamp(1 - cost / cfg["cost_per_case_usd"])
-                  + w["time"] * clamp(1 - sec / cfg["seconds_per_case"]), 6) for ok, cost, sec in zip(oks, costs, seconds)]
+    return [round(w["accuracy"] * float(accuracy) + w["cost"] * clamp(1 - cost / cfg["cost_per_case_usd"])
+                  + w["time"] * clamp(1 - sec / cfg["seconds_per_case"]), 6) for accuracy, cost, sec in zip(accuracies, costs, seconds)]
