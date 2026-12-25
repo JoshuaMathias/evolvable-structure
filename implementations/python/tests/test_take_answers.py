@@ -152,6 +152,19 @@ def test_the_next_question_of_an_intent_is_another_act_and_what_is_answered_is_n
     assert [a["id"] for a in json.loads(say("pending", "--json", "--person", "pat")[1])] == [second["act_id"]]
 
 
+def test_the_way_and_how_to_tell_are_changed_by_their_numbers(say):
+    say("next", "--prompt", SAID)
+    say("answer", given={"answers": FIRST})
+    ident = "asleep-by-11-on-work-nights"
+    held = say.held(True)
+    way, tells = held[(ident, "Implementation", "Description", "")]["number"], held[(ident, "Solution", "Measures of Success", "")]["number"]
+    code, shown = say("answer", given={"said": "by the door, and nights I cook", "answers": [{"about": way, "answer": "Leave the phone by the door", "origin": "stated", "words": "by the door"},
+                                                                                    {"about": tells, "answer": "Nights I cook", "origin": "stated", "words": "nights I cook"}]})
+    assert code == 0, shown
+    now = say.held()
+    assert now[(ident, "Implementation", "Description", "")]["value"] == "Leave the phone by the door" and now[(ident, "Solution", "Measures of Success", "")]["value"] == "Nights I cook"
+
+
 def test_a_required_operator_is_waited_for_and_an_automation_is_run(say):
     say("next", "--prompt", SAID)
     for who, expected in (("Ana (human, required)", "Only they can do it, so wait for them"), ("phone (automation)", "nobody needs to be asked")):

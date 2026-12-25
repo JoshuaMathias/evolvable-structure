@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `esoi answer` takes a new wording of a way to do a line, or of how to tell that it works, by the number shown with it (it was refused as something the line has not got).
 - `esoi answer` keeps or cuts only with the person's words in `said`, `--by person`, or a person typing at a terminal (a program with no AI agent's variable set was taken for the person). Each question or line of an intent has an act id of its own, and an answered or replaced one is no longer listed by `esoi pending`.
 - `esoi answer --json` gives `how` (the instructions the plain screen prints), so a program that has a model read the words has both them and the form.
 

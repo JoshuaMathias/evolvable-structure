@@ -571,6 +571,7 @@ class Taking:
                 field = a.field.strip().lower().replace(" ", "_") if a.field.strip().lower().replace(" ", "_") in (*INTENT_FIELDS, *ids.values(), OPERATOR) else "" if a.field.lower() in ("application answer", "application_answer") else a.field
                 field = field or ids.get(ident, "")
                 known = [c.name for c in mine[ident].choices] + ["", OPERATOR] if ident in mine else [*INTENT_FIELDS, *(f for f in ids.values())]
+                known += [f for i, f in self.held() if i == ident and of_its_solution(f)]      # a way and how to tell are shown with a number too
                 if field not in known:
                     problems.append(f"{ident} has no {field!r}; there {'are' if len(known) > 1 else 'is'} {', '.join(k for k in known if k)}")
                 if field == OPERATOR:
@@ -796,6 +797,9 @@ class Taking:
 
     def change(self, one: Answer, accepted: bool = False) -> None:
         theirs = one.stated or accepted
+        if of_its_solution(one.field):
+            self.change_solution(one, accepted)
+            return
         row = next((r for r in self.project.rows_of(self.intent_id) if r["applied_id"] == one.about), None)
         if row is None:
             changes = {one.field: one.text, **({"name": one.text} if one.field in ("description", "state_description") else {})}
@@ -813,6 +817,18 @@ class Taking:
                 o["looked"] = o["looked"] or o["id"] == one.about
         self.record.note(one.about, one, accepted)
         self.done.append(f"{one.about}{', ' + one.field.replace('_', ' ') if one.field else ''}: {one.text}")
+
+    def change_solution(self, one: Answer, accepted: bool) -> None:
+        """Another wording of a way to do a line, or of how to tell that it works: both are its solution's."""
+        _, own = self.line(one.about)
+        if own is None:
+            self.done.append(f"not kept: {one.text}. How {one.about} is done and judged is its library's")
+            return
+        ident, field = (own["solution_id"], "measures_of_success") if one.field == "works when" else (f"{own['solution_id']}:{one.field[4:]}", "name")
+        rowedit.set_fields(self.config, ident, {field: one.text}, self.verbatim(one), one.stated or accepted)
+        self.project = Project(self.config)
+        self.record.note(one.about, one, accepted)
+        self.done.append(f"{one.about}, {'how to tell' if one.field == 'works when' else 'a way to do it'}: {one.text}")
 
     def add_text(self, one: Answer, ident: str) -> None:
         from esoi.structure.intent_registry import specs_edit
@@ -889,6 +905,11 @@ class Taking:
             note_use(self.config, one.belongs, one.text, one.words, self.person)
         self.record.outcomes.append({"id": one.belongs, "way": chosen, "result": one.text, "words": one.words, "when": datetime.date.today().isoformat(), "looked": noted_by_hand.read_result(one.text).value > 0})
         self.done.append(f"how {one.belongs} went: {one.text}")
+
+
+def of_its_solution(field: str) -> bool:
+    """Whether what is shown under this name for a line is a field of its solution and not a value of this use."""
+    return field == "works when" or field.startswith("way ")
 
 
 def note_use(config: Any, applied_id: str, result: str, words: str, by: str) -> None:
