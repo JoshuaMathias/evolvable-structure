@@ -213,18 +213,23 @@ code changed (a false-fresh is a hard fail that disqualifies the arm); among the
 nothing least often is selected. The measurement selected `import_closure`, and disqualified `component_paths`, because a shared
 utility the arm imports may be owned by another component, which the ownership map does not say. Every arm falls back, per
 component, to a safer rule: a non-Python arm or a computed import falls back to `component_paths` plus the files the scan did find, and a component with no
-ownership entry keeps `repo_wide`, so a result is never silently fresh. A file in the code paths that no component owns counts for
+ownership entry keeps `repo_wide`. A file in the code paths that no component owns counts for
 every arm under `repo_wide` and `component_paths`, and for no arm under `import_closure` unless the arm imports it (it is nobody's own code). [Choose when a result is stale](../how-to/choose-when-a-result-is-stale.md) says how to set the rule and read why a row
 is stale.
 
 **A result goes stale only when the arm's own code changes.** A change to only the docstrings or comments of a Python file is not one. Not a test file or shared test fixture (`tests/`, `test_*.py`,
 `conftest.py`, `evaluation/components/test_components.py`), not the scorer, its datasets or anything else in the evaluation folder
-that is not the arm's file, not a package `__init__`, and not code that belongs to any other implementation (another arm of the
+that is not the arm's file, not the names a package's `__init__` only hands on (what the arm itself uses of it, a function or a value defined there, does count), and not code that belongs to any other implementation (another arm of the
 component, or another solution's implementation), even when the arm imports it, and not a helper two or more arms import (code
 shared with other implementations is nobody's own code; only a helper exclusive to the arm counts). The same holds for a file that is not
 Python: one that belongs to a component serving other solutions too (a selection table every arm reads) stales nobody. A dependency on another solution's code is
 answered by that solution's own recorded selection, never by staling this result. `repo_wide` and `component_paths` stay as the
 safer, coarser rules.
+
+**A changed scorer is a question of comparing, not of staleness.** Running an implementation again can cost much, and its answers didn't change. So the scorer makes nothing stale, but results of two scorers are never
+compared, and kept answers are scored again without running anything ([how](../how-to/choose-when-a-result-is-stale.md#when-the-scorer-changed)).
+
+**What can't be compared is not unchanged.** Where git doesn't know a result's commit and the result stores no fingerprint of its code, every command says so and treats it like a stale one.
 
 **A stale row is information, not an order to re-run.** `esoi run --stale` reports each stale row with the changed file and the
 component that owns it, and re-runs only what is worth running: a selected arm that was never measured, a selected arm whose

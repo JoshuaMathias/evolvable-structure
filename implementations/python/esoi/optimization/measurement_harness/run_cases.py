@@ -2,18 +2,20 @@
 from __future__ import annotations
 
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any, Callable, Dict, Iterable, List, Optional, Tuple
 
+from esoi.optimization.measurement_harness import kept_answers
 from esoi.optimization.measurement_harness.resource_metering.interface import access
 from esoi.optimization.measurement_harness.resource_metering.interface import CallMeter
+from esoi.optimization.measurement_harness.run_errors import RunError
 from esoi.optimization.measurement_harness.seen_inputs import Inputs, watching
 from esoi.optimization.when_metrics_are_run.interface import BudgetExceeded, run_log
 
 
 def new_reused() -> Dict[str, Any]:
     """An empty tally of the spend carried over from reused rows."""
-    return dict(calls=0, tokens_in=0, tokens_out=0, cost=0.0, seconds=0.0, cases=0)
+    return dict(calls=0, tokens_in=0, tokens_out=0, cost=0.0, seconds=0.0, cases=0, rescored=0)
 
 
 def take_reused(row: Dict[str, Any], reused: Dict[str, Any]) -> float:
@@ -22,7 +24,7 @@ def take_reused(row: Dict[str, Any], reused: Dict[str, Any]) -> float:
     for key in ("calls", "tokens_in", "tokens_out", "seconds"):
         reused[key] += row.get(key) or 0
     reused["cost"] += spent
-    reused["cases"] += 1
+    row.pop("run_id", None), row.pop("noted", None)
     return spent
 
 
@@ -58,6 +60,43 @@ class Tools:
     reuse: Dict[str, Any]
     heard: Callable[[Dict[str, Any]], None] = lambda row: None
     inputs: Optional[Inputs] = None
+    again: Dict[str, kept_answers.Again] = field(default_factory=dict)   # the cases whose kept answers a changed scorer scores again
+    keep: Callable[[str, kept_answers.Answers], None] = lambda case_id, heard: None
+
+
+def run_one(case: Dict[str, Any], tools: Tools) -> Tuple[Dict[str, Any], float, Optional[Dict[str, Any]]]:
+    """Run and score one case, and keep what the implementation answered: ``(row, cost, what it read)``."""
+    fn, heard, calls = kept_answers.listening(tools.fn, tools.meter)
+    before = tools.meter.calls
+    with watching() as seen:
+        row, spent = score_one(tools.scorer, fn, case, tools.meter)
+    heard.spends = "a model call" if tools.meter.calls - before > calls[0] else seen.varies   # by the scorer itself: what the implementation did was noted apart
+    heard.whole = heard.whole and not run_log.raised(row)
+    tools.keep(str(case["id"]), heard)
+    for inner in seen.inside:
+        seen.take(inner)
+    return row, spent, tools.inputs.noted(seen) if tools.inputs else None
+
+
+def rescore_one(case: Dict[str, Any], tools: Tools, reused: Dict[str, Any]) -> Optional[Tuple[Dict[str, Any], float, Dict[str, Any]]]:
+    """The case scored again from its kept answers, once; None when it has none or the changed scorer asks for more, so that it is run."""
+    again = tools.again.pop(str(case["id"]), None)
+    if again is None:
+        return None
+    try:
+        row = kept_answers.scored_again(tools.scorer, case, again)
+    except kept_answers.NotKept as why:
+        if again.costly:
+            raise RunError(f"{case['id']} needs a fresh run, which may cost money, because {why}: add --rescore to run it") from why
+        return None
+    except BudgetExceeded:
+        raise
+    except Exception as exc:
+        row = {**{k: v for k, v in again.row.items() if k in ("calls", "tokens_in", "tokens_out", "seconds", "cost")}, "ok": False, "note": f"raised {type(exc).__name__}: {exc}", "id": case["id"], "area": case.get("area")}
+    spent = take_reused(row, reused)
+    reused["rescored"] += 1
+    tools.keep(str(case["id"]), kept_answers.Answers(again.said, spends=again.spends))
+    return row, spent, again.noted
 
 
 def run_cases(cases: Iterable[Dict[str, Any]], tools: Tools, say: Callable[[str], None], stop_at_fail) -> Tuple[List[Dict[str, Any]], Dict[str, Any], str]:
@@ -72,14 +111,17 @@ def run_cases(cases: Iterable[Dict[str, Any]], tools: Tools, say: Callable[[str]
         if str(case["id"]) in reuse:
             row = dict(reuse[str(case["id"])])
             spent = take_reused(row, reused)
+            reused["cases"] += 1
             rows.append(row)
             log.case(row, spent, reused=True)
             say(f"[{row['id']:9}] {'PASS' if row['ok'] else 'FAIL'} reused from an earlier run of this implementation version, which read the same")
             continue
-        with watching() as seen:
-            row, spent = score_one(tools.scorer, tools.fn, case, tools.meter)
+        if (found := rescore_one(case, tools, reused)) is not None:
+            row, spent, noted = found
+        else:
+            row, spent, noted = run_one(case, tools)
         rows.append(row)
-        log.case(row, spent, inputs=tools.inputs.noted(seen) if tools.inputs else None)
+        log.case(row, spent, inputs=noted)
         say(f"[{row['id']:9}] {'PASS' if row['ok'] else 'ERROR' if run_log.raised(row) else 'FAIL'} calls={row['calls']} {row.get('got', '')} | {row.get('note', '')}")
         tools.heard(row)
         failed += not row["ok"]

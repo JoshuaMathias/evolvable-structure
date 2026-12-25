@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
-from typing import Dict, List, Optional, Set, Tuple
+from typing import Dict, FrozenSet, List, Optional, Set, Tuple
 
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.tables import once_per_snapshot
@@ -31,6 +31,16 @@ class Scope:
     foreign: Set[str] = field(default_factory=set)     # files other implementations own (import_closure): never this arm's code
     shared_components: Set[str] = field(default_factory=set)   # components that serve other solutions too: their files are not this arm's alone
     shared: Set[str] = field(default_factory=set)      # helper files another implementation's closure imports too: nobody's own code
+    names: Dict[str, Set[str]] = field(default_factory=dict)          # what the arm's code uses of each package's ``__init__`` and no other implementation does
+    shared_names: Set[str] = field(default_factory=set)               # each ``__init__`` of which it uses only names that others use too
+
+    def names_of(self, path: str) -> FrozenSet[str]:
+        """The names to compare in a changed ``__init__``; none for any other file, and where the scan was not complete, so that the whole file is compared."""
+        return frozenset(self.names.get(path, ())) if self.complete and path not in self.own_files else frozenset()
+
+    def read(self) -> Set[str]:
+        """Every file the scope rests on."""
+        return (self.closure or set()) | set(self.names) | self.shared_names
 
 
 def forget() -> None:
@@ -51,10 +61,10 @@ def scope_kept(config: Config, component: str, impl: str, rule: str) -> Scope:
     key = (str(config.root), component, impl, rule)
     kept = SCOPES.get(key)
     specs = signature(config)
-    if kept is not None and kept[0] == (specs, file_stats(config, kept[1].closure or ())):
+    if kept is not None and kept[0] == (specs, file_stats(config, kept[1].read())):
         return kept[1]
     scope = build_scope(config, component, impl, rule)
-    SCOPES[key] = ((specs, file_stats(config, scope.closure or ())), scope)
+    SCOPES[key] = ((specs, file_stats(config, scope.read())), scope)
     return scope
 
 
@@ -115,6 +125,12 @@ def add_import_closure(scope: Scope, config: Config, index, starts, root) -> Non
     scope.shared = {h for h in closure - world.implementations if world.importers.get(h, set()) - scope.own_files}
     scope.closure = (closure & scope.own_files) | (closure - scope.shared - world.implementations) | (closure & world.implementations & scope.own_files)
     scope.complete = whole
+    used: Dict[str, Set[str]] = {}
+    for rel in scope.own_files:
+        for init, names in world.names.get(rel, {}).items():
+            used.setdefault(init, set()).update(names)
+    scope.names = {init: mine for init, names in used.items() if (mine := {n for n in names if not world.importers[f"{init}::{n}"] - scope.own_files})}
+    scope.shared_names = set(used) - set(scope.names)
 
 
 def first_match(patterns: List[Tuple[re.Pattern, str]], path: str) -> str:
@@ -125,11 +141,13 @@ def judge_closure_first(scope: Scope, path: str) -> Optional[Tuple[bool, str]]:
     """The verdicts an import-closure scope gives before ownership is asked, or None."""
     if path in scope.own_files or (scope.closure is not None and path in scope.closure and path.endswith(".py")):
         return True, "the arm's own code" if path in scope.own_files else "imported by the arm"
+    if path in scope.names:
+        return True, f"where {' and '.join(sorted(scope.names[path])[:3])} of the package come from, which the arm uses"
     if is_test_file(path):
         return False, "a test or shared test fixture, not the arm's code"
     if path in scope.foreign:
         return False, "another implementation's code: its own recorded selection answers for it, not this result"
-    if path in scope.shared:
+    if path in scope.shared or path in scope.shared_names:
         return False, "a helper shared with other implementations: nobody's own code"
     if path.startswith(scope.evaluation + "/"):
         return False, "the evaluation folder holds the scorer, datasets and fixtures, not the arm's code"

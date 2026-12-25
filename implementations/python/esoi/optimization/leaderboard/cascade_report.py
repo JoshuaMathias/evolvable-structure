@@ -8,6 +8,7 @@ from typing import Callable, List, Optional, Tuple
 from esoi.optimization.leaderboard import arm_selection, inherited_gate, results_log, switching_policy
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import stale_reason
 from esoi.optimization.leaderboard.results_log import Row
+from esoi.optimization.leaderboard.scorer_history import with_scorers
 from esoi.optimization.leaderboard.cascade_stages import Stage, expectation_notes, load_stages
 from esoi.optimization.leaderboard.stage_standings import decision_for, next_stage
 
@@ -163,7 +164,7 @@ def run_cli(config, solution: str = "", strict: bool = False, say: Callable[[str
     from esoi.structure.intent_registry import registry as registry_module
     from esoi.structure.intent_registry.tables import ids
     loaded = registry_module.load(config)
-    history = results_log.all_results(config.results_path)
+    history = with_scorers(config, results_log.all_results(config.results_path))
     graded = graded_evidence(config, today)
     run = CascadeRun(config, loaded, graded, history, today, say)
     found, behind = 0, 0

@@ -322,7 +322,7 @@ def resolve(loaded, solution_id: str, impl: str) -> Tuple[str, str]:
     return arm, ""
 
 
-STALE_KEYS = ("impl", "git_sha", "cases_sha", "sample", "builds_on", "code_shas")   # what a row's staleness depends on (stale_reasons.stale_reason)
+STALE_KEYS = ("impl", "git_sha", "cases_sha", "sample", "builds_on", "code_shas", "code_fingerprint")   # what a row's staleness depends on (stale_reasons.stale_reason)
 
 
 KNOWN_STALE: Dict[Tuple, str] = {}   # (project root, the tree's state, component, row key) -> why the row is stale, for this process

@@ -63,9 +63,15 @@ def cases_key(row: Row) -> Tuple[str, str, int]:
 
 
 def comparable(a: Row, b: Row) -> bool:
-    """Two rows are comparable only when scored on the same cases: the same case file, the same sample and the same
-    number of cases (blank == blank: legacy rows)."""
-    return cases_key(a) == cases_key(b)
+    """Two rows are comparable only when scored on the same cases (the same case file, the same sample and the same
+    number of cases; blank == blank: legacy rows) and not by scorers known to differ."""
+    return cases_key(a) == cases_key(b) and not scorers_differ(a, b)
+
+
+def scorers_differ(a: Row, b: Row) -> bool:
+    """Whether two rows were scored by different scorers. A row recorded before that was noted says nothing, so it is compared and the leaderboard mentions it."""
+    mine, theirs = a.get("scorer_fingerprint") or "", b.get("scorer_fingerprint") or ""
+    return bool(mine and theirs) and mine != theirs
 
 
 def largest_run(rows: Dict[str, Row]) -> Row:

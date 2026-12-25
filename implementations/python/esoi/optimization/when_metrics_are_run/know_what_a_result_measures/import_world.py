@@ -7,7 +7,7 @@ from typing import Dict, List, Optional, Set, Tuple
 
 from esoi.structure.intent_registry import artifacts
 from esoi.structure.intent_registry.config import Config
-from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.import_scan import STATS, closure_of, is_test_file
+from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.import_scan import STATS, is_test_file, reach_of
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.ownership_index import Index, normal, signature
 
 
@@ -33,13 +33,14 @@ def evaluation_prefix(config: Config) -> str:
 
 
 def not_own_code(config: Config, rel: str, foreign: Set[str], own: Set[str], prefix: str = "") -> bool:
-    """Whether a file the scan reaches is left out of an arm's closure: a test or fixture, a package ``__init__``, anything else in
-    the evaluation folder (scorer, datasets, shared fixtures), or a file another implementation owns."""
-    if rel in own:
-        return False
-    prefix = prefix or evaluation_prefix(config)
-    return (is_test_file(rel) or rel.endswith("/__init__.py") or rel == "__init__.py" or rel.startswith(prefix)
-            or rel in foreign)
+    """Whether a file the scan reaches is left out of an arm's closure: what ``kept_elsewhere`` says, or a package's ``__init__``, of which
+    only the names that the arm uses count (``World.names``)."""
+    return rel not in own and (rel.endswith("/__init__.py") or rel == "__init__.py" or kept_elsewhere(config, rel, foreign, prefix))
+
+
+def kept_elsewhere(config: Config, rel: str, foreign: Set[str], prefix: str = "") -> bool:
+    """Whether a file is a test or fixture, anything in the evaluation folder (scorer, datasets, shared fixtures), or a file another implementation owns."""
+    return is_test_file(rel) or rel.startswith(prefix or evaluation_prefix(config)) or rel in foreign
 
 
 @dataclass
@@ -48,11 +49,13 @@ class World:
 
     ``closures[f]`` is what implementation file ``f`` imports (transitively, from the source) up to the next implementation, test,
     fixture or ``__init__``: its own code and plain helpers. ``importers[h]`` is the implementation files whose closure holds the helper
-    ``h``; a helper that another implementation imports is shared, so it is nobody's own code."""
+    ``h``; a helper that another implementation imports is shared, so it is nobody's own code. ``names[f]`` is what ``f`` and its
+    closure use of each package's ``__init__``, and ``importers`` holds each of those names too (``pkg/__init__.py::name``)."""
     stamp: tuple = ()
     implementations: Set[str] = field(default_factory=set)
     closures: Dict[str, Tuple[Set[str], bool]] = field(default_factory=dict)
     importers: Dict[str, Set[str]] = field(default_factory=dict)
+    names: Dict[str, Dict[str, Set[str]]] = field(default_factory=dict)
     seen: Set[str] = field(default_factory=set)
 
 
@@ -95,8 +98,13 @@ def world_stamp(config: Config, world: World) -> tuple:
 
 def world_of(config: Config, index: Index) -> World:
     """The shared import graph, rebuilt only when the specifications or a file it read changed; within a snapshot, read once."""
+    from esoi.structure.intent_registry.intents import one_state
     from esoi.structure.intent_registry.tables import once_per_snapshot
-    return once_per_snapshot(("import world", str(config.root)), lambda: world_built(config, index))
+
+    def built() -> World:
+        with one_state(config):   # what each file imports and defines is kept between runs, whoever asks
+            return world_built(config, index)
+    return once_per_snapshot(("import world", str(config.root)), built)
 
 
 def world_built(config: Config, index: Index) -> World:
@@ -111,9 +119,13 @@ def world_built(config: Config, index: Index) -> World:
         start = root / rel
         if not start.is_file() or start.suffix != ".py":
             continue
-        found, whole = closure_of(config, [start], lambda other, mine=rel: not_own_code(config, other, world.implementations, {mine}, prefix))
+        found, whole, names = reach_of(config, [start], lambda other, mine=rel: not_own_code(config, other, world.implementations, {mine}, prefix))
         world.closures[rel] = (found, whole)
-        world.seen |= found
+        world.seen |= found | set(names)
+        world.names[rel] = {init: taken for init, taken in names.items() if init != rel and not kept_elsewhere(config, init, world.implementations, prefix)}
+        for init, taken in world.names[rel].items():
+            for name in taken:
+                world.importers.setdefault(f"{init}::{name}", set()).add(rel)
         for helper in found - world.implementations:
             world.importers.setdefault(helper, set()).add(rel)
     world.stamp = world_stamp(config, world)

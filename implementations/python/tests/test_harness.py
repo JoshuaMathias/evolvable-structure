@@ -443,6 +443,7 @@ def test_stale_by_default_informs_and_reruns_nothing_a_decision_does_not_depend_
 
 def test_a_declared_expiration_that_has_passed_makes_the_selected_arm_worth_running_and_none_declared_never_does(repo):
     cfg = committed_repo(repo)
+    cfg.results_path.write_text(cfg.results_path.read_text().replace("scaffold", git(repo, "rev-parse", "--short", "HEAD").strip()))   # the example's rows name no commit
     lines = []
     rerun_stale.rerun_stale(cfg, lines.append, plan=True)
     assert "greet_a_person/live: current" in lines   # never expires unless a metric or the project declares it

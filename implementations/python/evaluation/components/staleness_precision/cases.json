@@ -768,5 +768,215 @@
    "stale": true
   },
   "note": "orphan_mod.py is imported by the orphan arm, which has no ownership entry; no other arm imports it"
+ },
+ {
+  "id": "STP-055",
+  "area": "change-a-value-the-package-init-defines",
+  "kind": "decide",
+  "description": "change-a-value-the-package-init-defines: is alpha stale",
+  "args": {
+   "step": "change-a-value-the-package-init-defines",
+   "component": "alpha"
+  },
+  "expect": {
+   "stale": false
+  },
+  "note": "gamma multiplies by SCALE, which pkg/__init__.py defines; no other arm uses it"
+ },
+ {
+  "id": "STP-056",
+  "area": "change-a-value-the-package-init-defines",
+  "kind": "decide",
+  "description": "change-a-value-the-package-init-defines: is beta stale",
+  "args": {
+   "step": "change-a-value-the-package-init-defines",
+   "component": "beta"
+  },
+  "expect": {
+   "stale": false
+  },
+  "note": "gamma multiplies by SCALE, which pkg/__init__.py defines; no other arm uses it"
+ },
+ {
+  "id": "STP-057",
+  "area": "change-a-value-the-package-init-defines",
+  "kind": "decide",
+  "description": "change-a-value-the-package-init-defines: is gamma stale",
+  "args": {
+   "step": "change-a-value-the-package-init-defines",
+   "component": "gamma"
+  },
+  "expect": {
+   "stale": true
+  },
+  "note": "gamma multiplies by SCALE, which pkg/__init__.py defines; no other arm uses it"
+ },
+ {
+  "id": "STP-058",
+  "area": "change-a-value-the-package-init-defines",
+  "kind": "decide",
+  "description": "change-a-value-the-package-init-defines: is delta stale",
+  "args": {
+   "step": "change-a-value-the-package-init-defines",
+   "component": "delta"
+  },
+  "expect": {
+   "stale": false
+  },
+  "note": "gamma multiplies by SCALE, which pkg/__init__.py defines; no other arm uses it"
+ },
+ {
+  "id": "STP-059",
+  "area": "change-a-value-the-package-init-defines",
+  "kind": "decide",
+  "description": "change-a-value-the-package-init-defines: is orphan stale",
+  "args": {
+   "step": "change-a-value-the-package-init-defines",
+   "component": "orphan"
+  },
+  "expect": {
+   "stale": false
+  },
+  "note": "gamma multiplies by SCALE, which pkg/__init__.py defines; no other arm uses it"
+ },
+ {
+  "id": "STP-060",
+  "area": "change-what-no-arm-uses-in-the-package-init",
+  "kind": "decide",
+  "description": "change-what-no-arm-uses-in-the-package-init: is alpha stale",
+  "args": {
+   "step": "change-what-no-arm-uses-in-the-package-init",
+   "component": "alpha"
+  },
+  "expect": {
+   "stale": false
+  },
+  "note": "no arm uses the function that changed in pkg/__init__.py"
+ },
+ {
+  "id": "STP-061",
+  "area": "change-what-no-arm-uses-in-the-package-init",
+  "kind": "decide",
+  "description": "change-what-no-arm-uses-in-the-package-init: is beta stale",
+  "args": {
+   "step": "change-what-no-arm-uses-in-the-package-init",
+   "component": "beta"
+  },
+  "expect": {
+   "stale": false
+  },
+  "note": "no arm uses the function that changed in pkg/__init__.py"
+ },
+ {
+  "id": "STP-062",
+  "area": "change-what-no-arm-uses-in-the-package-init",
+  "kind": "decide",
+  "description": "change-what-no-arm-uses-in-the-package-init: is gamma stale",
+  "args": {
+   "step": "change-what-no-arm-uses-in-the-package-init",
+   "component": "gamma"
+  },
+  "expect": {
+   "stale": false
+  },
+  "note": "no arm uses the function that changed in pkg/__init__.py"
+ },
+ {
+  "id": "STP-063",
+  "area": "change-what-no-arm-uses-in-the-package-init",
+  "kind": "decide",
+  "description": "change-what-no-arm-uses-in-the-package-init: is delta stale",
+  "args": {
+   "step": "change-what-no-arm-uses-in-the-package-init",
+   "component": "delta"
+  },
+  "expect": {
+   "stale": false
+  },
+  "note": "no arm uses the function that changed in pkg/__init__.py"
+ },
+ {
+  "id": "STP-064",
+  "area": "change-what-no-arm-uses-in-the-package-init",
+  "kind": "decide",
+  "description": "change-what-no-arm-uses-in-the-package-init: is orphan stale",
+  "args": {
+   "step": "change-what-no-arm-uses-in-the-package-init",
+   "component": "orphan"
+  },
+  "expect": {
+   "stale": false
+  },
+  "note": "no arm uses the function that changed in pkg/__init__.py"
+ },
+ {
+  "id": "STP-065",
+  "area": "hand-on-another-name-in-the-package-init",
+  "kind": "decide",
+  "description": "hand-on-another-name-in-the-package-init: is alpha stale",
+  "args": {
+   "step": "hand-on-another-name-in-the-package-init",
+   "component": "alpha"
+  },
+  "expect": {
+   "stale": false
+  },
+  "note": "pkg/__init__.py only hands on one more name, which no arm takes from it"
+ },
+ {
+  "id": "STP-066",
+  "area": "hand-on-another-name-in-the-package-init",
+  "kind": "decide",
+  "description": "hand-on-another-name-in-the-package-init: is beta stale",
+  "args": {
+   "step": "hand-on-another-name-in-the-package-init",
+   "component": "beta"
+  },
+  "expect": {
+   "stale": false
+  },
+  "note": "pkg/__init__.py only hands on one more name, which no arm takes from it"
+ },
+ {
+  "id": "STP-067",
+  "area": "hand-on-another-name-in-the-package-init",
+  "kind": "decide",
+  "description": "hand-on-another-name-in-the-package-init: is gamma stale",
+  "args": {
+   "step": "hand-on-another-name-in-the-package-init",
+   "component": "gamma"
+  },
+  "expect": {
+   "stale": false
+  },
+  "note": "pkg/__init__.py only hands on one more name, which no arm takes from it"
+ },
+ {
+  "id": "STP-068",
+  "area": "hand-on-another-name-in-the-package-init",
+  "kind": "decide",
+  "description": "hand-on-another-name-in-the-package-init: is delta stale",
+  "args": {
+   "step": "hand-on-another-name-in-the-package-init",
+   "component": "delta"
+  },
+  "expect": {
+   "stale": false
+  },
+  "note": "pkg/__init__.py only hands on one more name, which no arm takes from it"
+ },
+ {
+  "id": "STP-069",
+  "area": "hand-on-another-name-in-the-package-init",
+  "kind": "decide",
+  "description": "hand-on-another-name-in-the-package-init: is orphan stale",
+  "args": {
+   "step": "hand-on-another-name-in-the-package-init",
+   "component": "orphan"
+  },
+  "expect": {
+   "stale": false
+  },
+  "note": "pkg/__init__.py only hands on one more name, which no arm takes from it"
  }
 ]

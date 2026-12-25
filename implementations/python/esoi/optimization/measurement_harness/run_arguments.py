@@ -24,6 +24,8 @@ def build_parser(component: str) -> argparse.ArgumentParser:
                     help="Survey: run every case past its failures, to see all the kinds of failure at once. A run that may spend money needs the reason, no failure waiting to be fixed, and a few passing cases")
     ap.add_argument("--fresh", action="store_true",
                     help="Run every case, including ones already run for this implementation version (a --sample or whole run reuses those)")
+    ap.add_argument("--rescore", action="store_true",
+                    help="After the scorer changed: score the kept answers again, and run the cases whose answers are not kept, although that may cost money (what costs nothing is done without this flag)")
     ap.add_argument("--sample", type=int, default=None, metavar="N",
                     help="Run N cases spread over the strata (same cases every time; N=3 is a prefix of N=10)")
     ap.add_argument("--max-calls", type=int, default=None, help="Abort when model calls exceed this")

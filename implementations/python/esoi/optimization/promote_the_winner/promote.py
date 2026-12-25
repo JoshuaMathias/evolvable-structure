@@ -35,6 +35,7 @@ from esoi.terminal_text import failure
 from esoi.structure.intent_registry import artifacts
 from esoi.optimization.leaderboard import arm_selection, case_identity, gate_cases, noted_by_hand, noted_standing, ranking, results_log, rival_decisions, structure_tie, switching_policy, cascade_stages
 from esoi.optimization.leaderboard import tiers
+from esoi.optimization.leaderboard.scorer_history import with_scorers
 from esoi.optimization.promote_the_winner import changed_cases
 from esoi.optimization.leaderboard.interface import held_out_parts, rival_pairing, stage_standings
 from esoi.structure.intent_registry import intents
@@ -484,7 +485,7 @@ def propose(config: Config, registry: Registry, today: Optional[str] = None,
     held back (status ``held``), with why. Every command that speaks of a promotion asks here, so none announces what another refuses."""
     asked, asked_solution = component, solution
     today = today or datetime.date.today().isoformat()
-    history = results_log.all_results(config.results_path)
+    history = with_scorers(config, results_log.all_results(config.results_path))
     per_case = results_log.per_case_rows(config)
     chosen = switching_policy.policies(config, registry, per_case)
     out: List[Proposal] = []
@@ -610,7 +611,7 @@ def show_and_apply(config: Config, registry: Registry, p: Proposal, dry_run: boo
 def nothing_to_promote(config: Config, registry: Registry, solution_id: str) -> str:
     """Why there is no proposal, as it is: nothing chosen, nothing noted or measured, or no rival that is ahead."""
     rows = [r for r in registry.every_solution() if solution_id in ("", r.get("solution_id"))]
-    results = results_log.all_results(config.results_path)
+    results = with_scorers(config, results_log.all_results(config.results_path))
     ways = [(r.get("implementation_id") or "").split(":", 1)[-1] for r in registry.implementations if r.get("solution_id") == solution_id and not is_archived(r)]
     noted = f"Note how a try went: `esoi attest {solution_id or 'SOLUTION'} {ways[0] if ways else 'WAY'} --result pass --reason \"WHAT HAPPENED\"`" + (", or record a run: `esoi run COMPONENT --impl NAME --record`" if config.has_code else "")
     own = {solution_id.replace("-", "_"), noted_by_hand.component_of(solution_id),

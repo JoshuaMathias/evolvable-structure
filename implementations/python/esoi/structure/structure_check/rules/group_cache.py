@@ -16,7 +16,7 @@ The kinds, and what files each one holds (every repository file belongs to exact
 * ``docs``: every other file: documents, generated pages, diagrams, skill copies, templates.
 * ``config``: ``esoi.toml``, ``pyproject.toml``, the configuration the check was given, the esoi version and the source of the check
   itself (this package and the specification reader). Every group has it, declared or not.
-* ``git``: the commit, the refs and the working tree's status, for rules that read history or staleness.
+* ``git``: the commit, the refs, how far a shallow clone's history goes and the working tree's status, for rules that read history or staleness.
 * ``env``: the day (expirations), the Python version and the esoi version.
 * ``chain``: the libraries an entry check imports beyond the repository (parent hubs), by file, size and time.
 
@@ -85,12 +85,14 @@ def library_digest() -> str:
 
 
 def git_digest(root: Path) -> str:
-    """The commit, every ref and the working tree's status: what a rule that reads history or staleness depends on."""
+    """The commit, every ref, where a shallow clone's history ends and the working tree's status: what a rule that reads history or staleness depends on."""
     parts = []
-    for args in (["rev-parse", "HEAD"], ["for-each-ref", "--format=%(objectname) %(refname)"], ["status", "--porcelain", "-z", "--untracked-files=all"]):
+    for args in (["rev-parse", "HEAD", "--git-path", "shallow"], ["for-each-ref", "--format=%(objectname) %(refname)"], ["status", "--porcelain", "-z", "--untracked-files=all"]):
         try:
             done = subprocess.run(["git", *args], cwd=root, capture_output=True, text=True, timeout=60)
             parts.append(f"{done.returncode}:{done.stdout}")
+            if "--git-path" in args and done.stdout.strip() and (ends := root / done.stdout.split("\n")[-2]).is_file():   # `git fetch --unshallow` may change this file alone
+                parts.append(ends.read_text(encoding="utf-8"))
         except (OSError, subprocess.SubprocessError):
             parts.append("no git")
     return hashlib.sha1("\n".join(parts).encode()).hexdigest()

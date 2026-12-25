@@ -44,9 +44,9 @@ from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from esoi.terminal_text import amount
 from esoi.optimization.leaderboard import case_identity, results_log
-from esoi.optimization.measurement_harness import arm_loading, balance, case_loading, component_folder, run_errors
-from esoi.optimization.when_metrics_are_run.interface import BudgetExceeded
-from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import Foundation, builds_on_identity, declared, declared_arms, load_config, current_sha, stale_reason
+from esoi.optimization.measurement_harness import arm_loading, balance, case_loading, component_folder, kept_answers, run_errors
+from esoi.optimization.when_metrics_are_run.interface import BudgetExceeded, paid_reason
+from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import Foundation, builds_on_identity, declared, declared_arms, load_config, current_sha, stale_reason, other_scorer, SCORER_CHANGED
 from esoi.structure.intent_registry.config import Config
 
 
@@ -77,7 +77,7 @@ def recorded_part(f: Foundation, arm: str) -> Tuple[Optional[Part], str]:
     if not rows:
         return None, f"the foundation has no recorded whole-set result for {arm}"
     row = rows[-1]
-    if why := stale_reason(fconf, f.target, row):
+    if why := stale_reason(fconf, f.target, row) or other_scorer(fconf, f.target, row):
         return None, why
     return part_from_row(f, arm, row, fconf), ""
 
@@ -138,6 +138,8 @@ def run_part(f: Foundation, arm: str, consumer: Consumer, reason: str) -> Option
     fn = arm_loading.load_impl(arm, f.target, fconf)(meter) if arm else adapter(f.name, consumer.fn) if adapter is not None else None
     if fn is None:
         return None
+    if arm and reason == SCORER_CHANGED and (why := paid_reason(fconf, f.target, arm, results_log.latest_results(fconf.results_path).get(f.target, {}).get(arm)) or kept_answers.scorer_spends(score, False)):
+        raise kept_answers.NotRescored(f"the foundation {f.name} cannot be reused: {reason}. Nothing was run, because it may cost money ({why}): score {arm} again in {f.root.name}, then run this again")
     say(f"{f.name}: running {amount(len(cases), 'foundation case')} through {f.root.name}'s {f.target} scorer ({reason})")
     spent = dict(calls=meter.calls, tin=meter.tokens_in, tout=meter.tokens_out, cost=meter.cost_usd)
     started = time.time()

@@ -122,6 +122,7 @@ One row of `attestations.csv`, beside the results log (`<evaluation>/attestation
 | `from_sha`, `through_sha` | the commit range: from the commit the result was recorded at (or where the arm's previous attestation ended) through `--through` (default `HEAD`) |
 | `reason` | required text |
 | `files` | the own-code files that changed in the range |
+| `code_fingerprint` | the fingerprint of the code at `through_sha`, which decides where git doesn't have that commit |
 
 ### What counts as current, and when it stops
 

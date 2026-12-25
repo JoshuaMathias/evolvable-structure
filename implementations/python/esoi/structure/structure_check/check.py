@@ -247,11 +247,16 @@ def advisory_lines(advisory: List[str], findings: bool, draft: bool = False) -> 
 
 
 def information_lines(information: List[str], listed: bool) -> List[str]:
-    """One short line with the count of stale results nothing depends on (never part of the to-do count), then each one when ``listed``."""
+    """One short line with the count of stale results nothing depends on (never part of the to-do count), another with those nobody can compare here, then each one when ``listed``."""
     if not information:
         return []
-    head = f"Info: {amount(len(information), 'recorded result')} of older code; `esoi run --stale --plan` lists them"
-    return [head] + (["  " + line for line in information] if listed else [])
+    from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import FULL_HISTORY, NOT_COMPARABLE
+    unknown = sum(NOT_COMPARABLE in line for line in information)
+    older = len(information) - unknown
+    head = [f"Info: {amount(older, 'recorded result')} of older code; `esoi run --stale --plan` lists them"] if older else []
+    if unknown:
+        head.append(f"Info: {amount(unknown, 'recorded result')} can't be compared with the code, because the commit is not in this clone ({FULL_HISTORY}); `esoi run --stale --plan` lists them")
+    return head + (["  " + line for line in information] if listed else [])
 
 
 def fix_acts(config: Config) -> List[dict]:

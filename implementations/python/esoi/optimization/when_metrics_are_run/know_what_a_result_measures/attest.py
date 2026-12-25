@@ -32,10 +32,11 @@ from typing import Any, Callable, Dict, List, Optional, Tuple
 from esoi.terminal_text import failure
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.specs import retired_ways
-from esoi.structure.intent_registry.tables import read_csv
+from esoi.structure.intent_registry.tables import read_csv, read_header, write_csv
+from esoi.optimization.when_metrics_are_run.know_what_a_result_measures import git_changes
 
 FILE = "attestations.csv"
-COLUMNS = ["date", "component", "impl", "from_sha", "through_sha", "author", "reason", "files"]
+COLUMNS = ["date", "component", "impl", "from_sha", "through_sha", "author", "reason", "files", "code_fingerprint"]
 Row = Dict[str, str]
 
 
@@ -72,6 +73,12 @@ def covered_base(config: Config, component: str, impl: str, sha: str) -> str:
     """The commit from which the arm's own code counts: the row's own, or where its attestations end."""
     found = chain(config, component, impl, sha)
     return found[-1]["through_sha"] if found else sha
+
+
+def covered_fingerprint(config: Config, component: str, row: Row) -> str:
+    """The fingerprint of the code that a result stands for: the row's own, or the one its last attestation noted."""
+    found = chain(config, component, row.get("impl", ""), row.get("git_sha", ""))
+    return (found[-1] if found else row).get("code_fingerprint") or ""
 
 
 def note(config: Config, component: str, impl: str, sha: str) -> str:
@@ -113,7 +120,7 @@ def attestable_range(config: Config, component: str, impl: str, row: Row, throug
     end = range_end(config, base, through)
     inside = staleness.explain(config, component, impl, base, until=end)
     if inside is None:
-        raise AttestError(f"the commit {base} is not known here, so no change can be compared")
+        raise AttestError(git_changes.cannot_compare(config.root, base))
     outside = staleness.explain(config, component, impl, end)
     if outside and outside["counts"]:
         raise AttestError("the arm's own code changed outside the range " + f"{base}..{end}: " + "; ".join(outside["counts"][:5])
@@ -127,6 +134,8 @@ def append_entry(path: Path, entry: Row) -> None:
     """Append one attestation to the CSV, writing the header when the file is new."""
     fresh = not path.is_file()
     path.parent.mkdir(parents=True, exist_ok=True)
+    if not fresh and read_header(path) != COLUMNS:   # written before a column was added: the older entries leave it blank
+        write_csv(path, COLUMNS, [{name: held.get(name) or "" for name in COLUMNS} for held in read_csv(path)])
     with path.open("a", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=COLUMNS, lineterminator="\n")
         if fresh:
@@ -138,7 +147,7 @@ def attest(config: Config, component: str, impl: str, reason: str, through: str 
            say: Callable[[str], None] = print) -> Row:
     """Record an attestation for the arm's latest whole-run result, or raise ``AttestError``."""
     from esoi.optimization.leaderboard import results_log
-    from esoi.optimization.when_metrics_are_run.know_what_a_result_measures import staleness
+    from esoi.optimization.when_metrics_are_run.know_what_a_result_measures import code_fingerprint, staleness
     if not (reason or "").strip():
         raise AttestError("a reason is required: say what changed in the arm's code and why its result still measures the same thing")
     row = results_log.latest_results(config.results_path, whole=True).get(component, {}).get(impl)
@@ -147,7 +156,8 @@ def attest(config: Config, component: str, impl: str, reason: str, through: str 
     base, end, inside = attestable_range(config, component, impl, row, through, staleness)
     entry = {"date": date.today().isoformat(), "component": component, "impl": impl, "from_sha": base, "through_sha": end,
              "author": (author or author_of(config)).strip(), "reason": " ".join(reason.split()),
-             "files": ";".join(line.split(",")[0] for line in inside["counts"][:8])}
+             "files": ";".join(line.split(",")[0] for line in inside["counts"][:8]),
+             "code_fingerprint": code_fingerprint.fingerprint(config, component, impl)}   # the code now is the code at the end of the range: a change outside it was refused
     path = path_of(config)
     append_entry(path, entry)
     say(f"Attested {component}/{impl} for {base}..{end}: {entry['files'] or 'its own code'}; commit {path.relative_to(config.root).as_posix()} "

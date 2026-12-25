@@ -18,6 +18,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple
 
+from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import FULL_HISTORY
+
 RULES = ("S36", "S37", "S38")                 # the opt-in rules whose waivers are counted
 OPT_IN = ("S36", "S37", "S38", "S39")
 FLOORS = (("code_floor", "precision"), ("coverage_floor", "coverage"), ("min_lift", "min_lift"))
@@ -25,8 +27,7 @@ CEILINGS = ("max_fan_out", "max_depth")
 DEFAULT_FLOORS = {"code_floor": 1.0, "coverage_floor": 0.0, "min_lift": 1.0}
 DEFAULT_CEILINGS = {"max_fan_out": 9, "max_depth": 4}
 BASE_ENV = "ESOI_RATCHET_BASE"
-NEEDS_HISTORY = ("the full history is needed (a CI checkout with fetch-depth: 0, or `git fetch --unshallow`), so the base "
-                 "commit can be read")
+NEEDS_HISTORY = f"the full history is needed ({FULL_HISTORY}), so the base commit can be read"
 
 
 @dataclass(frozen=True)

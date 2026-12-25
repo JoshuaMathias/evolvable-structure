@@ -41,7 +41,7 @@ from esoi.terminal_text import amount, sentence
 from esoi.structure.intent_registry.interface import circumstances
 from esoi.optimization.leaderboard import gate_cases
 from esoi.optimization.leaderboard.case_identity import cases_digest
-from esoi.optimization.measurement_harness import balance
+from esoi.optimization.measurement_harness import balance, kept_answers
 from esoi.optimization.measurement_harness.resource_metering.interface import cassette as cassettes
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import builds_on
 from esoi.optimization.measurement_harness.arm_loading import load_impl
@@ -198,6 +198,8 @@ def run_notes(meter: CallMeter, reused: Dict[str, Any], parts: list, builds: lis
                      "not part of this row's spend)")
     if reused["cases"]:
         notes.append(f"reused {amount(reused['cases'], 'case')} already run for this implementation version")
+    if reused["rescored"]:
+        notes.append(f"scored {amount(reused['rescored'], 'kept answer')} again after the scorer changed, without running the implementation")
     notes.extend(foundation_parts.note_for(p, next(f.share for f in builds if f.name == p.name)) for p in parts)
     if meter.reads.calls or meter.reads.records:
         notes.append(f"source reads: {meter.reads.records} records, {meter.reads.bytes} bytes, {meter.reads.calls} calls")
@@ -349,15 +351,20 @@ def run_component(component: str, scorer: Callable, argv: List[str], config: Con
     score = importlib.import_module(f"{component}.score")
     builds = foundations_to_compose(config, component, choice, say)
     reuse = rows_to_reuse(config, component, impl, cases_sha, args, choice, score)
+    target = Target(config, component, impl, cases_sha)
+    again, told = kept_answers.to_score_again(target, scored_before(target, args, choice, score), score, choice.spends, args.rescore)
+    if told:
+        say(told)
     version = choice.version
     log = run_log.RunLog(runs_path, dict(component=component, impl=impl, cases_sha=cases_sha, git_sha=version.current.split(";")[0].split("#")[0],
                                          sample=choice.sample, recorded="yes" if args.record else "no"), choice.run_id, version.current,
-                         {str(c["id"]): tier_plan.case_digest(c) for c in choice.cases})
+                         {str(c["id"]): tier_plan.case_digest(c) for c in choice.cases}, choice.scorers.now)
     log.begin("; ".join(choice.notes))
     started = time.time()
     stops, stop_why = stop_rule(config, component, impl, args, choice, guards, score)
     run = Run(config, component, impl, args, say, choice.sample, builds, circs, choice.cases, stops, stop_why, choice)
-    tools = Tools(scorer, fn, score, meter, guard, log, reuse, choice.plan.heard if choice.queued else (lambda row: None), choice.inputs)
+    tools = Tools(scorer, fn, score, meter, guard, log, reuse, choice.plan.heard if choice.queued else (lambda row: None), choice.inputs, again,
+                  lambda case_id, heard: kept_answers.keep(config, component, impl, case_id, choice.run_id, heard))
     rows, reused, stopped, own_at, parts = measure_run(run, tools)
     run = replace(run, cases=choice.ran(rows))
     log.end("done" if not stopped else stopped.replace("stopped at", "stopped: at"))
@@ -379,6 +386,16 @@ def run_component(component: str, scorer: Callable, argv: List[str], config: Con
     return summary, rows
 
 
+def scored_before(target: Target, args: argparse.Namespace, choice: Choice, score: Any) -> Dict[str, Dict[str, Any]]:
+    """The newest outcome of each case that this version of the implementation has and that would hold had the scorer not changed since."""
+    if args.fresh or getattr(score, "NO_REUSE", False) or (args.only and "*" not in args.only and not choice.queued) or not choice.version.committed:
+        return {}
+    digests = {str(c["id"]): tier_plan.case_digest(c) for c in choice.cases}
+    version = choice.version
+    return run_log.reusable(target.config.root / target.config.runs_log, target.component, target.impl, target.cases_sha, version.current.split(";")[0].split("#")[0], version.is_current, digests,
+                            lambda kept: not choice.scorers.same(kept) and choice.inputs.still_holds(kept))
+
+
 def rows_to_reuse(config: Config, component: str, impl: str, cases_sha: str, args: argparse.Namespace, choice: Choice, score: Any) -> Dict[str, Dict[str, Any]]:
     """The rows this version already has for the cases, so they are not run again: none for ``--fresh``, for named cases (asked for by name to be
     run), in the plain command (it takes only cases that are due) or for a scorer that reads stored results (``NO_REUSE``). A case that
@@ -388,6 +405,7 @@ def rows_to_reuse(config: Config, component: str, impl: str, cases_sha: str, arg
         return {}
     version = choice.version
     digests = {str(c["id"]): tier_plan.case_digest(c) for c in choice.cases}
-    found = run_log.reusable(config.root / config.runs_log, component, impl, cases_sha, version.current.split(";")[0].split("#")[0], version.is_current, digests, choice.inputs.still_holds)
+    found = run_log.reusable(config.root / config.runs_log, component, impl, cases_sha, version.current.split(";")[0].split("#")[0], version.is_current, digests,
+                             lambda kept: choice.inputs.still_holds(kept) and choice.scorers.same(kept))
     settled = set(choice.plan.settled())
     return {cid: row for cid, row in found.items() if cid in settled}

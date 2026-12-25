@@ -4,6 +4,7 @@ import os
 import pytest
 
 from esoi import __main__ as cli
+from shared_fixtures.measured_example import under_git
 
 
 def run(repo, *argv):
@@ -64,6 +65,7 @@ def test_version(capsys):
 
 
 def test_run_stale_passes_its_flag_to_the_harness(repo, capsys):
+    under_git(repo)
     assert run(repo, "run", "--stale", "--no-record") == 0
     assert "greet_a_person/live: current" in capsys.readouterr().out
 
@@ -155,6 +157,7 @@ def test_promote_is_automatic_unless_the_solution_opts_out_with_proposal(repo, c
     for r in solutions:
         r["promotion"] = "proposal"   # the opt-out
     tables.write_csv(repo / "esoi" / "solutions.csv", header + ["promotion"], solutions)
+    under_git(repo)
     assert run(repo, "select", "--promote") == 1
     out = capsys.readouterr().out
     assert "greet-a-person: shout beats the selected live" in out and "Proposal only" in out

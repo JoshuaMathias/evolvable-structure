@@ -9,8 +9,9 @@ from typing import Any, Dict, List, Optional
 
 from esoi.optimization.leaderboard import gate_cases
 from esoi.optimization.leaderboard.case_identity import cases_digest
-from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import code_shas, current_sha, external_code_paths
+from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import code_shas, current_sha, external_code_paths, recorded_fingerprint, scorer_now
 from esoi.optimization.measurement_harness.resource_metering.interface import run_cost
+from esoi.structure.intent_registry import intents
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.tables import append_log, log_lines
 
@@ -32,7 +33,10 @@ def record_result(summary: Dict[str, Any], config: Config, date: Optional[str] =
     wanted = bool(external_code_paths(config))
     if wanted:
         row["code_shas"] = code_shas(config)
-    append_row(target, row, wanted, [c for c in ("builds_on", "stopped") + gate_cases.COLUMNS if row.get(c)])
+    with intents.one_state(config):
+        row["code_fingerprint"] = recorded_fingerprint(config, comp, row.get("impl", ""), row["git_sha"])
+        row["scorer_fingerprint"] = scorer_now(config, comp)
+    append_row(target, row, wanted, [c for c in ("code_fingerprint", "scorer_fingerprint", "builds_on", "stopped") + gate_cases.COLUMNS if row.get(c)])
     return row
 
 
