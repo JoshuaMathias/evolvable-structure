@@ -87,7 +87,7 @@ config = AssemblyConfig(selections={"store": ["cached@size=large", "memory"]}, c
 child.choice("store", config=config)     # cached; Choice.when == "size=large"
 ```
 
-The condition is not passed to the arm: use `options` for constructor arguments. (`esoi.runtime.implementation_selection.declare.choose` still treats `name@k=v` as
+The condition is not passed to the arm: use `options` for constructor arguments. (`esoi.runtime.implementation_selection.selection_cascade.choose` still treats `name@k=v` as
 parameters of the arm.) Defaults are not conditional.
 
 ## Check that every override says why: rule S35

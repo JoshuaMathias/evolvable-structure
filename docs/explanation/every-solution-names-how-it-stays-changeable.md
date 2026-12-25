@@ -46,7 +46,7 @@ Nothing in a table stops a reader from naming a column, so the code has to suppl
 stored_definitions = evolve_data_model(
     shapes=(Shape("a line for each term", recognises=..., read=read_lines),
             Shape("a term with labelled lines", recognises=..., read=read_entries, write=write_entries)),
-    examples={"Intent: A future state.": (Definition("Intent", "A future state."),), ...})
+    examples={"Intent: A future state.": (Definition("Intent", "A future state."),)})
 
 stored_definitions.read(cell)        # the same facts, whichever shape the cell is in
 stored_definitions.disturbed()       # [] while every reader still gets what it got before

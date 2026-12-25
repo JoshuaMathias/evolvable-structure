@@ -364,7 +364,7 @@ APPROACH_CHOICE_SPEC = (
     "0.5 for Skill (Shown) means public work, recordings or records that anyone can inspect show the skill, with no independent check; "
     "0.75 for Skill (Witnessed) means independent people or institutions observed or attested the skill, or independent checks gave mixed results; "
     "1 for Skill (Verified) means independent, checkable records verify the skill (an assessed credential, a competition or licensing record, a published test), and no later critique explains it away; "
-    "weights because: effectiveness carries three fifths because general evidence read in context is the part most open to quantitative comparison and least bent by what the reasoner hopes, and perspectives and skill share the rest equally as the two ways an effective approach still fails here (a view its evidence did not hear, and a carrier who cannot carry it out), and the weights are stated priors, recalibrated once outcomes are recorded")
+    "weights because: effectiveness carries half because general evidence read in context is the part most open to quantitative comparison and least bent by what the reasoner hopes, and perspectives and skill share the rest equally as the two ways an effective approach still fails here (a view its evidence did not hear, and a carrier who cannot carry it out), and the weights are stated priors, recalibrated once outcomes are recorded")
 
 APPROACH_PRIORS = {0.0: 0.1, 0.25: 0.3, 0.5: 0.5, 0.75: 0.7, 1.0: 0.9}   # the likelihood each level stands for (stated priors drafted 2026-12-16 for the owner to confirm), until outcomes calibrate it
 APPROACH_PRIOR_STRENGTH = 4.0   # the stated prior counts as this many recorded outcomes in the Beta update (likelihood-calibration:prior-and-update)

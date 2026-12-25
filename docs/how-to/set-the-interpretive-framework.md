@@ -2,6 +2,13 @@
 
 Why: judgements should follow one stated philosophy, so a change to one assumption in one place changes every judgement after it, and no specification cites an assumption by hand. The framework is a philosophy plus assumptions in four kinds (ontological, epistemological, axiological, methodological), each assumption with an id, its text, its kind and its source. ESOI's default is the author's, kept as data in `esoi/standards/interpret_philosophy/author_framework.json`, with what each kind asks and how a judgement follows from it.
 
+In plain words, the author's framework brings these views into judgements, and other people hold others:
+
+- **What there is**: everything is structure that is more or less stable, and attention strengthens what it is given to.
+- **What counts as knowing**: looking from many different sides, and taking what you don't know as seriously as what you do, leads to understanding. The view of the one whose intent it is counts, beside reasons and evidence.
+- **What is good**: the farthest future one can reasonably plan for comes first. What each person contributes should benefit all, and people contribute best as who they are.
+- **How to decide**: by explicit structure. Numbers can stand for any decision, best as the likelihood that the ideal is reached compared with other options.
+
 The framework a call carries is the first of these that exists:
 
 1. **The layer the caller passes** (a person's): `esoi.run(target, input, framework=layer)`, or `with call_context.using_framework(layer):` around several calls.

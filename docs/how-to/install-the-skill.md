@@ -4,8 +4,7 @@ The author's own `evolvable-structure` skill is published here as a complete, se
 It is plain markdown, starting from `SKILL.md`, which is written by Joshua and is the authority; `INDEX.md` routes to the other files.
 It needs no repository checkout, no Python and no knowledge of any other project. Pick one way.
 
-**How far it reaches.** The skill's own description asks the agent to use it for nearly every request, and to have its helpers use it too. That is how its author works. To keep it to one project, install it in
-that project's folder (way 2 or 3 below) instead of as a plugin for everything. To use it only when you ask, tell your agent so in its standing instructions, for example in `CLAUDE.md`: "Use evolvable-structure only when I name it."
+**What it costs.** Your agent reads more and writes more down. In [our study of long work](../../research/carrying-an-instruction/report.md) a session with ESOI cost about 60% more money and took 22% more time.
 
 ## 1. Claude Code plugin marketplace
 
@@ -49,6 +48,13 @@ A program that hands the skill to an agent reads it from the installed package: 
 
 The skill is plain markdown. An agent that reads a skills folder can use it where it is; any other agent can be pointed at
 `SKILL.md` (and told to open `INDEX.md` for detail) as standing instructions or a first message.
+
+## Limit or remove it
+
+The skill's own description asks the agent to use it for nearly every request, and to have its helpers use it too. That is how its author works. To keep it to one project, install it in
+that project's folder (way 2 or 3) instead of as a plugin for everything. To use it only when you ask, tell your agent so in its standing instructions, for example in `CLAUDE.md`: "Use evolvable-structure only when I name it."
+
+**Remove it** the way you installed it: `/plugin uninstall evolvable-structure@esoi` for the plugin, or delete the folder `evolvable-structure` in `~/.claude/skills/` or in your project's `.claude/skills/`. Nothing else depends on it.
 
 ## Where the copy comes from
 
