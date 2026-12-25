@@ -846,12 +846,11 @@
   }
  },
  "weighing-metric-parts": {
-  "applies": "evolve-python-code",
-  "default": "priorities-to-weights",
+  "default": "stated-priorities",
   "evidence": {
-   "detail": "beaten by stated-priorities: outcome-fitted is exactly equal to priorities-to-weights on the metric (outcome-fitted 0.889 (95% 0.57 to 0.98) against priorities-to-weights 0.889 (95% 0.57 to 0.98), difference +0), so priorities-to-weights stays; best guess, not yet significant: stated-priorities leads priorities-to-weights (stated-priorities 1 (95% 0.70 to 1.00) against priorities-to-weights 0.889 (95% 0.57 to 0.98), difference +0.111; two-sided exact McNemar test, Holm-adjusted p=1, 1 of 9 cases disagree); more cases would settle it",
+   "detail": "stated-priorities leads outcome-fitted (stated-priorities 1 (95% 0.70 to 1.00) against outcome-fitted 0.889 (95% 0.57 to 0.98), difference +0.111; best guess, not yet significant, two-sided exact McNemar test, Holm-adjusted p=1, 1 of 9 cases disagree); stated-priorities leads priorities-to-weights (stated-priorities 1 (95% 0.70 to 1.00) against priorities-to-weights 0.889 (95% 0.57 to 0.98), difference +0.111; best guess, not yet significant, two-sided exact McNemar test, Holm-adjusted p=1, 1 of 9 cases disagree)",
    "p": 1.0,
-   "verdict": "LOSS"
+   "verdict": "WIN"
   },
   "modules": {
    "framework-judged": "esoi.optimization.measurement_harness.weighing.interface",
