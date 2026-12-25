@@ -4,6 +4,8 @@ What a project built on ESOI notices, and what it has to do. One entry says one 
 
 ## Unreleased
 
+- **A session with an AI has two pages** (`esoi session status SOLUTION --page FILE`, `esoi session answers --person KEY --page FILE`): one mainly for the AI, with what the work serves and the milestone it has reached, renewed from the specifications; one mainly for you, with your prompt and each question `esoi next` asked and its answer. What either side wrote stays (`docs/how-to/see-where-a-session-stands.md`).
+- A tier 1 rating on the specification-quality scale, kept under an implementation's full id, now counts for `esoi run C --impl NAME`, which knows it by its last part.
 - **`esoi select SOLUTION` answers in seconds in a repository with many recorded results.** It found the specification folders again for every result; it now finds them once, as `esoi check` does.
 - `esoi check` (S21) counts an evaluation folder as used when a metric's command runs a program in it, not only when the command is `esoi run`.
 - **`esoi init` starts a project with only what is needed**, for software or not: `esoi.toml` and the folder `esoi/`, with no example. If you relied on the example it wrote before, use `esoi init --example`. `--package NAME` by itself now writes only that name into `esoi.toml`; with `--example` it names the package of the example, as before. `--no-example` is still accepted and is the same as the default. A second `esoi init` in a project says so and changes nothing (`--force` as before). Files that were in the folder are kept, the pages in `esoi/` too.

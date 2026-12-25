@@ -47,6 +47,7 @@
     esoi why ID [--json] | affects ID [--why TEXT] [--apply] | affects --tests [FILE] [--since COMMIT] | reviewed ID --of CHANGED --why TEXT [--apply]   The trace up to what a specification rests on; what depends on it when it changes; close a review
     esoi interpret --person KEY TEXT [--paid-ok]   A request in the person's words: the caller's classifier (ESOI_CLASSIFIER) chooses among the candidates, else one question with exact commands; ESOI reads none of the words
     esoi learn [TOPIC] [--person KEY] [--explain|--known --apply]   Explain one topic from ESOI's own text only when the person lacks it (the judge ESOI_JUDGE, or the person's own answer)
+    esoi session status SOLUTION|answers --person KEY [--page FILE]   The two pages of a session with an AI: where the work stands, and what the owner was asked and answered
     esoi import INTENT --from FILE [--apply] | retrofit PATH [--apply] | labels COMPONENT [--correct CASE ...] | feedback ID --text TEXT --by KEY   Bring material in, review labels, record an owner's feedback
     esoi find TEXT [-k N] [--json]          Candidate solutions of this project for a job in its own words (a default lexical finder; none: the act that creates one)
     esoi specs add INTENT metric "TEXT" --solution ID [--apply]   A solution's metric and its cases file scaffold (dry run without --apply)

@@ -1,0 +1,3 @@
+knowledge_id,claim,kind,source,solution_ids,status,status_by,recorded,expiration
+k-share-a-session-1,"One file is primarily for the human to edit, with AI and automation maintaining it, and one file is primarily for the AI to edit.",perspective,"Joshua Mathias, 2026-12-25",share-a-session,active,,2026-12-25,
+k-share-a-session-2,"The owner's page is a record of what is happening for the intent owner on the command line with `esoi next`, where that is used; the first prompt belongs on it and can evolve over time.",perspective,"Joshua Mathias, 2026-12-25",share-a-session,active,,2026-12-25,

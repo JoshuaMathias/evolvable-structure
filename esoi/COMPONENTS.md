@@ -204,3 +204,5 @@ Edit the CSV, never this file. The rules are listed by `esoi rules`.
 | Planning in Periods Cases | `eval-plan-in-periods` | evaluation | Where milestones with the goals planned toward them are collected as cases. | plan-toward-a-milestone-in-periods |
 | Reviews by a Hundred Skeptics | `eval-would-they-use-it` | evaluation | A hundred perspectives, what each found when they looked at the repository with an AI of their own, and how they are asked again. | understand-next-focus |
 | Studies of ESOI | `research` | evaluation | Studies that set ESOI beside its alternatives: the protocol written first, what runs it, the reviews and the report. | evolve-without-breaking-dependents |
+| Share a Session | `share-a-session` | tools | The two pages of a session with an AI: where the work stands, renewed from the specifications, and the owner's prompt with what they were asked and answered. | share-a-session |
+| Pages of a Session | `eval-share-a-session` | evaluation | Whether the pages of a session show what the specifications hold and keep every word a side wrote. | share-a-session |

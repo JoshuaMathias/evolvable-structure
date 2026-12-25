@@ -132,6 +132,7 @@
    "roll-back-a-change": "esoi",
    "run-a-solution-flow": "esoi",
    "second-reading": "esoi",
+   "share-a-session": "esoi",
    "skill-distribution": "esoi",
    "solution-consideration": "esoi",
    "solution-placement": "esoi",
@@ -682,6 +683,18 @@
    "kappa-bootstrap": "esoi.optimization.leaderboard.second_reading.interface"
   },
   "specializes": "measure-by-perspective"
+ },
+ "share-a-session": {
+  "applies": "evolve-code",
+  "default": "two_pages",
+  "evidence": {
+   "detail": "two_pages is better than written_anew (written_anew 0.556 (95% 0.34 to 0.75) against two_pages 1 (95% 0.82 to 1.00), difference -0.444; two-sided exact McNemar test, Holm-adjusted p=0.00781, 8 of 18 cases disagree)",
+   "p": 0.007812,
+   "verdict": "WIN"
+  },
+  "modules": {
+   "two_pages": "esoi.ui.share_a_session.interface"
+  }
  },
  "skill-distribution": {
   "applies": "evolve-documentation",

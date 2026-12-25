@@ -988,3 +988,5 @@ date,component,impl,cases,passed,dev,heldout,model_calls,tokens_in,tokens_out,co
 2026-12-24,would_they_use_it,their_usual_way,12,5,5/12,0/0,0,0,0,0.0,0.4,64f22ee1-dirty,2badffa5,none,likely=5; of=12; average=0.692; lowest=0.45,"only:P-036,P-040,P-045,P-049,P-061,P-066,P-068,P-072,P-076,P-081,P-092,P-100",,
 2026-12-24,would_they_use_it,esoi_as_published,30,0,0/30,0/0,0,0,0,0.0,0.7,64f22ee1-dirty,2badffa5,none,likely=0; of=30; average=0.507; lowest=0.4; no=4; not_for_me=19; try=7; with_something_that_stops_them=13,sample:30,,
 2026-12-24,would_they_use_it,their_usual_way,30,11,11/30,0/0,0,0,0,0.0,0.7,64f22ee1-dirty,2badffa5,none,likely=11; of=30; average=0.703; lowest=0.55,sample:30,,
+2026-12-25,share_a_session,two_pages,18,18,18/18,0/0,0,0,0,0.0,1.3,b46a1679-dirty,9a475ae7,none,"answers 7/7, status 11/11",,,
+2026-12-25,share_a_session,written_anew,18,10,10/18,0/0,0,0,0,0.0,0.4,b46a1679-dirty,9a475ae7,none,"answers 3/7, status 7/11 | forced past tier order: the baseline the chosen implementation is compared with",,,

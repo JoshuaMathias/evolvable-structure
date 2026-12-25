@@ -1,0 +1,1427 @@
+[
+ {
+  "id": "SES-001",
+  "kind": "status",
+  "area": "status",
+  "description": "a new page has every section in order",
+  "args": {
+   "facts": {
+    "solution": {
+     "id": "water",
+     "name": "Water the garden",
+     "approach": "Water by what the soil needs.",
+     "purpose": "Keep plants alive.",
+     "description": "One rule for all beds.",
+     "measures_of_success": "",
+     "problems": [
+      {
+       "id": "Plants dry out",
+       "name": "Plants dry out",
+       "line": "Plants dry out"
+      }
+     ],
+     "ideals": [
+      {
+       "id": "Green beds",
+       "name": "Green beds",
+       "line": "Green beds"
+      }
+     ]
+    },
+    "intent": {
+     "id": "garden",
+     "name": "A garden",
+     "vision": "The garden feeds us.",
+     "problems": [
+      {
+       "id": "Little time",
+       "name": "Little time",
+       "line": "Little time"
+      }
+     ],
+     "ideals": [
+      {
+       "id": "Easy care",
+       "name": "Easy care",
+       "line": "Easy care"
+      }
+     ],
+     "solutions": [
+      {
+       "id": "share",
+       "name": "Share the harvest",
+       "line": "Give away what is left.",
+       "here": false
+      },
+      {
+       "id": "grow",
+       "name": "Grow food",
+       "line": "Eat what we grow.",
+       "here": true
+      }
+     ]
+    },
+    "milestones": [
+     {
+      "id": "grow",
+      "name": "Grow food",
+      "milestone": "First tomatoes",
+      "position": 1,
+      "total": 2,
+      "target": "2026-08-01"
+     },
+     {
+      "id": "water",
+      "name": "Water the garden",
+      "milestone": "No dry week",
+      "position": 2,
+      "total": 3,
+      "target": ""
+     }
+    ]
+   },
+   "page": "",
+   "find": [
+    "Nothing yet.",
+    "Water by what the soil needs.",
+    "The garden feeds us."
+   ],
+   "times": 2
+  },
+  "expect": {
+   "eq": {
+    "sections": [
+     "To review",
+     "Containing solution",
+     "Top intent",
+     "Current milestone",
+     "Now",
+     "History"
+    ],
+    "found": [
+     "Nothing yet.",
+     "Water by what the soil needs.",
+     "The garden feeds us."
+    ],
+    "questions": 0
+   }
+  }
+ },
+ {
+  "id": "SES-002",
+  "kind": "status",
+  "area": "status",
+  "description": "problems and ideals of the solution stand before those of the intent",
+  "args": {
+   "facts": {
+    "solution": {
+     "id": "water",
+     "name": "Water the garden",
+     "approach": "Water by what the soil needs.",
+     "purpose": "Keep plants alive.",
+     "description": "One rule for all beds.",
+     "measures_of_success": "",
+     "problems": [
+      {
+       "id": "Plants dry out",
+       "name": "Plants dry out",
+       "line": "Plants dry out"
+      }
+     ],
+     "ideals": [
+      {
+       "id": "Green beds",
+       "name": "Green beds",
+       "line": "Green beds"
+      }
+     ]
+    },
+    "intent": {
+     "id": "garden",
+     "name": "A garden",
+     "vision": "The garden feeds us.",
+     "problems": [
+      {
+       "id": "Little time",
+       "name": "Little time",
+       "line": "Little time"
+      }
+     ],
+     "ideals": [
+      {
+       "id": "Easy care",
+       "name": "Easy care",
+       "line": "Easy care"
+      }
+     ],
+     "solutions": [
+      {
+       "id": "share",
+       "name": "Share the harvest",
+       "line": "Give away what is left.",
+       "here": false
+      },
+      {
+       "id": "grow",
+       "name": "Grow food",
+       "line": "Eat what we grow.",
+       "here": true
+      }
+     ]
+    },
+    "milestones": [
+     {
+      "id": "grow",
+      "name": "Grow food",
+      "milestone": "First tomatoes",
+      "position": 1,
+      "total": 2,
+      "target": "2026-08-01"
+     },
+     {
+      "id": "water",
+      "name": "Water the garden",
+      "milestone": "No dry week",
+      "position": 2,
+      "total": 3,
+      "target": ""
+     }
+    ]
+   },
+   "page": "",
+   "find": [
+    "- Plants dry out",
+    "- Green beds",
+    "- Little time",
+    "- Easy care"
+   ],
+   "times": 2
+  },
+  "expect": {
+   "eq": {
+    "sections": [
+     "To review",
+     "Containing solution",
+     "Top intent",
+     "Current milestone",
+     "Now",
+     "History"
+    ],
+    "found": [
+     "- Plants dry out",
+     "- Green beds",
+     "- Little time",
+     "- Easy care"
+    ],
+    "questions": 0
+   }
+  }
+ },
+ {
+  "id": "SES-003",
+  "kind": "status",
+  "area": "status",
+  "description": "the milestones run from the top solution to the one worked on, each one level deeper",
+  "args": {
+   "facts": {
+    "solution": {
+     "id": "water",
+     "name": "Water the garden",
+     "approach": "Water by what the soil needs.",
+     "purpose": "Keep plants alive.",
+     "description": "One rule for all beds.",
+     "measures_of_success": "",
+     "problems": [
+      {
+       "id": "Plants dry out",
+       "name": "Plants dry out",
+       "line": "Plants dry out"
+      }
+     ],
+     "ideals": [
+      {
+       "id": "Green beds",
+       "name": "Green beds",
+       "line": "Green beds"
+      }
+     ]
+    },
+    "intent": {
+     "id": "garden",
+     "name": "A garden",
+     "vision": "The garden feeds us.",
+     "problems": [
+      {
+       "id": "Little time",
+       "name": "Little time",
+       "line": "Little time"
+      }
+     ],
+     "ideals": [
+      {
+       "id": "Easy care",
+       "name": "Easy care",
+       "line": "Easy care"
+      }
+     ],
+     "solutions": [
+      {
+       "id": "share",
+       "name": "Share the harvest",
+       "line": "Give away what is left.",
+       "here": false
+      },
+      {
+       "id": "grow",
+       "name": "Grow food",
+       "line": "Eat what we grow.",
+       "here": true
+      }
+     ]
+    },
+    "milestones": [
+     {
+      "id": "grow",
+      "name": "Grow food",
+      "milestone": "First tomatoes",
+      "position": 1,
+      "total": 2,
+      "target": "2026-08-01"
+     },
+     {
+      "id": "water",
+      "name": "Water the garden",
+      "milestone": "No dry week",
+      "position": 2,
+      "total": 3,
+      "target": ""
+     }
+    ]
+   },
+   "page": "",
+   "find": [
+    "- **Grow food**: First tomatoes (milestone 1 of 2), by 2026-08-01",
+    "\n   - **▶ Water the garden**: No dry week (milestone 2 of 3)"
+   ],
+   "times": 2
+  },
+  "expect": {
+   "eq": {
+    "sections": [
+     "To review",
+     "Containing solution",
+     "Top intent",
+     "Current milestone",
+     "Now",
+     "History"
+    ],
+    "found": [
+     "- **Grow food**: First tomatoes (milestone 1 of 2), by 2026-08-01",
+     "\n   - **▶ Water the garden**: No dry week (milestone 2 of 3)"
+    ],
+    "questions": 0
+   }
+  }
+ },
+ {
+  "id": "SES-004",
+  "kind": "status",
+  "area": "status",
+  "description": "the solution the work is under is marked among the intent's solutions",
+  "args": {
+   "facts": {
+    "solution": {
+     "id": "water",
+     "name": "Water the garden",
+     "approach": "Water by what the soil needs.",
+     "purpose": "Keep plants alive.",
+     "description": "One rule for all beds.",
+     "measures_of_success": "",
+     "problems": [
+      {
+       "id": "Plants dry out",
+       "name": "Plants dry out",
+       "line": "Plants dry out"
+      }
+     ],
+     "ideals": [
+      {
+       "id": "Green beds",
+       "name": "Green beds",
+       "line": "Green beds"
+      }
+     ]
+    },
+    "intent": {
+     "id": "garden",
+     "name": "A garden",
+     "vision": "The garden feeds us.",
+     "problems": [
+      {
+       "id": "Little time",
+       "name": "Little time",
+       "line": "Little time"
+      }
+     ],
+     "ideals": [
+      {
+       "id": "Easy care",
+       "name": "Easy care",
+       "line": "Easy care"
+      }
+     ],
+     "solutions": [
+      {
+       "id": "share",
+       "name": "Share the harvest",
+       "line": "Give away what is left.",
+       "here": false
+      },
+      {
+       "id": "grow",
+       "name": "Grow food",
+       "line": "Eat what we grow.",
+       "here": true
+      }
+     ]
+    },
+    "milestones": [
+     {
+      "id": "grow",
+      "name": "Grow food",
+      "milestone": "First tomatoes",
+      "position": 1,
+      "total": 2,
+      "target": "2026-08-01"
+     },
+     {
+      "id": "water",
+      "name": "Water the garden",
+      "milestone": "No dry week",
+      "position": 2,
+      "total": 3,
+      "target": ""
+     }
+    ]
+   },
+   "page": "",
+   "find": [
+    "- ▶ Grow food: Eat what we grow.",
+    "- Share the harvest: Give away what is left."
+   ],
+   "times": 2
+  },
+  "expect": {
+   "eq": {
+    "sections": [
+     "To review",
+     "Containing solution",
+     "Top intent",
+     "Current milestone",
+     "Now",
+     "History"
+    ],
+    "found": [
+     "- ▶ Grow food: Eat what we grow.",
+     "- Share the harvest: Give away what is left."
+    ],
+    "questions": 0
+   }
+  }
+ },
+ {
+  "id": "SES-005",
+  "kind": "status",
+  "area": "status",
+  "description": "what the session wrote is kept: status, review, now, history",
+  "args": {
+   "facts": {
+    "solution": {
+     "id": "water",
+     "name": "Water the garden",
+     "approach": "Water by what the soil needs.",
+     "purpose": "Keep plants alive.",
+     "description": "One rule for all beds.",
+     "measures_of_success": "",
+     "problems": [
+      {
+       "id": "Plants dry out",
+       "name": "Plants dry out",
+       "line": "Plants dry out"
+      }
+     ],
+     "ideals": [
+      {
+       "id": "Green beds",
+       "name": "Green beds",
+       "line": "Green beds"
+      }
+     ]
+    },
+    "intent": {
+     "id": "garden",
+     "name": "A garden",
+     "vision": "The garden feeds us.",
+     "problems": [
+      {
+       "id": "Little time",
+       "name": "Little time",
+       "line": "Little time"
+      }
+     ],
+     "ideals": [
+      {
+       "id": "Easy care",
+       "name": "Easy care",
+       "line": "Easy care"
+      }
+     ],
+     "solutions": [
+      {
+       "id": "share",
+       "name": "Share the harvest",
+       "line": "Give away what is left.",
+       "here": false
+      },
+      {
+       "id": "grow",
+       "name": "Grow food",
+       "line": "Eat what we grow.",
+       "here": true
+      }
+     ]
+    },
+    "milestones": [
+     {
+      "id": "grow",
+      "name": "Grow food",
+      "milestone": "First tomatoes",
+      "position": 1,
+      "total": 2,
+      "target": "2026-08-01"
+     },
+     {
+      "id": "water",
+      "name": "Water the garden",
+      "milestone": "No dry week",
+      "position": 2,
+      "total": 3,
+      "target": ""
+     }
+    ]
+   },
+   "page": "# garden\nStatus: Working\n\n## To review\n- [The plan](https://example.org/plan): is the order right?\n\n## Top intent\nold words\n\n## Risks\n- frost\n\n## Now\n- Doing now: hoses\n\n## History\n- 2026-05-01: chose drip lines\n",
+   "find": [
+    "Status: Working",
+    "[The plan](https://example.org/plan): is the order right?",
+    "Doing now: hoses",
+    "2026-05-01: chose drip lines"
+   ],
+   "times": 2
+  },
+  "expect": {
+   "eq": {
+    "sections": [
+     "To review",
+     "Containing solution",
+     "Top intent",
+     "Current milestone",
+     "Now",
+     "Risks",
+     "History"
+    ],
+    "found": [
+     "Status: Working",
+     "[The plan](https://example.org/plan): is the order right?",
+     "Doing now: hoses",
+     "2026-05-01: chose drip lines"
+    ],
+    "questions": 0
+   }
+  }
+ },
+ {
+  "id": "SES-006",
+  "kind": "status",
+  "area": "status",
+  "description": "a section the session added stands before the history",
+  "args": {
+   "facts": {
+    "solution": {
+     "id": "water",
+     "name": "Water the garden",
+     "approach": "Water by what the soil needs.",
+     "purpose": "Keep plants alive.",
+     "description": "One rule for all beds.",
+     "measures_of_success": "",
+     "problems": [
+      {
+       "id": "Plants dry out",
+       "name": "Plants dry out",
+       "line": "Plants dry out"
+      }
+     ],
+     "ideals": [
+      {
+       "id": "Green beds",
+       "name": "Green beds",
+       "line": "Green beds"
+      }
+     ]
+    },
+    "intent": {
+     "id": "garden",
+     "name": "A garden",
+     "vision": "The garden feeds us.",
+     "problems": [
+      {
+       "id": "Little time",
+       "name": "Little time",
+       "line": "Little time"
+      }
+     ],
+     "ideals": [
+      {
+       "id": "Easy care",
+       "name": "Easy care",
+       "line": "Easy care"
+      }
+     ],
+     "solutions": [
+      {
+       "id": "share",
+       "name": "Share the harvest",
+       "line": "Give away what is left.",
+       "here": false
+      },
+      {
+       "id": "grow",
+       "name": "Grow food",
+       "line": "Eat what we grow.",
+       "here": true
+      }
+     ]
+    },
+    "milestones": [
+     {
+      "id": "grow",
+      "name": "Grow food",
+      "milestone": "First tomatoes",
+      "position": 1,
+      "total": 2,
+      "target": "2026-08-01"
+     },
+     {
+      "id": "water",
+      "name": "Water the garden",
+      "milestone": "No dry week",
+      "position": 2,
+      "total": 3,
+      "target": ""
+     }
+    ]
+   },
+   "page": "# garden\nStatus: Working\n\n## To review\n- [The plan](https://example.org/plan): is the order right?\n\n## Top intent\nold words\n\n## Risks\n- frost\n\n## Now\n- Doing now: hoses\n\n## History\n- 2026-05-01: chose drip lines\n",
+   "find": [
+    "- frost",
+    "chose drip lines"
+   ],
+   "times": 2
+  },
+  "expect": {
+   "eq": {
+    "sections": [
+     "To review",
+     "Containing solution",
+     "Top intent",
+     "Current milestone",
+     "Now",
+     "Risks",
+     "History"
+    ],
+    "found": [
+     "- frost",
+     "chose drip lines"
+    ],
+    "questions": 0
+   }
+  }
+ },
+ {
+  "id": "SES-007",
+  "kind": "status",
+  "area": "status",
+  "description": "what the specifications hold is renewed, not kept",
+  "args": {
+   "facts": {
+    "solution": {
+     "id": "water",
+     "name": "Water the garden",
+     "approach": "Water by what the soil needs.",
+     "purpose": "Keep plants alive.",
+     "description": "One rule for all beds.",
+     "measures_of_success": "",
+     "problems": [
+      {
+       "id": "Plants dry out",
+       "name": "Plants dry out",
+       "line": "Plants dry out"
+      }
+     ],
+     "ideals": [
+      {
+       "id": "Green beds",
+       "name": "Green beds",
+       "line": "Green beds"
+      }
+     ]
+    },
+    "intent": {
+     "id": "garden",
+     "name": "A garden",
+     "vision": "The garden feeds us.",
+     "problems": [
+      {
+       "id": "Little time",
+       "name": "Little time",
+       "line": "Little time"
+      }
+     ],
+     "ideals": [
+      {
+       "id": "Easy care",
+       "name": "Easy care",
+       "line": "Easy care"
+      }
+     ],
+     "solutions": [
+      {
+       "id": "share",
+       "name": "Share the harvest",
+       "line": "Give away what is left.",
+       "here": false
+      },
+      {
+       "id": "grow",
+       "name": "Grow food",
+       "line": "Eat what we grow.",
+       "here": true
+      }
+     ]
+    },
+    "milestones": [
+     {
+      "id": "grow",
+      "name": "Grow food",
+      "milestone": "First tomatoes",
+      "position": 1,
+      "total": 2,
+      "target": "2026-08-01"
+     },
+     {
+      "id": "water",
+      "name": "Water the garden",
+      "milestone": "No dry week",
+      "position": 2,
+      "total": 3,
+      "target": ""
+     }
+    ]
+   },
+   "page": "# garden\nStatus: Working\n\n## To review\n- [The plan](https://example.org/plan): is the order right?\n\n## Top intent\nold words\n\n## Risks\n- frost\n\n## Now\n- Doing now: hoses\n\n## History\n- 2026-05-01: chose drip lines\n",
+   "find": [
+    "old words",
+    "The garden feeds us."
+   ],
+   "times": 2
+  },
+  "expect": {
+   "eq": {
+    "sections": [
+     "To review",
+     "Containing solution",
+     "Top intent",
+     "Current milestone",
+     "Now",
+     "Risks",
+     "History"
+    ],
+    "found": [
+     "The garden feeds us."
+    ],
+    "questions": 0
+   }
+  }
+ },
+ {
+  "id": "SES-008",
+  "kind": "status",
+  "area": "status",
+  "description": "a field nobody wrote is said to be missing",
+  "args": {
+   "facts": {
+    "solution": {
+     "id": "water",
+     "name": "Water the garden",
+     "approach": "Water by what the soil needs.",
+     "purpose": "Keep plants alive.",
+     "description": "One rule for all beds.",
+     "measures_of_success": "",
+     "problems": [
+      {
+       "id": "Plants dry out",
+       "name": "Plants dry out",
+       "line": "Plants dry out"
+      }
+     ],
+     "ideals": [
+      {
+       "id": "Green beds",
+       "name": "Green beds",
+       "line": "Green beds"
+      }
+     ]
+    },
+    "intent": {
+     "id": "garden",
+     "name": "A garden",
+     "vision": "The garden feeds us.",
+     "problems": [
+      {
+       "id": "Little time",
+       "name": "Little time",
+       "line": "Little time"
+      }
+     ],
+     "ideals": [
+      {
+       "id": "Easy care",
+       "name": "Easy care",
+       "line": "Easy care"
+      }
+     ],
+     "solutions": [
+      {
+       "id": "share",
+       "name": "Share the harvest",
+       "line": "Give away what is left.",
+       "here": false
+      },
+      {
+       "id": "grow",
+       "name": "Grow food",
+       "line": "Eat what we grow.",
+       "here": true
+      }
+     ]
+    },
+    "milestones": [
+     {
+      "id": "grow",
+      "name": "Grow food",
+      "milestone": "First tomatoes",
+      "position": 1,
+      "total": 2,
+      "target": "2026-08-01"
+     },
+     {
+      "id": "water",
+      "name": "Water the garden",
+      "milestone": "No dry week",
+      "position": 2,
+      "total": 3,
+      "target": ""
+     }
+    ]
+   },
+   "page": "",
+   "find": [
+    "Measures of success: not specified yet"
+   ],
+   "times": 2
+  },
+  "expect": {
+   "eq": {
+    "sections": [
+     "To review",
+     "Containing solution",
+     "Top intent",
+     "Current milestone",
+     "Now",
+     "History"
+    ],
+    "found": [
+     "Measures of success: not specified yet"
+    ],
+    "questions": 0
+   }
+  }
+ },
+ {
+  "id": "SES-009",
+  "kind": "status",
+  "area": "status",
+  "description": "a solution with nothing around it still gives a whole page",
+  "args": {
+   "facts": {
+    "solution": {
+     "id": "s",
+     "name": "S",
+     "approach": "",
+     "purpose": "",
+     "description": "",
+     "measures_of_success": "",
+     "problems": [],
+     "ideals": []
+    },
+    "intent": {
+     "id": "i",
+     "name": "I",
+     "vision": "",
+     "problems": [],
+     "ideals": [],
+     "solutions": []
+    },
+    "milestones": [
+     {
+      "id": "s",
+      "name": "S",
+      "milestone": "",
+      "position": null,
+      "total": null,
+      "target": ""
+     }
+    ]
+   },
+   "page": "",
+   "find": [
+    "none specified yet",
+    "no vision statement yet",
+    "no open milestone"
+   ],
+   "times": 2
+  },
+  "expect": {
+   "eq": {
+    "sections": [
+     "To review",
+     "Containing solution",
+     "Top intent",
+     "Current milestone",
+     "Now",
+     "History"
+    ],
+    "found": [
+     "none specified yet",
+     "no vision statement yet",
+     "no open milestone"
+    ],
+    "questions": 0
+   }
+  }
+ },
+ {
+  "id": "SES-010",
+  "kind": "answers",
+  "area": "answers",
+  "description": "a first question makes the part for answers",
+  "args": {
+   "page": "",
+   "entries": [
+    {
+     "id": "a-1",
+     "question": "Question 1?",
+     "about": "water",
+     "choices": "",
+     "command": "",
+     "answer": "",
+     "by": ""
+    }
+   ],
+   "find": [
+    "# Questions and answers",
+    "## 1. Question 1?",
+    "Answer:"
+   ],
+   "times": 2
+  },
+  "expect": {
+   "eq": {
+    "sections": [],
+    "found": [
+     "# Questions and answers",
+     "## 1. Question 1?",
+     "Answer:"
+    ],
+    "questions": 1
+   }
+  }
+ },
+ {
+  "id": "SES-011",
+  "kind": "answers",
+  "area": "answers",
+  "description": "the owner's prompt and answers are unchanged when a question is added",
+  "args": {
+   "page": "# Prompt\nPlease keep it simple.\n\n# Questions and answers\n\n## 1. Which bed first?\n\nAnswer:  The left one.\nAlso: and the pots\nBy:      you\n",
+   "entries": [
+    {
+     "id": "a-1",
+     "question": "Question 1?",
+     "about": "water",
+     "choices": "",
+     "command": "",
+     "answer": "",
+     "by": ""
+    }
+   ],
+   "find": [
+    "Please keep it simple.",
+    "Answer:  The left one.\nAlso: and the pots\nBy:      you",
+    "## 2. Question 1?"
+   ],
+   "times": 2
+  },
+  "expect": {
+   "eq": {
+    "sections": [],
+    "found": [
+     "Please keep it simple.",
+     "Answer:  The left one.\nAlso: and the pots\nBy:      you",
+     "## 2. Question 1?"
+    ],
+    "questions": 2
+   }
+  }
+ },
+ {
+  "id": "SES-012",
+  "kind": "answers",
+  "area": "answers",
+  "description": "a question is asked once however often the page is renewed",
+  "args": {
+   "page": "# Prompt\nPlease keep it simple.\n\n# Questions and answers\n\n## 1. Which bed first?\n\nAnswer:  The left one.\nAlso: and the pots\nBy:      you\n",
+   "entries": [
+    {
+     "id": "a-1",
+     "question": "Question 1?",
+     "about": "water",
+     "choices": "",
+     "command": "",
+     "answer": "",
+     "by": ""
+    },
+    {
+     "id": "a-2",
+     "question": "Question 2?",
+     "about": "water",
+     "choices": "",
+     "command": "",
+     "answer": "",
+     "by": ""
+    }
+   ],
+   "find": [
+    "## 2. Question 1?",
+    "## 3. Question 2?"
+   ],
+   "times": 4
+  },
+  "expect": {
+   "eq": {
+    "sections": [],
+    "found": [
+     "## 2. Question 1?",
+     "## 3. Question 2?"
+    ],
+    "questions": 3
+   }
+  }
+ },
+ {
+  "id": "SES-013",
+  "kind": "answers",
+  "area": "answers",
+  "description": "an answer given on the command line is recorded with whose it is",
+  "args": {
+   "page": "",
+   "entries": [
+    {
+     "id": "a-1",
+     "question": "Question 1?",
+     "about": "water",
+     "choices": "",
+     "command": "",
+     "answer": "Drip lines",
+     "by": "ana"
+    }
+   ],
+   "find": [
+    "Answer:  Drip lines",
+    "By:      ana"
+   ],
+   "times": 2
+  },
+  "expect": {
+   "eq": {
+    "sections": [],
+    "found": [
+     "Answer:  Drip lines",
+     "By:      ana"
+    ],
+    "questions": 1
+   }
+  }
+ },
+ {
+  "id": "SES-014",
+  "kind": "answers",
+  "area": "answers",
+  "description": "an answer given later fills the empty one",
+  "args": {
+   "page": "# Questions and answers\n\n## 1. Question 1?\n<!-- esoi a-1 -->\n\nAbout:   water\nAnswer:\nBy:\n\n\n## 2. Mine\n\nAnswer:\n",
+   "entries": [
+    {
+     "id": "a-1",
+     "question": "Question 1?",
+     "about": "water",
+     "choices": "",
+     "command": "",
+     "answer": "Drip lines",
+     "by": ""
+    }
+   ],
+   "find": [
+    "Answer:  Drip lines\nBy:      you",
+    "## 2. Mine\n\nAnswer:"
+   ],
+   "times": 2
+  },
+  "expect": {
+   "eq": {
+    "sections": [],
+    "found": [
+     "Answer:  Drip lines\nBy:      you",
+     "## 2. Mine\n\nAnswer:"
+    ],
+    "questions": 2
+   }
+  }
+ },
+ {
+  "id": "SES-015",
+  "kind": "answers",
+  "area": "answers",
+  "description": "an answer the owner changed on the page is not overwritten",
+  "args": {
+   "page": "# Questions and answers\n\n## 1. Question 1?\n<!-- esoi a-1 -->\n\nAnswer:  By hand\nBy:      you\n",
+   "entries": [
+    {
+     "id": "a-1",
+     "question": "Question 1?",
+     "about": "water",
+     "choices": "",
+     "command": "",
+     "answer": "Drip lines",
+     "by": ""
+    }
+   ],
+   "find": [
+    "Answer:  By hand",
+    "Drip lines"
+   ],
+   "times": 2
+  },
+  "expect": {
+   "eq": {
+    "sections": [],
+    "found": [
+     "Answer:  By hand"
+    ],
+    "questions": 1
+   }
+  }
+ },
+ {
+  "id": "SES-017",
+  "kind": "status",
+  "area": "status",
+  "description": "the milestone worked on stands right under the title, once, before anything to review",
+  "args": {
+   "facts": {
+    "solution": {
+     "id": "water",
+     "name": "Water the garden",
+     "approach": "Water by what the soil needs.",
+     "purpose": "Keep plants alive.",
+     "description": "One rule for all beds.",
+     "measures_of_success": "",
+     "problems": [
+      {
+       "id": "Plants dry out",
+       "name": "Plants dry out",
+       "line": "Plants dry out"
+      }
+     ],
+     "ideals": [
+      {
+       "id": "Green beds",
+       "name": "Green beds",
+       "line": "Green beds"
+      }
+     ]
+    },
+    "intent": {
+     "id": "garden",
+     "name": "A garden",
+     "vision": "The garden feeds us.",
+     "problems": [
+      {
+       "id": "Little time",
+       "name": "Little time",
+       "line": "Little time"
+      }
+     ],
+     "ideals": [
+      {
+       "id": "Easy care",
+       "name": "Easy care",
+       "line": "Easy care"
+      }
+     ],
+     "solutions": [
+      {
+       "id": "share",
+       "name": "Share the harvest",
+       "line": "Give away what is left.",
+       "here": false
+      },
+      {
+       "id": "grow",
+       "name": "Grow food",
+       "line": "Eat what we grow.",
+       "here": true
+      }
+     ]
+    },
+    "milestones": [
+     {
+      "id": "grow",
+      "name": "Grow food",
+      "milestone": "First tomatoes",
+      "position": 1,
+      "total": 2,
+      "target": "2026-08-01"
+     },
+     {
+      "id": "water",
+      "name": "Water the garden",
+      "milestone": "No dry week",
+      "position": 2,
+      "total": 3,
+      "target": ""
+     }
+    ]
+   },
+   "page": "# garden\nMilestone: an old one (Water)\nStatus: Working\n\n## To review\nthe plan\n",
+   "find": [
+    "Milestone: an old one",
+    "Status: Working\nMilestone: No dry week (Water the garden)",
+    "the plan"
+   ],
+   "times": 2
+  },
+  "expect": {
+   "eq": {
+    "sections": [
+     "To review",
+     "Containing solution",
+     "Top intent",
+     "Current milestone",
+     "Now",
+     "History"
+    ],
+    "found": [
+     "Status: Working\nMilestone: No dry week (Water the garden)",
+     "the plan"
+    ],
+    "questions": 0
+   }
+  }
+ },
+ {
+  "id": "SES-018",
+  "kind": "status",
+  "area": "status",
+  "description": "a long list shows its first five and counts the rest",
+  "args": {
+   "facts": {
+    "solution": {
+     "id": "water",
+     "name": "Water the garden",
+     "approach": "Water by what the soil needs.",
+     "purpose": "Keep plants alive.",
+     "description": "One rule for all beds.",
+     "measures_of_success": "",
+     "problems": [
+      {
+       "id": "Plants dry out",
+       "name": "Plants dry out",
+       "line": "Plants dry out"
+      }
+     ],
+     "ideals": [
+      {
+       "id": "Green beds",
+       "name": "Green beds",
+       "line": "Green beds"
+      }
+     ]
+    },
+    "intent": {
+     "id": "garden",
+     "name": "A garden",
+     "vision": "The garden feeds us.",
+     "problems": [
+      {
+       "id": "Problem 1",
+       "name": "Problem 1",
+       "line": "Problem 1"
+      },
+      {
+       "id": "Problem 2",
+       "name": "Problem 2",
+       "line": "Problem 2"
+      },
+      {
+       "id": "Problem 3",
+       "name": "Problem 3",
+       "line": "Problem 3"
+      },
+      {
+       "id": "Problem 4",
+       "name": "Problem 4",
+       "line": "Problem 4"
+      },
+      {
+       "id": "Problem 5",
+       "name": "Problem 5",
+       "line": "Problem 5"
+      },
+      {
+       "id": "Problem 6",
+       "name": "Problem 6",
+       "line": "Problem 6"
+      },
+      {
+       "id": "Problem 7",
+       "name": "Problem 7",
+       "line": "Problem 7"
+      },
+      {
+       "id": "Problem 8",
+       "name": "Problem 8",
+       "line": "Problem 8"
+      }
+     ],
+     "ideals": [
+      {
+       "id": "Easy care",
+       "name": "Easy care",
+       "line": "Easy care"
+      }
+     ],
+     "solutions": [
+      {
+       "id": "share",
+       "name": "Share the harvest",
+       "line": "Give away what is left.",
+       "here": false
+      },
+      {
+       "id": "grow",
+       "name": "Grow food",
+       "line": "Eat what we grow.",
+       "here": true
+      }
+     ]
+    },
+    "milestones": [
+     {
+      "id": "grow",
+      "name": "Grow food",
+      "milestone": "First tomatoes",
+      "position": 1,
+      "total": 2,
+      "target": "2026-08-01"
+     },
+     {
+      "id": "water",
+      "name": "Water the garden",
+      "milestone": "No dry week",
+      "position": 2,
+      "total": 3,
+      "target": ""
+     }
+    ]
+   },
+   "page": "",
+   "find": [
+    "- Problem 5",
+    "- and 3 more",
+    "- Problem 6"
+   ],
+   "times": 2
+  },
+  "expect": {
+   "eq": {
+    "sections": [
+     "To review",
+     "Containing solution",
+     "Top intent",
+     "Current milestone",
+     "Now",
+     "History"
+    ],
+    "found": [
+     "- Problem 5",
+     "- and 3 more"
+    ],
+    "questions": 0
+   }
+  }
+ },
+ {
+  "id": "SES-016",
+  "kind": "answers",
+  "area": "answers",
+  "description": "the choices are shown with the question",
+  "args": {
+   "page": "",
+   "entries": [
+    {
+     "id": "a-1",
+     "question": "Question 1?",
+     "about": "water",
+     "choices": "drip lines; by hand",
+     "command": "",
+     "answer": "",
+     "by": ""
+    }
+   ],
+   "find": [
+    "Choices: drip lines; by hand"
+   ],
+   "times": 2
+  },
+  "expect": {
+   "eq": {
+    "sections": [],
+    "found": [
+     "Choices: drip lines; by hand"
+    ],
+    "questions": 1
+   }
+  }
+ }
+]
