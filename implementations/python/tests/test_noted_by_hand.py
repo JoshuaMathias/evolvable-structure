@@ -5,6 +5,7 @@ import sys
 
 import pytest
 
+from esoi.structure.intent_registry.template_sync.interface import bundled_stamp, template_version
 from esoi.__main__ import main
 from esoi.optimization.leaderboard import noted_by_hand, noted_standing
 from esoi.optimization.measurement_harness.scripted_check import expect
@@ -37,7 +38,7 @@ def bread(tmp_path, capsys):
         code = main(["--config", str(tmp_path), *argv])
         said = capsys.readouterr()
         return code, said.out + said.err
-    (tmp_path / "esoi.toml").write_text("records.template_version = 16\n", encoding="utf-8")
+    (tmp_path / "esoi.toml").write_text(f"records.template_version = {template_version(bundled_stamp())}\n", encoding="utf-8")
     assert run("intent", "add", "bread", "--vision", "Neighbours buy my bread", "--apply")[0] == 0
     assert run("new", "solution", "find-buyers", "Find people who buy bread", "--apply")[0] == 0
     for words in ("Ask ten customers", "Tuesday market"):

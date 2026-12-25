@@ -35,10 +35,11 @@ def test_a_bare_label_under_a_field_is_a_field_of_its_own_and_a_deeper_line_with
 
 def test_per_use_fields_are_no_column_and_are_documented_apart():
     template = load_template()
-    assert [r["group"] for r in template["solution"] if r["field_key"] in ("application_answer", "certainty")] == ["use", "use"]
+    assert [r["field_key"] for r in template["application"]] == ["answer", "arguments", "certainty", "reason"] and [r["field_key"] for r in template["applied_solution"]] == ["reason", "operator", "implementation"]
+    assert {r["group"] for k in ("application", "applied_solution") for r in template[k]} == {"edge"} and "certainty" not in [r["field_key"] for r in template["solution"]]
     assert "application_answer" not in fields.reordered(["solution_id"], [r["field_key"] for r in template["solution"] if r["group"] in ("specify", "interface")])
     section = template_module.render_section([r for rows in template.values() for r in rows])
-    assert "Recorded per use, not in the specification" in section and "| `certainty` |" not in section
+    assert "Recorded where the solution is applied to an intent, not in the specification" in section and "| Application: Arguments | `parameters` | For each parameter" in section
 
 
 def test_the_shipped_template_has_the_template_ten_fields_in_the_skill_order():
@@ -90,3 +91,35 @@ def test_the_field_examples_page_quotes_the_records_and_is_reported_when_it_drif
     row = read_csv(cfg.structure / "problems.csv")[0]
     assert f"`{problem}`" in page and f"> {row['description']}" in page and "_Prompt:" in page
     assert field_examples.stale(cfg) == []
+
+
+CONNECTIONS = """
+    - Connects to:
+        - **Metrics** that measure it
+            - *Limitations* edge field (optional): What is not measured?
+        - **Intents** the solution is applied to
+            - *Reason* edge field (optional): Why was this solution chosen, instead of other solutions?
+            - *Application* edge field (optional):
+                - Answer (optional): This is used as the one-liner when a solution is applied.
+                    - A deeper line is guidance.
+                - Arguments (optional): For each parameter, what is its value?
+                - Reason (optional): Why was this answer chosen?
+            - *Operator* edge field (optional): Who carries it out?
+        - **Problems** the solution addresses
+            - Limitations (optional): What is left?
+"""
+
+
+def test_what_stands_beneath_a_link_is_a_field_of_it_by_its_place_with_or_without_the_words():
+    from esoi.structure.intent_registry import edges, one_liner
+    said = SKILL.rstrip() + CONNECTIONS
+    rows, notes = template_module.parse(said)
+    found = {(r["entity"], r["field_key"]): r for r in rows if r["group"] == "edge"}
+    assert list(found) == [("applied_solution", "reason"), ("application", "answer"), ("application", "arguments"), ("application", "reason"), ("applied_solution", "operator")] and any("5 field(s) of a link" in n for n in notes)
+    assert found[("application", "answer")]["one_liner"] == "yes" and found[("application", "answer")]["question"].endswith("A deeper line is guidance.")
+    assert found[("application", "reason")]["question"] == "Why was this answer chosen?" and found[("applied_solution", "reason")]["question"].startswith("Why was this solution chosen")
+    held = {"solution": [r for r in rows if r["entity"] == "solution"]}
+    assert edges.columns_of(held, "solution") == ["metric_ids_limitations", "problem_ids_limitations"]      # a link that is a list of ids has a column beside it
+    for other in (said.replace(" edge field", ""), said.replace("*", "").replace("Metrics that", "**Metrics** that").replace("Intents the", "**Intents** the").replace("Problems the", "**Problems** the").replace("- Solution:", "- **Solution**:")):
+        assert template_module.parse(other)[0] == rows
+    assert [edges.row_column(*k) for k in found] == ["reason", "application_answer", "parameters", "answer_reason", "operator"] and one_liner.applied_field() == "application_answer"

@@ -12,6 +12,7 @@ from typing import Any, Dict, List
 
 from esoi.structure.intent_registry.who_writes import who_writes
 from esoi.structure.library_adoption import exact_fields as fields
+from esoi.structure.library_adoption import options
 from esoi.structure.library_adoption import screen
 
 #: The first draft of an intent, one line each: the question, and what the next one asks for.
@@ -22,7 +23,7 @@ DRAFT = {"problem": ("What gets in the way of this now?", "how it is once this g
 ONE_OF = {"problems": "problem", "ideals": "ideal", "solutions": "solution"}
 ANSWER = "YOUR ANSWER"
 OPEN_FIRST = (("a name", "intent", "name"), ("what it is all for", "intent", "vision_statement"), ("what gets in the way", "problem", "description"), ("what they would notice once it goes well", "ideal", "state_description"),
-              ("what to do", "solution", "application_answer"), ("with what values", "solution", "parameters"), ("who does it", "solution", "operator"), ("how to tell that it works", "solution", "measures_of_success"))
+              ("what to do", "application", "answer"), ("with what values", "application", "arguments"), ("who does it", "applied_solution", "operator"), ("how to tell that it works", "solution", "measures_of_success"))
 ALL_AT_ONCE = (f"Hold it against everything that is open ({', '.join(f'{label} {fields.shown(fields.exact(entity, key))}' for label, entity, key in OPEN_FIRST)}) and fill in "
                "all it says or implies at once. `esoi answer` shows the form.")
 #: The field each line of the first draft fills.
@@ -120,7 +121,7 @@ def act_step(act: Dict[str, Any], subject: str, begun: bool) -> Step:
         return Step(asks + ALL_AT_ONCE, f"esoi answer {subject} --from FILE --apply", "its owner is shown what was understood, all together")
     if kind in ("specify-first-type", "specify-next-type", "propose-one-liners"):
         return draft_step(subject, ONE_OF.get(act["parameters"]["specification_type"], "problem"), material=len(act.get("existing_material", [])))
-    if kind in ("keep-applied", "answer-application-question", "carry-out", "look-back"):
+    if kind in options.STEP_OF:
         return Step(act["question"], act["command"], act["after"])
     if kind == "form-metric":
         return draft_step(intent_id, "metric", act["solution"])
@@ -191,10 +192,10 @@ def lines(result: Dict[str, Any], subject: str, begun: bool) -> List[str]:
     step = step_of(result, subject, begun)
     everything = "`esoi next" + (f" {subject}" if subject else "") + " --all`"
     after = step.after[:1].upper() + step.after[1:]
-    if (result.get("act") or {}).get("kind") in ("keep-applied", "answer-application-question", "carry-out", "look-back"):      # they say themselves who it is for
+    if (result.get("act") or {}).get("kind") in options.STEP_OF:      # they say themselves who it is for
         act = result["act"]
         whom = act["holder"]["name"] if act["kind"] != "carry-out" and who_writes() != "person" else ""      # a person who reads it needs no telling that it is for them
-        return screen.lines([*([screen.Piece("note", f"For {whom}:")] if whom else []), *screen.of_data(act["screen"]), *([screen.Piece("command", step.command, indent=2, group=True)] if not any(p["is"] == "command" for p in act["screen"]) else []),
+        return screen.lines([*([screen.Piece("note", f"For {whom}:")] if whom else []), *screen.of_data(act["screen"]), *([screen.Piece("command", step.command, indent=2, group=True)] if step.command and not any(p["is"] == "command" for p in act["screen"]) else []),
                              *([screen.Piece("note", f"After that: {after} (`esoi next`).", group=any(p["is"] == "command" for p in act["screen"]))] if after else [])])
     does = result.get("operator") or (result.get("milestone") or next(iter(result.get("next") or []), None) or {}).get("operator", "")
     who = [screen.Piece("note", f"Normally done by {does}.")] if does else []

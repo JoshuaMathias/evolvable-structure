@@ -321,6 +321,7 @@ def test_edge_fields_are_read_from_the_template_and_stored_as_json_beside_the_li
     from esoi.structure.intent_registry import edges
     from esoi.structure.intent_registry.template_sync.template import load_for
     found = edges.edge_fields(load_for(cfg), "solution")
+    assert set(edges.columns_of(load_for(cfg), "solution")) == {"metric_ids_limitations", "ideal_ids_limitations"}      # the reason of an applied solution is a column of its own row
     assert set(found) == {"metric_ids", "ideal_ids"} and [n for n, q in found["metric_ids"]] == ["limitations"]
     assert "measures of success" in found["metric_ids"][0][1] and "scope of measurement" in found["ideal_ids"][0][1]
     assert edges.split_column("metric_ids_limitations") == ("metric_ids", "limitations") and edges.split_column("metric_ids") is None

@@ -12,6 +12,8 @@ Part of [Pragmatic Understanding](../README.md)
 
 **Out of scope:** Deciding whether the solution applies.
 
+**Normally carried out by:** the intent's owner (human)
+
 - **Problems:**
   - **[Duplicate solution](../../SPECS.md#prob-duplicate-solution):** A new solution is added that duplicates an existing one.
   - **[Applicable solution unfound](../find_applicable_solution/SPECS.md#prob-applicable-solution-unfound):** Someone about to create a solution or implement a job does not learn that an existing solution, perhaps with a parameter, could already do it.
@@ -26,7 +28,7 @@ Part of [Pragmatic Understanding](../README.md)
   - **Measured by:**
     - **[Measure intent fidelity](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
       - **Parameters:** Owner: the owner of the intent that applies the solution. Specification: the intent's specifications with the applied solution. Decisions: how the applied solution serves the intent, rated by the owner against a solution written for it.
-- Implemented by: [`implementations/python/esoi/understanding/apply_solution/interface.py`](interface.py), [`implementations/python/esoi/structure/library_adoption/answers_in_project.py`](../../structure/library_adoption/answers_in_project.py), [`implementations/python/esoi/structure/library_adoption/applied.py`](../../structure/library_adoption/applied.py), [`implementations/python/esoi/structure/library_adoption/applied_repo.py`](../../structure/library_adoption/applied_repo.py), [`implementations/python/esoi/structure/library_adoption/apply_in_project.py`](../../structure/library_adoption/apply_in_project.py), [`implementations/python/esoi/structure/library_adoption/apply_to_intent.py`](../../structure/library_adoption/apply_to_intent.py), [`implementations/python/esoi/structure/library_adoption/carry_out.py`](../../structure/library_adoption/carry_out.py), [`implementations/python/esoi/structure/library_adoption/confirm_screen.py`](../../structure/library_adoption/confirm_screen.py) and 5 more
+- Implemented by: [`implementations/python/esoi/understanding/apply_solution/interface.py`](interface.py), [`implementations/python/esoi/structure/library_adoption/answers_in_project.py`](../../structure/library_adoption/answers_in_project.py), [`implementations/python/esoi/structure/library_adoption/applied.py`](../../structure/library_adoption/applied.py), [`implementations/python/esoi/structure/library_adoption/applied_repo.py`](../../structure/library_adoption/applied_repo.py), [`implementations/python/esoi/structure/library_adoption/apply_in_project.py`](../../structure/library_adoption/apply_in_project.py), [`implementations/python/esoi/structure/library_adoption/apply_to_intent.py`](../../structure/library_adoption/apply_to_intent.py), [`implementations/python/esoi/structure/library_adoption/carry_out.py`](../../structure/library_adoption/carry_out.py), [`implementations/python/esoi/structure/library_adoption/choose_screen.py`](../../structure/library_adoption/choose_screen.py) and 8 more
 
 ### Top implementations of Apply a solution to an intent
 

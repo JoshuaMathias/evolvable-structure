@@ -64,9 +64,14 @@ def line(name: str, row: Dict[str, str], entity: str, template: Optional[Templat
 
 
 def applied_field(template: Optional[Template] = None) -> str:
-    """The field that is the one-liner of a use of a solution: what the template marks among the fields given per use."""
-    marked = lambda rows: next((r["field_key"] for r in rows if r.get("group") == "use" and r.get("one_liner") == "yes"), "")      # noqa: E731
-    return marked((template or {}).get("solution", [])) or marked(shipped().get("solution", []))
+    """The column that holds the one-liner of a use of a solution: what the template marks among the fields of an application. (A template from before version 17 marks it among the solution's fields per use.)"""
+    from esoi.structure.intent_registry.edges import row_column
+    for held in (template or {}, shipped()):
+        for entity, rows in held.items():
+            for r in rows:
+                if r.get("one_liner") == "yes" and r.get("group") in ("edge", "use"):
+                    return row_column(entity, r["field_key"]) if r["group"] == "edge" else r["field_key"]
+    return ""
 
 
 def first_of(said: str) -> str:
@@ -115,7 +120,7 @@ APPROACH_GUIDANCE = ("For an approach, it helps to limit it to one sentence, wit
 def guidance(row: Dict[str, str]) -> str:
     """A template row's question as a writer reads it: with the one-liner guidance after it when the template marks the field."""
     question = row.get("question", "")
-    if row.get("one_liner") != "yes" or row.get("group") == "use":      # what the answer of a use is for, the author says there himself
+    if row.get("one_liner") != "yes" or row.get("group") in ("use", "edge"):      # what the answer of a use is for, the author says there himself
         return question
     extra = f" {APPROACH_GUIDANCE}" if row.get("field_key") == "approach" else ""
     return f"{question} ({GUIDANCE}{extra})"

@@ -74,11 +74,11 @@ def test_from_one_rambling_answer_to_somebody_doing_it_in_five_steps(say):
     code, shown = say("answer", given={"answers": FIRST})      # 2. everything it says or implies, at once
     assert code == 0 and "For the intent's owner" in shown
     held, ident = say.held(), "asleep-by-11-on-work-nights"
-    wind, way, problem = held[(ident, "Solution", "Parameters", "wind_down")], held[(ident, "Implementation", "Description", "")], held[("", "Problem", "Description", "")]
+    wind, way, problem = held[(ident, "Application", "Arguments", "wind_down")], held[(ident, "Implementation", "Description", "")], held[("", "Problem", "Description", "")]
     assert (wind["value"], wind["origin"], wind["words"], wind["seen"]) == ("phone away at 10:30 pm", "implied", "I'm on my phone till 1", False) and way["origin"] == "suggested" and problem["seen"]
-    assert held[(ident, "Solution", "Parameters", "asleep_by")]["value"] == "11 pm"      # what the line says already is only in the data
+    assert held[(ident, "Application", "Arguments", "asleep_by")]["value"] == "11 pm"      # what the line says already is only in the data
     code, handed = say("answer", given={"said": "yes", "keep": "all"})      # 3. and 4. one reply, taken apart
-    assert code == 0 and says(handed, "What to do") == ["Asleep by 11 on work nights [Solution: Application Answer]"] and says(handed, "Who does it")[0].startswith("Anyone") and "Whether anything makes tonight different" in handed and "Charge the phone in the kitchen" in handed      # 5. the use
+    assert code == 0 and says(handed, "What to do") == ["Asleep by 11 on work nights [Application: Answer]"] and says(handed, "Who does it")[0].startswith("Anyone") and "Whether anything makes tonight different" in handed and "Charge the phone in the kitchen" in handed      # 5. the use
     human = (say.folder / "esoi" / "problems.csv").read_text()
     assert "human_written_fields" in human and "name;description" in human      # their own words are marked as theirs, and a reworded text is not
     assert "vision_statement" not in (say.folder / "esoi" / "intent.csv").read_text().split("\n")[1]
@@ -102,7 +102,7 @@ def test_what_did_not_work_is_looked_at_and_a_change_is_the_owners(say):
     say("answer", "--keep", "all", "--said", "yes", "--apply")
     ident = "asleep-by-11-on-work-nights"
     looked = say("answer", "--went", f"{ident}=fail", "--said", "fell asleep on the sofa", "--apply")[1]
-    assert says(looked, "What happened")[0].startswith('"fell asleep on the sofa"') and says(looked, "Another value for wind down?") == ["Now: Phone away at 10:30 pm [Solution: Parameters, wind down]"]
+    assert says(looked, "What happened")[0].startswith('"fell asleep on the sofa"') and says(looked, "Another value for wind down?") == ["Now: Phone away at 10:30 pm [Application: Arguments, wind down]"]
     assert "noted" not in looked and "charge" in (say.folder / "esoi" / "implementations.csv").read_text().lower()
     asked = say("answer", given={"answers": [{"about": "knowledge", "for": ident, "answer": "The sofa keeps me up", "words": "fell asleep on the sofa"}, {"about": ident, "field": "wind_down", "answer": "in bed at 10:30 pm"}]})[1]
     change = json.loads(say("answer", "--json")[1])["differs"]
@@ -183,7 +183,8 @@ def test_a_required_operator_is_waited_for_and_an_automation_is_run(say):
             say("answer", given={"answers": lines})
         else:
             say("answer", given={"answers": [{"about": "asleep-by-11-on-work-nights", "field": "operator", "answer": who, "origin": "stated", "words": "my phone", "change": True}], "said": "no, my phone"})
-        assert expected in say("answer", "--keep", "all", "--said", "yes", "--apply")[1]
+        done = say("answer", "--keep", "all", "--said", "yes", "--apply")[1]
+        assert expected in done and "[Applied solution: Operator]" in done and "[Solution: Operator]" not in done      # this use names its own
     data = json.loads(say("answer", "--json")[1])
     assert {"intent", "said", "understood", "differs", "open", "solutions_here", "how", "answer_with"} == set(data) and data["how"][0].startswith("Read everything they said") and all(i["origin"] in (*taking.ORIGINS, "") for i in data["understood"])
 
@@ -209,17 +210,16 @@ def test_after_a_failure_the_new_way_the_owner_kept_comes_first(say):
 WALK = {"about": "solution", "answer": "Walk home", "new": {"name": "Mark the end of work", "purpose": "Leaves work behind.", "application_question": "What do you do to leave work behind?", "parameters": "activity (what marks the end)", "inputs": "day (how it went)"}, "values": {"activity": "a walk home"}}
 
 
-def test_what_they_do_not_mention_is_neither_kept_nor_cut_and_comes_back_once_later(say):
+def test_what_they_do_not_mention_is_neither_kept_nor_cut_and_stays_an_option(say):
     say("next", "--prompt", SAID)
     say("answer", given={"answers": [*FIRST, WALK]})
-    assert ("walk-home", "Solution", "Application Answer", "") in say.held(True)
+    assert ("walk-home", "Application", "Answer", "") in say.held(True)
     ident = "asleep-by-11-on-work-nights"
     handed = say("answer", given={"said": "the sleep one is good", "keep": [ident, "energy-after-work"]})[1]
     assert "TO DO NOW" in handed and "Walk home" not in handed and "walk-home" in (say.folder / "esoi" / "applied_solutions.csv").read_text()
     later = say("answer", "--went", f"{ident}=pass", "--said", "slept", "--apply")[1]
-    assert "Walk home" in later and "Now, for" not in later
-    assert "TO DO NEXT TIME" in say("answer", given={"said": "sleep is fine", "keep": [ident]})[1]
-    assert "Walk home" not in say("answer", "--went", f"{ident}=pass", "--said", "slept", "--apply")[1]
+    assert "Walk home" not in later and "TO DO NEXT TIME" in later      # it stays an option, and isn't shown each time
+    assert "Walk home" in say("answer", "--options")[1]
 
 
 def test_with_nobody_to_read_them_the_words_are_the_value(say, monkeypatch):
@@ -237,7 +237,7 @@ def test_a_tier_is_said_by_what_it_shows(say):
     main(["intent", "add", "Garden", "--vision", "It feeds us.", "--by", "person", "--apply"])
     asked = say("apply", "optimize-intent", "--to", "garden", "--answer", "It has to have worked once", "--set", "switching_tier=3", "--by", "person", "--apply")[1]
     handed = say("next", "garden")[1]
-    assert asked and says(handed, "Enough proof") == ["It worked once in real use [Solution: Parameters, switching tier]"] and "take part, not who they are" in handed
+    assert asked and says(handed, "Enough proof") == ["It worked once in real use [Application: Arguments, switching tier]"] and "take part, not who they are" in handed
 
 
 NAMED = [{"about": "intent", "field": "name", "answer": "Calmer days"}, {"about": "intent", "field": "vision_statement", "answer": "People come when they booked."}]
@@ -267,7 +267,7 @@ def test_a_new_solution_takes_its_parameters_as_a_list_and_a_suggested_change_is
                                      {"about": "walk-home", "field": "moment", "answer": "at seven", "origin": "suggested"}]})
     differs = json.loads(say("answer", "--json")[1])["differs"]
     assert [(d["value"], d["before"]) for d in differs] == [("Cycle to the lake", "Walk home"), ("cycling to the lake", "a walk home"), ("at seven", "at six")]
-    assert len({d["number"] for d in differs}) == 3 and "Cycle to the lake [Solution: Application Answer]" in say("answer", given={"said": "do it", "keep": "all"})[1]
+    assert len({d["number"] for d in differs}) == 3 and "Cycle to the lake [Application: Answer]" in say("answer", given={"said": "do it", "keep": "all"})[1]
 
 
 SHOP = {"about": "solution", "answer": "Text everyone three days before", "origin": "stated", "words": "text them", "operator": "the booking system (automation)", "values": {"timing": "three days before"},
@@ -304,15 +304,17 @@ def test_what_was_learned_for_one_use_stays_there_and_a_second_intent_takes_what
 
 def test_a_reply_can_name_what_waits_by_its_number(say):
     say("next", "--prompt", SAID)
-    say("answer", given={"answers": [*FIRST, WALK]})
+    say("answer", given={"answers": [*FIRST, WALK], "choose": [LINE["answer"]]})      # the options stay unasked until they are chosen
+    assert not any(k[0] == "walk-home" and "number" in i for k, i in say.held(True).items())
+    say("answer", given={"said": "and the walk", "choose": [LINE["answer"], "Walk home"]})
     numbers = {k: i["number"] for k, i in say.held(True).items() if "number" in i}
     assert len(set(numbers.values())) == len(numbers)
     ident = "asleep-by-11-on-work-nights"
-    wind, way, walk = numbers[(ident, "Solution", "Parameters", "wind_down")], numbers[(ident, "Implementation", "Description", "")], numbers[("walk-home", "Solution", "Application Answer", "")]
-    assert "no" in say("answer", given={"said": "drop 99", "cut": [99]})[1] and ("walk-home", "Solution", "Application Answer", "") in say.held()
+    wind, way, walk = numbers[(ident, "Application", "Arguments", "wind_down")], numbers[(ident, "Implementation", "Description", "")], "B"
+    assert "no" in say("answer", given={"said": "drop 99", "cut": [99]})[1] and ("walk-home", "Application", "Answer", "") in say.held()
     assert say("answer", given={"said": f"{wind}: a bath, drop {way} and {walk}", "cut": [way, walk], "answers": [{"about": wind, "answer": "a bath", "origin": "stated", "words": "a bath"}]})[0] == 0
     now = say.held()
-    assert now[(ident, "Solution", "Parameters", "wind_down")]["value"] == "a bath" and (ident, "Implementation", "Description", "") not in now and not any(k[0] == "walk-home" for k in now)
+    assert now[(ident, "Application", "Arguments", "wind_down")]["value"] == "a bath" and (ident, "Implementation", "Description", "") not in now and not any(k[0] == "walk-home" for k in now)
     assert all(numbers[k] == i["number"] for k, i in say.held(True).items() if "number" in i) and say.held(True)
 
 
@@ -356,9 +358,9 @@ def test_every_item_of_the_flow_says_the_exact_field_it_fills(say):
         if "result_of" in i:      # the one thing that fills no field says so
             assert "field" not in i and i["no_field"] and i["result_of"]["field"] == "Formula", i
         for place in [i.get("field") or i["result_of"], *i.get("also_fills", [])]:
-            assert set(place) == {"type", "id", "field", "part"} and (place["type"].lower(), place["field"].lower().replace(" ", "_")) in template, i
+            assert set(place) == {"type", "id", "field", "part"} and (place["type"].lower().replace(" ", "_"), place["field"].lower().replace(" ", "_")) in template, i
             assert place["field"] in skill or place["field"] == "Connects To", i      # as the author writes it
-            assert place["part"] or place["field"] not in ("Parameters", "Inputs") or i["label"] in ("parameters", "inputs"), i
+            assert place["part"] or place["field"] not in ("Arguments", "Parameters", "Inputs") or i["label"] in ("parameters", "inputs"), i
     for kind, act in ((a["kind"], a) for a in acts if a.get("screen")):
         assert any(p.get("field") for p in act["screen"]), kind
 
@@ -399,14 +401,15 @@ def test_only_a_person_at_a_terminal_gets_it_styled():
 def test_the_screen_to_confirm(say):
     """What they said needs no yes; what was worked out or suggested is counted, and each has its number, its question, its answer, its field and where it came from."""
     say("next", "--prompt", SAID)
-    say("answer", given={"answers": [*FIRST, WALK]})
+    say("answer", given={"answers": [*FIRST, {**WALK, "values": {"activity": "music on"}}]})
+    say("answer", given={"said": "both", "choose": ["1", "2"]})
     text = "\n".join(line for line in say("next")[1].splitlines())
     told, checks = text.split("WHAT YOU TOLD ME")[1].split("PLEASE CHECK THESE ")
     waiting = [k for k in say.held(True)]
     n = int(checks.split()[0])
     asked = re.findall(r"^  (\d+) +(.+) \[(\w+): (.+)\]$", checks, re.M)
     assert [int(a[0]) for a in asked] == list(range(1, n + 1)) and n <= len(waiting) and "Answer:" not in told and "From:" not in told
-    assert re.search(r"What will you do\? +A\. Asleep by 11 on work nights \[Solution: Application Answer\]", told) and not re.search(r"^ +\d", told, re.M)
+    assert re.search(r"What will you do\? +A\. Asleep by 11 on work nights \[Application: Answer\]", told) and not re.search(r"^ +\d", told, re.M)
     assert "About your goal overall" in checks and "About A: Asleep by 11 on work nights" in checks and "About B: Walk home" in checks
     assert 'From:   "I\'m on my phone till 1"' in checks and "(Just an idea" not in checks and len(says(checks, "Answer:")) == n
     dropped = say("answer", given={"said": "drop B", "cut": ["B"], "keep": "all"})[1]
@@ -419,7 +422,7 @@ def test_a_person_alone_answers_by_number_with_no_file(say, monkeypatch):
     monkeypatch.delenv("AI_AGENT")
     shown = say("next")[1]
     assert says(shown, "All good:") == ["esoi answer --keep all --apply"] and "--from" not in shown
-    wind = say.held()[("asleep-by-11-on-work-nights", "Solution", "Parameters", "wind_down")]["number"]
+    wind = say.held()[("asleep-by-11-on-work-nights", "Application", "Arguments", "wind_down")]["number"]
     after = say("answer", "--answer", f"{wind}=A bath", "--keep", "all", "--apply")
     assert after[0] == 0 and says(after[1], "Wind down")[0].startswith("A bath")
 
@@ -430,26 +433,26 @@ def test_a_parameter_is_asked_as_its_question_and_a_measure_is_read_with_the_val
     answers = [{**a, "new": asks} if a["about"] == "solution" else {**a, "answer": "Nights asleep by {asleep_by}"} if a["about"] == "measure" else a for a in FIRST]
     assert "there is no parameter 'bedtime'" in say("answer", given={"answers": [{**a, "answer": "Nights asleep by {bedtime}"} if a["about"] == "measure" else a for a in answers]})[1]
     shown = say("answer", given={"answers": answers})[1]
-    assert "How will you wind down? [Solution: Parameters, wind down]" in shown and "Answer: Nights asleep by 11 pm" in shown and "After that: You start with A" in shown
+    assert "How will you wind down? [Application: Arguments, wind down]" in shown and "Answer: Nights asleep by 11 pm" in shown and "After that: You start with A" in shown
     assert "{asleep_by}" in (say.folder / "esoi" / "solutions.csv").read_text() and "{" not in shown      # the solution keeps the general form
     assert "Nights asleep by 11 pm" in say("answer", "--keep", "all", "--said", "yes", "--apply")[1]
 
 
 def test_a_phrase_that_is_no_question_is_shown_as_a_label(say):
     say("next", "--prompt", SAID)
-    assert "Wind down: What ends the evening in time [Solution: Parameters, wind down]" in say("answer", given={"answers": FIRST})[1]
+    assert "Wind down: What ends the evening in time [Application: Arguments, wind down]" in say("answer", given={"answers": FIRST})[1]
 
 
 def test_what_is_only_an_idea_comes_after_what_is_sure_and_is_tried_out(say):
     say("next", "--prompt", SAID)
     idea = {**{k: v for k, v in WALK.items() if k != "origin"}, "origin": "stated", "words": "maybe walk a bit before I get home", "certainty": "Guessing", "certainty_words": "maybe"}
-    shown = say("answer", given={"answers": [idea, *FIRST]})[1]      # said first, and still not the one to start with
+    shown = say("answer", given={"said": "both of them", "answers": [idea, *FIRST], "choose": "all"})[1]      # said first, and still not the one to start with
     told = shown.split("PLEASE CHECK")[0]
-    assert 'Certainty: Just an idea so far ("maybe") [Solution: Certainty]' in told and "Certainty: Leaning [Solution: Certainty]" in told and "From:" not in told and "After that: You start with B" in shown
+    assert 'Certainty: Just an idea so far ("maybe") [Application: Certainty]' in told and "Certainty: Leaning [Application: Certainty]" in told and "From:" not in told and "After that: You start with B" in shown
     handed = say("answer", "--keep", "all", "--said", "yes", "--apply")[1]
     assert "TO DO NOW" in handed and says(handed, "What to do")[0].startswith("Asleep by 11") and says(handed, "Ready to be tried out")[0].startswith("Walk home")
     handed = say("answer", "--went", "pass", "--said", "slept", "--apply")[1]
-    assert "TO TRY OUT NOW" in handed and says(handed, "What to do")[0].startswith("Walk home") and says(handed, "Certainty") == ['Just an idea so far ("maybe") [Solution: Certainty]']
+    assert "TO TRY OUT NOW" in handed and says(handed, "What to do")[0].startswith("Walk home") and says(handed, "Certainty") == ['Just an idea so far ("maybe") [Application: Certainty]']
     handed = say("answer", given={"said": "A is definite", "answers": [{"about": "A", "certainty": "Decided", "origin": "stated", "words": "A is definite"}]})
     assert handed[0] == 0 and "TO DO NOW" in handed[1] and "Certainty" not in handed[1]
     assert "Decided" in (say.folder / "esoi" / "applied_solutions.csv").read_text()
@@ -459,8 +462,8 @@ def test_how_sure_they_are_is_taken_by_number_too_and_only_where_there_is_a_fiel
     say("next", "--prompt", SAID)
     say("answer", given={"answers": FIRST})
     held, ident = say.held(True), "asleep-by-11-on-work-nights"
-    wind, name = held[(ident, "Solution", "Parameters", "wind_down")]["number"], held[("", "Intent", "Name", "")]["number"]
+    wind, name = held[(ident, "Application", "Arguments", "wind_down")]["number"], held[("", "Intent", "Name", "")]["number"]
     assert say("answer", given={"said": "that name is definite", "answers": [{"about": name, "field": "certainty", "answer": "Decided", "origin": "stated", "words": "that name is definite"}]})[0] == 2
     assert say("answer", given={"said": "the phone, definitely", "answers": [{"about": wind, "field": "certainty", "answer": "Decided", "origin": "stated", "words": "definitely"}]})[0] == 0
-    now = say.held()[(ident, "Solution", "Parameters", "wind_down")]
+    now = say.held()[(ident, "Application", "Arguments", "wind_down")]
     assert now["certainty"] == "Decided" and now["seen"] and now["value"] == "phone away at 10:30 pm"

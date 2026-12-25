@@ -1,4 +1,5 @@
 """Which solutions name the approach that keeps them changeable, and objects with parts in flows and interfaces."""
+import re
 import json
 
 import pytest
@@ -13,7 +14,7 @@ from esoi.structure.library_adoption.resolve import unresolved
 def classify(cfg, **bases):
     """The starter with approaches named in ``specializes``, as projects before version 16 of the template do."""
     toml = cfg.root / "esoi.toml"
-    toml.write_text(toml.read_text(encoding="utf-8").replace("records.template_version = 16", "records.template_version = 15"), encoding="utf-8")
+    toml.write_text(re.sub(r"records.template_version = \d+", "records.template_version = 15", toml.read_text(encoding="utf-8")), encoding="utf-8")
     path = cfg.structure / "solutions.csv"
     rows, header = read_csv(path), read_header(path)
     for row in rows:

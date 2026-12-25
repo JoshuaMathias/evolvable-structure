@@ -1,4 +1,5 @@
 """A solution inherits every field, the metric and the best implementation it doesn't state from the one it specializes, and nothing of that is written into its row."""
+import re
 import json
 
 import pytest
@@ -164,7 +165,7 @@ def test_an_installed_package_runs_the_parents_implementation_from_its_snapshot(
 def older(cfg):
     """The starter as it was written before version 16: the approach in ``specializes``."""
     path = cfg.root / "esoi.toml"
-    path.write_text(path.read_text(encoding="utf-8").replace("records.template_version = 16", "records.template_version = 15"), encoding="utf-8")
+    path.write_text(re.sub(r"records.template_version = \d+", "records.template_version = 15", path.read_text(encoding="utf-8")), encoding="utf-8")
     approach = {"greet-a-person": "@esoi/evolve-python-code", "project-structure": "@esoi/evolve-way-of-working"}
     cfg = rewrite(cfg, "solutions.csv", lambda rows: [{**r, "specializes": approach.get(r["solution_id"], r.get("specializes", ""))} for r in rows] +
                   [{"solution_id": "bake", "name": "Bake", "specializes": "@esoi/evolve-way-of-working"}])

@@ -107,3 +107,13 @@ def test_migrating_a_metrics_file_with_the_old_disadvantages_column_leaves_no_em
                      [{"metric_id": "m", "limitations": "Kept.", "disadvantages": "Old."}])
     fields.migrate_folder(tmp_path)
     assert "disadvantages" not in tables.read_header(path) and tables.read_csv(path)[0]["limitations"] == "Kept."
+
+
+def test_migrate_adds_the_two_reasons_to_applied_solutions(tmp_path):
+    path = tmp_path / "applied_solutions.csv"
+    path.write_text("applied_id,intent_id,kind,origin,application_answer,certainty,by,human_written_fields\nwalk,day,solution,@esoi/x,\"Walk, at noon\",Decided,person,\n")
+    assert len(fields.migrate_folder(tmp_path, apply=False)) == 1 and "reason" not in path.read_text()
+    fields.migrate_folder(tmp_path)
+    assert path.read_text().splitlines() == ["applied_id,intent_id,kind,origin,reason,application_answer,certainty,answer_reason,by,human_written_fields",
+                                             "walk,day,solution,@esoi/x,,\"Walk, at noon\",Decided,,person,"]
+    assert fields.migrate_folder(tmp_path) == []

@@ -12,6 +12,8 @@ Part of [Pragmatic Understanding](../README.md)
 
 **Out of scope:** Whether the intent is fulfilled, which its containing solution's metric measures from outcomes; and the people who carry an approach, whose evidence is rated but who are not.
 
+**Normally carried out by:** the intent's owner (human)
+
 - **Problems:**
   - **[Approaches chosen by impression](SPECS.md#prob-approaches-chosen-by-impression):** When problems and ideals are turned into solutions, which approaches to have is decided by impression: a candidate seems promising, familiar or well presented, and is adopted, compared or dropped without a stated judgement of how likely it is to work for this intent.
   - **[Best alternative unknown](../../SPECS.md#prob-best-alternative-unknown):** There may be a better way to achieve an intention, which is not considered or effectively compared with alternatives.

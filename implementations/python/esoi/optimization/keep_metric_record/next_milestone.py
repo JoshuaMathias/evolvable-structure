@@ -916,6 +916,7 @@ def unplaced_line(result: Dict[str, Any]) -> List[str]:
 
 def render(loaded, result: Dict[str, Any]) -> List[str]:
     """The text lines of a result."""
+    from esoi.structure.library_adoption import options
     if result.get("subject"):   # the top-level kind names the first act; what was asked about is `subject`
         result = dict(result, kind=result["subject"])
     if result["kind"] == "milestone":
@@ -936,7 +937,7 @@ def render(loaded, result: Dict[str, Any]) -> List[str]:
         out.append("")
     elif result.get("has_container"):
         out += ["(the containing solution has no milestone left to inform priorities)", ""]
-    if result.get("act") and result["act"]["kind"] in ("keep-applied", "answer-application-question", "carry-out", "harm-in-use", "place-intent", "owners-disagree", "specify-field", "specify-loop-complete", "recover", "resume-or-lower-scope", "limit-reached", "budget-unmeasurable", "paid-refused", "owner-unavailable", "advance-solution", "review-after-change", "write-code"):
+    if result.get("act") and result["act"]["kind"] in (*options.STEP_OF, "harm-in-use", "place-intent", "owners-disagree", "specify-field", "specify-loop-complete", "recover", "resume-or-lower-scope", "limit-reached", "budget-unmeasurable", "paid-refused", "owner-unavailable", "advance-solution", "review-after-change", "write-code"):
         return out + [f"Intent: {result['intent_name']}", "", result["act"]["text"]]
     if result.get("act"):
         return out + [f"Intent: {result['intent_name']}", "", f"Next act: {result['act']['text']}"] + unplaced_line(result)
@@ -1165,7 +1166,7 @@ def run_cli(config, argument: str = "", as_json: bool = False, all_solutions: bo
     """Print the full answer, or with ``brief`` only its one step in plain words (``next_step``). In a project without code the full answer is in plain words too, unless ``rules`` asks for the rest."""
     from esoi.structure.intent_registry import lost_files
     from esoi.optimization.keep_metric_record import next_step, specify_acts
-    from esoi.structure.library_adoption import carry_out
+    from esoi.structure.library_adoption import carry_out, options
     if brief and (gone := lost_files.lost(config)):   # nothing else can be judged while a file is missing
         say(f"{gone[0].path} is {'missing' if gone[0].missing else 'empty'}, and other files still refer to what it held. Bring it back first.")
         say(f"  git restore {gone[0].path}")
@@ -1181,7 +1182,7 @@ def run_cli(config, argument: str = "", as_json: bool = False, all_solutions: bo
         record = interactions.store_for(config).load(person)
         from esoi.structure.intent_registry import intents as intents_module
         from esoi.structure.intent_registry.place_intent import owners_of
-        owns = any(i.intent_id and (not owners_of(i) or person in owners_of(i)) for i in intents_module.discover(config))   # a person who owns an intent, or finds one nobody else is named for, has begun: no entry question
+        owns = any(i.intent_id and (not owners_of(i) or person in owners_of(i)) for i in intents_module.discover(config)) or options.does_a_step(config, person)   # a person who owns an intent, does a step of one or finds one nobody else is named for, has begun: no entry question
         first_entry = not argument and not focus and not record.get("entry_asked") and prompt is None and not owns   # a person with nothing recorded is asked the entry question once
         argument = argument or focus or record.get("focus", "")
     if argument in ("label-cases", "results", "override-selection", "recheck-dependents"):   # the ids an `Also` line names: what each does, with the exact commands

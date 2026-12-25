@@ -21,7 +21,8 @@ from typing import Any, Dict, Iterable, List, Mapping, Sequence, Tuple
 STATED, IMPLIED, SUGGESTED = "stated", "implied", "suggested"
 ORIGINS = (STATED, IMPLIED, SUGGESTED)
 OPEN = "Open"
-KEYS = ("about", "field", "for", "answer", "origin", "words", "certainty", "certainty_words", "change", "solution", "new", "values", "operator", "problems", "ideals", "better", "fills", "new fills", "values fills", "operator fills", "certainty fills", "problems and ideals fill")      # what ends in fills only says which field it is
+KEYS = ("about", "field", "for", "answer", "origin", "words", "certainty", "certainty_words", "change", "solution", "new", "values", "operator", "problems", "ideals", "better", "tried", "first_if", "reason", "answer_reason", "reason fills", "answer_reason fills", "fills", "new fills", "values fills", "operator fills", "certainty fills", "problems and ideals fill")      # what ends in fills only says which field it is
+REASONS = ("reason", "answer_reason")      # why this solution and no other, and why this answer and no other: only where their words say it
 PART_KEYS = ("answer", "origin", "words", "certainty", "certainty_words")
 
 
@@ -52,6 +53,16 @@ class Answer:
     def unknown(self) -> bool:
         """The person said that they don't know."""
         return self.certainty.strip().lower() in ("open", "0") and not self.text
+
+    @property
+    def reasons(self) -> Dict[str, str]:
+        """The reasons their words gave, by the column that keeps each."""
+        return {k: in_words(self.more[k]) for k in REASONS if self.more.get(k)}
+
+    @property
+    def only_why(self) -> bool:
+        """The person said why, of something that is there already, and nothing else about it."""
+        return bool(self.reasons) and not self.text and not self.certainty
 
     @property
     def only_sure(self) -> bool:
@@ -112,7 +123,9 @@ def checked(one: Answer, where: str, said: Sequence[str]) -> Tuple[Answer, List[
             out.append(f"{where}: {error}")
         if one.origin != STATED:
             out.append(f"{where}: they have not seen it yet, so leave certainty out until they say how sure they are")
-    if not one.text and not one.unknown and not (one.only_sure and one.about != "solution"):
+    if one.reasons and not one.words:
+        out.append(f"{where}: a reason comes from what they said, so give their words in \"words\", or leave the reason out")
+    if not one.text and not one.unknown and not ((one.only_sure or one.only_why) and one.about != "solution"):
         out.append(f"{where}: it has no answer (when they said that they don't know, say \"certainty\": \"{OPEN}\")")
     return one, out
 
@@ -124,6 +137,8 @@ def read(given: Iterable[Mapping[str, Any]], said: Sequence[str]) -> Tuple[List[
     for item in given:
         if str(item.get("field") or "").strip().lower() == "certainty" and item.get("answer"):      # by the field's own name
             item = {**{k: v for k, v in item.items() if k not in ("field", "answer")}, "certainty": item["answer"]}
+        if (named := str(item.get("field") or "").strip().lower().replace(" ", "_")) in REASONS and item.get("answer"):
+            item = {**{k: v for k, v in item.items() if k not in ("field", "answer")}, named: item["answer"]}
         where = f'"{in_words(item.get("answer")) or " ".join(str(item.get(k) or "") for k in ("about", "field")).strip()}"'
         if unknown := sorted(set(item) - set(KEYS)):
             problems.append(f"{where}: {', '.join(unknown)} is not known; an answer has {', '.join(KEYS)}")
@@ -131,7 +146,7 @@ def read(given: Iterable[Mapping[str, Any]], said: Sequence[str]) -> Tuple[List[
             problems.append(f"{where}: say in \"about\" what it answers")
             continue
         one = Answer(str(item["about"]).strip(), str(item.get("field") or "").strip(), item.get("answer") if item.get("answer") is not None else "", str(item.get("origin") or "").strip(), in_words(item.get("words")),
-                     in_words(item.get("certainty")), in_words(item.get("certainty_words")), bool(item.get("change")), str(item.get("for") or "").strip(), {k: item[k] for k in ("solution", "new", "problems", "ideals", "better") if item.get(k)})
+                     in_words(item.get("certainty")), in_words(item.get("certainty_words")), bool(item.get("change")), str(item.get("for") or "").strip(), {k: item[k] for k in ("solution", "new", "problems", "ideals", "better", "tried", "first_if", *REASONS) if item.get(k)})
         one, wrong = checked(one, where, said)
         parts: Dict[str, Answer] = {}
         for name, value in {**(item.get("values") or {}), **({"operator": item["operator"]} if item.get("operator") else {})}.items():

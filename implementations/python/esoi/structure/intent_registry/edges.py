@@ -14,6 +14,9 @@ column, written exactly as ``json.dumps(values, ensure_ascii=False)``::
 An id with no text has no key, and a link with no edge text has an empty cell. A key that is not in the link column is a finding (R3). The column
 may be left out of a file until the first edge text is written.
 
+A solution's link to an intent it is applied to is a row of its own, in ``applied_solutions.csv``, and its edge fields are columns there. The template names them as fields of the ``applied_solution`` and, for the
+group inside it, of the ``application``; ``ROW_COLUMNS`` says in which column each stands, since the columns are older than those names.
+
 A metric's ``cascading_conditionals`` is the one link column that is not an ``_ids`` column: its items are stage names, not specification ids, so its edge
 columns (``cascading_conditionals_instruction``, ``_rating``, ``_pass``, ``_when``: ``esoi.optimization.leaderboard.cascade_stages.TEXT_FIELDS``) are
 named and read the same way, keyed by stage name instead. Standard library only.
@@ -25,8 +28,11 @@ import re
 from typing import Dict, List, Optional, Tuple
 
 TARGET_COLUMN = {"Implementations": "implementations", "Metrics": "metric_ids", "Problems": "problem_ids", "Ideals": "ideal_ids", "Solutions": "solution_ids"}
-TOKEN = re.compile(r"(?P<type>Implementations|Metrics|Problems|Ideals|Solutions) (?:that|the|would|work)|\*(?P<name>\w+)\* edge field \(optional\):\s*(?P<question>[^?]*\?)")
-COLUMN = re.compile(r"^(\w+_ids)_([a-z]+)$")
+#: The column of ``applied_solutions.csv`` that holds each edge field of a solution's link to the intent it is applied to, by the names the template gives them. ``Arguments`` stand in ``parameters``, as they always did.
+ROW_COLUMNS = {("applied_solution", "reason"): "reason", ("applied_solution", "operator"): "operator", ("applied_solution", "implementation"): "implementation_id",
+               ("application", "answer"): "application_answer", ("application", "arguments"): "parameters", ("application", "certainty"): "certainty", ("application", "reason"): "answer_reason"}
+TOKEN = re.compile(r"(?P<type>Implementations|Metrics|Problems|Ideals|Solutions|Intents) (?:that|the|would|work)|\*(?P<name>\w+)\* edge field \(optional\):\s*(?P<question>[^?]*\?)")
+COLUMN = re.compile(r"^(\w+_ids)_([a-z]+(?:_[a-z]+)*)$")
 # A cascading conditional's per-stage text (cascade_stages.TEXT_FIELDS) is an edge field of the stage list too, keyed by stage
 # name instead of a specification id; its link column (``cascading_conditionals``) does not end `_ids`, so it needs its own pattern.
 STAGE_TEXT_COLUMN = re.compile(r"^(cascading_conditionals|milestones)_([a-z]+(?:_[a-z]+)*)$")   # milestones: the owner's words per key (milestones.py)
@@ -40,10 +46,15 @@ def edge_fields(template: Template, entity: str) -> Dict[str, List[Tuple[str, st
     link = ""
     for found in TOKEN.finditer(text):
         if found.group("type"):
-            link = TARGET_COLUMN[found.group("type")]
+            link = TARGET_COLUMN.get(found.group("type"), "")      # none for a link that is a row of its own
         elif link:
             out.setdefault(link, []).append((found.group("name").lower(), found.group("question").strip()))
     return out
+
+
+def row_column(entity: str, key: str) -> str:
+    """The column of ``applied_solutions.csv`` that holds a field of the link itself; one the template names and nothing here knows yet is a column of its own name."""
+    return ROW_COLUMNS.get((entity, key)) or (key if entity == "applied_solution" else f"{entity}_{key}")
 
 
 def column(link: str, name: str) -> str:

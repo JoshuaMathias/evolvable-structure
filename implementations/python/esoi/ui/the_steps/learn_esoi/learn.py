@@ -19,7 +19,7 @@ from typing import Any, Dict, List, Optional, Tuple
 from esoi.optimization.when_metrics_are_run.paid_gating import declares_paid
 from esoi.structure.intent_registry.record_the_latest_interaction import interactions
 from esoi.structure.intent_registry.config import Config
-from esoi.structure.intent_registry.specs import load_template
+from esoi.structure.intent_registry.specs import load_template, types
 
 SKILL = Path(__file__).resolve().parents[3] / "data" / "skill" / "evolvable-structure" / "principles"
 JUDGE_ENV = "ESOI_JUDGE"
@@ -36,7 +36,7 @@ def article(word: str) -> str:
 
 def topics() -> List[Dict[str, str]]:
     """The topics ESOI can explain, with where each explanation comes from."""
-    template = load_template()
+    template = types(load_template())
     out = [{"id": e, "kind": "specification type", "from": first_sentence(next((r["question"] for r in template[e] if r["field_key"] == "definition"), ""))} for e in template]
     out += [{"id": "flows", "kind": "principle", "from": "how a flow is written, as a function or as data, with one example of each step kind"}]
     out += [{"id": p.stem, "kind": "principle", "from": f"principles/{p.name} of the bundled skill"} for p in sorted(SKILL.glob("*.md"))] if SKILL.is_dir() else []
@@ -47,7 +47,7 @@ def explanation(topic: str, limit: int = 1200) -> Tuple[str, Optional[str]]:
     if topic == "flows":
         from esoi.runtime.run_a_solution_flow.flow_text import GRAMMAR
         return GRAMMAR, None
-    template = load_template()
+    template = types(load_template())
     if topic in template:
         rows = {r["field_key"]: r["question"] for r in template[topic]}
         parts = [f"What {article(topic)} {topic} is: {rows.get('definition', '')}"]

@@ -26,8 +26,10 @@ from esoi.structure.intent_registry.template_sync import versioning
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry import specs
 from esoi.structure.intent_registry import one_liner
+from esoi.structure.intent_registry.edges import row_column
 from esoi.structure.intent_registry.specs import FILES, OVERALL_COLUMN, HUMAN_COLUMN, PARENT_COLUMNS, REVIEW_COLUMN
 from esoi.structure.intent_registry.template_sync.template import (
+    edge_name,
     ENTITIES,
     apply_section,
     parse,
@@ -56,13 +58,16 @@ def label(key: str) -> str:
     return key.replace("_", " ").capitalize()
 
 
+EDGES_OF = "solution"      # whose template shows the fields of an applied solution
+
+
 def by_entity(rows: List[Dict[str, str]]) -> Dict[str, Dict[str, object]]:
     out: Dict[str, Dict[str, object]] = {}
     for row in rows:
-        entry = out.setdefault(row["entity"], {"meta": {}, "specify": [], "interface": [], "use": [], "measuring": [], "order": []})
+        entry = out.setdefault(EDGES_OF if row["group"] == "edge" else row["entity"], {"meta": {}, "specify": [], "interface": [], "use": [], "measuring": [], "edge": [], "order": []})
         if row["group"] == "meta":
             entry["meta"][row["field_key"]] = row["question"]
-        elif row["group"] in ("use", "measuring"):
+        elif row["group"] in ("use", "measuring", "edge"):
             entry[row["group"]].append(row)             # per-use fields and the prompts of a solution that carries out a metric are not columns of the specification
         else:
             entry[row["group"]].append(row)
@@ -105,6 +110,9 @@ def entity_template(entity: str, info: Dict[str, object], attribution: str = ATT
         out += ["## Recorded per use, not in the specification", "",
                 "These are not fields of the specification; whoever uses the solution may record them per use.", ""]
         out += [f"- {label(row['field_key'])}: {one_liner.guidance(row)}" for row in info["use"]] + [""]
+    if info.get("edge"):
+        out += ["## Recorded where it is applied to an intent", "", f"These belong to one use of the {entity}, not to its specification. Each is optional and a column of the row that applies it, in `applied_solutions.csv`.", ""]
+        out += [f"- {edge_name(row)} (`{row_column(row['entity'], row['field_key'])}`): {row['question']}" for row in info["edge"]] + [""]
     if "what_it_is_not" in meta:
         out += ["## What it is not", "", str(meta["what_it_is_not"]), ""]
     if "connects_to" in meta:

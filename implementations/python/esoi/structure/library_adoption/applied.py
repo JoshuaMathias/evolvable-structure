@@ -10,6 +10,7 @@ Columns (``COLUMNS``): ``applied_id`` (the row's id), ``intent_id`` (the applyin
 carries the parameters of ONE measuring solution for the solution named in ``serves_solution_id``, so a metric's ``measuring_solution_ids`` may name it),
 ``origin``, ``version_policy``, ``implementation_id`` (empty: selection picks the best implementation for the context), ``parameters`` (the bindings),
 ``application_answer``, ``certainty``, ``serves_problem_ids``, ``serves_ideal_ids``, ``serves_solution_id`` and ``knowledge_ids`` (reserved, not checked).
+Two optional ones say why, and are never taken for one another: ``reason`` why this solution was chosen for the intent instead of other solutions, and ``answer_reason`` why the answer is this one instead of others.
 
 ``origin`` is written in the grammar of ``adopts`` (``@<library>/<solution id>``, chains followed as ``resolve.follow`` follows them), plus
 ``@esoi/<solution id>`` for a solution of the installed ``esoi`` package itself and ``@intent:<intent id>/<solution id>`` for a solution of another
@@ -48,12 +49,16 @@ from esoi.structure.library_adoption.resolve import MAX_CHAIN_DEPTH, parse as pa
 
 FILE = "applied_solutions.csv"
 KEY = "applied_id"
-COLUMNS = ("applied_id", "intent_id", "kind", "origin", "version_policy", "implementation_id", "parameters", "sources", "application_answer", "certainty", "by",
+COLUMNS = ("applied_id", "intent_id", "kind", "origin", "reason", "version_policy", "implementation_id", "parameters", "sources", "application_answer", "certainty", "answer_reason", "by",
            "serves_problem_ids", "serves_ideal_ids", "serves_solution_id", "knowledge_ids")
+#: Why this solution was chosen here and no other, and why the answer is this one and no other: both optional, in words. Neither is in every file, so a column is added with the first of them.
+REASON, ANSWER_REASON = "reason", "answer_reason"
 #: Who carries out this use, where the applying intent says it itself: it stands in place of the origin's `operator`, which stays as it is. Written only when it is said.
 OPERATOR = "operator"
+#: ``option`` for a line that could be done and wasn't chosen, so that nobody asks about it or carries it out; empty for every other. ``esoi answer`` writes it.
+STATE, OPTION = "state", "option"
 #: Columns a row of the file may also carry besides ``COLUMNS``: the review marks every specification file has.
-MARKS = (OPERATOR, "reviewed_by", "human_written_fields")
+MARKS = (OPERATOR, STATE, "reviewed_by", "human_written_fields")
 KINDS = ("solution", "measure")
 #: Where a value came from, and who gave the answer: the words of an ESOI application's ``use_record``. A person's answer carries a
 #: certainty on ESOI's named scale ``certainty`` when it is known; an AI draft the person has not seen has none.

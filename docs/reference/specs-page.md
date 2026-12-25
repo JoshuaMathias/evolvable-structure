@@ -69,7 +69,7 @@ In the CSV file an edge field of a link column is a column named `<link column>_
 cell is a JSON object from a linked id to its text, written exactly as `json.dumps(values, ensure_ascii=False)` with the ids in the order of the link column,
 or empty when no linked id has text: `{"metric-a": "It cannot see tone."}`. An id with no text has no key; a key that is not in the link column is a finding (R3).
 The column may be left out of a file until the first text is written. Which links carry edge fields is read from the template (`esoi.structure.intent_registry.edges`),
-so a later edge field on another link needs no new code. Through [the remote adapter](remote-sync.md) the same column travels as a dict from remote id to text.
+so a later edge field on another link needs no new code: whatever stands beneath a link under "Connects to" is one, by its place. A solution's link to an intent it is applied to is a [row of its own](../how-to/apply-a-solution-to-an-intent.md#the-row), and its fields are columns there. Through [the remote adapter](remote-sync.md) the same column travels as a dict from remote id to text.
 
 ## Applying edits
 

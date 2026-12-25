@@ -136,6 +136,8 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
 
 **Out of scope:** Deciding whether the solution applies.
 
+**Normally carried out by:** the intent's owner (human)
+
 - **Problems:**
   - **[Duplicate solution](../SPECS.md#prob-duplicate-solution):** A new solution is added that duplicates an existing one.
   - **[Applicable solution unfound](find_applicable_solution/SPECS.md#prob-applicable-solution-unfound):** Someone about to create a solution or implement a job does not learn that an existing solution, perhaps with a parameter, could already do it.
@@ -159,6 +161,8 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
 **Approach:** Rate each candidate on the three parts with a level and a reason, combine them with approach_forecast into a likelihood with a stated prior, and compare candidates by it; record outcomes as they come and update the prior by calibration.
 
 **Out of scope:** Whether the intent is fulfilled, which its containing solution's metric measures from outcomes; and the people who carry an approach, whose evidence is rated but who are not.
+
+**Normally carried out by:** the intent's owner (human)
 
 - **Problems:**
   - **[Approaches chosen by impression](approach_choice/SPECS.md#prob-approaches-chosen-by-impression):** When problems and ideals are turned into solutions, which approaches to have is decided by impression: a candidate seems promising, familiar or well presented, and is adopted, compared or dropped without a stated judgement of how likely it is to work for this intent.
