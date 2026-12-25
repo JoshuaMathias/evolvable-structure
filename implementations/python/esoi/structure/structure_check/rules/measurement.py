@@ -24,7 +24,7 @@ from esoi.structure.intent_registry.tables import ids
 from esoi.structure.intent_registry.parsed_source import nodes_of, tree_of
 from esoi.structure.structure_check.rules.base import Context, RuleGroup
 
-ALTERNATIVE_MARKERS = ("ALTERNATIVE", "ABLATION", "VALIDITY")
+ALTERNATIVE_MARKERS = ("ALTERNATIVE", "ABLATION", "VALIDITY", "GUESS")
 # Counts of cases are numbers too: "56 offline cases" drifts the day a case is added.
 NUMBER_IN_PROSE = re.compile(
     r"(?<![\w-])\d+\s*/\s*\d+(?![\w-])|\$\s?\d|\d+(?:\.\d+)?\s*%|\b\d+\s+of\s+\d+\b"
@@ -203,7 +203,7 @@ def rival_problems(ctx: Context, r: Dict[str, str], per_case, chosen) -> List[st
     if declared is not None:   # the metric's stage declares what lead a challenger needs (lead=, tie-break=): that decision, not the plain comparison, says who beats the selected arm
         beaten = [declared.winner] if declared.winner != sel else []
         if beaten and not ctx.waived("S10", f"{r['solution_id']}:{declared.winner}"):
-            return [f"S10 {r['solution_id']}: {declared.winner} beats the selected {sel} under the metric's lead requirement ({declared.why}); "
+            return [f"S10 {r['solution_id']}: {declared.winner} beats the selected {sel} under the metric's cascade ({declared.why}); "
                     "adopt the winner or add a waiver naming the pending decision"]
         return []
     pick_history, pick_policy = selection_view(pooled, per_case, chosen.get(comp) or switching_policy.Policy())
@@ -278,8 +278,8 @@ def check_evaluation_folders(ctx: Context) -> List[str]:
     config, evaluation = ctx.config, ctx.config.evaluation
     if not evaluation.is_dir():
         return []
-    metric_text = " ".join(r.get("metric_command", "") + " " + r.get("metric", "") for r in ctx.registry.every_solution())   # also a solution whose metric runs a program of its own
-    named = {comp for r in ctx.solutions for comp, _ in ctx.harness_arms(r.get("metric_command", ""))}
+    metric_text = " ".join(r.get("metric_command", "") + " " + r.get("metric", "") for r in ctx.every_solution())   # a retired solution's cases stay until somebody deletes them
+    named = {comp for r in ctx.every_solution() for comp, _ in ctx.harness_arms(r.get("metric_command", ""))}
     return [f"S21 {config.evaluation_dir}/{folder.name}: no solutions.csv metric_command or declared arm names this "
             "folder; make it a solution's metric or delete it"
             for folder in sorted(p for p in evaluation.iterdir() if p.is_dir())

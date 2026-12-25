@@ -137,6 +137,10 @@ def set_field(config: Config, ident: str, field: str, value: str, from_file: str
         say(f"{ident}: {rf.label_of(name)} changed in {found.path.relative_to(config.root)} (`esoi specs set` writes at once)\n  Was: {old[:100]}\n  Now: {new[:100]}\n  To undo: " + " or ".join(ways))
         if (name.endswith("_ids") or ";" in old or ";" in new) and old.strip():   # a list is written whole: say so, so an entry is not lost unseen
             say(f"  Note: a list is replaced whole, not added to; to add an entry, write the old entries too ({old[:100]})")
+        if name == "expiration":
+            from esoi.optimization.leaderboard.cascade_stages import unwatched
+            if note := unwatched(ident, new):
+                say(f"  Note: {note}")
     if not done:
         say(f"{ident}: {rf.label_of(column)} already holds that text; nothing written")
         return 0

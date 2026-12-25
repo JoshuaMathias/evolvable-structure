@@ -235,7 +235,7 @@ expiration has passed, or `esoi check --for-decision` says a decision or release
 information line with a count, outside the to-do count, and none fails the check or blocks a commit.
 
 **Expiration is a separate thing.** A result that is still current can be asked for again after a time: a metric's optional
-`expiration` field (`never`, or a number of days), a project default in `[expiration]`, or a stage's `max-age-days`, the most
+`expiration` field (`never`, a number of days, or a sentence that you judge yourself), a project default in `[expiration]`, or a stage's `max-age-days`, the most
 specific winning. Expiration is never unless a metric or the project declares one. See
 [Choosing by metric](choosing-by-metric.md#expiration), which also says why expiring costly stages is not recommended for
 high-stakes production systems.

@@ -20,7 +20,7 @@ from esoi.structure.structure_check.rules.base import Context, RuleGroup
 SUMMARIES = {
     "S32": "A metric's `cascading_conditionals` is an ordered list of stages (`name [key=value | key=value]` joined by ` > `): "
            "known keys and values, unique stage names, a gate or floor on every stage but the last (not on a `public` or `kind=idea` stage, which needs a `scale`), "
-           "and a metric `expiration` (and the project's `[expiration] default`) that is `never` or a number of days. An idea stage's `scale` "
+           "and a metric `expiration` (and the project's `[expiration] default`) that is `never`, a number of days, or a sentence, which nothing watches. An idea stage's `scale` "
            "defines every value a rating can take (`default`, a CSV of value,meaning rows, or `<value> means <meaning>` for each), since no "
            "number is given whose meaning the metric does not define. A stage's own text (`instruction`, `rating`, `pass`, `when`: what it does, "
            "how its rating is defined, what passing means in words and only the condition it is worth running under) lives beside the bracket, "
@@ -171,6 +171,10 @@ def run(ctx: Context) -> list:
     if not ctx.config.is_disabled("S62"):
         from esoi.optimization.leaderboard import metric_recursion
         ctx.advisory.extend(f"S62 {mid}: {note}" for mid, note in metric_recursion.notes(ctx.config, ctx.registry) if not ctx.waived("S62", mid))
+    in_words = [m["metric_id"] for m in ctx.registry.metrics if cascade_stages.unwatched(m.get("metric_id", ""), m.get("expiration", ""))]
+    if in_words:
+        ctx.advisory.append(f"S32 metrics.csv: the expiration of {', '.join(in_words[:3])}{f' and {len(in_words) - 3} more' if len(in_words) > 3 else ''} is a sentence, which ESOI can't watch: you decide when to measure "
+                            f"again. To be told after some days: `esoi specs set {in_words[0]} expiration \"90 days\"`")
     for metric in ctx.registry.metrics:
         stages, errors = cascade_stages.load_stages(ctx.config, metric)
         mid = metric.get("metric_id", "")
@@ -184,7 +188,7 @@ def run(ctx: Context) -> list:
             ctx.advisory.extend(f"S65 {mid}:{name}: this conditional has no instruction yet (what it does)"
                                 for name in cascade_stages.missing_instruction(stages) if not ctx.waived("S65", f"{mid}:{name}"))
         component, selected = next(iter(ctx.harness_arms(metric.get("command", ""))), ("", ""))   # the command names the selected arm
-        if errors or not stages or component not in ctx.history:
+        if errors or not stages or component not in ctx.history or set(ids(metric.get("solution_ids", ""))) & ctx.registry.retired:
             continue
         bad.extend(f"S32 metrics.csv {mid}: {why}" for why in unknown_parts(ctx, stages, component))
         owner = next(iter(ids(metric.get("solution_ids", ""))), "")

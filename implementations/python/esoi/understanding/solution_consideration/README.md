@@ -42,6 +42,8 @@ Part of [Pragmatic Understanding](../README.md)
 | 2 | No Knowledge Included (`no_knowledge`) | score 0.68 (12 of 22 cases) | free |  |
 | 3 | All Knowledge Included (`all_knowledge`) | score 0.68 (12 of 22 cases) | free |  |
 
+How sure: chance alone would rarely give `network_tiered` a lead this large.
+
 1 more compared; the full list is in the results log.
 
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-consider-existing-solutions)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.

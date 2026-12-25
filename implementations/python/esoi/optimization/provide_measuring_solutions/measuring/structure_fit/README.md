@@ -37,6 +37,8 @@ Part of [Measuring Solutions](../README.md)
 | 2 | `defined_levels` | 88% (21 of 24 cases) | 1.1 calls |  |
 | 3 | `one_open_question` | 88% (21 of 24 cases) | 1.1 calls |  |
 
+How sure: `two_questions` and `defined_levels`, `one_open_question` are level.
+
 The one in use is chosen at the deciding stage of the cascade (see the leaderboard), which can differ from the latest run ranked here.
 
 1 more compared; the full list is in the results log.

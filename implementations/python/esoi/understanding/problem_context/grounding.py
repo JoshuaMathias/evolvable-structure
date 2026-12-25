@@ -15,7 +15,7 @@ from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence
 from esoi.terminal_text import amount
 from esoi.understanding.problem_context import signals as S
 
-#: A problem whose newest signal is older than this is asked about, never failed (``[problem_context] stale_after_days`` in ``esoi.toml``).
+#: A problem whose newest signal is older than this is asked about, never failed (``[rules.S74] stale_after_days`` in ``esoi.toml``).
 STALE_AFTER_DAYS = 180
 ASSUMED, UNTRACEABLE, PAST, CURRENT = "assumed", "untraceable", "past", "current"
 STANDING = {CURRENT: 0, PAST: 1, UNTRACEABLE: 2, ASSUMED: 3}

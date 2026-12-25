@@ -44,6 +44,8 @@ Part of [Measure implementations on real cases](../README.md)
 | 2 | Outcome-Fitted Weights (`outcome-fitted`) | 89% (8 of 9 cases) | free |  |
 | 3 | Priorities to Weights (`priorities-to-weights`) | 89% (8 of 9 cases) | free | selected |
 
+How sure: not yet. The lead of `stated-priorities` over `outcome-fitted`, `priorities-to-weights` could be chance, and more cases would settle it.
+
 The one in use is chosen at the deciding stage of the cascade (see the leaderboard), which can differ from the latest run ranked here.
 
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-weigh-metric-parts)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.

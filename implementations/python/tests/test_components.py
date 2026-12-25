@@ -25,7 +25,7 @@ LIVE = {"check_the_structure": "live_checker", "own_every_file": "live_checker",
         "sync_the_skill": "live_skill", "index_projects": "live_index", "specify_from_code": "live_declarations",
         "readable_specs": "live_readme", "promote_the_winner": "live_promote", "assemble_by_name": "live_assembler", "keep_metric_record": "live_record", "behave_by_esoi": "reference_good", "judge_esoi_behaviour": "regex_only", "spec_search": "gated", "public_evidence": "graded",
         "score_structure_quality": "balanced_static", "run_a_solution_flow": "flow_as_function", "run_with_and_without_esoi": "settled_choice", "find_risk_tags": "stated_and_conditions", "apply_risk_tags": "from_the_tag_table",
-        "ground_problems": "recorded_signals", "next_focus": "needs_first"}
+        "ground_problems": "recorded_signals", "next_focus": "needs_first", "share_a_session": "two_pages"}
 # Graded accuracy metrics: no pass-every-case bar, no broken/ baseline; the selected arm must beat the naive arm instead.
 GRADED = {"solution_consideration": ("network_tiered", "no_knowledge")}
 # Chosen by recorded results this test cannot redo offline: by the balanced score (accuracy with cost and time) of recorded runs, or by paid

@@ -2,7 +2,7 @@
 
 For anyone with more to do than time: several people asking, eight questions and one thesis, three ideas and one summer. You need paper, or an AI to talk to. It takes about fifteen minutes.
 
-If you have one thing to do and two ways to do it, you want [Apply ESOI by hand](apply-by-hand.md) instead.
+If you have one thing to do and two ways to do it, you want [Apply ESOI by hand](apply-by-hand.md) instead; when you can choose only once, [this part of it](apply-by-hand.md#when-you-can-choose-only-once).
 
 ## With an AI
 

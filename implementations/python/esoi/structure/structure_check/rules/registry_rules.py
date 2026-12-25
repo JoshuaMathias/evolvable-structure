@@ -118,8 +118,10 @@ def metric_command_problems(ctx: Context, r: Dict[str, str], suffixes: Set[str])
     if arms:
         comp, impl = arms[0]
         declared = impl in suffixes   # an implementation declared in code needs no wrapper file
-        if not (config.evaluation / comp / "score.py").exists() or not (
-                declared or (config.evaluation / comp / "impls" / f"{impl}.py").exists()):
+        scored = (config.evaluation / comp / "score.py").exists()
+        if not scored and impl in ctx.results.get(comp, {}):   # results are there and no program could have made them: people wrote them down
+            ctx.advisory.append(f"S7 {sid}: the results of {comp} were written in by hand (there is no score.py); next: note new ones with `esoi attest {sid} NAME --result RESULT`, which needs neither a scorer nor a commit")
+        elif not scored or not (declared or (config.evaluation / comp / "impls" / f"{impl}.py").exists()):
             bad.append(f"S7 {sid}: harness command names {comp}/{impl}, which has no score.py or impls file "
                        "(and no implementation of that name declared in code)")
     target = metric_script(mc)

@@ -131,7 +131,7 @@ def record_failed_cases(config, argv: list, outcome) -> None:
         failed = [r.get("id") for r in rows if not r.get("ok")]
         raised = [error for r in rows if (error := run_log.raised(r))]   # an error in the implementation's code
         from esoi.optimization.leaderboard.selected_implementation import selected_implementation
-        for row in load(config).solutions:
+        for row in load(config).every_solution():
             if any(comp == argv[0] for comp, _ in harness_arms(config, row.get("metric_command", ""))):
                 chosen = selected_implementation(config, row["solution_id"]) or {}
                 selected = impl in (chosen.get("id"), chosen.get("arm"))
@@ -154,7 +154,7 @@ def record_run_failure(config, argv: list, error: BaseException) -> None:
         from esoi.runtime.run_a_solution_flow import run_records
         from esoi.structure.intent_registry.registry import harness_arms, load
         impl = argv[argv.index("--impl") + 1] if "--impl" in argv and argv.index("--impl") + 1 < len(argv) else ""
-        for row in load(config).solutions:
+        for row in load(config).every_solution():
             if any(comp == argv[0] for comp, _ in harness_arms(config, row.get("metric_command", ""))):
                 run_records.record_failure(row["solution_id"], impl, list(argv[1:]), error, config.root, f"esoi run {argv[0]}")
     except Exception:

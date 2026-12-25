@@ -210,3 +210,6 @@ Edit the CSV, never this file. The rules are listed by `esoi rules`.
 | Studies of ESOI | `research` | evaluation | Studies that set ESOI beside its alternatives: the protocol written first, what runs it, the reviews and the report. | evolve-without-breaking-dependents |
 | Share a Session | `share-a-session` | tools | The two pages of a session with an AI: where the work stands, renewed from the specifications, and the owner's prompt with what they were asked and answered. | share-a-session |
 | Pages of a Session | `eval-share-a-session` | evaluation | Whether the pages of a session show what the specifications hold and keep every word a side wrote. | share-a-session |
+| Names of the Settings | `setting-names` | core | The names of the settings in esoi.toml, so that a mistyped one is an error, and which tables change nothing because what they name isn't there or wasn't used. | intent-registry |
+| Days in the Calendar | `days` | core | Whether a written day exists, asked before any row is saved, so that no command keeps the thirteenth month or 30 February. | intent-registry |
+| Tried in Order | `tried-in-order` | core | Says when every try of one way came before every try of another, so that the time or the order may explain the gap. | leaderboard, implementation-selection |

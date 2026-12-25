@@ -72,6 +72,11 @@ def solution_verdicts(config: Config, solutions: List[Row], results: Optional[Di
     return {row["solution_id"]: solution_verdict(config, row, results, history, registry, per_case) for row in solutions}
 
 
+def cascade_label(declared, selected: str) -> str:
+    """The label of the selected implementation by the cascade's answer (``declared_choice.declared_decision``)."""
+    return "LOSS" if declared.winner != selected else ("TIE" if declared.contenders else "WIN")
+
+
 def solution_verdict(config: Config, row: Row, results: Dict[str, Rows], history: Optional[Dict[str, Dict[str, List[Row]]]],
                      registry: Optional[Registry], per_case: List[Row]) -> Dict[str, str]:
     """The verdict of one solution on the first harness arm of its metric command."""
@@ -80,7 +85,7 @@ def solution_verdict(config: Config, row: Row, results: Dict[str, Rows], history
         return dict(verdict="UNMEASURED", detail="no harness metric", component="", selected_by=row.get("selected_by", ""))
     declared = declared_choice.declared_decision(config, registry, comp, (history or {}).get(comp, {}), impl) if registry and impl in results.get(comp, {}) else None
     if declared is not None:   # the metric's stage declares what lead a challenger needs: its decision is the verdict, as in S10 and `esoi select`
-        label = "LOSS" if declared.winner != impl else ("TIE" if declared.contenders else "WIN")
+        label = cascade_label(declared, impl)
         return dict(verdict=label, detail=(f"beaten by {declared.winner}: " if label == "LOSS" else "") + declared.why, component=comp, selected_by=row.get("selected_by", ""))
     label, detail = verdict(results.get(comp, {}), impl, config.evaluation, (history or {}).get(comp), per_case,
                             policy_for(config, row["solution_id"], comp, per_case))

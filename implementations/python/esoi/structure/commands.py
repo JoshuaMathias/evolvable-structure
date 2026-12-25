@@ -699,6 +699,10 @@ def run_new(config, args: argparse.Namespace) -> int:
             return 2
         for line in lines:
             print(line)
+        ways = [i["implementation_id"].partition(":")[2] for i in registry_module.load(config).implementations if i.get("solution_id") == args.id and not (i.get("archived") or "").strip()]
+        if not specs_edit.is_coded(config, args.id) and len(ways) > 1:
+            print(f"Next: try the {len(ways)} ways ({', '.join(ways)}) and note how each goes, `esoi attest {args.id} NAME --result pass`" + ("" if args.apply else "; add --apply to write"))
+            return 0
         if not specs_edit.is_coded(config, args.id):
             print(f"Next: add the alternatives in words, `esoi new implementation {args.id} \"WORDS\" --apply`, and note how each try goes" + ("" if args.apply else "; add --apply to write"))
             return 0

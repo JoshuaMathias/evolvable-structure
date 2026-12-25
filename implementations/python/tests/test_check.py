@@ -204,7 +204,7 @@ def test_s21_reads_the_command_of_a_metric_that_runs_a_program_of_its_own():
             return self.name < other.name
     config = SimpleNamespace(evaluation=Folder(name="evaluation"), evaluation_dir="evaluation", shared_eval_dirs=[])
     registry = SimpleNamespace(every_solution=lambda: [{"solution_id": "a", "metric_command": "python evaluation/own_program/try_it.py"}])
-    ctx = SimpleNamespace(config=config, registry=registry, solutions=[], waived=lambda *_: False)
+    ctx = SimpleNamespace(config=config, registry=registry, solutions=[], every_solution=registry.every_solution, harness_arms=lambda _: [], waived=lambda *_: False)
     found = measurement.check_evaluation_folders(ctx)
     assert len(found) == 1 and "evaluation/orphan" in found[0]
 

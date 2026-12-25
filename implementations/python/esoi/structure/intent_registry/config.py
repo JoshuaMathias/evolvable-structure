@@ -21,6 +21,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple, get_args, get_origin, get_type_hints
 
 from esoi.terminal_text import plural
+from esoi.structure.intent_registry.setting_names import nearest, unknown_settings
 from esoi.structure.intent_registry.tables import DEFAULT_METRIC_COMMAND
 
 CONFIG_NAME = "esoi.toml"
@@ -281,10 +282,10 @@ def resolve_structure_dir(root: Path) -> Tuple[str, str]:
 
 
 def from_mapping(data: Dict[str, Any], root: Path, source: Optional[Path] = None) -> Config:
-    """Build a Config from the parsed TOML table; unknown keys are an error so a typo does not pass silently."""
-    unknown = sorted(set(data) - KNOWN)
+    """Build a Config from the parsed TOML table; a key no table knows is an error, so a typo does not pass silently."""
+    unknown = [f"There is no setting {key}. {nearest(key, sorted(KNOWN))}" for key in sorted(set(data) - KNOWN)] + unknown_settings(data)
     if unknown:
-        raise ConfigError(f"Unknown {plural('key', unknown)} in the configuration: {', '.join(unknown)}")
+        raise ConfigError(f"Unknown {plural('key', unknown)} in the configuration{f' in {source.name}' if source else ''}:\n  " + "\n  ".join(unknown))
     if wrong := [line for key, value in data.items() for line in of_another_kind(key, HINTS[key], value)]:
         raise ConfigError(f"The configuration{f' in {source.name}' if source else ''} has {plural('value', wrong)} of another kind than expected:\n  " + "\n  ".join(wrong))
     note = ""

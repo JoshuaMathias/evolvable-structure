@@ -36,6 +36,8 @@ Part of [ESOI User Interface](../README.md)
 | 1 | Two pages, renewed in place (`two_pages`) | 100% (18 of 18 cases) | free | selected |
 | 2 | Written anew each time (`written_anew`) | 56% (10 of 18 cases) | free |  |
 
+How sure: chance alone would rarely give `two_pages` a lead this large.
+
 **How it is scored:** **[Measure the share of tries that turned out right](SPECS.md#metric-for-share-a-session)**. Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 

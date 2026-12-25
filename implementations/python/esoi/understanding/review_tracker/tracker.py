@@ -37,7 +37,7 @@ TABS = ["problems", "ideals", "solutions", "implementations", "metrics"]
 # What a solution's verdict means for its status (the leaderboard decides; see verdict_labels.verdict).
 STATUS_BY_VERDICT = {"WIN": "decided-by-metric", "TIE": "tie-kept", "LOSS": "beaten-by-rival",
                      "UNMEASURED": "no-rival-measured"}
-ALTERNATIVE_MARKERS = ("ALTERNATIVE", "ABLATION", "VALIDITY")
+ALTERNATIVE_MARKERS = ("ALTERNATIVE", "ABLATION", "VALIDITY", "GUESS")
 Row = Dict[str, str]
 # optional columns of an implementation in the intent layout: the sub-intent it is specified as, and the solutions
 # (in any intent) it builds on through their interfaces

@@ -1,37 +1,62 @@
-"""The cascade's choice for a component whose metric declares a lead requirement, so the check (S10), ``esoi leaderboard`` and ``esoi select`` read one decision.
+"""The one answer of a component's cascade about the selected arm, so the check (S10), ``esoi leaderboard`` and ``esoi select`` say and do the same.
 
-A metric's stage may say what lead a challenger needs and how arms without it are told apart (``lead_requirement``). Where it does, a plain
-"a higher pass rate replaces the selected arm" comparison would contradict the metric, so the places that compare an arm with its rivals ask this module first:
-``declared_decision`` returns the decision of the first metric of the component whose deciding stage declares a requirement, or ``None``
-(the plain comparison then applies, exactly as before)."""
+A metric's stage may say what lead a challenger needs and how arms without it are told apart (``lead_requirement``), and a near tie may be settled by structure fit (``structure_tie``). The cascade also
+reads repeated runs of the same code as one result, where the plain comparison reads the latest. Where any of these holds, a plain "a higher pass rate replaces the selected arm" could contradict what is
+promoted, so the places that compare an arm with its rivals ask ``declared_decision`` first; ``None`` means that the plain comparison applies, and gives the same answer."""
 from __future__ import annotations
 
+import dataclasses
 import datetime
 from typing import Callable, Dict, List, Optional
 
-from esoi.optimization.leaderboard import cascade_stages, stage_standings
+from esoi.optimization.leaderboard import cascade_stages, ranking, stage_standings, structure_tie, switching_policy
 from esoi.optimization.leaderboard.results_log import Row
+
+
+def found_decision(config, registry, component: str, history: Dict[str, List[Row]], incumbent: str, stale=None, today=None) -> tuple:
+    """``(decision, metric)`` of the cascade of the first metric whose command runs ``component`` first, ``(None, {})`` when it has none. ``stale`` says why a row no longer counts
+    (default: the staleness test of the measured code and cases)."""
+    from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import stale_reason
+    from esoi.structure.intent_registry.registry import harness_arms
+    from esoi.structure.intent_registry.tables import ids
+    check = stale or (lambda row: stale_reason(config, component, row, False))
+    for metric in registry.metrics if registry is not None and history else []:
+        arms = harness_arms(config, metric.get("command", ""))
+        if not arms or arms[0][0] != component or ids(metric.get("measures_metric_ids", "")):
+            continue
+        stages, errors = cascade_stages.load_stages(config, metric)
+        if errors or not stages:
+            continue
+        return stage_standings.decision_for(config, component, stages, history, check, today, incumbent, lambda c: (lambda row: stale_reason(config, c, row, False)),
+                                            sufficient=switching_policy.sufficient_tier_for(config, ids(metric.get("solution_ids", "")), metric))[1], metric
+    return None, {}
 
 
 def declared_decision(config, registry, component: str, history: Dict[str, List[Row]], incumbent: str,
                       stale: Optional[Callable[[Row], str]] = None, today: Optional[datetime.date] = None) -> Optional[stage_standings.Decision]:
-    """The decision of the cascade of the first metric whose command runs ``component`` first and whose stages declare a lead requirement, with
-    ``incumbent`` the selected arm; ``None`` when there is no such metric or no arm has a counting result. ``stale`` says why a row no longer counts
-    (default: the staleness test of the measured code and cases)."""
-    if registry is None:
+    """The cascade's decision with ``incumbent`` the selected arm, when it rests on a declared lead, on structure, or on repeated runs; else ``None``. A best guess is chosen like any other, unless
+    ``[switching]`` asks for more."""
+    from esoi.structure.intent_registry.tables import ids
+    decision, metric = found_decision(config, registry, component, history, incumbent, stale, today)
+    if decision is None or not decision.winner:
         return None
-    from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import stale_reason
-    from esoi.structure.intent_registry.registry import harness_arms
-    check = stale or (lambda row: stale_reason(config, component, row, False))
-    for metric in registry.metrics:
-        arms = harness_arms(config, metric.get("command", ""))
-        if not arms or arms[0][0] != component:
-            continue
-        stages, errors = cascade_stages.load_stages(config, metric)
-        if errors or not any(s.requirement.declared for s in stages):
-            continue
-        decision = stage_standings.decision_for(config, component, stages, history, check, today, incumbent,
-                                                lambda c: (lambda row: stale_reason(config, c, row, False)))[1]
-        if decision.winner and decision.required:
-            return decision
-    return None
+    if decision.required:
+        return decision
+    rows = decision.compared
+    if incumbent not in rows or decision.winner not in rows or decision.kept or all(int(float(r.get("runs") or 1)) < 2 for r in rows.values()):
+        return None
+    if decision.winner == incumbent:
+        best = next((r for r in ranking.rank(rows) if r["impl"] != incumbent), None)
+        text = "" if best is None else f" ({ranking.pass_rate(rows[incumbent]):.3g} against {ranking.pass_rate(best):.3g} of {best['impl']})"
+        return dataclasses.replace(decision, why=f"counting every run of the same code, no other has a higher result{text}")
+    owner = next(iter(ids(metric.get("solution_ids", ""))), "")
+    numbers = f"counting every run of the same code, {decision.winner} has {ranking.pass_rate(rows[decision.winner]):.3g} and {incumbent} {ranking.pass_rate(rows[incumbent]):.3g}"
+    if structure_tie.leads_enough(config, incumbent, rows[incumbent], rows[decision.winner], component, owner):
+        return dataclasses.replace(decision, why=numbers)
+    return dataclasses.replace(decision, winner=incumbent, contenders=[decision.winner], unrated=[], unnamed=[], why=f"{numbers}, a smaller lead than `[switching]` in esoi.toml asks for")
+
+
+def rating_offer(config, registry, component: str, history: Dict[str, List[Row]], incumbent: str, stale: Optional[Callable[[Row], str]] = None) -> str:
+    """The line that offers to settle a near tie by structure (``structure_tie.what_to_rate``), blank when there is none."""
+    decision = found_decision(config, registry, component, history, incumbent, stale)[0]
+    return structure_tie.what_to_rate(decision) if decision is not None and incumbent in decision.compared else ""

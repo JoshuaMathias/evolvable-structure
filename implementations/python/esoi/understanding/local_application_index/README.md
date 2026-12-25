@@ -36,6 +36,8 @@ Part of [Pragmatic Understanding](../README.md)
 | 2 | Routing Written into the Guidance (`skill_rows`) | 60% (6 of 10 cases) | free |  |
 | 3 | Each Intent's Own Specifications Only (`specs_only`) | 30% (3 of 10 cases) | free |  |
 
+How sure: not yet. The lead of `live_index` over `skill_rows`, `specs_only` could be chance, and more cases would settle it.
+
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-orient-to-where-intents-are-specified)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
