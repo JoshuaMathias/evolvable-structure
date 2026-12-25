@@ -4,6 +4,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
+from esoi.structure.intent_registry import intents, tables
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.registry import Registry
 from esoi.optimization.leaderboard import declared_choice
@@ -70,7 +71,8 @@ def solution_verdicts(config: Config, solutions: List[Row], results: Optional[Di
         history = with_scorers(config, all_results(config.results_path))
         results = latest_by_impl(history)
     per_case = per_case_rows(config) if per_case is None else per_case
-    return {row["solution_id"]: solution_verdict(config, row, results, history, registry, per_case) for row in solutions}
+    with intents.session(), tables.snapshot():      # each verdict asks much the same of the specifications, which are only read here
+        return {row["solution_id"]: solution_verdict(config, row, results, history, registry, per_case) for row in solutions}
 
 
 def held_back(config: Config, component: str, label: str, detail: str, selected: str, rivals: List[Row], own: Optional[Row]) -> Tuple[str, str]:

@@ -496,6 +496,12 @@ def propose(config: Config, registry: Registry, today: Optional[str] = None,
             stale: Callable = stale_reason, explain: bool = False, component: str = "", solution: str = "") -> List[Proposal]:
     """A proposal for each evaluated solution a rival clearly beats, in specification order; only ``solution``, or those measured by ``component``, when given. With ``explain`` also what is ahead and
     held back (status ``held``), with why. Every command that speaks of a promotion asks here, so none announces what another refuses."""
+    with intents.one_state(config):   # it only reads, and every solution asks much the same of the specifications and of git
+        return proposals_of(config, registry, today, stale, explain, component, solution)
+
+
+def proposals_of(config: Config, registry: Registry, today: Optional[str], stale: Callable, explain: bool, component: str, solution: str) -> List[Proposal]:
+    """``propose``, on the project as it is when it is asked."""
     asked, asked_solution = component, solution
     today = today or datetime.date.today().isoformat()
     history = with_scorers(config, results_log.all_results(config.results_path))
