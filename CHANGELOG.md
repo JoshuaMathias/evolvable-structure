@@ -4,6 +4,8 @@ What a project built on ESOI notices, and what it has to do. One entry says one 
 
 ## Unreleased
 
+## 0.22.0 (2026-12-26)
+
 - **Five questions show what would fool a comparison, before you start it**, on the page for working by hand: is each try separate, does it show only the way it had, do both get the same chance, who is missing from the count, and would the rule throw out a good way. They take the place of single warnings. New there: how to ask those who have done it, and how many tries small shares take. [Apply ESOI by hand](docs/how-to/apply-by-hand.md#when-you-cant-measure-within-the-hour).
 - **Numbers that nobody has recalculated yet say so**, "not yet checked independently": what a stage with `by=human` or `requires` decides, scores and comparisons over several repositories, and the agreement of ratings. [The list](docs/explanation/what-is-esoi.md#what-is-shown-so-far-and-what-isnt). Nothing is calculated otherwise; a script that reads the line "Numbers:" of `esoi follow` finds "Numbers, over two repositories (...):" there.
 - **`esoi consider TEXT` answers without an adopted finder**, with the lexical one that comes with ESOI, as `esoi find` does; before, it stopped with exit code 2. A finder named in `ESOI_FINDER` that can't be loaded is an error in `esoi find` too, where it was passed over in silence. A recorded run of solution relevance says in its details which finder it used.
