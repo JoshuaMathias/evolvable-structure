@@ -56,7 +56,7 @@ Steps for a task you already know you want to do.
 - [Follow a parent repository's selections](how-to/follow-a-parent-repositorys-selections.md): `esoi follow` judges the parent's current arm on your own metric and says whether to adopt, keep or drop an override.
 - [Iterate on an LLM arm without repeating model calls](how-to/iterate-on-an-llm-arm-without-repeating-model-calls.md): record model calls in a cassette, replay unchanged prompts for free, prove a variant costs nothing with `--cassette-only`.
 - [Keep a consumer current with an AI agent](how-to/keep-a-consumer-current-with-an-ai-agent.md): run `esoi lock --status` on a schedule, resolve blockers, apply, verify.
-- [Show whether a whole project is worth using](how-to/show-whether-a-project-is-worth-it.md): ask skeptics to try it, and compare it with what people would use otherwise.
+- [Show whether a whole project is worth using](how-to/show-whether-a-project-is-worth-it.md): ask skeptics to try it for a task of their own, and compare it with what people would use otherwise.
 - [Keep a metric's value before and after a piece of work](how-to/measure-before-and-after.md): find the slice of the specification, read the metric twice, keep the rows.
 - [Fit public benchmarks into one generic metric](how-to/fit-public-benchmarks-into-one-generic-metric.md): define the metric by what matters, add one adapter per benchmark, fix each share before scoring, reuse public results for public arms.
 - [Write a cascade that stays one number](how-to/write-a-cascade-that-stays-one-number.md): one balanced score at every stage, kinds of cases as case sources, floors marked, then `esoi check --findings`.

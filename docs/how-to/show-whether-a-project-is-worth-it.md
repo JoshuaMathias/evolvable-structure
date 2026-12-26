@@ -4,10 +4,10 @@ A project's parts have metrics of their own. The question people ask first is ab
 
 | | [Ask skeptics to try it](../../implementations/python/esoi/optimization/provide_measuring_solutions/SPECS.md) | [Compare with alternatives](../../implementations/python/esoi/optimization/provide_measuring_solutions/SPECS.md) |
 |---|---|---|
-| Answers | What would stop people from using it? | Does it lead to better work than what they would use otherwise? |
+| Answers | Does it fail with people who try it for a task of their own? | Does it lead to better work than what they would use otherwise? |
 | Use it | Early and often, to find problems | Seldom, when the answer would change what people decide |
-| One case is | A person with a case, a usual way and a doubt | A task made by others |
-| Costs | Minutes, for a dozen | Hours to days |
+| One case is | A person with a task, a usual way and a doubt | A task made by others |
+| Costs | Hours, for a round of three or ten | Hours to days |
 | Can't show | That it helps | Why people turn away |
 
 Both come before the only final answer, which is people: whether they still use it after twelve weeks when nobody asks them to.
@@ -15,13 +15,16 @@ Both come before the only final answer, which is people: whether they still use 
 ## Ask skeptics
 
 1. **Write who they are before anyone looks**: a hundred people who differ in field, need and patience, some of whom won't understand it. Give each a case of their own, a way they are content with, and a doubt.
-2. **Set the bar before anyone looks**: what they rate, and how many have to reach it. Half of the rating is whether they would use it and be better off. They rate their usual way too, or a low number tells you nothing.
-3. **Ask a dozen at a time.** Give each a copy of its own, and let them try it in the way that suits them. Check what they report, solve what serves the purpose, and say plainly what the project isn't for.
-4. **Keep thirty unasked** for the round that counts (Tier 4), all on one version in one run, and a hundred for Tier 5.
-5. **Read all rounds together now and then.** A single round shows faults. Several show who the project isn't serving.
-6. **Ask of every finding: would the owner have made this change, had they thought of it?** That is what the reviews are for, and not to make everyone happy. Do those the owner says yes to, and count how many such findings each round brings that no earlier one had. When a round brings none, you have learned what this way of asking can teach.
+2. **Set the rule and the bar before anyone looks.** The project fails with a person who, doing their own task, met a flaw that clearly makes it look careless or unreliable, unless a supported setting or option takes care of it. A false statement, or a wrong result nobody notices, is never excused.
+3. **Draw people at random and write each one's task down** before they start. Each gets a copy of their own, and tells you what they noticed, what they did and what happened.
+4. **Hide a few faults** in the copies of two people who don't count. When they miss most of them, the round says nothing.
+5. **Let two judges who don't know the project weigh each finding.** The stricter one stands. A third reads the log and says what was met in the task and what was found by trying to break it. Only what was met can fail the project.
+6. **Go on only after a pass**: 3 of 3, then 8 of 10, then 24 of 30 (Tier 4), then 90 of 100 (Tier 5). After a miss, fix what was found, have somebody else check it, and ask new people.
+7. **Ask of every finding: would the owner have made this change, had they thought of it?** That is what the reviews are for, and not to make everyone happy. Do those the owner says yes to, and count how many new ones a person brings in each round. The number should fall.
 
-ESOI's own: [the perspectives, the way of reviewing and every review](../../implementations/python/evaluation/components/would_they_use_it/).
+Whether they would use it is worth asking afterwards, as a second number: somebody can rightly have no use for a project without a flaw.
+
+ESOI's own: [how to run a round](../../implementations/python/evaluation/components/would_they_use_it/how_to_run_a_round.md), with the pages for reviewers and judges and every result. It missed the first gate, with 1 of 3.
 
 ## Compare with alternatives
 

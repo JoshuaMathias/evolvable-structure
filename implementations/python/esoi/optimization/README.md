@@ -223,7 +223,7 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
   - **Formula:** [(ask-skeptics-to-try-it, 1)]
   - **Measured by:**
     - **[Ask skeptics to try it](provide_measuring_solutions/measuring/SPECS.md#ask-skeptics-to-try-it):** Ensures what would stop people from using a project is found and solved before they meet it.
-      - **Parameters:** Containing solution: ESOI. Perspectives: the thirty, then the hundred, kept with the cases. Statements: half for using it and being better off than with the usual way, half shared by the five connected statements. Bar: 0.75, reached by 27 of 30 and by 90 of 100.
+      - **Parameters:** Containing solution: ESOI. Perspectives: the hundred kept with the cases, drawn at random for three and ten; the first thirty for Tier 4. Failing: a flaw met in their own task that clearly justifies "careless", "novice" or "I can't rely on this", and that no supported way takes care of. Bar: it doesn't fail with 3 of 3, 8 of 10, 24 of 30 and 90 of 100.
 
 ### [Compare implementations by metric](leaderboard/README.md) ([`leaderboard`](leaderboard/SPECS.md#leaderboard))
 

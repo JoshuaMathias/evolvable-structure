@@ -420,7 +420,7 @@
 
 ### Metric for Understand next focus (would-they-use-it)
 
-<!-- esoi-base: purpose=b64a53f1 limitations=30fc3661 cascading_conditionals=1e0e3a37 formula=4db8ec8e expiration=fb9f3f3d solution_ids=5bb54ed3 measuring_solution_ids=e66bc76a parameters=ba6015ad command=7e4a08f9 cascading_conditionals_instruction=4b35ff0b cascading_conditionals_rating=f9511501 cascading_conditionals_pass=227e0eaf cascading_conditionals_when=117553de -->
+<!-- esoi-base: purpose=9251298b limitations=1142887d cascading_conditionals=c012ded4 formula=4db8ec8e expiration=0309cf5c solution_ids=5bb54ed3 measuring_solution_ids=e66bc76a parameters=07a3495e command=055d40b3 cascading_conditionals_instruction=23a117e1 cascading_conditionals_rating=d573ea28 cascading_conditionals_pass=2bf64f25 cascading_conditionals_when=2555c1ee -->
 
 **Metric id:** metric-would-they-use-it · **Measures:** [understand-next-focus](#understand-next-focus)
 
@@ -430,40 +430,49 @@
 >
 > - **Ask skeptics to try it** ([ask-skeptics-to-try-it](../provide_measuring_solutions/measuring/SPECS.md#ask-skeptics-to-try-it)): Ensures what would stop people from using a project is found and solved before they meet it.
 
-**Purpose:** How likely it is that people of very different kinds, who doubt it and have looked with their own AI for reasons not to, would use ESOI for a case of their own and be better off than with their usual way.
+**Purpose:** The share of people of very different kinds, each trying ESOI for a real task of their own, with whom it doesn't fail: they meet no flaw that clearly justifies calling it careless, a novice's work or unreliable. Of all they notice the owner asks: had I thought of this, would I have changed it?
 
-**Limitations:** The reviewers are AI taking a perspective, of two models of one family, so they share blind spots and are not thirty independent people. They spend minutes and decide what they would do, not what they did. Some perspectives have no use for a framework at all, and count as not passing. What is found in a round is solved before the next, so later results are of a repository improved with their help: the perspectives not asked before are the fairer test.
+**Limitations:** The reviewers and the judges are AI of one model family playing people, so they share blind spots and are not that many independent people. They spend one session, and three people say little: 1 of 3 is compatible with 6% to 79%. Round 1, on 25 December 2026, missed the first gate: 1 of 3, with 15 findings to change, 5 a person; 4 of 5 hidden faults were met, and the two judges agreed on 14 of 16 findings, just under the 9 in 10 asked of them when the rule was tried on other projects. That trial had 10 people with two respected projects: 7 passed, and 8 with supported ways counted, exactly the bar. Whether a person would use it, asked before of a hundred skeptics (none of 30 rated it likely), stays as a second number and decides nothing: people can rightly have no use for something without a flaw.
 
 **Cascading conditionals:**
 - idea [kind=idea | scale=default | tier=1]
-  - **Instruction:** Before it is built, the intent owner, or an AI acting as them, reads the specification and answers how likely it would lead someone to use it well, and how likely it would resolve each connected problem and bring about each connected ideal.
+  - **Instruction:** Nobody tries it yet. The intent owner, or an AI acting as them, reads the specification and answers how likely it is that people would meet no flaw that clearly counts. The author's own rating of the finished work by the rule is no more than this either.
   - **Pass:** Every answer is Sound or Full.
   - **When:** Before an implementation is built.
-- whole [sample=only:A-* | real=no | gate=all-pass | tier=2]
-  - **Instruction:** A check with no cost that the thirty come from one run on one version of the repository.
-  - **Pass:** One run, one version, all thirty.
-  - **When:** With every run.
-- one-perspective [sample=sample:1 | real=yes | gate=all-pass | tier=3]
-  - **Instruction:** A person with a case of their own, and with an AI that can read files and run commands, looks at a copy of the repository, doubts it, tests it in the way that suits them, reports what they found with where and how, and decides whether to use it.
-  - **Rating:** Half for the purpose: I would use it for my case and be better off than with my usual way. Half shared equally: I can tell what it is and what to do first; what I tried did what it said; I can replace a part or stop without effort or risk; its claims are backed and its limits said; what it asks is small beside what it gives. Each is a likelihood of 0, 0.25, 0.5, 0.75 or 1. The person's usual way, with the same AI, is rated on the same statements.
-  - **Pass:** The likelihood is at least 0.75.
-  - **When:** After what earlier reviewers found and what fits the intent is solved.
-- thirty-perspectives [sample=sample:30 | real=yes | min-pass-rate=0.9 | tier=4]
-  - **Instruction:** Thirty perspectives do the same, each apart from the others: technical, business, philosophical, scientific and other experts, people to whom all of this is new, and the author.
-  - **Rating:** Half for the purpose: I would use it for my case and be better off than with my usual way. Half shared equally: I can tell what it is and what to do first; what I tried did what it said; I can replace a part or stop without effort or risk; its claims are backed and its limits said; what it asks is small beside what it gives. Each is a likelihood of 0, 0.25, 0.5, 0.75 or 1. The person's usual way, with the same AI, is rated on the same statements.
-  - **Pass:** At least 27 of 30 reach 0.75.
-  - **When:** After a round with about a dozen of the later seventy finds nothing that stops many of them. Between two rounds what they found is checked, and solved where it serves what ESOI is for.
-- hundred-perspectives [sample=only:P-* | real=yes | min-pass-rate=0.9 | tier=5]
-  - **Instruction:** A hundred perspectives from thirteen areas of life, the thirty among them.
-  - **Rating:** Half for the purpose: I would use it for my case and be better off than with my usual way. Half shared equally: I can tell what it is and what to do first; what I tried did what it said; I can replace a part or stop without effort or risk; its claims are backed and its limits said; what it asks is small beside what it gives. Each is a likelihood of 0, 0.25, 0.5, 0.75 or 1. The person's usual way, with the same AI, is rated on the same statements.
-  - **Pass:** At least 90 of 100 reach 0.75.
-  - **When:** After thirty pass.
+- known-shortcomings [sample=only:K-* | real=no | gate=all-pass | tier=2]
+  - **Instruction:** Everything to change that earlier rounds found is checked again after its fix, by a test of the package or by somebody who didn't make the fix. There is one such list, of the rounds by this rule. What the hundred skeptics reported before the rule isn't in it, and at the version of round 1 none of its 15 findings had such a check.
+  - **Pass:** Nothing is open, and every test named passes.
+  - **When:** Before every round.
+- three-people [sample=only:R3-* | real=yes | gate=all-pass | tier=3]
+  - **Instruction:** Three people drawn at random, one technical, one expert in another field and one new to all this, each try a copy without history for a task written down before they start, with an AI assistant of their own. Two others, uncounted, get a copy with hidden faults.
+  - **Rating:** Two judges who don't know the project weigh each finding: does it clearly justify "careless", "novice" or "I can't rely on this"? The stricter one stands. A third judge, who has the log, says whether it was met in the person's own task (unclear counts as met) and whether a supported way takes care of it. ESOI fails with a person who met at least one flaw that clearly counts and that no supported way, tried, takes care of. A false statement or a wrong result that nobody notices is never excused.
+  - **Pass:** It doesn't fail with 3 of 3. In this and every later round the uncounted people met at least half of the hidden faults; otherwise the round is void.
+  - **When:** After everything known is fixed and checked. After a miss, with new people and never without a fix.
+- ten-people [sample=only:R10-* | real=yes | min-pass-rate=0.8 | tier=3]
+  - **Instruction:** Ten new people do the same with new tasks, on the fixed version. This is the step before Tier 4.
+  - **Rating:** Two judges who don't know the project weigh each finding: does it clearly justify "careless", "novice" or "I can't rely on this"? The stricter one stands. A third judge, who has the log, says whether it was met in the person's own task (unclear counts as met) and whether a supported way takes care of it. ESOI fails with a person who met at least one flaw that clearly counts and that no supported way, tried, takes care of. A false statement or a wrong result that nobody notices is never excused.
+  - **Pass:** It doesn't fail with at least 8 of 10.
+  - **When:** After three of three. After a miss here, at thirty or at a hundred: ten new people, once everything is fixed.
+- thirty-people [sample=only:R30-* | real=yes | min-pass-rate=0.8 | tier=4 | stop=never]
+  - **Instruction:** Thirty do the same: technical, business, philosophical, scientific and other experts, people to whom all of this is new, and the author.
+  - **Rating:** Two judges who don't know the project weigh each finding: does it clearly justify "careless", "novice" or "I can't rely on this"? The stricter one stands. A third judge, who has the log, says whether it was met in the person's own task (unclear counts as met) and whether a supported way takes care of it. ESOI fails with a person who met at least one flaw that clearly counts and that no supported way, tried, takes care of. A false statement or a wrong result that nobody notices is never excused.
+  - **Pass:** It doesn't fail with at least 24 of 30.
+  - **When:** After ten passed.
+- hundred-people [sample=only:R100-* | real=yes | min-pass-rate=0.9 | tier=5]
+  - **Instruction:** A hundred from thirteen areas of life do the same, the thirty among them, with new tasks.
+  - **Rating:** Two judges who don't know the project weigh each finding: does it clearly justify "careless", "novice" or "I can't rely on this"? The stricter one stands. A third judge, who has the log, says whether it was met in the person's own task (unclear counts as met) and whether a supported way takes care of it. ESOI fails with a person who met at least one flaw that clearly counts and that no supported way, tried, takes care of. A false statement or a wrong result that nobody notices is never excused.
+  - **Pass:** It doesn't fail with at least 90 of 100.
+  - **When:** After thirty passed.
+- fewer-new-findings [sample=only:N-* | real=yes | gate=all-pass | tier=5]
+  - **Instruction:** The new findings to change that the first thirty of the hundred brought, per person, are compared with those of the thirty of Tier 4.
+  - **Pass:** The first thirty of the hundred bring fewer per person.
+  - **When:** With the hundred.
 - people [sample=only:H-* | real=yes | tier=final | by=human]
   - **Instruction:** Thirty or more real people, chosen as the perspectives were, get the link and a case of their own to use it on for twelve weeks, with their usual way for another case drawn by lot. The value is the share who still use it at the end without being asked to, for something they would name as better for it.
   - **Pass:** More than half still use it, and more than would name their usual way as better.
   - **When:** After a hundred pass.
 
-**Expiration:** Results expire when what a person meets in the repository changes in a way that could change their decision; a tier's result otherwise stands.
+**Expiration:** Results expire when what a person meets in the repository changes in a way that could make it fail or stop failing with them; a tier's result otherwise stands for the version it names.
 
 **Solution ids:**
 - [understand-next-focus](#understand-next-focus) (Understand next focus)
@@ -475,9 +484,9 @@
 
 - **Ask skeptics to try it** ([ask-skeptics-to-try-it](../provide_measuring_solutions/measuring/SPECS.md#ask-skeptics-to-try-it))
   - **Question:** Who would be hardest to convince, and what would they try first?
-  - **Answer:** Containing solution: ESOI. Perspectives: the thirty, then the hundred, kept with the cases. Statements: half for using it and being better off than with the usual way, half shared by the five connected statements. Bar: 0.75, reached by 27 of 30 and by 90 of 100.
+  - **Answer:** Containing solution: ESOI. Perspectives: the hundred kept with the cases, drawn at random for three and ten; the first thirty for Tier 4. Failing: a flaw met in their own task that clearly justifies "careless", "novice" or "I can't rely on this", and that no supported way takes care of. Bar: it doesn't fail with 3 of 3, 8 of 10, 24 of 30 and 90 of 100.
 
-**Command:** esoi run would_they_use_it --impl esoi_as_published; esoi run would_they_use_it --impl their_usual_way
+**Command:** esoi run would_they_use_it --impl esoi_as_published
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 

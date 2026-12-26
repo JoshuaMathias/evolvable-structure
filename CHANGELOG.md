@@ -4,6 +4,7 @@ What a project built on ESOI notices, and what it has to do. One entry says one 
 
 ## Unreleased
 
+- **ESOI's overall metric is now whether it fails with people who try it for a task of their own**, no longer whether they would use it, which stays as a second number. It fails with a person who met a flaw that clearly makes it look careless or unreliable and that no supported way takes care of. It must not fail with 3 of 3, then 8 of 10, 24 of 30 and 90 of 100. The first round missed the first gate: 1 of 3, with 15 things to change. Your project can use the same rule: `docs/how-to/show-whether-a-project-is-worth-it.md`.
 - **`esoi select --promote` leaves a selection alone when `waivers.csv` says why** (rule S10 for the implementation that is ahead, or S33 for the solution), and prints that reason. Before, it switched over what somebody had written down. Remove the waiver once its reason no longer holds, and the next promotion switches.
 - **A session with an AI has two pages** (`esoi session status SOLUTION --page FILE`, `esoi session answers --person KEY --page FILE`): one mainly for the AI, with what the work serves and the milestone it has reached, renewed from the specifications; one mainly for you, with your prompt and each question `esoi next` asked and its answer. What either side wrote stays (`docs/how-to/see-where-a-session-stands.md`).
 - A tier 1 rating on the specification-quality scale, kept under an implementation's full id, now counts for `esoi run C --impl NAME`, which knows it by its last part.

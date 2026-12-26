@@ -21,6 +21,8 @@ The same specifications (problems, ideals, solutions, implementations, metrics) 
 
 [![Thirty problems, each a dot at the share of test cases ESOI's program won: a mean of 38 percent, with a 95 percent interval of 28 to 49](research/open-ended-progress/problems.svg)](research/open-ended-progress/report.md)
 
+**Does ESOI fail with people who try it for a task of their own?** It did with 2 of the first 3, so it missed the first of four gates (25 December 2026; the people are played by AI). [The rule and the results](implementations/python/evaluation/components/would_they_use_it/how_to_run_a_round.md).
+
 [Every study, with its question, result and limits](research/README.md)
 
 # Quick Start
