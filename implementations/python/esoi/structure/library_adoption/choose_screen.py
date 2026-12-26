@@ -270,13 +270,14 @@ def every_way(project: Project, intent_id: str, record: Any, line: str) -> Tuple
     own = answers.own_solution(project, one)
     now = way_in_use.way_in_use(project.config, project.loaded, own["solution_id"]) if own else way_in_use.WayInUse("")
     ways, away = list(now.title.items()), record.choosing.of(intent_id).get("ways", {})      # an earlier version kept there what was set aside
-    using = {w["id"]: w for w in carry_out.use(project, one, 0, record)["ways"]}
+    handed = carry_out.use(project, one, 0, record)
+    using, unchosen = {w["id"]: w for w in handed["ways"]}, any(i["label"] == carry_out.UNCHOSEN for i in handed["items"])
     pieces, out = [Piece("heading", f"ALL {len(ways)} WAYS TO DO IT" if len(ways) != 1 else "THE ONE WAY SO FAR"), Piece("group", fields.capital(answers.short_line(one)))], []
     for n, (key, words) in enumerate(ways, 1):
         place = fields.exact("implementation", "description", f"{own['solution_id']}:{key}")
         spec = next((i for i in project.loaded.implementations if i.get("implementation_id") == place["id"]), {})
         gone = {"when": spec["archived"][:10], "why": now.ended[key]} if key in now.ended else away.get(f"{line}:{key}", {})
-        rows = [("In use:", "It comes first now" if key == next(iter(using), "") else "", ""), ("Last time:", (using.get(key) or {}).get("last", ""), ""), ("Set aside:", choosing.day(gone["when"]) if gone else "", ""),
+        rows = [("In use:", "" if key != next(iter(using), "") else "Nobody has chosen yet" if unchosen else "It comes first now", ""), ("Last time:", (using.get(key) or {}).get("last", ""), ""), ("Set aside:", choosing.day(gone["when"]) if gone else "", ""),
                 *((f"{fields.named(f)}:", " ".join((spec.get(f) or "").split()), fields.shown(fields.exact("implementation", f, place["id"]))) for f in ("advantages", "disadvantages"))]
         pieces += [Piece("answer", fields.capital(answers.filled(one, words)), fields.shown(place), number=str(n), indent=2, group=n > 1),
                    *(Piece("row", fields.capital(text), field, label, column=18, indent=5) for label, text, field in rows if text)]

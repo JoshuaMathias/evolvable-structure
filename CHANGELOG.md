@@ -4,6 +4,8 @@ What a project built on ESOI notices, and what it has to do. One entry says one 
 
 ## Unreleased
 
+- **`esoi answer` loses no answer in silence.** An answer with a field that isn't known for what it is about is refused by its name (exit code 2) and nothing is written; it was counted and then lost. `--certainty A=Open` is kept, as the other levels are. Another name for an intent that has one is refused with the question whether it is a new intent (`--new`) or a new name (`"change": true`); the rest of that answer was already written on the first intent.
+- **Two ways and no choice made is said.** `esoi next` handed over the first way as if somebody had chosen it. Now it says that nobody has, names both, and shows the command that chooses.
 - **ESOI runs on Python 3.11 again.** `requires-python` allows it, but a few files used a way of writing text that only 3.12 reads, so `esoi next` ended with a SyntaxError there. A test now looks for it. Nothing to do.
 - **A number noted by hand says when its code has changed since.** Where a way names a file in `artifacts`, `esoi attest … --result` keeps a digest of it. Once the code is another, `esoi leaderboard`, `esoi check --findings` (S20, advice, exit code 0) and `esoi stale --explain` say so, with the command that notes how it does now, and `esoi stale --count` counts it. For notes made before, nobody can tell, and `--explain` says that. `esoi run --stale` leaves notes alone.
 - **`esoi intent migrate` is gone.** It moved the two-level layout (`overall = …` in `esoi.toml`) of early versions to intents. **0.21.0 is the last version that has it.** A project that still has that layout runs it there before it updates, or follows `docs/how-to/migrate-to-intents.md`. The layout is still read and checked.

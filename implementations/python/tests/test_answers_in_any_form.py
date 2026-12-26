@@ -1,9 +1,13 @@
 """An answer or a setting is taken in the words it comes in, or it is said what was expected; and nobody erases or rewrites for somebody else without its being said."""
+import json
+
 import pytest
 
+from esoi.__main__ import main
 from esoi.optimization.keep_metric_record import first_words
 from esoi.structure.intent_registry import config as config_module
 from esoi.structure.intent_registry.tables import read_csv
+from esoi.structure.intent_registry.template_sync.interface import bundled_stamp, template_version
 from esoi.structure.structure_check.rules.intents import handle_reason
 from test_noted_by_hand import bread, note  # noqa: F401  (the fixture)
 
@@ -81,3 +85,63 @@ def test_an_agent_changes_a_persons_words_only_with_the_name_of_whose_the_new_on
     assert bread("rollback", "bread", "--field", "vision_statement", "--why", "too wide", "--apply")[0] == 2
     assert bread("rollback", "bread", "--field", "vision_statement", "--why", "too wide", "--by", "Ana", "--apply")[0] == 0 and vision() == before
     assert bread("specs", "set", "bread", "vision_statement", "An AI's", "--by", "ai", "--replace-human")[0] == 0
+
+
+GROUP = [{"about": "intent", "field": "name", "answer": "A reading group", "origin": "stated", "words": "a reading group"},
+         {"about": "intent", "field": "vision_statement", "answer": "Neighbours read together", "origin": "suggested"},
+         {"about": "solution", "answer": "Start a reading group", "origin": "stated", "words": "I want a reading group",
+          "new": {"name": "Start a group", "purpose": "Start a group that people stay in", "application_question": "What group?"}},
+         {"about": "way", "for": "Start a reading group", "answer": "Open it at the library", "origin": "stated", "words": "Open it at the library"},
+         {"about": "way", "for": "Start a reading group", "answer": "Let the circle choose", "origin": "stated", "words": "let the circle choose"}]
+
+
+@pytest.fixture
+def circle(tmp_path, capsys):
+    """A project where somebody said what they want, one thing to do and two ways to do it."""
+    def run(*argv, answers=None, said="I want a reading group. Open it at the library, or let the circle choose."):
+        if answers is not None:
+            (tmp_path / "given.json").write_text(json.dumps({"said": said, "answers": answers}))
+            argv = (*argv, "--from", str(tmp_path / "given.json"))
+        code = main(["--config", str(tmp_path), *argv])
+        out = capsys.readouterr()
+        return code, out.out + out.err
+    (tmp_path / "esoi.toml").write_text(f"records.template_version = {template_version(bundled_stamp())}\n", encoding="utf-8")
+    assert run("answer", "--apply", answers=GROUP)[0] == 0
+    run.held = lambda: {p.relative_to(tmp_path): p.read_text() for p in sorted(tmp_path.rglob("*.csv"))}
+    return run
+
+
+def test_two_ways_that_nobody_chose_between_are_said_to_be_that_and_asked(circle):
+    shown = circle("answer", "--keep", "all", "--said", "all good", "--apply")[1]
+    assert "Nobody has chosen a way yet. Which one: Open it at the library; Let the circle choose?" in shown and "One way to do it" in shown and "How to do it" not in shown
+    assert "=RESULT" in shown and '--choose "start-a-reading-group:THE WAY YOU CHOOSE"' in shown
+    assert "Nobody has chosen yet" in circle("answer", "--options", "start-a-reading-group")[1]
+    chosen = circle("answer", "--choose", "start-a-reading-group:Let the circle choose", "--apply")[1]
+    assert "Nobody has chosen" not in chosen and "How to do it          Let the circle choose" in chosen
+
+
+def test_open_is_kept_like_every_other_level(circle):
+    circle("answer", "--keep", "all", "--said", "all good", "--apply")
+    level = lambda: next(text for name, text in circle.held().items() if name.name == "applied_solutions.csv")  # noqa: E731
+    for said in ("Guessing", "Open", "Decided", "Open"):
+        code, shown = circle("answer", "--certainty", f"A={said}", "--said", "It waits for them", "--apply")
+        assert code == 0 and f": {said}" in shown and f",{said}," in level()
+
+
+def test_a_field_that_is_not_known_is_refused_by_name_and_nothing_is_written(circle):
+    before = circle.held()
+    for wrong, name in (({"about": "problem", "field": "banana", "answer": "No time"}, "'banana'"), ({"about": "ideal", "answer": "Time", "operator": "Ana"}, "operator"),
+                        ({**GROUP[2], "answer": "Another", "field": "owner"}, "'owner'"), ({**GROUP[3], "answer": "At home", "better": "higher"}, "better")):
+        code, said = circle("answer", "--apply", answers=[wrong])
+        assert code == 2 and name in said and "is not known" in said, said
+    code, said = circle("answer", "--new", "--apply", answers=[*GROUP[:2], {"about": "intent", "field": "owner", "answer": "Ana"}])
+    assert code == 2 and "'owner' is not known" in said and circle.held() == before
+
+
+def test_a_second_intent_without_new_writes_nothing_before_it_is_answered_which_is_meant(circle):
+    before, other = circle.held(), [{"about": "intent", "field": "name", "answer": "Better bread", "origin": "stated", "words": "better bread"},
+                                    {"about": "intent", "field": "vision_statement", "answer": "Bread that people like", "origin": "suggested"}]
+    code, said = circle("answer", "--apply", answers=other, said="better bread")
+    assert code == 2 and "a new intent, or a new name" in said and "--new" in said and '"change": true' in said and circle.held() == before
+    assert circle("answer", "--new", "--apply", answers=other, said="better bread")[0] == 0
+    assert "Neighbours read together" in "".join(circle.held().values()) and "Bread that people like" in "".join(circle.held().values())
