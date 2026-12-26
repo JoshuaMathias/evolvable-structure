@@ -11,7 +11,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Dict, List, Optional
 
-from esoi.terminal_text import amount
+from esoi.terminal_text import amount, figure
 from esoi.optimization.leaderboard import noted_standing, ranking, results_log, rival_decisions, stage_standings, switching_policy, way_in_use, ways_side_by_side
 from esoi.optimization.leaderboard.arm_kinds import guesses
 from esoi.optimization.promote_the_winner.interface import solution_stages
@@ -51,7 +51,7 @@ def result_cell(row: Dict[str, str]) -> str:
     except ValueError:
         return "recorded, unreadable"
     if str(row.get("balanced") or "").strip():
-        return f"score {ranking.pass_rate(row):.2f} ({told})"
+        return f"score {'not known' if row.get('not_known') else format(ranking.pass_rate(row), '.2f')} ({told})"
     return f"{100 * ranking.pass_rate(row):.0f}% ({told})" if cases else "no cases"
 
 
@@ -62,7 +62,7 @@ def cost_cell(row: Dict[str, str]) -> str:
     unit, amount = per
     if unit != "usd":
         return f"{amount:.1f} calls"
-    return "free" if amount == 0 else f"${amount:.4f}" if amount < 0.1 else f"${amount:.2f}"
+    return "free" if amount == 0 else f"${figure(amount) if amount < 0.0001 else format(amount, '.4f')}" if amount < 0.1 else f"${amount:.2f}"
 
 
 def shown(ranked: List[Dict[str, str]], picked: str) -> List[Dict[str, str]]:

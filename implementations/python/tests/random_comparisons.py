@@ -397,7 +397,6 @@ def of_page(ref, own, differs):
 
 
 HELD_OUT = 0.3
-BUDGET = 0.02
 SCORER = '''from esoi import register
 for way in ("w0", "w1", "w2"):
     register("KEPT", way, f"ways.py:{way}")
@@ -425,11 +424,12 @@ class Runs:
         self.by, self.held_out = draw.choice(["passes", "score", "cost"]), draw.choice([0, HELD_OUT, HELD_OUT])
         self.cases = [f"k{draw.randrange(10 ** 6)}" for _ in range(draw.choice([1, 2, 3, 6, 10, 16, 40]))]
         self.times = {w: draw.choice([1, 1, 2, 3]) for w in self.ways} if draw.random() < 0.6 else dict.fromkeys(self.ways, 1)
+        self.budget = draw.choice([0.02, 0.000002])      # dollars for a case: also so little that a run costs less than a hundredth of a cent
         self.said = {c: {} for c in self.cases}
         for way in self.ways:
-            good, dear = draw.choice([0.2, 0.5, 0.8, 1]), draw.choice([0.0, 0.0001, 0.019])
+            good, dear = draw.choice([0.2, 0.5, 0.8, 1]), draw.choice([0.0, 0.005, 0.95]) * self.budget
             for case in self.cases:
-                self.said[case][way] = [{"ok": draw.random() < good, "score": round(min(1, max(0, good + draw.uniform(-0.4, 0.4))), draw.choice([1, 3])), "cost": round(draw.random() * dear, 6)} for _ in range(self.times[way])]
+                self.said[case][way] = [{"ok": draw.random() < good, "score": round(min(1, max(0, good + draw.uniform(-0.4, 0.4))), draw.choice([1, 3])), "cost": round(draw.random() * dear, 10)} for _ in range(self.times[way])]
 
     def worth(self, way, case, at):
         """What one run of a case is worth, in millionths. A run's cost is shared out equally among its cases."""
@@ -439,7 +439,7 @@ class Runs:
         if self.by == "score":
             return round(10 ** 6 * said["score"])
         spent = sum(self.said[c][way][at]["cost"] for c in self.cases) / len(self.cases)
-        return round(10 ** 6 * (0.7 * said["score"] + 0.3 * (1 - spent / BUDGET)))
+        return round(10 ** 6 * (0.7 * said["score"] + 0.3 * (1 - spent / self.budget)))
 
     def mean(self, way, cases):
         """The result of a way on some of the cases, over every run of it, with four decimals."""
@@ -457,7 +457,7 @@ class Runs:
         put(folder, "ways.py", "\n\n\n".join(code) + "\n")
         put(folder, f"evaluation/components/{self.called}/score.py", SCORER.replace("KEPT", self.called))
         put(folder, f"evaluation/components/{self.called}/cases.json", json.dumps([{"id": c, "args": {"said": said}} for c, said in self.said.items()]))
-        weights = {"passes": "", "score": "weights = { accuracy = 1 }\n", "cost": f"weights = {{ accuracy = 0.7, cost = 0.3 }}\ncost_per_case_usd = {BUDGET}\n"}[self.by]
+        weights = {"passes": "", "score": "weights = { accuracy = 1 }\n", "cost": f"weights = {{ accuracy = 0.7, cost = 0.3 }}\ncost_per_case_usd = {self.budget:.6f}\n"}[self.by]
         with open(os.path.join(folder, "esoi.toml"), "a", encoding="utf-8") as file:
             file.write((f"\n[balance.{self.called}]\n{weights}" if weights else "") + (f"\n[selection]\nholdout = {self.held_out}\n" if self.held_out else ""))
 

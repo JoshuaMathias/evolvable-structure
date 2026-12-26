@@ -30,7 +30,7 @@ def take_reused(row: Dict[str, Any], reused: Dict[str, Any]) -> float:
 
 def score_one(scorer: Callable, fn: Callable, case: Dict[str, Any], meter: CallMeter) -> Tuple[Dict[str, Any], float]:
     """Score one case, metered: the row and the cost it spent."""
-    before, t0, in0, out0, cost0 = meter.calls, time.time(), meter.tokens_in, meter.tokens_out, meter.cost_usd
+    before, t0, in0, out0, cost0 = meter.calls, time.perf_counter(), meter.tokens_in, meter.tokens_out, meter.cost_usd
     replayed0, reads0 = meter.calls_replayed, meter.reads.copy()
     try:
         row = scorer(fn, case)
@@ -38,7 +38,7 @@ def score_one(scorer: Callable, fn: Callable, case: Dict[str, Any], meter: CallM
         raise
     except Exception as exc:
         row = dict(ok=False, note=f"raised {type(exc).__name__}: {exc}")   # the words by which `run_log.raised` tells an error from a wrong answer
-    row.update(id=case["id"], area=case.get("area"), calls=meter.calls - before, seconds=round(time.time() - t0, 1),
+    row.update(id=case["id"], area=case.get("area"), calls=meter.calls - before, seconds=round(time.perf_counter() - t0, 7),
                tokens_in=meter.tokens_in - in0, tokens_out=meter.tokens_out - out0)
     if meter.access and (bad := access.violation(meter.reads.minus(reads0), meter.access)):   # a read gate: the request fails
         row.update(ok=False, note=f"{bad}; {row.get('note', '')}".strip("; "))

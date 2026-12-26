@@ -31,6 +31,11 @@ from esoi.terminal_text import amount
 NOT_ENOUGH = "but not by enough to expect the same on other cases"      # said of every lead that no test shows: what is open is whether these cases are like the ones to come, also where the same case gives the same result each time
 
 
+def untold(row: Row) -> str:
+    """What is missing where a result can't be judged because a time or a cost it counts isn't known, with the command that measures it. Blank for any other."""
+    return f"of {row['impl']}, {row['not_known']}. Next: `esoi run {row['component']} --impl {row['impl']} --record`" if row.get("not_known") else ""
+
+
 def best_guess(rows: Rows, eval_dir: Optional[Path] = None) -> Tuple[Optional[str], str]:
     """``(arm, why)``: the arm with the best point estimate among arms scored on the same cases as the largest run, labelled a best
     guess because no test was possible. Exactly equal leaders are a tie: ``(None, why)``, and nothing is selected."""
@@ -38,6 +43,8 @@ def best_guess(rows: Rows, eval_dir: Optional[Path] = None) -> Tuple[Optional[st
     if not live:
         return None, "no arm has a result"
     ranked = rank(comparable_with(live, largest_run(live)))
+    if ranked[-1].get("not_known"):
+        return None, untold(ranked[-1])
     top = [r for r in ranked if estimate(r) == estimate(ranked[0])]
     shown = ", ".join(f"{r['impl']} {pass_rate(r):.3g}" for r in ranked)
     if len(top) > 1:
@@ -227,6 +234,8 @@ def split_pair(per_case: Optional[List[Row]], own: Row, rival: Row, holdout: flo
     """``(the results the claim is made on, those the choice is made on)`` of a pair: the held-out part of both and the other part with a holdout, else the pair and nothing. A sentence that says why where
     there is no such part, since a claim on other cases would not be the one the project asks for."""
     own, rival = whole_row(own), whole_row(rival)
+    if missing := untold(own) or untold(rival):
+        return missing
     if not holdout:
         return (own, rival), ()
     held, rest = [tuple(part_row(per_case, row, holdout, part) for row in (own, rival)) for part in (True, False)]

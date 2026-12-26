@@ -15,6 +15,7 @@ from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.code_pro
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.code_fingerprint import COLUMN, stored_tree, tree_now
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.git_changes import NOT_COMPARABLE, cannot_compare
 from esoi.structure.intent_registry.config import Config
+from esoi.terminal_text import figure
 
 
 def external_reason(config: Config, row: Dict[str, str]) -> str:
@@ -91,10 +92,27 @@ def stale_reason(config: Config, component: str, row: Optional[Dict[str, str]], 
 
 def worked_out_reason(config: Config, component: str, row: Dict[str, str], strict: bool) -> str:
     """``stale_reason`` for a row: asked once per snapshot, since every rule that reads a history asks about the same rows."""
-    return (defect_reason(config, component, row) or other_cases_reason(config, component, row) or circumstances_stale(config, component, row)
+    return (defect_reason(config, component, row) or not_known(config, component, row) or other_cases_reason(config, component, row) or circumstances_stale(config, component, row)
             or (code_reason(config, component, row) if strict else "")
             or builds_on.stale_reason(config, component, row)   # a foundation this row builds on changed (esoi.runtime.consumer_check.foundation)
             or (external_reason(config, row) if strict else ""))
+
+
+def not_known(config: Config, component: str, row: Dict[str, str]) -> str:
+    """Why the score of a result can't be used although it is there: it counts a time or a cost that was rounded to nothing when it was written down. Such a one isn't free, it isn't known."""
+    from esoi.optimization.leaderboard.held_out_parts import run_rows
+    from esoi.optimization.measurement_harness.balance import rounding_matters
+    from esoi.optimization.when_metrics_are_run import run_log
+    table = config.balance.get(component)
+    if not table or not str(row.get("balanced") or "").strip():
+        return ""
+    if rounding_matters(table, "time") and not all(float(r.get("seconds") or 0) for r in [row, *run_rows(per_case_rows(config), row)]):
+        return f"how long it took isn't known, because a time was written down as 0.0 s, and [balance.{component}] counts time"
+    if rounding_matters(table, "cost", int(float(row.get("cases") or 0))) and str(row.get("cost_usd") or "").strip() and round(float(row["cost_usd"]), 4) == float(row["cost_usd"]):
+        spent = sum(float(e.get("cost_usd") or 0) for e in run_log.latest_by_case(run_log.read(config.root / config.runs_log), component, row.get("impl", ""), row.get("cases_sha", "")).values())
+        if 1e-9 < abs(spent - float(row["cost_usd"])) <= 0.0000501 and spent:
+            return f"what it cost isn't known, because ${figure(spent)} was written down as ${figure(row['cost_usd'])}, and [balance.{component}] counts cost"
+    return ""
 
 
 def circumstances_stale(config: Config, component: str, row: Dict[str, str]) -> str:

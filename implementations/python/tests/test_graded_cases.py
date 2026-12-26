@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import re
 import shlex
+import subprocess
 import sys
 from pathlib import Path
 
@@ -54,7 +55,8 @@ def compared(config):
 def test_the_test_compares_the_scores_that_the_result_is_made_of(measured, table):
     config, _ = measured(table)
     found = compared(config)
-    assert found.outcome == "rival" and found.switch and not found.significant and found.p == pytest.approx(0.0632, abs=1e-4) and found.disagree == 20 and "sign-flip test" in found.text
+    assert found.outcome == "rival" and found.switch and not found.significant and found.p == pytest.approx(0.0632, abs=1e-4 if table == ONLY_THE_SCORE else 0.02)      # the time of each case tells equal differences apart
+    assert found.disagree == 20 and "sign-flip test" in found.text
     for row in results_log.per_case_rows(config):
         near = row["impl"] == "near"
         accuracy = (0.9 if int(row["case_id"][1:]) > 2 else 0.5) if near else 0.8
@@ -146,3 +148,39 @@ def test_scores_are_not_ranked_while_the_metric_says_that_less_is_better(measure
     command = re.search(r"`esoi (new metric [^`]*)`", out)[1]
     assert "less is better" in out and config.results_path.read_text() == recorded
     assert main(shlex.split(command)) == 0 and main(["run", "greet_a_person", "--impl", "near", "--record", "--fresh"]) == 0
+
+
+def test_a_reused_case_keeps_the_time_it_took_and_a_time_written_down_as_nothing_is_not_known(measured, capsys):
+    table = "\n[balance.greet_a_person]\nweights = { accuracy = 0.5, time = 0.5 }\nseconds_per_case = 0.02\n"
+    config, _ = measured(table, near="(__import__('time').sleep(0.004), 0.8)[1]", far="0.8")
+
+    def commit():
+        for words in (["init", "-q", "."], ["add", "-A"], ["-c", "user.name=T", "-c", "user.email=t@example.com", "commit", "-qm", "all"]):
+            subprocess.run(["git", *words], check=True)
+
+    def newest(name):
+        return results_log.latest_by_impl(results_log.all_results(config.results_path))["greet_a_person"][name]
+
+    commit()
+    for name in ("near", "far", "near"):
+        assert main(["run", "greet_a_person", "--impl", name, "--record", "--keep-going"]) == 0
+        if name == "near" and "reused 20 cases" not in newest(name)["details"]:
+            first = newest(name)
+        commit()
+    again = newest("near")
+    assert "reused 20 cases" in again["details"] and (again["seconds"], again["balanced"]) == (first["seconds"], first["balanced"]) and 0.08 < float(first["seconds"]) < 5
+    assert compared(config).outcome == "incumbent" and compared(config).disagree == 20      # far is as good, and quicker in every case
+    config.results_path.write_text(re.sub(rf",{again['seconds']},{again['balanced']},", ",0.0,0.9,", config.results_path.read_text()))
+    commit()
+    capsys.readouterr()
+    main(["leaderboard"])
+    said = capsys.readouterr().out
+    assert "score not known" in said and "a time was written down as 0.0 s" in said and "best guess: near" not in said
+
+
+def test_a_small_cost_is_not_rounded_away():
+    from esoi.optimization.measurement_harness.run_component import figure
+    table = {"weights": {"accuracy": 0.5, "cost": 0.5}, "cost_per_case_usd": 0.00002}
+    assert [balance.balanced(10, 10, 10 * cost, 1, table)["balanced"] for cost in (0.000001, 0.000004, 0.000009)] == [0.975, 0.9, 0.775]
+    assert (figure(0.0000132), figure(0), figure(1.5), figure(0.0)) == ("0.0000132", "0", "1.5", "0")
+    assert balance.rounding_matters(table, "cost", 10) and not balance.rounding_matters(table, "time") and not balance.rounding_matters(None, "time")

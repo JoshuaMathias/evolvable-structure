@@ -247,6 +247,7 @@ def pooled_history(history: Dict[str, List[Row]], stale: Callable[[Row], str], c
     rows that still count (``stale`` says why a row does not) and share a ``cases_key``, a commit and a scorer (``same_version``) become one ``pooled_row``
     placed where the newest of them stood; a row that no longer counts stays as it is, so an old run of other code never joins a pool.
     Named cases and slices are not pooled. With ``config`` a pool also carries the outcomes of each case (``with_case_runs``), which the paired test reads."""
+    from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.stale_reasons import not_known
     out: Dict[str, List[Row]] = {}
     for impl, rows in history.items():
         groups: Dict[tuple, List[int]] = {}
@@ -260,6 +261,10 @@ def pooled_history(history: Dict[str, List[Row]], stale: Callable[[Row], str], c
             merged = {i: with_case_runs(config, row.get("component", ""), row) for i, row in merged.items()}
         dropped = {i for members in groups.values() if len(members) > 1 for i in members[:-1]}
         out[impl] = [merged.get(i, row) for i, row in enumerate(rows) if i not in dropped]
+        if config is not None:
+            for row in out[impl]:
+                if why := not_known(config, row.get("component", ""), row):
+                    row["not_known"] = why
     return out
 
 

@@ -87,8 +87,8 @@ def slice_row(config: Config, component: str, scored: Scored, cid: str, found: L
     share = token_share(part, total, len(found), len(rows))
     piece = dict(summary, cases=len(found), passed=sum(bool(r["ok"]) for r in part), **dev_and_held(cases, rows, found),
                  model_calls=sum(r["calls"] for r in part), tokens_in=sum(r["tokens_in"] for r in part),
-                 tokens_out=sum(r["tokens_out"] for r in part), seconds=round(sum(r["seconds"] for r in part), 1),
-                 cli_reported_cost_usd=round(summary["cli_reported_cost_usd"] * share, 4),
+                 tokens_out=sum(r["tokens_out"] for r in part), seconds=round(sum(r["seconds"] for r in part), 7),
+                 cli_reported_cost_usd=round(summary["cli_reported_cost_usd"] * share, 12),
                  sample=(summary["sample"] + "/" if summary["sample"] else "") + f"slice:{cid}", details="derived from the run of the same date")
     for stale_key in ("balanced", "accuracy", "cost_per_case", "seconds_per_case") + gate_cases.COLUMNS:
         piece.pop(stale_key, None)

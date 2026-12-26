@@ -192,11 +192,11 @@ def first_choice(subject: Subject) -> Proposal:
     kept_out = {impl: why for impl, row in rows.items() if (why := gate_cases.why_unconfirmed(row) or (stage_standings.gate_met(stage, row, None, config.evaluation)[1] if stage else ""))}
     if len(kept_out) < len(rows):   # the best of those that may be selected
         rows = {impl: row for impl, row in rows.items() if impl not in kept_out}
-    winner_name = rival_decisions.best_guess(rows, config.evaluation)[0]
+    winner_name, why = rival_decisions.best_guess(rows, config.evaluation)
     ranked = ranking.rank(case_identity.comparable_with(rows, case_identity.largest_run(rows)))
     where = stage.name if stage else "the results log"
     if winner_name is None:   # exactly equal estimates, or nothing to choose from: the metric cannot break it
-        proposal.reason = (f"a tie at {where}: " + ", ".join(f"{r['impl']} {ranking.result_words(r)}" for r in ranked)
+        proposal.reason = why if any(r.get("not_known") for r in ranked) else (f"a tie at {where}: " + ", ".join(f"{r['impl']} {ranking.result_words(r)}" for r in ranked)
                            + "; the metric cannot break it (best guess on the point estimate), so no arm is selected")
         return proposal
     leader = rows[winner_name]

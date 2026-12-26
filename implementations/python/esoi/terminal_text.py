@@ -3,6 +3,7 @@ how a whole screen looks is ``esoi.structure.library_adoption.screen``."""
 from __future__ import annotations
 
 import re
+from decimal import Decimal
 from typing import Any
 
 
@@ -33,6 +34,11 @@ def quoted(text: str) -> str:
 def amount(n: Any, noun: str) -> str:
     """A count with its noun: ``1 file``, ``2 files``."""
     return f"{n} {plural(noun, n)}"
+
+
+def figure(value: Any) -> str:
+    """A measured amount for a person, to four figures and written out: 0.000013 and not 1.3e-05 or 0.0."""
+    return format(Decimal(f"{float(value):.4g}"), "f")
 
 
 def sentence(text: Any) -> str:

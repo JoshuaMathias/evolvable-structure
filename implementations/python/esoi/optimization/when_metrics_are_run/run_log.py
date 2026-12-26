@@ -88,7 +88,7 @@ class RunLog:
         if self.scorer:
             stamped = dict(stamped, scorer=self.scorer)   # which version of the scorer gave this outcome
         self.put("case", case_id=row["id"], ok="1" if row.get("ok") else "0", calls=row.get("calls", 0),
-                 tokens_in=row.get("tokens_in", 0), tokens_out=row.get("tokens_out", 0), cost_usd=round(cost, 6),
+                 tokens_in=row.get("tokens_in", 0), tokens_out=row.get("tokens_out", 0), cost_usd=round(cost, 12),
                  seconds=row.get("seconds", 0), row=json.dumps(stamped, default=str), status="reused" if reused else "")
 
     def end(self, status: str) -> None:
