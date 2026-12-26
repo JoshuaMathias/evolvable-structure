@@ -352,7 +352,8 @@ def direction_of(words: str, found: List[Try], floor: bool = False) -> Tuple[str
     read for it."""
     said = [t.direction for t in found if t.direction]
     if said or closed_answers.better(words):
-        return (said[-1], "as noted") if said else (closed_answers.better(words), "as written with the metric")
+        before = next((d for d in (*said[::-1], closed_answers.better(words)) if d and d != (said or [""])[-1]), "") if said else ""
+        return (said[-1], "as noted" + f" last; before that it was {before}" * bool(before)) if said else (closed_answers.better(words), "as written with the metric")
     share = bool(found) and all(t.result.kind != NUMBER for t in found)
     if share and (floor or all(says_how_it_went(t.said) for t in found)):
         return "higher", A_FLOOR if floor else PASS_OR_FAIL

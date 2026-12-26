@@ -4,6 +4,7 @@ What a project built on ESOI notices, and what it has to do. One entry says one 
 
 ## Unreleased
 
+- **Another direction said later is shown as that.** When a result is noted with `--lower-is-better` and more was better before, or the other way round, what was said last still holds for all results. `esoi leaderboard` and `esoi attest` now add “before that it was higher”, so that a slip in one note doesn't turn the ranking unseen. Nothing to do.
 - **`esoi answer` loses no answer in silence.** An answer with a field that isn't known for what it is about is refused by its name (exit code 2) and nothing is written; it was counted and then lost. `--certainty A=Open` is kept, as the other levels are. Another name for an intent that has one is refused with the question whether it is a new intent (`--new`) or a new name (`"change": true`); the rest of that answer was already written on the first intent.
 - **Two ways and no choice made is said.** `esoi next` handed over the first way as if somebody had chosen it. Now it says that nobody has, names both, and shows the command that chooses.
 - **ESOI runs on Python 3.11 again.** `requires-python` allows it, but a few files used a way of writing text that only 3.12 reads, so `esoi next` ended with a SyntaxError there. A test now looks for it. Nothing to do.
