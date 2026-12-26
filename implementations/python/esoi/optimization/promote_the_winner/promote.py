@@ -250,6 +250,7 @@ class Choice:
     fraction: float
     asked: bool = False   # the project itself says that the lead is enough, or that the one in use may not be used
     why: str = ""   # the lead requirement's phrase when the cascade's stage declares one
+    unfit: str = ""   # why the one in use may not be used by its own metric, whatever the lead
     offer: str = ""   # how a rating of structure could settle it, when the lead is a near tie
 
 
@@ -272,7 +273,8 @@ def cascade_choice(subject: Subject, via: tuple, pick_policy: switching_policy.P
         shown = rival_decisions.decisions({current: pair[0], winner: pair[1]}, current, subject.config.evaluation, None, subject.per_case, pick_policy)
         if not any(d.outcome == "rival" and d.switch for d in shown):
             return None
-    return Choice(winner, pair, True, claim_policy, claim_policy.holdout, decision.required or subject.current in decision.barred, decision.why, structure_tie.what_to_rate(decision))
+    return Choice(winner, pair, True, claim_policy, claim_policy.holdout, decision.required or subject.current in decision.barred, decision.why,
+                  decision.barred.get(subject.current, ""), structure_tie.what_to_rate(decision))
 
 
 def pick_winner(subject: Subject, claim_policy: switching_policy.Policy) -> Optional[Choice]:
@@ -408,7 +410,7 @@ def judge_choice(subject: Subject, choice: Choice) -> Proposal:
         return proposal
     proposal.selected, proposal.name = selected, chosen_name(subject, winner)
     own, rival = claimed_own, claimed_rival
-    proposal.how = (f"{winner} is to replace the selected {current}, which {fails}" if (fails := gate_cases.why_failed(own)) else f"{winner} beats the selected {current}" if sure
+    proposal.how = (f"{winner} is to replace the selected {current}, because {'' if fails.startswith('its') else 'it '}{fails}" if (fails := gate_cases.why_failed(own) or choice.unfit) else f"{winner} beats the selected {current}" if sure
                     else f"{winner} is ahead of the selected {current}, but it may be chance")
     reason = "; ".join(x for x in (reason, choice.why) if x)
     proposal.selected_by = (cascade_evidence if choice.via_cascade else evidence)(own, rival, current, winner, today, reason, sure)

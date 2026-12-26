@@ -16,6 +16,16 @@ TEMPLATE_REPO = {}
 def pytest_addoption(parser):
     parser.addoption("--stories", type=int, default=0, help="Play this many long random stories (test_stories.py)")
     parser.addoption("--stories-from", type=int, default=0, help="The seed of the first one, to play the same again")
+    parser.addoption("--tables", type=int, default=5, help="how many random tables tests/test_comparisons_agree.py tries (5; at least 1000 after a change of how results are compared)")
+    parser.addoption("--first-table", type=int, default=0, help="the number of the first of them (0); the same number is always the same table")
+
+
+def pytest_generate_tests(metafunc):
+    """The random tables, five to a test, so that several processes share them."""
+    if "tables" in metafunc.fixturenames:
+        first = metafunc.config.getoption("--first-table")
+        every = range(first, first + metafunc.config.getoption("--tables"))
+        metafunc.parametrize("tables", [every[at:at + 5] for at in range(0, len(every), 5)], ids=lambda some: f"{some[0]}-{some[-1]}")
 
 
 @pytest.fixture(autouse=True)

@@ -317,7 +317,7 @@
   "applies": "evolve-python-code",
   "default": "stated_and_conditions",
   "evidence": {
-   "detail": "stated_and_conditions is ahead of stated_only, but it may be chance (1 against 0.455; two-sided exact McNemar test, p=0.0312, 6 of 11 cases disagree)",
+   "detail": "stated_and_conditions is ahead of stated_only, but it may be chance (1 against 0.455; two-sided exact McNemar test, p=0.0312, 6 of 11 cases disagree; a first look needs p below 0.0304)",
    "p": 0.03125,
    "verdict": "WIN"
   },
@@ -457,7 +457,7 @@
   "applies": "evolve-python-code",
   "default": "live_index",
   "evidence": {
-   "detail": "live_index is ahead of skill_rows, but it may be chance (1 against 0.6; two-sided exact McNemar test, p=0.125, 4 of 10 cases disagree); live_index is ahead of specs_only, but it may be chance (1 against 0.3; two-sided exact McNemar test, p=0.0312, 7 of 10 cases disagree; p=0.0156 before the correction for 2 rivals)",
+   "detail": "live_index is ahead of skill_rows, but it may be chance (1 against 0.6; two-sided exact McNemar test, p=0.125, 4 of 10 cases disagree); live_index is ahead of specs_only, but it may be chance (1 against 0.3; two-sided exact McNemar test, p=0.0312, 7 of 10 cases disagree; p=0.0156 before the correction for 2 rivals; a first look needs p below 0.0304)",
    "p": 0.03125,
    "verdict": "WIN"
   },
@@ -667,9 +667,9 @@
   "applies": "evolve-code",
   "default": "recorded-flow-function",
   "evidence": {
-   "detail": "",
+   "detail": "flow_as_data is exactly equal to flow_as_function on the metric (1 against 1), so flow_as_function stays",
    "p": 1.0,
-   "verdict": "WIN"
+   "verdict": "TIE"
   },
   "modules": {
    "flow-json-runner": "esoi.runtime.run_a_solution_flow.flow_run",

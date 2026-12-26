@@ -27,7 +27,7 @@ SUMMARIES = {
            "one JSON cell per field keyed by stage name (`cascading_conditionals_instruction` and so on), and names only stages the cascade has.",
     "S33": "Where a metric's cascade has counting results, the solution's selected implementation is the one the cascade "
            "chooses (the highest result at the latest stage run, or the arm the stage's `lead`, `lead-on` and `tie-break` requirement lets stand, unless another scored higher at an earlier shared stage "
-           "and has not been run there yet), or a waiver names the pending decision (waive as `<solution>`). A lead that may be chance is advice. A metric whose "
+           "and has not been run there yet), or a waiver names the pending decision (waive as `<solution>`). A lead that may be chance, or that rests on code not committed or changed since, is advice. A metric whose "
            "parent is another metric of the same solution ranks one kind of its work and is not compared with `selected`. "
            "An archived implementation (`archived` on `implementations.csv`) is never chosen and never `selected`. Neither is a baseline "
            "(`baseline` on `implementations.csv`): it is a workaround kept to measure against, not an implementation of the approach.",
@@ -73,6 +73,8 @@ def disagreement_lines(ctx: Context, metric: Dict[str, str], component: str, sel
         line = disagreement_line(sid, mid, selected, current if differs(selected, current) else recorded, stages)
         if current.winner == recorded.winner and declared_choice.unsure(current, selected, policy):
             advice.append(line + "; that lead may be chance, and more cases would settle it")
+        elif current.winner == recorded.winner and (wait := declared_choice.not_counting_yet(ctx.config, component, current.compared.get(selected), current.compared.get(current.winner))):
+            advice.append(f"{line}. {wait}")
         elif current.winner == recorded.winner and current.winner != selected:   # current and recorded results agree: a real disagreement
             bad.append(line + "; switch `selected` (esoi select --promote) or waive naming the pending decision")
         else:   # the choice differs only because some results were recorded on other cases, so it informs

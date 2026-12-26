@@ -97,6 +97,14 @@ def cannot_tell(config, component: str, *rows: Optional[Row]) -> str:
     return next((f"{row['impl']}: {why}" for row in rows if row and NOT_COMPARABLE in (why := stale_reason(config, component, row, True))), "")
 
 
+def not_counting_yet(config, component: str, *rows: Optional[Row]) -> str:
+    """What to do before these results can change what is in use, where one of them is of code that isn't committed or was changed since: `esoi select --promote` adopts nothing on it. Else ''; whose code
+    can't be compared at all is for ``cannot_tell``."""
+    from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import NOT_COMPARABLE, stale_reason
+    why = next((f"{row['impl']}: {text}" for row in rows if row and (text := stale_reason(config, component, row, True)) and NOT_COMPARABLE not in text), "")
+    return f"A result does not count yet ({why}). Commit the code, then `esoi run --stale`, then `esoi select --promote`" if why else ""
+
+
 def rating_offer(config, registry, component: str, history: Dict[str, List[Row]], incumbent: str, stale: Optional[Callable[[Row], str]] = None) -> str:
     """The line that offers to settle a near tie by structure (``structure_tie.what_to_rate``), blank when there is none."""
     decision = found_decision(config, registry, component, history, incumbent, stale)[0]

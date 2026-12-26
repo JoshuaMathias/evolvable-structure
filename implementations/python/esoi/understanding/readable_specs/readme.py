@@ -45,7 +45,7 @@ Nothing is written here yet. `esoi next` asks for it, one question at a time, an
 def render(registry: Registry, intent: Intent, view: Optional[View] = None, layout: Optional[str] = None) -> str:
     """The README of one intent folder in the repository's layout (``layout`` overrides it)."""
     view = view or View()
-    if not intent.intent_id and not one_line(intent.row.get("name", "")) and not registry.solutions:   # `esoi init` writes the file before anybody has said what the project is for
+    if not intent.intent_id and not one_line(intent.row.get("name", "")) and not any(registry.every_solution()):   # `esoi init` writes the file before anybody has said what the project is for
         return NOTHING_YET
     return RENDERERS[layout_of(view.config, layout)](registry, intent, view)
 

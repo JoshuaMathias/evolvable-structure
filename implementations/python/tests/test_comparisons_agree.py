@@ -1,0 +1,15 @@
+"""What ``esoi compare``, the leaderboard, the promotion, the cascade, the check and the pages say of a comparison is what a reference in plain Python says (``random_comparisons``), on random tables.
+
+A few tables are tried each time. Many, after a change of how results are compared: ``pytest tests/test_comparisons_agree.py --tables 2000 -n 8`` (``--first-table 5000`` for others)."""
+import collections
+
+from random_comparisons import mismatches
+
+
+def test_every_command_says_of_a_random_comparison_what_is_so(tables, tmp_path):
+    found = []
+    for seed in tables:
+        (tmp_path / str(seed)).mkdir()
+        found += mismatches(seed, str(tmp_path / str(seed)))
+    causes = collections.Counter(cause for cause, _ in found)
+    assert not found, "\n".join([f"{n} x {cause}" for cause, n in causes.most_common()] + [f"{cause}: {seen}" for cause, seen in found[:12]])

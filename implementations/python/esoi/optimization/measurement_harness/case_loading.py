@@ -92,8 +92,9 @@ def load_cases(component: str, config: Config) -> List[dict]:
     return case_corrections.apply(written_cases(component, config), rows, config, stage_requires_person(config, component))
 
 
-def case_rows(path: Path, shown: str, needs_id: bool = True, separator: str = ",") -> List[dict]:
-    """The cases of a file, each with an id unless the reader gives them one, and ``separator`` between the cells of a table. One that can't be read is a ``SetupError`` that names the file as ``shown``, the line and what is wrong there."""
+def case_rows(path: Path, shown: str, needs_id: bool = True, separator: str = ",", left_out: Optional[List[int]] = None) -> List[dict]:
+    """The cases of a file, each with an id unless the reader gives them one, and ``separator`` between the cells of a table. One that can't be read is a ``SetupError`` that names the file as ``shown``, the line and what is wrong there.
+    A line of a table with only empty cells is no case; ``left_out`` gets its number."""
     def unreadable(line: int, why: str) -> SetupError:
         return SetupError(f"{shown}, line {line} can't be read: {why}. Mend that line and run again; nothing was measured, so this says nothing about the implementation")
     data = path.read_bytes()
@@ -118,6 +119,7 @@ def case_rows(path: Path, shown: str, needs_id: bool = True, separator: str = ",
         cases = []
         for case in reader:
             if not any(value for value in case.values()):   # an empty row of a sheet
+                (left_out if left_out is not None else []).append(reader.line_num)
                 continue
             if None in case:
                 raise unreadable(reader.line_num, f"it has more cells than the header (a {'tab' if separator == chr(9) else 'comma' if separator == ',' else 'semicolon'} inside a cell needs quotes around the cell)")

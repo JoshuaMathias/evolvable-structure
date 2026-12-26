@@ -79,7 +79,7 @@ def in_use_from_parent(registry: Registry, solution: Dict[str, str]) -> List[str
 def how_sure(config, component: str, rows: Dict[str, Dict[str, str]]) -> str:
     """How sure the first place is, for a reader who sees only the page: blank when there is nothing to compare it with."""
     first = next((r["impl"] for r in ranking.rank(rows)), "")
-    history = results_log.all_results(config.results_path).get(component, {})
+    history = {impl: found for impl, found in results_log.all_results(config.results_path).get(component, {}).items() if impl in rows}
     found = rival_decisions.decisions(rows, first, config.evaluation, history, results_log.per_case_rows(config)) if first else []
     if not found:
         return ""
@@ -128,6 +128,8 @@ def section(registry: Registry, view: View, solution: Dict[str, str], unmeasured
                 lines += ["", sure]
             if picked and eligible and picked in eligible and ranking.rank(eligible)[0]["impl"].split("@")[0] != picked:
                 lines += ["", "The one in use is chosen at the deciding stage of the cascade (see the leaderboard), which can differ from the latest run ranked here."]
+            if (how := one_line(solution.get("selected_by", ""))).startswith("promoted "):
+                lines += ["", f"`{picked}` was {how.partition(': ')[0]}."]
             more = len(ranked) - len(shown(ranked, picked))
             if more > 0:
                 lines += ["", f"{more} more compared; the full list is in the results log."]
