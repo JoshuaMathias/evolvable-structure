@@ -61,7 +61,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- **[Measure implementations on real cases](SPECS.md#metric-for-identify-relevant-solutions):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `index_with_links`, 53 of 86 cases)
+- **[Measure implementations on real cases](SPECS.md#metric-for-identify-relevant-solutions):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `index_with_links`, 46 of 86 cases)
 
 ## Problems
 
