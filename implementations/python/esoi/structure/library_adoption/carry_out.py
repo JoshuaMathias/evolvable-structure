@@ -20,7 +20,7 @@ from esoi.structure.library_adoption.apply_in_project import LEVELS, YOURS, Proj
 from esoi.structure.library_adoption.apply_to_intent import ANSWER, Application
 from esoi.structure.library_adoption.take_answers import plain as words_alone
 
-SAID = {"pass": "it worked", "fail": "it didn't work"}
+SAID = {"pass": "it worked", "in-between": "it went in between", "fail": "it didn't work"}
 OWNER = {"type": "human", "name": "the intent's owner"}
 
 

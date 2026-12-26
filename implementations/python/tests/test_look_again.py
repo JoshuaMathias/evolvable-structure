@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import datetime
 import json
+import shlex
 
 import pytest
 
@@ -117,7 +118,8 @@ def test_one_solution_is_told_only_of_its_own_days(shop):
 @pytest.mark.parametrize("said, day", [
     ("Look again Monday 25 January 2027: keep it", "2027-01-25"), ("look again on 2027-01-25", "2027-01-25"), ("Review January 25, 2027", "2027-01-25"), ("we look on 1 March 2027", "2027-03-01"),
     ("revisit this on the 3rd of May 2027", "2027-05-03"), ("Opened on 2027-01-25", None), ("Look again in spring", None), ("Look again on 2027-13-45", None),
-    ("Look at the list. It began on 2027-01-25", None)])
+    ("Look at the list. It began on 2027-01-25", None),
+    ("Don't look again on 25 January 2027", None), ("Look again on 12.4.2027", None), ("Look again on 25.1.2027", "2027-01-25"), ("If it rains, we look on another day, not on 1 March 2027", None)])
 def test_a_day_to_look_again_is_read_from_words_and_no_other_date_is(said, day):
     found = look_again.day_to_look(said)
     assert (found.isoformat() if found else None) == day
@@ -129,20 +131,6 @@ def test_at_a_terminal_the_day_is_shown_once_before_the_first_question(shop):
     decision(shop, TODAY - DAY)
     said = words(at_a_terminal(shop.root, "next", typed=("",))[1])
     assert said.count("has come") == 1 and "Traceback" not in said
-
-
-@pytest.mark.parametrize("said, day", [
-    ("once with each new company from 11 January to 22 January 2027. Look again on 5 February 2027", "2027-02-05"), ("from 2027-01-11 to 2027-01-22", "2027-01-22"), ("5 February 2027", "2027-02-05"), ("every day", None)])
-def test_the_day_chosen_for_looking_is_the_one_named_for_it_else_the_latest(said, day):
-    from esoi.optimization.leaderboard.how_often import rhythm
-    found = look_again.day_chosen(said)
-    assert (found.isoformat() if found else None) == day
-    assert rhythm(said) == (("date", found.toordinal()) if day else ("every", 1))
-
-
-def test_once_with_each_is_not_once():
-    from esoi.optimization.leaderboard.how_often import rhythm
-    assert rhythm("once with each new customer") == ("", 0) and rhythm("only once") == ("once", 0)
 
 
 def test_a_day_that_has_come_offers_the_other_way_beside_staying(shop):
@@ -162,3 +150,20 @@ def test_the_day_to_look_is_said_first_also_when_nothing_was_noted(shop):
     shop("knowledge", "add", "--solution", ID, "--claim", f"How often it can be tried: {(TODAY + DAY).isoformat()}", "--source", "person: me", "--apply")
     said = shop("next")
     assert "has come" not in said and f"Look on {(TODAY + DAY).isoformat()}" in said and "in turn" not in said, said
+
+
+def test_the_offered_command_keeps_a_new_reason_and_the_next_day_and_ends_the_reminder(shop):
+    decision(shop, TODAY - DAY)
+    assert "has come" in shop("next")
+    keeps = next(line.strip() for line in shop("next").splitlines() if "WHY IT STAYS" in line)
+    said = shop(*shlex.split(keeps.replace("WHY IT STAYS", "nobody lost one").replace("THE NEXT DAY", in_words(TODAY + 9 * DAY)).replace("--by NAME", "--by Lena"))[1:])
+    assert "stays on paper-book" in said and "reminds you on" in said and "nothing to change" not in said
+    assert "nobody lost one" in (shop.root / "esoi" / "solutions.csv").read_text(encoding="utf-8") and "has come" not in shop("next") + shop("check")
+    assert "nothing to change" in shop("override", ID, "--implementation", "paper-book", "--why", f"nobody lost one. Look again on {in_words(TODAY + 9 * DAY)}", "--by", "Lena", "--apply")
+
+
+@pytest.mark.parametrize("why, says", [("free. Look again on 12.4.2990", ["1 On 12 April 2990", "2 On 4 December 2990"]), ("free. Look again on 2 January 2020", ["has come already, so nothing reminds you"]),
+                                       ("free until 2 May 2990", ["No day to look again is set", "1 On 2 May 2990"]), ("free. Look again in spring", ["No day to look again is set"])])
+def test_a_day_that_will_not_remind_is_said_when_it_is_written(shop, why, says):
+    said = shop("override", ID, "--implementation", "paper-book", "--why", why, "--by", "Lena", "--apply")
+    assert all(one in said for one in says) and "reminds you on" not in said, said

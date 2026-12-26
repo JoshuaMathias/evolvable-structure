@@ -55,6 +55,33 @@ def test_a_result_told_in_words_is_said_back_with_how_to_take_it_back(tmp_path):
     for one in (*nine()[:3], ("new", "implementation", "find-buyers", "Flyers", "--apply"), ("new", "implementation", "find-buyers", "Tuesday market", "--apply"), ("new", "metric", "find-buyers", "Whether somebody buys", "--apply")):
         assert at_a_terminal(tmp_path, *one)[0] == 0
     at_a_terminal(tmp_path, "next", typed=("skip", "skip", "2999-01-01"))
-    code, said = at_a_terminal(tmp_path, "next", typed=("2", "no problem, two people bought", "it worked, two people bought"))
-    assert code == 0 and words(said).count("I didn't understand that") == 1
-    assert "It worked: two people bought\n  To take this note back:\n    esoi attest find-buyers --undo\n" in words(said), words(said)
+    code, said = at_a_terminal(tmp_path, "next", typed=("2", "no problem, two people bought", "1"))
+    assert code == 0 and "Kept as what happened: “no problem, two people bought”. Which of these is it?" in " ".join(words(said).split())
+    assert "✓ How it went         It went well\n✓ What happened       no problem, two people bought\n  To take this note back:\n    esoi attest find-buyers --undo\n" in words(said), words(said)
+
+
+def ready(folder, metric):
+    for one in (*nine()[:5], ("new", "metric", "find-buyers", metric, "--apply")):
+        assert at_a_terminal(folder, *one)[0] == 0
+    at_a_terminal(folder, "next", typed=("skip", "skip", "every day"))
+
+
+@pytest.mark.parametrize("said, picked, result", [("it worked badly, one cried", "2", "fail"), ("yes and no", "3", "in-between"), ("it worked, but two left", "4", "45")])
+def test_what_is_not_plain_is_kept_and_its_meaning_is_picked_by_number(tmp_path, said, picked, result):
+    ready(tmp_path, "Whether somebody buys (more is better)")
+    code, shown = at_a_terminal(tmp_path, "next", typed=("1", said, picked, *(["45"] if picked == "4" else [])))
+    log = next(tmp_path.rglob("results.csv")).read_text(encoding="utf-8")
+    assert code == 0 and said in log and f",{result}," in log and ",pass," not in log, words(shown)
+
+
+def test_where_the_metric_counts_the_number_is_asked_for(tmp_path):
+    ready(tmp_path, "Minutes until they sleep, fewer is better")
+    code, shown = at_a_terminal(tmp_path, "next", typed=("1", "it worked, 45 minutes", "45", "they asked for more"))
+    assert code == 0 and "What was the number?" in words(shown) and "How did it go?" not in words(shown) and "✓ Result              45\n" in words(shown)
+
+
+def test_an_answer_to_how_often_that_is_not_read_is_picked_by_number(tmp_path):
+    for one in (*nine()[:5], ("new", "metric", "find-buyers", "Whether somebody buys", "--apply")):
+        assert at_a_terminal(tmp_path, *one)[0] == 0
+    shown = words(at_a_terminal(tmp_path, "next", typed=("skip", "skip", "in two weeks", "9", "5"))[1])
+    assert "You said: “in two weeks”" in shown and "Type a number from 1 to 5" in shown and "✓ How often           Only one time\n" in shown and "Understood: it is done one time" in shown, shown

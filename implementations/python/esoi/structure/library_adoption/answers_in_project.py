@@ -299,7 +299,7 @@ def ways_before(project: Project, one: Application) -> Dict[str, Tuple[str, bool
     from esoi.optimization.leaderboard import noted_by_hand
     own = own_solution(project, one)
     last = {t.impl: t for t in noted_by_hand.tries(project.config, own["solution_id"])} if own else {}
-    return {way: ("it didn't work" if noted_by_hand.says_how_it_went(t.said) else t.said, noted_by_hand.went_well(t)) for way, t in last.items()}
+    return {way: ("it went in between" if t.said == "in-between" else "it didn't work" if noted_by_hand.says_how_it_went(t.said) else t.said, noted_by_hand.went_well(t)) for way, t in last.items()}
 
 
 def lessons_here(project: Project) -> Dict[str, List[str]]:

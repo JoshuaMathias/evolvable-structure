@@ -1339,7 +1339,7 @@ def run_cli(config, argument: str = "", as_json: bool = False, all_solutions: bo
     if isinstance(result, dict) and (harms := harms_in_use(config, loaded)):   # what hurt someone while the way in use was used comes before any other act
         first_harm = harms[0]
         result["act"] = {"kind": "harm-in-use", "solution": first_harm.solution_id, "question": first_harm.text, "command": first_harm.keep, "holder": {"type": "person", "name": first_harm.owners}, "text": "\n".join(h.text for h in harms),
-                         "choices": [{"id": "keep", "label": "Keep it, saying why", "command": first_harm.keep}, {"id": "another", "label": "Stop it and use another way", "command": first_harm.stop}, *([{"id": "changed", "label": "Add it again without what crossed the line", "command": first_harm.changed}] if first_harm.changed else [])]}
+                         "choices": [{"id": "keep", "label": "Keep it, saying why", "command": first_harm.keep}, {"id": "another", "label": "Stop it and use another way", "command": first_harm.stop}, {"id": "changed", "label": "If nobody was harmed, add it again without what crossed the line", "command": first_harm.changed}]}
     if isinstance(result, dict) and kind == "solution":   # the top-level kind says what comes first: the act, or an open recovery, not only that a solution was asked about
         first = (result.get("act") or {}).get("kind") or ("recover-first" if any(i["id"].startswith("recover") for i in result.get("also", [])) else "")
         if first:

@@ -308,6 +308,9 @@ class Standing:
         return f"every way loses on “{self.words}”: " + ", ".join(f"{impl} {figure(m, self.unit)}" for impl, m in sorted(means.items(), key=lambda x: -x[1])) + ". The best of them is still below zero, so ask first whether to do any of them"
 
 
+BY_ITS_KIND = "a share is how much went well"      # said when nobody named the better direction, so that whoever noted it can say otherwise
+
+
 def direction_of(words: str, found: List[Try]) -> Tuple[str, str]:
     """``(lower or higher, where that comes from)``: what a person said last, else the metric's plain words, else a share is how much went well; blank when a person has to say it."""
     said = [t.direction for t in found if t.direction]
@@ -318,7 +321,7 @@ def direction_of(words: str, found: List[Try]) -> Tuple[str, str]:
         return direction, "in the metric's own words"
     share = bool(found) and all(t.result.kind != NUMBER for t in found)
     plain = not words or plainly_pass_or_fail(words) or all(says_how_it_went(t.said) for t in found)   # anything else is asked: no list of words knows which way is better
-    return ("higher", "a share is how much went well") if share and plain and not doubt else ("", "")
+    return ("higher", BY_ITS_KIND) if share and plain and not doubt else ("", "")
 
 
 def is_share(words: str) -> bool:
@@ -468,6 +471,9 @@ def in_words(found: List[Try], unit: str = "", direction: str = "") -> str:
         if any(t.result.kind == NUMBER for t in found):   # an amount of 0 or 1 each time: a count, never pass or fail
             return f"{figure(sum(values), unit)} in {len(values)} {'try' if len(values) == 1 else 'tries'}"
         return f"{figure(sum(values))} of {len(values)}" + (" went well" if direction != "lower" else "")
+    if apart := [t for t in found if t.each and t.result.of]:      # counted in two ways, so an average of the two would be of nothing
+        whole = [t for t in found if t not in apart]
+        return f"not averaged, because they are counted in two ways ({count}): {', '.join(t.said for t in apart)} as separate answers, {', '.join(t.said for t in whole)} as one try{' each' if len(whole) > 1 else ''}"
     mean = figure(average(values), unit) if any(t.result.kind == NUMBER for t in found) else percent(average(values))
     return f"{mean}" + (" on average" if len(found) > 1 else "") + f" ({count}: {said})" + asked_before_a_number.pooled(found)
 
@@ -577,7 +583,7 @@ class Harm:
 
     @property
     def text(self) -> str:
-        return (f"{self.impl}, the way in use for {self.solution_id}, crossed a line: {self.what}. {'Stop it, keep it or change it?' if self.changed else 'Stop it or keep it?'} "
+        return (f"{self.impl}, the way in use for {self.solution_id}, crossed a line: {self.what}. Stop it, keep it or change it? "
                 f"{self.owners or 'Whoever answers for it'} decides, before it is used again.")
 
     def command(self, implementation: str, why: str) -> str:
@@ -593,8 +599,8 @@ class Harm:
 
     @property
     def changed(self) -> str:
-        """The command that adds the same way without what crossed the line; blank where somebody may have been harmed."""
-        return "".join(changed_way(self.solution_id, self.name or self.impl, self.what)[1:])
+        """The command that adds the same way without what crossed the line."""
+        return "".join(changed_way(self.solution_id, self.name or self.impl)[1:])
 
 
 TAKEN_BACK = "no longer held since "   # what `selected_by` says once a person took their choice back: then nobody has answered the crossed line any more

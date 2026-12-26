@@ -20,6 +20,8 @@ import re
 from dataclasses import dataclass
 from typing import Any, Dict, List, Optional, Tuple
 
+from esoi.optimization.leaderboard import closed_answers
+
 MARK = "by hand"                        # the `sample`, `git_sha` and `cases_sha` of a noted row: no commit and no case file stands behind it
 LOWER = MARK + ", lower is better"      # the `sample` when a person said that a smaller number is the better one; the newest said holds for the metric
 HIGHER = MARK + ", higher is better"
@@ -29,7 +31,7 @@ COLUMNS = ["metric_id", "measures", "said", "each_separate", "crossed", "conditi
 STOOD_FOR = {"measures": "the metric was", "formula": "it was counted as", "vision": "the vision was", "purpose": "the purpose was"}   # what a result was noted under: when one of these is said otherwise later, it is set aside until a person confirms it
 NOT_YET = "not written yet"             # kept with a result for the metric and its formula when there was none: writing them later changes what the number is, so it asks too
 UNWRITTEN = {"measures": "no metric was written yet", "formula": "how it is counted wasn't written yet"}
-WORDS = {"pass": 1.0, "passed": 1.0, "yes": 1.0, "fail": 0.0, "failed": 0.0, "no": 0.0}
+WORDS = {"pass": 1.0, "passed": 1.0, "yes": 1.0, "in-between": 0.5, "fail": 0.0, "failed": 0.0, "no": 0.0}
 SHARE, NUMBER = "share", "number"       # the kinds of result: how much went well, or an amount the metric counts
 CURRENCY = "€$£¥"
 AMOUNT = re.compile(rf"(?P<minus>[-−]?)\s*(?P<unit>[{CURRENCY}]?)\s*(?P<inner>[-−]?)(?P<digits>\d{{1,3}}(?:,\d{{3}})+(?:\.\d+)?|\d+(?:\.\d+)?|\.\d+)\s*(?P<after>[{CURRENCY}]?)")
@@ -67,11 +69,11 @@ def amount(text: str) -> Optional[Tuple[float, str]]:
 
 
 def read_result(text: str) -> Result:
-    """How it went: ``pass`` or ``fail``, a share (``0.8``, ``80%``, ``8/10``) or the number the metric counts. ``ValueError`` says what is accepted."""
+    """How it went: ``pass``, ``fail`` or ``in-between``, a share (``0.8``, ``80%``, ``8/10``) or the number the metric counts. ``ValueError`` says what is accepted."""
     said = re.sub(r"(?<=\d) (?:out )?of (?=\d)", "/", " ".join((text or "").strip().lower().split()))      # "4 out of 5", as people say it
     if said in WORDS:
         return Result(WORDS[said], SHARE)
-    refused = ValueError(f"--result says how it went: pass, fail, a share such as 0.8, 80% or 8/10, or the number the metric counts, such as 45, 12,000 or €5,200; not {text!r}")
+    refused = ValueError(f"--result says how it went: pass, fail, in-between, a share such as 0.8, 80% or 8/10, or the number the metric counts, such as 45, 12,000 or €5,200; not {text!r}")
     if "/" in said:
         parts = [amount(p) for p in said.split("/")]
         if len(parts) != 2 or None in parts or any(p[1] for p in parts) or parts[1][0] <= 0 or not 0 <= parts[0][0] <= parts[1][0]:
@@ -102,10 +104,6 @@ def percent(value: float) -> str:
 
 # Which way counts as better, in the metric's own words
 
-LESS = r"(?:lower|less|fewer|smaller|shorter|cheaper)"
-MORE = r"(?:higher|more|greater|larger|bigger|longer)"
-BETTER = r"(?:\s+[\w'-]+){0,5}?\s+(?:is|are|means|counts as|=)\s+better\b"
-LOSES = r"(?:dollars?|euros?|pounds?|money|hours?|minutes?|days?|customers?|members?|patients?|sales|jobs?|lives|nights?|lessons?)"
 SHARES = re.compile(r"\b(share|percent\w*|proportion|rate|fraction|whether|how often|how well)\b|%")
 COUNTS = re.compile(r"(?:the |total |average )*(?:(?:number|count|amount) of\b|how (?:many|much)\b|(?:days?|nights?|evenings?|weeks?|hours?|minutes?|times|errors?|mistakes?|falls|crashes|accidents?|"
                     r"complaints?|incidents?|injuries|customers?|members?|patients?|people|guests?|sales|orders?|calls?|visits?|pages?|words|lessons?|jobs?|items?|steps|attempts|tries|"
@@ -116,19 +114,10 @@ TURNED = re.compile(r"\b(not|no|nobody|none|without|avoid\w*|sav(?:ed|ing|ings)|
 
 
 def direction_in_words(text: str) -> Tuple[str, bool]:
-    """``(which way is better, whether the words leave doubt)``: ``lower`` or ``higher`` when the metric's words say it plainly, else blank. The doubt is true
-    when they name something that is usually bad in a way that could be meant either way, so that a person has to say it even for a share."""
-    said = " ".join((text or "").lower().split())
-    negated = re.search(r"\b(?:not|isn't|aren't|never)\s+(?:\w+\s+)?better\b", said) is not None
-    less = re.search(rf"\b{LESS}\b{BETTER}", said) or re.search(rf"\bthe {LESS}\b.*\bthe better\b", said)
-    more = re.search(rf"\b{MORE}\b{BETTER}", said) or re.search(rf"\bthe {MORE}\b.*\bthe better\b", said)
-    if (less or more) and not negated and not (less and more):
-        return ("lower" if less else "higher"), False
-    if less or more or negated:
-        return "", True
-    if not TURNED.search(said) and (re.search(rf"\b{LOSES} lost\b", said) or re.match(r"(?:the |total |average |what it )?costs?\b", said)):
-        return "lower", False
-    return "", DOUBTFUL.search(said) is not None
+    """``(which way is better, whether the words leave doubt)``: ``lower`` or ``higher`` when the metric's words end by saying it ("fewer is better"), else blank. The doubt is true when they
+    speak of better in any other way or name something that is usually bad, so that a person has to say it even for a share."""
+    said, found = " ".join((text or "").lower().split()), closed_answers.read("better", text).meaning
+    return found, not found and (re.search(r"\bbetter\b", said) is not None or DOUBTFUL.search(said) is not None)
 
 
 def may_be_turned(text: str) -> bool:
@@ -228,7 +217,9 @@ def went_well(one: Try) -> bool:
     """Whether a try worked: at least half of a share; any amount, since what it counts is for the comparison to judge."""
     if one.result.kind != SHARE:
         return bool(one.result.value)
-    return one.result.value <= 0.5 if one.direction == "lower" and not says_how_it_went(one.said) else one.result.value >= 0.5
+    if says_how_it_went(one.said):
+        return one.result.value > 0.5
+    return one.result.value <= 0.5 if one.direction == "lower" else one.result.value >= 0.5
 
 
 def everywhere(row: Row) -> Row:
@@ -336,7 +327,6 @@ def tries(config: Any, solution_id: str) -> List[Try]:
 
 ASKED = {"who": "Who it is for and who decides", "never": "What must not happen to anyone", "often": "How often it can be tried"}
 SKIPPED = ("", "skip", "skipped")
-NOTHING = ("no", "none", "nothing", "nobody", "never", "n/a", "not at all")
 #: The words that say which question a claim answers, in what stands before its first ":" or "?". Nobody has to repeat the question word for word.
 KNOWN_BY = {"who": r"\bwho\b.*\b(?:for|decides?)\b", "never": r"\b(?:must|may|should|shall) ?(?:not|never|n['’]?t)\b.*\bhappen|\bmustn['’]?t happen|\bnever happen", "often": r"\bhow (?:often|many times)\b",
             "separate": r"\bseparate events?\b", "alike": r"\bsame conditions?\b", "harm": r"\b(?:it|this|that) happen(?:ed)? with\b"}
@@ -358,7 +348,7 @@ def said_about(config: Any, solution_id: str, key: str) -> List[Tuple[str, str, 
     for item in knowledge.rows(config):
         at, lead, said = question_of(item.get("claim") or "")
         if at == key and solution_id in ids(item.get("solution_ids", "")) and (item.get("status") or "active") == "active":
-            out.append((lead, "" if said.lower() in SKIPPED else said, (item.get("recorded") or "")[:10]))
+            out.append((lead, "" if closed_answers.apart(said)[0].strip().lower() in SKIPPED else said, (item.get("recorded") or "")[:10]))
     return out
 
 
@@ -366,25 +356,26 @@ def answers(config: Any, solution_id: str) -> Dict[str, str]:
     """What was answered to each question of ``ASKED`` for a solution, by its key; blank for one that was skipped, and no key for one nobody has answered. Several things that must not happen
     are all kept; of the others the newest answer holds."""
     found = {key: [said for _, said, _ in said_about(config, solution_id, key)] for key in ASKED}
-    return {key: "; ".join(dict.fromkeys(one for one in said if one and not says_nothing(one))) if key == "never" else said[-1] for key, said in found.items() if said}
+    return {key: "; ".join(dict.fromkeys(closed_answers.words_of(one) for one in said if one and closed_answers.read(key, one).meaning != "none")) if key == "never" else said[-1] for key, said in found.items() if said}
 
 
-#: Words that tell of harm to people: then a changed way is not offered before whoever answers for it has looked.
-HURT = re.compile(r"\b(?:hurt\w*|injur\w+|harm\w*|wound\w*|burn(?:t|s|ed)|bleed\w*|bled|choked|fell(?! (?:short|behind|through|apart|by|to|from))|falls?|fallen|ill|sick\w*|illness|poison\w*|pain\w*|died|dies|dead|deaths?|killed|suicid\w+|abuse\w*|assault\w*|violen\w+|threat\w*|"
-                  r"unsafe|danger\w*|overdos\w+|hospitali[sz]ed|ambulance|emergency)\b", re.IGNORECASE)
+def unread(config: Any, solution_id: str) -> Tuple[str, str]:
+    """``(the key, the words)`` of an answer to ``ASKED`` that fits no form ESOI can take, so that its meaning is asked for; blanks when there is none."""
+    for key in ("never", "often"):
+        said = [one for _, one, _ in said_about(config, solution_id, key)]
+        for one in said if key == "never" else said[-1:]:
+            if one and not closed_answers.read(key, one).meaning:
+                return key, one
+    return "", ""
+
+
 CHANGED = "WHAT YOU CHANGE SO THAT IT CAN'T HAPPEN AGAIN"
 
 
-def changed_way(solution_id: str, name: str, what: str) -> List[str]:
-    """What to do beside stopping: the sentence and the command that adds the same way without what crossed the line, or for harm to people that it stays stopped."""
-    if HURT.search(what):
-        return ["Somebody may have been harmed, so don't go on with it in any form before whoever answers for it has looked."]
-    return ["If nobody was harmed and it can be done without that, add the changed way beside it:", f'esoi new implementation {solution_id} "{name}, {CHANGED}" --apply']
-
-
-def says_nothing(text: str) -> bool:
-    """Whether words about what must not happen say that there is nothing, or that nothing did."""
-    return text.strip().strip(".!").lower() in NOTHING
+def changed_way(solution_id: str, name: str) -> List[str]:
+    """What to do beside stopping. Whether somebody was harmed is for people to say, so both cases are named."""
+    return ["If somebody was harmed, don't go on with it in any form before whoever answers for it has looked. If nobody was, and it can be done without that, add the changed way beside it:",
+            f'esoi new implementation {solution_id} "{name}, {CHANGED}" --apply']
 
 
 # The notes and version control

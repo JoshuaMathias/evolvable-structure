@@ -1,5 +1,5 @@
 """The days somebody set to look at something again, once they have come, whichever way they were entered: an experiment's ``reevaluate_time``, a milestone's target, the day given to `esoi next`
-for trying two ways, the date something known has to be confirmed by, and a day written into the words of a decision ("Look again Monday 25 January 2027"). `esoi next` and `esoi check` both say
+for trying two ways, the date something known has to be confirmed by, and a day written into the words of a decision ("Look again on Monday 25 January 2027"). `esoi next` and `esoi check` both say
 them from here, first, with how to answer. A day speaks from that day on until it is answered: another day is set, the milestone is met, the choice is made again, or the item no longer holds.
 Nothing here is written on a page, because a page doesn't change by the clock."""
 from __future__ import annotations
@@ -9,12 +9,13 @@ import re
 from dataclasses import dataclass
 from typing import Any, Dict, Iterator, List, Mapping, Optional, Tuple
 
+from esoi.optimization.leaderboard import closed_answers
 from esoi.terminal_text import amount
 from esoi.understanding.solution_consideration import experiments, knowledge
 
-MONTHS = {name: n for n, name in enumerate(("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"), 1)}
-WRITTEN = re.compile(r"(?P<iso>\d{4}-\d\d-\d\d)|(?P<d1>\d{1,2})(?:st|nd|rd|th)?\.? (?:of )?(?P<m1>[a-z]{3,9})\.?,? (?P<y1>\d{4})|(?P<m2>[a-z]{3,9})\.? (?P<d2>\d{1,2})(?:st|nd|rd|th)?,? (?P<y2>\d{4})", re.I)
-AGAIN = re.compile(r"\b(?:look(?:ed)?(?: at (?:it|this|them))? again|(?:re)?review(?:ed)?|revisit(?:ed)?|re-?check(?:ed)?|re-?evaluated?|reconsider(?:ed)?|decided? again|come back to (?:it|this)|look)\b[^.;:!?]{0,30}", re.I)
+#: A sentence that sets a day to look and says nothing else, as it stands at the end of a reason. A day in any other sentence is asked about when it is written (``understood.day_said_back``).
+SETS_A_DAY = re.compile(rf"(?:^|(?<=[.;:!?,]) ?)(?:(?:we|i) )?(?:look(?: at (?:it|this|them))?|(?:to be )?review(?:ed)?|revisit|re-?check(?:ed)?)(?: it| this)?(?: again)?(?: on)?(?: the)? (?:(?:{closed_answers.WEEKDAYS}),? )?"
+                        rf"(?P<day>{closed_answers.ANY_DAY})(?=\s*(?:$|[.;:!]))", re.I)
 SHOWN = 3
 
 
@@ -33,34 +34,23 @@ class Passed:
         return f"{self.day}, the day set to look again, has come: {self.what}"
 
 
-def written_day(text: str) -> Optional[datetime.date]:
-    """The first date in some words: 2027-01-25, 25 January 2027 or January 25, 2027."""
-    for found in WRITTEN.finditer(text or ""):
-        try:
-            if found["iso"]:
-                return datetime.date.fromisoformat(found["iso"])
-            month = MONTHS.get((found["m1"] or found["m2"])[:3].lower())
-            if month:
-                return datetime.date(int(found["y1"] or found["y2"]), month, int(found["d1"] or found["d2"]))
-        except ValueError:
-            continue
-    return None
+def days_to_look(text: str) -> List[datetime.date]:
+    """The day that a sentence such as "Look again on 25 January 2027" sets; two where day and month can be confused, and none where no sentence sets one."""
+    found = SETS_A_DAY.search(" ".join((text or "").split()))
+    return closed_answers.days_in(found["day"]) if found else []
 
 
 def day_to_look(text: str) -> Optional[datetime.date]:
-    """The day some words set to look again, such as "Look again Monday 25 January 2027"; None when they name none. A date that stands for something else isn't one."""
-    for said in AGAIN.finditer(text or ""):
-        near = text[said.start():]
-        found = WRITTEN.search(near)
-        if found and found.start() <= len(said[0]):
-            return written_day(near)
-    return None
+    """The day some words set to look again, or None when they set none or it could be two."""
+    found = days_to_look(text)
+    return found[0] if len(found) == 1 else None
 
 
-def day_chosen(text: str) -> Optional[datetime.date]:
-    """The day to look in an answer to how often something can be tried: the one named for looking ("look again on 5 February 2027"), else the latest one, since looking comes after the trying."""
-    days = [day for found in WRITTEN.finditer(text or "") if (day := written_day(found[0]))]
-    return day_to_look(text) or (max(days) if days else None)
+def with_day(text: str, day: str) -> str:
+    """A reason that ends with the day to look, in place of the one it set."""
+    said = " ".join((text or "").split())
+    said = (SETS_A_DAY.sub("", said, count=1) if day_to_look(said) or days_to_look(said) else said).strip(" .;:,")
+    return f"{said}{'. ' if said else ''}Look again on {day}"
 
 
 def of_milestones(loaded: Any, today: str) -> Iterator[Tuple[str, Passed]]:
@@ -81,7 +71,7 @@ def stay_or_change(loaded: Any, solution_id: str, chosen: str) -> Tuple[str, ...
     others = [way for way in others if way != chosen]
     named = others if len(others) <= SHOWN else ["ANOTHER-WAY"]
     return tuple(f'esoi override {solution_id} --implementation {way} --why "{why}" --by NAME --apply'
-                 for way, why in [(chosen, "WHY IT STAYS, AND THE NEXT DAY"), *((way, "WHY IT CHANGES, AND THE NEXT DAY") for way in named)])
+                 for way, why in [(chosen, "WHY IT STAYS. Look again on THE NEXT DAY"), *((way, "WHY IT CHANGES. Look again on THE NEXT DAY") for way in named)])
 
 
 def of_knowledge(config: Any, loaded: Any, items: List[Mapping[str, Any]]) -> Iterator[Tuple[str, Passed]]:
@@ -107,7 +97,7 @@ def of_knowledge(config: Any, loaded: Any, items: List[Mapping[str, Any]]) -> It
         said = f"{chosen[1]} stays on {chosen[2]}? The decision was: {chosen[3]}" if chosen else f"{item['claim']} Does it still hold? Write a new date or `superseded` in the row {item['id']} of knowledge.csv."
         yield day, Passed(item["id"], where.get(chosen[1] if chosen else about, about), day, said, answer, chosen[1] if chosen else about)
     for sid, intent_id in where.items():
-        day = day_chosen(noted_by_hand.answers(config, sid).get("often", ""))
+        day = closed_answers.read("often", noted_by_hand.answers(config, sid).get("often", "")).look
         if day and not any(one.date >= day.isoformat() for one in noted_by_hand.tries(config, sid)) and not any(
                 i["kind"] == "override" and f" on {sid}:" in i["claim"] and i["recorded"] >= day.isoformat() for i in items):
             yield day.isoformat(), Passed(sid, intent_id, day.isoformat(), f"{next((r.get('name') or sid for r in loaded.every_solution() if r.get('solution_id') == sid), sid)}. How did it go?",

@@ -150,7 +150,8 @@ class Round:
                 code = stopped.code or 0
         if code:
             said = [line for line in (err.getvalue() or out.getvalue()).splitlines() if line.strip()] or ["That could not be saved"]
-            self.show(Piece("failed", re.sub(r"^esoi [a-z -]*: error: ", "", said[-1] if said[0].startswith("usage") else said[0])))
+            usage = said[0].startswith("usage")
+            self.show(Piece("failed", re.sub(r"^esoi [a-z -]*: error: ", "", said[-1] if usage else said[0])), *(Piece("command", line.strip(), indent=4) if line.startswith("  ") else Piece("row", line, indent=2) for line in ([] if usage else said[1:])))
         else:
             said = out.getvalue().splitlines()
             self.understood += [(line, said[n + 1].strip() if n + 1 < len(said) and said[n + 1].startswith("  ") else "") for n, line in enumerate(said) if line.startswith(UNDERSTOOD)]
@@ -184,6 +185,8 @@ class Round:
                     return bool(texts)
                 continue
             for ask in questions:
+                if ask.when and not ask.when(answers):
+                    continue
                 if self.apart:
                     self.show()
                 self.apart = True
@@ -191,10 +194,17 @@ class Round:
                 while text := self.typed():
                     if found := ask.read(text) if ask.read else {ask.blank: text}:
                         break
-                    self.show(Piece("look", NOT_UNDERSTOOD + next_step.asked(ask)[-1].text))
+                    if ask.keeps:      # their words are kept, and what they mean is asked
+                        answers[ask.keeps] = "; ".join(filter(None, [answers.get(ask.keeps, ""), text]))
+                        self.show(Piece("look", f"Kept as what happened: “{text}”. Which of these is it? Type its number" + "".join(f"{', ' if n > 1 else ': '}{n} {label}" for n, label in enumerate(ask.choices, 1))))
+                        continue
+                    self.show(Piece("look", NOT_UNDERSTOOD + (f"Type a number from 1 to {len(ask.choices)}, or say it otherwise" if ask.choices else next_step.asked(ask)[-1].text)))
                 else:
                     return False
-                given.append((ask.label, found.pop("", text)))
+                if shown := found.pop("", text):
+                    given.append((ask.label, shown))
+                if ask.keeps in answers:
+                    given.append(("What happened", answers[ask.keeps]))
                 answers.update(found)
             if self.saved(step.filled(answers)[1:]):
                 if self.stopped:

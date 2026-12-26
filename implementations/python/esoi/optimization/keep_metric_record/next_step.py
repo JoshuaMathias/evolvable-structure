@@ -10,13 +10,14 @@ import json
 import re
 import shlex
 from dataclasses import dataclass
-from typing import Any, Callable, Dict, List, Mapping, Optional, Tuple
+from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
 from esoi.terminal_text import amount, sentence
 from esoi.structure.intent_registry.who_writes import who_writes
 from esoi.structure.library_adoption import exact_fields as fields
 from esoi.structure.library_adoption import options
 from esoi.optimization.keep_metric_record import in_danger, where_this_is
+from esoi.optimization.leaderboard import closed_answers
 from esoi.structure.library_adoption import screen
 from esoi.structure.library_adoption.screen import Piece
 
@@ -43,7 +44,9 @@ FILLS = {"problem": (("problem", "description"), ("problem", "name")), "ideal": 
 @dataclass(frozen=True)
 class Ask:
     """One question of a step: the words that stand for its answer in the command, the question, the exact field the answer fills, and a word or two for what was answered. ``read`` turns what was typed
-    into the words for each place in the command (and, for "", into what is shown as the answer), and is None for an answer that goes in as it is; it returns nothing for what it doesn't understand."""
+    into the words for each place in the command (and, for "", into what is shown as the answer), and is None for an answer that goes in as it is; it returns nothing for what it can't take for sure. A place
+    that begins with "?" is none in the command: ``COMMAND`` stands for another command, ``NUMBER_NEXT`` for a number that is asked next. ``choices`` are what can be picked by number, ``keeps`` is the place
+    where words go that ``read`` couldn't take, and ``when`` says, from the answers so far, whether the question is asked at all."""
     blank: str
     question: str
     field: str = ""
@@ -51,23 +54,32 @@ class Ask:
     read: Optional[Callable[[str], Dict[str, str]]] = dataclasses.field(default=None, compare=False)
     #: For a question that takes several answers, one a line: the words of the command that saves them all.
     several: Optional[Callable[[List[str]], List[str]]] = dataclasses.field(default=None, compare=False)
+    choices: Tuple[str, ...] = ()
+    keeps: str = ""
+    when: Optional[Callable[[Mapping[str, str]], bool]] = dataclasses.field(default=None, compare=False)
+
+
+COMMAND, NUMBER_NEXT = "?command", "?number"
 
 
 @dataclass(frozen=True)
 class Step:
     """What to do now (``says``), the one command that does it, and what comes after it. Where ``says`` holds more than one question, or words of theirs, ``asks`` and ``said`` give them one by one.
-    ``outcome`` holds what is asked once somebody did it."""
+    ``outcome`` holds what is asked once somebody did it, and ``choices`` what an answer that couldn't be read can mean, each with its command."""
     says: str
     command: str
     after: str = ""
     asks: Tuple[Ask, ...] = ()
     said: str = ""
     outcome: Tuple[Ask, ...] = ()
+    choices: Tuple[Mapping[str, str], ...] = ()
 
     def filled(self, answers: Mapping[str, str]) -> List[str]:
         """The words of the command with each answer in its place, for a call without a shell. An answer that is an option of its own stands at the end."""
-        out = shlex.split(self.command)
+        out = shlex.split(answers.get(COMMAND, self.command))
         for blank, text in answers.items():
+            if blank.startswith("?"):
+                continue
             if blank.startswith("--"):
                 out.append(text)
                 continue
@@ -110,20 +122,38 @@ def entry_step(act: Dict[str, Any]) -> Step:
     return Step(act.get("question") or "What do you want to work on?", f'esoi next --prompt "{ANSWER}"', "a name for it", asks=(Ask(ANSWER, act.get("question") or "What do you want to work on?", label="On your mind"),))
 
 
-WENT = re.compile(r"(?:it )?(?:(worked|works|went well|pass(?:ed)?|yes)|(?:didn['’]?t|did not) (?:work|go well)|fail(?:ed)?|no(?=\s*(?:$|[,.:;])))\b[\s,.:;]*(.*)", re.IGNORECASE)      # "no problem, it went well" says nothing before its comma
 HAPPENED = "WHAT HAPPENED"
 BETTER = {"more": "--higher-is-better", "less": "--lower-is-better"}
 
 
-def how_it_went(text: str) -> Dict[str, str]:
-    """The result and the words of an answer such as "it worked, I slept at once"; nothing when it doesn't say whether it worked."""
-    m = WENT.match(text)
-    return {"pass": "pass" if m[1] else "fail", HAPPENED: m[2] or text, "": ("It worked" if m[1] else "It didn't work") + (f": {m[2]}" if m[2] else "")} if m else {}
+WENT = (("pass", "It went well"), ("fail", "It didn't go well"), ("in-between", "In between"))
+
+
+def how_it_went(text: str, numbers: bool = True) -> Dict[str, str]:
+    """The result that one of the numbered answers or a plain one ("it worked", 8/10, 45) stands for; nothing for a sentence, whose meaning is theirs to say. Without ``numbers`` only the first three are taken."""
+    picked = {str(n): {"pass": result, "": label} for n, (result, label) in enumerate(WENT, 1)}
+    if numbers:
+        picked["4"] = {NUMBER_NEXT: "yes", "": ""}
+    if text.strip(" .") in picked:
+        return picked[text.strip(" .")]
+    found = closed_answers.read("went", text).meaning
+    return {"pass": found, "": dict(WENT).get(found, text)} if found in dict(WENT) or found and numbers else {}
+
+
+def a_number(text: str) -> str:
+    """The number that somebody typed, or blank for anything else."""
+    found = closed_answers.read("went", text).meaning
+    return "" if found in dict(WENT) else found
+
+
+def pick(choices: Sequence[Mapping[str, str]]) -> Callable[[str], Dict[str, str]]:
+    """What a typed answer is where some are numbered: that number's command, or else the words as they are."""
+    return lambda text: {COMMAND: choices[int(text) - 1]["command"], "": choices[int(text) - 1]["label"]} if text.isdigit() and 0 < int(text) <= len(choices) else {} if text.isdigit() else {ANSWER: text}
 
 
 def outcome_of(act: Mapping[str, Any]) -> Tuple[Ask, ...]:
     """What is asked once somebody carried out what an act says: which way it was, where there are several, and how it went."""
-    if HAPPENED not in act.get("command", ""):
+    if HAPPENED not in act.get("command", "") or "--crossed" in act["command"]:
         return ()
     ways = list(act.get("ways", {}).items()) if isinstance(act.get("ways"), dict) else []
     listed = "; ".join(f"{n} {name}" for n, (_, name) in enumerate(ways, 1))
@@ -133,11 +163,18 @@ def outcome_of(act: Mapping[str, Any]) -> Tuple[Ask, ...]:
     def way(text: str) -> Dict[str, str]:
         chosen = named.get(text.lower(), "")
         return {which: chosen, "": act["ways"][chosen]} if chosen else {}
-    counts = (Ask("NUMBER", "What was the number?", label="Result"), Ask(HAPPENED, "What happened?", label="What happened")) if " NUMBER " in act["command"] else ()
-    better = act.get("undirected", "")
-    return (*([Ask(which, f"Which one did you do? Type its number: {listed}.", label="What you did", read=way)] if which else []),
-            *(counts or [Ask(HAPPENED, 'How did it go? Type "it worked" or "it didn\'t work", and what happened.', label="How it went", read=how_it_went)]),
-            *([Ask("--better", f"Which is better, more of this or less of it? {better}. Type more or less.", label="Better is", read=lambda text: {"--better": BETTER[text.lower()]} if text.lower() in BETTER else {})] if better else []))
+    better, numbers = act.get("undirected", ""), "undirected" in act      # what an intent applies takes how it went and no number of its own
+
+    def noted(answers: Mapping[str, str]) -> str:
+        return answers.get("NUMBER") or answers.get("pass", "")
+    went = [Ask("NUMBER", "What was the number?", label="Result", read=lambda text: {"NUMBER": found} if (found := a_number(text)) else {})] if " NUMBER " in act["command"] else [
+        Ask("pass", "How did it go? Type a number" + (", or a result such as 8/10 or 45." if numbers else "."), label="How it went", read=lambda text: how_it_went(text, numbers), keeps=HAPPENED,
+            choices=tuple(label for _, label in WENT) + (("I counted something",) if numbers else ())),
+        Ask("pass", "What was the number?", label="Result", read=lambda text: {"pass": found} if (found := a_number(text)) else {}, when=lambda answers: NUMBER_NEXT in answers)]
+    return (*([Ask(which, f"Which one did you do? Type its number: {listed}.", label="What you did", read=way)] if which else []), *went,
+            *([Ask("--better", f"Which is better, more of this or less of it? {better}. Type more or less.", label="Better is", read=lambda text: {"--better": BETTER[text.lower()]} if text.lower() in BETTER else {},
+                   when=lambda answers: noted(answers) not in dict(WENT))] if better else []),
+            Ask(HAPPENED, "What happened?", label="What happened", when=lambda answers: HAPPENED not in answers))
 
 
 def prompt_step(act: Dict[str, Any], begun: bool) -> Step:
@@ -217,6 +254,10 @@ def act_step(act: Dict[str, Any], subject: str, begun: bool) -> Step:
     if kind == "form-metric":
         return draft_step(intent_id, "metric", act["solution"])
     if kind == "add-alternative":
+        if act.get("choices"):
+            return Step(act["question"], act["command"], act["after"], choices=tuple(act["choices"]), asks=(Ask(ANSWER, act["question"], label=ASKED_FIRST.get(act["asks"], act["asks"]), read=pick(act["choices"]), choices=tuple(one["label"] for one in act["choices"])),))
+        if f'--crossed "{HAPPENED}"' in act["command"]:
+            return Step(act["question"], act["command"], act["after"], asks=(Ask(HAPPENED, "What happened?", label="What happened"),))
         return Step(act["question"], act["command"], act["after"], asks=(Ask(ANSWER, act["question"], label=ASKED_FIRST.get(act.get("asks", ""), act.get("asks") or "A way to do it")),) if ANSWER in act["command"] else (),
                     outcome=outcome_of(act))
     if kind == "specify-field":
@@ -288,7 +329,7 @@ def header(result: Dict[str, Any], name: str) -> Piece:
 def asked(ask: Ask) -> List[Piece]:
     """One question as a person at a terminal sees it: what is asked, and beneath it what helps to answer."""
     question, more = (m[1], m[2]) if (m := re.match(r"(.*\?)\s+(.+)$", ask.question)) else (ask.question, "")
-    return [Piece("question", question, ask.field), *([Piece("row", more, indent=2)] if more else [])]
+    return [Piece("question", question, ask.field), *([Piece("row", more, indent=2)] if more else []), *(Piece("row", f"{n} {label}", indent=2) for n, label in enumerate(ask.choices, 1))]
 
 
 def step_pieces(step: Step) -> List[Piece]:
@@ -326,7 +367,8 @@ def pieces_of(result: Dict[str, Any], subject: str, begun: bool, name: str = "",
     if name:
         ends = [f"After that: {after}"] * bool(after) + [f"Everything else: {everything.strip('`')}"] + [saved] * bool(saved)
         return [*top, *step_pieces(step), Piece("command", step.command, indent=2, group=True), *who, *(Piece("note", end) for end in ends)]
-    return [Piece("question", step.says), Piece("command", step.command, indent=2, group=True), *who,
+    picks = [p for n, one in enumerate(step.choices, 1) for p in (Piece("title", f"{n} {one['label']}:", group=n == 1), Piece("command", one["command"], indent=2))]
+    return [Piece("question", step.says), *picks, *([Piece("title", "Or in other words:")] if picks else []), Piece("command", step.command, indent=2, group=not picks), *who,
                          Piece("note", (f"After that: {after} (`esoi next`). " if after else "") + f"Everything else: {everything}." + (f" {saved}" if saved else ""))]
 
 

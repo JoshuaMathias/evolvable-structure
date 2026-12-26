@@ -104,7 +104,7 @@ def test_a_note_and_a_pick_by_feel_need_no_metric(bread):
     assert code == 0 and "ask-ten-customers" in said and "add code" not in said
 
 
-@pytest.mark.parametrize("extra, says", [(["--result", "great"], "pass, fail, a share"), (["--result", "1", "--on", "yesterday"], "YYYY-MM-DD"), (["--on", "2026-12-15"], "--result")])
+@pytest.mark.parametrize("extra, says", [(["--result", "great"], "pass, fail, in-between, a share"), (["--result", "1", "--on", "yesterday"], "YYYY-MM-DD"), (["--on", "2026-12-15"], "--result")])
 def test_a_note_that_cannot_be_read_says_what_is_accepted(bread, extra, says):
     code, said = bread("attest", "find-buyers", "Tuesday market", *extra)
     assert code == 2 and says in said and not list(bread.root.rglob("results.csv"))
@@ -182,8 +182,8 @@ def test_noted_results_obey_the_gate_and_the_person_a_stage_asks_for(bread):
 
 
 @pytest.mark.parametrize("words, expected", [
-    ("RMS noise in microvolts, lower is better", ("lower", False)), ("Fewer calls per week is better", ("lower", False)), ("Dollars lost per acre", ("lower", False)),
-    ("Costs per visit", ("lower", False)), ("More hours of sleep are better", ("higher", False)), ("Dollars left per acre after costs", ("", True)), ("Weight lost in a month", ("", True)),
+    ("RMS noise in microvolts, lower is better", ("lower", False)), ("Fewer calls per week is better", ("lower", False)), ("Dollars lost per acre", ("", True)),
+    ("Costs per visit", ("", True)), ("More hours of sleep are better", ("higher", False)), ("Dollars left per acre after costs", ("", True)), ("Weight lost in a month", ("", True)),
     ("Lower is not better", ("", True)), ("Costs saved", ("", True)), ("Share of patients who fell", ("", True)), ("Share of people asked who buy", ("", False)), ("Hours slept", ("", False))])
 def test_the_direction_is_read_only_from_plain_words(words, expected):
     assert noted_by_hand.direction_in_words(words) == expected
@@ -199,7 +199,7 @@ def test_a_first_plain_number_asks_which_way_is_better_and_the_answer_is_kept(br
 
 
 def test_a_metric_that_says_lower_is_better_needs_no_flag(bread):
-    note(measured(bread, "Dollars lost per acre"), "Tuesday market", "40")
+    note(measured(bread, "Dollars lost per acre, less is better"), "Tuesday market", "40")
     assert "lower counts as better (in the metric's own words)" in note(bread, "Ask ten customers", "300") and "tuesday-market is ahead" in note(bread, "Ask ten customers", "250")
 
 
@@ -581,10 +581,10 @@ def test_the_day_to_look_follows_how_often_it_can_be_tried(bread):
     answer(bread, "often", "2999-01-01")
     assert "Look on 2999-01-01, the day you chose" in bread("next")[1]
     answer(bread, "often", "when it rains")
-    assert "Look again when you said (when it rains)" in bread("next")[1]
+    assert "You said: “when it rains”" in bread("next")[1] and "go and do it" not in bread("next")[1]
     answer(bread, "often", "only once")
     said = bread("next")[1]
-    assert "cheap look" in said and "go and do it" not in said and "esoi override find-buyers" in said
+    assert "Start with whichever you like, or with all at once" in said and "You decide by" in said and "won't work" not in said
 
 
 def test_each_place_is_shown_before_any_average_and_one_that_goes_the_other_way_is_named(bread):

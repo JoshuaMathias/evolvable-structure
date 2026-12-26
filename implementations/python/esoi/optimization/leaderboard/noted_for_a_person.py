@@ -29,7 +29,7 @@ def result(found: List[Try], unit: str, direction: str) -> str:
     """One way's results, as short as they can be said."""
     if len(found) == 1:
         one = found[0]
-        return {1.0: "it went well", 0.0: "it didn't go well"}[one.result.value] if says_how_it_went(one.said) else one.said.replace("/", " of ")
+        return {1.0: "it went well", 0.5: "in between", 0.0: "it didn't go well"}[one.result.value] if says_how_it_went(one.said) else one.said.replace("/", " of ")
     return re.sub(r"; \d+ results?: ", ": ", noted_standing.in_words(found, unit, direction))
 
 
@@ -69,10 +69,10 @@ def has_been_changed(way: str, title: Dict[str, str]) -> bool:
 
 def stopped(found: noted_standing.Comparison, title: Dict[str, str]) -> List[Piece]:
     out: List[Piece] = []
-    for way, held in sorted(found.crossed.items()):
+    for way in sorted(found.crossed):
         if has_been_changed(way, title):
             continue
-        said = changed_way(found.solution_id, title.get(way, way), "; ".join(t.crossed for t in held))
+        said = changed_way(found.solution_id, title.get(way, way))
         out += [Piece("look", said[0])] + [Piece("command", line, indent=2) for line in said[1:]]
     return out
 

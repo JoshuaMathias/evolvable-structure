@@ -18,7 +18,7 @@ from esoi.optimization.keep_metric_record import answer_in_place, next_step
 pty = pytest.importorskip("pty")      # Windows has none
 PERSON = {"PATH": os.environ.get("PATH", ""), "TERM": "xterm", "LANG": "C.UTF-8", "PYTHONIOENCODING": "utf-8", "PYTHONPATH": str(Path(esoi.__file__).parents[1])}
 ANSWERS = ("I want to sleep better", "Sleep well", "I wake up rested", "Work goes round in my head", "Write down what is on my mind", "Walk after dinner", "Ask for fewer late shifts", "",
-           "2, because I can start tonight", "Nights I fall asleep at once", "Nobody is woken")
+           "2, because I can start tonight", "Nights I fall asleep at once", "Somebody is woken")
 OPTIONS = ANSWERS[4:7]
 
 
@@ -68,7 +68,7 @@ def test_a_person_alone_gathers_chooses_and_does_in_eight_questions(project):
     assert order == sorted(order) and said.count(answer_in_place.HINT) == 1
     assert all(f"✓ You could do        {one}\n" in said for one in OPTIONS) and "✓ To do               Walk after dinner\n✓ Because             I can start tonight\n" in said
     done = said[said.index("To do now"):]
-    assert re.search(r"What to do +Walk after dinner", done) and re.search(r"Must not happen +Nobody is woken", done) and re.search(r"It works when +Nights I fall asleep", done) and "Solution it applies" not in done
+    assert re.search(r"What to do +Walk after dinner", done) and re.search(r"Must not happen +Somebody is woken", done) and re.search(r"It works when +Nights I fall asleep", done) and "Solution it applies" not in done
     assert "Understood: a way that causes this is stopped until somebody decides, whatever its number." in " ".join(said.split())
     typed_later = [line for line in said.splitlines() if "--apply" in line]      # a question that is answered here needs no command, but what was worked out from one can be said otherwise
     assert "YOUR ANSWER" not in said and all(re.match(r'    esoi answer \S+ "(must not happen|how often): …" --apply', line) for line in typed_later) and said.endswith("  esoi next\n")
@@ -83,9 +83,9 @@ def test_one_thing_to_do_is_no_choice(project):
 
 def test_who_comes_back_is_asked_how_it_went_and_the_others_come_back_after_a_wrong_choice(project):
     at_a_terminal(project, "next", typed=ANSWERS)
-    code, shown = at_a_terminal(project, "next", typed=("so so", "it didn't work, it rained", "wrong: it always rains here", "3, since I asked already"))
+    code, shown = at_a_terminal(project, "next", typed=("it didn't work, it rained", "2", "wrong: it always rains here", "3, since I asked already"))
     said = words(shown)
-    assert code == 0 and said.count(answer_in_place.NOT_UNDERSTOOD) == 1 and "✓ How it went         It didn't work: it rained\n" in said
+    assert code == 0 and said.count("Kept as what happened: “it didn't work, it rained”") == 1 and "✓ How it went         It didn't go well\n✓ What happened       it didn't work, it rained\n" in said
     assert "Chosen before:" in said and "What will" not in said and "✓ To do               " in said
     assert any("it rained" in p.read_text(encoding="utf-8") for p in project.rglob("*.csv"))
 
@@ -97,11 +97,11 @@ def test_ways_to_try_are_handed_over_in_the_same_table(project):
     for way in ("At the market", "At the door"):
         run("new", "implementation", "sell", way, "--apply")
     run("new", "metric", "sell", "Share of people asked who buy", "--apply")
-    for claim in ("Who it is for and who decides: me", "What must not happen: No bread is thrown away", "How often it can be tried: every day"):
+    for claim in ("Who it is for and who decides: me", "What must not happen: Bread is thrown away", "How often it can be tried: every day"):
         run("knowledge", "add", "--solution", "sell", "--claim", claim, "--source", "person: me", "--apply")
-    said = words(at_a_terminal(project, "next", typed=("5", "2", "it worked, they bought two"))[1])
+    said = words(at_a_terminal(project, "next", typed=("5", "2", "1", "they bought two"))[1])
     assert re.search(r"To do now\n\n +What to do +Sell bread\n +Ways to try +At the market\n +At the door\n", said), said
-    assert re.search(r"Must not happen +No bread is thrown away\n", said) and "Stop if" not in said and "Nobody has chosen" not in said
+    assert re.search(r"Must not happen +Bread is thrown away\n", said) and "Stop if" not in said and "Nobody has chosen" not in said
     assert "✓ What you did        At the door\n" in said and "At the door (1 try so far)" in said
 
 
@@ -151,11 +151,10 @@ def test_what_was_settled_is_said_by_its_name():
     assert settled == [("Length", "20 minutes"), ("Dropped", "A walk"), ("Confirmed", "1 answer")]
 
 
-def test_an_outcome_is_read_only_where_it_says_whether_it_worked():
-    assert next_step.how_it_went("It didn’t work, it rained") == {"pass": "fail", "WHAT HAPPENED": "it rained", "": "It didn't work: it rained"}
-    assert next_step.how_it_went("worked") == {"pass": "pass", "WHAT HAPPENED": "worked", "": "It worked"} and next_step.how_it_went("no, it rained")["pass"] == "fail"
-    assert next_step.how_it_went("No problem, it went great") == {}      # its "no" is about something else
-    assert next_step.how_it_went("nobody came") == {} == next_step.how_it_went("a bit")
+def test_an_outcome_is_read_only_where_nothing_else_is_said():
+    assert next_step.how_it_went("It didn’t work.") == {"pass": "fail", "": "It didn't go well"} == next_step.how_it_went("2") and next_step.how_it_went("worked")["pass"] == "pass" and next_step.how_it_went("8/10")["pass"] == "8/10"
+    assert all(next_step.how_it_went(said) == {} for said in ("It didn't work, it rained", "No problem, it went great", "nobody came", "a bit", "it worked badly, one cried", "yes and no", "it worked, 45 minutes"))
+    assert next_step.how_it_went("4") == {next_step.NUMBER_NEXT: "yes", "": ""} and next_step.how_it_went("4", numbers=False) == {}
     step = next_step.Step("", 'esoi answer --went compass:a=pass --said "WHAT HAPPENED" --apply')
     assert step.filled({"pass": "fail", "WHAT HAPPENED": 'he said "pass"; rm x'}) == ["esoi", "answer", "--went", "compass:a=fail", "--said", 'he said "pass"; rm x', "--apply"]
 

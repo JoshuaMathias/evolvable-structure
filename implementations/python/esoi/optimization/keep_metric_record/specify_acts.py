@@ -5,11 +5,12 @@ from __future__ import annotations
 
 import datetime
 import re
-from typing import Any, Dict, List, Optional, Sequence, Tuple
+from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
 
 from esoi.terminal_text import amount, sentence
 from esoi.structure.intent_registry.specs import checked_fields, is_archived, load_template
 from esoi.structure.intent_registry.tables import ids, read_csv
+from esoi.optimization.leaderboard import closed_answers
 from esoi.optimization.leaderboard.how_often import one_answer, rhythm
 
 LINKS = {"problem": ("ideal_ids", "solution_ids"), "ideal": ("problem_ids", "solution_ids"), "solution": ("problem_ids", "ideal_ids", "metric_ids"), "metric": ("measuring_solution_ids",)}
@@ -96,13 +97,24 @@ def question_before_trying(config, sid: str, asks: Sequence[str] = tuple(QUESTIO
     if tried and (selected_implementation(config, sid) or {}).get("id"):
         return None
     answered = noted_by_hand.answers(config, sid)
-    key = next((k for k in asks if k not in answered), "")
+    held, words = noted_by_hand.unread(config, sid)
+    key = next((k for k in asks if k not in answered or k == held), "")
     if not key:
         return None
+    if key == held:
+        question = f"{asked_before_a_number.not_read(words)}{QUESTIONS[key][0]}"
+        return asked_act(sid, key, question, asked_before_a_number.answer_command(sid, key), QUESTIONS[key][1], asked_before_a_number.choices(sid, key, words))
     asked, after = QUESTIONS[key]
     question = f"Before {'the next try' if tried else 'you try it'}: {asked} (To leave it out, answer skip.)"
     command = asked_before_a_number.answer_command(sid, key)
-    return {"kind": "add-alternative", "solution": sid, "asks": key, "question": question, "command": command, "after": after, "holder": {"type": "", "name": ""}, "text": f"{question} `{command}`"}
+    return asked_act(sid, key, question, command, after)
+
+
+def asked_act(sid: str, about: str, question: str, command: str, after: str, choices: Sequence[Mapping[str, str]] = ()) -> Dict[str, Any]:
+    """The act that asks one thing about a solution; ``choices`` are what an answer that wasn't read can mean, each with its command."""
+    from esoi.optimization.leaderboard.asked_before_a_number import in_a_line
+    return {"kind": "add-alternative", "solution": sid, "asks": about, "question": question, "command": command, "after": after, **({"choices": [dict(one) for one in choices]} if choices else {}),
+            "holder": {"type": "", "name": ""}, "text": in_a_line(question, command, choices)}
 
 
 def question_after_a_change(sid: str, found: Any, chosen: str) -> Optional[Dict[str, Any]]:
@@ -135,7 +147,7 @@ def when_to_look(config, sid: str, tries_left: int, ways: int) -> Tuple[str, str
             return kind, day, f"At that pace enough tries for a comparison would take until {(today + datetime.timedelta(days=round(days))).year}. So look on {day}, after one try of each, and decide by what you know then."
         day = (today + datetime.timedelta(days=max(1, round(days)))).isoformat()
         return kind, day, f"Look again on {day}: by then each way can have {noted_standing.LEAST_TRIES} tries, the fewest that can show anything."
-    return kind, "", "" if kind == "once" else f"Look again when you said ({said}), or once each way has {noted_standing.LEAST_TRIES} tries." if said else \
+    return kind, "", "" if kind == "once" else f"Look again when you said ({closed_answers.words_of(said)}), or once each way has {noted_standing.LEAST_TRIES} tries." if said and not closed_answers.read("often", said).meaning else \
         f"Look again once each way has {noted_standing.LEAST_TRIES} tries, or on a day you choose now."
 
 
@@ -190,30 +202,27 @@ def go_and_try_act(config, loaded, row: Dict[str, str]) -> Optional[Dict[str, An
     come = bool(look) and look <= datetime.date.today().isoformat()
     metric = noted_standing.words_of((noted_standing.metrics_of(loaded, sid) or [{}])[0])
     guard = f" Must not happen: {never.rstrip('.')}." if never else ""
-    change = noted_by_hand.changed_way(sid, title.get(crossed[0], crossed[0]), "; ".join(t.crossed for t in found.crossed[crossed[0]])) if crossed else []
+    change = noted_by_hand.changed_way(sid, title.get(crossed[0], crossed[0])) if crossed else []
     change_it, after_turn = "".join(line if n == 0 else f" `{line}`." for n, line in enumerate(change)), ""
     before = how_many_tries.before_you_start(noted_standing.is_share(metric)) if not any(noted.values()) and not once and len(left) > 1 and chosen not in noted else ""
+    counted = noted_by_hand.counts_in_words(metric) or bool(found) and found.main.kind == noted_by_hand.NUMBER
     choose = f"esoi override {sid} --implementation NAME --why TEXT --by NAME --apply"
-    side_by_side, note_it = f"esoi select --promote {sid}", 'esoi attest {} {} --result ' + ("NUMBER" if found and found.main.kind == noted_by_hand.NUMBER else "pass") + ' --reason "WHAT HAPPENED"'
+    side_by_side, note_it = f"esoi select --promote {sid}", 'esoi attest {} {} --result ' + ("NUMBER" if counted else "pass") + ' --reason "WHAT HAPPENED"'
     if chosen in noted and once and noted[chosen]:      # done, noted and chosen: nothing of it is left to do
         return None
     if chosen in noted:
         question = f"Nothing more to write: go and do it, this way: {title.get(chosen, chosen)}, which was chosen. Then note how it went.{guard}" + (f" Look again on {look}." if look > datetime.date.today().isoformat() and kind == "date" else "")
         command, after, look = note_it.format(sid, chosen), "", look if kind == "date" else ""
     elif found and (asks := found.verdict.asks):
-        return {"kind": "add-alternative", "solution": sid, "asks": asks.label, "question": asks.question, "command": asks.command, "after": "how sure the comparison is, and the choice", "holder": {"type": "", "name": ""}, "text": asks.text}
+        return asked_act(sid, asks.label, asks.question, asks.command, "how sure the comparison is, and the choice", asks.choices)
     elif not left:
         question, command, after = f"Every way crossed a line ({', '.join(title.get(w, w) for w in crossed)}). Don't go on with any of them before whoever decides has looked at it. {change_it} What else could you do?", f'esoi new implementation {sid} "YOUR ANSWER" --apply', ""
-    elif kind == "once":
-        question = (f"It can be done only once, so trying both to compare them won't work. Take a cheap look at each first: {'; '.join(title.get(w, w) for w in left)}. Ask two people who did it, or do the smallest piece of it for a day. "
-                    f"Write down what you learn. When you know enough, choose: `{choose}`.{guard}")
-        command, after = f'esoi knowledge add --solution {sid} --claim "WHAT YOU LEARNED" --source "WHO OR WHAT TOLD YOU" --apply', ""
     elif min(noted[way] for way in left) >= noted_standing.LEAST_TRIES or (kind == "date" and come and any(noted.values()) and not once):
         question = ("There are enough tries to look at." if kind != "date" or min(noted[way] for way in left) >= noted_standing.LEAST_TRIES else f"{look}, the day you chose to look, has come.") + " Look at all of them with your notes, and decide."
         command, after = side_by_side, ""
     elif once and any(noted[way] for way in left) and (come or found.verdict.once and found.ahead):      # what each showed stands beside their own sign, and nobody waits for more tries
         lead = title.get(found.ahead, found.ahead)
-        question = (f"{look}, the day you chose to look, has come. " if come else "") + f"{noted_for_a_person.with_names(found.verdict.text, title)}. Choose now{'' if come else f', or wait until {look}'}.{guard}"
+        question = (f"{look}, the day you chose to look, has come. " if come else "") + f"{noted_for_a_person.with_names(found.verdict.text, title)}. Choose now{'' if come or not look else f', or wait until {look}'}.{guard}"
         command, after = choose.replace("NAME", found.ahead, 1) if lead else choose, ""
     elif kind == "date" and come:      # nothing is noted: whoever forgot, or got no answer, needs the reminder most
         question = (f"{look}, the day you chose to look, has come, and nothing is noted yet. What happened with each: {'; '.join(title.get(w, w) for w in left)}? No answer or no change is a result too{f'. You decide by: “{metric}”' if once and metric else ''}. Note it, or choose now by what you know: "
@@ -224,14 +233,14 @@ def go_and_try_act(config, loaded, row: Dict[str, str]) -> Optional[Dict[str, An
             turn, way = (f"{' and '.join(title.get(w, w) for w in crossed)} crossed a line and is stopped until somebody decides, so {title.get(left[0], left[0])} is left. It is not known whether {title.get(left[0], left[0])} would have prevented it, so ask this first. If you go on with it, go carefully.", left[0])
             after_turn = f" {change_it}"
         elif once:
-            turn, way = f"Start with whichever you like, or with all at once: {'; '.join(title.get(w, w) for w in left)}." + (f" You decide by: “{metric}”." if metric else ""), "THE-WAY-YOU-TRIED"
+            turn, way = f"Start with whichever you like, or with all at once: {'; '.join(title.get(w, w) for w in left)}. If only one of them can be done, ask somebody who did the other how it went." + (f" You decide by: “{metric}”." if metric else ""), "THE-WAY-YOU-TRIED"
         else:
             turn, way = in_turn(noted, left, title)
-        question = f"Nothing more to write: go and do it. {turn}{after_turn} Then note how it went. {when}{guard}{f' {before}' if before else ''}"
+        question = f"Nothing more to write: go and do it. {turn}{after_turn} Then note how it went.{when and f" {when}"}{guard}{f' {before}' if before else ''}"
         command, after = note_it.format(sid, way), f"`{side_by_side}` shows them side by side"
     doing = question.startswith("Nothing more to write")
     shown = to_do_now(row, [chosen] if chosen in noted else left, noted, title, "" if len(left) > 1 or chosen in noted else turn, when if chosen not in noted or kind == "date" else "", never, (metric or "what each brings") if once and chosen not in noted else "", before, change if after_turn else ()) if doing else []
-    return {"kind": "add-alternative", "solution": sid, **({"screen": shown} if shown else {}), "question": question, "command": command, "after": after, "look_on": look, "tries": noted, "ways": {way: title.get(way, way) for way in left}, "undirected": noted_standing.undirected(config, sid, loaded, found), "holder": {"type": "", "name": ""}, "text": f"{question} `{command}`"}
+    return {"kind": "add-alternative", "solution": sid, **({"screen": shown} if shown else {}), "question": question, "command": command, "after": after, "look_on": look, "tries": noted, "ways": {way: title.get(way, way) for way in ways if way in left or way == chosen}, "undirected": noted_standing.undirected(config, sid, loaded, found), "holder": {"type": "", "name": ""}, "text": f"{question} `{command}`"}
 
 
 def alternative_act(config, loaded, row: Dict[str, str]) -> Optional[Dict[str, Any]]:

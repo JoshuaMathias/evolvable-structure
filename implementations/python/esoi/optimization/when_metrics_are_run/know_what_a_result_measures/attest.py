@@ -199,6 +199,8 @@ class NoteWords:
     happened: str = ""
     only_there: bool = False
     agreed_by: str = ""
+    nothing_crossed: bool = False
+    instead: bool = False      # it takes the place of the last note of the same way
 
 
 def metric_named(loaded: Any, solution_id: str, name: str) -> Row:
@@ -214,14 +216,48 @@ def metric_named(loaded: Any, solution_id: str, name: str) -> Row:
     return found
 
 
-def check_kind(result: Any, said: str, held: List[Any]) -> None:
-    """Refuse a result of another kind than the metric's others: a share and a plain number can't be averaged or compared."""
-    from esoi.optimization.leaderboard import noted_by_hand
-    other = next((t for t in held if t.result.kind and result.kind and t.result.kind != result.kind), None)
-    if other is not None:
-        kinds = {noted_by_hand.SHARE: "a share (pass, fail, 80% or 8/10)", noted_by_hand.NUMBER: "a plain number"}
-        raise AttestError(f"nothing noted: {said} is {kinds[result.kind]}, but {other.impl} was noted with {other.said}, {kinds[other.result.kind]}, for the same metric, and the two can't be "
-                          "compared. Say this one the same way, or give it a metric of its own")
+def said_again(solution_id: str, impl: str, result: str, words: str, author: str, note: NoteWords, **changes: Any) -> str:
+    """The command that notes the same with ``changes``, as it can be copied."""
+    from esoi.optimization.leaderboard.asked_before_a_number import quoted
+    note = replace(note, **{k: v for k, v in changes.items() if k != "result"})
+    texts = (("--reason", words), ("--by", author), ("--on", note.on), ("--where", note.where), ("--metric", note.metric), ("--crossed", note.crossed), ("--happened", note.happened), ("--agreed-by", note.agreed_by))
+    flags = (("--lower-is-better", note.direction == "lower"), ("--higher-is-better", note.direction == "higher"), ("--each-separate", note.each), ("--only-there", note.only_there), ("--nothing-crossed", note.nothing_crossed), ("--instead", note.instead))
+    result = changes.get("result", result)
+    return f"esoi attest {solution_id} {impl} --result {quoted(result) if ' ' in result else result}" + "".join(f" {flag} {quoted(' '.join(text.split()))}" for flag, text in texts if text.strip()) + "".join(f" {flag}" for flag, on in flags if on)
+
+
+SURELY = "It happened: "      # what a line that was crossed begins with once a person confirmed that its words name one
+
+
+def check_harm(solution_id: str, impl: str, result: str, words: str, author: str, note: NoteWords) -> None:
+    """Refuse words after --crossed or --happened that may say that nothing happened: they are never kept as a harm and never read as none. Which of the two it is, is asked."""
+    from esoi.optimization.leaderboard import closed_answers
+    if note.nothing_crossed and (note.crossed.strip() or note.happened.strip()):
+        raise AttestError("--nothing-crossed says that nothing happened that must not, so it doesn't go with --crossed or --happened")
+    again = lambda **changes: said_again(solution_id, impl, result, words, author, note, **changes)  # noqa: E731
+    for flag, said in (("crossed", note.crossed), ("happened", note.happened)):
+        plainly = said.strip().lower().startswith(SURELY.strip().lower())
+        if not said.strip() or plainly or not closed_answers.may_say_none(said):
+            continue
+        yes = ("Yes, this happened", "WHAT HAPPENED") if closed_answers.says_only_that(said) else ("Yes, it happened as I said it", SURELY + said.strip())
+        raise AttestError(f"nothing noted yet: did something happen that must not? “{said.strip()}” doesn't say it for sure.\n1 No, nothing happened:\n  {again(crossed='', happened='', nothing_crossed=True)}\n"
+                          f"2 {yes[0]}:\n  {again(**{flag: yes[1]})}")
+
+
+def check_kind(solution_id: str, impl: str, result: Any, said: str, held: List[Any], command: str, undirected: bool) -> None:
+    """Refuse a result of another kind than the metric's others, since a share and a plain number can't be averaged or compared. The earlier one may be what was written wrongly, so how to replace it is said, and with which
+    direction where nobody has said one (``undirected``)."""
+    from esoi.optimization.leaderboard import asked_before_a_number, noted_by_hand
+    others = [t for t in held if t.result.kind and result.kind and t.result.kind != result.kind]
+    if not others:
+        return
+    kinds, other = {noted_by_hand.SHARE: "a share (pass, fail, 80% or 8/10)", noted_by_hand.NUMBER: "a plain number"}, others[-1]
+    wanted = {noted_by_hand.SHARE: "SHARE", noted_by_hand.NUMBER: "NUMBER"}[result.kind]
+    mine = other.impl == impl and len(others) == 1
+    replaced = command if mine else asked_before_a_number.note_again(solution_id, replace(other, said=wanted), "--instead")
+    ways = f"\n1 More is better:\n  {replaced} --higher-is-better\n2 Less is better:\n  {replaced} --lower-is-better" if undirected else f"\n  {replaced}"
+    raise AttestError(f"nothing noted: {said} is {kinds[result.kind]}, but {other.impl} was noted with {other.said}, {kinds[other.result.kind]}, for the same metric, and the two can't be "
+                      "compared. Say this one the same way, or give it a metric of its own. If the earlier one was written wrongly, replace it:" + ways)
 
 
 def total_changed(held: List[Any], impl: str, now: Any) -> str:
@@ -298,14 +334,12 @@ def note_result(config: Config, solution_id: str, name: str, result: str, words:
     """Note how one try of an alternative went, then say how the alternatives stand; ``AttestError`` when something can't be read."""
     from esoi.optimization.keep_metric_record.understood import TAKE_BACK
     from esoi.optimization.leaderboard import noted_by_hand, noted_for_a_person, noted_standing
-    from esoi.optimization.leaderboard.noted_by_hand import says_nothing
     from esoi.optimization.measurement_harness.record_result import RESULT_COLUMNS, append_row
     from esoi.structure.intent_registry import registry
     loaded = registry.load(config)
-    kept = says_nothing(note.crossed) or says_nothing(note.happened)      # "nothing" is an answer about what must not happen, and never a line that was crossed
-    note = replace(note, crossed="" if says_nothing(note.crossed) else note.crossed, happened="" if says_nothing(note.happened) else note.happened)
     impl = alternative_named(loaded, solution_id, name)
     still_used(loaded, solution_id, impl)
+    check_harm(solution_id, impl, result.strip(), words, author, note)
     metric = metric_named(loaded, solution_id, note.metric)
     try:
         read = noted_by_hand.read_result(result)
@@ -321,15 +355,23 @@ def note_result(config: Config, solution_id: str, name: str, result: str, words:
         raise AttestError(f"nothing noted: {result.strip()} is no share, which goes from 0% to 100%. If it is growth or a ratio, note it as a plain number, such as {result.strip().rstrip('%')}, and say the unit in the metric's words")
     before = noted_standing.standing_of(config, solution_id, metric, [t for t in noted_by_hand.tries(config, solution_id) if t.metric_id in ("", metric.get("metric_id", ""))], loaded, noted_by_hand.visions_of(config))
     held = [t for found in before.held.values() for t in found]
+    if note.instead:
+        replaced = next((t for t in reversed(noted_by_hand.tries(config, solution_id)) if t.impl == impl), None)
+        if replaced is None:
+            raise AttestError(f"nothing noted: --instead replaces the last note of {impl}, and there is none")
+        if replaced.crossed and not (note.crossed or note.happened):
+            raise AttestError(f"nothing noted: the last note of {impl} says that a line was crossed (“{replaced.crossed}”), and --instead would lose that. Say it again with --crossed, or with --happened if {impl} didn't cause it")
+        held = [t for t in held if not (t.impl == impl and (t.date, t.said, t.reason, t.condition) == (replaced.date, replaced.said, replaced.reason, replaced.condition))]
     as_noted = noted_by_hand.Try(impl, day.isoformat(), read, result.strip(), direction=note.direction)
     now = noted_standing.settled(before.words, held + [as_noted])
     read = now[-1].result   # a bare 0 or 1 is a number, unless the metric is plainly pass or fail
-    check_kind(read, result.strip(), held)
+    if not note.instead:
+        check_kind(solution_id, impl, read, result.strip(), held, said_again(solution_id, impl, result.strip(), words, author, note, instead=True), not note.direction and not noted_standing.direction_of(before.words, [now[-1]])[0])
     either_way = not before.words and result.strip() in ("0", "1") and not held   # with no metric yet, nothing says what a bare 0 or 1 is
     if not note.direction and (either_way or not noted_standing.direction_of(before.words, now)[0]):
         about = f" for “{before.words}”" if before.words else ""
-        raise AttestError(f"nothing noted yet: is a bigger number better or worse{about}? Say it once, with this result: the same command with --higher-is-better (more is better) or "
-                          "--lower-is-better (less is better)" + (f". {result.strip()} is then kept as an amount or a count. If you meant that it went well or badly, write --result pass or --result fail"
+        more, less = (said_again(solution_id, impl, result.strip(), words, author, note, direction=one) for one in ("higher", "lower"))
+        raise AttestError(f"nothing noted yet: is a bigger number better or worse{about}? Say it once, with this result.\n1 More is better:\n  {more}\n2 Less is better:\n  {less}" + (f"\n{result.strip()} is then kept as an amount or a count. If you meant that it went well or badly, write --result pass or --result fail"
                           if noted_by_hand.bare(result) and 0 <= read.value <= 1 else ""))
     if note.only_there and not (note.crossed.strip() and note.where.strip()):
         raise AttestError("--only-there goes with --crossed and --where: it says that the crossed line rules the way out at that place and not everywhere")
@@ -339,16 +381,18 @@ def note_result(config: Config, solution_id: str, name: str, result: str, words:
            "sample": {"lower": noted_by_hand.LOWER, "higher": noted_by_hand.HIGHER}.get(note.direction, noted_by_hand.MARK),
            "metric_id": metric.get("metric_id", ""), **before.today, "said": result.strip(), "each_separate": "yes" if note.each else "",
            "crossed": " ".join(note.crossed.split()) + (noted_by_hand.ONLY_THERE if note.only_there else ""), "condition": " ".join(note.where.split()), "happened": " ".join(note.happened.split())}
-    row["by"], row["kept"] = author.strip(), "yes" if kept and not (note.crossed or note.happened) else ""
+    row["by"], row["kept"] = author.strip(), "yes" if note.nothing_crossed else ""
     if raised := noted_by_hand.lifted(json.loads(noted_by_hand.joined(config, solution_id).get(impl, {}).get("tries") or "[]"), row):
         check_lift(config, solution_id, raised, author, note.agreed_by)
         row["agreed_by"] = ", ".join([author.strip(), *names_in(note.agreed_by)]) if names_in(note.agreed_by) else ""
     first, person = not noted_by_hand.any_noted(config), screen.styled()
     if first and not person:
         say(f"Before your first note: it is stored as plain text in {config.results} and copied into the generated pages, and git keeps it if you commit it")
+    if note.instead:
+        undo_last(config, solution_id, impl, lambda text: None, author, note.agreed_by)
     append_row(config.results_path, row, False, noted_by_hand.COLUMNS)
     never = noted_by_hand.answers(config, solution_id).get("never", "")
-    asks_harm = not (note.crossed or note.happened or kept)
+    asks_harm = not (note.crossed or note.happened or note.nothing_crossed)
     if person:
         title = noted_for_a_person.titles(loaded, solution_id)
         say(f"Noted {title.get(impl, impl)}: {result.strip().replace('/', ' of ')}" + (f", {said.strip()}" if said.strip() else ""))
@@ -365,7 +409,7 @@ def note_result(config: Config, solution_id: str, name: str, result: str, words:
     if changed := total_changed(held, impl, read):
         say(changed)
     if asks_harm:
-        say(f"Did anything happen that must not{f' ({never})' if never else ''}? Repeat the command with --crossed \"WHAT\" if this way caused it, --happened \"WHAT\" if you don't know, or --crossed nothing if nothing did.")
+        say(f"Did anything happen that must not{f' ({never})' if never else ''}? Repeat the command with --crossed \"WHAT\" if this way caused it, --happened \"WHAT\" if you don't know, or --nothing-crossed if nothing did.")
     if note.crossed and not author.strip():
         say("Nobody is named as having raised this. Add --by NAME, and only that person, or all the owners together, can take it back")
     if note.crossed and note.where:
@@ -373,7 +417,7 @@ def note_result(config: Config, solution_id: str, name: str, result: str, words:
         say(f"This happened at {place}, and {impl} is ruled out {'only there' if note.only_there else 'everywhere for now'}. Is that right? To rule it out {'everywhere, repeat the command without' if note.only_there else f'only at {place}, repeat the command with'} --only-there")
     if note.crossed:
         say(f"{impl} is stopped{f' at {note.where.strip()}' if note.only_there else ''} for that until somebody decides. If {impl} didn't cause it and it only happened meanwhile, repeat the command with --happened in place of --crossed")
-        for line in noted_by_hand.changed_way(solution_id, noted_for_a_person.titles(loaded, solution_id).get(impl, impl), note.crossed):
+        for line in noted_by_hand.changed_way(solution_id, noted_for_a_person.titles(loaded, solution_id).get(impl, impl)):
             say("  " * line.startswith("esoi ") + line)
     for line in noted_standing.report(config, solution_id, loaded):
         say(line)
@@ -423,7 +467,7 @@ def run_cli(config: Config, component: str, impl: str, reason: str, through: str
             note_result(config, component, impl, result, reason, author, note, say)
             return 0
         if note != NoteWords():
-            raise AttestError("--on, --crossed, --only-there, --happened, --each-separate, --where, --metric and which way is better go with --result, which says how it went")
+            raise AttestError("--on, --crossed, --only-there, --happened, --nothing-crossed, --instead, --each-separate, --where, --metric and which way is better go with --result, which says how it went")
         if not confirm_words(config, component, impl, reason, author, say):
             attest(config, component, impl, reason, through, author, say)
     except AttestError as exc:

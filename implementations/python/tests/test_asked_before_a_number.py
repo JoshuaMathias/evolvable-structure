@@ -1,6 +1,7 @@
 """No chance figure and no proposal from results noted by hand before four things are known: separate events, the same conditions, sizes that can be compared, and whether what must not happen did."""
 import re
 import shlex
+import shlex
 
 import pytest
 
@@ -57,7 +58,7 @@ def conditions(shop):
     tried(shop)
 
 
-@pytest.mark.parametrize("unknown,words,good", [(harm, "a child is burnt", "no"), (repeated, "separate event", "yes"), (conditions, "same conditions", "yes, the same week")])
+@pytest.mark.parametrize("unknown,words,good", [(harm, "a child is burnt", "no"), (repeated, "separate event", "yes"), (conditions, "same conditions", "yes, no difference")])
 def test_a_figure_waits_for_what_is_not_known_and_follows_once_it_is_answered(shop, unknown, words, good):
     unknown(shop)
     before = look(shop)
@@ -69,11 +70,11 @@ def test_a_figure_waits_for_what_is_not_known_and_follows_once_it_is_answered(sh
     assert "rarely" in after and f"proposed: {MARKET}" in after and "esoi answer" not in after, after
 
 
-@pytest.mark.parametrize("unknown,bad,says", [(harm, "yes, on Friday", "Say with which result"), (repeated, "no, it was one day", "with so few results"), (conditions, "no, the market was in the rain", "in the rain")])
+@pytest.mark.parametrize("unknown,bad,says", [(harm, "yes", "With which result?"), (repeated, "no", "with so few results"), (conditions, "no", "not tried under the same conditions")])
 def test_the_other_answer_gives_no_figure_either(shop, unknown, bad, says):
     unknown(shop)
     for _ in range(2):
-        if asks(shop):
+        if asks(shop) and "YOUR ANSWER" in asks(shop).command:
             answer(shop, bad)
     assert not FIGURE.search(look(shop)) and says in look(shop)
 
@@ -83,7 +84,7 @@ def test_each_result_can_say_that_nothing_happened_and_a_new_one_that_does_not_i
     for _ in range(2):
         answer(shop, "no")
     assert asks(shop) is None
-    note(shop, MARKET, "8/10", "--reason", "day 6", "--where", "the square", "--crossed", "nothing")
+    note(shop, MARKET, "8/10", "--reason", "day 6", "--where", "the square", "--nothing-crossed")
     assert asks(shop) is None and "crossed a line" not in look(shop)
     note(shop, MARKET, "8/10", "--reason", "day 7", "--where", "the square")
     assert "1 result of it doesn't say" in asks(shop).question
@@ -131,15 +132,20 @@ def test_an_answer_is_known_by_what_it_answers_and_not_by_its_exact_opening(clai
     assert (found[0], found[2]) == (key, said)
 
 
-@pytest.mark.parametrize("said, yes", [("yes", True), ("Yes, the same kind of people", True), ("they were", True), ("each week was different", False), ("yes, but the second week had exams", False), ("all on other days", False),
-                                       ("I can't say", False), ("not known", False), ("maybe", False), ("it wasn't", False)])
-def test_an_answer_that_only_begins_like_a_yes_is_none(said, yes):
-    from esoi.optimization.leaderboard.asked_before_a_number import is_yes
-    assert is_yes(said) == yes
+@pytest.mark.parametrize("unknown, said, means", [(harm, "No: one alto was laughed at", "yes"), (repeated, "one evening, two of us wrote it down", "no"), (conditions, "they were in two towns", "no")])
+def test_an_answer_that_is_not_read_is_kept_and_asked_about_once_and_never_guessed(shop, unknown, said, means):
+    unknown(shop)
+    answer(shop, said)
+    found = asks(shop)
+    assert f"You said: “{said}”" in found.question and [one["label"][:3] for one in found.choices] == ["Yes", "No,", "Nob"] and not FIGURE.search(look(shop))
+    command = next(one["command"] for one in found.choices if f'--meaning "{means}"' in one["command"])
+    assert command in look(shop) and shop(*shlex.split(command)[1:])[0] == 0
+    now = asks(shop)
+    assert now is None or said not in now.question
+    assert not FIGURE.search(look(shop))
 
 
-@pytest.mark.parametrize("said, no", [("no", True), ("No, never", True), ("nothing happened", True), ("nobody lost sleep", True), ("not once", True), ("not known", False), ("nobody checked", False), ("I didn't look", False),
-                                      ("didn't check", False), ("no, except on Monday", False), ("not often", False), ("no idea", False)])
-def test_what_must_not_happen_is_ruled_out_only_by_a_plain_no(said, no):
-    from esoi.optimization.leaderboard.asked_before_a_number import is_no
-    assert is_no(said) == no
+def test_an_event_that_nobody_can_speak_for_gives_no_figure(shop):
+    harm(shop)
+    answer(shop, "I don't know")
+    assert "nobody can say" in asks(shop).question and not FIGURE.search(look(shop))
