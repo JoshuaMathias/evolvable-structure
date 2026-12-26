@@ -4,6 +4,8 @@ What a project built on ESOI notices, and what it has to do. One entry says one 
 
 ## Unreleased
 
+- **The paper page takes the sign you really care about, also when only you can know it**: *yes* or *no* each evening, before you talk about it. It asks whether the ways exclude each other, says that a mix is a way of its own, and leads from line 5 to what to do when you can choose only once. The front page says "tested with people played by AI" where it said "helped".
+
 ## 0.22.0 (2026-12-26)
 
 - **Five questions show what would fool a comparison, before you start it**, on the page for working by hand: is each try separate, does it show only the way it had, do both get the same chance, who is missing from the count, and would the rule throw out a good way. They take the place of single warnings. New there: how to ask those who have done it, and how many tries small shares take. [Apply ESOI by hand](docs/how-to/apply-by-hand.md#when-you-cant-measure-within-the-hour).
