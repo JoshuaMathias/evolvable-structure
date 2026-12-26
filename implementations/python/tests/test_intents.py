@@ -3,7 +3,7 @@ import shutil
 
 from conftest import fill_top_intent
 from esoi.structure.structure_check import check
-from esoi.structure.intent_registry import config, intents, migrate, registry, tables
+from esoi.structure.intent_registry import config, intents, registry, tables
 from esoi.understanding.review_tracker import tracker
 
 
@@ -250,47 +250,6 @@ def test_the_legacy_layout_still_loads_and_passes_with_one_note(repo):
     tracker.write(cfg, registry.load(cfg), say=lambda text: None)
     assert check.check(cfg) == []
     assert any("legacy two-level layout" in line and "migrate-to-intents" in line for line in check.notes(cfg))
-
-
-def test_migrate_moves_the_overall_network_into_the_top_intent(repo):
-    make_legacy(repo)
-    cfg = config.load(repo)
-    done, manual = migrate.plan(cfg, apply=False)
-    assert not (cfg.structure / "intent.csv").exists() and any("intent.csv" in line for line in done)
-    migrate.plan(cfg, apply=True)
-    (repo / "esoi.toml").write_text((repo / "esoi.toml").read_text().replace('overall = "esoi/overall"\n', ""))
-    shutil.rmtree(cfg.structure / "overall")
-    after = config.load(repo)
-    assert after.intent_mode
-    rows = {r["implementation_id"]: r for r in tables.read_csv(after.structure / "implementations.csv")}
-    assert set(tables.ids(rows["project-structure:esoi-specs"]["uses_solution_ids"])) == {"greet-a-person", "project-purpose"}
-    solution = next(r for r in tables.read_csv(after.structure / "solutions.csv") if r["solution_id"] == "project-structure")
-    assert solution["selected"] == "esoi-specs" and "metric_kind" not in solution
-    assert "overall_solution_ids" not in tables.read_header(after.structure / "solutions.csv")
-    check.write_docs(after, say=lambda text: None)
-    unfilled = check.check(after)   # the migration leaves the top intent's name and vision to the project
-    assert unfilled and all(line.startswith("S28") and "name" in line and "vision_statement" in line for line in unfilled)
-    fill_top_intent(repo)
-    assert check.check(after) == []
-
-
-def test_migrate_reports_a_dependency_it_cannot_place(repo):
-    make_legacy(repo)
-    cfg = config.load(repo)
-    overall = cfg.structure / "overall" / "implementations.csv"
-    rewrite(overall, lambda rows, cols: rows.clear())   # the overall solution has no implementation to build on the detailed ones
-    done, manual = migrate.plan(cfg, apply=False)
-    assert any("project-structure has no implementation" in line and "greet-a-person" in line for line in manual)
-    assert not any("turn overall_solution_ids" in line for line in done)
-
-
-def test_migrate_refuses_where_there_is_nothing_to_migrate(cfg):
-    try:
-        migrate.plan(cfg)
-    except ValueError as exc:
-        assert "already exists" in str(exc)
-    else:
-        raise AssertionError("expected a refusal")
 
 
 def test_the_old_opportunity_column_gets_a_finding_not_a_crash(cfg):

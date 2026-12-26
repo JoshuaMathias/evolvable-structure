@@ -157,8 +157,7 @@ def check_in_session(config: Config, strict: bool, files: Optional[List[str]], f
 
 
 LEGACY_NOTE = ("note: this repository uses the legacy two-level layout (`overall` and detailed specifications); the intent layout "
-               "makes intents folders and sub-intents subfolders. See docs/how-to/migrate-to-intents.md in the esoi "
-               "repository, or run `esoi intent migrate`")
+               "makes intents folders and sub-intents subfolders. See docs/how-to/migrate-to-intents.md in the esoi repository")
 
 
 NOTE_KINDS = frozenset({"tree", "records", "code", "docs", "results", "config", "git", "env"})   # the notes read what the rules read, and the history
