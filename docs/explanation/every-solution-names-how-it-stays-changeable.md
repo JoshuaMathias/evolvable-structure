@@ -68,9 +68,9 @@ The other materials follow the same form. A design's interface is its named role
 ## Where a more specific approach goes
 
 It specializes the broader one (`specializes`); it is not a part of it. A part (a sub-solution) does some of the whole's job, while a narrower kind does the
-same job for less: `evolve-python-code` is all of `evolve-code`, for Python. This is the only use of `specializes` here. Ask of any two solutions: is the
-first a narrower kind of the second, doing the same job for less? Then it specializes it. Does it, or its implementation, make use of the second to do a
-different job? Then it applies it. Keeping an order history is no kind of evolving a schema, so it applies the approach. What a narrower kind takes over is in
+same job for a smaller range of cases: `evolve-python-code` is all of `evolve-code`, for Python. This is the only use of `specializes` here. Ask of any two solutions: is the
+first a narrower kind of the second, doing the same job for a smaller range of cases? Then it specializes it. Does it, or its implementation, make use of the second to do a
+different job? Then it depends on it. Keeping an order history is no kind of evolving a schema, so it applies the approach. What a narrower kind takes over is in
 [A solution inherits from the one it specializes](a-solution-inherits-from-the-one-it-specializes.md).
 
 Its file lives with the intent that needed it. ESOI holds the kinds that anyone could use. An approach for the database or the frontend

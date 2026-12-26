@@ -20,6 +20,9 @@ Read the implementation list, one arm at a time, and ask two questions of each:
 1. **Purpose.** Is it for the solution's purpose, or for a neighbouring one (writing a file, versus carrying out a goal)?
 2. **Specificity.** Is it as general as the others, or does it only serve a slice of the cases?
 
+If each arm is best for another use case of the same job, [specialize the solution](a-solution-inherits-from-the-one-it-specializes.md#when-to-specialize)
+for each use case: the job is shared, and what is best is not.
+
 If the answers differ across arms, split by purpose. Give the general job a **general solution** with general arms (the ways anyone
 could do it), and give each specific job its own solution, nested beneath it or composed by it. The general solution may route
 cheapest-first: try the specific solutions that can serve the case, and fall through to a general arm. Then name the general

@@ -35,7 +35,7 @@ A plain id in `specializes` names a solution of the same repository. What is tak
 [A solution inherits from the one it specializes](a-solution-inherits-from-the-one-it-specializes.md). A library solution that an implementation makes use of to
 do another job is applied, not specialized: it is among the implementation's dependencies (`uses_solution_ids`).
 
-A solution specializes one other at most. The test: it does the same job for less, and everything promised about the general solution also holds for this
+A solution specializes one other at most. The test: it does the same job for a smaller range of cases, and everything promised about the general solution also holds for this
 one. If it is only true of the job, such as that it handles personal data, it is a tag:
 [Specialize or tag?](../how-to/navigate-standards-by-risk-tag.md#specialize-or-tag)
 
@@ -44,9 +44,11 @@ one. If it is only true of the job, such as that it handles personal data, it is
 Ask of the job in front of you: would a stranger's use of the library need this?
 
 1. **Yes, and the library already has it**: adopt it. Do not write a vision, problems or ideals.
-2. **It is the library's job but needs this application's data** (its documents, its users, its vocabulary): specialize it. The specialized
-   solution says in one short sentence what this application adds, and inherits the rest.
-3. **Only this application has the need**: it is your own solution. It carries its own metrics, customization and code.
+2. **It is the library's job, and only the data is this application's** (its documents, its users, its vocabulary): apply it, with these as the arguments.
+3. **It is the library's job, but another implementation is likely to be best here, or success means something different here**: specialize it. The
+   specialized solution says in one short sentence what is different, and inherits the rest. See
+   [When to specialize](a-solution-inherits-from-the-one-it-specializes.md#when-to-specialize).
+4. **Only this application has the need**: it is your own solution. It carries its own metrics, customization and code.
 
 An own solution that proves general, because a second application wants it, is proposed back to the library, which then owns it and the
 application adopts it. Until then it stays yours.
