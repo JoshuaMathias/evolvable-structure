@@ -11,8 +11,8 @@ first: each a mapping ``{"id", "likelihood", "adapting_parameter"}`` (``likeliho
 parameters of its interface, by name, and the values that would fit the job, or an empty string), and an empty list when nothing applies. A pair
 ``(id, likelihood)`` is accepted as a candidate with no adapting parameter.
 
-A repository adopts a finder with ``adopt(function)`` or by naming it ``module:function`` in ``ESOI_FINDER``. With none adopted every search raises
-``FinderNotAdopted`` naming this: nothing here falls back to matching words, so a missing implementation is visible.
+A repository adopts a finder with ``adopt(function)`` or by naming it ``module:function`` in ``ESOI_FINDER``. With none adopted ``adopted`` raises ``FinderNotAdopted`` naming this, so a missing
+implementation is visible; a caller that also serves without one asks ``or_shipped``, which gives the lexical finder of this folder.
 """
 from __future__ import annotations
 
@@ -61,6 +61,14 @@ def adopted(finder: Optional[Finder] = None) -> Finder:
     if spec:
         return named(spec)
     raise FinderNotAdopted(NOT_ADOPTED)
+
+
+def or_shipped(finder: Optional[Finder] = None) -> Finder:
+    """``adopted``, or the finder that comes with ESOI where none was passed, adopted or named: for a caller that also serves somebody who only installed ESOI."""
+    if finder is None and adopted_by_call["finder"] is None and not os.environ.get(FINDER_ENV, "").strip():
+        from esoi.understanding.find_applicable_solution.lexical_finder import lexical_finder
+        return lexical_finder
+    return adopted(finder)
 
 
 def candidate_of(found: Any) -> Dict[str, Any]:

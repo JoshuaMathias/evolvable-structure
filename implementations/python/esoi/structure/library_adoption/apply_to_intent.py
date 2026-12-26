@@ -264,13 +264,9 @@ def candidates_for(lines: Iterable[str], solutions: Mapping[str, Mapping[str, An
     """For each drafted line, the solutions that may already do it, closest first, each with its question and parameters, so that one choice of all of them can be made at once. ``solutions`` is
     ``{origin: row}`` of all that may be applied. The adopted finder decides which are close; with none, shared words do, which only suggests: whoever drafts judges what fits."""
     from esoi.understanding.find_applicable_solution import find_applicable
-    from esoi.understanding.find_applicable_solution.lexical_finder import lexical_finder
     entries = [{"id": origin, "kind": "solution", "title": r.get("name", ""), "purpose": r.get("purpose", ""), "approach": r.get("approach", ""), "summary": r.get("description", ""),
                 "parameters": r.get("parameters", ""), "refs": []} for origin, r in solutions.items()]
-    try:
-        find = find_applicable.adopted(finder)
-    except find_applicable.FinderNotAdopted:
-        find = lexical_finder
+    find = find_applicable.or_shipped(finder)
     out = []
     for line in lines:
         found = find_applicable.find(entries, line, count=count * 3, finder=find)

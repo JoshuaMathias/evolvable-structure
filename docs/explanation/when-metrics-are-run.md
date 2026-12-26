@@ -144,7 +144,8 @@ each case is next, and stops at the first failure so that it is fixed. The same 
   waits for the commit.
 - **A recorded result counts the first answer of each case** on this version, passed or failed. Trying a failure again shows progress and never
   changes the number, or a way that varies would look better than it is. So `--record` runs only the cases without an answer, such as those an
-  interrupted run left open, and says when nothing is new.
+  interrupted run left open, and says when nothing is new. An error counts as no answer unless a recorded run ended with it, since it may be an outage;
+  so a way that sometimes fails with an error can be tried again there.
 - **Named cases** (`--only A,B`) are run as asked, once each, in the same order, stopping at a failure. A pattern (`--only 'CHAT-*'`)
   names a set and is worked like a tier; a stage can name its cases the same way (`sample=only:CHAT-*`). `--failed` runs the cases that failed last.
   A failure that waits for someone's decision is left out by naming the others.

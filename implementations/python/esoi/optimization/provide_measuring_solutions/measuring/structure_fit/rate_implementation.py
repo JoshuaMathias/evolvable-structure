@@ -43,15 +43,11 @@ def exists_of(config, text: str, *itself: str) -> str:
     """What the project's own search finds that does the same or part of it. Left out: ``itself`` (the solution served and, for an implementation, its own id and name) and every implementation of a
     solution named in ``itself``: those are alternatives its metric chooses between, so none is a second copy of another. Implementations of other solutions stay."""
     from esoi.understanding.find_applicable_solution import find_applicable
-    from esoi.understanding.find_applicable_solution.lexical_finder import NO_CANDIDATE_BELOW, lexical_finder
+    from esoi.understanding.find_applicable_solution.lexical_finder import NO_CANDIDATE_BELOW
     from esoi.understanding.spec_search import spec_index
     entries = [e for e in spec_index.build(config)["entries"] if e["id"] not in itself and e["id"].partition(":")[0] not in itself]
-    try:
-        finder = find_applicable.adopted()
-    except find_applicable.FinderNotAdopted:
-        finder = lexical_finder
     by_id = {e["id"]: e for e in entries}
-    found: List[str] = [f"{c['id']}: {by_id[c['id']].get('title', '')}" for c in find_applicable.find(entries, text, count=FOUND, finder=finder)
+    found: List[str] = [f"{c['id']}: {by_id[c['id']].get('title', '')}" for c in find_applicable.find(entries, text, count=FOUND, finder=find_applicable.or_shipped())
                         if c["likelihood"] >= NO_CANDIDATE_BELOW and c["id"] in by_id]
     return "\n".join(found) or f"nothing found for: {text}"
 

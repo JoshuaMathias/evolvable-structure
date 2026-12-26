@@ -63,3 +63,22 @@ def test_a_solution_is_found_by_its_id_or_its_name_whatever_the_finder_makes_of_
         assert find_applicable.find(entries, text, finder=lambda *a: [("two", 0.4), ("one", 0.1)]) == [
             {"id": "one", "likelihood": 1.0, "adapting_parameter": ""}, {"id": "two", "likelihood": 0.4, "adapting_parameter": ""}]
     assert find_applicable.find(entries, "?", finder=lambda *a: []) == []
+
+
+def test_solution_relevance_uses_the_shipped_finder_when_none_is_adopted_and_says_which(monkeypatch):
+    from pathlib import Path
+    from esoi.understanding.find_applicable_solution import lexical_finder
+    from esoi.understanding.solution_relevance import relevance_cases
+    monkeypatch.setitem(find_applicable.adopted_by_call, "finder", None)
+    monkeypatch.delenv(find_applicable.FINDER_ENV, raising=False)
+    root = next(p for p in Path(__file__).resolve().parents if (p / "esoi.toml").is_file())
+    case = {"args": {"text": "leaderboard"}, "expect": {"gold": ["leaderboard"]}}
+    row = relevance_cases.score_case(relevance_cases.runner(root, "lexical_index"), case)
+    shipped = "esoi.understanding.find_applicable_solution.lexical_finder:lexical_finder"
+    assert row["ok"] and row["finder"] == shipped and relevance_cases.aggregate([row])["finder"] == shipped
+    chosen = relevance_cases.runner(root, "", rank=lambda index, text, limit: [{"solution_id": "leaderboard", "score": 1.0, "via": ["model"]}])
+    assert "finder" not in relevance_cases.aggregate([relevance_cases.score_case(chosen, case)])      # a model that reads every solution uses none
+    monkeypatch.setenv(find_applicable.FINDER_ENV, "nowhere:nothing")
+    with pytest.raises(find_applicable.FinderNotAdopted, match="cannot be imported"):
+        find_applicable.or_shipped()
+    assert find_applicable.or_shipped(lexical_finder.lexical_finder) is lexical_finder.lexical_finder

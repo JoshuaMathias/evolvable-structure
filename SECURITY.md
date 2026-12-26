@@ -23,7 +23,7 @@ What the other commands run:
 | `esoi next`, after a run failed | the other implementations of that solution, to see which could take over |
 | `esoi run-flow`, also a dry run and `--diagram` | the intent's `flow.py`; with `--apply`, the solutions it calls |
 | `esoi remote`, also `status` | the adapter that `[remote]` in `esoi.toml` names |
-| `esoi check`, `rules`, `next`, `select`, `leaderboard`, `cascade`, `stale`, `spec`, `specs`, `consider`, `override`, `override-finding`, `tracker` | what the project sets up, without asking you: `plugins`, `selection` and the `[tier_one]` `verifier` in `esoi.toml`, and a `case_sources.py` in an evaluation component |
+| `esoi check`, `rules`, `next`, `select`, `leaderboard`, `cascade`, `stale`, `attest`, `spec`, `specs`, `consider`, `override`, `override-finding`, `tracker` | what the project sets up, without asking you: `plugins`, `selection` and the `[tier_one]` `verifier` in `esoi.toml`, and a `case_sources.py` in an evaluation component |
 | `esoi check` and `next`, when `esoi.toml` enables rule S37 | the package, every solution's example and the README's example |
 
 The last row runs in a child process that blocks Python's network connections and other programs, and gets no environment variable that looks like

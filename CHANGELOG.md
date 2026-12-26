@@ -4,6 +4,7 @@ What a project built on ESOI notices, and what it has to do. One entry says one 
 
 ## Unreleased
 
+- **`esoi consider TEXT` answers without an adopted finder**, with the lexical one that comes with ESOI, as `esoi find` does; before, it stopped with exit code 2. A finder named in `ESOI_FINDER` that can't be loaded is an error in `esoi find` too, where it was passed over in silence. A recorded run of solution relevance says in its details which finder it used.
 - **A recorded result counts the first answer of each case.** `esoi run --record` on unchanged code tried only the failures again, so a way whose answers vary looked better each time. It now runs only cases without an answer. When nothing is new it says so, writes no row and exits 0: a script that needs another independent run adds `--fresh` (and `--force "reason"` where that may spend; the likely cost is said first).
 - **Results in which failures were tried again give no verdict** ("failed and then passed on this version" beside "reused" in their details). Run the command that is named: where the code is unchanged it takes the first answers from the log of runs and runs nothing again.
 - **After a scorer was changed and changed back, a comparison no longer reads the answers that the other scorer judged.** Without a log of runs it counts passes only.
