@@ -132,6 +132,12 @@ def test_one_way_alone_is_as_before(chair):
     assert not (chair.root / "esoi" / "applied_solutions.csv").exists() and "Also in use" not in page(chair)
 
 
+def test_check_lists_only_what_would_change_what_somebody_does(both):
+    said = both("check")
+    assert "still empty" not in said and "To write" not in said and said.splitlines()[-1] == "Structure check: ok"
+    assert "still empty: " in both("check --findings") and json.loads(both("check --json"))["to_write"]
+
+
 def test_a_question_about_a_way_needs_no_step_of_its_own():
     from esoi.structure.library_adoption import carry_out
     assert carry_out.stepped({"kind": "add-alternative", "question": "What else?"}) == {"kind": "add-alternative", "question": "What else?"}      # it ended `esoi next` with a KeyError
