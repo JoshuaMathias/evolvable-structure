@@ -10,7 +10,7 @@ A sheet of paper is enough. Go on to the longer form only when more people or mo
 - **It finds out what it is by being made**, as a story or a painting does. Don't write down its ending or a measure. If you are stuck, write two ways back in, try each for an evening, and go where you want to go on.
 - **Someone has died, or left.** Nothing here is needed now. One small thing for tomorrow is enough, the rest of the house can stay as it is, and there is somebody to ring.
 - **It is done for its own sake**, or watching a sign makes you grasp at it. Leave it unmeasured.
-- **There is one exam, and soon.** Don't compare ways to study. Mix them and begin with what you are least sure of.
+- **There is one exam, within about two months.** Don't compare ways to study. Mix the topics in each sitting, begin with what you are least sure of, and say each answer before you turn the card: an answer you have just read feels known.
 - **You don't know yet what you want.** Then line 1 can't be filled in, and that is fine. For a few weeks note what you look forward to and what you put off, spend a day with two people who live differently, and try the cheapest piece of what drew you. Come back when a sentence wants to be written.
 - **Something keeps you safe or well**: a treatment, a medicine, meetings, a sponsor. Don't test it against something else. Keep it, add to it, and ask the people who treat or know you.
 
@@ -26,7 +26,7 @@ On a day with little energy three lines are enough: what matters today, what I d
 6. **How I will tell which is better**: one thing to look at that someone else could see too, and when. Look before you start too, or you will see which way is better and not whether either helped. Look a last time once the new has worn off. **And what must not happen** to anyone, whatever that one thing says.
 7. **The cheapest thing I can do today** that would tell me something.
 
-When the day comes, write down what you saw and which way you chose. Then change the line that turned out wrong, and look again at everything that rests on it. When it is line 1, that is lines 3 to 6 and what you saw so far. That is all of ESOI in small.
+When the day comes, write down what you saw and which way you chose. Then change the line that turned out wrong, and look again at everything that rests on it: after line 1, lines 3 to 6 and what you saw.
 
 When a way is tried on people, ask them first; with patients, pupils or a study, ask whether an ethics review is needed. Comparing cases that are already over is safer. Where health, safety, law or a lot of money is at stake, bring what you found to the person who answers for it: it helps them decide.
 
@@ -46,7 +46,7 @@ A nurse has moved to a new country and wants to nurse again.
 
 On 1 March the hospital had sent the board's list and the board itself hadn't answered. So: B. The hospital helps with the papers; the board still decides. Lines 1 to 4 didn't change.
 
-This is done one time and gets one answer, so nobody takes turns or counts tries: start both, and on the day your own line 6 decides.
+This is done once and gets one answer, so nobody takes turns or counts tries: start both, and on the day line 6 decides.
 
 **When somebody asks for money first**, find out who really decides, and ask them what costs nothing to ask. Pay nobody before you have in writing what is needed, and from whom.
 
@@ -97,9 +97,9 @@ That many show it 8 times in 10. If you will have fewer, look at an earlier sign
 
 **When practice makes you better**, compare where each way stands now, by its last tries, and not the average of all. Name a safe way to fall back on, and the day on which you would turn to it.
 
-Write down which result would make you choose the other way, and in the end how sure you are. Give both ways a fair chance: similar customers, the same season, half of the good district each, and half of them the other way first. When each way is tried with other people, count both groups ("65 of 84"). The support you turn to on the hardest days will always look worse in the count.
+Write down which result would make you choose the other way, and in the end how sure you are. Give both ways a fair chance: similar customers, the same season, and half of them the other way first. When each way is tried with other people, count both groups ("65 of 84"). The support you turn to on the hardest days will always look worse in the count.
 
-**Something you learn can't be unlearned**, so taking turns doesn't work for studying. Split the topics: one way for half of them, the other for the rest, then test yourself on both.
+**Something you learn can't be unlearned**, so taking turns doesn't work for studying. For one exam soon, see [the list at the top](#when-to-skip-this). Else split the topics, half for each way, and test yourself on both.
 
 **Several places** can need different ways. Look at each place by itself before you average, and let each choose.
 
@@ -157,7 +157,7 @@ keeping it anyway until a named decision. Put that under "Which way is chosen" o
 - Add a row to the results table each time an implementation or the cases change.
 - Review the intent's vision statement, problems and ideals when direction changes, and the results when something is rerun.
 - Use [review-sheet.md](../reference/templates/review-sheet.md) to lay the specifications out as a spreadsheet for someone else to review.
-- Copy [repository-standard.md](../reference/templates/repository-standard.md) once the shape has settled, and keep it short.
+- Copy [repository-standard.md](../reference/templates/repository-standard.md) once the shape has settled.
 
 When the files multiply, move to [the tools](apply-with-tools.md), which check that links agree, that every file has an
 owner, and that results are fresh.

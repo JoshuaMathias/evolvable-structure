@@ -214,6 +214,8 @@ ON_A_PAGE = {      # what somebody looked for on a page and didn't find: where i
     "ifeoma-d": ("how-to/apply-by-hand.md", ("whether I get the licence is the licensing board's", "Pay nobody before you have in writing")),
     "samira-b": ("how-to/apply-by-hand.md", ("one that isn't good enough yet but can be by the day stays",)),
     "samira-f": ("how-to/apply-by-hand.md", ("Name a safe way to fall back on",)),
+    "rosa-a": ("how-to/apply-by-hand.md", ("There is one exam, within about two months.** Don't compare ways to study", "For one exam soon, see [the list at the top](#when-to-skip-this)")),
+    "rosa-b": ("how-to/apply-by-hand.md", ("say each answer before you turn the card: an answer you have just read feels known",)),
     "tove-e": ("how-to/apply-by-hand.md", ("Set an alarm on your phone for the day you look: nothing else here reminds you",)),
     "tove-f": ("how-to/apply-by-hand.md", ("an earlier sign that comes more often (who asks for the price, not who buys)",)),
     "priya-d": ("how-to/choose-what-comes-first.md", ("who carries it", "ask whether it worked")),
