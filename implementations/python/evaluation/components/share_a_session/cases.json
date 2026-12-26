@@ -2045,5 +2045,258 @@
     "questions": 0
    }
   }
+ },
+ {
+  "id": "SES-028",
+  "kind": "status",
+  "area": "status",
+  "description": "what is known about the solution is shown, and no pointer to the file that holds it",
+  "args": {
+   "facts": {
+    "solution": {
+     "id": "water",
+     "name": "Water the garden",
+     "approach": "Water by what the soil needs.",
+     "purpose": "Keep plants alive.",
+     "description": "One rule for all beds.",
+     "measures_of_success": "",
+     "problems": [
+      {
+       "id": "Plants dry out",
+       "name": "Plants dry out",
+       "line": "Plants dry out",
+       "fields": {
+        "description": "Plants dry out",
+        "who_has_it": "The beds by the wall",
+        "significance": ""
+       },
+       "missing": [
+        "Description",
+        "Significance"
+       ]
+      }
+     ],
+     "ideals": [],
+     "milestones": "",
+     "metric": "",
+     "application_question": "",
+     "out_of_scope": "",
+     "knowledge": "knowledge.csv: k-water-1",
+     "known": [
+      "Clay holds water for a week."
+     ]
+    },
+    "intent": {
+     "id": "garden",
+     "name": "A garden",
+     "vision": "The garden feeds us.",
+     "problems": [
+      {
+       "id": "Little time",
+       "name": "Little time",
+       "line": "Little time",
+       "fields": {
+        "description": "Little time"
+       },
+       "missing": []
+      }
+     ],
+     "ideals": [
+      {
+       "id": "Easy care",
+       "name": "Easy care",
+       "line": "Easy care",
+       "fields": {
+        "principle": "Easy care"
+       },
+       "missing": []
+      }
+     ],
+     "solutions": [
+      {
+       "id": "share",
+       "name": "Share the harvest",
+       "line": "Give away what is left.",
+       "here": false
+      },
+      {
+       "id": "grow",
+       "name": "Grow food",
+       "line": "Eat what we grow.",
+       "here": true
+      }
+     ],
+     "opportunities": "",
+     "solution_coherence": "",
+     "covered": true
+    },
+    "milestones": [
+     {
+      "id": "grow",
+      "name": "Grow food",
+      "milestone": "First tomatoes",
+      "position": 1,
+      "total": 2,
+      "target": "2026-08-01"
+     },
+     {
+      "id": "water",
+      "name": "Water the garden",
+      "milestone": "No dry week",
+      "position": 2,
+      "total": 3,
+      "target": ""
+     }
+    ]
+   },
+   "page": "",
+   "find": [
+    "knowledge.csv",
+    "- Knowledge:",
+    "  - Clay holds water for a week."
+   ],
+   "times": 1
+  },
+  "expect": {
+   "eq": {
+    "sections": [
+     "To review",
+     "Containing solution",
+     "Top intent",
+     "Current milestone",
+     "Now",
+     "History"
+    ],
+    "found": [
+     "- Knowledge:",
+     "  - Clay holds water for a week."
+    ],
+    "questions": 0
+   }
+  }
+ },
+ {
+  "id": "SES-029",
+  "kind": "status",
+  "area": "status",
+  "description": "a long first sentence ends where a clause does",
+  "args": {
+   "facts": {
+    "solution": {
+     "id": "water",
+     "name": "Water the garden",
+     "approach": "Water by what the soil needs.",
+     "purpose": "Keep plants alive.",
+     "description": "One rule for all beds.",
+     "measures_of_success": "",
+     "problems": [
+      {
+       "id": "Plants dry out",
+       "name": "Plants dry out",
+       "line": "Plants dry out",
+       "fields": {
+        "description": "Plants dry out",
+        "who_has_it": "The beds by the wall",
+        "significance": ""
+       },
+       "missing": [
+        "Description",
+        "Significance"
+       ]
+      }
+     ],
+     "ideals": [],
+     "milestones": "",
+     "metric": "Water whenever the soil is dry two fingers deep under the leaves of each bed that we planted this spring or in the one before it, and note for each of them the day on which somebody did so and how much it took in all longer than anyone would like to read on a page",
+     "application_question": "",
+     "out_of_scope": "",
+     "knowledge": ""
+    },
+    "intent": {
+     "id": "garden",
+     "name": "A garden",
+     "vision": "The garden feeds us.",
+     "problems": [
+      {
+       "id": "Little time",
+       "name": "Little time",
+       "line": "Little time",
+       "fields": {
+        "description": "Little time"
+       },
+       "missing": []
+      }
+     ],
+     "ideals": [
+      {
+       "id": "Easy care",
+       "name": "Easy care",
+       "line": "Easy care",
+       "fields": {
+        "principle": "Easy care"
+       },
+       "missing": []
+      }
+     ],
+     "solutions": [
+      {
+       "id": "share",
+       "name": "Share the harvest",
+       "line": "Give away what is left.",
+       "here": false
+      },
+      {
+       "id": "grow",
+       "name": "Grow food",
+       "line": "Eat what we grow.",
+       "here": true
+      }
+     ],
+     "opportunities": "",
+     "solution_coherence": "",
+     "covered": true
+    },
+    "milestones": [
+     {
+      "id": "grow",
+      "name": "Grow food",
+      "milestone": "First tomatoes",
+      "position": 1,
+      "total": 2,
+      "target": "2026-08-01"
+     },
+     {
+      "id": "water",
+      "name": "Water the garden",
+      "milestone": "No dry week",
+      "position": 2,
+      "total": 3,
+      "target": ""
+     }
+    ]
+   },
+   "page": "",
+   "find": [
+    "Water whenever the soil is dry two fingers deep under the leaves of each bed that we planted this spring or in the one before it ...",
+    "longer than"
+   ],
+   "times": 1
+  },
+  "expect": {
+   "eq": {
+    "sections": [
+     "To review",
+     "Containing solution",
+     "Top intent",
+     "Current milestone",
+     "Now",
+     "History"
+    ],
+    "found": [
+     "Water whenever the soil is dry two fingers deep under the leaves of each bed that we planted this spring or in the one before it ..."
+    ],
+    "questions": 0
+   }
+  }
  }
 ]

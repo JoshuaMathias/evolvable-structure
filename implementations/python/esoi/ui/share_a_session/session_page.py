@@ -16,6 +16,7 @@ from esoi.structure.intent_registry import intents, milestones, registry
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.tables import ids
 from esoi.ui.share_a_session import owner_page
+from esoi.understanding.solution_consideration import knowledge
 
 # The status page: each section in order, whether the specifications fill it, and what stands there until the session writes something.
 SECTIONS: Tuple[Tuple[str, bool, str], ...] = (
@@ -27,7 +28,7 @@ SECTIONS: Tuple[Tuple[str, bool, str], ...] = (
     ("History", False, ""),
 )
 SOLUTION_FIELDS = ("purpose", "description", "measures_of_success", "milestones")
-MORE_FIELDS = ("application_question", "out_of_scope", "knowledge")      # shown when they are filled in; nothing is missing without them
+MORE_FIELDS = ("application_question", "out_of_scope")      # shown when they are filled in; nothing is missing without them
 PROBLEM_FIELDS = ("description", "who_has_it", "significance")
 IDEAL_FIELDS = ("principle", "state_description", "hints_of_measurement")
 INTENT_FIELDS = ("solution_coherence",)
@@ -39,9 +40,10 @@ EARLIER = {"description": "problem"}   # the column a specification written befo
 
 
 def one_line(text: str, limit: int = LONGEST) -> str:
-    """The first sentence of a field, cut at a word when it is long."""
+    """The first sentence of a field. A long one ends where a clause does, or at a word where none ends in its second half."""
     first = re.split(r"(?<=[.!?])\s", " ".join((text or "").split()), maxsplit=1)[0]
-    return first if len(first) <= limit else first[:limit].rsplit(" ", 1)[0] + " ..."
+    clause = re.match(rf".{{{limit // 2},{limit}}}(?=[,;:] )", first)
+    return first if len(first) <= limit else (clause[0] if clause else first[:limit].rsplit(" ", 1)[0]) + " ..."
 
 
 def label(field: str) -> str:
@@ -86,11 +88,12 @@ def facts(project: Config, solution_id: str) -> Tuple[Dict[str, Any], Optional[s
     mine = set(ids(row.get("problem_ids", "")) + ids(row.get("ideal_ids", "")))      # shown with the solution, so not again with the intent
     chain = [next_milestone.solution_named(loaded, i) or {} for i in seen]               # what this work serves on the way up stands first in the intent's lists
     first = {i for s in chain for i in ids(s.get("problem_ids", "")) + ids(s.get("ideal_ids", ""))}
-    metric = next((m for m in loaded.metrics if m["metric_id"] == row.get("authoritative_metric_id")), None)
-    measure = (metric.get("purpose") or metric["metric_id"]) if metric else ""
+    written = registry.read_rows(project, "metrics.csv") + loaded.metrics      # its own words first: the loaded ones may be those of a way of measuring that many metrics share
+    measure = next((m["purpose"] for m in written if m["metric_id"] == row.get("authoritative_metric_id") and m.get("purpose")), row.get("authoritative_metric_id", ""))
     siblings = next_milestone.intent_solutions(loaded, top_id)
     return {
-        "solution": {"id": solution_id, "name": row.get("name", ""), "approach": row.get("approach", ""), **{f: row.get(f, "") for f in SOLUTION_FIELDS + MORE_FIELDS}, "milestones": milestones_told(row), "metric": measure,
+        "solution": {"id": solution_id, "name": row.get("name", ""), "approach": row.get("approach", ""), **{f: row.get(f, "") for f in SOLUTION_FIELDS + MORE_FIELDS + ("knowledge",)}, "milestones": milestones_told(row), "metric": measure,
+                     "known": [k["claim"] for k in knowledge.all_items(project, loaded) if solution_id in k["solution_ids"] and k["status"] == "active"],
                      "problems": about(loaded.problems, "problem_id", ids(row.get("problem_ids", "")), PROBLEM_FIELDS),
                      "ideals": about(loaded.ideals, "ideal_id", ids(row.get("ideal_ids", "")), IDEAL_FIELDS)},
         "intent": {"id": top_id, "name": top.row.get("name", "") if top else "", "vision": top.row.get("vision_statement", "") if top else "",
@@ -141,6 +144,8 @@ def generated(data: Dict[str, Any]) -> Dict[str, str]:
     s, i, lacking = data["solution"], data["intent"], gaps(data)
     solution = [f"**{s['name']}**: {one_line(s['approach'])}"] + [f"- {label(f)}: {' '.join(s[f].split()) or 'not specified yet'}" for f in SOLUTION_FIELDS]
     solution += [f"- Authoritative metric: {one_line(s['metric']) or 'not specified yet'}"] + [f"- {label(f)}: {one_line(s[f])}" for f in MORE_FIELDS if s[f]]
+    known = s.get("known") or []
+    solution += ["- Knowledge:"] * bool(known) + [f"  - {one_line(claim)}" for claim in known[:MOST]] + [f"  - and {len(known) - MOST} more"] * (len(known) > MOST)
     solution += described("Problems", s["problems"]) + described("Ideals", s["ideals"])
     intent = [f"**{i['name']}**: {i['vision'] or 'no vision statement yet'}"] + [f"- {label(f)}: {' '.join(i[f].split())}" for f in ("opportunities",) + INTENT_FIELDS if i[f]]
     intent += described("Problems", i["problems"]) + described("Ideals", i["ideals"])
