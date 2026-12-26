@@ -12,18 +12,19 @@ Exactly equal estimates keep the selected arm. A project (``[switching]``) or a 
 into a stricter policy (``esoi.optimization.leaderboard.switching_policy``)."""
 from __future__ import annotations
 
+import functools
 import math
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 from esoi.optimization.leaderboard import gate_cases, stats
 from esoi.optimization.leaderboard.arm_kinds import is_ablation
-from esoi.optimization.leaderboard.case_identity import comparable_with, largest_run, unverified
+from esoi.optimization.leaderboard.case_identity import cases_key, comparable_with, largest_run, scorers_differ, unverified
 from esoi.optimization.leaderboard.held_out_parts import case_numbers, case_runs, part_of, part_row, whole_row
 from esoi.optimization.leaderboard.ranking import estimate, pass_rate, rank, uses_balanced
 from esoi.optimization.leaderboard.results_log import Row, Rows, is_partial
-from esoi.optimization.leaderboard.rival_pairing import looks_between, rival_pairs
+from esoi.optimization.leaderboard.rival_pairing import history_of, looks_between, rival_pairs
 from esoi.optimization.leaderboard.switching_policy import ALPHA, Policy
 from esoi.terminal_text import amount
 
@@ -72,6 +73,7 @@ class Decision:
     p_incumbent: Optional[float] = None   # the same two-sided p, read from the selected arm's side
     barred: str = ""                  # why the rival may not be adopted whatever its result: a gate case failed, or was not run
     chosen_on: Tuple[Row, ...] = ()    # with a holdout, the selected arm's and the rival's result on the cases that choose; ``own`` and ``other`` then hold the held-out ones
+    choosing: List[Row] = field(default_factory=list, repr=False, compare=False)   # every result of the rival the choice may rest on: where several rivals are ahead, they are compared with each other on these
 
     @property
     def unsure(self) -> bool:
@@ -210,7 +212,7 @@ def decisions(rows: Rows, selected: str, eval_dir: Optional[Path] = None, histor
     Exactly equal estimates keep the selected arm."""
     policy = policy or Policy()
     pairs = rival_pairs(rows, selected, eval_dir, history)[0]
-    parts = [split_pair(per_case, own, rival, policy.holdout) for own, rival in pairs]
+    parts = [policy.unread or split_pair(per_case, own, rival, policy.holdout) for own, rival in pairs]
     claims = [part[0] for part in parts if not isinstance(part, str)]
     tests = iter(zip(claims, pair_tests(claims, per_case, history, policy)))
     out: List[Decision] = []
@@ -222,7 +224,9 @@ def decisions(rows: Rows, selected: str, eval_dir: Optional[Path] = None, histor
             decision = untested_decision(own, rival, selected, policy) if test is None else tested_decision(own, rival, selected, policy, test)
             decision.p_incumbent = None if test is None else test.p
             decision = both_parts(replace(decision, chosen_on=part[1]), selected)
-        out.append(gates_first(decision, selected))
+        decision.choosing = [r for row in history_of(rows, history).get(decision.rival, []) if not is_partial(row) and not row.get("not_known")
+                             and (r := part_row(per_case, row, policy.holdout, False) if policy.holdout else row) is not None]
+        out.append(decision if policy.unread else gates_first(decision, selected))
     return out
 
 
@@ -260,9 +264,26 @@ def both_parts(decision: Decision, selected: str) -> Decision:
 
 
 def replacing(found: List[Decision]) -> List[Decision]:
-    """The rivals that are to replace the selected arm, best first: on the cases that choose, where a part is held out."""
+    """The rivals that are to replace the selected arm, best first: on the cases that choose, where a part is held out. The first of them did at least as well as each other one it was compared with on
+    the way, on the most cases the two share (``side_by_side``): both can be ahead of the selected arm on a few cases, and far apart on all."""
     ahead = {d.rival: d for d in found if d.outcome == "rival" and d.switch}
-    return [ahead[row["impl"]] for row in rank({name: (d.chosen_on or (d.own, d.other))[1] for name, d in ahead.items()})]
+    order = [ahead[row["impl"]] for row in rank({name: (d.chosen_on or (d.own, d.other))[1] for name, d in ahead.items()})]
+    best = functools.reduce(lambda first, other: other if side_by_side(first, other) > 0 else first, order) if order else None
+    return sorted(order, key=lambda d: d is not best)
+
+
+def side_by_side(first: Decision, other: Decision) -> float:
+    """By how much one rival did better than another (``first``) on the most cases both were run on, or, where they share none, on the cases each was compared with the selected arm on."""
+    shared = [(a, b) for a in first.choosing for b in other.choosing if a.get("cases_sha") == first.other.get("cases_sha") and cases_key(a) == cases_key(b) and not scorers_differ(a, b)]
+    a, b = max(reversed(shared), key=lambda pair: int(float(pair[0].get("cases") or 0)), default=(first.other, other.other))
+    return estimate(b) - estimate(a)
+
+
+def as_good(found: List[Decision], winner: str) -> List[str]:
+    """The other rivals that are to replace the selected arm as much as ``winner``: exactly as good as it, compared with each other."""
+    ahead = replacing(found)
+    best = next((d for d in ahead if d.rival == winner), None)
+    return [d.rival for d in ahead if best is not None and d is not best and side_by_side(best, d) == 0]
 
 
 def gates_first(decision: Decision, selected: str) -> Decision:

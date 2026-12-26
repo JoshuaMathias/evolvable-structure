@@ -228,10 +228,10 @@ def components_of(network: Network, sid: str) -> List[str]:
     return out
 
 
-def result_line(network: Network, component: str, impl: str, rows: List[Dict[str, str]], selected: str) -> str:
-    newest = rows[-1]
-    passed, cases = newest.get("passed", "?"), newest.get("cases", "?")
-    balanced = f", balanced {newest['balanced']}" if (newest.get("balanced") or "").strip() else ""
+def result_line(network: Network, component: str, newest: Dict[str, str], runs: int, selected: str) -> str:
+    impl = newest["impl"]
+    result = f"passed {newest.get('passed_total') or newest.get('passed', '?')} of {newest.get('cases_total') or newest.get('cases', '?')}" + (f" in {newest['runs']} runs" if newest.get("runs") else "")
+    result += ", score not known" if newest.get("not_known") else f", balanced {newest['balanced']}" if (newest.get("balanced") or "").strip() else ""
     mark = " [selected]" if impl == selected else ""
     note = ""
     if network.stale:
@@ -241,22 +241,15 @@ def result_line(network: Network, component: str, impl: str, rows: List[Dict[str
         except Exception:   # a repository without git history still gets its results
             why = ""
         note = f" (stale: {clip(why, 160)})" if why else ""
-    older = f"; {amount(len(rows) - 1, 'earlier run')}" if len(rows) > 1 else ""
+    older = f"; {amount(runs - 1, 'other result')}" if runs > 1 else ""
     detail = f"; {clip(newest.get('details', ''), DETAIL_CHARS)}" if (newest.get("details") or "").strip() else ""
-    return (f"{impl}{mark}: passed {passed} of {cases}{balanced} on {newest.get('date', '?')}, commit {newest.get('git_sha', '?')}, "
+    return (f"{impl}{mark}: {result}{' of ' + newest['sample'] if newest.get('sample') else ''} on {newest.get('date', '?')}, commit {newest.get('git_sha', '?')}, "
             f"cases {newest.get('cases_sha', '?')}{older}{detail}{note}")
 
 
-def score_of(rows: List[Dict[str, str]]) -> float:
-    newest = rows[-1]
-    try:
-        return float(newest.get("balanced") or "nan") if (newest.get("balanced") or "").strip() else int(newest.get("passed") or 0) / max(int(newest.get("cases") or 1), 1)
-    except ValueError:
-        return 0.0
-
-
 def results_section(network: Network, sid: str, selected: str) -> Section:
-    """Every recorded result of the solution's implementations, newest run per implementation, best first. Older code is said, never hidden."""
+    """Every recorded result of the solution's implementations, ranked as ``esoi leaderboard`` ranks it: repeated runs of one version are one result, and a run of named cases stands apart. Older code is said, never hidden."""
+    from esoi.optimization.leaderboard import ranking, results_log, stage_standings
     lines: List[str] = []
     log = Path(network.config.results).as_posix()
     for component in components_of(network, sid):
@@ -264,9 +257,10 @@ def results_section(network: Network, sid: str, selected: str) -> Section:
         if not arms:
             lines.append(f"{component}: no recorded result in {log}")
             continue
-        lines.append(f"{component} ({log}), newest run per implementation, best first:")
-        for impl, rows in sorted(arms.items(), key=lambda kv: (-score_of(kv[1]), kv[0])):
-            lines.append("  " + result_line(network, component, impl, rows, selected))
+        arms = stage_standings.pooled_history(arms, cascade_staleness(network, component), network.config if network.on_disk else None)
+        lines.append(f"{component} ({log}), one result per implementation, best first:")
+        ranked = sorted(ranking.rank(ranking.shown(arms)), key=results_log.is_partial)
+        lines += ["  " + "Not ranked, named cases only: " * results_log.is_partial(row) + result_line(network, component, row, len(arms[row["impl"]]), selected) for row in ranked]
     if not lines:
         lines.append("No metric of this solution names a command that records results, so nothing is measured yet.")
     return Section(0, "Recorded results", lines)

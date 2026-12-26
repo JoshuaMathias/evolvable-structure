@@ -1,5 +1,6 @@
 """What a run records, what it says next and what a call then runs agree: a half-written log line, a run whose cases raised, cases that can't be read, a promotion between two
 implementations in one file, and the one answer to which implementation is in use. Each test works in a new project of its own, through the commands a person types."""
+import csv
 import json
 import os
 import subprocess
@@ -313,3 +314,44 @@ def test_after_a_change_of_the_code_a_promotion_says_that_the_results_are_of_old
         commits()
         _, said = shop.esoi("select", "--promote", "greet-a-person")
         assert "Not every result is of the code as it is now (" in said and "greet: " in said and "`esoi run --stale`" in said, said
+
+
+def noted_rows(shop, *rows):
+    """Results of the example's component as somebody recorded them: ``(implementation, passed, cases, sample)`` on the cases and code there are now."""
+    shop.run("plain")
+    head, first = shop.log.read_text().splitlines()[:2]
+    columns = head.split(",")
+    base = dict(zip(columns, next(csv.reader([first]))))
+    with shop.log.open("w", newline="") as file:
+        table = csv.DictWriter(file, columns)
+        table.writeheader()
+        for impl, passed, cases, sample in rows:
+            table.writerow({**base, "impl": impl, "passed": passed, "cases": cases, "sample": sample, "dev": f"{passed}/{cases}", "code_fingerprint": ""})
+    shop.commit()
+
+
+def listed_stages(shop, stages):
+    from esoi.structure.intent_registry.rowedit import edit_row
+    with (shop.root / "esoi" / "metrics.csv").open() as file:
+        metric = next(csv.DictReader(file))["metric_id"]
+    edit_row(shop.root / "esoi", "metrics.csv", "metric_id", metric, {"cascading_conditionals": stages, "cascading_conditionals_instruction": ""})
+
+
+def test_two_that_are_ahead_are_compared_with_each_other(shop):
+    listed_stages(shop, "")
+    noted_rows(shop, ("plain", 3, 6, "sample:6"), ("greet", 6, 6, "sample:6"), ("greet", 14, 30, ""), ("warm", 6, 6, "sample:6"), ("warm", 30, 30, ""))
+    said = shop.esoi("leaderboard")[1]
+    assert "Warm is ahead, and is not promoted: a call can't run warm" in said and "equally" not in said, said      # and not greet, which is as good on the six alone
+
+
+def test_a_list_of_stages_with_a_mistake_stops_every_command_alike(shop):
+    noted_rows(shop, ("plain", 3, 30, ""), ("greet", 30, 30, ""))
+    assert "greet beats the selected plain" in shop.esoi("leaderboard")[1]
+    listed_stages(shop, "few [sample=sample:6] > whole [sample=full | lead=significant:0.05]")
+    shop.commit()
+    for command in (["leaderboard"], ["select", "--promote", "--dry-run"], ["cascade"]):
+        said = shop.esoi(*command)[1]
+        assert "few has no gate" in said and "nothing is chosen by it" in said, said
+        assert not any(words in said for words in ("prefers", "beats", "->", "Ahead in the cascade")), said
+    said = shop.esoi("check", "--findings")[1]
+    assert "S32" in said and "S10" not in said

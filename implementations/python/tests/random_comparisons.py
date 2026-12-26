@@ -432,6 +432,10 @@ class Runs:
                 self.said[case][way] = [{"ok": draw.random() < good, "score": round(min(1, max(0, good + draw.uniform(-0.4, 0.4))), draw.choice([1, 3])), "cost": round(draw.random() * dear, 10)} for _ in range(self.times[way])]
 
         self.staged = draw.random() < 0.5      # whether a stage of the metric decides
+        self.few = []      # the cases ``w0`` was run on, where it has only a sample and its rivals have a run of every case too
+        self.sampled = not self.held_out and not self.staged and len(self.cases) >= 6 and draw.random() < 0.7
+        if self.sampled:
+            self.times = dict.fromkeys(self.ways, 1)
 
     def worth(self, way, case, at):
         """What one run of a case is worth, in millionths, with what that case itself cost."""
@@ -508,10 +512,16 @@ def run_mismatches(seed, folder):
             stage("none")
         for words in (["init", "-q", "."], ["add", "-A"], ["-c", "user.name=T", "-c", "user.email=t@example.com", "commit", "-qm", "all"]):
             subprocess.run(["git", *words], check=True)
-        for way in runs.ways:
+        if runs.sampled:
+            put(folder, ".git/run", "0")
+            for way in runs.ways:
+                esoi("run", runs.called, "--impl", way, "--fresh", "--record", "--keep-going", "--sample", "5")
+            with open("evaluation/components/per_case.csv", encoding="utf-8") as file:
+                runs.few = [row["case_id"] for row in csv.DictReader(file) if row["impl"] == "w0" and row["sample"]]
+        for way in runs.ways[runs.sampled:]:
             for at in range(runs.times[way]):
                 put(folder, ".git/run", str(at))
-                esoi("run", runs.called, "--impl", way, "--fresh", "--record", "--keep-going")
+                esoi("run", runs.called, "--impl", way, "--fresh", "--record", "--keep-going", *(["--force", "the sample had failures"] if runs.sampled else []))
         of_runs(runs, differs)
     finally:
         os.chdir(place)
@@ -527,7 +537,8 @@ def is_held_out(case, share):
 def of_runs(runs, differs):
     held = [c for c in runs.cases if is_held_out(c, runs.held_out)]
     rest = [c for c in runs.cases if c not in held]
-    parts = [held, rest] if runs.held_out else [runs.cases]
+    parts = [held, rest] if runs.held_out else [runs.few or runs.cases]
+    choose = runs.cases if runs.few else parts[-1]      # two that are ahead are compared with each other on every case both have
     told = all(parts)
     ahead, behind, chance = {}, {}, {}
     if told:
@@ -538,8 +549,8 @@ def of_runs(runs, differs):
         first, second = sorted(chance, key=chance.get)
         chance[first] = min(Fraction(1), 2 * chance[first])
         chance[second] = max(chance.values())
-    best = max((w for w in ahead if ahead[w]), key=lambda w: runs.mean(w, parts[-1]), default="")
-    level = [w for w in ahead if best and ahead[w] and runs.mean(w, parts[-1]) == runs.mean(best, parts[-1])]
+    best = max((w for w in ahead if ahead[w]), key=lambda w: runs.mean(w, choose), default="")
+    level = [w for w in ahead if best and ahead[w] and runs.mean(w, choose) == runs.mean(best, choose)]
     sure = {w: chance[w] < FIRST_LOOK and sum(runs.lead(w, c) for c in parts[0]) > 0 for w in level}
     said = esoi("leaderboard")[1]
     label = next((x for x in said.splitlines() if x.startswith(f"Component {runs.called} ")), "").partition(") ")[2].split(" ")[0].rstrip(":")
@@ -550,8 +561,9 @@ def of_runs(runs, differs):
             differs("runs, leaderboard: p", abs(float(shown) - float(p)) <= 0.006 * float(p), True)
     for way in runs.ways:
         row = next((x for x in said.splitlines() if re.match(rf"  [* ] {way} ", x)), "")
-        passes = sum(one["ok"] for c in runs.cases for one in runs.said[c][way])
-        differs("runs, leaderboard: result", f"{passes}/{len(runs.cases) * runs.times[way]}" in row and (runs.times[way] == 1 or f"in {runs.times[way]} runs" in row), True)
+        run_on = runs.few if runs.few and way == "w0" else runs.cases
+        passes = sum(one["ok"] for c in run_on for one in runs.said[c][way][:runs.times[way]])
+        differs("runs, leaderboard: result", f"{passes}/{len(run_on) * runs.times[way]}" in row and (runs.times[way] == 1 or f"in {runs.times[way]} runs" in row), True)
     for command, words in (("leaderboard", said), ("promote", esoi("select", "--promote", "--dry-run")[1]), ("check", "\n".join(x for x in esoi("check", "--findings")[1].splitlines() if "S10 " in x))):
         who = re.search(r"(w\d) (?:beats|is ahead of|is to replace) the selected w0\b", words)
         differs(f"runs, {command}: who", who.group(1) in level if who else "", bool(level) or "")

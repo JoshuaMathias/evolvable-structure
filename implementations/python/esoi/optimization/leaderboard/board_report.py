@@ -23,7 +23,7 @@ from esoi.optimization.leaderboard.held_out_parts import held_out_gap
 from esoi.optimization.leaderboard.declared_choice import declared_decision, rating_offer, replacement_words, unsure
 from esoi.optimization.leaderboard.arm_selection import selected_impls
 from esoi.optimization.leaderboard.case_identity import describe_cases, unverified
-from esoi.optimization.leaderboard.ranking import cost_known, is_sampled, rank, result_words, tokens_label
+from esoi.optimization.leaderboard.ranking import cost_known, is_sampled, rank, result_words, shown, tokens_label
 from esoi.optimization.leaderboard.results_log import Row, Rows, latest_by_impl, per_case_rows
 from esoi.optimization.leaderboard.selection_line import preference
 from esoi.optimization.leaderboard.rival_decisions import best_guess, decisions, interval_label, replacing, standing_words, where_they_differ
@@ -110,9 +110,9 @@ def say_attested(report: Report, comp: Component) -> None:
 
 def say_comparisons(report: Report, comp: Component) -> None:
     """Print each comparison of the selected arm with a rival that was made on other rows than the latest ones."""
-    rows, sel = comp.rows, comp.sel
+    rows, sel, seen = comp.rows, comp.sel, shown(comp.history)
     for own, rival in rival_pairs(rows, sel, report.config.evaluation, comp.history)[0]:
-        if own is not rows.get(sel) or rival is not rows.get(rival["impl"]):
+        if own is not seen.get(sel) or rival is not seen.get(rival["impl"]):
             report.say(f"  = compared on {describe_cases(own)}: {sel} {result_words(own)} ({own.get('date', '')}) "
                        f"against {rival['impl']} {result_words(rival)} ({rival.get('date', '')})"
                        + (f"; {why}" if (why := scored_apart(rows.get(sel), rows.get(rival["impl"], rival))) else ""))
@@ -154,10 +154,13 @@ def say_component(report: Report, comp: Component) -> int:
     label, detail = failed_or(label, detail, rows.get(sel), declared)
     from esoi.optimization.leaderboard.selected_implementation import for_component
     official = for_component(config, comp.name)   # the one selection every command names; `sel` stays the arm this verdict compares against
-    shown = official["id"] if official and official["id"] else (sel or "none recorded")
-    say(f"Component {comp.name} (selected: {shown}{'; measured as ' + sel if sel and shown != sel else ''}) {in_words(label, detail)}: {detail}")
-    for line in format_rows(rows, sel, config.evaluation):
+    called = official["id"] if official and official["id"] else (sel or "none recorded")
+    say(f"Component {comp.name} (selected: {called}{'; measured as ' + sel if sel and called != sel else ''}) {in_words(label, detail)}: {detail}")
+    seen = shown(comp.history)
+    for line in format_rows(seen, sel, config.evaluation):
         say(line)
+    if newer := [f"{impl} {result_words(r)} on {describe_cases(r)}" for impl, r in sorted(rows.items()) if impl in seen and r.get("cases") != seen[impl].get("cases")]:
+        say(f"  = newer, and on fewer cases: {'; '.join(newer)}")
     if typed := sorted(guesses(config, comp.name) & {base_of(impl) for impl in rows}):
         say(f"  {'A guess' if len(typed) == 1 else 'Guesses'}, not {'a measurement' if len(typed) == 1 else 'measurements'}: {', '.join(typed)}. {'Its' if len(typed) == 1 else 'Their'} answers were typed in, so this says what somebody expects, and a real try decides")
     if unused := balance_unused(config, comp.name, rows):

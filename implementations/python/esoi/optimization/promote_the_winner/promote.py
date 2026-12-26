@@ -187,6 +187,7 @@ def first_choice(subject: Subject) -> Proposal:
     config = subject.config
     proposal = Proposal(subject.solution["solution_id"], "blocked", "", "")
     rows, stage, none_reason = latest_rows(subject, solution_stages(config, subject.registry, subject.solution))
+    none_reason = switching_policy.unread_stages(config, proposal.solution_id) or none_reason
     if none_reason:
         proposal.reason = none_reason
         return proposal
@@ -276,7 +277,7 @@ def compared(subject: Subject, policy: switching_policy.Policy) -> List[rival_de
 
 def pick_winner(subject: Subject, policy: switching_policy.Policy) -> Optional[Choice]:
     """The rival that clearly beats ``current`` (by the cascade's latest stage, else the paired decision), or None."""
-    if not subject.arms.get(subject.current):
+    if not subject.arms.get(subject.current) or policy.unread:
         return None
     found = compared(subject, policy)
     view = held_out_parts.selection_view(subject.arms, subject.per_case, policy.holdout)
@@ -287,7 +288,7 @@ def pick_winner(subject: Subject, policy: switching_policy.Policy) -> Optional[C
         best = next(iter(rival_decisions.replacing(found)), None)
         choice = None if best is None else Choice(best.rival, (best.own, best.other), False, policy, best)
     if choice is not None and choice.claim is not None:
-        choice.level = tuple(d.rival for d in rival_decisions.replacing(found) if d.rival != choice.winner and ranking.estimate(d.other) == ranking.estimate(choice.claim.other))
+        choice.level = tuple(rival_decisions.as_good(found, choice.winner))
     return choice
 
 
@@ -495,6 +496,8 @@ def held_back(subject: Subject, policy: switching_policy.Policy) -> Optional[Pro
     """The implementation that is ahead without being promoted, and why: it failed a gate, its results don't count yet (uncommitted or changed code), the lead isn't what the project asks for, or a
     rating could settle a near tie. None when there is nothing to say."""
     sid = subject.solution["solution_id"]
+    if policy.unread:
+        return Proposal(sid, "held", subject.current, "", policy.unread)
     if (out := ruled_out(subject, policy)) is not None:
         return out
     seen = dataclasses.replace(subject, stale=lambda config, component, row, strict: subject.stale(config, component, row, False))   # every result as if its code were committed

@@ -7,7 +7,8 @@ from typing import Dict, List, Optional, Tuple
 
 from esoi.optimization.leaderboard import stats
 from esoi.structure.intent_registry.config import Config
-from esoi.structure.intent_registry.registry import Registry, first_arm
+from esoi.structure.intent_registry.registry import Registry, first_arm, read_rows
+from esoi.structure.intent_registry.tables import ids
 from esoi.optimization.leaderboard.results_log import Row
 
 
@@ -29,6 +30,7 @@ class Policy:
     origin: Tuple[Tuple[str, str], ...] = ()
     sufficient_tier: str = ""   # the tier (a stage name, a number or "final") an end user states as sufficient for switching to the best implementation
     holdout: float = 0.0   # [selection] holdout: the share of each case set kept out of the choice; claims are computed on it alone
+    unread: str = ""   # why nothing is chosen by the metric: the list of its stages has a mistake
 
     def source(self, key: str) -> str:
         return dict(self.origin).get(key, "configuration")
@@ -53,7 +55,19 @@ def policy_for(config: Config, solution_id: str, component: str = "", per_case: 
     return Policy(alpha=float(chosen.get("alpha", ALPHA)), min_cases=int(chosen.get("min_cases", 0)),
                   require_stage=str(chosen.get("require_stage", "")), sufficient_tier=str(chosen.get("sufficient_tier", "")),
                   require_significance=bool(chosen.get("require_significance", False)), origin=tuple(origin),
-                  holdout=holdout_fraction(config))
+                  holdout=holdout_fraction(config), unread=unread_stages(config, solution_id))
+
+
+def unread_stages(config: Config, solution_id: str) -> str:
+    """Why nothing can be chosen by a solution's metric: the first of its metrics that lists stages lists them with a mistake. What the owner asked for there can't be followed, and is not left out."""
+    from esoi.optimization.leaderboard.cascade_stages import load_stages
+    solution = next((r for r in read_rows(config, "solutions.csv") if r.get("solution_id") == solution_id), {})
+    by_id = {m.get("metric_id", ""): m for m in read_rows(config, "metrics.csv")} if solution else {}
+    for metric in (by_id[mid] for mid in ids(solution.get("metric_ids", "")) if mid in by_id and not ids(by_id[mid].get("measures_metric_ids", ""))):
+        stages, errors = load_stages(config, metric)
+        if stages or errors:
+            return f"the stages {metric['metric_id']} is measured in can't be read, so nothing is chosen by it: {'; '.join(errors)}" if errors else ""
+    return ""
 
 
 DEFAULT_SWITCHING_TIER = "4"   # the template's "Tier 4 by default" for a metric's `switching_tier` (only relevant once an implementation ran on a higher tier)

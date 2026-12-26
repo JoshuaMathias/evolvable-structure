@@ -2,9 +2,9 @@
 from __future__ import annotations
 
 from fractions import Fraction
-from typing import List, Optional, Tuple
+from typing import Dict, List, Optional, Tuple
 
-from esoi.optimization.leaderboard.results_log import Row, Rows
+from esoi.optimization.leaderboard.results_log import Row, Rows, is_partial
 
 
 def pass_rate(row: Row) -> float:
@@ -36,6 +36,15 @@ def dollars(row: Row) -> float:
 def cost_known(row: Row) -> bool:
     """Whether the row records a dollar cost (a blank cell means the price was unknown; 0 is a real zero)."""
     return row.get("cost_usd") is not None and str(row["cost_usd"]).strip() != ""
+
+
+def shown(history: Dict[str, List[Row]]) -> Rows:
+    """The result each implementation is shown and ordered by: of the newest cases it was run on, the newest run of the most of them. Named cases count only where there is nothing else."""
+    out: Rows = {}
+    for impl, rows in history.items():
+        whole = [r for r in rows if not is_partial(r)] or rows
+        out[impl] = max(enumerate(r for r in whole if r.get("cases_sha") == whole[-1].get("cases_sha")), key=lambda at: (int(float(at[1].get("cases") or 0)), at[0]))[1]
+    return out
 
 
 def rank(rows: Rows) -> List[Row]:

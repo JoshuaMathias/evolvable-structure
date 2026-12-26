@@ -25,7 +25,9 @@ def found_decision(config, registry, component: str, history: Dict[str, List[Row
         if not arms or arms[0][0] != component or ids(metric.get("measures_metric_ids", "")):
             continue
         stages, errors = cascade_stages.load_stages(config, metric)
-        if errors or not stages:
+        if errors:      # what they ask for can't be followed: nothing is chosen (``switching_policy.unread_stages``)
+            return None, {}
+        if not stages:
             continue
         return stage_standings.decision_for(config, component, stages, history, check, today, incumbent, lambda c: (lambda row: stale_reason(config, c, row, False)),
                                             sufficient=switching_policy.sufficient_tier_for(config, ids(metric.get("solution_ids", "")), metric))[1], metric
