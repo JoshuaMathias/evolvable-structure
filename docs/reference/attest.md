@@ -43,8 +43,8 @@ same alternative, result, day and words, and `--happened` in place of `--crossed
 **Whether another way would have prevented the harm is not known.** The output says so before you choose the other way. With `--where` it also
 asks whether the way is ruled out only there (`--only-there`) or everywhere, which holds until you say.
 
-**Where a note is kept.** Notes are plain text in the results log and pages, and git keeps them for good
-once committed, so leave out what others shouldn't read.
+**Where a note is kept.** Notes are plain text in the results log and pages, and git keeps
+them once committed: [take them out](../how-to/stop-using-esoi.md#take-out-what-somebody-said).
 
 **One kind of result for each metric.** A share and a plain number can't be averaged, so the second kind is kept as words, with the command that replaces the first (`--instead`). Shares
 noted with and without `--each-separate` aren't averaged either.

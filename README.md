@@ -10,7 +10,7 @@ The same specifications (problems, ideals, solutions, implementations, metrics) 
 
 **Start where you are:**
 
-- **With paper:** [Apply ESOI by hand](docs/how-to/apply-by-hand.md). Seven lines, about ten minutes, no code.
+- **With paper:** [Apply ESOI by hand](docs/how-to/apply-by-hand.md). Seven lines, about ten minutes, and [when to skip them](docs/how-to/apply-by-hand.md#when-to-skip-this).
 - **With too much to do:** [Choose what comes first](docs/how-to/choose-what-comes-first.md), in about fifteen minutes.
 - **With code or an AI agent:** [Quick Start](#quick-start). The `esoi` program compares ways in code. A plan without code needs only paper, an AI and a phone alarm.
 - **With questions:** [What ESOI is](docs/explanation/what-is-esoi.md).

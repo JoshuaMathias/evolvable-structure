@@ -1,8 +1,7 @@
 # Security
 
 To report a vulnerability, use GitHub's private vulnerability reporting on this repository (Security tab, "Report a
-vulnerability"). If that is not available, open an issue that says you have a security concern without including details, and
-a private channel will be arranged.
+vulnerability"). If that is not available, open an issue without details, and a private channel will be arranged.
 
 ## Projects you don't trust
 
@@ -28,7 +27,7 @@ What the other commands run:
 
 The last row runs in a child process that blocks Python's network connections and other programs, and gets no environment variable that looks like
 a credential (by a name such as `API_KEY`, `TOKEN`, `SECRET` or `PASSWORD`, or an address with a password in it). Everything else
-gets your whole environment. Neither is a sandbox: code in the child process can still read your files. For that, use a container or another account.
+gets your whole environment. Neither is a sandbox: that code can still read your files. For that, use a container or another account.
 
 Two more things to know about a folder from someone else. Run the installed `esoi` command, not `python -m esoi` from inside the folder:
 if it has a Python package named `esoi`, Python runs that one. And if the folder came with its own `.git` (an archive, not a `git clone`), git itself can
@@ -36,7 +35,7 @@ start programs that its settings name; `--no-code` turns off the file system mon
 
 ## What leaves your computer
 
-Nothing by default: there is no telemetry and no update check. Data leaves only in these ways, each of which you or the project sets up:
+What you paste to an AI goes to the company that runs it; what mustn't leave you, do on paper. `esoi` sends nothing by default, only in these ways:
 
 | What you use | What is sent, and where |
 |---|---|
@@ -66,5 +65,5 @@ command. Git is the audit trail. Where it matters who decided, protect the branc
 
 Keep credential files out of the repository. `esoi hygiene` looks for secrets and private data of known shapes, and `--history` looks in everything
 ever committed; `esoi hygiene --shapes` lists the shapes. A clean scan is no proof: it doesn't see a secret of another shape, or in a file it
-names as not scanned. Before you publish something that matters, also run a dedicated scanner such as [gitleaks](https://github.com/gitleaks/gitleaks).
-A secret that was ever pushed has to be replaced, not only deleted.
+names as not scanned. Before you publish, also run a scanner such as [gitleaks](https://github.com/gitleaks/gitleaks).
+A secret that was ever pushed has to be replaced. [Take out what somebody said](docs/how-to/stop-using-esoi.md#take-out-what-somebody-said) says where a person's words are kept.

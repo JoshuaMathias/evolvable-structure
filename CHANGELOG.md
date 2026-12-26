@@ -4,6 +4,7 @@ What a project built on ESOI notices, and what it has to do. One entry says one 
 
 ## Unreleased
 
+- **How to take out what somebody said** is on [Stop using ESOI](docs/how-to/stop-using-esoi.md#take-out-what-somebody-said): where a person's words are kept, that `esoi answer --cut` leaves them there, and that git keeps old versions until a new history is begun.
 - **A plan without code needs no program.** The pages offer paper, an AI and a phone alarm for it, and `esoi --help` and `esoi init` name [that page](docs/how-to/apply-by-hand.md). The commands stay as they are for projects that use them.
 - **Intents that somebody brings one after the other stand side by side.** `esoi answer --new` wrote the second as a part of the first; now it has `implements: none`, as `esoi intent add --peer` writes it, and each page lists the others under "Beside it". Whether an intent helps with a solution of another can be answered with no, which stays. **For a project where they are listed as parts:** `esoi place INTENT --solution none --apply` for each that stands on its own.
 - **Nothing is ranked before somebody has said which way is better.** `esoi answer --went ID=8/10` and `esoi attest` took a share without a metric as if more of it were better, so eight nights awake out of ten came before one. Now the share is kept and the question is asked. **For a project built on ESOI:** where a share is ranked the wrong way round, say its last note again with `--instead --lower-is-better`; that turns all of them.
