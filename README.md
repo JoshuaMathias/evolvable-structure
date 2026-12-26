@@ -2,6 +2,8 @@
 
 In plain words: say what you want and what gets in the way. Write down at least two ways to do it, try them on the same examples, and keep the one that does better. When a better way comes along, swap it in without redoing the rest. ESOI doesn't check whether what you write down is true: that stays with you.
 
+**Whom it has helped so far:** people with one choice of their own, played by AI. A journalist with five stories, a nurse in a new country and four others each got something to go on with from the paper pages ([an example like the nurse's](docs/how-to/apply-by-hand.md#an-example-from-a-life)). **Whom not:** all six left the program, five after a serious flaw, and AI agents wrote no better programs with it.
+
 ESOI is a design framework for pragmatic understanding. It ensures every aspect of your ideas or code can measurably improve over time, while maintaining "evolvable structure."
 
 The same specifications (problems, ideals, solutions, implementations, metrics) work for code, business, and life. In code, you declare a solution interface, implement alternatives, run them on metrics, and the esoi library ensures the best implementation is what's used at any given time.
@@ -17,11 +19,11 @@ The same specifications (problems, ideals, solutions, implementations, metrics) 
 
 # Latest study
 
-**Do AI agents write better programs over several sessions with ESOI than with a good one-page instructions file?** On thirty programming contest problems, ESOI's programs did better on 38% of the test cases, where 50% is equal (24 December 2026). Click the chart for the report.
+**Do AI agents write better programs over several sessions with ESOI than with a good one-page instructions file?** No. On each of thirty contest problems, both sides wrote a program from the same task description. ESOI's programs did better on 38% of the test cases, where 50% is equal (24 December 2026). Click the chart for the report.
 
 [![Thirty problems, each a dot at the share of test cases ESOI's program won: a mean of 38 percent, with a 95 percent interval of 28 to 49](research/open-ended-progress/problems.svg)](research/open-ended-progress/report.md)
 
-**Does ESOI fail with people who try it for a task of their own?** It held with 1 of 3, and after changes with 0 of 3 others, so it missed the first of four gates twice (25 December 2026; the people are played by AI). [The rule and the results](implementations/python/evaluation/components/would_they_use_it/how_to_run_a_round.md).
+**Does ESOI fail with people who try it for a task of their own?** It fails with whoever meets a serious flaw. In the program 2 of 3 did, and after changes 3 of 3 others, so it missed the first of four gates twice (25 December 2026). [The rule and the results](implementations/python/evaluation/components/would_they_use_it/how_to_run_a_round.md).
 
 [Every study, with its question, result and limits](research/README.md)
 
@@ -48,7 +50,7 @@ pip install esoi
 esoi compare wards.py:by_rules wards.py:by_closest --cases labelled.csv --expected ward
 ```
 
-`wards.py` and `labelled.csv` are your own files, and `ward` is the column with the right answer. `--keep NAME` adds the comparison to a project, to run again when you add an example.
+`wards.py` and `labelled.csv` are your own files, `ward` the column with the right answer. `--keep NAME` adds the comparison to a project, to run again when you add an example.
 
 Start a project with a small example to run and change, in a new folder:
 
@@ -89,7 +91,7 @@ esoi next                                        # one question at a time, for a
 
 ## One call for any solution or intent
 
-Run any solution or intent by its id from a Python session:
+By its id, from a Python session:
 
 ```pycon
 >>> import esoi
@@ -103,17 +105,11 @@ Run any solution or intent by its id from a Python session:
 
 ## Start here
 
-1. **[What ESOI is](https://github.com/JoshuaMathias/evolvable-structure/wiki/What-ESOI-is)**: The idea in five minutes.
-2. **[The ESOI steps](https://github.com/JoshuaMathias/evolvable-structure/wiki/The-ESOI-steps)**: What to do, in order,
-   from your purpose to choosing by a measurement.
-3. **[Apply ESOI by hand](https://github.com/JoshuaMathias/evolvable-structure/wiki/Apply-ESOI-by-hand)**: Seven lines
-   in ten minutes, then fill-in templates if you want more; no tools.
-4. **[The order of building with structure](https://github.com/JoshuaMathias/evolvable-structure/wiki/The-order-of-building-with-structure)**: The whole
-   sequence from the hierarchy and vision statements to the loop of continual improvement.
-5. **[Code quality is structure quality](https://github.com/JoshuaMathias/evolvable-structure/wiki/Code-quality-is-structure-quality)**: one balanced
-   number for how well a project divides its work, and `esoi structure-quality` to read it.
-
-The wiki is generated from [docs/](docs/README.md).
+1. **[What ESOI is](https://github.com/JoshuaMathias/evolvable-structure/wiki/What-ESOI-is)**: Five minutes.
+2. **[The ESOI steps](https://github.com/JoshuaMathias/evolvable-structure/wiki/The-ESOI-steps)**: What to do, in order.
+3. **[Apply ESOI by hand](https://github.com/JoshuaMathias/evolvable-structure/wiki/Apply-ESOI-by-hand)**: Seven lines, then fill-in templates.
+4. **[The order of building with structure](https://github.com/JoshuaMathias/evolvable-structure/wiki/The-order-of-building-with-structure)**: From vision statements to continual improvement.
+5. **[Code quality is structure quality](https://github.com/JoshuaMathias/evolvable-structure/wiki/Code-quality-is-structure-quality)**: one number for how well a project divides its work.
 
 ## Give the principles to an AI agent
 
@@ -123,9 +119,9 @@ download or with `esoi`.
 
 ## Check, measure and select with Python
 
-`esoi check` runs every structural rule. In a new project it lists only what is still to write, which isn't an error; use `esoi check --strict` where it should be one, such as in CI.
+`esoi check` runs every structural rule. What is still to write is no error; use `esoi check --strict` where it should be one, such as in CI.
 
-In your own code: declare the interface and its implementations as above, call the interface like any function, or name an implementation for one call with `greet("Ada", using="plain")`. Then `esoi specs sync` writes the specifications that follow from the declaration.
+In your own code: declare both as above, call the interface like any function, or name an implementation for one call with `greet("Ada", using="plain")`. Then `esoi specs sync` writes the specifications that follow from the declaration.
 
 Every folder that holds specifications also has a generated `SPECS.md`, where each is a page with links. Edit a field there
 (on GitHub or locally), run `esoi specs apply`, and the change is written into the CSV file; `esoi check` reports an edit not yet applied. Find any
@@ -138,9 +134,7 @@ esoi flow new INTENT                             # write a starter flow in flow.
 esoi run-flow INTENT --diagram                   # draw it; without --diagram it lists the steps, with --apply it runs them
 ```
 
-How to write the code itself: [Write code that can keep improving](docs/how-to/write-code-that-can-keep-improving.md).
-
-The selection table is the advanced layer underneath, for a project that wants every choice as data.
+For code: [Write code that can keep improving](docs/how-to/write-code-that-can-keep-improving.md).
 
 More in [Apply ESOI with the Python tools](https://github.com/JoshuaMathias/evolvable-structure/wiki/Apply-ESOI-with-the-Python-tools),
 [Declare, call, measure, promote](docs/explanation/graceful-selection.md) and [the package's README](implementations/python/README.md). When one solution needs another, see [Assemble the parts of a program by name](docs/how-to/assemble-by-name.md) and [what belongs in the library and what in an application](docs/explanation/what-belongs-where.md). It needs Python 3.11 or later and has no dependencies in

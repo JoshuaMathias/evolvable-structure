@@ -1,6 +1,6 @@
 # Apply ESOI by hand
 
-No tools are needed: a sheet of paper is enough to begin. Start with the short form. Go on to the longer one only when more people or more alternatives depend on it.
+A sheet of paper is enough. Go on to the longer form only when more people or more alternatives depend on it.
 
 ## When to skip this
 
@@ -52,7 +52,7 @@ This is done one time and gets one answer, so nobody takes turns or counts tries
 
 ### A small one, for the evenings
 
-You want to read again and end up scrolling. 1: I read most evenings. 2: for me; I decide. 3: the phone is beside the bed. 4: make the book the easier thing to reach. 5: A, the phone charges in the kitchen; B, ten pages before the phone. 6: one word each night, *read* or *not*; no less sleep than now.
+1: I read most evenings. 2: for me; I decide. 3: the phone is beside the bed. 4: make the book the easier thing to reach. 5: A, the phone charges in the kitchen; B, ten pages before the phone. 6: one word each night, *read* or *not*; no less sleep than now.
 7: tonight, A. Take turns, one night A and one night B, for eight nights, then look. Only four *read* against none would show that one is better. With less, keep the one you like.
 
 When an effect carries over, as with pain, sleep or exhaustion, stay with one way for longer and rest in between.
@@ -77,9 +77,9 @@ When a choice changes people's hours, pay, load or safety, they agree on what "b
 
 Paste this, with what is on your mind under it and private names left out:
 
-> Help me write seven lines about this. If somebody may be in danger, say first whom to call. Something that treats me or keeps me safe is not tried against something else: say who has to be asked. Where law or a lot of money is at stake, say who has to decide. Ask me at most three short questions, only ones that would change the lines, and mark what you assumed. The lines: what I want, as if it were already so; who it is for and who decides; what is in the way; what has to be done about it; two ways to do it; the one sign that tells me which is better, whether more or less of it is better, what must not happen, and the day I look; the cheapest thing I can do today. If I name two signs, ask which one decides. Keep my own words, and say which are yours.
+> Help me write seven lines about this. If somebody may be in danger, say first whom to call. Something that treats me or keeps me safe is not tried against something else: say who has to be asked. Where health, law or a lot of money is at stake, say who has to decide. Ask me at most three short questions, only ones that would change the lines, and mark what you assumed. The lines: what I want, as if it were already so; who it is for and who decides; what is in the way; what has to be done about it; two ways to do it, of which one can be what I do now; the one sign, that others could see too, that tells me which is better, whether more or less of it is better, what must not happen to anyone, and the day I look; the cheapest thing I can do today. If I name two signs, ask which one decides. Keep my own words, and say which are yours.
 
-Set an alarm on your phone for the day you look: nothing else here reminds you. An AI with a terminal can keep the lines and compare the results with [`esoi`](../reference/attest.md).
+Set an alarm on your phone for the day you look: nothing else here reminds you. This page and an alarm are enough for many. For one plan, [`esoi`](../reference/attest.md) keeps why you chose, and what you ruled out, for your next AI session, and compares results once there are numbers.
 
 ### When you can't measure within the hour
 
@@ -116,12 +116,12 @@ else has to agree. When you choose between several things once, write for each: 
 
 ## The longer form
 
-A folder of text files and a spreadsheet are enough, or a copy of the
-[Project Documentation board](../explanation/project-documentation-board.md). Plan an afternoon for the templates; questions marked optional can stay empty.
+Text files and a spreadsheet are enough, or a copy of the
+[Project Documentation board](../explanation/project-documentation-board.md). Plan an afternoon for the templates; optional questions can stay empty.
 
-It is a first pass through [the steps](../../skill/evolvable-structure/steps.md). It leaves out step 15 (review from other perspectives), so do that before relying on the result.
+It leaves out step 15 of [the steps](../../skill/evolvable-structure/steps.md) (review from other perspectives): do that before relying on the result.
 
-Once the specifications are CSV files in a repository, a person can edit them as a page: see [Edit the specifications where you work](../explanation/edit-the-specs-where-you-work.md).
+Specifications in CSV files can be edited as a page: see [Edit the specifications where you work](../explanation/edit-the-specs-where-you-work.md).
 
 ### 1. Write the intent
 

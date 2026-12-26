@@ -138,6 +138,13 @@ def test_check_lists_only_what_would_change_what_somebody_does(both):
     assert "still empty: " in both("check --findings") and json.loads(both("check --json"))["to_write"]
 
 
+def test_what_cannot_be_got_back_comes_before_what_others_wait_on():
+    from pathlib import Path
+    page = (Path(__file__).parents[3] / "docs" / "how-to" / "choose-what-comes-first.md").read_text(encoding="utf-8")
+    pasted, _, paper = page.partition("## By hand")
+    assert pasted.index("lost for good") < pasted.index("most others wait on") and paper.index("never get back") < paper.index("most others wait on")
+
+
 def test_a_question_about_a_way_needs_no_step_of_its_own():
     from esoi.structure.library_adoption import carry_out
     assert carry_out.stepped({"kind": "add-alternative", "question": "What else?"}) == {"kind": "add-alternative", "question": "What else?"}      # it ended `esoi next` with a KeyError
