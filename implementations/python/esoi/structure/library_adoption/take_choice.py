@@ -309,25 +309,32 @@ class Choice:
             if r["applied_id"] in idents:
                 kept["cut"].append(str(r["origin"]).rpartition("/")[2])
 
-    def write(self) -> None:
+    def decide_ways(self) -> None:
+        """The ways they do now and those they stopped, by the same function as ``esoi override``."""
         from esoi.structure.intent_registry import rowedit
+        of = self.of
+        picked: Dict[str, List[str]] = {}
+        for line, way in getattr(self, "pick_ways", []):
+            picked.setdefault(line, []).append(way)
+        for line in dict.fromkeys([*picked, *of.stopping]):
+            ways, stopped = picked.get(line, []), of.stopping.get(line, [])
+            own = of.line(line)[1]
+            if own and own["intent_id"] == of.intent_id:
+                from esoi.optimization.leaderboard import ways_side_by_side
+                said, wrong = ways_side_by_side.decide(of.config, own["solution_id"], ways, stopped, in_words(self.given.get("reason")) or in_words(self.given.get("said")) or "chosen", of.person or PERSON, True)
+                self.done.append(wrong or said[0])
+                continue
+            for way in ways[:1]:      # another intent's solution: only this use of it is done that way
+                row = next(r for r in of.project.rows_of(of.intent_id) if r["applied_id"] == line)
+                rowedit.edit_row(of.project.folder(of.intent_id), "applied_solutions.csv", "applied_id", line, {"implementation_id": f"{str(row['origin']).rpartition('/')[2]}:{way}"})
+                self.done.append(f"the way to do {line}: {way}")
+
+    def write(self) -> None:
         of = self.of
         if self.leaves:
             self.done += left_open.leave(of.config, of.intent_id, "solution")
         if not self.kept.known(of.intent_id, of.project):
             return
-        picked: Dict[str, List[str]] = {}
-        for line, way in getattr(self, "pick_ways", []):
-            picked.setdefault(line, []).append(way)
-        for line, ways in picked.items():
-            row, way = next(r for r in of.project.rows_of(of.intent_id) if r["applied_id"] == line), ways[0]
-            if len(ways) > 1:      # done side by side
-                from esoi.optimization.leaderboard import ways_side_by_side
-                said, wrong = ways_side_by_side.choose(of.config, str(row["origin"]).rpartition("/")[2], ways, in_words(self.given.get("reason")) or in_words(self.given.get("said")) or "chosen together", of.person or PERSON, True)
-                self.done.append(wrong or said[0])
-                continue
-            rowedit.edit_row(of.project.folder(of.intent_id), "applied_solutions.csv", "applied_id", line, {"implementation_id": f"{str(row['origin']).rpartition('/')[2]}:{way}"})
-            self.done.append(f"the way to do {line}: {way}")
         for one in self.said_of_ways:
             line, _, way = one["ident"].partition(":")
             for column, text in (("advantages", in_words(one.get("why"))), ("disadvantages", f"Comes first if: {in_words(one.get('first_if'))}" if one.get("first_if") else "")):

@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Dict, List, Optional
 
 from esoi.terminal_text import amount
-from esoi.optimization.leaderboard import noted_standing, ranking, results_log, rival_decisions, stage_standings, ways_side_by_side
+from esoi.optimization.leaderboard import noted_standing, ranking, results_log, rival_decisions, stage_standings, way_in_use, ways_side_by_side
 from esoi.optimization.leaderboard.arm_kinds import guesses
 from esoi.optimization.promote_the_winner.interface import solution_stages
 from esoi.structure.intent_registry.registry import Registry, harness_arms
@@ -93,22 +93,23 @@ def how_sure(config, component: str, rows: Dict[str, Dict[str, str]]) -> str:
 
 def section(registry: Registry, view: View, solution: Dict[str, str], unmeasured: Optional[List[str]] = None, level: str = "###",
             folder: Optional[Path] = None) -> List[str]:
-    """The heading, table and metric note of one solution ([] when it has no metric specification at all). A solution with no recorded result is
+    """The heading, table and metric note of one solution ([] when it has no metric specification at all, and no way that people do). A solution with no recorded result is
     named in ``unmeasured`` and given no section when the caller passes that list, so a page states it once for all of them."""
     sid = solution.get("solution_id", "")
     picked = one_line(solution.get("selected", "")).split(":")[-1].split("@")[0]
     lines: List[str] = []
-    for metric in metrics_of(registry, solution)[:1]:
+    listed = by_people(view) and any(r.get("solution_id") == sid for r in registry.implementations)      # what people do is listed with how it went, whether or not somebody said what to look at
+    for metric in metrics_of(registry, solution)[:1] or ([{}] if listed else []):
         arms = harness_arms(view.config, metric.get("command", "")) if view.config is not None else []
         rows = view.results.get(arms[0][0], {}) if arms else {}
         out = stage_standings.not_adoptable(solution_stages(view.config, registry, solution), rows) if rows else {}
         ranked = ranking.rank(rows) if rows else []
-        if not rows and by_people(view) and not any(r.get("solution_id") == sid for r in registry.implementations):      # one thing to do has no ways to list
+        if not rows and by_people(view) and not listed:      # one thing to do has no ways to list
             continue
         lines += [f"{level} {'Ways to do' if by_people(view) else 'Top implementations of'} {one_line(solution.get('name', '')) or sid}", ""]
         noted = noted_standing.comparison(view.config, sid, registry) if view.config is not None and not arms else None
         if noted is not None:
-            lines += noted_table(registry, sid, picked, noted, by_people(view)) + in_use_from_parent(registry, solution) + [""]
+            lines += noted_table(registry, way_in_use.way_in_use(view.config, registry, sid, noted), noted, by_people(view)) + in_use_from_parent(registry, solution) + [""]
             continue
         if not ranked and by_people(view):
             lines += unmeasured_table(registry, sid, picked, True) + in_use_from_parent(registry, solution) + [""]
@@ -144,19 +145,19 @@ def section(registry: Registry, view: View, solution: Dict[str, str], unmeasured
     return lines
 
 
-def noted_table(registry: Registry, sid: str, picked: str, found: noted_standing.Comparison, people: bool = False) -> List[str]:
+def noted_table(registry: Registry, stands: way_in_use.WayInUse, found: noted_standing.Comparison, people: bool = False) -> List[str]:
     """The alternatives with the results people noted by hand and what was said about each, a crossed line named first, and how sure the comparison is."""
-    lines = [f"**{impl_name(registry, sid, impl)} crossed a line and is stopped until somebody decides:** {one_line('; '.join(t.crossed for t in held))}.  " for impl, held in sorted(found.crossed.items())]
+    sid, using = stands.solution_id, stands.using
+    lines = [f"**{impl_name(registry, sid, impl)} crossed a line and is stopped until somebody decides:** {one_line('; '.join(t.crossed for t in held))}.  " for impl, held in sorted(found.crossed.items()) if impl not in stands.ended]
     lines += [""] if lines else []
     names = [(r.get("implementation_id") or "").partition(":")[2] for r in registry.implementations if r.get("solution_id") == sid]
-    more = ways_side_by_side.beside(registry, sid)
     for one in found.standings:
         better = f"{one.direction} counts as better" if one.direction else "which way is better isn't known yet"
         lines += [f"*Noted by hand* for \"{one_line(one.words) or 'how it went'}\" ({better}):", "", f"| {'Way' if people else 'Implementation'} | Result, noted by hand | What was said | In use |", "|---|---|---|---|"]
-        for impl in sorted(names, key=lambda n: (n != picked, n not in more, n not in one.held, n)):
+        for impl in sorted(names, key=lambda n: (n not in using[:1], n not in using, n not in one.held, n)):
             held = one.held.get(impl, [])
             said = "<br>".join(one_line(noted_standing.told(t)) for t in held[-noted_standing.SHOWN:])
-            lines.append(f"| {impl_name(registry, sid, impl)} | {one_line(noted_standing.in_words(held, one.unit, one.direction)) if held else 'no result yet'} | {said} | {('in use' if people else 'selected') if impl == picked or impl in more else ''} |")
+            lines.append(f"| {impl_name(registry, sid, impl)} | {one_line(noted_standing.in_words(held, one.unit, one.direction)) if held else 'no result yet'} | {said} | {('in use' if people else 'selected') if impl in using else ''} |")
         lines += ["", *([f"Set aside, because noted under other words: {amount(len(one.aside), 'older result')}.", ""] if one.aside else [])]
     return lines + [f"{one_line('H' + '; '.join(line.strip() for line in found.how_sure())[1:]).rstrip('.')}. Note: {noted_standing.CAUTION}."]
 

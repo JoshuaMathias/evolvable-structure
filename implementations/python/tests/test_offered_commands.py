@@ -8,14 +8,14 @@ import shutil
 import pytest
 
 from esoi import __main__ as cli
-from esoi.optimization.leaderboard import closed_answers, left_open, noted_by_hand, noted_standing
+from esoi.optimization.leaderboard import closed_answers, left_open, noted_by_hand, noted_standing, way_in_use
 from esoi.optimization.leaderboard.selected_implementation import recorded_override
 from esoi.structure.intent_registry import config as config_module, registry
 from esoi.understanding.solution_consideration import look_again
 from test_noted_by_hand import answer, bread, measured, note  # noqa: F401
 
 SID, MARKET, ASKING = "find-buyers", "tuesday-market", "ask-ten-customers"
-FILLED = {"WHAT HAPPENED": "it rained", "YOUR REASON": "it is near", "THE-WAY-YOU-TRIED": MARKET, "ANOTHER_WAY": ASKING, "--implementation NAME": f"--implementation {MARKET}", "--by NAME": "--by Ana",
+FILLED = {"WHAT HAPPENED": "it rained", "YOUR REASON": "it is near", "THE-WAY-YOU-TRIED": MARKET, "--implementation NAME": f"--implementation {MARKET}", "--by NAME": "--by Ana",
           "--why TEXT": "--why near", "THE OTHER": "somebody waits", "WHY IT STAYS": "it still works", "WHY IT CHANGES": "it rains", "NUMBER": "45", "SHARE": "8/10", "--result RESULT": "--result pass",
           f"{SID} NAME": f"{SID} {MARKET}", "WHAT YOU CHANGE SO THAT IT CAN'T HAPPEN AGAIN": "at noon", "WHY IT MAY GO ON, AND WHAT KEEPS IT SAFE": "we asked them", "WHY THEY STILL COUNT": "the same thing", "WHY THEY STILL APPLY": "the same thing",
           "YYYY-MM-DD": "2990-01-02"}
@@ -123,6 +123,9 @@ def does_what_it_is_offered_for(project, command, before):
         held = recorded_override(config, SID)
         if "--lift" in words:
             return held is None
+        if "--implementation" not in words:      # one is stopped
+            way, _, why = value["--ruled-out"].partition(": ")
+            return way_in_use.way_in_use(config, registry.load(config), SID).ended == {way: why}
         return noted_standing.selected_name(registry.load(config), SID) == value["--implementation"] and held["why"] == value["--why"] and str(noted_by_hand.day_to_look(config, SID) or "") == value.get("--look", "") and not [
             one for one in look_again.passed(config) if one.what.startswith(SID)]
     if words[1:3] == ["metric", SID]:

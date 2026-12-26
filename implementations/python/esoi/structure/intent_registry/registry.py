@@ -108,7 +108,7 @@ def select_only_implementations(solutions: List[Dict[str, str]], implementations
     not anything measured it. Done where the specifications load, so every reader (the selector, the checks, the pages) sees the same selection."""
     held: Dict[str, List[str]] = {}
     for impl in implementations:
-        held.setdefault(impl.get("solution_id", ""), []).append(impl.get("implementation_id", ""))
+        held.setdefault(impl.get("solution_id", ""), []).append("" if (impl.get("archived") or "").strip() else impl.get("implementation_id", ""))
     for row in solutions:
         only = held.get(row.get("solution_id", ""), [])
         if not (row.get("selected") or "").strip() and len(only) == 1 and ":" in only[0]:

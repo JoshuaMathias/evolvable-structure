@@ -341,7 +341,7 @@ def use_record_of(row: Mapping[str, Any]) -> Dict[str, Any]:
 
 
 def row_problems(row: Mapping[str, Any], origin_row: Optional[Mapping[str, Any]], scope: Optional[IntentScope]) -> List[str]:
-    """Problems of the row's own fields: id, kind, policy syntax, copied origin fields, an answer without a question, and ``serves_*`` ids the applying intent lacks."""
+    """Problems of the row's own fields: id, kind, policy syntax, copied origin fields, and ``serves_*`` ids the applying intent lacks."""
     out: List[str] = []
     for column in ("applied_id", "intent_id", "origin"):
         if not str(row.get(column) or "").strip():
@@ -354,8 +354,6 @@ def row_problems(row: Mapping[str, Any], origin_row: Optional[Mapping[str, Any]]
     copied = [k for k in ORIGIN_ONLY if str(row.get(k) or "").strip()]
     if copied:
         out.append(f"it carries {', '.join(copied)} of its own, which only the origin says; next: empty them (they are read from the origin; the problems and ideals this use serves are `serves_problem_ids` and `serves_ideal_ids`)")
-    if str(row.get("application_answer") or "").strip() and origin_row is not None and not str(origin_row.get("application_question") or "").strip():
-        out.append("it holds an application_answer, but the solution it applies has no application question")
     out += answer_problems(row)
     serves = str(row.get("serves_solution_id") or "").strip()
     if kind == "measure" and not serves:

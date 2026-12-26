@@ -11,12 +11,10 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Mapping, Tuple
 
-from esoi.structure.intent_registry.specs import is_archived
 
 NEVER = "Must not happen: "
 STOPPED = "Stopped until somebody decides: "
 SURE = "decided"          # the certainty of an answer that is settled
-MARK = re.compile(r"^(?:\d{4}-\d{2}-\d{2}:\s*)?(?:retired;\s*|merged into (?P<into>\S+);\s*)?")   # what `esoi retire` writes before the reason
 UNSAID = "no reason was written"
 
 
@@ -71,18 +69,14 @@ def because(what: str, why: str) -> str:
     return what + ("" if not why else f" ({why})" if why == UNSAID else f", {why}" if why.lower().startswith("because") else f", because: {why}")
 
 
-def reason_of(mark: str) -> str:
-    """The reason in an ``archived`` cell, without the day and the word before it."""
-    return MARK.sub("", " ".join((mark or "").split()), count=1)
-
-
 def of_solution(config: Any, loaded: Any, row: Mapping[str, str], held: Mapping[str, Mapping[str, str]], rules: Mapping[str, List[str]]) -> Decision:
-    from esoi.optimization.leaderboard import noted_by_hand, noted_standing, way_in_use, ways_side_by_side
+    from esoi.optimization.leaderboard import noted_by_hand, noted_standing, way_in_use
     from esoi.optimization.leaderboard.arm_selection import chosen_name
     from esoi.optimization.leaderboard.selected_implementation import same
     sid = row.get("solution_id", "")
     ways = {i["implementation_id"].split(":", 1)[-1]: i for i in loaded.implementations if i.get("solution_id") == sid and i.get("implementation_id")}
-    title = {way: (i.get("name") or way).strip() for way, i in ways.items()}
+    now = way_in_use.way_in_use(config, loaded, sid)
+    title = now.title
     out = Decision(sid, (row.get("name") or sid).strip(), row.get("intent_id", ""), never=list(rules.get(sid, ())))
     selected, choice = chosen_name(dict(row), loaded), held.get(sid)
     named = next((title[w] for w in title if same(w, selected)), selected) if selected else ""
@@ -91,14 +85,11 @@ def of_solution(config: Any, loaded: Any, row: Mapping[str, str], held: Mapping[
     else:
         out.in_use, by = named, row.get("selected_by") or ""
         out.how = ", still from a choice that was taken back" if noted_standing.TAKEN_BACK in by else ", chosen by its results" if re.match(r"(?:promoted|selected) .*esoi select --promote", by) else ""
-    out.also = [(title[way], str(line.get("reason") or "")) for way, line in ways_side_by_side.beside(loaded, sid).items()]
-    out.ruled_out = [(title[way], reason_of(i.get("archived", ""))) for way, i in ways.items() if is_archived(i) and not MARK.match(i["archived"]).group("into")]
+    out.also = [(now.named(way), why) for way, why in now.beside.items()]
+    out.ruled_out = [(now.named(way), why) for way, why in now.ended.items() if not way_in_use.MARK.match(ways[way]["archived"]).group("into")]
     if noted_by_hand.joined(config, sid):
-        found = noted_standing.comparison(config, sid, loaded)
-        out.undecided = way_in_use.way_in_use(config, loaded, sid, found).undecided
-        gone = {what for what, _ in out.ruled_out}
-        out.stopped = [(title.get(way, way), "; ".join(noted_standing.harm_in_words(t) for t in tries)) for way, tries in (found.crossed.items() if found else ())
-                          if title.get(way, way) not in gone and not (out.what and same(way, selected))]
+        out.undecided = now.undecided
+        out.stopped = [(now.named(way), "; ".join(noted_standing.harm_in_words(t) for t in now.tries[way] if t.crossed and not t.only_there)) for way in now.stopped if not (out.what and same(way, selected))]
     return out
 
 
@@ -117,8 +108,9 @@ def add_answer(out: Decision, row: Mapping[str, Any]) -> None:
 
 def used_as(registry: Any, solution_id: str) -> str:
     """The answers of the lines that apply a solution and are what somebody does, or, where all of them are only options, that it wasn't chosen or was ruled out. Blank where no line applies it."""
+    from esoi.optimization.leaderboard import ways_side_by_side
     from esoi.structure.library_adoption.applied import only_an_option, parse_origin, ruled_out
-    lines = [r for r in registry.applied if (o := parse_origin(str(r.get("origin") or ""))) is not None and o.solution_id == solution_id and o.kind == "intent"]
+    lines = [r for r in ways_side_by_side.without_ways(registry, registry.applied) if (o := parse_origin(str(r.get("origin") or ""))) is not None and o.solution_id == solution_id and o.kind == "intent"]
     mine = [r for r in lines if not only_an_option(r)]
     if lines and not mine:
         return "None. " + "; ".join(dict.fromkeys(f"Ruled out: {why}" if (why := ruled_out(r)) else "Not chosen" for r in lines))
@@ -128,6 +120,7 @@ def used_as(registry: Any, solution_id: str) -> str:
 
 def decisions(config: Any, loaded: Any) -> Dict[str, Decision]:
     """``{solution id, or the id of a use whose solution is elsewhere: Decision}``, in the order of the specifications; only where something is decided or ruled out."""
+    from esoi.optimization.leaderboard import ways_side_by_side
     from esoi.optimization.leaderboard.selected_implementation import held_overrides
     from esoi.structure.library_adoption.applied import parse_origin
     from esoi.understanding.solution_consideration import knowledge
@@ -140,7 +133,7 @@ def decisions(config: Any, loaded: Any) -> Dict[str, Decision]:
                 rules.setdefault(sid, []).append(item["claim"][len(NEVER):])
     gone = knowledge.archived_ids(config, items)
     out = {row["solution_id"]: of_solution(config, loaded, row, held, rules) for row in loaded.every_solution() if row.get("solution_id") and row["solution_id"] not in gone}
-    for row in loaded.applied:
+    for row in ways_side_by_side.without_ways(loaded, loaded.applied):
         if (row.get("kind") or "solution") != "solution":
             continue
         origin = parse_origin(row.get("origin", ""))

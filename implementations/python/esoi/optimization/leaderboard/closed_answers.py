@@ -20,7 +20,7 @@ OFTEN: Dict[str, float] = {"every day": 1, "twice a week": 3.5, "every week": 7,
 WENT = (("pass", "It went well"), ("fail", "It didn't go well"), ("in-between", "In between"))
 IT_WENT = {"it worked": "pass", "worked": "pass", "it went well": "pass", "it didn't work": "fail", "didn't work": "fail", "it didn't go well": "fail", "in between": "in-between"}
 COUNTED = "I counted something"
-BETTER = re.compile(r"\s*\((lower|higher) is better\)$")      # what `esoi new metric ... --lower-is-better` writes behind the words of a metric
+BETTER = re.compile(r"\s*\((lower|less|higher|more) is better\)$")      # what `esoi new metric ... --lower-is-better` writes behind the words of a metric, or as the pages say it
 PICKED = re.compile(r"(.*?) \(in their words: “(.*)”\)", re.DOTALL)
 
 
@@ -119,13 +119,13 @@ class Picked:
 
 
 def pick(said: str, options: Sequence[str]) -> Picked:
-    """What somebody picks from a numbered list: a number, several with commas between them, a number with a comma or "because" and a reason behind it, or an option's own words."""
+    """What somebody picks from a numbered list: a number, several with commas or "and" between them, a number with a comma or "because" and a reason behind it, or an option's own words."""
     text = " ".join((said or "").split())
     if unknown(text):
         return Picked("unknown")
     if own := [n for n, one in enumerate(options, 1) if plain(one) == plain(text)]:
         return Picked(str(own[0]) if len(own) == 1 else "")
-    several = [int(n) for n in re.findall(r"\d+", text)] if re.fullmatch(r"\d+(?: ?, ?\d+)*\.?", text) else []
+    several = [int(n) for n in re.findall(r"\d+", text)] if re.fullmatch(r"\d+(?:(?: ?,(?: ?and)? ?| and | ?& ?)\d+)*(?:,? both)?\.?", text, re.IGNORECASE) else []
     found = re.fullmatch(r"(\d+)(?: ?[,:] ?(?:because )?| because )(\D.*)", text, re.IGNORECASE)
     numbers = several or ([int(found[1])] if found else [])
     if not numbers or not all(0 < n <= len(options) for n in numbers):
@@ -151,7 +151,7 @@ def without_better(said: str) -> str:
 def better(said: str) -> str:
     """Which way of a metric is better, ``lower`` or ``higher``, by the mark behind its words (``BETTER``); blank where a person hasn't said it yet."""
     found = BETTER.search((said or "").strip().rstrip("."))
-    return found[1] if found else ""
+    return {"less": "lower", "more": "higher"}.get(found[1], found[1]) if found else ""
 
 
 YES_OR_NO: Dict[str, Tuple[str, str, str]] = {

@@ -9,7 +9,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Dict, List
 
-from esoi.optimization.leaderboard import ways_side_by_side
+from esoi.optimization.leaderboard import way_in_use, ways_side_by_side
 from esoi.structure.intent_registry import measuring, operators
 from esoi.structure.intent_registry.registry import Registry
 from esoi.structure.intent_registry.specs import is_archived
@@ -40,22 +40,17 @@ def implementation_line(registry: Registry, view: View, folder: Path, solution: 
         return "\n".join([f"- **{label}:** {first}", *(f"- **{label}, beside it:** {readme_links.entry(view, folder, impl_row(registry, sid, way), 'implementation_id')}" + (f"\n  - **Why:** {one_line(str(line['reason']))}" if line.get("reason") else "") for way, line in more.items())])
     if is_archived(row):
         label += " (retired: choose another)"
+    ways = ways_side_by_side.titles(registry, sid)
+    if row is None and not picked and ways and by_people(view) and view.config is not None and not way_in_use.way_in_use(view.config, registry, sid).words:      # they only named what is done, and there are ways to choose from
+        return f"- **{label}:** None chosen yet"
     if not picked and (settled := already_decided.of_view(view, registry).get(sid)) and settled.what:   # an answer in words is the decision: nothing is left to select
         return f"- **Decided:** {one_line(already_decided.because(settled.what, settled.why))}"
     if row is None and not picked and by_people(view) and (used := already_decided.used_as(registry, sid)):
-        return f"- **{label}:** {one_line(used)}"
+        return f"- **{'To do' if ways else label}:** {one_line(used)}"
     if row is None:
         return f"- **{label}:** {impl_label(registry, sid, picked) if picked or not by_people(view) else 'None chosen yet'}{who_chose(solution)}"
     now = already_decided.of_view(view, registry).get(sid)
     return f"- **{label}:** {readme_links.entry(view, folder, row, 'implementation_id')}{f' ({now.undecided})' if now and now.undecided else ''}{who_chose(solution)}"
-
-
-def ways_lines(registry: Registry, view: View, folder: Path, solution: Dict[str, str]) -> List[str]:
-    """The ways of a solution that people carry out, while no table of results lists them."""
-    ways = [r for r in registry.implementations if r.get("solution_id") == solution.get("solution_id", "")]
-    if not ways or not by_people(view) or readme_top_implementations.metrics_of(registry, solution):
-        return []
-    return ["- **Ways to do it:**"] + [f"  - {readme_links.entry(view, folder, r, 'implementation_id')}" + (" (retired)" if is_archived(r) else "") for r in ways]
 
 
 def not_returned(registry: Registry, view: View, solution: Dict[str, str]) -> List[str]:
@@ -207,7 +202,6 @@ def block(registry: Registry, view: View, folder: Path, solution: Dict[str, str]
         lines.append(f"- **Entry call:** {entry_call(view, view.config.package if view.config else '', sid, solution)}")
     if not by_people(view) or solution.get("selected") or sid in already_decided.of_view(view, registry) or solution.get(inheritance.BEST) or any(r.get("solution_id") == sid for r in registry.implementations):
         lines.append(implementation_line(registry, view, folder, solution))
-    lines += ways_lines(registry, view, folder, solution)
     lines += chosen_differently(view, sid)
     if latest and (said := latest_result(registry, view, solution)):   # for a page that shows no table of results for it
         lines.append(said)

@@ -198,13 +198,7 @@ def run_override(config, args: argparse.Namespace) -> int:
     from esoi.structure.intent_registry.lifecycle import lifecycle
     if args.lift:
         return print_lines(*lifecycle.lift_override(config, args.solution, args.why, args.by, args.apply, args.agreed_by))
-    if args.implementation or not args.ruled_out:
-        if args.ruled_out and (error := lifecycle.rule_out(config, args.solution, args.ruled_out, "", args.by, False, (args.implementation or [""])[0])[1]):   # nothing is written when half of it can't be
-            return print_lines([], error)
-        code = print_lines(*ways_side_by_side.choose(config, args.solution, args.implementation, args.why, args.by, args.apply, args.agreed_by, args.look, [one.partition(": ")[0].strip() for one in args.ruled_out]))
-        if code or not args.ruled_out:
-            return code
-    return print_lines(*lifecycle.rule_out(config, args.solution, args.ruled_out, "" if args.implementation else args.why, args.by, args.apply, (args.implementation or [""])[0]))
+    return print_lines(*ways_side_by_side.decide(config, args.solution, args.implementation, args.ruled_out, args.why, args.by, args.apply, args.agreed_by, args.look))
 
 
 def new_flow_function(config, found, args: argparse.Namespace) -> int:
@@ -949,6 +943,8 @@ answer | | Everything open for an intent, and many answers taken back at once fr
     --reached | default= metavar=WHAT | What was chosen is reached, so what comes next is open
     --again | default= metavar=WHY | Choose again
     --went | default= metavar=ID=RESULT | How carrying out a line went: pass, fail or a number; --said holds what happened
+    --lower-is-better | group=direction action=store_true | With --went: a smaller number is better (said once is enough)
+    --higher-is-better | group=direction action=store_true | With --went: a bigger number is better (said once is enough)
     --learned | default= metavar=ID=TEXT | Something to know the next time a line is carried out
     --new | action=store_true | This begins a new intent, beside those there are
     --person | default= | The opaque key of the person who said it

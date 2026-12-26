@@ -15,7 +15,7 @@ SPECS_PAGE = "SPECS.md"
 
 def heading(intent: Intent, view: View) -> List[str]:
     """The title, the vision statement under it, and the breadcrumb line to this page."""
-    name = one_line(intent.row.get("name", "")) or intent.intent_id
+    name = one_line(intent.row.get("name", "")) or intent.intent_id or "The intent of this project"
     return [f"# {name}", ""] + vision_lines(intent.row.get("vision_statement", ""), "vision_statement" in authorship.listed(intent.row.get(HUMAN_COLUMN))) + \
         [readme_trail.breadcrumb(intent.folder, readme_trail.intent_steps(view, intent)), ""]
 

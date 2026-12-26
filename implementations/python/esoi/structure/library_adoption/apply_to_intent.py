@@ -24,6 +24,7 @@ from typing import Any, Callable, Dict, Iterable, List, Mapping, Optional, Seque
 from esoi.structure.intent_registry import interface_items, one_liner, operators
 from esoi.structure.intent_registry.tables import SEP, id_of
 from esoi.structure.library_adoption import applied as rows
+from esoi.structure.library_adoption.take_answers import plain
 from esoi.structure.library_adoption.applied import Applied, IntentScope, Lookup, Origin, chained, parse_origin, use_record_of
 
 PERSON, DRAFT = "person", "ai draft"
@@ -381,14 +382,13 @@ def apply_set(items: Iterable[Mapping[str, Any]], intent_id: str, lookup: Lookup
         if not origin:
             out.problems.append(f'"{line}": nothing says which solution does it: put one of the candidates in "solution", or describe one that others could use too in "new"')
             continue
-        if line and (origin, line) in there:
+        name = str((resolved({"origin": origin}, find, check_version=check_version).applied.read_through or {}).get("name") or "")
+        said = "" if plain(line) == plain(name) else line      # a solution that is what they said is named once
+        if line and (origin, said) in there:
             out.notes.append(f'"{line}": already there')
             continue
-        there.add((origin, line))
-        asks = str((resolved({"origin": origin}, find, check_version=check_version).applied.read_through or {}).get("application_question") or "").strip()
-        if line and not asks:
-            out.notes.append(f'"{line}": {origin} asks nothing when it is applied, so these words are not kept, and its own name is shown')
-        one = apply_to_intent(origin, intent_id, find, applied_id=free_id(id_of(line, 8) if line and asks else origin.rpartition("/")[2], ids), answer=line if asks else None, values=item.get("values"),
+        there.add((origin, said))
+        one = apply_to_intent(origin, intent_id, find, applied_id=free_id(id_of(said, 8) if said else origin.rpartition("/")[2], ids), answer=said or None, values=item.get("values"),
                               sources=item.get("sources"), by=item.get("by") or by, certainty=item.get("certainty") or certainty, keep=True, operator=str(item.get("operator") or ""), types=types, serves_problem_ids=item.get("problems") or (), serves_ideal_ids=item.get("ideals") or (), scope=scope,
                               containing_parameters=containing_parameters, applier_owns_origin=applier_owns_origin, check_version=check_version)
         out.problems += [f'"{line or origin}": {p}' for p in one.problems]

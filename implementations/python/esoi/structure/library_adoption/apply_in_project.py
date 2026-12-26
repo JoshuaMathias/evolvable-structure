@@ -75,7 +75,9 @@ class Project:
         return {"scope": scope_of(self.loaded, intent_id), "containing_parameters": containing_parameters(self.loaded, self.intents, intent_id), "applier_owns_origin": True, "check_version": False}
 
     def rows_of(self, intent_id: str) -> List[Dict[str, str]]:
-        return [r for r in self.loaded.applied if r.get("intent_id") == intent_id and (r.get("kind") or "solution") == "solution"]
+        """What the intent applies, one row for each thing somebody said they do, however many ways of it they do."""
+        from esoi.optimization.leaderboard import ways_side_by_side
+        return ways_side_by_side.without_ways(self.loaded, [r for r in self.loaded.applied if r.get("intent_id") == intent_id and (r.get("kind") or "solution") == "solution"])
 
     def applications(self, intent_id: str) -> List[Application]:
         return [applying.resolved(r, self.lookup, **self.context(intent_id), **self.known(r)) for r in self.rows_of(intent_id)]

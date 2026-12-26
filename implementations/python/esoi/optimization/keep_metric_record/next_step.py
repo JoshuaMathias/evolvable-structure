@@ -18,7 +18,7 @@ from esoi.structure.intent_registry.who_writes import who_writes
 from esoi.structure.library_adoption import exact_fields as fields
 from esoi.structure.library_adoption import options
 from esoi.optimization.keep_metric_record import in_danger, where_this_is
-from esoi.optimization.leaderboard import closed_answers, left_open, noted_by_hand, way_in_use
+from esoi.optimization.leaderboard import closed_answers, left_open, noted_by_hand, noted_standing, way_in_use
 from esoi.structure.library_adoption import screen
 from esoi.structure.library_adoption.screen import Piece
 
@@ -211,6 +211,17 @@ def decide_way(act: Mapping[str, Any]) -> Tuple[Ask, ...]:
             *([] if act["holder"]["name"] else [Ask("NAME", "Who decides this? Type a name.", label="Decided by")]))
 
 
+HARM_ASKS = ((noted_standing.MAY_GO_ON, "Why may it go on, and what keeps it safe?", "Because"), (HAPPENED, "What happened?", "What happened"),
+             (noted_by_hand.CHANGED, "What do you change so that it can't happen again?", "Changed"), ("NAME", "Who decides this? Type a name.", "Decided by"))
+
+
+def decide_harm(act: Mapping[str, Any]) -> Tuple[Ask, ...]:
+    """What becomes of a way in use that hurt somebody, and what the command of that answer still needs."""
+    read = pick(act["choices"])
+    return (Ask(COMMAND, act["question"], label="Decided", read=lambda text: found if COMMAND in (found := read(text)) else {}, choices=tuple(one["label"] for one in act["choices"])),
+            *(Ask(blank, question, label=label, when=lambda answers, blank=blank: blank in answers.get(COMMAND, "")) for blank, question, label in HARM_ASKS))      # type: ignore[misc]
+
+
 def outcome_of(act: Mapping[str, Any]) -> Tuple[Ask, ...]:
     """What is asked once somebody carried out what an act says: which way it was, where there are several, and how it went. Nothing on the day they said that they don't know."""
     if HAPPENED not in act.get("command", "") or "--crossed" in act["command"] or act.get("left_today"):
@@ -248,6 +259,8 @@ def outcome_of(act: Mapping[str, Any]) -> Tuple[Ask, ...]:
         return [*out[:at - 1], *([out[at - 1], why] if why else []), *out[at + 1:], *([answers["--better"]] if "--better" in answers else [])]
     done = next(iter(more.values()), "")
     went = [Ask(place, left_open.NUMBER_ASKED + (" Or type done, if nothing more of it is left to do." if done else ""), label="Result", read=lambda text: {COMMAND: done} if done and text.lower().strip(" .") == "done" else a_number(text, place), keeps=said)] if place == "NUMBER" else [
+        Ask("pass", f"{'If you did it again, how' if more else 'How'} did it go? Type the number you counted ({act['counts']}), a result such as 8/10, or in words: it went well, it didn't go well, in between." + (" Or type done, if nothing more of it is left to do." if done else ""), label="How it went", keeps=said,
+            read=lambda text: {COMMAND: done} if done and text.lower().strip(" .") == "done" else a_number(text, "pass") or how_it_went("" if text.strip(" .").isdigit() else text))] if numbers and act.get("counts") else [      # a list with numbers would take a small count for a choice
         Ask("pass", ("If you did it again, how did it go? Type a number" if more else "How did it go? Type a number") + (", or a result such as 8/10 or 45." if numbers else ", or a result such as 8/10." if takes and "undirected" in act else "."), label="How it went", read=lambda text: how_it_went(text, numbers, more, bool(takes)), keeps=said,
             choices=tuple(label for _, label in closed_answers.WENT) + ((closed_answers.COUNTED,) if numbers else ()) + tuple(more)),
         Ask("pass", "What was the number?", label="Result", read=lambda text: a_number(text, "pass"), when=lambda answers: NUMBER_NEXT in answers and "pass" not in answers, keeps=said)]
@@ -362,7 +375,7 @@ def act_step(act: Dict[str, Any], subject: str, begun: bool) -> Step:
                     chosen["command"] if chosen else act["choices"][0]["command"].replace(act["choices"][0]["solution_id"], "SOLUTION_ID"), "")
     choices = [c for c in act.get("choices", []) if isinstance(c, dict) and c.get("command")]
     if kind == "harm-in-use":      # each of the answers it asks for, with its command
-        return Step(act["question"], act["command"], choices=tuple(choices))
+        return Step(act["question"], act["command"], choices=tuple(choices), asks=decide_harm(act))
     says = act.get("question") or sentence(first_sentence(act.get("text", "")))
     command = act.get("command") or (choices[0]["command"] if choices else "") or (act.get("next_step") or {}).get("command", "")
     return Step(says, command.replace("YOUR TEXT", ANSWER) or f"esoi next {subject} --all", "other choices, listed with `--all`" if len(choices) > 1 else "")

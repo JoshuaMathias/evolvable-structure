@@ -9,6 +9,7 @@ from __future__ import annotations
 import shlex
 from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
 
+from esoi.optimization.leaderboard import way_in_use
 from esoi.structure.intent_registry.who_writes import who_writes
 from esoi.structure.library_adoption import answers_in_project as answers
 from esoi.structure.library_adoption import apply_to_intent as applying
@@ -249,12 +250,14 @@ def every_way(project: Project, intent_id: str, record: Any, line: str) -> Tuple
     if one is None:
         raise answers.NotThere(f"{line!r} is not a line of {intent_id}: {', '.join(str(r['applied_id']) for r in project.rows_of(intent_id)) or 'there is none yet'}")
     own = answers.own_solution(project, one)
-    ways, away = answers.ways_of(project, own["solution_id"]) if own else [], record.choosing.of(intent_id).get("ways", {})
+    now = way_in_use.way_in_use(project.config, project.loaded, own["solution_id"]) if own else way_in_use.WayInUse("")
+    ways, away = list(now.title.items()), record.choosing.of(intent_id).get("ways", {})      # an earlier version kept there what was set aside
     using = {w["id"]: w for w in carry_out.use(project, one, 0, record)["ways"]}
     pieces, out = [Piece("heading", f"ALL {len(ways)} WAYS TO DO IT" if len(ways) != 1 else "THE ONE WAY SO FAR"), Piece("group", fields.capital(answers.short_line(one)))], []
     for n, (key, words) in enumerate(ways, 1):
-        gone, place = away.get(f"{line}:{key}", {}), fields.exact("implementation", "description", f"{own['solution_id']}:{key}")
+        place = fields.exact("implementation", "description", f"{own['solution_id']}:{key}")
         spec = next((i for i in project.loaded.implementations if i.get("implementation_id") == place["id"]), {})
+        gone = {"when": spec["archived"][:10], "why": now.ended[key]} if key in now.ended else away.get(f"{line}:{key}", {})
         rows = [("In use:", "It comes first now" if key == next(iter(using), "") else "", ""), ("Last time:", (using.get(key) or {}).get("last", ""), ""), ("Set aside:", choosing.day(gone["when"]) if gone else "", ""),
                 *((f"{fields.named(f)}:", " ".join((spec.get(f) or "").split()), fields.shown(fields.exact("implementation", f, place["id"]))) for f in ("advantages", "disadvantages"))]
         pieces += [Piece("answer", fields.capital(answers.filled(one, words)), fields.shown(place), number=str(n), indent=2, group=n > 1),

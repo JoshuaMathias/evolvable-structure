@@ -145,7 +145,7 @@ def test_every_choice_that_is_offered_is_taken_in_every_state_of_the_metric(brea
     act = json.loads(bread("next", "bread", "--json")[1])["act"]
     act.pop("left_today", None)
     step = next_step.act_step(act, "bread", True)
-    first = step.outcome[-3] if len(step.outcome) > 2 else step.outcome[0]
+    first = next(ask for ask in step.outcome if ask.blank in ("pass", "NUMBER"))
     assert (first.question.startswith("What was the number?") and not first.choices) == (kind == noted_by_hand.NUMBER), first
     typed = ["14"] if kind == noted_by_hand.NUMBER else [str(n) for n in range(1, len(first.choices) + 1)]
     taken = [first.read(one) for one in typed]

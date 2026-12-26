@@ -203,6 +203,11 @@ def last_in_words(one: Try) -> str:
     return f"{said} on {one.date}" + (f": {one.reason}" if one.reason and one.reason != one.said else "") + (f". It crossed a line: {one.crossed}" if one.crossed else "")
 
 
+def said_of(row: Row) -> str:
+    """What was said about a result; blank where only the name of whoever noted it stands there."""
+    return "" if (words := (row.get("details") or "").strip()) == f"({(row.get('by') or '').strip()})" else words
+
+
 def try_of(row: Row) -> Optional[Try]:
     """The try a noted row holds, or None for a line edited by hand that no longer holds one number (its two copies of the result disagree, or it holds none)."""
     said = (row.get("said") or "").strip()
@@ -220,7 +225,7 @@ def try_of(row: Row) -> Optional[Try]:
     if not math.isfinite(value) or not math.isclose(result.value, value, rel_tol=1e-6, abs_tol=1e-9):
         return None
     return Try(row.get("impl", ""), row.get("date", ""), result, said or figure(value), (row.get("each_separate") or "") == "yes", (row.get("crossed") or "").strip(),
-               " ".join((row.get("condition") or "").lower().split()), (row.get("details") or "").strip(), (row.get("metric_id") or "").strip(),
+               " ".join((row.get("condition") or "").lower().split()), said_of(row), (row.get("metric_id") or "").strip(),
                (row.get("measures") or "").strip(), DIRECTIONS.get((row.get("sample") or "").strip(), ""),
                (row.get("happened") or "").strip(), (row.get("vision") or "").strip(), (row.get("purpose") or "").strip(),
                (row.get("formula") or "").strip(), (row.get("by") or "").strip(), (row.get("taken_back") or "").strip(), (row.get("kept") or "") == "yes")

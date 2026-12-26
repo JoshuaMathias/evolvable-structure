@@ -615,6 +615,9 @@ def comparison(config: Any, solution_id: str, loaded: Any = None) -> Optional[Co
     return Comparison(solution_id, standings, crossed, short, verdict, reasons, there, never, retired, using)
 
 
+MAY_GO_ON = "WHY IT MAY GO ON, AND WHAT KEEPS IT SAFE"
+
+
 @dataclass(frozen=True)
 class Harm:
     """A crossed line of the way that is in use, which nobody has answered yet."""
@@ -635,11 +638,11 @@ class Harm:
 
     @property
     def keep(self) -> str:
-        return self.command(self.impl, "WHY IT MAY GO ON, AND WHAT KEEPS IT SAFE")
+        return self.command(self.impl, MAY_GO_ON)
 
     @property
     def stop(self) -> str:
-        return ways_side_by_side.stop_command(self.solution_id, self.impl, self.using).replace("WHY\"", "WHAT HAPPENED\"") if self.using else self.command("ANOTHER_WAY", "WHAT HAPPENED")
+        return ways_side_by_side.stop_command(self.solution_id, self.impl).replace("WHY\"", "WHAT HAPPENED\"")
 
     @property
     def changed(self) -> str:
@@ -651,14 +654,14 @@ TAKEN_BACK = "no longer held since "   # what `selected_by` says once a person t
 KNOWING = "knowing that it crossed a line: "   # what a choice made after a crossing says, which answers it
 
 
-def crossed_since(config: Any, loaded: Any, solution_id: str, impl: str) -> List[str]:
-    """What crossed a line while ``impl`` was used, except what the recorded choice of it already names."""
+def crossed_since(config: Any, loaded: Any, solution_id: str, impl: str, every: bool = False) -> List[str]:
+    """What crossed a line while ``impl`` was used, except what the recorded choice of it already names, unless ``every``."""
     row = next((r for r in loaded.every_solution() if r.get("solution_id") == solution_id), {})
     said = (row.get("selected_by") or "").rpartition(KNOWING)[2] if KNOWING in (row.get("selected_by") or "") else ""
     answered = said if selected_name(loaded, solution_id) == impl and TAKEN_BACK not in said else str((ways_side_by_side.beside(loaded, solution_id).get(impl) or {}).get("reason") or "").rpartition(KNOWING)[2]
     found = comparison(config, solution_id, loaded)
     harms = [t for t in (found.crossed.get(impl, []) + found.there.get(impl, []) if found else [])]
-    return [harm_in_words(t) for t in harms if harm_in_words(t) not in answered and f"{t.crossed} ({t.date})" not in answered]
+    return [harm_in_words(t) for t in harms if every or harm_in_words(t) not in answered and f"{t.crossed} ({t.date})" not in answered]
 
 
 def harms_in_use(config: Any, loaded: Any = None) -> List[Harm]:

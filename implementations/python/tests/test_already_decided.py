@@ -118,12 +118,12 @@ def test_records_written_before_the_status_was_kept_read_as_replaced_too(shop):
     assert [i["status"] for i in knowledge.all_items(config) if i["kind"] == "override"] == ["superseded", "active"]
 
 
-def test_the_way_in_use_is_ruled_out_only_together_with_another_choice(shop):
+def test_the_way_in_use_can_be_stopped_before_another_is_chosen_and_never_in_one_command_with_choosing_it(shop):
     shop(*DECIDE)
-    assert "is the way in use" in shop("override", "keep-orders", "--ruled-out", "Paper book: too slow", "--by", "Lena", "--apply", code=2)
     assert "can't be ruled out" in shop(*DECIDE[:-1], "--ruled-out", "Paper book: too slow", "--apply", code=2)
-    shop("override", "keep-orders", "--implementation", "A shared phone", "--why", "quicker", "--ruled-out", "Paper book: too slow", "--by", "Lena", "--apply")
-    assert "Ruled out: Paper book, because: too slow" in (shop.root / "esoi" / "README.md").read_text()
+    shop("override", "keep-orders", "--ruled-out", "Paper book: too slow", "--by", "Lena", "--apply")
+    assert "Ruled out: Paper book, because: too slow" in (page := (shop.root / "esoi" / "README.md").read_text()) and "None chosen yet" in page
+    shop("override", "keep-orders", "--implementation", "A shared phone", "--why", "quicker", "--by", "Lena", "--apply")
     assert "say why" in shop("override", "keep-orders", "--ruled-out", "Flyers", "--by", "Lena", "--apply", code=2).lower()
 
 

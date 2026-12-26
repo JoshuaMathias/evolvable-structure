@@ -96,6 +96,14 @@ def direction_open(config: Any, owner: str) -> bool:
     return any(nobody_knows(one.words) and is_a_number(closed_answers.words_of(one.words)) for one in all_of(config, owner))
 
 
+def next_result(config: Any, loaded: Any, owner: str, ways: Sequence[str], found: Any = None) -> Dict[str, Any]:
+    """What somebody is asked for when they say how it went: as what it is taken (``takes``), what it counts (``counts``), the metric whose better way isn't known yet (``undirected``), and whether they said today that they don't know."""
+    from esoi.optimization.leaderboard import noted_standing
+    found = found or noted_standing.comparison(config, owner, loaded)
+    return {"takes": noted_standing.takes_now(config, loaded, owner, found), "counts": closed_answers.without_better(noted_by_hand.words_of((noted_standing.metrics_of(loaded, owner) or [{}])[0])),
+            "undirected": "" if direction_open(config, owner) else noted_standing.undirected(config, owner, loaded, found), "left_today": left_today(config, owner, ways)}
+
+
 def with_beside(words: str, beside: Mapping[str, str]) -> str:
     return "; ".join([words, *(f"{what}: {' '.join(text.split())}" for what, text in beside.items() if text.strip())])
 

@@ -13,6 +13,11 @@ from shared_fixtures import measured_example as scaffold
 TEMPLATE_REPO = {}
 
 
+def pytest_addoption(parser):
+    parser.addoption("--stories", type=int, default=0, help="Play this many long random stories (test_stories.py)")
+    parser.addoption("--stories-from", type=int, default=0, help="The seed of the first one, to play the same again")
+
+
 @pytest.fixture(autouse=True)
 def own_output_store(tmp_path_factory, monkeypatch):
     """Each test keeps its outputs in a store of its own, never the ``.esoi_cache`` of the folder pytest runs in: a kept output there answers the next run

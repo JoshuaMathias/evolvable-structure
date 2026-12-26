@@ -10,7 +10,7 @@ from dataclasses import dataclass
 from typing import Any, Dict, Iterator, List, Mapping, Optional, Tuple
 
 from esoi.terminal_text import amount
-from esoi.optimization.leaderboard import ways_side_by_side
+from esoi.optimization.leaderboard import way_in_use, ways_side_by_side
 from esoi.understanding.solution_consideration import experiments, knowledge
 
 SHOWN = 3
@@ -43,15 +43,13 @@ def of_milestones(loaded: Any, today: str) -> Iterator[Tuple[str, Passed]]:
                 yield one.target[:10], Passed(ident, row.get("intent_id", ""), one.target[:10], f"{name}: {words}", (f"esoi next --met {ident} {today}", f"esoi next --target {ident} ANOTHER-DAY"), row["solution_id"])
 
 
-def stay_or_change(loaded: Any, solution_id: str, chosen: str, shown: int = SHOWN) -> Tuple[str, ...]:
+def stay_or_change(now: way_in_use.WayInUse, shown: int = SHOWN) -> Tuple[str, ...]:
     """The commands that answer a decision whose day has come: one to keep it, and one for each other way there is, or one for all of them where there are more than ``shown``. Staying is never the only answer offered.
     Of ways that are done side by side, all are kept in one command, and each has one that stops it."""
-    using = ways_side_by_side.in_use(loaded, solution_id)
+    solution_id, using, chosen = now.solution_id, now.using, now.use
     if len(using) > 1:
-        return (ways_side_by_side.keep_command(solution_id, using), *(ways_side_by_side.stop_command(solution_id, way, using) for way in using))
-    from esoi.structure.intent_registry.specs import is_archived
-    others = [i["implementation_id"].split(":", 1)[-1] for i in loaded.implementations if i.get("solution_id") == solution_id and i.get("implementation_id") and not is_archived(i)]
-    others = [way for way in others if way != chosen]
+        return (ways_side_by_side.keep_command(solution_id, using), *(ways_side_by_side.stop_command(solution_id, way) for way in using))
+    others = [way for way in now.there if way != chosen]
     named = others if len(others) <= shown else ["ANOTHER-WAY"]
     return tuple(f'esoi override {solution_id} --implementation {way} --why "{why}" --by NAME --look YYYY-MM-DD --apply'
                  for way, why in [(chosen, "WHY IT STAYS"), *((way, "WHY IT CHANGES") for way in named)])
@@ -68,28 +66,26 @@ def of_knowledge(config: Any, loaded: Any, items: List[Mapping[str, Any]]) -> It
             yield item["expiration"][:10], Passed(item["id"], (where.get(about) or {}).get("intent_id", about), item["expiration"][:10],
                                                   f"{item['claim']} Does it still hold? Write a new date or `superseded` in the row {item['id']} of knowledge.csv.", (), about)
     for sid, row in where.items():
-        found = noted_by_hand.day_to_look(config, sid)
-        if found is None:
+        if noted_by_hand.day_to_look(config, sid) is None:
             continue
-        day, chosen = found.isoformat(), (row.get("selected") or "").split(":", 1)[-1].strip()
+        now = way_in_use.way_in_use(config, loaded, sid)
+        if now.title and not now.there:      # every way was stopped, so there is nothing to look at until another one is added
+            continue
+        day, chosen, using = now.day.isoformat(), now.use, now.using
         noted, held = any(one.date >= day for one in noted_by_hand.tries(config, sid)), standing_override(config, sid, chosen) if chosen else None
-        if noted and not chosen:
-            continue
-        using = ways_side_by_side.in_use(loaded, sid)
-        title = {i["implementation_id"].split(":", 1)[-1]: (i.get("name") or i["implementation_id"].split(":", 1)[-1]).strip().rstrip(".") for i in loaded.implementations if i.get("solution_id") == sid and i.get("implementation_id")}
-        named, several = " and ".join(f"“{title.get(way, way)}”" for way in using), len(using) > 1
-        left = [] if noted and not several or config.has_code else [way for way in using or ["NAME"] if way == "NAME" or not any(one.date >= day and one.impl == way for one in noted_by_hand.tries(config, sid))]
+        named, several = " and ".join(f"“{one}”" for one in now.names.values()), len(using) > 1
+        left = [] if noted and not several or config.has_code else [way for way in using or ["NAME"] if way == "NAME" or not any(one.date >= day for one in now.tries.get(way, ()))]
         blank = noted_standing.result_blank(config, loaded, sid) if left else ""
         counted = {"NUMBER": " Give the number that it counts.", "RESULT": " Give the number, if it counts something, or pass or fail."}.get(blank, "")
         found_so_far = noted_standing.comparison(config, sid, loaded) if several and not left else None
-        worth = "".join(f" {noted_for_a_person.with_names(line.strip().removeprefix(f'{sid}: '), title)}." for line in (found_so_far.worth if found_so_far else [])[:1])
+        worth = "".join(f" {noted_for_a_person.with_names(line.strip().removeprefix(f'{sid}: '), now.names)}." for line in (found_so_far.worth if found_so_far else [])[:1])
         asks = (f"How did {'each of them' if several else 'it'} go{'' if several else f' with {named}' if named else ''}?" + (f" {named}." if several else "") + f"{counted}{f' Then decide whether it stays.' if using and not several else ''}") if left else (
-            f"{worth.strip() or f'Was each worth it: {named}?'}" if several else f"Does it stay with {named}?")
+            f"{worth.strip() or f'Was each worth it: {named}?'}" if several else f"Does it stay with {named}?" if using else f"No way is chosen. Which one from now on: {'; '.join(now.there.values())}?" if now.there else "What is one way to do it?")
         reason = (held or {}).get("why") or ""
         begins = re.split(r"(?<=[.!?])\s", reason.strip(), maxsplit=1)[0] if len(reason) > LONG else reason
         why = f" The decision was: {begins}" + (" (the rest stands under “Already decided” in the README of your specifications)" if begins != reason else "") if reason else ""
         yield day, Passed(sid, row.get("intent_id", ""), day, f"{(row.get('name') or sid).strip()}. {asks}{why}",
-                          (*(f'esoi attest {sid} {way} --result {blank} --reason "WHAT HAPPENED"' for way in left), *(() if left and several else stay_or_change(loaded, sid, chosen, 1 if left else SHOWN) if chosen else (f"esoi answer {sid} --look YYYY-MM-DD --apply",))), sid)
+                          (*(f'esoi attest {sid} {way} --result {blank} --reason "WHAT HAPPENED"' for way in left), *(() if left and several else stay_or_change(now, 1 if left else SHOWN) if chosen else (*(way_in_use.choose_command(sid, way) for way in (now.there if noted else ())), *([] if now.there else [f'esoi new implementation {sid} "YOUR ANSWER" --apply']), f"esoi answer {sid} --look YYYY-MM-DD --apply"))), sid)
 
 
 def passed(config: Any, loaded: Any = None, on: Optional[datetime.date] = None, with_experiments: bool = True) -> List[Passed]:

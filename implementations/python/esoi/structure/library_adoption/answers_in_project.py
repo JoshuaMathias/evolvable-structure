@@ -40,6 +40,7 @@ OWN_WORDS = {**{f: said for f, said in INTENT_FIELDS.items()}, **{field: said fo
 #: The same, said to the owner.
 TO_OWNER = {"": "to do", "name": "the name", "vision_statement": "For", "description": "In the way", "state_description": "You would notice", "works when": "How to tell", OPERATOR: "Who does it"}
 OUTCOMES = "outcomes"
+ASK = "ask"      # in place of what is better: the number is kept, and ``esoi next`` asks it (``--went``)
 OWNER_NAME = "the intent's owner"
 SHAPE = {"said": "THEIR WORDS, AS THEY ARE", "keep": "all, or the ids they want", "cut": ["ids they don't want"], "choose": "what they will do, of several options: its number, id or their own words", "reason": "why they chose it, only where they said why", "reason fills": fields.fills(("applied_solution", "reason")),
          "options": [{"answer": "something else that could be done", "fills": fields.fills(("application", "answer"))}],
@@ -166,12 +167,10 @@ def understood(project: Project, intent_id: str, record: Record, every: bool = F
             add("value", ident, OPERATOR, own, "who does it", record.of(ident, OPERATOR).get("seen", not one.drafted), line)
         went = ways_before(project, one)
         better = next((k for k, (_, well) in went.items() if well), "")
-        solution, mine = own_solution(project, one), ways_side_by_side.way_of(one.row)
-        several = ways_side_by_side.in_use(project.loaded, solution["solution_id"]) if solution and ways_side_by_side.beside(project.loaded, solution["solution_id"]) else []
+        solution = own_solution(project, one)
+        several = found if solution and len(found := ways_side_by_side.in_use(project.loaded, solution["solution_id"])) > 1 else []
         for key, words in ways_of(project, solution["solution_id"]) if solution else []:
-            if several and key != mine and (key in several or mine != several[0]):      # of ways done side by side each stands with its own line
-                continue
-            if better not in ("", key) and record.of(ident, f"way {key}").get("seen", True):      # one that worked is what is used; the others stay with the solution
+            if better not in ("", key) and key not in several and record.of(ident, f"way {key}").get("seen", True):      # one that worked is what is used; the others stay with the solution
                 continue
             add("way", ident, f"way {key}", words, "how" + (" (in use)" if key in several else "") + (f" (before: {went[key][0]})" if key in went and not went[key][1] else ""), record.of(ident, f"way {key}").get("seen", True), line)
         if tells := sign_of(project, one):
@@ -498,6 +497,7 @@ class Taking:
         self.sure: List[Answer] = []      # how sure they are of something that is there, said by itself
         self.project = Project(config)
         self.choice = take_choice.Choice(self, dict(given))
+        self.stopping: Dict[str, List[str]] = {}      # ``{line: [WAY: WHY]}`` of the ways that they don't do any more
         self.choice.remember_numbers()
         self.answers, problems = taking.read(self.choice.expand(given.get("answers") or []), self.record.said)
         there = ("said", "keep", "cut", "answers", *take_choice.KEYS)
@@ -616,6 +616,8 @@ class Taking:
         self.changes: List[Answer] = []
         self.adds: List[Answer] = []
         self.places = {**{w: i for w, i in by_words.items()}, **{i: i for i in (*mine, *by_words.values())}}      # two lines can have the same words, and each its id
+        named = {} if self.new else {str(r["applied_id"]): (next((i for i, o in mine.items() if o.row["origin"] == r["origin"]), ""), ways_side_by_side.way_of(r)) for r in self.project.loaded.applied if r.get("intent_id") == self.intent_id and r["applied_id"] not in mine}
+        self.answers = [replace(a, belongs=named[a.belongs][0], field=a.field or named[a.belongs][1]) if named.get(a.belongs, ("", ""))[0] else a for a in self.answers]      # a line that only names a way stands for that way
         for a in self.answers:
             if a.about == "solution" or (self.new and a.about == "intent"):
                 continue
@@ -705,7 +707,7 @@ class Taking:
             problems.append(f'"{one.text}" doesn\'t say how it went: give pass, fail, a share such as 4 out of 5 or 80%, or a number')
             return way
         better = str(one.more.get("better") or "")
-        if better not in ("", "higher", "lower"):
+        if better not in ("", "higher", "lower", ASK):
             problems.append(f'"better" is higher or lower, not {better!r}')
         if ways and not better and self.by != PERSON and not noted_by_hand.says_how_it_went(one.text):      # a person's number is kept, and which way is better is asked (``add_outcome``)
             words = noted_by_hand.words_of(next(iter(noted_standing.metrics_of(self.project.loaded, own["solution_id"])), {}))
@@ -819,6 +821,8 @@ class Taking:
         for ident, one in [*((str(o.row["applied_id"]), a) for a, o in zip(new_lines, self.lines.applications)), *((a.about, a) for a in self.whys)]:
             if text := one.reasons.get(ANSWER_REASON):
                 self.project.say_why(self.intent_id, ident, ANSWER_REASON, text, taking.said_so(text, self.record.said))
+        self.project = Project(self.config)
+        self.choice.decide_ways()
         self.project = Project(self.config)
         self.choice.write()
         self.done += self.choice.done
@@ -996,8 +1000,7 @@ class Taking:
 
     def set_aside(self, one: Answer) -> None:
         from esoi.structure.library_adoption import options
-        kept = self.record.choosing.begin(self.project, self.intent_id)
-        kept["ways"][f"{one.belongs}:{one.field}"] = {"when": options.today()}      # why is a fact about the way, and is kept with it
+        self.stopping.setdefault(one.belongs, []).append(f"{one.field}: {one.text}")      # written with what they do instead (``Choice.write``)
         self.say_of_way(one.belongs, one.field, "disadvantages", f"{options.sentence(one.text)} Tried: {options.sentence(in_words(one.more['tried']))} Worth another try if: {options.sentence(in_words(one.more['first_if']))}")
         self.look(one.belongs)
         self.done.append(f"set aside: {one.field}")
@@ -1031,6 +1034,8 @@ class Taking:
         from esoi.optimization.leaderboard import closed_answers, noted_by_hand, noted_standing
         from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.attest import AttestError, NotAResult, NoteWords, note_result
         applied, own = self.line(one.belongs)
+        one = one if one.words else replace(one, words=in_words(self.given.get("said")))
+        better = str(one.more.get("better") or "").replace(ASK, "")
         ways = ways_of(self.project, own["solution_id"]) if own else []
         chosen = next((k for k, words in ways if taking.plain(one.field) in (taking.plain(k), taking.plain(words))), "") or (ways[0][0] if ways else "")
 
@@ -1051,7 +1056,7 @@ class Taking:
             share = read.kind == noted_by_hand.SHARE and not noted_by_hand.says_how_it_went(one.text)      # so many times that it worked: more is better, unless they say otherwise
             where = short_line(applied) if own["intent_id"] != self.intent_id else ""      # another intent's solution, used here
             try:
-                note_result(self.config, own["solution_id"], chosen, one.text, one.words, self.person, NoteWords(on=day, direction=str(one.more.get("better") or ("higher" if share else "")), where=where), say=lambda text: None)
+                note_result(self.config, own["solution_id"], chosen, one.text, one.words, self.person, NoteWords(on=day, direction=better or ("higher" if share else ""), where=where), say=lambda text: None)
             except NotAResult:      # which way is better isn't known yet
                 return keep_said()
             except AttestError as error:
@@ -1176,7 +1181,7 @@ def run_cli(config: Any, args: Any, say: Any = print) -> int:
                 words = in_words(given.get("said")) or in_words(text)
                 given["said"] = words
                 named, _, way = named.partition(":")
-                given.setdefault("answers", []).append({"about": about, "for": named.strip(), **({"field": way.strip()} if way.strip() else {}), "answer": text.strip(), "origin": STATED, "words": words})
+                given.setdefault("answers", []).append({"about": about, "for": named.strip(), **({"field": way.strip()} if way.strip() else {}), **({"better": "lower" if args.lower_is_better else "higher" if args.higher_is_better else ASK} if about == "outcome" else {}), "answer": text.strip(), "origin": STATED, "words": words})
         for text in args.option:
             given.setdefault("options", []).append({"answer": text, "origin": STATED, "words": text})
         for text in args.choose:

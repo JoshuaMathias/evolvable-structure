@@ -461,7 +461,7 @@ def noted_choice(subject: Subject, found: noted_standing.Comparison) -> Proposal
     proposal = Proposal(sid, "held", current, found.proposed, shown=found.lines(current, reasons=True), showed=found.showed(ways))
     reasons = "; ".join(found.reasons)
     if found.using:
-        proposal.reason = f"{' and '.join(found.using)} stay in use. To stop one:\n" + "\n".join(f"  {stop_command(sid, way, found.using)}" for way in found.using)
+        proposal.reason = f"{' and '.join(found.using)} stay in use. To stop one:\n" + "\n".join(f"  {stop_command(sid, way)}" for way in found.using)
         return proposal
     if found.ahead and found.ahead == current:
         proposal.reason = f"{current} stays selected"
