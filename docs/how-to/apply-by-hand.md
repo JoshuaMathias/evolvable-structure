@@ -19,11 +19,11 @@ On a day with little energy three lines are enough: what matters today, what I d
 ## The short form: seven lines, about ten minutes
 
 1. **What I want**, as if it were already so. Ask what it would give you: sometimes that is the real wish. If there are many things, list them one to a line, pick the one the others wait for, and name what you drop for now.
-2. **Who it is for and who decides**, and what I have really heard from them. Also who it should reach and doesn't, and who does the work and what it costs them. If the one who decides can't be reached: what I do meanwhile, and what waits.
+2. **Who it is for and who decides**, and what I have really heard from them. Also who it should reach and doesn't, and who does the work and what it costs them. If the one who decides can't be reached: what I do meanwhile, and what waits. [If they can't fully say or decide](#when-somebody-cant-fully-say-or-decide), as with dementia or a small child, there is more to it.
 3. **What is in the way.**
 4. **What has to be done about it**, without choosing the way yet.
 5. **Two ways to do it.** The way you do it now can be one. If you have more, drop those that line 6 forbids (one that isn't good enough yet but can be by the day stays), take a cheap look at each of the others, and keep the two that differ most.
-6. **How I will tell which is better**: one thing to look at that someone else could see too, and when. Look before you start too, or you will see which way is better and not whether either helped. Look a last time once the new has worn off. **And what must not happen** to anyone, whatever that one thing says.
+6. **How I will tell which is better**: one thing to look at that someone else could see too, and when. Look before you start too, or you will see which way is better and not whether either helped. Look a last time once the new has worn off. If you will look fewer than [about ten times](#when-you-cant-measure-within-the-hour) at each way, it is a rule for deciding and no proof: say now what you will do at which count, and don't keep a tally that decides nothing. **And what must not happen** to anyone, whatever that one thing says.
 7. **The cheapest thing I can do today** that would tell me something.
 
 When the day comes, write down what you saw and which way you chose. Then change the line that turned out wrong, and look again at everything that rests on it: after line 1, lines 3 to 6 and what you saw.
@@ -73,11 +73,20 @@ When a choice changes people's hours, pay, load or safety, they agree on what "b
 
 **When the one who decides says no**, ask what they are afraid of and write it down as their line, in their words. Then write what you can do within the no, what would show them that the fear doesn't come true, and when you may ask again.
 
+### When somebody can't fully say or decide
+
+Your father has dementia, or your child is two. What they want still counts, and line 2 has two parts:
+
+- **What you have heard from them.** Ask about one small thing at a time, at the hour of the day that is good for them, and show both ways if you can. Where words fail, what calms or upsets them is an answer: write down what you saw, and not what you think they would say. Ask again on another day.
+- **Who may decide for them**, about what, and whether that is on paper. It differs by country: ask the doctor, a local office or an advice line for carers, before it is urgent.
+
+What must not happen to them goes on line 6 first, and what must not happen to you, who carry it, beside it.
+
 ### With an AI
 
 Paste this, with what is on your mind under it and private names left out, also of a file. It goes to the company that runs the AI: do on paper what mustn't leave you.
 
-> Help me write seven lines about this. If somebody may be in danger, say first whom to call. Something that treats me or keeps me safe is not tried against something else: say who has to be asked. Where health, law or a lot of money is at stake, say who has to decide. First ask me at most three short questions, only ones that would change the lines, and wait. Mark what you assumed. The lines: what I want, as if it were already so; who it is for and who decides; what is in the way; what has to be done about it; two ways to do it, of which one can be what I do now; the one sign, that others could see too, that tells me which is better, whether more or less of it is better, what must not happen to anyone, and the day I look; the cheapest thing I can do today. If I name two signs, ask which one decides. Keep my own words, and say which are yours.
+> Help me with this. If somebody may be in danger, say first whom to call. If I know what to do and am not doing it, or if it happens once and can be undone, say so and help me do the first twenty minutes instead: no plan. Else help me write seven lines about it. Something that treats me or keeps me safe is not tried against something else: say who has to be asked. Where health, law or a lot of money is at stake, say who has to decide. First ask me at most three short questions, only ones that would change the lines, and wait. Mark what you assumed. The lines: what I want, as if it were already so; who it is for and who decides; what is in the way; what has to be done about it; two ways to do it, of which one can be what I do now; the one sign, that others could see too, that tells me which is better, whether more or less of it is better, what must not happen to anyone, and the day I look; the cheapest thing I can do today. If I name two signs, ask which one decides. Keep my own words, and say which are yours.
 
 Set an alarm on your phone for the day you look: nothing else here reminds you. Under your lines, write what you chose and why, and what you ruled out.
 

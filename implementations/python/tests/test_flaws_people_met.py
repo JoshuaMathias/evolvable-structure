@@ -206,6 +206,10 @@ def test_marek_3_whoever_adds_a_way_reads_that_a_treatment_is_not_tried_against_
 
 
 ON_A_PAGE = {      # what somebody looked for on a page and didn't find: where it stands now
+    "oluwa-a": ("how-to/apply-by-hand.md", ("If I know what to do and am not doing it, or if it happens once and can be undone, say so and help me do the first twenty minutes instead",)),
+    "oluwa-b": ("how-to/apply-by-hand.md", ("[If they can't fully say or decide](#when-somebody-cant-fully-say-or-decide)", "Who may decide for them")),
+    "oluwa-c": ("how-to/apply-by-hand.md", ("it is a rule for deciding and no proof", "don't keep a tally that decides nothing")),
+    "oluwa-d": ("../README.md", ("those who used the program", "The paper pages don't need it")),
     "dana-e": ("how-to/choose-what-comes-first.md", ("If it is marked done, ask whether it worked", "When much was done and little changed", "go on to [the seven lines]")),
     "ruben-a": ("how-to/choose-what-comes-first.md", ("they can have different answers", "**In which order?**", "**Which is worth most of your time?**")),
     "ruben-b": ("how-to/choose-what-comes-first.md", ("how sure you are of that and the cheapest look that would tell", "| How sure, and the cheapest look |")),
