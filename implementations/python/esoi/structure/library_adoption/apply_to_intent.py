@@ -30,8 +30,7 @@ from esoi.structure.library_adoption.applied import Applied, IntentScope, Lookup
 PERSON, DRAFT = "person", "ai draft"
 STATED, INFERRED, KNOWN = "stated", "inferred", "known"
 KEEP, ANSWER = "keep", "answer"      # what an application waits for: its owner says whether it is wanted, or settles its parameters
-CLOSE = 0.2                          # a likelihood under this is no candidate
-CLOSE_IN_ESOI = 0.4                  # nor one under this of ESOI's own solutions, most of which are about building structure: a word shared by chance is common there
+CLOSE_IN_ESOI = 0.3                  # no candidate is one under this of ESOI's own solutions, most of which are about building structure: a word shared by chance is common there
 
 
 BY_DEFAULT = re.compile(r"(?:^|[;,])\s*([^;,]+?) by default\b", re.I)
@@ -264,13 +263,14 @@ def candidates_for(lines: Iterable[str], solutions: Mapping[str, Mapping[str, An
     """For each drafted line, the solutions that may already do it, closest first, each with its question and parameters, so that one choice of all of them can be made at once. ``solutions`` is
     ``{origin: row}`` of all that may be applied. The adopted finder decides which are close; with none, shared words do, which only suggests: whoever drafts judges what fits."""
     from esoi.understanding.find_applicable_solution import find_applicable
+    from esoi.understanding.find_applicable_solution.lexical_finder import NO_CANDIDATE_BELOW
     entries = [{"id": origin, "kind": "solution", "title": r.get("name", ""), "purpose": r.get("purpose", ""), "approach": r.get("approach", ""), "summary": r.get("description", ""),
                 "parameters": r.get("parameters", ""), "refs": []} for origin, r in solutions.items()]
     find = find_applicable.or_shipped(finder)
     out = []
     for line in lines:
         found = find_applicable.find(entries, line, count=count * 3, finder=find)
-        close = [c for c in found if c["likelihood"] >= (CLOSE_IN_ESOI if c["id"].startswith(f"@{rows.PACKAGE}/") else CLOSE)][:count]
+        close = [c for c in found if c["likelihood"] >= (CLOSE_IN_ESOI if c["id"].startswith(f"@{rows.PACKAGE}/") else NO_CANDIDATE_BELOW)][:count]
         out.append({"answer": line, "candidates": [{"solution": c["id"], **presented(solutions[c["id"]]), "likelihood": round(c["likelihood"], 2)} for c in close]})
     return out
 

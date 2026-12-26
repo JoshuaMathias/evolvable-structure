@@ -125,6 +125,19 @@ significant, so by themselves they only change the wording of a verdict; with `r
 selected arm stays. A looser value than ESOI's own is refused when the configuration is read. The verdict names the requirement that kept the
 selected arm, for example "it is significant at alpha 0.05 but the solution requires alpha 0.01".
 
+### Keep cases out of the choice, optional
+
+Whoever picks the best of many ways picks partly the luckiest, so its result on the same cases is too high. A share of the cases can be kept out of the choice:
+
+```
+[selection]
+holdout = 0.3                 # from 0 (the default, no case kept out) to below 1
+```
+
+The leader is then chosen on the other cases, and the verdict's figures are of the cases held out ("0.9 against 0.5 on the 12 cases held out"), while the lines
+beside it show each result on all cases. A switch needs a lead on both parts. Each result has to be recorded case by case (`esoi run --record`); without that, or with no
+case in one of the parts, there is no verdict. A case stays in its part when cases are added.
+
 ### Switch at a tier that is sufficient for you, optional
 
 Higher tiers can be expensive or slow. An end user of a solution may state which tier is sufficient for switching to the best implementation, in

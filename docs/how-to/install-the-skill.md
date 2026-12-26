@@ -12,7 +12,7 @@ It needs no repository checkout, no Python and no knowledge of any other project
 Before you plan or change anything, read "Already decided" in esoi/README.md, and don't start on what was ruled out or stopped.
 ```
 
-To keep a decision there, with what was ruled out: `esoi override SOLUTION --implementation NAME --why "WHY" --ruled-out "SQLite: it needs a server" --by NAME --apply`.
+To keep a decision there, with what was ruled out: `esoi override SOLUTION --implementation NAME --why "WHY" --ruled-out "SQLite: it needs a server" --by NAME --apply`. What you rule out is an alternative of that solution as well: one that isn't written down yet is added first, with `esoi new implementation SOLUTION SQLite --apply`.
 
 ## 1. Claude Code plugin marketplace
 

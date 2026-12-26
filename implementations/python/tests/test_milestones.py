@@ -584,7 +584,7 @@ def test_the_default_finder_the_metric_writer_and_the_loop_complete_act(tmp_path
     entries = [{"id": "structure-check", "kind": "solution", "title": "Check the structure rules", "purpose": "Check a project's structure", "approach": "", "summary": ""},
                {"id": "bread", "kind": "solution", "title": "Bake bread", "purpose": "Bake sourdough", "approach": "", "summary": ""}, {"id": "i", "kind": "intent", "title": "Check", "summary": ""}]
     found = lexical_finder(entries, "check the structure of a project", count=3)
-    assert [c["id"] for c in found] == ["structure-check"] and found[0]["likelihood"] > 0.2   # lexical: word overlap, solutions only
+    assert [c["id"] for c in found] == ["structure-check", "i"] and found[0]["likelihood"] > 0.5
     assert lexical_finder(entries, "quantum chromodynamics", count=3) == []
     (tmp_path / "esoi.toml").write_text('records.template_version = 12\n', encoding="utf-8")
     found_cfg = config_module.load(tmp_path)

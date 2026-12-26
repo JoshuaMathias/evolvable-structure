@@ -50,7 +50,7 @@ def result_cell(row: Dict[str, str]) -> str:
         cases, told = int(float(row.get("cases") or 0)), ranking.passed_words(row)
     except ValueError:
         return "recorded, unreadable"
-    if str(row.get("balanced") or "").strip():
+    if row.get("not_known") or str(row.get("balanced") or "").strip():
         return f"score {'not known' if row.get('not_known') else format(ranking.pass_rate(row), '.2f')} ({told})"
     return f"{100 * ranking.pass_rate(row):.0f}% ({told})" if cases else "no cases"
 

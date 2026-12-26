@@ -45,7 +45,7 @@ def run_by_a_person(monkeypatch):
 
 @pytest.fixture(autouse=True)
 def adopted_finder(request):
-    """Adopt the test double finder for every test (ESOI ships none); a test of the hook itself asks for ``no_finder`` to release it."""
+    """Adopt the test double finder for every test; a test of the hook itself asks for ``no_finder`` to release it."""
     from esoi.understanding.find_applicable_solution import find_applicable
     from finder_double import finder
     find_applicable.adopt(None if "no_finder" in request.keywords else finder)

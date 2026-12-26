@@ -732,9 +732,9 @@
   "applies": "evolve-python-code",
   "default": "index_with_links",
   "evidence": {
-   "detail": "no verdict between lexical_index and index_with_links: of index_with_links, the score isn't known: an earlier version worked it out on the averages of the run, [balance.solution_relevance] counts each case, and what is kept of its cases doesn't give that score. Next: `esoi run solution_relevance --impl index_with_links --record`; no verdict between lexical_then_model and index_with_links: of index_with_links, the score isn't known: an earlier version worked it out on the averages of the run, [balance.solution_relevance] counts each case, and what is kept of its cases doesn't give that score. Next: `esoi run solution_relevance --impl index_with_links --record`; no verdict between model_classifier and index_with_links: of index_with_links, the score isn't known: an earlier version worked it out on the averages of the run, [balance.solution_relevance] counts each case, and what is kept of its cases doesn't give that score. Next: `esoi run solution_relevance --impl index_with_links --record`",
-   "p": null,
-   "verdict": "UNMEASURED"
+   "detail": "index_with_links is ahead of lexical_index, but not by enough to expect the same on other cases (0.563 against 0.558; two-sided sign-flip test on the scores of each case (100,000 random flips), p=0.556, 86 of 86 cases disagree); index_with_links is better than lexical_then_model (0.563 against 0.437; two-sided sign-flip test on the scores of each case (100,000 random flips), p=3e-05, 86 of 86 cases disagree; p=1e-05 before the correction for 3 rivals); index_with_links is better than model_classifier (0.563 against 0.387; two-sided sign-flip test on the scores of each case (100,000 random flips), p=3e-05, 86 of 86 cases disagree; p=1e-05 before the correction for 3 rivals)",
+   "p": 3e-05,
+   "verdict": "WIN"
   },
   "modules": {
    "index_with_links": "esoi.understanding.solution_relevance.relevance",

@@ -94,14 +94,12 @@ class CallMeter:
         self.replayed_tokens_out += int(usage.get("tokens_out", 0) or 0)
         self.replayed_cost_usd += float(usage.get("cost_usd", 0) or 0)
         self.replayed_seconds += float(usage.get("seconds", 0) or 0)
-        self.cassette.count("hits")
         return hit.get("response")
 
     def refuse_miss(self, key: Optional[str]) -> None:
         """A call the cassette cannot answer: refused in a ``--cassette-only`` run (``CassetteMiss``) and in an offline run
         (``OfflineViolation``, counted in ``attempted``)."""
         if self.cassette.only:
-            self.cassette.count("misses")
             raise cassettes.CassetteMiss("--cassette-only: the cassette has no stored response for this call" +
                                          ("" if key else " (its arguments have no stable key)"))
         if self.offline:
@@ -147,7 +145,6 @@ class CallMeter:
                             self.tokens_out += spent[1]
                             self.cost_usd += spent[2]
                             if key and not failed:   # a provider error is never recorded
-                                self.cassette.count("misses")
                                 self.cassette.put(key, name, self.model_of(kwargs), result,
                                                   {"tokens_in": spent[0], "tokens_out": spent[1], "cost_usd": round(spent[2], 6),
                                                    "seconds": round(time.time() - started, 7)})

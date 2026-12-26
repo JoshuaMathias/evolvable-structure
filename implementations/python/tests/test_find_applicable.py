@@ -82,3 +82,56 @@ def test_solution_relevance_uses_the_shipped_finder_when_none_is_adopted_and_say
     with pytest.raises(find_applicable.FinderNotAdopted, match="cannot be imported"):
         find_applicable.or_shipped()
     assert find_applicable.or_shipped(lexical_finder.lexical_finder) is lexical_finder.lexical_finder
+
+
+def spec(ident, kind, title, *refs, **words):
+    return {"id": ident, "kind": kind, "title": title, "summary": "", "refs": list(refs), **words}
+
+
+def test_the_shipped_finder_reads_the_id_and_carries_what_is_linked_to_its_solution():
+    from esoi.understanding.find_applicable_solution.lexical_finder import NO_CANDIDATE_BELOW, best_likelihoods, lexical_finder
+    entries = [spec("leaderboard", "solution", "Compare ways", "prob-old-champion"), spec("prob-old-champion", "problem", "An old champion stays although a rival overtook it", "leaderboard"),
+               spec("send-mail", "solution", "Send mail", "send-mail:batch", purpose="Send mail to many people"), spec("send-mail:batch", "implementation", "Send mail in batches", "send-mail"),
+               spec("send-mail:single", "implementation", "Send mail one by one", "send-mail")]
+    of = lambda job: {c["id"]: c["likelihood"] for c in lexical_finder(entries, job)}  # noqa: E731
+    assert next(iter(of("a leaderboard"))) == "leaderboard"
+    champion = of("a rival overtook the champion")
+    assert champion["prob-old-champion"] == 1.0 and champion["leaderboard"] == 0.5     # half of what was missing
+    assert of("mail in batches")["send-mail"] < 1.0 and of("mail")["send-mail"] == 1.0
+    assert lexical_finder(entries, "") == lexical_finder(entries, "knit a scarf") == []
+    assert max(of("knit a scarf for the winter and send it").values()) < NO_CANDIDATE_BELOW < best_likelihoods(entries, ["knit a scarf", "send it"])["send-mail"]
+
+
+@pytest.mark.no_finder
+def test_the_shipped_finder_still_finds_what_a_request_concerns_and_nothing_for_other_jobs():
+    """A floor under the 86 cases of solution relevance and under jobs that no solution here does: a change of the finder that loses a third of them shows here, also where nobody measures again."""
+    import json
+    from pathlib import Path
+    from esoi.structure.intent_registry import config
+    from esoi.understanding.find_applicable_solution.lexical_finder import lexical_finder
+    from esoi.understanding.commands import POOR_MATCH
+    from esoi.understanding.solution_relevance import relevance_cases
+    from esoi.understanding.spec_search import spec_index
+    root = next(p for p in Path(__file__).resolve().parents if (p / "esoi.toml").is_file())
+    find = relevance_cases.runner(root, "index_with_links")
+    cases = json.loads((root / "implementations/python/evaluation/components/solution_relevance/cases.json").read_text())
+    assert relevance_cases.aggregate([relevance_cases.score_case(find, case) for case in cases])["f2"] > 0.3
+    entries = spec_index.build(config.load(root))["entries"]
+    solutions = {e["id"] for e in entries if e["kind"] == "solution"}
+    for job in ("grow herbs on a balcony", "book a flight to Lisbon in March", "find a dentist for my mother", "choose a school for my daughter", "paint the front door", "teach children to swim"):
+        assert max((c["likelihood"] for c in lexical_finder(entries, job, count=len(entries)) if c["id"] in solutions), default=0) < POOR_MATCH, job
+
+
+def test_a_result_rests_on_the_finder_that_was_chosen_by_a_setting(tmp_path, monkeypatch):
+    from esoi.optimization.measurement_harness.seen_inputs import Inputs, digest_of, watching
+    from esoi.structure.intent_registry import config
+    (tmp_path / "esoi.toml").write_text('package = "shop"\n')
+    ours = tmp_path / "shop" / "our_finder.py"
+    ours.parent.mkdir()
+    ours.write_text("def finder(entries, *rest):\n    return []\n")
+    monkeypatch.syspath_prepend(str(ours.parent))
+    monkeypatch.setitem(find_applicable.adopted_by_call, "finder", None)
+    monkeypatch.setenv(find_applicable.FINDER_ENV, "our_finder:finder")
+    with watching() as seen:
+        find_applicable.find(ENTRIES, "count the things")
+    assert Inputs(config.load(tmp_path), []).noted(seen)["inputs"]["shop/our_finder.py"] == digest_of(ours)      # what `esoi stale` compares later (``what_it_read``)

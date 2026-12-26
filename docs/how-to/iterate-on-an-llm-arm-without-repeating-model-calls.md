@@ -9,7 +9,6 @@ answers an identical call from the file. It is off unless you ask for it.
 ```bash
 esoi run <component> --impl <arm> --max-calls 40 --cassette evaluation/cassettes/<component>      # record misses, replay hits
 esoi run <component> --impl <arm> --cassette evaluation/cassettes/<component> --cassette-only      # no new call allowed
-esoi cassette stats evaluation/cassettes/<component>                                               # entries, hits, misses, size
 ```
 
 Or once for the repository, in `esoi.toml` (a relative path is from the repository root):
@@ -19,7 +18,7 @@ Or once for the repository, in `esoi.toml` (a relative path is from the reposito
 cassette = "evaluation/cassettes"
 ```
 
-`--cassette DIR` overrides the setting. `esoi cassette stats` with no folder reads the setting.
+`--cassette DIR` overrides the setting.
 
 ## What is keyed and stored
 
@@ -35,7 +34,6 @@ and not recorded.
   recorded, so the next run tries again.
 - The file is plain JSONL, safe to diff and review. It holds the key, method, model, response and usage, never the request text or any
   key or credential. A response that does not survive a JSON round trip is not recorded.
-- `counts.json` beside it holds the hit and miss counters that `esoi cassette stats` prints; it is safe to leave out of version control.
 
 Whether to commit the cassette is the repository's choice. A response it holds may be as sensitive as the prompts and the data
 that produced it.

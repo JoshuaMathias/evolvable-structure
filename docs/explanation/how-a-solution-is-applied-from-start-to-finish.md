@@ -190,7 +190,7 @@ next_focus = understand_next_focus(recipient, intent)             [specified]
   form = application_form(step, intent)                           [gap]
 
 output = apply(solution, intent, parameters, inputs, target_intent)
-  candidates = find_applicable_solution(purpose, problems, ideals, within_class)   [exists as an interface, no finder]
+  candidates = find_applicable_solution(purpose, problems, ideals, within_class)   [exists: esoi find]
   row = apply_solution(candidate, intent, parameters)             [exists: esoi apply]
   kept = kept_output(solution, inputs, parameters)                [exists, used by two solutions]
   if kept.reused:
@@ -312,7 +312,7 @@ The author's ruling on what counts: a walk passes a scenario only when a working
 | The latest-interaction record | `esoi next --person --focus`, `reply`, `pending`, `defer`, `focus` | in the summary above |
 | Interpret, learn, feedback, labels, import, retrofit | commands exist; the model parts (a classifier, a judge, proposing one-liners, retrofit depth) are open | s19, s26 pass |
 | Findings with a correcting step | S1, S2, S8, S17, S26, S28 (S72 advisory); none yet for S22, S24, S32 | in the summary above |
-| Finding an applicable solution | interface only; the default finder is lexical | in the summary above |
+| Finding an applicable solution | exists with a lexical finder; you can adopt another | in the summary above |
 | Choosing which solution to apply from a metric's results; chained outputs; classes by `specializes` | specified, not built | in the summary above |
 
 ## Can flows run automatically?

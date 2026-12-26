@@ -133,7 +133,7 @@ def test_complementary_arms_are_listed_apart(tmp_path):
     assert any("Complementary arms" in line for line in lines)
 
 
-@pytest.mark.parametrize("cases, passed, balanced", [("x", "1", ""), ("2", "two", ""), ("2", "1", "high"), ("2", "1", "nan"), ("2", "1", "inf"), ("1_0", "1", ""), ("8", "12", ""), ("8", "-1", ""), ("", "3", ""), ("2.5", "1", "")])
+@pytest.mark.parametrize("cases, passed, balanced", [("x", "1", ""), ("2", "two", ""), ("2", "1", "high"), ("2", "1", "nan"), ("2", "1", "inf"), ("1_0", "1", ""), ("8", "12", ""), ("8", "-1", ""), ("2.5", "1", "")])
 def test_a_number_that_cannot_be_read_is_said_and_never_ranked_as_zero(tmp_path, monkeypatch, capsys, cases, passed, balanced):
     scaffold.init(tmp_path, "demo_pkg", say=lambda text: None)
     path = tmp_path / "evaluation" / "components" / "results.csv"
@@ -144,6 +144,21 @@ def test_a_number_that_cannot_be_read_is_said_and_never_ranked_as_zero(tmp_path,
         assert main(command) == 2, command
         said = capsys.readouterr().err
         assert "In results.csv, result 3 (greet_a_person, plain, 2026-01-01) has" in said and "which is no number: mend that line" in said or "result 3 (greet_a_person, plain, 2026-01-01) says that" in said and "which can't be: mend that line" in said
+
+
+@pytest.mark.parametrize("cases, passed, untold", [("5", "", "how many cases passed"), ("", "5", "how many cases there were"), ("", "", "how many cases passed or how many cases there were")])
+def test_a_blank_count_is_told_and_left_out_and_never_read_as_zero(tmp_path, monkeypatch, capsys, cases, passed, untold):
+    scaffold.init(tmp_path, "demo_pkg", say=lambda text: None)
+    path = tmp_path / "evaluation" / "components" / "results.csv"
+    path.write_text(f"date,component,impl,cases,passed,balanced,cases_sha\n2026-01-01,greet_a_person,greet,{cases},{passed},,x\n2026-01-01,greet_a_person,plain,5,0,,x\n")
+    monkeypatch.chdir(tmp_path)
+    assert main(["leaderboard"]) == 0
+    said = capsys.readouterr().out
+    assert "UNMEASURED" in said and f"result 1 in results.csv doesn't say {untold}" in said and f"score not known ({passed or '?'}/{cases or '?'} passed)" in said and "on 0 cases" not in said
+    assert not [line for line in said.splitlines() if "ahead of" in line and line.startswith("Component")]
+    noted = {"component": "c", "impl": "a", "cases": "", "passed": ""}
+    assert results_log.blank_counts({**noted, "balanced": "0.7"}) == "" and results_log.blank_counts({**noted, "cases": "5", "balanced": "0.7"}) == "how many cases passed"      # a score recorded as one number has no counts
+    assert results_log.if_counted({"balanced": "0.7"}, "not every case passed") == "its result doesn't say how many cases passed"
 
 
 def history(*items):

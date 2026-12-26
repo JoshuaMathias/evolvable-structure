@@ -120,17 +120,6 @@ def test_cassette_only_raises_on_a_miss_and_still_replays_a_hit(tmp_path):
     assert provider.real == 0
 
 
-def test_stats_lists_entries_hits_misses_and_size(tmp_path, capsys):
-    meter, provider = wired(tmp_path)
-    provider.answer(ASK, model="m")
-    provider.answer(ASK, model="m")
-    found = cassette.stats(tmp_path / "cass")
-    assert (found["entries"], found["hits"], found["misses"]) == (1, 1, 1) and found["bytes"] > 0 and found["stored_cost_usd"] == 0.5
-    assert cassette.run_cli(["stats", str(tmp_path / "cass")]) == 0
-    assert "1 entries" in capsys.readouterr().out
-    assert cassette.run_cli(["stats"]) == 2
-
-
 def test_an_argument_with_no_json_form_is_a_plain_uncached_call(tmp_path):
     meter, provider = wired(tmp_path)
     provider.answer(ASK, model="m", system=object().__class__)   # a class has no JSON form
@@ -181,7 +170,7 @@ def test_a_run_specs_replays_and_reports_the_replayed_cost_apart(tmp_path, monke
         run_component.run_component("comp_cass", score.score_case, ["--impl", "llm", "--cassette-only"], cfg, lambda t: None)
 
 
-def test_the_configuration_can_turn_the_cassette_on_and_the_cli_prints_stats(tmp_path, capsys):
+def test_the_configuration_can_turn_the_cassette_on(tmp_path):
     cfg = make(tmp_path, "comp_cfg")
     assert run_component.cassette_folder(cfg, None) is None
     cfg.harness = {"cassette": "evaluation/cassettes"}

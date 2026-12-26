@@ -33,12 +33,14 @@ class Seen:
     def __init__(self) -> None:
         self.read: Set[str] = set()
         self.written: Set[str] = set()
+        self.chosen: Set[str] = set()    # code that was chosen by a setting or a call, such as the finder in use: the imports of the measured code don't name it
         self.varies = ""
         self.inside: List["Seen"] = []   # what was noted apart while this one was watched too (``watching``)
 
     def take(self, other: "Seen") -> None:
         self.read |= other.read
         self.written |= other.written
+        self.chosen |= other.chosen
         self.varies = self.varies or other.varies
         for one in other.inside:
             self.take(one)
@@ -61,6 +63,8 @@ def heard(event: str, args: tuple) -> None:
         mode, flags = (args[1], args[2]) if event == "open" and len(args) > 2 else ("r", 0)
         writes = any(c in mode for c in "wax+") if isinstance(mode, str) else bool((flags or 0) & (os.O_WRONLY | os.O_RDWR))
         (seen.written if writes else seen.read).add(os.path.abspath(name.removeprefix("file:").partition("?")[0]))
+    elif event == "esoi.chosen_code":
+        seen.chosen.add(args[0])
     elif event in UNSEEN and not seen.varies:
         seen.varies = UNSEEN[event]
 
@@ -130,7 +134,8 @@ class Inputs:
 
     def noted(self, seen: Seen) -> Dict[str, Any]:
         """The two parts to keep with a case's row: the digests of what it read, by path from the project's root, and what may vary with no digest."""
-        files = sorted({p for name in seen.read - seen.written if self.counts(p := Path(name).resolve())} | set(self.modules()))
+        chosen = {p for name in seen.chosen if name and (p := Path(name).resolve()).is_relative_to(self.root) and "site-packages" not in p.parts}
+        files = sorted({p for name in seen.read - seen.written if self.counts(p := Path(name).resolve())} | set(self.modules()) | chosen)
         return {INPUTS: {os.path.relpath(p, self.root): digest_of(p) for p in files}, VARIES: seen.varies or self.varying(bool(files))}
 
     def varying(self, read_files: bool = True) -> str:

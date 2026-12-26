@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import importlib
 import os
+import sys
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
 from esoi.structure.intent_registry.tables import id_of
@@ -53,14 +54,13 @@ def named(spec: str) -> Finder:
 
 def adopted(finder: Optional[Finder] = None) -> Finder:
     """The finder to use: the one passed, else the one adopted by a call, else the one the environment names. Raises ``FinderNotAdopted`` when there is none."""
-    if finder is not None:
-        return finder
-    if adopted_by_call["finder"] is not None:
-        return adopted_by_call["finder"]
-    spec = os.environ.get(FINDER_ENV, "").strip()
-    if spec:
-        return named(spec)
-    raise FinderNotAdopted(NOT_ADOPTED)
+    use = finder or adopted_by_call["finder"]
+    if use is None and (spec := os.environ.get(FINDER_ENV, "").strip()):
+        use = named(spec)
+    if use is None:
+        raise FinderNotAdopted(NOT_ADOPTED)
+    sys.audit("esoi.chosen_code", getattr(sys.modules.get(getattr(use, "__module__", "")), "__file__", None) or "")   # a case that runs now used it, which no import shows (``seen_inputs``)
+    return use
 
 
 def or_shipped(finder: Optional[Finder] = None) -> Finder:

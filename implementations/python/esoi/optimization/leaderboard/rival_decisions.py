@@ -166,7 +166,7 @@ def interval_label(row: Row) -> str:
 def figures_of(first: Row, second: Row) -> str:
     """Both results on the metric, the higher one first, so a lead never reads as a loss."""
     high, low = sorted((pass_rate(first), pass_rate(second)), reverse=True)
-    return f"{high:.3g} against {low:.3g}"
+    return f"{high:.3g} against {low:.3g}" + f" on the {amount(int(float(first['cases'])), 'case')} held out" * (part_of(first) == "heldout")
 
 
 @dataclass(frozen=True)

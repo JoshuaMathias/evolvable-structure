@@ -1,4 +1,4 @@
-"""A stand-in finder for tests only: counts the words a purpose shares with an entry. ESOI ships no implementation of Find an applicable solution; this double is
+"""A stand-in finder for tests only: counts the words a purpose shares with an entry. The finder that comes with ESOI ranks by rarity and links; this double is
 what a test adopts so the search stages above the hook can be exercised, and it is never shipped."""
 import re
 
