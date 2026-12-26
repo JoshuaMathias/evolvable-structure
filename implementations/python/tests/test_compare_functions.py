@@ -305,12 +305,66 @@ def test_a_table_of_another_encoding_is_refused(ways, folder):
 
 def test_among_several_functions_a_lead_is_corrected_as_the_leaderboard_corrects_it(folder):
     """One account of one comparison: `compare` says the chance of the pair, the leaderboard that and what it is among all, and neither is surer than the other."""
-    put(folder, ways_dot_py="def one(n): return 'x' if int(n) > 6 else 'y'\ndef two(n): return 'x'\ndef three(n): return 'x' if int(n) > 5 else 'y'\n",
+    put(folder, ways_dot_py="def one(n): return 'x' if int(n) > 7 else 'y'\ndef two(n): return 'x'\ndef three(n): return 'x' if int(n) > 5 else 'y'\n",
         examples_dot_csv="n,size\n" + "".join(f"{n},x\n" for n in range(1, 11)))
     code, said = folder.compare("--keep", "which way", functions=("ways.py:one", "ways.py:two", "ways.py:three"))
-    assert code == 0 and "in about 3 of 100 such tries. Among 3 functions one leads this much by chance more often than that." in said and "is better on examples like these" not in said, said
-    assert "p=0.0625, 6 of 10 cases disagree; p=0.0312 before the correction for 2 rivals" in folder.esoi("leaderboard")[1]
+    assert code == 0 and "in about 2 of 100 such tries. Among 3 functions one leads this much by chance more often than that." in said and "is better on examples like these" not in said, said
+    assert "p=0.0312, 7 of 10 cases disagree; p=0.0156 before the correction for 2 rivals; a first look needs p below 0.0304" in folder.esoi("leaderboard")[1]
     code, said = folder.esoi("check")
     assert code == 0 and "Structure check: ok" in said, said
     assert folder.esoi("leaderboard", "--strict")[0] == 0 and folder.esoi("cascade", "--strict")[0] == 0 and folder.esoi("select", "--promote", "--dry-run")[0] == 0
     assert "two is ahead of the selected one, but it may be chance" in folder.esoi("check", "--findings")[1]
+
+
+ONE_SIDED = "def good(text):\n    return text\n\n\ndef bad(text):\n    return 'x'\n"
+
+
+def one_sided(folder, extra=""):
+    (folder.root / "select.py").write_text(ONE_SIDED, encoding="utf-8")
+    (folder.root / "examples.csv").write_text("text,size\n" + "".join(f"t{n},t{n}\n" for n in range(9)) + extra, encoding="utf-8")
+
+
+def test_the_page_shows_the_comparison_at_once_and_what_was_adopted_without_a_further_command(folder):
+    one_sided(folder)
+    assert folder.compare("--keep", "letters", functions=("select.py:bad", "select.py:good"))[0] == 0      # and a file called as a module of Python is no obstacle
+
+    def page():
+        return (folder.root / "esoi" / "README.md").read_text(encoding="utf-8")
+    assert page().startswith("# The intent of this project\n") and "Nothing is written" not in page() and "[](" not in page()
+    assert "| 1 | `good` | 100% (9 of 9 cases) | free |  |" in page() and "| 2 | `bad` | 0% (0 of 9 cases) | n/a | selected |" in page()
+    assert "chance alone would rarely give `good` a lead this large" in page()
+    code, said = folder.esoi("select", "--promote")
+    assert code == 0 and "Promoted" in said, said
+    assert "| 1 | `good` | 100% (9 of 9 cases) | free | selected |" in page() and "`good` was promoted 20" in page()
+
+
+def test_before_a_commit_the_check_and_the_promotion_say_the_same(folder):
+    one_sided(folder)
+    folder.commit()
+    assert folder.compare("--keep", "letters", functions=("select.py:bad", "select.py:good"))[0] == 0
+    code, said = folder.esoi("check", "--findings")
+    assert code == 0 and "S10 letters: good beats the selected bad. A result does not count yet (" in said and "Commit the code, then `esoi run --stale`, then `esoi select --promote`" in said, said
+    assert "Not promoted: a result does not count (" in folder.esoi("select", "--promote")[1]
+    folder.commit()
+    assert folder.esoi("run", "--stale")[0] == 0
+    code, said = folder.esoi("check")
+    assert code == 1 and "S10 letters: good beats the selected bad in the results log; adopt the winner" in said, said
+
+
+def test_a_line_of_empty_cells_a_failed_gate_and_what_a_first_look_needs_are_said(folder):
+    (folder.root / "sizes.py").write_text(ONE_SIDED, encoding="utf-8")
+    (folder.root / "examples.csv").write_text("text,size,gate\na;b,a;b,yes\n,,\n" + "".join(f"t{n},t{n},\n" for n in range(5)) + ",,\n", encoding="utf-8")
+    code, said = folder.compare("--input", "text", "--keep", "letters", functions=("sizes.py:bad", "sizes.py:good"))
+    assert code == 0 and "2 lines there have only empty cells and are left out: line 3, 9." in said, said
+    assert "bad may not be adopted, whatever its result: it is not right at a,b, marked gate in examples.csv." in said      # the sign between the gate cases of a result
+    assert "about 3 of 100 such tries" in said and "good is ahead, but it may be chance" in said, said      # 6 to 0 is p=0.031, and the leaderboard asks 0.0304 of a first look
+    assert "GATE FAILED: a,b" in folder.esoi("leaderboard")[1]
+
+
+def test_an_error_at_one_example_leaves_the_others_their_score(folder):
+    (folder.root / "sizes.py").write_text("def guess(text):\n    return 'S'\n\n\ndef careful(text):\n    return {'a': 'S', 'b': 'M', 'c': None}[text]\n", encoding="utf-8")
+    (folder.root / "examples.csv").write_text("text,size\na,S\nb,M\nc,L\nd,L\n", encoding="utf-8")
+    code, said = folder.compare("--empty", "0.8", "--keep", "letters", functions=("sizes.py:guess", "sizes.py:careful"))
+    assert code == 0 and "0.250" in said and "0.700" in said, said
+    board = folder.esoi("leaderboard")[1]
+    assert "score 0.7 (2/4 passed)" in board and "! careful is ahead of the selected guess, but it may be chance" in board, board

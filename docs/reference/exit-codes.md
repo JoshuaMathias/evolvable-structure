@@ -24,7 +24,7 @@ An error in the program itself also ends with 1. Commands without a line below f
 | `esoi select --promote` | a sure change was not made: it waits for a person, the code can't be called, or the results don't count yet. Also when the one in use may not be used and no other may take its place. 0 once it is switched, or when there is nothing to switch |
 | `esoi select --promote --dry-run` | there is a sure change to make, or the one in use may not be used |
 | `esoi run-flow INTENT --apply` | a step failed or was refused, for example a paid one without `--paid-ok`. 0 when the flow is done, waits for a person or reached a limit you set. 2 for an answer that is not one of the choices |
-| `esoi check` | a rule finds a problem. What is only not written yet, and advice, is 0. With `--strict`, also results of uncommitted code |
+| `esoi check` | a rule finds a problem. What is only not written yet, and advice, is 0; so is a better way whose results don't count until the code is committed. With `--strict`, also results of uncommitted code |
 | `--check` of `esoi readmes`, `esoi specs pages`, `esoi diagram`, and `esoi tracker check`, `esoi template check` | a generated page is out of date |
 | `esoi hygiene` | it found something that must not be published |
 

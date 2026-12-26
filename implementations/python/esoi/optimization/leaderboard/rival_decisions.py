@@ -259,7 +259,8 @@ def pair_tests(pairs: List[Tuple[Row, Row]], per_case: Optional[List[Row]], hist
         alpha = stats.spending_alpha(policy.alpha, looks)
         p = next(adjusted)
         counted = test.counted + (f"; p={test.p:.3g} before the correction for {tests} rivals" if p > test.p else "")
-        out.append(replace(test, p=p, alpha=alpha, counted=counted + (f"; look {looks}, alpha {alpha:.3g}" if looks > 1 else "")))
+        needs = f"; look {looks}, alpha {alpha:.3g}" if looks > 1 else f"; a first look needs p below {alpha:.3g}" if alpha <= p < policy.alpha else ""
+        out.append(replace(test, p=p, alpha=alpha, counted=counted + needs))
     return out
 
 
@@ -341,7 +342,7 @@ def tested_decision(own: Row, rival: Row, selected: str, policy: Policy, found: 
 def standing_words(decision: Decision, selected: str) -> str:
     """A rival that is to replace the selected arm, in words no surer than the comparison is."""
     if why := gate_cases.why_failed(decision.own):
-        return f"{decision.rival} is to replace the selected {selected}, which {why}"
+        return f"{decision.rival} is to replace the selected {selected}, because it {why}"
     return f"{decision.rival} beats the selected {selected}" if decision.significant else f"{decision.rival} is ahead of the selected {selected}, {MAY_BE_CHANCE}"
 
 

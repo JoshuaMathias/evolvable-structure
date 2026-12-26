@@ -13,6 +13,19 @@ from shared_fixtures import measured_example as scaffold
 TEMPLATE_REPO = {}
 
 
+def pytest_addoption(parser):
+    parser.addoption("--tables", type=int, default=5, help="how many random tables tests/test_comparisons_agree.py tries (5; at least 1000 after a change of how results are compared)")
+    parser.addoption("--first-table", type=int, default=0, help="the number of the first of them (0); the same number is always the same table")
+
+
+def pytest_generate_tests(metafunc):
+    """The random tables, five to a test, so that several processes share them."""
+    if "tables" in metafunc.fixturenames:
+        first = metafunc.config.getoption("--first-table")
+        every = range(first, first + metafunc.config.getoption("--tables"))
+        metafunc.parametrize("tables", [every[at:at + 5] for at in range(0, len(every), 5)], ids=lambda some: f"{some[0]}-{some[-1]}")
+
+
 @pytest.fixture(autouse=True)
 def own_output_store(tmp_path_factory, monkeypatch):
     """Each test keeps its outputs in a store of its own, never the ``.esoi_cache`` of the folder pytest runs in: a kept output there answers the next run

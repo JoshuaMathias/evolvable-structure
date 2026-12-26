@@ -3,11 +3,13 @@
 It needs no project and writes nothing. ``--keep NAME`` writes the few lines that make the same comparison a part of an ESOI project, where ``esoi run --stale`` repeats it."""
 from __future__ import annotations
 
-import importlib.util
+import importlib
 import inspect
 import json
+import math
 import os
 import sys
+from importlib.machinery import PathFinder
 from pathlib import Path
 from typing import Any, Callable, Dict, List, NamedTuple, Optional, Sequence, Tuple
 
@@ -139,6 +141,8 @@ def doubts(ways: List[Way], labels: Labels, cases: List[Dict[str, Any]]) -> List
         if failed := way.outcomes.count(FAILED):
             at = way.outcomes.index(FAILED)
             lines.append(f"{way.name} raises an error at {failed} of {len(cases)}, which are not counted as wrong but as errors. The first, at {brief(cases[at]['id'])}: {way.answers[at]}")
+        if stopped := [case["id"] for case, outcome in zip(cases, way.outcomes) if case["gate"] and outcome != RIGHT]:
+            lines.append(f"{way.name} may not be adopted, whatever its result: it is not right at {brief(stopped[0])}{f' and {len(stopped) - 1} more' if stopped[1:] else ''}, marked gate in {labels.path.name}.")
         near = [at for at, outcome in enumerate(way.outcomes) if outcome == WRONG and almost(way.answers[at], cases[at]["expect"])]
         if near:
             lines.append(f"{way.name} gives {amount(len(near), 'answer')} that {'is' if len(near) == 1 else 'are'} counted as wrong and only written otherwise, such as {brief(way.answers[near[0]])} for {brief(cases[near[0]]['expect'])}.")
@@ -158,16 +162,22 @@ def how_sure(first: Way, second: Way, labels: Labels, cases: List[Dict[str, Any]
         return f"{first.name} and {second.name} answer differently, and neither does better on any of these examples, so the examples don't say which is better."
     counts = f"{first.name} does better on {ahead}, {second.name} on {behind}."
     often = f"Two ways that are equally good would differ at least this much in {'fewer than 1' if chance < 0.01 else f'about {round(100 * chance)}'} of 100 such tries."
-    lead = round(sum(map(labels.worth, first.outcomes)) - sum(map(labels.worth, second.outcomes)), 9)
+    lead = average(first, labels) - average(second, labels)
     if not lead:
         return f"{counts} They come out level, so these examples don't say which is better."
     best = first if lead > 0 else second
     if (lead > 0) != (ahead > behind):
         return f"{counts} {best.name} comes out ahead, but it may be chance."
-    if corrected < stats.ALPHA:
+    enough = stats.spending_alpha(stats.ALPHA, 1)      # what the leaderboard asks of a first look, so that a comparison that is kept says the same there
+    if corrected < enough:
         return f"{counts} {often} So {best.name} is better on examples like these."
-    among = f" Among {functions} functions one leads this much by chance more often than that." if chance < stats.ALPHA else ""
+    among = f" Among {functions} functions one leads this much by chance more often than that." if chance < enough else ""
     return f"{counts} {best.name} is ahead, but it may be chance. {often}{among}"
+
+
+def average(way: Way, labels: Labels) -> float:
+    """What its answers are worth on average. A score has the four decimals with which it is kept, so that two ways are level here when they are on the leaderboard."""
+    return round(math.fsum(map(labels.worth, way.outcomes)) / len(way.outcomes), 4) if labels.empty is not None else way.outcomes.count(RIGHT) / len(way.outcomes)
 
 
 def better(first: Way, second: Way, labels: Labels) -> Tuple[int, int]:
@@ -182,6 +192,8 @@ def report(ways: List[Way], labels: Labels, cases: List[Dict[str, Any]]) -> List
     lines = [f"{amount(len(cases), 'example')} in {labels.path.name}" + (f". In {without} the {labels.expected} is empty: there, an empty answer is the right one" if without else "")]
     if repeated:
         lines.append(f"{amount(repeated, 'line')} there {'repeats' if repeated == 1 else 'repeat'} an earlier one and {'is' if repeated == 1 else 'are'} left out: the same example twice shows nothing more.")
+    if left := labels.left_out:
+        lines.append(f"{amount(len(left), 'line')} there {'has' if len(left) == 1 else 'have'} only empty cells and {'is' if len(left) == 1 else 'are'} left out: line {brief(', '.join(map(str, left)))}.")
     asked: Dict[Any, str] = {}
     for case in cases:
         given = tuple(case["args"][c] for c in labels.shown(list(case["args"])))
@@ -196,7 +208,7 @@ def report(ways: List[Way], labels: Labels, cases: List[Dict[str, Any]]) -> List
     scored = labels.empty is not None
     outcomes = [RIGHT, WRONG, EMPTY] + [FAILED] * any(FAILED in w.outcomes for w in ways)
     counts = [["", *outcomes] + (["score"] if scored else [])]
-    counts += [[w.name, *(str(w.outcomes.count(o)) for o in outcomes)] + ([f"{sum(map(labels.worth, w.outcomes)) / len(cases):.3f}"] if scored else []) for w in ways]
+    counts += [[w.name, *(str(w.outcomes.count(o)) for o in outcomes)] + ([f"{math.fsum(map(labels.worth, w.outcomes)) / len(cases):.3f}"] if scored else []) for w in ways]
     lines += ["", *table(counts, range(1, 6))]
     if scored:
         lines.append(f"  The score is the average: a right answer is worth 1, an empty one {labels.empty:g}, a wrong one or an error 0.")
@@ -223,10 +235,12 @@ def keep(name: str, ways: List[Way], labels: Labels, say: Callable[[str], None])
     from esoi.standards.the_standard.scaffold import init_bare
     from esoi.structure.intent_registry import config as config_module
     from esoi.structure.intent_registry.config import ConfigError
+    from esoi.structure.intent_registry import registry as registry_module
     from esoi.structure.intent_registry.specify_from_code import newsolution
+    from esoi.understanding.readable_specs import readme
     sid = newsolution.slug(name)
     component = sid.replace("-", "_")
-    if component in sys.modules or importlib.util.find_spec(component):      # its folder is imported by this name, and Python would find the other one
+    if component in sys.modules or PathFinder.find_spec(component, [str(Path.cwd()), *sys.path]):      # its folder is imported by this name, and Python would find the other one
         raise SetupError(f"Python has a module named {component} here, so the comparison needs another name, such as --keep \"{name} compared\"")
     try:
         config = config_module.load(None)
@@ -267,6 +281,7 @@ def keep(name: str, ways: List[Way], labels: Labels, say: Callable[[str], None])
         said: List[str] = []
         if run_cli([component, "--impl", called, "--record", "--keep-going"], config, said.append) > 1:
             raise SetupError(f"{sid} is written, and {way.name} could not be measured: {said[-1] if said else 'no reason given'}")
+    readme.write(config, registry_module.load(config), lambda line: None)      # the project's page shows the comparison at once
     say(f"\nKept as {sid}, with {ways[0].name} as the one in use. Written: {', '.join(dict.fromkeys(wrote))}")
     say(f"Add examples to {labels.path.name} whenever you like, then measure all of it again and see which is ahead:\n  esoi run --stale\n  esoi leaderboard")
     return 0

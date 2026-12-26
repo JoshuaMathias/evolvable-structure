@@ -104,6 +104,7 @@ class Inputs:
         self.passing = [*installed(), Path(tempfile.gettempdir()).resolve(), Path(__file__).resolve().parents[2], (self.root / ".git")]
         self.logs = {(self.root / p).resolve() for p in (config.results, config.per_case, config.runs_log)}
         self.static: Optional[str] = None
+        self.placed: Dict[str, Optional[Path]] = {}      # the file of each module met, or None for one that is not of the project: asked at every case, and there are hundreds
 
     def counts(self, path: Path) -> bool:
         """Whether a path read while a case ran is an input: not Python's own, not a temporary file, not a log or cache, and not measured code, which the commit covers."""
@@ -119,15 +120,13 @@ class Inputs:
 
     def modules(self) -> List[Path]:
         """The files of the loaded modules that belong to the project or stand beside it, outside the measured code."""
-        out = []
-        for module in [*sys.modules.values(), *project_modules()]:
-            name = getattr(module, "__file__", None)
-            path = Path(name).resolve() if isinstance(name, str) else None
-            if path is None or path.suffix != ".py" or any(path.is_relative_to(p) for p in self.code):
-                continue
-            if path.is_relative_to(self.root) and "site-packages" not in path.parts and not any(path.is_relative_to(p) for p in self.passing if p != self.root and p.is_relative_to(self.root)):
-                out.append(path)
-        return out
+        names = {name for module in [*sys.modules.values(), *project_modules()] if isinstance(name := getattr(module, "__file__", None), str)}
+        for name in names - self.placed.keys():
+            path = Path(name).resolve()
+            mine = path.suffix == ".py" and path.is_relative_to(self.root) and "site-packages" not in path.parts and not any(
+                path.is_relative_to(p) for p in [*self.code, *(p for p in self.passing if p != self.root and p.is_relative_to(self.root))])
+            self.placed[name] = path if mine else None
+        return [path for name in names if (path := self.placed[name]) is not None]
 
     def noted(self, seen: Seen) -> Dict[str, Any]:
         """The two parts to keep with a case's row: the digests of what it read, by path from the project's root, and what may vary with no digest."""
