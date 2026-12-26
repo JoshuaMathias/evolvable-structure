@@ -137,6 +137,9 @@ def named(condition: str) -> str:
     return condition or "no condition noted"
 
 
+LOOKED_OFTEN = "Whoever looks after each new result and stops at a good moment is misled more often than that."
+
+
 def compare(held: Dict[str, List[Try]], direction: str, alpha: float = SURE, gate: Callable[[Dict[str, List[Try]]], asked_before_a_number.Gate] = asked_before_a_number.Gate) -> Verdict:
     """The verdict on the alternatives' counted tries; ``direction`` is ``lower`` or ``higher``, blank when nobody has said which. ``gate`` says what has to be known before a figure is given for them."""
     if not held:
@@ -190,8 +193,8 @@ def compare(held: Dict[str, List[Try]], direction: str, alpha: float = SURE, gat
     corrected = f", already multiplied by {rivals} because {best} is compared with {rivals} others" if rivals > 1 else ""
     if odds < alpha:
         times = max(1, round(odds * 100))
-        return stands(best, True, exact or f"{best} is ahead, and chance alone would rarely give a gap this large ({'less than once' if odds < 0.005 else f'about {times} time' + ('s' if times > 1 else '')} in 100{corrected}).")
-    return stands(best, False, exact or f"can't tell yet: {best} is ahead, but chance alone would give a gap this large about {round(odds * 100)} times in 100{corrected}. More results would settle it.")
+        return stands(best, True, exact or f"{best} is ahead, and chance alone would rarely give a gap this large ({'less than once' if odds < 0.005 else f'about {times} time' + ('s' if times > 1 else '')} in 100{corrected}). {LOOKED_OFTEN}")
+    return stands(best, False, exact or f"can't tell yet: {best} is ahead, but chance alone would give a gap this large about {round(odds * 100)} times in 100{corrected}. More results would settle it. {LOOKED_OFTEN}")
 
 
 @dataclass

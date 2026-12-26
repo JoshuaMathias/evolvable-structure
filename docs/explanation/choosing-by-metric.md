@@ -76,7 +76,8 @@ the question a scientist would:
    is read from the same data, so the p-value allows for a lead either way (4 cases to 0 gives p=0.125, not 0.0625). With several rivals,
    Holm's correction raises the p-values so that looking at many rivals does not manufacture a significant lead. Looking again at another
    sample size of the same cases also costs: the significance level, 0.05 by default, is shared among the looks, and p must be below
-   0.0304 at the first look, 0.0076 at the second and 0.00338 at the third.
+   0.0304 at the first look, 0.0076 at the second and 0.00338 at the third. Nothing is corrected when cases are added to the set, or results noted by hand, and somebody looks after each and stops at a good moment: that misleads more often than the figure says (in a trial with two
+   equal ways, about 6 times in 100 over ten looks, and about 10 in 100 over 30 notes each), so decide beforehand how many there will be.
 3. **Only totals?** If per-case rows are missing but both arms have pass counts on the same cases and sample, Fisher's exact
    two-sided test on the two totals is used instead. It is unpaired: it cannot use the fact that both arms saw the same cases, so it usually
    needs a bigger gap. The verdict names the test it used and says that it is unpaired.

@@ -175,6 +175,10 @@ def same_number(answer: Any, expect: str) -> bool:
     return abs(said - wanted) <= max(4 * math.ulp(wanted), min(1e-6, 1e-9 * abs(wanted)))
 
 
+COMMAS = re.compile(r"[-+]?\d+(,\d+)+")      # 2,1 or 1,234,567
+THOUSANDS = re.compile(r"[-+]?\d{1,3}(,\d{3})+")
+
+
 def kind_of(answer: Any) -> str:
     """What an answer or a cell is, for a comparison of the two: a text that reads as a number or a truth value counts as one, because a cell is always text. Empty for no answer."""
     said = as_text(answer)
@@ -182,16 +186,24 @@ def kind_of(answer: Any) -> str:
         return ""
     if not isinstance(plain(answer), (str, bool, int, float, Decimal)):
         return f"Python's {type(answer).__name__}"
-    return "a truth value" if said.lower() in TRUTHS else "a number" if NUMBER.fullmatch(said) or is_number(plain(answer)) else "a text"
+    return "a truth value" if said.lower() in TRUTHS else "a number" if NUMBER.fullmatch(said) or amounts(said) and COMMAS.fullmatch(said) or is_number(plain(answer)) else "a text"
+
+
+def amounts(text: str) -> set:
+    """The numbers a text may stand for: 2,1 is 2.1, and 1,234 is 1.234 or 1234, as the country has it."""
+    if COMMAS.fullmatch(text):
+        return {float(text.replace(",", mark)) for mark, meant in ((".", text.count(",") == 1), ("", THOUSANDS.fullmatch(text))) if meant}
+    try:
+        return {float(text)}
+    except ValueError:
+        return set()
 
 
 def almost(answer: str, expect: str) -> bool:
-    """Whether a wrong answer is only written otherwise than the right one: other capitals, spaces or punctuation, or another way to write one number (8 for 8.0, 7 for 007). What changes
-    the meaning counts: a minus, a plus or another symbol, and what stands between two digits, such as a decimal comma. A hyphen that joins words doesn't."""
-    try:
-        return float(answer) == float(expect)
-    except ValueError:      # not both are numbers
-        pass
+    """Whether a wrong answer is only written otherwise than the right one: other capitals, spaces or punctuation, or another way to write one number (8 for 8.0, 7 for 007, 2.1 for 2,1). What
+    the meaning counts: a minus, a plus or another symbol, and what stands between two digits, so 21 for 2,1 is wrong. A hyphen that joins words doesn't."""
+    if (one := amounts(answer)) and (other := amounts(expect)):
+        return bool(one & other)
     one, other = (MEANT.findall(DASHES.sub("-", text.casefold())) for text in (answer, expect))
     return bool(one) and one == other
 

@@ -227,3 +227,9 @@ def test_the_leaderboard_shows_the_drop_and_only_no_drop_fails_on_one_within_cha
         return board_report.board(cfg, registry.load(cfg), say=lines.append, **asked), "\n".join(lines)
     assert "WIN" in board()[1] and "live dropped from 12/16 to 11/16" in board()[1]
     assert (board()[0], board(strict=True)[0], board(no_drop=True)[0]) == (0, 0, 1)
+
+
+def test_a_dropped_decimal_comma_is_wrong_and_another_way_to_write_it_is_not():
+    from esoi.optimization.measurement_harness.labelled_answer_check.labelled_cases import almost, kind_of
+    assert [almost(answer, cell) for answer, cell in (("21", "2,1"), ("2.1", "2,1"), ("1234", "1,234"), ("1234567", "1,234,567"), ("7", "007"), ("-1", "1"))] == [False, True, True, True, True, False]
+    assert kind_of("2,1") == kind_of("21") == "a number" and kind_of("1,2,3") == "a text"

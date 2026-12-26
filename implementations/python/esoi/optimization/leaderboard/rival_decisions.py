@@ -314,8 +314,17 @@ def pair_tests(pairs: List[Tuple[Row, Row]], per_case: Optional[List[Row]], hist
         p = next(adjusted)
         counted = test.counted + (f"; p={test.p:.3g} before the correction for {tests} rivals" if p > test.p else "")
         needs = f"; look {looks}, alpha {alpha:.3g}" if looks > 1 else f"; a first look needs p below {alpha:.3g}" if alpha <= p < policy.alpha else ""
-        out.append(replace(test, p=p, alpha=alpha, counted=counted + needs))
+        out.append(replace(test, p=p, alpha=alpha, counted=counted + needs + GROWN * grown(history, own, rival)))
     return out
+
+
+GROWN = "; the cases grew since the two were first compared, and whoever looks after each addition and stops at a good moment is misled more often than p says"
+
+
+def grown(history: Optional[Dict[str, List[Row]]], own: Row, rival: Row) -> bool:
+    """Whether both already had a result on fewer cases of an earlier case file: each such look is one more chance to be misled, and p doesn't count them."""
+    fewer = [{r.get("cases_sha") for r in (history or {}).get(row["impl"], []) if not is_partial(r) and not (r.get("sample") or "").strip() and pass_counts(r)[1] < pass_counts(row)[1]} for row in (own, rival)]
+    return bool((fewer[0] & fewer[1]) - {own.get("cases_sha"), "", None})
 
 
 def exact_test_of(per_case: Optional[List[Row]], own: Row, rival: Row, policy: Policy) -> Optional[PairTest]:
