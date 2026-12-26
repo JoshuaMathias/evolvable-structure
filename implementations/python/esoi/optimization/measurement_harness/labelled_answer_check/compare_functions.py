@@ -3,7 +3,7 @@
 It needs no project and writes nothing. ``--keep NAME`` writes the few lines that make the same comparison a part of an ESOI project, where ``esoi run --stale`` repeats it."""
 from __future__ import annotations
 
-import importlib
+import importlib.util
 import json
 import os
 import sys
@@ -119,13 +119,15 @@ def keep(name: str, ways: List[Way], labels: Labels, say: Callable[[str], None])
     from esoi.structure.intent_registry import config as config_module
     from esoi.structure.intent_registry.config import ConfigError
     from esoi.structure.intent_registry.specify_from_code import newsolution
+    sid = newsolution.slug(name)
+    component = sid.replace("-", "_")
+    if component in sys.modules or importlib.util.find_spec(component):      # its folder is imported by this name, and Python would find the other one
+        raise SetupError(f"Python has a module named {component} here, so the comparison needs another name, such as --keep \"{name} compared\"")
     try:
         config = config_module.load(None)
     except ConfigError:
         init_bare(Path.cwd())
         config = config_module.load(None)
-    sid = newsolution.slug(name)
-    component = sid.replace("-", "_")
     folder = config.evaluation / component
     if folder.exists():
         raise SetupError(f"{folder.relative_to(config.root)} is there already. To run it again: esoi run --stale")

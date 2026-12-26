@@ -69,6 +69,23 @@ def test_a_clear_difference_is_said_as_sure_and_no_difference_as_none(folder):
     assert "do equally well on every one of these examples" in said and "differently" not in said
 
 
+def test_a_name_python_already_uses_is_refused_before_anything_is_written(folder):
+    for name in ("sizes", "json"):
+        code, said = folder.compare("--keep", name)
+        assert code == 2 and f"--keep \"{name} compared\"" in said, said
+    assert sorted(p.name for p in folder.root.rglob("*")) == ["examples.csv", "sizes.py"]
+
+
+def test_kept_an_example_that_must_be_right_fails_the_run(folder):
+    (folder.root / "examples.csv").write_text("text,size,gate\ntiny,S,\nmiddling,M,yes\nlarge,L,\n", encoding="utf-8")
+    code, said = folder.compare("--keep", "size from text")
+    assert code == 0 and "Kept as size-from-text" in said, said
+    code, said = folder.esoi("run", "--stale", "--all")
+    assert code == 1 and "middling" in said and "GATE FAILED" in said, said
+    code, said = folder.esoi("leaderboard", "--strict")
+    assert code == 1 and "GATE FAILED: middling" in said, said
+
+
 def test_what_an_empty_answer_is_worth_decides_and_is_shown(folder):
     (folder.root / "examples.csv").write_text("text,size\nsofa,X\nstool,X\nmiddling,M\n", encoding="utf-8")
     code, said = folder.compare("--empty", "0.6")

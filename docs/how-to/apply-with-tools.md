@@ -102,6 +102,7 @@ It shows how many each gets right, wrong and empty, every example where they dif
 - **What goes in** is the column called as the function's parameter, or the only other column. `--input town,date` names the columns, in the order the function takes them.
 - **An empty cell in the answer column** means that no answer is right, so a function that gives none is right there.
 - **An empty answer** counts as a wrong one. If it is better than a wrong one, say how much: with `--empty 0.7`, a right answer is worth 1, an empty one 0.7 and a wrong one 0, and the average of these decides.
+- **An example that must be right**, whatever the rest: write `yes` in a column called `gate`. Once the comparison is kept, `esoi run --stale --all` ends with 1 when the function in use fails it, so [a nightly job stops](../reference/exit-codes.md).
 - **To keep it**, add `--keep "ward from text"`. That starts a project if there is none, and writes a `score.py` with one line for the examples and one for each function. After you add an example, `esoi run --stale` runs all of them again and `esoi leaderboard` says which is ahead. Your code calls the functions as before.
 
 **To specify the whole repository:**
