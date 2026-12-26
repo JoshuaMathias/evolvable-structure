@@ -63,6 +63,11 @@ class Ask:
 COMMAND, NUMBER_NEXT, WHY = "?command", "?number", "?why"
 
 
+def any_result(words: Sequence[str]) -> List[str]:
+    """The words of a command in which what stands for any result is the ``pass`` that the answers to pick from fill in."""
+    return [re.sub(r"(^|=)RESULT$", r"\1pass", word) for word in words]
+
+
 @dataclass(frozen=True)
 class Step:
     """What to do now (``says``), the one command that does it, and what comes after it. Where ``says`` holds more than one question, or words of theirs, ``asks`` and ``said`` give them one by one.
@@ -78,6 +83,7 @@ class Step:
     def filled(self, answers: Mapping[str, str]) -> List[str]:
         """The words of the command with each answer in its place, for a call without a shell. An answer that is an option of its own stands at the end."""
         out = shlex.split(answers.get(COMMAND, self.command))
+        out = any_result(out) if "pass" in answers else out
         for blank, text in answers.items():
             if blank.startswith("?"):
                 continue
@@ -209,12 +215,12 @@ def outcome_of(act: Mapping[str, Any]) -> Tuple[Ask, ...]:
     """What is asked once somebody carried out what an act says: which way it was, where there are several, and how it went. Nothing on the day they said that they don't know."""
     if HAPPENED not in act.get("command", "") or "--crossed" in act["command"] or act.get("left_today"):
         return ()
-    words = shlex.split(act["command"])
+    words = any_result(shlex.split(act["command"]))
     ways = list(act["ways"].items()) if isinstance(act.get("ways"), dict) else []
     which = words[3] if len(ways) > 1 else ""
     takes = act.get("takes", "")
     better, numbers = act.get("undirected", ""), "undirected" in act and not takes      # whether something may have been counted: only where nothing says yet what a result is
-    place = "NUMBER" if "NUMBER" in words else "pass"
+    place = "NUMBER" if any(word == "NUMBER" or word.endswith("=NUMBER") for word in words) else "pass"
     more = {"It is done, nothing more of it": f"esoi answer {act['intent']} \"done: {act['applied_id']}\" --apply"} if act.get("done_before") else {}
 
     def way(text: str) -> Dict[str, str]:

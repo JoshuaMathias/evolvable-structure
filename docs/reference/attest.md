@@ -96,7 +96,7 @@ on the generated page, and who covers for an owner, and until when, beside the o
 **When two owners choose differently**, the last one doesn't win. The way in use stays, the other choice is recorded beside it, and `esoi next` and the page say who chose what and why. They
 have to agree: `esoi override <solution> --implementation NAME --why TEXT --by NAME --agreed-by OTHER --apply`. If they can't, an owner of the intent above decides with `--by`. `--lift` asks for the same agreement.
 
-**A running program keeps what it loaded.** After `esoi override` or `esoi select --promote`, restart a program that is already running, so that it uses the new way.
+**Without code, two ways can be in use**: give `--implementation` twice. **A running program keeps what it loaded**: restart it after `esoi override` or `esoi select --promote`.
 
 **A harm from the way in use comes first.** When a line was crossed by the way that is selected, `esoi check` and `esoi next` begin with it until a
 person answers: with `esoi override` to another way, or to the same one with the reason why it may go on. If nobody was harmed, the way can also be added again without what crossed the line. The choice then says that it was made knowing of it.

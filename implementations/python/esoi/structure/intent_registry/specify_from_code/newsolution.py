@@ -291,7 +291,7 @@ def implementation_in_words(config: Config, loaded, solution_id: str, words: str
         return [f"Would write the alternative {solution_id}:{key} ({words})", "Add --apply to write it"]
     admit.admit(config, loaded, solution_id, words, words)
     return [f"Wrote the alternative {solution_id}:{key} ({words})",
-            f"Next: try it, and note how each try went: `esoi attest {solution_id} {key} --result pass --reason \"WHAT HAPPENED\"`"
+            f"Next: try it, and note how each try went: `esoi attest {solution_id} {key} --result RESULT --reason \"WHAT HAPPENED\"`"
             + (f". If it is code, write it and mark it with `@implementation(\"{solution_id}\", \"{key}\")`" if config.package_dir else "")]
 
 

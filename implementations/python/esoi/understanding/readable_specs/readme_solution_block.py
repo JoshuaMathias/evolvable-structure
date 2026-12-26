@@ -9,6 +9,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Dict, List
 
+from esoi.optimization.leaderboard import ways_side_by_side
 from esoi.structure.intent_registry import measuring, operators
 from esoi.structure.intent_registry.registry import Registry
 from esoi.structure.intent_registry.specs import is_archived
@@ -34,6 +35,9 @@ def implementation_line(registry: Registry, view: View, folder: Path, solution: 
         name = impl_label(registry, parent, picked) if row is None else readme_links.entry(view, folder, row, "implementation_id")
         return f"- **{'Way in use' if by_people(view) else 'Selected implementation'} (inherited from {parent}):** {name}"
     row, label = impl_row(registry, sid, picked), "Way in use" if by_people(view) else "Selected implementation"
+    if row is not None and (more := ways_side_by_side.beside(registry, sid)):
+        first = readme_links.entry(view, folder, row, "implementation_id") + who_chose(solution)
+        return "\n".join([f"- **{label}:** {first}", *(f"- **{label}, beside it:** {readme_links.entry(view, folder, impl_row(registry, sid, way), 'implementation_id')}" + (f"\n  - **Why:** {one_line(str(line['reason']))}" if line.get("reason") else "") for way, line in more.items())])
     if is_archived(row):
         label += " (retired: choose another)"
     if not picked and (settled := already_decided.of_view(view, registry).get(sid)) and settled.what:   # an answer in words is the decision: nothing is left to select

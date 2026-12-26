@@ -143,7 +143,7 @@ def add(config: Config, intent_id: str, kind: str, text: str, by: str = "person"
         coded = is_coded(config, solution)
         lines.append((f"The cases file {cases.relative_to(config.root)} already exists (nothing is written over it)" if cases.exists() else
                       f"{'Wrote' if apply else 'Would write'} one example case in {cases.relative_to(config.root)}, for you to replace with real ones, and its scorer" if coded else
-                      f"No program measures {solution}, so there is no code to write: note how each try went with `esoi attest {solution} ALTERNATIVE --result pass`")
+                      f"No program measures {solution}, so there is no code to write: note how each try went with `esoi attest {solution} ALTERNATIVE --result RESULT`")
                      + f"; {solution} is linked to {new_id}")
         row["command"] = f"esoi run {solution.replace('-', '_')} --impl {coded}" if coded else f"esoi attest {solution} ALTERNATIVE --result RESULT"
     if apply:

@@ -39,6 +39,7 @@ from esoi.optimization.leaderboard import tiers
 from esoi.optimization.leaderboard.scorer_history import with_scorers
 from esoi.optimization.promote_the_winner import changed_cases
 from esoi.optimization.leaderboard.way_in_use import choose_command
+from esoi.optimization.leaderboard.ways_side_by_side import stop_command
 from esoi.optimization.leaderboard.interface import held_out_parts, rival_pairing, stage_standings
 from esoi.structure.intent_registry import intents
 from esoi.structure.intent_registry.config import Config
@@ -455,6 +456,9 @@ def noted_choice(subject: Subject, found: noted_standing.Comparison) -> Proposal
     ways = [(r.get("implementation_id") or "").split(":", 1)[-1] for r in subject.registry.implementations if r.get("solution_id") == sid and not is_archived(r)]
     proposal = Proposal(sid, "held", current, found.proposed, shown=found.lines(current, reasons=True), showed=found.showed(ways))
     reasons = "; ".join(found.reasons)
+    if found.using:
+        proposal.reason = f"{' and '.join(found.using)} stay in use. To stop one:\n" + "\n".join(f"  {stop_command(sid, way, found.using)}" for way in found.using)
+        return proposal
     if found.ahead and found.ahead == current:
         proposal.reason = f"{current} stays selected"
         return proposal
@@ -666,7 +670,7 @@ def nothing_to_promote(config: Config, registry: Registry, solution_id: str) -> 
     rows = [r for r in registry.every_solution() if solution_id in ("", r.get("solution_id"))]
     results = with_scorers(config, results_log.all_results(config.results_path))
     ways = [(r.get("implementation_id") or "").split(":", 1)[-1] for r in registry.implementations if r.get("solution_id") == solution_id and not is_archived(r)]
-    noted = f"Note how a try went: `esoi attest {solution_id or 'SOLUTION'} {ways[0] if ways else 'WAY'} --result pass --reason \"WHAT HAPPENED\"`" + (", or record a run: `esoi run COMPONENT --impl NAME --record`" if config.has_code else "")
+    noted = f"Note how a try went: `esoi attest {solution_id or 'SOLUTION'} {ways[0] if ways else 'WAY'} --result RESULT --reason \"WHAT HAPPENED\"`" + (", or record a run: `esoi run COMPONENT --impl NAME --record`" if config.has_code else "")
     own = {solution_id.replace("-", "_"), noted_by_hand.component_of(solution_id),
            *(c for m in registry.metrics if solution_id in ids(m.get("solution_ids", "")) for c, _ in arm_selection.harness_arms(config, m.get("command", "")))} if solution_id else set(results)
     if not any(results.get(c) for c in own) and not any((r.get("selected") or "").strip() for r in rows):

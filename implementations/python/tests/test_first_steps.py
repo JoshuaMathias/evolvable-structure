@@ -50,7 +50,7 @@ def test_a_project_without_software_is_led_by_one_question_at_a_time(cli):
         cli(*answered(said, answer))
     said = cli("next")
     assert "try both in turn: Water by hand; Lay a drip hose" in said and "your choice, not advice" in said and "Look again on" in said and "a flooded bed" in said and "or its number" in said and not CODE_WORDS.search(said)
-    cli(*answered(said.replace("THE-WAY-YOU-TRIED", "water-by-hand").replace("NUMBER", "3"), ""))
+    cli(*answered(said.replace("THE-WAY-YOU-TRIED", "water-by-hand").replace("RESULT", "pass"), ""))
     said = cli("next")
     assert "Fewer tries so far: Lay a drip hose" in said
     cli(*answered(said.replace("NUMBER", "4"), ""))

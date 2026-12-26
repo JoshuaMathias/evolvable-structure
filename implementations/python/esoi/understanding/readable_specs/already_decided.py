@@ -30,6 +30,7 @@ class Decision:
     why: str = ""
     by: str = ""               # who chose it, with a name, and when
     on: str = ""
+    also: List[Tuple[str, str]] = field(default_factory=list)        # (a way that is done beside it, why)
     in_use: str = ""           # the way in use, where no person's choice holds
     how: str = ""              # how it came to be in use, as far as that is known
     undecided: str = ""        # that the results propose another way, which nobody has decided about (``way_in_use``)
@@ -42,7 +43,7 @@ class Decision:
 
     @property
     def is_settled(self) -> bool:
-        return bool(self.what or self.ruled_out or self.never)
+        return bool(self.what or self.also or self.ruled_out or self.never)
 
     @property
     def chosen(self) -> str:
@@ -62,7 +63,7 @@ class Decision:
         return [f"{STOPPED}{because(what, why)}" for what, why in self.stopped]
 
     def settled_lines(self) -> List[str]:
-        return ([self.chosen] if self.what else []) + ([f"In use: {self.in_use}{self.how}{f', {self.undecided}' if self.undecided else ''}"] if self.in_use else []) + [f"Ruled out: {because(what, why or UNSAID)}" for what, why in self.ruled_out] + [NEVER + said for said in self.never]
+        return ([self.chosen] if self.what else []) + ([f"In use: {self.in_use}{self.how}{f', {self.undecided}' if self.undecided else ''}"] if self.in_use else []) + [f"Also in use: {because(what, why)}" for what, why in self.also] + [f"Ruled out: {because(what, why or UNSAID)}" for what, why in self.ruled_out] + [NEVER + said for said in self.never]
 
 
 def because(what: str, why: str) -> str:
@@ -76,7 +77,7 @@ def reason_of(mark: str) -> str:
 
 
 def of_solution(config: Any, loaded: Any, row: Mapping[str, str], held: Mapping[str, Mapping[str, str]], rules: Mapping[str, List[str]]) -> Decision:
-    from esoi.optimization.leaderboard import noted_by_hand, noted_standing, way_in_use
+    from esoi.optimization.leaderboard import noted_by_hand, noted_standing, way_in_use, ways_side_by_side
     from esoi.optimization.leaderboard.arm_selection import chosen_name
     from esoi.optimization.leaderboard.selected_implementation import same
     sid = row.get("solution_id", "")
@@ -90,6 +91,7 @@ def of_solution(config: Any, loaded: Any, row: Mapping[str, str], held: Mapping[
     else:
         out.in_use, by = named, row.get("selected_by") or ""
         out.how = ", still from a choice that was taken back" if noted_standing.TAKEN_BACK in by else ", chosen by its results" if re.match(r"(?:promoted|selected) .*esoi select --promote", by) else ""
+    out.also = [(title[way], str(line.get("reason") or "")) for way, line in ways_side_by_side.beside(loaded, sid).items()]
     out.ruled_out = [(title[way], reason_of(i.get("archived", ""))) for way, i in ways.items() if is_archived(i) and not MARK.match(i["archived"]).group("into")]
     if noted_by_hand.joined(config, sid):
         found = noted_standing.comparison(config, sid, loaded)

@@ -4,7 +4,7 @@ Two moves, both written to the specifications and never to the code:
 
 * ``esoi admit <solution> <name> --why TEXT [--uses <solution>]... [--artifact REFERENCE]`` registers the technology as an
   implementation of a solution that already exists. An alternative that is something people do stays in words, and
-  ``esoi attest <solution> <name> --result pass`` notes how a try of it went. With no code yet it is a rival with no arm: the row has no artifacts,
+  ``esoi attest <solution> <name> --result RESULT`` notes how a try of it went. With no code yet it is a rival with no arm: the row has no artifacts,
   nothing runs, and the leaderboard lists it as not measured so the gap stays visible. When its code is declared
   (``@implementation``), ``esoi specs sync`` adds the code to its artifacts and the row becomes an arm. ``--uses`` names the solutions a
   composite arm is built over (a reranker as a stage of a search arm).
@@ -120,6 +120,6 @@ def run_cli(config: Config, registry: Registry, solution_id: str, name: str, why
     for line in done:
         say(line)
     if not changed:
-        say(f"Next: try it, and note how it went: `esoi attest {solution_id} {slug(name)} --result pass --reason \"WHAT HAPPENED\"`. If it is code, declare it with "
+        say(f"Next: try it, and note how it went: `esoi attest {solution_id} {slug(name)} --result RESULT --reason \"WHAT HAPPENED\"`. If it is code, declare it with "
             "`@implementation`, then `esoi specs sync`, `esoi run`, `esoi leaderboard`")
     return 0

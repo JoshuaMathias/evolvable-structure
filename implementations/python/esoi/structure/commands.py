@@ -194,16 +194,17 @@ def run_retire(config, args: argparse.Namespace) -> int:
 
 
 def run_override(config, args: argparse.Namespace) -> int:
+    from esoi.optimization.leaderboard import ways_side_by_side
     from esoi.structure.intent_registry.lifecycle import lifecycle
     if args.lift:
         return print_lines(*lifecycle.lift_override(config, args.solution, args.why, args.by, args.apply, args.agreed_by))
     if args.implementation or not args.ruled_out:
-        if args.ruled_out and (error := lifecycle.rule_out(config, args.solution, args.ruled_out, "", args.by, False, args.implementation)[1]):   # nothing is written when half of it can't be
+        if args.ruled_out and (error := lifecycle.rule_out(config, args.solution, args.ruled_out, "", args.by, False, (args.implementation or [""])[0])[1]):   # nothing is written when half of it can't be
             return print_lines([], error)
-        code = print_lines(*lifecycle.override_selection(config, args.solution, args.implementation, args.why, args.by, args.apply, args.agreed_by, args.look))
+        code = print_lines(*ways_side_by_side.choose(config, args.solution, args.implementation, args.why, args.by, args.apply, args.agreed_by, args.look, bool(args.ruled_out)))
         if code or not args.ruled_out:
             return code
-    return print_lines(*lifecycle.rule_out(config, args.solution, args.ruled_out, "" if args.implementation else args.why, args.by, args.apply, args.implementation))
+    return print_lines(*lifecycle.rule_out(config, args.solution, args.ruled_out, "" if args.implementation else args.why, args.by, args.apply, (args.implementation or [""])[0]))
 
 
 def new_flow_function(config, found, args: argparse.Namespace) -> int:
@@ -745,7 +746,7 @@ def run_new(config, args: argparse.Namespace) -> int:
             return 0
         ways = [i["implementation_id"].partition(":")[2] for i in registry_module.load(config).implementations if i.get("solution_id") == args.id and not (i.get("archived") or "").strip()]
         if not specs_edit.is_coded(config, args.id) and len(ways) > 1:
-            print(f"Next: try the {len(ways)} ways ({', '.join(ways)}) and note how each goes, `esoi attest {args.id} NAME --result pass`" + ("" if args.apply else "; add --apply to write"))
+            print(f"Next: try the {len(ways)} ways ({', '.join(ways)}) and note how each goes, `esoi attest {args.id} NAME --result RESULT`" + ("" if args.apply else "; add --apply to write"))
             return 0
         if not specs_edit.is_coded(config, args.id):
             print(f"Next: add the alternatives in words, `esoi new implementation {args.id} \"WORDS\" --apply`, and note how each try goes" + ("" if args.apply else "; add --apply to write"))
@@ -1036,7 +1037,7 @@ retire | | Retire a specification (archived, with a reason), or merge it into an
     --apply | action=store_true | Write it
 override | | The owner chooses an implementation the metric did not select, with why recorded; it holds until a person lifts it, and later results only propose a switch (a dry run without --apply)
     solution | |
-    --implementation | default= | The implementation the owner chooses
+    --implementation | action=append default=[] metavar=NAME | The implementation the owner chooses. Repeat it for ways that people do side by side: each is then in use, and a later decision about one leaves the others
     --ruled-out | action=append default=[] metavar=WHAT:WHY | What was ruled out and why, such as "SQLite: it needs a server" (repeatable; with or without --implementation). Every page and `esoi find` then say so
     --lift | action=store_true | End the override that holds. A program's results then choose again; results noted by hand only propose
     --why | default= | Why (needed with --apply, and recorded)

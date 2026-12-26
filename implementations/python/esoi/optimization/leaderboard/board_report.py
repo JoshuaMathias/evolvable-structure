@@ -70,7 +70,7 @@ def unmeasured_candidates(registry: Registry, history: Dict[str, Dict[str, List[
     found = [f"  NOT MEASURED  {row.get('solution_id', '')}: {row.get('name') or row.get('implementation_id', '').split(':', 1)[-1]} "
              f"({row.get('implementation_id', '')}) has no arm yet, so no result"
              for row in registry.implementations if row.get("solution_id") not in registry.retired and not is_archived(row) and not has_arm_or_result(row, measured)]
-    return (["\nCandidates with no arm yet (recorded, so they are not forgotten; note how one went with `esoi attest SOLUTION NAME --result pass`, "
+    return (["\nCandidates with no arm yet (recorded, so they are not forgotten; note how one went with `esoi attest SOLUTION NAME --result RESULT`, "
              "or, if it is code, declare it and run `esoi specs sync`)"] + found) if found else []
 
 

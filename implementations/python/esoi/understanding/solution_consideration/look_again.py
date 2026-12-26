@@ -5,13 +5,16 @@ Nothing here is written on a page, because a page doesn't change by the clock.""
 from __future__ import annotations
 
 import datetime
+import re
 from dataclasses import dataclass
 from typing import Any, Dict, Iterator, List, Mapping, Optional, Tuple
 
 from esoi.terminal_text import amount
+from esoi.optimization.leaderboard import ways_side_by_side
 from esoi.understanding.solution_consideration import experiments, knowledge
 
 SHOWN = 3
+LONG = 200      # characters: a reason above this is begun with its first sentence, and read whole where it is kept
 
 
 @dataclass(frozen=True)
@@ -40,19 +43,23 @@ def of_milestones(loaded: Any, today: str) -> Iterator[Tuple[str, Passed]]:
                 yield one.target[:10], Passed(ident, row.get("intent_id", ""), one.target[:10], f"{name}: {words}", (f"esoi next --met {ident} {today}", f"esoi next --target {ident} ANOTHER-DAY"), row["solution_id"])
 
 
-def stay_or_change(loaded: Any, solution_id: str, chosen: str) -> Tuple[str, ...]:
-    """The commands that answer a decision whose day has come: one to keep it, and one for each other way there is. Staying is never the only answer offered."""
+def stay_or_change(loaded: Any, solution_id: str, chosen: str, shown: int = SHOWN) -> Tuple[str, ...]:
+    """The commands that answer a decision whose day has come: one to keep it, and one for each other way there is, or one for all of them where there are more than ``shown``. Staying is never the only answer offered.
+    Of ways that are done side by side, all are kept in one command, and each has one that stops it."""
+    using = ways_side_by_side.in_use(loaded, solution_id)
+    if len(using) > 1:
+        return (ways_side_by_side.keep_command(solution_id, using), *(ways_side_by_side.stop_command(solution_id, way, using) for way in using))
     from esoi.structure.intent_registry.specs import is_archived
     others = [i["implementation_id"].split(":", 1)[-1] for i in loaded.implementations if i.get("solution_id") == solution_id and i.get("implementation_id") and not is_archived(i)]
     others = [way for way in others if way != chosen]
-    named = others if len(others) <= SHOWN else ["ANOTHER-WAY"]
+    named = others if len(others) <= shown else ["ANOTHER-WAY"]
     return tuple(f'esoi override {solution_id} --implementation {way} --why "{why}" --by NAME --look YYYY-MM-DD --apply'
                  for way, why in [(chosen, "WHY IT STAYS"), *((way, "WHY IT CHANGES") for way in named)])
 
 
 def of_knowledge(config: Any, loaded: Any, items: List[Mapping[str, Any]]) -> Iterator[Tuple[str, Passed]]:
     """What is known until a day, and the day to look that was set for a solution: how it went is asked first where nothing was noted since, then whether the choice stays."""
-    from esoi.optimization.leaderboard import noted_by_hand
+    from esoi.optimization.leaderboard import noted_by_hand, noted_for_a_person, noted_standing
     from esoi.optimization.leaderboard.selected_implementation import standing_override
     where = {r["solution_id"]: r for r in loaded.every_solution() if r.get("solution_id")}
     for item in items:
@@ -68,9 +75,21 @@ def of_knowledge(config: Any, loaded: Any, items: List[Mapping[str, Any]]) -> It
         noted, held = any(one.date >= day for one in noted_by_hand.tries(config, sid)), standing_override(config, sid, chosen) if chosen else None
         if noted and not chosen:
             continue
-        note = () if noted or config.has_code else (f'esoi attest {sid} {chosen or "NAME"} --result pass --reason "WHAT HAPPENED"',)
-        said = f"{(row.get('name') or sid).strip()}. " + (f"Does it stay with {chosen}?" if noted or config.has_code else f"How did it go with {chosen}? Then decide whether it stays." if chosen else "How did it go?") + ((f" The decision was: {held['why']}" if held and held.get("why") else ""))
-        yield day, Passed(sid, row.get("intent_id", ""), day, said.strip(), (*note, *(stay_or_change(loaded, sid, chosen) if chosen else (f"esoi answer {sid} --look YYYY-MM-DD --apply",))), sid)
+        using = ways_side_by_side.in_use(loaded, sid)
+        title = {i["implementation_id"].split(":", 1)[-1]: (i.get("name") or i["implementation_id"].split(":", 1)[-1]).strip().rstrip(".") for i in loaded.implementations if i.get("solution_id") == sid and i.get("implementation_id")}
+        named, several = " and ".join(f"“{title.get(way, way)}”" for way in using), len(using) > 1
+        left = [] if noted and not several or config.has_code else [way for way in using or ["NAME"] if way == "NAME" or not any(one.date >= day and one.impl == way for one in noted_by_hand.tries(config, sid))]
+        blank = noted_standing.result_blank(config, loaded, sid) if left else ""
+        counted = {"NUMBER": " Give the number that it counts.", "RESULT": " Give the number, if it counts something, or pass or fail."}.get(blank, "")
+        found_so_far = noted_standing.comparison(config, sid, loaded) if several and not left else None
+        worth = "".join(f" {noted_for_a_person.with_names(line.strip().removeprefix(f'{sid}: '), title)}." for line in (found_so_far.worth if found_so_far else [])[:1])
+        asks = (f"How did {'each of them' if several else 'it'} go{'' if several else f' with {named}' if named else ''}?" + (f" {named}." if several else "") + f"{counted}{f' Then decide whether it stays.' if using and not several else ''}") if left else (
+            f"{worth.strip() or f'Was each worth it: {named}?'}" if several else f"Does it stay with {named}?")
+        reason = (held or {}).get("why") or ""
+        begins = re.split(r"(?<=[.!?])\s", reason.strip(), maxsplit=1)[0] if len(reason) > LONG else reason
+        why = f" The decision was: {begins}" + (" (the rest stands under “Already decided” in the README of your specifications)" if begins != reason else "") if reason else ""
+        yield day, Passed(sid, row.get("intent_id", ""), day, f"{(row.get('name') or sid).strip()}. {asks}{why}",
+                          (*(f'esoi attest {sid} {way} --result {blank} --reason "WHAT HAPPENED"' for way in left), *(() if left and several else stay_or_change(loaded, sid, chosen, 1 if left else SHOWN) if chosen else (f"esoi answer {sid} --look YYYY-MM-DD --apply",))), sid)
 
 
 def passed(config: Any, loaded: Any = None, on: Optional[datetime.date] = None, with_experiments: bool = True) -> List[Passed]:

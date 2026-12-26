@@ -46,7 +46,7 @@ FIXES = {
 
 #: The command for one finding of a rule whose findings differ: a pattern of the finding, and the command with what the pattern holds. The first that fits is taken.
 EXACT: Dict[str, List[Tuple[str, str]]] = {
-    "S7": [(r"(\S+): harness command names ([^/\s]+)/([^,\s]+),", "write evaluation/components/{1}/score.py and impls/{2}.py beside it; if people carry {0} out, empty the metric's `command` and note each try with `esoi attest {0} NAME --result pass`"),
+    "S7": [(r"(\S+): harness command names ([^/\s]+)/([^,\s]+),", "write evaluation/components/{1}/score.py and impls/{2}.py beside it; if people carry {0} out, empty the metric's `command` and note each try with `esoi attest {0} NAME --result RESULT`"),
            (r"(\S+): selected ", "esoi specs set {0} selected NAME_OF_ONE_THAT_IS_THERE"), (r"(\S+): implementation path (\S+) does", "write {1}, or correct its row: `esoi specs set IMPLEMENTATION_ID artifacts PATH`"),
            (r"(\S+): metric script (\S+) does", "write {1}, or name another: `esoi specs set METRIC_ID command COMMAND`"), (r"(\S+\.csv): missing", "add the column to the first line of {0}")],
     "S34": [(r".*?(run `esoi .*)", "{0}")],
