@@ -2,6 +2,7 @@
 import datetime
 import os
 import re
+import shlex
 import subprocess
 import sys
 
@@ -154,7 +155,7 @@ def test_kept_it_is_measured_again_when_an_example_is_added(folder, empty):
 
 def counts(said):
     """What the table says of each way: its cells by its name."""
-    return {cells[0]: cells[1:] for line in said.splitlines() if (cells := line.split()) and all(c.isdigit() for c in cells[1:]) and cells[1:]}
+    return {cells[0]: cells[1:] for line in said.partition("wrong where ")[0].splitlines() if (cells := line.split()) and all(c.isdigit() for c in cells[1:]) and cells[1:]}
 
 
 def put(folder, **files):
@@ -438,3 +439,16 @@ def test_many_small_leads_against_a_few_large_ones_are_weighed_by_their_size(fol
     assert "p=0.705" in folder.esoi("leaderboard")[1]
     code, said = folder.compare("--empty", "0.99", functions=both)      # 20 times 0.01 against 3 times 1: the other one leads now
     assert "Where careful does better it is by more: it has 0.993 on average, and the other 0.893. careful is ahead, but not by enough" in said, said
+
+
+def test_a_wrong_yes_and_a_wrong_no_are_told_apart_and_so_is_what_both_get_wrong(folder):
+    (folder.root / "shop.py").write_text("def always(typed, listed): return 'yes'\ndef never(typed, listed): return 'no' if typed != 'odd' else 'maybe'\n", encoding="utf-8")
+    (folder.root / "examples.csv").write_text("typed,in the catalogue,known\n" + "".join(f"a{n},x,{known}\n" for n, known in enumerate(["yes"] * 3 + ["no"] * 2)) + "odd,x,no\n", encoding="utf-8")
+    asked = ("compare", "shop.py:always", "shop.py:never", "--cases", "examples.csv", "--expected", "known")
+    code, said = folder.esoi(*asked)
+    offered = re.search(r"--input .*", said)[0]
+    assert code == 2 and offered == '--input "typed,in the catalogue"', said
+    code, said = folder.esoi(*asked, *shlex.split(offered))
+    rows = [line.split() for line in said.splitlines()]
+    assert code == 0 and ["wrong", "where", "known", "is", "no", "yes"] in rows and ["always", "3", "0"] in rows and ["never", "1", "3"] in rows, said
+    assert "Both are wrong on the same line." in said
