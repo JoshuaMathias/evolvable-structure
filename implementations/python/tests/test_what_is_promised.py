@@ -128,7 +128,11 @@ def test_the_example_is_not_mixed_into_a_package_that_is_there(tmp_path, capsys)
 
 
 def test_the_entry_call_and_the_check_agree(example):
-    assert "Structure check: FAIL, 2 problems" in example("check", code=1) and len(esoi.run("structure-check", str(example.root))) == 2      # a better way waits to be selected
+    metrics = example.root / "esoi" / "metrics.csv"
+    before = metrics.read_text()
+    metrics.write_text(before.replace("sample=full", "sample=everything", 1))
+    assert "Structure check: FAIL" in example("check", code=1) and esoi.run("structure-check", str(example.root))      # a stage that nobody can read
+    metrics.write_text(before)
     example("select", "--promote")
     example("check", "--write-docs")
     assert "Structure check: ok" in example("check") and esoi.run("structure-check", str(example.root)) == []
@@ -244,8 +248,8 @@ def results(example, *found):
 def test_in_a_near_tie_the_higher_result_is_used_at_once_and_everything_agrees(example):
     results(example, ("plain", "1"), ("greet", "5"), ("greet", "0"), ("greet", "2"))          # greet's own runs differ by more than its lead
     board, found = example("leaderboard"), example("check", "--findings", code=None)
-    assert "LOSS" in board and "! greet is to replace the selected plain" in board and f"`esoi structure-fit {GREET}`" in board
-    assert "S10 greet-a-person: greet is to replace the selected plain" in found
+    assert "LOSS" in board and "! greet is ahead of the selected plain, but it may be chance" in board and f"`esoi structure-fit {GREET}`" in board
+    assert "S10 greet-a-person: greet is ahead of the selected plain, but it may be chance (" in found and "Structure check: ok" in found
     choice = example("select", "--promote", code=None)
     assert "selected 'plain' -> 'greet'" in choice and f"`esoi structure-fit {PLAIN}`" in choice
     assert "! greet" not in example("leaderboard") and "S10" not in example("check", code=None)

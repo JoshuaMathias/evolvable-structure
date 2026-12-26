@@ -4,12 +4,23 @@ The cases are a CSV file, one column of which holds the label. ``esoi compare`` 
 that what was compared once is measured the same way when it is kept."""
 from __future__ import annotations
 
+import csv
 import inspect
+import math
+import os
+import re
+import unicodedata
 from dataclasses import dataclass
+from decimal import Decimal
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
-RIGHT, WRONG, EMPTY = "right", "wrong", "empty"
+from esoi.terminal_text import amount
+
+RIGHT, WRONG, EMPTY, FAILED = "right", "wrong", "empty", "error"
+SEPARATORS = {",": "a comma", ";": "a semicolon", "\t": "a tab"}
+TRUTHS = ("true", "false")
+NUMBER = re.compile(r"[+-]?(0|[1-9]\d*)?(\.\d*)?([eE][+-]?\d+)?")      # not one with zeros in front: that is a code, such as 007
 NOT_INPUT = ("id", "gate", "heldout", "stratum")      # columns that say something about the case, unless a function asks for one by name
 
 
@@ -27,75 +38,152 @@ class Labels:
         from esoi.optimization.leaderboard import gate_cases
         from esoi.optimization.measurement_harness.case_loading import case_rows
         from esoi.optimization.measurement_harness.run_errors import SetupError
-        rows = case_rows(self.path, self.path.name, needs_id=False)
+        if not self.path.is_file():
+            raise SetupError(f"There is no file {self.path}, which holds the examples")
+        rows = case_rows(self.path, self.path.name, needs_id=False, separator=self.separator())
         if not rows:
-            raise SetupError(f"{self.path.name} has no cases")
+            raise SetupError(f"{self.path.name} has no examples")
         columns = [c for c in rows[0] if c]
-        for column in (self.expected, *self.given):
-            if column not in columns:
-                raise SetupError(f"{self.path.name} has no column {column!r}; it has {', '.join(columns)}")
-        out, seen = [], {}
+        if self.expected in self.given:
+            raise SetupError(f"The column {self.expected} holds the right answers, so it can't be given to the functions too")
+        out, seen, met = [], {}, {}
         for row in rows:
+            if short := next((c for c in (self.expected, *self.given) if row[c] is None), ""):
+                raise SetupError(f"{self.path.name} has a line without a cell for {short}: {', '.join(v for v in row.values() if v)}. Leave the cell empty, with its separator, if no answer is right")
             inputs = {c: row[c] or "" for c in columns if c != self.expected}
-            name = row.get("id") or " | ".join(inputs[c] for c in self.shown(columns)) or "(nothing)"
+            expect, asked = as_text(row[self.expected]), self.shown(columns)
+            if (same := (row.get("id"), *(inputs[c] for c in asked), expect)) in met:      # the same example again says nothing new, and would make a lead look surer than it is
+                met[same].update(times=met[same]["times"] + 1, gate=met[same]["gate"] or gate_cases.is_gate(row))
+                continue
+            name = row.get("id") or " | ".join(inputs[c] for c in asked) or "(nothing)"
             seen[name] = seen.get(name, 0) + 1
-            out.append({"id": name if seen[name] == 1 else f"{name} ({seen[name]})", "args": inputs, "expect": (row[self.expected] or "").strip(), "gate": gate_cases.is_gate(row),
-                        "heldout": (row.get("heldout") or "").strip().lower() == "yes"})
+            met[same] = {"id": name if seen[name] == 1 else f"{name} ({seen[name]})", "args": inputs, "expect": expect, "gate": gate_cases.is_gate(row),
+                        "heldout": (row.get("heldout") or "").strip().lower() == "yes", "times": 1}
+            out.append(met[same])
+        if not any(case["expect"] for case in out):
+            raise SetupError(f"The column {self.expected} is empty in every line of {self.path.name}, so there is no right answer to compare with")
         return out
+
+    def separator(self) -> str:
+        """What stands between the cells: the one sign with which the header has the columns that are asked for."""
+        from esoi.optimization.measurement_harness.run_errors import SetupError
+        try:
+            header = next(iter(self.path.read_bytes().decode("utf-8-sig").splitlines()), "")
+            read = {sign: [cell.strip() for cell in next(csv.reader([header], delimiter=sign), [])] for sign in SEPARATORS}
+        except (UnicodeDecodeError, csv.Error):      # the reader of the whole file says what is wrong
+            return ","
+        fits = [sign for sign, cells in read.items() if {self.expected, *self.given} <= set(cells)]
+        sign = max(fits or read, key=lambda one: len(read[one]))
+        cells = read[sign]
+        if missing := next((c for c in (self.expected, *self.given) if c not in cells), ""):
+            raise SetupError(f"{self.path.name} has no column {missing!r}; it has {', '.join(cells) or 'no line'} (read with {SEPARATORS[sign]} between the cells; a comma, a semicolon and a tab can be read)")
+        if twice := next((c for c in cells if c and cells.count(c) > 1), ""):
+            raise SetupError(f"{self.path.name} has two columns called {twice}, so nobody can tell which one is meant: rename one")
+        return sign
 
     def shown(self, columns: List[str]) -> List[str]:
         """The columns that are the input of a case, for a person."""
         return list(self.given) or [c for c in columns if c != self.expected and c not in NOT_INPUT]
 
     def call(self, fn: Callable, inputs: Dict[str, str]) -> Any:
-        """What the function answers for one case."""
+        """What the function answers for one case. A function that ends the program raises an error like any other."""
         positional, named = self.arguments(fn, inputs)
-        return fn(*positional, **named)
+        try:
+            answer = fn(*positional, **named)
+        except SystemExit as ends:
+            raise RuntimeError(f"it ends the program (exit code {ends.code or 0})") from ends
+        if inspect.isawaitable(answer) or inspect.isgenerator(answer):
+            if hasattr(answer, "close"):
+                answer.close()
+            raise TypeError(f"it gives back {type(answer).__name__} that has to be run first, and not an answer")
+        return answer
 
     def arguments(self, fn: Callable, inputs: Dict[str, str]) -> Tuple[List[str], Dict[str, str]]:
         """How a case is handed over: the columns named with ``given`` in their order, else the columns called as the parameters are, else the only column there is."""
         from esoi.optimization.measurement_harness.run_errors import SetupError
-        if self.given:
-            return [inputs[c] for c in self.given], {}
-        taken = [p for p in inspect.signature(fn).parameters.values() if p.kind in (p.POSITIONAL_ONLY, p.POSITIONAL_OR_KEYWORD, p.KEYWORD_ONLY)]
-        needed = [p.name for p in taken if p.default is p.empty]
+        name = f"{getattr(fn, '__name__', 'function')}()"
         left = self.shown(list(inputs))
-        if needed and all(name in inputs for name in needed):
+        try:
+            taken = inspect.signature(fn).parameters.values()
+        except (TypeError, ValueError):      # written in another language, so nobody can say what it takes
+            return [inputs[c] for c in left], {}
+        needed = [p.name for p in taken if p.default is p.empty and p.kind not in (p.VAR_POSITIONAL, p.VAR_KEYWORD)]
+        if self.given:
+            try:
+                inspect.signature(fn).bind(*self.given)
+            except TypeError as error:
+                raise SetupError(f"{name} takes {amount(len(needed), 'input')} ({', '.join(needed) or 'none'}), and --input gives {len(self.given)} ({', '.join(self.given)})") from error
+            return [inputs[c] for c in self.given], {}
+        single = [p for p in taken if p.kind is not p.VAR_KEYWORD]
+        if needed and all(one in inputs for one in needed) and not any(p.kind is p.POSITIONAL_ONLY for p in taken):
             return [], {p.name: inputs[p.name] for p in taken if p.name in inputs}
-        if len(needed or taken[:1]) == 1 and len(left) == 1:
+        if len(needed or single[:1]) == 1 and len(left) == 1 and not any(p.kind is p.KEYWORD_ONLY and p.name in needed for p in taken):
             return [inputs[left[0]]], {}
-        raise SetupError(f"{fn.__name__} takes {', '.join(needed) or 'nothing'}, and {self.path.name} has {', '.join(left) or 'no other column'}: say which columns to give it, in order, with --input {','.join(left) or 'COLUMN'}")
+        raise SetupError(f"{name} takes {', '.join(needed) or 'nothing'}, and {self.path.name} has {', '.join(left) or 'no other column'}: say which columns to give it, in order, with --input {','.join(left) or 'COLUMN'}")
 
     def worth(self, outcome: str) -> float:
         return 1.0 if outcome == RIGHT else (self.empty or 0.0) if outcome == EMPTY else 0.0
 
 
 def judge(answer: Any, expect: str) -> str:
-    """Whether an answer is right, wrong or empty. Where no answer is expected, an empty one is right."""
-    said = as_text(answer)
-    if said == expect or is_number(answer) and same_number(answer, expect):
+    """Whether an answer is right, wrong or empty, beside the cell with the right one. None, a missing number (NaN) and a text of spaces are no answer, which is right where the cell is empty. Text has to
+    be the same letter by letter, without the spaces around it; TRUE, True and true are the same; a number counts by its value, so 1 is 1.0."""
+    answer = plain(answer)
+    said, expect = as_text(answer), as_text(expect)
+    if said == expect or said.lower() == expect.lower() and said.lower() in TRUTHS or is_number(answer) and same_number(answer, expect):
         return RIGHT
     return WRONG if said else EMPTY
 
 
+def plain(answer: Any) -> Any:
+    """A number or a truth value of a package such as numpy as Python's own; anything else as it is."""
+    return answer.item() if type(answer).__module__ == "numpy" and getattr(answer, "ndim", 1) == 0 else answer
+
+
 def as_text(answer: Any) -> str:
-    return "" if answer is None else str(answer).strip()
+    """An answer or a cell as it is compared and shown."""
+    answer = plain(answer)
+    if answer is None or isinstance(answer, float) and math.isnan(answer) or str(type(answer).__name__) in ("NAType", "NaTType"):
+        return ""
+    return unicodedata.normalize("NFC", str.__str__(answer) if isinstance(answer, str) else str(answer)).strip()      # a letter with its accent, written either way
 
 
 def is_number(answer: Any) -> bool:
-    return isinstance(answer, (int, float)) and not isinstance(answer, bool)
+    return isinstance(answer, (int, float, Decimal)) and not isinstance(answer, bool)
 
 
 def same_number(answer: Any, expect: str) -> bool:
+    """Whether a number is the one in the cell. Whole numbers are compared exactly, others without what a computer's rounding adds after the ninth digit."""
+    if not expect.strip("+-.") or not NUMBER.fullmatch(expect):
+        return False
+    if Decimal(str(answer)) == Decimal(expect):
+        return True
+    return not isinstance(answer, int) and math.isclose(answer, float(expect), rel_tol=1e-9)
+
+
+def kind_of(answer: Any) -> str:
+    """What an answer or a cell is, for a comparison of the two: a text that reads as a number or a truth value counts as one, because a cell is always text. Empty for no answer."""
+    said = as_text(answer)
+    if not said:
+        return ""
+    if not isinstance(plain(answer), (str, bool, int, float, Decimal)):
+        return f"Python's {type(answer).__name__}"
+    return "a truth value" if said.lower() in TRUTHS else "a number" if NUMBER.fullmatch(said) or is_number(plain(answer)) else "a text"
+
+
+def almost(answer: str, expect: str) -> bool:
+    """Whether a wrong answer is only written otherwise than the right one: other capitals, spaces or signs, or another way to write one number (8 for 8.0, 7 for 007)."""
     try:
         return float(answer) == float(expect)
-    except ValueError:
-        return False
+    except ValueError:      # not both are numbers
+        pass
+    one, other = ("".join(ch for ch in text.casefold() if ch.isalnum()) for text in (answer, expect))
+    return bool(one) and one == other
 
 
 def labelled(score_file: str, cases: str, expected: str, empty: Optional[float] = None, given: Tuple[str, ...] = ()) -> Tuple[Callable, Callable, Callable, Callable]:
     """``load_cases, score_case, adapt, aggregate`` for the ``score.py`` of a component, whose ``__file__`` is ``score_file`` and from whose folder ``cases`` is found."""
-    labels = Labels(Path(score_file).parent / cases, expected, given, empty)
+    labels = Labels(Path(os.path.normpath(Path(score_file).parent / cases)), expected, given, empty)
 
     def score_case(fn: Callable, case: Dict[str, Any]) -> Dict[str, Any]:
         answer = fn("label", case["args"])
@@ -107,6 +195,7 @@ def labelled(score_file: str, cases: str, expected: str, empty: Optional[float] 
 
     def aggregate(rows: List[Dict[str, Any]]) -> Dict[str, int]:
         said = [str(row.get("note") or "").partition(":")[0] for row in rows]
-        return {outcome: said.count(outcome) for outcome in (RIGHT, WRONG, EMPTY)}
+        failed = sum(one.startswith("raised ") for one in said)
+        return {**{outcome: said.count(outcome) for outcome in (RIGHT, WRONG, EMPTY)}, **({FAILED: failed} if failed else {})}
 
     return labels.cases, score_case, adapt, aggregate

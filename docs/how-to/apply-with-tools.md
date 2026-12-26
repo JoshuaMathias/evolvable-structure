@@ -100,6 +100,10 @@ esoi compare wards.py:by_rules wards.py:by_closest --cases labelled.csv --expect
 It shows how many each gets right, wrong and empty, every example where they differ, and how sure the difference is. Your folder stays as it is.
 
 - **What goes in** is the column called as the function's parameter, or the only other column. `--input town,date` names the columns, in the order the function takes them.
+- **When an answer is right**: a text when it is the same letter by letter, without the spaces around it; a number by its value, so 1 is 1.0; Python's `True` beside `TRUE`, `True` or `true`. None is an empty answer. An answer that is only written otherwise, such as `neph` for `NEPH` or 7 for 007, is counted as wrong and pointed out.
+- **When nothing can be said**, that comes first: no function gives an expected answer, or one never writes its answers as the column does. An error is counted as an error, with the first one shown.
+- **The file** can have commas, semicolons or tabs between its cells. A line that repeats an earlier one is left out.
+- **Two versions of a file** can be compared: `old/wards.py:by_rules new/wards.py:by_rules`. Each file is loaded with what lies beside it.
 - **An empty cell in the answer column** means that no answer is right, so a function that gives none is right there.
 - **An empty answer** counts as a wrong one. If it is better than a wrong one, say how much: with `--empty 0.7`, a right answer is worth 1, an empty one 0.7 and a wrong one 0, and the average of these decides.
 - **An example that must be right**, whatever the rest: write `yes` in a column called `gate`. Once the comparison is kept, `esoi run --stale --all` ends with 1 when the function in use fails it, so [a nightly job stops](../reference/exit-codes.md).

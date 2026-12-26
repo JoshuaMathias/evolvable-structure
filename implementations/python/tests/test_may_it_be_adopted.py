@@ -60,7 +60,7 @@ def test_every_command_and_page_gives_the_one_answer_and_its_exit_code(shop, nam
     failed = {impl for impl in case.barred if case.gate}
     assert measured(shop, case) == [int("plain" in failed), int("greet" in failed)]      # a run in which a gate failed fails
 
-    wrong = int(case.adopt or case.in_use_fails)
+    wrong = int(case.adopt and case.sure or case.in_use_fails)      # a lead that may be chance is told, and is never an error
     for command, expected in ((["leaderboard"], 0), (["leaderboard", "--strict"], wrong), (["leaderboard", "--no-drop"], wrong), (["cascade", "greet-a-person"], 0), (["cascade", "greet-a-person", "--strict"], wrong),
                               (["select", "greet-a-person"], 0), (["select", "--promote", "greet-a-person", "--dry-run"], wrong), (["next", "greet-a-person", "--all"], 0),
                               (["run", "--stale", "--all"], int("plain" in failed))):
@@ -73,7 +73,10 @@ def test_every_command_and_page_gives_the_one_answer_and_its_exit_code(shop, nam
         assert case.sure or "beats" not in said and "better than" not in said, (command, said)      # no word is surer than the comparison
         if case.in_use_fails and not case.adopt:
             assert "plain is in use although" in said.lower(), (command, said)
-    shop.esoi("check", "--write-docs")
+    code, said = shop.esoi("check", "--write-docs")
+    unsure = case.adopt and not case.sure and not case.in_use_fails
+    assert ("S10 " in said) == (case.adopt and not unsure), said
+    assert ("S10 greet-a-person: greet is ahead of the selected plain, but it may be chance. More cases would settle it" in shop.esoi("check", "--findings")[1]) == unsure
     page = (shop.root / "esoi" / "README.md").read_text(encoding="utf-8")
     for impl in ("plain", "greet"):
         assert (f"`{impl}` may not be adopted, whatever its result" in page) == (impl in case.barred), page

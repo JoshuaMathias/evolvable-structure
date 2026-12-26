@@ -289,7 +289,7 @@ def fetch(solution_id: str, name: str, project: Optional[Project], scope: str = 
     if entry is not None and name in entry.implementations:
         target = entry.implementations[name]
         if isinstance(target, str):
-            target = entry.implementations[name] = import_ref(target)
+            target = entry.implementations[name] = import_ref(target, project.config.root if project is not None and project.config is not None else None)
         return target
     if project is not None and project.selector is not None and solution_id in project.selector.table:
         return project.selector.resolve(solution_id, name)
@@ -322,7 +322,7 @@ def load_declared(config: Any, solution_id: str) -> Dict[str, Any]:
     scopes = [s for s, i in REGISTRY if i == solution_id]
     where = config.package if (config.package or "") in scopes else (scopes[0] if scopes else "")
     held = REGISTRY[(where, solution_id)].implementations if (where, solution_id) in REGISTRY else {}
-    return {name: import_ref(target) if isinstance(target, str) else target for name, target in held.items()}
+    return {name: import_ref(target, config.root) if isinstance(target, str) else target for name, target in held.items()}
 
 
 def snapshot(config: Any) -> Dict[str, Any]:

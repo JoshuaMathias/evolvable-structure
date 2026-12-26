@@ -93,7 +93,10 @@ def test_the_board_prints_a_verdict_and_strict_fails_on_a_challenger(tmp_path):
     lines = []
     assert board_report.board(cfg, registry, strict=False, say=lines.append) == 0
     assert any("! b is ahead of the selected a, but it may be chance" in line for line in lines) and any("LOSS" in line for line in lines)
-    assert board_report.board(cfg, registry, strict=True, say=lambda text: None) == 1
+    assert board_report.board(cfg, registry, strict=True, say=lambda text: None) == 0      # told, and no error
+    log = tmp_path / "evaluation" / "components" / "results.csv"
+    log.write_text(log.read_text().replace("a,10,5", "a,10,2"))
+    assert board_report.board(cfg, registry, strict=True, say=lines.append) == 1 and any("! b beats the selected a" in line for line in lines)
 
 
 def test_the_board_shows_the_rows_a_verdict_compared_when_they_are_not_the_latest(tmp_path):
