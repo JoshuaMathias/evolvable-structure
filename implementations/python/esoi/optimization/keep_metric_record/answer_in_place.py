@@ -153,7 +153,8 @@ class Round:
             self.show(Piece("failed", re.sub(r"^esoi [a-z -]*: error: ", "", said[-1] if said[0].startswith("usage") else said[0])))
         else:
             said = out.getvalue().splitlines()
-            self.understood += [(line, said[n + 1].strip() if n + 1 < len(said) and said[n + 1].startswith("  ") else "") for n, line in enumerate(said) if line.startswith((UNDERSTOOD, TAKE_BACK))]
+            self.understood += [(line, said[n + 1].strip() if n + 1 < len(said) and said[n + 1].startswith("  ") else "") for n, line in enumerate(said) if line.startswith(UNDERSTOOD)]
+            self.understood += [(TAKE_BACK, m[1]) for m in re.finditer(r"To take it back: `([^`]+)`", out.getvalue())]
         if not code and any(in_danger.signs(word) for word in words):      # it is saved, and what comes first stands in place of the next question
             print("\n" + out.getvalue().rstrip())
             self.stopped = True

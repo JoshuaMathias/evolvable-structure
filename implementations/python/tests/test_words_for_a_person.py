@@ -49,3 +49,12 @@ def test_the_choice_it_asks_for_can_be_made_in_their_words(shown):
 def test_an_ai_and_a_pipe_still_get_the_files(bread):  # noqa: F811
     assert "solutions.csv" in bread("new", "solution", "bake", "Bake it", "--apply")[1]
     assert "find-buyers:flyers" in bread("new", "implementation", "find-buyers", "Flyers", "--apply")[1]
+
+
+def test_a_result_told_in_words_is_said_back_with_how_to_take_it_back(tmp_path):
+    for one in (*nine()[:3], ("new", "implementation", "find-buyers", "Flyers", "--apply"), ("new", "implementation", "find-buyers", "Tuesday market", "--apply"), ("new", "metric", "find-buyers", "Whether somebody buys", "--apply")):
+        assert at_a_terminal(tmp_path, *one)[0] == 0
+    at_a_terminal(tmp_path, "next", typed=("skip", "skip", "2999-01-01"))
+    code, said = at_a_terminal(tmp_path, "next", typed=("2", "no problem, two people bought", "it worked, two people bought"))
+    assert code == 0 and words(said).count("I didn't understand that") == 1
+    assert "It worked: two people bought\n  To take this note back:\n    esoi attest find-buyers --undo\n" in words(said), words(said)

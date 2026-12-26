@@ -195,6 +195,8 @@ def go_and_try_act(config, loaded, row: Dict[str, str]) -> Optional[Dict[str, An
     before = how_many_tries.before_you_start(noted_standing.is_share(metric)) if not any(noted.values()) and not once and len(left) > 1 and chosen not in noted else ""
     choose = f"esoi override {sid} --implementation NAME --why TEXT --by NAME --apply"
     side_by_side, note_it = f"esoi select --promote {sid}", 'esoi attest {} {} --result ' + ("NUMBER" if found and found.main.kind == noted_by_hand.NUMBER else "pass") + ' --reason "WHAT HAPPENED"'
+    if chosen in noted and once and noted[chosen]:      # done, noted and chosen: nothing of it is left to do
+        return None
     if chosen in noted:
         question = f"Nothing more to write: go and do it, this way: {title.get(chosen, chosen)}, which was chosen. Then note how it went.{guard}" + (f" Look again on {look}." if look > datetime.date.today().isoformat() and kind == "date" else "")
         command, after, look = note_it.format(sid, chosen), "", look if kind == "date" else ""
@@ -211,7 +213,7 @@ def go_and_try_act(config, loaded, row: Dict[str, str]) -> Optional[Dict[str, An
         command, after = side_by_side, ""
     elif once and any(noted[way] for way in left) and (come or found.verdict.once and found.ahead):      # what each showed stands beside their own sign, and nobody waits for more tries
         lead = title.get(found.ahead, found.ahead)
-        question = (f"{look}, the day you chose to look, has come. " if come else "") + f"{noted_for_a_person.with_names(found.verdict.text, title)}. Choose{'' if come else f' now, or wait until {look}'}.{guard}"
+        question = (f"{look}, the day you chose to look, has come. " if come else "") + f"{noted_for_a_person.with_names(found.verdict.text, title)}. Choose now{'' if come else f', or wait until {look}'}.{guard}"
         command, after = choose.replace("NAME", found.ahead, 1) if lead else choose, ""
     elif kind == "date" and come:      # nothing is noted: whoever forgot, or got no answer, needs the reminder most
         question = (f"{look}, the day you chose to look, has come, and nothing is noted yet. What happened with each: {'; '.join(title.get(w, w) for w in left)}? No answer or no change is a result too{f'. You decide by: “{metric}”' if once and metric else ''}. Note it, or choose now by what you know: "

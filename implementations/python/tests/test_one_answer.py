@@ -39,6 +39,12 @@ def test_when_the_day_has_come_it_helps_to_decide(nurse):
     assert "has come" in said and "own sign decides" in said and "--implementation tuesday-market" in said
 
 
+def test_once_it_is_chosen_nobody_is_sent_to_do_it_again(nurse):
+    note(nurse, "Tuesday market", "pass", "--crossed", "nothing")
+    nurse("override", "find-buyers", "--implementation", "Tuesday market", "--why", "they sent the list", "--by", "Ana", "--apply")
+    assert "go and do it" not in nurse("next")[1]
+
+
 def test_no_yes_or_two_point_nowhere(nurse):
     note(nurse, "Tuesday market", "fail", "--crossed", "nothing")
     assert "None of them has it, so change a line" in nurse("select", "--promote", "find-buyers")[1] or "nothing yet" in nurse("select", "--promote", "find-buyers")[1]
