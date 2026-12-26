@@ -435,7 +435,7 @@ def newer_result(source: str, history: Mapping[str, Mapping[str, List[Mapping[st
     if not found:
         return ""
     component, arm, date = found.groups()
-    rows_of = list(history.get(component, {}).get(arm, []))
+    rows_of = [r for r in history.get(component, {}).get(arm, []) if not r.get("not_known")]
 
     def rate(row) -> float:
         try:

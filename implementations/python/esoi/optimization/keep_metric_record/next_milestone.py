@@ -977,7 +977,7 @@ def also_lines(config, loaded, ident: str, row: Optional[Dict[str, str]], person
             out.append({"id": "recover-first", "text": f"{describe(official, ident) if official else ident}. The last run of {ident} failed ({failing[-1]['error'].splitlines()[0][:90]}); recover first, before any change of the selection: `esoi next {ident}` shows retry, see the failure and roll back"})
         if official and component and not failing:   # the selected implementation's own latest run failed cases: look at those first
             mine = (results_log.all_results(config.results_path).get(component, {}).get(measured_as) or [None])[-1]
-            if mine and int(mine.get("passed") or 0) < int(mine.get("cases") or 0):
+            if mine and not mine.get("not_known") and int(mine.get("passed") or 0) < int(mine.get("cases") or 0):
                 failing = [{"error": f"{official['id']} passed {mine.get('passed')} of {mine.get('cases')} cases"}]
                 out.append({"id": "recover-first", "text": f"{describe(official, ident)}. Its latest run failed cases ({mine.get('passed')}/{mine.get('cases')}); look at those before changing the selection: `esoi run {component} --impl {measured_as} --failed`"})
         if official and len(listed) >= 2:   # printed after the recover block, not hidden by it (only an away owner drops them)

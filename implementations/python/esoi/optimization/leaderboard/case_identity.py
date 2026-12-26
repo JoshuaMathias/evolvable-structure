@@ -97,4 +97,5 @@ def comparable_with(rows: Dict[str, Row], reference: Row) -> Dict[str, Row]:
 def describe_cases(row: Row) -> str:
     """``1137 cases`` or ``40 cases (sample:40)``, with the case file when it is recorded."""
     sha, sample, count = cases_key(row)
-    return f"{count} cases" + (f" ({sample})" if sample else "") + (f" on cases_sha {sha}" if sha else "")
+    known = f"{count} cases" if str(row.get("cases") or "").strip() else "an unknown number of cases" + (f" ({row['not_known']})" if row.get("not_known") else "")
+    return known + (f" ({sample})" if sample else "") + (f" on cases_sha {sha}" if sha else "")

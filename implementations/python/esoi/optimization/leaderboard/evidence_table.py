@@ -20,6 +20,8 @@ def cell(text: str) -> str:
 
 
 def cost_label(row: Row) -> str:
+    if row.get("not_known"):
+        return "not known"
     if ranking.passes(row) <= 0:
         return "no passing case"
     per = ranking.cost_per_passing(row)
@@ -51,8 +53,8 @@ def seconds_label(row: Row, per_case: Optional[List[Row]]) -> str:
 
 def rate_label(row: Row) -> str:
     passed, cases = ranking.passes(row), int(float(row.get("cases") or 0))
-    if not cases:
-        return "no cases"
+    if not cases or row.get("not_known"):
+        return "not known" if row.get("not_known") else "no cases"
     low, high = stats.wilson_interval(passed, cases)
     return f"{passed / cases:.1%} ({low:.1%} to {high:.1%}), {passed}/{cases}"
 

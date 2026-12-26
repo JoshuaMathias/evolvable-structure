@@ -268,6 +268,8 @@ def scored_by_case(config, component: str, row: Row) -> Row:
     run = row
     if slice_of:      # what is noted of a run stands in the row of its whole
         run = next((r for r in reversed(results_log.all_results(config.results_path).get(component, {}).get(row["impl"], [])) if all((r.get(k) or "") == (whole.get(k) or "") for k in ("date", "git_sha", "cases_sha", "sample"))), row)
+    if row.get("not_known"):      # its line leaves a count blank (``results_log.blank_counts``)
+        return row
     if tried_again(run):
         return {**row, "not_known": "cases that had failed were tried again until they passed, and an earlier version counted that. The first answers count"}
     if row.get("score_basis") == balance.TOTAL_ONLY:
@@ -620,7 +622,7 @@ def ranking_order(at_latest: Dict[str, Row], reference: Row) -> List[str]:
 
 def below_minimum(stage: Stage, row: Row) -> str:
     """Why a result misses the share of cases that the stage asks for at least, or an empty string."""
-    return f"its pass rate is below the stage's minimum of {stage.min_pass_rate:g}" if stage.min_pass_rate is not None and ranking.accuracy(whole_row(row)) < stage.min_pass_rate else ""
+    return results_log.if_counted(row, f"its pass rate is below the stage's minimum of {stage.min_pass_rate:g}") if stage.min_pass_rate is not None and ranking.accuracy(whole_row(row)) < stage.min_pass_rate else ""
 
 
 def not_adoptable(stages: Sequence[Stage], rows: Mapping[str, Row]) -> Dict[str, str]:
@@ -634,7 +636,7 @@ def gate_met(stage: Stage, row: Row, selected_row: Optional[Row], eval_dir: Opti
     if failed := gate_cases.why_failed(row):
         return False, failed
     if stage.gate == "all-pass" and ranking.accuracy(row) < 1:
-        return False, "not every case passed"
+        return False, results_log.if_counted(row, "not every case passed")
     if stage.gate == "competitive" and selected_row is not None and ranking.higher(selected_row, row):
         return False, f"{selected_row['impl']} has a better result at this stage"
     low = below_minimum(stage, row)

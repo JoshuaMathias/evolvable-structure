@@ -64,7 +64,7 @@ next_focus = understand_next_focus(recipient, intent)                  # specifi
   form = application_form(step, intent)                             # gap: no solution; solution_prompt.py prints a solution's definition fields only
 
 output = apply(solution, intent, parameters, inputs, target_intent)
-  candidates = find_applicable_solution(purpose, problems, ideals, within_class)   # specified; hook exists: find_applicable.py::find, no finder ships; within_class not built
+  candidates = find_applicable_solution(purpose, problems, ideals, within_class)   # exists: find_applicable.py::find, with the lexical finder that comes with ESOI or one you adopt; within_class not built
   row = apply_solution(candidate, intent, parameters)               # checks exist: applied.py::apply_solution (rule S70); writing the row not built
   kept = kept_output(solution, inputs, parameters)                  # a read solution; reuse_outputs/reuse.py::lookup exists but only two arms call it; input hashes not built
   if kept.reused:
@@ -687,7 +687,7 @@ to_apply = advance_a_solution(solution, metric_results)  # PROPOSED, not built (
 
 def apply(solution, intent, parameters, inputs, target_intent):
     if choosing_whether_to_use_an_existing_solution(next_step):    # not built
-        candidates = find_applicable.find(entries, purpose, approach, problems, ideals, count, scope)   # hook exists, no finder ships
+        candidates = find_applicable.find(entries, purpose, approach, problems, ideals, count, scope)   # exists; a lexical finder comes with ESOI
     row = applied.apply_solution(row, lookup, scope, containing_parameters)   # exists: reads the origin, checks bindings
     write_applied_row(intent, row)                                 # not built
     steps_to_redo = first_changed_step(flow, recorded_input_hashes, current_input_hashes)   # decided, not built
@@ -717,7 +717,7 @@ apply(WRITE_SPECIFICATIONS, intent, {"specification_type": "solutions"}, inputs,
         # each measure of success becomes purposes; metric solutions are found by purpose WITHIN the measuring solution class
         # (not built); a purpose with no match creates a specialization of that class (proposed)
         for candidate in candidates:                               # solutions only
-            apply(FIND_APPLICABLE_SOLUTION, intent, {}, {"purpose": candidate.purpose, "within_class": required_class}, intent)   # no finder ships; within_class not built (proposed)
+            apply(FIND_APPLICABLE_SOLUTION, intent, {}, {"purpose": candidate.purpose, "within_class": required_class}, intent)   # exists; within_class not built (proposed)
             # no match: apply(WRITE_SPECIFICATIONS, intent, {"required_class": required_class}, ...) writes `specializes` (proposed, not built)
             apply(APPLY_SOLUTION, intent, {}, {"solution": found, "intent": intent}, intent)       # check exists, writer not built
         apply(OWNER_INPUT, intent, {}, candidates, intent)         # 16.4: decided, not built; default is feedback at the end of each iteration
@@ -743,7 +743,7 @@ PART 1  GENERAL FLOW                                             STATUS         
  7  next solution as a form (question, inputs, parameters)       specified, not built      no
  8  context: connected specifications, measures of success       specified, not built      no
  9  ordered candidates when the question is "use existing?"      specified, not built      no
-10  Find an applicable solution                                  hook exists, no finder    yes, = (not built)  CHAIN
+10  Find an applicable solution                                  exists, lexical finder    yes, = (not built)  CHAIN
 11  Apply the solution to the intent (applied row)               check exists, no writer   no
 12  Call it: esoi.run(id, input)                                 exists (no parameters)    no
 13  carry the interpretive framework                             exists                    memory only (built)
@@ -861,7 +861,7 @@ Usually kept once first computed:
 | Contradictions decided when a person's layer is merged over the author's (`standards/interpret_philosophy/interface.py`, `JudgedMerge.interpret`) | Built |
 | The resolved framework within one process (`call_context.CACHE`) | Built, memory only, not this store |
 | Derived assumptions from Design the framework | Not built |
-| Applicability answers from Find an applicable solution | Not built (no finder here) |
+| Applicability answers from Find an applicable solution | Not built: a finder's answers are not kept |
 | Brainstorm one-liners | Not built; open whether one run's answer is good enough to keep |
 
 ### Cache and natural language (decided, not built)
@@ -957,7 +957,7 @@ A solution exists but its interface is not declared in code, or the step does no
 
 Check 2, judgements. In the code read for this page, the model calls are inside `ModelJudge.judge` (Apply philosophy) and `JudgedMerge.decide` (Interpret philosophy), both declared solutions. The judgements in the designed flow that are not in a solution are the ones listed above as having none: what to specify next, where owner input adds most, whether the context is sufficient, whether two phrasings mean the same, and where a created solution goes. Not every call site of the repository was scanned.
 
-Check 3 has not been run on any step. No finder ships, so no step has been compared against foundational or library candidates.
+Check 3 has not been run on any step: none has been compared against foundational or library candidates.
 
 ### A measure that the structure is fully built (proposed)
 
@@ -1113,7 +1113,7 @@ What exists today: only 2a and 2b, milestone-level only.
 
 ## Where the code does not yet match
 
-`esoi next` shows a milestone, not a solution form. Understand next focus is specified but `esoi next` does not return its interface. No finder ships. An applied row is checked but not written. `run` passes no applied row parameters and no target intent. Reuse is not applied around calls and has no rule for specification outputs. The Specify loop is a set of specifications and helpers, not a running flow, and the decisions in part 2 steps 4, 6 and 7 are not yet in the specifications.
+`esoi next` shows a milestone, not a solution form. Understand next focus is specified but `esoi next` does not return its interface. An applied row is checked but not written. `run` passes no applied row parameters and no target intent. Reuse is not applied around calls and has no rule for specification outputs. The Specify loop is a set of specifications and helpers, not a running flow, and the decisions in part 2 steps 4, 6 and 7 are not yet in the specifications.
 
 ## Decisions waiting for the author, the full list
 
