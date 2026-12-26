@@ -21,7 +21,7 @@ from esoi.structure.intent_registry import authorship, rowedit
 from esoi.structure.intent_registry.record_the_latest_interaction import interactions
 from esoi.structure.intent_registry.specs import is_archived
 from esoi.structure.intent_registry.tables import id_of
-from esoi.optimization.leaderboard import left_open
+from esoi.optimization.leaderboard import left_open, ways_side_by_side
 from esoi.structure.library_adoption import apply_to_intent as applying
 from esoi.structure.library_adoption import exact_fields as fields
 from esoi.structure.library_adoption import take_answers as taking
@@ -166,10 +166,14 @@ def understood(project: Project, intent_id: str, record: Record, every: bool = F
             add("value", ident, OPERATOR, own, "who does it", record.of(ident, OPERATOR).get("seen", not one.drafted), line)
         went = ways_before(project, one)
         better = next((k for k, (_, well) in went.items() if well), "")
-        for key, words in ways_of(project, solution["solution_id"]) if (solution := own_solution(project, one)) else []:
+        solution, mine = own_solution(project, one), ways_side_by_side.way_of(one.row)
+        several = ways_side_by_side.in_use(project.loaded, solution["solution_id"]) if solution and ways_side_by_side.beside(project.loaded, solution["solution_id"]) else []
+        for key, words in ways_of(project, solution["solution_id"]) if solution else []:
+            if several and key != mine and (key in several or mine != several[0]):      # of ways done side by side each stands with its own line
+                continue
             if better not in ("", key) and record.of(ident, f"way {key}").get("seen", True):      # one that worked is what is used; the others stay with the solution
                 continue
-            add("way", ident, f"way {key}", words, "how" + (f" (before: {went[key][0]})" if key in went and not went[key][1] else ""), record.of(ident, f"way {key}").get("seen", True), line)
+            add("way", ident, f"way {key}", words, "how" + (" (in use)" if key in several else "") + (f" (before: {went[key][0]})" if key in went and not went[key][1] else ""), record.of(ident, f"way {key}").get("seen", True), line)
         if tells := sign_of(project, one):
             add("sign", ident, "works when", tells, "how to tell", record.of(ident, "works when").get("seen", True), line)
         for i in (i for i in out if i["id"] == ident):
@@ -611,7 +615,7 @@ class Taking:
                      for a in self.answers if a.certainty and not a.unknown and a.about != "solution" and there.get(a.about, by_words.get(taking.plain(a.about))) not in mine]
         self.changes: List[Answer] = []
         self.adds: List[Answer] = []
-        self.places = {**{w: i for w, i in by_words.items()}, **{i: i for i in by_words.values()}}
+        self.places = {**{w: i for w, i in by_words.items()}, **{i: i for i in (*mine, *by_words.values())}}      # two lines can have the same words, and each its id
         for a in self.answers:
             if a.about == "solution" or (self.new and a.about == "intent"):
                 continue
@@ -638,7 +642,7 @@ class Taking:
                 if not line and taking.plain(a.belongs) in coming:      # what is wrong with that line is said already
                     continue
                 if not line:
-                    problems.append(f'"{a.text}": say in "for" which line it goes with: {", ".join(dict.fromkeys(by_words.values())) or "there is none yet"}')
+                    problems.append(f'"{a.text}": say in "for" which line it goes with: {", ".join(dict.fromkeys((*mine, *by_words.values()))) or "there is none yet"}')
                 if a.about == "outcome" and line in mine:
                     a = replace(a, field=self.way_used(a, mine[line], problems))
                 if a.about == "dropped" and line:

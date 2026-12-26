@@ -4,67 +4,105 @@ It needs no project and writes nothing. ``--keep NAME`` writes the few lines tha
 from __future__ import annotations
 
 import importlib.util
+import inspect
 import json
 import os
 import sys
 from pathlib import Path
-from typing import Any, Callable, Dict, List, NamedTuple, Optional, Sequence
+from typing import Any, Callable, Dict, List, NamedTuple, Optional, Sequence, Tuple
 
 from esoi.optimization.leaderboard import stats
-from esoi.optimization.measurement_harness.labelled_answer_check.labelled_cases import EMPTY, RIGHT, WRONG, Labels, as_text, judge
+from esoi.optimization.measurement_harness.labelled_answer_check.labelled_cases import EMPTY, FAILED, RIGHT, WRONG, Labels, almost, as_text, judge, kind_of
 from esoi.optimization.measurement_harness.run_errors import SetupError
+from esoi.runtime.implementation_selection.code_apart import function_at
 from esoi.terminal_text import amount
 
 SCORE = '''"""{title}: how each way does on the labelled cases."""
 from esoi import labelled, register
 
-CASES = "{cases}"
-load_cases, score_case, adapt, aggregate = labelled(__file__, CASES, "{expected}"{options})
+CASES = {cases}
+load_cases, score_case, adapt, aggregate = labelled(__file__, CASES, {expected}{options})
 {ways}
 '''
 
 
 class Way(NamedTuple):
-    """One function to compare, with its answer and how it was judged for each case."""
+    """One function to compare, with its answer and how it was judged for each case. ``kinds`` says what each answer is: a number, a truth value, a text or a type of Python."""
     name: str
     target: str
     answers: List[str]
     outcomes: List[str]
+    kinds: List[str]
+    varies: str = ""
 
 
 def function_named(spec: str) -> Callable:
-    """The function of ``FILE.py:NAME`` or ``module:NAME``. The file is run as a module, as an import would."""
+    """The function of ``FILE.py:NAME`` or ``module:NAME``, each file loaded by its path and apart from the others."""
     where, colon, name = spec.rpartition(":")
     if not colon or not where or not name:
         raise SetupError(f"{spec!r} is not FILE.py:FUNCTION, such as wards.py:by_rules")
-    file = Path(where)
-    folder = str(file.resolve().parent) if where.endswith(".py") else os.getcwd()
+    file = file_of(where)
     if where.endswith(".py") and not file.is_file():
         raise SetupError(f"There is no file {where} here")
-    if folder not in sys.path:
-        sys.path.insert(0, folder)
     try:
-        found = getattr(importlib.import_module(file.stem if where.endswith(".py") else where), name, None)
-    except Exception as error:   # the person's own file: any error in it stops the comparison and is said as it is
+        found = function_at(file, name) if file.is_file() else getattr(importlib.import_module(where), name, None)
+    except (Exception, SystemExit) as error:   # the person's own file: any error in it stops the comparison and is said as it is
         raise SetupError(f"{where} can't be loaded: {type(error).__name__}: {error}") from error
     if not callable(found):
         raise SetupError(f"{where} has no function {name}")
     return found
 
 
-def tried(spec: str, labels: Labels, cases: List[Dict[str, Any]]) -> Way:
-    """The function's answer to every case. One that raises an error counts as wrong, and the error is shown as its answer."""
-    fn, answers, outcomes = function_named(spec), [], []
+def file_of(where: str) -> Path:
+    """The file of ``old/wards.py``, or of the module ``old.wards`` when it lies in this folder."""
+    return Path(where if where.endswith(".py") else where.replace(".", "/") + ".py")
+
+
+def same_function(one: Callable, other: Callable) -> bool:
+    """Whether two names lead to one function, also through an import from a file that both of them use."""
+    one, other = (getattr(fn, "__wrapped__", fn) for fn in (one, other))
+    if one is other or not (inspect.isfunction(one) and inspect.isfunction(other)):
+        return one is other
+    held = [(fn.__code__, fn.__code__.co_filename, repr(fn.__defaults__), repr(fn.__kwdefaults__)) for fn in (one, other)]
+    return held[0] == held[1] and not one.__closure__ and not other.__closure__      # what a function closes over may differ although its code is the same
+
+
+def chosen(specs: Sequence[str]) -> List[Tuple[str, str, Callable]]:
+    """``(name, target, function)`` of each way: the function's name, with its file where two functions have one name. ``SetupError`` when two are the same function."""
+    found = [(spec, function_named(spec)) for spec in specs]
+    for at, (spec, fn) in enumerate(found):
+        if same := next((other for other, one in found[:at] if same_function(one, fn)), ""):
+            raise SetupError(f"{same} and {spec} are the same function, so there is nothing to compare")
+    names = [spec.rpartition(":")[2] for spec in specs]
+    return [(name if names.count(name) == 1 else spec, spec, fn) for name, (spec, fn) in zip(names, found)]
+
+
+def tried(name: str, target: str, fn: Callable, labels: Labels, cases: List[Dict[str, Any]]) -> Way:
+    """The function's answer to every case. An error is an outcome of its own, with its text as the answer; ``SetupError`` when no case gets an answer."""
+    from esoi.runtime.implementation_selection.settings import varying
+    way = Way(name, target, [], [], [])
     labels.arguments(fn, cases[0]["args"])   # a parameter that no column fits is said once, not as an error of every case
     for case in cases:
         try:
             answer = labels.call(fn, case["args"])
-            answers.append(as_text(answer))
-            outcomes.append(judge(answer, case["expect"]))
+            said = (as_text(answer), judge(answer, case["expect"]), kind_of(answer))
         except Exception as error:   # whatever the person's function raises is its result for this case
-            answers.append(f"{type(error).__name__}: {error}")
-            outcomes.append(WRONG)
-    return Way(spec.rpartition(":")[2], spec, answers, outcomes)
+            said = (f"{type(error).__name__}: {error}", FAILED, "")
+        for kept, one in zip((way.answers, way.outcomes, way.kinds), said):
+            kept.append(one)
+    if way.outcomes.count(FAILED) == len(cases):
+        raise SetupError(f"{name}{'' if ':' in name else '()'} raises an error at every example, so there is nothing to compare. The first, at {cases[0]['id']}: {way.answers[0]}")
+    try:
+        why = varying(inspect.unwrap(fn))
+    except Exception:   # code that can't be read says nothing here
+        why = ""
+    return Way(name, target, way.answers, way.outcomes, way.kinds, why if why.startswith(("random numbers", "the clock")) else "")
+
+
+def brief(text: str, most: int = 60) -> str:
+    """An answer or a cell on one line of a table."""
+    text = " ".join(text.split())
+    return text if len(text) <= most else text[:most - 3] + "..."
 
 
 def table(rows: Sequence[Sequence[str]], right: Sequence[int] = ()) -> List[str]:
@@ -73,42 +111,109 @@ def table(rows: Sequence[Sequence[str]], right: Sequence[int] = ()) -> List[str]
     return ["  " + "  ".join(cell.rjust(widths[at]) if at in right else cell.ljust(widths[at]) for at, cell in enumerate(row)).rstrip() for row in rows]
 
 
-def how_sure(first: Way, second: Way, labels: Labels) -> str:
-    """How sure the lead of one of the two is, in plain words, by the exact test every comparison of ESOI uses."""
-    a, b = ([labels.worth(o) for o in way.outcomes] for way in (first, second))
-    ahead, behind = sum(x > y for x, y in zip(a, b)), sum(y > x for x, y in zip(a, b))
+def matched(way: Way, cases: List[Dict[str, Any]]) -> bool:
+    """Whether the way gave the right answer anywhere that one is expected: an empty answer to an empty cell doesn't show that its answers can be compared."""
+    return any(outcome == RIGHT and case["expect"] for outcome, case in zip(way.outcomes, cases))
+
+
+def example_of(way: Way, cases: List[Dict[str, Any]], labels: Labels) -> str:
+    """One answer of a way that never gives the expected one, beside the cell, with what each is when that differs."""
+    asked = [at for at, case in enumerate(cases) if case["expect"]]
+    at = next((at for at in asked if way.outcomes[at] == WRONG), asked[0])
+    expect, kind = cases[at]["expect"], kind_of(cases[at]["expect"])
+    unlike = way.kinds[at] and way.kinds[at] != kind
+    said = f"{way.name} answers {brief(way.answers[at]) or 'nothing'}" if way.outcomes[at] != FAILED else f"{way.name} raises {brief(way.answers[at])}"
+    return f"at {brief(cases[at]['id'])}, {labels.expected} is {brief(expect)}{f' ({kind})' if unlike else ''} and {said}{f' ({way.kinds[at]})' if unlike else ''}"
+
+
+def never_alike(way: Way, cases: List[Dict[str, Any]]) -> bool:
+    """Whether a way that is never right only writes its answers otherwise: each is of another kind than its cell, such as a number beside a word, or each has other capitals or signs than the right one."""
+    pairs = [(kind, answer, case["expect"]) for kind, answer, case in zip(way.kinds, way.answers, cases) if kind and case["expect"]]
+    return bool(pairs) and not matched(way, cases) and (all(kind != kind_of(cell) for kind, _, cell in pairs) or all(almost(answer, cell) for _, answer, cell in pairs))
+
+
+def doubts(ways: List[Way], labels: Labels, cases: List[Dict[str, Any]]) -> List[str]:
+    """What keeps the counts from meaning what they seem to: errors, answers that differ only in how they are written, a way that never gives an expected answer, answers that vary."""
+    lines = []
+    for way in ways:
+        if failed := way.outcomes.count(FAILED):
+            at = way.outcomes.index(FAILED)
+            lines.append(f"{way.name} raises an error at {failed} of {len(cases)}, which are not counted as wrong but as errors. The first, at {brief(cases[at]['id'])}: {way.answers[at]}")
+        near = [at for at, outcome in enumerate(way.outcomes) if outcome == WRONG and almost(way.answers[at], cases[at]["expect"])]
+        if near:
+            lines.append(f"{way.name} gives {amount(len(near), 'answer')} that {'is' if len(near) == 1 else 'are'} counted as wrong and only written otherwise, such as {brief(way.answers[near[0]])} for {brief(cases[near[0]]['expect'])}.")
+        if way.varies:
+            lines.append(f"{way.name} uses {way.varies}, so it may answer differently the next time.")
+    return lines
+
+
+def how_sure(first: Way, second: Way, labels: Labels, cases: List[Dict[str, Any]], chance: float, corrected: float, functions: int) -> str:
+    """How sure the lead of one of the two is, in plain words, by the exact test every comparison of ESOI uses. ``corrected`` is the chance after Holm's correction for all the functions compared."""
+    if unlike := next((way for way in (first, second) if never_alike(way, cases)), None):
+        return f"{first.name} and {second.name} can't be compared: {unlike.name} never writes an answer as {labels.expected} does. For example, {example_of(unlike, cases, labels)}."
+    if first.answers == second.answers:
+        return f"{first.name} and {second.name} give the same answer to every one of these examples, so the examples don't tell them apart."
+    ahead, behind = better(first, second, labels)
     if not ahead + behind:
-        return f"{first.name} and {second.name} do equally well on every one of these examples."
+        return f"{first.name} and {second.name} answer differently, and neither does better on any of these examples, so the examples don't say which is better."
     counts = f"{first.name} does better on {ahead}, {second.name} on {behind}."
-    chance = stats.mcnemar_exact(ahead, behind)
     often = f"Two ways that are equally good would differ at least this much in {'fewer than 1' if chance < 0.01 else f'about {round(100 * chance)}'} of 100 such tries."
-    lead = round(sum(a) - sum(b), 9)
+    lead = round(sum(map(labels.worth, first.outcomes)) - sum(map(labels.worth, second.outcomes)), 9)
     if not lead:
         return f"{counts} They come out level, so these examples don't say which is better."
     best = first if lead > 0 else second
-    if chance < stats.ALPHA and (lead > 0) == (ahead > behind):
-        return f"{counts} {often} So {best.name} is better on examples like these."
     if (lead > 0) != (ahead > behind):
         return f"{counts} {best.name} comes out ahead, but it may be chance."
-    return f"{counts} {best.name} is ahead, but it may be chance. {often}"
+    if corrected < stats.ALPHA:
+        return f"{counts} {often} So {best.name} is better on examples like these."
+    among = f" Among {functions} functions one leads this much by chance more often than that." if chance < stats.ALPHA else ""
+    return f"{counts} {best.name} is ahead, but it may be chance. {often}{among}"
+
+
+def better(first: Way, second: Way, labels: Labels) -> Tuple[int, int]:
+    """On how many cases the first does better, and on how many the second."""
+    pairs = [(labels.worth(a), labels.worth(b)) for a, b in zip(first.outcomes, second.outcomes)]
+    return sum(a > b for a, b in pairs), sum(b > a for a, b in pairs)
 
 
 def report(ways: List[Way], labels: Labels, cases: List[Dict[str, Any]]) -> List[str]:
     """What a person reads: the counts, where the ways differ, and how sure it is."""
-    without = sum(not case["expect"] for case in cases)
-    lines = [f"{amount(len(cases), 'example')} in {labels.path.name}" + (f". In {without} the {labels.expected} is empty: there, an empty answer is the right one" if without else ""), ""]
+    without, repeated = sum(not case["expect"] for case in cases), sum(case["times"] - 1 for case in cases)
+    lines = [f"{amount(len(cases), 'example')} in {labels.path.name}" + (f". In {without} the {labels.expected} is empty: there, an empty answer is the right one" if without else "")]
+    if repeated:
+        lines.append(f"{amount(repeated, 'line')} there {'repeats' if repeated == 1 else 'repeat'} an earlier one and {'is' if repeated == 1 else 'are'} left out: the same example twice shows nothing more.")
+    asked: Dict[Any, str] = {}
+    for case in cases:
+        given = tuple(case["args"][c] for c in labels.shown(list(case["args"])))
+        if asked.setdefault(given, case["expect"]) != case["expect"]:
+            lines.append(f"{brief(' | '.join(given))} is there with two right answers, {asked[given] or '(empty)'} and {case['expect'] or '(empty)'}, so no function can be right on both.")
+            break
+    comparable = any(matched(way, cases) for way in ways)
+    if not comparable:
+        whose = f"No answer of {ways[0].name}" if len(ways) == 1 else "No answer of any of these functions"
+        lines += ["", f"{whose} is the expected one, so this doesn't show how good {'it is' if len(ways) == 1 else 'they are'}. See first whether they are written as {labels.expected} is:"]
+        lines += [f"  {example_of(way, cases, labels)}" for way in ways]
     scored = labels.empty is not None
-    counts = [["", RIGHT, WRONG, EMPTY] + (["score"] if scored else [])]
-    counts += [[w.name, *(str(w.outcomes.count(o)) for o in (RIGHT, WRONG, EMPTY))] + ([f"{sum(map(labels.worth, w.outcomes)) / len(cases):.3f}"] if scored else []) for w in ways]
-    lines += table(counts, range(1, 5))
+    outcomes = [RIGHT, WRONG, EMPTY] + [FAILED] * any(FAILED in w.outcomes for w in ways)
+    counts = [["", *outcomes] + (["score"] if scored else [])]
+    counts += [[w.name, *(str(w.outcomes.count(o)) for o in outcomes)] + ([f"{sum(map(labels.worth, w.outcomes)) / len(cases):.3f}"] if scored else []) for w in ways]
+    lines += ["", *table(counts, range(1, 6))]
     if scored:
-        lines.append(f"  The score is the average: a right answer is worth 1, an empty one {labels.empty:g}, a wrong one 0.")
+        lines.append(f"  The score is the average: a right answer is worth 1, an empty one {labels.empty:g}, a wrong one or an error 0.")
+    if said := doubts(ways, labels, cases):
+        lines += ["", *said]
     differ = [at for at in range(len(cases)) if len({(w.answers[at], w.outcomes[at]) for w in ways}) > 1]
-    if len(ways) > 1 and differ:
+    if differ:
         lines += ["", f"They answer {len(differ)} of {len(cases)} differently:"]
-        lines += table([["", labels.expected, *(w.name for w in ways)]] + [[cases[at]["id"], cases[at]["expect"] or "(empty)", *(f"{w.answers[at] or '(empty)'}{', right' if w.outcomes[at] == RIGHT else ''}" for w in ways)] for at in differ])
-    for other in ways[1:]:
-        lines += ["", how_sure(ways[0], other, labels)]
+        lines += table([["", labels.expected, *(w.name for w in ways)]] + [[brief(cases[at]["id"]), brief(cases[at]["expect"]) or "(empty)", *(
+            f"{brief(w.answers[at]) or '(empty)'}{', right' if w.outcomes[at] == RIGHT else ''}" for w in ways)] for at in differ])
+    if comparable:
+        chances = [stats.mcnemar_exact(*better(ways[0], other, labels)) for other in ways[1:]]
+        for other, chance, corrected in zip(ways[1:], chances, stats.holm(chances)):
+            lines += ["", how_sure(ways[0], other, labels, cases, chance, corrected, len(ways))]
+        for way in ways:
+            if not matched(way, cases) and not never_alike(way, cases):
+                lines += ["", f"{way.name} never gives an expected answer. See whether it writes them as {labels.expected} does: {example_of(way, cases, labels)}."]
     return lines
 
 
@@ -131,21 +236,22 @@ def keep(name: str, ways: List[Way], labels: Labels, say: Callable[[str], None])
     folder = config.evaluation / component
     if folder.exists():
         raise SetupError(f"{folder.relative_to(config.root)} is there already. To run it again: esoi run --stale")
-    outside = [w.target for w in ways if not (module_of(w, config))]
+    outside = [w.target for w in ways if not place_of(w, config)]
     if outside:
         raise SetupError(f"{', '.join(outside)} is outside this project ({config.root}), so it can't be kept here")
-    if len({newsolution.slug(w.name) for w in ways}) < len(ways):
-        raise SetupError("Two of the functions have one name, so they can't be kept as two ways: rename one")
+    names = [newsolution.slug(w.name.replace(".py:", " ")) for w in ways]
+    if len(set(names)) < len(ways):
+        raise SetupError("Two of the functions would get one name here, so they can't be kept as two ways: rename one")
     options = (f", empty={labels.empty:g}" if labels.empty is not None else "") + (f", given={labels.given!r}" if labels.given else "")
     folder.mkdir(parents=True)
     score = folder / "score.py"
-    score.write_text(SCORE.format(title=newsolution.declarations.title(sid), cases=Path(os.path.relpath(labels.path.resolve(), folder.resolve())).as_posix(), expected=labels.expected, options=options,
-                                  ways="\n".join(f'register("{sid}", "{newsolution.slug(w.name)}", "{module_of(w, config)}:{w.name}")' for w in ways)), encoding="utf-8")
-    wrote = [str(score.relative_to(config.root)), *newsolution.create_kept(config, sid, score.relative_to(config.root).as_posix(), [newsolution.slug(w.name) for w in ways])]
+    score.write_text(SCORE.format(title=newsolution.declarations.title(sid), cases=json.dumps(Path(os.path.relpath(labels.path.resolve(), folder.resolve())).as_posix(), ensure_ascii=False), expected=json.dumps(labels.expected, ensure_ascii=False), options=options,
+                                  ways="\n".join(f'register("{sid}", "{name}", {json.dumps(place_of(w, config), ensure_ascii=False)})' for name, w in zip(names, ways))), encoding="utf-8")
+    wrote = [str(score.relative_to(config.root)), *newsolution.create_kept(config, sid, score.relative_to(config.root).as_posix(), names)]
     settings = config.root / "esoi.toml"
     text = settings.read_text(encoding="utf-8").rstrip("\n")
     if not config.code_paths:   # what the results measure: a change of it makes them stale
-        files = sorted({f"{module_of(w, config).replace('.', '/')}.py" for w in ways})
+        files = sorted({place_of(w, config).rpartition(":")[0] for w in ways if ".py:" in place_of(w, config)})
         text = text.replace("records.template_version", f"code_paths = [{', '.join(json.dumps(f) for f in files)}]\nrecords.template_version", 1)
     if labels.empty is not None:
         text += f"\n\n[balance.{component}]\nweights = {{ accuracy = 1 }}      # the score decides, so an empty answer counts for {labels.empty:g}"
@@ -157,24 +263,22 @@ def keep(name: str, ways: List[Way], labels: Labels, say: Callable[[str], None])
         cache.mkdir()
         (cache / ".gitignore").write_text("*\n", encoding="utf-8")
     config = config_module.load(None)
-    for way in ways:
+    for way, called in zip(ways, names):
         said: List[str] = []
-        if run_cli([component, "--impl", newsolution.slug(way.name), "--record", "--keep-going"], config, said.append) > 1:
+        if run_cli([component, "--impl", called, "--record", "--keep-going"], config, said.append) > 1:
             raise SetupError(f"{sid} is written, and {way.name} could not be measured: {said[-1] if said else 'no reason given'}")
     say(f"\nKept as {sid}, with {ways[0].name} as the one in use. Written: {', '.join(dict.fromkeys(wrote))}")
     say(f"Add examples to {labels.path.name} whenever you like, then measure all of it again and see which is ahead:\n  esoi run --stale\n  esoi leaderboard")
     return 0
 
 
-def module_of(way: Way, config) -> str:
-    """The dotted module of a way's function from the root of the project; empty when it lies outside."""
-    where = way.target.rpartition(":")[0]
-    if not where.endswith(".py"):
-        return where
-    try:
-        return ".".join(Path(where).resolve().relative_to(config.root.resolve()).with_suffix("").parts)
-    except ValueError:
-        return ""
+def place_of(way: Way, config) -> str:
+    """The file and function of a way from the root of the project, or the installed module and function; empty when the file lies outside."""
+    where, _, function = way.target.rpartition(":")
+    file = file_of(where).resolve()
+    if not file.is_file():
+        return way.target
+    return f"{file.relative_to(config.root.resolve()).as_posix()}:{function}" if file.is_relative_to(config.root.resolve()) else ""
 
 
 def run_cli(functions: List[str], cases: str, expected: str, given: str = "", empty: Optional[float] = None, name: str = "", say: Callable[[str], None] = print) -> int:
@@ -183,10 +287,8 @@ def run_cli(functions: List[str], cases: str, expected: str, given: str = "", em
     if empty is not None and not 0 <= empty < 1:
         raise SetupError(f"--empty is what an empty answer is worth between a wrong one (0) and a right one (1), not {empty:g}")
     labels = Labels(Path(cases), expected, tuple(c.strip() for c in given.split(",") if c.strip()), empty)
-    if not labels.path.is_file():
-        raise SetupError(f"There is no file {cases} here")
     held = labels.cases()
-    ways = [tried(spec, labels, held) for spec in functions]
+    ways = [tried(*one, labels, held) for one in chosen(functions)]
     say("\n".join(report(ways, labels, held)))
     if name:
         return keep(name, ways, labels, say)

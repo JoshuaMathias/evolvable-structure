@@ -183,9 +183,37 @@ def said_and_unread(config, loaded, sid: str) -> Optional[Dict[str, Any]]:
     return left_open.act(one, ways, noted_standing.words_of((noted_standing.metrics_of(loaded, sid) or [{}])[0]), takes=noted_standing.takes_now(config, loaded, sid)) if one else None
 
 
+#: What only writes more down. A day that somebody set speaks in its place, before it has come and once it has.
+PLANNING = ("specify-first-type", "specify-next-type", "specify-field", "specify-solution-field", "add-problem", "form-metric", "gather-options")
+
+
+def undecided_until_act(config, loaded, rows: Sequence[Dict[str, str]]) -> Optional[Dict[str, Any]]:
+    """The nearest day to come that somebody set for a solution without choosing a way yet, with the ways there are."""
+    from esoi.optimization.leaderboard import noted_by_hand, way_in_use
+    found = [(day, r["solution_id"], r) for r in rows if (day := noted_by_hand.day_to_look(config, r.get("solution_id", ""))) and day > datetime.date.today()]
+    if not found:
+        return None
+    day, sid, row = min(found, key=lambda one: one[:2])
+    title = way_in_use.way_in_use(config, loaded, sid).title
+    ways = "; ".join(one.rstrip(".") for one in title.values())
+    question = f"Nothing until {day}, the day to look at this again: {(row.get('name') or sid).strip().rstrip('.')}. " + (f"No way is chosen yet of: {ways}. " if ways else "") + "On that day `esoi next` begins with it; nothing reaches you by itself, so set an alarm on your phone." + (
+        " To choose a way before:" if ways else " To write down a way to do it before:")
+    command = way_in_use.choose_command(sid, "NAME") if ways else f'esoi new implementation {sid} "YOUR ANSWER" --apply'
+    return {"kind": "add-alternative", "solution": sid, "question": question, "command": command, "after": "", "until": day.isoformat(), "look_on": day.isoformat(), "holder": {"type": "", "name": ""}, "text": f"{question} `{command}`"}
+
+
+def day_before_planning(config, loaded, result: Dict[str, Any], rows: Sequence[Dict[str, str]]) -> bool:
+    """Put a day to come in the place of a question that only writes more down. True where such a question is left, so that it waits for a day that has come."""
+    if (result.get("act") or {}).get("kind") not in PLANNING:
+        return False
+    if waits := undecided_until_act(config, loaded, rows):
+        result["act"] = waits
+    return not waits
+
+
 def nothing_until_act(config, loaded, rows: Sequence[Dict[str, str]]) -> Optional[Dict[str, Any]]:
     """Once somebody has decided and set a day that is still to come: to go and do it until then. The nearest day of ``rows`` speaks; everything else that is open waits for ``--all``."""
-    from esoi.optimization.leaderboard import left_open, noted_by_hand, noted_standing
+    from esoi.optimization.leaderboard import left_open, noted_by_hand, noted_standing, ways_side_by_side
     today, found = datetime.date.today(), []
     for row in rows:
         sid, use = row.get("solution_id", ""), noted_standing.selected_name(loaded, row.get("solution_id", ""))
@@ -195,12 +223,14 @@ def nothing_until_act(config, loaded, rows: Sequence[Dict[str, str]]) -> Optiona
     if not found:
         return None
     day, sid, use = min(found)
-    title = next((i.get("name") or use for i in loaded.implementations if i.get("implementation_id") == f"{sid}:{use}"), use).strip().rstrip(".")
-    question = f"Nothing until {day}: go and do it, this way: {title}. On that day `esoi next` begins with it; nothing reaches you by itself, so set an alarm on your phone."
+    using = ways_side_by_side.in_use(loaded, sid)
+    title = {way: next((i.get("name") or way for i in loaded.implementations if i.get("implementation_id") == f"{sid}:{way}"), way).strip().rstrip(".") for way in using}
+    use = min(using, key=lambda way: sum(t.impl == way for t in noted_by_hand.tries(config, sid)))
+    question = f"Nothing until {day}: go and do it, {'these ways, side by side' if len(using) > 1 else 'this way'}: {'; '.join(title.values())}. On that day `esoi next` begins with it; nothing reaches you by itself, so set an alarm on your phone."
     takes = noted_standing.takes_now(config, loaded, sid)
-    command = f'esoi attest {sid} {use} --result {"NUMBER" if takes == noted_by_hand.NUMBER else "pass"} --reason "WHAT HAPPENED"'
-    return {"kind": "add-alternative", "solution": sid, "question": question, "command": command, "after": "", "until": day.isoformat(), "look_on": day.isoformat(), "takes": takes, "ways": {use: title},
-            "undirected": "" if left_open.direction_open(config, sid) else noted_standing.undirected(config, sid, loaded, noted_standing.comparison(config, sid, loaded)), "left_today": left_open.left_today(config, sid, [use]), "holder": {"type": "", "name": ""}, "text": f"{question} To note how it went: `{command}`"}
+    command = f'esoi attest {sid} {use} --result {noted_standing.result_blank(config, loaded, sid, takes)} --reason "WHAT HAPPENED"'
+    return {"kind": "add-alternative", "solution": sid, "question": question, "command": command, "after": "", "until": day.isoformat(), "look_on": day.isoformat(), "takes": takes, "ways": title,
+            "undirected": "" if left_open.direction_open(config, sid) else noted_standing.undirected(config, sid, loaded, noted_standing.comparison(config, sid, loaded)), "left_today": left_open.left_today(config, sid, using), "holder": {"type": "", "name": ""}, "text": f"{question} To note how it went: `{command}`"}
 
 
 def go_and_try_act(config, loaded, row: Dict[str, str]) -> Optional[Dict[str, Any]]:
@@ -238,7 +268,9 @@ def go_and_try_act(config, loaded, row: Dict[str, str]) -> Optional[Dict[str, An
     before = how_many_tries.before_you_start() if not any(noted.values()) and not once and len(left) > 1 and chosen not in noted else ""
     takes = noted_standing.takes_now(config, loaded, sid, found)
     choose = way_in_use.choose_command(sid, found.ahead if found and once and found.ahead else "NAME")
-    side_by_side, note_it = f"esoi select --promote {sid}", 'esoi attest {} {} --result ' + ("NUMBER" if takes == noted_by_hand.NUMBER else "pass") + ' --reason "WHAT HAPPENED"'
+    side_by_side, note_it = f"esoi select --promote {sid}", 'esoi attest {} {} --result ' + noted_standing.result_blank(config, loaded, sid, takes) + ' --reason "WHAT HAPPENED"'
+    if chosen in noted and now.beside:
+        return side_by_side_act(row, now, noted, found, look if kind == "date" else "", never, note_it, takes, left_open.left_today(config, sid, ways), "" if left_open.direction_open(config, sid) else noted_standing.undirected(config, sid, loaded, found))
     if chosen in noted and once and noted[chosen]:      # done, noted and chosen: nothing of it is left to do
         return None
     if chosen in noted:
@@ -271,6 +303,19 @@ def go_and_try_act(config, loaded, row: Dict[str, str]) -> Optional[Dict[str, An
     return {"kind": "add-alternative", "solution": sid, **({"screen": shown} if shown else {}), "question": question, "command": command, "after": after, "look_on": look, "takes": takes, "tries": noted, "ways": {way: title.get(way, way) for way in ways if way in left or way == chosen}, "undirected": "" if left_open.direction_open(config, sid) else noted_standing.undirected(config, sid, loaded, found), "left_today": left_open.left_today(config, sid, ways), "holder": {"type": "", "name": ""}, "text": f"{question} `{command}`"}
 
 
+def side_by_side_act(row: Dict[str, str], now: Any, noted: Dict[str, int], found: Any, look: str, never: str, note_it: str, takes: str, left_today: bool, undirected: str) -> Dict[str, Any]:
+    """For ways that somebody does at the same time: to go on with them, and once each has a result, whether each was worth it. Nobody is asked to choose one."""
+    sid, using = now.solution_id, [now.use, *now.beside]
+    title = {way: now.named(way) for way in using}
+    from esoi.optimization.leaderboard import noted_for_a_person
+    worth = [noted_for_a_person.with_names(line.strip().removeprefix(f"{sid}: "), title) for line in (found.worth if found else [])[:1]]
+    guard = f" Must not happen: {never.rstrip('.')}." if never else ""
+    question = " ".join([*(f"{said}." for said in worth), f"Go on with {'both' if len(using) == 2 else 'all of them'}, side by side: {'; '.join(title.values())}. Then note how each went.{guard}" + (f" Look again on {look}." if look > datetime.date.today().isoformat() else "")])
+    command = note_it.format(sid, min(using, key=lambda way: noted.get(way, 0)))
+    return {"kind": "add-alternative", "solution": sid, "question": question, "command": command, "after": f"`esoi select --promote {sid}` shows how each stands", "look_on": look, "takes": takes, "tries": noted, "ways": title,
+            "undirected": undirected, "left_today": left_today, "holder": {"type": "", "name": ""}, "text": f"{question} `{command}`"}
+
+
 def alternative_act(config, loaded, row: Dict[str, str]) -> Optional[Dict[str, Any]]:
     """For a solution that is carried out by people and not by code: a way to do it, until there are two to compare, then a first try of each, noted by hand."""
     from esoi.optimization.leaderboard import left_open, noted_by_hand, noted_standing
@@ -291,7 +336,7 @@ def alternative_act(config, loaded, row: Dict[str, str]) -> Optional[Dict[str, A
         both = len(untried) > 1
         name = "THE-WAY-YOU-TRIED" if both else untried[0]["implementation_id"].split(":", 1)[-1]
         question = (f"Try each way once: {'; '.join(names)}. Which comes first is your choice, not advice." if both else f"Try this way once too: {names[0]}.") + (" What was the number?" if (takes := noted_standing.takes_now(config, loaded, sid)) == noted_by_hand.NUMBER else " How did it go? (Write fail in place of pass when it did not go well.)")
-        command = f'esoi attest {sid} {name} --result {"NUMBER" if takes == noted_by_hand.NUMBER else "pass"} --reason "WHAT HAPPENED"'
+        command = f'esoi attest {sid} {name} --result {noted_standing.result_blank(config, loaded, sid, takes)} --reason "WHAT HAPPENED"'
         after = "a try of the other way" if both else "the details, which can wait"
         return {"kind": "add-alternative", "solution": sid, "question": question, "command": command, "after": after, "takes": takes, "ways": {w["implementation_id"].split(":", 1)[-1]: name for w, name in zip(untried, names)}, "undirected": noted_standing.undirected(config, sid, loaded, noted_standing.comparison(config, sid, loaded)),
                 "left_today": left_open.left_today(config, sid, [name]), "holder": {"type": "", "name": ""}, "text": f"{question} Note it with `{command}`. After that: {after}."}
@@ -318,7 +363,7 @@ def by_people_act(config, loaded, row: Dict[str, str]) -> Optional[Dict[str, Any
     never, question = noted_by_hand.answers(config, sid).get("never", ""), f"Nothing more to write: go and do it: {name}. Then note how it went."
     question += f" Must not happen: {never.rstrip('.')}." if never else ""
     takes = noted_standing.takes_now(config, loaded, sid)
-    command = f'esoi attest {sid} {way} --result {"NUMBER" if takes == noted_by_hand.NUMBER else "pass"} --reason "WHAT HAPPENED"'
+    command = f'esoi attest {sid} {way} --result {noted_standing.result_blank(config, loaded, sid, takes)} --reason "WHAT HAPPENED"'
     return {"kind": "add-alternative", "solution": sid, "question": question, "command": command, "after": "", "takes": takes, "ways": {way: name}, "undirected": noted_standing.undirected(config, sid, loaded, noted_standing.comparison(config, sid, loaded)),
             "left_today": left_open.left_today(config, sid, [way]), "holder": {"type": "", "name": ""}, "text": f"{question} `{command}`"}
 

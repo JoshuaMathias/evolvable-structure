@@ -173,7 +173,7 @@ def test_an_archived_implementation_is_out_of_the_cascade_the_tiers_and_selected
     from esoi.structure.structure_check import check
     set_cascade(cfg, "whole [sample=full | real=no]")
     set_results(cfg, {"shout": 1})
-    assert any(line.startswith("S33") and "shout" in line for line in check.check(cfg))
+    assert any(line.startswith("S33") and "shout" in line for line in [*check.check(cfg), *check.check_all(cfg)[1]])
     before = archived.considered(cfg, SOLUTION)
     archive(cfg, "shout")
     assert archived.considered(cfg, SOLUTION) == before - 1
@@ -189,7 +189,7 @@ def test_a_baseline_stays_under_consideration_but_is_never_proposed_as_selected(
     from esoi.structure.structure_check import check
     set_cascade(cfg, "whole [sample=full | real=no]")
     set_results(cfg, {"shout": 1, "live": 0})        # shout beats live
-    assert any(line.startswith("S33") and "shout" in line for line in check.check(cfg))   # shout should replace the selected live
+    assert any(line.startswith("S33") and "shout" in line for line in [*check.check(cfg), *check.check_all(cfg)[1]])   # shout should replace the selected live
     before = archived.considered(cfg, SOLUTION)
     edit_implementation(cfg, "shout", baseline="2026-12-14 kept only to measure against")
     assert archived.considered(cfg, SOLUTION) == before            # a baseline is still under consideration (not archived)

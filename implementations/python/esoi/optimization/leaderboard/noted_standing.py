@@ -19,7 +19,7 @@ from itertools import combinations
 from typing import Any, Callable, Dict, List, Optional, Set, Tuple
 
 from esoi.terminal_text import amount
-from esoi.optimization.leaderboard import asked_before_a_number, cascade_stages, closed_answers
+from esoi.optimization.leaderboard import asked_before_a_number, cascade_stages, closed_answers, ways_side_by_side
 from esoi.optimization.leaderboard.noted_by_hand import (changed_way, NUMBER, ONLY_THERE, SHARE, Row, Try, answers, bare, component_of, changed_since, figure, percent, plain, read_result,
                                                          said_otherwise, says_how_it_went, stands_for, tries, visions_of, was_said, words_of)
 from esoi.optimization.leaderboard.stats import highest_share
@@ -338,6 +338,12 @@ def takes_now(config: Any, loaded: Any, solution_id: str, found: Optional["Compa
     return NUMBER if any(s.limit is not None for s in stages) else SHARE if any(s.min_pass_rate is not None for s in stages) else ""
 
 
+def result_blank(config: Any, loaded: Any, solution_id: str, takes: Optional[str] = None) -> str:
+    """What stands for the result in a command to copy: ``pass`` only where results are said that way. Where nothing says yet what a result is, a word that has to be replaced, so that nobody saves a pass and loses the number."""
+    takes = takes_now(config, loaded, solution_id) if takes is None else takes
+    return NUMBER.upper() if takes == NUMBER else "pass" if takes else "RESULT"
+
+
 def settled(words: str, found: List[Try], floor: bool = False) -> List[Try]:
     """The tries with each bare number read as what it is: a share beside results that are written as shares or under a floor, and a plain number everywhere else, once a metric is named or its direction is said."""
     share = floor or any(t.result.kind == SHARE and not bare(t.said) for t in found)
@@ -383,6 +389,7 @@ class Comparison:
     there: Dict[str, List[Try]] = field(default_factory=dict)   # lines crossed that rule an alternative out only where it happened
     never: str = ""                # what must not happen to anyone, as a person answered it
     retired: Set[str] = field(default_factory=set)   # shown with what was noted, and no choice any more
+    using: Tuple[str, ...] = ()    # the ways that are done side by side, where there are several
 
     @property
     def main(self) -> Standing:
@@ -400,11 +407,18 @@ class Comparison:
     def ahead(self) -> str:
         return self.verdict.ahead
 
+    @property
+    def worth(self) -> List[str]:
+        """Where several ways are done side by side: whether each was worth it, which comes before their order."""
+        said, command = ways_side_by_side.worth_it(self, self.using) if self.using else ("", "")
+        return ([f"{self.solution_id}: {said}"] if said else []) + ([f"  {command}"] if command else [])
+
     def lines(self, selected: str = "", reasons: bool = False) -> List[str]:
         """The comparison as lines to print, a crossed line first; with ``reasons`` each result with what was said about it."""
         out = [f"{self.solution_id}: {impl} crossed a line: " + "; ".join(harm_in_words(t) + (f", raised by {t.by}" if t.by else "") for t in found) for impl, found in sorted({**self.there, **self.crossed}.items())]
         out += [f"{self.solution_id}: {t.impl}: “{(t.happened or t.crossed).removesuffix(ONLY_THERE)}” ({t.date}): {t.taken_back}" for one in self.standings for found in [*one.held.values(), one.aside] for t in found if t.taken_back]
         out += [self.unknown_prevention] if self.unknown_prevention else []
+        out += self.worth
         out += [f"must not happen: {self.never}"] if self.never else []
         out += [line for one in self.standings if (line := one.every_way_loses())]
         for one in self.standings:
@@ -442,8 +456,9 @@ class Comparison:
         width = max((len(i) for i in one.held), default=0)
         turn = -1 if one.direction == "lower" else 1
         for impl in sorted(one.held, key=lambda i: (i in self.crossed, -turn * average([v for t in one.held[i] for v in t.values]), i)):
+            mark = selected and impl in (selected, *self.using)
             marks = (["crossed a line"] if impl in self.crossed else []) + (["below a floor"] if impl in self.short else []) + (["retired"] if impl in self.retired else [])
-            out.append(f"  {'*' if impl == selected else ' '} {impl:<{width}}  {in_words(one.held[impl], one.unit, one.direction)}" + (f"  [{', '.join(marks)}]" if marks else ""))
+            out.append(f"  {'*' if mark else ' '} {impl:<{width}}  {in_words(one.held[impl], one.unit, one.direction)}" + (f"  [{', '.join(marks)}]" if marks else ""))
             if reasons:
                 out += [f"      {told(t)}" for t in one.held[impl][-SHOWN:]]
                 out += [f"      and {len(one.held[impl]) - SHOWN} earlier"] if len(one.held[impl]) > SHOWN else []
@@ -497,7 +512,9 @@ def in_words(found: List[Try], unit: str = "", direction: str = "") -> str:
     if (amounts := [t for t in found if t.result.kind == NUMBER]) and (shares := [t for t in found if t.result.kind == SHARE]):      # 52 and 50%: an average of the two would be of nothing
         return f"not averaged, because {', '.join(t.said for t in shares)} {'are shares' if len(shares) > 1 else 'is a share'} and {', '.join(t.said for t in amounts)} {'are amounts' if len(amounts) > 1 else 'is an amount'} ({count})"
     mean = figure(average(values), unit) if any(t.result.kind == NUMBER for t in found) else percent(average(values))
-    return f"{mean}" + (" on average" if len(found) > 1 else "") + f" ({count}: {said})" + asked_before_a_number.pooled(found)
+    in_time = sorted(found, key=lambda t: t.date)
+    ends = f"; the first was {in_time[0].said} on {in_time[0].date}, the latest {in_time[-1].said} on {in_time[-1].date}" if len(found) > 1 else ""      # an average hides practice and a change, so both ends stand beside it
+    return f"{mean}" + (" on average" if len(found) > 1 else "") + f" ({count}: {said})" + ends + asked_before_a_number.pooled(found)
 
 
 def person_reasons(standings: List[Standing], crossed: Dict[str, List[Try]], short: Dict[str, List[str]], verdict: Verdict) -> List[str]:
@@ -573,25 +590,29 @@ def comparison(config: Any, solution_id: str, loaded: Any = None) -> Optional[Co
 
     def gate(held: Dict[str, List[Try]]) -> asked_before_a_number.Gate:
         return asked_before_a_number.gate(config, solution_id, held, never)
+    using = tuple(both) if len(both := ways_side_by_side.in_use(loaded, solution_id)) > 1 else ()
     left = {impl: found for impl, found in allowed(main).items() if impl not in short}
     if main.problem:
         verdict = Verdict("", False, f"not ranked: {main.problem}")
     elif main.held and not left:
         verdict = Verdict("", False, ("no alternative with a result is left to choose, and not tried yet: " + ", ".join(untried) + ". " if untried else "no alternative is left to choose: ") + "; ".join([f"{i} was retired" for i in sorted(retired) if i in main.held] + [f"{i} crossed a line" for i in sorted(crossed) if i in main.held] + [f"{i} {short[i][0]}" for i in sorted(short) if i not in crossed]))
-    elif left and main.direction and closed_answers.pace(said.get("often", "")) == closed_answers.ONCE and all(len(found) == 1 and not found[0].each for found in main.held.values()) and len(left) + len(untried) > 1:
+    elif not using and left and main.direction and closed_answers.pace(said.get("often", "")) == closed_answers.ONCE and all(len(found) == 1 and not found[0].each for found in main.held.values()) and len(left) + len(untried) > 1:
         verdict = by_their_sign(left, untried, main.direction, main.words)
-    elif len(left) == 1 and len(main.held) > 1:
+    elif not using and len(left) == 1 and len(main.held) > 1:
         verdict = Verdict(next(iter(left)), False, f"{next(iter(left))} is the only one left to choose, so there is nothing to compare it with" if not untried else
                           f"{next(iter(left))} is the only one left that has a result. Not tried yet: {', '.join(untried)}")
+    elif using:
+        order = compare(left, main.direction, alpha)
+        verdict = Verdict("", False, f"{order.ahead} brought more, and chance alone would rarely give such a gap" if order.sure else "their order may be chance. That matters only if one of them has to go")
     else:
         verdict = compare(left, main.direction, alpha, gate)
     for one in standings:
         one.verdict = verdict if one is main else Verdict("", False, f"not ranked: {one.problem}") if one.problem else compare(
-            allowed(one), one.direction, alpha, gate)
+            allowed(one), one.direction, alpha, *([] if using else [gate]))
     reasons = person_reasons(standings, crossed, short, verdict)
     reasons[len(crossed):len(crossed)] = [f"{impl} is ruled out at {', '.join(sorted({t.condition for t in found}))} ({'; '.join(t.crossed.removesuffix(ONLY_THERE) for t in found)}), so it can't be the one way for every place"
                                           for impl, found in sorted(there.items()) if impl not in crossed]
-    return Comparison(solution_id, standings, crossed, short, verdict, reasons, there, never, retired)
+    return Comparison(solution_id, standings, crossed, short, verdict, reasons, there, never, retired, using)
 
 
 @dataclass(frozen=True)
@@ -602,10 +623,11 @@ class Harm:
     what: str
     owners: str
     name: str = ""      # what a person called the way
+    using: Tuple[str, ...] = ()      # the ways done side by side, where there are several
 
     @property
     def text(self) -> str:
-        return (f"{self.impl}, the way in use for {self.solution_id}, crossed a line: {self.what}. Stop it, keep it or change it? "
+        return (f"{self.impl}, {'one of the ways' if self.using else 'the way'} in use for {self.solution_id}, crossed a line: {self.what}. Stop it, keep it or change it? "
                 f"{self.owners or 'Whoever answers for it'} decides, before it is used again.")
 
     def command(self, implementation: str, why: str) -> str:
@@ -617,7 +639,7 @@ class Harm:
 
     @property
     def stop(self) -> str:
-        return self.command("ANOTHER_WAY", "WHAT HAPPENED")
+        return ways_side_by_side.stop_command(self.solution_id, self.impl, self.using).replace("WHY\"", "WHAT HAPPENED\"") if self.using else self.command("ANOTHER_WAY", "WHAT HAPPENED")
 
     @property
     def changed(self) -> str:
@@ -633,7 +655,7 @@ def crossed_since(config: Any, loaded: Any, solution_id: str, impl: str) -> List
     """What crossed a line while ``impl`` was used, except what the recorded choice of it already names."""
     row = next((r for r in loaded.every_solution() if r.get("solution_id") == solution_id), {})
     said = (row.get("selected_by") or "").rpartition(KNOWING)[2] if KNOWING in (row.get("selected_by") or "") else ""
-    answered = said if selected_name(loaded, solution_id) == impl and TAKEN_BACK not in said else ""
+    answered = said if selected_name(loaded, solution_id) == impl and TAKEN_BACK not in said else str((ways_side_by_side.beside(loaded, solution_id).get(impl) or {}).get("reason") or "").rpartition(KNOWING)[2]
     found = comparison(config, solution_id, loaded)
     harms = [t for t in (found.crossed.get(impl, []) + found.there.get(impl, []) if found else [])]
     return [harm_in_words(t) for t in harms if harm_in_words(t) not in answered and f"{t.crossed} ({t.date})" not in answered]
@@ -649,10 +671,11 @@ def harms_in_use(config: Any, loaded: Any = None) -> List[Harm]:
     loaded = loaded or registry.load(config)
     out = []
     for sid in dict.fromkeys(r.get("solution_id", "") for r in loaded.every_solution()):
-        impl = selected_name(loaded, sid)
-        if impl and (what := crossed_since(config, loaded, sid, impl)):
-            name = next((i.get("name") or impl for i in loaded.implementations if i.get("implementation_id") == f"{sid}:{impl}"), impl)
-            out.append(Harm(sid, impl, "; ".join(what), ", ".join(owners_for(config, sid)[1]), name))
+        using = ways_side_by_side.in_use(loaded, sid)
+        for impl in using:
+            if what := crossed_since(config, loaded, sid, impl):
+                name = next((i.get("name") or impl for i in loaded.implementations if i.get("implementation_id") == f"{sid}:{impl}"), impl)
+                out.append(Harm(sid, impl, "; ".join(what), ", ".join(owners_for(config, sid)[1]), name, tuple(using) if len(using) > 1 else ()))
     return out
 
 

@@ -9,7 +9,7 @@ from esoi.structure.intent_registry.interface import digest, for_component
 from esoi.optimization.leaderboard.case_identity import cases_digest
 from esoi.optimization.leaderboard.noted_by_hand import is_noted
 from esoi.optimization.leaderboard.results_log import is_partial, per_case_rows
-from esoi.optimization.when_metrics_are_run.know_what_a_result_measures import builds_on
+from esoi.optimization.when_metrics_are_run.know_what_a_result_measures import builds_on, what_it_read
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.code_changed import code_changed_reason
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.code_provenance import external_code_paths, parse_code_shas
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.code_fingerprint import COLUMN, stored_tree, tree_now
@@ -60,14 +60,17 @@ def other_cases_reason(config: Config, component: str, row: Dict[str, str]) -> s
     now = cases_digest(component, config.evaluation)
     if row.get("cases_sha", "") == now:
         return ""
-    return f"its latest row was recorded on other cases (cases_sha {row.get('cases_sha') or 'blank'}, now {now})"
+    return f"its latest row was recorded on other cases (cases_sha {row.get('cases_sha') or 'blank'}, now {now or 'none: the file is not there'})"
 
 
 def code_reason(config: Config, component: str, row: Dict[str, str]) -> str:
     """Why a row no longer counts when it was run on uncommitted code or the measured code has changed since its commit."""
     if row["git_sha"].startswith("unversioned:"):   # not under git: the digest recorded is compared with the digest of the code now
         from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.code_provenance import unversioned_digest
-        return "" if row["git_sha"][len("unversioned:"):] == unversioned_digest(config) else "the measured code changed since the run (this folder is not under git, so the run's digest is compared)"
+        if row["git_sha"][len("unversioned:"):] != unversioned_digest(config):
+            return "the measured code changed since the run (this folder is not under git, so the run's digest is compared)"
+        read = what_it_read.changed(config, component, row.get("impl", ""), row["git_sha"])
+        return f"a file its cases read changed since the run ({read[0]})" if read else ""
     if row["git_sha"].endswith("-dirty"):
         return "its latest row was recorded on uncommitted code"
     return code_changed_reason(config, component, row)

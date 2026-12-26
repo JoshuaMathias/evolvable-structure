@@ -166,7 +166,13 @@ def test_results_rules_s10_s16_s20(cfg):
         if r["impl"] == "shout":
             r["passed"] = "2"
     tables.write_csv(results, cols, rows)
-    assert any(line.startswith("S10 greet-a-person") and "shout is ahead of" in line for line in check.check(cfg))
+    problems, advice = check.check_all(cfg)[:2]
+    assert not any(line.startswith("S10") for line in problems)      # 2 of 2 against 1 of 2 may be chance, so it is advice
+    assert any(line.startswith("S10 greet-a-person") and "shout is ahead of the selected live, but it may be chance" in line for line in advice)
+    for r in rows:
+        r["cases"], r["passed"] = "40", {"live": "20", "shout": "40"}.get(r["impl"], r["passed"])
+    tables.write_csv(results, cols, rows)
+    assert any(line.startswith("S10 greet-a-person") and "shout beats the selected live" in line for line in check.check(cfg))
     for r in rows:
         r["cases_sha"] = ""
     tables.write_csv(results, cols, rows)

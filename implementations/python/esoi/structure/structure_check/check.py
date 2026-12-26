@@ -351,9 +351,10 @@ def run_cli(config: Config, strict: bool, write: bool, say: Callable[[str], None
             say(f"  {text}")
     if not config.has_code and not rules:   # people carry this out, not a program: plain words, and the rest only when asked for
         from esoi.structure.intent_registry.lifecycle import lifecycle
+        left = plain_findings.once(waiting) if findings else plain_findings.that_matter(waiting)
         for line in plain_findings.report(bad, waiting, pages, advisory, findings, to_write.next_words(config) if waiting else [], lifecycle.overridden(config)):
             say(line)
-        say(f"Structure check: {'FAIL, ' + amount(len(bad), 'problem') if bad else 'ok'}" + (f", {len(plain_findings.once(waiting))} still to write" if waiting else "") + (f", {amount(len(harms), 'harm')} from a way in use to decide on" if harms else ""))
+        say(f"Structure check: {'FAIL, ' + amount(len(bad), 'problem') if bad else 'ok'}" + (f", {len(left)} still to write" if left else "") + (f", {amount(len(harms), 'harm')} from a way in use to decide on" if harms else ""))
         return 1 if bad else 0
     for line in bad:
         say(line)

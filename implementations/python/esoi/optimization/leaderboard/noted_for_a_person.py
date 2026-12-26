@@ -56,6 +56,10 @@ def rows(found: noted_standing.Comparison, title: Dict[str, str], reasons: bool)
 def next_question(found: noted_standing.Comparison, title: Dict[str, str]) -> List[Piece]:
     """How sure it is, in a sentence, and what is asked where something has to be known first."""
     verdict = found.verdict
+    if found.using:
+        worth = [with_names(line.strip().removeprefix(f"{found.solution_id}: "), title) if n == 0 else line.strip() for n, line in enumerate(found.worth)]
+        return [Piece("title", f"{said}.") if n == 0 else Piece("command", said, indent=2) for n, said in enumerate(worth)] + [Piece("row", with_names(line.strip(), title)) for line in found.unchecked] + (
+            [Piece("row", with_names(verdict.text, title).rstrip(".") + ".")] if len(found.main.held) > 1 else [])
     if verdict.asks:
         return [Piece("title", with_names(f"{verdict.ahead} is ahead so far. How sure that is depends on something only you know. To be asked:", title)), Piece("command", "esoi next", indent=2)]
     if len(found.main.held) < 2 and not verdict.once and not found.crossed:

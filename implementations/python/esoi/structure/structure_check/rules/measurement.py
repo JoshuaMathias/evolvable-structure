@@ -34,7 +34,7 @@ NUMBER_IN_PROSE = re.compile(
 
 SUMMARIES = {
     "S10": "A measured solution's selected implementation has a recorded row and no rival beats it on the metric, or a "
-           "waiver names the pending decision.",
+           "waiver names the pending decision. A lead that may be chance is advice, never an error.",
     "S12": "Every evaluation implementation drives live package code or declares itself an alternative "
            "(ALTERNATIVE = True, or a docstring opening ALTERNATIVE, ABLATION or VALIDITY); a "
            "selected or measured implementation must be live, or waived.",
@@ -193,6 +193,9 @@ def check_selection(ctx: Context) -> List[str]:
     return bad
 
 
+SETTLE = "More cases would settle it; `esoi select --promote` adopts it as it is"
+
+
 def rival_problems(ctx: Context, r: Dict[str, str], per_case, chosen) -> List[str]:
     """S10 for one measured solution: its selected implementation has a row, and no rival beats it on the metric."""
     config = ctx.config
@@ -211,7 +214,10 @@ def rival_problems(ctx: Context, r: Dict[str, str], per_case, chosen) -> List[st
         if beaten and declared_choice.cannot_tell(config, comp, declared.compared.get(sel), declared.compared.get(declared.winner)):
             return []   # nobody can tell here whether these numbers are of this code; S20 says so
         if beaten and not ctx.waived("S10", f"{r['solution_id']}:{declared.winner}"):
-            return [f"S10 {r['solution_id']}: {declared.winner} is to replace the selected {sel} under the metric's cascade ({declared.why}); "
+            if declared_choice.unsure(declared, sel, chosen.get(comp)):
+                ctx.advisory.append(f"S10 {r['solution_id']}: {declared_choice.replacement_words(declared, sel, chosen.get(comp))} ({declared.why}). {SETTLE}")
+                return []
+            return [f"S10 {r['solution_id']}: {declared_choice.replacement_words(declared, sel, chosen.get(comp))} under the metric's cascade ({declared.why}); "
                     "adopt the winner or add a waiver naming the pending decision"]
         return []
     pick_history, pick_policy = selection_view(pooled, per_case, chosen.get(comp) or switching_policy.Policy())
@@ -221,7 +227,10 @@ def rival_problems(ctx: Context, r: Dict[str, str], per_case, chosen) -> List[st
              if d.outcome == "rival" and d.switch and not declared_choice.cannot_tell(config, comp, pick_history[sel][-1], d.other)]
     better = [d.rival for d in ahead]
     if better and not ctx.waived("S10", f"{r['solution_id']}:{','.join(sorted(better))}"):
-        return [f"S10 {r['solution_id']}: {'; '.join(rival_decisions.standing_words(d, sel) for d in ahead)} in the results log; "
+        if not (sure := [d for d in ahead if not d.unsure]):
+            ctx.advisory.append(f"S10 {r['solution_id']}: {'; '.join(rival_decisions.standing_words(d, sel) for d in ahead)}. {SETTLE}")
+            return []
+        return [f"S10 {r['solution_id']}: {'; '.join(rival_decisions.standing_words(d, sel) for d in sure)} in the results log; "
                 "adopt the winner or add a waiver naming the pending decision"]
     return []
 

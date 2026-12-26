@@ -23,8 +23,8 @@ def unnamed_act(said: str, base: Dict[str, Any]) -> Optional[Dict[str, Any]]:
                     "and what they gave up for it. Then try the smallest piece of it for a day. When a sentence about what you want comes by itself, come back with it.")
     elif TOO_MUCH.search(words):
         route, command = "too-much", 'esoi next --prompt "THE ONE THAT COMES FIRST"'
-        question = ("That is a lot at once, so choose what comes first before you name anything. Say in one sentence what it is all for, write everything down one line each, cross out what does little for it, and begin with the "
-                    f"one that most of the others wait on. The page Choose what comes first goes through it, with examples: {PAGE}")
+        question = ("That is a lot at once, so choose what comes first before you name anything. Say in one sentence what it is all for, write everything down one line each, cross out what does little for it, and begin with "
+                    f"what could be lost for good, then the one that most of the others wait on. The page Choose what comes first goes through it, with examples: {PAGE}")
     else:
         return None
     return {"kind": "entry-routed", "route": route, **base, "question": question, "command": command, "holder": {"type": "", "name": ""}, "text": f"{question} `{command}`"}

@@ -112,7 +112,7 @@ def what_is_missing(config: Config, name: str, components: List[str]) -> str:
         lacks = [f"{folder}/score.py (how a case is scored)"] + ([] if held else [f"{folder}/cases.json (the cases)"])
         return f"{component} can't run yet: missing {' and '.join(lacks)}" + (f". `esoi new metric {solution} \"WHAT IT MEASURES\" --apply` writes what is missing" if solution and is_coded(config, solution) else "")
     if solution and not is_coded(config, solution):
-        return (f"no code is declared for {solution}, so there is nothing to run. If people carry it out, note how each try went: `esoi attest {solution} ALTERNATIVE --result pass`"
+        return (f"no code is declared for {solution}, so there is nothing to run. If people carry it out, note how each try went: `esoi attest {solution} ALTERNATIVE --result RESULT`"
                 + (f". If it is code, `esoi new solution {solution} --apply` writes where it goes, with cases" if config.package_dir else ""))
     if solution:
         return f"{solution} has no cases to run yet: `esoi new metric {solution} \"WHAT IT MEASURES\" --apply` writes the first one and its scorer"

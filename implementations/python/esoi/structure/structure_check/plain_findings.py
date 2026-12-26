@@ -17,6 +17,7 @@ SAID: Dict[str, str] = {"no solution addresses this problem": "no way to solve t
                         "has no metric": "nothing says yet how to tell that it works", "measures no solution": "not linked to what it measures yet", "command is empty": "no command is written yet"}
 EMPTY = {"problem_ids": "not linked to a problem yet", "ideal_ids": SAID["has no ideal"], "metric_ids": SAID["has no metric"], "selected": "no way of doing it is chosen yet"}
 NAMELESS = re.compile(r"^S46 (\S+): .*, which is a handle, not a name;")
+CHANGES_NOTHING = re.compile(r": (still empty: |not linked to |no way to solve this problem is written yet$|how it is once this problem is gone is not written yet$|no command is written yet$)")   # nobody would do anything else once these are filled in
 MORE = "`esoi check --findings --rules` lists them"
 
 
@@ -43,6 +44,11 @@ def once(lines: Sequence[str]) -> List[str]:
     return list(dict.fromkeys(of_line(line) for line in lines))
 
 
+def that_matter(waiting: Sequence[str]) -> List[str]:
+    """What is still to write and would change what somebody does: how to tell that it works, a way that is chosen, a result. A box of a form that stayed empty is listed with ``--findings`` alone."""
+    return [line for line in once(waiting) if not CHANGES_NOTHING.search(line)]
+
+
 def wrong(bad: Sequence[str]) -> List[str]:
     """What is wrong, then for each kind of it the step that puts it right."""
     out = once(bad)
@@ -57,10 +63,9 @@ def report(bad: Sequence[str], waiting: Sequence[str], pages: Sequence[str], adv
     """The lines ``esoi check`` prints before its last one; ``listed`` is ``--findings``."""
     out = wrong(bad)
     if waiting:
-        lines = once(waiting)
-        out.append(f"To write: {len(lines)} (not wrong, only not written yet" + ("):" if listed else "; `esoi check --findings` lists them)"))
-        out += [f"  {line}" for line in lines] if listed else []
-        out += [("  The next one: " if n == 0 else "  ") + line for n, line in enumerate(next_words)]
+        lines = once(waiting) if listed else that_matter(waiting)
+        out += [f"To write: {len(lines)} (not wrong, only not written yet):", *(f"  {line}" for line in lines)] if lines else []
+        out += [("Next: " if n == 0 else "  ") + line for n, line in enumerate(next_words)]
     if pages:
         out.append(f"Pages: {amount(len(pages), 'page')} older than your last change; `esoi check --write-docs` writes them again")
     nameless = [found.group(1) for line in advisory if (found := NAMELESS.match(line))]

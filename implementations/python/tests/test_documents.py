@@ -234,7 +234,7 @@ def test_the_results_of_the_studies_are_the_recorded_ones():
     assert f"{advice['likely']} of {advice['of']} were likely to be helped with our guide, {alone['likely']} of {alone['of']} without it" in told
     ours, usual = latest["would_they_use_it", "esoi_as_published"], latest["would_they_use_it", "their_usual_way"]
     assert ours["likely"] == "0" and f"None of {ours['of']} AI skeptics" in told and f"{ours['try']} would try it" in told
-    assert f"{usual['likely']} were content" in told and f"{ours['not_for_me']} said that ESOI isn't for them, and {ours['no']} that" in told
+    assert f"{usual['likely']} of the {ours['of']} were content" in told and f"{ours['not_for_me']} said that it isn't for them, and {ours['no']} that" in told
     cost = kept["costs"]
     money, time = (round(100 * (cost["esoi"][key] / cost["alone"][key] - 1)) for key in ("list_price_each", "minutes_each"))
     said = re.search(r"cost about (\d+)% more money and took (\d+)% more time", read("docs/how-to/install-the-skill.md"))

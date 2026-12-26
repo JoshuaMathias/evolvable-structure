@@ -316,8 +316,16 @@ class Choice:
             self.done += left_open.leave(of.config, of.intent_id, "solution")
         if not self.kept.known(of.intent_id, of.project):
             return
+        picked: Dict[str, List[str]] = {}
         for line, way in getattr(self, "pick_ways", []):
-            row = next(r for r in of.project.rows_of(of.intent_id) if r["applied_id"] == line)
+            picked.setdefault(line, []).append(way)
+        for line, ways in picked.items():
+            row, way = next(r for r in of.project.rows_of(of.intent_id) if r["applied_id"] == line), ways[0]
+            if len(ways) > 1:      # done side by side
+                from esoi.optimization.leaderboard import ways_side_by_side
+                said, wrong = ways_side_by_side.choose(of.config, str(row["origin"]).rpartition("/")[2], ways, in_words(self.given.get("reason")) or in_words(self.given.get("said")) or "chosen together", of.person or PERSON, True)
+                self.done.append(wrong or said[0])
+                continue
             rowedit.edit_row(of.project.folder(of.intent_id), "applied_solutions.csv", "applied_id", line, {"implementation_id": f"{str(row['origin']).rpartition('/')[2]}:{way}"})
             self.done.append(f"the way to do {line}: {way}")
         for one in self.said_of_ways:

@@ -1,22 +1,22 @@
 # How to choose what comes first when there is too much
 
-You need about fifteen minutes and paper, or an AI to talk to. This page hasn't been tested; with the longer guide it is drawn from, an AI did no better than without it. There are two questions in it, and they can have different answers: **in which order** to do the small things, and **which one is worth most of your time**.
+You need fifteen minutes and paper, or an AI. This page hasn't been tested; with the longer guide it is drawn from, an AI did no better than without it. There are two questions, and they can have different answers: **in which order** to do the small things, and **which one is worth most of your time**.
 
-With one thing to do and two ways to do it, [apply ESOI by hand](apply-by-hand.md) instead. When you can choose only once, read [this part of it](apply-by-hand.md#when-you-can-choose-only-once).
+With one thing and two ways to do it, [apply ESOI by hand](apply-by-hand.md) instead. When you can choose only once, read [this part of it](apply-by-hand.md#when-you-can-choose-only-once).
 
 ## With an AI
 
 Paste this, with your own list under it and private names left out ("child A" is enough):
 
-> I have too much to do and need to know what comes first. If somebody may be in danger, say first whom to call, and help with that first. Where health, law or a lot of money is at stake, say who has to decide. Ask me at most three short questions, only ones that would change your answer. Then answer two questions separately. In which order: what comes first because others wait on it or it gets worse when it is late, small enough to start today. And which one is worth most of my time, how sure it is that it brings what I hope, and the cheapest look that would tell. Then: what can wait or be dropped, by name; what others can do without me; and the sign that would tell me I chose wrong, with a date to look. Say what you assumed. About a hundred and fifty words.
+> I have too much to do and need to know what comes first. If somebody may be in danger, say first whom to call, and help with that first. Where health, law or a lot of money is at stake, say who has to decide. Ask me at most three short questions, only ones that would change your answer. Then answer two questions separately. In which order: first what could be lost for good, then what most others wait on, then what gets worst when it is late, small enough to start today. And which one is worth most of my time, how sure it is that it brings what I hope, and the cheapest look that would tell. Then: what can wait or be dropped, by name; what others can do without me; what to tell those who wait; and the sign that would tell me I chose wrong, with a date to look. Say what you assumed. About a hundred and fifty words.
 
 ## By hand
 
-1. **Say what it is all for**, in one sentence. If two of the things serve different purposes, say which purpose matters more this month.
+1. **Say what it is all for**, in one sentence. If they serve different purposes, say which matters more this month.
 2. **List everything, one line each.** Beside each write: what it does for that purpose, how sure you are of that and the cheapest look that would tell, what else waits on it, what it waits for itself and until when, what happens if it is a month late, who carries it, and how long it takes. If it is marked done, ask whether it worked: if not, it is open again. Add up the time. When it is more than there is, more has to go in step 3, or a date has to move.
 3. **Cross out** what does little for the purpose, unless something that has to happen waits on it.
-4. **Anything with a date that costs you your home, power, food, health, a child's safety or your right to be somewhere goes first**, today, also when it is only a phone call.
-5. **In which order?** First the one that most of the others wait on, among those that can begin. For one that waits itself, ask for what it waits for, with a date. If none does, what gets worst when it is late. If that is even too, the shortest.
+4. **Danger to somebody, and what you can never get back, go first**, today, also when it is only a phone call: a date that costs you your home, power, food, health, a child's safety or your right to be somewhere, or what will be gone for good, such as what a very old person remembers.
+5. **In which order?** Then the one that most others wait on, among those that can begin. For one that waits itself, ask for what it waits for, with a date. If none does, what gets worst when late, else the shortest.
 6. **Which is worth most of your time?** The shortest is no answer to this. Take the one that does most for the purpose. If you aren't sure that it will, take the cheapest look first, and name the day on which you go to the second one if it didn't show what you hoped.
 7. **Cut the first one down to something you can start today.**
 8. **Tell those who wait** when you will look at theirs, and tell the others no, today and kindly: "Thank you for asking me. I can't do this one."
@@ -32,7 +32,7 @@ Paste this, with your own list under it and private names left out ("child A" is
 
 **People, not tasks**: when some are served first, say what the others get and when.
 
-Don't add up points for so few lines: one reason usually decides, and you can say it.
+Don't add up points: one reason usually decides.
 
 ## Example: four departments want a report, and there is one analyst
 
@@ -45,12 +45,12 @@ For: *fewer patients wait longer than they should.*
 | Surgery: cancelled operations | Much, if the reasons can be changed | Not sure: read twenty cancellations, one hour | Nothing | Goes on as now | 5 days |
 | Everyone: which visits table is right | Nothing by itself | Sure | **All three** | All three may be wrong | 1 day |
 
-In order, first comes the table nobody asked for loudest, because the others rest on it. Then emergency, surgery, finance (little, but the budget waits on it). Worth most of the time is emergency: it does much, and that is sure. Surgery keeps its place only if the hour of reading shows that. Together that's 16 days, well before March. Finance hears today that theirs comes in February.
+In order, first comes the table nobody asked for loudest, because the others rest on it. Then emergency, surgery, finance (little, but the budget waits on it). Worth most of the time is emergency: it does much, and that is sure. Surgery keeps its place only if the hour of reading shows that. Together that's 16 days, well before March. Finance hears today: theirs comes in February.
 
 ## Example: eight questions and one thesis
 
-For: *a thesis I can finish by June.* Five of the eight need data the student can't get before May, so they are crossed out. Of the other three, two rest on the same measurement. The cheapest look is one message today to the person who runs the laboratory: can it be done at all? If there is no answer by Thursday, the student begins the third, which needs only the library.
+For: *a thesis I can finish by June.* Five of the eight need data the student can't get before May, so they are crossed out. Of the others, two rest on the same measurement. The cheapest look is one message today to the person who runs the laboratory: can it be done at all? If there is no answer by Thursday, the student begins the third, which needs only the library.
 
 ## What this doesn't do
 
-It doesn't settle a quarrel between two people who both have the right to decide. Nor have we shown that it beats a good conversation with somebody who knows your work: [what is shown so far](../explanation/what-is-esoi.md).
+It doesn't settle a quarrel between two who both may decide. Nor is it shown to beat a good talk with somebody who knows your work: [what is shown so far](../explanation/what-is-esoi.md).

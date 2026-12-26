@@ -10,7 +10,7 @@ from dataclasses import dataclass
 from typing import Dict, List, Tuple
 
 from esoi.terminal_text import amount
-from esoi.optimization.leaderboard import arm_selection, cascade_stages, stats
+from esoi.optimization.leaderboard import arm_selection, cascade_stages, declared_choice, results_log, stats, switching_policy
 from esoi.optimization.leaderboard.stage_standings import decision_for
 from esoi.structure.intent_registry import circumstances
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import defect_reason, stale_reason
@@ -27,7 +27,7 @@ SUMMARIES = {
            "one JSON cell per field keyed by stage name (`cascading_conditionals_instruction` and so on), and names only stages the cascade has.",
     "S33": "Where a metric's cascade has counting results, the solution's selected implementation is the one the cascade "
            "chooses (the highest result at the latest stage run, or the arm the stage's `lead`, `lead-on` and `tie-break` requirement lets stand, unless another scored higher at an earlier shared stage "
-           "and has not been run there yet), or a waiver names the pending decision (waive as `<solution>`). A metric whose "
+           "and has not been run there yet), or a waiver names the pending decision (waive as `<solution>`). A lead that may be chance is advice. A metric whose "
            "parent is another metric of the same solution ranks one kind of its work and is not compared with `selected`. "
            "An archived implementation (`archived` on `implementations.csv`) is never chosen and never `selected`. Neither is a baseline "
            "(`baseline` on `implementations.csv`): it is a workaround kept to measure against, not an implementation of the approach.",
@@ -58,7 +58,7 @@ class Cascade:
     recorded: object
 
 
-def disagreement_lines(ctx: Context, metric: Dict[str, str], component: str, selected: str, cascade: Cascade) -> Tuple[List[str], List[str]]:
+def disagreement_lines(ctx: Context, metric: Dict[str, str], component: str, selected: str, cascade: Cascade, policy=None) -> Tuple[List[str], List[str]]:
     """(problems, advice) for each solution of a metric whose selected arm is not the one its cascade chooses."""
     stages, current, recorded = cascade.stages, cascade.current, cascade.recorded
     bad: List[str] = []
@@ -71,7 +71,9 @@ def disagreement_lines(ctx: Context, metric: Dict[str, str], component: str, sel
         if not (differs(selected, current) or differs(selected, recorded)) or ctx.waived("S33", sid):
             continue
         line = disagreement_line(sid, mid, selected, current if differs(selected, current) else recorded, stages)
-        if current.winner == recorded.winner and current.winner != selected:   # current and recorded results agree: a real disagreement
+        if current.winner == recorded.winner and declared_choice.unsure(current, selected, policy):
+            advice.append(line + "; that lead may be chance, and more cases would settle it")
+        elif current.winner == recorded.winner and current.winner != selected:   # current and recorded results agree: a real disagreement
             bad.append(line + "; switch `selected` (esoi select --promote) or waive naming the pending decision")
         else:   # the choice differs only because some results were recorded on other cases, so it informs
             advice.append(line + advice_tail(component, selected))
@@ -175,6 +177,7 @@ def run(ctx: Context) -> list:
     if in_words:
         ctx.advisory.append(f"S32 metrics.csv: the expiration of {', '.join(in_words[:3])}{f' and {len(in_words) - 3} more' if len(in_words) > 3 else ''} is a sentence, which ESOI can't watch: you decide when to measure "
                             f"again. To be told after some days: `esoi specs set {in_words[0]} expiration \"90 days\"`")
+    chosen = switching_policy.policies(ctx.config, ctx.registry, results_log.per_case_rows(ctx.config))
     for metric in ctx.registry.metrics:
         stages, errors = cascade_stages.load_stages(ctx.config, metric)
         mid = metric.get("metric_id", "")
@@ -209,7 +212,7 @@ def run(ctx: Context) -> list:
         if (current.unrated or current.unnamed) and not ctx.waived("S75", owner):
             from esoi.optimization.leaderboard.structure_tie import what_to_rate
             ctx.advisory.append(f"S75 {owner or mid}: {what_to_rate(current)}")
-        found, advice = disagreement_lines(ctx, metric, component, selected, Cascade(stages, current, recorded))
+        found, advice = disagreement_lines(ctx, metric, component, selected, Cascade(stages, current, recorded), chosen.get(component))
         bad += found
         ctx.advisory.extend(advice)
     return bad

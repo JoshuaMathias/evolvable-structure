@@ -202,6 +202,8 @@ def retire(config: Config, ident: str, why: str, into: str = "", by: str = "pers
     owner_scope = holder_intent(config, found) or (ident if found.kind == "intent" else None)
     if found.kind == "implementation":   # an implementation already has the column (the one place a retirement is a field)
         rowedit.write_changes(config, found, {"archived": mark}, by)
+        from esoi.optimization.leaderboard import ways_side_by_side
+        ways_side_by_side.settle(config, str(found.row.get("solution_id") or ident.split(":", 1)[0]), ident.split(":", 1)[-1], why)
         if used_by:      # merged: what takes its place is in use now
             rowedit.write_changes(config, rowedit.locate(config, used_by), {"selected": into.split(":", 1)[-1], "selected_by": f"chosen {today()}: {ident} was merged into {into}: {why.strip()}"}, by)
     else:   # any other specification: a knowledge item of kind archived on it (or on the intent that holds it), because a new column would be a new template field
@@ -318,7 +320,7 @@ def override_selection(config: Config, solution: str, implementation: str, why: 
     moved = f"selected {before or '(none)'} -> {implementation}" if before != implementation else f"stays on {implementation}"
     open_day = noted_by_hand.day_to_look(config, solution)
     told = [f"The day to look{f', in place of {open_day}' if open_day and str(open_day) != look else ''}: {told}"] if (told := understood.day_said_back(closed_answers.one_day(look))) else [*([f"The day that was set before, {open_day}, {'is closed' if apply else 'would be closed'}: this decision answers it"] if open_day else []),
-            f"To look at it again on a day: `esoi answer {solution} --look YYYY-MM-DD --apply`"]
+            f"To look at it again on a day (none is read from the reason): `esoi answer {solution} --look YYYY-MM-DD --apply`"]
     lines = [f"{'Wrote' if apply else 'Would override (add --apply and --why TEXT to write)'} {solution}: {moved}, chosen by {named(by)}{with_whom}",
              *(f"  {line}" for line in told),
              f"  It holds until a person lifts it (`esoi override {solution} --lift --why TEXT --apply`): later results only propose a switch, and show this reason"]

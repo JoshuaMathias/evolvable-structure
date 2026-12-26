@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Dict, List, Optional
 
 from esoi.terminal_text import amount
-from esoi.optimization.leaderboard import noted_standing, ranking, results_log, rival_decisions, stage_standings
+from esoi.optimization.leaderboard import noted_standing, ranking, results_log, rival_decisions, stage_standings, ways_side_by_side
 from esoi.optimization.leaderboard.arm_kinds import guesses
 from esoi.optimization.promote_the_winner.interface import solution_stages
 from esoi.structure.intent_registry.registry import Registry, harness_arms
@@ -149,13 +149,14 @@ def noted_table(registry: Registry, sid: str, picked: str, found: noted_standing
     lines = [f"**{impl_name(registry, sid, impl)} crossed a line and is stopped until somebody decides:** {one_line('; '.join(t.crossed for t in held))}.  " for impl, held in sorted(found.crossed.items())]
     lines += [""] if lines else []
     names = [(r.get("implementation_id") or "").partition(":")[2] for r in registry.implementations if r.get("solution_id") == sid]
+    more = ways_side_by_side.beside(registry, sid)
     for one in found.standings:
         better = f"{one.direction} counts as better" if one.direction else "which way is better isn't known yet"
         lines += [f"*Noted by hand* for \"{one_line(one.words) or 'how it went'}\" ({better}):", "", f"| {'Way' if people else 'Implementation'} | Result, noted by hand | What was said | In use |", "|---|---|---|---|"]
-        for impl in sorted(names, key=lambda n: (n != picked, n not in one.held, n)):
+        for impl in sorted(names, key=lambda n: (n != picked, n not in more, n not in one.held, n)):
             held = one.held.get(impl, [])
             said = "<br>".join(one_line(noted_standing.told(t)) for t in held[-noted_standing.SHOWN:])
-            lines.append(f"| {impl_name(registry, sid, impl)} | {one_line(noted_standing.in_words(held, one.unit, one.direction)) if held else 'no result yet'} | {said} | {('in use' if people else 'selected') if impl == picked else ''} |")
+            lines.append(f"| {impl_name(registry, sid, impl)} | {one_line(noted_standing.in_words(held, one.unit, one.direction)) if held else 'no result yet'} | {said} | {('in use' if people else 'selected') if impl == picked or impl in more else ''} |")
         lines += ["", *([f"Set aside, because noted under other words: {amount(len(one.aside), 'older result')}.", ""] if one.aside else [])]
     return lines + [f"{one_line('H' + '; '.join(line.strip() for line in found.how_sure())[1:]).rstrip('.')}. Note: {noted_standing.CAUTION}."]
 
@@ -165,11 +166,11 @@ def unmeasured_table(registry: Registry, sid: str, picked: str, people: bool = F
     rows = [r for r in registry.implementations if r.get("solution_id") == sid]
     if not rows:
         return []
-    chosen = impl_row(registry, sid, picked)
+    chosen, more = impl_row(registry, sid, picked), ways_side_by_side.beside(registry, sid)
     lines = [f"| {'Way' if people else 'Implementation'} | Result | In use |", "|---|---|---|"]
-    for r in sorted(rows, key=lambda r: r is not chosen):
+    for r in sorted(rows, key=lambda r: (r is not chosen, r.get("implementation_id", "").partition(":")[2] not in more)):
         short = r.get("implementation_id", "").partition(":")[2] or r.get("implementation_id", "")
-        lines.append(f"| {impl_name(registry, sid, short)} | {'no result yet' if people else 'not measured'} | {('in use' if people else 'selected') if r is chosen else ''} |")
+        lines.append(f"| {impl_name(registry, sid, short)} | {'no result yet' if people else 'not measured'} | {('in use' if people else 'selected') if r is chosen or short in more else ''} |")
     return lines
 
 

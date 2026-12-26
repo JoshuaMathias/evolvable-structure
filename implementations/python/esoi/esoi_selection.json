@@ -409,7 +409,7 @@
   "applies": "evolve-python-code",
   "default": "import_closure",
   "evidence": {
-   "detail": "import_closure is better than component_paths (0.836 against 0.618; two-sided exact McNemar test, p=0.000488, 12 of 55 cases disagree); import_closure is better than repo_wide (0.836 against 0.218; two-sided exact McNemar test, p=2.33e-10, 34 of 55 cases disagree)",
+   "detail": "import_closure is better than component_paths (0.836 against 0.618; two-sided exact McNemar test, p=0.000488, 12 of 55 cases disagree); import_closure is better than repo_wide (0.836 against 0.218; two-sided exact McNemar test, p=2.33e-10, 34 of 55 cases disagree; p=1.16e-10 before the correction for 2 rivals)",
    "p": 0.0,
    "verdict": "WIN"
   },
@@ -457,7 +457,7 @@
   "applies": "evolve-python-code",
   "default": "live_index",
   "evidence": {
-   "detail": "live_index is ahead of skill_rows, but it may be chance (1 against 0.6; two-sided exact McNemar test, p=0.125, 4 of 10 cases disagree); live_index is ahead of specs_only, but it may be chance (1 against 0.3; two-sided exact McNemar test, p=0.0312, 7 of 10 cases disagree)",
+   "detail": "live_index is ahead of skill_rows, but it may be chance (1 against 0.6; two-sided exact McNemar test, p=0.125, 4 of 10 cases disagree); live_index is ahead of specs_only, but it may be chance (1 against 0.3; two-sided exact McNemar test, p=0.0312, 7 of 10 cases disagree; p=0.0156 before the correction for 2 rivals)",
    "p": 0.03125,
    "verdict": "WIN"
   },
@@ -584,7 +584,7 @@
   "applies": "evolve-python-code",
   "default": "at_a_glance",
   "evidence": {
-   "detail": "at_a_glance is ahead of full_page, but it may be chance (0.5 against 0; two-sided exact McNemar test, p=1, 2 of 4 cases disagree); at_a_glance is ahead of links_page, but it may be chance (0.5 against 0; two-sided exact McNemar test, p=1, 2 of 4 cases disagree)",
+   "detail": "at_a_glance is ahead of full_page, but it may be chance (0.5 against 0; two-sided exact McNemar test, p=1, 2 of 4 cases disagree; p=0.5 before the correction for 2 rivals); at_a_glance is ahead of links_page, but it may be chance (0.5 against 0; two-sided exact McNemar test, p=1, 2 of 4 cases disagree; p=0.5 before the correction for 2 rivals)",
    "p": 1.0,
    "verdict": "WIN"
   },
@@ -720,7 +720,7 @@
   "applies": "evolve-python-code",
   "default": "network_tiered",
   "evidence": {
-   "detail": "network_tiered is better than all_knowledge (0.999 against 0.68; two-sided exact sign test on per-case balanced scores, p=0.00391, 10 of 22 cases disagree); network_tiered is better than definition_only (0.999 against 0.331; two-sided exact sign test on per-case balanced scores, p=2.86e-06, 21 of 22 cases disagree); network_tiered is better than no_knowledge (0.999 against 0.681; two-sided exact sign test on per-case balanced scores, p=0.00391, 10 of 22 cases disagree)",
+   "detail": "network_tiered is better than all_knowledge (0.999 against 0.68; two-sided exact sign test on per-case balanced scores, p=0.00391, 10 of 22 cases disagree; p=0.00195 before the correction for 3 rivals); network_tiered is better than definition_only (0.999 against 0.331; two-sided exact sign test on per-case balanced scores, p=2.86e-06, 21 of 22 cases disagree; p=9.54e-07 before the correction for 3 rivals); network_tiered is better than no_knowledge (0.999 against 0.681; two-sided exact sign test on per-case balanced scores, p=0.00391, 10 of 22 cases disagree; p=0.00195 before the correction for 3 rivals)",
    "p": 3e-06,
    "verdict": "WIN"
   },
@@ -732,7 +732,7 @@
   "applies": "evolve-python-code",
   "default": "index_with_links",
   "evidence": {
-   "detail": "index_with_links is ahead of lexical_index, but it may be chance (0.629 against 0.624; two-sided exact sign test on per-case balanced scores, p=1, 4 of 86 cases disagree); index_with_links is better than lexical_then_model (0.629 against 0.503; two-sided exact sign test on per-case balanced scores, p=8.16e-11, 86 of 86 cases disagree); index_with_links is better than model_classifier (0.629 against 0.458; two-sided exact sign test on per-case balanced scores, p=8.16e-11, 86 of 86 cases disagree)",
+   "detail": "index_with_links is ahead of lexical_index, but it may be chance (0.629 against 0.624; two-sided exact sign test on per-case balanced scores, p=1, 4 of 86 cases disagree); index_with_links is better than lexical_then_model (0.629 against 0.503; two-sided exact sign test on per-case balanced scores, p=8.16e-11, 86 of 86 cases disagree; p=2.72e-11 before the correction for 3 rivals); index_with_links is better than model_classifier (0.629 against 0.458; two-sided exact sign test on per-case balanced scores, p=8.16e-11, 86 of 86 cases disagree; p=2.72e-11 before the correction for 3 rivals)",
    "p": 0.0,
    "verdict": "WIN"
   },

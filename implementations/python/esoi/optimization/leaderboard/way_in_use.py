@@ -7,7 +7,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional, Sequence
 
-from esoi.optimization.leaderboard import left_open, noted_by_hand, noted_standing
+from esoi.optimization.leaderboard import left_open, noted_by_hand, noted_standing, ways_side_by_side
 from esoi.optimization.leaderboard.asked_before_a_number import in_a_line
 from esoi.terminal_text import word
 from esoi.structure.intent_registry.specs import is_archived
@@ -29,6 +29,7 @@ class WayInUse:
     title: Dict[str, str] = field(default_factory=dict)
     owner: str = ""                                        # the one person who decides, where only one is named
     numbers: str = ""
+    beside: Sequence[str] = ()                             # the ways that are done at the same time as ``use`` (``ways_side_by_side``)
 
     def named(self, way: str) -> str:
         return self.title.get(way, way)
@@ -70,8 +71,9 @@ def way_in_use(config: Any, loaded: Any, solution_id: str, found: Optional[noted
     crossed = [way for way in ways if found and way in found.crossed]
     left = [way for way in ways if way not in crossed]
     proposed = found.proposed if found and found.proposed != use and found.proposed in left else ""
-    if not found or not proposed:
-        return WayInUse(solution_id, use, left, crossed, title=ways)
+    both = tuple(ways_side_by_side.beside(loaded, solution_id))
+    if not found or not proposed or both:      # where several are done, none has to come first
+        return WayInUse(solution_id, use, left, crossed, title=ways, beside=both)
     said = next((r.get("selected_by") or "" for r in loaded.every_solution() if r.get("solution_id") == solution_id), "")
     held = standing_override(config, solution_id, use)
     owners = owners_for(config, solution_id)[1]
@@ -104,7 +106,7 @@ def first_act(config: Any, loaded: Any, solutions: Optional[Sequence[str]] = Non
     if harms := noted_standing.harms_in_use(config, loaded):
         one = harms[0]
         return {"kind": "harm-in-use", "solution": one.solution_id, "question": one.text, "command": one.keep, "holder": {"type": "person", "name": one.owners}, "text": "\n".join(h.text for h in harms),
-                "choices": [{"id": "keep", "label": "Keep it, saying why", "command": one.keep}, {"id": "another", "label": "Stop it and use another way", "command": one.stop},
+                "choices": [{"id": "keep", "label": "Keep it, saying why", "command": one.keep}, {"id": "another", "label": "Stop it and go on with the rest" if one.using else "Stop it and use another way", "command": one.stop},
                             {"id": "changed", "label": "If nobody was harmed, add it again without what crossed the line", "command": one.changed}]}
     return next((one.act() for one in open_decisions(config, loaded, solutions)), None)
 

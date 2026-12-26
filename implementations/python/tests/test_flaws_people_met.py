@@ -114,7 +114,7 @@ def test_joon_c_on_the_day_the_first_command_notes_how_it_went(light):
     comes(light, "2990-02-05", str(TODAY))
     first = next(line.strip() for line in light("next").splitlines() if line.startswith("  esoi "))
     assert first.startswith("esoi attest light ")
-    assert "Noted put-the-old-lighting-back" in light(first[5:].replace(" NAME", " put-the-old-lighting-back") + " --higher-is-better")
+    assert "Noted put-the-old-lighting-back" in light(first[5:].replace(" NAME", " put-the-old-lighting-back").replace("RESULT", "pass") + " --higher-is-better")
 
 
 def test_joon_d_deciding_closes_the_earlier_day(light):

@@ -65,6 +65,11 @@ class Decision:
     barred: str = ""                  # why the rival may not be adopted whatever its result: a gate case failed, or was not run
 
     @property
+    def unsure(self) -> bool:
+        """Whether the rival is ahead by no more than chance may explain. Such a lead is told and can be adopted, and is never an error. A selected arm that failed a gate case is to be replaced whatever the lead."""
+        return self.outcome == "rival" and self.switch and not self.significant and not gate_cases.why_failed(self.own)
+
+    @property
     def rule(self) -> str:
         if self.basis != "significance":
             return "best guess"
@@ -244,6 +249,7 @@ def pair_tests(pairs: List[Tuple[Row, Row]], per_case: Optional[List[Row]], hist
     outcomes of both arms are kept, Holm-adjusted across the pairs, and compared with the share of alpha the pair's look may spend."""
     found = [exact_test_of(per_case, own, rival, policy) for own, rival in pairs]
     adjusted = iter(stats.holm([t.p for t in found if t is not None]))
+    tests = sum(t is not None for t in found)
     out: List[Optional[PairTest]] = []
     for (own, rival), test in zip(pairs, found):
         if test is None:
@@ -251,7 +257,9 @@ def pair_tests(pairs: List[Tuple[Row, Row]], per_case: Optional[List[Row]], hist
             continue
         looks = looks_between(history, own["impl"], rival["impl"], own.get("cases_sha", ""))
         alpha = stats.spending_alpha(policy.alpha, looks)
-        out.append(replace(test, p=next(adjusted), alpha=alpha, counted=test.counted + (f"; look {looks}, alpha {alpha:.3g}" if looks > 1 else "")))
+        p = next(adjusted)
+        counted = test.counted + (f"; p={test.p:.3g} before the correction for {tests} rivals" if p > test.p else "")
+        out.append(replace(test, p=p, alpha=alpha, counted=counted + (f"; look {looks}, alpha {alpha:.3g}" if looks > 1 else "")))
     return out
 
 

@@ -9,7 +9,7 @@ import dataclasses
 import datetime
 from typing import Callable, Dict, List, Optional
 
-from esoi.optimization.leaderboard import cascade_stages, ranking, stage_standings, structure_tie, switching_policy
+from esoi.optimization.leaderboard import cascade_stages, ranking, rival_decisions, stage_standings, structure_tie, switching_policy
 from esoi.optimization.leaderboard.results_log import Row
 
 
@@ -56,6 +56,21 @@ def declared_decision(config, registry, component: str, history: Dict[str, List[
     if structure_tie.leads_enough(config, incumbent, rows[incumbent], rows[decision.winner], component, owner):
         return dataclasses.replace(decision, why=numbers)
     return dataclasses.replace(decision, winner=incumbent, contenders=[decision.winner], unrated=[], unnamed=[], why=f"{numbers}, a smaller lead than `[switching]` in esoi.toml asks for")
+
+
+def unsure(decision: stage_standings.Decision, incumbent: str, policy: Optional[switching_policy.Policy] = None) -> bool:
+    """Whether the cascade's winner leads the selected arm by no more than chance may explain (``rival_decisions.Decision.unsure``). Not so where the stage itself says what lead is enough, or where the
+    selected arm may not be used."""
+    if decision.required or incumbent in decision.barred or not {incumbent, decision.winner} <= set(decision.compared):
+        return False
+    found = rival_decisions.decisions(decision.compared, incumbent, None, decision.evidence.history, decision.evidence.per_case, policy)
+    return not any(d.rival == decision.winner and d.significant for d in found)
+
+
+def replacement_words(decision: stage_standings.Decision, incumbent: str, policy: Optional[switching_policy.Policy] = None) -> str:
+    """The cascade's winner beside the selected arm it is to replace, in words no surer than the lead is. Where the two are level and something else decides, there is no lead to speak of."""
+    ahead = unsure(decision, incumbent, policy) and ranking.higher(decision.compared[decision.winner], decision.compared[incumbent])
+    return f"{decision.winner} is ahead of the selected {incumbent}, {rival_decisions.MAY_BE_CHANCE}" if ahead else f"{decision.winner} is to replace the selected {incumbent}"
 
 
 def with_those_barred(config, decision: stage_standings.Decision, metric, component: str, incumbent: str) -> stage_standings.Decision:
