@@ -262,7 +262,7 @@ def reference_scope(cfg, component, impl):
     starts = import_world.start_files(cfg, index, component, impl, solutions)
     root = cfg.root.resolve()
     own = {p.resolve().relative_to(root).as_posix() for p in starts}
-    foreign = import_world.foreign_files(cfg, index, own)
+    foreign = import_world.all_implementation_files(cfg, index) - own
     closure, whole = import_scan.closure_of(cfg, starts, lambda rel: import_world.not_own_code(cfg, rel, foreign, own))
     shared = set()
     for rel in sorted(foreign):

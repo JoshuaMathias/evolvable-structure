@@ -7,12 +7,10 @@ call with the same key returns the stored response without calling the provider 
 
 It is off unless asked for (``esoi run ... --cassette DIR`` or ``[harness] cassette = "DIR"`` in the configuration). The file
 is plain text and diffable, and holds no request text and no key: only the hash of the request. Whether a repository
-commits its cassettes is its own choice; esoi only offers the mechanism. ``esoi cassette stats [DIR]`` lists entries, hits,
-misses and size.
+commits its cassettes is its own choice; esoi only offers the mechanism.
 """
 from __future__ import annotations
 
-from esoi.terminal_text import failure
 import hashlib
 import json
 import time
@@ -20,7 +18,6 @@ from pathlib import Path
 from typing import Any, Callable, Dict, Optional, Tuple
 
 CALLS_FILE = "calls.jsonl"
-COUNTS_FILE = "counts.json"
 IGNORED_PARAMETERS = ("timeout", "request_id", "metadata", "user", "stream_callback")   # never change what the model says
 
 
@@ -45,7 +42,7 @@ def request_key(model: Optional[str], method: str, args: Tuple[Any, ...], kwargs
 
 
 class Cassette:
-    """The store: loads ``calls.jsonl`` on open, appends a line per recorded call, keeps hit and miss counts in ``counts.json``."""
+    """The store: loads ``calls.jsonl`` on open, appends a line per recorded call."""
 
     def __init__(self, folder: Path, only: bool = False):
         self.folder = Path(folder)
@@ -78,53 +75,6 @@ class Cassette:
             fh.write(json.dumps(entry, sort_keys=True, ensure_ascii=False) + "\n")
         self.entries[key] = entry
         return True
-
-    def count(self, what: str) -> None:
-        """Add one ``hits`` or ``misses`` to the counters beside the calls (``counts.json``, safe to leave out of version control)."""
-        counts = read_counts(self.folder)
-        counts[what] = counts.get(what, 0) + 1
-        self.folder.mkdir(parents=True, exist_ok=True)
-        (self.folder / COUNTS_FILE).write_text(json.dumps(counts, sort_keys=True) + "\n", encoding="utf-8")
-
-
-def read_counts(folder: Path) -> Dict[str, int]:
-    path = Path(folder) / COUNTS_FILE
-    try:
-        data = json.loads(path.read_text(encoding="utf-8"))
-        return {"hits": int(data.get("hits", 0)), "misses": int(data.get("misses", 0))}
-    except (OSError, ValueError, TypeError, AttributeError):
-        return {"hits": 0, "misses": 0}
-
-
-def stats(folder: Path) -> Dict[str, Any]:
-    """Entries, size in bytes, hits and misses seen so far, and what the stored calls originally cost."""
-    folder = Path(folder)
-    path = folder / CALLS_FILE
-    opened = Cassette(folder) if path.is_file() else None
-    entries = list(opened.entries.values()) if opened else []
-    usage = [e.get("usage", {}) for e in entries]
-    return {"folder": str(folder), "entries": len(entries), "bytes": path.stat().st_size if path.is_file() else 0,
-            **read_counts(folder), "stored_tokens_in": sum(int(u.get("tokens_in", 0)) for u in usage),
-            "stored_tokens_out": sum(int(u.get("tokens_out", 0)) for u in usage),
-            "stored_cost_usd": round(sum(float(u.get("cost_usd", 0)) for u in usage), 6)}
-
-
-def run_cli(argv: list, config_cassette: str = "", root: Optional[Path] = None, say: Callable[[str], None] = print) -> int:
-    """``esoi cassette stats [DIR]``: DIR defaults to ``[harness] cassette``."""
-    if not argv or argv[0] != "stats":
-        say("usage: esoi cassette stats [DIR]")
-        return 2
-    chosen = argv[1] if len(argv) > 1 else config_cassette
-    if not chosen:
-        say(failure("Name a folder, or set [harness] cassette in the configuration"))
-        return 2
-    folder = Path(chosen)
-    if not folder.is_absolute() and root is not None and not folder.exists():
-        folder = Path(root) / folder
-    found = stats(folder)
-    say(f"{found['folder']}: {found['entries']} entries, {found['bytes']} bytes, {found['hits']} hits, {found['misses']} misses; "
-        f"stored calls originally cost {found['stored_tokens_in']} in / {found['stored_tokens_out']} out tokens, ${found['stored_cost_usd']}")
-    return 0
 
 
 def timed(call: Callable[[], Any]) -> Tuple[Any, float]:

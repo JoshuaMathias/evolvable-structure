@@ -1,7 +1,7 @@
 """The interface of MeasurementHarnessing: a Protocol declared with ``@solution``, and the arms this solution ships beside it. Importing this module runs nothing."""
 from typing import Dict, List, Protocol, runtime_checkable
 
-from esoi.optimization.measurement_harness.resource_metering.interface import cassette_run_cli, loosening
+from esoi.optimization.measurement_harness.resource_metering.interface import loosening
 from esoi.optimization.measurement_harness.arm_loading import load_impl
 from esoi.optimization.measurement_harness.balance import balanced
 from esoi.optimization.measurement_harness.case_loading import load_cases, sample_args
@@ -19,7 +19,7 @@ from esoi.optimization.measurement_harness.case_loading import sample_label_args
 
 # What a consumer of the harness needs: load and run a component's cases for an arm, fold the result into the balanced number, narrow the
 # source-access limits. Whether a recorded row still describes the code is asked of ``know-what-a-result-measures`` through its own interface.
-__all__ = ["MeasurementHarnessing", "cassette_run_cli", "count_cases", "record_result", "run_component", "sample_label_args"]
+__all__ = ["MeasurementHarnessing", "count_cases", "record_result", "run_component", "sample_label_args"]
 
 
 @solution("measurement-harness", kind="event", entry="components", example=".")

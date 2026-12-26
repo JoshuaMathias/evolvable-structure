@@ -25,11 +25,6 @@ def run_compare(config, args: argparse.Namespace) -> int:
         return 2
 
 
-def run_cassette(config, args: argparse.Namespace) -> int:
-    from esoi.optimization.measurement_harness.interface import cassette_run_cli
-    return cassette_run_cli(args.rest, str(config.harness.get("cassette", "")), config.root)
-
-
 def run_attest(config, args: argparse.Namespace) -> int:
     from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import NoteWords, attest_run_cli
     return attest_run_cli(config, args.component, args.impl, args.reason, args.through, args.author, args.result, note=NoteWords(
@@ -301,8 +296,6 @@ structure-fit | | Rate an implementation's structure fit: without an answer it p
     --judge | choices=ai,human default=ai |
     --by | default= | Who judged
     --evidence | default= | For a person's rating: where they said it
-cassette | | The cassette of recorded model calls: stats
-    rest | nargs=REMAINDER |
 select | | Show which implementation runs, or promote a winner
     solution | nargs=? default=None |
     --name | default=None | Per-call choice to explain (the `using=` layer)

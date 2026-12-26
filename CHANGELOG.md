@@ -4,6 +4,7 @@ What a project built on ESOI notices, and what it has to do. One entry says one 
 
 ## Unreleased
 
+- **Taken out: `esoi cassette stats`**, with `cassette.stats`, `read_counts` and the file `counts.json`. Each run says in its details how many calls were replayed and what they had cost; the entries of a cassette are the lines of its `calls.jsonl`. A `counts.json` that is there can be deleted.
 - **`esoi find` finds more.** The finder that comes with ESOI had fallen behind an earlier one: of 86 requests, solution relevance answered 25 rightly with it and now 43 to 46. It reads a solution's id, weighs a word by where it stands and how rare it is, and counts the problems, ideals and implementations that are linked. **To do** for code that calls `lexical_finder` or reads its likelihoods: it returns entries of every kind, not only solutions, and the scale is new (no candidate below 0.23, a poor match below 0.4).
 - **A result is stale once the finder it used has changed**, also when a setting or a call chose the finder, which no import shows. `esoi stale` knows it where the log of runs is.
 - **Numbers that nobody has recalculated yet say so**, "not yet checked independently": what a stage with `by=human` or `requires` decides, scores and comparisons over several repositories, and the agreement of ratings. [The list](docs/explanation/what-is-esoi.md#what-is-shown-so-far-and-what-isnt). Nothing is calculated otherwise; a script that reads the line "Numbers:" of `esoi follow` finds "Numbers, over two repositories (...):" there.
