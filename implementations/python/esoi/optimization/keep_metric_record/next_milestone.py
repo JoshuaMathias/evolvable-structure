@@ -1384,7 +1384,7 @@ def run_cli(config, argument: str = "", as_json: bool = False, all_solutions: bo
         from esoi.understanding.solution_consideration import look_again
         asked = json.dumps(result.get("act") or {}, ensure_ascii=False)
         row = subject if kind == "solution" else subject[0] if kind == "milestone" else {}
-        due = [one for one in look_again.within(look_again.passed(config, loaded, with_experiments=False), [subject.intent_id] if argument and kind == "intent" else None, row.get("solution_id", "")) if one.day not in asked]
+        due = [one for one in look_again.within(look_again.passed(config, loaded, with_experiments=False), [subject.intent_id] if argument and kind == "intent" else None, row.get("solution_id", "")) if not (one.day in asked and " has come" in asked)]
         if due:
             result["look_again"] = [{"id": one.ident, "day": one.day, "text": one.text, "commands": list(one.answer)} for one in due]
             if not as_json and show is None:      # at a terminal the screen shows them (``answer_in_place``)

@@ -151,3 +151,14 @@ def test_a_day_that_has_come_offers_the_other_way_beside_staying(shop):
     assert "WHY IT STAYS" in said and "WHY IT CHANGES" in said
     kept, other = (next(line.split("--implementation ")[1].split()[0] for line in said.splitlines() if words in line) for words in ("WHY IT STAYS", "WHY IT CHANGES"))
     assert kept != other
+
+
+def test_the_day_to_look_is_said_first_also_when_nothing_was_noted(shop):
+    shop("new", "metric", ID, "Orders lost each week", "--lower-is-better", "--apply")
+    for asked, answer in (("Who it is for and who decides", "me"), ("What must not happen to anyone", "nothing"), ("How often it can be tried", TODAY.isoformat())):
+        shop("knowledge", "add", "--solution", ID, "--claim", f"{asked}: {answer}", "--source", "person: me", "--apply")
+    said = shop("next")
+    assert said.count("has come") == 1 and "nothing is noted yet" in said and "Look again on" not in said and "Nothing more to write" not in said, said
+    shop("knowledge", "add", "--solution", ID, "--claim", f"How often it can be tried: {(TODAY + DAY).isoformat()}", "--source", "person: me", "--apply")
+    said = shop("next")
+    assert "has come" not in said and f"Look again on {(TODAY + DAY).isoformat()}" in said, said

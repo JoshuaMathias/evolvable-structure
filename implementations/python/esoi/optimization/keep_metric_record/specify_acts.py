@@ -224,6 +224,10 @@ def go_and_try_act(config, loaded, row: Dict[str, str]) -> Optional[Dict[str, An
     elif min(noted[way] for way in left) >= noted_standing.LEAST_TRIES or (kind == "date" and look <= datetime.date.today().isoformat() and any(noted.values())):
         question = ("There are enough tries to look at." if kind != "date" or min(noted[way] for way in left) >= noted_standing.LEAST_TRIES else f"{look}, the day you chose to look, has come.") + " Look at all of them with your notes, and decide."
         command, after = side_by_side, ""
+    elif kind == "date" and look <= datetime.date.today().isoformat():      # nothing is noted: whoever forgot, or got no answer, needs the reminder most
+        question = (f"{look}, the day you chose to look, has come, and nothing is noted yet. What happened with each: {'; '.join(title.get(w, w) for w in left)}? No answer or no change is a result too. Note it, or choose now by what you know: "
+                    f"`{choose}`.{guard}")
+        command, after = note_it.format(sid, "THE-WAY-YOU-TRIED"), f'or another day: `esoi knowledge add --solution {sid} --claim "{noted_by_hand.ASKED["often"]}: YYYY-MM-DD" --source "person: in their own words" --apply`'
     else:
         if len(left) == 1:
             turn, way = (f"{' and '.join(title.get(w, w) for w in crossed)} crossed a line, so only {title.get(left[0], left[0])} is left. It is not known whether that would have prevented the harm, so ask this first. If you go on with it, go carefully.", left[0])
