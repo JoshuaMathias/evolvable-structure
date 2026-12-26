@@ -1,4 +1,5 @@
 """The command line, end to end over a scaffolded repository."""
+import json
 import os
 
 import pytest
@@ -142,6 +143,9 @@ def test_select_explains_the_cascade_and_writes_a_snapshot(repo, capsys, monkeyp
     assert run(repo, "select", "greet-a-person", "--name", "ghost") == 2 and "Unknown implementation 'ghost'" in capsys.readouterr().err
     assert run(repo, "select", "--snapshot", str(repo / "esoi_selection.json")) == 0
     assert '"default": "greet"' in (repo / "esoi_selection.json").read_text()
+    assert run(repo, "retire", "greet-a-person", "--why", "Nobody is greeted any more", "--apply") == 0
+    assert run(repo, "select", "--snapshot", str(repo / "esoi_selection.json")) == 0
+    assert "greet-a-person" not in json.loads((repo / "esoi_selection.json").read_text())   # its code may be gone, and one missing module rejects the whole package
 
 
 def test_promote_is_automatic_unless_the_solution_opts_out_with_proposal(repo, capsys):

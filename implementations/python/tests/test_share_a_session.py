@@ -15,6 +15,17 @@ def test_the_pages_of_a_session(tmp_path, monkeypatch, capsys):
     page = status.read_text(encoding="utf-8")
     assert "Greet everybody by name." in page and "- look at the greeting" in page and page.endswith("- 2026-01-01: began\n")
 
+    from esoi.ui.share_a_session.session_page import GAPS, about, PROBLEM_FIELDS, gaps
+    rows = [{"problem_id": "p", "name": "Too cold", "description": "Too cold.", "who_has_it": "guests", "significance": ""}]
+    held = about(rows, "problem_id", ["p"], PROBLEM_FIELDS)
+    assert held[0]["missing"] == ["Description", "Significance"]      # a description that repeats the name says nothing
+    full = {"name": "S", "approach": "a", "purpose": "b", "description": "c", "measures_of_success": "d", "milestones": "e", "metric": "f", "problems": held, "ideals": []}
+    lacking = gaps({"solution": full, "intent": {"vision": "v", "solution_coherence": "w", "problems": [], "ideals": [], "covered": True}})
+    assert lacking["solution"] == ['Description of "Too cold"', 'Significance of "Too cold"', "Ideals (none linked)"] and lacking["intent"] == ["Ideals (none)"], lacking
+    capsys.readouterr()
+    main(["session", "status", "greet-a-person", "--page", str(status)])
+    assert (GAPS in status.read_text(encoding="utf-8")) == ("Fill these in" in capsys.readouterr().out)
+
     mine.write_text("# Prompt\nMake it warmer.\n", encoding="utf-8")
     main(["next", "--person", "ana", "--once"])
     for _ in range(2):

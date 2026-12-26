@@ -53,7 +53,7 @@ def test_a_mistyped_setting_is_an_error_that_names_the_nearest(tmp_path, text, s
 
 
 def test_a_table_whose_names_are_the_projects_own_stays_open(tmp_path):
-    (tmp_path / "esoi.toml").write_text('[selection]\nmy-solution = "fast"\n[hygiene.patterns]\nmine = "x+"\n[switching.my-solution]\nalpha = 0.01\n[rules.S38]\nenabled = true\n')
+    (tmp_path / "esoi.toml").write_text('[selection]\nmy-solution = "fast"\n[hygiene.patterns]\nmine = "x+"\n[switching.my-solution]\nalpha = 0.01\n[balance.greet.own]\nshares = {real = 0.2}\n[rules.S38]\nenabled = true\n')
     assert config_module.load(tmp_path).switching["my-solution"]["alpha"] == 0.01
 
 

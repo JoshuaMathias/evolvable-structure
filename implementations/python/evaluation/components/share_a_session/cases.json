@@ -17,16 +17,29 @@
       {
        "id": "Plants dry out",
        "name": "Plants dry out",
-       "line": "Plants dry out"
+       "line": "Plants dry out",
+       "fields": {
+        "description": "Plants dry out"
+       },
+       "missing": []
       }
      ],
      "ideals": [
       {
        "id": "Green beds",
        "name": "Green beds",
-       "line": "Green beds"
+       "line": "Green beds",
+       "fields": {
+        "principle": "Green beds"
+       },
+       "missing": []
       }
-     ]
+     ],
+     "milestones": "",
+     "metric": "",
+     "application_question": "",
+     "out_of_scope": "",
+     "knowledge": ""
     },
     "intent": {
      "id": "garden",
@@ -36,14 +49,22 @@
       {
        "id": "Little time",
        "name": "Little time",
-       "line": "Little time"
+       "line": "Little time",
+       "fields": {
+        "description": "Little time"
+       },
+       "missing": []
       }
      ],
      "ideals": [
       {
        "id": "Easy care",
        "name": "Easy care",
-       "line": "Easy care"
+       "line": "Easy care",
+       "fields": {
+        "principle": "Easy care"
+       },
+       "missing": []
       }
      ],
      "solutions": [
@@ -59,7 +80,10 @@
        "line": "Eat what we grow.",
        "here": true
       }
-     ]
+     ],
+     "opportunities": "",
+     "solution_coherence": "",
+     "covered": true
     },
     "milestones": [
      {
@@ -125,16 +149,29 @@
       {
        "id": "Plants dry out",
        "name": "Plants dry out",
-       "line": "Plants dry out"
+       "line": "Plants dry out",
+       "fields": {
+        "description": "Plants dry out"
+       },
+       "missing": []
       }
      ],
      "ideals": [
       {
        "id": "Green beds",
        "name": "Green beds",
-       "line": "Green beds"
+       "line": "Green beds",
+       "fields": {
+        "principle": "Green beds"
+       },
+       "missing": []
       }
-     ]
+     ],
+     "milestones": "",
+     "metric": "",
+     "application_question": "",
+     "out_of_scope": "",
+     "knowledge": ""
     },
     "intent": {
      "id": "garden",
@@ -144,14 +181,22 @@
       {
        "id": "Little time",
        "name": "Little time",
-       "line": "Little time"
+       "line": "Little time",
+       "fields": {
+        "description": "Little time"
+       },
+       "missing": []
       }
      ],
      "ideals": [
       {
        "id": "Easy care",
        "name": "Easy care",
-       "line": "Easy care"
+       "line": "Easy care",
+       "fields": {
+        "principle": "Easy care"
+       },
+       "missing": []
       }
      ],
      "solutions": [
@@ -167,7 +212,10 @@
        "line": "Eat what we grow.",
        "here": true
       }
-     ]
+     ],
+     "opportunities": "",
+     "solution_coherence": "",
+     "covered": true
     },
     "milestones": [
      {
@@ -190,10 +238,10 @@
    },
    "page": "",
    "find": [
-    "- Plants dry out",
-    "- Green beds",
-    "- Little time",
-    "- Easy care"
+    "- **Plants dry out**",
+    "- **Green beds**",
+    "- **Little time**",
+    "- **Easy care**"
    ],
    "times": 2
   },
@@ -208,10 +256,10 @@
      "History"
     ],
     "found": [
-     "- Plants dry out",
-     "- Green beds",
-     "- Little time",
-     "- Easy care"
+     "- **Plants dry out**",
+     "- **Green beds**",
+     "- **Little time**",
+     "- **Easy care**"
     ],
     "questions": 0
    }
@@ -235,16 +283,29 @@
       {
        "id": "Plants dry out",
        "name": "Plants dry out",
-       "line": "Plants dry out"
+       "line": "Plants dry out",
+       "fields": {
+        "description": "Plants dry out"
+       },
+       "missing": []
       }
      ],
      "ideals": [
       {
        "id": "Green beds",
        "name": "Green beds",
-       "line": "Green beds"
+       "line": "Green beds",
+       "fields": {
+        "principle": "Green beds"
+       },
+       "missing": []
       }
-     ]
+     ],
+     "milestones": "",
+     "metric": "",
+     "application_question": "",
+     "out_of_scope": "",
+     "knowledge": ""
     },
     "intent": {
      "id": "garden",
@@ -254,14 +315,22 @@
       {
        "id": "Little time",
        "name": "Little time",
-       "line": "Little time"
+       "line": "Little time",
+       "fields": {
+        "description": "Little time"
+       },
+       "missing": []
       }
      ],
      "ideals": [
       {
        "id": "Easy care",
        "name": "Easy care",
-       "line": "Easy care"
+       "line": "Easy care",
+       "fields": {
+        "principle": "Easy care"
+       },
+       "missing": []
       }
      ],
      "solutions": [
@@ -277,7 +346,10 @@
        "line": "Eat what we grow.",
        "here": true
       }
-     ]
+     ],
+     "opportunities": "",
+     "solution_coherence": "",
+     "covered": true
     },
     "milestones": [
      {
@@ -341,16 +413,29 @@
       {
        "id": "Plants dry out",
        "name": "Plants dry out",
-       "line": "Plants dry out"
+       "line": "Plants dry out",
+       "fields": {
+        "description": "Plants dry out"
+       },
+       "missing": []
       }
      ],
      "ideals": [
       {
        "id": "Green beds",
        "name": "Green beds",
-       "line": "Green beds"
+       "line": "Green beds",
+       "fields": {
+        "principle": "Green beds"
+       },
+       "missing": []
       }
-     ]
+     ],
+     "milestones": "",
+     "metric": "",
+     "application_question": "",
+     "out_of_scope": "",
+     "knowledge": ""
     },
     "intent": {
      "id": "garden",
@@ -360,14 +445,22 @@
       {
        "id": "Little time",
        "name": "Little time",
-       "line": "Little time"
+       "line": "Little time",
+       "fields": {
+        "description": "Little time"
+       },
+       "missing": []
       }
      ],
      "ideals": [
       {
        "id": "Easy care",
        "name": "Easy care",
-       "line": "Easy care"
+       "line": "Easy care",
+       "fields": {
+        "principle": "Easy care"
+       },
+       "missing": []
       }
      ],
      "solutions": [
@@ -383,7 +476,10 @@
        "line": "Eat what we grow.",
        "here": true
       }
-     ]
+     ],
+     "opportunities": "",
+     "solution_coherence": "",
+     "covered": true
     },
     "milestones": [
      {
@@ -447,16 +543,29 @@
       {
        "id": "Plants dry out",
        "name": "Plants dry out",
-       "line": "Plants dry out"
+       "line": "Plants dry out",
+       "fields": {
+        "description": "Plants dry out"
+       },
+       "missing": []
       }
      ],
      "ideals": [
       {
        "id": "Green beds",
        "name": "Green beds",
-       "line": "Green beds"
+       "line": "Green beds",
+       "fields": {
+        "principle": "Green beds"
+       },
+       "missing": []
       }
-     ]
+     ],
+     "milestones": "",
+     "metric": "",
+     "application_question": "",
+     "out_of_scope": "",
+     "knowledge": ""
     },
     "intent": {
      "id": "garden",
@@ -466,14 +575,22 @@
       {
        "id": "Little time",
        "name": "Little time",
-       "line": "Little time"
+       "line": "Little time",
+       "fields": {
+        "description": "Little time"
+       },
+       "missing": []
       }
      ],
      "ideals": [
       {
        "id": "Easy care",
        "name": "Easy care",
-       "line": "Easy care"
+       "line": "Easy care",
+       "fields": {
+        "principle": "Easy care"
+       },
+       "missing": []
       }
      ],
      "solutions": [
@@ -489,7 +606,10 @@
        "line": "Eat what we grow.",
        "here": true
       }
-     ]
+     ],
+     "opportunities": "",
+     "solution_coherence": "",
+     "covered": true
     },
     "milestones": [
      {
@@ -558,16 +678,29 @@
       {
        "id": "Plants dry out",
        "name": "Plants dry out",
-       "line": "Plants dry out"
+       "line": "Plants dry out",
+       "fields": {
+        "description": "Plants dry out"
+       },
+       "missing": []
       }
      ],
      "ideals": [
       {
        "id": "Green beds",
        "name": "Green beds",
-       "line": "Green beds"
+       "line": "Green beds",
+       "fields": {
+        "principle": "Green beds"
+       },
+       "missing": []
       }
-     ]
+     ],
+     "milestones": "",
+     "metric": "",
+     "application_question": "",
+     "out_of_scope": "",
+     "knowledge": ""
     },
     "intent": {
      "id": "garden",
@@ -577,14 +710,22 @@
       {
        "id": "Little time",
        "name": "Little time",
-       "line": "Little time"
+       "line": "Little time",
+       "fields": {
+        "description": "Little time"
+       },
+       "missing": []
       }
      ],
      "ideals": [
       {
        "id": "Easy care",
        "name": "Easy care",
-       "line": "Easy care"
+       "line": "Easy care",
+       "fields": {
+        "principle": "Easy care"
+       },
+       "missing": []
       }
      ],
      "solutions": [
@@ -600,7 +741,10 @@
        "line": "Eat what we grow.",
        "here": true
       }
-     ]
+     ],
+     "opportunities": "",
+     "solution_coherence": "",
+     "covered": true
     },
     "milestones": [
      {
@@ -665,16 +809,29 @@
       {
        "id": "Plants dry out",
        "name": "Plants dry out",
-       "line": "Plants dry out"
+       "line": "Plants dry out",
+       "fields": {
+        "description": "Plants dry out"
+       },
+       "missing": []
       }
      ],
      "ideals": [
       {
        "id": "Green beds",
        "name": "Green beds",
-       "line": "Green beds"
+       "line": "Green beds",
+       "fields": {
+        "principle": "Green beds"
+       },
+       "missing": []
       }
-     ]
+     ],
+     "milestones": "",
+     "metric": "",
+     "application_question": "",
+     "out_of_scope": "",
+     "knowledge": ""
     },
     "intent": {
      "id": "garden",
@@ -684,14 +841,22 @@
       {
        "id": "Little time",
        "name": "Little time",
-       "line": "Little time"
+       "line": "Little time",
+       "fields": {
+        "description": "Little time"
+       },
+       "missing": []
       }
      ],
      "ideals": [
       {
        "id": "Easy care",
        "name": "Easy care",
-       "line": "Easy care"
+       "line": "Easy care",
+       "fields": {
+        "principle": "Easy care"
+       },
+       "missing": []
       }
      ],
      "solutions": [
@@ -707,7 +872,10 @@
        "line": "Eat what we grow.",
        "here": true
       }
-     ]
+     ],
+     "opportunities": "",
+     "solution_coherence": "",
+     "covered": true
     },
     "milestones": [
      {
@@ -771,16 +939,29 @@
       {
        "id": "Plants dry out",
        "name": "Plants dry out",
-       "line": "Plants dry out"
+       "line": "Plants dry out",
+       "fields": {
+        "description": "Plants dry out"
+       },
+       "missing": []
       }
      ],
      "ideals": [
       {
        "id": "Green beds",
        "name": "Green beds",
-       "line": "Green beds"
+       "line": "Green beds",
+       "fields": {
+        "principle": "Green beds"
+       },
+       "missing": []
       }
-     ]
+     ],
+     "milestones": "",
+     "metric": "",
+     "application_question": "",
+     "out_of_scope": "",
+     "knowledge": ""
     },
     "intent": {
      "id": "garden",
@@ -790,14 +971,22 @@
       {
        "id": "Little time",
        "name": "Little time",
-       "line": "Little time"
+       "line": "Little time",
+       "fields": {
+        "description": "Little time"
+       },
+       "missing": []
       }
      ],
      "ideals": [
       {
        "id": "Easy care",
        "name": "Easy care",
-       "line": "Easy care"
+       "line": "Easy care",
+       "fields": {
+        "principle": "Easy care"
+       },
+       "missing": []
       }
      ],
      "solutions": [
@@ -813,7 +1002,10 @@
        "line": "Eat what we grow.",
        "here": true
       }
-     ]
+     ],
+     "opportunities": "",
+     "solution_coherence": "",
+     "covered": true
     },
     "milestones": [
      {
@@ -872,7 +1064,12 @@
      "description": "",
      "measures_of_success": "",
      "problems": [],
-     "ideals": []
+     "ideals": [],
+     "milestones": "",
+     "metric": "",
+     "application_question": "",
+     "out_of_scope": "",
+     "knowledge": ""
     },
     "intent": {
      "id": "i",
@@ -880,7 +1077,10 @@
      "vision": "",
      "problems": [],
      "ideals": [],
-     "solutions": []
+     "solutions": [],
+     "opportunities": "",
+     "solution_coherence": "",
+     "covered": false
     },
     "milestones": [
      {
@@ -1160,16 +1360,29 @@
       {
        "id": "Plants dry out",
        "name": "Plants dry out",
-       "line": "Plants dry out"
+       "line": "Plants dry out",
+       "fields": {
+        "description": "Plants dry out"
+       },
+       "missing": []
       }
      ],
      "ideals": [
       {
        "id": "Green beds",
        "name": "Green beds",
-       "line": "Green beds"
+       "line": "Green beds",
+       "fields": {
+        "principle": "Green beds"
+       },
+       "missing": []
       }
-     ]
+     ],
+     "milestones": "",
+     "metric": "",
+     "application_question": "",
+     "out_of_scope": "",
+     "knowledge": ""
     },
     "intent": {
      "id": "garden",
@@ -1179,14 +1392,22 @@
       {
        "id": "Little time",
        "name": "Little time",
-       "line": "Little time"
+       "line": "Little time",
+       "fields": {
+        "description": "Little time"
+       },
+       "missing": []
       }
      ],
      "ideals": [
       {
        "id": "Easy care",
        "name": "Easy care",
-       "line": "Easy care"
+       "line": "Easy care",
+       "fields": {
+        "principle": "Easy care"
+       },
+       "missing": []
       }
      ],
      "solutions": [
@@ -1202,7 +1423,10 @@
        "line": "Eat what we grow.",
        "here": true
       }
-     ]
+     ],
+     "opportunities": "",
+     "solution_coherence": "",
+     "covered": true
     },
     "milestones": [
      {
@@ -1267,16 +1491,29 @@
       {
        "id": "Plants dry out",
        "name": "Plants dry out",
-       "line": "Plants dry out"
+       "line": "Plants dry out",
+       "fields": {
+        "description": "Plants dry out"
+       },
+       "missing": []
       }
      ],
      "ideals": [
       {
        "id": "Green beds",
        "name": "Green beds",
-       "line": "Green beds"
+       "line": "Green beds",
+       "fields": {
+        "principle": "Green beds"
+       },
+       "missing": []
       }
-     ]
+     ],
+     "milestones": "",
+     "metric": "",
+     "application_question": "",
+     "out_of_scope": "",
+     "knowledge": ""
     },
     "intent": {
      "id": "garden",
@@ -1286,49 +1523,85 @@
       {
        "id": "Problem 1",
        "name": "Problem 1",
-       "line": "Problem 1"
+       "line": "Problem 1",
+       "fields": {
+        "description": "Problem 1"
+       },
+       "missing": []
       },
       {
        "id": "Problem 2",
        "name": "Problem 2",
-       "line": "Problem 2"
+       "line": "Problem 2",
+       "fields": {
+        "description": "Problem 2"
+       },
+       "missing": []
       },
       {
        "id": "Problem 3",
        "name": "Problem 3",
-       "line": "Problem 3"
+       "line": "Problem 3",
+       "fields": {
+        "description": "Problem 3"
+       },
+       "missing": []
       },
       {
        "id": "Problem 4",
        "name": "Problem 4",
-       "line": "Problem 4"
+       "line": "Problem 4",
+       "fields": {
+        "description": "Problem 4"
+       },
+       "missing": []
       },
       {
        "id": "Problem 5",
        "name": "Problem 5",
-       "line": "Problem 5"
+       "line": "Problem 5",
+       "fields": {
+        "description": "Problem 5"
+       },
+       "missing": []
       },
       {
        "id": "Problem 6",
        "name": "Problem 6",
-       "line": "Problem 6"
+       "line": "Problem 6",
+       "fields": {
+        "description": "Problem 6"
+       },
+       "missing": []
       },
       {
        "id": "Problem 7",
        "name": "Problem 7",
-       "line": "Problem 7"
+       "line": "Problem 7",
+       "fields": {
+        "description": "Problem 7"
+       },
+       "missing": []
       },
       {
        "id": "Problem 8",
        "name": "Problem 8",
-       "line": "Problem 8"
+       "line": "Problem 8",
+       "fields": {
+        "description": "Problem 8"
+       },
+       "missing": []
       }
      ],
      "ideals": [
       {
        "id": "Easy care",
        "name": "Easy care",
-       "line": "Easy care"
+       "line": "Easy care",
+       "fields": {
+        "principle": "Easy care"
+       },
+       "missing": []
       }
      ],
      "solutions": [
@@ -1344,7 +1617,10 @@
        "line": "Eat what we grow.",
        "here": true
       }
-     ]
+     ],
+     "opportunities": "",
+     "solution_coherence": "",
+     "covered": true
     },
     "milestones": [
      {
@@ -1367,9 +1643,9 @@
    },
    "page": "",
    "find": [
-    "- Problem 5",
+    "- **Problem 5**",
     "- and 3 more",
-    "- Problem 6"
+    "- **Problem 6**"
    ],
    "times": 2
   },
@@ -1384,7 +1660,7 @@
      "History"
     ],
     "found": [
-     "- Problem 5",
+     "- **Problem 5**",
      "- and 3 more"
     ],
     "questions": 0
@@ -1421,6 +1697,135 @@
      "Choices: drip lines; by hand"
     ],
     "questions": 1
+   }
+  }
+ },
+ {
+  "id": "SES-019",
+  "kind": "status",
+  "area": "status",
+  "description": "what is not specified yet is named on both levels",
+  "args": {
+   "facts": {
+    "solution": {
+     "id": "water",
+     "name": "Water the garden",
+     "approach": "Water by what the soil needs.",
+     "purpose": "Keep plants alive.",
+     "description": "One rule for all beds.",
+     "measures_of_success": "",
+     "problems": [
+      {
+       "id": "Plants dry out",
+       "name": "Plants dry out",
+       "line": "Plants dry out",
+       "fields": {
+        "description": "Plants dry out",
+        "who_has_it": "The beds by the wall",
+        "significance": ""
+       },
+       "missing": [
+        "Description",
+        "Significance"
+       ]
+      }
+     ],
+     "ideals": [],
+     "milestones": "",
+     "metric": "",
+     "application_question": "",
+     "out_of_scope": "",
+     "knowledge": ""
+    },
+    "intent": {
+     "id": "garden",
+     "name": "A garden",
+     "vision": "The garden feeds us.",
+     "problems": [
+      {
+       "id": "Little time",
+       "name": "Little time",
+       "line": "Little time",
+       "fields": {
+        "description": "Little time"
+       },
+       "missing": []
+      }
+     ],
+     "ideals": [
+      {
+       "id": "Easy care",
+       "name": "Easy care",
+       "line": "Easy care",
+       "fields": {
+        "principle": "Easy care"
+       },
+       "missing": []
+      }
+     ],
+     "solutions": [
+      {
+       "id": "share",
+       "name": "Share the harvest",
+       "line": "Give away what is left.",
+       "here": false
+      },
+      {
+       "id": "grow",
+       "name": "Grow food",
+       "line": "Eat what we grow.",
+       "here": true
+      }
+     ],
+     "opportunities": "",
+     "solution_coherence": "",
+     "covered": true
+    },
+    "milestones": [
+     {
+      "id": "grow",
+      "name": "Grow food",
+      "milestone": "First tomatoes",
+      "position": 1,
+      "total": 2,
+      "target": "2026-08-01"
+     },
+     {
+      "id": "water",
+      "name": "Water the garden",
+      "milestone": "No dry week",
+      "position": 2,
+      "total": 3,
+      "target": ""
+     }
+    ]
+   },
+   "page": "",
+   "find": [
+    "Who has it: The beds by the wall",
+    "Ideals (none linked)",
+    "Significance of \"Plants dry out\"",
+    "Solution coherence"
+   ],
+   "times": 1
+  },
+  "expect": {
+   "eq": {
+    "sections": [
+     "To review",
+     "Containing solution",
+     "Top intent",
+     "Current milestone",
+     "Now",
+     "History"
+    ],
+    "found": [
+     "Who has it: The beds by the wall",
+     "Significance of \"Plants dry out\"",
+     "Ideals (none linked)",
+     "Solution coherence"
+    ],
+    "questions": 0
    }
   }
  }

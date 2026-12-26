@@ -315,7 +315,10 @@ def check_evaluation_folders(ctx: Context) -> List[str]:
 
 
 def check_numbers_in_prose(ctx: Context) -> List[str]:
-    """S22: no score, percentage, dollar amount or case count in a waiver reason or a specification field."""
+    """S22: no score, percentage, dollar amount or case count in a waiver reason or a specification field. In a project with neither a package nor evaluation cases nothing is scored: a number there is
+    a fact of the project itself, a price or the success its owner named."""
+    if not ctx.config.package and not ctx.config.evaluation.is_dir():
+        return []
     bad: List[str] = []
     prose = [("waivers.csv", f"{w['rule']} {w['path']}", "reason", w["reason"]) for w in ctx.registry.waivers]
     prose += spec_prose(ctx)

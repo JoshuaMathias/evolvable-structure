@@ -23,7 +23,7 @@ RULES: Dict[str, Dict[str, Any]] = {
 TABLES: Dict[str, Any] = {
     "adopts": {NAMED: dict.fromkeys(("repo", "url"))},
     "balance": {NAMED: {"weights": dict.fromkeys(("accuracy", "cost", "time")), **dict.fromkeys(("cost_per_case_usd", "seconds_per_case", "source")), "source_access": SOURCE_ACCESS,
-                        "diagnostics": {NAMED: dict.fromkeys(("min", "max"))}}},
+                        "diagnostics": {NAMED: dict.fromkeys(("min", "max"))}, "own": ANY}},
     "builds_on": {NAMED: {NAMED: dict.fromkeys(("repo", "component", "share", "on_stale", "arm_prefix"))}},
     "consider": {**dict.fromkeys(("budget", "places", "solutions")), "records": dict.fromkeys(("file", "kind", "id", "solution", "candidate", "results", "scale"))},
     "consumer": dict.fromkeys(("library", "column_prefix", "port_modules", "pin_name", "selection", "solutions_csv")),

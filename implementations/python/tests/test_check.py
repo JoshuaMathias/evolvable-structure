@@ -350,6 +350,22 @@ def test_s3_allows_a_named_root_script_and_a_waiver_can_excuse_one(cfg):
     assert not [line for line in check.check(cfg) if line.startswith(("S3", "S9"))]
 
 
+def test_a_project_that_names_no_package_is_told_nothing_about_where_python_files_go(cfg):
+    (cfg.root / "convert.py").write_text('"""Convert."""\n')
+    assert any(line.startswith("S3 convert.py") for line in check.check(cfg))
+    cfg.package = ""
+    assert not any(line.startswith("S3 convert.py") for line in check.check(cfg))
+
+
+def test_a_project_where_nothing_is_scored_may_name_its_own_numbers(cfg):
+    import shutil
+    edit(cfg, "solutions.csv", "solution_id", "greet-a-person", "purpose", "Greet 8 of 10 guests, for $300 at most.")
+    assert any(line.startswith("S22 solutions.csv greet-a-person") for line in check.check(cfg))
+    cfg.package = ""
+    shutil.rmtree(cfg.evaluation)
+    assert not any(line.startswith("S22") for line in check.check(cfg))
+
+
 def stale_rival_repo(cfg):
     """A committed repository where the selected arm was recorded after the measured code changed and its rival before."""
     import subprocess
