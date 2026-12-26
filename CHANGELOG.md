@@ -4,6 +4,7 @@ What a project built on ESOI notices, and what it has to do. One entry says one 
 
 ## Unreleased
 
+- **The guides say when to specialize a solution**: when you expect a different implementation to be best for a use case, or success means something different there. It is like copying a function and editing its interface or its inside; applying a solution is like calling it with your own arguments. See "When to specialize" in `docs/explanation/a-solution-inherits-from-the-one-it-specializes.md`. Nothing to do in a project.
 - **`esoi session status` shows every field of the containing solution and the top intent**, with their problems and ideals. A line "Not specified yet:" names what is missing.
 - **A tier 1 rating asks about the metric's own purpose.** Where a metric is carried out by a general way of measuring adopted from the library, `esoi.tier_one_brief` and every page showed the library's sentence in its place, so a rater judged something else. The library's words now fill only what the metric leaves empty. Ratings made under such a metric may be worth making again.
 - **Where nothing is scored** (no package and no evaluation cases), a price, a share or a success such as "8 of 10 pupils pass" may stand in any field (rule S22).

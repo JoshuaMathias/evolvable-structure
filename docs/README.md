@@ -111,7 +111,7 @@ Why it is built this way. Start with the idea, then the pieces.
 - [Declare environment needs beside the arm](explanation/environment-needs.md): why an arm states its variables, API keys and packages, and how assembly reports them.
 - [Override only what differs, and say why](explanation/override-only-what-differs.md): why defaults are hierarchical and an override cites its own specifications.
 - [Every solution names how it stays changeable](explanation/every-solution-names-how-it-stays-changeable.md): the approach for each kind of solution (data, design, code, documents and more), `esoi evolvability`, and objects with parts.
-- [A solution inherits from the one it specializes](explanation/a-solution-inherits-from-the-one-it-specializes.md): what a narrower kind takes over, what stays its own, and what it means when it has its own metric.
+- [A solution inherits from the one it specializes](explanation/a-solution-inherits-from-the-one-it-specializes.md): when different use cases call for a specialized solution, how each is judged by its own success, what it takes over and what stays its own.
 - [Adopting solutions from a library](explanation/adopting-solutions-from-a-library.md): adopted, specialized and own solutions, and why an application refers to a library's jobs instead of copying them.
 - [What belongs in the library and what stays in an application](explanation/what-belongs-where.md): the test, with a table.
 - [How a solution is applied, from start to finish](explanation/how-a-solution-is-applied-from-start-to-finish.md): the solution flow for the next interface with the specification writing flow nested in it, what is built, and the decisions waiting for the author.

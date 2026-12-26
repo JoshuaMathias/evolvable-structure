@@ -96,6 +96,13 @@ circumstance it serves. The baseline is the incumbent and ties go to it, and a g
 So pass the baseline arm as the incumbent to `slice_verdicts` (above, `plain`): the add-on has to beat it inside the circumstance
 it serves, under the same `run_filter`, and a TIE is the baseline keeping its place.
 
+## When the difference lasts
+
+A circumstance is how you find out that the best implementation depends on the situation. Once that is shown on enough cases, matters to the intent and is a use case
+people can recognize beforehand, [specialize the solution](../explanation/a-solution-inherits-from-the-one-it-specializes.md#when-to-specialize) for it. The narrower
+solution inherits every field it leaves empty, and the metric unless it states its own. It is measured on the cases of its own use and selects its own best implementation. When you already expect such a difference before
+measuring, start with the specialized solutions.
+
 ## Designed, not built
 
 A routed selection (a map from circumstance to arm, written by `esoi select --promote`, and a `facts=` layer in `esoi.runtime.implementation_selection.declare` that
