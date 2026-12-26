@@ -159,7 +159,7 @@ def spec_related_action(args: argparse.Namespace, index, config) -> int:
         hits = spec_index.related(index, args.target, args.depth, max(args.k, 1))
     except KeyError:
         print(failure(f"No specification {args.target!r} in {config.root} (a project's own specifications are read with --config <its folder>){did_you_mean(index, args.target)}"), file=sys.stderr)
-        return 1
+        return 2
     by_id = {e["id"]: e for e in index["entries"]}
     print("\n".join(f"{spec_index.line(by_id[h['id']])}  (step {h['depth']} via {h['via']})" for h in hits))
     acts = sorted(a for a, sid in ACT_ALIASES.items() if sid == args.target and a not in ("advance", "advance-a-solution", "entry", "recover"))
@@ -182,7 +182,7 @@ def spec_show_action(config, args: argparse.Namespace, index) -> int:
         print(spec_index.show(config, index, target, args.tier))
     except KeyError:
         print(failure(f"No specification {args.target!r} in {config.root} (a project's own specifications are read with --config <its folder>){did_you_mean(index, args.target)}"), file=sys.stderr)
-        return 1
+        return 2
     return 0
 
 
@@ -198,7 +198,7 @@ def spec_prompt_action(config, args: argparse.Namespace) -> int:
         made = solution_prompt.prompt(network, args.target, args.task, solution_prompt.budget_of(config, args.budget), knowledge=args.knowledge)
     except KeyError:
         print(failure(f"No solution {args.target!r} in {config.root} (a prompt is for a solution; `esoi spec show {args.target}` says what it is, if anything; a project's own are read with --config <its folder>)"), file=sys.stderr)
-        return 1
+        return 2
     print(json.dumps(made, indent=1) if args.json else made["text"])
     return 0
 
@@ -215,6 +215,7 @@ def print_consider(found, as_list: bool) -> None:
 
 def run_consider(config, args: argparse.Namespace) -> int:
     """``esoi consider``: one generated prompt per solution a text concerns, and per parent level, as JSON."""
+    from esoi.understanding.find_applicable_solution.find_applicable import FinderNotAdopted
     from esoi.understanding.solution_consideration import fan_out, solution_prompt
     from esoi.understanding.spec_search import spec_index
     if not args.text and not args.solution:
@@ -224,10 +225,14 @@ def run_consider(config, args: argparse.Namespace) -> int:
     unknown = [s for s in args.solution or () if s not in network.solutions]
     if unknown:
         print(failure(f"No solution {', '.join(unknown)}"), file=sys.stderr)
-        return 1
+        return 2
     index = spec_index.cached(config, Path(args.cache)) if args.cache else spec_index.build(config)
-    print_consider(fan_out.consider(network, index, args.text, args.max, solution_prompt.budget_of(config, args.budget), args.arm,
-                                    args.solution or (), args.knowledge), args.list)
+    try:
+        found = fan_out.consider(network, index, args.text, args.max, solution_prompt.budget_of(config, args.budget), args.arm, args.solution or (), args.knowledge)
+    except FinderNotAdopted as missing:
+        print(failure(f"{str(missing)[0].upper()}{str(missing)[1:]}. Or name the solutions: `esoi consider TEXT --solution ID`"), file=sys.stderr)
+        return 2
+    print_consider(found, args.list)
     return 0
 
 
@@ -238,7 +243,7 @@ def knowledge_cards(config, args: argparse.Namespace) -> int:
     network = solution_prompt.load(config, stale=False)
     if args.solution not in network.solutions:
         print(failure(f"No solution {args.solution!r}"), file=sys.stderr)
-        return 1
+        return 2
     made = solution_prompt.prompt(network, args.solution, "", solution_prompt.budget_of(config, None))
     cards = [knowledge.stable_card(network, args.solution, made["text"])] + [knowledge.item_card(i) for i in made["knowledge"]]
     print(json.dumps({"cards": cards, "quarantine": [knowledge.item_card(i) for i in made["knowledge_inactive"]]}, indent=1))

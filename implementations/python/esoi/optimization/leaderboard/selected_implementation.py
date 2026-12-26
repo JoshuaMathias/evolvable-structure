@@ -108,15 +108,17 @@ def what_a_call_runs(config, solution_id: str) -> Dict[str, str]:
 
 
 def leader(config, row: Dict[str, str], loaded) -> Optional[str]:
-    """The arm with the best share of cases passed in the latest recorded results of the solution's component, when there is one clear leader."""
+    """The arm with the best result among the latest of the solution's component that may be adopted (no gate case failed, not below its stage's minimum), when there is one clear leader."""
     try:
-        from esoi.optimization.leaderboard import results_log
+        from esoi.optimization.leaderboard import ranking, results_log, stage_standings
+        from esoi.optimization.promote_the_winner.interface import solution_stages
         from esoi.structure.intent_registry.registry import harness_arms
         arms = harness_arms(config, row.get("metric_command", ""))
         if not arms:   # no program measures it, and what people noted by hand is nobody's choice until a person makes it
             return None
         latest = {i: rows[-1] for i, rows in results_log.all_results(config.results_path).get(arms[0][0], {}).items()}
-        share = {i: int(r.get("passed") or 0) / max(int(r.get("cases") or 1), 1) for i, r in latest.items()}
+        out = stage_standings.not_adoptable(solution_stages(config, loaded, row), latest)
+        share = {i: ranking.pass_rate(r) for i, r in latest.items() if i not in out}
         if not share:
             return None
         best = max(share.values())

@@ -83,7 +83,7 @@ def verdict_label(d: "rival_decisions.Decision") -> str:
     if d.outcome == "rival" and d.switch and d.significant:
         standing = "beats the selected arm"
     elif d.outcome == "rival" and d.switch:
-        standing = "leads the selected arm (best guess, not yet significant)"
+        standing = "is ahead of the selected arm, but it may be chance"
     if not tested:
         number = "point estimates only, no per-case rows for both arms"
     else:

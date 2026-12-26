@@ -32,10 +32,12 @@ from dataclasses import dataclass
 import hashlib
 import json
 import os
+import sys
 import re
 from pathlib import Path
 from typing import Callable, Dict, List, Optional, Tuple
 
+from esoi.terminal_text import failure
 from esoi.structure.intent_registry.config import Config
 from esoi.understanding.review_tracker import field_merge
 
@@ -247,8 +249,9 @@ def settings(config: Config) -> Tuple[str, str]:
     sheet_id = os.environ.get(table.get("sheet_id_env", "ESOI_SHEET_ID")) or table.get("sheet_id", "")
     credentials = os.environ.get(table.get("credentials_env", "ESOI_SHEETS_CREDENTIALS")) or table.get("credentials", "")
     if not sheet_id or not credentials:
-        raise SystemExit("`esoi sheet-sync` needs a sheet id and a credentials file: set "
-                         f"{table.get('sheet_id_env', 'ESOI_SHEET_ID')} and {table.get('credentials_env', 'ESOI_SHEETS_CREDENTIALS')}")
+        print(failure("`esoi sheet-sync` needs a sheet id and a credentials file: set "
+                      f"{table.get('sheet_id_env', 'ESOI_SHEET_ID')} and {table.get('credentials_env', 'ESOI_SHEETS_CREDENTIALS')}"), file=sys.stderr)
+        raise SystemExit(2)
     return sheet_id, str(Path(credentials).expanduser())
 
 

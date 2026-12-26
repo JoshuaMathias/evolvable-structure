@@ -26,6 +26,12 @@ def pass_rate(row: Row) -> float:
     return count("passed") / max(count("cases"), 1)
 
 
+def result_words(row: Row) -> str:
+    """The result as it is shown: the number that decides, and beside a score how many cases passed."""
+    passed = f"{row.get('passed', '')}/{row.get('cases', '')}"
+    return f"score {pass_rate(row):.3g} ({passed} passed)" if str(row.get("balanced") or "").strip() else passed
+
+
 def dollars(row: Row) -> float:
     """The recorded dollar cost; a model-calling run whose cost is blank (no price known) counts as unbounded, never
     as free."""

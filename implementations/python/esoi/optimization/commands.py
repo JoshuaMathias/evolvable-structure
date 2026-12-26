@@ -253,11 +253,11 @@ attest | | Say what a program can't: with --result, how one try of an alternativ
     --through | default= | The last commit the attestation covers (default HEAD)
     --author,--by | default= | Who says so (default: git user.name and user.email)
 leaderboard | | Rank implementations
-    --strict | action=store_true | Exit 1 when a rival beats a selected implementation, a verdict rests on a result of older code or one that can't be compared with the code here, or a selected implementation scores lower than its last result on the same cases by more than chance
+    --strict | action=store_true | Exit 1 when another implementation is to replace a selected one, a selected one failed a gate case or is below its stage's minimum, a verdict rests on a result of older code or one that can't be compared with the code here, or a selected implementation scores lower than its last result on the same cases by more than chance
     --no-drop | action=store_true | As --strict, and also when a selected implementation scores lower than its last result on the same cases by what chance could explain (for a metric that gives the same score each time)
 cascade | | The stages of a costly metric, what each implementation reached, and what to run next
     solution | nargs=? default= |
-    --strict | action=store_true | Exit 1 when the cascade chooses another implementation than `selected`
+    --strict | action=store_true | Exit 1 when another implementation is to replace the selected one, or the selected one failed a gate case or is below its stage's minimum
 next | | The one next step for a solution, an intent or a milestone id, as a question and the command that answers it; --all prints everything known about it, --json the same as data (computed, never stored; a task in another system carries the milestone id)
     subject | nargs=? default= | A solution id, an intent id or a milestone id (<solution id>#<key>); none: with no intent yet the entry act, with several parent-less intents the choose-intent act, else the top intent
     --person | default= | The opaque key of the person asking, supplied by the caller (ESOI never resolves identity): the act is recorded as offered to them, and their last focus is the default focus
@@ -299,9 +299,9 @@ cassette | | The cassette of recorded model calls: stats
 select | | Show which implementation runs, or promote a winner
     solution | nargs=? default=None |
     --name | default=None | Per-call choice to explain (the `using=` layer)
-    --promote | action=store_true | Switch `selected` to the rival that wins on the solution's metric
+    --promote | action=store_true | Switch `selected` to the implementation that is ahead on the solution's metric and may be adopted, and say how sure the lead is
     --apply | action=store_true | For promote: apply the proposals of solutions that opted out with `promotion` = proposal (a person ran this); every other solution is promoted by the metric without it
-    --dry-run | action=store_true | For promote: print what would change without writing it
+    --dry-run | action=store_true | For promote: print what would change without writing it (exit 1 when there is something to change)
     --snapshot | default=None metavar=FILE | Write the defaults and modules as JSON for a package without the specifications
     --standalone | default=None metavar=FILE.py | To stop using ESOI: write a small Python file that keeps today's choices, to import `solution` and `implementation` from instead of esoi
 """

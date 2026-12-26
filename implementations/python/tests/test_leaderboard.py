@@ -92,7 +92,7 @@ def test_the_board_prints_a_verdict_and_strict_fails_on_a_challenger(tmp_path):
                                     "metric_command": "esoi run mini --impl a"}])
     lines = []
     assert board_report.board(cfg, registry, strict=False, say=lines.append) == 0
-    assert any("! b should replace the selected a" in line for line in lines) and any("LOSS" in line for line in lines)
+    assert any("! b is ahead of the selected a, but it may be chance" in line for line in lines) and any("LOSS" in line for line in lines)
     assert board_report.board(cfg, registry, strict=True, say=lambda text: None) == 1
 
 
@@ -179,7 +179,7 @@ def test_the_board_names_the_mismatch_and_strict_reports_it(tmp_path):
     lines = []
     assert board_report.board(cfg, registry, strict=False, say=lines.append) == 0
     text = "\n".join(lines)
-    assert "UNMEASURED" in text and "mini (selected: a) UNMEASURED" in text and "WIN:" not in text and "LOSS" not in text and "? b is not comparable with a" in text
+    assert "UNMEASURED" in text and "mini (selected: a) UNMEASURED" in text and ") WIN" not in text and ") LOSS" not in text and "? b is not comparable with a" in text
     assert board_report.board(cfg, registry, strict=True, say=lambda t: None) == 1
 
 
@@ -242,10 +242,10 @@ def test_a_significant_paired_gain_replaces_the_selected_arm():
 def test_a_lead_chance_could_explain_still_wins_by_default_and_says_it_is_a_best_guess():
     data, log = arms([True] * 21 + [False] * 9, [True] * 17 + [False] * 13)   # a alone passes 4, b alone none: a leads
     found = rival_decisions.decisions(data, "a", per_case=log)[0]
-    assert found.outcome == "incumbent" and not found.significant and "best guess, not yet significant" in found.text
+    assert found.outcome == "incumbent" and not found.significant and "but it may be chance" in found.text
     data, log = arms([True] * 17 + [False] * 13, [True] * 21 + [False] * 9)   # b alone passes 4: two-sided p = 0.125, above 0.05
     label, detail = verdict_labels.verdict(data, "a", per_case=log)
-    assert label == "LOSS" and "best guess, not yet significant" in detail and "p=0.125" in detail and "4 of 30 cases disagree" in detail
+    assert label == "LOSS" and "but it may be chance" in detail and "p=0.125" in detail and "4 of 30 cases disagree" in detail
     assert [r["impl"] for r in rival_decisions.challengers(data, "a", per_case=log)] == ["b"]
 
 
@@ -254,7 +254,7 @@ def test_require_significance_keeps_the_selected_arm_until_the_lead_is_significa
     strict = switching_policy.Policy(require_significance=True)
     label, detail = verdict_labels.verdict(data, "a", per_case=log, policy=strict)
     assert label == "TIE" and "is not shown better than a (p=0.125, 4 of 30 cases disagree); more cases would settle it" in detail
-    assert "b 0.7 (95% 0.52 to 0.83) against a 0.567 (95% 0.39 to 0.73), difference +0.133" in detail
+    assert "(0.7 against 0.567)" in detail
     assert rival_decisions.challengers(data, "a", per_case=log, policy=strict) == []
 
 
@@ -311,7 +311,7 @@ def test_aggregate_pass_counts_on_the_same_cases_get_fishers_exact_test():
     assert found.basis == "significance" and found.outcome == "rival" and "exact Fisher test" in found.text and found.switch
     assert found.p == pytest.approx(stats.fisher_exact_two_sided(22, 40, 10, 40))
     label, detail = verdict_labels.verdict(rows(row("a", 20, 40), row("b", 24, 40)), "a")
-    assert label == "LOSS" and "best guess, not yet significant" in detail   # ahead by 4 of 40, not significant: still the best guess
+    assert label == "LOSS" and "but it may be chance" in detail   # ahead by 4 of 40, not significant: still the best guess
     assert verdict_labels.verdict(rows(row("a", 20, 40), row("b", 24, 40)), "a", policy=switching_policy.Policy(require_significance=True))[0] == "TIE"
     assert rival_decisions.decisions(rows(row("a", 20, 40), row("b", 24, 40, sha="")), "a") == []   # an unverified row is no comparison
 
@@ -363,4 +363,4 @@ def test_with_require_significance_a_stricter_alpha_or_minimum_of_cases_keeps_th
 def test_alpha_and_min_cases_alone_only_change_what_counts_as_significant(tmp_path):
     data, log = arms([True] * 20 + [False] * 20, [True] * 20 + [False] * 8 + [True] * 12)
     found = rival_decisions.decisions(data, "a", per_case=log, policy=switching_policy.Policy(alpha=0.0001))[0]
-    assert found.switch and not found.significant and "best guess, not yet significant" in found.text
+    assert found.switch and not found.significant and "but it may be chance" in found.text

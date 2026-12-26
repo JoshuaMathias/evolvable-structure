@@ -1,4 +1,4 @@
-"""The verdict of a selected implementation (WIN, TIE, LOSS or UNMEASURED) for a component, a solution and each circumstance slice."""
+"""The verdict of a selected implementation (WIN, TIE, LOSS, FAILED or UNMEASURED) for a component, a solution and each circumstance slice."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -7,11 +7,11 @@ from typing import Dict, List, Optional, Tuple
 from esoi.structure.intent_registry import intents, tables
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.registry import Registry
-from esoi.optimization.leaderboard import declared_choice
+from esoi.optimization.leaderboard import declared_choice, gate_cases
 from esoi.optimization.leaderboard.arm_selection import selected_arm
 from esoi.optimization.leaderboard.results_log import Row, Rows, all_results, as_whole, latest_by_impl, per_case_rows
 from esoi.optimization.leaderboard.scorer_history import with_scorers
-from esoi.optimization.leaderboard.rival_decisions import best_guess, decisions
+from esoi.optimization.leaderboard.rival_decisions import MAY_BE_CHANCE, best_guess, decisions
 from esoi.optimization.leaderboard.rival_pairing import rival_pairs
 from esoi.optimization.leaderboard.switching_policy import Policy, policy_for
 
@@ -42,24 +42,37 @@ def verdict(rows: Rows, selected: str, eval_dir: Optional[Path] = None,
             history: Optional[Dict[str, List[Row]]] = None, per_case: Optional[List[Row]] = None,
             policy: Optional[Policy] = None) -> Tuple[str, str]:
     """How the selected implementation stands against the other measured ones, as ``(label, detail)``. LOSS: a rival should replace
-    it. WIN: it is shown, or guessed, better than every rival. TIE: no rival is shown better, so it stays. The detail says which
-    basis decided each rival: a significance test or a best guess."""
+    it. FAILED: it failed a gate case and no rival may take its place. WIN: it is shown, or guessed, better than every rival. TIE: no
+    rival is shown better, so it stays. The detail says which basis decided each rival: a significance test or a best guess."""
     if rows.get(selected) is None:
         guess, why = best_guess(rows, eval_dir)
         return "UNMEASURED", "the selected implementation has no recorded row" + (f"; {why}" if len(rows) else "")
     pairs, unmatched = rival_pairs(rows, selected, eval_dir, history)
-    if not pairs:
-        return "UNMEASURED", no_rival_detail(unmatched)
-    return outcome_label(decisions(rows, selected, eval_dir, history, per_case, policy))
+    label, detail = outcome_label(decisions(rows, selected, eval_dir, history, per_case, policy)) if pairs else ("UNMEASURED", no_rival_detail(unmatched))
+    return failed_or(label, detail, rows[selected])
+
+
+def failed_or(label: str, detail: str, own: Optional[Row], declared=None) -> Tuple[str, str]:
+    """The verdict, or FAILED for a selected implementation that failed a gate case or is below its stage's minimum (what ``declared``, the cascade's answer, bars), and that no other one may replace."""
+    why = (declared.barred.get(own["impl"], "") if declared is not None and own else "") or gate_cases.why_failed(own or {})
+    if label in ("LOSS", "FAILED") or not why:
+        return label, detail
+    return "FAILED", f"{own['impl']}{':' if why.startswith('its') else ''} {why}, and no other measured on the same cases may take its place"
 
 
 def outcome_label(found: list) -> Tuple[str, str]:
     """``(label, detail)`` from the decisions against each rival: LOSS if one should replace the selected arm, WIN if it beat all, else TIE."""
     text = "; ".join(d.text for d in sorted(found, key=lambda d: d.rival))
-    beaten = sorted(d.rival for d in found if d.outcome == "rival" and d.switch)
-    if beaten:
-        return "LOSS", "beaten by " + ", ".join(beaten) + ": " + text
+    if any(d.outcome == "rival" and d.switch for d in found):
+        return "LOSS", text
     return ("WIN" if all(d.outcome == "incumbent" for d in found) else "TIE"), text
+
+
+def in_words(label: str, detail: str) -> str:
+    """The label as it is printed, no surer than the comparison is."""
+    if label == "FAILED":
+        return "GATE FAILED" if "gate case" in detail else "BELOW MINIMUM"
+    return label + {"WIN": f" (ahead, {MAY_BE_CHANCE})", "LOSS": f" (behind, {MAY_BE_CHANCE})"}.get(label, "") if MAY_BE_CHANCE in detail else label
 
 
 def solution_verdicts(config: Config, solutions: List[Row], results: Optional[Dict[str, Rows]] = None,
@@ -107,7 +120,8 @@ def solution_verdict(config: Config, row: Row, results: Dict[str, Rows], history
     declared = declared_choice.declared_decision(config, registry, comp, (history or {}).get(comp, {}), impl) if registry and impl in results.get(comp, {}) else None
     if declared is not None:   # the metric's stage declares what lead a challenger needs: its decision is the verdict, as in S10 and `esoi select`
         label = cascade_label(declared, impl)
-        label, detail = held_back(config, comp, label, (f"beaten by {declared.winner}: " if label == "LOSS" else "") + declared.why, impl, *declared_rows(declared, impl))
+        label, detail = held_back(config, comp, label, (f"{declared.winner} is to replace {impl}: " if label == "LOSS" else "") + declared.why, impl, *declared_rows(declared, impl))
+        label, detail = failed_or(label, detail, results[comp][impl], declared)
         return dict(verdict=label, detail=detail, component=comp, selected_by=row.get("selected_by", ""))
     asked = (results.get(comp, {}), impl, config.evaluation, (history or {}).get(comp), per_case, policy_for(config, row["solution_id"], comp, per_case))
     label, detail = verdict(*asked)

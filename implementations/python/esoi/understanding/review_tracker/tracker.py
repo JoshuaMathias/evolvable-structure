@@ -35,7 +35,7 @@ from esoi.structure.library_adoption import inheritance
 TRACKING = ["tracking_status", "tracking_owner", "tracking_updated", "tracking_notes"]
 TABS = ["problems", "ideals", "solutions", "implementations", "metrics"]
 # What a solution's verdict means for its status (the leaderboard decides; see verdict_labels.verdict).
-STATUS_BY_VERDICT = {"WIN": "decided-by-metric", "TIE": "tie-kept", "LOSS": "beaten-by-rival",
+STATUS_BY_VERDICT = {"WIN": "decided-by-metric", "TIE": "tie-kept", "LOSS": "beaten-by-rival", "FAILED": "failed-its-gate",
                      "UNMEASURED": "no-rival-measured"}
 ALTERNATIVE_MARKERS = ("ALTERNATIVE", "ABLATION", "VALIDITY", "GUESS")
 Row = Dict[str, str]

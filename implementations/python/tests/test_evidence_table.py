@@ -77,4 +77,4 @@ def test_the_leaderboard_shows_the_interval_and_the_difference(tmp_path):
     board_report.board(cfg, registry, say=said.append)
     text = "\n".join(said)
     assert "20/40 (95% 0.35 to 0.65)" in text and "32/40 (95% 0.65 to 0.90)" in text
-    assert "b 0.8 (95% 0.65 to 0.90) against a 0.5 (95% 0.35 to 0.65), difference +0.3" in text
+    assert "b is better than a (0.8 against 0.5; " in text

@@ -234,7 +234,7 @@ def decide(config: Config, found: Finding, comp: str, rows: Dict[str, Dict[str, 
     decided = [d for d in rival_decisions.decisions(rows, child_arm, config.evaluation, history, per_case, policy) if d.rival == parent_arm]
     d = decided[0]
     numbers = f"{parent_arm} {ranking.pass_rate(d.other):.3g} against {child_arm} {ranking.pass_rate(d.own):.3g} on {case_identity.describe_cases(d.own)}; {d.text}"
-    return (numbers, *verdict_advice(d.outcome, kind, sid, parent_arm, child_arm, numbers))
+    return (numbers, *verdict_advice("incumbent" if d.barred else d.outcome, kind, sid, parent_arm, child_arm, numbers, d.significant))
 
 
 def add_stale(config: Config, comp: str, found: Finding, recorded: Tuple[Tuple[str, Optional[Dict[str, str]]], ...], mine: Optional[Dict[str, str]]) -> None:
@@ -246,12 +246,13 @@ def add_stale(config: Config, comp: str, found: Finding, recorded: Tuple[Tuple[s
     found.stale = found.stale.rstrip("; ")
 
 
-def verdict_advice(outcome: str, kind: str, sid: str, parent_arm: str, child_arm: str, numbers: str) -> Tuple[str, str]:
-    """``(verdict, advice)`` for the parent's arm against the child's, from the decision's outcome."""
+def verdict_advice(outcome: str, kind: str, sid: str, parent_arm: str, child_arm: str, numbers: str, sure: bool) -> Tuple[str, str]:
+    """``(verdict, advice)`` for the parent's arm against the child's, from the decision's outcome, and whether that is ``sure`` or may be chance."""
     override = kind == "override"
+    chance = "" if sure else f", {rival_decisions.MAY_BE_CHANCE}"
     if outcome == "rival":
-        return "drop", (f"override can be dropped: on your own metric {parent_arm} now beats {child_arm}; remove the override of {sid}"
-                        if override else f"adopt {parent_arm}: it beats {child_arm} on your own metric; update the lock: esoi lock --update --solution {sid}")
+        return "drop", (f"override can be dropped: on your own metric {parent_arm} {'now beats' if sure else 'is now ahead of'} {child_arm}{chance}; remove the override of {sid}"
+                        if override else f"adopt {parent_arm}: it {'beats' if sure else 'is ahead of'} {child_arm} on your own metric{chance}; update the lock: esoi lock --update --solution {sid}")
     if outcome == "tie":
         return "adopt", (f"adopt {parent_arm}: it holds on your own metric (not worse than {child_arm}); drop the override of {sid}"
                          if override else f"adopt {parent_arm}: it holds on your own metric; update the lock: esoi lock --update --solution {sid}")

@@ -12,8 +12,9 @@ from pathlib import Path
 from typing import Dict, List, Optional
 
 from esoi.terminal_text import amount
-from esoi.optimization.leaderboard import noted_standing, ranking, results_log, rival_decisions
+from esoi.optimization.leaderboard import noted_standing, ranking, results_log, rival_decisions, stage_standings
 from esoi.optimization.leaderboard.arm_kinds import guesses
+from esoi.optimization.promote_the_winner.interface import solution_stages
 from esoi.structure.intent_registry.registry import Registry, harness_arms
 from esoi.structure.intent_registry.specs import retired_ways
 from esoi.structure.library_adoption import inheritance
@@ -100,6 +101,7 @@ def section(registry: Registry, view: View, solution: Dict[str, str], unmeasured
     for metric in metrics_of(registry, solution)[:1]:
         arms = harness_arms(view.config, metric.get("command", "")) if view.config is not None else []
         rows = view.results.get(arms[0][0], {}) if arms else {}
+        out = stage_standings.not_adoptable(solution_stages(view.config, registry, solution), rows) if rows else {}
         ranked = ranking.rank(rows) if rows else []
         if not rows and by_people(view) and not any(r.get("solution_id") == sid for r in registry.implementations):      # one thing to do has no ways to list
             continue
@@ -117,11 +119,13 @@ def section(registry: Registry, view: View, solution: Dict[str, str], unmeasured
             lines += ["| # | Implementation | Result | Cost per pass | In use |", "|---|---|---|---|---|"]
             typed = guesses(view.config, arms[0][0])
             for row in shown(ranked, picked):
-                lines.append(f"| {ranked.index(row) + 1} | {impl_name(registry, sid, row['impl'])} | {result_cell(row)}{', a guess typed in' if row['impl'].split('@')[0] in typed else ''} | {cost_cell(row)} | "
+                lines.append(f"| {ranked.index(row) + 1} | {impl_name(registry, sid, row['impl'])} | {result_cell(row)}{', may not be adopted' if row['impl'] in out else ''}{', a guess typed in' if row['impl'].split('@')[0] in typed else ''} | {cost_cell(row)} | "
                              f"{'selected' if row['impl'].split('@')[0] == picked else ''} |")
-            if sure := how_sure(view.config, arms[0][0], rows):
+            lines += [line for impl, why in out.items() for line in ("", f"`{impl}` may not be adopted, whatever its result: {why}.{' It is in use all the same.' if impl.split('@')[0] == picked else ''}")]
+            eligible = {impl: row for impl, row in rows.items() if impl not in out}
+            if sure := how_sure(view.config, arms[0][0], eligible):
                 lines += ["", sure]
-            if picked and ranked[0]["impl"].split("@")[0] != picked:
+            if picked and eligible and picked in eligible and ranking.rank(eligible)[0]["impl"].split("@")[0] != picked:
                 lines += ["", "The one in use is chosen at the deciding stage of the cascade (see the leaderboard), which can differ from the latest run ranked here."]
             more = len(ranked) - len(shown(ranked, picked))
             if more > 0:

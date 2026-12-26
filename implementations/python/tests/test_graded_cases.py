@@ -106,7 +106,7 @@ def test_the_page_that_says_how_to_score_a_case_works_as_it_is_written(measured,
             del sys.modules[module]
         assert main(["run", "greet_a_person", "--impl", name, "--record"]) == 0
     found = compared(config)
-    assert found.significant and found.disagree == 20 and "near 0.8 against far 0.2" in found.text
+    assert found.significant and found.disagree == 20 and "near is better than far (0.8 against 0.2; " in found.text
 
 
 def test_answers_that_are_each_separate_are_counted_one_by_one(tmp_path, monkeypatch, capsys):

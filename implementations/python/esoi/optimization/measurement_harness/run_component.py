@@ -167,7 +167,7 @@ def say_totals(run: Run, summary: Dict[str, Any], totals: Totals, parts: list, r
         say(f"Note: no model was called, so the ${cost} is not money spent: it is the charge the arm's meter priced from the configuration "
             f"(store size, selected context size, source reads), which the balanced score weighs as cost")
     if failed := gate_cases.failed_ids(summary):   # a gate case fails the run whatever the pass rate
-        say(f"GATE FAILED: {', '.join(failed)} ({summary['gates']} gate cases run): the run fails and its arm is not selectable or promotable, whatever its pass rate")
+        say(gate_cases.in_plain_words(failed))
     elif missing := gate_cases.not_run(summary):
         say(f"Note: only {missing[0]} of {missing[1]} gate cases were run, so the gates are not shown to hold; an arm is promoted only on a run of every gate case")
     if "balanced" in summary:

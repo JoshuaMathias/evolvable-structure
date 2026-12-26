@@ -411,7 +411,7 @@ def run_flow_inner(config: Config, intent_id: str, apply: bool = False, budget: 
     if not simulate:
         write_run(config, run, outcome, why, left)
     say_outcome(config, run, outcome, why, left, simulate, say)
-    return 0 if outcome in ("done", "limit-reached", "budget-out", "budget-unmeasurable", "paid-refused", "waiting-for-person") else 2 if outcome == "invalid-answer" else 1
+    return 0 if outcome in ("done", "limit-reached", "budget-out", "waiting-for-person") else 2 if outcome == "invalid-answer" else 1
 
 
 def would_repeat(run: Run) -> str:

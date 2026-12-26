@@ -33,13 +33,17 @@ Part of [Measuring Solutions](../README.md)
 
 | # | Implementation | Result | Cost per pass | In use |
 |---|---|---|---|---|
-| 1 | `two_questions` | 88% (23 of 26 cases) | $0.0001 |  |
-| 2 | `defined_levels` | 88% (21 of 24 cases) | 1.1 calls |  |
-| 3 | `one_open_question` | 88% (21 of 24 cases) | 1.1 calls |  |
+| 1 | `two_questions` | 88% (23 of 26 cases), may not be adopted | $0.0001 |  |
+| 2 | `defined_levels` | 88% (21 of 24 cases), may not be adopted | 1.1 calls |  |
+| 3 | `one_open_question` | 88% (21 of 24 cases), may not be adopted | 1.1 calls |  |
 
-How sure: `two_questions` and `defined_levels`, `one_open_question` are level.
+`two_questions` may not be adopted, whatever its result: its pass rate is below the stage's minimum of 0.9.
 
-The one in use is chosen at the deciding stage of the cascade (see the leaderboard), which can differ from the latest run ranked here.
+`defined_levels` may not be adopted, whatever its result: its pass rate is below the stage's minimum of 0.9.
+
+`one_open_question` may not be adopted, whatever its result: its pass rate is below the stage's minimum of 0.9.
+
+How sure: not yet. The lead of `refuses_everything` over `defined_levels`, `one_open_question`, `two_questions` could be chance, and more cases would settle it.
 
 1 more compared; the full list is in the results log.
 

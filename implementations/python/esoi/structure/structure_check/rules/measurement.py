@@ -206,21 +206,22 @@ def rival_problems(ctx: Context, r: Dict[str, str], per_case, chosen) -> List[st
     history = {impl: rs for impl, rs in without_archived(config, ctx.history.get(comp, {}), sel, comp).items() if impl not in baseline or impl == sel}
     pooled = stage_standings.pooled_history(history, lambda row: stale_reason(config, comp, row, False), config)   # repeats of one arm are one result; S10 reads every row, so only a defective row or other cases keep one out
     declared = declared_choice.declared_decision(config, ctx.registry, comp, ctx.history.get(comp, {}), sel, lambda row: stale_reason(config, comp, row, False))
-    if declared is not None:   # the metric's stage declares what lead a challenger needs (lead=, tie-break=): that decision, not the plain comparison, says who beats the selected arm
+    if declared is not None:   # the metric's stage declares what lead a challenger needs (lead=, tie-break=): that decision, not the plain comparison, says who is to replace the selected arm
         beaten = [declared.winner] if declared.winner != sel else []
         if beaten and declared_choice.cannot_tell(config, comp, declared.compared.get(sel), declared.compared.get(declared.winner)):
             return []   # nobody can tell here whether these numbers are of this code; S20 says so
         if beaten and not ctx.waived("S10", f"{r['solution_id']}:{declared.winner}"):
-            return [f"S10 {r['solution_id']}: {declared.winner} beats the selected {sel} under the metric's cascade ({declared.why}); "
+            return [f"S10 {r['solution_id']}: {declared.winner} is to replace the selected {sel} under the metric's cascade ({declared.why}); "
                     "adopt the winner or add a waiver naming the pending decision"]
         return []
     pick_history, pick_policy = selection_view(pooled, per_case, chosen.get(comp) or switching_policy.Policy())
     if sel not in pick_history:
         return []
-    better = [x["impl"] for x in rival_decisions.challengers({i: rs[-1] for i, rs in pick_history.items()}, sel, config.evaluation, pick_history, per_case, pick_policy)
-              if not declared_choice.cannot_tell(config, comp, pick_history[sel][-1], x)]
+    ahead = [d for d in rival_decisions.decisions({i: rs[-1] for i, rs in pick_history.items()}, sel, config.evaluation, pick_history, per_case, pick_policy)
+             if d.outcome == "rival" and d.switch and not declared_choice.cannot_tell(config, comp, pick_history[sel][-1], d.other)]
+    better = [d.rival for d in ahead]
     if better and not ctx.waived("S10", f"{r['solution_id']}:{','.join(sorted(better))}"):
-        return [f"S10 {r['solution_id']}: {', '.join(better)} beat the selected {sel} in the results log; "
+        return [f"S10 {r['solution_id']}: {'; '.join(rival_decisions.standing_words(d, sel) for d in ahead)} in the results log; "
                 "adopt the winner or add a waiver naming the pending decision"]
     return []
 

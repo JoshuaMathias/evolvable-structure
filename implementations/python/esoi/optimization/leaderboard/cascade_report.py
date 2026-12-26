@@ -5,8 +5,10 @@ import datetime
 from dataclasses import dataclass
 from typing import Callable, List, Optional, Tuple
 
+from esoi.terminal_text import failure, sentence
 from esoi.optimization.leaderboard import arm_selection, inherited_gate, results_log, switching_policy
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import stale_reason
+from esoi.optimization.leaderboard.ranking import result_words
 from esoi.optimization.leaderboard.results_log import Row
 from esoi.optimization.leaderboard.scorer_history import with_scorers
 from esoi.optimization.leaderboard.cascade_stages import Stage, expectation_notes, load_stages, unwatched
@@ -29,7 +31,7 @@ def describe(row: Optional[Row]) -> str:
         return "not run"
     if int(float(row.get("runs") or 0)) > 1:
         return f"{row.get('passed_total', '?')}/{row.get('cases_total', '?')} over {row['runs']} runs of the same {row.get('cases', '?')} cases, newest {row.get('date', '?')}"
-    return f"{row.get('passed', '?')}/{row.get('cases', '?')} on {row.get('date', '?')}"
+    return f"{result_words(row)} on {row.get('date', '?')}"
 
 
 def public_lines(config, registry, solution_id: str, graded, stages: List[Stage], say: Callable[[str], None]) -> None:
@@ -52,9 +54,9 @@ def public_lines(config, registry, solution_id: str, graded, stages: List[Stage]
                 say(f"      To settle it: {estimate.settle}")
 
 
-def report_standings(config, stages, standing, decision, chosen: str, say: Callable[[str], None]) -> int:
+def report_standings(stages, standing, decision, say: Callable[[str], None]) -> None:
     """Print each implementation's result per stage and the cascade's choice (``decision``, with the phrase saying why it stands when the stage
-    declares a lead requirement); returns 1 when the choice differs from the selected one."""
+    declares a lead requirement)."""
     for impl, s in sorted(standing.items()):
         say(f"  {impl}: " + "; ".join(f"{stage.name} {describe(s.rows.get(i))}"
                                        + (f" (expired: {s.expired[i][1]})" if i in s.expired else "")
@@ -62,16 +64,15 @@ def report_standings(config, stages, standing, decision, chosen: str, say: Calla
     for note in decision.notes:
         say(f"  Note: {note}")
     if not decision.winner:
-        return 0
+        return
     latest = stages[max(st.reached for st in standing.values())].name
     deciding = f"decided at {decision.sufficient}, the tier stated as sufficient for switching; latest stage run: {latest}" if decision.sufficient \
         else f"latest stage run: {stages[decision.stage].name}"
-    say(f"  Chosen by the cascade (the metric's reading, not the selection, which is the line below): {decision.winner} ({deciding})")
+    say(f"  Ahead in the cascade: {decision.winner} ({deciding})")
     if decision.why:
         say(f"  Why it stands: {decision.why}")
     for line in challenger_lines(stages, standing, decision):
         say(f"  {line}")
-    return int(bool(chosen and chosen != decision.winner))
 
 
 def challenger_lines(stages, standing, decision) -> List[str]:
@@ -138,8 +139,8 @@ class CascadeRun:
     say: Callable[[str], None]
 
 
-def report_metric(run: CascadeRun, metric: dict, stages, errors, owners: List[str]) -> int:
-    """Print one metric's cascade; returns 1 when its choice differs from the selected implementation."""
+def report_metric(run: CascadeRun, metric: dict, stages, errors, owners: List[str]) -> None:
+    """Print one metric's cascade."""
     config, loaded, history, say = run.config, run.loaded, run.history, run.say
     from esoi.optimization.leaderboard.tiers import label, stage_tiers
     named = [f"{s.name} (tier {label(t)}{', ' + s.by if s.by else ''})" if t is not None else s.name for s, t in zip(stages, stage_tiers(stages))]
@@ -161,12 +162,11 @@ def report_metric(run: CascadeRun, metric: dict, stages, errors, owners: List[st
         say(to_rate)
     if not stages or not component or component not in history:
         say("  No results yet: every stage is not run" if stages else "  Fix the list to read it")
-        return 0
+        return
     standing, decision = decision_for(config, component, stages, history[component], lambda row: stale_reason(config, component, row, True), run.today, chosen,
                                       sufficient=switching_policy.sufficient_tier_for(config, owners, metric))
-    behind = report_standings(config, stages, standing, decision, chosen, say)
+    report_standings(stages, standing, decision, say)
     report_next_stages(config, stages, standing, component, chosen, say)
-    return behind
 
 
 def graded_evidence(config, today: Optional[datetime.date]) -> dict:
@@ -179,26 +179,32 @@ def graded_evidence(config, today: Optional[datetime.date]) -> dict:
 def run_cli(config, solution: str = "", strict: bool = False, say: Callable[[str], None] = print,
             today: Optional[datetime.date] = None) -> int:
     """``esoi cascade [SOLUTION]``: each stage, every implementation's result per stage (a stage not run says so), which
-    implementation the cascade chooses against the selected one, and the next stage worth running. With ``strict`` it
-    exits 1 when the chosen implementation is not the selected one."""
+    implementation is ahead and which is selected, whether to switch (as ``esoi select --promote`` says it), and the next stage worth running.
+    With ``strict`` it exits 1 when another is to replace the selected one, or the selected one fails a gate and none may."""
     from esoi.structure.intent_registry import registry as registry_module
     from esoi.structure.intent_registry.tables import ids
     loaded = registry_module.load(config)
+    if solution and solution not in (known := [r["solution_id"] for r in loaded.every_solution()]):
+        say(failure(f"{solution!r} is not a solution here; the solutions are: {', '.join(known[:12]) or 'none yet'}"))
+        return 2
     history = with_scorers(config, results_log.all_results(config.results_path))
     graded = graded_evidence(config, today)
     run = CascadeRun(config, loaded, graded, history, today, say)
-    found, behind = 0, 0
+    from esoi.optimization.leaderboard import selection_line
+    found, behind, prefers = 0, 0, selection_line.proposals(config, loaded, solution)
     for metric in loaded.metrics:
         stages, errors = load_stages(config, metric)
         owners = ids(metric.get("solution_ids", ""))
         if not stages and not errors or (solution and solution not in owners):
             continue
         found += 1
-        behind += report_metric(run, metric, stages, errors, owners)
-        from esoi.optimization.leaderboard import selection_line
+        report_metric(run, metric, stages, errors, owners)
         for owner in owners:
             if chosen_line := selection_line.line(config, owner, loaded):
                 say(f"  {chosen_line}")
+            if owner in prefers and (said := selection_line.preference(prefers[owner])):
+                say(f"  {sentence(said)}")
+                behind += prefers[owner].failing or prefers[owner].status in ("promote", "propose", "blocked")
     if solution and not found:
         say(f"No cascading conditionals are recorded for {solution}")
     return 1 if strict and behind else 0

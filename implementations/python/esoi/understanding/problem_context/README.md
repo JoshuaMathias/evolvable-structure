@@ -40,8 +40,6 @@ Part of [Pragmatic Understanding](../README.md)
 
 How sure: chance alone would rarely give `recorded_signals` a lead this large.
 
-The one in use is chosen at the deciding stage of the cascade (see the leaderboard), which can differ from the latest run ranked here.
-
 **How it is scored:** **[Measure the share of tries that turned out right](SPECS.md#metric-for-ground-problems-in-context)**. Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 

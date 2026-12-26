@@ -682,18 +682,16 @@ def switch_choice(config, loaded, sid: str, last: Dict[str, Any], others: List[s
             continue
     if not runnable:
         return {"id": "another-implementation", "label": "Use another implementation: none has code yet; write one first", "candidates": others, "command": f"esoi new implementation {sid} NAME --apply"}
-    from esoi.optimization.leaderboard import results_log
+    from esoi.optimization.leaderboard import ranking, results_log, stage_standings
+    from esoi.optimization.promote_the_winner.interface import solution_stages
     recorded = {i: rows[-1] for i, rows in results_log.all_results(config.results_path).get(comp, {}).items()} if comp else {}
-
-    def share(name: str) -> float:   # the leaderboard's own reading: the share of cases passed in the latest recorded results
-        r = recorded.get(name)
-        try:
-            return int(r.get("passed") or 0) / max(int(r.get("cases") or 1), 1) if r else -1.0
-        except ValueError:
-            return -1.0
-    runnable.sort(key=lambda n: -share(n))
+    out = stage_standings.not_adoptable(solution_stages(config, loaded, row), recorded) if recorded else {}
+    runnable = [name for name in runnable if name not in out]
+    if not runnable:
+        return {"id": "another-implementation", "label": "Use another implementation: none may be adopted; " + "; ".join(f"{name} {why}" for name, why in out.items()), "candidates": [], "command": f"esoi new implementation {sid} NAME --apply"}
+    runnable.sort(key=lambda n: -ranking.pass_rate(recorded[n]) if n in recorded else 1.0)
     best = runnable[0]
-    return {"id": "another-implementation", "label": f"Switch to {best}, the leaderboard's best with code" + (f" ({recorded[best].get('passed')}/{recorded[best].get('cases')})" if best in recorded else " (not measured yet)") + f" (this records the owner's selection; " + (f"the code then runs {best}" if best in code_names(config, sid) else f"the code runs {(code_names(config, sid) or ['nothing'])[0]} until {best} is declared with `@implementation`") + "; `esoi select` only reports)", "candidates": runnable,
+    return {"id": "another-implementation", "label": f"Switch to {best}, the leaderboard's best with code" + (f" ({ranking.result_words(recorded[best])})" if best in recorded else " (not measured yet)") + f" (this records the owner's selection; " + (f"the code then runs {best}" if best in code_names(config, sid) else f"the code runs {(code_names(config, sid) or ['nothing'])[0]} until {best} is declared with `@implementation`") + "; `esoi select` only reports)", "candidates": runnable,
             "command": f'esoi override {sid} --implementation {best} --why "{(last.get("implementation") or "the selected one")} failed" --by NAME --apply'}
 
 
@@ -721,7 +719,7 @@ def recovery_act(config, loaded, solutions: List[str], intent_id: str = "") -> O
         choices[0]["command"] = f"esoi run-flow {last['where'].split()[1]} --apply"
     text = (f"{sid}{' (' + last['implementation'] + ')' if last.get('implementation') else ''} failed on {last['when']} ({last['error'].splitlines()[0]}; inputs {last['inputs_hash']}). Choose: " +
             "; ".join(f"{c['id']}: {c['label']}" + (f" (`{c['command']}`)" if c["command"] else "") for c in choices) +
-            ". `esoi select` shows which implementation runs now and why; `esoi select --promote` switches to the rival the metric shows better, and decides nothing else.")
+            ". `esoi select` shows which implementation runs now and why; `esoi select --promote` switches to a rival that is ahead and may be adopted, and decides nothing else.")
     return {"kind": "recover", "solution": sid, "failure": last, "choices": choices, "holder": {"type": "", "name": ""}, "text": text}
 
 
@@ -1017,6 +1015,7 @@ def also_lines(config, loaded, ident: str, row: Optional[Dict[str, str]], person
         listed = [t for t in (row.get("implementations") or "").split(";") if t.strip()]
         owner = next((i for i in intents.discover(config) if i.intent_id == row.get("intent_id")), None)
         owners = owners_of(owner) if owner else []
+        from esoi.optimization.leaderboard import selection_line
         from esoi.optimization.leaderboard.selected_implementation import describe, if_the_count_is_wrong, selected_implementation
         from esoi.runtime.run_a_solution_flow import run_records
         official = selected_implementation(config, ident, loaded)   # the one answer: nothing below names a selection of its own
@@ -1033,10 +1032,12 @@ def also_lines(config, loaded, ident: str, row: Optional[Dict[str, str]], person
             if official["source"] == "override":
                 out.append({"id": "override-selection", "text": " ".join(filter(None, [describe(official, ident) + ".", if_the_count_is_wrong(loaded, ident)])) + " The owner can choose another, with why recorded (a dry run first):", "command": f"esoi override {ident} --implementation {others[0] if others else 'NAME'} --why TEXT --apply"})
             else:
-                default = ("it is the metric's leader" if official["leads"] else f"{official['prefers']} is ahead in the results, and `esoi select --promote` says whether that is enough to switch" if official["prefers"] else "nothing is measured yet: measure first")
+                asked = selection_line.proposals(config, loaded, ident).get(ident)   # the one answer, as `esoi select --promote` gives it
+                wanted = selection_line.preference(asked) if asked else ""
+                default = wanted or ("it is the metric's leader" if official["leads"] else f"{official['prefers']} is ahead in the results, and `esoi select --promote` says whether that is enough to switch" if official["prefers"] else "nothing is measured yet: measure first")
                 measure = f"`esoi run {component or 'COMPONENT'} --impl {others[0] if others else 'NAME'} --record`"
                 metric_name = (row.get("authoritative_metric_id") or (row.get("metric_ids") or "").split(";")[0] or "none yet").strip()
-                out.append({"id": "decide", "text": f"(solution: override-a-selection; metric: {metric_name}) {describe(official, ident)}. Recommended default: keep it ({default}). Or choose another with the reason recorded, or measure one more ({measure}):", "command": f"esoi override {ident} --implementation {others[0] if others else 'NAME'} --why TEXT --apply"})
+                out.append({"id": "decide", "text": f"(solution: override-a-selection; metric: {metric_name}) {describe(official, ident)}. Recommended default: {default if wanted and (asked.failing or asked.status in ('promote', 'propose')) else f'keep it ({default})'}. Or choose another with the reason recorded, or measure one more ({measure}):", "command": f"esoi override {ident} --implementation {others[0] if others else 'NAME'} --why TEXT --apply"})
         if component and (config.evaluation / component).is_dir():
             from esoi.optimization.measurement_harness import case_corrections
             has_cases = (config.evaluation / component / "cases.json").is_file() or (config.evaluation / component / "cases.csv").is_file()
