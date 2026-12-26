@@ -53,9 +53,9 @@ This is done one time and gets one answer, so nobody takes turns or counts tries
 ### A small one, for the evenings
 
 You want to read again and end up scrolling. 1: I read most evenings. 2: for me; I decide. 3: the phone is beside the bed. 4: make the book the easier thing to reach. 5: A, the phone charges in the kitchen; B, ten pages before the phone. 6: one word each night, *read* or *not*; no less sleep than now.
-7: tonight, A. Take turns, one night A and one night B, for eight nights, then look. A missed night is skipped, not made up for.
+7: tonight, A. Take turns, one night A and one night B, for eight nights, then look. Only four *read* against none would show that one is better. With less, keep the one you like.
 
-When an effect comes days later or carries over, as with pain, sleep or exhaustion, stay with one way for longer and rest in between.
+When an effect carries over, as with pain, sleep or exhaustion, stay with one way for longer and rest in between.
 
 ### When two people want different things
 
@@ -89,11 +89,11 @@ esoi attest find-buyers "Ask ten customers" --result 3/10 --each-separate --reas
 esoi select --promote find-buyers
 ```
 
-The last one shows both ways with your notes, says which is ahead and how sure that is, and you decide: `esoi override find-buyers --implementation "Ask ten customers" --why "felt better" --apply` holds until you change it. `--each-separate` says that the ten are ten people, who answered each for themselves. Leave it out when one event gave the number: then it is one try. When a way caused something that must not happen, add `--crossed "WHAT"` to its result: it is stopped until somebody decides, whatever its number. When it only happened meanwhile, say `--happened "WHAT"`. Add `--ruled-out "Flyers: nobody read them"` to a choice to keep what you decided against. An AI that runs this for you has to add `--by` with the name of the person who decided.
+The last one shows both ways with your notes, says which is ahead and how sure that is, and you decide: `esoi override find-buyers --implementation "Ask ten customers" --why "felt better" --apply` holds until you change it. `--each-separate` says that the ten are ten people, who answered each for themselves. Leave it out when one event gave the number: then it is one try. When a way caused something that must not happen, add `--crossed "WHAT"` to its result: it is stopped until somebody decides, whatever its number. When it only happened meanwhile, say `--happened "WHAT"`. `--ruled-out "Flyers: nobody read them"` keeps what you decided against. An AI that runs this for you has to add `--by` with the name of the person who decided.
 
-What `esoi` works out from your words, such as a day or how often you can try, it says back. To say it otherwise: `esoi answer find-buyers "how often: every week" --apply`.
+What `esoi` can't read for sure it keeps as you said it, and asks what you meant. To say it otherwise: `esoi answer find-buyers "how often: every week" --apply`. Where it asks which way is better, add `--higher-is-better` or `--lower-is-better`.
 
-To be reminded of the day you look again, write it into the reason of your choice (`--why "it is free. Look again on 25 January 2027"`) or give it when `esoi next` asks. From that day on, `esoi next` begins with it until you answer.
+To be reminded of the day you look again, end the reason of your choice with it (`--why "it is free. Look again on 25 January 2027"`) or give it when `esoi next` asks. From that day on, `esoi next` begins with it until you answer.
 
 ### When you can't measure within the hour
 
@@ -107,7 +107,7 @@ A case is then one real event: a customer you talked to, a week, a planting. Bef
 | An amount: a gap as large as its usual ups and downs | about 17 |
 | An amount: a gap half as large as its usual ups and downs | about 65 |
 
-With that many, such a difference shows itself 8 times in 10. If you will have fewer, look at an earlier sign that comes more often, try a bigger change, or decide without comparing.
+That many show it 8 times in 10. If you will have fewer, look at an earlier sign that comes more often, try a bigger change, or decide without comparing.
 
 Write down which result would make you choose the other way, and in the end how sure you are. Give both ways a fair chance: similar customers, the same season, half of the good district each, and half of them the other way first. When each way is tried with other people, count both groups ("65 of 84"); `esoi attest` compares them when you add `--each-separate`. The support you turn to on the hardest days will always look worse in the count.
 
@@ -129,7 +129,7 @@ else has to agree. When you choose between several things once, write for each: 
 ## The longer form
 
 A folder of text files and a spreadsheet are enough, or a copy of the
-[Project Documentation board](../explanation/project-documentation-board.md). Plan an afternoon, not an hour, when you fill in the templates; questions marked optional can stay empty.
+[Project Documentation board](../explanation/project-documentation-board.md). Plan an afternoon for the templates; questions marked optional can stay empty.
 
 It is a first pass through [the steps](../../skill/evolvable-structure/steps.md). It leaves out step 15 (review from other perspectives), so do that before relying on the result.
 

@@ -14,13 +14,13 @@ Paste this, with your own list under it and private names left out ("child A" is
 
 1. **Say what it is all for**, in one sentence. If two of the things serve different purposes, say which purpose matters more this month.
 2. **List everything, one line each.** Beside each write: what it does for that purpose, how sure you are of that and the cheapest look that would tell, what else waits on it, what it waits for itself and until when, what happens if it is a month late, and how long it takes. Add up the time. When it is more than there is, more has to go in step 3, or a date has to move.
-3. **Cross out** what does little for the purpose, also when somebody would miss it.
+3. **Cross out** what does little for the purpose, unless something that has to happen waits on it.
 4. **Anything with a date that costs you your home, power, food, health, a child's safety or your right to be somewhere goes first**, today, also when it is only a phone call.
 5. **In which order?** First the one that most of the others wait on, among those that can begin. For one that waits itself, ask for what it waits for, with a date. If none does, what gets worst when it is late. If that is even too, the shortest.
 6. **Which is worth most of your time?** The shortest is no answer to this. Take the one that does most for the purpose. If you aren't sure that it will, take the cheapest look first, and name the day on which you go to the second one if it didn't show what you hoped.
 7. **Cut the first one down to something you can start today.**
 8. **Tell those who wait** when you will look at theirs, and tell the others no, today and kindly: "Thank you for asking me. I can't do this one."
-9. **Write down when you will look again**, and what would make you change the order. Set an alarm on your phone now with those words as its text: paper doesn't remind anybody.
+9. **Write down when you will look again**, and what would make you change the order. Set an alarm on your phone now: paper doesn't remind anybody.
 
 **Next**, for the one worth most of your time: when there is more than one way to do it, go on to [the seven lines](apply-by-hand.md#the-short-form-seven-lines-about-ten-minutes). While a few find out, the others keep doing what already runs.
 
@@ -45,7 +45,7 @@ For: *fewer patients wait longer than they should.*
 | Surgery: cancelled operations | Much, if the reasons can be changed | Not sure: read twenty cancellations, one hour | Nothing | Goes on as now | 5 days |
 | Everyone: which visits table is right | Nothing by itself | Sure | **All three** | All three may be wrong | 1 day |
 
-In order, first comes the table nobody asked for loudest, because the others rest on it. Then emergency, surgery, finance. Worth most of the time is emergency: it does much, and that is sure. Surgery keeps its place only if the hour of reading shows that. Together they take 16 days, well before the budget in March. Finance hears today that theirs comes in February.
+In order, first comes the table nobody asked for loudest, because the others rest on it. Then emergency, surgery, finance (little, but the budget waits on it). Worth most of the time is emergency: it does much, and that is sure. Surgery keeps its place only if the hour of reading shows that. Together that's 16 days, well before March. Finance hears today that theirs comes in February.
 
 ## Example: eight questions and one thesis
 

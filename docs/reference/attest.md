@@ -11,11 +11,12 @@ esoi attest <solution> <alternative> --result 8/10 --reason "sunny day, two regu
 
 | Option | Meaning |
 |---|---|
-| `--result` | how it went: `pass` or `fail`, a share (`0.8`, `80%`, `8/10`), or the number the metric counts (`45`, `12,000`, `€5,200`) |
+| `--result` | how it went: `pass`, `fail` or `in-between`, a share (`0.8`, `80%`, `8/10`), or the number the metric counts (`45`, `12,000`, `€5,200`) |
 | `--reason` | what happened, in a few words; shown beside the result |
 | `--crossed "one patient fell"` | the way caused something that must not happen: it is stopped until somebody decides, whatever the number |
-| `--happened "a patient fell, on another ward"` | something happened while the way was used, and you don't say that the way caused it: shown beside the result, and nothing is stopped |
-| `--crossed nothing` | nothing happened that must not |
+| `--happened "a patient fell, on another ward"` | something happened meanwhile, and you don't say that the way caused it: shown beside the result, nothing is stopped |
+| `--nothing-crossed` | nothing happened that must not (`--crossed "nobody was hurt"` is refused and asked about) |
+| `--instead` | replaces the last note of the same way, such as `pass` where a number was meant |
 | `--each-separate` | `26/30` are thirty separate answers, such as votes; without it, `26/30` is one try |
 | `--where "northern territory"` | the condition it was tried under, such as a place or a week |
 | `--only-there` | with `--crossed` and `--where`: the way is ruled out at that place, and not everywhere |
@@ -28,12 +29,12 @@ esoi attest <solution> <alternative> --result 8/10 --reason "sunny day, two regu
 every hand-noted line that was changed or removed since the last commit.
 
 After each note it asks whether anything happened that must not. When the total changes (12/16, then 12/12) it asks whether anyone left, because a share of only
-those who stayed looks better than it is.
+those who stayed looks better.
 
 Each note is one line of the results log and keeps the result as you wrote it and the metric's words of that day.
 
-**Which way is better** is read from the metric's words when they are plain ("lower is better", "dollars lost"). Otherwise the first
-number asks for it, a bare `0` or `1` too, and nothing is noted until it is said. Only where the metric is plainly pass or fail is nothing asked. The output always says which way counts as better. Under words that count something ("Falls in a week") or name a unit ("Temperature
+**Which way is better** is read from the metric's words only when they end by saying it ("Minutes lost, lower is better"). Otherwise the first
+number asks for it, a bare `0` or `1` too, and nothing is noted until it is said. Only for a plain pass or fail, or a share of something not usually bad, more counts as better unasked. The output always says which way counts. Under words that count something ("Falls in a week") or name a unit ("Temperature
 error in C"), a bare `0`, `0.1` or `1` is that number, from the first reading on, and not a share, a failure or a success. A percentage above 100 is refused for a share.
 
 **Whether the way caused it is for a person to say.** Use `--happened` when you don't know. To correct a crossing, repeat the note with the
@@ -41,12 +42,13 @@ same alternative, result, day and words, and `--happened` in place of `--crossed
 (`--by NAME --agreed-by "NAME, NAME"`). The page then shows who had said it was crossed and who took that back, and both notes stay in the log.
 
 **Whether another way would have prevented the harm is not known.** The output says so before you choose the other way. With `--where` it also
-asks whether the crossed line rules the way out only at that place (`--only-there`) or everywhere, which is what holds until you say.
+asks whether the way is ruled out only there (`--only-there`) or everywhere, which holds until you say.
 
-**Where a note is kept.** Notes are plain text in the results log. They are copied into the generated pages, and git keeps them for good
-once they are committed, so leave out what shouldn't be read by others. The first note says so before it is written.
+**Where a note is kept.** Notes are plain text in the results log and pages, and git keeps them for good
+once committed, so leave out what others shouldn't read. The first says so.
 
-**One kind of result for each metric.** A share and a plain number can't be averaged, so the second kind is refused.
+**One kind of result for each metric.** A share and a plain number can't be averaged, so the second kind is refused, with the command that replaces the first one (`--instead`). Shares
+noted with and without `--each-separate` aren't averaged either.
 
 **When the metric's words, its formula, the solution's purpose or the intent's vision change**, older results are set aside, also when the metric or its formula is written for the first time after them. They are shown as from before, and are not averaged with new ones, until you confirm them
 with `esoi attest <solution> <alternative> --reason "why they still count"`. A crossed line still counts.
@@ -59,11 +61,11 @@ alternative with its results and reasons, says for each metric how sure it is, a
 `esoi override <solution> --implementation NAME --why TEXT --by NAME --apply`. It writes `proposed: NAME` only when all of this holds. Otherwise it proposes nothing,
 and says what each alternative showed, also which has no result:
 
-- Four things are known that only people can know. Where one isn't, `esoi next` and the output ask for it, and no chance figure is given until it is answered:
+- Four things are known that only people can know. Where one isn't, `esoi next` and the output ask, and no chance figure is given before:
   whether what must not happen did (with each result, or once for all of a way's results so far); whether notes that read the same were separate events; whether the ways
   were tried under the same conditions, unless each result says where (`--where`); and how many cases each result holds, where one is out of three times as many as another.
-- It isn't done one time with one answer from each way (a day to look, and nothing said about trying again). Then the output shows each answer beside the sign you wrote, says which way it points to, and leaves the choice to you.
-- Chance alone would give such a gap less than 5 times in 100. With too few results, or a result for only one alternative, it says so.
+- It isn't done only one time. Then the output shows each answer beside the sign you wrote, says which way it points to, and leaves the choice to you.
+- Chance alone would give such a gap less than 5 times in 100. With too few results, or only one alternative tried, it says so.
 - The alternative crossed no line, not even at one place, and there is another left to compare it with. One that crossed a line is named first.
 - Its average isn't below zero where more is better. When every way loses, the output says that first.
 - It is known which way is better.
@@ -98,7 +100,7 @@ have to agree: `esoi override <solution> --implementation NAME --why TEXT --by N
 **A running program keeps what it loaded.** After `esoi override` or `esoi select --promote`, restart a program that is already running, so that it uses the new way.
 
 **A harm from the way in use comes first.** When a line was crossed by the way that is selected, `esoi check` and `esoi next` begin with it until a
-person answers: with `esoi override` to another way, or to the same one with the reason why it may go on. Where the words tell of no harm to people, it also offers to add the way again without what crossed the line. The choice then says that it was made knowing of it.
+person answers: with `esoi override` to another way, or to the same one with the reason why it may go on. If nobody was harmed, the way can also be added again without what crossed the line. The choice then says that it was made knowing of it.
 
 ESOI doesn't check whether a note is true.
 
