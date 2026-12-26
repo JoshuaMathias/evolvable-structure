@@ -1,6 +1,6 @@
 # Apply ESOI by hand
 
-A sheet of paper is enough. Go on to the longer form only when more people or more alternatives depend on it.
+A sheet of paper is enough, also for a club or a family that [decides together](#when-a-group-decides). The longer form is for a project with many parts.
 
 ## When to skip this
 
@@ -22,7 +22,7 @@ On a day with little energy three lines are enough: what matters today, what I d
 2. **Who it is for and who decides**, and what I have really heard from them. Also who it should reach and doesn't, and who does the work and what it costs them. If the one who decides can't be reached: what I do meanwhile, and what waits. [If they can't fully say or decide](#when-somebody-cant-fully-say-or-decide), as with dementia or a small child, there is more to it.
 3. **What is in the way.**
 4. **What has to be done about it**, without choosing the way yet.
-5. **Two ways to do it.** The way you do it now can be one. If you have more, drop those that line 6 forbids (one that isn't good enough yet but can be by the day stays), take a cheap look at each of the others, and keep the two that differ most.
+5. **Two ways to do it.** The way you do it now can be one. If a group chooses, [bring them all](#when-a-group-decides). If you try them out and have more, drop those that line 6 forbids (one that isn't good enough yet but can be by the day stays), take a cheap look at each of the others, and keep the two that differ most.
 6. **How I will tell which is better**: one thing to look at that someone else could see too, and when. Look before you start too, or you will see which way is better and not whether either helped. Look a last time once the new has worn off. If you will look fewer than [about ten times](#when-you-cant-measure-within-the-hour) at each way, it is a rule for deciding and no proof: say now what you will do at which count, and don't keep a tally that decides nothing. **And what must not happen** to anyone, whatever that one thing says.
 7. **The cheapest thing I can do today** that would tell me something.
 
@@ -69,7 +69,20 @@ Then there are two lines 1 and two lines 6, and neither person writes the other'
 
 First agree on the signs and on the day to look, before anyone argues for a way. A way counts only if both signs are met: *drums until eight* gave Ana five nights of five and Ben one hour, so it isn't the winner, however good Ana's number is. *Practice pads at home and the club's room on Saturday* met both. "We have no way yet that works for both" is a fair result.
 
-When a choice changes people's hours, pay, load or safety, they agree on what "better" means and can refuse the result. A vote is a good line 6.
+When a choice changes people's hours, pay, load or safety, they agree on what "better" means and can refuse the result.
+
+### When a group decides
+
+A club, a shared house, a parents' council. Your own rules come before this page.
+
+- **Hear everyone once before the meeting**, also those who won't speak there: a slip of paper without a name, or a talk with somebody they trust. Nobody says in the room that they can't pay.
+- **Bring every idea**, each told the way those who had it would tell it. With only two of four, the others are against you before you begin.
+- **A vote shows what people accept, and not what works.** Write down both signs: the vote, and what you will look at afterwards, such as the next bill, with the day.
+- **The group says what must not happen**, before the ways are compared. That somebody can't pay belongs there. "Then I'll leave" is something to talk about and to weigh, and no veto.
+- **Agree beforehand how you vote**: who may, how many votes a way needs, openly or in secret, whether an abstention counts, and what holds when no way gets enough. The safe rule is that all stays as it is until a day you name.
+- **Two meetings are often better than one.** In the first, vote on what has to be found out, who does it and by when. In the second, choose.
+
+A volunteer group wrote its rules down like this: [how they propose, check and decide](../../skill/evolvable-structure/sources/cantr_governance_proposals.md) (it isn't recorded how well they worked). For a team at work: [Start with one team](start-with-one-team.md).
 
 **When the one who decides says no**, ask what they are afraid of and write it down as their line, in their words. Then write what you can do within the no, what would show them that the fear doesn't come true, and when you may ask again.
 
@@ -128,7 +141,7 @@ else has to agree. When you choose between several things once, write for each: 
 Text files and a spreadsheet are enough, or a copy of the
 [Project Documentation board](../explanation/project-documentation-board.md). Plan an afternoon for the templates; optional questions can stay empty.
 
-It leaves out step 15 of [the steps](../../skill/evolvable-structure/steps.md) (review from other perspectives): do that before relying on the result.
+It leaves out one thing. Before you rely on the result, read it once as each of these: the people it is for, those who will keep it going, somebody who is against it, and yourself a year from now ([step 15](../../skill/evolvable-structure/steps.md) has more, for projects).
 
 Specifications in CSV files can be edited as a page: see [Edit the specifications where you work](../explanation/edit-the-specs-where-you-work.md).
 
