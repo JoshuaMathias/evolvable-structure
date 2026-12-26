@@ -328,12 +328,18 @@ def snapshot(config: Any) -> Dict[str, Any]:
     """``{solution_id: {"default": name, "modules": {name: dotted module}}}`` from the specifications, for a package that ships
     without them (``esoi select --snapshot``). ``esoi.runtime.assemble_by_name.entry.snapshot`` adds the intent map."""
     from esoi.runtime.implementation_selection import settings
+    from esoi.understanding.solution_consideration.knowledge import archived_ids
     project = load_project(config.root)
     out: Dict[str, Any] = {}
+    gone = archived_ids(config) if project else {}   # what is retired is no choice, and its code may be removed: one module that is not there rejects the whole package
     for sid, name in sorted(project.paths if project else {}):
+        if sid in gone or (sid, name) in project.retired:
+            continue
         entry = out.setdefault(sid, {"default": project.defaults.get(sid, ""), "modules": {}})
         entry["modules"][name] = module_for(project, project.paths[(sid, name)])
         entry.update(settings.kinds_of(project).get(sid, {}))
     for sid, held in (project.inherits if project else {}).items():
+        if sid in gone:
+            continue
         out.setdefault(sid, {"default": "", "modules": {}, **settings.kinds_of(project).get(sid, {})})["inherits"] = held
     return out
