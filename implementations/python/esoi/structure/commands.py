@@ -678,7 +678,14 @@ def turn_metric(config, solution_id: str, direction: str, by: str, apply: bool) 
 
 def run_new(config, args: argparse.Namespace) -> int:
     from esoi.optimization.keep_metric_record import understood
+    from esoi.optimization.leaderboard import closed_answers, left_open
     from esoi.structure.library_adoption import written_for_a_person
+    if args.what == "implementation" and args.id and closed_answers.unknown(args.name or ""):      # no other way comes to mind: the one there is can be tried
+        if args.apply:
+            print("\n".join(left_open.leave(config, args.id, "another way")))
+        else:
+            print("Would keep that no other way is known yet (add --apply)")
+        return 0
     if args.what != "metric" and (args.lower_is_better or args.higher_is_better):
         print(failure("--lower-is-better and --higher-is-better go with `esoi new metric`"), file=sys.stderr)
         return 2
@@ -930,7 +937,7 @@ answer | | Everything open for an intent, and many answers taken back at once fr
     --cut | default= | What the owner doesn't want: ids joined by commas
     --answer | action=append default=[] metavar=NUMBER=ANSWER | The owner's own answer to something that is shown with a number (repeatable)
     --certainty | action=append default=[] metavar=LETTER=LEVEL | How sure the owner is of a line or a value now: Open, Guessing, "Between a few", Leaning or Decided (repeatable)
-    --choose | action=append default=[] metavar=OPTION | What they will do, of several options: its number, its id or their own words (repeatable)
+    --choose | action=append default=[] metavar=OPTION | What they will do, of several options: its number, its id or its own words (repeatable); something new is given with --option too
     --option | action=append default=[] metavar=TEXT | Something that could be done, as they say it (repeatable): shown beside the others, to choose from
     --because | default= metavar=WHY | Why they chose it, with --choose: kept as they said it, as the reason of that solution in this intent
     --options | nargs=* default=None metavar=LINE | Show every option of the intent with what is known of it, or every way to do one line

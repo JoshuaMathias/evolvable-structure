@@ -236,7 +236,7 @@ attest | | Say what a program can't: with --result, how one try of an alternativ
     component | | With --result, the solution's id; else the component
     impl | nargs=? default= | The alternative, by its name or its words
     --undo | action=store_true | Take back the last result noted by hand for the solution (or for the alternative you name)
-    --result | default= | How it went: pass, fail, in-between, a share (0.8, 80%%, 8/10) or the number the metric counts (45, 12,000, €5,200)
+    --result | default= | How it went: pass, fail, in-between, a share (0.8, 80%%, 8/10) or the number the metric counts (45, 12000, €5200)
     --crossed | default= metavar=WHAT | With --result: this way caused something that must not happen, such as "one patient fell"; it is then stopped until somebody decides, and never proposed, whatever its number.
     --nothing-crossed | action=store_true | With --result: nothing happened that must not
     --instead | action=store_true | With --result: this takes the place of the last note of the same alternative, such as one that was written as pass where the number is meant

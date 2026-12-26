@@ -9,7 +9,7 @@ import datetime
 import re
 from typing import Any, Callable, List, Mapping, Optional, Sequence, Tuple
 
-from esoi.optimization.leaderboard import asked_before_a_number, closed_answers, how_often, noted_by_hand, noted_standing
+from esoi.optimization.leaderboard import asked_before_a_number, closed_answers, how_often, left_open, noted_by_hand, noted_standing
 from esoi.terminal_text import failure, sentence
 from esoi.understanding.solution_consideration import knowledge, look_again
 
@@ -18,10 +18,10 @@ TAKE_BACK = "To take this note back:"
 SAID_BY = "person: in their own words"
 
 
-MEANINGS = {("never", "none"): "nothing is named that must not happen", ("never", "named"): "a way that causes this is stopped until somebody decides, whatever its number",
+MEANINGS = {("never", "none"): "nothing is named that must not happen", ("never", "unknown"): "nobody can name it yet, so stop when something goes wrong for anyone, and note it", ("never", "named"): "a way that causes this is stopped until somebody decides, whatever its number",
             ("alike", "yes"): "both were tried under the same conditions", ("alike", "no"): "the conditions were not the same, so the numbers alone can't decide",
             ("alike", "unknown"): "nobody can say whether the conditions were the same, so the numbers alone can't decide", ("harm", "yes"): "it happened, and `esoi next` asks with which result",
-            ("harm", "no"): "nothing of the kind happened", ("harm", "unknown"): "nobody can say whether it happened, so no figure is given yet", ("separate", "yes"): "each was an event of its own",
+            ("harm", "no"): "nothing of the kind happened", ("harm", "unknown"): "nobody can say whether it happened, so the numbers alone can't decide", ("separate", "yes"): "each was an event of its own",
             ("separate", "no"): "it is one event, noted several times", ("separate", "unknown"): "nobody can say, so it counts as one event"}
 
 
@@ -35,7 +35,7 @@ def said_back(solution_id: str, claim: str) -> List[str]:
     key, lead, said = noted_by_hand.question_of(claim)
     if not key:
         return day_said_back(claim)
-    if key == "who" or closed_answers.read(key, said).meaning == "skipped":
+    if key in ("who", "left", "done") or closed_answers.read(key, said).meaning == "skipped":
         return []
     way = lead.rpartition(" of ")[2].removesuffix(" was a separate event") if key in ("harm", "separate") else ""
     if found := meaning(key, said):
@@ -89,6 +89,8 @@ def lead_for(config: Any, solution_id: str, key: str, given: str) -> str:
     """The words under which an answer to ``key`` is kept: the full ones of the question that is open, or of the answer it corrects."""
     if key in noted_by_hand.ASKED:
         return noted_by_hand.ASKED[key]
+    if key in ("went", "left", "done"):
+        return given
     lead = asked_of_the_notes(config, solution_id)[1]
     before = [words for words, _, _ in noted_by_hand.said_about(config, solution_id, key)]
     asked = [words for words in [lead, *reversed(before)] if noted_by_hand.question_of(words + ": x")[0] == key]
@@ -121,6 +123,8 @@ def run_cli(config: Any, solution_id: str, text: str, apply: bool, say: Callable
         fail(failure("Nothing was kept: the answer is missing after the question"))
         return 2
     lead, said = (lead_for(config, solution_id, key, given), said) if key else (lead, " ".join(text.split()))
+    if key == "went" and apply:
+        return keep_how_it_went(config, solution_id, f"{lead}: {said}", say)
     if not lead:
         fail(failure(f"No question like this is open for {solution_id}, so nothing was kept. What comes next:\n  esoi next {solution_id}"))
         return 2
@@ -133,11 +137,36 @@ def run_cli(config: Any, solution_id: str, text: str, apply: bool, say: Callable
     return 0
 
 
+def keep_how_it_went(config: Any, owner: str, claim: str, say: Callable[[str], None]) -> int:
+    """Words about how it went, kept, with what they can mean, or, where nobody knows, how to go on."""
+    way, day, words = left_open.said_of(claim)
+    left_open.keep_words(config, owner, way, day, words)
+    if left_open.nobody_knows(words):
+        say(f"Kept: nobody can say how it went on {day}")
+        say(left_open.GO_ON + ("the number is kept; from now on note whether it went well, and what happened" if left_open.is_a_number(closed_answers.words_of(words)) else NOT_KNOWN))
+        return 0
+    from esoi.structure.intent_registry import registry
+    loaded = registry.load(config)
+    titles = {i["implementation_id"].split(":", 1)[-1]: i.get("name") or i["implementation_id"] for i in loaded.implementations if i.get("solution_id") == owner}
+    metric = noted_standing.words_of((noted_standing.metrics_of(loaded, owner) or [{}])[0])
+    for line in left_open.kept_lines(left_open.act(left_open.Waiting(owner, way, day, words), titles, metric), words):
+        say(line)
+    return 0
+
+
+NOT_KNOWN = "do it once more when you can, and look for one thing you would notice"
+
+
 def keep_meaning(config: Any, solution_id: str, question: str, means: str, apply: bool, say: Callable[[str], None], fail: Callable[[str], None]) -> int:
     """``esoi answer SOLUTION "QUESTION" --meaning "WHAT IT MEANS" [--apply]``: what a person, or an AI that can read, says an answer means, kept in front of the words that were given."""
     key, given, _ = noted_by_hand.question_of(question.strip().rstrip(":") + ": x")
     lead = lead_for(config, solution_id, key, given) if key else ""
     held = [said for words, said, _ in noted_by_hand.said_about(config, solution_id, key) if words == lead or key in noted_by_hand.ASKED] if lead else []
+    if key == "went" and held and closed_answers.unknown(means):
+        if apply:
+            return keep_how_it_went(config, solution_id, f"{lead}: {closed_answers.with_meaning(means, closed_answers.words_of(held[-1]))}", say)
+        say(f"Would keep: nobody can say how it went ({lead[:1].lower()}{lead[1:]})")
+        return 0
     unread = [one for one in held if one and not closed_answers.read(key, one).meaning]
     if not held:
         fail(failure(f"No answer to this question is kept for {solution_id}, so there is nothing to give a meaning. To answer it:\n  {asked_before_a_number.answer_command(solution_id, key if key in noted_by_hand.ASKED else '')}"))

@@ -104,7 +104,7 @@ def test_a_note_and_a_pick_by_feel_need_no_metric(bread):
     assert code == 0 and "ask-ten-customers" in said and "add code" not in said
 
 
-@pytest.mark.parametrize("extra, says", [(["--result", "great"], "pass, fail, in-between, a share"), (["--result", "1", "--on", "yesterday"], "YYYY-MM-DD"), (["--on", "2026-12-15"], "--result")])
+@pytest.mark.parametrize("extra, says", [(["--result", "1", "--on", "yesterday"], "YYYY-MM-DD"), (["--on", "2026-12-15"], "--result")])
 def test_a_note_that_cannot_be_read_says_what_is_accepted(bread, extra, says):
     code, said = bread("attest", "find-buyers", "Tuesday market", *extra)
     assert code == 2 and says in said and not list(bread.root.rglob("results.csv"))
@@ -192,7 +192,7 @@ def test_the_direction_is_read_only_from_plain_words(words, expected):
 def test_a_first_plain_number_asks_which_way_is_better_and_the_answer_is_kept(bread):
     measured(bread, "Minutes in the queue")
     code, said = bread("attest", "find-buyers", "Tuesday market", "--result", "45")
-    assert code == 2 and "--higher-is-better" in said and "--lower-is-better" in said and not list(bread.root.rglob("results.csv"))
+    assert code == 0 and "No result is noted yet" in said and "--higher-is-better" in said and "--lower-is-better" in said and not list(bread.root.rglob("results.csv"))
     assert "lower counts as better" in note(bread, "Tuesday market", "45", "--lower-is-better")
     assert "tuesday-market is ahead" in note(bread, "Ask ten customers", "60")
     assert "ask-ten-customers is ahead" in note(bread, "Ask ten customers", "61", "--higher-is-better")   # what was said last holds
@@ -304,7 +304,7 @@ def test_only_the_owner_or_a_stand_in_they_let_choose_overrides(bread):
 def test_a_bare_nought_or_one_of_a_count_is_a_number(bread):
     measured(bread, "Days crashed afterwards")
     code, said = bread("attest", "find-buyers", "Tuesday market", "--result", "0")
-    assert code == 2 and "--lower-is-better" in said
+    assert code == 0 and "No result is noted yet" in said and "--lower-is-better" in said
     for _ in range(4):
         note(bread, "Tuesday market", "0", "--lower-is-better")
         said = note(bread, "Ask ten customers", "1")
@@ -324,14 +324,14 @@ def test_each_metric_says_how_sure_and_a_count_has_a_limit_in_its_own_unit(bread
     for _ in range(4):
         note(bread, "Tuesday market", "90%")
         note(bread, "Ask ten customers", "70%")
-        note(bread, "Tuesday market", "$60,000", "--metric", stock, "--lower-is-better")
-        note(bread, "Ask ten customers", "$10,000", "--metric", stock)
+        note(bread, "Tuesday market", "$60000", "--metric", stock, "--lower-is-better")
+        note(bread, "Ask ten customers", "$10000", "--metric", stock)
     said = bread("select", "--promote", "find-buyers")[1]
     assert "How sure, “Share of weeks with bread left”: tuesday-market is ahead" in said and "How sure, “Dollars of flour in stock”: ask-ten-customers is ahead" in said
     assert "one is traded for the other" in said and f"{stock} cascading_conditionals \"by-hand [limit=NUMBER]\"" in said
-    stages(bread, "by-hand [limit=20,000]", stock)
+    stages(bread, "by-hand [limit=20000]", stock)
     said = bread("select", "--promote", "find-buyers")[1]
-    assert "tuesday-market has $60,000 on “Dollars of flour in stock”, above its limit of $20,000" in said and "ask-ten-customers is the only one left" in said
+    assert "tuesday-market has $60000 on “Dollars of flour in stock”, above its limit of $20000" in said and "ask-ten-customers is the only one left" in said
 
 
 def test_how_many_more_tries_fits_how_they_were_paired(bread):
@@ -372,22 +372,22 @@ def test_results_noted_under_other_words_are_set_aside_until_confirmed(bread):
 
 def test_like_is_compared_with_like(bread):
     measured(bread, "Euros per visit")
-    note(bread, "Tuesday market", "5,000", "--higher-is-better", "--where", "North")
-    assert "this comparison isn't fair" in note(bread, "Ask ten customers", "9,000", "--where", "south")
-    note(bread, "Ask ten customers", "3,000", "--where", "north")
+    note(bread, "Tuesday market", "5000", "--higher-is-better", "--where", "North")
+    assert "this comparison isn't fair" in note(bread, "Ask ten customers", "9000", "--where", "south")
+    note(bread, "Ask ten customers", "3000", "--where", "north")
     said = bread("select", "--promote", "find-buyers")[1]
     assert "tuesday-market is ahead" in said and "Compared only where each was tried: north" in said and selected(bread) == ""
 
 
 def test_numbers_are_read_and_shown_as_people_write_them(bread):
-    for text, value in (("12,000", 12000), ("€5,200", 5200), ("5200 €", 5200), ("-€40", -40), ("−40", -40), ("$1,234.50", 1234.5), ("80%", 0.8), ("yes", 1)):
+    for text, value in (("12000", 12000), ("€5200", 5200), ("5200 €", 5200), ("€5.200,00", 5200), ("1,234,567", 1234567), ("1,2", 1.2), ("-€40", -40), ("−40", -40), ("$1,234.50", 1234.5), ("80%", 0.8), ("yes", 1)):
         assert noted_by_hand.read_result(text).value == pytest.approx(value)
-    for text in ("1,2", "12,00", "3/0", "12/10", "€5/10", "nan", ""):
+    for text in ("12,000", "€1.200", "3/0", "12/10", "€5/10", "nan", ""):
         with pytest.raises(ValueError):
             noted_by_hand.read_result(text)
-    assert [noted_by_hand.figure(v) for v in (5360, 5362.54, 4.15, 0.75, 12000000, -40)] == ["5,360", "5,362.5", "4.15", "0.75", "12,000,000", "-40"]
-    note(measured(bread, "Euros per visit"), "Tuesday market", "€5,200", "--higher-is-better")
-    assert "€5,360 on average" in note(bread, "Tuesday market", "€5,520")
+    assert [noted_by_hand.figure(v) for v in (5360, 5362.54, 4.15, 0.75, 12000000, -40)] == ["5360", "5362.5", "4.15", "0.75", "12000000", "-40"]
+    note(measured(bread, "Euros per visit"), "Tuesday market", "€5200", "--higher-is-better")
+    assert "€5360 on average" in note(bread, "Tuesday market", "€5520")
 
 
 def test_each_party_has_a_floor_that_only_acceptable_ways_pass(bread):
@@ -594,7 +594,7 @@ def test_each_place_is_shown_before_any_average_and_one_that_goes_the_other_way_
         assert "by place" not in said or place != "downtown"
         note(bread, "Ask ten customers", asked, "--where", place)
     said = bread("select", "--promote", "find-buyers")[1]
-    assert "  downtown: ask-ten-customers leads (ask-ten-customers 4,000, tuesday-market 3,000)" in said and "  airport: tuesday-market leads" in said
+    assert "  downtown: ask-ten-customers leads (ask-ten-customers 4000, tuesday-market 3000)" in said and "  airport: tuesday-market leads" in said
     assert "downtown goes the other way: ask-ten-customers leads there, although tuesday-market is ahead over all" in said and said.index("goes the other way") < said.index("on average")
 
 
@@ -605,9 +605,9 @@ def test_a_line_crossed_at_one_place_asks_whether_it_rules_the_way_out_everywher
         note(bread, "Ask ten customers", "4000", "--where", place)
     said = note(bread, "Tuesday market", "5000", "--where", "mall", "--crossed", "a cook quit")
     assert "This happened at mall, and tuesday-market is ruled out everywhere for now. Is that right?" in said and "--only-there" in said
-    assert "  airport: only ask-ten-customers is left (4,000); tuesday-market (6,000) is ruled out\n" in said
+    assert "  airport: only ask-ten-customers is left (4000); tuesday-market (6000) is ruled out\n" in said
     said = note(bread, "Tuesday market", "5000", "--where", "mall", "--crossed", "a cook quit", "--only-there")   # said again: it replaces the note
-    assert "ruled out only there" in said and "airport: tuesday-market leads" in said and "tuesday-market (5,500) is ruled out there" in said and "(2 results: 4000, 4000)" in said
+    assert "ruled out only there" in said and "airport: tuesday-market leads" in said and "tuesday-market (5500) is ruled out there" in said and "(2 results: 4000, 4000)" in said
     said = bread("select", "--promote", "find-buyers")[1]
     assert "can't be the one way for every place" in said and "proposed: tuesday-market" not in said and said.count("a cook quit (20") == 1
     assert bread("attest", "find-buyers", "Tuesday market", "--result", "5", "--crossed", "x", "--only-there")[0] == 2
@@ -651,7 +651,7 @@ def test_a_limit_can_hold_for_every_single_reading(bread):
     assert "below a floor" not in bread("select", "--promote", "find-buyers")[1]
     stages(bread, "by-hand [limit=500 each]")
     said = bread("select", "--promote", "find-buyers")[1]
-    assert "tuesday-market has a reading of 1,200" in said and "above the limit of 500 that every single one keeps" in said
+    assert "tuesday-market has a reading of 1200" in said and "above the limit of 500 that every single one keeps" in said
 
 
 def test_nothing_is_proposed_while_the_numbers_cannot_tell(bread):
@@ -721,8 +721,9 @@ def test_check_names_hand_noted_lines_changed_or_removed_since_their_commit(brea
     assert any("ask-ten-customers: 6/10" in line and line.endswith("was removed") for line in json.loads(bread("check", "--json")[1])["notes_changed"])
 
 
-def test_a_bare_number_is_no_pass_or_fail_unless_the_metric_plainly_is(bread):
+def test_a_bare_number_is_no_pass_or_fail_unless_the_metric_plainly_is(bread, monkeypatch):
     """No list of words knows what a number means, so whatever a metric counts, which way is better is asked before the first one is kept."""
+    monkeypatch.setenv("AI_AGENT", "test")
     for words in ("Open hours with nobody at the desk", "Rings before someone answers", "Tables free at noon", "Wobble"):
         project = measured(bread, words)
         metric = read_csv(bread.root / "esoi" / "metrics.csv")[-1]["metric_id"]

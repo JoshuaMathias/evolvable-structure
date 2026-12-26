@@ -27,6 +27,8 @@ def understood(said: str) -> str:
     found = read("often", said)
     if not found.meaning:
         return ""
+    if found.meaning == "unknown":
+        return "it is tried when it fits, and no day is set to look"
     if found.kind == "every":
         times = found.days
         pace = "it can be tried " + (f"about {amount(round(1 / times), 'time')} a day" if times < 1 else "every day" if times == 1 else f"about {amount(round(7 / times), 'time')} a week" if times < 7 else

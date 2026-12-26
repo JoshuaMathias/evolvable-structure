@@ -8,7 +8,7 @@ import shutil
 import pytest
 
 from esoi import __main__ as cli
-from esoi.optimization.leaderboard import closed_answers, noted_by_hand, noted_standing
+from esoi.optimization.leaderboard import closed_answers, left_open, noted_by_hand, noted_standing
 from esoi.optimization.leaderboard.selected_implementation import recorded_override
 from esoi.structure.intent_registry import config as config_module, registry
 from esoi.understanding.solution_consideration import look_again
@@ -40,6 +40,10 @@ PLACES = {
     "a choice with a day that is over": (["ready"], "override {S} --implementation {M} --why 'near. Look again on 2 January 2020' --by Ana --apply"),
     "the day of a choice has come": (["ready", "override {S} --implementation {M} --why 'near. Look again on 2 January 2990' --by Ana --apply", "a year passes"], "next {S}"),
     "a harm by the way in use": (["ready", "override {S} --implementation {M} --why near --by Ana --apply", "attest {S} {M} --result 8/10 --crossed 'one fell'"], "check"),
+    "words that are no result": (["ready"], "attest {S} {M} --result 'it was ok, 10 min late'"), "words that are no result, the next day": (["ready", "attest {S} {M} --result 'it was ok, 10 min late'"], "next {S}"),
+    "words that are no result, and a harm": (["ready"], "attest {S} {M} --result 'so so' --crossed 'one fell'"), "words about one of the ways": (["ready", "answer {S} 'how it went with one of the ways on 2020-01-02: 8/10' --apply"], "next {S}"),
+    "a number that can be two": (["ready"], "attest {S} {M} --result €1.200 --reason 'at noon'"), "a number that can be two, the next day": (["ready", "attest {S} {M} --result €1.200"], "next {S}"),
+    "which way is better, the next day": (["ready", "new metric {S} --lower-is-better --apply", "specs set metric-{S} purpose 'Loaves without a buyer' --by person", "attest {S} {M} --result 8/10"], "next {S}"),
     "a metric that is said otherwise": (["ready", "attest {S} {M} --result 8/10 --nothing-crossed", "specs set metric-{S} purpose 'Share of neighbours who buy' --by person"], "next {S}"),
 }
 
@@ -75,6 +79,19 @@ def filled(command):
     return command
 
 
+def asked(said):
+    """Each question that is asked in what was printed, without what stands before it."""
+    return [one for line in said.splitlines() for one in re.findall(r"[A-Z“][^.?]*\?(?= |$)", line)]
+
+
+def comes_back(said, asks):
+    """The questions of ``said`` that are still asked after an offered command ran."""
+    again = [asks] if asks.startswith(("next", "select")) else ["next {S}", "select --promote {S}"]
+    for one in again:
+        cli.main(shlex.split(one.format(S=SID, M=MARKET, A=ASKING)))
+    return again
+
+
 def does_what_it_is_offered_for(project, command, before):
     """What the command changed, read from the project and not from what it printed."""
     config, words = config_module.load(project.root), shlex.split(command)[1:]
@@ -85,6 +102,8 @@ def does_what_it_is_offered_for(project, command, before):
             words[2] = "who decides: me"
         question = noted_by_hand.question_of(words[2].rstrip(":") + (": x" if "--meaning" in words else ""))
         said = [one for _, one, _ in noted_by_hand.said_about(config, SID, question[0])]
+        if question[0] == "went":
+            return said and left_open.nobody_knows(said[-1])
         if value.get("--meaning") in ("skip", "nothing"):
             return not noted_by_hand.answers(config, SID).get("never")
         return said and (question[0] == "who" or closed_answers.read(question[0], said[-1]).meaning) and (value["--meaning"] in said[-1] if "--meaning" in words else said[-1] == question[2])
@@ -95,8 +114,9 @@ def does_what_it_is_offered_for(project, command, before):
     if kind == "attest":
         same = [t for t in tries if t.impl == words[2] and t.said == value["--result"] and (not value.get("--crossed") or t.crossed == value["--crossed"]) and t.kept == ("--nothing-crossed" in words) and t.each == ("--each-separate" in words)
                 and (t.direction == ("lower" if "--lower-is-better" in words else "higher") or not any(w.endswith("-is-better") for w in words))]
-        replaces = "--instead" in words or "--each-separate" in words or "--on" in words      # it says an earlier note again
-        return same and len(tries) == len(before) + (not replaces)
+        replaces = "--instead" in words or "--each-separate" in words or any(t.impl == words[2] and t.date == value.get("--on") and t.said == value["--result"] for t in before)      # it says an earlier note again
+        waits = [one for one in left_open.all_of(config, SID) if one.way == words[2] and one.words.startswith(value["--result"]) and not tries]      # a first number, of which nobody said yet whether more of it is better
+        return bool(waits) or same and len(tries) == len(before) + (not replaces)
     if kind == "override":
         held = recorded_override(config, SID)
         if "--lift" in words:
@@ -130,5 +150,10 @@ def test_each_offered_command_does_what_it_is_offered_for(bread, place, monkeypa
         printed = capsys.readouterr()
         here = type("Here", (), {"root": copy})
         assert code == 0 and does_what_it_is_offered_for(here, ready, before), (command, ready, printed.out + printed.err)
+        # A choice is a person's without an answer to what is asked, and a changed way leaves the one that crossed a line in use until somebody chooses the other.
+        if "--undo" not in ready and shlex.split(ready)[1] not in ("select", "new") and ("esoi override" not in ready or not re.search("Did this happen|With which result", said)):
+            comes_back(said, asks)
+            after = capsys.readouterr().out
+            assert not [one for one in asked(said) if one in after], (ready, after)
     monkeypatch.chdir(bread.root)
     assert os.getcwd()

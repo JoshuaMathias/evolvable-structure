@@ -94,16 +94,19 @@ def same_notes(found: List[Try]) -> List[Tuple[int, Try]]:
     return out
 
 
-def harm(config: Any, solution_id: str, held: Held, never: str) -> Optional[Open]:
-    """Whether what must not happen did, for each result that doesn't say."""
+def harm(config: Any, solution_id: str, held: Held, never: str) -> Tuple[Optional[Open], str]:
+    """Whether what must not happen did, for each result that doesn't say; and what nobody can say of it."""
     if not never:
-        return None
+        return None, ""
+    unknown = []
     said = said_about(config, solution_id, "harm")
     for impl, found in held.items():
         mine = [a for a in said if about(a[0], impl)]
         silent = [(n, one) for n, one in enumerate(found) if not (one.crossed or one.happened or one.kept)]
         told = {n: next((a[1] for a in reversed(mine) if covers(a, n, one.date)), None) for n, one in silent}
-        silent = [(n, one) for n, one in silent if told[n] is None or closed_answers.read("harm", told[n]).meaning != "no"]
+        means = {n: closed_answers.read("harm", told[n]).meaning if told[n] else "" for n, _ in silent}
+        unknown += [impl] if "unknown" in means.values() else []
+        silent = [(n, one) for n, one in silent if means[n] not in ("no", "unknown")]
         if not silent:
             continue
         answer, claim = next((told[n] for n, _ in silent if told[n]), ""), f"Whether it happened with the first {len(found)} results of {impl}"
@@ -111,12 +114,12 @@ def harm(config: Any, solution_id: str, held: Held, never: str) -> Optional[Open
         meaning = closed_answers.read("harm", answer).meaning if answer else ""
         if meaning == "yes":
             first = next(one for n, one in silent if told[n] == answer)
-            return Open(f"You said that this happened with {impl}: {never}. With which result? Say that one again with what happened. This is the first that doesn't say:", note_again(solution_id, first, '--crossed "WHAT HAPPENED"'), "Must not happen")
+            return Open(f"You said that this happened with {impl}: {never}. With which result? Say that one again with what happened. This is the first that doesn't say:", note_again(solution_id, first, '--crossed "WHAT HAPPENED"'), "Must not happen"), ""
         command = answer_command(solution_id, "harm", impl)
         if answer and not meaning:
-            return Open(f"{not_read(answer)}{question}", command, "Must not happen", claim, choices(solution_id, "harm", answer, impl))
-        return Open(question + (" You said that nobody can say, so no figure is given before somebody who was there does." if meaning == "unknown" else "") + " Answer yes, no or don't know.", command, "Must not happen", claim)
-    return None
+            return Open(f"{not_read(answer)}{question}", command, "Must not happen", claim, choices(solution_id, "harm", answer, impl)), ""
+        return Open(question + " Answer yes, no or don't know.", command, "Must not happen", claim), ""
+    return None, f"nobody can say whether this happened with {' and '.join(unknown)}: {never}" if unknown else ""
 
 
 def separate(config: Any, solution_id: str, held: Held) -> Tuple[Optional[Open], Held]:
@@ -184,11 +187,12 @@ class Gate:
     held: Held
     asks: Optional[Open] = None
     unfair: str = ""
+    where: bool = False      # whether saying where each result was tried would make it fair
 
 
 def gate(config: Any, solution_id: str, held: Held, never: str = "") -> Gate:
     """The first thing that isn't known, the gravest first."""
-    asks, kept = harm(config, solution_id, held, never), held
+    (asks, unsure), kept = harm(config, solution_id, held, never), held
     if asks is None:
         asks, kept = separate(config, solution_id, held)
     if asks is None:
@@ -196,4 +200,4 @@ def gate(config: Any, solution_id: str, held: Held, never: str = "") -> Gate:
     if asks is not None:
         return Gate(kept, asks)
     asks, differed = alike(config, solution_id, kept)
-    return Gate(kept, asks, differed)
+    return Gate(kept, asks, "; ".join(filter(None, (unsure, differed))), bool(differed))

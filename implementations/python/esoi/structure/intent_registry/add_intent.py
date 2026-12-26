@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import List, Optional, Tuple
 
 from esoi.terminal_text import failure
+from esoi.optimization.leaderboard import closed_answers, left_open
 from esoi.structure.intent_registry import intents
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.specify_from_code import declarations
@@ -53,7 +54,9 @@ def plan(config: Config, name: str, vision: str, owner: str = "", under: Optiona
     if not (name or "").strip():
         raise ValueError("an intent needs a name")
     iid, how = chosen_id(name, given_id)
-    if not (vision or "").strip():
+    if closed_answers.unknown(vision):      # nobody can say it yet, which is no vision
+        vision = ""
+    elif not (vision or "").strip():
         raise ValueError("an intent needs a vision statement (--vision TEXT)")
     structure = Path(config.structure).resolve()
     held = [found for found in intents.discover(config) if found.intent_id] if structure.is_dir() else []
@@ -155,6 +158,9 @@ def run_cli(config: Config, name: str, vision: str, owner: str, under: Optional[
     if not written:
         say(failure(f"{note}"))
         return 0
+    if apply and closed_answers.unknown(vision):
+        left_open.leave(config, iid, "vision")
+        vision = ""
     if apply and implements:
         register_implementation(config, implements, iid)
     first = str(folder.resolve()) == str(Path(config.structure).resolve())

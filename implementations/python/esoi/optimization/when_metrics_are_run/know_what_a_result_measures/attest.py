@@ -33,6 +33,7 @@ from esoi.terminal_text import failure
 from esoi.structure.library_adoption import screen
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.specs import retired_ways
+from esoi.structure.intent_registry.who_writes import who_writes
 from esoi.structure.intent_registry.tables import read_csv, read_header, write_csv
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures import git_changes
 
@@ -244,6 +245,14 @@ def check_harm(solution_id: str, impl: str, result: str, words: str, author: str
                           f"2 {yes[0]}:\n  {again(**{flag: yes[1]})}")
 
 
+class NotAResult(AttestError):
+    """Words that aren't a result, or a number of which nobody said whether more is better: ``words`` are kept, and what they can mean is asked."""
+
+    def __init__(self, text: str, words: str, impl: str = "", day: str = "") -> None:
+        super().__init__(text)
+        self.words, self.impl, self.day = words, impl, day
+
+
 def check_kind(solution_id: str, impl: str, result: Any, said: str, held: List[Any], command: str, undirected: bool) -> None:
     """Refuse a result of another kind than the metric's others, since a share and a plain number can't be averaged or compared. The earlier one may be what was written wrongly, so how to replace it is said, and with which
     direction where nobody has said one (``undirected``)."""
@@ -289,10 +298,15 @@ def check_lift(config: Config, solution_id: str, raised: Row, author: str, agree
                       + (f"{who} can take that back (--by {who})" + (f", or {together}" if together else ". No owner is recorded who could decide it otherwise") if who else f"{together} can take that back"))
 
 
-def undo_last(config: Config, solution_id: str, name: str = "", say: Callable[[str], None] = print, author: str = "", agreed_by: str = "") -> None:
-    """Take back the last result noted for a solution (of one alternative, when it is named): its line leaves the results log and every other line stays as it is."""
+def same_note(one: Any, other: Any) -> bool:
+    return (one.impl, one.date, one.said, one.reason, one.condition) == (other.impl, other.date, other.said, other.reason, other.condition)
+
+
+def undo_last(config: Config, solution_id: str, name: str = "", say: Callable[[str], None] = print, author: str = "", agreed_by: str = "", this: Any = None) -> Row:
+    """Take back the last result noted for a solution (of one alternative, when it is named), or ``this`` one, and return its row: its line leaves the results log, the note it had replaced comes back, and every other line stays as it is."""
     import io
     from esoi.optimization.leaderboard import noted_by_hand, noted_standing
+    from esoi.optimization.measurement_harness.record_result import append_row
     from esoi.structure.intent_registry import registry
     from esoi.structure.intent_registry.record_the_latest_interaction.interactions import owners_for
     loaded = registry.load(config)
@@ -303,7 +317,7 @@ def undo_last(config: Config, solution_id: str, name: str = "", say: Callable[[s
     for cells in reader:
         row = dict(zip(header, cells))
         header = header or [c.lstrip("\ufeff") for c in cells]
-        if row.get("component") == component and noted_by_hand.is_noted(row) and impl in ("", row.get("impl")):
+        if row.get("component") == component and noted_by_hand.is_noted(row) and impl in ("", row.get("impl")) and (this is None or (one := noted_by_hand.try_of(row)) and same_note(one, this)):
             last = (start, reader.line_num, row)
         start = reader.line_num
     if last is None:
@@ -320,48 +334,67 @@ def undo_last(config: Config, solution_id: str, name: str = "", say: Callable[[s
         together = ", ".join([author.strip(), *names_in(agreed_by)])
     kept = any(noted_by_hand.key_of_row(row) == noted_by_hand.key_of_row(r) for r in noted_by_hand.committed_notes(config))
     path.write_bytes("".join(lines[:first] + lines[end:]).encode("utf-8"))
+    if this is not None:
+        return row
+    back = json.loads(row.get("replaced") or "{}")
+    if back:
+        append_row(path, back, False, noted_by_hand.COLUMNS)
     if together:      # somebody else's note is not erased without a trace of it
         from esoi.structure.intent_registry.lifecycle import lifecycle
         lifecycle.record(config, solution_id, f"{together} took back what {whose} had noted: {row.get('impl')}: {row.get('said') or row.get('passed')} on {row.get('date')}", author.strip() or "person")
     say(f"Taken back: {row.get('impl')}: {row.get('said') or row.get('passed')} on {row.get('date')}" + (f", {row['details']}" if row.get("details") else "")
-        + (". Git still holds it, because it was committed" if kept else ""))
+        + (". Git still holds it, because it was committed" if kept else "") + (f". Back in its place: {back.get('said') or back.get('passed')} on {back.get('date')}" + (f", {back['details']}" if back.get("details") else "") if back else ""))
     for line in noted_standing.report(config, solution_id, loaded) or ["No result is noted by hand now"]:
         say(line)
+    return row
+
+
+BLANKS = ("NUMBER", "SHARE", "RESULT")      # what stands in an offered command until somebody fills it in
 
 
 def note_result(config: Config, solution_id: str, name: str, result: str, words: str = "", author: str = "", note: NoteWords = NoteWords(),
                 say: Callable[[str], None] = print) -> Row:
     """Note how one try of an alternative went, then say how the alternatives stand; ``AttestError`` when something can't be read."""
     from esoi.optimization.keep_metric_record.understood import TAKE_BACK
-    from esoi.optimization.leaderboard import noted_by_hand, noted_for_a_person, noted_standing
+    from esoi.optimization.leaderboard import left_open, noted_by_hand, noted_for_a_person, noted_standing
     from esoi.optimization.measurement_harness.record_result import RESULT_COLUMNS, append_row
     from esoi.structure.intent_registry import registry
     loaded = registry.load(config)
     impl = alternative_named(loaded, solution_id, name)
     still_used(loaded, solution_id, impl)
     check_harm(solution_id, impl, result.strip(), words, author, note)
+    if result.strip() in BLANKS:
+        raise AttestError(f"nothing noted: put the result in place of {result.strip()}")
+    words = "" if words.strip() == "WHAT HAPPENED" else words
     metric = metric_named(loaded, solution_id, note.metric)
     try:
-        read = noted_by_hand.read_result(result)
-    except ValueError as exc:
-        raise AttestError(str(exc)) from None
-    if note.each and not (read.of and read.count == int(read.count) and read.of == int(read.of)):
-        raise AttestError(f"--each-separate goes with whole counts such as 26/30, which says how many of how many; not {result!r}")
-    try:
-        day = date.fromisoformat(note.on) if note.on else date.today()
+        day = date.fromisoformat(note.on or left_open.day_of(config, solution_id, impl, words) or date.today().isoformat())
     except ValueError:
         raise AttestError(f"--on is the day it happened, as YYYY-MM-DD, not {note.on!r}") from None
+    if day > date.today():
+        raise AttestError(f"nothing noted: {day} is still to come, and --on is the day it happened. To be reminded on it: `esoi answer {solution_id} \"how often: once. Look again on {day}\" --apply`")
+    earlier = [t for t in noted_by_hand.tries(config, solution_id) if t.metric_id in ("", metric.get("metric_id", ""))]
+    marks = {mark for t in earlier if (mark := noted_by_hand.decimal_mark(t.said))}      # how the numbers of this metric were written so far
+    try:
+        read = noted_by_hand.read_result(result, marks.pop() if len(marks) == 1 else "", noted_by_hand.words_of(metric))
+    except ValueError as exc:
+        raise NotAResult(str(exc), "; ".join(filter(None, (result.strip(), " ".join(words.split())))), impl, day.isoformat()) from None
+    if note.each and not (read.of and read.count == int(read.count) and read.of == int(read.of)):
+        raise AttestError(f"--each-separate goes with whole counts such as 26/30, which says how many of how many; not {result!r}")
     if result.strip().endswith("%") and not 0 <= read.value <= 1:
         raise AttestError(f"nothing noted: {result.strip()} is no share, which goes from 0% to 100%. If it is growth or a ratio, note it as a plain number, such as {result.strip().rstrip('%')}, and say the unit in the metric's words")
-    before = noted_standing.standing_of(config, solution_id, metric, [t for t in noted_by_hand.tries(config, solution_id) if t.metric_id in ("", metric.get("metric_id", ""))], loaded, noted_by_hand.visions_of(config))
+    before = noted_standing.standing_of(config, solution_id, metric, earlier, loaded, noted_by_hand.visions_of(config))
     held = [t for found in before.held.values() for t in found]
+    replaced = None
     if note.instead:
-        replaced = next((t for t in reversed(noted_by_hand.tries(config, solution_id)) if t.impl == impl), None)
+        mine = [t for t in noted_by_hand.tries(config, solution_id) if t.impl == impl]
+        replaced = next((t for t in reversed(mine) if note.on in ("", t.date)), None)
         if replaced is None:
-            raise AttestError(f"nothing noted: --instead replaces the last note of {impl}, and there is none")
+            raise AttestError(f"nothing noted: --instead replaces the last note of {impl}{f' on {note.on}' if note.on else ''}, and there is none" + (f". Its notes are of {', '.join(dict.fromkeys(t.date for t in mine))}. Without --instead this is noted as one more" if mine else ""))
+        day = date.fromisoformat(replaced.date)
         if replaced.crossed and not (note.crossed or note.happened):
             raise AttestError(f"nothing noted: the last note of {impl} says that a line was crossed (“{replaced.crossed}”), and --instead would lose that. Say it again with --crossed, or with --happened if {impl} didn't cause it")
-        held = [t for t in held if not (t.impl == impl and (t.date, t.said, t.reason, t.condition) == (replaced.date, replaced.said, replaced.reason, replaced.condition))]
+        held = [t for t in held if not same_note(t, replaced)]
     as_noted = noted_by_hand.Try(impl, day.isoformat(), read, result.strip(), direction=note.direction)
     now = noted_standing.settled(before.words, held + [as_noted])
     read = now[-1].result   # a bare 0 or 1 is a number, unless the metric is plainly pass or fail
@@ -371,8 +404,8 @@ def note_result(config: Config, solution_id: str, name: str, result: str, words:
     if not note.direction and (either_way or not noted_standing.direction_of(before.words, now)[0]):
         about = f" for “{before.words}”" if before.words else ""
         more, less = (said_again(solution_id, impl, result.strip(), words, author, note, direction=one) for one in ("higher", "lower"))
-        raise AttestError(f"nothing noted yet: is a bigger number better or worse{about}? Say it once, with this result.\n1 More is better:\n  {more}\n2 Less is better:\n  {less}" + (f"\n{result.strip()} is then kept as an amount or a count. If you meant that it went well or badly, write --result pass or --result fail"
-                          if noted_by_hand.bare(result) and 0 <= read.value <= 1 else ""))
+        raise NotAResult(f"nothing noted yet: is a bigger number better or worse{about}? Say it once, with this result.\n1 More is better:\n  {more}\n2 Less is better:\n  {less}" + (f"\n{result.strip()} is then kept as an amount or a count. If you meant that it went well or badly, write --result pass or --result fail"
+                          if noted_by_hand.bare(result) and 0 <= read.value <= 1 else ""), "; ".join(filter(None, (result.strip(), " ".join(words.split())))), impl, day.isoformat())
     if note.only_there and not (note.crossed.strip() and note.where.strip()):
         raise AttestError("--only-there goes with --crossed and --where: it says that the crossed line rules the way out at that place and not everywhere")
     said = " ".join(words.split()) + (f" ({author.strip()})" if author.strip() else "")
@@ -388,8 +421,8 @@ def note_result(config: Config, solution_id: str, name: str, result: str, words:
     first, person = not noted_by_hand.any_noted(config), screen.styled()
     if first and not person:
         say(f"Before your first note: it is stored as plain text in {config.results} and copied into the generated pages, and git keeps it if you commit it")
-    if note.instead:
-        undo_last(config, solution_id, impl, lambda text: None, author, note.agreed_by)
+    if replaced:
+        row["replaced"] = json.dumps(undo_last(config, solution_id, impl, lambda text: None, author, note.agreed_by, replaced), ensure_ascii=False)
     append_row(config.results_path, row, False, noted_by_hand.COLUMNS)
     never = noted_by_hand.answers(config, solution_id).get("never", "")
     asks_harm = not (note.crossed or note.happened or note.nothing_crossed)
@@ -424,6 +457,16 @@ def note_result(config: Config, solution_id: str, name: str, result: str, words:
     if len(noted_by_hand.joined(config, solution_id)) > 1:
         say(f"Choose: `esoi select --promote {solution_id}` shows them side by side; a person decides")
     return row
+
+
+def keep_what_was_said(config: Config, solution_id: str, said: NotAResult, note: NoteWords, say: Callable[[str], None]) -> int:
+    """Keep words that aren't a result as what happened, and ask which result they are. What stood beside them in the command is kept with them."""
+    from esoi.optimization.keep_metric_record import understood
+    from esoi.optimization.leaderboard import closed_answers, left_open
+    words = left_open.with_beside(said.words, {"crossed a line": note.crossed, "happened": note.happened, "where": note.where})
+    if left_open.is_a_number(words) and left_open.direction_open(config, solution_id):      # nobody knows whether more of it is better, and that was asked
+        words = closed_answers.with_meaning("don't know", words)
+    return understood.keep_how_it_went(config, solution_id, f"{left_open.lead(said.impl, said.day)}: {words}", say)
 
 
 def confirm_words(config: Config, solution_id: str, name: str, reason: str, author: str = "", say: Callable[[str], None] = print) -> bool:
@@ -464,7 +507,12 @@ def run_cli(config: Config, component: str, impl: str, reason: str, through: str
         if not impl:
             raise AttestError("say which alternative it is about: `esoi attest SOLUTION ALTERNATIVE --result RESULT`")
         if result:
-            note_result(config, component, impl, result, reason, author, note, say)
+            try:
+                note_result(config, component, impl, result, reason, author, note, say)
+            except NotAResult as said:
+                if who_writes() == "ai":      # it can read the words it was given, and say them as a result
+                    raise
+                return keep_what_was_said(config, component, said, note, say)
             return 0
         if note != NoteWords():
             raise AttestError("--on, --crossed, --only-there, --happened, --nothing-crossed, --instead, --each-separate, --where, --metric and which way is better go with --result, which says how it went")

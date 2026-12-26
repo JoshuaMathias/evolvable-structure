@@ -56,8 +56,8 @@ def test_a_result_told_in_words_is_said_back_with_how_to_take_it_back(tmp_path):
         assert at_a_terminal(tmp_path, *one)[0] == 0
     at_a_terminal(tmp_path, "next", typed=("skip", "skip", "2999-01-01"))
     code, said = at_a_terminal(tmp_path, "next", typed=("2", "no problem, two people bought", "1"))
-    assert code == 0 and "Kept as what happened: “no problem, two people bought”. Which of these is it?" in " ".join(words(said).split())
-    assert "✓ How it went         It went well\n✓ What happened       no problem, two people bought\n  To take this note back:\n    esoi attest find-buyers --undo\n" in words(said), words(said)
+    assert code == 0 and "You said of “Tuesday market”: “no problem, two people bought”. Which of these is it?" in " ".join(words(said).split())
+    assert "✓ How it went         It went well\n  To take this note back:\n    esoi attest find-buyers --undo\n" in words(said), words(said)
 
 
 def ready(folder, metric):
@@ -76,8 +76,8 @@ def test_what_is_not_plain_is_kept_and_its_meaning_is_picked_by_number(tmp_path,
 
 def test_where_the_metric_counts_the_number_is_asked_for(tmp_path):
     ready(tmp_path, "Minutes until they sleep, fewer is better")
-    code, shown = at_a_terminal(tmp_path, "next", typed=("1", "it worked, 45 minutes", "45", "they asked for more"))
-    assert code == 0 and "What was the number?" in words(shown) and "How did it go?" not in words(shown) and "✓ Result              45\n" in words(shown)
+    code, shown = at_a_terminal(tmp_path, "next", typed=("1", "it worked, 45 minutes", "45"))
+    assert code == 0 and "What was the number?" in words(shown) and "How did it go?" not in words(shown) and "✓ How it went         45\n" in words(shown) and "it worked, 45 minutes" in (tmp_path / "evaluation" / "components" / "results.csv").read_text(encoding="utf-8")
 
 
 def test_an_answer_to_how_often_that_is_not_read_is_picked_by_number(tmp_path):

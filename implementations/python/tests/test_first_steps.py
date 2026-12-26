@@ -50,10 +50,13 @@ def test_a_project_without_software_is_led_by_one_question_at_a_time(cli):
         cli(*answered(said, answer))
     said = cli("next")
     assert "try both in turn: Water by hand; Lay a drip hose" in said and "your choice, not advice" in said and "Look again on" in said and "a flooded bed" in said and not CODE_WORDS.search(said)
-    cli(*answered(said.replace("THE-WAY-YOU-TRIED", "water-by-hand"), ""))
+    cli(*answered(said.replace("THE-WAY-YOU-TRIED", "water-by-hand").replace("NUMBER", "3"), ""))
+    said = cli("next")
+    assert "Is more or less of it better (“Weeks the bed was moist”)?" in said
+    cli(*answered(said, ""))
     said = cli("next")
     assert "Fewer tries so far: Lay a drip hose" in said
-    cli(*answered(said, ""))
+    cli(*answered(said.replace("NUMBER", "4"), ""))
     said = cli("next")
     assert "go and do it" in said and "Who or what has the problem" not in said    # the details wait for --all
     said = cli("next", "--all")
@@ -148,7 +151,10 @@ def test_what_a_person_said_first_is_saved_and_taken_up_again(cli, tmp_path):
     cli("init")
     assert "Your words are saved in esoi/interactions/anonymous.json" in cli("next", "--prompt", "my flat is full of half done stuff")
     said = cli("next")
-    assert said.startswith('You said: "my flat is full of half done stuff". Next: Give it a short name [Intent: Name]') and "top of mind" not in said
+    assert said.startswith('You said: "my flat is full of half done stuff". Next: Say how it is once it goes well [Intent: Vision Statement]') and "top of mind" not in said
+    cli("next", "--prompt", "my flat is full of things that I began and never finished")
+    assert "Next: Give it a short name [Intent: Name]" in cli("next")      # too long to be the name too
+    cli("next", "--prompt", "my flat is full of half done stuff")
     cli("next", "--person", "me", "--prompt", "a shelf")
     assert 'You said: "a shelf"' in cli("next", "--person", "me") and "half done" in cli("next")   # each person's own words
     cli("intent", "add", "Flat", "--vision", "Every started thing is finished", "--apply")

@@ -105,7 +105,7 @@ def test_it_stands_in_place_of_the_next_question_and_the_words_are_saved(project
     assert PLAIN[kind][0] in held
     later = project("next")
     assert "would help" in later and "short name" not in later.lower() and "esoi answer" not in later and PLAIN[kind][0] not in later, "how they are now comes before a name for it"
-    assert "short name" in project("next", "--prompt", "I want to sleep better").lower() or ai, "and then it goes on as usual"
+    assert "how it is once it goes well" in project("next", "--prompt", "I want to sleep better") or ai, "and then it goes on as usual"
 
 
 def later_answer(run, words):

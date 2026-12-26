@@ -27,14 +27,14 @@ LOWER = MARK + ", lower is better"      # the `sample` when a person said that a
 HIGHER = MARK + ", higher is better"
 DIRECTIONS = {LOWER: "lower", HIGHER: "higher"}
 SUFFIX = "_by_hand"
-COLUMNS = ["metric_id", "measures", "said", "each_separate", "crossed", "condition", "happened", "vision", "purpose", "by", "agreed_by", "formula", "kept"]
+COLUMNS = ["metric_id", "measures", "said", "each_separate", "crossed", "condition", "happened", "vision", "purpose", "by", "agreed_by", "formula", "kept", "replaced"]
 STOOD_FOR = {"measures": "the metric was", "formula": "it was counted as", "vision": "the vision was", "purpose": "the purpose was"}   # what a result was noted under: when one of these is said otherwise later, it is set aside until a person confirms it
 NOT_YET = "not written yet"             # kept with a result for the metric and its formula when there was none: writing them later changes what the number is, so it asks too
 UNWRITTEN = {"measures": "no metric was written yet", "formula": "how it is counted wasn't written yet"}
 WORDS = {"pass": 1.0, "passed": 1.0, "yes": 1.0, "in-between": 0.5, "fail": 0.0, "failed": 0.0, "no": 0.0}
 SHARE, NUMBER = "share", "number"       # the kinds of result: how much went well, or an amount the metric counts
 CURRENCY = "€$£¥"
-AMOUNT = re.compile(rf"(?P<minus>[-−]?)\s*(?P<unit>[{CURRENCY}]?)\s*(?P<inner>[-−]?)(?P<digits>\d{{1,3}}(?:,\d{{3}})+(?:\.\d+)?|\d+(?:\.\d+)?|\.\d+)\s*(?P<after>[{CURRENCY}]?)")
+AMOUNT = re.compile(rf"(?P<minus>[-−]?)\s*(?P<unit>[{CURRENCY}]?)\s*(?P<inner>[-−]?)(?P<digits>\d[\d.,]*\d|\d|[.,]\d+)\s*(?P<after>[{CURRENCY}]?)")
 ONLY_THERE = " (ruled out only there)"   # ends the words of a line crossed at one place, when a person said that it rules the way out at that place and not everywhere
 Row = Dict[str, str]
 
@@ -59,41 +59,99 @@ class Result:
     unit: str = ""
 
 
-def amount(text: str) -> Optional[Tuple[float, str]]:
-    """``(number, currency sign)`` of a number as people write it (``12,000``, ``€5,200``, ``-40``), or None."""
+def readings(digits: str, mark: str = "") -> List[str]:
+    """What written digits can say, as plain numbers: one where the dot and the comma can't be mistaken, or where ``mark`` says which of them stands before the decimals, two for one dot or comma before exactly three digits
+    (``1.200``), and none for what is no number."""
+    if re.fullmatch(r"\d+", digits):
+        return [digits]
+    signs = re.findall(r"[.,]", digits)
+    last = digits.rfind(signs[-1])
+    head, tail, other = digits[:last], digits[last + 1:], {".": ",", ",": "."}[signs[-1]]
+    grouped = lambda text, sign: re.fullmatch(rf"[1-9]\d{{0,2}}(?:{re.escape(sign)}\d{{3}})+", text)  # noqa: E731
+    if len(signs) == 1:
+        thousand = bool(grouped(digits, signs[0]))
+        plainly = f"{head}.{tail.rstrip('0') or '0'}" if tail.endswith("0") else f"{head}.{tail}0"      # one digit after the dot, or four, are no thousands
+        return ([head + tail] if mark == other else [f"{head}.{tail}"] if mark == signs[0] else [head + tail, plainly]) if thousand else [f"{head or 0}.{tail}"] if tail else []
+    if set(signs) == {signs[0]}:
+        return [digits.replace(signs[0], "")] if grouped(digits, signs[0]) else []
+    return [f"{head.replace(other, '')}.{tail}"] if tail and grouped(head, other) else []
+
+
+def decimal_mark(said: str) -> str:
+    """The sign that a number puts before its decimals, where that can't be mistaken; else blank."""
+    found = re.search(r"\d[\d.,]*\d|[.,]\d+", said)
+    signs = re.findall(r"[.,]", found[0]) if found else []
+    if not signs or len(set(signs)) == 1 and len(signs) == 1 and len(readings(found[0])) != 1:
+        return ""
+    return {".": ",", ",": "."}[signs[0]] if len(signs) > 1 and len(set(signs)) == 1 else signs[-1]
+
+
+def amount(text: str, mark: str = "") -> Optional[Tuple[float, str]]:
+    """``(number, currency sign)`` of a number as people write it (``12000``, ``€5,200.50``, ``-40``), or None. ``Unclear`` for one that can be two."""
     found = AMOUNT.fullmatch(text.strip())
-    if found is None or (found["minus"] and found["inner"]) or (found["unit"] and found["after"]):
+    if found is None or (found["minus"] and found["inner"]) or (found["unit"] and found["after"]) or not (can := readings(found["digits"], mark)):
         return None
-    value = float(found["digits"].replace(",", ""))
-    return (-value if found["minus"] or found["inner"] else value), found["unit"] or found["after"]
+    if len(can) > 1:
+        raise Unclear(text.strip(), [text.strip().replace(found["digits"], one) for one in can])
+    return (-float(can[0]) if found["minus"] or found["inner"] else float(can[0])), found["unit"] or found["after"]
 
 
-def read_result(text: str) -> Result:
-    """How it went: ``pass``, ``fail`` or ``in-between``, a share (``0.8``, ``80%``, ``8/10``) or the number the metric counts. ``ValueError`` says what is accepted."""
-    said = re.sub(r"(?<=\d) (?:out )?of (?=\d)", "/", " ".join((text or "").strip().lower().split()))      # "4 out of 5", as people say it
+class Unclear(ValueError):
+    """A number that can be read as two, such as 1.200: ``can_be`` holds both, written so that they can't be mistaken."""
+
+    def __init__(self, said: str, can_be: List[str]) -> None:
+        super().__init__(f"{said} can be {' or '.join(can_be)}, so write it without a sign for the thousands")
+        self.said, self.can_be = said, can_be
+
+
+UNIT_WORDS = [("min", "mins", "minute", "minutes"), ("h", "hr", "hrs", "hour", "hours"), ("s", "sec", "secs", "second", "seconds"), ("day", "days"), ("night", "nights"), ("week", "weeks"), ("month", "months"), ("km", "kilometer", "kilometers", "kilometre", "kilometres"), ("mile", "miles"),
+              ("m", "meter", "meters", "metre", "metres"), ("cm", "centimeter", "centimeters", "centimetre", "centimetres"), ("kg", "kilo", "kilos", "kilogram", "kilograms"), ("g", "gram", "grams"), ("l", "liter", "liters", "litre", "litres"), ("euro", "euros", "eur", "€"), ("dollar", "dollars", "usd", "$"), ("pound", "pounds", "gbp", "£"), ("times",)]
+
+
+def without_unit(said: str, words: Optional[str]) -> str:
+    """A number without the unit behind it ("34 min"), where the metric's words have that unit too, or where it was noted already (``words`` is None)."""
+    found = re.fullmatch(r"([-−]?[\d.,]+)\s*([a-z]+)", said)
+    unit = next((forms for forms in UNIT_WORDS if found and found[2] in forms), None)
+    if unit is None:
+        return said
+    if words is not None and not any(re.search(rf"(?<!\w){re.escape(form)}(?!\w)", words.lower()) for form in unit):
+        raise ValueError(f"“{said}” names a unit that the metric's words{f' (“{words}”)' if words else ''} don't name. If it is {found[1]} of what they count, write {found[1]}")
+    return found[1]
+
+
+def as_said(text: str) -> str:
+    """A result as it is kept: ``8 out of 10`` is ``8/10``."""
+    return re.sub(r"(?<=\d) (?:out )?of (?=\d)", "/", " ".join((text or "").strip().split()))
+
+
+def of_value(value: float, unit: str = "") -> Result:
+    """The result that a number alone says."""
+    return Result(value, NUMBER, unit=unit) if unit or not 0 <= value <= 1 else Result(value, "" if value in (0, 1) else SHARE)
+
+
+def read_result(text: str, mark: str = "", words: Optional[str] = None) -> Result:
+    """How it went: ``pass``, ``fail`` or ``in-between``, a share (``0.8``, ``80%``, ``8/10``) or the number the metric counts. ``ValueError`` says what is accepted, and ``Unclear`` that a number can be two, unless ``mark`` says which sign
+    stands before the decimals. ``words`` are the metric's, for a number with its unit behind it."""
+    said = as_said(text).lower()
     if said in WORDS:
         return Result(WORDS[said], SHARE)
-    refused = ValueError(f"--result says how it went: pass, fail, in-between, a share such as 0.8, 80% or 8/10, or the number the metric counts, such as 45, 12,000 or €5,200; not {text!r}")
+    refused = ValueError(f"--result says how it went: pass, fail, in-between, a share such as 0.8, 80% or 8/10, or the number the metric counts, such as 45, 12000 or €5200; not {text!r}")
     if "/" in said:
-        parts = [amount(p) for p in said.split("/")]
+        parts = [amount(p, mark) for p in said.split("/")]
         if len(parts) != 2 or None in parts or any(p[1] for p in parts) or parts[1][0] <= 0 or not 0 <= parts[0][0] <= parts[1][0]:
             raise refused
         return Result(parts[0][0] / parts[1][0], SHARE, parts[0][0], parts[1][0])
-    found = amount(said.removesuffix("%"))
+    found = amount(without_unit(said.removesuffix("%"), words), mark)
     if found is None or (said.endswith("%") and found[1]):
         raise refused
-    if said.endswith("%"):
-        return Result(found[0] / 100, SHARE)
-    if found[1] or not 0 <= found[0] <= 1:
-        return Result(found[0], NUMBER, unit=found[1])
-    return Result(found[0], "" if found[0] in (0, 1) else SHARE)
+    return Result(found[0] / 100, SHARE) if said.endswith("%") else of_value(*found)
 
 
 def figure(value: float, unit: str = "") -> str:
-    """A number as people write it: ``5,360``, ``4.15``, ``-€40``."""
+    """A number that can't be mistaken, with no sign for the thousands: ``5360``, ``4.15``, ``-€40``."""
     size = abs(value)
     places = 0 if size == round(size) else 1 if size >= 100 else 2 if size >= 1 else 3 if size >= 0.01 else 6
-    shown = f"{size:,.{places}f}"
+    shown = f"{size:.{places}f}"
     shown = shown.rstrip("0").rstrip(".") if "." in shown else shown
     return f"{'-' if value < 0 and shown != '0' else ''}{unit}{shown}"
 
@@ -156,7 +214,10 @@ def says_how_it_went(said: str) -> bool:
 
 def bare(said: str) -> bool:
     """Whether a result was written as a number and nothing more: neither a word, nor a percentage, nor so many of so many."""
-    return amount(said) is not None
+    try:
+        return amount(without_unit(as_said(said).lower(), None)) is not None
+    except Unclear:
+        return True
 
 
 # The rows
@@ -196,12 +257,22 @@ class Try:
         return [self.result.value]
 
 
+def last_in_words(one: Try) -> str:
+    """One result as a sentence for a page: how it went, its day and what happened."""
+    said = {"pass": "it went well", "fail": "it didn't go well", "in-between": "in between"}.get(one.said.lower(), one.said)
+    return f"{said} on {one.date}" + (f": {one.reason}" if one.reason and one.reason != one.said else "") + (f". It crossed a line: {one.crossed}" if one.crossed else "")
+
+
 def try_of(row: Row) -> Optional[Try]:
     """The try a noted row holds, or None for a line edited by hand that no longer holds one number (its two copies of the result disagree, or it holds none)."""
     try:
         value = float(row.get("passed") or "")
         said = (row.get("said") or "").strip()
-        result = read_result(said) if said else read_result(f"{value:.12f}".rstrip("0").rstrip("."))
+        result = read_result(said) if said else of_value(value)
+    except Unclear as unclear:      # it was settled when it was noted, and the number beside it says which it is
+        result = next((one for one in map(read_result, unclear.can_be) if math.isclose(one.value, value, rel_tol=1e-6)), None)
+        if result is None:
+            return None
     except ValueError:
         return None
     if not math.isfinite(value) or not math.isclose(result.value, value, rel_tol=1e-6, abs_tol=1e-9):
@@ -329,7 +400,7 @@ ASKED = {"who": "Who it is for and who decides", "never": "What must not happen 
 SKIPPED = ("", "skip", "skipped")
 #: The words that say which question a claim answers, in what stands before its first ":" or "?". Nobody has to repeat the question word for word.
 KNOWN_BY = {"who": r"\bwho\b.*\b(?:for|decides?)\b", "never": r"\b(?:must|may|should|shall) ?(?:not|never|n['’]?t)\b.*\bhappen|\bmustn['’]?t happen|\bnever happen", "often": r"\bhow (?:often|many times)\b",
-            "separate": r"\bseparate events?\b", "alike": r"\bsame conditions?\b", "harm": r"\b(?:it|this|that) happen(?:ed)? with\b"}
+            "separate": r"\bseparate events?\b", "alike": r"\bsame conditions?\b", "harm": r"\b(?:it|this|that) happen(?:ed)? with\b", "went": r"^how it went with .+ on \d{4}-\d\d-\d\d$", "left": r"^left open$", "done": r"^done$"}
 LEAD = re.compile(r"\s*([^:?]{3,160}?)\s*(?:\?+\s*:?|:)\s*(.*)", re.DOTALL)
 
 
@@ -356,7 +427,7 @@ def answers(config: Any, solution_id: str) -> Dict[str, str]:
     """What was answered to each question of ``ASKED`` for a solution, by its key; blank for one that was skipped, and no key for one nobody has answered. Several things that must not happen
     are all kept; of the others the newest answer holds."""
     found = {key: [said for _, said, _ in said_about(config, solution_id, key)] for key in ASKED}
-    return {key: "; ".join(dict.fromkeys(closed_answers.words_of(one) for one in said if one and closed_answers.read(key, one).meaning != "none")) if key == "never" else said[-1] for key, said in found.items() if said}
+    return {key: "; ".join(dict.fromkeys(closed_answers.words_of(one) for one in said if one and closed_answers.read(key, one).meaning not in ("none", "unknown"))) if key == "never" else said[-1] for key, said in found.items() if said}
 
 
 def unread(config: Any, solution_id: str) -> Tuple[str, str]:

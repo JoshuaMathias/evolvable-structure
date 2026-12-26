@@ -17,9 +17,9 @@ from esoi.optimization.keep_metric_record import answer_in_place, next_step
 
 pty = pytest.importorskip("pty")      # Windows has none
 PERSON = {"PATH": os.environ.get("PATH", ""), "TERM": "xterm", "LANG": "C.UTF-8", "PYTHONIOENCODING": "utf-8", "PYTHONPATH": str(Path(esoi.__file__).parents[1])}
-ANSWERS = ("I want to sleep better", "Sleep well", "I wake up rested", "Work goes round in my head", "Write down what is on my mind", "Walk after dinner", "Ask for fewer late shifts", "",
+ANSWERS = ("I want to sleep better", "I wake up rested", "Work goes round in my head", "Write down what is on my mind", "Walk after dinner", "Ask for fewer late shifts", "",
            "2, because I can start tonight", "Nights I fall asleep at once", "Somebody is woken")
-OPTIONS = ANSWERS[4:7]
+OPTIONS = ANSWERS[3:6]
 
 
 def at_a_terminal(folder: Path, *args: str, typed=(), **environ: str):
@@ -58,12 +58,12 @@ def project(tmp_path):
     return tmp_path
 
 
-def test_a_person_alone_gathers_chooses_and_does_in_eight_questions(project):
+def test_a_person_alone_gathers_chooses_and_does_in_seven_questions(project):
     code, shown = at_a_terminal(project, "next", typed=ANSWERS)
     said = words(shown)
     assert code == 0 and "Traceback" not in said and "✗" not in said
     asked = re.findall(r"^\? .+", said, re.M)
-    assert len(asked) == 8, asked      # it was 12, and no choice was among them
+    assert len(asked) == 7, asked      # it was 12, and no choice was among them; the name is made of the first words
     order = [said.index(part) for part in ("What gets in the way", "What could you do about it?", "Next, out of 3 options", "better than the best other thing", "How will you tell that it works?", "What must not happen", "To do now")]
     assert order == sorted(order) and said.count(answer_in_place.HINT) == 1
     assert all(f"✓ You could do        {one}\n" in said for one in OPTIONS) and "✓ To do               Walk after dinner\n✓ Because             I can start tonight\n" in said
@@ -73,19 +73,19 @@ def test_a_person_alone_gathers_chooses_and_does_in_eight_questions(project):
     typed_later = [line for line in said.splitlines() if "--apply" in line]      # a question that is answered here needs no command, but what was worked out from one can be said otherwise
     assert "YOUR ANSWER" not in said and all(re.match(r'    esoi answer \S+ "(must not happen|how often): …" --apply', line) for line in typed_later) and said.endswith("  esoi next\n")
     held = "".join(p.read_text(encoding="utf-8") for p in (project / "esoi").glob("*.csv"))
-    assert all(answer in held for answer in (*ANSWERS[1:4], ANSWERS[5], "I can start tonight", *ANSWERS[9:]))
+    assert all(answer in held for answer in (*ANSWERS[:3], ANSWERS[4], "I can start tonight", *ANSWERS[8:]))
 
 
 def test_one_thing_to_do_is_no_choice(project):
-    said = words(at_a_terminal(project, "next", typed=(*ANSWERS[:4], "Walk", "", *ANSWERS[9:]))[1])
-    assert "best other thing" not in said and "options" not in said and re.search(r"What to do +Walk", said) and len(re.findall(r"^\? ", said, re.M)) == 7
+    said = words(at_a_terminal(project, "next", typed=(*ANSWERS[:3], "Walk", "", *ANSWERS[8:]))[1])
+    assert "best other thing" not in said and "options" not in said and re.search(r"What to do +Walk", said) and len(re.findall(r"^\? ", said, re.M)) == 6
 
 
 def test_who_comes_back_is_asked_how_it_went_and_the_others_come_back_after_a_wrong_choice(project):
     at_a_terminal(project, "next", typed=ANSWERS)
-    code, shown = at_a_terminal(project, "next", typed=("it didn't work, it rained", "2", "wrong: it always rains here", "3, since I asked already"))
+    code, shown = at_a_terminal(project, "next", typed=("it rained", "2", "2, it always rains here", "3, since I asked already"))
     said = words(shown)
-    assert code == 0 and said.count("Kept as what happened: “it didn't work, it rained”") == 1 and "✓ How it went         It didn't go well\n✓ What happened       it didn't work, it rained\n" in said
+    assert code == 0 and said.count("You said of “Walk after dinner”: “it rained”. Which of these is it?") == 1 and "✓ How it went         It didn't go well\n" in said
     assert "Chosen before:" in said and "What will" not in said and "✓ To do               " in said
     assert any("it rained" in p.read_text(encoding="utf-8") for p in project.rglob("*.csv"))
 
@@ -99,7 +99,7 @@ def test_ways_to_try_are_handed_over_in_the_same_table(project):
     run("new", "metric", "sell", "Share of people asked who buy", "--apply")
     for claim in ("Who it is for and who decides: me", "What must not happen: Bread is thrown away", "How often it can be tried: every day"):
         run("knowledge", "add", "--solution", "sell", "--claim", claim, "--source", "person: me", "--apply")
-    said = words(at_a_terminal(project, "next", typed=("5", "2", "1", "they bought two"))[1])
+    said = words(at_a_terminal(project, "next", typed=("5", "2, it was near", "1"))[1])
     assert re.search(r"To do now\n\n +What to do +Sell bread\n +Ways to try +At the market\n +At the door\n", said), said
     assert re.search(r"Must not happen +Bread is thrown away\n", said) and "Stop if" not in said and "Nobody has chosen" not in said
     assert "✓ What you did        At the door\n" in said and "At the door (1 try so far)" in said
@@ -107,14 +107,14 @@ def test_ways_to_try_are_handed_over_in_the_same_table(project):
 
 @pytest.mark.parametrize("leave", ["", b"\x04", b"\x03"])
 def test_an_empty_line_ctrl_d_and_ctrl_c_leave_and_keep_what_was_answered(project, leave):
-    code, shown = at_a_terminal(project, "next", typed=(*ANSWERS[:3], leave))
+    code, shown = at_a_terminal(project, "next", typed=(*ANSWERS[:2], leave))
     assert code == 0 and "Traceback" not in shown and "To go on, any time: esoi next" in words(shown)
     assert "What gets in the way" in subprocess.run([sys.executable, "-m", "esoi", "next"], cwd=project, env={**PERSON, "HOME": str(project)}, capture_output=True, text=True).stdout
 
 
 def test_an_answer_that_cannot_be_saved_is_one_line_and_the_question_comes_again(project):
-    shown = words(at_a_terminal(project, "next", typed=("I want to sleep better", "-x", "I wake up rested", "Sleep well", "I wake up rested", ""))[1])
-    assert shown.count("✗ ") == 1 and shown.count("What is a short name for it?") == 2 and "✓ Name                Sleep well" in shown and "usage:" not in shown
+    shown = words(at_a_terminal(project, "next", typed=("I want to sleep better", "-x", "I wake up rested", ""))[1])
+    assert shown.count("✗ ") == 1 and shown.count("? In one sentence") + shown.count("? How is it once") == 2 and "usage:" not in shown
 
 
 def test_nothing_changes_for_an_ai_a_pipe_and_every_other_flag(project):
@@ -127,12 +127,12 @@ def test_nothing_changes_for_an_ai_a_pipe_and_every_other_flag(project):
 
 
 def test_a_plain_terminal_asks_too_without_codes_or_signs(project):
-    shown = at_a_terminal(project, "next", typed=(*ANSWERS[:3], ""), NO_COLOR="1")[1]
+    shown = at_a_terminal(project, "next", typed=(*ANSWERS[:2], ""), NO_COLOR="1")[1]
     assert "\x1b[" not in shown and not re.search(r"[◆✓›─]", shown) and "\n> " in shown.replace("\r", "") and "What gets in the way" in shown
 
 
 def test_what_can_be_typed_at_a_screen_and_nothing_is_guessed():
-    act = {"kind": "keep-applied", "screen": [{"is": "command", "text": "esoi answer", "label": "Change 3 and drop B:"}], "candidates": [{"name": "Walk", "solution": "@lib/walk"}]}
+    act = {"kind": "keep-applied", "screen": [{"is": "command", "text": "esoi answer", "label": "Change 3 and drop B:"}], "candidates": [{"name": "Walk", "solution": "@lib/walk"}], "options": [{"value": "Walk"}, {"value": "Tram"}]}
     assert answer_in_place.checked(act, "All good") == ["--keep", "all", "--apply"]
     assert answer_in_place.checked(act, "2: at noon, or later; drop b, all good") == ["--answer", "2=at noon, or later", "--cut", "B", "--keep", "all", "--apply"]
     assert answer_in_place.checked(act, "I am not sure about the second") == [] and answer_in_place.looked_back(act, "it was nice") == []
@@ -140,7 +140,7 @@ def test_what_can_be_typed_at_a_screen_and_nothing_is_guessed():
                          ("2 glasses of water", ["2 glasses of water"]), ("Something else, because I can", ["Something else, because I can"])):
         assert answer_in_place.choice(act, text) == ["--choose", *words_, "--apply"], text
     assert answer_in_place.choice(act, "2") == ["--choose", "2", "--apply"] and answer_in_place.choice(act, "all") == ["--options"]
-    assert answer_in_place.done_by(act, "walk") == ["--does-it", "@lib/walk", "--apply"] and answer_in_place.looked_back(act, "wrong: too late") == ["--wrong", "too late", "--apply"]
+    assert answer_in_place.looked_back(act, "wrong: too late") == ["--wrong", "too late", "--apply"]
     assert answer_in_place.example(act) == "3: your own answer. Or drop one: drop B"
 
 
@@ -167,7 +167,7 @@ def test_each_question_of_a_step_has_its_own_place_in_the_command():
 
 
 def test_a_person_who_looks_at_what_is_understood_gets_no_form(project):
-    at_a_terminal(project, "next", typed=(*ANSWERS[:3], ""))
+    at_a_terminal(project, "next", typed=(*ANSWERS[:2], ""))
     shown = words(at_a_terminal(project, "answer")[1])
     assert "What you told me" in shown and "To answer one question at a time:\n  esoi next" in shown and "--from FILE" not in shown
     assert "--from FILE" in at_a_terminal(project, "answer", AI_AGENT="x")[1]

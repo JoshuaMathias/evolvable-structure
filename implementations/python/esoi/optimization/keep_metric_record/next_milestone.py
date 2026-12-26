@@ -1264,6 +1264,8 @@ def run_cli(config, argument: str = "", as_json: bool = False, all_solutions: bo
             result["act"] = review
         elif brief and not config.has_code and (tries := specify_acts.go_and_try_act(config, loaded, subject)):   # two ways and a sign: the empty fields wait for --all
             result["act"] = tries
+        elif brief and not config.has_code and found is None and (step := specify_acts.by_people_act(config, loaded, subject)):
+            result["act"] = step
         elif (found is None or found["act"].get("kind") in ("migrate", "translate")) and (problem_act := specify_acts.add_problem_act(loaded, subject)):
             result["act"] = problem_act
         elif (row_metric := (subject.get("purpose") or "").strip() and (subject.get("approach") or "").strip() and not (subject.get("metric_ids") or "").strip() and
@@ -1330,10 +1332,9 @@ def run_cli(config, argument: str = "", as_json: bool = False, all_solutions: bo
                 result["also"].append({"id": item["id"], "text": f"{item['text']} Or override it as the owner: `{item['override']}`.", "command": item["command"]})
         result["also"] = capped(result["also"], subject.intent_id, all_solutions or as_json)
         missing, have = first_missing_type(loaded, subject.intent_id)
-        if alone and missing == "ideals" and not intent_solutions(loaded, subject.intent_id) and (subject.row.get("vision_statement") or "").strip():
-            missing = "solutions"      # the vision says already how it is once it goes well
+        missing, left = specify_acts.still_to_ask(config, loaded, subject, missing, alone)
         if "act" not in result and missing and (have == 0 or not result["next"]):   # with solutions that have milestones the next milestone is the act, as before
-            result["act"] = {**specify_first_type_act(loaded, missing, have, subject.intent_id), **({"alone": True} if alone else {})}
+            result["act"] = {**specify_first_type_act(loaded, missing, have, subject.intent_id), **({"alone": True} if alone else {}), **({"left": True} if left else {})}
 
     from esoi.optimization.leaderboard.noted_standing import harms_in_use
     if isinstance(result, dict) and (harms := harms_in_use(config, loaded)):   # what hurt someone while the way in use was used comes before any other act

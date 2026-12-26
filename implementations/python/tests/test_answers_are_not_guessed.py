@@ -23,7 +23,8 @@ TABLE = [
     # whether both ways were tried under the same conditions
     ("alike", "yes", "yes", True), ("alike", "Yes.", "yes", True), ("alike", "the same", "yes", True), ("alike", "yes, no difference", "yes", True), ("alike", "no", "no", True), ("alike", "I don't know", "unknown", True), ("alike", "can’t say", "unknown", True),
     ("alike", "they were in two towns", "no", False), ("alike", "each week was different", "no", False), ("alike", "yes, except on Monday", "no", False), ("alike", "no difference at all", "yes", False), ("alike", "not the same people", "no", False),
-    ("alike", "yes and no", "partly", False), ("alike", "the same people, another room", "partly", False), ("alike", "no idea", "unknown", False), ("alike", "yes, I think", "unknown", False),
+    ("alike", "yes and no", "partly", False), ("alike", "the same people, another room", "partly", False), ("alike", "no idea", "unknown", True), ("alike", "dont know", "unknown", True), ("alike", "i dont know", "unknown", True), ("alike", "idk", "unknown", True), ("alike", "?", "unknown", True), ("alike", "dont knwo", "unknown", True), ("alike", "yess", "yes", True), ("alike", "yse", "yes", True),
+    ("alike", "noo", "no", True), ("alike", "on", "nothing", False), ("alike", "know", "nothing", False), ("alike", "i know they were not", "no", False), ("alike", "yes, I think", "unknown", False),
     # whether notes that read the same were separate events
     ("separate", "yes", "yes", True), ("separate", "no", "no", True), ("separate", "yes, each was another person", "yes", False), ("separate", "the same event", "no", False), ("separate", "each one noted it, but it was one evening", "no", False), ("separate", "not all", "partly", False),
     # whether what must not happen did
@@ -31,7 +32,7 @@ TABLE = [
     ("harm", "nothing I know of", "unknown", False), ("harm", "nobody asked them", "unknown", False), ("harm", "no more than usual", "yes", False), ("harm", "not badly", "yes", False), ("harm", "one child cried", "yes", False), ("harm", "no one", "no", False),
     # what must not happen
     ("never", "nothing", "none", True), ("never", "none", "none", True), ("never", "a month without pay", "named", True), ("never", "somebody gets hurt", "named", True), ("never", "nothing, really", "none", False),
-    ("never", "no pay for a month", "named", False), ("never", "nobody may be left out", "named", False), ("never", "I don't know", "open", False), ("never", "I can't think of anything", "none", False), ("never", "there is nothing", "none", False), ("never", "the children don't eat", "named", False),
+    ("never", "no pay for a month", "named", False), ("never", "nobody may be left out", "named", False), ("never", "I don't know", "unknown", True), ("never", "dunno", "unknown", True), ("often", "dont know", "unknown", True), ("often", "3", "every 3 or 3 times", False), ("often", "yes but i cant ride when it snows", "often, not always", False), ("harm", "2", "nothing", False), ("harm", "yes but only sometimes", "yes", False), ("never", "I can't think of anything", "none", False), ("never", "there is nothing", "none", False), ("never", "the children don't eat", "named", False),
     # how it went
     ("went", "it worked", "pass", True), ("went", "It didn't work.", "fail", True), ("went", "it went well", "pass", True), ("went", "pass", "pass", True), ("went", "8/10", "8/10", True), ("went", "45", "45", True), ("went", "80%", "80%", True),
     ("went", "it worked badly, one cried", "in between", False), ("went", "yes and no", "in between", False), ("went", "it worked, 45 minutes", "45", False), ("went", "it worked, but two left", "in between", False), ("went", "no problem, it went well", "pass", False),

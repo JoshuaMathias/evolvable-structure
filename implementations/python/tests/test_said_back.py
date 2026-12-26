@@ -1,5 +1,6 @@
 """An answer in somebody's own words is said back as it was understood, with how to say it otherwise, and `esoi answer SOLUTION "WORDS"` gives it."""
 import datetime
+import re
 import shlex
 from pathlib import Path
 
@@ -84,7 +85,7 @@ def test_the_direction_is_turned_and_the_words_of_the_metric_stay(bread):  # noq
 def test_a_share_that_can_be_meant_either_way_asks_with_both_commands(bread):  # noqa: F811
     measured(bread, "Share of singers who sing the song without the sheet")
     code, said = bread("attest", SID, "Tuesday market", "--result", "8/10")
-    assert code == 2 and "1 More is better:\n  esoi attest find-buyers tuesday-market --result 8/10 --higher-is-better" in said and "2 Less is better:" in said
+    assert code == 0 and "No result is noted yet" in said and re.search(r"1 More of it is better:\n  esoi attest find-buyers tuesday-market --result 8/10 --on \S+ --higher-is-better", said) and "2 Less of it is better:" in said
     assert "--higher-is-better" in (Path(__file__).parents[3] / "docs" / "how-to" / "apply-by-hand.md").read_text(encoding="utf-8")
 
 

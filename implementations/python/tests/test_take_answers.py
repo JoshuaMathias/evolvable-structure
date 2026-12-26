@@ -219,7 +219,7 @@ def test_what_they_do_not_mention_is_neither_kept_nor_cut_and_stays_an_option(sa
     handed = say("answer", given={"said": "the sleep one is good", "keep": [ident, "energy-after-work"]})[1]
     assert "TO DO NOW" in handed and "Walk home" not in handed and "walk-home" in (say.folder / "esoi" / "applied_solutions.csv").read_text()
     later = say("answer", "--went", f"{ident}=pass", "--said", "slept", "--apply")[1]
-    assert "Walk home" not in later and "TO DO NEXT TIME" in later      # it stays an option, and isn't shown each time
+    assert "Walk home" not in later and "IF YOU DO IT AGAIN" in later      # it stays an option, and isn't shown each time
     assert "Walk home" in say("answer", "--options")[1]
 
 
@@ -256,7 +256,7 @@ def test_everything_wrong_with_a_result_is_said_before_anything_is_written(say, 
         assert (say.folder / "esoi" / "applied_solutions.csv").read_text() == before and not log()
     handed = say("answer", given={"said": "4 out of 5 nights, never near the pills", "answers": [{"about": "outcome", "for": ident, "answer": "4 out of 5", "origin": "stated", "words": "4 out of 5"},
                                                                                               {"about": "knowledge", "field": "never", "for": ident, "answer": "sleeping pills", "origin": "stated", "words": "never near the pills"}]})
-    assert handed[0] == 0 and "4 out of 5" in log() and "TO DO NEXT TIME" in handed[1] and says(handed[1], "Must not happen")[0].startswith("Sleeping pills")
+    assert handed[0] == 0 and "4 out of 5" in log() and "IF YOU DO IT AGAIN" in handed[1] and says(handed[1], "Must not happen")[0].startswith("Sleeping pills")
 
 
 def test_a_new_solution_takes_its_parameters_as_a_list_and_a_suggested_change_is_one_question(say):

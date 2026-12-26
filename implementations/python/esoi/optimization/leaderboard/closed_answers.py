@@ -1,6 +1,6 @@
 """The one place that reads an answer in somebody's own words. ESOI has no model, so it doesn't guess what a sentence means.
 
-``read`` takes an answer only when all of it fits a small closed form that can't be mistaken: yes, no or don't know, a day, a rhythm such as "twice a week", a number or a share, "it worked". Every other
+``read`` (and ``pick`` for a numbered list) takes an answer only when all of it fits a small closed form that can't be mistaken: yes, no or don't know, a day, a rhythm such as "twice a week", a number or a share, "it worked". Every other
 answer keeps its words and nothing is worked out from them: ``meaning`` is blank, and ``choices`` gives what can be meant, to pick by number at a terminal or by an exact command (``--meaning``), so that a
 person, or an AI that can read, says it. What was picked is kept in front of the words (``with_meaning``). A longer list of words is no way to make this read more: an answer that is asked about is no fault,
 and one that is read wrongly is."""
@@ -9,7 +9,7 @@ from __future__ import annotations
 import datetime
 import re
 from dataclasses import dataclass
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, Iterable, List, Optional, Sequence, Tuple
 
 MONTHS = {name: n for n, name in enumerate(("january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"), 1)}
 MONTH = "|".join([*MONTHS, *(name[:3] for name in MONTHS), "sept"])
@@ -23,17 +23,24 @@ AGAIN = r"(?:again and again|more than once)"
 LOOK = r"(?:(?:and |then )?(?:(?:i|we) )?look (?:again )?(?:on )?|until )"
 YES = {"yes", "y", "yep", "yeah"}
 NO = {"no", "n", "nope"}
-UNKNOWN = {f"{who}{what}" for who in ("", "i ", "we ") for what in ("don't know", "do not know", "can't say", "cannot say", "can not say")} | {"unknown", "not known", "not sure", "i'm not sure", "nobody knows", "nobody can say"}
+UNKNOWN = {f"{who}{what}" for who in ("", "i ", "we ") for what in ("don't know", "don't know yet", "do not know", "can't say", "cannot say", "can not say")} | {"unknown", "not known", "not sure", "i'm not sure", "nobody knows", "nobody can say", "no idea", "no clue", "dunno", "idk", "?"}
 #: What may stand after a plain yes or no without turning it. Any other remark is asked about.
 REMARKS = {("alike", "yes"): {"no difference", "the same", "they were"}, ("separate", "yes"): {"they were", "each was"}, ("harm", "no"): {"nothing happened", "nobody was hurt", "nobody was harmed", "not at all", "it didn't", "it did not"}}
 ALONE = {("alike", "yes"): {"the same", "same", "same conditions", "the same conditions"}}      # what says yes or no to one question by itself
 NONE = {"nothing", "none", "nothing at all"}
+ALL_RIGHT = {"all good", "all", "all right", "right", "ok", "okay", "good"}      # a yes to a list that somebody was shown
 SKIPPED = {"", "skip", "skipped"}
 WORKED = {"it worked", "worked", "it works", "it went well", "went well", "pass", "passed"}
 FAILED = {"it didn't work", "didn't work", "it did not work", "did not work", "it failed", "failed", "fail", "it didn't go well", "it did not go well"}
 TURNING = re.compile(r"\b(?:no|not|none|nobody|nothing|never|neither|nor|cannot)\b|n't\b", re.I)      # with one of these the words can say that something did not happen
 LESS, MORE = r"lower|less|fewer|smaller|shorter|cheaper", r"higher|more|greater|larger|bigger|longer"
 WHOLE = re.compile(rf"({LESS}|{MORE}) ([\w '-]{{1,60}}?) (?:is|are) better", re.I)
+ORDINALS = ("first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth")
+NUMBERED = rf"(?:i (?:choose|take|pick) )?(?:(?:number|option|nr\.?) ?|#)?\(?(\d+|{'|'.join(NAMED)})\)?"
+IN_ORDER = rf"(?:the )?({'|'.join(ORDINALS)}|\d+(?:st|nd|rd|th))(?: one| option)?"
+REASONED = r"(?P<because>[\s,;:.-]+(?:because|since|as)\s+(?P<reason>.+))"
+REMARK = r"(?:\s*[,;:]\s*|\.\s+|\s+[-–]\s+)(?P<remark>.+)|\s+(?P<short>i guess|i think|i suppose|please|(?:its|it's|it is|thats|that's)\s.+)"
+UNSURE = re.compile(r"[\d?]|\b(?:or|but|if|unless|maybe|perhaps|wait|actually|instead|rather|except)\b", re.I)      # with one of these a reason can take the choice back
 PICKED = re.compile(r"(.*?) \(in their words: “(.*)”\)", re.DOTALL)
 
 
@@ -56,6 +63,35 @@ class Choice:
 
 def plain(text: str) -> str:
     return " ".join((text or "").replace("’", "'").lower().split()).strip(" .!")
+
+
+def bare(text: str) -> str:
+    """Words without what is often left out or typed twice."""
+    return plain(text).replace("'", "")
+
+
+def one_slip(text: str, form: str) -> bool:
+    """Whether ``text`` is ``form`` with one letter wrong, missing, added, or two in the wrong order."""
+    if abs(len(text) - len(form)) > 1:
+        return False
+    at = next((n for n, (a, b) in enumerate(zip(text, form)) if a != b), min(len(text), len(form)))
+    return text[at + 1:] == form[at + 1:] or text[at + 1:] == form[at:] or text[at:] == form[at + 1:] or (text[at:at + 2] == form[at:at + 2][::-1] and text[at + 2:] == form[at + 2:])
+
+
+def unknown(said: str) -> bool:
+    """Whether somebody says that they don't know, also with one slip in a longer phrase."""
+    text = bare(said)
+    return text.strip("? ") == "" and "?" in text or any(text == form or len(form) > 6 and one_slip(text, form) for form in map(bare, UNKNOWN))
+
+
+def says(said: str, forms: Iterable[str]) -> bool:
+    """Whether a word is one of the forms of yes or no, also with a letter typed twice, or for a yes two of them in the wrong order."""
+    text = bare(said)
+    return text in forms or re.sub(r"(.)\1+", r"\1", text) in forms or ("yes" in forms and text in ("yse", "eys"))
+
+
+def all_right(said: str) -> bool:
+    return says(said, YES) or plain(said) in ALL_RIGHT
 
 
 def with_meaning(meaning: str, words: str) -> str:
@@ -132,6 +168,8 @@ def days_between(said: str) -> float:
 
 def often(said: str) -> Reading:
     text, words = plain(apart(said)[0]), words_of(said)
+    if unknown(text):
+        return Reading("unknown", words)
     if day := one_day(re.sub(rf"^(?!until)(?:{LOOK}|on )", "", text)):
         return Reading(f"once, look {day}", words, "once", 0, day)
     found = re.fullmatch(rf"(.+?)(?:[,;.:]? {LOOK}({ANY_DAY}))?", text)
@@ -147,11 +185,11 @@ def often(said: str) -> Reading:
 
 def yes_or_no(key: str, said: str) -> Reading:
     text, words = plain(apart(said)[0]), words_of(said)
-    if text in UNKNOWN:
+    if unknown(text):
         return Reading("unknown", words)
     first, _, more = (part.strip() for part in re.sub(r"\s*[,.:;!]\s*", "|", text, count=1).partition("|"))
     for answer, forms in (("yes", YES), ("no", NO)):
-        if text in ALONE.get((key, answer), ()) or first in forms and (not more or more in REMARKS.get((key, answer), ())):
+        if text in ALONE.get((key, answer), ()) or says(first, forms) and (not more or more in REMARKS.get((key, answer), ())):
             return Reading(answer, words)
     return Reading("", words)
 
@@ -159,12 +197,12 @@ def yes_or_no(key: str, said: str) -> Reading:
 def never(said: str) -> Reading:
     """What must not happen: the words are the thing itself, unless one of them can say that there is none or that nobody knows, or they begin like a yes or a no."""
     text, words = plain(apart(said)[0]), words_of(said)
-    if text in NONE:
-        return Reading("none", words)
+    if text in NONE or unknown(text):
+        return Reading("none" if text in NONE else "unknown", words)
     if text == "it is this" and text != plain(words):
         return Reading("named", words)
     begins = re.match(r"[\w']+", text)
-    return Reading("" if text in UNKNOWN or TURNING.search(text) or begins and begins[0] in YES | NO else "named", words)
+    return Reading("" if TURNING.search(text) or begins and begins[0] in YES | NO else "named", words)
 
 
 def may_say_none(said: str) -> bool:
@@ -178,16 +216,80 @@ def says_only_that(said: str) -> bool:
     return plain(said) in YES | NO | UNKNOWN | NONE | {"nobody", "no one", "noone"}
 
 
-def went(said: str) -> Reading:
-    """How it went, as the result it is noted as."""
+def went(said: str, words: str = "") -> Reading:
+    """How it went, as the result it is noted as. ``words``: the metric's, for a number with its unit behind it."""
     from esoi.optimization.leaderboard import noted_by_hand
     text = plain(said)
-    if text in WORKED | FAILED or text == "in-between":
-        return Reading("pass" if text in WORKED else "fail" if text in FAILED else text, said)
+    if unknown(said):
+        return Reading("unknown", said)
+    for result, forms in (("pass", WORKED), ("fail", FAILED), ("in-between", {"in-between", "in between"})):
+        if bare(said) in map(bare, forms):
+            return Reading(result, said)
     try:
-        return Reading("" if text in noted_by_hand.WORDS or noted_by_hand.read_result(text) is None else text, said)
+        return Reading("" if text in noted_by_hand.WORDS else noted_by_hand.as_said(said) if noted_by_hand.read_result(said, words=words) else "", said)
     except ValueError:
         return Reading("", said)
+
+
+@dataclass(frozen=True)
+class Picked:
+    """What was picked from a numbered list: the number (``1,3`` for several), ``unknown`` for somebody who doesn't know, or blank for words that aren't plainly one of these; and the words that came with it."""
+    meaning: str = ""
+    why: str = ""
+
+    @property
+    def numbers(self) -> List[int]:
+        return [int(n) for n in self.meaning.split(",") if n.isdigit()]
+
+
+def pick(said: str, options: Sequence[str], remarks: bool = True) -> Picked:
+    """What somebody means who is shown a numbered list: its number in any plain form or its own words, with a reason behind it. Anything that could take that back, or be something of their own ("2 glasses of water"),
+    is asked about. Without ``remarks`` the words of an option are taken only when nothing follows them."""
+    text = " ".join((said or "").replace("’", "'").split()).strip(" !")
+    if unknown(text):
+        return Picked("unknown")
+    if several := re.fullmatch(r"(?:both )?\d+(?:\s*(?:,|and|&|\+)\s*\d+)+", text, re.I):
+        found = [int(n) for n in re.findall(r"\d+", several[0])]
+        return Picked(",".join(map(str, dict.fromkeys(found)))) if all(0 < n <= len(options) for n in found) else Picked()
+    own = [n for n, one in enumerate(options, 1) if re.sub(r"^the ", "", plain(text)) == re.sub(r"^the ", "", plain(one))]
+    if own:
+        return Picked(str(own[0]) if len(own) == 1 else "")
+    for head, number in [(NUMBERED, 0), (IN_ORDER, 0), *((rf"(?:the )?({re.escape(plain(one))})", n) for n, one in enumerate(options, 1) if plain(one))]:
+        found = re.fullmatch(rf"{head}\.?(?:{REASONED}|{REMARK})?", text, re.I)
+        if not found:
+            continue
+        number = number or number_said(found[1])
+        why = (found["reason"] or found["remark"] or found["short"] or "").strip()
+        turned = re.search(r"[,;.]\s*(?:no|not)\b", why, re.I) if found["because"] else TURNING.search(why)
+        if not 0 < number <= len(options) or UNSURE.search(why) or turned or (why and not remarks and not re.match(r"[\d#(]|number|option|nr|the \w+$|i |" + "|".join((*NAMED, *ORDINALS)), text, re.I)):
+            return Picked()
+        return Picked(str(number), why)
+    return Picked()
+
+
+def behind(said: str, number: int) -> str:
+    """The words behind a number that somebody typed before they picked that number: "but only if it's cheap". "Or 3" is no reason."""
+    found = re.fullmatch(rf"{NUMBERED}[\s,.:;-]*(.*)", " ".join(said.split()), re.I | re.S)
+    return found[2] if found and number_said(found[1]) == number and not re.match(r"(?:or|and)\b|[/&+]", found[2], re.I) else ""
+
+
+def number_said(text: str) -> int:
+    text = text.lower()
+    return ORDINALS.index(text) + 1 if text in ORDINALS else number_of(re.sub(r"(?:st|nd|rd|th)$", "", text) if text[0].isdigit() else text)
+
+
+WENT = (("pass", "It went well"), ("fail", "It didn't go well"), ("in-between", "In between"))
+COUNTED = "I counted something"
+
+
+def how_it_went(said: str, counted: bool = True, more: Sequence[str] = ()) -> Picked:
+    """How it went, from the numbered answers (``WENT``, and with ``counted`` that something was counted), from a plain word or from a result such as 8/10: ``pass``, ``fail``, ``in-between``, ``counted``, the result, or ``unknown``. ``more``: what else stands in the list, which is its own answer."""
+    labels = [label for _, label in WENT] + [COUNTED] * counted + list(more)
+    found = pick(said, labels, remarks=False)
+    if len(found.numbers) == 1:
+        return Picked([*(result for result, _ in WENT), *["counted"] * counted, *more][found.numbers[0] - 1], found.why)
+    result = "" if found.numbers else went(said).meaning
+    return Picked(result if counted or result in ("pass", "fail", "in-between", "unknown") else "")
 
 
 def without_better(said: str) -> str:
@@ -230,7 +332,7 @@ def choices(key: str, said: str) -> List[Choice]:
     if key == "never":
         return [Choice("It is this, as I said it", "it is this"), Choice("There is nothing that must not happen", "nothing"), Choice("I can't say yet, leave it out", "skip")]
     if key == "went":
-        return [Choice("It went well", "pass"), Choice("It didn't go well", "fail"), Choice("In between", "in-between")]
+        return [Choice(label, result) for result, label in WENT]
     return [Choice(label, meaning) for label, meaning in zip(YES_OR_NO[key], ("yes", "no", "don't know"))]
 
 

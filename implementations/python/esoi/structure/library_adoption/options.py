@@ -19,7 +19,7 @@ from dataclasses import dataclass, field, replace
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Set, Tuple
 
 from esoi.structure.library_adoption import exact_fields as fields
-from esoi.structure.library_adoption.applied import ANSWER_REASON, OPERATOR, OPTION, PACKAGE, REASON, STATE, certainty_number, package_solutions, parse_origin
+from esoi.structure.library_adoption.applied import ANSWER_REASON, CHOSEN, OPERATOR, OPTION, PACKAGE, REASON, RULED_OUT, STATE, certainty_number, only_an_option, package_solutions, parse_origin
 from esoi.structure.library_adoption.take_answers import STATED, SUGGESTED, in_words, plain
 
 KEPT = "choosing"      # the key of the record that holds what is saved
@@ -40,7 +40,7 @@ class Step:
 STEPS = {s.number: s for s in (Step(1, "Gather", "brainstorm-specifications"), Step(2, "Show", "readable-specs"), Step(3, "Compare", "understand-next-focus"), Step(4, "Choose", "approach-choice"),
                                Step(5, "Apply", "apply-solution"), Step(6, "Run"), Step(7, "Look back", "keep-metric-record"))}
 ASKS_WHO = {1: "Who looks for what else could be done?", 2: "Who shows the options?", 3: "Who compares the options?", 4: "Who chooses what to do?", 5: "Who checks the answers?", 7: "Who looks back?"}
-STEP_OF = {"gather-options": 1, "compare-options": 3, "choose-option": 4, "apply-option": 5, "keep-applied": 5, "answer-application-question": 5, "carry-out": 6, "look-back": 7}
+STEP_OF = {"gather-options": 1, "compare-options": 3, "choose-option": 4, "choose-later": 4, "apply-option": 5, "keep-applied": 5, "answer-application-question": 5, "carry-out": 6, "all-done": 7, "look-back": 7}
 
 
 def today() -> str:
@@ -130,7 +130,7 @@ class Choosing:
 
     def known(self, intent_id: str, project: Any) -> bool:
         """Whether the options of the intent are kept: in the store, or, in a copy of the project without it, by a line that is marked as an option."""
-        return intent_id in self.all or any(r.get(STATE) == OPTION for r in (project.rows_of(intent_id) if intent_id in project.intents else []))
+        return intent_id in self.all or any(only_an_option(r) for r in (project.rows_of(intent_id) if intent_id in project.intents else []))
 
     def of(self, intent_id: str) -> Dict[str, Any]:
         """What is kept for one intent; nothing is added to the store by reading it."""
@@ -139,7 +139,7 @@ class Choosing:
     def begin(self, project: Any, intent_id: str) -> Dict[str, Any]:
         """The same to write in. Lines the owner wanted before their options were kept here stay chosen."""
         if intent_id not in self.all:
-            there = [str(r["applied_id"]) for r in project.rows_of(intent_id) if not is_step(r) and r.get("by") == "person" and r.get(STATE) != OPTION] if intent_id in project.intents else []
+            there = [str(r["applied_id"]) for r in project.rows_of(intent_id) if not is_step(r) and r.get("by") == "person" and not only_an_option(r)] if intent_id in project.intents else []
             self.all[intent_id] = {"lines": [], "ideas": [], "notes": {}, "past": {}, "cut": [], "ways": {}}
             if there:
                 self.choose(intent_id, there, "said", [], {})
@@ -241,7 +241,7 @@ class Choosing:
 
     def by_hand(self, project: Any, intent_id: str) -> List[str]:
         """The lines their owner applied outside of a reply (``esoi apply``)."""
-        return [str(r["applied_id"]) for r in project.rows_of(intent_id) if r["applied_id"] not in self.of(intent_id).get("lines", []) and r.get("by") == "person" and r.get(STATE) != OPTION and not is_step(r)]
+        return [str(r["applied_id"]) for r in project.rows_of(intent_id) if r["applied_id"] not in self.of(intent_id).get("lines", []) and r.get("by") == "person" and not only_an_option(r) and not is_step(r)]
 
     def done_by_hand(self, project: Any, intent_id: str) -> Set[str]:
         """The ideas that were chosen and that a line applied since does now."""
@@ -315,9 +315,11 @@ class Choosing:
     def mark(self, project: Any, intent_id: str, record: Any) -> None:
         """Each line says itself whether it is only an option, so that it is in every copy of the project."""
         from esoi.structure.intent_registry import rowedit
-        back = held_back(project, intent_id, record)
+        back, choice = held_back(project, intent_id, record), self.of(intent_id).get("choice") or {}
+        among = choice.get("chosen", []) if choice.get("how") == "chosen" and len(choice.get("known") or []) > 1 else []
         for r in project.rows_of(intent_id):
-            state = OPTION if r["applied_id"] in back else ""
+            before = self.of(intent_id).get("past", {}).get(str(r["applied_id"]), {})
+            state = (CHOSEN if among and r["applied_id"] in among else "") if r["applied_id"] not in back else f"{RULED_OUT}{before['why']}" if before.get("verdict") == WRONG else OPTION
             if state != (r.get(STATE) or ""):
                 rowedit.edit_row(project.folder(intent_id), "applied_solutions.csv", "applied_id", r["applied_id"], {STATE: state})
 

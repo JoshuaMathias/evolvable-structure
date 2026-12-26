@@ -56,7 +56,8 @@ REASON, ANSWER_REASON = "reason", "answer_reason"
 #: Who carries out this use, where the applying intent says it itself: it stands in place of the origin's `operator`, which stays as it is. Written only when it is said.
 OPERATOR = "operator"
 #: ``option`` for a line that could be done and wasn't chosen, so that nobody asks about it or carries it out; empty for every other. ``esoi answer`` writes it.
-STATE, OPTION = "state", "option"
+#: What was chosen among several is ``chosen``, and what was chosen before and turned out wrong says so: ``option, ruled out: WHY``.
+STATE, OPTION, CHOSEN, RULED_OUT = "state", "option", "chosen", "option, ruled out: "
 #: Columns a row of the file may also carry besides ``COLUMNS``: the review marks every specification file has.
 MARKS = (OPERATOR, STATE, "reviewed_by", "human_written_fields")
 KINDS = ("solution", "measure")
@@ -75,6 +76,17 @@ READ_THROUGH = ("solution_id", "name", "description", "purpose", "approach", "ou
 UNBOUND = "it does not bind the required parameter "   # how the problem of a required parameter without a value begins: a question not answered yet
 INTENT_REFERENCE = re.compile(r"^@intent:([\w.-]+)/([\w.-]+)$")
 OPTIONAL = re.compile(r"\b(optional|by default|default)\b", re.I)
+
+
+def only_an_option(row: Mapping[str, Any]) -> bool:
+    """Whether a line could be done and wasn't chosen, or not any more."""
+    return str(row.get(STATE) or "").startswith(OPTION)
+
+
+def ruled_out(row: Mapping[str, Any]) -> str:
+    """Why a line that was chosen before is ruled out; blank for every other."""
+    said = str(row.get(STATE) or "")
+    return said[len(RULED_OUT):] if said.startswith(RULED_OUT) else ""
 
 
 class OriginError(Exception):

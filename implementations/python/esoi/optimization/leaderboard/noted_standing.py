@@ -166,7 +166,7 @@ def compare(held: Dict[str, List[Try]], direction: str, alpha: float = SURE, gat
     if passed.asks:
         return Verdict(best, False, f"{best} is ahead so far, and how sure that is can't be said before this is known. {passed.asks.text}" + note, asks=passed.asks)
     if passed.unfair:
-        return Verdict("", False, f"this can't count as a fair comparison, because {passed.unfair}. Say with each result where it was tried (--where), and compare them under the same one", False)
+        return Verdict("", False, f"this can't count as a fair comparison, because {passed.unfair}." + (" Say with each result where it was tried (--where), and compare them under the same one" if passed.where else " Ask somebody who was there, or choose by what you know"), False)
     if passed.held is not held and sum(map(len, passed.held.values())) < sum(len([t for t in found if t.condition in shared]) for found in held.values()):   # one event noted several times counts once
         return compare(passed.held, direction, alpha)
     odds = min(1.0, max(chance_within(p) for p in pairs.values()) * rivals)   # the least certain of the comparisons, corrected for how many there are
@@ -474,6 +474,8 @@ def in_words(found: List[Try], unit: str = "", direction: str = "") -> str:
     if apart := [t for t in found if t.each and t.result.of]:      # counted in two ways, so an average of the two would be of nothing
         whole = [t for t in found if t not in apart]
         return f"not averaged, because they are counted in two ways ({count}): {', '.join(t.said for t in apart)} as separate answers, {', '.join(t.said for t in whole)} as one try{' each' if len(whole) > 1 else ''}"
+    if (amounts := [t for t in found if t.result.kind == NUMBER]) and (shares := [t for t in found if t.result.kind == SHARE]):      # 52 and 50%: an average of the two would be of nothing
+        return f"not averaged, because {', '.join(t.said for t in shares)} {'are shares' if len(shares) > 1 else 'is a share'} and {', '.join(t.said for t in amounts)} {'are amounts' if len(amounts) > 1 else 'is an amount'} ({count})"
     mean = figure(average(values), unit) if any(t.result.kind == NUMBER for t in found) else percent(average(values))
     return f"{mean}" + (" on average" if len(found) > 1 else "") + f" ({count}: {said})" + asked_before_a_number.pooled(found)
 

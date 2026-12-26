@@ -102,7 +102,7 @@ def test_shares_of_very_different_sizes_give_no_figure(shop, first, second, more
 
 def test_the_average_of_unequal_shares_says_what_all_of_them_give(shop):
     note(shop, MARKET, "1/1")
-    assert "all together it is 10.1% (101 of 1,001)" in note(shop, MARKET, "100/1000")
+    assert "all together it is 10.1% (101 of 1001)" in note(shop, MARKET, "100/1000")
 
 
 def test_a_total_is_compared_with_the_same_ways_last_one_only(shop):
@@ -147,5 +147,6 @@ def test_an_answer_that_is_not_read_is_kept_and_asked_about_once_and_never_guess
 
 def test_an_event_that_nobody_can_speak_for_gives_no_figure(shop):
     harm(shop)
-    answer(shop, "I don't know")
-    assert "nobody can say" in asks(shop).question and not FIGURE.search(look(shop))
+    while (asked := asks(shop)) and asked.label == "Must not happen":      # once for each way, and never again
+        answer(shop, "I don't know")
+    assert asks(shop) is None and "nobody can say whether this happened with" in look(shop) and not FIGURE.search(look(shop))
