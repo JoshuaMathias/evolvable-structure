@@ -331,9 +331,14 @@ def link(config, sid: str, knowledge_id: str) -> str:
     return ""
 
 
+def a_published_work(source: str) -> bool:
+    """Whether a source reads like a work somebody can look up, a name and a year ("Rogers, Diffusion of Innovations, 1962"), and not like something that was told."""
+    return bool(re.search(r"\b(1[5-9]|20)\d\d\b", source) and re.search(r"\b[A-Z][a-z]{2,}", source) and not re.search(r"\b(told|said|says|heard|rumou?rs?|person|spoke|conversation|phone|call)\b", source, re.I))
+
+
 def unchecked_evidence(kind: str, source: str) -> str:
     """The remark on a claim called evidence whose source nobody could look up, or an empty string. ESOI never judges whether a claim is true."""
-    if (kind or "").strip().lower() != "evidence" or source_kind(source)[0] in ("result", "evidence", "mistake") or re.search(r"\b(doi:|10\.\d{4,}/|file:|isbn)", source, re.I):
+    if (kind or "").strip().lower() != "evidence" or source_kind(source)[0] in ("result", "evidence", "mistake") or re.search(r"\b(doi:|10\.\d{4,}/|file:|isbn)", source, re.I) or a_published_work(source):
         return ""
     return (f"this is called evidence, but nobody can look up {source.strip()!r}: name where it can be checked (`--source \"url:https://... grade B\"`, `result:COMPONENT/ARM@DATE`, `file:NAME`), or call it a guess "
             "(`--kind \"best guess\"`). ESOI does not check whether a claim is true")

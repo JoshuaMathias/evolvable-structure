@@ -16,6 +16,7 @@ from esoi.terminal_text import amount
 
 UNEQUAL = 3      # one share out of three times as many as another weighs too differently to be one try like it
 NO = re.compile(r"(?:no|none|nothing|never|not|nobody|nein|didn['’]t|did not|it didn['’]t|neither)\b", re.IGNORECASE)
+UNSURE = re.compile(r"\b(?:don.?t know|do not know|can.?t (?:say|tell)|cannot (?:say|tell)|not sure|unsure|no idea|nobody knows|perhaps|maybe)\b", re.IGNORECASE)   # an open answer, which is not a no
 YES = re.compile(r"(?:yes|y|yep|all|each|same|separate|they were|it was)\b", re.IGNORECASE)
 Held = Dict[str, List[Try]]
 
@@ -98,7 +99,10 @@ def alike(config: Any, solution_id: str, held: Held) -> Tuple[Optional[Open], st
     said = said_about(config, solution_id, "alike")
     if not said:
         return Open(f"Were {' and '.join(held)} tried under the same conditions: the same kind of people, places and days? Answer yes, or what differed.", answer_command(solution_id, "Whether the ways were tried under the same conditions"), "Same conditions"), ""
-    return None, "" if YES.match(said[-1][1]) else said[-1][1] or "nobody knows"
+    answer = said[-1][1]
+    if YES.match(answer):
+        return None, ""
+    return None, f"nobody can say whether the ways were tried under the same conditions ({answer})" if not answer or UNSURE.search(answer) else f"the ways were not tried under the same conditions ({answer})"
 
 
 def sizes(solution_id: str, held: Held) -> Optional[Open]:

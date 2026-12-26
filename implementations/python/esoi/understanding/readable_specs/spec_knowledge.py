@@ -28,6 +28,7 @@ LINKS = re.compile(r"^\s*knowledge\.csv:\s*(.*)$", re.I)
 KNOWLEDGE_ID = re.compile(r"^k-[\w.-]+$")
 TAIL = re.compile(r"^(?P<claim>.*?)\s*\*\((?P<kind>[^;)]*?)\s*(?:;\s*(?P<source>.*?))?\)\*\s*(?:\[perspective:\s*(?P<perspective>[^\]]*)\]\s*)?(?:\[context:\s*(?P<context>[^\]]*)\]\s*)?(?:<!--\s*(?P<id>[\w.:-]+)\s*-->)?\s*$")
 Items = List[Dict[str, str]]
+UNCHECKED = ", not checked"      # beside a claim called evidence whose source nobody could look up, so that the doubt stays with the claim
 
 
 def load(config) -> Dict[str, Dict[str, str]]:
@@ -65,9 +66,11 @@ def view(items: Items) -> str:
 
 def render(items: Items) -> List[str]:
     """The bullets of a knowledge field."""
+    from esoi.understanding.solution_consideration import knowledge      # which reads this module too
     out = []
     for i in items:
-        tail = f"*({i['kind'].strip()}" + (f"; {' '.join(i['source'].split())}" if i["source"].strip() else "") + ")*"
+        doubt = UNCHECKED if knowledge.unchecked_evidence(i["kind"], i["source"]) else ""
+        tail = f"*({i['kind'].strip()}{doubt}" + (f"; {' '.join(i['source'].split())}" if i["source"].strip() else "") + ")*"
         extra = "".join(f" [{k}: {' '.join(i[k].split())}]" for k in ("perspective", "context") if i.get(k, "").strip())
         out.append(f"- {' '.join(i['claim'].split())} {tail}{extra} <!-- {i['id']} -->")
     return out
@@ -87,6 +90,8 @@ def parse(first: str, rest: List[str]) -> Optional[Items]:
             return None
         found.append({"id": matched.group("id") or "", "claim": matched.group("claim").strip(), "kind": (matched.group("kind") or "").strip(),
                       "source": (matched.group("source") or "").strip(), "perspective": (matched.group("perspective") or "").strip(), "context": (matched.group("context") or "").strip()})
+    for item in found:
+        item["kind"] = item["kind"].removesuffix(UNCHECKED)      # the page's remark and no part of the kind
     for item in found:   # a continuation line is re-read with its item
         extra = item.pop("pending", "")
         if extra:

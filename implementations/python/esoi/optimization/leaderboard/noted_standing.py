@@ -152,7 +152,7 @@ def compare(held: Dict[str, List[Try]], direction: str, alpha: float = SURE, gat
     if passed.asks:
         return Verdict(best, False, f"{best} is ahead so far, and how sure that is can't be said before this is known. {passed.asks.text}" + note, asks=passed.asks)
     if passed.unfair:
-        return Verdict("", False, f"this comparison isn't fair, because the ways were not tried under the same conditions ({passed.unfair}). Say with each result where it was tried (--where), and compare them under the same one", False)
+        return Verdict("", False, f"this can't count as a fair comparison, because {passed.unfair}. Say with each result where it was tried (--where), and compare them under the same one", False)
     if passed.held is not held and sum(map(len, passed.held.values())) < sum(len([t for t in found if t.condition in shared]) for found in held.values()):   # one event noted several times counts once
         return compare(passed.held, direction, alpha)
     odds = min(1.0, max(chance_within(p) for p in pairs.values()) * rivals)   # the least certain of the comparisons, corrected for how many there are

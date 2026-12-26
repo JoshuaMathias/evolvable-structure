@@ -129,3 +129,25 @@ def test_at_a_terminal_the_day_is_shown_once_before_the_first_question(shop):
     decision(shop, TODAY - DAY)
     said = words(at_a_terminal(shop.root, "next", typed=("",))[1])
     assert said.count("has come") == 1 and "Traceback" not in said
+
+
+@pytest.mark.parametrize("said, day", [
+    ("once with each new company from 11 January to 22 January 2027. Look again on 5 February 2027", "2027-02-05"), ("from 2027-01-11 to 2027-01-22", "2027-01-22"), ("5 February 2027", "2027-02-05"), ("every day", None)])
+def test_the_day_chosen_for_looking_is_the_one_named_for_it_else_the_latest(said, day):
+    from esoi.optimization.keep_metric_record.specify_acts import rhythm
+    found = look_again.day_chosen(said)
+    assert (found.isoformat() if found else None) == day
+    assert rhythm(said) == (("date", found.toordinal()) if day else ("every", 1))
+
+
+def test_once_with_each_is_not_once():
+    from esoi.optimization.keep_metric_record.specify_acts import rhythm
+    assert rhythm("once with each new customer") == ("", 0) and rhythm("only once") == ("once", 0)
+
+
+def test_a_day_that_has_come_offers_the_other_way_beside_staying(shop):
+    decision(shop, TODAY - DAY)
+    said = shop("next")
+    assert "WHY IT STAYS" in said and "WHY IT CHANGES" in said
+    kept, other = (next(line.split("--implementation ")[1].split()[0] for line in said.splitlines() if words in line) for words in ("WHY IT STAYS", "WHY IT CHANGES"))
+    assert kept != other

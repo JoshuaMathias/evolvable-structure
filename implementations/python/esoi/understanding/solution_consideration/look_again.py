@@ -57,6 +57,12 @@ def day_to_look(text: str) -> Optional[datetime.date]:
     return None
 
 
+def day_chosen(text: str) -> Optional[datetime.date]:
+    """The day to look in an answer to how often something can be tried: the one named for looking ("look again on 5 February 2027"), else the latest one, since looking comes after the trying."""
+    days = [day for found in WRITTEN.finditer(text or "") if (day := written_day(found[0]))]
+    return day_to_look(text) or (max(days) if days else None)
+
+
 def of_milestones(loaded: Any, today: str) -> Iterator[Tuple[str, Passed]]:
     from esoi.structure.intent_registry import milestones
     for row in loaded.every_solution():
@@ -66,6 +72,16 @@ def of_milestones(loaded: Any, today: str) -> Iterator[Tuple[str, Passed]]:
                 ident, name = milestones.milestone_id(row["solution_id"], one.key), (row.get("name") or row["solution_id"]).strip()
                 words = " ".join(one.sentence.split()) or one.key.replace("-", " ").capitalize()
                 yield one.target[:10], Passed(ident, row.get("intent_id", ""), one.target[:10], f"{name}: {words}", (f"esoi next --met {ident} {today}", f"esoi next --target {ident} ANOTHER-DAY"), row["solution_id"])
+
+
+def stay_or_change(loaded: Any, solution_id: str, chosen: str) -> Tuple[str, ...]:
+    """The commands that answer a decision whose day has come: one to keep it, and one for each other way there is. Staying is never the only answer offered."""
+    from esoi.structure.intent_registry.specs import is_archived
+    others = [i["implementation_id"].split(":", 1)[-1] for i in loaded.implementations if i.get("solution_id") == solution_id and i.get("implementation_id") and not is_archived(i)]
+    others = [way for way in others if way != chosen]
+    named = others if len(others) <= SHOWN else ["ANOTHER-WAY"]
+    return tuple(f'esoi override {solution_id} --implementation {way} --why "{why}" --by NAME --apply'
+                 for way, why in [(chosen, "WHY IT STAYS, AND THE NEXT DAY"), *((way, "WHY IT CHANGES, AND THE NEXT DAY") for way in named)])
 
 
 def of_knowledge(config: Any, loaded: Any, items: List[Mapping[str, Any]]) -> Iterator[Tuple[str, Passed]]:
@@ -85,13 +101,13 @@ def of_knowledge(config: Any, loaded: Any, items: List[Mapping[str, Any]]) -> It
         elif kind in knowledge.EVENT_KINDS and not chosen:
             continue
         elif (found := day_to_look(body)) and (not item["recorded"] or found.isoformat() > item["recorded"]):
-            day, answer = found.isoformat(), (f"esoi override {chosen[1]} --implementation {chosen[2]} --why \"WHY IT STAYS, AND THE NEXT DAY\" --by NAME --apply",) if chosen else ()
+            day, answer = found.isoformat(), stay_or_change(loaded, chosen[1], chosen[2]) if chosen else ()
         else:
             continue
         said = f"{chosen[1]} stays on {chosen[2]}? The decision was: {chosen[3]}" if chosen else f"{item['claim']} Does it still hold? Write a new date or `superseded` in the row {item['id']} of knowledge.csv."
         yield day, Passed(item["id"], where.get(chosen[1] if chosen else about, about), day, said, answer, chosen[1] if chosen else about)
     for sid, intent_id in where.items():
-        day = written_day(noted_by_hand.answers(config, sid).get("often", ""))
+        day = day_chosen(noted_by_hand.answers(config, sid).get("often", ""))
         if day and not any(one.date >= day.isoformat() for one in noted_by_hand.tries(config, sid)) and not any(
                 i["kind"] == "override" and f" on {sid}:" in i["claim"] and i["recorded"] >= day.isoformat() for i in items):
             yield day.isoformat(), Passed(sid, intent_id, day.isoformat(), f"{next((r.get('name') or sid for r in loaded.every_solution() if r.get('solution_id') == sid), sid)}. How did it go?",

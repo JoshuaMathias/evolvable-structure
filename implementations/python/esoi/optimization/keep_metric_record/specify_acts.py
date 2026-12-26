@@ -10,6 +10,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 from esoi.terminal_text import amount
 from esoi.structure.intent_registry.specs import checked_fields, is_archived, load_template
 from esoi.structure.intent_registry.tables import ids, read_csv
+from esoi.understanding.solution_consideration import look_again
 
 LINKS = {"problem": ("ideal_ids", "solution_ids"), "ideal": ("problem_ids", "solution_ids"), "solution": ("problem_ids", "ideal_ids", "metric_ids"), "metric": ("measuring_solution_ids",)}
 TYPES = (("problem", "problems.csv", "problem_id"), ("ideal", "ideals.csv", "ideal_id"), ("solution", "solutions.csv", "solution_id"), ("metric", "metrics.csv", "metric_id"))
@@ -125,14 +126,14 @@ def question_after_a_change(sid: str, found: Any, chosen: str) -> Optional[Dict[
 def rhythm(said: str) -> Tuple[str, float]:
     """How often something can be tried, from a person's plain words: ``("once", 0)``, ``("date", its ordinal)``, ``("every", days between two tries)``, or ``("", 0)`` when the words don't say."""
     text = said.lower()
-    if found := re.search(r"\b\d{4}-\d\d-\d\d\b", text):
-        try:
-            return "date", datetime.date.fromisoformat(found[0]).toordinal()
-        except ValueError:
-            return "", 0
+    if day := look_again.day_chosen(said):
+        return "date", day.toordinal()
+    if re.search(r"\b\d{4}-\d\d-\d\d\b", text):      # a day that doesn't exist
+        return "", 0
     unit = next((m for m in re.finditer(r"[a-z]+", text) if m[0].removesuffix("s") in PERIODS or m[0] in PERIODS), None)
     if unit is None:
-        return ("once", 0) if re.search(r"\b(once|one time|1 time|one-off|a single time)\b", text) else ("", 0)
+        again = re.search(r"\b(each|every|per|whenever|a new)\b", text)      # "once with each new customer" is often, and not once
+        return ("once", 0) if not again and re.search(r"\b(once|one time|1 time|one-off|a single time)\b", text) else ("", 0)
     days = PERIODS.get(unit[0]) or PERIODS[unit[0].removesuffix("s")]
     before = text[:unit.start()]
     number = next((int(w) if w.isdigit() else COUNTED[w] for w in re.findall(r"\d+|[a-z]+", before) if (w.isdigit() and int(w)) or w in COUNTED), 1)

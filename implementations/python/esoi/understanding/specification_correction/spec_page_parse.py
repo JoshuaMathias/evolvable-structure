@@ -21,7 +21,7 @@ from esoi.understanding.specification_correction.spec_page import BASE_MARK, TIT
 H2 = re.compile(r"^##\s+(.+?)\s*#*\s*$")
 H3 = re.compile(r"^###\s+(.+?)\s*#*\s*$")
 BASE = re.compile(r"<!--\s*" + BASE_MARK + r":(.*?)-->", re.S)
-NEW = re.compile(r"^new\b[\s:.-]*(.*)$", re.I)
+NEW = re.compile(r"^new(?:$|(?=[\s:.])[\s:.-]*|-(?=\s)[\s-]*)(.*)$", re.I)   # not an id that begins with it, such as `new-customers-stay`
 KIND_OF_TITLE = {title.lower(): kind for kind, title in TITLES.items()}
 KIND_OF_TITLE["baselines"] = "implementation"   # a baseline is an implementation specification shown under a separate heading (spec_page.in_group)
 
