@@ -700,7 +700,7 @@ class Taking:
         if one.field and ways and not way:
             problems.append(f"{one.field!r} is no way to do it; there are {'; '.join(f'{k} ({w})' for k, w in ways)}")
         try:
-            read = noted_by_hand.read_result(one.text)
+            noted_by_hand.read_result(one.text)
         except ValueError:
             if self.by == PERSON:      # their words are kept, and which result they are is asked (``add_outcome``)
                 return way or handed
@@ -712,7 +712,7 @@ class Taking:
         if ways and not better and self.by != PERSON and not noted_by_hand.says_how_it_went(one.text):      # a person's number is kept, and which way is better is asked (``add_outcome``)
             words = noted_by_hand.words_of(next(iter(noted_standing.metrics_of(self.project.loaded, own["solution_id"])), {}))
             known = noted_standing.direction_of(words, noted_by_hand.tries(self.config, own["solution_id"]))[0]
-            if not known and (words or read.kind != noted_by_hand.SHARE):
+            if not known:
                 problems.append(f'"{one.text}": is more of it better or worse{f" for {words!r}" if words else ""}? Add "better": "higher" or "lower" to it')
         return way or handed
 
@@ -1053,10 +1053,9 @@ class Taking:
             read, takes = noted_by_hand.read_result(one.text), noted_standing.takes_now(self.config, self.project.loaded, own["solution_id"])
             if self.by == PERSON and (read.kind == noted_by_hand.NUMBER if takes == noted_by_hand.SHARE else takes and read.kind != takes and not noted_by_hand.bare(one.text)):      # "it worked" where a number is needed: kept, and the number is asked
                 return keep_said()
-            share = read.kind == noted_by_hand.SHARE and not noted_by_hand.says_how_it_went(one.text)      # so many times that it worked: more is better, unless they say otherwise
             where = short_line(applied) if own["intent_id"] != self.intent_id else ""      # another intent's solution, used here
             try:
-                note_result(self.config, own["solution_id"], chosen, one.text, one.words, self.person, NoteWords(on=day, direction=better or ("higher" if share else ""), where=where), say=lambda text: None)
+                note_result(self.config, own["solution_id"], chosen, one.text, one.words, self.person, NoteWords(on=day, direction=better, where=where), say=lambda text: None)
             except NotAResult:      # which way is better isn't known yet
                 return keep_said()
             except AttestError as error:

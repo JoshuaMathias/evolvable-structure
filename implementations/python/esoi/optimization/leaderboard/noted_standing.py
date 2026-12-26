@@ -314,7 +314,6 @@ class Standing:
 
 
 PASS_OR_FAIL = "pass and fail say it themselves"      # where the direction comes from when nobody named it
-A_SHARE = "a share is how much went well"
 A_FLOOR = "its floor is a share that must go well"
 
 
@@ -325,8 +324,8 @@ def direction_of(words: str, found: List[Try], floor: bool = False) -> Tuple[str
     if said or closed_answers.better(words):
         return (said[-1], "as noted") if said else (closed_answers.better(words), "as written with the metric")
     share = bool(found) and all(t.result.kind != NUMBER for t in found)
-    if share and (floor or not words or all(says_how_it_went(t.said) for t in found)):
-        return "higher", A_FLOOR if floor else PASS_OR_FAIL if words else A_SHARE
+    if share and (floor or all(says_how_it_went(t.said) for t in found)):
+        return "higher", A_FLOOR if floor else PASS_OR_FAIL
     return "", ""
 
 
@@ -454,7 +453,7 @@ class Comparison:
         better = f"{one.direction} counts as better ({one.why_direction})" if one.direction else "which way is better isn't known yet"
         out = [f"{self.solution_id}, noted by hand: {one.words or 'how it went'}; {better}", *([f"  {one.ranked_by}"] if one.direction and one.held else [])]
         width = max((len(i) for i in one.held), default=0)
-        turn = -1 if one.direction == "lower" else 1
+        turn = {"lower": -1, "higher": 1}.get(one.direction, 0)      # in no order while nobody said which way is better
         for impl in sorted(one.held, key=lambda i: (i in self.crossed, -turn * average([v for t in one.held[i] for v in t.values]), i)):
             mark = selected and impl in (selected, *self.using)
             marks = (["crossed a line"] if impl in self.crossed else []) + (["below a floor"] if impl in self.short else []) + (["retired"] if impl in self.retired else [])

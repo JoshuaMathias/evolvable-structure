@@ -56,7 +56,7 @@ def test_a_remark_that_answers_no_question_is_said_to_be_none(bread):  # noqa: F
 def test_a_note_is_taken_back_by_whoever_wrote_it_or_all_owners_and_that_is_kept(bread):  # noqa: F811
     assert bread("specs", "set", "bread", "owner", "Ana;Ben", "--by", "person")[0] == 0
     log = lambda: [r["said"] for r in read_csv(next(bread.root.rglob("results.csv")))]  # noqa: E731
-    note(bread, "Tuesday market", "3/4", "--by", "River")
+    note(bread, "Tuesday market", "3/4", "--higher-is-better", "--by", "River")
     for more in ([], ["--by", "Farmers"], ["--by", "Ana"]):
         code, said = bread("attest", "find-buyers", "--undo", *more)
         assert code == 2 and "River noted this" in said and log() == ["3/4"]
@@ -64,7 +64,7 @@ def test_a_note_is_taken_back_by_whoever_wrote_it_or_all_owners_and_that_is_kept
     assert code == 0 and log() == [], said
     kept = (bread.root / "esoi" / "knowledge.csv").read_text()
     assert "Ana, Ben took back what River had noted" in kept and "3/4" in kept
-    note(bread, "Tuesday market", "2/4", "--by", "River")
+    note(bread, "Tuesday market", "2/4", "--higher-is-better", "--by", "River")
     assert bread("attest", "find-buyers", "--undo", "--by", "river")[0] == 0 and log() == []
 
 
