@@ -15,7 +15,7 @@ from esoi.structure.intent_registry.tables import append_log, read_log
 
 
 PER_CASE_COLUMNS = ["component", "impl", "cases_sha", "circumstances_sha", "sample", "case_id", "heldout", "ok", "calls",
-                    "tokens_in", "tokens_out", "seconds", "circumstances", "score", "gate"]
+                    "tokens_in", "tokens_out", "seconds", "circumstances", "score", "gate", "cost_usd"]
 
 
 PER_CASE_KEY = results_log.PER_CASE_KEY

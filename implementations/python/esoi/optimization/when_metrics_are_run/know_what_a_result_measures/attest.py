@@ -150,13 +150,15 @@ def append_entry(path: Path, entry: Row) -> None:
 def attest(config: Config, component: str, impl: str, reason: str, through: str = "", author: str = "",
            say: Callable[[str], None] = print) -> Row:
     """Record an attestation for the arm's latest whole-run result, or raise ``AttestError``."""
-    from esoi.optimization.leaderboard import results_log
+    from esoi.optimization.leaderboard import case_identity, results_log
     from esoi.optimization.when_metrics_are_run.know_what_a_result_measures import code_fingerprint, staleness
     if not (reason or "").strip():
         raise AttestError("a reason is required: say what changed in the arm's code and why its result still measures the same thing")
     row = results_log.latest_results(config.results_path, whole=True).get(component, {}).get(impl)
     if row is None:
         raise AttestError(f"{component}/{impl} has no recorded whole-run result, so there is nothing to attest")
+    if (row.get("cases_sha") or "") != case_identity.cases_digest(component, config.evaluation):
+        raise AttestError(f"its latest result was recorded on other cases than there are now, and an attestation speaks of the code alone. Next: `esoi run {component} --impl {impl} --record`")
     base, end, inside = attestable_range(config, component, impl, row, through, staleness)
     entry = {"date": date.today().isoformat(), "component": component, "impl": impl, "from_sha": base, "through_sha": end,
              "author": (author or author_of(config)).strip(), "reason": " ".join(reason.split()),

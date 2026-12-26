@@ -160,8 +160,8 @@ def report_metric(run: CascadeRun, metric: dict, stages, errors, owners: List[st
     component, chosen = metric_arm(config, loaded, metric, owners)
     if to_rate := rate_ideas(config, loaded, metric, stages, owners):
         say(to_rate)
-    if not stages or not component or component not in history:
-        say("  No results yet: every stage is not run" if stages else "  Fix the list to read it")
+    if errors or not component or component not in history:
+        say("  Fix the list to read it: nothing is chosen by it" if errors else "  No results yet: every stage is not run")
         return
     standing, decision = decision_for(config, component, stages, history[component], lambda row: stale_reason(config, component, row, True), run.today, chosen,
                                       sufficient=switching_policy.sufficient_tier_for(config, owners, metric))

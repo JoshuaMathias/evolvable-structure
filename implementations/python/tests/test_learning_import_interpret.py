@@ -6,6 +6,8 @@ from pathlib import Path
 import pytest
 
 from esoi.optimization.keep_metric_record import next_milestone
+from esoi.optimization.leaderboard import case_identity
+from esoi.optimization.measurement_harness.case_loading import load_cases
 from esoi.standards.the_standard.scaffold import init, init_bare
 from esoi.structure.intent_registry import add_intent, config as config_module, specs_edit
 from esoi.structure.intent_registry.import_existing_material import import_material
@@ -101,9 +103,16 @@ def test_the_label_review_sheet_and_a_persons_correction_are_kept_apart_from_the
     assert labels.correct(cfg, "greet_a_person", "G-2", "expect.eq.text", "Hi", "", "key-ann", True)[1].startswith("a label is a person's judgement")
     assert "Would write" in labels.correct(cfg, "greet_a_person", "G-2", "expect.eq.text", "Hello, Grace!", "owner review", "key-ann", False)[0][0]
     assert not (tmp_path / "evaluation" / "components" / "greet_a_person" / "case_corrections.csv").exists()   # a dry run writes nothing
+    before = case_identity.cases_digest("greet_a_person", cfg.evaluation)
+    assert "every result keeps counting" in labels.correct(cfg, "greet_a_person", "G-1", "", "", "owner review", "key-ann", True)[0][1]
+    assert case_identity.cases_digest("greet_a_person", cfg.evaluation) == before and "corrected_by" not in load_cases("greet_a_person", cfg)[0]
+    assert "looked at by key-ann" in "\n".join(labels.sheet(cfg, "greet_a_person")[0])
     labels.correct(cfg, "greet_a_person", "G-2", "expect.eq.text", "Hello, Grace!", "owner review", "key-ann", True)
     assert read_csv(tmp_path / "evaluation" / "components" / "greet_a_person" / "case_corrections.csv")[0]["judge"] == "human"
-    assert "a person has looked at 1" in "\n".join(labels.sheet(cfg, "greet_a_person")[0])
+    corrected = case_identity.cases_digest("greet_a_person", cfg.evaluation)
+    labels.correct(cfg, "greet_a_person", "G-3", "", "", "owner review", "key-ann", True)
+    assert corrected != before and case_identity.cases_digest("greet_a_person", cfg.evaluation) == corrected
+    assert "a person has looked at 3" in "\n".join(labels.sheet(cfg, "greet_a_person")[0])
 
 
 def test_an_owners_feedback_waits_as_a_review_with_the_commands_that_look_put_back_and_write_better(project):

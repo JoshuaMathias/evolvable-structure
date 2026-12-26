@@ -180,7 +180,7 @@ def run_labels(config, args: argparse.Namespace) -> int:
     from esoi.structure.intent_registry.label_cases import labels
     if args.correct or args.confirm:
         case = args.correct or args.confirm
-        field, value = (args.field, args.value) if args.correct else ("include", "yes")
+        field, value = (args.field, args.value) if args.correct else ("", "")
         return print_lines(*labels.correct(config, args.component, case, field, value, args.why, args.by, args.apply))
     return print_lines(*labels.sheet(config, args.component))
 

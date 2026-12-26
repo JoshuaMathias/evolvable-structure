@@ -10,13 +10,14 @@ A component may keep ``case_corrections.csv`` beside its cases, one row per corr
 * **Labelling.** ``field`` names a field of the case, dotted for a nested one (``expect.eq.answer``); ``value`` is JSON when it reads as JSON,
   else the text. The correction replaces that field when the cases load, and the case says who corrected it (``corrected_by``).
 * **Choice.** ``field=include`` with ``value=no`` takes a case out of the metric; ``yes`` puts back one a person took out before.
+* **Confirmation.** ``field=confirmed`` says that a person looked at the label and found it right. It changes no case, so it is no part of the case set and every result keeps counting.
 * Every row says whose judgement it is, the standard way (``provenance``: ``judge`` ``ai`` or ``human``, ``role`` ``owner`` or ``rater``,
   ``by``, ``evidence``, ``date``), so the labels people gave and the ones an AI gave stay told apart. Only the owner's rows apply (an AI acting
   as owner, or a person, who overrides); a rater's rows are kept as data to learn from. A person's row counts when it names who and where their
   words are, and passes the project's verifier when one is named; under ``[tier_one] owner = "human"`` only a verified person's rows apply. A row that fails, names a case that does not exist, or
   names a field the case does not have stops the run with the reason, since a silent half-applied dataset would mismeasure every arm. A
   correction that adds a field the case lacks says so with ``field`` prefixed ``+`` (``+expect.contains``).
-* The file is part of the case set (``case_identity.cases_files``), so a correction stales every result recorded before it, as a changed case
+* The file is part of the case set (``case_identity.cases_files``), so a correction (not a confirmation, ``without_confirmations``) stales every result recorded before it, as a changed case
   would. The original labels stay in the case file, so the AI's labels and the people's corrections are both kept, and ``pairs`` lists them
   side by side for whatever learns to label better."""
 from __future__ import annotations
@@ -30,6 +31,7 @@ from typing import Any, Dict, List, Tuple
 FILE = "case_corrections.csv"
 FIELDS = ("case_id", "field", "value", "judge", "by", "evidence", "date", "role")   # judge, by, evidence, date: the standard provenance (leaderboard.provenance)
 INCLUDE = "include"
+CONFIRMED = "confirmed"
 
 
 class CorrectionError(ValueError):
@@ -43,6 +45,19 @@ def read(folder: Path) -> List[Dict[str, str]]:
         return []
     with open(path, newline="", encoding="utf-8-sig") as fh:
         return [r for r in csv.DictReader(fh) if any((v or "").strip() for v in r.values())]
+
+
+def without_confirmations(raw: bytes) -> bytes:
+    """What the file says that changes a case: its text without the rows that only confirm one, and nothing where no other row is left."""
+    lines = raw.decode("utf-8").splitlines(keepends=True)
+    reader, kept, start = csv.reader(lines), [], 0
+    head = next(reader, [])
+    at = head.index("field") if "field" in head else -1
+    for row in reader:
+        begin, start = start or 1, reader.line_num
+        if len(row) <= at or row[at].strip() != CONFIRMED:
+            kept += lines[begin:start]
+    return raw if len(kept) == len(lines) - 1 else "".join(lines[:1] + kept).encode() if kept else b""
 
 
 def parsed(value: str) -> Any:
@@ -101,6 +116,8 @@ def apply(cases: List[Dict[str, Any]], rows: List[Dict[str, str]], config, perso
             raise CorrectionError(f"{FILE} line {number}: this correction does not count: {why}")
         adds = field.startswith("+")
         field = field.lstrip("+")
+        if case_id in by_id and field == CONFIRMED:
+            continue
         if case_id not in by_id or not field:
             raise CorrectionError(f"{FILE} line {number}: case {case_id!r} is not a case of this component, or the field is blank")
         if field != INCLUDE and not adds and not has(by_id[case_id], field):
@@ -124,7 +141,7 @@ def pairs(cases: List[Dict[str, Any]], rows: List[Dict[str, str]]) -> List[Tuple
     """``(case id, field, the label as written, the person's value, who)`` for every labelling correction: what a labeller learns from."""
     by_id = {str(c.get("id")): c for c in cases}
     return [(r["case_id"], r["field"].lstrip("+"), get(by_id.get(r["case_id"], {}), r["field"].lstrip("+")), parsed(r.get("value") or ""), r.get("by", ""))
-            for r in rows if r.get("field") != INCLUDE and r.get("case_id") in by_id]
+            for r in rows if r.get("field") not in (INCLUDE, CONFIRMED) and r.get("case_id") in by_id]
 
 
 def left_out(rows: List[Dict[str, str]], config, person: bool = False) -> List[str]:

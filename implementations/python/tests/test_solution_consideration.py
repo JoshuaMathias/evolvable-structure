@@ -201,8 +201,8 @@ def test_cards_carry_kind_and_source_and_the_stable_part_is_managed(toy, capsys)
 
 def test_a_graded_scorer_sets_the_accuracy_of_the_balanced_score():
     from esoi.optimization.measurement_harness import balance
-    assert balance.graded_credit([{"score": 0.5}, {"score": 1.0}]) == 1.5
-    assert balance.graded_credit([{"ok": True}, {"ok": False}]) is None
+    assert balance.credits_of([{"ok": True, "score": 0.5}, {"ok": True, "score": 1.0}]) == [0.5, 1.0]
+    assert balance.credits_of([{"ok": True}, {"ok": False}]) == [1.0, 0.0]
     assert relevance_cases.f_score(1.0, 0.03) < relevance_cases.f_score(0.66, 0.24)   # returning everything does not win
 
 
@@ -258,3 +258,11 @@ def test_s69_asks_every_new_solution_for_a_consideration_record(toy):
     assert any("S69 card-builder: its decision is 'maybe'" in line for line in rule_lines(toy))
     path.write_text(path.read_text().replace("maybe", "beneath:nothing-like-it"))
     assert any("names 'nothing-like-it', which is not a solution" in line for line in rule_lines(toy))
+
+
+def test_results_stand_as_the_leaderboard_ranks_them():
+    row = lambda impl, passed, cases, sample, day: {"component": "retrieval", "impl": impl, "passed": passed, "cases": cases, "sample": sample, "date": f"2026-01-0{day}", "cases_sha": "a", "git_sha": "c1"}      # noqa: E731
+    tables = {"solutions": [{"solution_id": "find", "name": "Find", "metric_ids": "m", "selected": "find:a"}], "metrics": [{"metric_id": "m", "solution_ids": "find", "command": "esoi run retrieval --impl a"}],
+              "results": [row("a", "6", "16", "", day) for day in range(1, 6)] + [row("b", passed, "16", "", day) for day, passed in enumerate(("3", "3", "3", "3", "15"), 1)] + [row("b", "2", "2", "only:k0,k2", 6)]}
+    text = "\n".join(solution_prompt.results_section(solution_prompt.from_rows(tables), "find", "a").lines)
+    assert text.index("a [selected]: passed 30 of 80 in 5 runs") < text.index("b: passed 27 of 80 in 5 runs") and "2 of 2" not in text

@@ -27,7 +27,7 @@ def record_result(summary: Dict[str, Any], config: Config, date: Optional[str] =
     model = summary.get("model") or (model_env if summary.get("model_calls") and model_env else
                                      ("unknown" if summary.get("model_calls") else "none"))
     row = dict(summary, date=date or datetime.date.today().isoformat(),
-               cost_usd=run_cost(config, summary, model),
+               cost_usd=summary.get("cost_of_part", run_cost(config, summary, model)),
                git_sha=current_sha(config, summary.get("component", ""), summary.get("impl", "")), model=model, cases_sha=cases_digest(comp, config.evaluation))
     target = Path(path) if path else config.results_path
     wanted = bool(external_code_paths(config))
@@ -36,7 +36,7 @@ def record_result(summary: Dict[str, Any], config: Config, date: Optional[str] =
     with intents.one_state(config):
         row["code_fingerprint"] = recorded_fingerprint(config, comp, row.get("impl", ""), row["git_sha"])
         row["scorer_fingerprint"] = scorer_now(config, comp)
-    append_row(target, row, wanted, [c for c in ("code_fingerprint", "scorer_fingerprint", "builds_on", "stopped") + gate_cases.COLUMNS if row.get(c)])
+    append_row(target, row, wanted, [c for c in ("code_fingerprint", "scorer_fingerprint", "builds_on", "stopped", "score_basis", "slowest_case") + gate_cases.COLUMNS if row.get(c)])
     return row
 
 

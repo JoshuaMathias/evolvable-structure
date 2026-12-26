@@ -93,6 +93,20 @@ def test_it_refuses_when_nothing_in_the_own_code_changed(tmp_path):
         attest.attest(cfg, comp, "live", "docs only")
 
 
+def test_committing_an_attestation_is_no_change_of_code_and_changed_cases_are_not_attested(tmp_path):
+    from esoi.optimization.when_metrics_are_run.know_what_a_result_measures import code_provenance
+    cfg, row, comp = project(tmp_path)
+    sha = code_provenance.current_sha(cfg).removesuffix("-dirty")
+    (cfg.results_path.parent / "attestations.csv").write_text("date\n2026-01-01\n")
+    subprocess.run(["git", "add", "--", str(cfg.results_path.parent / "attestations.csv")], cwd=cfg.root, check=True)
+    commit(cfg)
+    assert not any("attestations" in path for path in code_provenance.changed_since(cfg, sha))
+    cases = next((cfg.evaluation / comp).glob("cases.*"))
+    cases.write_text(cases.read_text() + "\n")
+    with pytest.raises(attest.AttestError, match="recorded on other cases than there are now"):
+        attest.attest(cfg, comp, "live", "the same")
+
+
 def test_a_test_or_another_arms_file_is_not_the_arms_code_so_there_is_nothing_to_attest(tmp_path):
     cfg, row, comp = project(tmp_path, step="touch-the-shared-utility")
     with pytest.raises(attest.AttestError, match="already current"):

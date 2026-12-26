@@ -158,12 +158,13 @@ def test_shares_must_leave_the_consumer_something(world):
     assert any("between 0 and 1" in line for line in found) and any("add up to" in line for line in found)
 
 
-def test_blend_weights_shares_and_renormalises_over_the_parts_present():
+def test_blend_weights_shares_and_renormalises_over_the_parts_present(tmp_path):
     cfg = [builds_on.Foundation("c", "a", None, "t", 0.5), builds_on.Foundation("c", "b", None, "t", 0.25)]
     own = dict(cases=2, passed=2, model_calls=0, tokens_in=0, tokens_out=0, seconds=0.0, dev="2/2", heldout="0/0")
-    both = foundation_parts.blend(own, 0.0, [foundation_parts.Part("a", "x", 4, 2), foundation_parts.Part("b", "y", 4, 4)], cfg, None)
+    config, rows = config_module.from_mapping({"structure_dir": "esoi"}, tmp_path), [{"ok": True, "seconds": 0.0, "cost_usd": 0.0}] * 2
+    both = foundation_parts.blend(config, own, 0.0, [foundation_parts.Part("a", "x", 4, 2), foundation_parts.Part("b", "y", 4, 4)], cfg, None, rows)
     assert both["passed"] == round((0.5 * 0.5 + 0.25 * 1.0 + 0.25 * 1.0) * 10)
-    alone = foundation_parts.blend(dict(own, cases=0, passed=0), 0.0, [foundation_parts.Part("a", "x", 4, 2)], cfg, None)
+    alone = foundation_parts.blend(config, dict(own, cases=0, passed=0), 0.0, [foundation_parts.Part("a", "x", 4, 2)], cfg, None, [])
     assert alone["passed"] == 2                           # one part present: its share renormalises to the whole
 
 

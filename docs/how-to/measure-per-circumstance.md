@@ -68,7 +68,7 @@ print([row for row in rows if row[0] == "alt@cut=5"])
 # [('alt@cut=5', 'full', '3/8'), ('alt@cut=5', 'slice:big', '3/3'), ('alt@cut=5', 'slice:small', '0/5')]
 ```
 
-On the full set `plain` (5/8) is ahead of `alt@cut=5` (3/8), which may be chance, and the slice rows stay out of that verdict (so does a run of named cases
+On the full set `plain` (5/8) is ahead of `alt@cut=5` (3/8), but not by enough to expect the same on other cases, and the slice rows stay out of that verdict (so does a run of named cases
 recorded with `--only`; an arm recorded only on named cases is listed as `not comparable: named cases only`, never skipped).
 
 ## Reading a slice verdict
@@ -78,13 +78,13 @@ recorded with `--only`; an arm recorded only on named cases is listed as `not co
 ```python
 from esoi import leaderboard
 
-verdicts = leaderboard.slice_verdicts("greet_a_person", "plain", leaderboard.slice_results(config.results_path))
+verdicts = leaderboard.slice_verdicts(config, "greet_a_person", "plain")
 print([(cid, label) for cid, label, _ in verdicts])
 # [('big', 'TIE'), ('small', 'WIN')]
 ```
 
-Read `big TIE` as a lead, not a result: in the big circumstance `alt@cut=5` passed 3 of 3 against 0 of 3, which an exact test
-puts at p = 0.05, not below it, so `plain` stays and the verdict says more cases would settle it. A slice verdict is a PROPOSAL for a
+Read `big TIE` as a lead, not a result: in the big circumstance `alt@cut=5` passed 3 of 3 against 0 of 3. The test compares the two case by case, and with
+three cases it can't go below p = 0.25, so `plain` stays and the verdict says more cases would settle it. In the small one `plain` passed 5 of 5 against 0 of 5, p = 0.0625, so it is ahead and not shown better. A slice verdict is a PROPOSAL for a
 person, nothing is selected by it, and the test sees only the slice's cases, so a person weighs the slice's size, its held-out cases
 and how many circumstances were looked at.
 

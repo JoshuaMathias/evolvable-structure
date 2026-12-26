@@ -19,7 +19,7 @@ esoi spec prompt cards-from-files --json --budget 12000      # the text, its sec
 The prompt holds, closest and most decision-relevant first:
 
 1. the solution's definition (purpose, approach, out of scope, interface, milestones, Knowledge), every recorded result of its
-   implementations (newest run each, best first, stale ones said, never hidden) and its selection (the selected arm, the layer of
+   implementations (one result each, in the order of `esoi leaderboard`, stale ones said, never hidden) and its selection (the selected arm, the layer of
    the selection cascade that runs it, what the metric's cascade chooses);
 2. the findings and candidates queued against it, how its children combine (for a solution with children: the child intent's
    coherence and diagram), its metric and cascading conditionals, its problems and ideals, the public evidence and priors kept for

@@ -396,3 +396,11 @@ def test_the_outcomes_of_repeated_runs_are_read_from_the_log_of_runs_and_only_wh
     assert (pool["runs"], pool["passed_total"]) == ("2", "3") and rival_decisions.case_runs(None, pool) == {"k0": "11", "k1": "10", "k2": "00"}
     other = {k: v for k, v in pool.items() if k != "case_runs"}
     assert "case_runs" not in stage_standings.with_case_runs(cfg, "c", dict(other, passed_total="4"))
+
+
+def test_cases_that_grew_between_two_looks_are_said_beside_the_chance():
+    from esoi.optimization.leaderboard import rival_decisions
+    row = lambda impl, passed, cases, sha: {"component": "c", "impl": impl, "passed": str(passed), "cases": str(cases), "cases_sha": sha, "git_sha": "g"}      # noqa: E731
+    history = {"a": [row("a", 5, 10, "one"), row("a", 9, 20, "two")], "b": [row("b", 6, 10, "one"), row("b", 15, 20, "two")]}
+    said = lambda found: rival_decisions.decisions({impl: rows[-1] for impl, rows in found.items()}, "a", history=found)[0].text      # noqa: E731
+    assert "the cases grew since" in said(history) and "the cases grew since" not in said({impl: rows[1:] for impl, rows in history.items()})

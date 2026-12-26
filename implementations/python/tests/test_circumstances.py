@@ -153,8 +153,10 @@ def test_a_recorded_run_adds_a_row_per_circumstance_and_a_per_case_log_and_the_d
     assert verdict_labels.verdict({i: h[-1] for i, h in history.items()}, "live", history=history)[0] == "WIN"   # 5/8 against 3/8: ahead, so live stays selected (a best guess, not yet significant)
     record(cfg, score, "live", "--only", "c6,c7,c8")   # a named-case run records no slice and cannot decide the verdict
     assert len(per_case_log.read_per_case(cfg)) == 16
-    assert [v[:2] for v in verdict_labels.slice_verdicts("greet_a_person", "live", results_log.slice_results(cfg.results_path))] == [
-        ("big", "TIE"), ("small", "WIN")]   # 3 of 3 against 0 of 3 is p = 0.05, not shown: a lead for a person, nothing is selected
+    assert [v[:2] for v in verdict_labels.slice_verdicts(cfg, "greet_a_person", "live")] == [
+        ("big", "TIE"), ("small", "WIN")]
+    said = [detail for _, _, detail in verdict_labels.slice_verdicts(cfg, "greet_a_person", "live")]      # case by case, as every pair whose cases are kept
+    assert "p=0.25, 3 of 3 cases disagree" in said[0] and "p=0.0625, 5 of 5 cases disagree" in said[1] and "unpaired" not in "".join(said)
 
 
 def test_the_per_case_log_merges_by_key_prunes_old_cases_and_never_leaves_a_temporary_file(repo):

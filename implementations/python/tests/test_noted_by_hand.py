@@ -880,3 +880,11 @@ def test_a_number_noted_for_code_that_changed_since_says_so_everywhere(bread):
     note(bread, "Tuesday market", "40")
     assert "market.py changed since 1 of its 2 results were noted by hand" in bread("leaderboard")[1]
     assert bread("run", "--stale", "--plan")[0] == 0
+
+
+def test_a_direction_said_otherwise_later_holds_and_is_shown(bread):
+    measured(bread, "Points")
+    note(bread, "Tuesday market", "4")
+    assert "before that" not in note(bread, "Ask ten customers", "6")
+    said = note(bread, "Ask ten customers", "7", "--lower-is-better")
+    assert "lower counts as better (as noted last; before that it was higher)" in said and said.index("tuesday-market ") < said.index("ask-ten-customers ", said.index("Ranked by"))

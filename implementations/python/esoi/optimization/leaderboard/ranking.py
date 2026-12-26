@@ -2,9 +2,9 @@
 from __future__ import annotations
 
 from fractions import Fraction
-from typing import List, Optional, Tuple
+from typing import Dict, List, Optional, Tuple
 
-from esoi.optimization.leaderboard.results_log import Row, Rows
+from esoi.optimization.leaderboard.results_log import Row, Rows, is_partial
 
 
 def pass_rate(row: Row) -> float:
@@ -16,7 +16,7 @@ def pass_rate(row: Row) -> float:
 def result_words(row: Row) -> str:
     """The result as it is shown: the number that decides, and beside a score how many cases passed; of repeated runs of one version, all of them."""
     passed, runs = (f"{row['passed_total']}/{row['cases_total']}", f" in {row['runs']} runs") if row.get("runs") else (f"{row.get('passed', '')}/{row.get('cases', '')}", "")
-    return f"score {'not known' if row.get('not_known') else format(pass_rate(row), '.3g')} ({passed} passed{runs})" if str(row.get("balanced") or "").strip() else passed + runs
+    return f"score {'not known' if row.get('not_known') else format(pass_rate(row), '.3g')} ({passed} passed{runs})" if row.get("not_known") or str(row.get("balanced") or "").strip() else passed + runs
 
 
 def passed_words(row: Row) -> str:
@@ -36,6 +36,15 @@ def dollars(row: Row) -> float:
 def cost_known(row: Row) -> bool:
     """Whether the row records a dollar cost (a blank cell means the price was unknown; 0 is a real zero)."""
     return row.get("cost_usd") is not None and str(row["cost_usd"]).strip() != ""
+
+
+def shown(history: Dict[str, List[Row]]) -> Rows:
+    """The result each implementation is shown and ordered by: of the newest cases it was run on, the newest run of the most of them. Named cases count only where there is nothing else."""
+    out: Rows = {}
+    for impl, rows in history.items():
+        whole = [r for r in rows if not is_partial(r)] or rows
+        out[impl] = max(enumerate(r for r in whole if r.get("cases_sha") == whole[-1].get("cases_sha")), key=lambda at: (int(float(at[1].get("cases") or 0)), at[0]))[1]
+    return out
 
 
 def rank(rows: Rows) -> List[Row]:
