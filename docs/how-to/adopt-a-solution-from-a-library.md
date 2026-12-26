@@ -8,7 +8,8 @@ its specifications. Why this is the form is in [Adopting solutions from a librar
 For each job, ask: would a stranger's use of the library need this?
 
 - Yes, and the library has it: **adopt** (steps 2 to 4).
-- It is the library's job but needs your data: **specialize** (step 5).
+- It is the library's job and your data only fills in its parameters and inputs: **use it as it is**, with your values as the arguments.
+- It is the library's job, but in your use case a different implementation is likely to be best or success means something different: **specialize** (step 5).
 - Only your application has it: **own**. Write full specifications as usual and stop here.
 
 ## 2. Name the library
@@ -52,9 +53,9 @@ solution id (S7, S11, S21, S26, S29) see it; only the words the library holds ar
 Then make the application's metric build on the library's with a `[builds_on]` table (see [Build a metric on a foundation](../explanation/a-metric-builds-on-its-foundation.md)),
 so your arm is scored on the library's cases plus your own, in one number.
 
-## 5. Specialize, when the library's solution needs your data
+## 5. Specialize, when your use case needs its own best
 
-Write a solution in your own `solutions.csv` that says what your data adds and scopes the role (`purpose`, `out_of_scope`), and set `specializes` to the
+Write a solution in your own `solutions.csv` that says what is different in your use case and scopes the role (`purpose`, `out_of_scope`), and set `specializes` to the
 library's solution. Leave a field empty where the library's words hold for yours too: it is
 [inherited](../explanation/a-solution-inherits-from-the-one-it-specializes.md). Your problems and ideals are your own.
 
