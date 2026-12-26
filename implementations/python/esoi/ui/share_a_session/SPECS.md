@@ -60,7 +60,7 @@
 
 <!-- esoi-base: name=9d58e473 approach=d281d553 purpose=47b9b580 description=d472b509 out_of_scope=3c171a49 measures_of_success=3b87a302 milestones=6e6d01b5 limitations=549d0b1f knowledge=fa96bb22 parameters=aacf3b59 inputs=70160eee outputs=d37e1d50 effects=14a70d1f usage_notes=35463ec4 application_question=6a4814d7 problem_ids=c46df006 ideal_ids=b60b19d0 metric_ids=d010c393 interface_name=1e109708 implementations=fef5b75f selected=ea039aa3 authoritative_metric_id=d010c393 milestones_sentence=442cd508 -->
 
-> Chosen now: [Two pages, renewed in place](#share-a-sessiontwo_pages) (it is the one selected and the metric determines it best, 18 of 18 cases).
+> Chosen now: [Two pages, renewed in place](#share-a-sessiontwo_pages) (it is the one selected and it leads the metric, 18 of 18 cases).
 
 **Name:** Share a session
 
