@@ -8,7 +8,7 @@
 
 ### leaderboard
 
-<!-- esoi-base: name=fe0524ff approach=d22bbec6 purpose=2c36fc25 description=a9d8d088 out_of_scope=e3796d6a measures_of_success=3a9749dc milestones=d86a2128 knowledge=d8a64281 tags=883c14b3 parameters=16a77fa8 inputs=531f80b8 outputs=f13a52ce effects=ab444b88 usage_notes=1099d32a application_question=c7493658 problem_ids=49eb0632 ideal_ids=61759337 metric_ids=f4d3bc0e interface_name=4a6d15e1 implementations=4c974a72 selected=7a8c09b9 authoritative_metric_id=f4d3bc0e ideal_ids_limitations=8dca809f milestones_sentence=3047b95a -->
+<!-- esoi-base: name=fe0524ff approach=d22bbec6 purpose=2c36fc25 description=a9d8d088 out_of_scope=e3796d6a measures_of_success=3a9749dc milestones=d86a2128 knowledge=d8a64281 tags=883c14b3 parameters=16a77fa8 inputs=531f80b8 outputs=f13a52ce effects=5231ec5b usage_notes=1099d32a application_question=c7493658 problem_ids=49eb0632 ideal_ids=61759337 metric_ids=f4d3bc0e interface_name=4a6d15e1 implementations=4c974a72 selected=7a8c09b9 authoritative_metric_id=f4d3bc0e ideal_ids_limitations=8dca809f milestones_sentence=3047b95a -->
 
 > Chosen now: [Highest Result, with Exact Tests of Its Lead](#leaderboardmargin-leaderboard) (it is the one selected and it leads the metric, 57 of 57 cases).
 
@@ -51,7 +51,7 @@
 
 **Outputs:** standings (For each solution: the implementation determined best, how certain its lead is, where each implementation stands at each tier, and the next tier worth running)
 
-**Effects:** reads_results (Reads results and changes no selection), keeps_idea_ratings (An intent owner's rating of an idea is kept with the results), writes_evidence_table (A table of the evidence is written into a page when asked)
+**Effects:** reads_results (Reads results and changes no selection), keeps_idea_ratings (An intent owner's rating of an idea is kept with the results)
 
 **Usage notes:** `esoi leaderboard` shows the determination for each solution; `esoi cascade SOLUTION` shows its metric's tiers and the next one worth running; `esoi check` reports a selected implementation that is not the one determined best.
 

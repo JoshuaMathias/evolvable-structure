@@ -101,11 +101,6 @@ def run_evidence(config, args: argparse.Namespace) -> int:
     return evidence_report_run_cli(config, args.action, args.candidate, args.dimension, args.weights, args.file)
 
 
-def run_evidence_table(config, args: argparse.Namespace) -> int:
-    from esoi.optimization.leaderboard.interface import BEGIN, END, evidence_table_run_cli
-    return evidence_table_run_cli(config, args.file, args.begin or BEGIN, args.end or END, args.solution)
-
-
 def explain_selection(config, args: argparse.Namespace) -> int:
     """Print the chosen implementation of ``args.solution`` and, for the cascade, each layer's vote."""
     import os
@@ -306,11 +301,6 @@ structure-fit | | Rate an implementation's structure fit: without an answer it p
     --judge | choices=ai,human default=ai |
     --by | default= | Who judged
     --evidence | default= | For a person's rating: where they said it
-evidence-table | | A Markdown table of every evaluated solution's arms with Wilson intervals and verdicts
-    --file | default= | Write the table between the marker lines of this file instead of printing it
-    --begin | default=None | The line that opens the block (default: <!-- esoi:evidence-table:begin -->)
-    --end | default=None | The line that closes the block (default: <!-- esoi:evidence-table:end -->)
-    --solution | default= | Only this solution
 cassette | | The cassette of recorded model calls: stats
     rest | nargs=REMAINDER |
 select | | Show which implementation runs, or promote a winner
