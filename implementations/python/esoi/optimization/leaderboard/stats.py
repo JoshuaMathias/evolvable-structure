@@ -7,8 +7,10 @@ Three standard tools, each small enough to check by hand:
 * ``mcnemar_exact(only_a, only_b)``: the exact two-sided McNemar test for two arms scored on the same cases. Only the cases
   where they disagree carry information; under "neither arm is better" each disagreement goes either way with probability one
   half, so the p-value is a binomial tail on the disagreements.
-  This two-sided p is what every verdict of the leaderboard and every required lead of a cascade uses: the direction is read from the
-  data, so it is not tested one-sided. The sign test on paired per-case score differences is the same calculation.
+* ``sign_flip(differences)``: the exact two-sided test of paired differences by their size: how often a sum at least this far from zero comes
+  out when the sign of each difference is a coin flip. Where each case is won or lost it is McNemar's test. This two-sided p is what
+  every verdict of the leaderboard, every required lead of a cascade and ``esoi compare`` use: the direction is read from the data (it is the sign of
+  the same sum), so it is not tested one-sided.
 * ``sign_test_greater(wins, losses)``: the exact one-sided sign test, for a direction fixed before the data is seen. No verdict uses it.
 * ``fisher_exact_greater(passed_a, cases_a, passed_b, cases_b)``: the exact one-sided Fisher test on two arms' aggregate pass counts, also
   only for a direction fixed beforehand; no verdict uses it.
@@ -33,8 +35,10 @@ from __future__ import annotations
 
 import hashlib
 import math
+import random
 from dataclasses import dataclass
 from fractions import Fraction
+from functools import lru_cache
 from math import comb
 from statistics import NormalDist
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Tuple, Union
@@ -81,6 +85,31 @@ def mcnemar_exact(only_a: int, only_b: int) -> float:
         return 1.0
     tail = sum(comb(n, i) for i in range(min(only_a, only_b) + 1))
     return float(min(Fraction(1), Fraction(2 * tail, 2 ** n)))
+
+
+EXACT_WORK = 5 * 10 ** 9   # bits to go through for an exact figure: about half a second, enough for 30 cases of any scores, 100 with four decimals, or thousands that are won or lost
+FLIPS = 100_000            # beyond that so many random flips, always the same ones; near a p of 0.03 the figure is then right to about 0.001
+
+
+@lru_cache(maxsize=4096)
+def sign_flip(differences: Tuple[int, ...]) -> Tuple[float, bool]:
+    """``(p, exact)`` of paired differences in whole numbers: the chance of a sum at least this far from zero, either way, when each keeps its size and its sign is a coin flip. ``exact`` is
+    False where the figure comes from ``FLIPS`` random flips. Cases without a difference change nothing."""
+    sizes, lead = sorted(abs(d) for d in differences if d), abs(sum(differences))
+    if not lead:
+        return 1.0, True
+    total, unit, width = sum(sizes), math.gcd(*sizes), len(sizes) + 1
+    behind = (total - lead) // 2      # what the differences of the side that is behind add up to: as far from zero is every choice of cases with no larger sum, and its mirror image
+    if (behind // unit + 1) * width * len(sizes) <= EXACT_WORK:
+        ways, keep = 1, (1 << (behind // unit + 1) * width) - 1      # how many choices give each sum, side by side in one number, ``width`` bits for each
+        for size in sizes:
+            if size <= behind:
+                ways = (ways + (ways << size // unit * width)) & keep
+        return float(min(Fraction(1), Fraction(2 * (ways % ((1 << width) - 1)), 2 ** len(sizes)))), True
+    sums = [[sum(size for bit, size in enumerate(sizes[at:at + 8]) if byte >> bit & 1) for byte in range(256)] for at in range(0, len(sizes), 8)]
+    draw = random.Random(0)
+    flipped = (sum(of[byte] for of, byte in zip(sums, draw.randbytes(len(sums)))) for _ in range(FLIPS))
+    return (1 + sum(one <= behind or one >= total - behind for one in flipped)) / (1 + FLIPS), False
 
 
 def sign_test_greater(wins: int, losses: int) -> float:

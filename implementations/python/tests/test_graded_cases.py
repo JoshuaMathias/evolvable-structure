@@ -54,7 +54,7 @@ def compared(config):
 def test_the_test_compares_the_scores_that_the_result_is_made_of(measured, table):
     config, _ = measured(table)
     found = compared(config)
-    assert found.outcome == "rival" and found.switch and found.significant and found.disagree == 20 and "sign test" in found.text
+    assert found.outcome == "rival" and found.switch and not found.significant and found.p == pytest.approx(0.0632, abs=1e-4) and found.disagree == 20 and "sign-flip test" in found.text
     for row in results_log.per_case_rows(config):
         near = row["impl"] == "near"
         accuracy = (0.9 if int(row["case_id"][1:]) > 2 else 0.5) if near else 0.8

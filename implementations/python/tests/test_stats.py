@@ -1,4 +1,7 @@
 """Wilson interval, exact McNemar test, Holm correction and the paired helper, against values worked out by hand."""
+import itertools
+import random
+
 import pytest
 
 from esoi.optimization.leaderboard import stats
@@ -76,3 +79,26 @@ def test_fishers_exact_test_on_two_pass_counts():
     assert stats.fisher_exact_greater(8, 10, 2, 10) == pytest.approx(0.0115, abs=1e-4)
     with pytest.raises(ValueError):
         stats.fisher_exact_greater(4, 3, 0, 3)
+
+
+def every_flip(differences):
+    """The plain way: each choice of signs one by one."""
+    sums = [abs(sum(s * d for s, d in zip(signs, differences))) for signs in itertools.product((1, -1), repeat=len(differences))]
+    return sum(one >= abs(sum(differences)) for one in sums) / len(sums)
+
+
+def test_the_size_of_each_difference_counts_as_in_a_count_of_every_choice_of_signs(monkeypatch):
+    draw = random.Random(7)
+    for _ in range(150):
+        differences = tuple(draw.choice([draw.randint(-10000, 10000), draw.choice([-3000, 0, 7000, 10000])]) for _ in range(draw.randint(1, 12)))
+        assert stats.sign_flip(differences) == (pytest.approx(every_flip(differences), abs=1e-12), True), differences
+        won, lost, units = draw.randint(0, 60), draw.randint(0, 60), draw.choice([1, 10 ** 6])
+        assert stats.sign_flip((units,) * won + (0,) * 3 + (-units,) * lost) == (stats.mcnemar_exact(won, lost), True)
+    assert stats.sign_flip((-200000,) * 20 + (1000000,) * 3)[0] == pytest.approx(0.705, abs=0.001)      # 20 small leads against 3 large ones
+    many = tuple(draw.randint(-10 ** 4, 12 * 10 ** 3) for _ in range(40))
+    exact = stats.sign_flip(many)
+    stats.sign_flip.cache_clear()
+    monkeypatch.setattr(stats, "EXACT_WORK", 0)
+    drawn = stats.sign_flip(many)
+    stats.sign_flip.cache_clear()
+    assert exact[1] and not drawn[1] and drawn[0] == pytest.approx(exact[0], abs=0.006)

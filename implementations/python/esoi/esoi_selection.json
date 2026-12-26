@@ -720,7 +720,7 @@
   "applies": "evolve-python-code",
   "default": "network_tiered",
   "evidence": {
-   "detail": "network_tiered is better than all_knowledge (0.999 against 0.68; two-sided exact sign test on per-case balanced scores, p=0.00391, 10 of 22 cases disagree; p=0.00195 before the correction for 3 rivals); network_tiered is better than definition_only (0.999 against 0.331; two-sided exact sign test on per-case balanced scores, p=2.86e-06, 21 of 22 cases disagree; p=9.54e-07 before the correction for 3 rivals); network_tiered is better than no_knowledge (0.999 against 0.681; two-sided exact sign test on per-case balanced scores, p=0.00391, 10 of 22 cases disagree; p=0.00195 before the correction for 3 rivals)",
+   "detail": "network_tiered is better than all_knowledge (0.999 against 0.68; two-sided exact sign-flip test on the scores of each case, p=0.00391, 10 of 22 cases disagree; p=0.00195 before the correction for 3 rivals); network_tiered is better than definition_only (0.999 against 0.331; two-sided exact sign-flip test on the scores of each case, p=2.86e-06, 21 of 22 cases disagree; p=9.54e-07 before the correction for 3 rivals); network_tiered is better than no_knowledge (0.999 against 0.681; two-sided exact sign-flip test on the scores of each case, p=0.00391, 10 of 22 cases disagree; p=0.00195 before the correction for 3 rivals)",
    "p": 3e-06,
    "verdict": "WIN"
   },
@@ -732,8 +732,8 @@
   "applies": "evolve-python-code",
   "default": "index_with_links",
   "evidence": {
-   "detail": "index_with_links is ahead of lexical_index, but not by enough to expect the same on other cases (0.629 against 0.624; two-sided exact sign test on per-case balanced scores, p=1, 4 of 86 cases disagree); index_with_links is better than lexical_then_model (0.629 against 0.503; two-sided exact sign test on per-case balanced scores, p=8.16e-11, 86 of 86 cases disagree; p=2.72e-11 before the correction for 3 rivals); index_with_links is better than model_classifier (0.629 against 0.458; two-sided exact sign test on per-case balanced scores, p=8.16e-11, 86 of 86 cases disagree; p=2.72e-11 before the correction for 3 rivals)",
-   "p": 0.0,
+   "detail": "index_with_links is ahead of lexical_index, but not by enough to expect the same on other cases (0.629 against 0.624; two-sided exact sign-flip test on the scores of each case, p=1, 4 of 86 cases disagree); index_with_links is ahead of lexical_then_model, but not by enough to expect the same on other cases (0.629 against 0.503; two-sided sign-flip test on the scores of each case (100,000 random flips), p=0.0564, 86 of 86 cases disagree; p=0.0282 before the correction for 3 rivals); index_with_links is better than model_classifier (0.629 against 0.458; two-sided sign-flip test on the scores of each case (100,000 random flips), p=0.00666, 86 of 86 cases disagree; p=0.00222 before the correction for 3 rivals)",
+   "p": 0.00666,
    "verdict": "WIN"
   },
   "modules": {
@@ -802,7 +802,7 @@
   "applies": "evolve-python-code",
   "default": "balanced_static",
   "evidence": {
-   "detail": "balanced_static is better than file_size_only (0.997 against 0.441; two-sided exact sign test on per-case balanced scores, p=3.11e-08, 43 of 49 cases disagree)",
+   "detail": "balanced_static is better than file_size_only (0.997 against 0.441; two-sided exact sign-flip test on the scores of each case, p=3.64e-12, 43 of 49 cases disagree)",
    "p": 0.0,
    "verdict": "WIN"
   },
