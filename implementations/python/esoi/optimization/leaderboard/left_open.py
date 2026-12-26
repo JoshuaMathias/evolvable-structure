@@ -41,14 +41,14 @@ def keep(config: Any, owner: str, claim: str) -> None:
     understood.keep(config, owner, claim, add_to=True)
 
 
-def keep_words(config: Any, owner: str, way: str, day: str, words: str) -> None:
+def keep_words(config: Any, owner: str, way: str, day: str, words: str, by: str = "") -> None:
     """Keep what was said of a try, in place of what was said of it before and is in these words too."""
     from esoi.understanding.solution_consideration import knowledge
     words = " ".join(words.split())
     before = [row for row in knowledge.rows(config) if owner in knowledge.ids(row.get("solution_ids", "")) and (row.get("status") or "active") == "active"
               and (found := said_of(row.get("claim") or "")) and found[0] in (way, ONE_OF_THEM) and found[1] == day and found[0::2] != (way, words) and found[2] in words]
     from esoi.optimization.keep_metric_record import understood
-    ident, _ = understood.keep(config, owner, f"{lead(way, day)}: {words}", add_to=True)
+    ident, _ = understood.keep(config, owner, f"{lead(way, day)}: {words}", by, add_to=True)
     knowledge.supersede(config, {row["knowledge_id"]: ident for row in before})
 
 
@@ -118,11 +118,6 @@ def number_and_more(words: str) -> Tuple[str, str]:
     return number, more
 
 
-def numbers_in(words: str) -> List[str]:
-    """Every number that stands in some words, to offer and never to decide by."""
-    return [one for one in dict.fromkeys(re.findall(r"\d+(?:[.,]\d+)*", words)) if is_a_number(one)]
-
-
 def is_a_number(words: str) -> bool:
     try:
         return noted_by_hand.read_result(words).kind != "" and not noted_by_hand.says_how_it_went(words)
@@ -145,7 +140,7 @@ def choices_of(one: Waiting, ways: Mapping[str, str], metric: str = "", line: st
     main, flags = apart_from_beside(one.words)
     number, beside = number_and_more(main)
     try:
-        kind = noted_by_hand.read_result(number, words=metric).kind
+        kind = noted_by_hand.read_result(number).kind
         if takes in ("", kind) and (not line or ":" in line):
             out = [{"label": "More of it is better", "command": noted(number, " --higher-is-better")}, {"label": "Less of it is better", "command": noted(number, " --lower-is-better")}]
     except noted_by_hand.Unclear as unclear:
@@ -153,7 +148,7 @@ def choices_of(one: Waiting, ways: Mapping[str, str], metric: str = "", line: st
     except ValueError:
         pass
     if not out and takes == noted_by_hand.NUMBER:
-        out = [*({"label": f"It was {n}", "command": noted(n)} for n in numbers_in(main)), {"label": "A number", "command": noted("NUMBER")}]
+        out = [{"label": "A number", "command": noted("NUMBER")}]
     out = out or [{"label": label, "command": noted(result)} for result, label in closed_answers.WENT] + ([] if line or takes else [{"label": closed_answers.COUNTED, "command": noted("NUMBER")}])
     return [*out, nobody]
 

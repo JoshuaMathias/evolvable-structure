@@ -21,8 +21,8 @@ SID, MARKET, ASKING = "find-buyers", "tuesday-market", "ask-ten-customers"
 TITLE = {MARKET: "Tuesday market", ASKING: "Ask ten customers"}
 
 
-def ready(project, metric):  # noqa: F811
-    measured(project, metric)
+def ready(project, metric, better="--higher-is-better"):  # noqa: F811
+    measured(project, metric, better)
     for key, said in (("who", "me"), ("never", "nothing"), ("often", "every day"), ("alike", "Whether the ways were tried under the same conditions: yes")):
         assert project("answer", SID, said if key == "alike" else f"{noted_by_hand.ASKED[key]}: {said}", "--apply")[0] == 0 or key == "alike"
     return project
@@ -45,7 +45,7 @@ def applied(project):  # noqa: F811
     assert code == 0, said
 
 
-LESS, MORE = "Minutes late, fewer is better", "Loaves sold, more is better"
+LESS, MORE = ("Minutes late", "--lower-is-better"), ("Loaves sold", "--higher-is-better")
 HIGH, LOW = (14, 11, 16, 12, 15), (6, 7, 5, 9, 6)
 #: The metric, the results of the way in use and of the other one, what happens afterwards, and whether the other one is proposed and open to decide.
 CASES = {"less is better": (LESS, HIGH, LOW, "", True), "more is better": (MORE, LOW, HIGH, "", True), "the one in use is ahead": (LESS, LOW, HIGH, "", False), "a tie": (LESS, HIGH, HIGH, "", False),
@@ -55,7 +55,7 @@ CASES = {"less is better": (LESS, HIGH, LOW, "", True), "more is better": (MORE,
 @pytest.mark.parametrize("case", CASES)
 def test_every_place_names_the_same_way_and_an_open_decision_comes_first(bread, case):  # noqa: F811
     metric, mine, other, then, undecided = CASES[case]
-    ready(bread, metric)
+    ready(bread, *metric)
     applied(bread)
     choose(bread, MARKET)
     tried(bread, mine, other)
@@ -89,7 +89,7 @@ def test_every_place_names_the_same_way_and_an_open_decision_comes_first(bread, 
 
 
 def test_a_decision_that_was_passed_over_stays_beside_the_way_in_use(bread):  # noqa: F811
-    ready(bread, LESS)
+    ready(bread, *LESS)
     applied(bread)
     choose(bread, MARKET)
     tried(bread, HIGH, LOW)
@@ -99,7 +99,7 @@ def test_a_decision_that_was_passed_over_stays_beside_the_way_in_use(bread):  # 
 
 
 def test_later_results_that_propose_something_else_open_the_decision_again(bread):  # noqa: F811
-    ready(bread, LESS)
+    ready(bread, *LESS)
     choose(bread, MARKET)
     tried(bread, HIGH, LOW)
     assert "The results propose" in bread("next")[1]
@@ -114,22 +114,22 @@ def test_later_results_that_propose_something_else_open_the_decision_again(bread
 # ---- what a question offers is taken ---------------------------------------------------------------------------------------------------------------------------------------------------------
 
 STATES = {"no results": (), "numbers": ("14", "11"), "shares": ("8/10", "6/10"), "pass and fail": ("pass", "fail")}
-WORDS = {"a count": "Minutes late, fewer is better", "a share": "Share of people asked who buy", "neither": "Loaves without a buyer"}
+WORDS = {"a count": ("Minutes late", "--lower-is-better"), "a share": ("Share of people asked who buy", "--higher-is-better"), "neither": ("Loaves without a buyer", "")}
 
 
 @pytest.mark.parametrize("sign", WORDS)
 @pytest.mark.parametrize("state", STATES)
 def test_every_choice_that_is_offered_is_taken_in_every_state_of_the_metric(bread, state, sign, tmp_path_factory, monkeypatch, capsys):  # noqa: F811
-    ready(bread, WORDS[sign])
+    ready(bread, *WORDS[sign])
     applied(bread)
     choose(bread, MARKET)
-    better = ("--lower-is-better",) if state == "numbers" or sign == "neither" and state == "shares" else ()
+    better = ("--lower-is-better",) if sign == "neither" and state in ("numbers", "shares") else ()
     for n, result in enumerate(STATES[state], 1):
         note(bread, MARKET, result, "--on", f"2026-01-0{n}", *better)
     config = config_module.load(bread.root)
     before = len(noted_by_hand.tries(config, SID))
     kind = noted_standing.takes_now(config, registry.load(config), SID)
-    assert kind == {"numbers": noted_by_hand.NUMBER, "shares": noted_by_hand.SHARE, "pass and fail": noted_by_hand.SHARE}.get(state, noted_by_hand.NUMBER if sign == "a count" else "")
+    assert kind == {"numbers": noted_by_hand.NUMBER, "shares": noted_by_hand.SHARE, "pass and fail": noted_by_hand.SHARE}.get(state, "")
 
     def each(commands):
         for command in commands:
@@ -161,7 +161,7 @@ def test_every_choice_that_is_offered_is_taken_in_every_state_of_the_metric(brea
 
 # ---- every question can be passed over -------------------------------------------------------------------------------------------------------------------------------------------------------
 
-NUMBERED = (*ANSWERS[:8], "Minutes until I sleep, fewer is better", ANSWERS[9])
+NUMBERED = (*ANSWERS[:8], "Minutes until I sleep", ANSWERS[9])
 KEPT = "it was ok, 10 min late"
 #: What was typed in earlier rounds, by the question that is open after them.
 ROUNDS = {"what gets in the way": [ANSWERS[:2]], "what could be done": [ANSWERS[:3]], "which one": [ANSWERS[:7]], "which one, unclear": [(*ANSWERS[:7], "1 or 2")], "how to tell": [ANSWERS[:8]], "must not happen": [ANSWERS[:9]],
@@ -195,7 +195,7 @@ def test_what_a_person_said_reaches_the_program_unchanged_through_a_shell(shell)
 
 @pytest.mark.parametrize("result", ["$1.200", "it's $5 & (more) !*", 'a "b" \\ c'])
 def test_an_offered_command_holds_the_words_as_they_were_typed(bread, result):  # noqa: F811
-    ready(bread, "Loaves without a buyer")
+    ready(bread, "Loaves without a buyer", "")
     said = bread("attest", SID, MARKET, "--result", result, "--by", "Ana O'Neil")[1]
     commands = re.findall(r"^ +(esoi attest .+)$", said, re.M)
     assert commands and all("Ana O'Neil" in shlex.split(one) for one in commands), said

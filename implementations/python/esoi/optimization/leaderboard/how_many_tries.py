@@ -46,13 +46,10 @@ def table() -> List[str]:
     return ["| The difference you hope for | Tries of each way |", "|---|---|"] + [f"| {words} | about {rounded(tries)} |" for words, tries in rows]
 
 
-def before_you_start(share: bool) -> str:
+def before_you_start() -> str:
     """One line before the first try: what so many tries can show, and what to do with fewer."""
-    if share:
-        said = f"to tell 5 of 10 from 8 of 10 takes about {rounded(of_shares(0.5, 0.8))} tries of each way, 2 of 10 from 9 of 10 about {rounded(of_shares(0.2, 0.9))}"
-    else:
-        said = f"to see a gap as large as the usual ups and downs takes about {rounded(of_amounts(1))} tries of each way, half as large about {rounded(of_amounts(0.5))}"
-    return f"Before you start: {said}. If you'll have fewer, look at an earlier sign, try a bigger change, or choose without comparing."
+    return (f"Before you start: to tell 5 of 10 from 8 of 10 takes about {rounded(of_shares(0.5, 0.8))} tries of each way, and 2 of 10 from 9 of 10 about {rounded(of_shares(0.2, 0.9))}. For an amount, a gap as large as "
+            f"its usual ups and downs takes about {rounded(of_amounts(1))}. If you'll have fewer, look at an earlier sign, try a bigger change, or choose without comparing.")
 
 
 if __name__ == "__main__":

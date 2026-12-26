@@ -22,7 +22,7 @@ On a day with little energy three lines are enough: what matters today, what I d
 2. **Who it is for and who decides**, and what I have really heard from them. Also who it should reach and doesn't, and who does the work and what it costs them. If the one who decides can't be reached: what I do meanwhile, and what waits.
 3. **What is in the way.**
 4. **What has to be done about it**, without choosing the way yet.
-5. **Two ways to do it.** The way you do it now can be one. If you have more, drop those that line 6 forbids, take a cheap look at each of the others, and keep the two that differ most.
+5. **Two ways to do it.** The way you do it now can be one. If you have more, drop those that line 6 forbids (one that isn't good enough yet but can be by the day stays), take a cheap look at each of the others, and keep the two that differ most.
 6. **How I will tell which is better**: one thing to look at that someone else could see too, and when. Look before you start too, or you will see which way is better and not whether either helped. Look a last time once the new has worn off. **And what must not happen** to anyone, whatever that one thing says.
 7. **The cheapest thing I can do today** that would tell me something.
 
@@ -73,27 +73,13 @@ When a choice changes people's hours, pay, load or safety, they agree on what "b
 
 **When the one who decides says no**, ask what they are afraid of and write it down as their line, in their words. Then write what you can do within the no, what would show them that the fear doesn't come true, and when you may ask again.
 
-### The same, kept by a command
+### With an AI
 
-At a terminal, by you or your AI, nine short commands keep what you want, the two ways, what you look at and the results, and compare. `esoi next` asks for the other lines one at a time.
+Paste this, with what is on your mind under it and private names left out:
 
-```bash
-esoi init
-esoi intent add sell-bread --vision "Neighbours buy my bread every week" --apply
-esoi new solution find-buyers "Find people who buy bread" --apply
-esoi new implementation find-buyers "Ask ten customers" --apply
-esoi new implementation find-buyers "Tuesday market" --apply
-esoi new metric find-buyers "Share of people asked who buy" --apply
-esoi attest find-buyers "Tuesday market" --result 8/10 --each-separate --reason "eight of ten who stopped bought"
-esoi attest find-buyers "Ask ten customers" --result 3/10 --each-separate --reason "three of ten said yes"
-esoi select --promote find-buyers
-```
+> Help me write seven lines about this. If somebody may be in danger, say first whom to call. Something that treats me or keeps me safe is not tried against something else: say who has to be asked. Where law or a lot of money is at stake, say who has to decide. Ask me at most three short questions, only ones that would change the lines, and mark what you assumed. The lines: what I want, as if it were already so; who it is for and who decides; what is in the way; what has to be done about it; two ways to do it; the one sign that tells me which is better, whether more or less of it is better, what must not happen, and the day I look; the cheapest thing I can do today. If I name two signs, ask which one decides. Keep my own words, and say which are yours.
 
-The last one shows both ways with your notes, says which is ahead and how sure that is, and you decide: `esoi override find-buyers --implementation "Ask ten customers" --why "felt better" --apply` holds until you change it. `--each-separate` says that the ten are ten people, who answered each for themselves. Leave it out when one event gave the number: then it is one try. When a way caused something that must not happen, add `--crossed "WHAT"` to its result: it is stopped until somebody decides, whatever its number. When it only happened meanwhile, say `--happened "WHAT"`. `--ruled-out "Flyers: nobody read them"` keeps what you decided against. An AI that runs this for you has to add `--by` with the name of the person who decided.
-
-What `esoi` can't read for sure it keeps as you said it, and asks what you meant. To say it otherwise: `esoi answer find-buyers "how often: every week" --apply`. Where it asks which way is better, add `--higher-is-better` or `--lower-is-better`.
-
-To be reminded of the day you look again, end the reason of your choice with it (`--why "it is free. Look again on 25 January 2027"`) or give it when `esoi next` asks. From that day on, `esoi next` begins with it until you answer.
+Set an alarm on your phone for the day you look: nothing else here reminds you. An AI with a terminal can keep the lines and compare the results with [`esoi`](../reference/attest.md).
 
 ### When you can't measure within the hour
 
@@ -107,9 +93,11 @@ A case is then one real event: a customer you talked to, a week, a planting. Bef
 | An amount: a gap as large as its usual ups and downs | about 17 |
 | An amount: a gap half as large as its usual ups and downs | about 65 |
 
-That many show it 8 times in 10. If you will have fewer, look at an earlier sign that comes more often, try a bigger change, or decide without comparing.
+That many show it 8 times in 10. If you will have fewer, look at an earlier sign that comes more often (who asks for the price, not who buys), try a bigger change, or decide without comparing.
 
-Write down which result would make you choose the other way, and in the end how sure you are. Give both ways a fair chance: similar customers, the same season, half of the good district each, and half of them the other way first. When each way is tried with other people, count both groups ("65 of 84"); `esoi attest` compares them when you add `--each-separate`. The support you turn to on the hardest days will always look worse in the count.
+**When practice makes you better**, compare where each way stands now, by its last tries, and not the average of all. Name a safe way to fall back on, and the day on which you would turn to it.
+
+Write down which result would make you choose the other way, and in the end how sure you are. Give both ways a fair chance: similar customers, the same season, half of the good district each, and half of them the other way first. When each way is tried with other people, count both groups ("65 of 84"). The support you turn to on the hardest days will always look worse in the count.
 
 **Something you learn can't be unlearned**, so taking turns doesn't work for studying. Split the topics: one way for half of them, the other for the rest, then test yourself on both.
 

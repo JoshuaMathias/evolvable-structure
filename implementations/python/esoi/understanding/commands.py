@@ -37,7 +37,8 @@ def run_init(config, args: argparse.Namespace) -> int:
         if written_for_a_person.new_folder(root):
             print(f"Started. What you write down is kept as plain text in this folder.\n\nNext, answer one question at a time:\n{go_there}  esoi next")
             return 0
-        print(f"Started an ESOI project in {root}: esoi.toml and the folder esoi/, with nothing to describe yet.\n\n"
+        print(f"Started an ESOI project in {root}: esoi.toml and the folder esoi/, with nothing to describe yet.\n"
+              "What you write goes into about a dozen files: in esoi/ one CSV file each for problems, ideals, solutions, implementations, metrics, knowledge and corrections, and the page SPECS.md; and your results in evaluation/components/results.csv.\n\n"
               f"Next, answer one question at a time:\n{go_there}  esoi next\n\n"
               "Do AI sessions work here too? Add this line to CLAUDE.md or AGENTS.md, so that each one sees what is decided:\n"
               "  Before you plan or change anything, read \"Already decided\" in esoi/README.md, and don't start on what was ruled out or stopped.\n\n"

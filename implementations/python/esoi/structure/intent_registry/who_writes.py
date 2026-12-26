@@ -26,6 +26,14 @@ def who_writes(environ: Optional[Mapping[str, str]] = None) -> str:
     return "ai" if agent_variable(environ) else "person"
 
 
+def written_by(by: str = "") -> str:
+    """The source of words that are kept: whose they are and who wrote them down. What an AI agent writes is never called a person's own words, with or without ``by``."""
+    name = by.strip() if by.strip().lower() not in ("", "ai", "person") else ""
+    if agent_variable() or by.strip().lower() == "ai":
+        return f"written down by an AI agent{f' for {name}' if name else ''}"
+    return f"person: {f'{name}, ' if name else ''}in their own words"
+
+
 AI_NAMES = re.compile(r"^(an? |the )?(ai|agent|assistant|bot|claude|codex|(chat)?gpt|gemini|copilot|cursor|opencode|cline|augment|llm|model)\b", re.IGNORECASE)
 
 

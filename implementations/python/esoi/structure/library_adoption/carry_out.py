@@ -63,13 +63,13 @@ def said_and_unread(project: Project, intent_id: str) -> Optional[Dict[str, Any]
 
 
 def takes(project: Project, one: Application) -> str:
-    """What says how this line went: a number, or whether it worked (``noted_standing.takes``)."""
+    """What says how this line went: a number, or whether it worked, as its earlier results do; blank where nothing says it yet."""
     from esoi.optimization.leaderboard import noted_standing
     own = answers.own_solution(project, one)
     if own and answers.ways_of(project, own["solution_id"]):
         return noted_standing.takes_now(project.config, project.loaded, own["solution_id"])
     earlier = noted_by_hand.tries(project.config, str(one.row["applied_id"]))
-    return noted_standing.takes(answers.sign_of(project, one) or "", next((t.result.kind for t in earlier if t.result.kind), ""))
+    return next((t.result.kind for t in earlier if t.result.kind), "")
 
 
 def still_needs(project: Project, intent_id: str, applied_id: str) -> Optional[Dict[str, Any]]:

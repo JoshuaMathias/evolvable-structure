@@ -8,6 +8,7 @@ import shlex
 import pytest
 
 from esoi import __main__ as cli
+from esoi.structure.intent_registry import config as config_module
 from esoi.structure.intent_registry.tables import read_csv, write_csv
 from esoi.understanding.solution_consideration import look_again
 
@@ -43,26 +44,17 @@ def in_the_past(shop, days=30):
     write_csv(path, list(held[0]), [dict(row, recorded=(TODAY - days * DAY).isoformat()) for row in held])
 
 
-def in_words(day):
-    return f"{day.day} {day:%B %Y}"
-
-
 def target(shop, day):
     shop("next", "--target", f"{ID}#first-month", day.isoformat())
 
 
 def decision(shop, day):
-    shop("override", ID, "--implementation", "Paper book", "--why", f"it is free. Look again on {day:%A} {in_words(day)}: fewer than 1 in 10 lost", "--by", "Lena", "--apply")
+    shop("override", ID, "--implementation", "Paper book", "--why", "it is free", "--look", day.isoformat(), "--by", "Lena", "--apply")
     in_the_past(shop)
 
 
 def answer(shop, day):
-    shop("knowledge", "add", "--solution", ID, "--claim", f"How often it can be tried: {day.isoformat()}", "--source", "person:Lena", "--apply")
-
-
-def known(shop, day):
-    shop("knowledge", "add", "--solution", ID, "--claim", f"Nobody books by mail. To be reviewed {day.isoformat()}", "--source", "person:Lena", "--apply")
-    in_the_past(shop)
+    shop("knowledge", "add", "--solution", ID, "--claim", f"The day to look: {day.isoformat()}", "--source", "person:Lena", "--apply")
 
 
 def expiring(shop, day):
@@ -74,7 +66,7 @@ def experiment(shop, day):
                                                         f"exp-book,Book first,bakery,Is less lost?,running,{(day - 9 * DAY).isoformat()},{day.isoformat()}\n")
 
 
-WAYS = [target, decision, answer, known, expiring, experiment]
+WAYS = [target, decision, answer, expiring, experiment]
 
 
 @pytest.mark.parametrize("enter", WAYS, ids=lambda way: way.__name__)
@@ -87,10 +79,16 @@ def test_a_day_that_has_come_is_said_by_next_and_by_check(shop, enter, day):
         assert said.count(day.isoformat()) <= 3
 
 
+def test_a_day_in_the_words_of_a_reason_sets_nothing(shop):
+    shop("override", ID, "--implementation", "Paper book", "--why", f"it is free. Look again on {TODAY.isoformat()}", "--by", "Lena", "--apply")
+    in_the_past(shop)
+    assert "has come" not in shop("next") + shop("check")
+
+
 @pytest.mark.parametrize("enter", WAYS, ids=lambda way: way.__name__)
 def test_a_day_to_come_says_nothing_yet(shop, enter):
     enter(shop, TODAY + 9 * DAY)
-    assert "has come" not in shop("next") + shop("check") and "looked at again" not in shop("next")
+    assert "has come" not in shop("next") + shop("check")
 
 
 def test_each_command_answers_the_day(shop):
@@ -113,16 +111,6 @@ def test_one_solution_is_told_only_of_its_own_days(shop):
     shop("new", "solution", "sell-flowers", "Sell flowers", "--apply")
     target(shop, TODAY - DAY)
     assert "has come" in shop("next", ID) and "has come" not in shop("next", "sell-flowers")
-
-
-@pytest.mark.parametrize("said, day", [
-    ("Look again Monday 25 January 2027: keep it", "2027-01-25"), ("look again on 2027-01-25", "2027-01-25"), ("Review January 25, 2027", "2027-01-25"), ("we look on 1 March 2027", "2027-03-01"),
-    ("revisit this on the 3rd of May 2027", "2027-05-03"), ("Opened on 2027-01-25", None), ("Look again in spring", None), ("Look again on 2027-13-45", None),
-    ("Look at the list. It began on 2027-01-25", None),
-    ("Don't look again on 25 January 2027", None), ("Look again on 12.4.2027", None), ("Look again on 25.1.2027", "2027-01-25"), ("If it rains, we look on another day, not on 1 March 2027", None)])
-def test_a_day_to_look_again_is_read_from_words_and_no_other_date_is(said, day):
-    found = look_again.day_to_look(said)
-    assert (found.isoformat() if found else None) == day
 
 
 def test_at_a_terminal_the_day_is_shown_once_before_the_first_question(shop):
@@ -149,21 +137,22 @@ def test_the_day_to_look_is_said_first_also_when_nothing_was_noted(shop):
     assert said.count("has come") == 1 and "nothing is noted yet" in said and "Look on" not in said and "Nothing more to write" not in said, said
     shop("knowledge", "add", "--solution", ID, "--claim", f"How often it can be tried: {(TODAY + DAY).isoformat()}", "--source", "person: me", "--apply")
     said = shop("next")
-    assert "has come" not in said and f"Look on {(TODAY + DAY).isoformat()}" in said and "in turn" not in said, said
+    assert "has come" not in said and f"Look on {(TODAY + DAY).isoformat()}" in said, said
 
 
-def test_the_offered_command_keeps_a_new_reason_and_the_next_day_and_ends_the_reminder(shop):
+def test_the_offered_command_keeps_a_new_reason_and_the_next_day_and_answers_the_old_one(shop):
     decision(shop, TODAY - DAY)
-    assert "has come" in shop("next")
-    keeps = next(line.strip() for line in shop("next").splitlines() if "WHY IT STAYS" in line)
-    said = shop(*shlex.split(keeps.replace("WHY IT STAYS", "nobody lost one").replace("THE NEXT DAY", in_words(TODAY + 9 * DAY)).replace("--by NAME", "--by Lena"))[1:])
-    assert "stays on paper-book" in said and "reminds you on" in said and "nothing to change" not in said
+    said = shop("next")
+    assert "has come" in said and said.index("esoi attest") < said.index("WHY IT STAYS")      # nothing is noted, so how it went comes first
+    keeps = next(line.strip() for line in said.splitlines() if "WHY IT STAYS" in line)
+    said = shop(*shlex.split(keeps.replace("WHY IT STAYS", "nobody lost one").replace("YYYY-MM-DD", (TODAY + 9 * DAY).isoformat()).replace("--by NAME", "--by Lena"))[1:])
+    assert "stays on paper-book" in said and "set an alarm on your phone" in said and "nothing to change" not in said
     assert "nobody lost one" in (shop.root / "esoi" / "solutions.csv").read_text(encoding="utf-8") and "has come" not in shop("next") + shop("check")
-    assert "nothing to change" in shop("override", ID, "--implementation", "paper-book", "--why", f"nobody lost one. Look again on {in_words(TODAY + 9 * DAY)}", "--by", "Lena", "--apply")
 
 
-@pytest.mark.parametrize("why, says", [("free. Look again on 12.4.2990", ["1 On 12 April 2990", "2 On 4 December 2990"]), ("free. Look again on 2 January 2020", ["has come already, so nothing reminds you"]),
-                                       ("free until 2 May 2990", ["No day to look again is set", "1 On 2 May 2990"]), ("free. Look again in spring", ["No day to look again is set"])])
-def test_a_day_that_will_not_remind_is_said_when_it_is_written(shop, why, says):
-    said = shop("override", ID, "--implementation", "paper-book", "--why", why, "--by", "Lena", "--apply")
-    assert all(one in said for one in says) and "reminds you on" not in said, said
+def test_deciding_closes_the_day_that_was_set_before(shop):
+    answer(shop, TODAY + DAY)
+    said = shop("override", ID, "--implementation", "Paper book", "--why", "it is free", "--by", "Lena", "--apply")
+    assert f"The day that was set before, {(TODAY + DAY).isoformat()}, is closed" in said and look_again.passed(config_module.load(shop.root), on=TODAY + 5 * DAY) == []
+    assert "take a day as YYYY-MM-DD" not in said and "--look YYYY-MM-DD" in said
+    shop("override", ID, "--implementation", "Paper book", "--why", "it is free", "--look", "in spring", "--by", "Lena", "--apply", code=2)

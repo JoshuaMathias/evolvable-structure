@@ -194,7 +194,7 @@ def test_a_fix_fits_its_finding():
 
 
 def test_the_next_line_of_a_metric_knows_the_ways_that_are_there(bread):  # noqa: F811
-    said = bread("new", "metric", "find-buyers", "Share of people asked who buy", "--apply")[1]
+    said = bread("new", "metric", "find-buyers", "Share of people asked who buy", "--higher-is-better", "--apply")[1]
     assert "try the 2 ways" in said and "add the alternatives" not in said
 
 
@@ -206,7 +206,7 @@ def test_all_lists_the_next_milestone_and_no_question_comes_too_late(bread):  # 
 
 
 def test_no_question_before_a_try_once_one_is_noted_and_chosen(bread):  # noqa: F811
-    bread("new", "metric", "find-buyers", "Share of people asked who buy", "--apply")
+    bread("new", "metric", "find-buyers", "Share of people asked who buy", "--higher-is-better", "--apply")
     assert "Before you try it" in bread("next", "find-buyers")[1]
     bread("attest", "find-buyers", "Tuesday market", "--result", "pass", "--reason", "x")
     assert "Before the next try" in bread("next", "find-buyers")[1]

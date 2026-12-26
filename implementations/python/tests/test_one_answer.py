@@ -11,7 +11,8 @@ SIGN, TODAY = "Whether I have the written list", datetime.date.today()
 
 @pytest.fixture
 def nurse(bread):  # noqa: F811
-    answered(measured(bread, SIGN), often="2999-01-01")
+    answered(measured(bread, SIGN), often="once")
+    answer(bread, "look", "2999-01-01")
     return bread
 
 
@@ -34,7 +35,7 @@ def test_one_yes_points_to_a_way_and_the_person_chooses(nurse, other):
 
 def test_when_the_day_has_come_it_helps_to_decide(nurse):
     note(nurse, "Tuesday market", "pass", "--nothing-crossed")
-    answer(nurse, "often", TODAY.isoformat())
+    answer(nurse, "look", TODAY.isoformat())
     said = nurse("next")[1]
     assert "has come" in said and "own sign decides" in said and "--implementation tuesday-market" in said
 
@@ -54,7 +55,7 @@ def test_no_yes_or_two_point_nowhere(nurse):
 
 
 def test_a_thing_that_is_tried_again_is_compared_by_its_tries(nurse):
-    answer(nurse, "often", "again and again, look on 5 February 2999")
+    answer(nurse, "often", "again and again")
     said = nurse("next")[1]
     assert "in turn" in said and "own sign" not in said
 
@@ -65,7 +66,7 @@ def test_the_page_says_the_same():
 
 
 def test_only_once_has_one_account_everywhere(nurse):
-    answer(nurse, "often", "only once")
+    answer(nurse, "often", "once")
     before = nurse("next")[1]
     assert "or with all at once" in before and "won't work" not in before and "in turn" not in before
     noted = note(nurse, "Tuesday market", "pass", "--nothing-crossed")

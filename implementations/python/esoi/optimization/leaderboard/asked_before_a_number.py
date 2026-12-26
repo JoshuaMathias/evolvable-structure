@@ -38,7 +38,7 @@ def in_a_line(question: str, command: str, choices: Sequence[Mapping[str, str]] 
     return question + "".join(f" {n} {one['label']}: `{one['command']}`." for n, one in enumerate(choices, 1)) + f"{'' if any(one['command'] == command for one in choices) else f"{' Or in other words:' if choices else ''} `{command}`"}"
 
 
-BEGINS = {"who": "who decides", "never": "must not happen", "often": "how often", "alike": "same conditions", "harm": "it happened with", "separate": "separate events with"}      # how an answer says which question it is for
+BEGINS = {"who": "who decides", "never": "must not happen", "often": "how often", "look": "the day to look", "alike": "same conditions", "harm": "it happened with", "separate": "separate events with"}      # how an answer says which question it is for
 
 
 def answer_command(solution_id: str, key: str = "", way: str = "") -> str:
@@ -47,15 +47,15 @@ def answer_command(solution_id: str, key: str = "", way: str = "") -> str:
     return f"esoi answer {solution_id} {quoted(about_what + 'YOUR ANSWER')} --apply"
 
 
-def choices(solution_id: str, key: str, said: str, way: str = "") -> Tuple[Mapping[str, str], ...]:
-    """What an answer that wasn't read can mean, each with the command that says it and keeps their words."""
+def choices(solution_id: str, key: str, way: str = "", kept: bool = True) -> Tuple[Mapping[str, str], ...]:
+    """What can be answered to a question that has a list, each with the command that says it. ``kept``: words were given before, and stay beside it."""
     about_what = f"{BEGINS[key]}{f' {way}' if way else ''}"
-    return tuple({"label": one.label, "command": f"esoi answer {solution_id} {quoted(about_what)} --meaning {quoted(one.meaning)} --apply"} for one in closed_answers.choices(key, closed_answers.words_of(said)))
+    return tuple({"label": one.label, "command": f"esoi answer {solution_id} " + (f"{quoted(about_what)} --meaning {quoted(one.meaning)}" if kept else quoted(f"{about_what}: {one.meaning}")) + " --apply"} for one in closed_answers.choices(key))
 
 
 def not_read(said: str) -> str:
     """How the question begins once an answer was kept and not read."""
-    return f"You said: “{closed_answers.words_of(said)}”. ESOI can't tell for sure what that means. "
+    return f"You said: “{closed_answers.words_of(said)}”. That is kept, and ESOI reads no sentences. "
 
 
 def note_again(solution_id: str, one: Try, *more: str) -> str:
@@ -112,7 +112,7 @@ def harm(config: Any, solution_id: str, held: Held, never: str) -> Tuple[Optiona
             return Open(f"You said that this happened with {impl}: {never}. With which result? Say that one again with what happened. This is the first that doesn't say:", note_again(solution_id, first, '--crossed "WHAT HAPPENED"'), "Must not happen"), ""
         command = answer_command(solution_id, "harm", impl)
         if answer and not meaning:
-            return Open(f"{not_read(answer)}{question}", command, "Must not happen", claim, choices(solution_id, "harm", answer, impl)), ""
+            return Open(f"{not_read(answer)}{question}", command, "Must not happen", claim, choices(solution_id, "harm", impl)), ""
         return Open(question + " Answer yes, no or don't know.", command, "Must not happen", claim), ""
     return None, f"nobody can say whether this happened with {' and '.join(unknown)}: {never}" if unknown else ""
 
@@ -130,7 +130,7 @@ def separate(config: Any, solution_id: str, held: Held) -> Tuple[Optional[Open],
                 many = 1 + sum(1 for _, other in same_notes(found) if (other.date, other.said, other.reason, other.condition) == (one.date, one.said, one.reason, one.condition))
                 words = f" “{one.reason}”" if one.reason else ""
                 return Open((not_read(answer) if answer else "") + f"{many} notes of {impl} say the same: {one.said}{words} on {one.date}. Was each a separate event, such as another day, person or batch? Answer yes, or no if it is one event noted {many} times.",
-                            answer_command(solution_id, "separate", impl), "Separate events", f"Whether each of the first {len(found)} results of {impl} was a separate event", choices(solution_id, "separate", answer, impl) if answer else ()), held
+                            answer_command(solution_id, "separate", impl), "Separate events", f"Whether each of the first {len(found)} results of {impl} was a separate event", choices(solution_id, "separate", impl) if answer else ()), held
             repeats[n] = meaning != "yes"      # what nobody can say counts as one event
         kept[impl] = [one for n, one in enumerate(found) if not repeats.get(n)]
     return None, kept
@@ -145,7 +145,7 @@ def alike(config: Any, solution_id: str, held: Held) -> Tuple[Optional[Open], st
     meaning = closed_answers.read("alike", answer).meaning if answer else "unknown" if said else ""
     if not meaning:
         return Open(f"{not_read(answer) if said else ''}Were {' and '.join(held)} tried under the same conditions: the same kind of people, places and days? Answer yes, no or don't know.", answer_command(solution_id, "alike"), "Same conditions",
-                    "Whether the ways were tried under the same conditions", choices(solution_id, "alike", answer) if said else ()), ""
+                    "Whether the ways were tried under the same conditions", choices(solution_id, "alike") if said else ()), ""
     words = f" ({closed_answers.words_of(answer)})" if answer else ""
     return None, {"yes": "", "unknown": f"nobody can say whether the ways were tried under the same conditions{words}", "no": f"the ways were not tried under the same conditions{words}"}[meaning]
 

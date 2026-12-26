@@ -1,0 +1,227 @@
+"""What people met who tried ESOI for a task of their own, tried again as they did it. Each test is the `recheck` of the finding it is named after (`evaluation/components/would_they_use_it/rounds/`)."""
+import datetime
+import shlex
+from pathlib import Path
+
+import pytest
+
+from esoi import __main__ as cli
+from esoi.optimization.leaderboard import noted_by_hand
+from esoi.structure.intent_registry import config as config_module
+from esoi.structure.intent_registry.tables import read_csv
+from esoi.understanding.solution_consideration import knowledge, look_again
+
+TODAY = datetime.date.today()
+
+
+@pytest.fixture
+def esoi(tmp_path, monkeypatch, capsys):
+    monkeypatch.chdir(tmp_path)
+
+    def run(line, code=0):
+        capsys.readouterr()
+        assert cli.main(shlex.split(line)) == code, capsys.readouterr()
+        said = capsys.readouterr()
+        return said.out + said.err
+    run.first = run("init")
+    run.root = tmp_path
+    return run
+
+
+def comes(esoi, day, then):
+    """What was set for ``day`` was set for ``then``."""
+    path = esoi.root / "esoi" / "knowledge.csv"
+    path.write_text(path.read_text(encoding="utf-8").replace(day, then).replace(f",{TODAY},", ",2026-01-01,"), encoding="utf-8")
+
+
+def day_to_look(esoi, solution):
+    return str(noted_by_hand.day_to_look(config_module.load(esoi.root), solution) or "")
+
+
+@pytest.fixture
+def light(esoi):
+    """Joon's: one decision about the lighting of two levels, done once, with one day."""
+    esoi('intent add "Release the game" --vision "The game is out by the end of April" --owner Joon --by person --apply')
+    esoi('new solution light "Make levels 5 and 6 look right without spending 15 days" --apply')
+    for way in ("Put the old lighting back", "Fix the new lighting"):
+        esoi(f'new implementation light "{way}" --apply')
+    return esoi
+
+
+@pytest.fixture
+def style(esoi):
+    """Samira's: three styles for her hair, a time and whether it holds."""
+    esoi('intent add wedding --vision "My hair holds the whole day" --apply')
+    esoi('new solution pick-a-style "Pick a style" --apply')
+    for way in ("Braid", "Paper fold updo"):
+        esoi(f'new implementation pick-a-style "{way}" --apply')
+    return esoi
+
+
+@pytest.fixture
+def sell(esoi):
+    """Tove's: cakes to sell beside a job, and what an hour brings."""
+    esoi('intent add cakes --vision "My cakes pay for a holiday" --apply')
+    esoi('new solution earn-per-hour "Sell where an hour brings most" --apply')
+    for way in ("Market stall", "Orders for parties"):
+        esoi(f'new implementation earn-per-hour "{way}" --apply')
+    return esoi
+
+
+def test_dana_a_a_name_that_begins_with_new_breaks_nothing(esoi):
+    esoi('intent add new-companies-stay --vision "New companies stay" --apply')
+    esoi('new solution new-companies-call "Call them" --apply')
+    assert "edit" not in esoi("check") and "New companies stay" in (esoi.root / "esoi" / "README.md").read_text(encoding="utf-8")
+
+
+def test_dana_c_a_day_is_never_replaced_without_a_word(light):
+    light('answer light "how often: every week" --look 2990-02-05 --apply')
+    assert day_to_look(light, "light") == "2990-02-05"
+    light('answer light "how often: every month" --apply')
+    light('answer light "how often: once with each new company until 22 January 2990. Look again on 1 March 2990" --apply')
+    assert day_to_look(light, "light") == "2990-02-05" and noted_by_hand.answers(config_module.load(light.root), "light")["often"] == "every month"
+    assert "in place of “2990-02-05”" in light("answer light --look 2990-03-01 --apply")
+    assert "in place of 2990-03-01" in light("override light --implementation 'Fix the new lighting' --why cheaper --look 2990-04-01 --by Joon --apply")
+
+
+def test_ifeoma_a_nothing_promises_a_reminder_and_the_day_comes_with_nothing_noted(light):
+    said = light("answer light 'how often: once' --look 2990-02-05 --apply")
+    assert "when you type `esoi next` on 5 February 2990 or later" in said and "Nothing reaches you by itself" in said and "remind" not in said
+    comes(light, "2990-02-05", str(TODAY))
+    assert light("next").startswith(f"{TODAY}, the day set to look again, has come") and "has come" in light("check")
+    package = Path(cli.__file__).parent      # nor does a page or the program say so anywhere
+    assert not [p for p in (*package.rglob("*.py"), *(package.parents[2] / "docs" / "how-to").glob("*.md")) if "reminds you on" in p.read_text(encoding="utf-8") or "To be reminded" in p.read_text(encoding="utf-8")]
+
+
+def test_joon_a_once_decided_with_a_day_the_first_thing_said_is_to_go_and_do_it(light):
+    light("override light --implementation 'Put the old lighting back' --why cheaper --look 2990-02-05 --by Joon --apply")
+    said = light("next")
+    assert said.startswith("Nothing until 2990-02-05: go and do it") and "What gets in the way" not in said
+    assert "gets in the way" in light("next --all") or "problem" in light("next --all")
+
+
+def test_joon_b_the_files_are_named_before_they_are_made(esoi):
+    said = esoi.first
+    esoi('intent add game --vision "It is out" --apply')
+    esoi('new solution light "Make it look right" --apply')
+    esoi('answer light "how often: once" --apply')
+    for path in (esoi.root / "esoi").iterdir():
+        assert path.name in ("README.md", "COMPONENTS.md", "SPECS.md", "intent.csv") or path.stem in said, path.name
+
+
+def test_joon_c_on_the_day_the_first_command_notes_how_it_went(light):
+    light("answer light --look 2990-02-05 --apply")
+    comes(light, "2990-02-05", str(TODAY))
+    first = next(line.strip() for line in light("next").splitlines() if line.startswith("  esoi "))
+    assert first.startswith("esoi attest light ")
+    assert "Noted put-the-old-lighting-back" in light(first[5:].replace(" NAME", " put-the-old-lighting-back") + " --higher-is-better")
+
+
+def test_joon_d_deciding_closes_the_earlier_day(light):
+    light("answer light 'how often: once' --look 2990-01-10 --apply")
+    assert "2990-01-10" in light("override light --implementation 'Put the old lighting back' --why cheaper --by Joon --apply")
+    assert day_to_look(light, "light") == "" and not look_again.passed(config_module.load(light.root), on=datetime.date(2990, 1, 11))
+
+
+def test_joon_e_no_metric_is_named_where_none_chose(light):
+    light("override light --implementation 'Put the old lighting back' --why cheaper --by Joon --apply")
+    kept = [row["claim"] for row in read_csv(light.root / "esoi" / "knowledge.csv") if row["kind"] == "override"]
+    assert len(kept) == 1 and "selected put-the-old-lighting-back: cheaper" in kept[0] and "metric" not in kept[0] + light("knowledge list")
+    light("override light --implementation 'Fix the new lighting' --why nicer --by Joon --apply")
+    assert "selected fix-the-new-lighting over put-the-old-lighting-back: nicer" in light("knowledge list")
+    old = knowledge.event_of({"kind": "override", "claim": "owner override on light: selected a over the metric choice: near @ 2026-01-01"})
+    from esoi.optimization.leaderboard.selected_implementation import held_overrides
+    assert old[0] == "override" and held_overrides([{"kind": "override", "claim": "owner override on light: selected a over the metric choice: near @ 2026-01-01"}])["light"]["why"] == "near"
+
+
+def test_samira_c_a_line_in_words_is_never_compared_in_silence(style):
+    style('new metric pick-a-style "Minutes it takes" --lower-is-better --apply')
+    style('answer pick-a-style "must not happen: more than 45 minutes on the day" --apply')
+    style("attest pick-a-style Braid --result 40 --nothing-crossed")
+    said = style("attest pick-a-style 'Paper fold updo' --result 58 --nothing-crossed")
+    assert "Not compared with these numbers: “more than 45 minutes on the day”" in said and "limit=NUMBER" in said and "limit=45" not in said
+
+
+def test_samira_d_two_signs_ask_which_one_decides_and_the_comparison_names_what_it_ranks_by(style):
+    said = style('new metric pick-a-style "Minutes it takes, and does it hold until evening" --lower-is-better --apply')
+    assert "One sign ranks the ways" in said and "which one decides" in said
+    style("attest pick-a-style Braid --result 40 --reason 'held all day'")
+    style("attest pick-a-style 'Paper fold updo' --result 30 --reason 'fell apart at noon'")
+    said = style("select --promote pick-a-style")
+    assert "Ranked by the number noted with each result and nothing else" in said and "fell apart at noon" in said
+    style('specs set metric-pick-a-style purpose "Minutes it takes (lower is better)" --by person')      # the commands it offered
+    style('answer pick-a-style "must not happen: it falls apart before evening" --apply')
+    assert "one of the ways" not in style("attest pick-a-style 'Paper fold updo' --result 30 --reason 'fell apart at noon' --crossed 'fell apart'")
+    assert "paper-fold-updo crossed a line" in style("select --promote pick-a-style")
+
+
+def test_samira_e_a_day_without_a_year_is_kept_and_the_form_is_shown(style):
+    said = style('answer pick-a-style "how often: I look on Sunday 10 January" --apply')
+    assert "Your words are kept" in said and "--look YYYY-MM-DD" in said and day_to_look(style, "pick-a-style") == ""
+
+
+def test_tove_a_a_line_about_hours_is_never_offered_as_a_limit_on_money(sell):
+    sell('new metric earn-per-hour "Kroner for an hour of work" --higher-is-better --apply')
+    sell('answer earn-per-hour "must not happen: selling against the food rules, more than 10 hours a week, or trouble with my job" --by ai --apply')
+    for way, result in (("Market stall", 90), ("Orders for parties", 140)):
+        sell(f"attest earn-per-hour '{way}' --result {result} --nothing-crossed")
+    said = sell("select --promote earn-per-hour") + sell("next")
+    assert "limit=10" not in said and "at least 10" not in said and "more than 10 hours a week" in said and "[limit=NUMBER]" in said
+
+
+@pytest.mark.parametrize("by", ["", " --by ai", " --person Tove"])
+def test_tove_b_what_an_ai_writes_is_never_in_the_persons_own_words(sell, monkeypatch, by):
+    monkeypatch.setenv("AI_AGENT", "1")
+    sell(f'answer earn-per-hour "must not happen: trouble with my job" --apply{by}')
+    source, = (row["source"] for row in read_csv(sell.root / "esoi" / "knowledge.csv") if "trouble" in row["claim"])
+    assert "own words" not in source and source == "written down by an AI agent" + (" for Tove" if "Tove" in by else "")
+
+
+def test_tove_c_a_day_leaves_how_often_as_it_is(sell):
+    sell('answer earn-per-hour "how often: twice a week" --apply')
+    sell('answer earn-per-hour "how often: 2990-01-31" --apply')
+    assert noted_by_hand.answers(config_module.load(sell.root), "earn-per-hour")["often"] == "twice a week" and day_to_look(sell, "earn-per-hour") == "2990-01-31"
+
+
+def test_tove_d_a_cut_list_says_how_many_there_are(sell):
+    for n in range(9):
+        said = sell(f"attest earn-per-hour 'Market stall' --result {90 + n} --higher-is-better")
+    assert "9 results: the last 6: 93, 94, 95, 96, 97, 98" in said
+
+
+def test_results_noted_before_a_direction_was_asked_for_are_shown_and_ranked_once_it_is_said(sell):
+    sell('new metric earn-per-hour "Share of days that paid" --higher-is-better --apply')
+    for way, result in (("Market stall", "8/10"), ("Orders for parties", "3/10")):
+        sell(f"attest earn-per-hour '{way}' --result {result}")
+    sell('specs set metric-earn-per-hour purpose "Share of days that paid" --by person')      # as an earlier version wrote it
+    said = sell("select --promote earn-per-hour")
+    assert "which way is better isn't known yet" in said and "80%" in said and "is ahead" not in said
+    sell("new metric earn-per-hour --higher-is-better --apply")
+    assert "market-stall is ahead" in sell("select --promote earn-per-hour")
+
+
+def test_marek_3_whoever_adds_a_way_reads_that_a_treatment_is_not_tried_against_something(esoi):
+    esoi('intent add heart --vision "I am well" --apply')
+    assert noted_by_hand.NOT_AGAINST in esoi('new solution evening-tablets "I take every evening heart tablet" --apply')
+
+
+ON_A_PAGE = {      # what somebody looked for on a page and didn't find: where it stands now
+    "dana-e": ("how-to/choose-what-comes-first.md", ("If it is marked done, ask whether it worked", "When much was done and little changed", "go on to [the seven lines]")),
+    "ruben-a": ("how-to/choose-what-comes-first.md", ("they can have different answers", "**In which order?**", "**Which is worth most of your time?**")),
+    "ruben-b": ("how-to/choose-what-comes-first.md", ("how sure you are of that and the cheapest look that would tell", "| How sure, and the cheapest look |")),
+    "ruben-f": ("../README.md", ("ESOI doesn't check whether what you write down is true",)),
+    "ruben-g": ("how-to/choose-what-comes-first.md", ("This page hasn't been tested; with the longer guide it is drawn from, an AI did no better than without it. There are two questions",)),
+    "ifeoma-d": ("how-to/apply-by-hand.md", ("whether I get the licence is the licensing board's", "Pay nobody before you have in writing")),
+    "samira-b": ("how-to/apply-by-hand.md", ("one that isn't good enough yet but can be by the day stays",)),
+    "samira-f": ("how-to/apply-by-hand.md", ("Name a safe way to fall back on",)),
+    "tove-e": ("how-to/apply-by-hand.md", ("Set an alarm on your phone for the day you look: nothing else here reminds you",)),
+    "tove-f": ("how-to/apply-by-hand.md", ("an earlier sign that comes more often (who asks for the price, not who buys)",)),
+    "priya-d": ("how-to/choose-what-comes-first.md", ("who carries it", "ask whether it worked")),
+}
+
+
+@pytest.mark.parametrize("finding", ON_A_PAGE)
+def test_the_page_says_what_was_missing(finding):
+    name, passages = ON_A_PAGE[finding]
+    page = (Path(cli.__file__).parents[3] / "docs" / name).read_text(encoding="utf-8")
+    assert not [passage for passage in passages if passage not in page]

@@ -47,6 +47,7 @@ def rows(found: noted_standing.Comparison, title: Dict[str, str], reasons: bool)
             if reasons:
                 shown += [Piece("row", noted_standing.told(t)) for t in held[-noted_standing.SHOWN:] if t.reason or t.crossed or t.happened]
         out += table(shown)
+        out += [Piece("row", f"{one.ranked_by}.", indent=2)] if one.direction and len(one.held) > 1 else []
         if one.aside:
             out.append(Piece("row", f"{len(one.aside)} older, noted when something else was meant, not counted", indent=2))
     return out

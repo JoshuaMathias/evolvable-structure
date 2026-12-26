@@ -28,16 +28,15 @@ def test_so_many_tries_show_the_difference_eight_times_in_ten(one, other):
 def test_it_is_said_before_the_first_try_and_not_after_it(bread):  # noqa: F811
     measured(bread, "Share of people asked who buy")
     answered(bread, often="every day")
-    line = how_many_tries.before_you_start(True)
+    line = how_many_tries.before_you_start()
     assert line in bread("next")[1] and "look at an earlier sign, try a bigger change, or choose without comparing" in line
     note(bread, "Tuesday market", "pass")
     assert "Before you start" not in bread("next")[1]
 
 
 def test_amounts_and_things_done_once_get_what_fits_them(bread):  # noqa: F811
-    assert noted_standing.is_share("Share of people asked who buy") and not noted_standing.is_share("Orders lost each week")
-    measured(bread, "Orders lost each week (lower is better)")
+    measured(bread, "Orders lost each week", "--lower-is-better")
     answered(bread, often="every day")
-    assert how_many_tries.before_you_start(False) in bread("next")[1]
-    answered(bread, often="2999-01-01")
+    assert how_many_tries.before_you_start() in bread("next")[1]
+    answered(bread, often="once")
     assert "Before you start" not in bread("next")[1]

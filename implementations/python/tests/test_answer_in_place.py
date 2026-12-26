@@ -96,7 +96,7 @@ def test_ways_to_try_are_handed_over_in_the_same_table(project):
     run("new", "solution", "sell", "Sell bread", "--apply")
     for way in ("At the market", "At the door"):
         run("new", "implementation", "sell", way, "--apply")
-    run("new", "metric", "sell", "Share of people asked who buy", "--apply")
+    run("new", "metric", "sell", "Share of people asked who buy", "--higher-is-better", "--apply")
     for claim in ("Who it is for and who decides: me", "What must not happen: Bread is thrown away", "How often it can be tried: every day"):
         run("knowledge", "add", "--solution", "sell", "--claim", claim, "--source", "person: me", "--apply")
     said = words(at_a_terminal(project, "next", typed=("5", "2, it was near", "1"))[1])

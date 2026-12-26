@@ -262,11 +262,14 @@ def hold_beside(config: Config, found, solution: str, implementation: str, why: 
             f"  {'recorded' if apply else 'with --apply and --why TEXT it is recorded'} beside the other choice, and `esoi next {scope}` shows both"]
 
 
-def override_selection(config: Config, solution: str, implementation: str, why: str, by: str = "person", apply: bool = False, agreed_by: str = "") -> Tuple[List[str], Optional[str]]:
+def override_selection(config: Config, solution: str, implementation: str, why: str, by: str = "person", apply: bool = False, agreed_by: str = "", look: str = "") -> Tuple[List[str], Optional[str]]:
     if refused := not_a_person(by):
         return [], f"an override of the metric's choice is a person's: {refused}"
     if not implementation:
         return [], "say which one: --implementation NAME (or --lift, to end the choice that holds)"
+    from esoi.optimization.leaderboard import closed_answers
+    if look and closed_answers.one_day(look) is None:
+        return [], f"--look takes a day as YYYY-MM-DD, such as 2027-01-31, not {look!r}"
     found = rowedit.locate(config, solution)
     if found is None or found.kind != "solution":
         return [], f"{solution!r} is not a solution here"
@@ -294,10 +297,8 @@ def override_selection(config: Config, solution: str, implementation: str, why: 
     before = (found.row.get("selected") or "").strip()
     from esoi.optimization.leaderboard.selected_implementation import standing_override
     from esoi.optimization.keep_metric_record import understood
-    from esoi.optimization.leaderboard import noted_standing, way_in_use
-    from esoi.terminal_text import quoted
+    from esoi.optimization.leaderboard import noted_by_hand, noted_standing, way_in_use
     from esoi.structure.library_adoption import written_for_a_person
-    from esoi.understanding.solution_consideration import look_again
     known = noted_standing.crossed_since(config, loaded, solution, implementation)   # a harm noted since: choosing this way again answers it
     against = way_in_use.known_to(config, loaded, solution, implementation) if (now := way_in_use.way_in_use(config, loaded, solution)).open or now.proposed else ""      # and so it does what the results propose instead
     held_by = standing_override(config, solution, before.split(":", 1)[-1])
@@ -307,17 +308,19 @@ def override_selection(config: Config, solution: str, implementation: str, why: 
         return [f"{solution} stays on {implementation}: {named(by)} {'now agrees' if apply else 'would agree (add --apply to write)'} with {open_here['holds']['by']}"], None
     if before == implementation and settles:
         held_by = None   # settled for the way in use: written as a decision of its own
-    elif before == implementation and (not why.strip() or held_by and not known and not now.open and " ".join(why.split()) == " ".join(held_by["why"].split())):      # another reason, or another day to look, is a decision of its own
+    elif before == implementation and (not why.strip() or held_by and not known and not now.open and not look and " ".join(why.split()) == " ".join(held_by["why"].split())):      # another reason, or another day to look, is a decision of its own
         return [f"{solution} already selects {implementation}; nothing to change" + ("" if held_by else " (add --why TEXT and --apply to hold it against later results)")], None
     if apply and not why.strip():
         return [], "an override records why: pass --why TEXT"
     if held_by and not same_way(held_by["id"], implementation) and (whose := of_another_owner(config, scope, held_by, by, agreed_by)):
         return hold_beside(config, found, solution, implementation, why, by, apply, held_by, whose), None
     with_whom = f", agreed by {agreed_by.strip()}" if agreed_by.strip() else ""
-    look = understood.day_said_back(why, lambda day: f"esoi override {solution} --implementation {implementation} --why {quoted(look_again.with_day(why, day))} --by {quoted(by)}{f' --agreed-by {quoted(agreed_by)}' if agreed_by.strip() else ''} --apply")
     moved = f"selected {before or '(none)'} -> {implementation}" if before != implementation else f"stays on {implementation}"
+    open_day = noted_by_hand.day_to_look(config, solution)
+    told = [f"The day to look{f', in place of {open_day}' if open_day and str(open_day) != look else ''}: {told}"] if (told := understood.day_said_back(closed_answers.one_day(look))) else [*([f"The day that was set before, {open_day}, {'is closed' if apply else 'would be closed'}: this decision answers it"] if open_day else []),
+            f"To look at it again on a day: `esoi answer {solution} --look YYYY-MM-DD --apply`"]
     lines = [f"{'Wrote' if apply else 'Would override (add --apply and --why TEXT to write)'} {solution}: {moved}, chosen by {named(by)}{with_whom}",
-             *(f"  {line}" for line in look),
+             *(f"  {line}" for line in told),
              f"  It holds until a person lifts it (`esoi override {solution} --lift --why TEXT --apply`): later results only propose a switch, and show this reason"]
     if known:
         lines.append(f"  {noted_standing.KNOWING}{'; '.join(known)}")
@@ -327,14 +330,15 @@ def override_selection(config: Config, solution: str, implementation: str, why: 
         through = ", written down by an AI agent" if agent_variable() else ""
         rowedit.write_changes(config, found, {"selected": implementation, "selected_by": f"chosen {today()} by {named(by)}{with_whom}{through}: {why.strip()}" + (f"; {against}" if against else "") + (f"; {noted_standing.KNOWING}{'; '.join(known)}" if known else "")}, "person")
         scope = holder_intent(config, found) or solution
-        record(config, scope, f"owner override on {solution}: selected {implementation} over {before or 'the metric choice'}: {why.strip()}", by, "override", through)
+        record(config, scope, f"owner override on {solution}: selected {implementation}{f' over {before}' if before else ''}: {why.strip()}", by, "override", through)
+        understood.set_day(config, solution, look, by)
         lines.append(f"  Recorded why on {scope}" + (f", as the decision of {by}, written down by an AI agent" if through else ""))
         from esoi.optimization.leaderboard import selection_line
         from esoi.runtime.implementation_selection import selection_cascade
         selection_cascade.forget(config.root)   # so that the line below reads the selection just written
         if written_for_a_person.reads(config):
             title = next((i.get("name") or implementation for i in loaded.implementations if i.get("implementation_id") == f"{solution}:{implementation}"), implementation)
-            return [*written_for_a_person.chosen(solution, title, why, "; ".join(known)), *look], None
+            return [*written_for_a_person.chosen(solution, title, why, "; ".join(known)), *told], None
         lines.append("  " + selection_line.line(config, solution))   # the one answer every command now gives
         from esoi.optimization.leaderboard.selected_implementation import if_the_count_is_wrong, in_words, selected_implementation
         if before != implementation and (correct := if_the_count_is_wrong(loaded, solution)):

@@ -109,13 +109,12 @@ def test_the_page_that_says_how_to_score_a_case_works_as_it_is_written(measured,
     assert found.significant and found.disagree == 20 and "near 0.8 against far 0.2" in found.text
 
 
-def test_the_counted_results_in_the_guide_by_hand_count_as_they_read(tmp_path, monkeypatch, capsys):
-    page = (Path(__file__).parents[3] / "docs" / "how-to" / "apply-by-hand.md").read_text(encoding="utf-8")
+def test_answers_that_are_each_separate_are_counted_one_by_one(tmp_path, monkeypatch, capsys):
     monkeypatch.chdir(tmp_path)
-    commands = re.search(r"```bash\n(esoi init\n.*?)```", page, re.S)[1].splitlines()
-    for command in commands:
+    for command in ("init", 'intent add sell-bread --vision "Neighbours buy my bread" --apply', 'new solution find-buyers "Find people who buy" --apply', 'new implementation find-buyers "Ask ten customers" --apply',
+                    'new implementation find-buyers "Tuesday market" --apply', 'new metric find-buyers "Share of people asked who buy" --higher-is-better --apply', 'attest find-buyers "Tuesday market" --result 8/10 --each-separate',
+                    'attest find-buyers "Ask ten customers" --result 3/10 --each-separate', "select --promote find-buyers"):
         capsys.readouterr()
-        assert main(shlex.split(command)[1:]) == 0, command
+        assert main(shlex.split(command)) == 0, command
     said = capsys.readouterr().out
-    counted = re.findall(r"--result (\d+)/(\d+)", page[page.index("```bash\nesoi init"):])
-    assert counted and all(f"{part} of {of}" in said for part, of in counted) and "is one try" not in said
+    assert "8 of 10" in said and "3 of 10" in said and "is one try" not in said

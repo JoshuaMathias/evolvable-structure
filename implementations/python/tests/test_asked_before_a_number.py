@@ -30,7 +30,7 @@ def answer(project, said):
 
 @pytest.fixture
 def shop(bread):  # noqa: F811
-    assert bread("new", "metric", "find-buyers", "Share of loaves sold", "--apply")[0] == 0
+    assert bread("new", "metric", "find-buyers", "Share of loaves sold", "--higher-is-better", "--apply")[0] == 0
     for words in ("Who it is for: us", "How often can it be tried: every day"):
         assert bread("knowledge", "add", "--solution", "find-buyers", "--claim", words, "--source", "person: me", "--apply")[0] == 0
     return bread
@@ -58,7 +58,7 @@ def conditions(shop):
     tried(shop)
 
 
-@pytest.mark.parametrize("unknown,words,good", [(harm, "a child is burnt", "no"), (repeated, "separate event", "yes"), (conditions, "same conditions", "yes, no difference")])
+@pytest.mark.parametrize("unknown,words,good", [(harm, "a child is burnt", "no"), (repeated, "separate event", "yes"), (conditions, "same conditions", "yes")])
 def test_a_figure_waits_for_what_is_not_known_and_follows_once_it_is_answered(shop, unknown, words, good):
     unknown(shop)
     before = look(shop)

@@ -79,7 +79,6 @@ Edit the CSV, never this file. The rules are listed by `esoi rules`.
 | Metric Record Keeper | `metric-record` | tools | Finding the slice of the specification a piece of work serves, reading its metric before and after with bounded meters, and keeping the rows in a ledger. | keep-metric-record |
 | Metric Record Cases | `eval-keep-metric-record` | evaluation | Cases for the slice, milestone, meter reading, result, reconcile and iteration of a piece of work's metric record. | keep-metric-record |
 | Circumstance Slicing | `circumstances` | core | Reading the circumstances that slice a run's results by a condition on cases or runs, and the variant names (base@key=value) that arms carry. | leaderboard, implementation-selection |
-| Limits In Words | `limits-in-words` | core | A limit somebody wrote in words, found where it stands, and the command that has it checked as a number. | leaderboard, implementation-selection |
 | Specification Search | `spec_search` | core | The Specification search solution's interface and implementations. | spec-search |
 | Specification Search Cases | `eval-spec_search` | evaluation | Cases and scorer for Specification search. | spec-search |
 | Public Evidence Cases | `eval-public_evidence` | evaluation | Cases for grading evidence and for ranking candidates on one shared basis. | public-evidence |

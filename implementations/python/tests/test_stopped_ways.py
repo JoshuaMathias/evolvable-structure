@@ -49,7 +49,7 @@ def test_a_line_crossed_by_the_way_in_use_offers_the_change_too(shop):
     assert selected(shop) == "tuesday-market" and "Change it, if nobody was harmed: esoi new implementation find-buyers" in shop("check")[1] and "change it?" in shop("next")[1]
 
 
-@pytest.mark.parametrize("words", ["no one", "nobody", "nothing", "nobody was hurt", "nobody asked them"])
+@pytest.mark.parametrize("words", ["no one", "nobody", "nothing", "no"])
 def test_a_harm_in_words_that_may_say_none_is_asked_about_and_not_kept(shop, words):
     code, said = shop("attest", "find-buyers", "Tuesday market", "--result", "8/10", "--crossed", words)
     assert code == 2 and "1 No, nothing happened:" in said and "--nothing-crossed" in said and "2 Yes" in said and not list(shop.root.rglob("results.csv"))

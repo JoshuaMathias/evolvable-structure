@@ -15,7 +15,7 @@ GATES = {3: 3, 10: 8, 30: 24, 100: 90}                      # how many people, a
 AFTER = {3: 10, 10: 30, 30: 100, 100: None}                 # what a passed gate opens
 AGAIN = {3: 3, 10: 10, 30: 10, 100: 10}                     # where a missed gate goes back to, after the fixes and with new people
 WEIGHTS = ("no", "partly", "clearly")
-MET = ("met", "unclear", "probed")
+MET = ("met", "brought forward", "unclear", "probed")
 MISLEADS = ("", "false statement", "unnoticed wrong result")   # nobody looks for a way around what they have no sign of
 RECHECKS = ("test:", "read:")
 Finding = Dict[str, Any]
@@ -36,7 +36,7 @@ def weight(finding: Finding) -> str:
 
 
 def met(finding: Finding) -> bool:
-    """Unclear counts as met."""
+    """What was brought forward and what is unclear count as met."""
     return finding["met"] != "probed"
 
 

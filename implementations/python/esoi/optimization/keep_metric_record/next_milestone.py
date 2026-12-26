@@ -1262,7 +1262,7 @@ def run_cli(config, argument: str = "", as_json: bool = False, all_solutions: bo
             result["act"] = recovery
         elif review := review_act(config, subject.get("solution_id", "")):
             result["act"] = review
-        elif brief and not config.has_code and (tries := specify_acts.go_and_try_act(config, loaded, subject)):   # two ways and a sign: the empty fields wait for --all
+        elif brief and not config.has_code and (tries := specify_acts.nothing_until_act(config, loaded, [subject]) or specify_acts.go_and_try_act(config, loaded, subject)):   # two ways and a sign: the empty fields wait for --all
             result["act"] = tries
         elif brief and not config.has_code and found is None and (step := specify_acts.by_people_act(config, loaded, subject)):
             result["act"] = step

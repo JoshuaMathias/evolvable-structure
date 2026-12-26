@@ -7,6 +7,9 @@ from __future__ import annotations
 
 from typing import Any, Dict, List, Optional, Tuple
 
+from esoi.structure.intent_registry.who_writes import written_by
+from esoi.terminal_text import quoted
+
 ASKED = {"wait": "The others wait on it", "late": "It gets worse if late"}
 QUESTIONS = {"wait": "which one do most of the others wait on, and why", "late": "which one gets worse if it is late, and how"}
 NONE = ("none", "no", "nothing", "skip", "neither", "")
@@ -48,7 +51,7 @@ def question(several: List[Any], given: Dict[str, Tuple[str, str]]) -> Optional[
         return None
     names = ", ".join(f"{i.intent_id} ({i.row.get('name') or 'unnamed'})" for i in several)
     return {"asks": key, "question": f"There are several, and nothing says which comes first: {names}. Of these, {QUESTIONS[key]}? Put its id in place of ID. If there is none, write any id and answer none. To begin with one anyway: `esoi next ID`.",
-            "command": f'esoi knowledge add --intent ID --claim "{ASKED[key]}: YOUR ANSWER" --source "person: in their own words" --apply'}
+            "command": f'esoi knowledge add --intent ID --claim "{ASKED[key]}: YOUR ANSWER" --source {quoted(written_by())} --apply'}
 
 
 def first(several: List[Any], given: Dict[str, Tuple[str, str]]) -> Tuple[Optional[Any], str]:

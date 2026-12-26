@@ -171,7 +171,7 @@ def pick(choices: Sequence[Mapping[str, str]]) -> Callable[[str], Dict[str, str]
             return {ANSWER: closed_answers.with_meaning(words[words.index("--meaning") + 1], found.why), "": choices[found.numbers[0] - 1]["label"]}
         if command:
             return {COMMAND: command, "": choices[found.numbers[0] - 1]["label"], **({WHY: found.why} if found.why else {})}
-        return {} if re.search(r"\d", text) else {ANSWER: text}
+        return {} if re.fullmatch(r"[\d\s.,;&/+-]*", text) and not closed_answers.one_day(text) else {ANSWER: text}
     return read
 
 

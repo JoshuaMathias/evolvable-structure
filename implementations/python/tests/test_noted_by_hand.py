@@ -71,13 +71,13 @@ def known(project, sid="find-buyers", answer="yes"):
     return project
 
 
-def measured(project, words):
-    assert project("new", "metric", "find-buyers", words, "--apply")[0] == 0
+def measured(project, words, better="--higher-is-better"):
+    assert project("new", "metric", "find-buyers", words, *([better] if better else []), "--apply")[0] == 0
     return project
 
 
 def test_words_only_from_an_intent_to_a_choice(bread):
-    code, said = bread("new", "metric", "find-buyers", "Share of people asked who buy", "--apply")
+    code, said = bread("new", "metric", "find-buyers", "Share of people asked who buy", "--higher-is-better", "--apply")
     assert code == 0 and "No program measures" in said and not (bread.root / "evaluation").exists()
     assert bread("new", "implementation", "find-buyers", "A shop window", "--apply")[0] == 0   # after the metric too
     for name, result in (("Tuesday market", "8/10"), ("tuesday-market", "0.7"), ("Ask ten customers", "30%"), ("ask-ten-customers", "0.2")):
@@ -181,16 +181,8 @@ def test_noted_results_obey_the_gate_and_the_person_a_stage_asks_for(bread):
     assert "didn't pass every time" in bread("select", "--promote", "find-buyers")[1] and selected(bread) == ""
 
 
-@pytest.mark.parametrize("words, expected", [
-    ("RMS noise in microvolts, lower is better", ("lower", False)), ("Fewer calls per week is better", ("lower", False)), ("Dollars lost per acre", ("", True)),
-    ("Costs per visit", ("", True)), ("More hours of sleep are better", ("higher", False)), ("Dollars left per acre after costs", ("", True)), ("Weight lost in a month", ("", True)),
-    ("Lower is not better", ("", True)), ("Costs saved", ("", True)), ("Share of patients who fell", ("", True)), ("Share of people asked who buy", ("", False)), ("Hours slept", ("", False))])
-def test_the_direction_is_read_only_from_plain_words(words, expected):
-    assert noted_by_hand.direction_in_words(words) == expected
-
-
 def test_a_first_plain_number_asks_which_way_is_better_and_the_answer_is_kept(bread):
-    measured(bread, "Minutes in the queue")
+    measured(bread, "Minutes in the queue", "")
     code, said = bread("attest", "find-buyers", "Tuesday market", "--result", "45")
     assert code == 0 and "No result is noted yet" in said and "--higher-is-better" in said and "--lower-is-better" in said and not list(bread.root.rglob("results.csv"))
     assert "lower counts as better" in note(bread, "Tuesday market", "45", "--lower-is-better")
@@ -199,8 +191,8 @@ def test_a_first_plain_number_asks_which_way_is_better_and_the_answer_is_kept(br
 
 
 def test_a_metric_that_says_lower_is_better_needs_no_flag(bread):
-    note(measured(bread, "Dollars lost per acre, less is better"), "Tuesday market", "40")
-    assert "lower counts as better (in the metric's own words)" in note(bread, "Ask ten customers", "300") and "tuesday-market is ahead" in note(bread, "Ask ten customers", "250")
+    note(measured(bread, "Dollars lost per acre", "--lower-is-better"), "Tuesday market", "40")
+    assert "lower counts as better (as written with the metric)" in note(bread, "Ask ten customers", "300") and "tuesday-market is ahead" in note(bread, "Ask ten customers", "250")
 
 
 def test_a_persons_override_holds_until_a_person_lifts_it(bread):
@@ -302,7 +294,7 @@ def test_only_the_owner_or_a_stand_in_they_let_choose_overrides(bread):
 
 
 def test_a_bare_nought_or_one_of_a_count_is_a_number(bread):
-    measured(bread, "Days crashed afterwards")
+    measured(bread, "Days crashed afterwards", "")
     code, said = bread("attest", "find-buyers", "Tuesday market", "--result", "0")
     assert code == 0 and "No result is noted yet" in said and "--lower-is-better" in said
     for _ in range(4):
@@ -363,7 +355,7 @@ def test_a_share_and_a_plain_number_are_not_mixed(bread):
 def test_results_noted_under_other_words_are_set_aside_until_confirmed(bread):
     note(measured(bread, "Hours covered per euro"), "Tuesday market", "9/10", "--higher-is-better")
     bread("specs", "set", "metric-find-buyers", "purpose", "Share of members who vote yes", "--by", "person")
-    said = note(bread, "Ask ten customers", "26/30")
+    said = note(bread, "Ask ten customers", "26/30", "--higher-is-better")
     assert "Set aside: 1 result of tuesday-market from before, when the metric was “Hours covered per euro”" in said and "90%" not in said and "only ask-ten-customers" in said
     code, said = bread("attest", "find-buyers", "Tuesday market", "--reason", "the same count in other words")
     assert code == 0 and "90%" in said and "set aside" not in said
@@ -392,7 +384,7 @@ def test_numbers_are_read_and_shown_as_people_write_them(bread):
 
 def test_each_party_has_a_floor_that_only_acceptable_ways_pass(bread):
     measured(bread, "Share of nights Ana slept")
-    assert bread("specs", "add", "bread", "metric", "Share of evenings Ben played", "--solution", "find-buyers", "--apply")[0] == 0
+    assert bread("specs", "add", "bread", "metric", "Share of evenings Ben played (higher is better)", "--solution", "find-buyers", "--apply")[0] == 0
     ben = next(r["metric_id"] for r in read_csv(bread.root / "esoi" / "metrics.csv") if "Ben" in r["purpose"])
     for _ in range(4):
         note(bread, "Tuesday market", "9/10")
@@ -511,7 +503,7 @@ def test_words_an_ai_adds_are_recorded_as_the_ais(bread, monkeypatch):
     assert "purpose" in words("find-buyers")
     monkeypatch.setenv("AI_AGENT", "1")
     assert bread("new", "solution", "keep-buyers", "Keep people coming back", "--apply")[0] == 0
-    assert bread("new", "metric", "keep-buyers", "Share who come back", "--apply")[0] == 0
+    assert bread("new", "metric", "keep-buyers", "Share who come back", "--higher-is-better", "--apply")[0] == 0
     metric = next(r for r in read_csv(bread.root / "esoi" / "metrics.csv") if "come back" in " ".join(r.values()))
     assert "purpose" not in words("keep-buyers") and not metric.get("human_written_fields", "")
     assert bread("new", "solution", "thank-buyers", "Thank them", "--by", "person", "--apply")[0] == 0 and "purpose" in words("thank-buyers")
@@ -568,21 +560,15 @@ def test_next_never_presents_the_way_typed_first_as_advice(bread):
 
 def test_the_day_to_look_follows_how_often_it_can_be_tried(bread):
     import datetime
-    from esoi.optimization.leaderboard.how_often import rhythm
-    for said, expected in (("every day", ("every", 1)), ("twice a week", ("every", 3.5)), ("every 3 days", ("every", 3)), ("once every two weeks", ("every", 14)), ("Monthly", ("every", 30)), ("once a year", ("every", 365)),
-                           ("only once", ("once", 0)), ("2027-03-01", ("date", datetime.date(2027, 3, 1).toordinal())), ("when it rains", ("", 0))):
-        assert rhythm(said) == expected, said
     measured(bread, "Share of people asked who buy")
     answered(bread, often="every day")
     assert (datetime.date.today() + datetime.timedelta(days=8)).isoformat() in bread("next")[1]
-    answer(bread, "often", "once a year")
-    said = bread("next")[1]
-    assert "after one try of each" in said and str((datetime.date.today() + datetime.timedelta(days=8 * 365)).year) in said
+    answer(bread, "often", "when it rains")
+    assert "go and do it" in bread("next")[1]      # a sentence takes no answer of the list away
     answer(bread, "often", "2999-01-01")
     assert "Look on 2999-01-01, the day you chose" in bread("next")[1]
-    answer(bread, "often", "when it rains")
-    assert "You said: “when it rains”" in bread("next")[1] and "go and do it" not in bread("next")[1]
-    answer(bread, "often", "only once")
+    answer(bread, "look", "skip")
+    answer(bread, "often", "once")
     said = bread("next")[1]
     assert "Start with whichever you like, or with all at once" in said and "You decide by" in said and "won't work" not in said
 
@@ -634,16 +620,14 @@ def test_a_floor_passed_on_few_cases_is_not_shown_safe_yet(bread):
     assert "doesn't say of how many" in note(bread, "Tuesday market", "90%")
 
 
-def test_a_metric_that_names_a_unit_holds_plain_numbers_from_the_first_reading(bread):
-    measured(bread, "Temperature error in C, lower is better")
+def test_a_bare_number_under_a_metric_is_a_number_from_the_first_reading(bread):
+    measured(bread, "Temperature error in C", "--lower-is-better")
     assert "10%" not in note(bread, "Tuesday market", "0.1")
     assert "0.65 on average (2 results: 0.1, 1.2)" in note(bread, "Tuesday market", "1.2")
-    for words, counts in (("Noise in microvolts", True), ("Falls in a week", True), ("Share of readings in C", False), ("Good nights in a row", False), ("Share of people asked who buy", False)):
-        assert noted_by_hand.counts_in_words(words) is counts or words == "Good nights in a row"
 
 
 def test_a_limit_can_hold_for_every_single_reading(bread):
-    measured(bread, "Temperature error in millidegrees, lower is better")
+    measured(bread, "Temperature error in millidegrees", "--lower-is-better")
     for reading in ("100", "100", "100", "1200"):
         note(bread, "Tuesday market", reading)
         note(bread, "Ask ten customers", "400")
@@ -721,11 +705,11 @@ def test_check_names_hand_noted_lines_changed_or_removed_since_their_commit(brea
     assert any("ask-ten-customers: 6/10" in line and line.endswith("was removed") for line in json.loads(bread("check", "--json")[1])["notes_changed"])
 
 
-def test_a_bare_number_is_no_pass_or_fail_unless_the_metric_plainly_is(bread, monkeypatch):
+def test_a_bare_number_is_no_pass_or_fail_and_which_way_is_better_is_asked(bread, monkeypatch):
     """No list of words knows what a number means, so whatever a metric counts, which way is better is asked before the first one is kept."""
     monkeypatch.setenv("AI_AGENT", "test")
     for words in ("Open hours with nobody at the desk", "Rings before someone answers", "Tables free at noon", "Wobble"):
-        project = measured(bread, words)
+        project = measured(bread, words, "")
         metric = read_csv(bread.root / "esoi" / "metrics.csv")[-1]["metric_id"]
         for number in ("0", "1", "0.5", "8/10"):
             code, said = project("attest", "find-buyers", "Tuesday market", "--result", number, "--metric", metric)
@@ -736,12 +720,6 @@ def test_a_bare_number_is_no_pass_or_fail_unless_the_metric_plainly_is(bread, mo
         note(bread, "Tuesday market", "0", "--metric", metric, "--lower-is-better")
         said = note(bread, "Ask ten customers", "1", "--metric", metric)
     assert "tuesday-market is ahead" in said and "went well" not in said and "0 in 6 tries" in said and "lower counts as better" in said
-
-
-def test_a_metric_that_is_plainly_pass_or_fail_asks_nothing(bread):
-    assert "1 of 1 went well" in note(measured(bread, "Whether they bought"), "Tuesday market", "1")
-    for words, plainly in (("Share of people asked who buy", True), ("Passed the inspection", True), ("Share of shifts with nobody at the desk", False), ("Share of days lost", False), ("How often it rang", False)):
-        assert noted_by_hand.plainly_pass_or_fail(words) is plainly, words
 
 
 @pytest.mark.parametrize("what, then, now", [("bread", ("vision_statement", "Neighbours buy my bread"), "I sell my recipes"), ("find-buyers", ("purpose", "Find people who buy bread"), "Find a printer")])

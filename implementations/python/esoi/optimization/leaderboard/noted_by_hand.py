@@ -6,13 +6,14 @@ every result has, a noted row keeps (``COLUMNS``) the metric and the words it ha
 separate answers, the line that was crossed, what else happened while it was used, and where or when it was tried.
 
 Before a way is tried, three things are asked (``ASKED``, by ``esoi next``): who it is for and who decides, what must not happen to anyone, and how often it can be tried. The answers are
-knowledge items of the solution, each beginning with its question's words.
+knowledge items of the solution, each beginning with its question's words; the day to look is one too.
 
-This unit reads a result, the direction a metric's own words give, and the rows (``tries``). Which alternative is ahead, how sure that is and whether a
+This unit reads a result and the rows (``tries``). Which alternative is ahead, how sure that is and whether a
 person has to decide is ``esoi.optimization.leaderboard.noted_standing``. Reading the log joins the rows of an alternative into one (``fold``), so every reader
 of the log sees one result per alternative."""
 from __future__ import annotations
 
+import datetime
 import hashlib
 import json
 import math
@@ -105,21 +106,6 @@ class Unclear(ValueError):
         self.said, self.can_be = said, can_be
 
 
-UNIT_WORDS = [("min", "mins", "minute", "minutes"), ("h", "hr", "hrs", "hour", "hours"), ("s", "sec", "secs", "second", "seconds"), ("day", "days"), ("night", "nights"), ("week", "weeks"), ("month", "months"), ("km", "kilometer", "kilometers", "kilometre", "kilometres"), ("mile", "miles"),
-              ("m", "meter", "meters", "metre", "metres"), ("cm", "centimeter", "centimeters", "centimetre", "centimetres"), ("kg", "kilo", "kilos", "kilogram", "kilograms"), ("g", "gram", "grams"), ("l", "liter", "liters", "litre", "litres"), ("euro", "euros", "eur", "€"), ("dollar", "dollars", "usd", "$"), ("pound", "pounds", "gbp", "£"), ("times",)]
-
-
-def without_unit(said: str, words: Optional[str]) -> str:
-    """A number without the unit behind it ("34 min"), where the metric's words have that unit too, or where it was noted already (``words`` is None)."""
-    found = re.fullmatch(r"([-−]?[\d.,]+)\s*([a-z]+)", said)
-    unit = next((forms for forms in UNIT_WORDS if found and found[2] in forms), None)
-    if unit is None:
-        return said
-    if words is not None and not any(re.search(rf"(?<!\w){re.escape(form)}(?!\w)", words.lower()) for form in unit):
-        raise ValueError(f"“{said}” names a unit that the metric's words{f' (“{words}”)' if words else ''} don't name. If it is {found[1]} of what they count, write {found[1]}")
-    return found[1]
-
-
 def as_said(text: str) -> str:
     """A result as it is kept: ``8 out of 10`` is ``8/10``."""
     return re.sub(r"(?<=\d) (?:out )?of (?=\d)", "/", " ".join((text or "").strip().split()))
@@ -130,9 +116,9 @@ def of_value(value: float, unit: str = "") -> Result:
     return Result(value, NUMBER, unit=unit) if unit or not 0 <= value <= 1 else Result(value, "" if value in (0, 1) else SHARE)
 
 
-def read_result(text: str, mark: str = "", words: Optional[str] = None) -> Result:
+def read_result(text: str, mark: str = "") -> Result:
     """How it went: ``pass``, ``fail`` or ``in-between``, a share (``0.8``, ``80%``, ``8/10``) or the number the metric counts. ``ValueError`` says what is accepted, and ``Unclear`` that a number can be two, unless ``mark`` says which sign
-    stands before the decimals. ``words`` are the metric's, for a number with its unit behind it."""
+    stands before the decimals."""
     said = as_said(text).lower()
     if said in WORDS:
         return Result(WORDS[said], SHARE)
@@ -142,7 +128,7 @@ def read_result(text: str, mark: str = "", words: Optional[str] = None) -> Resul
         if len(parts) != 2 or None in parts or any(p[1] for p in parts) or parts[1][0] <= 0 or not 0 <= parts[0][0] <= parts[1][0]:
             raise refused
         return Result(parts[0][0] / parts[1][0], SHARE, parts[0][0], parts[1][0])
-    found = amount(without_unit(said.removesuffix("%"), words), mark)
+    found = amount(said.removesuffix("%"), mark)
     if found is None or (said.endswith("%") and found[1]):
         raise refused
     return Result(found[0] / 100, SHARE) if said.endswith("%") else of_value(*found)
@@ -161,53 +147,6 @@ def percent(value: float) -> str:
     return f"{figure(round(value * 100, 1))}%"
 
 
-# Which way counts as better, in the metric's own words
-
-SHARES = re.compile(r"\b(share|percent\w*|proportion|rate|fraction|whether|how often|how well)\b|%")
-COUNTS = re.compile(r"(?:the |total |average )*(?:(?:number|count|amount) of\b|how (?:many|much)\b|(?:days?|nights?|evenings?|weeks?|hours?|minutes?|times|errors?|mistakes?|falls|crashes|accidents?|"
-                    r"complaints?|incidents?|injuries|customers?|members?|patients?|people|guests?|sales|orders?|calls?|visits?|pages?|words|lessons?|jobs?|items?|steps|attempts|tries|"
-                    r"dollars?|euros?|pounds?)\b)")
-DOUBTFUL = re.compile(r"\b(costs?|los[ts]|loss(?:es)?|losing|fewer|less|errors?|mistakes?|complaints?|accidents?|injur\w+|harm\w*|hurt|fell|falls?|died|deaths?|fail\w*|"
-                      r"missed|late|delays?|refus\w+|waste\w*|quit|dropped|sick\w*|locked out|excluded|debts?|unpaid)\b")
-TURNED = re.compile(r"\b(not|no|nobody|none|without|avoid\w*|sav(?:ed|ing|ings)|prevent\w*|recover\w*|cover\w*|after|cut|reduc\w+|less|fewer|never|per cost|weight)\b")
-
-
-def direction_in_words(text: str) -> Tuple[str, bool]:
-    """``(which way is better, whether the words leave doubt)``: ``lower`` or ``higher`` when the metric's words end by saying it ("fewer is better"), else blank. The doubt is true when they
-    speak of better in any other way or name something that is usually bad, so that a person has to say it even for a share."""
-    said, found = " ".join((text or "").lower().split()), closed_answers.read("better", text).meaning
-    return found, not found and (re.search(r"\bbetter\b", said) is not None or DOUBTFUL.search(said) is not None)
-
-
-def may_be_turned(text: str) -> bool:
-    """Whether the words name something usually bad or hold a word that turns them round ("bookings where nobody comes"), so that a share of it may be how much went wrong."""
-    said = " ".join((text or "").lower().replace("’", "'").split())
-    return direction_in_words(said)[1] or TURNED.search(said) is not None or "n't" in said
-
-
-MEASURED = r"(?:milli|micro|nano|centi|deci|kilo|mega)?(?:degrees?|volts?|amperes?|amps?|watts?|met(?:er|re)s?|grams?|lit(?:er|re)s?|newtons?|pascals?|hertz|joules?|ohms?)"
-ALSO_IN = (r"(?:(?:milli|micro|nano)?seconds?|minutes?|hours?|days?|inch(?:es)?|feet|miles?|ounces?|tonnes?|tons?|gallons?|decibels?|celsius|fahrenheit|kelvin|euros?|dollars?|pounds?|cents?|"
-           r"°?[cfk]|[mckµu]?m|[mkµu]?g|[mc]?l|[mµun]?s|[mkµu]?v|ma|k?w|kwh|k?pa|k?hz|db|ppm|mmhg|min|h|usd|eur|gbp|[€$£¥])")
-UNITS = re.compile(rf"\b{MEASURED}\b|\bin (?:{MEASURED}|{ALSO_IN})(?![\w'-])|\((?:in )?(?:{MEASURED}|{ALSO_IN})\)")
-
-
-def counts_in_words(text: str) -> bool:
-    """Whether a metric's words say that it counts something ("Days crashed afterwards", "Number of calls") or name a unit ("Temperature error in C"), so that a bare 0, 0.1 or 1 is a
-    plain number and neither a share nor pass or fail."""
-    said = " ".join((text or "").lower().split())
-    return (COUNTS.match(said) is not None or UNITS.search(said) is not None) and SHARES.search(said) is None
-
-
-PASS_OR_FAIL = re.compile(r"^(?:the )?(?:average )?(?:share|percent\w*|proportion|fraction)\b|^whether\b|\b(?:pass(?:es|ed)?|pass or fail|yes or no|success rate)\b")
-
-
-def plainly_pass_or_fail(text: str) -> bool:
-    """Whether a metric's words say plainly that it is how much went well: a share, or whether something passed, of nothing that is usually bad and with no word that turns it round ("nobody",
-    "without"). Only then is a number read as one without asking: of any other metric nobody but a person knows whether a bigger number is better, or whether a bare 0 is a count or a failure."""
-    said = " ".join((text or "").lower().split())
-    return PASS_OR_FAIL.search(said) is not None and TURNED.search(said) is None and DOUBTFUL.search(said) is None
-
-
 def says_how_it_went(said: str) -> bool:
     """Whether a result was written as a word, ``pass`` or ``fail``, which says by itself which way is better."""
     return " ".join((said or "").lower().split()) in WORDS
@@ -216,7 +155,7 @@ def says_how_it_went(said: str) -> bool:
 def bare(said: str) -> bool:
     """Whether a result was written as a number and nothing more: neither a word, nor a percentage, nor so many of so many."""
     try:
-        return amount(without_unit(as_said(said).lower(), None)) is not None
+        return amount(as_said(said).lower()) is not None
     except Unclear:
         return True
 
@@ -266,16 +205,18 @@ def last_in_words(one: Try) -> str:
 
 def try_of(row: Row) -> Optional[Try]:
     """The try a noted row holds, or None for a line edited by hand that no longer holds one number (its two copies of the result disagree, or it holds none)."""
+    said = (row.get("said") or "").strip()
     try:
         value = float(row.get("passed") or "")
-        said = (row.get("said") or "").strip()
         result = read_result(said) if said else of_value(value)
     except Unclear as unclear:      # it was settled when it was noted, and the number beside it says which it is
         result = next((one for one in map(read_result, unclear.can_be) if math.isclose(one.value, value, rel_tol=1e-6)), None)
         if result is None:
             return None
     except ValueError:
-        return None
+        if not re.fullmatch(r"[-−]?[\d.,]+\s*[a-z]+", said.lower()) or not re.fullmatch(r"-?[\d.]+(?:e[-+]?\d+)?", row.get("passed") or ""):      # a number noted with its unit by an earlier version, "34 min"
+            return None
+        result, value = Result(float(row["passed"]), NUMBER), float(row["passed"])
     if not math.isfinite(value) or not math.isclose(result.value, value, rel_tol=1e-6, abs_tol=1e-9):
         return None
     return Try(row.get("impl", ""), row.get("date", ""), result, said or figure(value), (row.get("each_separate") or "") == "yes", (row.get("crossed") or "").strip(),
@@ -397,10 +338,10 @@ def tries(config: Any, solution_id: str) -> List[Try]:
 
 # What is asked before a way is tried
 
-ASKED = {"who": "Who it is for and who decides", "never": "What must not happen to anyone", "often": "How often it can be tried"}
+ASKED = {"who": "Who it is for and who decides", "never": "What must not happen to anyone", "often": "How often it can be tried", "look": "The day to look"}
 SKIPPED = ("", "skip", "skipped")
 #: The words that say which question a claim answers, in what stands before its first ":" or "?". Nobody has to repeat the question word for word.
-KNOWN_BY = {"who": r"\bwho\b.*\b(?:for|decides?)\b", "never": r"\b(?:must|may|should|shall) ?(?:not|never|n['’]?t)\b.*\bhappen|\bmustn['’]?t happen|\bnever happen", "often": r"\bhow (?:often|many times)\b",
+KNOWN_BY = {"who": r"\bwho\b.*\b(?:for|decides?)\b", "never": r"\b(?:must|may|should|shall) ?(?:not|never|n['’]?t)\b.*\bhappen|\bmustn['’]?t happen|\bnever happen", "often": r"\bhow (?:often|many times)\b", "look": r"^the day to look$",
             "separate": r"\bseparate events?\b", "alike": r"\bsame conditions?\b", "harm": r"\b(?:it|this|that) happen(?:ed)? with\b", "went": r"^how it went with .+ on \d{4}-\d\d-\d\d$", "left": r"^left open$", "done": r"^done$"}
 LEAD = re.compile(r"\s*([^:?]{3,160}?)\s*(?:\?+\s*:?|:)\s*(.*)", re.DOTALL)
 
@@ -426,21 +367,18 @@ def said_about(config: Any, solution_id: str, key: str) -> List[Tuple[str, str, 
 
 def answers(config: Any, solution_id: str) -> Dict[str, str]:
     """What was answered to each question of ``ASKED`` for a solution, by its key; blank for one that was skipped, and no key for one nobody has answered. Several things that must not happen
-    are all kept; of the others the newest answer holds."""
+    are all kept; of the others the newest answer holds, and of how often it can be tried the newest that is on the list."""
     found = {key: [said for _, said, _ in said_about(config, solution_id, key)] for key in ASKED}
-    return {key: "; ".join(dict.fromkeys(closed_answers.words_of(one) for one in said if one and closed_answers.read(key, one).meaning not in ("none", "unknown"))) if key == "never" else said[-1] for key, said in found.items() if said}
+    return {key: "; ".join(dict.fromkeys(closed_answers.words_of(one) for one in said if one and closed_answers.read(key, one).meaning not in ("none", "unknown"))) if key == "never" else next((one for one in reversed(said) if closed_answers.pace(one)), said[-1]) if key == "often" else said[-1] for key, said in found.items() if said}
 
 
-def unread(config: Any, solution_id: str) -> Tuple[str, str]:
-    """``(the key, the words)`` of an answer to ``ASKED`` that fits no form ESOI can take, so that its meaning is asked for; blanks when there is none."""
-    for key in ("never", "often"):
-        said = [one for _, one, _ in said_about(config, solution_id, key)]
-        for one in said if key == "never" else said[-1:]:
-            if one and not closed_answers.read(key, one).meaning:
-                return key, one
-    return "", ""
+def day_to_look(config: Any, solution_id: str) -> Optional[datetime.date]:
+    """The one day that is open for a solution, to look at it again; None when nobody set one."""
+    said = answers(config, solution_id)
+    return closed_answers.one_day(said["look"] if "look" in said else said.get("often", ""))      # before there was a question of its own, a day stood under how often
 
 
+NOT_AGAINST = "What treats you or keeps you safe isn't tried against something else: ask those who treat you."      # shown to everybody where ways are added, whatever the words say
 CHANGED = "WHAT YOU CHANGE SO THAT IT CAN'T HAPPEN AGAIN"
 
 
@@ -500,8 +438,8 @@ def changed_since_commit(config: Any) -> List[str]:
 # The words a result was noted under
 
 def plain(text: str) -> str:
-    """A metric's words without what changes nothing: case, spacing and the final full stop."""
-    return " ".join((text or "").lower().split()).rstrip(".")
+    """A metric's words without what changes nothing: case, spacing, the final full stop and which way is better."""
+    return closed_answers.without_better(" ".join((text or "").lower().split())).rstrip(".")
 
 
 def words_of(metric: Row) -> str:
@@ -516,7 +454,7 @@ def digest(words: str, what: str = "") -> str:
 
 def was_said(what: str, words: str) -> str:
     """What one of ``STOOD_FOR`` was, in words: ``the metric was “hours slept”``."""
-    return UNWRITTEN[what] if words == NOT_YET else f"{STOOD_FOR[what]} “{words}”"
+    return UNWRITTEN[what] if words == NOT_YET else f"{STOOD_FOR[what]} “{closed_answers.without_better(words)}”"
 
 
 def stands_for(loaded: Any, solution_id: str, metric: Row, visions: Dict[str, str]) -> Dict[str, str]:

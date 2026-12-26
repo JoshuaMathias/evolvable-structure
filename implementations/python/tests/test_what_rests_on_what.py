@@ -34,7 +34,7 @@ def test_every_field_of_the_template_says_what_rests_on_it():
 @pytest.fixture
 def noted(bread):  # noqa: F811
     """Both ways have a result, and another solution is used by one of them."""
-    assert bread("new", "metric", "find-buyers", "Share of loaves sold", "--apply")[0] == 0
+    assert bread("new", "metric", "find-buyers", "Share of loaves sold", "--higher-is-better", "--apply")[0] == 0
     assert bread("new", "solution", "opening-hours", "Say when the shop is open", "--apply")[0] == 0
     assert bread("specs", "set", "find-buyers:tuesday-market", "uses_solution_ids", "opening-hours", "--by", "person")[0] == 0
     for kind, columns in rests_on.FIELDS.items():
@@ -92,7 +92,7 @@ def test_everything_inside_an_intent_depends_on_it(noted):
 
 def test_the_pages_follow_every_command_that_writes(bread):  # noqa: F811
     page, record = bread.root / "esoi" / "README.md", bread.root / "esoi" / "SPECS.md"
-    assert bread("new", "metric", "find-buyers", "Share of loaves sold", "--apply")[0] == 0
+    assert bread("new", "metric", "find-buyers", "Share of loaves sold", "--higher-is-better", "--apply")[0] == 0
     assert bread("check", "--write-docs")[0] in (0, 1)
     assert bread("new", "solution", "warm-shop", "Keep the shop warm", "--apply")[0] == 0
     assert "warm-shop" in record.read_text() and "Keep the shop warm" in page.read_text()
