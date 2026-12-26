@@ -1,21 +1,20 @@
-"""An answer in somebody's own words: kept, and said back as it was understood, with how to say it otherwise.
+"""An answer about a solution: kept as it was said, and what is made of it said back, with how to say it otherwise.
 
-Some answers have something worked out from them: a day to look, once or often, what must not happen, whether two ways were tried alike. Whoever gave one can only trust it when they see what was made of
-it, so every command that keeps such an answer prints ``said_back``. An answer that fits no form ESOI can take for sure is kept as it is, nothing is worked out from it, and what it can mean is asked, each with its command. ``esoi answer SOLUTION "ANSWER" --apply`` answers the question that is open, or the one the words begin with ("how often: every week"),
-and an answer given again takes the place of the earlier one."""
+What is compared, reminded of or ruled out rests on exact answers only (``closed_answers``): one of a list, a day, yes or no. Whoever gave one sees what is made of it (``said_back``). Any other words are
+kept as they are, nothing is worked out from them, and the list is shown, each line with its command. ``esoi answer SOLUTION "ANSWER" --apply`` answers the question that is open, or the one the words begin with ("how often: every week"),
+and an answer given again takes the place of the earlier one, unless it is a sentence where one of a list stands already."""
 from __future__ import annotations
 
 import datetime
-import re
 from typing import Any, Callable, List, Mapping, Optional, Sequence, Tuple
 
-from esoi.optimization.leaderboard import asked_before_a_number, closed_answers, how_often, left_open, noted_by_hand, noted_standing
+from esoi.optimization.leaderboard import asked_before_a_number, closed_answers, left_open, noted_by_hand, noted_standing
+from esoi.structure.intent_registry.who_writes import written_by
 from esoi.terminal_text import failure, sentence
-from esoi.understanding.solution_consideration import knowledge, look_again
+from esoi.understanding.solution_consideration import knowledge
 
 UNDERSTOOD = "Understood: "
 TAKE_BACK = "To take this note back:"
-SAID_BY = "person: in their own words"
 
 
 MEANINGS = {("never", "none"): "nothing is named that must not happen", ("never", "unknown"): "nobody can name it yet, so stop when something goes wrong for anyone, and note it", ("never", "named"): "a way that causes this is stopped until somebody decides, whatever its number",
@@ -25,23 +24,31 @@ MEANINGS = {("never", "none"): "nothing is named that must not happen", ("never"
             ("separate", "no"): "it is one event, noted several times", ("separate", "unknown"): "nobody can say, so it counts as one event"}
 
 
+def pace_in_words(said: str) -> str:
+    """What is made of how often something can be tried, by the list; blank for other words."""
+    pace = closed_answers.pace(said)
+    return "" if not pace else "it is done one time" if pace == closed_answers.ONCE else f"it can be tried {pace}"
+
+
 def meaning(key: str, said: str) -> str:
     """What was worked out from an answer to the question ``key``; blank where nothing was."""
-    return how_often.understood(said) if key == "often" else MEANINGS.get((key, closed_answers.read(key, said).meaning), "") if key != "who" else ""
+    if key in ("often", "look"):
+        return pace_in_words(said) if closed_answers.pace(said) else day_said_back(closed_answers.one_day(said))
+    return MEANINGS.get((key, closed_answers.read(key, said).meaning), "")
 
 
 def said_back(solution_id: str, claim: str) -> List[str]:
-    """What was understood of a claim and the command that says it otherwise; or, where it wasn't read, what it can mean. Empty when nothing is worked out from such a claim."""
+    """What is made of an answer and the command that says it otherwise; or, for words where one of a list is needed, the list. Empty when nothing is made of such an answer."""
     key, lead, said = noted_by_hand.question_of(claim)
-    if not key:
-        return day_said_back(claim)
-    if key in ("who", "left", "done") or closed_answers.read(key, said).meaning == "skipped":
+    if key in ("", "who", "left", "done") or closed_answers.read(key, said).meaning in ("skipped", "unknown") and key != "never":
         return []
     way = lead.rpartition(" of ")[2].removesuffix(" was a separate event") if key in ("harm", "separate") else ""
     if found := meaning(key, said):
-        return [f"{UNDERSTOOD}{found}. If not, say it otherwise:", "  " + asked_before_a_number.answer_command(solution_id, key, way)]
-    return ["Your words are kept, and nothing is worked out from them, because ESOI can't tell for sure what they mean. Which is it?",
-            *numbered(asked_before_a_number.choices(solution_id, key, said, way)), *([f"{closed_answers.OR_ELSE[key]}:", "  " + asked_before_a_number.answer_command(solution_id, key, way)] if key in closed_answers.OR_ELSE else [])]
+        return [f"{UNDERSTOOD}{found}. If not, say it otherwise:", f"  esoi answer {solution_id} --look YYYY-MM-DD --apply" if closed_answers.one_day(said) else "  " + asked_before_a_number.answer_command(solution_id, key, way)]
+    if key == "look":
+        return ["Your words are kept, and no day is set: give it as YYYY-MM-DD:", f"  esoi answer {solution_id} --look YYYY-MM-DD --apply"]
+    return ["Your words are kept, and nothing is worked out from them. Which is it?", *numbered(asked_before_a_number.choices(solution_id, key, way)),
+            *(["For a day on which you look:", f"  esoi answer {solution_id} --look YYYY-MM-DD --apply"] if key == "often" else [])]
 
 
 def numbered(choices: Sequence[Mapping[str, str]]) -> List[str]:
@@ -49,25 +56,31 @@ def numbered(choices: Sequence[Mapping[str, str]]) -> List[str]:
     return [line for n, one in enumerate(choices, 1) for line in (f"{n} {one['label']}:", f"  {one['command']}")]
 
 
-def day_said_back(text: str, command: Optional[Callable[[str], str]] = None) -> List[str]:
-    """What day the words of a decision or of something known set to look again, and how to set one where they don't. ``command`` makes the command that says the same with other words for the day."""
-    today, day = datetime.date.today(), look_again.day_to_look(text)
-    if day and day > today:
-        return [f"{UNDERSTOOD}`esoi next` reminds you on {closed_answers.in_words(day)}. For another day, write “Look again on” and the day"]
+def day_said_back(day: Optional[datetime.date]) -> str:
+    """What a day to look does and doesn't do; blank for none."""
+    if day is None:
+        return ""
+    if day <= datetime.date.today():
+        return f"{closed_answers.in_words(day)} has come already"
+    return f"when you type `esoi next` on {closed_answers.in_words(day)} or later, it begins with this. Nothing reaches you by itself, so set an alarm on your phone"
+
+
+def set_day(config: Any, solution_id: str, day: str, by: str = "") -> None:
+    """The one day that is open for a solution, in place of an earlier one; with no ``day`` the earlier one is closed."""
     if day:
-        return [f"{closed_answers.in_words(day)} has come already, so nothing reminds you. For a day to come, end with “Look again on” and that day", *([f"  {command('DAY')}"] if command else [])]
-    offered = [one for one in closed_answers.dates_in(text) if one > today]
-    if not offered:
-        return ["No day to look again is set, because none was read. Write it as in “Look again on 5 February 2027”"] if re.search(r"\blook again\b", text, re.I) else []
-    out = ["No day to look again is set, because ESOI can't tell for sure which day is meant" + (", or whether one is" if not look_again.days_to_look(text) else "") + ". To be reminded, " + ("choose:" if command else "end with one of these:")]
-    return out + (numbered([{"label": f"On {closed_answers.in_words(one)}", "command": command(closed_answers.in_words(one))} for one in offered]) if command else [f"  Look again on {closed_answers.in_words(one)}" for one in offered])
+        keep(config, solution_id, f"{noted_by_hand.ASKED['look']}: {day}", by)
+        return
+    if noted_by_hand.day_to_look(config, solution_id):
+        keep(config, solution_id, f"{noted_by_hand.ASKED['look']}: skip", by)
 
 
-def metric_said_back(solution_id: str, words: str) -> List[str]:
-    """Which way counts as better, where the words of a metric say it or where it is a share, and how to say it otherwise."""
-    direction = noted_standing.direction_of(words, [noted_by_hand.Try("", "", noted_by_hand.read_result("8/10"), "8/10")])[0] if words else ""
+def metric_said_back(solution_id: str, words: str, intent_id: str = "INTENT") -> List[str]:
+    """Which way of a metric is better, and that one sign ranks the ways, with what to do where the words hold two."""
+    direction = closed_answers.better(words)
     other = {"lower": "higher", "higher": "lower"}.get(direction, "")
-    return [f"{UNDERSTOOD}{'less' if direction == 'lower' else 'more'} of it is better. If not, say it otherwise:", f"  esoi new metric {solution_id} --{other}-is-better --apply"] if direction else []
+    return [*([f"{UNDERSTOOD}{'less' if direction == 'lower' else 'more'} of it is better. If not, say it otherwise:", f"  esoi new metric {solution_id} --{other}-is-better --apply"] if direction else []),
+            "One sign ranks the ways, by the one result noted each time. If these words hold two, say which one decides:", f'  esoi specs set metric-{solution_id} purpose "THE ONE THAT DECIDES"',
+            "And keep the other as what must not happen, or as a metric of its own:", f'  esoi answer {solution_id} "must not happen: THE OTHER" --apply', f'  esoi specs add {intent_id} metric "THE OTHER" --solution {solution_id} --apply']
 
 
 def open_question(config: Any, solution_id: str) -> Tuple[str, str]:
@@ -98,12 +111,16 @@ def lead_for(config: Any, solution_id: str, key: str, given: str) -> str:
     return next((words for words in asked if not named or asked_before_a_number.about(words, named)), "")
 
 
-def keep(config: Any, solution_id: str, claim: str, source: str = SAID_BY, add_to: bool = False) -> Tuple[str, List[str]]:
-    """Keep an answer, and mark the earlier ones to the same question as replaced by it: ``(its id, the answers it replaced)``. With ``add_to`` they stay beside it."""
+def keep(config: Any, solution_id: str, claim: str, by: str = "", add_to: bool = False) -> Tuple[str, List[str]]:
+    """Keep an answer, and mark the earlier ones to the same question as replaced by it: ``(its id, the answers it replaced)``. With ``add_to`` they stay beside it, and so does
+    one of the list where the new answer is a sentence. ``by`` is who gives it, a name or ``ai``: the source says who wrote it down."""
     key, lead, said = noted_by_hand.question_of(claim)
+    if key == "often" and closed_answers.one_day(said):      # a day answers when they look, and leaves how often it can be tried as it is
+        key, lead, claim = "look", noted_by_hand.ASKED["look"], f"{noted_by_hand.ASKED['look']}: {said.strip()}"
+    add_to = add_to or key == "often" and not closed_answers.read(key, said).meaning and bool(closed_answers.pace(noted_by_hand.answers(config, solution_id).get("often", "")))
     before = [] if add_to else [row for row in knowledge.rows(config) if solution_id in knowledge.ids(row.get("solution_ids", "")) and (row.get("status") or "active") == "active" and row.get("claim") != knowledge.one_line(claim)
                                 and noted_by_hand.question_of(row.get("claim") or "")[0] == key and (key in (*noted_by_hand.ASKED, "alike") or noted_by_hand.question_of(row["claim"])[1] == lead)]
-    ident, _ = knowledge.add(config, {"claim": claim, "kind": "best guess", "source": source, "solution_ids": [solution_id]})
+    ident, _ = knowledge.add(config, {"claim": claim, "kind": "best guess", "source": written_by(by), "solution_ids": [solution_id]})
     knowledge.supersede(config, {row["knowledge_id"]: ident for row in before})
     if closed_answers.read(key, said).meaning != "skipped" if key else True:      # what was left out is no answer to show on a page
         knowledge.link(config, solution_id, ident)
@@ -111,11 +128,19 @@ def keep(config: Any, solution_id: str, claim: str, source: str = SAID_BY, add_t
     return ident, [noted_by_hand.question_of(row["claim"])[2] for row in before]
 
 
-def run_cli(config: Any, solution_id: str, text: str, apply: bool, say: Callable[[str], None] = print, fail: Optional[Callable[[str], None]] = None, means: str = "") -> int:
-    """``esoi answer SOLUTION "ANSWER" [--apply]``: 0 when it is kept or shown, 2 when no question is open for it. With ``means`` the words name a question, and the answer it has is kept with this meaning."""
+def run_cli(config: Any, solution_id: str, text: str, apply: bool, say: Callable[[str], None] = print, fail: Optional[Callable[[str], None]] = None, means: str = "", look: str = "", by: str = "") -> int:
+    """``esoi answer SOLUTION "ANSWER" [--apply]``: 0 when it is kept or shown, 2 when no question is open for it. With ``means`` the words name a question, and the answer it has is kept with this meaning.
+    ``look`` is the day to look, as YYYY-MM-DD, with an answer or by itself."""
     fail = fail or say
+    if look:
+        if closed_answers.one_day(look) is None:
+            fail(failure(f"Nothing was kept: --look takes a day as YYYY-MM-DD, such as 2027-01-31, not {look!r}"))
+            return 2
+        if (code := run_cli(config, solution_id, text, apply, say, fail, means, by=by) if text.strip() else 0):
+            return code
+        text, means = f"{noted_by_hand.ASKED['look']}: {look}", ""
     if means:
-        return keep_meaning(config, solution_id, text, means, apply, say, fail)
+        return keep_meaning(config, solution_id, text, means, apply, say, fail, by)
     key, given, said = noted_by_hand.question_of(text)
     question, lead = open_question(config, solution_id)
     if not text.strip():
@@ -126,12 +151,12 @@ def run_cli(config: Any, solution_id: str, text: str, apply: bool, say: Callable
         return 2
     lead, said = (lead_for(config, solution_id, key, given), said) if key else (lead, " ".join(text.split()))
     if key == "went" and apply:
-        return keep_how_it_went(config, solution_id, f"{lead}: {said}", say)
+        return keep_how_it_went(config, solution_id, f"{lead}: {said}", say, by)
     if not lead:
         fail(failure(f"No question like this is open for {solution_id}, so nothing was kept. What comes next:\n  esoi next {solution_id}"))
         return 2
     claim = f"{lead}: {said}"
-    replaced = keep(config, solution_id, claim)[1] if apply else []
+    replaced = keep(config, solution_id, claim, by)[1] if apply else []
     say(f"{'Kept' if apply else 'Would keep'}: {sentence(said)} ({lead[:1].lower()}{lead[1:]})" + (f", in place of “{'; '.join(replaced)}”" if replaced else ""))
     for line in said_back(solution_id, claim):
         say(line)
@@ -139,10 +164,10 @@ def run_cli(config: Any, solution_id: str, text: str, apply: bool, say: Callable
     return 0
 
 
-def keep_how_it_went(config: Any, owner: str, claim: str, say: Callable[[str], None]) -> int:
+def keep_how_it_went(config: Any, owner: str, claim: str, say: Callable[[str], None], by: str = "") -> int:
     """Words about how it went, kept, with what they can mean, or, where nobody knows, how to go on."""
     way, day, words = left_open.said_of(claim)
-    left_open.keep_words(config, owner, way, day, words)
+    left_open.keep_words(config, owner, way, day, words, by)
     if left_open.nobody_knows(words):
         say(f"Kept: nobody can say how it went on {day}")
         say(left_open.GO_ON + ("the number is kept; from now on note whether it went well, and what happened" if left_open.is_a_number(closed_answers.words_of(words)) else NOT_KNOWN))
@@ -159,14 +184,14 @@ def keep_how_it_went(config: Any, owner: str, claim: str, say: Callable[[str], N
 NOT_KNOWN = "do it once more when you can, and look for one thing you would notice"
 
 
-def keep_meaning(config: Any, solution_id: str, question: str, means: str, apply: bool, say: Callable[[str], None], fail: Callable[[str], None]) -> int:
+def keep_meaning(config: Any, solution_id: str, question: str, means: str, apply: bool, say: Callable[[str], None], fail: Callable[[str], None], by: str = "") -> int:
     """``esoi answer SOLUTION "QUESTION" --meaning "WHAT IT MEANS" [--apply]``: what a person, or an AI that can read, says an answer means, kept in front of the words that were given."""
     key, given, _ = noted_by_hand.question_of(question.strip().rstrip(":") + ": x")
     lead = lead_for(config, solution_id, key, given) if key else ""
     held = [said for words, said, _ in noted_by_hand.said_about(config, solution_id, key) if words == lead or key in noted_by_hand.ASKED] if lead else []
     if key == "went" and held and closed_answers.unknown(means):
         if apply:
-            return keep_how_it_went(config, solution_id, f"{lead}: {closed_answers.with_meaning(means, closed_answers.words_of(held[-1]))}", say)
+            return keep_how_it_went(config, solution_id, f"{lead}: {closed_answers.with_meaning(means, closed_answers.words_of(held[-1]))}", say, by)
         say(f"Would keep: nobody can say how it went ({lead[:1].lower()}{lead[1:]})")
         return 0
     unread = [one for one in held if one and not closed_answers.read(key, one).meaning]
@@ -175,14 +200,14 @@ def keep_meaning(config: Any, solution_id: str, question: str, means: str, apply
         return 2
     said = closed_answers.with_meaning(" ".join(means.split()), closed_answers.words_of((unread or held)[-1]))
     if not closed_answers.read(key, said).meaning:
-        fail(failure(f"“{means}” can't be read either. One of these can:\n" + "\n".join(numbered(asked_before_a_number.choices(solution_id, key, said, given.rpartition(' with ')[2] if ' with ' in given else "")))))
+        fail(failure(f"“{means}” is not on the list. One of these is it:\n" + "\n".join(numbered(asked_before_a_number.choices(solution_id, key, given.rpartition(' with ')[2] if ' with ' in given else "")))))
         return 2
     if apply and key == "never":      # several things can be kept that must not happen: the others stay
-        ident = keep(config, solution_id, f"{lead}: {said}", add_to=True)[0]
+        ident = keep(config, solution_id, f"{lead}: {said}", by, add_to=True)[0]
         knowledge.supersede(config, {row["knowledge_id"]: ident for row in knowledge.rows(config) if solution_id in knowledge.ids(row.get("solution_ids", "")) and (row.get("status") or "active") == "active"
                                      and row["knowledge_id"] != ident and noted_by_hand.question_of(row.get("claim") or "")[2] == (unread or held)[-1] and noted_by_hand.question_of(row["claim"])[0] == key})
     elif apply:
-        keep(config, solution_id, f"{lead}: {said}")
+        keep(config, solution_id, f"{lead}: {said}", by)
     say(f"{'Kept' if apply else 'Would keep'}: {sentence(said)} ({lead[:1].lower()}{lead[1:]})")
     for line in said_back(solution_id, f"{lead}: {said}"):
         say(line)

@@ -46,14 +46,11 @@ def test_a_project_without_software_is_led_by_one_question_at_a_time(cli):
     assert asked == ["next", "intent", "specs", "specs", "specs", "specs", "new", "new"]
     for asks, answer in (("who decides", "skip"), ("What must not happen", "a flooded bed"), ("How often can you try it", "every week")):   # before it says to go
         said = cli("next")
-        assert asks in said and "go and do it" not in said and len([line for line in said.splitlines() if line]) == 3 and not CODE_WORDS.search(said), said
+        assert asks in said and "go and do it" not in said and (len([line for line in said.splitlines() if line]) == 3 or "often" in asks) and not CODE_WORDS.search(said), said
         cli(*answered(said, answer))
     said = cli("next")
-    assert "try both in turn: Water by hand; Lay a drip hose" in said and "your choice, not advice" in said and "Look again on" in said and "a flooded bed" in said and not CODE_WORDS.search(said)
+    assert "try both in turn: Water by hand; Lay a drip hose" in said and "your choice, not advice" in said and "Look again on" in said and "a flooded bed" in said and "or its number" in said and not CODE_WORDS.search(said)
     cli(*answered(said.replace("THE-WAY-YOU-TRIED", "water-by-hand").replace("NUMBER", "3"), ""))
-    said = cli("next")
-    assert "Is more or less of it better (“Weeks the bed was moist”)?" in said
-    cli(*answered(said, ""))
     said = cli("next")
     assert "Fewer tries so far: Lay a drip hose" in said
     cli(*answered(said.replace("NUMBER", "4"), ""))

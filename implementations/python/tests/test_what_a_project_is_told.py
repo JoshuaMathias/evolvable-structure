@@ -80,8 +80,8 @@ def test_a_reason_for_another_weight_is_found():
 def test_which_way_is_better_can_be_said_where_the_metric_is_named(bread, flag, way):  # noqa: F811
     assert bread("new", "metric", "find-buyers", "Hours", flag, "--apply")[0] == 0
     assert f"{way} counts as better" in note(bread, "Tuesday market", "4")
-    other = "more is better" if way == "lower" else "less is better"
-    assert bread("new", "metric", "find-buyers", f"Hours, {other}", flag)[0] == 2
+    other = "higher" if way == "lower" else "lower"
+    assert bread("new", "metric", "find-buyers", f"Hours ({other} is better)", flag)[0] == 2
     assert bread("new", "implementation", "find-buyers", "Walk", flag)[0] == 2
 
 

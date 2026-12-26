@@ -706,7 +706,7 @@ class Taking:
         if ways and not better and self.by != PERSON and not noted_by_hand.says_how_it_went(one.text):      # a person's number is kept, and which way is better is asked (``add_outcome``)
             words = noted_by_hand.words_of(next(iter(noted_standing.metrics_of(self.project.loaded, own["solution_id"])), {}))
             known = noted_standing.direction_of(words, noted_by_hand.tries(self.config, own["solution_id"]))[0]
-            if not known and (read.kind != noted_by_hand.SHARE or noted_by_hand.may_be_turned(words)):
+            if not known and (words or read.kind != noted_by_hand.SHARE):
                 problems.append(f'"{one.text}": is more of it better or worse{f" for {words!r}" if words else ""}? Add "better": "higher" or "lower" to it')
         return way or handed
 

@@ -226,22 +226,17 @@ def said_again(solution_id: str, impl: str, result: str, words: str, author: str
     return f"esoi attest {solution_id} {impl} --result {word(result)}" + "".join(f" {flag} {quoted(' '.join(text.split()))}" for flag, text in texts if text.strip()) + "".join(f" {flag}" for flag, on in flags if on)
 
 
-SURELY = "It happened: "      # what a line that was crossed begins with once a person confirmed that its words name one
-
-
 def check_harm(solution_id: str, impl: str, result: str, words: str, author: str, note: NoteWords) -> None:
-    """Refuse words after --crossed or --happened that may say that nothing happened: they are never kept as a harm and never read as none. Which of the two it is, is asked."""
+    """Refuse words after --crossed or --happened that are only a yes, a no or "nothing" and name nothing. Which of the two it is, is asked."""
     from esoi.optimization.leaderboard import closed_answers
     if note.nothing_crossed and (note.crossed.strip() or note.happened.strip()):
         raise AttestError("--nothing-crossed says that nothing happened that must not, so it doesn't go with --crossed or --happened")
     again = lambda **changes: said_again(solution_id, impl, result, words, author, note, **changes)  # noqa: E731
     for flag, said in (("crossed", note.crossed), ("happened", note.happened)):
-        plainly = said.strip().lower().startswith(SURELY.strip().lower())
-        if not said.strip() or plainly or not closed_answers.may_say_none(said):
+        if not said.strip() or not closed_answers.says_only_that(said):
             continue
-        yes = ("Yes, this happened", "WHAT HAPPENED") if closed_answers.says_only_that(said) else ("Yes, it happened as I said it", SURELY + said.strip())
         raise AttestError(f"nothing noted yet: did something happen that must not? “{said.strip()}” doesn't say it for sure.\n1 No, nothing happened:\n  {again(crossed='', happened='', nothing_crossed=True)}\n"
-                          f"2 {yes[0]}:\n  {again(**{flag: yes[1]})}")
+                          f"2 Yes, this happened:\n  {again(**{flag: 'WHAT HAPPENED'})}")
 
 
 class NotAResult(AttestError):
@@ -371,11 +366,11 @@ def note_result(config: Config, solution_id: str, name: str, result: str, words:
     except ValueError:
         raise AttestError(f"--on is the day it happened, as YYYY-MM-DD, not {note.on!r}") from None
     if day > date.today():
-        raise AttestError(f"nothing noted: {day} is still to come, and --on is the day it happened. To be reminded on it: `esoi answer {solution_id} \"how often: once. Look again on {day}\" --apply`")
+        raise AttestError(f"nothing noted: {day} is still to come, and --on is the day it happened. To look on it: `esoi answer {solution_id} --look {day} --apply`")
     earlier = [t for t in noted_by_hand.tries(config, solution_id) if t.metric_id in ("", metric.get("metric_id", ""))]
     marks = {mark for t in earlier if (mark := noted_by_hand.decimal_mark(t.said))}      # how the numbers of this metric were written so far
     try:
-        read = noted_by_hand.read_result(result, marks.pop() if len(marks) == 1 else "", noted_by_hand.words_of(metric))
+        read = noted_by_hand.read_result(result, marks.pop() if len(marks) == 1 else "")
     except ValueError as exc:
         raise NotAResult(str(exc), "; ".join(filter(None, (result.strip(), " ".join(words.split())))), impl, day.isoformat()) from None
     if note.each and not (read.of and read.count == int(read.count) and read.of == int(read.of)):
@@ -383,7 +378,8 @@ def note_result(config: Config, solution_id: str, name: str, result: str, words:
     if result.strip().endswith("%") and not 0 <= read.value <= 1:
         raise AttestError(f"nothing noted: {result.strip()} is no share, which goes from 0% to 100%. If it is growth or a ratio, note it as a plain number, such as {result.strip().rstrip('%')}, and say the unit in the metric's words")
     before = noted_standing.standing_of(config, solution_id, metric, earlier, loaded, noted_by_hand.visions_of(config))
-    held = [t for found in before.held.values() for t in found]
+    held, floor = [t for found in before.held.values() for t in found], any(s.min_pass_rate is not None for s in before.stages)
+    in_full = noted_by_hand.words_of(metric)      # with which way is better, where it is written there
     replaced = None
     if note.instead:
         mine = [t for t in noted_by_hand.tries(config, solution_id) if t.impl == impl]
@@ -395,12 +391,12 @@ def note_result(config: Config, solution_id: str, name: str, result: str, words:
             raise AttestError(f"nothing noted: the last note of {impl} says that a line was crossed (“{replaced.crossed}”), and --instead would lose that. Say it again with --crossed, or with --happened if {impl} didn't cause it")
         held = [t for t in held if not same_note(t, replaced)]
     as_noted = noted_by_hand.Try(impl, day.isoformat(), read, result.strip(), direction=note.direction)
-    now = noted_standing.settled(before.words, held + [as_noted])
+    now = noted_standing.settled(in_full, held + [as_noted], floor)
     read = now[-1].result   # a bare 0 or 1 is a number, unless the metric is plainly pass or fail
     if not note.instead:
-        check_kind(solution_id, impl, read, result.strip(), held, said_again(solution_id, impl, result.strip(), words, author, note, instead=True), not note.direction and not noted_standing.direction_of(before.words, [now[-1]])[0])
+        check_kind(solution_id, impl, read, result.strip(), held, said_again(solution_id, impl, result.strip(), words, author, note, instead=True), not note.direction and not noted_standing.direction_of(in_full, [now[-1]], floor)[0])
     either_way = not before.words and result.strip() in ("0", "1") and not held   # with no metric yet, nothing says what a bare 0 or 1 is
-    if not note.direction and (either_way or not noted_standing.direction_of(before.words, now)[0]):
+    if not note.direction and (either_way or not noted_standing.direction_of(in_full, now, floor)[0]):
         about = f" for “{before.words}”" if before.words else ""
         more, less = (said_again(solution_id, impl, result.strip(), words, author, note, direction=one) for one in ("higher", "lower"))
         raise NotAResult(f"nothing noted yet: is a bigger number better or worse{about}? Say it once, with this result.\n1 More is better:\n  {more}\n2 Less is better:\n  {less}" + (f"\n{result.strip()} is then kept as an amount or a count. If you meant that it went well or badly, write --result pass or --result fail"

@@ -9,7 +9,7 @@ from typing import Any, Dict, List, Optional, Sequence
 
 from esoi.optimization.leaderboard import left_open, noted_by_hand, noted_standing
 from esoi.optimization.leaderboard.asked_before_a_number import in_a_line
-from esoi.terminal_text import quoted, word
+from esoi.terminal_text import word
 from esoi.structure.intent_registry.specs import is_archived
 
 KNOWING = "knowing that the results propose "      # what a choice made since says, which answers the question
@@ -76,9 +76,9 @@ def way_in_use(config: Any, loaded: Any, solution_id: str, found: Optional[noted
     held = standing_override(config, solution_id, use)
     owners = owners_for(config, solution_id)[1]
     one = found.main
-    better = f" ({'less' if one.direction == 'lower' else 'more'} is better)" if one.direction and one.kind == noted_by_hand.NUMBER and not noted_by_hand.direction_in_words(one.words)[0] else ""
+    better = f" ({'less' if one.direction == 'lower' else 'more'} is better)" if one.direction and one.kind == noted_by_hand.NUMBER else ""
     shown = "; ".join(f"{ways[way]}: {noted_standing.in_words(one.held[way], one.unit, one.direction)}" for way in dict.fromkeys((proposed, *([use] if use else left))) if way in ways and one.held.get(way))
-    numbers = f"By “{one.words}”{better}: {shown}." if one.words else f"{shown}."
+    numbers = f"By “{one.words}”{better}: {shown}. {one.ranked_by}." if one.words else f"{shown}."
     return WayInUse(solution_id, use, left, crossed, proposed, not (held and f"{KNOWING}{proposed}" in said), ways, owners[0] if len(owners) == 1 else "", numbers)
 
 

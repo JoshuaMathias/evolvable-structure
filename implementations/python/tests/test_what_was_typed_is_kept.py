@@ -22,7 +22,7 @@ QUESTIONS = {
     "How will you tell that it works?": "free", "Who is it for, what have you heard from them, and who decides?": "free", "What else could you do": "free",
     "Which is better than the best other thing": closed_answers.pick, "Which of these do you mean?": closed_answers.pick, "Which one did you do?": closed_answers.pick, "Which one was it?": closed_answers.pick,
     "Which of these is it?": closed_answers.pick, "Was it the right choice?": closed_answers.pick, "Is more or less of it better": closed_answers.pick,
-    "How did it go?": closed_answers.how_it_went, "What was the number?": noted_by_hand.read_result, "Is all of this right?": closed_answers.all_right,
+    "How did it go?": closed_answers.how_it_went, "What was the number?": noted_by_hand.read_result,
     "What must not happen to anyone": closed_answers.read, "How often can you try it": closed_answers.read, "Did this happen with": closed_answers.read, "separate events": closed_answers.read, "same conditions": closed_answers.read,
 }
 
@@ -35,7 +35,7 @@ def asked(shown):
     return re.findall(r"^\? (.+?\?)", " ".join(f"\n{line}" if line.startswith("? ") else line for line in words(shown).splitlines()), re.M)
 
 
-@pytest.mark.parametrize("unsure", ["dont know", "idk", "no idea", "?", "i dont knwo"])
+@pytest.mark.parametrize("unsure", ["dont know", "idk", "no idea", "?"])
 def test_who_does_not_know_is_told_how_to_go_on_and_is_never_asked_the_same_again(project, unsure):  # noqa: F811
     first = at_a_terminal(project, "next", typed=("I want to sleep better", unsure, unsure, "Walk after dinner", "Ask for fewer late shifts", "", unsure))[1]
     second = at_a_terminal(project, "next", typed=("1", unsure, unsure, unsure))[1]
@@ -54,7 +54,7 @@ def test_every_question_is_asked_in_the_code_and_a_closed_one_understands_who_do
         assert question in code, question
         for unsure in ("dont know", "idk", "?"):
             read = {closed_answers.pick: lambda s: closed_answers.pick(s, ["a", "b"]).meaning, closed_answers.how_it_went: lambda s: closed_answers.how_it_went(s).meaning,
-                    closed_answers.read: lambda s: closed_answers.read("never", s).meaning, closed_answers.all_right: lambda s: "" if closed_answers.all_right(s) else "unknown"}.get(reads, lambda s: "unknown")
+                    closed_answers.read: lambda s: closed_answers.read("never", s).meaning}.get(reads, lambda s: "unknown")
             assert read(unsure) == "unknown", (question, unsure)
 
 
@@ -70,13 +70,6 @@ def test_words_that_are_no_result_are_in_a_file_before_anything_is_asked_about_t
         assert "Which of these is it?" not in words(at_a_terminal(project, "next", typed=("",))[1])
 
 
-@pytest.mark.parametrize("typed", ["number 2", "option 2", "2 i guess", "the second, its cheap"])
-def test_a_number_with_words_after_it_chooses_and_adds_nothing(project, typed):  # noqa: F811
-    at_a_terminal(project, "next", typed=(*ANSWERS[:7], typed, "", ""))
-    page = (project / "esoi" / "README.md").read_text(encoding="utf-8")
-    assert "Walk after dinner" in page and typed not in page
-
-
 @pytest.mark.parametrize("typed", ["1 or 2", "what do you think?", "2 maybe, or a bus?"])
 def test_a_choice_that_can_be_two_things_is_asked_and_chooses_nothing(project, typed):  # noqa: F811
     shown = words(at_a_terminal(project, "next", typed=(*ANSWERS[:7], typed, ""))[1])
@@ -87,7 +80,6 @@ def test_a_choice_that_can_be_two_things_is_asked_and_chooses_nothing(project, t
 def test_what_was_asked_about_is_no_reason_for_the_number_that_follows(project):  # noqa: F811
     at_a_terminal(project, "next", typed=(*ANSWERS[:7], "1 or 3", "1", ""))
     assert "or 3" not in (project / "esoi" / "README.md").read_text(encoding="utf-8")
-    assert (closed_answers.behind("1 or 3", 1), closed_answers.behind("2 but only if it's cheap", 2)) == ("", "but only if it's cheap")
 
 
 def test_the_pages_say_what_was_chosen_and_what_was_ruled_out_with_its_reason(project):  # noqa: F811
@@ -135,11 +127,13 @@ def test_a_note_that_is_replaced_comes_back_and_only_the_note_of_its_day_is_repl
 
 
 def test_a_day_to_come_a_unit_and_two_kinds_of_number(bread):  # noqa: F811
-    measured(bread, "Minutes until they sleep, fewer is better")
+    measured(bread, "Minutes until they sleep", "--lower-is-better")
     assert bread("attest", SID, ONLINE, "--result", "34", "--on", "2990-01-02")[0] == 2
-    assert "Noted tuesday-market: 34" in note(bread, ONLINE, "34 min")
-    code, said = bread("attest", SID, ONLINE, "--result", "34 km")
-    assert code == 0 and "No result is noted yet" in said      # the metric counts no kilometres
+    code, said = bread("attest", SID, ONLINE, "--result", "34 min")
+    assert code == 0 and "No result is noted yet" in said and "result 34 " not in said      # a unit isn't read, and no number is taken out of the words
+    note(bread, ONLINE, "34")
+    log = next(bread.root.rglob("results.csv"))
+    log.write_text(log.read_text(encoding="utf-8").replace(",34,", ",34 min,").replace(",1,34 min,", ",1,34,"), encoding="utf-8")      # as an earlier version noted it
     assert "(1 result: " in bread("select", "--promote", SID)[1]
 
 

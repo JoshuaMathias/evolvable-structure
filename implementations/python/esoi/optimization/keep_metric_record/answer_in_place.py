@@ -48,7 +48,7 @@ def choice(act: Act, text: str) -> List[str]:
 def checked(act: Act, text: str) -> List[str]:
     out: List[str] = []
     for part in re.split(r"[;,]\s*(?=\d+\s*[:=]|(?:drop|cut)\s|all good)", text):
-        if closed_answers.all_right(part):
+        if closed_answers.plain(part) in ("all good", "all right", "yes"):
             out += ["--keep", "all"]
         elif m := re.fullmatch(r"(?:drop|cut)\s+(\w+)", part.strip(), re.IGNORECASE):
             out += ["--cut", m[1].upper()]

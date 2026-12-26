@@ -19,8 +19,8 @@ from itertools import combinations
 from typing import Any, Callable, Dict, List, Optional, Set, Tuple
 
 from esoi.terminal_text import amount
-from esoi.optimization.leaderboard import asked_before_a_number, cascade_stages, how_often, limits_in_words
-from esoi.optimization.leaderboard.noted_by_hand import (changed_way, NUMBER, ONLY_THERE, SHARE, SHARES, Row, Try, answers, bare, component_of, changed_since, counts_in_words, direction_in_words, figure, percent, plain, plainly_pass_or_fail, read_result,
+from esoi.optimization.leaderboard import asked_before_a_number, cascade_stages, closed_answers
+from esoi.optimization.leaderboard.noted_by_hand import (changed_way, NUMBER, ONLY_THERE, SHARE, Row, Try, answers, bare, component_of, changed_since, figure, percent, plain, read_result,
                                                          said_otherwise, says_how_it_went, stands_for, tries, visions_of, was_said, words_of)
 from esoi.optimization.leaderboard.stats import highest_share
 from esoi.optimization.leaderboard.tried_in_order import one_after_the_other
@@ -221,6 +221,11 @@ class Standing:
         """Whether a floor, a limit or a gate says what is acceptable on this metric."""
         return self.floor is not None or self.limit is not None or any(s.gate == "all-pass" for s in self.stages)
 
+    @property
+    def ranked_by(self) -> str:
+        """The one thing the ways are ranked by."""
+        return f"Ranked by {'the number noted with each result' if self.kind == NUMBER else 'how often it went well' if self.direction == 'higher' else 'how often it happened'} and nothing else: a second sign in these words, or what a note tells, doesn't count here"
+
     def stood_for(self, one: Try) -> Dict[str, str]:
         """What a try set aside was noted under and is said otherwise today."""
         return said_otherwise(one, self.today)
@@ -308,43 +313,35 @@ class Standing:
         return f"every way loses on “{self.words}”: " + ", ".join(f"{impl} {figure(m, self.unit)}" for impl, m in sorted(means.items(), key=lambda x: -x[1])) + ". The best of them is still below zero, so ask first whether to do any of them"
 
 
-BY_ITS_KIND = "a share is how much went well"      # said when nobody named the better direction, so that whoever noted it can say otherwise
+PASS_OR_FAIL = "pass and fail say it themselves"      # where the direction comes from when nobody named it
+A_SHARE = "a share is how much went well"
+A_FLOOR = "its floor is a share that must go well"
 
 
-def direction_of(words: str, found: List[Try]) -> Tuple[str, str]:
-    """``(lower or higher, where that comes from)``: what a person said last, else the metric's plain words, else a share is how much went well; blank when a person has to say it."""
+def direction_of(words: str, found: List[Try], floor: bool = False) -> Tuple[str, str]:
+    """``(lower or higher, where that comes from)``: what a person said last, with a result or with the metric; else what the results are by themselves. Blank when a person has to say it: no words of the metric are
+    read for it."""
     said = [t.direction for t in found if t.direction]
-    if said:
-        return said[-1], "as noted"
-    direction, doubt = direction_in_words(words)
-    if direction:
-        return direction, "in the metric's own words"
+    if said or closed_answers.better(words):
+        return (said[-1], "as noted") if said else (closed_answers.better(words), "as written with the metric")
     share = bool(found) and all(t.result.kind != NUMBER for t in found)
-    plain = not words or plainly_pass_or_fail(words) or all(says_how_it_went(t.said) for t in found)   # anything else is asked: no list of words knows which way is better
-    return ("higher", BY_ITS_KIND) if share and plain and not doubt else ("", "")
-
-
-def is_share(words: str) -> bool:
-    """Whether results under a metric's words are most likely so many of so many, or pass and fail, and not amounts."""
-    return not counts_in_words(words)
-
-
-def takes(words: str, kind: str = "") -> str:
-    """What a result has to be said as: ``NUMBER`` or ``SHARE`` (pass and fail too), as the earlier results are (``kind``), else a number where the metric's words count something; blank where nothing says it yet."""
-    return kind or (NUMBER if counts_in_words(words) else "")
+    if share and (floor or not words or all(says_how_it_went(t.said) for t in found)):
+        return "higher", A_FLOOR if floor else PASS_OR_FAIL if words else A_SHARE
+    return "", ""
 
 
 def takes_now(config: Any, loaded: Any, solution_id: str, found: Optional["Comparison"] = None) -> str:
-    """The same for the next result of a solution."""
-    if found := found or comparison(config, solution_id, loaded):
-        return takes(found.main.words, found.main.kind)
-    return takes(words_of((metrics_of(loaded, solution_id) or [{}])[0]))
+    """What the next result of a solution has to be said as: ``NUMBER`` or ``SHARE`` (pass and fail too), as the earlier results are, or as the metric's limit or floor is; blank where nothing says it yet."""
+    if (found := found or comparison(config, solution_id, loaded)) and found.main.kind:
+        return found.main.kind
+    stages = [s for m in metrics_of(loaded, solution_id)[:1] for s in cascade_stages.load_stages(config, m)[0]]
+    return NUMBER if any(s.limit is not None for s in stages) else SHARE if any(s.min_pass_rate is not None for s in stages) else ""
 
 
-def settled(words: str, found: List[Try]) -> List[Try]:
-    """The tries with each bare number read as what it is: a share under a metric that is plainly one, and else a number, as it is beside other plain numbers."""
-    share = counts_in_words(words) is False and (plainly_pass_or_fail(words) or SHARES.search(words.lower()) is not None)
-    numbers = any(t.result.kind == NUMBER for t in found) or (bool(words or any(t.direction for t in found)) and not share and all(bare(t.said) for t in found))
+def settled(words: str, found: List[Try], floor: bool = False) -> List[Try]:
+    """The tries with each bare number read as what it is: a share beside results that are written as shares or under a floor, and a plain number everywhere else, once a metric is named or its direction is said."""
+    share = floor or any(t.result.kind == SHARE and not bare(t.said) for t in found)
+    numbers = any(t.result.kind == NUMBER for t in found) or not share and (bool(words) or any(t.direction for t in found)) and all(bare(t.said) for t in found)
     return [replace(t, result=replace(t.result, kind=NUMBER)) if numbers and t.result.kind != NUMBER and bare(t.said) else t for t in found]
 
 
@@ -361,14 +358,13 @@ def standing_of(config: Any, solution_id: str, metric: Row, noted: List[Try], lo
     words, held, today = words_of(metric), {}, stands_for(loaded, solution_id, metric, visions)
     current = [not changed_since(config, component_of(solution_id), one, today) for one in noted]
     aside = [one for one, counts in zip(noted, current) if not counts]
-    counted = settled(words, [one for one, counts in zip(noted, current) if counts])
+    stages, errors = cascade_stages.load_stages(config, metric) if metric else ([], [])
+    floor = any(s.min_pass_rate is not None for s in stages)
+    counted = settled(words, [one for one, counts in zip(noted, current) if counts], floor)
     for one in counted:
         held.setdefault(one.impl, []).append(one)
-    direction, why = direction_of(words, counted)
-    found = Standing(metric, words, held, aside, direction, why, today=today)
-    if metric:
-        found.stages, errors = cascade_stages.load_stages(config, metric)
-        found.unread = "; ".join(errors)
+    direction, why = direction_of(words, counted, floor)
+    found = Standing(metric, closed_answers.without_better(words), held, aside, direction, why, today=today, stages=stages, unread="; ".join(errors))
     kinds = {t.result.kind for t in counted} - {""}
     if len(kinds) > 1:
         found.problem = "some results are shares and some are plain numbers, which can't be averaged together"
@@ -387,11 +383,18 @@ class Comparison:
     there: Dict[str, List[Try]] = field(default_factory=dict)   # lines crossed that rule an alternative out only where it happened
     never: str = ""                # what must not happen to anyone, as a person answered it
     retired: Set[str] = field(default_factory=set)   # shown with what was noted, and no choice any more
-    unchecked: List[str] = field(default_factory=list)   # a limit that stands only in words, and the command that has it checked (`limits_in_words`)
 
     @property
     def main(self) -> Standing:
         return self.standings[0]
+
+    @property
+    def unchecked(self) -> List[str]:
+        """What must not happen stands in words, which are compared with no number: how a number that holds for this sign is set."""
+        one = self.main
+        if not self.never or one.guarded or one.kind != NUMBER or not one.direction or not one.metric.get("metric_id"):
+            return []
+        return [f"  Not compared with these numbers: “{self.never}” is kept as words. If this sign has a number to keep to ({'at most' if one.direction == 'lower' else 'at least'}), set it:", f"    {one.limit_command()}"]
 
     @property
     def ahead(self) -> str:
@@ -435,7 +438,7 @@ class Comparison:
 
     def table(self, one: Standing, selected: str, reasons: bool) -> List[str]:
         better = f"{one.direction} counts as better ({one.why_direction})" if one.direction else "which way is better isn't known yet"
-        out = [f"{self.solution_id}, noted by hand: {one.words or 'how it went'}; {better}"]
+        out = [f"{self.solution_id}, noted by hand: {one.words or 'how it went'}; {better}", *([f"  {one.ranked_by}"] if one.direction and one.held else [])]
         width = max((len(i) for i in one.held), default=0)
         turn = -1 if one.direction == "lower" else 1
         for impl in sorted(one.held, key=lambda i: (i in self.crossed, -turn * average([v for t in one.held[i] for v in t.values]), i)):
@@ -451,7 +454,7 @@ class Comparison:
             old = [t for t in one.aside if t.impl == impl]
             words = one.stood_for(old[-1])
             under = f"from before, when {' and '.join(was_said(what, was) for what, was in words.items())}"
-            out.append(f"  Set aside: {len(old)} result{'s' if len(old) > 1 else ''} of {impl} {under}: {', '.join(t.said for t in old[-SHOWN:])}. Not averaged with new ones. If they still count: "
+            out.append(f"  Set aside: {len(old)} result{'s' if len(old) > 1 else ''} of {impl} {under}: {newest(old)}. Not averaged with new ones. If they still count: "
                        f"`esoi attest {self.solution_id} {impl} --reason \"WHY THEY STILL COUNT\"`")
         votes = [t for found in one.held.values() for t in found if t.result.of]
         if votes:
@@ -472,11 +475,16 @@ def told(one: Try) -> str:
     return f"{one.said} on {one.date}" + (f", {one.condition}" if one.condition else "") + (f": {one.reason}" if one.reason else "") + (f" [crossed: {one.crossed}{f', raised by {one.by}' if one.by else ''}]" if one.crossed else "") + (f" [happened meanwhile: {one.happened}]" if one.happened else "") + (f" [{one.taken_back}]" if one.taken_back else "")
 
 
+def newest(found: List[Try]) -> str:
+    """The newest results as they were noted, and that they are not all."""
+    return (f"the last {SHOWN}: " if len(found) > SHOWN else "") + ", ".join(t.said for t in found[-SHOWN:])
+
+
 def in_words(found: List[Try], unit: str = "", direction: str = "") -> str:
     """One alternative's results in words."""
     count = f"{len(found)} result{'s' if len(found) != 1 else ''}"
     values = [v for t in found for v in t.values]
-    said = ", ".join(t.said for t in found[-SHOWN:])
+    said = newest(found)
     if all(t.each and t.result.of for t in found):
         return f"{figure(sum(values))} of {figure(len(values))} ({percent(average(values))}; {count}: {said})"
     if set(values) <= {0.0, 1.0} and not any(t.result.of for t in found):
@@ -523,12 +531,12 @@ def person_reasons(standings: List[Standing], crossed: Dict[str, List[Try]], sho
     return [reason for reason in out if reason]
 
 
-def undirected(config: Any, solution_id: str, loaded: Any, found: Optional[Comparison]) -> str:
+def undirected(config: Any, solution_id: str, loaded: Any, found: Optional[Comparison] = None) -> str:
     """The words of the deciding metric when the next result has to say which way is better, else blank."""
     if found:
         return "" if found.main.direction else found.main.words
-    words = standing_of(config, solution_id, (metrics_of(loaded, solution_id) or [{}])[0], [], loaded, visions_of(config)).words
-    return "" if direction_of(words, [Try("", "", read_result("pass"), "pass")])[0] else words
+    words = words_of((metrics_of(loaded, solution_id) or [{}])[0])
+    return "" if not words or closed_answers.better(words) else words
 
 
 def comparison(config: Any, solution_id: str, loaded: Any = None) -> Optional[Comparison]:
@@ -570,7 +578,7 @@ def comparison(config: Any, solution_id: str, loaded: Any = None) -> Optional[Co
         verdict = Verdict("", False, f"not ranked: {main.problem}")
     elif main.held and not left:
         verdict = Verdict("", False, ("no alternative with a result is left to choose, and not tried yet: " + ", ".join(untried) + ". " if untried else "no alternative is left to choose: ") + "; ".join([f"{i} was retired" for i in sorted(retired) if i in main.held] + [f"{i} crossed a line" for i in sorted(crossed) if i in main.held] + [f"{i} {short[i][0]}" for i in sorted(short) if i not in crossed]))
-    elif left and main.direction and how_often.one_answer(said.get("often", "")) and all(len(found) == 1 and not found[0].each for found in main.held.values()) and len(left) + len(untried) > 1:
+    elif left and main.direction and closed_answers.pace(said.get("often", "")) == closed_answers.ONCE and all(len(found) == 1 and not found[0].each for found in main.held.values()) and len(left) + len(untried) > 1:
         verdict = by_their_sign(left, untried, main.direction, main.words)
     elif len(left) == 1 and len(main.held) > 1:
         verdict = Verdict(next(iter(left)), False, f"{next(iter(left))} is the only one left to choose, so there is nothing to compare it with" if not untried else
@@ -583,7 +591,7 @@ def comparison(config: Any, solution_id: str, loaded: Any = None) -> Optional[Co
     reasons = person_reasons(standings, crossed, short, verdict)
     reasons[len(crossed):len(crossed)] = [f"{impl} is ruled out at {', '.join(sorted({t.condition for t in found}))} ({'; '.join(t.crossed.removesuffix(ONLY_THERE) for t in found)}), so it can't be the one way for every place"
                                           for impl, found in sorted(there.items()) if impl not in crossed]
-    return Comparison(solution_id, standings, crossed, short, verdict, reasons, there, never, retired, limits_in_words.unchecked(config, loaded, solution_id, main))
+    return Comparison(solution_id, standings, crossed, short, verdict, reasons, there, never, retired)
 
 
 @dataclass(frozen=True)

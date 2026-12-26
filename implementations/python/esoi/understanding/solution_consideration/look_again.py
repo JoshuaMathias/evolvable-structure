@@ -1,21 +1,16 @@
-"""The days somebody set to look at something again, once they have come, whichever way they were entered: an experiment's ``reevaluate_time``, a milestone's target, the day given to `esoi next`
-for trying two ways, the date something known has to be confirmed by, and a day written into the words of a decision ("Look again on Monday 25 January 2027"). `esoi next` and `esoi check` both say
+"""The days somebody set to look at something again, once they have come, whichever way they were entered: an experiment's ``reevaluate_time``, a milestone's target, the day given
+with ``--look`` for a solution or its decision, and the date something known has to be confirmed by. A day in the words of a reason is only words. `esoi next` and `esoi check` both say
 them from here, first, with how to answer. A day speaks from that day on until it is answered: another day is set, the milestone is met, the choice is made again, or the item no longer holds.
 Nothing here is written on a page, because a page doesn't change by the clock."""
 from __future__ import annotations
 
 import datetime
-import re
 from dataclasses import dataclass
 from typing import Any, Dict, Iterator, List, Mapping, Optional, Tuple
 
-from esoi.optimization.leaderboard import closed_answers
 from esoi.terminal_text import amount
 from esoi.understanding.solution_consideration import experiments, knowledge
 
-#: A sentence that sets a day to look and says nothing else, as it stands at the end of a reason. A day in any other sentence is asked about when it is written (``understood.day_said_back``).
-SETS_A_DAY = re.compile(rf"(?:^|(?<=[.;:!?,]) ?)(?:(?:we|i) )?(?:look(?: at (?:it|this|them))?|(?:to be )?review(?:ed)?|revisit|re-?check(?:ed)?)(?: it| this)?(?: again)?(?: on)?(?: the)? (?:(?:{closed_answers.WEEKDAYS}),? )?"
-                        rf"(?P<day>{closed_answers.ANY_DAY})(?=\s*(?:$|[.;:!]))", re.I)
 SHOWN = 3
 
 
@@ -32,25 +27,6 @@ class Passed:
     @property
     def text(self) -> str:
         return f"{self.day}, the day set to look again, has come: {self.what}"
-
-
-def days_to_look(text: str) -> List[datetime.date]:
-    """The day that a sentence such as "Look again on 25 January 2027" sets; two where day and month can be confused, and none where no sentence sets one."""
-    found = SETS_A_DAY.search(" ".join((text or "").split()))
-    return closed_answers.days_in(found["day"]) if found else []
-
-
-def day_to_look(text: str) -> Optional[datetime.date]:
-    """The day some words set to look again, or None when they set none or it could be two."""
-    found = days_to_look(text)
-    return found[0] if len(found) == 1 else None
-
-
-def with_day(text: str, day: str) -> str:
-    """A reason that ends with the day to look, in place of the one it set."""
-    said = " ".join((text or "").split())
-    said = (SETS_A_DAY.sub("", said, count=1) if day_to_look(said) or days_to_look(said) else said).strip(" .;:,")
-    return f"{said}{'. ' if said else ''}Look again on {day}"
 
 
 def of_milestones(loaded: Any, today: str) -> Iterator[Tuple[str, Passed]]:
@@ -70,38 +46,31 @@ def stay_or_change(loaded: Any, solution_id: str, chosen: str) -> Tuple[str, ...
     others = [i["implementation_id"].split(":", 1)[-1] for i in loaded.implementations if i.get("solution_id") == solution_id and i.get("implementation_id") and not is_archived(i)]
     others = [way for way in others if way != chosen]
     named = others if len(others) <= SHOWN else ["ANOTHER-WAY"]
-    return tuple(f'esoi override {solution_id} --implementation {way} --why "{why}" --by NAME --apply'
-                 for way, why in [(chosen, "WHY IT STAYS. Look again on THE NEXT DAY"), *((way, "WHY IT CHANGES. Look again on THE NEXT DAY") for way in named)])
+    return tuple(f'esoi override {solution_id} --implementation {way} --why "{why}" --by NAME --look YYYY-MM-DD --apply'
+                 for way, why in [(chosen, "WHY IT STAYS"), *((way, "WHY IT CHANGES") for way in named)])
 
 
 def of_knowledge(config: Any, loaded: Any, items: List[Mapping[str, Any]]) -> Iterator[Tuple[str, Passed]]:
-    """What is known until a day, and each day in the words of something that still holds."""
+    """What is known until a day, and the day to look that was set for a solution: how it went is asked first where nothing was noted since, then whether the choice stays."""
     from esoi.optimization.leaderboard import noted_by_hand
-    where = {r["solution_id"]: r.get("intent_id", "") for r in loaded.every_solution() if r.get("solution_id")}
+    from esoi.optimization.leaderboard.selected_implementation import standing_override
+    where = {r["solution_id"]: r for r in loaded.every_solution() if r.get("solution_id")}
     for item in items:
-        if item["status"] not in ("active", "expired") or not item["id"]:
+        if item["status"] in ("active", "expired") and item["id"] and item["expiration"]:
+            about = next((s for s in item["solution_ids"]), "")
+            yield item["expiration"][:10], Passed(item["id"], (where.get(about) or {}).get("intent_id", about), item["expiration"][:10],
+                                                  f"{item['claim']} Does it still hold? Write a new date or `superseded` in the row {item['id']} of knowledge.csv.", (), about)
+    for sid, row in where.items():
+        found = noted_by_hand.day_to_look(config, sid)
+        if found is None:
             continue
-        kind, body = knowledge.event_of(item)
-        about = next((s for s in item["solution_ids"]), "")
-        chosen = re.match(r"owner override on (\S+): .*?selected (\S+) over \S+?(?: metric choice)?: (.*)", body) if kind == "override" else None
-        if item["expiration"]:
-            day, answer = item["expiration"][:10], ()
-        elif noted_by_hand.question_of(item["claim"])[0]:
-            continue         # the answer of `esoi next` to how often: read from the answers, where the last one counts
-        elif kind in knowledge.EVENT_KINDS and not chosen:
+        day, chosen = found.isoformat(), (row.get("selected") or "").split(":", 1)[-1].strip()
+        noted, held = any(one.date >= day for one in noted_by_hand.tries(config, sid)), standing_override(config, sid, chosen) if chosen else None
+        if noted and not chosen:
             continue
-        elif (found := day_to_look(body)) and (not item["recorded"] or found.isoformat() > item["recorded"]):
-            day, answer = found.isoformat(), stay_or_change(loaded, chosen[1], chosen[2]) if chosen else ()
-        else:
-            continue
-        said = f"{chosen[1]} stays on {chosen[2]}? The decision was: {chosen[3]}" if chosen else f"{item['claim']} Does it still hold? Write a new date or `superseded` in the row {item['id']} of knowledge.csv."
-        yield day, Passed(item["id"], where.get(chosen[1] if chosen else about, about), day, said, answer, chosen[1] if chosen else about)
-    for sid, intent_id in where.items():
-        day = closed_answers.read("often", noted_by_hand.answers(config, sid).get("often", "")).look
-        if day and not any(one.date >= day.isoformat() for one in noted_by_hand.tries(config, sid)) and not any(
-                i["kind"] == "override" and f" on {sid}:" in i["claim"] and i["recorded"] >= day.isoformat() for i in items):
-            yield day.isoformat(), Passed(sid, intent_id, day.isoformat(), f"{next((r.get('name') or sid for r in loaded.every_solution() if r.get('solution_id') == sid), sid)}. How did it go?",
-                                          (f"esoi select --promote {sid}", f'esoi attest {sid} NAME --result RESULT --reason "WHAT HAPPENED"'), sid)
+        note = () if noted or config.has_code else (f'esoi attest {sid} {chosen or "NAME"} --result pass --reason "WHAT HAPPENED"',)
+        said = f"{(row.get('name') or sid).strip()}. " + (f"Does it stay with {chosen}?" if noted or config.has_code else f"How did it go with {chosen}? Then decide whether it stays." if chosen else "How did it go?") + ((f" The decision was: {held['why']}" if held and held.get("why") else ""))
+        yield day, Passed(sid, row.get("intent_id", ""), day, said.strip(), (*note, *(stay_or_change(loaded, sid, chosen) if chosen else (f"esoi answer {sid} --look YYYY-MM-DD --apply",))), sid)
 
 
 def passed(config: Any, loaded: Any = None, on: Optional[datetime.date] = None, with_experiments: bool = True) -> List[Passed]:

@@ -254,7 +254,7 @@ def test_everything_wrong_with_a_result_is_said_before_anything_is_written(say, 
     for wrong in ({"answer": "so so"}, {"answer": "pass", "field": "a way nobody named"}, {"answer": "4"}):
         assert say("answer", given={"said": "a bath, so so", "answers": [change, {"about": "outcome", "for": ident, "origin": "stated", "words": "so so", **wrong}]})[0] == 2
         assert (say.folder / "esoi" / "applied_solutions.csv").read_text() == before and not log()
-    handed = say("answer", given={"said": "4 out of 5 nights, never near the pills", "answers": [{"about": "outcome", "for": ident, "answer": "4 out of 5", "origin": "stated", "words": "4 out of 5"},
+    handed = say("answer", given={"said": "4 out of 5 nights, never near the pills", "answers": [{"about": "outcome", "for": ident, "answer": "4 out of 5", "better": "higher", "origin": "stated", "words": "4 out of 5"},
                                                                                               {"about": "knowledge", "field": "never", "for": ident, "answer": "sleeping pills", "origin": "stated", "words": "never near the pills"}]})
     assert handed[0] == 0 and "4 out of 5" in log() and "IF YOU DO IT AGAIN" in handed[1] and says(handed[1], "Must not happen")[0].startswith("Sleeping pills")
 

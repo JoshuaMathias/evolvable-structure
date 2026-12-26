@@ -30,7 +30,7 @@ def held_overrides(items: List[Any]) -> Dict[str, Dict[str, str]]:
             continue
         if lifted := re.match(LIFTED.format(r"(\S+)"), body):
             found.pop(lifted.group(1), None)
-        elif named := re.match(r"owner override on (\S+): .*?selected (\S+) over (?:the metric choice|\S+): (.*)", body):
+        elif named := re.match(r"owner override on (\S+): .*?selected (\S+?)(?: over (?:the metric choice|\S+?))?: (.*)", body):
             found[named.group(1)] = {"id": named.group(2), "by": str(item.get("perspective", "")).strip(), "why": named.group(3).strip(), "on": str(item.get("recorded", ""))}
     return found
 
@@ -52,7 +52,7 @@ def differing(config, items: Optional[List[Any]] = None) -> Dict[str, Dict[str, 
     others: Dict[str, Dict[str, Dict[str, str]]] = {}
     for item in sorted(knowledge.all_items(config) if items is None else items, key=lambda i: str(i.get("claim", "")).rpartition(" @ ")[2]):
         kind, body = knowledge.event_of(item)
-        found = re.match(rf"(owner override on|{DIFFERS}) (\S+): selected (\S+) over (?:the metric choice|\S+): (.*)", body) if kind == "override" else None
+        found = re.match(rf"(owner override on|{DIFFERS}) (\S+): selected (\S+?)(?: over (?:the metric choice|\S+?))?: (.*)", body) if kind == "override" else None
         by = str(item.get("perspective", "")).strip()
         if kind == "override" and (lifted := re.match(LIFTED.format(r"(\S+)"), body)):
             holds.pop(lifted.group(1), None)
@@ -220,10 +220,10 @@ def for_component(config, component: str, loaded: Optional[Any] = None) -> Optio
 
 def if_the_count_is_wrong(registry, solution_id: str) -> str:
     """What to do when a person chose against a metric because it counts the wrong thing: say in the metric what to count, so that it no longer proposes the other way. Blank without a metric."""
-    from esoi.optimization.leaderboard import noted_by_hand
+    from esoi.optimization.leaderboard import closed_answers, noted_by_hand
     metric = next((m for m in registry.metrics if solution_id in [s.strip() for s in (m.get("solution_ids") or "").split(";")]), None)
     if metric is None:
         return ""
-    words = noted_by_hand.words_of(metric)
+    words = closed_answers.without_better(noted_by_hand.words_of(metric))
     return ("If the reason is that the metric counts the wrong thing" + (f" (now “{words}”)" if words else "") + ", correct the metric too, or it goes on proposing the other way: "
             f"`esoi specs set {metric['metric_id']} purpose \"WHAT TO COUNT\"`")

@@ -16,7 +16,7 @@ from test_noted_by_hand import answer, bread, measured, note  # noqa: F401
 
 SID, MARKET, ASKING = "find-buyers", "tuesday-market", "ask-ten-customers"
 FILLED = {"WHAT HAPPENED": "it rained", "YOUR REASON": "it is near", "THE-WAY-YOU-TRIED": MARKET, "ANOTHER_WAY": ASKING, "--implementation NAME": f"--implementation {MARKET}", "--by NAME": "--by Ana",
-          "--why TEXT": "--why near", "WHY IT STAYS": "it still works", "WHY IT CHANGES": "it rains", "THE NEXT DAY": "5 February 2990", "on DAY": "on 5 February 2990", "NUMBER": "45", "SHARE": "8/10", "--result RESULT": "--result pass",
+          "--why TEXT": "--why near", "THE OTHER": "somebody waits", "WHY IT STAYS": "it still works", "WHY IT CHANGES": "it rains", "NUMBER": "45", "SHARE": "8/10", "--result RESULT": "--result pass",
           f"{SID} NAME": f"{SID} {MARKET}", "WHAT YOU CHANGE SO THAT IT CAN'T HAPPEN AGAIN": "at noon", "WHY IT MAY GO ON, AND WHAT KEEPS IT SAFE": "we asked them", "WHY THEY STILL COUNT": "the same thing", "WHY THEY STILL APPLY": "the same thing",
           "YYYY-MM-DD": "2990-01-02"}
 ANSWERS = {"who decides": "me", "must not happen": "somebody falls", "how often": "every week", "same conditions": "no", "it happened with": "no", "separate events with": "yes"}
@@ -29,21 +29,21 @@ PLACES = {
     "the first question": ([], "next {S}"), "an open question": ([], "answer {S}"), "a meaning for no answer": ([], "answer {S} 'how often' --meaning once --apply"), "no meaning at all": (["answer {S} 'how often: when it rains' --apply"], "answer {S} 'how often' --meaning 'when it rains' --apply"),
     "go and try": (["ready"], "next {S}"), "only once": (["ready", "answer {S} 'how often: once' --apply"], "next {S}"), "only once, and noted": (["ready", "answer {S} 'how often: once' --apply", "attest {S} {M} --result pass --nothing-crossed"], "next {S}"),
     "a day that has come": (["ready", "answer {S} 'how often: 2020-01-02' --apply"], "next {S}"), "a note": (["ready"], "attest {S} {M} --result 8/10 --reason near"), "a note with a name": (["ready"], "attest {S} {M} --result 8/10 --reason near --by Ana"),
-    "a harm in words that say none": (["ready"], "attest {S} {M} --result 8/10 --crossed 'nobody was hurt'"), "a harm that is a no": (["ready"], "attest {S} {M} --result 8/10 --crossed 'no one'"), "a harm": (["ready"], "attest {S} {M} --result 8/10 --crossed 'one fell'"),
+    "a harm that is a no": (["ready"], "attest {S} {M} --result 8/10 --crossed 'no one'"), "a harm": (["ready"], "attest {S} {M} --result 8/10 --crossed 'one fell'"),
     "a wrong first kind": (["ready", "attest {S} {M} --result pass"], "attest {S} {M} --result 45"), "a wrong kind of the other way": (["ready", "attest {S} {A} --result pass"], "attest {S} {M} --result 45"),
-    "which way is better": (["ready", "new metric {S} --lower-is-better --apply", "specs set metric-{S} purpose 'Loaves without a buyer' --by person"], "attest {S} {M} --result 8/10"),
-    "a direction that was read": ([], "new metric {S} --lower-is-better --apply"), "two sizes": (["ready", "five", "attest {S} {M} --result 3/10 --each-separate"], "select --promote {S}"),
+    "which way is better": (["ready", "specs set metric-{S} purpose 'Loaves without a buyer' --by person"], "attest {S} {M} --result 8/10"),
+    "a direction that was said": ([], "new metric {S} --lower-is-better --apply"), "two sizes": (["ready", "five", "attest {S} {M} --result 3/10 --each-separate"], "select --promote {S}"),
     "did it happen": (["ready", "five"], "select --promote {S}"), "it happened": (["ready", "five", "answer {S} 'it happened with {M}: yes' --apply"], "select --promote {S}"),
     "what happened, not read": (["ready", "five", "answer {S} 'it happened with {M}: No: one was laughed at' --apply"], "select --promote {S}"),
     "same conditions, not read": (["ready", "answer {S} 'must not happen: nothing' --apply", "five", "answer {S} 'same conditions: they were in two towns' --apply"], "next {S}"),
-    "a choice without a day": (["ready"], "override {S} --implementation {M} --why near --by Ana --apply"), "a choice with a day that can be two": (["ready"], "override {S} --implementation {M} --why 'near. Look again on 5.2.2990' --by Ana --apply"),
-    "a choice with a day that is over": (["ready"], "override {S} --implementation {M} --why 'near. Look again on 2 January 2020' --by Ana --apply"),
-    "the day of a choice has come": (["ready", "override {S} --implementation {M} --why 'near. Look again on 2 January 2990' --by Ana --apply", "a year passes"], "next {S}"),
+    "a choice without a day": (["ready"], "override {S} --implementation {M} --why near --by Ana --apply"), "a choice that closes a day": (["ready", "answer {S} --look 2990-02-05 --apply"], "override {S} --implementation {M} --why near --by Ana --apply"),
+    "a choice with a day that is over": (["ready"], "override {S} --implementation {M} --why near --look 2020-01-02 --by Ana --apply"),
+    "the day of a choice has come": (["ready", "override {S} --implementation {M} --why near --look 2990-01-02 --by Ana --apply", "a year passes"], "next {S}"),
     "a harm by the way in use": (["ready", "override {S} --implementation {M} --why near --by Ana --apply", "attest {S} {M} --result 8/10 --crossed 'one fell'"], "check"),
     "words that are no result": (["ready"], "attest {S} {M} --result 'it was ok, 10 min late'"), "words that are no result, the next day": (["ready", "attest {S} {M} --result 'it was ok, 10 min late'"], "next {S}"),
     "words that are no result, and a harm": (["ready"], "attest {S} {M} --result 'so so' --crossed 'one fell'"), "words about one of the ways": (["ready", "answer {S} 'how it went with one of the ways on 2020-01-02: 8/10' --apply"], "next {S}"),
     "a number that can be two": (["ready"], "attest {S} {M} --result €1.200 --reason 'at noon'"), "a number that can be two, the next day": (["ready", "attest {S} {M} --result €1.200"], "next {S}"),
-    "which way is better, the next day": (["ready", "new metric {S} --lower-is-better --apply", "specs set metric-{S} purpose 'Loaves without a buyer' --by person", "attest {S} {M} --result 8/10"], "next {S}"),
+    "which way is better, the next day": (["ready", "specs set metric-{S} purpose 'Loaves without a buyer' --by person", "attest {S} {M} --result 8/10"], "next {S}"),
     "a metric that is said otherwise": (["ready", "attest {S} {M} --result 8/10 --nothing-crossed", "specs set metric-{S} purpose 'Share of neighbours who buy' --by person"], "next {S}"),
 }
 
@@ -60,7 +60,7 @@ def lines_of(words, project):
                 note(project, ASKING, "2/10", "--reason", f"day {n}")
         elif text == "a year passes":
             for path in (project.root / "esoi").glob("*.csv"):
-                path.write_text(path.read_text(encoding="utf-8").replace("2 January 2990", "2 January 2020").replace(datetime.date.today().isoformat(), "2019-01-01"), encoding="utf-8")
+                path.write_text(path.read_text(encoding="utf-8").replace("2990-01-02", "2020-01-02").replace(datetime.date.today().isoformat(), "2019-01-01"), encoding="utf-8")
         else:
             code, said = project(*shlex.split(text))
             assert code == 0, (text, said)
@@ -97,6 +97,8 @@ def does_what_it_is_offered_for(project, command, before):
     config, words = config_module.load(project.root), shlex.split(command)[1:]
     tries, kind = noted_by_hand.tries(config, SID), words[0]
     value = {word: words[n + 1] for n, word in enumerate(words[:-1]) if word.startswith("--")}
+    if "--look" in words and kind == "answer":
+        return str(noted_by_hand.day_to_look(config, SID)) == value["--look"]
     if kind == "answer":
         if words[2] == "me":      # the open question, which is who decides
             words[2] = "who decides: me"
@@ -121,12 +123,11 @@ def does_what_it_is_offered_for(project, command, before):
         held = recorded_override(config, SID)
         if "--lift" in words:
             return held is None
-        day = "Look again on" in value["--why"]
-        return noted_standing.selected_name(registry.load(config), SID) == value["--implementation"] and held["why"] == value["--why"] and bool(look_again.day_to_look(held["why"])) == day and not [
+        return noted_standing.selected_name(registry.load(config), SID) == value["--implementation"] and held["why"] == value["--why"] and str(noted_by_hand.day_to_look(config, SID) or "") == value.get("--look", "") and not [
             one for one in look_again.passed(config) if one.what.startswith(SID)]
     if words[1:3] == ["metric", SID]:
         metric, = noted_standing.metrics_of(registry.load(config), SID)
-        return noted_by_hand.direction_in_words(noted_by_hand.words_of(metric))[0] == ("lower" if "--lower-is-better" in words else "higher")
+        return closed_answers.better(noted_by_hand.words_of(metric)) == ("lower" if "--lower-is-better" in words else "higher")
     if words[1] == "implementation":
         return sum(i.get("solution_id") == SID for i in registry.load(config).implementations) == 3
     return kind == "select"

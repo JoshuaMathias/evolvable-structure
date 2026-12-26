@@ -250,7 +250,7 @@ class Choice:
             else:
                 idents.append(one.ident)
         if self.asked and not problems:
-            earlier = str(kept.pop("unclear", "") or "")
+            kept.pop("unclear", None)
             kept.pop("undecided", None)
             if self.unclear:
                 kept["unclear"] = self.unclear
@@ -260,8 +260,6 @@ class Choice:
                 kept["undecided"] = choosing.today()
                 self.done.append("that they don't know yet which is better")
                 return
-            if idents and len(self.asked) == 1 and self.asked[0].isdigit() and not own:      # "2 but only if it's cheap", and then 2: what stood behind it is why
-                own = closed_answers.behind(earlier, int(self.asked[0]))
             if idents:
                 self.kept.choose(of.intent_id, list(dict.fromkeys(idents)), "chosen", taking_list(self.given.get("rests_on")), {"by": of.person or of.by, "words": in_words(self.given.get("said")), "out_of": len(found), "reasons": self.why(idents, found, own)})
                 self.done.append(f"chosen: {'; '.join(o.answer for o in found if o.ident in idents) or in_words(self.given['choose'])}")
