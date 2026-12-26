@@ -12,7 +12,7 @@ from typing import Any, Dict, Iterable, List, NamedTuple, Optional, Set, Tuple
 
 from esoi.structure.intent_registry import kept_facts
 from esoi.structure.intent_registry.config import Config
-from esoi.structure.intent_registry.parsed_source import nodes_of, tree_of
+from esoi.structure.intent_registry.parsed_source import dotted, nodes_of, tree_of
 from esoi.structure.intent_registry.tables import once_per_snapshot
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.import_scan import dynamic_import, import_base, relative_prefix
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures import git_changes, source_digest
@@ -52,15 +52,6 @@ def from_targets(node: ast.ImportFrom, base: Optional[List[str]]) -> List[Tuple[
     return [(alias, ".".join([*start, alias.name])) for alias in node.names]
 
 
-def chain_of(node: ast.AST) -> List[str]:
-    """``["pkg", "words", "split"]`` for ``pkg.words.split``; empty for an expression that doesn't start at a name."""
-    rest: List[str] = []
-    while isinstance(node, ast.Attribute):
-        rest.append(node.attr)
-        node = node.value
-    return [node.id, *reversed(rest)] if isinstance(node, ast.Name) else []
-
-
 def names_used(nodes: Iterable[ast.AST], base: Optional[List[str]], bound: Dict[str, str]) -> Set[str]:
     """The dotted names the nodes take from imported modules: ``pkg.words.split`` for an import of that name, and with ``.*`` at the end where the name itself is used, since what is used
     may be a whole package."""
@@ -69,7 +60,7 @@ def names_used(nodes: Iterable[ast.AST], base: Optional[List[str]], bound: Dict[
     inner = {id(node.value) for node in nodes if isinstance(node, ast.Attribute)}
     for node in nodes:
         if isinstance(node, (ast.Name, ast.Attribute)) and id(node) not in inner:
-            first, *rest = chain_of(node) or [""]
+            first, *rest = dotted(node) or [""]
             if first in bound:
                 out.add(".".join([bound[first], *rest, WHOLE]))
         elif isinstance(node, ast.Call) and (name := dynamic_import(node)[0]):

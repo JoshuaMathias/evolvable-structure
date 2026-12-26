@@ -67,13 +67,6 @@ def brief_for(config, loaded, implementation_id: str, change: str = "", next_pri
     return interface.Brief(change, places_of(config, places), scope, next_priority, exists_of(config, change, row.get("solution_id", ""), implementation_id, implementation_id.split(":", 1)[-1]) if change else "")
 
 
-def brief_for_change(config, solution, change: str, places: str = "") -> interface.Brief:
-    """The brief of a change that is no recorded implementation, such as code just written: ``solution`` is the specification it changes (a mapping of its fields, empty when no record names one)."""
-    scope = "; ".join(f"{label}: {solution[key].strip()}" for label, key in (("purpose", "purpose"), ("out of scope", "out_of_scope")) if (solution.get(key) or "").strip())
-    next_priority = (solution.get("milestones_sentence") or solution.get("milestones") or "").strip()
-    return interface.Brief(change, places_of(config, places), scope, next_priority, exists_of(config, change, solution.get("solution_id", "")))
-
-
 def run_cli(config, args: argparse.Namespace) -> int:
     from esoi.structure.intent_registry import registry as registry_module
     try:

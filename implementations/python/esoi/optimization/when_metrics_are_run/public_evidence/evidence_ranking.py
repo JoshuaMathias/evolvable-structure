@@ -223,10 +223,3 @@ def compare_public_order(public: List[Placement], own: OwnResults, better: str, 
             pairs.append((a.candidate, b.candidate, kind))
             lines.append(line)
     return pairs, lines
-
-
-def own_scores(rows: Mapping[str, Mapping[str, str]]) -> Dict[str, Tuple[int, int]]:
-    """``{implementation: (passed, cases)}`` from the newest results-log row per implementation (``rival_decisions.pass_counts``): the
-    counts, not a rate, so the noise of our own result is known."""
-    from esoi.optimization.leaderboard import rival_decisions
-    return {impl: rival_decisions.pass_counts(dict(row)) for impl, row in rows.items()}

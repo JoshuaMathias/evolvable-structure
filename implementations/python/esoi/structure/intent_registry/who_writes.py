@@ -6,17 +6,32 @@ person sets for their own shell (such as ``CODEX_HOME``), or an editor sets for 
 """
 from __future__ import annotations
 
+import contextlib
+import contextvars
 import os
 import re
-from typing import Mapping, Optional
+from typing import Iterator, Mapping, Optional
 
 #: Set by the agent in every command it runs: any agent (``AI_AGENT``), Claude Code, Codex, Cursor's agent, Gemini, OpenCode, Augment and Cline.
 AGENT_VARIABLES = ("AI_AGENT", "CLAUDECODE", "CODEX", "CODEX_CI", "CODEX_SANDBOX", "CODEX_THREAD_ID", "CURSOR_AGENT", "GEMINI_CLI", "OPENCODE", "AUGMENT_AGENT", "CLINE_ACTIVE")
 OFF = ("", "0", "false", "no")
+TYPED: contextvars.ContextVar[bool] = contextvars.ContextVar("a person typed the words", default=False)
+
+
+@contextlib.contextmanager
+def typed_by_a_person() -> Iterator[None]:
+    """While words are carried out that a person typed themselves, such as on their page of a session: whoever runs the command, they are the person's."""
+    held = TYPED.set(True)
+    try:
+        yield
+    finally:
+        TYPED.reset(held)
 
 
 def agent_variable(environ: Optional[Mapping[str, str]] = None) -> str:
     """The first variable that says an AI agent runs this command, or an empty string."""
+    if environ is None and TYPED.get():
+        return ""
     env = os.environ if environ is None else environ
     return next((name for name in AGENT_VARIABLES if env.get(name, "").strip().lower() not in OFF), "")
 

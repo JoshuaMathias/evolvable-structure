@@ -36,7 +36,6 @@ from esoi.structure.intent_registry.specs import FILES
 from esoi.structure.intent_registry.tables import ids, read_csv, read_header, write_csv
 
 Row = Dict[str, str]
-FILE_OF = {entity: name for entity, (name, _) in FILES.items()}
 KEY_OF = {name: key for name, key in FILES.values()}
 
 

@@ -60,7 +60,6 @@ def policy_for(config: Config, solution_id: str, component: str = "", per_case: 
                   holdout=holdout_fraction(config))
 
 
-DEFAULT_SWITCHING_TIER = "4"   # the template's "Tier 4 by default" for a metric's `switching_tier` (only relevant once an implementation ran on a higher tier)
 TIER_WORDS = re.compile(r"^\s*tier[\s_-]*(\d+|final)\s*$", re.I)
 
 

@@ -1,9 +1,7 @@
-"""Share a session with its owner: two pages anyone can open in an editor, for whatever the current work is about.
+"""Share a session with its owner: two pages anyone can open in an editor, for whatever the current work is about. This module holds the AI's; ``owner_page`` holds the owner's.
 
 * The STATUS page is mainly for the AI to write: ``esoi session status SOLUTION --page FILE``. What the specifications hold (the containing solution, its problems and ideals, the top intent, the
   milestones from the top solution down to this one) is written from them each time; what only the session knows (its state, what to review, what is being done, the history) is kept as it stands.
-* The OWNER's page is mainly for the owner to write: a prompt, which may change over time, then questions and answers. ``esoi session answers --person KEY --page FILE`` adds what ``esoi next`` asked that
-  person and what they answered, so the page is the record of it. Nothing already on the page is changed or removed: once a question is there, its text is the owner's.
 
 ``facts`` is the same as plain data, so a caller (an agent hub, an app, a document) shows it on another surface without reading Markdown. ``SECTIONS`` is the template. No model is called.
 """
@@ -16,8 +14,9 @@ from typing import Any, Dict, List, Optional, Tuple
 from esoi.optimization.keep_metric_record import next_milestone
 from esoi.structure.intent_registry import intents, milestones, registry
 from esoi.structure.intent_registry.config import Config
-from esoi.structure.intent_registry.record_the_latest_interaction import interactions
 from esoi.structure.intent_registry.tables import ids
+from esoi.ui.share_a_session import owner_page
+from esoi.understanding.solution_consideration import knowledge
 
 # The status page: each section in order, whether the specifications fill it, and what stands there until the session writes something.
 SECTIONS: Tuple[Tuple[str, bool, str], ...] = (
@@ -28,9 +27,8 @@ SECTIONS: Tuple[Tuple[str, bool, str], ...] = (
     ("Now", False, "- Doing now:\n- Next:"),
     ("History", False, ""),
 )
-ANSWERS = "# Questions and answers"
 SOLUTION_FIELDS = ("purpose", "description", "measures_of_success", "milestones")
-MORE_FIELDS = ("application_question", "out_of_scope", "knowledge")      # shown when they are filled in; nothing is missing without them
+MORE_FIELDS = ("application_question", "out_of_scope")      # shown when they are filled in; nothing is missing without them
 PROBLEM_FIELDS = ("description", "who_has_it", "significance")
 IDEAL_FIELDS = ("principle", "state_description", "hints_of_measurement")
 INTENT_FIELDS = ("solution_coherence",)
@@ -42,9 +40,10 @@ EARLIER = {"description": "problem"}   # the column a specification written befo
 
 
 def one_line(text: str, limit: int = LONGEST) -> str:
-    """The first sentence of a field, cut at a word when it is long."""
+    """The first sentence of a field. A long one ends where a clause does, or at a word where none ends in its second half."""
     first = re.split(r"(?<=[.!?])\s", " ".join((text or "").split()), maxsplit=1)[0]
-    return first if len(first) <= limit else first[:limit].rsplit(" ", 1)[0] + " ..."
+    clause = re.match(rf".{{{limit // 2},{limit}}}(?=[,;:] )", first)
+    return first if len(first) <= limit else (clause[0] if clause else first[:limit].rsplit(" ", 1)[0]) + " ..."
 
 
 def label(field: str) -> str:
@@ -89,11 +88,12 @@ def facts(project: Config, solution_id: str) -> Tuple[Dict[str, Any], Optional[s
     mine = set(ids(row.get("problem_ids", "")) + ids(row.get("ideal_ids", "")))      # shown with the solution, so not again with the intent
     chain = [next_milestone.solution_named(loaded, i) or {} for i in seen]               # what this work serves on the way up stands first in the intent's lists
     first = {i for s in chain for i in ids(s.get("problem_ids", "")) + ids(s.get("ideal_ids", ""))}
-    metric = next((m for m in loaded.metrics if m["metric_id"] == row.get("authoritative_metric_id")), None)
-    measure = (metric.get("purpose") or metric["metric_id"]) if metric else ""
+    written = registry.read_rows(project, "metrics.csv") + loaded.metrics      # its own words first: the loaded ones may be those of a way of measuring that many metrics share
+    measure = next((m["purpose"] for m in written if m["metric_id"] == row.get("authoritative_metric_id") and m.get("purpose")), row.get("authoritative_metric_id", ""))
     siblings = next_milestone.intent_solutions(loaded, top_id)
     return {
-        "solution": {"id": solution_id, "name": row.get("name", ""), "approach": row.get("approach", ""), **{f: row.get(f, "") for f in SOLUTION_FIELDS + MORE_FIELDS}, "milestones": milestones_told(row), "metric": measure,
+        "solution": {"id": solution_id, "name": row.get("name", ""), "approach": row.get("approach", ""), **{f: row.get(f, "") for f in SOLUTION_FIELDS + MORE_FIELDS + ("knowledge",)}, "milestones": milestones_told(row), "metric": measure,
+                     "known": [k["claim"] for k in knowledge.all_items(project, loaded) if solution_id in k["solution_ids"] and k["status"] == "active"],
                      "problems": about(loaded.problems, "problem_id", ids(row.get("problem_ids", "")), PROBLEM_FIELDS),
                      "ideals": about(loaded.ideals, "ideal_id", ids(row.get("ideal_ids", "")), IDEAL_FIELDS)},
         "intent": {"id": top_id, "name": top.row.get("name", "") if top else "", "vision": top.row.get("vision_statement", "") if top else "",
@@ -144,6 +144,8 @@ def generated(data: Dict[str, Any]) -> Dict[str, str]:
     s, i, lacking = data["solution"], data["intent"], gaps(data)
     solution = [f"**{s['name']}**: {one_line(s['approach'])}"] + [f"- {label(f)}: {' '.join(s[f].split()) or 'not specified yet'}" for f in SOLUTION_FIELDS]
     solution += [f"- Authoritative metric: {one_line(s['metric']) or 'not specified yet'}"] + [f"- {label(f)}: {one_line(s[f])}" for f in MORE_FIELDS if s[f]]
+    known = s.get("known") or []
+    solution += ["- Knowledge:"] * bool(known) + [f"  - {one_line(claim)}" for claim in known[:MOST]] + [f"  - and {len(known) - MOST} more"] * (len(known) > MOST)
     solution += described("Problems", s["problems"]) + described("Ideals", s["ideals"])
     intent = [f"**{i['name']}**: {i['vision'] or 'no vision statement yet'}"] + [f"- {label(f)}: {' '.join(i[f].split())}" for f in ("opportunities",) + INTENT_FIELDS if i[f]]
     intent += described("Problems", i["problems"]) + described("Ideals", i["ideals"])
@@ -181,66 +183,11 @@ def status_page(data: Dict[str, Any], page: str = "", title: str = "") -> str:
     return "\n\n".join(out) + "\n"
 
 
-def asked(project: Config, person: str) -> List[Dict[str, str]]:
-    """What ``esoi next --person`` asked this person and what became of it, oldest first."""
-    found = []
-    for entry in interactions.store_for(project).load(person).get("acts", []):
-        act = entry.get("act", {})
-        if entry.get("status") in ("stale", "superseded"):
-            continue
-        choices = "; ".join(one_line(str(c.get("text") or c.get("name") or c.get("id") or c.get("solution_id") or "")) for c in act.get("choices", []))
-        found.append({"id": entry["id"], "question": " ".join((act.get("question") or act.get("text", "")).split()), "about": act.get("spec_id") or entry.get("scope", ""), "choices": choices,
-                      "command": act.get("command", ""), "answer": str(entry.get("answer") or ""), "by": str(entry.get("answered_by") or "")})
-    return found
-
-
-def answers_page(page: str, entries: List[Dict[str, str]]) -> str:
-    """The owner's page with each question it lacks added at the end. An answer given on the command line is filled in only where the page has none."""
-    page = page.rstrip("\n")
-    if not re.search(r"^" + ANSWERS + r"[ \t]*$", page, re.M):
-        page += ("\n\n\n" if page else "") + ANSWERS
-    for e in entries:
-        mark = f"<!-- esoi {e['id']} -->"
-        if mark in page:
-            if e["answer"]:
-                before, _, after = page.partition(mark)
-                block, rest = (re.split(r"(?=^## )", after, maxsplit=1, flags=re.M) + [""])[:2]
-                block = re.sub(r"^Answer:[ \t]*$", lambda m: f"Answer:  {e['answer']}", block, count=1, flags=re.M)
-                block = re.sub(r"^By:[ \t]*$", lambda m: f"By:      {e['by'] or 'you'}", block, count=1, flags=re.M)
-                page = before + mark + block + rest
-            continue
-        number = max([int(n) for n in re.findall(r"^## (\d+)\.", page, re.M)] or [0]) + 1
-        lines = [f"## {number}. {e['question']}", mark, "", f"About:   {e['about']}"]
-        lines += [f"Choices: {e['choices']}"] if e["choices"] else []
-        lines += [f"Answer:  {e['answer']}".rstrip(), f"By:      {(e['by'] or 'you') if e['answer'] else ''}".rstrip()]
-        page += "\n\n\n" + "\n".join(lines)
-    return page.rstrip("\n") + "\n"
-
-
-def save(path: str, old: str, new: str) -> str:
-    if new != old:
-        Path(path).parent.mkdir(parents=True, exist_ok=True)
-        Path(path).write_text(new, encoding="utf-8")
-    return f"{'Wrote' if new != old else 'Already current:'} {path}"
-
-
-def read(path: str) -> str:
-    return Path(path).read_text(encoding="utf-8") if path and Path(path).is_file() else ""
-
-
-def session(project: Config, page: str, subject: str = "", person: str = "", path: str = "") -> Tuple[List[str], Optional[str]]:
+def session(project: Config, subject: str = "", path: str = "") -> Tuple[List[str], Optional[str]]:
     """The command: ``(lines to print, what is wrong)``. With no ``path`` the page is printed and nothing is written."""
-    old = read(path)
-    if page == "status":
-        data, error = facts(project, subject) if subject else ({}, "say which solution the session is about: `esoi session status SOLUTION`")
-        if error:
-            return [], error
-        new = status_page(data, old, Path(path).name.split(".")[0] if path else "")
-        missing = [f"{level}: {', '.join(names)}" for level, names in gaps(data).items() if names]
-        if path and missing:
-            return [save(path, old, new), "Fill these in with `esoi specs`, then run this again:"] + [f"  {m}" for m in missing], None
-    else:
-        if not interactions.resolved(person):
-            return [], "whose answers? `esoi session answers --person KEY`, with the key given to `esoi next --person KEY`"
-        new = answers_page(old, asked(project, person))
-    return ([save(path, old, new)] if path else new.splitlines()), None
+    data, error = facts(project, subject) if subject else ({}, "say which solution the session is about: `esoi session status SOLUTION`")
+    if error or not path:
+        return [] if error else status_page(data).splitlines(), error
+    wrote = owner_page.write(path, lambda page: status_page(data, page, Path(path).name.split(".")[0]))
+    missing = [f"{level}: {', '.join(names)}" for level, names in gaps(data).items() if names]
+    return [f"{'Wrote' if wrote else 'Already current:'} {path}"] + (["Fill these in with `esoi specs`, then run this again:"] + [f"  {m}" for m in missing] if missing else []), None

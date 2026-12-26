@@ -13,6 +13,7 @@ The same specifications (problems, ideals, solutions, implementations, metrics) 
 - **With paper:** [Apply ESOI by hand](docs/how-to/apply-by-hand.md). Seven lines, about ten minutes, and [when to skip them](docs/how-to/apply-by-hand.md#when-to-skip-this).
 - **With too much to do:** [Choose what comes first](docs/how-to/choose-what-comes-first.md), in about fifteen minutes.
 - **With code or an AI agent:** [Quick Start](#quick-start). The `esoi` program compares ways in code. A plan without code needs only paper, an AI and a phone alarm.
+- **With an AI over days:** [Two pages, one for each of you](docs/how-to/see-where-a-session-stands.md).
 - **With questions:** [What ESOI is](docs/explanation/what-is-esoi.md).
 
 ![ESOI at a glance: an intent holds a problem, an ideal, a solution, its implementations and the metric that picks the best one](docs/assets/esoi-structure.svg)
@@ -149,7 +150,6 @@ its core; Google Sheets sync is an optional extra (`esoi[sheets]`).
 | [`implementations/python/`](implementations/python/) | The `esoi` package and command (`pip install esoi`): checks, measuring, a leaderboard, a review tracker |
 | [`examples/`](examples/) | Repositories that adopted ESOI, as short testimonials |
 | [`esoi/`](esoi/) | ESOI applied to this repository: its top intent and its specifications |
-| [Edit the specifications where you work](docs/explanation/edit-the-specs-where-you-work.md) | Where the specifications are, how to edit them on GitHub (`SPECS.md`, then `esoi specs apply`), and how to keep a copy in another system in step |
 | [Specifications beside the code](docs/reference/specs-beside-code.md) | The standard for keeping each solution's specifications in the folder that holds its code, with a generated README in each |
 
 ## Contributing and licence

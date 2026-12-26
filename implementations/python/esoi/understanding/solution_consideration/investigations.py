@@ -45,6 +45,7 @@ from typing import Dict, List, Mapping, Optional, Tuple
 
 from esoi.terminal_text import amount
 from esoi.structure.intent_registry import intents
+from esoi.structure.intent_registry.days import as_date
 from esoi.structure.intent_registry.tables import read_csv
 
 FILE = "investigations.csv"
@@ -72,13 +73,6 @@ KIND_NEEDS = {"review": ("decision", "criteria", "sources", "queries", "found", 
 SYNTHESIS = ("synthesis_known", "synthesis_contested", "synthesis_unknown")
 SEP = ";"
 PILE_UP = 5   # this many investigations on one top-level solution, none with a narrower solution link, suggest a solution may be missing
-
-
-def as_date(text: str) -> Optional[datetime.date]:
-    try:
-        return datetime.date.fromisoformat((text or "").strip()[:10])
-    except ValueError:
-        return None
 
 
 def parts(cell: str) -> List[str]:

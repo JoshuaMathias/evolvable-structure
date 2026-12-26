@@ -129,19 +129,6 @@ def parse_milestones(cell: Optional[str], in_order: bool = False) -> List[Dict[s
     return [m for m in out if m["text"]]
 
 
-def format_milestones(milestones: Iterable[Dict[str, object]]) -> str:
-    """The ``milestones`` cell for these milestones (``parse_milestones`` reads it back): numbered from 1, a met one ending
-    ``[met: DATE]`` (or ``[met]`` with no date)."""
-    parts = []
-    for i, m in enumerate([m for m in milestones if str(m.get("text", "")).strip()], 1):
-        text = str(m["text"]).strip()
-        if m.get("met") or str(m.get("met_on", "")).strip():
-            on = str(m.get("met_on", "")).strip()
-            text += f" [met: {on}]" if on else " [met]"
-        parts.append(f"{i}. {text}")
-    return " ".join(parts)
-
-
 # ---- splitting the old text ---------------------------------------------------------------------------------------
 
 SENTENCE = re.compile(r"(?<=[.!?])\s+(?=[A-Z])")
