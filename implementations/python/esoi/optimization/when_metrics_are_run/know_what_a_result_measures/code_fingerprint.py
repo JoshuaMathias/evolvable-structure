@@ -18,6 +18,7 @@ from esoi.optimization.when_metrics_are_run.know_what_a_result_measures import g
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.stale_scope import judge, scope_for
 
 COLUMN = "code_fingerprint"
+NOTED_FOR = "noted:"   # begins the entry of a result noted by hand: the file that the way names, and the digest of what it held
 SHARED = "shared"   # the entry of the code that other implementations use too, which makes nothing stale (``shared_code``)
 MADE_AS = "v1"   # raise it when the same code would give another fingerprint: one of another version says nothing
 

@@ -68,10 +68,12 @@ def report(bad: Sequence[str], waiting: Sequence[str], pages: Sequence[str], adv
         out += [("Next: " if n == 0 else "  ") + line for n, line in enumerate(next_words)]
     if pages:
         out.append(f"Pages: {amount(len(pages), 'page')} older than your last change; `esoi check --write-docs` writes them again")
+    older = [of_line(line) for line in advisory if " noted by hand; " in line]
+    out += older
     nameless = [found.group(1) for line in advisory if (found := NAMELESS.match(line))]
     if listed and nameless:
         out += ["For later, not needed now:"] + [f"  {ident}: has no name of its own yet, so its id is shown" for ident in nameless]
-    rest = len(advisory) - (len(nameless) if listed else 0)
+    rest = len(advisory) - len(older) - (len(nameless) if listed else 0)
     if rest:
         out.append(f"For later: {amount(rest, 'note')} about how the specifications fit together, none needed now; " + (MORE if listed else "`esoi check --findings` says more"))
     if set_aside:

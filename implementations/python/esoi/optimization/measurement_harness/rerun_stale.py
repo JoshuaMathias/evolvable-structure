@@ -22,7 +22,7 @@ def stale_arms(config: Config) -> List[Tuple[str, str]]:
     """Each selected arm of the registry, then every other recorded arm of its component that competes with it (an
     ablation or validity arm is no rival). A rival recorded on other cases or another sample is included: it is not compared until it is
     re-run on the selected arm's cases and sample."""
-    from esoi.optimization.leaderboard import arm_kinds, arm_selection, results_log
+    from esoi.optimization.leaderboard import arm_kinds, arm_selection, noted_by_hand, results_log
     from esoi.optimization.leaderboard.archived import component_archived
     from esoi.structure.intent_registry.registry import load
     latest = results_log.latest_results(config.results_path)   # every arm, even one recorded only on named cases
@@ -30,7 +30,7 @@ def stale_arms(config: Config) -> List[Tuple[str, str]]:
     registry = load(config)
     for row in registry.solutions:
         comp, impl = arm_selection.selected_arm(config, row, "", registry)
-        if not comp:
+        if not comp or comp == noted_by_hand.component_of(row["solution_id"]):      # what a person noted is no run that can be made again
             continue
         for arm in [(comp, impl)] + [(comp, name) for name, r in sorted(latest.get(comp, {}).items())
                                  if not arm_kinds.is_ablation(r, config.evaluation)]:

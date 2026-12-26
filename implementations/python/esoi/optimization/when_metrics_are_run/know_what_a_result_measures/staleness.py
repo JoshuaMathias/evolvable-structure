@@ -225,13 +225,17 @@ def say_changes(found: Dict[str, Any], say) -> None:
 def explain_cli(config: Config, component: str, say=print, rule: str = "") -> int:
     """``esoi stale --explain COMPONENT [--rule RULE]``: for each recorded arm of the component, the rule in force, the files changed
     since its row's commit that count and who owns them, and the ones that are ignored and who owns those."""
-    from esoi.optimization.leaderboard import results_log
+    from esoi.optimization.leaderboard import noted_by_hand, results_log
     from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.shared_code import shared_note
+    from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.stale_reasons import stale_reason
     arms = results_log.latest_results(config.results_path, whole=True).get(component)
     if not arms:
         say(f"{component}: no recorded result, so nothing can be stale (a selected arm with no row is advice from esoi check)")
         return 0
     for impl, row in sorted(arms.items()):
+        if noted_by_hand.is_noted(row):
+            say(f"{component}/{impl}: {stale_reason(config, component, row) or 'noted by hand, and ' + ('no file that it was noted for changed' if row.get(code_fingerprint.COLUMN) else 'the notes name no file, so nobody can tell whether one changed')}")
+            continue
         sha = row.get("git_sha", "")
         found = explain(config, component, impl, sha, rule or None) if sha else None
         shared = shared_note(config, component, row) if not rule else ""

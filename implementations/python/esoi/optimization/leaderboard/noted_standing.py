@@ -20,7 +20,7 @@ from typing import Any, Callable, Dict, List, Optional, Set, Tuple
 
 from esoi.terminal_text import amount
 from esoi.optimization.leaderboard import asked_before_a_number, cascade_stages, closed_answers, ways_side_by_side
-from esoi.optimization.leaderboard.noted_by_hand import (changed_way, NUMBER, ONLY_THERE, SHARE, Row, Try, answers, bare, component_of, changed_since, counted_as, figure, percent, plain, read_result,
+from esoi.optimization.leaderboard.noted_by_hand import (changed_way, NUMBER, ONLY_THERE, SHARE, Row, Try, answers, bare, component_of, changed_since, counted_as, figure, joined, percent, plain, read_result,
                                                          said_otherwise, says_how_it_went, stands_for, tries, visions_of, was_said, words_of)
 from esoi.optimization.leaderboard.stats import highest_share
 from esoi.optimization.leaderboard.tried_in_order import one_after_the_other
@@ -721,5 +721,7 @@ def selected_name(loaded: Any, solution_id: str) -> str:
 
 def report(config: Any, solution_id: str, loaded: Any, reasons: bool = False) -> List[str]:
     """The comparison of a solution's hand-noted alternatives as lines to print, with the selection of the specifications marked."""
+    from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.stale_reasons import stale_reason
     found = comparison(config, solution_id, loaded)
-    return found.lines(selected_name(loaded, solution_id), reasons) if found else []
+    older = {impl: why for impl, row in joined(config, solution_id).items() if (why := stale_reason(config, component_of(solution_id), row))}
+    return found.lines(selected_name(loaded, solution_id), reasons) + [f"  ~ {impl}: {why}. To note how it does now: `esoi attest {solution_id} {impl} --result RESULT`" for impl, why in older.items()] if found else []
