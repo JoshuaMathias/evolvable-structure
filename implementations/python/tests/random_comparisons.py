@@ -220,13 +220,7 @@ def ask(table, seed, differs):
     with open("esoi/README.md", encoding="utf-8") as file:
         differs("page: it shows the comparison at once", "| 1 | " in file.read(), True)
     if table.floor:
-        path = "esoi/metrics.csv"
-        rows = list(csv.DictReader(open(path, encoding="utf-8")))
-        rows[0]["cascading_conditionals"] = f"whole [sample=full | real=yes | tier=1{'' if table.floor == 'none' else f' | min-pass-rate={table.floor}'}]"
-        with open(path, "w", encoding="utf-8", newline="") as file:
-            out = csv.DictWriter(file, rows[0])
-            out.writeheader()
-            out.writerows(rows)
+        stage(table.floor)
     of_leaderboard(ref, differs)
     of_choice(ref, called, differs)
     of_page(ref, ref.own, differs)
@@ -437,6 +431,8 @@ class Runs:
             for case in self.cases:
                 self.said[case][way] = [{"ok": draw.random() < good, "score": round(min(1, max(0, good + draw.uniform(-0.4, 0.4))), draw.choice([1, 3])), "cost": round(draw.random() * dear, 10)} for _ in range(self.times[way])]
 
+        self.staged = draw.random() < 0.5      # whether a stage of the metric decides
+
     def worth(self, way, case, at):
         """What one run of a case is worth, in millionths. A run's cost is shared out equally among its cases."""
         said = self.said[case][way][at]
@@ -466,6 +462,17 @@ class Runs:
         weights = {"passes": "", "score": "weights = { accuracy = 1 }\n", "cost": f"weights = {{ accuracy = 0.7, cost = 0.3 }}\ncost_per_case_usd = {self.budget:.6f}\n"}[self.by]
         with open(os.path.join(folder, "esoi.toml"), "a", encoding="utf-8") as file:
             file.write((f"\n[balance.{self.called}]\n{weights}" if weights else "") + (f"\n[selection]\nholdout = {self.held_out}\n" if self.held_out else ""))
+
+
+def stage(floor):
+    """The metric gets one stage, with a minimum unless ``floor`` is ``none``."""
+    path = "esoi/metrics.csv"
+    rows = list(csv.DictReader(open(path, encoding="utf-8")))
+    rows[0]["cascading_conditionals"] = f"whole [sample=full | real=yes | tier=1{'' if floor == 'none' else f' | min-pass-rate={floor}'}]"
+    with open(path, "w", encoding="utf-8", newline="") as file:
+        out = csv.DictWriter(file, rows[0])
+        out.writeheader()
+        out.writerows(rows)
 
 
 def put(folder, name, text):
@@ -498,6 +505,8 @@ def run_mismatches(seed, folder):
         for name in ("results.csv", "per_case.csv", "runs.csv"):
             put(folder, f"evaluation/components/{name}", "")
         runs.write(folder)
+        if runs.staged:
+            stage("none")
         for words in (["init", "-q", "."], ["add", "-A"], ["-c", "user.name=T", "-c", "user.email=t@example.com", "commit", "-qm", "all"]):
             subprocess.run(["git", *words], check=True)
         for way in runs.ways:

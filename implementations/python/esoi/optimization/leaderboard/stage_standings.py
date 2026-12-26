@@ -238,8 +238,10 @@ def keep_case_runs(config, component: str, standing: Dict[str, "Standing"], per_
 def counted_results(config, stale: Optional[Callable] = None) -> Dict[str, Dict[str, List[Row]]]:
     """Every result as each command that decides or shows a decision reads it: the repeated runs of one version of the code as one result (``pooled_history``)."""
     from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import stale_reason
+    if not (results := results_log.all_results(config.results_path)):
+        return {}
     with intents.one_state(config):
-        return {c: pooled_history(found, lambda row, c=c: (stale or stale_reason)(config, c, row, False), config) for c, found in results_log.all_results(config.results_path).items()}
+        return {c: pooled_history(found, lambda row, c=c: (stale or stale_reason)(config, c, row, False), config) for c, found in results.items()}
 
 
 def pooled_history(history: Dict[str, List[Row]], stale: Callable[[Row], str], config=None) -> Dict[str, List[Row]]:
