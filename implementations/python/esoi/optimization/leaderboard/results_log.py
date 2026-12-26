@@ -1,11 +1,12 @@
 """Read the committed results log and the per-case log: rows by component and implementation, with whole-run rows kept apart from partial and slice rows."""
 from __future__ import annotations
 
+import re
 from pathlib import Path
 from typing import Dict, List
 
 from esoi.optimization.leaderboard import noted_by_hand
-from esoi.structure.intent_registry.config import Config
+from esoi.structure.intent_registry.config import Config, ConfigError
 from esoi.structure.intent_registry.tables import read_log
 
 
@@ -13,6 +14,7 @@ Row = Dict[str, str]
 Rows = Dict[str, Row]
 
 SLICE_MARK = "slice:"
+NUMBERS = ("cases", "passed", "balanced", "cost_usd", "model_calls", "tokens_in", "tokens_out", "seconds")      # what a ranking reads: a line where one can't be read is refused, never read as 0
 
 
 def slice_id(row: Row) -> str:
@@ -68,6 +70,9 @@ def read_results(path: Path, slices: bool, stopped: bool = False) -> Dict[str, D
     for number, row in enumerate(read_log(path), 1):
         if not (row.get("component") and row.get("impl")):
             continue   # a line that names no implementation is no result
+        for name in NUMBERS:
+            if not re.fullmatch(r"\s*([-+]?(\d+\.?\d*|\.\d+)([eE][-+]?\d+)?)?\s*", str(row.get(name) or "")):
+                raise ConfigError(f"In {Path(path).name}, result {number} ({row['component']}, {row['impl']}, {row.get('date', '')}) has {name} = {row[name]!r}, which is no number: mend that line, then ask again")
         if bool(slice_id(row)) != slices or is_stopped(row) != stopped:
             continue
         if noted_by_hand.is_noted(row):

@@ -5,10 +5,10 @@ import time
 from dataclasses import dataclass, field
 from typing import Any, Callable, Dict, Iterable, List, Optional, Tuple
 
-from esoi.optimization.measurement_harness import kept_answers
+from esoi.optimization.measurement_harness import balance, kept_answers
 from esoi.optimization.measurement_harness.resource_metering.interface import access
 from esoi.optimization.measurement_harness.resource_metering.interface import CallMeter
-from esoi.optimization.measurement_harness.run_errors import RunError
+from esoi.optimization.measurement_harness.run_errors import RunError, SetupError
 from esoi.optimization.measurement_harness.seen_inputs import Inputs, watching
 from esoi.optimization.when_metrics_are_run.interface import BudgetExceeded, run_log
 
@@ -62,6 +62,7 @@ class Tools:
     inputs: Optional[Inputs] = None
     again: Dict[str, kept_answers.Again] = field(default_factory=dict)   # the cases whose kept answers a changed scorer scores again
     keep: Callable[[str, kept_answers.Answers], None] = lambda case_id, heard: None
+    less: str = ""      # what to say of scores, of which more is better, when the metric says that less of it is
 
 
 def run_one(case: Dict[str, Any], tools: Tools) -> Tuple[Dict[str, Any], float, Optional[Dict[str, Any]]]:
@@ -121,6 +122,8 @@ def run_cases(cases: Iterable[Dict[str, Any]], tools: Tools, say: Callable[[str]
         else:
             row, spent, noted = run_one(case, tools)
         rows.append(row)
+        if balance.grades([rows[0], row]) and tools.less:      # stops the run at its case, before the next one is paid for
+            raise SetupError(tools.less)
         log.case(row, spent, inputs=noted)
         say(f"[{row['id']:9}] {'PASS' if row['ok'] else 'ERROR' if run_log.raised(row) else 'FAIL'} calls={row['calls']} {row.get('got', '')} | {row.get('note', '')}")
         tools.heard(row)

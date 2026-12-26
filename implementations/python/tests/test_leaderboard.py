@@ -1,6 +1,8 @@
 """Ranking, verdicts, noise margins and arm tags."""
 import pytest
 
+from esoi import scaffold
+from esoi.__main__ import main
 from esoi.optimization.leaderboard import arm_kinds, board_report, case_identity, held_out_parts, ranking, results_log, rival_decisions, rival_pairing, switching_policy, verdict_labels
 from esoi.optimization.leaderboard import stats
 from esoi.structure.intent_registry.config import Config
@@ -127,12 +129,17 @@ def test_complementary_arms_are_listed_apart(tmp_path):
     assert any("Complementary arms" in line for line in lines)
 
 
-def test_one_malformed_results_line_does_not_stop_the_board(tmp_path):
-    path = tmp_path / "results.csv"
-    path.write_text("date,component,impl,cases,passed\n2026-01-01,c,a,2,\n,,,,\n2026-01-01,c,b,x,1\n")
-    rows = results_log.latest_results(path)
-    assert set(rows["c"]) == {"a", "b"}
-    assert ranking.pass_rate(rows["c"]["a"]) == 0.0 and ranking.pass_rate(rows["c"]["b"]) == 1.0
+@pytest.mark.parametrize("cases, passed, balanced", [("x", "1", ""), ("2", "two", ""), ("2", "1", "high"), ("2", "1", "nan"), ("2", "1", "inf"), ("1_0", "1", "")])
+def test_a_number_that_cannot_be_read_is_said_and_never_ranked_as_zero(tmp_path, monkeypatch, capsys, cases, passed, balanced):
+    scaffold.init(tmp_path, "demo_pkg", say=lambda text: None)
+    path = tmp_path / "evaluation" / "components" / "results.csv"
+    path.write_text(f"date,component,impl,cases,passed,balanced\n2026-01-01,greet_a_person,greet,2,,\n,,,,,\n2026-01-01,greet_a_person,plain,{cases},{passed},{balanced}\n")
+    monkeypatch.chdir(tmp_path)
+    for command in (["leaderboard"], ["check"], ["cascade"], ["select", "--promote"], ["next"]):
+        capsys.readouterr()
+        assert main(command) == 2, command
+        said = capsys.readouterr().err
+        assert "In results.csv, result 3 (greet_a_person, plain, 2026-01-01) has" in said and "which is no number: mend that line" in said
 
 
 def history(*items):

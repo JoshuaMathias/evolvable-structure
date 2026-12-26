@@ -118,3 +118,31 @@ def test_answers_that_are_each_separate_are_counted_one_by_one(tmp_path, monkeyp
         assert main(shlex.split(command)) == 0, command
     said = capsys.readouterr().out
     assert "8 of 10" in said and "3 of 10" in said and "is one try" not in said
+
+
+@pytest.mark.parametrize("scorer, said", [
+    ("{'ok': True, 'score': 44}", "score = 44"), ("{'ok': True, 'score': -0.5}", "score = -0.5"), ("{'ok': True, 'score': float('nan')}", "score = nan"), ("{'ok': True, 'score': '0.5'}", "score = '0.5'"),
+    ("{'ok': True, 'score': True}", "score = True"), ("{'ok': 44}", "ok = 44"), ("{'ok': True, **({} if case['id'] == 'c2' else {'score': 0.5})}", "no score, and other cases have one")])
+@pytest.mark.parametrize("table", ["", ONLY_THE_SCORE], ids=["pass or fail decides", "the score decides"])
+def test_a_score_that_cannot_be_used_stops_the_run_at_its_case(measured, tmp_path, capsys, scorer, said, table):
+    config, _ = measured(table)
+    recorded = config.results_path.read_text()
+    (tmp_path / "evaluation" / "components" / "greet_a_person" / "score.py").write_text(f"def score_case(fn, case):\n    return {scorer}\n")
+    del sys.modules["greet_a_person.score"]
+    capsys.readouterr()
+    assert main(["run", "greet_a_person", "--impl", "near", "--record"]) == 2
+    out = "".join(capsys.readouterr())
+    assert f"{'c2' if 'case' in scorer else 'c1'}: score.py returned {said}. " in out and "from 0 to 1, where 1 is best" in out and "[c3" not in out
+    assert config.results_path.read_text() == recorded
+
+
+def test_scores_are_not_ranked_while_the_metric_says_that_less_is_better(measured, capsys):
+    config, _ = measured(ONLY_THE_SCORE)
+    recorded = config.results_path.read_text()
+    assert main(["new", "metric", "greet-a-person", "--lower-is-better", "--apply"]) == 0
+    capsys.readouterr()
+    assert main(["run", "greet_a_person", "--impl", "near", "--record", "--fresh"]) == 2
+    out = "".join(capsys.readouterr())
+    command = re.search(r"`esoi (new metric [^`]*)`", out)[1]
+    assert "less is better" in out and config.results_path.read_text() == recorded
+    assert main(shlex.split(command)) == 0 and main(["run", "greet_a_person", "--impl", "near", "--record", "--fresh"]) == 0

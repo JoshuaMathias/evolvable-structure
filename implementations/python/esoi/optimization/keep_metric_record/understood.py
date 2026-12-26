@@ -74,12 +74,12 @@ def set_day(config: Any, solution_id: str, day: str, by: str = "") -> None:
         keep(config, solution_id, f"{noted_by_hand.ASKED['look']}: skip", by)
 
 
-def metric_said_back(solution_id: str, words: str, intent_id: str = "INTENT") -> List[str]:
+def metric_said_back(solution_id: str, words: str, intent_id: str = "INTENT", metric_id: str = "") -> List[str]:
     """Which way of a metric is better, and that one sign ranks the ways, with what to do where the words hold two."""
     direction = closed_answers.better(words)
     other = {"lower": "higher", "higher": "lower"}.get(direction, "")
     return [*([f"{UNDERSTOOD}{'less' if direction == 'lower' else 'more'} of it is better. If not, say it otherwise:", f"  esoi new metric {solution_id} --{other}-is-better --apply"] if direction else []),
-            "One sign ranks the ways, by the one result noted each time. If these words hold two, say which one decides:", f'  esoi specs set metric-{solution_id} purpose "THE ONE THAT DECIDES"',
+            "One sign ranks the ways, by the one result noted each time. If these words hold two, say which one decides:", f'  esoi specs set {metric_id or f'metric-{solution_id}'} purpose "THE ONE THAT DECIDES"',
             "And keep the other as what must not happen, or as a metric of its own:", f'  esoi answer {solution_id} "must not happen: THE OTHER" --apply', f'  esoi specs add {intent_id} metric "THE OTHER" --solution {solution_id} --apply']
 
 

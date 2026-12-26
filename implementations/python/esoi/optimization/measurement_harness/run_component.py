@@ -38,6 +38,7 @@ from pathlib import Path
 from typing import Any, Callable, Dict, List, NamedTuple, Optional, Tuple
 
 from esoi.terminal_text import amount, sentence
+from esoi.structure.intent_registry import registry
 from esoi.structure.intent_registry.interface import circumstances
 from esoi.optimization.leaderboard import gate_cases
 from esoi.optimization.leaderboard.case_identity import cases_digest
@@ -344,6 +345,17 @@ def measure_run(run: Run, tools: Tools) -> tuple:
     return rows, reused, stopped, own_at, parts
 
 
+def says_less(config: Config, component: str) -> str:
+    """What is open where the metric of a component says that less of it is better: a score says that 1 is best, and nobody can tell which of the two score.py meant. Blank where they agree."""
+    from esoi.optimization.leaderboard import closed_answers, noted_by_hand
+    for metric in registry.load(config).metrics:
+        words = noted_by_hand.words_of(metric)
+        if closed_answers.better(words) == "lower" and component in [found for found, _ in registry.harness_arms(config, metric.get("command", ""))]:
+            return (f"The metric says that less is better ({closed_answers.without_better(words)}), and score.py gives scores, of which 1 is best. {balance.AS_A_SCORE}. "
+                    f"Once score.py does that, say so: `esoi new metric {metric.get('solution_ids', '').split(';')[0]} --higher-is-better --apply`")
+    return ""
+
+
 def run_component(component: str, scorer: Callable, argv: List[str], config: Config,
                   say: Callable[[str], None] = print, guards: bool = True) -> Tuple[Dict[str, Any], List[Dict[str, Any]]]:
     """Drive one implementation over a component's cases; print each case; optionally record. Returns (summary, rows)."""
@@ -369,7 +381,7 @@ def run_component(component: str, scorer: Callable, argv: List[str], config: Con
     stops, stop_why = stop_rule(config, component, impl, args, choice, guards, score)
     run = Run(config, component, impl, args, say, choice.sample, builds, circs, choice.cases, stops, stop_why, choice)
     tools = Tools(scorer, fn, score, meter, guard, log, reuse, choice.plan.heard if choice.queued else (lambda row: None), choice.inputs, again,
-                  lambda case_id, heard: kept_answers.keep(config, component, impl, case_id, choice.run_id, heard))
+                  lambda case_id, heard: kept_answers.keep(config, component, impl, case_id, choice.run_id, heard), says_less(config, component))
     rows, reused, stopped, own_at, parts = measure_run(run, tools)
     run = replace(run, cases=choice.ran(rows))
     log.end("done" if not stopped else stopped.replace("stopped at", "stopped: at"))

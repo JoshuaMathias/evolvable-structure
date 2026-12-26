@@ -16,9 +16,14 @@ paid stage has to buy its price in accuracy, and the metric says by how much. St
 from __future__ import annotations
 
 import math
+from numbers import Real
 from typing import Any, Dict, List, Mapping, Optional, Sequence
 
+from esoi.optimization.measurement_harness.run_errors import SetupError
+
 PARTS = ("accuracy", "cost", "time")
+AS_A_SCORE = ("Give each case a score from 0 to 1, where 1 is best. For a count, take the most it can be, the same for every implementation: "
+              "count / most where more is better, 1 - count / most where less is. Nothing was recorded")
 
 # Deprecated, kept only so a consumer that still imports it (the hub's arm_choice.py) loads: it holds no weights, so a table without them fails loudly there
 # instead of scoring on invented numbers. Use ``weights_of(table)``.
@@ -78,18 +83,23 @@ def by_score(component: str) -> str:
 
 
 def grades(rows: Sequence[Mapping[str, Any]]) -> Optional[List[float]]:
-    """The graded ``score`` of each case, between 0 and 1, or ``None`` unless the scorer grades every one. A case that raised an error never reached the scorer: it counts 0 beside graded ones."""
+    """The graded ``score`` of each case, or ``None`` when the scorer gives none. A case that raised an error never reached the scorer: it counts 0 beside graded ones.
+    Raises ``SetupError`` at the first case whose score or ``ok`` can't be used as it is: none is capped, and none left out."""
     from esoi.optimization.when_metrics_are_run.run_log import raised
-    given = [row.get("score") for row in rows]
-    found = [0 if v is None and raised(row) else v for v, row in zip(given, rows)]
-    if all(v is None for v in given) or any(not isinstance(v, (int, float)) or isinstance(v, bool) or not 0 <= v <= 1 for v in found):
-        return None
-    return [float(v) for v in found]
+    scored = [row for row in rows if not raised(row)]
+    graded = any(row.get("score") is not None for row in scored)
+    for row in scored:
+        ok, score = row.get("ok"), row.get("score")
+        if isinstance(ok, Real) and ok not in (0, 1):
+            raise SetupError(f"{row['id']}: score.py returned ok = {ok}. ok is True or False: whether the answer is acceptable. How good it is goes into \"score\". {AS_A_SCORE}")
+        if graded and (not isinstance(score, Real) or isinstance(score, bool) or not 0 <= score <= 1):
+            raise SetupError(f"{row['id']}: score.py returned {'no score, and other cases have one' if score is None else f'score = {score!r}'}. {AS_A_SCORE}")
+    return [0.0 if raised(row) else float(row["score"]) for row in rows] if graded else None
 
 
 def graded_credit(rows: Sequence[Mapping[str, Any]]) -> Optional[float]:
     """The accuracy credit of a run whose scorer grades every case (such as an F-score of a multi-label case): the sum of the scores, so ``balanced`` takes the mean score as its accuracy.
-    ``None`` when any row has no score, and the accuracy is then the share of cases passed."""
+    ``None`` when no row has a score, and the accuracy is then the share of cases passed."""
     found = grades(rows)
     return None if found is None else math.fsum(found)      # the same whatever the order of the cases
 

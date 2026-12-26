@@ -123,6 +123,9 @@ class Config:
         names = self.layer_names
         if len(set(names)) != len(names):
             raise ConfigError("layers lists a layer twice")
+        held = self.selection.get("holdout", 0) if isinstance(self.selection, dict) else 0
+        if not isinstance(held, (int, float)) or not 0 <= held < 1:
+            raise ConfigError(f"[selection] holdout is {held!r}: write the share of the cases to keep out of the choice, from 0 to below 1, such as 0.2")
 
     @property
     def operator_types(self) -> List[str]:
