@@ -3,8 +3,9 @@
 * ``esoi session answers --person KEY --page FILE`` carries out what the owner typed behind "Answer:", once, by the same questions and commands as ``esoi next`` at a terminal (``answer_in_place.Round``), and
   adds what ``esoi next`` asked since. A changed answer takes the place of the earlier one, which stays with the act (``earlier``). One that doesn't fit is said with the reason and stays as it was typed.
 * ``esoi session wait --page FILE`` ends once the owner changed the page and stopped saving, and says what changed. What the AI wrote by command is no change (``last_read``).
+* ``esoi session set STATUS --page FILE`` and ``esoi session decide TITLE ...`` write the first line, and a decision that the AI drafted.
 
-Nothing the owner wrote is changed or removed, also when they save while a command writes. No model is called.
+Nothing the owner wrote is changed or removed, also when they save while a command writes. ``as_data`` is the page as plain data. No model is called.
 """
 from __future__ import annotations
 
@@ -161,6 +162,40 @@ def held_back(project: Config, path: str, always: bool = True) -> str:
     if not always and (status in (ACCEPTED, None) or old and status != status_of(old)):
         return f"the owner set the status to {status or 'something else'}, and that stands; read it with `esoi session wait --page {path}`"
     return ""
+
+
+def set_status(project: Config, path: str, status: str) -> Tuple[List[str], Optional[str]]:
+    wanted = next((s for s in (WORKING, AI_DONE) if s.lower() == plain(status).lower()), "")
+    if not wanted:
+        return [], f"an AI sets {WORKING} or \"{AI_DONE}\"; {DRAFT}, {READY} and \"{ACCEPTED}\" are the owner's to write on the page"
+    if why := held_back(project, path, False):
+        return [], why
+    was = status_of(read(path))
+    return [renew(project, path, lambda page: with_status(page, wanted) if status_of(page) in (was, status_of(last_read(project, path) or "")) else page)], None
+
+
+def decide(project: Config, path: str, title: str, parts: Dict[str, str]) -> Tuple[List[str], Optional[str]]:
+    """Add a decision that the AI drafted, numbered like the questions. The owner overrules it by editing it."""
+    if missing := [name for name, text in {"a title": title, **parts}.items() if not text.strip()]:
+        return [], f"a decision says what is the case now, what changes, the answer you drafted and why; missing: {', '.join(missing)}"
+    if why := held_back(project, path):
+        return [], why
+    if re.search(rf"^## \d+\. {re.escape(plain(title))}[ \t]*$", read(path), re.M):
+        return [], f"{path} has a decision \"{plain(title)}\" already"
+    return [renew(project, path, lambda page: page, lambda page: with_section(page, plain(title), ["", *(f"{name + ':':<8} {plain(text)}" for name, text in parts.items())]))], None
+
+
+def as_data(page: str) -> Dict[str, Any]:
+    """The page as plain data: ``status``, ``prompt``, and each of the ``questions`` of ``esoi next`` and of the ``decisions`` with what stands behind its labels (``answer``, ``by``, ``now``, ``change``, ...) and what the owner ``added`` below."""
+    head, _, rest = page.partition(ANSWERS)
+    found: Dict[str, Any] = {"status": status_of(page) or "", "prompt": re.sub(r"^# Prompt[ \t]*$", "", STATUS.sub("", head, count=1), count=1, flags=re.M).strip(), "questions": [], "decisions": []}
+    for number, title, block in re.findall(r"^## (\d+)\. (.*)\n((?:(?!^## \d+\.|^# ).*\n?)*)", rest, re.M):
+        ident = re.search(r"<!-- esoi (.+?) -->", block)
+        said = {label.lower(): text.strip() for label, text in re.findall(rf"^({LABELS}):(.*(?:\n(?!(?:{LABELS}):).*)*)", block, re.M)}
+        said["by"], _, more = said.get("by", "").partition("\n")
+        said.update({"added": more.strip()} if more.strip() else {})
+        found["questions" if ident else "decisions"].append({"number": int(number), "title": title.strip(), **({"id": ident[1]} if ident else {}), **said})
+    return found
 
 
 def as_asked(act: Dict[str, Any], scope: str) -> Tuple[Dict[str, Any], Tuple[next_step.Ask, ...], Optional[next_step.Step]]:
@@ -385,6 +420,7 @@ def session(project: Config, args: Any) -> Tuple[List[str], Optional[str]]:
     if args.page_kind != "answers" and not args.page:
         return [], "which page? add --page FILE"
     try:
-        return wait(project, args.page, args.quiet) if args.page_kind == "wait" else answers(project, args.person, args.page, args.run_line, args.config)
+        return {"wait": lambda: wait(project, args.page, args.quiet), "set": lambda: set_status(project, args.page, args.subject), "answers": lambda: answers(project, args.person, args.page, args.run_line, args.config),
+                "decide": lambda: decide(project, args.page, args.subject, {"Now": args.now, "Change": args.change, "Answer": args.answer, "Why": args.why, "By": "AI"})}[args.page_kind]()
     except (OSError, UnicodeDecodeError) as error:
         return [], f"{args.page}: {error}"

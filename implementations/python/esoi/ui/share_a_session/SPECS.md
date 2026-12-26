@@ -58,31 +58,31 @@
 
 ### share-a-session
 
-<!-- esoi-base: name=9d58e473 approach=d281d553 purpose=47b9b580 description=d472b509 out_of_scope=3c171a49 measures_of_success=3b87a302 milestones=6e6d01b5 limitations=549d0b1f knowledge=fa96bb22 parameters=aacf3b59 inputs=70160eee outputs=d37e1d50 effects=fad1f53a usage_notes=2051a84b application_question=6a4814d7 problem_ids=c46df006 ideal_ids=b60b19d0 metric_ids=d010c393 interface_name=1e109708 implementations=fef5b75f selected=ea039aa3 authoritative_metric_id=d010c393 milestones_sentence=442cd508 -->
+<!-- esoi-base: name=9d58e473 approach=184cfc98 purpose=47b9b580 description=d472b509 out_of_scope=145d3eb5 measures_of_success=3b87a302 milestones=6e6d01b5 limitations=84302e1f knowledge=fa96bb22 parameters=aacf3b59 inputs=70160eee outputs=8c4db4a2 effects=cdc93c41 usage_notes=e6183524 application_question=6a4814d7 problem_ids=c46df006 ideal_ids=b60b19d0 metric_ids=d010c393 interface_name=1e109708 implementations=fef5b75f selected=ea039aa3 authoritative_metric_id=d010c393 milestones_sentence=a9f9e311 -->
 
 > Chosen now: [Two pages, renewed in place](#share-a-sessiontwo_pages) (it is the one selected and it leads the metric, 18 of 18 cases).
 
 **Name:** Share a session
 
-**Approach:** Keep two pages for a session, one mainly written by each side. Renew from the specifications what they hold, keep as it stands what a side wrote, and let the owner's page be the record of what was asked and answered.
+**Approach:** Keep two pages for a session, one mainly written by each side. Renew from the specifications what they hold, keep as it stands what a side wrote, and let the owner's page be the record of what was asked, decided and answered. Tell the AI what the owner changed once they stop saving, and nothing of what it wrote itself.
 
 **Purpose:** Give an intent owner and the AI that acts for them one shared view of the work.
 
 **Description:** Work with an AI has two authors, and each needs a place of their own. A page mainly for the AI shows the solution the session serves, the top intent, and the milestone being worked on inside the milestones it advances, all from the specifications, so it is current without being written twice. A page mainly for the owner holds their prompt, which may change over time, and every question with its answer, so what they decided stays where they can change it. Because both are drawn from one set of plain data, the same session can be shown in an editor, a document or an application.
 
-**Out of scope:** Choosing the next step, noticing that a page changed, and moving a page between machines.
+**Out of scope:** Choosing the next step, starting an AI, and moving a page between machines.
 
 **Measures of success:** The share of questions about the work's purpose, state and next step that its owner answers right from the pages alone, with every word they wrote still there after the pages are renewed.
 
 **Milestones:**
 - pages-hold
-  - **Sentence:** Every offline case passes: the sections are there in order, what the specifications hold is renewed, and what a side wrote is unchanged.
+  - **Sentence:** Every offline case passes: the sections are there in order, what the specifications hold is renewed, what a side wrote is unchanged, and what the owner changed is told without what the AI wrote.
 - one-owner [metric=metric-share-a-session@tier-3]
   - **Sentence:** One owner answers the questions about their own session right from the pages alone.
 - thirty-owners [metric=metric-share-a-session@tier-4]
   - **Sentence:** Thirty simulated owners, of differing background, do so for sessions of differing kind.
 
-**Limitations:** The pages show what the specifications say, so a solution specified poorly is shown poorly. It can't tell whether the owner read them.
+**Limitations:** The pages show what the specifications say, so a solution specified poorly is shown poorly. It can't tell whether the owner read them, and it sees only what they saved.
 
 **Knowledge:**
 - One file is primarily for the human to edit, with AI and automation maintaining it, and one file is primarily for the AI to edit. *(perspective; Joshua Mathias, 2026-12-25)* <!-- k-share-a-session-1 -->
@@ -97,12 +97,12 @@
 
 **Outputs:**
 - status_page (the AI's page: to review, containing solution, top intent, current milestone, now, history)
-- answers_page (the owner's page: their prompt, then each question with its answer)
+- answers_page (the owner's page: its status, their prompt, then each question and decision with its answer)
 - facts (the same as plain data)
 
-**Effects:** Writes the page named by --page, and nothing without it. `esoi session answers` also writes what each answer on the page says into the specifications and results, as `esoi next` would.
+**Effects:** Writes the page named by --page, and nothing without it. `esoi session answers` also writes what each answer on the page says into the specifications and results, as `esoi next` would. The owner's page as the AI read it last is kept in esoi/interactions/, on this computer only.
 
-**Usage notes:** `esoi session status SOLUTION --page FILE` whenever the milestone or the specifications changed; `esoi session answers --person KEY --page FILE` after `esoi next --person KEY`, and again whenever the owner typed an answer. An answer on the page is carried out with the command `esoi next` would have run, as the owner's words, once; one that doesn't fit is named with the reason and stays as it was typed.
+**Usage notes:** `esoi session status SOLUTION --page FILE` whenever the milestone or the specifications changed; `esoi session answers --person KEY --page FILE` after `esoi next --person KEY`, and again whenever the owner typed an answer. An answer on the page is carried out with the command `esoi next` would have run, as the owner's words, once; one that doesn't fit is named with the reason and stays as it was typed. `esoi session wait --page FILE` ends once the owner changed their page and has not saved for a minute, or set its status, and prints what changed. `esoi session decide TITLE --page FILE --now --change --answer --why` adds a decision that the AI drafted, which the owner overrules by editing it. `esoi session set Working --page FILE` writes the first line; Draft, Ready and Complete according to human are the owner's to write.
 
 **Application question:** Where do you want to see what your AI is working on, and answer it?
 
@@ -133,15 +133,15 @@
 
 ### share-a-session:two_pages
 
-<!-- esoi-base: name=1deabc51 description=44567bbb advantages=5e3a35b1 disadvantages=2d1daf02 artifacts=256a1db5 solution_id=38036ec7 uses_solution_ids=d3af1813 -->
+<!-- esoi-base: name=1deabc51 description=a4ef9d9c advantages=d17c20dd disadvantages=16fdff99 artifacts=256a1db5 solution_id=38036ec7 uses_solution_ids=d3af1813 -->
 
 **Name:** Two pages, renewed in place
 
-**Description:** The AI's page has six sections. Three are written again from the specifications at every renewal, together with the milestone line under the title: Containing solution, Top intent and Current milestone. Three are the session's own and are never touched: To review, Now and History, with any section somebody adds. The owner's page is added to, and an empty answer is filled in; nothing else on it changes. What the owner types behind "Answer:" is carried out by the questions and commands of `esoi next`, once; a changed answer replaces the earlier one, which is kept. `esoi next` is the command that tells an owner their next step as a question: each question it asked is put at the end of the page once, whole, with its choices, and an answer given on the command line is written where the answer is still empty.
+**Description:** The AI's page has six sections. Three are written again from the specifications at every renewal, together with the milestone line under the title: Containing solution, Top intent and Current milestone. Three are the session's own and are never touched: To review, Now and History, with any section somebody adds. The owner's page is added to, and an empty answer is filled in; nothing else on it changes. What the owner types behind "Answer:" is carried out by the questions and commands of `esoi next`, once; a changed answer replaces the earlier one, which is kept. `esoi next` is the command that tells an owner their next step as a question: each question it asked is put at the end of the page once, whole, with its choices, and an answer given on the command line is written where the answer is still empty. `esoi session wait` compares the page with a copy of it as the AI read it last. Whatever a command writes for the AI is written into that copy too, so only the owner's own edits differ. It looks once a second and needs no service that runs in the background.
 
-**Advantages:** Because the page never holds a second copy of the specifications that somebody has to keep current, the purpose and milestone it shows are the ones the work is judged by. Because nothing the owner wrote is touched, the owner can change their prompt or an answer at any moment and find it as they left it.
+**Advantages:** Because the page never holds a second copy of the specifications that somebody has to keep current, the purpose and milestone it shows are the ones the work is judged by. Because nothing the owner wrote is touched, the owner can change their prompt or an answer at any moment and find it as they left it. Because the copy is kept, an edit made while the AI was busy, or while nothing waited, is told the next time.
 
-**Disadvantages:** Words typed into the three sections drawn from the specifications are replaced at the next renewal, so a correction there has to be made in the specification. An answer typed on the owner's page changes a specification only once somebody runs `esoi session answers`. A question that asks for something to be done, and not for words, still needs its command.
+**Disadvantages:** Words typed into the three sections drawn from the specifications are replaced at the next renewal, so a correction there has to be made in the specification. An answer typed on the owner's page changes a specification only once somebody runs `esoi session answers`. A question that asks for something to be done, and not for words, still needs its command. An AI that edits the page by itself, and not by command, is told its own edit as the owner's. "By: AI" stays under a decision that the owner changed.
 
 **Artifacts:**
 - [implementations/python/esoi/ui/share_a_session/interface.py](interface.py)

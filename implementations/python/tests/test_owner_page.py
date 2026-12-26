@@ -185,6 +185,36 @@ def while_waiting(monkeypatch, *steps):
     return left
 
 
+def decided(capsys, title="Sell on Sundays too"):
+    return esoi(capsys, "session", "decide", title, "--page", "work.md", "--now", "We sell on Saturdays.", "--change", "A second day.", "--answer", "Yes, from May.", "--why", "Sundays are busier.")
+
+
+def test_only_what_the_owner_changed_ends_the_wait(page, capsys, monkeypatch, at_once):
+    first = waits(capsys)
+    assert "+Help me sleep." in first      # what they wrote before the first wait is told too
+    begun(capsys)
+    assert decided(capsys)[0] == 0 and esoi(capsys, "session", "set", "working", "--page", "work.md")[0] == 0
+    left = while_waiting(monkeypatch, *[lambda: None] * 20, lambda: page.write_text(page.read_text(encoding="utf-8").replace("Yes, from May.", "No, my knees."), encoding="utf-8"))
+    said = waits(capsys)
+    assert not left and "@@ ## 2. Sell on Sundays too\n" in said and not re.search("^ .*Yes, from May", said, re.M)
+    assert [line for line in said.splitlines() if line.startswith(("+", "-"))] == ["-Answer:  Yes, from May.", "+Answer:  No, my knees."]
+
+
+def test_an_edit_that_is_unread_stays_unread_while_the_ai_writes(page, capsys, at_once):
+    waits(capsys)
+    page.write_text(page.read_text(encoding="utf-8") + "And no pills.\n", encoding="utf-8")
+    begun(capsys)
+    decided(capsys)
+    esoi(capsys, "session", "set", "Working", "--page", "work.md")
+    said = waits(capsys)
+    assert [line for line in said.splitlines() if line.startswith(("+", "-"))] == ["+And no pills."]
+    typing(page, 1, "Work goes round")
+    answers(capsys)      # told on the command line, so not a second time
+    page.write_text(page.read_text(encoding="utf-8").replace("no pills", "no pills at all"), encoding="utf-8")
+    said = waits(capsys)
+    assert "no pills at all" in said and "Work goes round" not in said
+
+
 def test_the_wait_goes_on_while_they_still_save_and_while_the_page_is_missing(page, capsys, monkeypatch, at_once):
     waits(capsys)
     saves = [lambda n=n: page.write_text(f"# Prompt\nHelp me {'slee' + 'p' * n}\n", encoding="utf-8") for n in range(5)]
@@ -205,3 +235,54 @@ def test_a_page_that_was_moved_is_named_and_what_was_read_goes_with_it(page, tmp
     said = esoi(capsys, "session", "wait", "--page", "plans/work.md", "--quiet", "0")[1]
     assert "+Soon." in said and "+Help me" not in said
     assert esoi(capsys, "session", "wait", "--page", "no-such.md")[0] == 2
+
+
+def test_while_the_page_says_draft_the_ai_waits(page, tmp_path, capsys, monkeypatch, at_once):
+    begun(capsys)
+    waits(capsys)
+    text = page.read_text(encoding="utf-8")
+    draft = "Status: Draft\n\n" + text.replace("Answer:", "Answer: My pho")
+    page.write_text(draft, encoding="utf-8")
+    assert esoi(capsys, "session", "answers", "--person", "ana", "--page", "work.md")[0] == 2 and decided(capsys)[0] == 2
+    assert page.read_text(encoding="utf-8") == draft and not rows(tmp_path / "esoi" / "problems.csv")      # half a sentence is nobody's answer
+    assert "finish the step in hand" in waits(capsys)
+    ready = draft.replace("Draft", "Ready").replace("My pho", "My phone")
+    left = while_waiting(monkeypatch, *[lambda: None] * 20, lambda: page.write_text(ready, encoding="utf-8"))
+    said = waits(capsys, "60")      # set on purpose, so it doesn't take the whole time
+    assert not left and "+Status: Ready" in said and "+Answer: My phone" in said
+
+
+def test_the_status_line_is_the_owners_first(page, capsys, at_once):
+    def set_to(status):
+        return esoi(capsys, "session", "set", status, "--page", "work.md")
+    assert set_to("Working")[0] == 0 and page.read_text(encoding="utf-8").startswith("Status: Working\n\n# Prompt\n")
+    assert all(set_to(status)[0] == 2 for status in ("Complete according to human", "Draft", "Ready", "Finished"))
+    assert set_to("complete according to AI")[0] == 0
+    waits(capsys)
+    page.write_text(page.read_text(encoding="utf-8").replace("according to AI", "according to human"), encoding="utf-8")
+    assert set_to("Working")[0] == 2 and "The owner accepts the work" in waits(capsys) and set_to("Working")[0] == 2
+    page.write_text(page.read_text(encoding="utf-8").replace("Complete according to human", "Redy"), encoding="utf-8")
+    assert "says none of: Draft, Ready" in waits(capsys)
+    assert owner_page.status_of("\ufeff\n**Status:** ready.\n") == "Ready" and owner_page.status_of("# Prompt\nStatus: Draft\n") == "" and owner_page.status_of("Tax status: Draft") == ""
+
+
+def test_a_drafted_decision_is_whole_numbered_and_added_once(page, capsys):
+    begun(capsys)
+    assert decided(capsys)[0] == 0
+    held = page.read_text(encoding="utf-8")
+    assert held.endswith("## 2. Sell on Sundays too\n\nNow:     We sell on Saturdays.\nChange:  A second day.\nAnswer:  Yes, from May.\nWhy:     Sundays are busier.\nBy:      AI\n")
+    assert decided(capsys)[0] == 2 and page.read_text(encoding="utf-8") == held
+    assert "Answer, Why" in esoi(capsys, "session", "decide", "More", "--page", "work.md", "--now", "a", "--change", "b")[1]
+    answers(capsys)
+    assert page.read_text(encoding="utf-8") == held      # its answer is no answer to `esoi next`
+
+
+def test_the_page_as_plain_data_for_another_surface(page, capsys):
+    begun(capsys)
+    decided(capsys)
+    typing(page, 1, "My phone,\nmostly")
+    data = owner_page.as_data("Status: Ready\n" + page.read_text(encoding="utf-8") + "On rye too?\n")
+    assert data["status"] == "Ready" and data["prompt"] == "Help me sleep."
+    (question,), (decision,) = data["questions"], data["decisions"]
+    assert question["id"].startswith("a-") and question["number"] == 1 and question["answer"] == "My phone,\nmostly"
+    assert decision == {"number": 2, "title": "Sell on Sundays too", "now": "We sell on Saturdays.", "change": "A second day.", "answer": "Yes, from May.", "why": "Sundays are busier.", "by": "AI", "added": "On rye too?"}

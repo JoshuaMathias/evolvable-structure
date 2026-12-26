@@ -86,11 +86,11 @@ implementations, alternatives, ready_to_measure = write_implementations(solution
 
 **Purpose:** Give an intent owner and the AI that acts for them one shared view of the work.
 
-**Approach:** Keep two pages for a session, one mainly written by each side. Renew from the specifications what they hold, keep as it stands what a side wrote, and let the owner's page be the record of what was asked and answered.
+**Approach:** Keep two pages for a session, one mainly written by each side. Renew from the specifications what they hold, keep as it stands what a side wrote, and let the owner's page be the record of what was asked, decided and answered. Tell the AI what the owner changed once they stop saving, and nothing of what it wrote itself.
 
 **Application question:** Where do you want to see what your AI is working on, and answer it?
 
-**Out of scope:** Choosing the next step, noticing that a page changed, and moving a page between machines.
+**Out of scope:** Choosing the next step, starting an AI, and moving a page between machines.
 
 - **Problems:**
   - **[Session out of view](share_a_session/SPECS.md#prob-session-out-of-view):** While an AI works on an intent, its owner can't see at a glance what the work serves and where it stands, and what they say to it is lost in a conversation that ends.
@@ -99,7 +99,7 @@ implementations, alternatives, ready_to_measure = write_implementations(solution
 - **Uses:** [Record the latest interaction](../structure/intent_registry/record_the_latest_interaction/README.md), [Evolve code](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-code)
 - **Used by:** [Apply the framework](../README.md)
 - **Entry call:** `esoi.run("share-a-session", ('.', 'the-steps'))`
-- **Selected implementation:** **[Two pages, renewed in place](share_a_session/SPECS.md#share-a-sessiontwo_pages):** The AI's page has six sections. Three are written again from the specifications at every renewal, together with the milestone line under the title: Containing solution, Top intent and Current milestone. Three are the session's own and are never touched: To review, Now and History, with any section somebody adds. The owner's page is added to, and an empty answer is filled in; nothing else on it changes. What the owner types behind "Answer:" is carried out by the questions and commands of `esoi next`, once; a changed answer replaces the earlier one, which is kept. `esoi next` is the command that tells an owner their next step as a question: each question it asked is put at the end of the page once, whole, with its choices, and an answer given on the command line is written where the answer is still empty.
+- **Selected implementation:** **[Two pages, renewed in place](share_a_session/SPECS.md#share-a-sessiontwo_pages):** The AI's page has six sections. Three are written again from the specifications at every renewal, together with the milestone line under the title: Containing solution, Top intent and Current milestone. Three are the session's own and are never touched: To review, Now and History, with any section somebody adds. The owner's page is added to, and an empty answer is filled in; nothing else on it changes. What the owner types behind "Answer:" is carried out by the questions and commands of `esoi next`, once; a changed answer replaces the earlier one, which is kept. `esoi next` is the command that tells an owner their next step as a question: each question it asked is put at the end of the page once, whole, with its choices, and an answer given on the command line is written where the answer is still empty. `esoi session wait` compares the page with a copy of it as the AI read it last. Whatever a command writes for the AI is written into that copy too, so only the owner's own edits differ. It looks once a second and needs no service that runs in the background.
 - **Latest result:** Two pages, renewed in place (`two_pages`), 100% (18 of 18 cases), 2026-12-25
 - **Metric:** **[Measure the share of tries that turned out right](share_a_session/SPECS.md#metric-for-share-a-session):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
   - **Formula:** [(measure-success-share, 1)]

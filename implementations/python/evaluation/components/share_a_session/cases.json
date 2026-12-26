@@ -1954,5 +1954,96 @@
     "questions": 0
    }
   }
+ },
+ {
+  "id": "SES-024",
+  "kind": "changed",
+  "area": "change",
+  "description": "an answer that the owner wrote over a drafted one is told with both, and nothing of the rest",
+  "args": {
+   "old": "Status: Working\n\nWater the beds.\n\n\n# Questions and answers\n\n\n## 1. Where the hose goes\n\nNow:     Over the path.\nChange:  Under it.\nAnswer:  Yes, under it.\nWhy:     You tripped on it.\nBy:      AI\n",
+   "page": "Status: Working\n\nWater the beds.\n\n\n# Questions and answers\n\n\n## 1. Where the hose goes\n\nNow:     Over the path.\nChange:  Under it.\nAnswer:  No, along the wall.\nWhy:     You tripped on it.\nBy:      AI\n",
+   "find": [
+    "## 1. Where the hose goes",
+    "-Answer:  Yes, under it.",
+    "+Answer:  No, along the wall.",
+    "Water the beds."
+   ]
+  },
+  "expect": {
+   "eq": {
+    "sections": [],
+    "found": [
+     "## 1. Where the hose goes",
+     "-Answer:  Yes, under it.",
+     "+Answer:  No, along the wall."
+    ],
+    "questions": 2
+   }
+  }
+ },
+ {
+  "id": "SES-025",
+  "kind": "changed",
+  "area": "change",
+  "description": "spaces and empty lines are no change",
+  "args": {
+   "old": "Status: Working\n\nWater the beds.\n\n\n# Questions and answers\n\n\n## 1. Where the hose goes\n\nNow:     Over the path.\nChange:  Under it.\nAnswer:  Yes, under it.\nWhy:     You tripped on it.\nBy:      AI\n",
+   "page": "Status: Working\n\nWater the beds.\n\n# Questions and answers\n\n## 1. Where the hose goes\n\nNow:     Over the path.\nChange:  Under it.\nAnswer:  Yes, under it.\nWhy:     You tripped on it.\nBy:      AI\n  \n\n",
+   "find": [
+    "Status",
+    "hose"
+   ]
+  },
+  "expect": {
+   "eq": {
+    "sections": [],
+    "found": [],
+    "questions": 0
+   }
+  }
+ },
+ {
+  "id": "SES-026",
+  "kind": "changed",
+  "area": "change",
+  "description": "a word that the owner added anywhere is told under its heading",
+  "args": {
+   "old": "Status: Working\n\nWater the beds.\n\n\n# Questions and answers\n\n\n## 1. Where the hose goes\n\nNow:     Over the path.\nChange:  Under it.\nAnswer:  Yes, under it.\nWhy:     You tripped on it.\nBy:      AI\n",
+   "page": "Status: Working\n\nWater the beds.\n\n\n# Questions and answers\n\n\n## 1. Where the hose goes\n\nNow:     Over the path.\nChange:  Under it.\nAnswer:  Yes, under it.\nWhy:     You tripped on it.\nBy:      AI\nAnd the roses?\n",
+   "find": [
+    "@@ ## 1. Where the hose goes",
+    "+And the roses?"
+   ]
+  },
+  "expect": {
+   "eq": {
+    "sections": [],
+    "found": [
+     "@@ ## 1. Where the hose goes",
+     "+And the roses?"
+    ],
+    "questions": 1
+   }
+  }
+ },
+ {
+  "id": "SES-027",
+  "kind": "held",
+  "area": "status",
+  "description": "only the first line is the status, however it is written, and a drafted decision is no question",
+  "args": {
+   "page": "**Status:** ready\n\nWater the beds.\n\n\n# Questions and answers\n\n\n## 1. Where the hose goes\n\nNow:     Over the path.\nChange:  Under it.\nAnswer:  Yes, under it.\nWhy:     You tripped on it.\nBy:      AI\n"
+  },
+  "expect": {
+   "eq": {
+    "sections": [],
+    "found": [
+     "Ready",
+     "Yes, under it."
+    ],
+    "questions": 0
+   }
+  }
  }
 ]
