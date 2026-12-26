@@ -10,7 +10,7 @@ The same specifications (problems, ideals, solutions, implementations, metrics) 
 
 - **With paper:** [Apply ESOI by hand](docs/how-to/apply-by-hand.md). Seven lines, about ten minutes, no code.
 - **With too much to do:** [Choose what comes first](docs/how-to/choose-what-comes-first.md), in about fifteen minutes.
-- **With code or an AI agent:** [Quick Start](#quick-start).
+- **With code or an AI agent:** [Quick Start](#quick-start). The `esoi` program compares ways in code. For anything else, an AI can keep your words, results and the day to look with it.
 - **With questions:** [What ESOI is](docs/explanation/what-is-esoi.md).
 
 ![ESOI at a glance: an intent holds a problem, an ideal, a solution, its implementations and the metric that picks the best one](docs/assets/esoi-structure.svg)
@@ -21,7 +21,7 @@ The same specifications (problems, ideals, solutions, implementations, metrics) 
 
 [![Thirty problems, each a dot at the share of test cases ESOI's program won: a mean of 38 percent, with a 95 percent interval of 28 to 49](research/open-ended-progress/problems.svg)](research/open-ended-progress/report.md)
 
-**Does ESOI fail with people who try it for a task of their own?** It did with 2 of the first 3, so it missed the first of four gates (25 December 2026; the people are played by AI). [The rule and the results](implementations/python/evaluation/components/would_they_use_it/how_to_run_a_round.md).
+**Does ESOI fail with people who try it for a task of their own?** It held with 1 of 3, and after changes with 0 of 3 others, so it missed the first of four gates twice (25 December 2026; the people are played by AI). [The rule and the results](implementations/python/evaluation/components/would_they_use_it/how_to_run_a_round.md).
 
 [Every study, with its question, result and limits](research/README.md)
 
@@ -34,7 +34,7 @@ Install the skill in Claude Code, so your AI agent applies the principles (other
 /plugin install evolvable-structure@esoi
 ```
 
-Once installed, your agent may use it in most of its work and not only when you ask. You can [limit or remove it](docs/how-to/install-the-skill.md#limit-or-remove-it), and [stop using ESOI](docs/how-to/stop-using-esoi.md) and keep what you made.
+Once installed, your agent may use it in most of its work, unasked. You can [limit or remove it](docs/how-to/install-the-skill.md#limit-or-remove-it), and [stop using ESOI](docs/how-to/stop-using-esoi.md) and keep what you made.
 
 Install the latest `esoi` Python package:
 
@@ -105,7 +105,7 @@ Run any solution or intent by its id from a Python session:
 5. **[Code quality is structure quality](https://github.com/JoshuaMathias/evolvable-structure/wiki/Code-quality-is-structure-quality)**: one balanced
    number for how well a project divides its work, and `esoi structure-quality` to read it.
 
-The wiki is generated from [docs/](docs/README.md) in this repository, so the same pages are here too.
+The wiki is generated from [docs/](docs/README.md).
 
 ## Give the principles to an AI agent
 
@@ -119,7 +119,7 @@ download or with `esoi`.
 
 In your own code: declare the interface and its implementations as above, call the interface like any function, or name an implementation for one call with `greet("Ada", using="plain")`. Then `esoi specs sync` writes the specifications that follow from the declaration.
 
-Every folder that holds specifications also has a generated `SPECS.md`: each specification as a page with links to the specifications it connects to. Edit a field there
+Every folder that holds specifications also has a generated `SPECS.md`, where each is a page with links. Edit a field there
 (on GitHub or locally), run `esoi specs apply`, and the change is written into the CSV file; `esoi check` reports an edit not yet applied. Find any
 specification with `esoi specs where ID`. See [Edit the specifications where you work](docs/explanation/edit-the-specs-where-you-work.md).
 
@@ -130,7 +130,7 @@ esoi flow new INTENT                             # write a starter flow in flow.
 esoi run-flow INTENT --diagram                   # draw it; without --diagram it lists the steps, with --apply it runs them
 ```
 
-How to write the code itself, so every part can be replaced without its callers noticing: [Write code that can keep improving](docs/how-to/write-code-that-can-keep-improving.md).
+How to write the code itself: [Write code that can keep improving](docs/how-to/write-code-that-can-keep-improving.md).
 
 The selection table is the advanced layer underneath, for a project that wants every choice as data.
 

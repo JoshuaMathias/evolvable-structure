@@ -1,6 +1,6 @@
 # How to choose what comes first when there is too much
 
-You need about fifteen minutes and paper, or an AI to talk to. There are two questions in it, and they can have different answers: **in which order** to do the small things, and **which one is worth most of your time**.
+You need about fifteen minutes and paper, or an AI to talk to. This page hasn't been tested; with the longer guide it is drawn from, an AI did no better than without it. There are two questions in it, and they can have different answers: **in which order** to do the small things, and **which one is worth most of your time**.
 
 With one thing to do and two ways to do it, [apply ESOI by hand](apply-by-hand.md) instead. When you can choose only once, read [this part of it](apply-by-hand.md#when-you-can-choose-only-once).
 
@@ -13,7 +13,7 @@ Paste this, with your own list under it and private names left out ("child A" is
 ## By hand
 
 1. **Say what it is all for**, in one sentence. If two of the things serve different purposes, say which purpose matters more this month.
-2. **List everything, one line each.** Beside each write: what it does for that purpose, how sure you are of that and the cheapest look that would tell, what else waits on it, what it waits for itself and until when, what happens if it is a month late, and how long it takes. Add up the time. When it is more than there is, more has to go in step 3, or a date has to move.
+2. **List everything, one line each.** Beside each write: what it does for that purpose, how sure you are of that and the cheapest look that would tell, what else waits on it, what it waits for itself and until when, what happens if it is a month late, who carries it, and how long it takes. If it is marked done, ask whether it worked: if not, it is open again. Add up the time. When it is more than there is, more has to go in step 3, or a date has to move.
 3. **Cross out** what does little for the purpose, unless something that has to happen waits on it.
 4. **Anything with a date that costs you your home, power, food, health, a child's safety or your right to be somewhere goes first**, today, also when it is only a phone call.
 5. **In which order?** First the one that most of the others wait on, among those that can begin. For one that waits itself, ask for what it waits for, with a date. If none does, what gets worst when it is late. If that is even too, the shortest.
@@ -24,7 +24,7 @@ Paste this, with your own list under it and private names left out ("child A" is
 
 **Next**, for the one worth most of your time: when there is more than one way to do it, go on to [the seven lines](apply-by-hand.md#the-short-form-seven-lines-about-ten-minutes). While a few find out, the others keep doing what already runs.
 
-**Looking back on what is finished**, when much was done and little seems to have changed: write a line for each thing with what it was meant to change, the sign that would have shown it, and what that sign says today. Begin the next list with what the signs say.
+**When much was done and little changed**: write for each thing what it was meant to change, the sign of that, and what the sign says today. Begin the next list there.
 
 **Hundreds of things**, such as a backlog: read twenty picked at random, sort them into five or six kinds, and decide for each kind: do, answer with one text, or close. Say what you close and why.
 
@@ -53,4 +53,4 @@ For: *a thesis I can finish by June.* Five of the eight need data the student ca
 
 ## What this doesn't do
 
-This page itself hasn't been tested. With the longer guide it is drawn from, an AI did no better than without it. It doesn't settle a quarrel between two people who both have the right to decide. Nor have we shown that it beats a good conversation with somebody who knows your work: [what is shown so far](../explanation/what-is-esoi.md).
+It doesn't settle a quarrel between two people who both have the right to decide. Nor have we shown that it beats a good conversation with somebody who knows your work: [what is shown so far](../explanation/what-is-esoi.md).

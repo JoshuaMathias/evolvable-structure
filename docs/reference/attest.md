@@ -15,7 +15,7 @@ esoi attest <solution> <alternative> --result 8/10 --reason "sunny day, two regu
 | `--reason` | what happened, in a few words; shown beside the result |
 | `--crossed "one patient fell"` | the way caused something that must not happen: it is stopped until somebody decides, whatever the number |
 | `--happened "a patient fell, on another ward"` | something happened meanwhile, and you don't say that the way caused it: shown beside the result, nothing is stopped |
-| `--nothing-crossed` | nothing happened that must not (`--crossed "nobody was hurt"` is refused and asked about) |
+| `--nothing-crossed` | nothing happened that must not (`--crossed "no"` is refused) |
 | `--instead` | replaces the way's last note, or that of `--on` |
 | `--each-separate` | `26/30` are thirty separate answers, such as votes; without it, `26/30` is one try |
 | `--where "northern territory"` | the condition it was tried under, such as a place or a week |
@@ -33,9 +33,8 @@ those who stayed looks better.
 
 Each note is one line of the results log and keeps the result as you wrote it and the metric's words of that day.
 
-**Which way is better** is read from the metric's words only when they end by saying it ("Minutes lost, lower is better"). Otherwise the first
-number asks for it, a bare `0` or `1` too, and nothing is noted until it is said. Only for a plain pass or fail, or a share of something not usually bad, more counts as better unasked. The output always says which way counts. Under words that count something ("Falls in a week") or name a unit ("Temperature
-error in C"), a bare `0`, `0.1` or `1` is that number, from the first reading on, and not a share, a failure or a success. A percentage above 100 is refused for a share.
+**Which way is better** is never read from the metric's words. Say it with the metric (`esoi new metric <solution> --lower-is-better --apply`) or with the first result, which asks for it. Only `pass` and `fail`, and a floor, say it themselves. The output names it, and that the ways are ranked by the one result noted each time.
+A number is written without its unit. Beside a named metric a bare `0`, `0.1` or `1` is that number, and not a share, a failure or a success, unless its other results are shares. A percentage above 100 is refused.
 
 **Whether the way caused it is for a person to say.** Use `--happened` when you don't know. To correct a crossing, repeat the note with the
 same alternative, result, day and words, and `--happened` in place of `--crossed`. Only whoever raised it can do that with `--by NAME`, or all the owners together

@@ -24,7 +24,7 @@ Both come before the only final answer, which is people: whether they still use 
 
 Whether they would use it is worth asking afterwards, as a second number: somebody can rightly have no use for a project without a flaw.
 
-ESOI's own: [how to run a round](../../implementations/python/evaluation/components/would_they_use_it/how_to_run_a_round.md), with the pages for reviewers and judges and every result. It missed the first gate, with 1 of 3.
+ESOI's own: [how to run a round](../../implementations/python/evaluation/components/would_they_use_it/how_to_run_a_round.md), with its pages and every result. It missed the first gate twice: 1 of 3, then 0 of 3.
 
 ## Compare with alternatives
 
