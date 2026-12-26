@@ -53,7 +53,7 @@ Empty means the AI wrote every field. It is library metadata, not a template fie
 
 - **Marker on the page.** A field a person wrote shows `[human]` inside its bold name, as `**Purpose [human]**: text` (generated; `records show` has it too).
   Applying a page ignores the marker: it is never an edit, and deleting it by hand changes nothing.
-- **Who writes it.** `esoi specs set` / `edit` / `apply` with `--by person` (the default) add each text field whose text changes; `esoi specs corrections --since`
+- **Who writes it.** `esoi specs set` / `edit` / `apply` with `--by person` add each text field whose text changes; `esoi specs corrections --since`
   records the before and after pair as before. Links (ids, lists of ids, places) are never listed and never protected, because links need no approval.
 - **The refusal rule.** An AI write (`--by ai`) to a listed field is refused with a message naming the field. Pass `--replace-human` to replace it
   anyway: the field then leaves the list (it is the AI's text now). `esoi check` (rule R8) rejects a name in the column that is not a column of its table.

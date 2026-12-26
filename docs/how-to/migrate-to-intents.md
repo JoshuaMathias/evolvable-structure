@@ -68,8 +68,7 @@ metric into parts; they now resolve anywhere in the tree.
 esoi check --strict
 ```
 
-The checks cover: every sub-intent's `implements` resolves to an implementation in its parent intent, that
-implementation names the sub-intent back, every sub-intent has `opportunities`, intent ids and specification ids are unique
+The checks cover: every sub-intent's `implements` is the id of a solution in its parent intent, every sub-intent has `opportunities`, intent ids and specification ids are unique
 across the tree, and `uses_solution_ids` resolve. Fix what it names, commit, and add the project to your
 [local index](../explanation/local-index.md) if you keep one.
 

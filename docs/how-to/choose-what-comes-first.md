@@ -6,31 +6,21 @@ With one thing and two ways to do it, [apply ESOI by hand](apply-by-hand.md) ins
 
 ## With an AI
 
-Paste this, with your own list under it and private names left out ("child A" is enough):
+Paste this, with your own list under it and private names left out ("child A"). It goes to the company that runs the AI: do on paper what mustn't leave you. A place can be known without its name.
 
-> I have too much to do and need to know what comes first. If somebody may be in danger, say first whom to call, and help with that first. Where health, law or a lot of money is at stake, say who has to decide. Ask me at most three short questions, only ones that would change your answer. Then answer two questions separately. In which order: first what could be lost for good, then what most others wait on, then what gets worst when it is late, small enough to start today. And which one is worth most of my time, how sure it is that it brings what I hope, and the cheapest look that would tell. Then: what can wait or be dropped, by name; what others can do without me; what to tell those who wait; and the sign that would tell me I chose wrong, with a date to look. Say what you assumed. About a hundred and fifty words.
+> I have too much to do and need to know what comes first. If somebody may be in danger, say first whom to call, and help with that first. Where health, law, a lot of money or other people are concerned, say who has to decide. Ask me at most three short questions, only ones that would change your answer. Then answer two questions separately. In which order: first what could be lost for good, then what most others wait on, then what gets worst when it is late, small enough to start today. And which one is worth most of my time, how sure it is that it brings what I hope, and the cheapest look that would tell. If both need the same days, that one gets them, except from what can't wait. Then: what can wait or be dropped, by name, but nothing that stops somebody altogether; what others can do without me; what to tell those who wait, and until when; and the sign that would tell me I chose wrong, with a date to look. Say what you assumed. About a hundred and fifty words.
 
 ## By hand
 
-1. **Say what it is all for**, in one sentence. If they serve different purposes, say which matters more this month.
-2. **List everything, one line each.** Beside each write: what it does for that purpose, how sure you are of that and the cheapest look that would tell, what else waits on it, what it waits for itself and until when, what happens if it is a month late, who carries it, and how long it takes. If it is marked done, ask whether it worked: if not, it is open again. Add up the time. When it is more than there is, more has to go in step 3, or a date has to move.
-3. **Cross out** what does little for the purpose, unless something that has to happen waits on it.
-4. **Danger to somebody, and what you can never get back, go first**, today, also when it is only a phone call: a date that costs you your home, power, food, health, a child's safety or your right to be somewhere, or what will be gone for good, such as what a very old person remembers.
-5. **In which order?** Then the one that most others wait on, among those that can begin. For one that waits itself, ask for what it waits for, with a date. If none does, what gets worst when late, else the shortest.
-6. **Which is worth most of your time?** The shortest is no answer to this. Take the one that does most for the purpose. If you aren't sure that it will, take the cheapest look first, and name the day on which you go to the second one if it didn't show what you hoped.
-7. **Cut the first one down to something you can start today.**
-8. **Tell those who wait** when you will look at theirs, and tell the others no, today and kindly: "Thank you for asking me. I can't do this one."
-9. **Write down when you will look again**, and what would make you change the order. Set an alarm on your phone now: paper doesn't remind anybody.
-
-**Next**, for the one worth most of your time: when there is more than one way to do it, go on to [the seven lines](apply-by-hand.md#the-short-form-seven-lines-about-ten-minutes). While a few find out, the others keep doing what already runs.
-
-**When much was done and little changed**: write for each thing what it was meant to change, the sign of that, and what the sign says today. Begin the next list there.
-
-**Hundreds of things**, such as a backlog: read twenty picked at random, sort them into five or six kinds, and decide for each kind: do, answer with one text, or close. Say what you close and why.
-
-**Stopping something that already runs**: write beside it the money and people it would free, what stopping costs, such as a lease or a promise, and who may stop it.
-
-**People, not tasks**: when some are served first, say what the others get and when.
+1. **Say what it is all for**, in one sentence, **and who decides**: you, or a group. A group gets your page as a proposal, with nothing crossed out before.
+2. **List everything, one line each.** Of hundreds, read twenty picked at random and list the kinds you find. Beside each write: what it does for that purpose, how sure you are of that and the cheapest look that would tell, what else waits on it, what it waits for itself and until when, what happens if it is a month late, who carries it, and how long it takes. If it is marked done, ask whether it worked: if not, it is open again. When much was done and little changed, begin there. Add up the time. If you have less, cross out more, or a date moves.
+3. **Cross out** what does little for the purpose, unless something that has to happen waits on it. Ask "little for whom?": what stops somebody altogether isn't little because they are few. For what already runs, write down what stopping frees, what it costs, such as a lease or a promise, and who may stop it.
+4. **Danger to somebody, and what you can never get back, go first**, today, also when it is only a phone call: a date that costs you your home, power, food, health, a child's safety or your right to be somewhere, or what will be gone for good, such as what a very old person remembers. They decide what is told, written down or passed on; some of it isn't yours to collect.
+5. **In which order?** Then the one that most others wait on. If it waits itself, ask for what it waits for, with a date. If none does, what gets worst when late, else the shortest.
+6. **Which is worth most of your time?** The shortest is no answer to this. Take the one that does most for the purpose. If you aren't sure that it will, take the cheapest look first, and name the day on which you go to the second one instead. When this and step 5 need the same days, this gets them, except from what it waits on itself and from a date that can't move. With more than one way to do it, go on to [the seven lines](apply-by-hand.md#the-short-form-seven-lines-about-ten-minutes).
+7. **Cut the first one down to something you can start today**, and finish it before the next: what is half done at the end counts as not done.
+8. **Tell those who wait** until when, and what they get meanwhile. Tell the others no, today and kindly: "Thank you for asking me. I can't do this one."
+9. **Write down when you will look again**, and what would make you change the order. Set an alarm on your phone now.
 
 Don't add up points: one reason usually decides.
 
@@ -45,11 +35,11 @@ For: *fewer patients wait longer than they should.*
 | Surgery: cancelled operations | Much, if the reasons can be changed | Not sure: read twenty cancellations, one hour | Nothing | Goes on as now | 5 days |
 | Everyone: which visits table is right | Nothing by itself | Sure | **All three** | All three may be wrong | 1 day |
 
-In order, first comes the table nobody asked for loudest, because the others rest on it. Then emergency, surgery, finance (little, but the budget waits on it). Worth most of the time is emergency: it does much, and that is sure. Surgery keeps its place only if the hour of reading shows that. Together that's 16 days, well before March. Finance hears today: theirs comes in February.
+In order, first comes the visits table, because the others rest on it. Then emergency, surgery, finance (little, but the budget waits on it). Worth most of the time is emergency: it does much, and that is sure. Surgery keeps its place only if the hour of reading shows that. Together that's 16 days. Finance hears today: theirs comes in February.
 
 ## Example: eight questions and one thesis
 
-For: *a thesis I can finish by June.* Five of the eight need data the student can't get before May, so they are crossed out. Of the others, two rest on the same measurement. The cheapest look is one message today to the person who runs the laboratory: can it be done at all? If there is no answer by Thursday, the student begins the third, which needs only the library.
+For: *a thesis I can finish by June.* Five need data that comes after May, so they are crossed out. Two rest on the same measurement. The cheapest look is one message today to whoever runs the laboratory: can it be done at all? If there is no answer by Thursday, the student begins the third, which needs only the library.
 
 ## What this doesn't do
 

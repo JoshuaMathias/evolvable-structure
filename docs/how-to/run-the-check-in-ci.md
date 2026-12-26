@@ -36,9 +36,9 @@ jobs:
       # A structure problem fails the job; advisory findings are printed and exit 0.
       - run: esoi check
       - run: esoi hygiene
-      # A stale recorded result only informs (the measured code changed since its commit): warn, never fail.
+      # What is not written yet warns, and never fails. Stale results are listed.
       - if: github.ref == 'refs/heads/main'
-        run: esoi check --strict || echo "::warning::esoi check --strict reported stale results or structure findings, see the log above"
+        run: esoi check --strict || echo "::warning::esoi check --strict found something wrong or not written yet, see the log above"
 ```
 
 ## While you develop: only what the change can reach
