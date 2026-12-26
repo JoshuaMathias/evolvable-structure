@@ -14,7 +14,6 @@ from esoi.optimization.leaderboard import rating_scale
 from esoi.structure.structure_quality.balance import REFERENCE_LINE, WEIGHTS, balanced, Dimension
 from esoi.structure.structure_quality.project import Project
 
-PER_CALL_TOKENS = {"input": 6000, "output": 600}   # the estimate behind the cost line in the metric record: one call per project reviewed
 OUTLINE_FILES = 60
 
 # The expert's object is the dimensions an outline can show: scope, size, coupling and reuse. Surface (exports used), behavior (contract tests)

@@ -531,12 +531,6 @@ def existing_material(config, intent_id: str) -> List[str]:
     return [str(i.get("claim", "")) for i in knowledge.all_items(config) if intent_id in i.get("solution_ids", []) and not str(i.get("claim", "")).startswith(order) and not re.search(r" @ \d{4}-\d\d-\d\dT", str(i.get("claim", "")))]   # not the owners' records of placements and field proposals
 
 
-ROUTES = ({"id": "new-intention", "text": "a new intention: its own top-level intent with no parent (`esoi intent add NAME --vision TEXT --apply`)"},
-          {"id": "project-under-way", "text": "a project under way: the same, with what exists already kept as existing material (`esoi knowledge add --intent ID ...`)"},
-          {"id": "whole-life", "text": "my whole life: Specify an integrated self (specify-integrated-self)"},
-          {"id": "unmatched", "text": "anything else: one clarifying question, then an unplaced new intention"})
-
-
 def prompt_act(loaded, text: str, config=None, person: str = "") -> Dict[str, Any]:
     """A free-text prompt bound to the entry question as the ``top_of_mind`` answer. Empty, "I don't know" and the like go straight to Life Design. Anything else becomes the ``interpret-request`` act: the
     candidates (the person's open acts, the intents and solutions, `esoi find`, `esoi learn`, a new intention), each with an id and its exact command, and the holder named: the classifier the caller configured
@@ -618,11 +612,6 @@ def prompt_act(loaded, text: str, config=None, person: str = "") -> Dict[str, An
                      "\n".join(f"- {c['id']}: {c['name']}   {c['command']}" for c in choices) +
                      "\nWhich candidate fits is chosen by the person or the classifier, never by ESOI. For the whole life (\"My whole life\") the command is `esoi intent design NAME --vision V --areas \"A;B\"` "
                      "(areas proposed from what the person gathered; `--seed` with nothing gathered; a dry run until --apply).")}
-
-
-def registry_module_load(config):
-    from esoi.structure.intent_registry import registry
-    return registry.load(config)
 
 
 def switch_choice(config, loaded, sid: str, last: Dict[str, Any], others: List[str]) -> Dict[str, Any]:

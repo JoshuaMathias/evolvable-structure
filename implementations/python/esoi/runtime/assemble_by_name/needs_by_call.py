@@ -23,6 +23,7 @@ from esoi.runtime.implementation_selection import settings
 from esoi.runtime.implementation_selection.declare import Solution, resolve
 from esoi.runtime.implementation_selection.rests_on import classes_of
 from esoi.structure.intent_registry.interface import AssemblyError
+from esoi.structure.intent_registry.parsed_source import dotted
 
 DECLARED = "esoi_needs"    # the attribute ``@implementation(..., needs=...)`` leaves on the implementation
 INERT = (logging.Logger, GenericAlias, UnionType)    # what code names without an answer resting on it
@@ -291,15 +292,6 @@ def bound_directly(body: List[ast.stmt]) -> Tuple[Set[str], Set[str]]:
             own.update(name for name in (getattr(node, "name", None), getattr(node, "rest", None)) if isinstance(node, (ast.ExceptHandler, ast.MatchAs, ast.MatchStar, ast.MatchMapping)) and name)
             todo.extend(ast.iter_child_nodes(node))
     return own - shared, shared
-
-
-def dotted(node: ast.AST) -> List[str]:
-    """``["a", "b"]`` for ``a.b``; empty when it doesn't start with a plain name."""
-    parts: List[str] = []
-    while isinstance(node, ast.Attribute):
-        parts.append(node.attr)
-        node = node.value
-    return [node.id, *reversed(parts)] if isinstance(node, ast.Name) else []
 
 
 def follow(value: Any, path: List[str]) -> Any:

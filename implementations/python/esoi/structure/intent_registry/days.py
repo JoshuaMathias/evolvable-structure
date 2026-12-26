@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import datetime
 import re
-from typing import Mapping
+from typing import Mapping, Optional
 
 DAY = re.compile(r"\d{4}-\d{2}-\d{2}")
 MOMENT = re.compile(r"\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2})?")
@@ -17,6 +17,13 @@ def exists(text: str) -> bool:
         return True
     except ValueError:
         return False
+
+
+def as_date(text: str) -> Optional[datetime.date]:
+    try:
+        return datetime.date.fromisoformat((text or "").strip()[:10])
+    except ValueError:
+        return None
 
 
 def is_day(text: str) -> bool:

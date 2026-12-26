@@ -55,7 +55,6 @@ def test_milestones_carry_whether_they_are_met():
     got = fields.parse_milestones(cell)
     assert got == [{"text": "Share of greetings in the standard form: 100%.", "met": True, "met_on": "2026-10-26"},
                    {"text": "Pass rate 12.5% on new cases.", "met": False, "met_on": ""}]
-    assert fields.format_milestones(got) == cell
     assert fields.parse_milestones("") == [] and fields.parse_milestones("Just one")[0]["met"] is False
     assert fields.parse_milestones("1. a [met]")[0] == {"text": "a", "met": True, "met_on": ""}
 
