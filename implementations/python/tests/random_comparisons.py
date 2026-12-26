@@ -19,6 +19,7 @@ from fractions import Fraction
 
 RAISES = "!raises"
 FIRST_LOOK = 0.05 * 6 / math.pi ** 2      # the share of 0.05 that the first of any number of looks at the same two may spend
+YES, NO = ["yes", "TRUE", "Y", "1"], ["", "", "no", "False", "n", "0"]      # how a sheet marks a gate or a held-out case
 WORDS = ["CARD", "NEPH", "OBST", "PSYC", "GERI"]
 
 
@@ -39,7 +40,7 @@ class Table:
         separator = draw.choice([" ", "; ", ", ", " | ", ' "'])
         for n in range(size):
             text, expect = f"case{separator}{n}", self.cell()
-            self.rows.append({"text": text, "gate": "yes" if self.gates and draw.random() < 0.1 else "", "heldout": "yes" if draw.random() < 0.2 else "", "label": expect})
+            self.rows.append({"text": text, "gate": draw.choice(YES if self.gates and draw.random() < 0.1 else NO), "heldout": draw.choice(YES if draw.random() < 0.2 else NO), "label": expect})
             for way in self.ways:
                 kind = draw.choices(["right", "wrong", "empty", "error"], chances[way])[0]
                 answer = self.answer(kind, expect)
@@ -69,7 +70,7 @@ class Table:
         draw = self.draw
         if draw.random() < 0.1:
             return draw.choice(["", " "])
-        plain = {"word": draw.choice(WORDS), "number": draw.choice(["3", "3.0", "12", "0.5", "-4"]), "truth": draw.choice(["TRUE", "FALSE", "true", "False"])}[self.kind]
+        plain = {"word": draw.choice(WORDS), "number": draw.choice(["3", "3.0", "12", "0.5", "-4", "4155550122"]), "truth": draw.choice(["TRUE", "FALSE", "true", "False"])}[self.kind]
         return plain + " " * (draw.random() < 0.1)
 
     def answer(self, kind, expect):
@@ -80,7 +81,7 @@ class Table:
             return draw.choice([None, "", "  ", float("nan")])
         if kind == "right":
             return {"word": cell, "number": draw.choice([cell, float(cell)]) if self.kind == "number" else 0, "truth": cell.lower() == "true"}[self.kind]
-        return {"word": draw.choice([w for w in WORDS if w != cell]), "number": draw.choice([77, 78.5]), "truth": cell.lower() != "true"}[self.kind]
+        return {"word": draw.choice([w for w in WORDS if w != cell] + ["-" + (cell or "x")]), "number": draw.choice([77, 78.5, float(cell) + 1 if cell and self.kind == "number" else 79]), "truth": cell.lower() != "true"}[self.kind]
 
     def write(self, folder):
         code = ["nan = float('nan')", f"SAID = {self.answers!r}"]
@@ -109,7 +110,7 @@ class Reference:
             self.score = {w: round(float(score), 4) for w, score in self.score.items()}
         self.counts = {w: [table.outcomes[w].count(o) for o in ("right", "wrong", "empty", "error")] for w in self.ways}
         self.passed = {w: Fraction(self.counts[w][0], len(table.rows)) for w in self.ways}
-        self.gate_failed = {w for w in self.ways if any(r["gate"] and o != "right" for r, o in zip(table.rows, table.outcomes[w]))}
+        self.gate_failed = {w for w in self.ways if any(o != "right" for r, o in zip(table.rows, table.outcomes[w]) if r["gate"] in YES)}
         floor = Fraction(table.floor) if table.floor not in (None, "none") else 0
         self.barred = self.gate_failed | {w for w in self.ways if self.passed[w] < floor}
         fine = sorted((w for w in self.ways if w not in self.barred), key=lambda w: (-self.score[w], w))

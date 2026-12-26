@@ -92,6 +92,14 @@ def load_cases(component: str, config: Config) -> List[dict]:
     return case_corrections.apply(written_cases(component, config), rows, config, stage_requires_person(config, component))
 
 
+def marked(case: dict, column: str, shown: str) -> bool:
+    """Whether a case is marked ``gate`` or ``heldout``: yes, true, y or 1 in any case, and no, false, n, 0 or nothing for one that isn't. Any other word is refused, because nobody can tell what it says."""
+    said = str("" if case.get(column) is None else case[column]).strip().lower()
+    if said not in (*gate_cases.YES, "no", "false", "n", "0", ""):
+        raise SetupError(f"{shown}: {column} is {case[column]!r}. Write yes or no there, or leave it empty; if {column} is an input of what you measure, give the column another name. Nothing was measured")
+    return said in gate_cases.YES
+
+
 def case_rows(path: Path, shown: str, needs_id: bool = True, separator: str = ",", left_out: Optional[List[int]] = None) -> List[dict]:
     """The cases of a file, each with an id unless the reader gives them one, and ``separator`` between the cells of a table. One that can't be read is a ``SetupError`` that names the file as ``shown``, the line and what is wrong there.
     A line of a table with only empty cells is no case; ``left_out`` gets its number."""
@@ -135,19 +143,21 @@ def written_cases(component: str, config: Config) -> List[dict]:
     """The cases as their files or the score module give them, before people's corrections (``case_corrections``)."""
     prepare_path(config)
     score = importlib.import_module(f"{component}.score")
+    table = False      # whose cells are text, or nothing
     if hasattr(score, "load_cases"):
         try:
-            return score.load_cases()
+            cases = score.load_cases()
         except (json.JSONDecodeError, UnicodeDecodeError, csv.Error) as error:
             raise SetupError(f"the cases of {component} can't be read by load_cases in {component}/score.py: {error}. Mend the file it reads and run again; nothing was measured") from error
-    folder = config.evaluation / component
-    path = next((folder / name for name in ("cases.json", "cases.csv") if (folder / name).exists()), None)
-    if path is None:
-        raise NoCases(f"{component} has no cases: add {config.evaluation_dir}/{component}/cases.json (or cases.csv)")
-    cases = case_rows(path, f"{config.evaluation_dir}/{component}/{path.name}")
-    if path.name == "cases.json":
-        return cases
+    else:
+        folder = config.evaluation / component
+        path = next((folder / name for name in ("cases.json", "cases.csv") if (folder / name).exists()), None)
+        if path is None:
+            raise NoCases(f"{component} has no cases: add {config.evaluation_dir}/{component}/cases.json (or cases.csv)")
+        table = path.name == "cases.csv"
+        cases = case_rows(path, f"{config.evaluation_dir}/{component}/{path.name}")
     for case in cases:
-        case["heldout"] = (case.get("heldout") or "").strip().lower() == "yes"
-        case["gate"] = gate_cases.is_gate(case)
+        for column in ("heldout", "gate"):
+            if table or not isinstance(case.get(column), (bool, type(None))):
+                case[column] = marked(case, column, f"{component}, case {case.get('id')}")
     return cases

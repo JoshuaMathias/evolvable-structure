@@ -132,7 +132,7 @@ def test_complementary_arms_are_listed_apart(tmp_path):
     assert any("Complementary arms" in line for line in lines)
 
 
-@pytest.mark.parametrize("cases, passed, balanced", [("x", "1", ""), ("2", "two", ""), ("2", "1", "high"), ("2", "1", "nan"), ("2", "1", "inf"), ("1_0", "1", "")])
+@pytest.mark.parametrize("cases, passed, balanced", [("x", "1", ""), ("2", "two", ""), ("2", "1", "high"), ("2", "1", "nan"), ("2", "1", "inf"), ("1_0", "1", ""), ("8", "12", ""), ("8", "-1", ""), ("", "3", ""), ("2.5", "1", "")])
 def test_a_number_that_cannot_be_read_is_said_and_never_ranked_as_zero(tmp_path, monkeypatch, capsys, cases, passed, balanced):
     scaffold.init(tmp_path, "demo_pkg", say=lambda text: None)
     path = tmp_path / "evaluation" / "components" / "results.csv"
@@ -142,7 +142,7 @@ def test_a_number_that_cannot_be_read_is_said_and_never_ranked_as_zero(tmp_path,
         capsys.readouterr()
         assert main(command) == 2, command
         said = capsys.readouterr().err
-        assert "In results.csv, result 3 (greet_a_person, plain, 2026-01-01) has" in said and "which is no number: mend that line" in said
+        assert "In results.csv, result 3 (greet_a_person, plain, 2026-01-01) has" in said and "which is no number: mend that line" in said or "result 3 (greet_a_person, plain, 2026-01-01) says that" in said and "which can't be: mend that line" in said
 
 
 def history(*items):

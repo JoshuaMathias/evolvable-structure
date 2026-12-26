@@ -206,11 +206,21 @@ def test_one_function_under_two_names_is_said_to_be_one(folder, other):
     (True, "TRUE", "right"), (True, "true", "right"), (False, "False", "right"), (False, "TRUE", "wrong"), ("TRUE", "True", "right"), (True, "1", "wrong"), (1, "TRUE", "wrong"),
     (1, "1.0", "right"), (1.0, "1", "right"), (1, " 1 ", "right"), (0.1 + 0.2, "0.3", "right"), (1, "1.01", "wrong"), (10**17 + 1, str(10**17), "wrong"), (7, "007", "wrong"), ("007", "007", "right"), ("1.10", "1.1", "wrong"),
     (1000, "1e3", "right"), (1, "nan", "wrong"), (float("inf"), "inf", "right"), (None, "", "right"), ("", "  ", "right"), (float("nan"), "", "right"), ("  ", "", "right"), (None, "A", "empty"), (0, "", "wrong"), (False, "", "wrong"),
+    (4155550123.0, "4155550122", "wrong"), (4155550122.0, "4155550122", "right"), (4155550122.3, "4155550122", "wrong"), (1234567890.13, "1234567890.12", "wrong"), ((0.1 + 0.2) * 10, "3", "right"),
+    (1.5000000000000002e20, "1.5e20", "right"), (float("inf"), "3", "wrong"),
     (" A\n", "A ", "right"), ("a", "A", "wrong"), ("Cafe\u0301", "Caf\u00e9", "right"), (["A"], "A", "wrong"), ("None", "", "wrong"),
 ])
 def test_how_an_answer_is_compared_with_a_cell(answer, cell, outcome):
     from esoi.optimization.measurement_harness.labelled_answer_check.labelled_cases import judge
     assert judge(answer, cell) == outcome
+
+
+@pytest.mark.parametrize("answer, cell, only", [
+    ("-1%", "1%", False), ("A-", "A+", False), ("15", "1,5", False), ("1:30", "130", False), ("<5", "5", False), ("$5", "€5", False),
+    ("\u22121%", "-1%", True), ("well known", "Well-known", True), ("Covid-19", "COVID 19", True), ("yes.", "Yes", True), ("1 500", "1500", True), ("7", "007", True), ("8.0", "8", True)])
+def test_a_wrong_answer_is_only_written_otherwise_when_it_means_the_same(answer, cell, only):
+    from esoi.optimization.measurement_harness.labelled_answer_check.labelled_cases import almost
+    assert almost(answer, cell) is only
 
 
 WAYS = '''import enum
@@ -295,6 +305,8 @@ def test_an_answer_that_varies_and_equal_answers_are_said(ways, folder):
 @pytest.mark.parametrize("text, code, words", [
     ("text;size\ntiny;S\nmid;M\n", 0, "2      0      0"), ("text\tsize\ntiny\tS\nmid\tM\n", 0, "2      0      0"), (" text , size \ntiny, S\nmid,M\n", 0, "2      0      0"), ("text|size\ntiny|S\n", 2, "a comma, a semicolon and a tab can be read"),
     ("text,size,size\ntiny,S,M\n", 2, "two columns called size"), ("text,size\ntiny\nmid,M\n", 2, "a line without a cell for size: tiny"), ("text,size\ntiny,\nmid, \n", 2, "is empty in every line"), ("text,size\n", 2, "has no examples"), ("", 2, "has no column"),
+    ("text,size,gate\ntiny,S,X\nmid,M,\n", 2, "examples.csv, example tiny: gate is 'X'. Write yes or no there"), ("text,size,heldout\ntiny,S,TRUE\nmid,M,maybe\n", 2, "example mid: heldout is 'maybe'"),
+    ("text,size,gate\ntiny,M, TRUE \nmid,M,No\n", 0, "it is not right at tiny, marked gate"),
     ("text,size\ntiny,S\ntiny,S\nmid,M\n", 0, "1 line there repeats an earlier one (tiny (2)). Every line is counted."), ("text,size\ntiny,S\ntiny,M\nmid,M\n", 0, "tiny is there with two right answers, S and M"),
 ])
 def test_what_a_table_may_look_like(ways, folder, text, code, words):
