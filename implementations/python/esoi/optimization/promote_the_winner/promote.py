@@ -35,7 +35,6 @@ from esoi.terminal_text import failure
 from esoi.structure.intent_registry import artifacts
 from esoi.structure.library_adoption import screen
 from esoi.optimization.leaderboard import arm_selection, case_identity, decided, gate_cases, noted_by_hand, noted_for_a_person, noted_standing, ranking, results_log, rival_decisions, structure_tie, switching_policy, cascade_stages
-from esoi.optimization.leaderboard import tiers
 from esoi.optimization.leaderboard.scorer_history import with_scorers
 from esoi.optimization.promote_the_winner import changed_cases
 from esoi.optimization.leaderboard.way_in_use import choose_command
@@ -248,55 +247,42 @@ class Choice:
     pair: Optional[tuple]
     via_cascade: bool
     claim_policy: switching_policy.Policy
-    fraction: float
+    claim: Optional[rival_decisions.Decision]   # what the comparison of the two says
     asked: bool = False   # the project itself says that the lead is enough, or that the one in use may not be used
     why: str = ""   # the lead requirement's phrase when the cascade's stage declares one
     unfit: str = ""   # why the one in use may not be used by its own metric, whatever the lead
     offer: str = ""   # how a rating of structure could settle it, when the lead is a near tie
 
 
-def pick_rows(arms: Dict[str, List[Row]], per_case: Dict, fraction: float) -> Dict[str, List[Row]]:
-    """The arms' rows on the selection part (the held-out share kept out), only the arms that have any."""
-    if not fraction:
-        return {impl: rs for impl, rs in arms.items() if rs}
-    parts = {impl: [part for r in rs if (part := held_out_parts.part_row(per_case, r, fraction, False)) is not None] for impl, rs in arms.items()}
-    return {impl: rs for impl, rs in parts.items() if rs}
-
-
-def cascade_choice(subject: Subject, via: tuple, pick_policy: switching_policy.Policy,
-                   claim_policy: switching_policy.Policy) -> Optional[Choice]:
+def cascade_choice(subject: Subject, via: tuple, policy: switching_policy.Policy, claim: Optional[rival_decisions.Decision]) -> Optional[Choice]:
     """The cascade's leader as a choice, when switching to it takes a shown (or allowed guessed) gain."""
     winner, pair, decision = via
     if winner is None:
         return None
-    if pair is not None and not decision.required and subject.current not in decision.barred:   # a cascade names the leader at its latest stage; switching still takes a shown (or allowed guessed) gain
-        current = subject.current                      # (a stage with a lead requirement has already asked for its own lead, and may pick a cheaper arm)
-        shown = rival_decisions.decisions({current: pair[0], winner: pair[1]}, current, subject.config.evaluation, None, subject.per_case, pick_policy)
-        if not any(d.outcome == "rival" and d.switch for d in shown):
+    current, barred = subject.current, subject.current in decision.barred
+    if pair is not None and not barred and (policy.holdout or not decision.required):   # a cascade names the leader at its latest stage; switching still takes a shown (or allowed guessed) gain
+        lead = switching_policy.Policy(holdout=policy.holdout) if decision.required else policy                  # (a stage with a lead requirement has already asked for its own lead, and may pick a cheaper arm)
+        if not rival_decisions.challengers({current: pair[0], winner: pair[1]}, current, subject.config.evaluation, None, subject.per_case, lead):
             return None
-    return Choice(winner, pair, True, claim_policy, claim_policy.holdout, decision.required or subject.current in decision.barred, decision.why,
-                  decision.barred.get(subject.current, ""), structure_tie.what_to_rate(decision))
+    return Choice(winner, pair, True, policy, claim, decision.required or barred, decision.why, decision.barred.get(current, ""), structure_tie.what_to_rate(decision))
 
 
-def pick_winner(subject: Subject, claim_policy: switching_policy.Policy) -> Optional[Choice]:
+def compared(subject: Subject, policy: switching_policy.Policy) -> List[rival_decisions.Decision]:
+    """How each rival stands against the one in use, as every command says it."""
+    return rival_decisions.decisions({impl: rs[-1] for impl, rs in subject.arms.items() if rs}, subject.current, subject.config.evaluation, subject.arms, subject.per_case, policy)
+
+
+def pick_winner(subject: Subject, policy: switching_policy.Policy) -> Optional[Choice]:
     """The rival that clearly beats ``current`` (by the cascade's latest stage, else the paired decision), or None."""
-    config, current, per_case = subject.config, subject.current, subject.per_case
-    fraction = claim_policy.holdout
-    pick_policy = dataclasses.replace(claim_policy, holdout=0.0)   # the leader is chosen on the selection part; claims use the held-out part
-    pick_arms = pick_rows(subject.arms, per_case, fraction)
-    if current not in pick_arms:
+    if not subject.arms.get(subject.current):
         return None
-    rows = {impl: rs[-1] for impl, rs in pick_arms.items()}
-    via = stage_standings.solution_choice(config, subject.registry, subject.solution, subject.component, current, pick_arms, subject.stale)
+    found = compared(subject, policy)
+    view = held_out_parts.selection_view(subject.arms, subject.per_case, policy.holdout)
+    via = stage_standings.solution_choice(subject.config, subject.registry, subject.solution, subject.component, subject.current, view, subject.stale)
     if via is not None:   # the metric has cascading conditionals: the latest stage run decides (esoi.optimization.leaderboard.stage_standings)
-        return cascade_choice(subject, via, pick_policy, claim_policy)
-    beaten = rival_decisions.challengers(rows, current, config.evaluation, pick_arms, per_case, pick_policy)
-    if not beaten:
-        return None
-    winner = ranking.rank({r["impl"]: r for r in beaten})[0]["impl"]
-    pair = next(((own, rival) for own, rival in rival_pairing.rival_pairs(rows, current, config.evaluation, pick_arms)[0]
-                 if rival["impl"] == winner), None)
-    return Choice(winner, pair, False, claim_policy, fraction)
+        return cascade_choice(subject, via, policy, next((d for d in found if d.rival == via[0]), None))
+    best = next(iter(rival_decisions.replacing(found)), None)
+    return None if best is None else Choice(best.rival, (best.own, best.other), False, policy, best)
 
 
 def block_reason(subject: Subject, choice: Choice, own: Row, rival: Row) -> str:
@@ -359,31 +345,23 @@ def declared_names(config: Config, solution_id: str) -> List[str]:
         return []
 
 
-def chosen_on_text(own: Row, rival: Row, current: str, winner: str, fraction: float) -> str:
-    """The sentence naming the selection part a winner was chosen on, when a held-out share was kept out."""
-    if not fraction:
-        return ""
-    return (f"chosen on the selection part ({own.get('cases')} cases, a held-out share of {fraction:g} kept out): {winner} "
-            f"{rival.get('passed')}/{rival.get('cases')}, {current} {own.get('passed')}/{own.get('cases')}")
-
-
-def claim_evidence(subject: Subject, choice: Choice, own: Row, rival: Row, chosen_on: str):
-    """The pair of rows and the rule text the evidence rests on, and whether the lead is sure; with a held-out share, the held-out claim's rows."""
-    arms = subject.arms
-    decided = next((d for d in rival_decisions.decisions({impl: rs[-1] for impl, rs in arms.items()}, subject.current, subject.config.evaluation,
-                                                         arms, subject.per_case, choice.claim_policy) if d.rival == choice.winner), None)
-    if choice.fraction and decided is not None:   # the evidence names the held-out numbers the claim rests on
-        own, rival = decided.own, decided.other
-    reason = f"{decided.rule}: {decided.text}" if decided else ""
-    if choice.fraction:
-        reason = f"{chosen_on}; its claim is the held-out result, {reason}"
-    return own, rival, reason, bool(decided and decided.significant)
+def claim_evidence(choice: Choice, own: Row, rival: Row) -> tuple:
+    """The pair of rows and the rule text the evidence rests on, and whether the lead is sure; with a held-out share, the held-out claim's rows and what was chosen on."""
+    decided = choice.claim
+    if decided is None:
+        return own, rival, "", False
+    reason = f"{decided.rule}: {decided.text}"
+    if decided.chosen_on:
+        own, rival, (mine, theirs) = decided.own, decided.other, decided.chosen_on
+        reason = (f"chosen on the selection part ({mine['cases']} cases, a held-out share of {choice.claim_policy.holdout:g} kept out): {rival['impl']} {ranking.result_words(theirs)}, "
+                  f"{own['impl']} {ranking.result_words(mine)}; its claim is the held-out result, {reason}")
+    return own, rival, reason, decided.significant
 
 
 def judge_choice(subject: Subject, choice: Choice) -> Proposal:
     """The proposal for a chosen rival: blocked with a reason, or the edits and evidence of the switch."""
     solution, current, today = subject.solution, subject.current, subject.today
-    sid, winner, fraction = solution["solution_id"], choice.winner, choice.fraction
+    sid, winner = solution["solution_id"], choice.winner
     proposal = Proposal(sid, "blocked", current, winner)
     if choice.pair is None:   # the cascade named the winner without the current one: its result is out of date, or the two never ran on the same cases
         recorded = {impl: subject.arms[impl][-1] for impl in (current, winner) if subject.arms.get(impl)}
@@ -396,10 +374,8 @@ def judge_choice(subject: Subject, choice: Choice) -> Proposal:
         return proposal
     if excused := decided.waived(subject.registry, sid, [winner], ("S10", "S33")):
         return Proposal(sid, "held", current, "", f"{current} stays, for the reason written in waivers.csv: {excused.why} Remove that waiver once it no longer holds, and {winner} is promoted")
-    own, rival = choice.pair
-    chosen_on = chosen_on_text(own, rival, current, winner, fraction)
-    own, rival = held_out_parts.whole_row(own), held_out_parts.whole_row(rival)
-    claimed_own, claimed_rival, reason, sure = claim_evidence(subject, choice, own, rival, chosen_on)
+    own, rival = map(held_out_parts.whole_row, choice.pair)
+    claimed_own, claimed_rival, reason, sure = claim_evidence(choice, own, rival)
     proposal.unsure = not (sure or choice.asked or gate_cases.why_failed(own))
     blocked = block_reason(subject, choice, own, rival)
     if blocked:
@@ -498,7 +474,7 @@ def ruled_out(subject: Subject, policy: switching_policy.Policy) -> Optional[Pro
     barred = dict(via[2].barred) if via is not None else {}
     if current in rows and (why := barred.pop(current, "") or gate_cases.why_failed(rows[current])):
         return Proposal(sid, "held", current, "", f"{current} is in use although {why if why.startswith('its') else 'it ' + why}, and nothing measured on the same cases may take its place", failing=True)
-    found = [d for d in rival_decisions.decisions(rows, current, subject.config.evaluation, subject.arms, subject.per_case, policy) if d.outcome == "rival"] if current in rows else []
+    found = [d for d in compared(subject, policy) if d.outcome == "rival"]
     ahead = ranking.rank({d.rival: d.other for d in found if d.barred or d.rival in barred})
     if not ahead:
         return None
@@ -520,9 +496,10 @@ def held_back(subject: Subject, policy: switching_policy.Policy) -> Optional[Pro
         return Proposal(sid, "held", subject.current, ahead, f"a result does not count yet ({why}). {measure_again(subject, choice.winner)}")
     asks_less = dataclasses.replace(policy, alpha=switching_policy.ALPHA, min_cases=0, require_significance=False)
     if (choice := pick_winner(seen, asks_less)) is not None:
-        rows = {impl: rs[-1] for impl, rs in subject.arms.items() if rs}
-        found = next((d.text for d in rival_decisions.decisions(rows, subject.current, subject.config.evaluation, subject.arms, subject.per_case, policy) if d.rival == choice.winner), "")
+        found = next((d.text for d in compared(subject, policy) if d.rival == choice.winner), "")
         return Proposal(sid, "held", subject.current, choice.winner, f"{found or 'its lead is smaller than the project asks for'}. Next: record both on more cases, or change what `[switching]` in esoi.toml asks for")
+    if untold := [d.text for d in compared(subject, policy) if d.basis == rival_decisions.NO_VERDICT and not d.barred]:
+        return Proposal(sid, "held", subject.current, "", untold[0])
     via = stage_standings.solution_choice(subject.config, subject.registry, subject.solution, subject.component, subject.current, subject.arms, seen.stale)
     offer = structure_tie.what_to_rate(via[2]) if via is not None else ""
     return Proposal(sid, "held", subject.current, "", offer) if offer else None
@@ -540,7 +517,7 @@ def proposals_of(config: Config, registry: Registry, today: Optional[str], stale
     """``propose``, on the project as it is when it is asked."""
     asked, asked_solution = component, solution
     today = today or datetime.date.today().isoformat()
-    history = with_scorers(config, results_log.all_results(config.results_path))
+    history = with_scorers(config, stage_standings.counted_results(config, stale))
     per_case = results_log.per_case_rows(config)
     chosen = switching_policy.policies(config, registry, per_case)
     out: List[Proposal] = []
@@ -552,8 +529,7 @@ def proposals_of(config: Config, registry: Registry, today: Optional[str], stale
         component, current = arm_selection.selected_arm(config, solution, "", registry)
         if not component or (asked and component != asked) or (asked_solution and solution["solution_id"] != asked_solution):
             continue
-        arms = stage_standings.pooled_history(history.get(component, {}), tiers.remembered(lambda row: stale(config, component, row, True), config, component), config)
-        subject = Subject(config, registry, solution, component, current, arms, per_case, stale, today, table)
+        subject = Subject(config, registry, solution, component, current, history.get(component, {}), per_case, stale, today, table)
         noted = noted_standing.comparison(config, solution["solution_id"], registry) if component == noted_by_hand.component_of(solution["solution_id"]) else None
         if noted is not None:   # what people noted: the numbers choose only where they can, else a person does
             found = held_by_a_person(config, registry, solution, noted_choice(subject, noted))

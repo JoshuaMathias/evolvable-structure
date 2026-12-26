@@ -29,6 +29,7 @@ from __future__ import annotations
 import csv
 import datetime
 import io
+import itertools
 import json
 import os
 import time
@@ -43,8 +44,11 @@ COLUMNS = ["run_id", "kind", "date", "component", "impl", "cases_sha", "git_sha"
 Entry = Dict[str, str]
 
 
+RUNS = itertools.count(1)   # one process can start two runs within a second
+
+
 def new_run_id() -> str:
-    return time.strftime("%Y%m%dT%H%M%S", time.gmtime()) + f"-{os.getpid()}"
+    return f"{time.strftime('%Y%m%dT%H%M%S', time.gmtime())}-{os.getpid()}-{next(RUNS)}"
 
 
 def read(path: Path) -> List[Entry]:

@@ -4,7 +4,7 @@ import random
 
 import pytest
 
-from esoi.optimization.leaderboard import arm_selection, rival_decisions, switching_policy
+from esoi.optimization.leaderboard import arm_selection, rival_decisions, switching_policy, verdict_labels
 from esoi.optimization.leaderboard import stats
 from esoi.structure.intent_registry import tables
 from esoi.structure.intent_registry.config import ConfigError
@@ -83,6 +83,33 @@ def test_in_sample_significant_but_held_out_is_not():
     assert not held.significant and held.p > 0.05 and held.outcome == "rival"
     assert "but not by enough to expect the same on other cases" in held.text and "1 of " in held.text   # one case of the held-out part disagrees
     assert held.other["part"] == "heldout" and int(held.other["cases"]) < 30
+
+
+def scored(impl, scores, oks):
+    rows = [dict(r, score=str(s)) for r, s in zip(log(impl, oks), scores)]
+    return dict(row(impl, oks), balanced=f"{sum(scores) / len(scores):.4f}"), rows
+
+
+def test_the_held_out_part_is_judged_by_the_score_that_decides_for_the_whole():
+    (a, a_log), (b, b_log) = scored("a", [0.5] * 40, [True] * 30 + [False] * 10), scored("b", [0.9] * 40, [False] * 30 + [True] * 10)
+    held = rival_decisions.decisions({"a": a, "b": b}, "a", per_case=a_log + b_log, policy=switching_policy.Policy(holdout=0.4))[0]
+    assert held.switch and held.significant and "0.9 against 0.5" in held.text and (held.own["balanced"], held.other["balanced"]) == ("0.5000", "0.9000")
+
+
+@pytest.mark.parametrize("fraction, said", [(1e-9, "none is held out"), (1 - 1e-9, "every one is held out")])
+def test_without_a_case_in_each_part_there_is_no_verdict_and_a_sentence_says_why(fraction, said):
+    a, b = [False] * 8, [True] * 8
+    found = rival_decisions.decisions({"a": row("a", a), "b": row("b", b)}, "a", per_case=log("a", a) + log("b", b), policy=switching_policy.Policy(holdout=fraction))
+    assert verdict_labels.outcome_label(found)[0] == "UNMEASURED" and said in found[0].text and not found[0].switch
+    untold = rival_decisions.decisions({"a": row("a", a), "b": row("b", b)}, "a", policy=switching_policy.Policy(holdout=0.3))[0]
+    assert untold.basis == rival_decisions.NO_VERDICT and "isn't kept for both" in untold.text
+
+
+def test_a_lead_that_the_held_out_cases_do_not_confirm_changes_nothing():
+    selection, held = stats.split_cases([f"k{i}" for i in range(60)], 0.3)
+    a, b = [f"k{i}" in held for i in range(60)], [f"k{i}" in selection for i in range(60)]
+    found = rival_decisions.decisions({"a": row("a", a), "b": row("b", b)}, "a", per_case=log("a", a) + log("b", b), policy=switching_policy.Policy(holdout=0.3))[0]
+    assert (found.outcome, found.switch) == ("tie", False) and "on the cases that choose b is ahead of a" in found.text and "do not confirm it" in found.text
 
 
 def test_the_claim_is_two_sided_and_holm_adjusted():

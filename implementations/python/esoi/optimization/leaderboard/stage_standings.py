@@ -12,7 +12,9 @@ from esoi.optimization.leaderboard import arm_kinds, case_identity, gate_cases, 
 from esoi.optimization.leaderboard.parent_confirmation.interface import Reading, peer_floor
 from esoi.optimization.leaderboard import results_log
 from esoi.optimization.leaderboard.results_log import Row
+from esoi.optimization.leaderboard.held_out_parts import whole_row
 from esoi.optimization.leaderboard.cascade_stages import Stage, load_stages
+from esoi.structure.intent_registry import intents
 from esoi.structure.intent_registry.tables import once_per_snapshot
 
 PEER_READING = Reading(lead_requirement.target, lead_requirement.counts, lead_requirement.PEER, stats.fisher_exact_two_sided)   # what the ``peer`` floor takes from ``lead_requirement`` and ``stats``
@@ -203,7 +205,26 @@ def with_case_runs(config, component: str, row: Row, cases: Optional[FrozenSet[s
         outcomes[e["case_id"]] = outcomes.get(e["case_id"], "") + ("1" if e["ok"] == "1" else "0")
     for e in listed:
         outcomes.setdefault(e["case_id"], "1" if e["ok"] == "1" else "0")
-    return dict(row, case_runs=json.dumps(outcomes))
+    found = dict(row, case_runs=json.dumps(outcomes))
+    if str(row.get("balanced") or "").strip() and (scores := scores_of_runs(config, component, row, listed, len(fresh))):
+        found["case_scores"] = json.dumps(scores)
+    return found
+
+
+def scores_of_runs(config, component: str, row: Row, listed: List[Dict[str, str]], runs: int) -> Dict[str, float]:
+    """``{case id: its mean score}`` over the pooled runs, worked out as each run did it; empty where that is not the score the runs were recorded with (the weights changed since)."""
+    from esoi.optimization.measurement_harness.record_slices import case_balanced_scores
+    from esoi.optimization.when_metrics_are_run import run_log
+    sums: Dict[str, float] = {}
+    by_run: Dict[str, List[Row]] = {}
+    for e in listed:
+        by_run.setdefault(e["run_id"], []).append(e)
+    for found in by_run.values():
+        scored = [{**run_log.stored_row(e), "id": e["case_id"], "ok": e["ok"] == "1", "calls": int(e["calls"] or 0), **{k: float(e[k] or 0) for k in ("tokens_in", "tokens_out", "seconds")}} for e in found]
+        spent = {"model": row.get("model"), "model_calls": sum(r["calls"] for r in scored), "cli_reported_cost_usd": sum(float(e["cost_usd"] or 0) for e in found), **{k: sum(r[k] for r in scored) for k in ("tokens_in", "tokens_out")}}
+        for e, score in zip(found, case_balanced_scores(config, component, spent, scored)):
+            sums[e["case_id"]] = sums.get(e["case_id"], 0.0) + score / runs
+    return {c: round(score, 6) for c, score in sums.items()} if sums and abs(sum(sums.values()) / len(sums) - float(row["balanced"])) < 0.0006 else {}
 
 
 def keep_case_runs(config, component: str, standing: Dict[str, "Standing"], per_case: Optional[List[Row]] = None) -> None:
@@ -212,6 +233,13 @@ def keep_case_runs(config, component: str, standing: Dict[str, "Standing"], per_
         cases = None if per_case is None else frozenset(r["case_id"] for r in per_case if r.get("component") == component and r.get("impl") == impl)
         s.rows = {i: with_case_runs(config, component, row, cases) for i, row in s.rows.items()}
         s.others = {i: [with_case_runs(config, component, row, cases) for row in rows] for i, rows in s.others.items()}
+
+
+def counted_results(config, stale: Optional[Callable] = None) -> Dict[str, Dict[str, List[Row]]]:
+    """Every result as each command that decides or shows a decision reads it: the repeated runs of one version of the code as one result (``pooled_history``)."""
+    from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import stale_reason
+    with intents.one_state(config):
+        return {c: pooled_history(found, lambda row, c=c: (stale or stale_reason)(config, c, row, False), config) for c, found in results_log.all_results(config.results_path).items()}
 
 
 def pooled_history(history: Dict[str, List[Row]], stale: Callable[[Row], str], config=None) -> Dict[str, List[Row]]:
@@ -224,8 +252,9 @@ def pooled_history(history: Dict[str, List[Row]], stale: Callable[[Row], str], c
         groups: Dict[tuple, List[int]] = {}
         for position, row in enumerate(rows):
             sha = (row.get("git_sha") or "").strip()
-            if sha and not sha.endswith("-dirty") and not results_log.is_partial(row) and not stale(row):
-                groups.setdefault((case_identity.cases_key(row), sha, row.get("scorer_fingerprint") or ""), []).append(position)
+            if sha and not sha.endswith("-dirty") and not results_log.is_partial(row):
+                groups.setdefault((case_identity.cases_key(row), sha, row.get("code_shas") or "", row.get("scorer_fingerprint") or ""), []).append(position)
+        groups = {key: [i for i in members if not stale(rows[i])] for key, members in groups.items() if len(members) > 1}      # a single run needs no question
         merged = {members[-1]: pooled_row([rows[i] for i in members]) for members in groups.values() if len(members) > 1}
         if config is not None:
             merged = {i: with_case_runs(config, row.get("component", ""), row) for i, row in merged.items()}
@@ -506,7 +535,7 @@ def ranking_order(at_latest: Dict[str, Row], reference: Row) -> List[str]:
 
 def below_minimum(stage: Stage, row: Row) -> str:
     """Why a result misses the share of cases that the stage asks for at least, or an empty string."""
-    return f"its pass rate is below the stage's minimum of {stage.min_pass_rate:g}" if stage.min_pass_rate is not None and ranking.accuracy(row) < stage.min_pass_rate else ""
+    return f"its pass rate is below the stage's minimum of {stage.min_pass_rate:g}" if stage.min_pass_rate is not None and ranking.accuracy(whole_row(row)) < stage.min_pass_rate else ""
 
 
 def not_adoptable(stages: Sequence[Stage], rows: Mapping[str, Row]) -> Dict[str, str]:

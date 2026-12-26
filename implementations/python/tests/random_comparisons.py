@@ -5,11 +5,14 @@ difference as ``(cause, what was seen)``. ``test_comparisons_agree`` runs a few 
 import contextlib
 import copy
 import csv
+import hashlib
 import io
+import json
 import math
 import os
 import random
 import re
+import subprocess
 import sys
 from collections import Counter
 from fractions import Fraction
@@ -391,3 +394,152 @@ def of_page(ref, own, differs):
     leads = ref.sure_leads(ref.first, others)
     wanted = "are level" if level else "not yet" if not all(leads.values()) else "large enough"
     differs("page: how sure", wanted in sure, True)
+
+
+HELD_OUT = 0.3
+BUDGET = 0.02
+SCORER = '''from esoi import register
+for way in ("w0", "w1", "w2"):
+    register("KEPT", way, f"ways.py:{way}")
+
+
+def adapt(target, meter):
+    def fn(kind, said):
+        found = dict(target(said))
+        meter.cost_usd += found.pop("cost")
+        return found
+    return fn
+
+
+def score_case(fn, case):
+    return fn("x", case["args"]["said"])
+'''
+
+
+class Runs:
+    """Three ways, each run once or several times on the same cases, judged by passes, by a graded score or by a score that counts the cost, with or without a part of the cases held out. ``w0`` is in use."""
+
+    def __init__(self, seed):
+        draw = random.Random(f"runs {seed}")
+        self.name, self.called, self.ways = f"runs {seed}", f"tried{seed}", ["w0", "w1", "w2"]
+        self.by, self.held_out = draw.choice(["passes", "score", "cost"]), draw.choice([0, HELD_OUT, HELD_OUT])
+        self.cases = [f"k{draw.randrange(10 ** 6)}" for _ in range(draw.choice([1, 2, 3, 6, 10, 16, 40]))]
+        self.times = {w: draw.choice([1, 1, 2, 3]) for w in self.ways} if draw.random() < 0.6 else dict.fromkeys(self.ways, 1)
+        self.said = {c: {} for c in self.cases}
+        for way in self.ways:
+            good, dear = draw.choice([0.2, 0.5, 0.8, 1]), draw.choice([0.0, 0.0001, 0.019])
+            for case in self.cases:
+                self.said[case][way] = [{"ok": draw.random() < good, "score": round(min(1, max(0, good + draw.uniform(-0.4, 0.4))), draw.choice([1, 3])), "cost": round(draw.random() * dear, 6)} for _ in range(self.times[way])]
+
+    def worth(self, way, case, at):
+        """What one run of a case is worth, in millionths. A run's cost is shared out equally among its cases."""
+        said = self.said[case][way][at]
+        if self.by == "passes":
+            return 10 ** 6 * said["ok"]
+        if self.by == "score":
+            return round(10 ** 6 * said["score"])
+        spent = sum(self.said[c][way][at]["cost"] for c in self.cases) / len(self.cases)
+        return round(10 ** 6 * (0.7 * said["score"] + 0.3 * (1 - spent / BUDGET)))
+
+    def mean(self, way, cases):
+        """The result of a way on some of the cases, over every run of it, with four decimals."""
+        return round(sum(self.worth(way, c, at) for c in cases for at in range(self.times[way])) / (len(cases) * self.times[way] * 10 ** 6), 4)
+
+    def lead(self, way, case):
+        """By how much a way did better than ``w0`` on a case: passes over the same number of the newest runs of each, scores over every run."""
+        if self.by == "passes":
+            both = min(self.times["w0"], self.times[way])
+            return sum(self.said[case][way][-both:][at]["ok"] - self.said[case]["w0"][-both:][at]["ok"] for at in range(both))
+        return round(sum(self.worth(way, case, at) for at in range(self.times[way])) / self.times[way]) - round(sum(self.worth("w0", case, at) for at in range(self.times["w0"])) / self.times["w0"])
+
+    def write(self, folder):
+        code = [f"def {w}(said):\n    with open({os.path.join(folder, '.git', 'run')!r}) as file:\n        return said['{w}'][int(file.read())]" for w in self.ways]
+        put(folder, "ways.py", "\n\n\n".join(code) + "\n")
+        put(folder, f"evaluation/components/{self.called}/score.py", SCORER.replace("KEPT", self.called))
+        put(folder, f"evaluation/components/{self.called}/cases.json", json.dumps([{"id": c, "args": {"said": said}} for c, said in self.said.items()]))
+        weights = {"passes": "", "score": "weights = { accuracy = 1 }\n", "cost": f"weights = {{ accuracy = 0.7, cost = 0.3 }}\ncost_per_case_usd = {BUDGET}\n"}[self.by]
+        with open(os.path.join(folder, "esoi.toml"), "a", encoding="utf-8") as file:
+            file.write((f"\n[balance.{self.called}]\n{weights}" if weights else "") + (f"\n[selection]\nholdout = {self.held_out}\n" if self.held_out else ""))
+
+
+def put(folder, name, text):
+    with open(os.path.join(folder, name), "w", encoding="utf-8") as file:
+        file.write(text)
+
+
+def flips(leads):
+    """How often the leads add up to at least this much, either way, when the sign of each is a coin flip."""
+    sums = Counter({0: 1})
+    for lead in filter(None, leads):
+        sums = sum((Counter({total + sign * lead: n for total, n in sums.items()}) for sign in (1, -1)), Counter())
+    return Fraction(sum(n for total, n in sums.items() if abs(total) >= abs(sum(leads))), 2 ** sum(map(bool, leads)))
+
+
+def run_mismatches(seed, folder):
+    """Every difference between what the leaderboard, the promotion and the check say of the runs of ``seed`` and what is so."""
+    runs, found = Runs(seed), []
+
+    def differs(cause, seen, wanted):
+        if seen != wanted:
+            found.append((cause, f"{runs.name}: {seen!r}, and it is {wanted!r}"))
+
+    place, path = os.getcwd(), list(sys.path)
+    os.chdir(folder)
+    try:
+        put(folder, "ways.py", "\n\n\n".join(f"def {w}(x):\n    return '{w}'" for w in runs.ways) + "\n")
+        put(folder, "table.csv", "x,y\n" + "".join(f"{w},{w}\n" for w in runs.ways))
+        subprocess.run([sys.executable, "-m", "esoi", "compare", *[f"ways.py:{w}" for w in runs.ways], "--cases", "table.csv", "--expected", "y", "--input", "x", "--keep", runs.called], check=True, capture_output=True)      # its code would stay loaded here
+        for name in ("results.csv", "per_case.csv", "runs.csv"):
+            put(folder, f"evaluation/components/{name}", "")
+        runs.write(folder)
+        for words in (["init", "-q", "."], ["add", "-A"], ["-c", "user.name=T", "-c", "user.email=t@example.com", "commit", "-qm", "all"]):
+            subprocess.run(["git", *words], check=True)
+        for way in runs.ways:
+            for at in range(runs.times[way]):
+                put(folder, ".git/run", str(at))
+                esoi("run", runs.called, "--impl", way, "--fresh", "--record", "--keep-going")
+        of_runs(runs, differs)
+    finally:
+        os.chdir(place)
+        sys.path[:] = path
+        sys.modules.pop("ways", None)
+    return found
+
+
+def is_held_out(case, share):
+    return int.from_bytes(hashlib.sha256(case.encode()).digest()[:8], "big") / 2 ** 64 < share
+
+
+def of_runs(runs, differs):
+    held = [c for c in runs.cases if is_held_out(c, runs.held_out)]
+    rest = [c for c in runs.cases if c not in held]
+    parts = [held, rest] if runs.held_out else [runs.cases]
+    told = all(parts)
+    ahead, behind, chance = {}, {}, {}
+    if told:
+        for way in ("w1", "w2"):
+            gaps = [runs.mean(way, part) - runs.mean("w0", part) for part in parts]
+            ahead[way], behind[way] = all(g > 0 for g in gaps), all(g < 0 for g in gaps)
+            chance[way] = flips([runs.lead(way, c) for c in parts[0]])
+        first, second = sorted(chance, key=chance.get)
+        chance[first] = min(Fraction(1), 2 * chance[first])
+        chance[second] = max(chance.values())
+    best = max((w for w in ahead if ahead[w]), key=lambda w: runs.mean(w, parts[-1]), default="")
+    level = [w for w in ahead if best and ahead[w] and runs.mean(w, parts[-1]) == runs.mean(best, parts[-1])]
+    sure = {w: chance[w] < FIRST_LOOK and sum(runs.lead(w, c) for c in parts[0]) > 0 for w in level}
+    said = esoi("leaderboard")[1]
+    label = next((x for x in said.splitlines() if x.startswith(f"Component {runs.called} ")), "").partition(") ")[2].split(" ")[0].rstrip(":")
+    differs("runs, leaderboard: verdict", label, "UNMEASURED" if not told else "LOSS" if best else "WIN" if all(behind.values()) else "TIE")
+    differs("runs, leaderboard: why there is no verdict", "is held out" in said, not told)
+    for way, p in chance.items():
+        for shown in re.findall(rf"(?:w0 is (?:better than|ahead of) {way}|{way} is (?:better than|ahead of) w0)\b[^)]*?, p=([\d.e-]+)", said):
+            differs("runs, leaderboard: p", abs(float(shown) - float(p)) <= 0.006 * float(p), True)
+    for way in runs.ways:
+        row = next((x for x in said.splitlines() if re.match(rf"  [* ] {way} ", x)), "")
+        passes = sum(one["ok"] for c in runs.cases for one in runs.said[c][way])
+        differs("runs, leaderboard: result", f"{passes}/{len(runs.cases) * runs.times[way]}" in row and (runs.times[way] == 1 or f"in {runs.times[way]} runs" in row), True)
+    for command, words in (("leaderboard", said), ("promote", esoi("select", "--promote", "--dry-run")[1]), ("check", "\n".join(x for x in esoi("check", "--findings")[1].splitlines() if "S10 " in x))):
+        who = re.search(r"(w\d) (?:beats|is ahead of|is to replace) the selected w0\b", words)
+        differs(f"runs, {command}: who", who.group(1) in level if who else "", bool(level) or "")
+        if who and level:
+            differs(f"runs, {command}: how sure", certain(words), sure.get(who.group(1)))

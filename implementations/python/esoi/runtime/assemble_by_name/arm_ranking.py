@@ -11,21 +11,21 @@ from esoi.structure.intent_registry import registry as registry_module
 
 def read_leaderboard(assembler: Any, solution_id: str):
     """``(configuration, latest result row per implementation)`` of the solution's component, from the scope's own specifications."""
-    from esoi.optimization.leaderboard import results_log
+    from esoi.optimization.leaderboard import results_log, stage_standings
     cfg = config_module.load(Path(assembler.records) / "esoi.toml")
     loaded = registry_module.load(cfg)
     row = next((r for r in loaded.every_solution() if r.get("solution_id") == solution_id), {})
     component, _ = registry_module.first_arm(cfg, row.get("metric_command", ""))
-    results = results_log.latest_results(cfg.results_path).get(component, {}) if component and cfg.results_path.is_file() else {}
+    results = results_log.latest_by_impl(stage_standings.counted_results(cfg)).get(component, {}) if component and cfg.results_path.is_file() else {}
     return cfg, results
 
 
 def selected_lead(cfg: Any, results: Dict[str, Any], by_key: Dict[str, str], known: List[str], selected: str) -> float:
     """1.0 when the selected arm's lead over its runner-up is significant by the selection's own decisions, else 0.0."""
-    from esoi.optimization.leaderboard import results_log, rival_decisions
+    from esoi.optimization.leaderboard import results_log, rival_decisions, switching_policy
     rivals = {by_key[n]: results[by_key[n]] for n in known if n != selected}
     found = rival_decisions.decisions({by_key[selected]: results[by_key[selected]], **rivals}, by_key[selected], cfg.evaluation,
-                                      None, results_log.per_case_rows(cfg))
+                                      None, results_log.per_case_rows(cfg), switching_policy.Policy(holdout=switching_policy.holdout_fraction(cfg)))
     runner_up = next((d for d in found if selection_registry.key(d.rival) == known[0 if known[0] != selected else 1]), None)
     return 1.0 if runner_up is not None and runner_up.outcome == "incumbent" and runner_up.significant else 0.0
 

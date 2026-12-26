@@ -1,16 +1,13 @@
 """The selection part and held-out part of a case set: per-case outcomes of a run, and rows restricted to one part so a claim is computed on cases the choice never saw, and the held-out part set against the development part with an interval on the difference."""
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass
-from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
 from esoi.optimization.leaderboard import stats
-from esoi.optimization.leaderboard.arm_kinds import is_ablation
-from esoi.optimization.leaderboard.case_identity import comparable, unverified
-from esoi.optimization.leaderboard.ranking import estimate, rank
-from esoi.optimization.leaderboard.results_log import Row, Rows, is_partial
-from esoi.optimization.leaderboard.switching_policy import Policy
+from esoi.optimization.leaderboard.case_identity import unverified
+from esoi.optimization.leaderboard.results_log import Row
 from esoi.structure.intent_registry.tables import HOLDING_SNAPSHOT, SNAPSHOT
 
 
@@ -20,16 +17,18 @@ def part_of(row: Row) -> str:
 
 
 def part_row(per_case: Optional[List[Row]], row: Row, fraction: float, heldout: bool) -> Optional[Row]:
-    """A copy of a results row restricted to the selection part or the held-out part of its cases (``stats.in_heldout``), with the
-    case count and pass count of that part, or ``None`` when the per-case log does not hold exactly that run. Cost and calls stay
-    those of the whole run; the row is marked with ``part`` so the tests read only that part."""
-    found = case_outcomes(per_case, row)
-    if found is None:
+    """A copy of a results row restricted to the selection part or the held-out part of its cases (``stats.in_heldout``), with the figures of that part on the metric that decides for the whole:
+    the mean score of its cases where the row has a score, else its passes, over every pooled run whose outcomes are kept. ``None`` when the outcomes or scores of exactly that run are not kept.
+    Cost and calls stay those of the whole run; the row is marked with ``part`` so the tests read only that part."""
+    scored = bool(str(row.get("balanced") or "").strip())
+    found, scores = case_runs(per_case, row), case_numbers(per_case, row) if scored else {}
+    if found is None or scores is None:
         return None
-    mine = {c: ok for c, ok in found.items() if stats.in_heldout(c, fraction) == heldout}
-    out = dict(row)
-    out.update({"cases": str(len(mine)), "passed": str(sum(mine.values())), "part": "heldout" if heldout else "selection",
-                "split": f"{fraction:g}", "balanced": "", "balanced_all": row.get("balanced", ""), "cases_all": row.get("cases", ""), "passed_all": row.get("passed", "")})
+    mine = {c: runs for c, runs in found.items() if stats.in_heldout(c, fraction) == heldout}
+    out = {k: v for k, v in row.items() if k != "runs" or row.get("case_runs")}      # a pool whose earlier runs are not kept case by case is judged by its newest run
+    out.update({"cases": str(len(mine)), "passed": str(sum(runs[-1] == "1" for runs in mine.values())), "part": "heldout" if heldout else "selection", "split": f"{fraction:g}", "whole": json.dumps(row),
+                "passed_total": str(sum(runs.count("1") for runs in mine.values())), "cases_total": str(sum(map(len, mine.values()))),
+                "balanced": f"{sum(scores[c] for c in mine) / len(mine):.4f}" if scored and mine else ""})
     return out
 
 
@@ -90,36 +89,26 @@ def held_out_gap(row: Row) -> Optional[HeldOutGap]:
 
 def whole_row(row: Row) -> Row:
     """The results row a ``part_row`` was made from (its whole case set again)."""
-    if not part_of(row):
-        return row
-    out = {k: v for k, v in row.items() if k not in ("part", "split", "cases_all", "passed_all", "balanced_all")}
-    out.update({"cases": row.get("cases_all", ""), "passed": row.get("passed_all", ""), "balanced": row.get("balanced_all", "")})
-    return out
+    return json.loads(row["whole"]) if part_of(row) else row
 
 
-def selection_view(history: Dict[str, List[Row]], per_case: Optional[List[Row]], policy: Policy) -> Tuple[Dict[str, List[Row]], Policy]:
-    """``(history, policy)`` to choose a leader with: with a holdout, every run restricted to the selection part of its cases (a run the
-    per-case log cannot split is left out) and the policy without the holdout, since the choice is made on that part; without one, the
-    history and policy as given."""
-    if not policy.holdout:
-        return history, policy
-    part = {impl: [p for r in rs if (p := part_row(per_case, r, policy.holdout, False)) is not None] for impl, rs in history.items()}
-    return {impl: rs for impl, rs in part.items() if rs}, Policy(policy.alpha, policy.min_cases, policy.require_stage,
-                                                                  policy.require_significance, policy.origin, 0.0)
+def selection_view(history: Dict[str, List[Row]], per_case: Optional[List[Row]], fraction: float) -> Dict[str, List[Row]]:
+    """The history to choose a leader with: with a holdout, every run restricted to the selection part of its cases (a run that can't be split is left out); without one, as given."""
+    if not fraction:
+        return history
+    part = {impl: [p for r in rs if (p := part_row(per_case, r, fraction, False)) is not None] for impl, rs in history.items()}
+    return {impl: rs for impl, rs in part.items() if rs}
 
 
-def selection_leader(rows: Rows, per_case: Optional[List[Row]], fraction: float, selected: str, eval_dir: Optional[Path] = None) -> Optional[str]:
-    """The arm with the highest result on the selection part of the cases the selected arm was scored on (the standing rule applied to
-    that part: an exact tie keeps ``selected``), or ``None`` when the selected arm has no per-case rows to split."""
-    parts = {impl: part_row(per_case, r, fraction, False) for impl, r in rows.items() if not is_partial(r) and not is_ablation(r, eval_dir)}
-    parts = {impl: p for impl, p in parts.items() if p is not None}
-    own = parts.get(selected)
-    if own is None:
-        return None
-    same = {impl: p for impl, p in parts.items() if comparable(p, own)}
-    best = max(estimate(p) for p in same.values())
-    top = {impl: p for impl, p in same.items() if estimate(p) == best}
-    return selected if selected in top else rank(top)[0]["impl"]
+def case_runs(per_case: Optional[List[Row]], row: Row) -> Optional[Dict[str, str]]:
+    """``{case id: its outcomes, oldest first, "1" or "0" for each run}`` of a result, or ``None`` when they are not kept. The case is the unit of
+    evidence, so repeated runs of one case are kept together under it: a pool carries them (``case_runs``, from the log of runs, ``stage_standings.with_case_runs``);
+    any other result, and a pool whose earlier runs are not kept, has the one outcome per case of the run the per-case log holds."""
+    if row.get("case_runs"):
+        found = json.loads(row["case_runs"])
+        return {c: o for c, o in found.items() if stats.in_heldout(c, float(row.get("split") or 0)) == (part_of(row) == "heldout")} if part_of(row) else found
+    single = case_outcomes(per_case, row)
+    return None if single is None else {c: "1" if ok else "0" for c, ok in single.items()}
 
 
 def run_rows(per_case: List[Row], row: Row) -> List[Row]:
@@ -167,6 +156,8 @@ def case_outcomes(per_case: Optional[List[Row]], row: Row) -> Optional[Dict[str,
 def case_numbers(per_case: Optional[List[Row]], row: Row) -> Optional[Dict[str, float]]:
     """``{case id: balanced score of that case}`` for a run whose authoritative metric is the balanced score, or ``None`` when the
     per-case log holds no complete set of scores for exactly that run."""
+    if row.get("case_scores"):      # of a pool of repeated runs: the mean of each case over the runs
+        return {c: score for c, score in json.loads(row["case_scores"]).items() if not part_of(row) or stats.in_heldout(c, float(row.get("split") or 0)) == (part_of(row) == "heldout")}
     if case_outcomes(per_case, row) is None:
         return None
     found: Dict[str, float] = {}

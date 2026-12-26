@@ -6,7 +6,7 @@ from __future__ import annotations
 
 from typing import Any, Dict, List
 
-from esoi.optimization.leaderboard import arm_selection, results_log, rival_decisions, switching_policy, verdict_labels
+from esoi.optimization.leaderboard import arm_selection, results_log, rival_decisions, stage_standings, switching_policy, verdict_labels
 from esoi.structure.intent_registry import registry as registry_module
 
 
@@ -35,7 +35,7 @@ def specs_evidence(config: Any, loaded: Any = None) -> Dict[str, Dict[str, Any]]
     loaded = loaded or registry_module.load(config)
     if not config.results_path.is_file():
         return {}
-    history = results_log.all_results(config.results_path)
+    history = stage_standings.counted_results(config)
     results = results_log.latest_by_impl(history)
     per_case = results_log.per_case_rows(config)
     solutions = loaded.every_solution()

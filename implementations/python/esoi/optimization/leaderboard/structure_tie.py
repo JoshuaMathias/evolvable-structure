@@ -68,9 +68,7 @@ def leads_enough(config, current: str, own: Row, rival: Row, component: str, sol
     """Whether a rival that leads replaces ``current``: any lead does, unless the project or the solution asks for more (``[switching]``)."""
     from esoi.optimization.leaderboard import rival_decisions, switching_policy
     per_case = results_log.per_case_rows(config)
-    policy = dataclasses.replace(switching_policy.policy_for(config, solution_id, component, per_case), holdout=0.0)
-    shown = rival_decisions.decisions({current: own, rival["impl"]: rival}, current, config.evaluation, None, per_case, policy)
-    return any(d.outcome == "rival" and d.switch for d in shown)
+    return bool(rival_decisions.challengers({current: own, rival["impl"]: rival}, current, config.evaluation, None, per_case, switching_policy.policy_for(config, solution_id, component, per_case)))
 
 
 def what_to_rate(decision) -> str:

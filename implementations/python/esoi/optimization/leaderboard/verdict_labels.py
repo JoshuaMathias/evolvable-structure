@@ -9,10 +9,11 @@ from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.registry import Registry
 from esoi.optimization.leaderboard import declared_choice, gate_cases
 from esoi.optimization.leaderboard.arm_selection import selected_arm
-from esoi.optimization.leaderboard.results_log import Row, Rows, all_results, as_whole, latest_by_impl, per_case_rows
+from esoi.optimization.leaderboard.results_log import Row, Rows, as_whole, latest_by_impl, per_case_rows
 from esoi.optimization.leaderboard.scorer_history import with_scorers
-from esoi.optimization.leaderboard.rival_decisions import NOT_ENOUGH, best_guess, decisions
+from esoi.optimization.leaderboard.rival_decisions import NOT_ENOUGH, NO_VERDICT, best_guess, decisions, replacing
 from esoi.optimization.leaderboard.rival_pairing import rival_pairs
+from esoi.optimization.leaderboard.stage_standings import counted_results
 from esoi.optimization.leaderboard.switching_policy import Policy, policy_for
 
 
@@ -59,7 +60,7 @@ def verdict_beside(declared, rows: Rows, selected: str, *asked) -> Tuple[str, st
     if declared is None:
         return label, detail
     if (label == "LOSS") != (declared.winner != selected):
-        return cascade_label(declared, selected), f"{declared.why}. The latest run of each alone: {detail}"
+        return cascade_label(declared, selected), f"{declared.why}. Compared by the results alone: {detail}"
     return (label, declared.why) if label == "LOSS" and selected in declared.barred else (label, detail)
 
 
@@ -74,8 +75,10 @@ def failed_or(label: str, detail: str, own: Optional[Row], declared=None) -> Tup
 def outcome_label(found: list) -> Tuple[str, str]:
     """``(label, detail)`` from the decisions against each rival: LOSS if one should replace the selected arm, WIN if it beat all, else TIE."""
     text = "; ".join(d.text for d in sorted(found, key=lambda d: d.rival))
-    if any(d.outcome == "rival" and d.switch for d in found):
+    if replacing(found):
         return "LOSS", text
+    if all(d.basis == NO_VERDICT for d in found):
+        return "UNMEASURED", text
     return ("WIN" if all(d.outcome == "incumbent" for d in found) else "TIE"), text
 
 
@@ -92,7 +95,7 @@ def solution_verdicts(config: Config, solutions: List[Row], results: Optional[Di
     """{solution_id: {"verdict", "detail", "component", "selected_by"}} for every solution, judged on the
     first harness arm of its ``metric_command`` (the primary metric; later arms are listed on the board)."""
     if results is None:
-        history = with_scorers(config, all_results(config.results_path))
+        history = with_scorers(config, counted_results(config))
         results = latest_by_impl(history)
     per_case = per_case_rows(config) if per_case is None else per_case
     with intents.session(), tables.snapshot():      # each verdict asks much the same of the specifications, which are only read here
@@ -118,7 +121,7 @@ def declared_rows(declared, selected: str) -> Tuple[List[Row], Optional[Row]]:
 
 def plain_rows(*asked) -> Tuple[List[Row], Optional[Row]]:
     """The same for the plain comparison, from the arguments of ``verdict``."""
-    ahead = [d for d in decisions(*asked) if d.outcome == "rival" and d.switch]
+    ahead = replacing(decisions(*asked))
     return [d.other for d in ahead], ahead[0].own if ahead else None
 
 

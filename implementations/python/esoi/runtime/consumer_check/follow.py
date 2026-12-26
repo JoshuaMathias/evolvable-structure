@@ -30,7 +30,7 @@ from esoi.runtime.assemble_by_name.interface import OVERRIDES_FILE, UNCONFIRMED,
 from esoi.optimization.measurement_harness import interface as harness
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import stale_reason
 from esoi.optimization.when_metrics_are_run import interface as gating
-from esoi.optimization.leaderboard import arm_selection, case_identity, ranking, results_log, rival_decisions, switching_policy
+from esoi.optimization.leaderboard import arm_selection, case_identity, ranking, results_log, rival_decisions, stage_standings, switching_policy
 from esoi.optimization.leaderboard.interface import rival_pairs
 from esoi.runtime.implementation_selection import variants
 from esoi.runtime.implementation_selection.interface import lock as lock_module
@@ -212,7 +212,7 @@ def judge(config: Config, loaded: Any, row: Optional[Dict[str, str]], sid: str, 
     if row is None or not (comp := arm_selection.selected_arm(config, row, "", loaded)[0]):
         found.advice = f"the child records no metric of its own for {sid}, so {parent_arm} cannot be checked here; add a metric that measures the solution (esoi new solution) or follow the parent without a check"
         return found
-    history = results_log.all_results(config.results_path).get(comp, {})
+    history = stage_standings.counted_results(config).get(comp, {})
     rows = {impl: seen[-1] for impl, seen in history.items() if seen}
     per_case = results_log.per_case_rows(config)
     if child_arm not in rows and (measured := arm_selection.selected_arm(config, row, comp, loaded)[1]) in rows:
