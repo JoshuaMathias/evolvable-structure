@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 from esoi.optimization.keep_metric_record import next_milestone
-from esoi.structure.intent_registry import intents, registry
+from esoi.structure.intent_registry import intents, milestones, registry
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.record_the_latest_interaction import interactions
 from esoi.structure.intent_registry.tables import ids
@@ -29,7 +29,12 @@ SECTIONS: Tuple[Tuple[str, bool, str], ...] = (
     ("History", False, ""),
 )
 ANSWERS = "# Questions and answers"
-SOLUTION_FIELDS = ("purpose", "description", "measures_of_success")
+SOLUTION_FIELDS = ("purpose", "description", "measures_of_success", "milestones")
+MORE_FIELDS = ("application_question", "out_of_scope", "knowledge")      # shown when they are filled in; nothing is missing without them
+PROBLEM_FIELDS = ("description", "who_has_it", "significance")
+IDEAL_FIELDS = ("principle", "state_description", "hints_of_measurement")
+INTENT_FIELDS = ("solution_coherence",)
+GAPS = "Not specified yet:"      # the line that names what is still missing; a caller may refuse to call work finished while it stands there
 MOST = 5              # lines of one list; the rest is counted, so the page is taken in at a glance
 WHERE = "Milestone:"  # the line under the title that says at once which milestone is worked on
 LONGEST = 240
@@ -42,9 +47,23 @@ def one_line(text: str, limit: int = LONGEST) -> str:
     return first if len(first) <= limit else first[:limit].rsplit(" ", 1)[0] + " ..."
 
 
-def about(rows: List[Dict[str, str]], key: str, wanted: List[str], field: str) -> List[Dict[str, str]]:
-    by_id = {row.get(key, ""): row for row in rows}
-    return [{"id": i, "name": by_id[i].get("name", ""), "line": one_line(by_id[i].get(field) or by_id[i].get(EARLIER.get(field, ""), "") or by_id[i].get("name", ""))} for i in wanted if i in by_id]
+def label(field: str) -> str:
+    return field.replace("_", " ").capitalize()
+
+
+def about(rows: List[Dict[str, str]], key: str, wanted: List[str], fields: Tuple[str, ...]) -> List[Dict[str, Any]]:
+    """Each wanted specification with every field a reader needs, and the names of those still missing. A field that only repeats the name says nothing, so it counts as missing."""
+    by_id, found = {row.get(key, ""): row for row in rows}, []
+    for i in (i for i in wanted if i in by_id):
+        row = by_id[i]
+        name = " ".join((row.get("name") or "").split())
+        held = {f: one_line(row.get(f) or row.get(EARLIER.get(f, ""), "")) for f in fields}
+        stem = name.rstrip(". ").lower()
+        missing = [label(f) for f in fields if not held[f] or (stem and held[f].rstrip(". ").lower() == stem)]
+        if name.endswith(("...", "\u2026")):
+            missing.append("Name (cut off)")
+        found.append({"id": i, "name": name, "line": held[fields[0]] or name, "fields": held, "missing": missing})
+    return found
 
 
 def facts(project: Config, solution_id: str) -> Tuple[Dict[str, Any], Optional[str]]:
@@ -68,30 +87,69 @@ def facts(project: Config, solution_id: str) -> Tuple[Dict[str, Any], Optional[s
     top = by_id.get(current.get("intent_id", "")) or next((i for i in tree if i.is_top), None)
     top_id = top.intent_id if top else ""
     mine = set(ids(row.get("problem_ids", "")) + ids(row.get("ideal_ids", "")))      # shown with the solution, so not again with the intent
+    chain = [next_milestone.solution_named(loaded, i) or {} for i in seen]               # what this work serves on the way up stands first in the intent's lists
+    first = {i for s in chain for i in ids(s.get("problem_ids", "")) + ids(s.get("ideal_ids", ""))}
+    metric = next((m for m in loaded.metrics if m["metric_id"] == row.get("authoritative_metric_id")), None)
+    measure = (metric.get("purpose") or metric["metric_id"]) if metric else ""
     siblings = next_milestone.intent_solutions(loaded, top_id)
     return {
-        "solution": {"id": solution_id, "name": row.get("name", ""), "approach": row.get("approach", ""), **{f: row.get(f, "") for f in SOLUTION_FIELDS},
-                     "problems": about(loaded.problems, "problem_id", ids(row.get("problem_ids", "")), "description"),
-                     "ideals": about(loaded.ideals, "ideal_id", ids(row.get("ideal_ids", "")), "principle")},
+        "solution": {"id": solution_id, "name": row.get("name", ""), "approach": row.get("approach", ""), **{f: row.get(f, "") for f in SOLUTION_FIELDS + MORE_FIELDS}, "milestones": milestones_told(row), "metric": measure,
+                     "problems": about(loaded.problems, "problem_id", ids(row.get("problem_ids", "")), PROBLEM_FIELDS),
+                     "ideals": about(loaded.ideals, "ideal_id", ids(row.get("ideal_ids", "")), IDEAL_FIELDS)},
         "intent": {"id": top_id, "name": top.row.get("name", "") if top else "", "vision": top.row.get("vision_statement", "") if top else "",
-                   "problems": about(loaded.problems, "problem_id", [r["problem_id"] for r in loaded.problems if r.get("intent_id") == top_id and r["problem_id"] not in mine], "description"),
-                   "ideals": about(loaded.ideals, "ideal_id", [r["ideal_id"] for r in loaded.ideals if r.get("intent_id") == top_id and r["ideal_id"] not in mine], "principle"),
+                   **{f: top.row.get(f, "") if top else "" for f in ("opportunities",) + INTENT_FIELDS}, "covered": bool(mine),
+                   "problems": about(loaded.problems, "problem_id", sorted((r["problem_id"] for r in loaded.problems if r.get("intent_id") == top_id and r["problem_id"] not in mine), key=lambda x: x not in first), PROBLEM_FIELDS),
+                   "ideals": about(loaded.ideals, "ideal_id", sorted((r["ideal_id"] for r in loaded.ideals if r.get("intent_id") == top_id and r["ideal_id"] not in mine), key=lambda x: x not in first), IDEAL_FIELDS),
                    "solutions": [{"id": s["solution_id"], "name": s.get("name", ""), "line": one_line(s.get("purpose") or s.get("approach", "")), "here": s["solution_id"] in seen} for s in siblings]},
         "milestones": levels[::-1],
     }, None
+
+
+def milestones_told(row: Dict[str, str]) -> str:
+    """The milestones in order in the words that say what is reached, not by their keys and tiers."""
+    entries, _, structured = milestones.of_row(row)
+    if not structured:
+        return row.get("milestones", "")
+    return " ".join(f"{n}. {one_line(m.sentence) or m.key}{f' (met {m.met})' if m.met else ''}" for n, m in enumerate((m for m in entries if not m.archived), 1))
 
 
 def listed(title: str, rows: List[Dict[str, str]]) -> List[str]:
     return ["", title] + ([f"- {'▶ ' if r.get('here') else ''}{r['name'] + ': ' if 'here' in r else ''}{r['line']}" for r in rows[:MOST]] or ["- none specified yet"]) + ([f"- and {len(rows) - MOST} more"] if len(rows) > MOST else [])
 
 
+def described(title: str, rows: List[Dict[str, Any]]) -> List[str]:
+    """Problems or ideals with all their fields, the rest counted."""
+    out = ["", title]
+    for r in rows[:MOST]:
+        out.append(f"- **{r['name'] or r['id']}**")
+        out += [f"  - {label(f)}: {text}" for f, text in r["fields"].items() if text and label(f) not in r["missing"]]
+    return out + ([] if rows else ["- none specified yet"]) + ([f"- and {len(rows) - MOST} more"] if len(rows) > MOST else [])
+
+
+def gaps(data: Dict[str, Any]) -> Dict[str, List[str]]:
+    """What a reader would miss on the two levels shown: ``{"solution": [...], "intent": [...]}``. Only the specifications on the page count, so a large intent isn't asked to be filled in at once."""
+    s, i = data["solution"], data["intent"]
+    lacking = {"solution": [label(f) for f in ("approach",) + SOLUTION_FIELDS if not s[f]] + ([] if s["metric"] else ["Authoritative metric"]),
+               "intent": ([] if i["vision"] else ["Vision statement"]) + [label(f) for f in INTENT_FIELDS if not i[f]]}
+    for level, held in (("solution", s), ("intent", i)):
+        for kind in ("problems", "ideals"):
+            if not held[kind] and not (level == "intent" and s[kind] and i["covered"]):      # all of the intent's own may stand with the solution already
+                lacking[level].append(f"{kind.capitalize()} (none{' linked' if level == 'solution' else ''})")
+            lacking[level] += [f"{m} of \"{one_line(r['name'], 60) or r['id']}\"" for r in held[kind][:MOST] for m in r["missing"]]
+    return lacking
+
+
 def generated(data: Dict[str, Any]) -> Dict[str, str]:
     """The sections the specifications fill, as Markdown."""
-    s, i = data["solution"], data["intent"]
-    solution = [f"**{s['name']}**: {one_line(s['approach'])}"] + [f"- {f.replace('_', ' ').capitalize()}: {one_line(s[f]) or 'not specified yet'}" for f in SOLUTION_FIELDS]
-    solution += listed("Problems", s["problems"]) + listed("Ideals", s["ideals"])
-    intent = [f"**{i['name']}**: {i['vision'] or 'no vision statement yet'}"] + listed("Problems", i["problems"]) + listed("Ideals", i["ideals"])
+    s, i, lacking = data["solution"], data["intent"], gaps(data)
+    solution = [f"**{s['name']}**: {one_line(s['approach'])}"] + [f"- {label(f)}: {' '.join(s[f].split()) or 'not specified yet'}" for f in SOLUTION_FIELDS]
+    solution += [f"- Authoritative metric: {one_line(s['metric']) or 'not specified yet'}"] + [f"- {label(f)}: {one_line(s[f])}" for f in MORE_FIELDS if s[f]]
+    solution += described("Problems", s["problems"]) + described("Ideals", s["ideals"])
+    intent = [f"**{i['name']}**: {i['vision'] or 'no vision statement yet'}"] + [f"- {label(f)}: {' '.join(i[f].split())}" for f in ("opportunities",) + INTENT_FIELDS if i[f]]
+    intent += described("Problems", i["problems"]) + described("Ideals", i["ideals"])
     intent += listed("Solutions (▶ is where this work is)", sorted(i["solutions"], key=lambda x: not x["here"]))
+    for lines, level in ((solution, "solution"), (intent, "intent")):
+        lines += ["", f"{GAPS} {'; '.join(lacking[level])}."] if lacking[level] else []
     lines = []
     for depth, m in enumerate(data["milestones"]):
         last = depth == len(data["milestones"]) - 1
@@ -178,6 +236,9 @@ def session(project: Config, page: str, subject: str = "", person: str = "", pat
         if error:
             return [], error
         new = status_page(data, old, Path(path).name.split(".")[0] if path else "")
+        missing = [f"{level}: {', '.join(names)}" for level, names in gaps(data).items() if names]
+        if path and missing:
+            return [save(path, old, new), "Fill these in with `esoi specs`, then run this again:"] + [f"  {m}" for m in missing], None
     else:
         if not interactions.resolved(person):
             return [], "whose answers? `esoi session answers --person KEY`, with the key given to `esoi next --person KEY`"
