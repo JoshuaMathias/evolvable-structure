@@ -4,7 +4,8 @@ Older ESOI repositories wrote an **overall solution network** (configured as `ov
 named their parents in `overall_solution_ids`, `parent_problem_ids`, `parent_ideal_ids` and `parent_metric_ids`. That
 layout still loads and checks. This guide moves it to the intent model, where hierarchy is between intents and a
 repository records an intent as a folder (the selected implementation of the `intent-registry` solution; see [intents-and-sub-intents.md](../explanation/intents-and-sub-intents.md)). Do it in small commits,
-running `esoi check` after each.
+running `esoi check` after each. ESOI 0.21.0 is the last version with a command for the first part, `esoi intent migrate --apply`; to use it, run it
+before you update.
 
 ## 1. Make the overall network the top intent
 

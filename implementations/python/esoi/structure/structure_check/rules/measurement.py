@@ -15,7 +15,7 @@ from typing import Dict, List, Tuple
 from esoi.optimization.leaderboard import arm_selection, case_identity, decided, declared_choice, ranking, results_log, rival_decisions, switching_policy
 from esoi.optimization.leaderboard import stage_standings
 from esoi.optimization.leaderboard.scorer_history import with_scorers
-from esoi.optimization.leaderboard.interface import selection_view, incomparable_rivals, stale_rivals
+from esoi.optimization.leaderboard.interface import incomparable_rivals, stale_rivals
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import defect_reason, stale_reason, stale_reasons
 from esoi.optimization.when_metrics_are_run.interface import declares_simulated
 from esoi.structure.intent_registry import kept_facts
@@ -208,7 +208,7 @@ def rival_problems(ctx: Context, r: Dict[str, str], per_case, chosen) -> List[st
     baseline = component_baseline(config, comp)   # a baseline is a workaround kept to measure against, never a rival to adopt (S10, like S33)
     history = {impl: rs for impl, rs in without_archived(config, ctx.history.get(comp, {}), sel, comp).items() if impl not in baseline or impl == sel}
     pooled = stage_standings.pooled_history(history, lambda row: stale_reason(config, comp, row, False), config)   # repeats of one arm are one result; S10 reads every row, so only a defective row or other cases keep one out
-    declared = declared_choice.declared_decision(config, ctx.registry, comp, ctx.history.get(comp, {}), sel, lambda row: stale_reason(config, comp, row, False))
+    declared = declared_choice.declared_decision(config, ctx.registry, comp, pooled, sel, lambda row: stale_reason(config, comp, row, False))
     if declared is not None:   # the metric's stage declares what lead a challenger needs (lead=, tie-break=): that decision, not the plain comparison, says who is to replace the selected arm
         beaten = [declared.winner] if declared.winner != sel else []
         if beaten and declared_choice.cannot_tell(config, comp, declared.compared.get(sel), declared.compared.get(declared.winner)):
@@ -217,17 +217,12 @@ def rival_problems(ctx: Context, r: Dict[str, str], per_case, chosen) -> List[st
             return []
         words = f"{declared_choice.replacement_words(declared, sel, chosen.get(comp))} ({declared.why})"
         return beaten_or_answered(ctx, r, comp, sel, beaten, words, declared_choice.unsure(declared, sel, chosen.get(comp)), [declared.compared.get(sel), declared.compared.get(declared.winner)])
-    pick_history, pick_policy = selection_view(pooled, per_case, chosen.get(comp) or switching_policy.Policy())
-    if sel not in pick_history:
-        return []
-    ahead = [d for d in rival_decisions.decisions({i: rs[-1] for i, rs in pick_history.items()}, sel, config.evaluation, pick_history, per_case, pick_policy)
-             if d.outcome == "rival" and d.switch and not declared_choice.cannot_tell(config, comp, pick_history[sel][-1], d.other)]
-    order = [row["impl"] for row in ranking.rank({d.rival: d.other for d in ahead})]
-    ahead.sort(key=lambda d: order.index(d.rival))      # the best first, which is the one that is promoted
+    ahead = [d for d in rival_decisions.replacing(rival_decisions.decisions({i: rs[-1] for i, rs in pooled.items() if rs}, sel, config.evaluation, pooled, per_case, chosen.get(comp)))
+             if not declared_choice.cannot_tell(config, comp, pooled[sel][-1], d.other)]
     if not ahead:
         return []
     said = [d for d in ahead if not d.unsure] or ahead
-    return beaten_or_answered(ctx, r, comp, sel, [d.rival for d in ahead], "; ".join(rival_decisions.standing_words(d, sel) for d in said), said[0].unsure, [pick_history[sel][-1], *(d.other for d in said)])
+    return beaten_or_answered(ctx, r, comp, sel, [d.rival for d in ahead], "; ".join(rival_decisions.standing_words(d, sel) for d in said), said[0].unsure, [pooled[sel][-1], *(d.other for d in said)])
 
 
 def beaten_or_answered(ctx: Context, r: Dict[str, str], comp: str, sel: str, better: List[str], words: str, unsure: bool, rows: List[Dict[str, str]]) -> List[str]:

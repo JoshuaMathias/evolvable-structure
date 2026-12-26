@@ -436,16 +436,13 @@ def run_intent(config, args: argparse.Namespace) -> int:
             print(failure("`esoi intent design` needs NAME and --vision TEXT (the integrated self and what it is)"), file=sys.stderr)
             return 2
         return integrated_self.design(config, args.name, args.vision, args.areas, args.by, args.apply, seed=args.seed)
-    if args.action == "add":
-        from esoi.structure.intent_registry import add_intent
-        name, vision = args.name, args.vision
-        if args.unplaced:   # the holding intent for loose specifications: they are moved to the intent they belong to as understanding grows
-            name = name or "Unplaced"
-            vision = vision or "Specifications that have no intent yet are held here until they are moved to the intent they belong to."
-        return add_intent.run_cli(config, name, vision, args.owner, args.under, args.apply, given_id=args.id or ("unplaced" if args.unplaced and name == "Unplaced" else ""),
-                                  if_missing=args.if_missing, by=args.by, unplaced=args.unplaced, implements=args.implements, peer=args.peer)
-    from esoi.structure.intent_registry.interface import migrate_run_cli
-    return migrate_run_cli(config, args.apply)
+    from esoi.structure.intent_registry import add_intent
+    name, vision = args.name, args.vision
+    if args.unplaced:   # the holding intent for loose specifications: they are moved to the intent they belong to as understanding grows
+        name = name or "Unplaced"
+        vision = vision or "Specifications that have no intent yet are held here until they are moved to the intent they belong to."
+    return add_intent.run_cli(config, name, vision, args.owner, args.under, args.apply, given_id=args.id or ("unplaced" if args.unplaced and name == "Unplaced" else ""),
+                              if_missing=args.if_missing, by=args.by, unplaced=args.unplaced, implements=args.implements, peer=args.peer)
 
 
 def specs_sync(config, args: argparse.Namespace) -> int:
@@ -1131,7 +1128,7 @@ place | | Connect an intent in a folder below another to the solution of its par
     --replace | action=store_true | Change an intent that is already placed
     --by | default= | The owner who confirms this answer (any one owner the intent lists may); it is recorded, and a different answer from another owner is kept as a disagreement
 intent | | The intent layout, and a further intent for a project
-    action | choices=migrate,add,design |
+    action | choices=add,design |
     name | nargs=? default= | For add: the name of the new intent (its id is derived from it)
     --vision | default= | For add: its vision statement, one line in the present tense
     --owner | default= | For add: who has the intent
@@ -1144,7 +1141,7 @@ intent | | The intent layout, and a further intent for a project
     --id | default= | For add: the id, when the one derived from the name is not wanted (lower case ASCII words joined by hyphens); a name with no ASCII words gets a hash id otherwise
     --if-missing | action=store_true | For add: an intent that already exists is reported as kept (exit 0) and nothing is written, so a repeated batch resumes
     --seed | action=store_true | For design: with no --areas, use the labelled seed areas (nothing was gathered to propose them from)
-    --apply | action=store_true | For migrate, add, design: write the files (without it, only report the plan)
+    --apply | action=store_true | For add, design: write the files (without it, only report the plan)
 fields | | Change the columns of the specifications: the 2026-10-26 split, and the renames kept in data/column_renames.csv
     action | choices=migrate,rename,sub-intents |
     --apply | action=store_true | For migrate, rename, sub-intents: write the files (without it, only report the plan)

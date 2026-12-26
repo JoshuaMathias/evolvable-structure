@@ -23,7 +23,7 @@ from typing import Callable, List, Optional, Tuple
 
 from esoi.terminal_text import amount, failure
 from esoi.structure.intent_registry import intents, project_code
-from esoi.optimization.leaderboard import results_log
+from esoi.optimization.leaderboard import results_log, stage_standings
 from esoi.understanding.readable_specs.interface import readme_write
 from esoi.structure.structure_check import plain_findings, rules, to_write
 from esoi.structure.structure_check.correcting_steps import FIXES, exact_step, fix_codes, fix_lines, fixes_json
@@ -49,7 +49,7 @@ def build_context(config: Config, strict: bool = False, files: Optional[List[str
         except Exception as exc:   # any failure to load is the finding, reported as S14
             error = f"{type(exc).__name__}: {exc}"
     return Context(config=config, registry=registry, files=repo_files(config.root) if files is None else files,
-                   template=template.load_for(config), results=results_log.latest_results(config.results_path),
+                   template=template.load_for(config), results=results_log.latest_by_impl(stage_standings.counted_results(config)),
                    history=results_log.all_results(config.results_path),
                    table=table, table_error=error, strict=strict, for_decision=for_decision)
 
@@ -157,8 +157,7 @@ def check_in_session(config: Config, strict: bool, files: Optional[List[str]], f
 
 
 LEGACY_NOTE = ("note: this repository uses the legacy two-level layout (`overall` and detailed specifications); the intent layout "
-               "makes intents folders and sub-intents subfolders. See docs/how-to/migrate-to-intents.md in the esoi "
-               "repository, or run `esoi intent migrate`")
+               "makes intents folders and sub-intents subfolders. See docs/how-to/migrate-to-intents.md in the esoi repository")
 
 
 NOTE_KINDS = frozenset({"tree", "records", "code", "docs", "results", "config", "git", "env"})   # the notes read what the rules read, and the history

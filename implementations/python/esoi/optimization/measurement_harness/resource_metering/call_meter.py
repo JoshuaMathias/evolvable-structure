@@ -150,7 +150,7 @@ class CallMeter:
                                 self.cassette.count("misses")
                                 self.cassette.put(key, name, self.model_of(kwargs), result,
                                                   {"tokens_in": spent[0], "tokens_out": spent[1], "cost_usd": round(spent[2], 6),
-                                                   "seconds": round(time.time() - started, 3)})
+                                                   "seconds": round(time.time() - started, 7)})
                         except Exception:   # noqa: BLE001, metering must never change what the provider returns or raises
                             pass
                 return counted

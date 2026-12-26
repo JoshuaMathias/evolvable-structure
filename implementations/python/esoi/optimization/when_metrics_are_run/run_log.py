@@ -29,6 +29,7 @@ from __future__ import annotations
 import csv
 import datetime
 import io
+import itertools
 import json
 import os
 import time
@@ -43,8 +44,11 @@ COLUMNS = ["run_id", "kind", "date", "component", "impl", "cases_sha", "git_sha"
 Entry = Dict[str, str]
 
 
+RUNS = itertools.count(1)   # one process can start two runs within a second
+
+
 def new_run_id() -> str:
-    return time.strftime("%Y%m%dT%H%M%S", time.gmtime()) + f"-{os.getpid()}"
+    return f"{time.strftime('%Y%m%dT%H%M%S', time.gmtime())}-{os.getpid()}-{next(RUNS)}"
 
 
 def read(path: Path) -> List[Entry]:
@@ -84,7 +88,7 @@ class RunLog:
         if self.scorer:
             stamped = dict(stamped, scorer=self.scorer)   # which version of the scorer gave this outcome
         self.put("case", case_id=row["id"], ok="1" if row.get("ok") else "0", calls=row.get("calls", 0),
-                 tokens_in=row.get("tokens_in", 0), tokens_out=row.get("tokens_out", 0), cost_usd=round(cost, 6),
+                 tokens_in=row.get("tokens_in", 0), tokens_out=row.get("tokens_out", 0), cost_usd=round(cost, 12),
                  seconds=row.get("seconds", 0), row=json.dumps(stamped, default=str), status="reused" if reused else "")
 
     def end(self, status: str) -> None:

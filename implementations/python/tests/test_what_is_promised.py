@@ -44,6 +44,7 @@ def example(tmp_path, monkeypatch, capsys):
 @pytest.mark.parametrize("text, said", [
     ("[switching]\nrequire_significanc = true", "[switching] has no setting require_significanc. Did you mean require_significance?"),
     ("[switching.greet]\nalpa = 0.1", "[switching.greet] has no setting alpa. Did you mean alpha?"),
+    ("[switching]\nbest_guess_switch = false", "[switching] has no setting best_guess_switch. Write require_significance = true for false"),
     ("[balance.greet]\nweigths = {accuracy = 1}", "Did you mean weights?"), ("[records]\ncomplet = true", "Did you mean complete?"),
     ("[rules.S74]\nstale_after = 3", "Did you mean stale_after_days?"), ("[rules.S99]\nenabled = true", "is no rule")])
 def test_a_mistyped_setting_is_an_error_that_names_the_nearest(tmp_path, text, said):
@@ -69,7 +70,7 @@ def test_every_rule_is_known_to_the_settings(tmp_path):
 
 def test_a_setting_for_nothing_here_is_said(example):
     toml = example.root / "esoi.toml"
-    toml.write_text(toml.read_text() + "\n[switching.greet-a-persn]\nalpha = 0.1\n\n[balance.greet_a_person]\nweights = {accuracy = 0.5, cost = 0.5}\n")
+    toml.write_text(toml.read_text() + "\n[switching.greet-a-persn]\nalpha = 0.01\n\n[balance.greet_a_person]\nweights = {accuracy = 0.5, cost = 0.5}\n")
     said = example("check", code=None)
     assert "[switching.greet-a-persn] changes nothing" in said and "Did you mean greet-a-person?" in said
     assert "[balance.greet_a_person] is not used" in said and "[balance.greet_a_person] is not used" in example("leaderboard")
@@ -249,7 +250,7 @@ def test_in_a_near_tie_the_higher_result_is_used_at_once_and_everything_agrees(e
     results(example, ("plain", "1"), ("greet", "5"), ("greet", "0"), ("greet", "2"))          # greet's own runs differ by more than its lead
     board, found = example("leaderboard"), example("check", "--findings", code=None)
     assert "LOSS" in board and "! greet is ahead of the selected plain, but not by enough to expect the same on other cases" in board and f"`esoi structure-fit {GREET}`" in board
-    assert "S10 greet-a-person: greet is ahead of the selected plain, but not by enough to expect the same on other cases (" in found and "Structure check: ok" in found
+    assert "S10 greet-a-person: greet is ahead of the selected plain, but not by enough to expect the same on other cases. More cases would settle it" in found and "Structure check: ok" in found
     choice = example("select", "--promote", code=None)
     assert "selected 'plain' -> 'greet'" in choice and f"`esoi structure-fit {PLAIN}`" in choice
     assert "! greet" not in example("leaderboard") and "S10" not in example("check", code=None)

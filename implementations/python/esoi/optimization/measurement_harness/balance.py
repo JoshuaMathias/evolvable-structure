@@ -61,6 +61,15 @@ def settings(table: Optional[Mapping[str, Any]]) -> Optional[Dict[str, Any]]:
     return {"weights": weights, "cost_per_case_usd": cost_budget or 1.0, "seconds_per_case": seconds_budget or 1.0, "source": str(table.get("source", ""))}
 
 
+def rounding_matters(table: Optional[Mapping[str, Any]], part: str, cases: int = 1) -> bool:
+    """Whether what results lost before version 0.22 could move this score by a hundredth: the time of each case was kept to 0.1 s and the cost of a run to $0.0001."""
+    cfg = settings(table)
+    if cfg is None:
+        return False
+    lost = 0.05 / cfg["seconds_per_case"] if part == "time" else 0.00005 / max(cases, 1) / cfg["cost_per_case_usd"]
+    return cfg["weights"][part] * lost >= 0.01
+
+
 def balanced(passed: int, cases: int, cost_usd: Any, seconds: float, table: Optional[Mapping[str, Any]]) -> Dict[str, Any]:
     """``{accuracy, cost_per_case, seconds_per_case, balanced}`` for one run, or ``{}`` when the component sets no balance
     or a cost that counts is unknown (a score never treats an unknown price as free)."""
@@ -73,7 +82,7 @@ def balanced(passed: int, cases: int, cost_usd: Any, seconds: float, table: Opti
     w = cfg["weights"]
     score = (w["accuracy"] * accuracy + w["cost"] * clamp(1 - per_cost / cfg["cost_per_case_usd"])
              + w["time"] * clamp(1 - per_time / cfg["seconds_per_case"]))
-    return {"accuracy": round(accuracy, 4), "cost_per_case": "" if unknown else round(per_cost, 6), "seconds_per_case": round(per_time, 2),
+    return {"accuracy": round(accuracy, 4), "cost_per_case": "" if unknown else per_cost, "seconds_per_case": per_time,
             "balanced": round(score, 4)}
 
 

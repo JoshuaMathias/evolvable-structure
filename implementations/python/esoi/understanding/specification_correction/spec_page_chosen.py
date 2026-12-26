@@ -18,7 +18,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Dict, List, Optional
 
-from esoi.optimization.leaderboard import ranking, results_log
+from esoi.optimization.leaderboard import ranking, results_log, stage_standings
 from esoi.optimization.leaderboard.arm_selection import implementation_of_arm
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.registry import Registry, first_arm, harness_arms
@@ -104,7 +104,7 @@ def cascade_decision(config: Config, registry: Registry, row: dict, component: s
 
 def chosen_lines(config: Config, registry: Registry, index: rp.Index, pages: List[rp.PageData], results=None) -> Dict[str, Chosen]:
     """``{solution id: Chosen}`` for every solution a page holds."""
-    results = results_log.latest_results(config.results_path) if results is None else results
+    results = results_log.latest_by_impl(stage_standings.counted_results(config)) if results is None else results
     folder_of = {s.ident: p.folder for p in pages for s in p.sections}
     out: Dict[str, Chosen] = {}
     for row in registry.every_solution():
@@ -117,7 +117,7 @@ def chosen_lines(config: Config, registry: Registry, index: rp.Index, pages: Lis
         if decision is not None:
             by_metric = implementation_of_arm(registry.implementations, sid, component, decision.winner)
             top = results.get(component, {}).get(decision.winner)
-            leads = f"the metric determines it best, {top.get('passed', '?')} of {top.get('cases', '?')} cases" if top else "the metric determines it best"
+            leads = f"the metric determines it best, {ranking.passed_words(top)}" if top else "the metric determines it best"
             kept = decision.winner in decision.kept
             if selected and (by_metric == selected or not by_metric):
                 out[sid] = Chosen(folder_of[sid], sid, selected,
@@ -130,7 +130,7 @@ def chosen_lines(config: Config, registry: Registry, index: rp.Index, pages: Lis
             continue
         top = leader_of(config, results, row.get("metric_command", ""))   # no readable cascade with a counting result: the plain ranking
         by_metric = implementation_of_arm(registry.implementations, sid, component, top["impl"]) if top else ""
-        leads = f"it leads the metric, {top.get('passed', '?')} of {top.get('cases', '?')} cases" if top else ""
+        leads = f"it leads the metric, {ranking.passed_words(top)}" if top else ""
         if selected:
             out[sid] = Chosen(folder_of[sid], sid, selected, f"it is the one selected and {leads}" if by_metric == selected else "it is the one selected",
                               by_metric if by_metric != selected else "")

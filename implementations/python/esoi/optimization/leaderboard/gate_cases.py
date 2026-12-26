@@ -9,13 +9,13 @@ from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
 RAN = "gates"            # ``ran/total``: the gate cases the run scored out of those of the whole case set (blank when the set has none)
 FAILED = "gate_failed"   # the ids of the gate cases that failed, joined by ``;`` (blank when none did)
 SEPARATOR = ";"
+YES = ("yes", "true", "y", "1")
 COLUMNS = (RAN, FAILED)
 
 
 def is_gate(case: Mapping[str, Any]) -> bool:
     """Whether a case is a gate case: ``gate`` is true (JSON) or ``yes``, ``true``, ``y`` or ``1`` (a sheet cell, any case)."""
-    value = case.get("gate")
-    return value is True or str(value or "").strip().lower() in ("yes", "true", "y", "1")
+    return str(case.get("gate")).strip().lower() in YES
 
 
 def fields(whole: Sequence[Mapping[str, Any]], cases: Sequence[Mapping[str, Any]], rows: Sequence[Mapping[str, Any]]) -> Dict[str, str]:

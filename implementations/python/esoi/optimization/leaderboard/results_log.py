@@ -73,6 +73,9 @@ def read_results(path: Path, slices: bool, stopped: bool = False) -> Dict[str, D
         for name in NUMBERS:
             if not re.fullmatch(r"\s*([-+]?(\d+\.?\d*|\.\d+)([eE][-+]?\d+)?)?\s*", str(row.get(name) or "")):
                 raise ConfigError(f"In {Path(path).name}, result {number} ({row['component']}, {row['impl']}, {row.get('date', '')}) has {name} = {row[name]!r}, which is no number: mend that line, then ask again")
+        count = {name: float(row.get(name) or 0) for name in ("cases", "passed")}
+        if not noted_by_hand.is_noted(row) and (min(count.values()) < 0 or count["passed"] > count["cases"] or count["cases"] % 1):
+            raise ConfigError(f"In {Path(path).name}, result {number} ({row['component']}, {row['impl']}, {row.get('date', '')}) says that {row.get('passed') or 0} of {row.get('cases') or 0} cases passed, which can't be: mend that line, then ask again")
         if bool(slice_id(row)) != slices or is_stopped(row) != stopped:
             continue
         if noted_by_hand.is_noted(row):

@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 from esoi.structure.intent_registry import artifacts
 from esoi.structure.intent_registry import intents, one_liner
-from esoi.optimization.leaderboard import ranking, results_log
+from esoi.optimization.leaderboard import ranking, results_log, stage_standings
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.intents import Intent
 from esoi.structure.intent_registry.registry import Registry, harness_arms
@@ -158,7 +158,7 @@ def view_of(config: Config, registry: Registry, results: Optional[Dict[str, Dict
     except (OSError, ValueError):
         scanned, declared = None, {}
     return View(config, intents.discover(config),
-                results_log.latest_results(config.results_path) if results is None else results, declared,
+                results_log.latest_by_impl(stage_standings.counted_results(config)) if results is None else results, declared,
                 repo_files(config.root), scanned,
                 [(owner, folder) for owner, folder, has in intents.located(config) if not has])
 

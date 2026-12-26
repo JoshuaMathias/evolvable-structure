@@ -99,6 +99,7 @@ class Verdict:
     asks: Optional[asked_before_a_number.Open] = None   # what has to be known before the numbers say more
     level: bool = False    # the best ones are exactly level, so more of the same numbers may never choose
     short: str = ""        # the same for whoever sees what each showed just above it
+    means: Dict[str, float] = field(default_factory=dict)      # the figure each alternative was compared by, every place or time counted alike
     once: bool = False     # it is done one time and gets one answer: the person's own sign decides, and no number of tries is asked for
 
 
@@ -116,6 +117,11 @@ def by_their_sign(held: Dict[str, List[Try]], untried: List[str], direction: str
 
 def average(values: Values) -> float:
     return sum(values) / len(values)
+
+
+def two_ways(found: List[Try]) -> bool:
+    """Whether some of the results are separate answers and others one try each, so that an average of them would be of nothing."""
+    return len({bool(t.each and t.result.of) for t in found}) > 1
 
 
 def shared_conditions(held: Dict[str, List[Try]]) -> List[str]:
@@ -139,6 +145,10 @@ def compare(held: Dict[str, List[Try]], direction: str, alpha: float = SURE, gat
         return Verdict("", False, "not ranked: nobody has said whether a bigger number is better or worse")
     if len(held) == 1:
         return Verdict(next(iter(held)), False, f"only {next(iter(held))} has a result that counts, so there is nothing to compare it with yet")
+    if mixed := [impl for impl, found in held.items() if two_ways(found)]:
+        asks = gate(held).asks
+        return Verdict("", False, f"no order can be given, because {listed(mixed)} {'is' if len(mixed) == 1 else 'are'} counted in two ways and so {'has' if len(mixed) == 1 else 'have'} no average. "
+                       + (asks.text if asks else "Note every result in one way, with --each-separate or without it; the same note again replaces the first"), asks=asks)
     where = {impl: {t.condition for t in found} for impl, found in held.items()}
     shared = shared_conditions(held)
     if not shared:
@@ -146,17 +156,21 @@ def compare(held: Dict[str, List[Try]], direction: str, alpha: float = SURE, gat
         return Verdict("", False, f"this comparison isn't fair: the alternatives were tried under different conditions ({told}). Try them under the same one", False)
     note = f" Compared only where each was tried: {', '.join(named(c) for c in shared)}." if any(found != set(shared) for found in where.values()) else ""
     parts = {impl: [[v for t in found if t.condition == c for v in t.values] for c in shared] for impl, found in held.items()}
-    means = {impl: average([average(p) for p in found]) * (-1 if direction == "lower" else 1) for impl, found in parts.items()}
+    weighed = {impl: average([average(p) for p in found]) for impl, found in parts.items()}
+    means = {impl: mean * (-1 if direction == "lower" else 1) for impl, mean in weighed.items()}
     ranked = sorted(means, key=lambda i: (-means[i], i))
     best = ranked[0]
     rivals = len(ranked) - 1
+
+    def stands(ahead: str, sure: bool, text: str, **more: Any) -> Verdict:
+        return Verdict(ahead, sure, text + note, means=weighed, **more)
     level = [impl for impl in ranked if math.isclose(means[best], means[impl], abs_tol=1e-12)]
     if len(level) > 1:
         rest = [impl for impl in ranked if impl not in level]
         clear = gate(held) if rest else None
         behind = [impl for impl in rest if clear and not clear.asks and not clear.unfair and chance_within(list(zip(parts[best], parts[impl]))) * rivals < alpha]
-        return Verdict("", False, f"{listed(level)} are level" + (f", and {listed(behind)} {'is' if len(behind) == 1 else 'are'} clearly behind" if behind else "")
-                       + ": note more results, or choose by what you care about." + note, level=True)
+        return stands("", False, f"{listed(level)} are level" + (f", and {listed(behind)} {'is' if len(behind) == 1 else 'are'} clearly behind" if behind else "")
+                       + ": note more results, or choose by what you care about.", level=True)
     if order := one_after_the_other({impl: [(t.date, f"{t.condition} {t.reason}") for t in found] for impl, found in held.items()}):
         note += f" {order}"
     pairs = {impl: list(zip(parts[best], parts[impl])) for impl in ranked[1:]}
@@ -164,19 +178,20 @@ def compare(held: Dict[str, List[Try]], direction: str, alpha: float = SURE, gat
     exact = (f"{best} is ahead, and each way gave the same number every time. What isn't known is whether other examples would show it too, so note results from others."
              if all(len(v) == 1 for v in values) and counted and any(len(found) > 1 for found in held.values()) else "")
     if max(least_chance(p) for p in pairs.values()) * rivals >= alpha:
-        return Verdict(best, False, exact + note if exact else f"can't tell yet: {best} is ahead, but with so few results the next ones may go the other way. {how_many_more(pairs, rivals, alpha)}{' Where the same example gives the same number every time, note other examples.' if counted else ''}" + note)
+        return stands(best, False, exact or f"can't tell yet: {best} is ahead, but with so few results the next ones may go the other way. {how_many_more(pairs, rivals, alpha)}{' Where the same example gives the same number every time, note other examples.' if counted else ''}")
     passed = gate({impl: [t for t in found if t.condition in shared] for impl, found in held.items()})
     if passed.asks:
-        return Verdict(best, False, f"{best} is ahead so far, and how sure that is can't be said before this is known. {passed.asks.text}" + note, asks=passed.asks)
+        return stands(best, False, f"{best} is ahead so far, and how sure that is can't be said before this is known. {passed.asks.text}", asks=passed.asks)
     if passed.unfair:
         return Verdict("", False, f"this can't count as a fair comparison, because {passed.unfair}." + (" Say with each result where it was tried (--where), and compare them under the same one" if passed.where else " Ask somebody who was there, or choose by what you know"), False)
     if passed.held is not held and sum(map(len, passed.held.values())) < sum(len([t for t in found if t.condition in shared]) for found in held.values()):   # one event noted several times counts once
         return compare(passed.held, direction, alpha)
     odds = min(1.0, max(chance_within(p) for p in pairs.values()) * rivals)   # the least certain of the comparisons, corrected for how many there are
+    corrected = f", already multiplied by {rivals} because {best} is compared with {rivals} others" if rivals > 1 else ""
     if odds < alpha:
         times = max(1, round(odds * 100))
-        return Verdict(best, True, exact + note if exact else f"{best} is ahead, and chance alone would rarely give a gap this large ({'less than once' if odds < 0.005 else f'about {times} time' + ('s' if times > 1 else '')} in 100)." + note)
-    return Verdict(best, False, exact + note if exact else f"can't tell yet: {best} is ahead, but chance alone would give a gap this large about {round(odds * 100)} times in 100. More results would settle it." + note)
+        return stands(best, True, exact or f"{best} is ahead, and chance alone would rarely give a gap this large ({'less than once' if odds < 0.005 else f'about {times} time' + ('s' if times > 1 else '')} in 100{corrected}).")
+    return stands(best, False, exact or f"can't tell yet: {best} is ahead, but chance alone would give a gap this large about {round(odds * 100)} times in 100{corrected}. More results would settle it.")
 
 
 @dataclass
@@ -228,6 +243,18 @@ class Standing:
     def ranked_by(self) -> str:
         """The one thing the ways are ranked by."""
         return f"Ranked by {'the number noted with each result' if self.kind == NUMBER else 'how often it went well' if self.direction == 'higher' else 'how often it happened'} and nothing else: a second sign in these words, or what a note tells, doesn't count here"
+
+    def mean(self, impl: str) -> float:
+        """What an alternative is compared by: the average that decides, else the plain one."""
+        return (self.verdict.means if self.verdict else {}).get(impl, average([v for t in self.held[impl] for v in t.values]))
+
+    def shown(self, impl: str) -> str:
+        """An alternative's results in words, with the figure that decides where that isn't their plain average."""
+        found, said, mean = self.held[impl], in_words(self.held[impl], self.unit, self.direction), self.mean(impl)
+        if math.isclose(mean, average([v for t in found for v in t.values])):
+            return said
+        mean = 1 - mean if self.direction == "lower" and all(says_how_it_went(t.said) for t in found) else mean
+        return f"{said}; compared by {figure(mean, self.unit) if self.kind == NUMBER else percent(mean)}, with {'each place or time' if any(t.condition for t in found) else 'one event'} counted {'alike' if any(t.condition for t in found) else 'once'}"
 
     def stood_for(self, one: Try) -> Dict[str, str]:
         """What a try set aside was noted under and is said otherwise today."""
@@ -285,7 +312,7 @@ class Standing:
         """Who leads at each place or time where results were noted, when there are several, and which places go the other way than the whole. An alternative struck out everywhere (``out``) never leads, but what it gave there is said."""
         held = {impl: [t for t in found if t.condition] for impl, found in self.held.items()}
         where = sorted({t.condition for found in held.values() for t in found})
-        if len(where) < 2 or not self.direction or self.problem:
+        if len(where) < 2 or not self.direction or self.problem or any(map(two_ways, held.values())):
             return []
         lines, turned = [], {}
         for place in where:
@@ -446,7 +473,7 @@ class Comparison:
     def showed(self, ways: List[str]) -> str:
         """What each alternative showed on the deciding metric, those without a result too."""
         one = self.main
-        return "; ".join(f"{impl}: {in_words(one.held[impl], one.unit, one.direction) if one.held.get(impl) else 'no result'}" + (" (crossed a line)" if impl in self.crossed else "")
+        return "; ".join(f"{impl}: {one.shown(impl) if one.held.get(impl) else 'no result'}" + (" (crossed a line)" if impl in self.crossed else "")
                          for impl in dict.fromkeys(list(one.held) + ways))
 
     def how_sure(self) -> List[str]:
@@ -454,14 +481,14 @@ class Comparison:
         return [f"  How sure{f', “{one.words}”' if len(self.standings) > 1 else ''}: {(one.verdict or self.verdict).text}" for one in self.standings]
 
     def table(self, one: Standing, selected: str, reasons: bool) -> List[str]:
+        turn = 0 if any(map(two_ways, one.held.values())) else {"lower": -1, "higher": 1}.get(one.direction, 0)      # in no order while nobody said which way is better, or one has no average
         better = f"{one.direction} counts as better ({one.why_direction})" if one.direction else "which way is better isn't known yet"
-        out = [f"{self.solution_id}, noted by hand: {one.words or 'how it went'}; {better}", *([f"  {one.ranked_by}"] if one.direction and one.held else [])]
+        out = [f"{self.solution_id}, noted by hand: {one.words or 'how it went'}; {better}", *([f"  {one.ranked_by}"] if turn and one.held else [])]
         width = max((len(i) for i in one.held), default=0)
-        turn = {"lower": -1, "higher": 1}.get(one.direction, 0)      # in no order while nobody said which way is better
-        for impl in sorted(one.held, key=lambda i: (i in self.crossed, -turn * average([v for t in one.held[i] for v in t.values]), i)):
+        for impl in sorted(one.held, key=lambda i: (i in self.crossed, -turn * one.mean(i), i)):
             mark = selected and impl in (selected, *self.using)
             marks = (["crossed a line"] if impl in self.crossed else []) + (["below a floor"] if impl in self.short else []) + (["retired"] if impl in self.retired else [])
-            out.append(f"  {'*' if mark else ' '} {impl:<{width}}  {in_words(one.held[impl], one.unit, one.direction)}" + (f"  [{', '.join(marks)}]" if marks else ""))
+            out.append(f"  {'*' if mark else ' '} {impl:<{width}}  {one.shown(impl)}" + (f"  [{', '.join(marks)}]" if marks else ""))
             if reasons:
                 out += [f"      {told(t)}" for t in one.held[impl][-SHOWN:]]
                 out += [f"      and {len(one.held[impl]) - SHOWN} earlier"] if len(one.held[impl]) > SHOWN else []
@@ -511,8 +538,8 @@ def in_words(found: List[Try], unit: str = "", direction: str = "") -> str:
         if any(t.result.kind == NUMBER for t in found):   # an amount of 0 or 1 each time: a count, never pass or fail
             return f"{figure(sum(values), unit)} in {len(values)} {'try' if len(values) == 1 else 'tries'}"
         return f"{figure(sum(values))} of {len(values)}" + (" went well" if direction != "lower" else "")
-    if apart := [t for t in found if t.each and t.result.of]:      # counted in two ways, so an average of the two would be of nothing
-        whole = [t for t in found if t not in apart]
+    if two_ways(found):
+        apart, whole = [t for t in found if t.each and t.result.of], [t for t in found if not (t.each and t.result.of)]
         return f"not averaged, because they are counted in two ways ({count}): {', '.join(t.said for t in apart)} as separate answers, {', '.join(t.said for t in whole)} as one try{' each' if len(whole) > 1 else ''}"
     if (amounts := [t for t in found if t.result.kind == NUMBER]) and (shares := [t for t in found if t.result.kind == SHARE]):      # 52 and 50%: an average of the two would be of nothing
         return f"not averaged, because {', '.join(t.said for t in shares)} {'are shares' if len(shares) > 1 else 'is a share'} and {', '.join(t.said for t in amounts)} {'are amounts' if len(amounts) > 1 else 'is an amount'} ({count})"
@@ -608,7 +635,7 @@ def comparison(config: Any, solution_id: str, loaded: Any = None) -> Optional[Co
                           f"{next(iter(left))} is the only one left that has a result. Not tried yet: {', '.join(untried)}")
     elif using:
         order = compare(left, main.direction, alpha)
-        verdict = Verdict("", False, order.text if not main.direction or len(left) < 2 else f"{order.ahead} brought more, and chance alone would rarely give such a gap" if order.sure else "their order may be chance. That matters only if one of them has to go")
+        verdict = Verdict("", False, order.text if not order.means or len(left) < 2 else f"{order.ahead} brought more, and chance alone would rarely give such a gap" if order.sure else "their order may be chance. That matters only if one of them has to go", means=order.means)
     else:
         verdict = compare(left, main.direction, alpha, gate)
     for one in standings:

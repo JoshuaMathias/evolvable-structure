@@ -35,26 +35,22 @@ class Policy:
 
 
 SETTING_KEYS = ("sufficient_tier",)   # a setting that changes which result decides, not how strictly the decision is judged
-STRICTER_KEYS = ("alpha", "min_cases", "require_stage", "require_significance", "best_guess_switch")
+STRICTER_KEYS = ("alpha", "min_cases", "require_stage", "require_significance")
 
 
 def policy_for(config: Config, solution_id: str, component: str = "", per_case: Optional[List[Row]] = None) -> Policy:
     """The solution's policy from ``[switching]`` (the project) and ``[switching.<solution id>]`` (the solution, which overrides the
-    project) in the configuration. Only stricter requirements count: an ``alpha`` above 0.05 is read as 0.05 and a negative
-    ``min_cases`` as none. ``best_guess_switch = false`` is a deprecated alias of ``require_significance = true``; ``true`` changes
-    nothing. ``component`` and ``per_case`` are accepted for older callers and unused."""
+    project) in the configuration. One that is less strict than ESOI is refused when the configuration is read. ``component`` and ``per_case`` are accepted for older callers and unused."""
     table = getattr(config, "switching", {}) or {}
     project = {k: v for k, v in table.items() if k in STRICTER_KEYS + SETTING_KEYS}
     solution = table.get(solution_id, {}) if isinstance(table.get(solution_id), dict) else {}
     chosen, origin = {}, []
     for level, found in (("project", project), ("solution", solution)):
         for key, value in found.items():
-            if key == "best_guess_switch":
-                key, value = "require_significance", not bool(value)
             if key in STRICTER_KEYS + SETTING_KEYS:
                 chosen[key] = value
                 origin.append((key, level))
-    return Policy(alpha=min(float(chosen.get("alpha", ALPHA)), ALPHA), min_cases=max(int(chosen.get("min_cases", 0)), 0),
+    return Policy(alpha=float(chosen.get("alpha", ALPHA)), min_cases=int(chosen.get("min_cases", 0)),
                   require_stage=str(chosen.get("require_stage", "")), sufficient_tier=str(chosen.get("sufficient_tier", "")),
                   require_significance=bool(chosen.get("require_significance", False)), origin=tuple(origin),
                   holdout=holdout_fraction(config))

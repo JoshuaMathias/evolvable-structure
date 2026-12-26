@@ -821,3 +821,38 @@ def test_a_count_that_is_the_same_every_time_is_never_called_luck(bread):
         assert "chance" not in said, said
         assert result == "44" or "note other examples" in said or "note results from others" in said, said
     assert "each way gave the same number every time" in said and "note results from others" in said
+
+
+def table_of(project):
+    """The leaderboard's lines about the two ways, in the order they stand, and the sentence on how sure it is."""
+    said = project("leaderboard")[1].splitlines()
+    return [line.split() for line in said if line.strip().startswith(("ask-ten-customers ", "tuesday-market ")) and " result" in line and "proposed" not in line], next(line for line in said if "How sure" in line)
+
+
+def test_the_figure_that_decides_is_shown_where_places_count_alike(bread):
+    measured(bread, "Loaves sold")
+    for n, sold in enumerate((101, 102, 103, 104, 105, 106)):
+        note(bread, "Ask ten customers", str(sold), "--where", "north", "--reason", f"day {n}")
+    note(bread, "Ask ten customers", "20", "--where", "south")
+    note(bread, "Tuesday market", "110", "--where", "north")
+    for n, sold in enumerate((29, 30, 31, 32, 33, 34)):
+        note(bread, "Tuesday market", str(sold), "--where", "south", "--reason", f"day {n}")
+    rows, sure = table_of(bread)
+    assert [row[0] for row in rows] == ["tuesday-market", "ask-ten-customers"] and "tuesday-market is ahead" in sure
+    assert ["compared by 70.75, with each place or time counted alike" in " ".join(row) for row in rows] == [True, False] and "compared by 61.75," in " ".join(rows[1])
+    said = bread("next")[1] + bread("select", "--promote", "--dry-run")[1]
+    assert "70.75" in said and "61.75" in said
+
+
+def test_no_order_is_given_where_one_way_has_no_average(bread):
+    measured(bread, "Share of people asked who buy")
+    note(bread, "Tuesday market", "90%")
+    note(bread, "Tuesday market", "30/100", "--each-separate")
+    note(bread, "Ask ten customers", "3/10")
+    rows, sure = table_of(bread)
+    assert "not averaged" in " ".join(rows[1]) and "no order can be given, because tuesday-market is counted in two ways" in sure and "is ahead" not in bread("leaderboard")[1] + bread("next")[1]
+
+
+def test_the_correction_for_several_rivals_is_said():
+    assert "chance" in verdict(a=[9, 8, 9, 8, 9], b=[5, 9, 5, 9, 5]).text and "multiplied" not in verdict(a=[9, 8, 9, 8, 9], b=[5, 9, 5, 9, 5]).text
+    assert "times in 100, already multiplied by 2 because a is compared with 2 others." in verdict(a=[9, 8, 9, 8, 9], b=[5, 9, 5, 9, 5], c=[5, 9, 5, 9, 6]).text

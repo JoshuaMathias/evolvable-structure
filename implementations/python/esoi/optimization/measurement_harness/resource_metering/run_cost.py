@@ -22,4 +22,4 @@ def run_cost(config: Config, summary: Dict[str, Any], model: Optional[str]) -> A
     if price is None or not (summary.get("tokens_in") or summary.get("tokens_out")):
         return ""
     return round((float(summary.get("tokens_in") or 0) * float(price.get("input", 0))
-                  + float(summary.get("tokens_out") or 0) * float(price.get("output", 0))) / 1_000_000, 6)
+                  + float(summary.get("tokens_out") or 0) * float(price.get("output", 0))) / 1_000_000, 12)

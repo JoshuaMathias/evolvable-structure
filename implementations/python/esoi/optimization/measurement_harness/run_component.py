@@ -37,7 +37,7 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any, Callable, Dict, List, NamedTuple, Optional, Tuple
 
-from esoi.terminal_text import amount, sentence
+from esoi.terminal_text import amount, figure, sentence
 from esoi.structure.intent_registry import registry
 from esoi.structure.intent_registry.interface import circumstances
 from esoi.optimization.leaderboard import gate_cases
@@ -119,7 +119,7 @@ class Run:
     choice: Optional[Choice] = None
 
 
-def build_summary(run: Run, rows: List[Dict[str, Any]], reused: Dict[str, Any], own_at: Tuple, started: float, meter: CallMeter) -> Dict[str, Any]:
+def build_summary(run: Run, rows: List[Dict[str, Any]], reused: Dict[str, Any], own_at: Tuple, meter: CallMeter) -> Dict[str, Any]:
     """The run's summary row: counts, spend (own plus reused) and the model."""
     config, component, impl = run.config, run.component, run.impl
     held = [r for r, c in zip(rows, run.cases) if c.get("heldout")]
@@ -128,8 +128,8 @@ def build_summary(run: Run, rows: List[Dict[str, Any]], reused: Dict[str, Any], 
                 heldout=f"{sum(bool(r['ok']) for r in held)}/{len(held)}",
                 model_calls=own_at[0] + reused["calls"], tokens_in=own_at[1] + reused["tokens_in"],
                 tokens_out=own_at[2] + reused["tokens_out"],
-                cli_reported_cost_usd=round(own_at[3] + reused["cost"], 4),
-                seconds=round(own_at[4] - started + reused["seconds"], 1),
+                cli_reported_cost_usd=round(own_at[3] + reused["cost"], 12),
+                seconds=round(sum(float(r.get("seconds") or 0) for r in rows), 7),      # of the cases themselves, also of those that an earlier run measured
                 model=SIMULATED_MODEL if declares_simulated(impl_path(config, component, variants.base_of(impl))) else meter.model,
                 sample=run.sample, **gate_cases.fields(load_cases(component, config), run.cases, rows))
 
@@ -159,22 +159,22 @@ def say_totals(run: Run, summary: Dict[str, Any], totals: Totals, parts: list, r
     say, component, (passed, total, cost) = run.say, run.component, totals
     say(f"\nComponent {component} / {run.args.impl}: {passed}/{total} passed (dev {summary['dev']}, held-out "
         f"{summary['heldout']}), {summary['model_calls']} model calls, {summary['tokens_in']} in / {summary['tokens_out']} out tokens, "
-        f"cost {'$' + str(cost) if cost != '' else 'unknown (no price for the model in `prices`)'}, {summary['seconds']}s")
+        f"cost {'$' + figure(cost) if cost != '' else 'unknown (no price for the model in `prices`)'}, {figure(summary['seconds'])}s")
     if parts:   # the composed headline weights each part by its share, so its counts are not the raw ones that dev and held-out add up
         raw = foundation_parts.sum_ratio([summary["dev"], summary["heldout"]])
         say(f"Note: {passed}/{total} is the share-weighted equivalent (accuracy times cases); the raw counts are {raw} cases passed, "
             f"dev {summary['dev']} and held-out {summary['heldout']}")
     if not summary["model_calls"] and cost not in ("", 0, 0.0):
-        say(f"Note: no model was called, so the ${cost} is not money spent: it is the charge the arm's meter priced from the configuration "
+        say(f"Note: no model was called, so the ${figure(cost)} is not money spent: it is the charge the arm's meter priced from the configuration "
             f"(store size, selected context size, source reads), which the balanced score weighs as cost")
     if failed := gate_cases.failed_ids(summary):   # a gate case fails the run whatever the pass rate
         say(gate_cases.in_plain_words(failed))
     elif missing := gate_cases.not_run(summary):
         say(f"Note: only {missing[0]} of {missing[1]} gate cases were run, so the gates are not shown to hold; an arm is promoted only on a run of every gate case")
     if "balanced" in summary:
-        priced = f"${summary['cost_per_case']}/case" if summary["cost_per_case"] != "" else "cost unknown"
+        priced = f"${figure(summary['cost_per_case'])}/case" if summary["cost_per_case"] != "" else "cost unknown"
         say(f"Balanced score {summary['balanced']} = accuracy {summary['accuracy']}, {priced}, "
-            f"{summary['seconds_per_case']}s/case (weights and budgets: [balance.{component}] in the configuration)")
+            f"{figure(summary['seconds_per_case'])}s/case (weights and budgets: [balance.{component}] in the configuration)")
     elif (found := balance.grades(rows)) and component not in run.config.balance and any(g != bool(r["ok"]) for g, r in zip(found, rows)):
         say(f"Note: each case has a score of its own, {sum(found) / len(found):.4g} on average, and only pass or fail decides yet. To decide by the scores, write in esoi.toml, then run each implementation again:")
         say(balance.by_score(component))
@@ -199,7 +199,7 @@ def run_notes(meter: CallMeter, reused: Dict[str, Any], parts: list, builds: lis
         notes.append(f"offline guard refused {amount(meter.attempted, 'attempted model call')} (metered {meter.calls}); declare the arm live (PAID = True) to call a model")
     if meter.calls_replayed:
         notes.append(f"replayed {amount(meter.calls_replayed, 'model call')} from the cassette (replayed cost: {meter.replayed_tokens_in} in / "
-                     f"{meter.replayed_tokens_out} out tokens, ${round(meter.replayed_cost_usd, 4)}, {round(meter.replayed_seconds, 1)}s; "
+                     f"{meter.replayed_tokens_out} out tokens, ${figure(meter.replayed_cost_usd)}, {figure(meter.replayed_seconds)}s; "
                      "not part of this row's spend)")
     if reused["cases"]:
         notes.append(f"reused {amount(reused['cases'], 'case')} already run for this implementation version")
@@ -332,7 +332,7 @@ def measure_run(run: Run, tools: Tools) -> tuple:
         guard.start()
     try:
         rows, reused, stopped = run_cases(run.choice.to_run, tools, run.say, run.stops)
-        own_at = (meter.calls, meter.tokens_in, meter.tokens_out, meter.cost_usd, time.time())   # the consumer's own spend, before the foundation part
+        own_at = (meter.calls, meter.tokens_in, meter.tokens_out, meter.cost_usd)   # the consumer's own spend, before the foundation part
         if run.builds and not stopped:   # the foundation's part: reused when current, else run through the foundation's own scorer
             parts = foundation_parts.measure(run.config, run.component, run.impl,
                                           foundation_parts.Consumer(tools.fn, getattr(tools.score, "foundation_fn", None), meter, run.say))
@@ -377,7 +377,6 @@ def run_component(component: str, scorer: Callable, argv: List[str], config: Con
                                          sample=choice.sample, recorded="yes" if args.record else "no"), choice.run_id, version.current,
                          {str(c["id"]): tier_plan.case_digest(c) for c in choice.cases}, choice.scorers.now)
     log.begin("; ".join(choice.notes))
-    started = time.time()
     stops, stop_why = stop_rule(config, component, impl, args, choice, guards, score)
     run = Run(config, component, impl, args, say, choice.sample, builds, circs, choice.cases, stops, stop_why, choice)
     tools = Tools(scorer, fn, score, meter, guard, log, reuse, choice.plan.heard if choice.queued else (lambda row: None), choice.inputs, again,
@@ -385,7 +384,7 @@ def run_component(component: str, scorer: Callable, argv: List[str], config: Con
     rows, reused, stopped, own_at, parts = measure_run(run, tools)
     run = replace(run, cases=choice.ran(rows))
     log.end("done" if not stopped else stopped.replace("stopped at", "stopped: at"))
-    summary = build_summary(run, rows, reused, own_at, started, meter)
+    summary = build_summary(run, rows, reused, own_at, meter)
     totals = score_summary(run, summary, parts, rows)
     say_totals(run, summary, totals, parts, rows)
     add_component_headline(summary, score, rows, component, say)
@@ -425,4 +424,5 @@ def rows_to_reuse(config: Config, component: str, impl: str, cases_sha: str, arg
     found = run_log.reusable(config.root / config.runs_log, component, impl, cases_sha, version.current.split(";")[0].split("#")[0], version.is_current, digests,
                              lambda kept: choice.inputs.still_holds(kept) and choice.scorers.same(kept))
     settled = set(choice.plan.settled())
-    return {cid: row for cid, row in found.items() if cid in settled}
+    timed = balance.rounding_matters(config.balance.get(component), "time")      # an earlier esoi wrote a short time down as 0.0
+    return {cid: row for cid, row in found.items() if cid in settled and not (timed and not float(row.get("seconds") or 0))}

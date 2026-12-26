@@ -7,12 +7,11 @@ scores, Holm-adjusted across the rivals at ``alpha`` 0.05 spent by the look the 
 The case is the unit of evidence: repeated runs of a case are aggregated within it and never add to the number of cases. Without per-case
 rows, aggregate pass counts on the same cases and sample get Fisher's exact two-sided test, and the verdict says it is unpaired. ``pair_tests`` is the one
 procedure, which the lead a cascade stage requires (``lead_requirement``) uses too. With
-``[selection] holdout = F`` the leader is chosen on the selection part and every claim is computed on the held-out part alone.
+``[selection] holdout = F`` the leader is chosen on the selection part, every claim is computed on the held-out part alone, and a switch takes a lead on both.
 Exactly equal estimates keep the selected arm. A project (``[switching]``) or a solution (``[switching.<solution id>]``) may opt
 into a stricter policy (``esoi.optimization.leaderboard.switching_policy``)."""
 from __future__ import annotations
 
-import json
 import math
 from dataclasses import dataclass, replace
 from pathlib import Path
@@ -21,14 +20,20 @@ from typing import Any, Dict, List, Optional, Tuple
 from esoi.optimization.leaderboard import gate_cases, stats
 from esoi.optimization.leaderboard.arm_kinds import is_ablation
 from esoi.optimization.leaderboard.case_identity import comparable_with, largest_run, unverified
-from esoi.optimization.leaderboard.held_out_parts import case_numbers, case_outcomes, part_of, part_row
+from esoi.optimization.leaderboard.held_out_parts import case_numbers, case_runs, part_of, part_row, whole_row
 from esoi.optimization.leaderboard.ranking import estimate, pass_rate, rank, uses_balanced
 from esoi.optimization.leaderboard.results_log import Row, Rows, is_partial
 from esoi.optimization.leaderboard.rival_pairing import looks_between, rival_pairs
 from esoi.optimization.leaderboard.switching_policy import ALPHA, Policy
+from esoi.terminal_text import amount
 
 
 NOT_ENOUGH = "but not by enough to expect the same on other cases"      # said of every lead that no test shows: what is open is whether these cases are like the ones to come, also where the same case gives the same result each time
+
+
+def untold(row: Row) -> str:
+    """What is missing where a result can't be judged because a time or a cost it counts isn't known, with the command that measures it. Blank for any other."""
+    return f"of {row['impl']}, {row['not_known']}. Next: `esoi run {row['component']} --impl {row['impl']} --record`" if row.get("not_known") else ""
 
 
 def best_guess(rows: Rows, eval_dir: Optional[Path] = None) -> Tuple[Optional[str], str]:
@@ -38,6 +43,8 @@ def best_guess(rows: Rows, eval_dir: Optional[Path] = None) -> Tuple[Optional[st
     if not live:
         return None, "no arm has a result"
     ranked = rank(comparable_with(live, largest_run(live)))
+    if ranked[-1].get("not_known"):
+        return None, untold(ranked[-1])
     top = [r for r in ranked if estimate(r) == estimate(ranked[0])]
     shown = ", ".join(f"{r['impl']} {pass_rate(r):.3g}" for r in ranked)
     if len(top) > 1:
@@ -64,6 +71,7 @@ class Decision:
     significant: bool = False          # the lead (or deficit) passed the two-sided test at the policy's alpha
     p_incumbent: Optional[float] = None   # the same two-sided p, read from the selected arm's side
     barred: str = ""                  # why the rival may not be adopted whatever its result: a gate case failed, or was not run
+    chosen_on: Tuple[Row, ...] = ()    # with a holdout, the selected arm's and the rival's result on the cases that choose; ``own`` and ``other`` then hold the held-out ones
 
     @property
     def unsure(self) -> bool:
@@ -82,17 +90,6 @@ def same_cases(a: Optional[Dict[str, Any]], b: Optional[Dict[str, Any]]) -> bool
     return a is not None and b is not None and a.keys() == b.keys()
 
 
-def case_runs(per_case: Optional[List[Row]], row: Row) -> Optional[Dict[str, str]]:
-    """``{case id: its outcomes, oldest first, "1" or "0" for each run}`` of a result, or ``None`` when they are not kept. The case is the unit of
-    evidence, so repeated runs of one case are kept together under it: a pool carries them (``case_runs``, from the log of runs, ``stage_standings.with_case_runs``);
-    any other result, and a pool whose earlier runs are not kept, has the one outcome per case of the run the per-case log holds."""
-    if row.get("case_runs"):
-        found = json.loads(row["case_runs"])
-        return {c: o for c, o in found.items() if stats.in_heldout(c, float(row.get("split") or 0)) == (part_of(row) == "heldout")} if part_of(row) else found
-    single = case_outcomes(per_case, row)
-    return None if single is None else {c: "1" if ok else "0" for c, ok in single.items()}
-
-
 SCORE_UNITS = 10 ** 6      # a case's score is kept with six decimals, and compared in whole numbers
 
 
@@ -104,7 +101,7 @@ def case_leads(per_case: Optional[List[Row]], own: Row, rival: Row) -> Optional[
         a, b = case_numbers(per_case, own), case_numbers(per_case, rival)
         if not same_cases(a, b):
             return None
-        return {c: round(b[c] * SCORE_UNITS) - round(a[c] * SCORE_UNITS) for c in a}, "exact sign-flip test on the scores of each case"
+        return {c: round(b[c] * SCORE_UNITS) - round(a[c] * SCORE_UNITS) for c in a}, "exact sign-flip test on the scores of each case" if not (own.get("case_scores") or rival.get("case_scores")) else f"exact sign-flip test on the mean score of each case over {max(runs_of(own), runs_of(rival))} runs"
     a, b = case_runs(per_case, own), case_runs(per_case, rival)
     if not same_cases(a, b):
         return None
@@ -159,10 +156,9 @@ def pass_counts(row: Row) -> Tuple[int, int]:
 def interval_label(row: Row) -> str:
     """`` (95% 0.38 to 0.96)``: the Wilson interval of the pass rate, each case counted once, or blank when the row has no usable counts."""
     try:
-        low, high = stats.wilson_interval(*pass_counts(row))
+        return f" (95% {stats.interval_shown(*pass_counts(row))})"
     except (KeyError, ValueError):
         return ""
-    return f" (95% {low:.2f} to {high:.2f})"
 
 
 def figures_of(first: Row, second: Row) -> str:
@@ -214,14 +210,59 @@ def decisions(rows: Rows, selected: str, eval_dir: Optional[Path] = None, histor
     Exactly equal estimates keep the selected arm."""
     policy = policy or Policy()
     pairs = rival_pairs(rows, selected, eval_dir, history)[0]
-    if policy.holdout:   # claims rest on the held-out part alone; a pair with no per-case rows has no held-out part and is a best guess on its whole set
-        pairs = [held_out_pair(per_case, own, rival, policy.holdout) for own, rival in pairs]
+    parts = [split_pair(per_case, own, rival, policy.holdout) for own, rival in pairs]
+    claims = [part[0] for part in parts if not isinstance(part, str)]
+    tests = iter(zip(claims, pair_tests(claims, per_case, history, policy)))
     out: List[Decision] = []
-    for (own, rival), test in zip(pairs, pair_tests(pairs, per_case, history, policy)):
-        decision = untested_decision(own, rival, selected, policy) if test is None else tested_decision(own, rival, selected, policy, test)
-        decision.p_incumbent = None if test is None else test.p
+    for (own, rival), part in zip(pairs, parts):
+        if isinstance(part, str):
+            decision = Decision(rival["impl"], "tie", NO_VERDICT, f"no verdict between {rival['impl']} and {selected}: {part}", own, rival)
+        else:
+            (own, rival), test = next(tests)
+            decision = untested_decision(own, rival, selected, policy) if test is None else tested_decision(own, rival, selected, policy, test)
+            decision.p_incumbent = None if test is None else test.p
+            decision = both_parts(replace(decision, chosen_on=part[1]), selected)
         out.append(gates_first(decision, selected))
     return out
+
+
+NO_VERDICT = "no verdict"
+
+
+def split_pair(per_case: Optional[List[Row]], own: Row, rival: Row, holdout: float) -> "str | Tuple[Tuple[Row, ...], Tuple[Row, ...]]":
+    """``(the results the claim is made on, those the choice is made on)`` of a pair: the held-out part of both and the other part with a holdout, else the pair and nothing. A sentence that says why where
+    there is no such part, since a claim on other cases would not be the one the project asks for."""
+    own, rival = whole_row(own), whole_row(rival)
+    if missing := untold(own) or untold(rival):
+        return missing
+    if not holdout:
+        return (own, rival), ()
+    held, rest = [tuple(part_row(per_case, row, holdout, part) for row in (own, rival)) for part in (True, False)]
+    asked = f"([selection] holdout = {holdout:g} in esoi.toml)"
+    if None in held:
+        return f"a lead is judged on the held-out cases {asked}, and what came of each case isn't kept for both. Next: `esoi run {own['component']} --impl NAME --record` for each"
+    if "0" in (held[0]["cases"], rest[0]["cases"]):
+        return f"of {amount(int(own['cases']), 'case')}, {'none' if held[0]['cases'] == '0' else 'every one'} is held out {asked}, so nothing is left to {'judge a lead on' if held[0]['cases'] == '0' else 'choose on'}. More cases, or no holdout, give a verdict"
+    return held, rest
+
+
+def both_parts(decision: Decision, selected: str) -> Decision:
+    """With a holdout, the decision where the held-out cases favour the same one as the cases that choose, else that neither is shown to be ahead."""
+    if not decision.chosen_on:
+        return decision
+    mine, theirs = map(estimate, decision.chosen_on)
+    there, here = (theirs > mine) - (theirs < mine), (estimate(decision.other) > estimate(decision.own)) - (estimate(decision.other) < estimate(decision.own))
+    if there == here:
+        return decision
+    first, second = (decision.rival, selected) if there > 0 else (selected, decision.rival)
+    return replace(decision, outcome="tie", switch=False, significant=False, text=f"on the cases that choose {f'{first} is ahead of {second}' if there else f'{decision.rival} and {selected} are equal'} "
+                   f"({figures_of(*decision.chosen_on)}), and the held-out cases do not confirm it, so {selected} stays: {decision.text}")
+
+
+def replacing(found: List[Decision]) -> List[Decision]:
+    """The rivals that are to replace the selected arm, best first: on the cases that choose, where a part is held out."""
+    ahead = {d.rival: d for d in found if d.outcome == "rival" and d.switch}
+    return [ahead[row["impl"]] for row in rank({name: (d.chosen_on or (d.own, d.other))[1] for name, d in ahead.items()})]
 
 
 def gates_first(decision: Decision, selected: str) -> Decision:
@@ -256,16 +297,10 @@ def pair_tests(pairs: List[Tuple[Row, Row]], per_case: Optional[List[Row]], hist
     return out
 
 
-def held_out_pair(per_case: Optional[List[Row]], own: Row, rival: Row, holdout: float) -> Tuple[Row, Row]:
-    """The held-out parts of a pair, or the whole rows when either has no held-out part."""
-    a, b = part_row(per_case, own, holdout, True), part_row(per_case, rival, holdout, True)
-    return (a, b) if a is not None and b is not None else (own, rival)
-
-
 def exact_test_of(per_case: Optional[List[Row]], own: Row, rival: Row, policy: Policy) -> Optional[PairTest]:
     """The exact test of one pair before any correction: paired when the outcomes of the same cases are kept for both, else Fisher on the pass counts (which
     says it is unpaired), else ``None``."""
-    found = case_leads(per_case, own, rival) if not policy.holdout or part_of(own) else None
+    found = case_leads(per_case, own, rival)
     if found is not None:
         leads, test = tuple(found[0].values()), found[1]
         differ, toward, shared = sum(map(bool, leads)), sum(leads), len(leads)
@@ -274,7 +309,7 @@ def exact_test_of(per_case: Optional[List[Row]], own: Row, rival: Row, policy: P
         newest = f", counting the newest of up to {most} runs of a case" if most > 1 and "runs" not in test else ""
         return PairTest(two, policy.alpha, (toward > 0) - (toward < 0), differ, shared, test.replace("exact", "two-sided exact") if exact else test.replace("exact", "two-sided") + f" ({stats.FLIPS:,} random flips)",
                         f"{differ} of {shared} cases disagree{newest}{scores_unused(per_case, own, rival)}", True, scores_unused(per_case, own, rival))
-    agg = aggregate_counts(own, rival) if not policy.holdout else None
+    agg = aggregate_counts(own, rival)
     if agg is None:
         return None
     xr, nr, xo, no = agg
@@ -339,9 +374,6 @@ def standing_words(decision: Decision, selected: str) -> str:
     return f"{decision.rival} beats the selected {selected}" if decision.significant else f"{decision.rival} is ahead of the selected {selected}, {NOT_ENOUGH}"
 
 
-def challengers(rows: Rows, selected: str, eval_dir: Optional[Path] = None,
-                history: Optional[Dict[str, List[Row]]] = None, per_case: Optional[List[Row]] = None,
-                policy: Optional[Policy] = None) -> List[Row]:
-    """Rival rows that should replace the selected arm (see ``decisions``). A rival on other cases is skipped, and an ablation or
-    validity arm is never a challenger."""
-    return [d.other for d in decisions(rows, selected, eval_dir, history, per_case, policy) if d.outcome == "rival" and d.switch]
+def challengers(*asked: Any, **more: Any) -> List[Row]:
+    """The results of the rivals that should replace the selected arm, best first (the arguments of ``decisions``)."""
+    return [d.other for d in replacing(decisions(*asked, **more))]

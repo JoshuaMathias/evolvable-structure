@@ -47,6 +47,13 @@ ALPHA = 0.05
 CONFIDENCE = 1 - ALPHA   # the level of every interval in the library (95 percent); an interval at another level takes this one's name, never a number of its own
 
 
+def interval_shown(passed: int, cases: int) -> str:
+    """``0.38 to 0.96``, with as many decimals as it takes to show an interval that holds its own rate."""
+    low, high = wilson_interval(passed, cases)
+    places = next((n for n in range(2, 7) if round(low, n) < round(high, n) and round(low, n) <= passed / cases <= round(high, n)), 7)
+    return f"{low:.{places}f} to {high:.{places}f}"
+
+
 def wilson_interval(passed: int, cases: int, confidence: float = CONFIDENCE) -> Tuple[float, float]:
     """``(low, high)`` Wilson score interval of ``passed`` out of ``cases`` (at ``CONFIDENCE`` unless asked otherwise). Zero cases gives ``(0.0, 1.0)``: nothing is known."""
     if cases < 0 or passed < 0 or passed > cases:

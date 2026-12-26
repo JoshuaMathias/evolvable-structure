@@ -96,24 +96,24 @@ def part_from_row(f: Foundation, arm: str, row: Dict[str, str], fconf: Config) -
 
 def score_one(score: Any, fn: Callable, case: Dict[str, Any], meter: Any) -> Dict[str, Any]:
     """One foundation case through the foundation's scorer; a case that raises fails and the run goes on (a budget stop does not)."""
-    before, t0 = meter.calls, time.time()
+    before, t0 = meter.calls, time.perf_counter()
     try:
         row = score.score_case(fn, case)
     except BudgetExceeded:
         raise
     except Exception as exc:
         row = dict(ok=False, note=f"{type(exc).__name__}: {exc}")
-    row.update(id=case["id"], calls=meter.calls - before, seconds=round(time.time() - t0, 1), heldout=bool(case.get("heldout")))
+    row.update(id=case["id"], calls=meter.calls - before, seconds=round(time.perf_counter() - t0, 7), heldout=bool(case.get("heldout")))
     return row
 
 
-def run_summary(f: Foundation, arm: str, rows: List[Dict[str, Any]], spend: Tuple[Any, Dict[str, Any], float], ident: str, reason: str) -> Part:
+def run_summary(f: Foundation, arm: str, rows: List[Dict[str, Any]], spend: Tuple[Any, Dict[str, Any]], ident: str, reason: str) -> Part:
     """The ``Part`` a run of the foundation's cases makes: counts, what the meter spent since ``spend`` began, dev and held-out ratios."""
-    meter, spent, started = spend
+    meter, spent = spend
     held = [r for r in rows if r["heldout"]]
     return Part(f.name, arm, len(rows), float(sum(bool(r["ok"]) for r in rows)), meter.calls - spent["calls"],
-                meter.tokens_in - spent["tin"], meter.tokens_out - spent["tout"], round(meter.cost_usd - spent["cost"], 6),
-                round(time.time() - started, 1), f"{sum(bool(r['ok']) for r in rows if not r['heldout'])}/{len(rows) - len(held)}",
+                meter.tokens_in - spent["tin"], meter.tokens_out - spent["tout"], round(meter.cost_usd - spent["cost"], 12),
+                round(sum(r["seconds"] for r in rows), 7), f"{sum(bool(r['ok']) for r in rows if not r['heldout'])}/{len(rows) - len(held)}",
                 f"{sum(bool(r['ok']) for r in held)}/{len(held)}", "run", ident, reason,
                 [dict(case_id=str(r["id"]), ok="1" if r["ok"] else "0", calls=r["calls"], seconds=r["seconds"]) for r in rows])
 
@@ -142,11 +142,10 @@ def run_part(f: Foundation, arm: str, consumer: Consumer, reason: str) -> Option
         raise kept_answers.NotRescored(f"the foundation {f.name} cannot be reused: {reason}. Nothing was run, because it may cost money ({why}): score {arm} again in {f.root.name}, then run this again")
     say(f"{f.name}: running {amount(len(cases), 'foundation case')} through {f.root.name}'s {f.target} scorer ({reason})")
     spent = dict(calls=meter.calls, tin=meter.tokens_in, tout=meter.tokens_out, cost=meter.cost_usd)
-    started = time.time()
     rows = [score_one(score, fn, case, meter) for case in cases]
     sha = current_sha(fconf, f.target, arm) if arm else current_sha(fconf)
     ident = builds_on_identity(f, arm or "(consumer arm)", sha, case_identity.cases_digest(f.target, fconf.evaluation))
-    return run_summary(f, arm or "(consumer arm)", rows, (meter, spent, started), ident, reason)
+    return run_summary(f, arm or "(consumer arm)", rows, (meter, spent), ident, reason)
 
 
 def measure(config: Config, component: str, impl: str, consumer: Consumer) -> List[Part]:
@@ -193,8 +192,8 @@ def totals(own: Dict[str, Any], own_cost: Any, parts: List[Part], passed: float,
         return [getattr(p, name) for p in parts]
     return dict(cases=cases, passed=round(passed), model_calls=own["model_calls"] + sum(column("model_calls")),
                 tokens_in=own["tokens_in"] + sum(column("tokens_in")), tokens_out=own["tokens_out"] + sum(column("tokens_out")),
-                seconds=round(own["seconds"] + sum(column("seconds")), 1),
-                cli_reported_cost_usd=round(float(own_cost or 0) + sum(float(c or 0) for c in column("cost")), 4),
+                seconds=round(own["seconds"] + sum(column("seconds")), 7),
+                cli_reported_cost_usd=round(float(own_cost or 0) + sum(float(c or 0) for c in column("cost")), 12),
                 dev=sum_ratio([own["dev"]] + column("dev")), heldout=sum_ratio([own["heldout"]] + column("heldout")),
                 builds_on=";".join(column("identity")))
 

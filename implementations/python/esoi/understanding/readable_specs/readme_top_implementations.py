@@ -11,8 +11,8 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Dict, List, Optional
 
-from esoi.terminal_text import amount
-from esoi.optimization.leaderboard import noted_standing, ranking, results_log, rival_decisions, stage_standings, way_in_use, ways_side_by_side
+from esoi.terminal_text import amount, figure
+from esoi.optimization.leaderboard import noted_standing, ranking, results_log, rival_decisions, stage_standings, switching_policy, way_in_use, ways_side_by_side
 from esoi.optimization.leaderboard.arm_kinds import guesses
 from esoi.optimization.promote_the_winner.interface import solution_stages
 from esoi.structure.intent_registry.registry import Registry, harness_arms
@@ -47,12 +47,12 @@ def impl_name(registry: Registry, solution_id: str, impl: str) -> str:
 def result_cell(row: Dict[str, str]) -> str:
     """``94% (31 of 33 cases)``, or the balanced score when the run has one."""
     try:
-        cases, passed = int(float(row.get("cases") or 0)), int(float(row.get("passed") or 0))
+        cases, told = int(float(row.get("cases") or 0)), ranking.passed_words(row)
     except ValueError:
         return "recorded, unreadable"
     if str(row.get("balanced") or "").strip():
-        return f"score {ranking.pass_rate(row):.2f} ({passed} of {cases} cases)"
-    return f"{100 * ranking.pass_rate(row):.0f}% ({passed} of {cases} cases)" if cases else "no cases"
+        return f"score {'not known' if row.get('not_known') else format(ranking.pass_rate(row), '.2f')} ({told})"
+    return f"{100 * ranking.pass_rate(row):.0f}% ({told})" if cases else "no cases"
 
 
 def cost_cell(row: Dict[str, str]) -> str:
@@ -62,7 +62,7 @@ def cost_cell(row: Dict[str, str]) -> str:
     unit, amount = per
     if unit != "usd":
         return f"{amount:.1f} calls"
-    return "free" if amount == 0 else f"${amount:.4f}" if amount < 0.1 else f"${amount:.2f}"
+    return "free" if amount == 0 else f"${figure(amount) if amount < 0.0001 else format(amount, '.4f')}" if amount < 0.1 else f"${amount:.2f}"
 
 
 def shown(ranked: List[Dict[str, str]], picked: str) -> List[Dict[str, str]]:
@@ -76,13 +76,15 @@ def in_use_from_parent(registry: Registry, solution: Dict[str, str]) -> List[str
     return ["", f"In use: {impl_name(registry, parent, best)}, inherited from {parent} until this solution selects its own. This metric has not measured it for this solution."] if best else []
 
 
-def how_sure(config, component: str, rows: Dict[str, Dict[str, str]]) -> str:
+def how_sure(config, sid: str, component: str, rows: Dict[str, Dict[str, str]]) -> str:
     """How sure the first place is, for a reader who sees only the page: blank when there is nothing to compare it with."""
     first = next((r["impl"] for r in ranking.rank(rows)), "")
-    history = {impl: found for impl, found in results_log.all_results(config.results_path).get(component, {}).items() if impl in rows}
-    found = rival_decisions.decisions(rows, first, config.evaluation, history, results_log.per_case_rows(config)) if first else []
+    history = {impl: found for impl, found in stage_standings.counted_results(config).get(component, {}).items() if impl in rows}
+    found = rival_decisions.decisions(rows, first, config.evaluation, history, results_log.per_case_rows(config), switching_policy.policy_for(config, sid)) if first else []
     if not found:
         return ""
+    if untold := [d.text for d in found if d.basis == rival_decisions.NO_VERDICT]:
+        return f"How sure: {untold[0]}."
     level, open_ = [d.rival for d in found if d.outcome == "tie"], [d.rival for d in found if d.outcome != "tie" and not d.significant]
     if level:
         return f"How sure: `{first}` and {', '.join(f'`{n}`' for n in level)} are level."
@@ -124,7 +126,7 @@ def section(registry: Registry, view: View, solution: Dict[str, str], unmeasured
                              f"{'selected' if row['impl'].split('@')[0] == picked else ''} |")
             lines += [line for impl, why in out.items() for line in ("", f"`{impl}` may not be adopted, whatever its result: {why}.{' It is in use all the same.' if impl.split('@')[0] == picked else ''}")]
             eligible = {impl: row for impl, row in rows.items() if impl not in out}
-            if sure := how_sure(view.config, arms[0][0], eligible):
+            if sure := how_sure(view.config, sid, arms[0][0], eligible):
                 lines += ["", sure]
             if picked and eligible and picked in eligible and ranking.rank(eligible)[0]["impl"].split("@")[0] != picked:
                 lines += ["", "The one in use is chosen at the deciding stage of the cascade (see the leaderboard), which can differ from the latest run ranked here."]
@@ -160,7 +162,7 @@ def noted_table(registry: Registry, stands: way_in_use.WayInUse, found: noted_st
             held = one.held.get(impl, [])
             told = [(t.date, noted_standing.told(t)) for t in held] + [(w.day, f"“{w.words}” on {w.day}") for w in (stands.said.get(impl, ()) if one is found.main else ())]
             said = "<br>".join(one_line(text) for _, text in sorted(told, key=lambda t: t[0])[-noted_standing.SHOWN:])
-            lines.append(f"| {impl_name(registry, sid, impl)} | {one_line(noted_standing.in_words(held, one.unit, one.direction)) if held else 'no result yet'} | {said} | {('in use' if people else 'selected') if impl in using else ''} |")
+            lines.append(f"| {impl_name(registry, sid, impl)} | {one_line(one.shown(impl)) if held else 'no result yet'} | {said} | {('in use' if people else 'selected') if impl in using else ''} |")
         lines += ["", *([f"Set aside, because noted under other words: {amount(len(one.aside), 'older result')}.", ""] if one.aside else [])]
     return lines + [f"{one_line('H' + '; '.join(line.strip() for line in found.how_sure())[1:]).rstrip('.')}. Note: {noted_standing.CAUTION}."]
 

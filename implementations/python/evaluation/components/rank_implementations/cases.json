@@ -609,7 +609,8 @@
      "cases": 10,
      "cost_usd": 0.0,
      "cases_sha": "aaaa1111",
-     "date": "2026-10-10"
+     "date": "2026-10-10",
+     "git_sha": "older"
     },
     {
      "impl": "b",

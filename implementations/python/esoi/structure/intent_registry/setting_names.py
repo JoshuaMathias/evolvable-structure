@@ -11,11 +11,12 @@ from typing import Any, Dict, List, Mapping, Sequence
 ANY = "any names"        # the project names what stands here
 NAMED = "*"              # each name the project gives has a table of its own, with these settings
 VALUE = None             # a value, whose kind the module that reads it knows
+GONE = {"best_guess_switch": "Write require_significance = true for false, and leave true out."}      # a name of earlier versions, and what stands for it now
 RULE_COUNT = 76          # the rules S1 to S76 are ESOI's own, and their settings are known; another name is a rule of the project's plugins
 
 FLOORS = dict.fromkeys(("precision", "coverage", "min_lift", "max_fan_out", "max_depth", "max_names_per_sentence"))
 SOURCE_ACCESS = dict.fromkeys(("usd_per_record", "usd_per_mb", "usd_per_call", "max_records_per_request", "max_mb_per_request", "max_calls_per_request", "allowed_scopes", "forbid_full_scan"))
-SWITCHING = dict.fromkeys(("alpha", "min_cases", "require_stage", "require_significance", "best_guess_switch", "sufficient_tier"))
+SWITCHING = dict.fromkeys(("alpha", "min_cases", "require_stage", "require_significance", "sufficient_tier"))
 RULES: Dict[str, Dict[str, Any]] = {
     "S13": dict.fromkeys(("layers", "paths", "hint")), "S26": {"require_parent": VALUE}, "S28": {"life_design": VALUE}, "S37": dict.fromkeys(("timeout", "installed")),
     "S38": {**dict.fromkeys(("max_fan_out", "max_depth", "min_lift", "max_names_per_sentence", "code_floor", "coverage_floor")), "floors": {NAMED: FLOORS}},
@@ -50,6 +51,8 @@ TABLES: Dict[str, Any] = {
 def nearest(name: str, known: Sequence[str]) -> str:
     """What to say after a name nobody knows: the nearest one there is, else all of them."""
     near = difflib.get_close_matches(name, known, 1, 0.5)
+    if name in GONE:
+        return GONE[name]
     return f"Did you mean {near[0]}?" if near else f"The names here are {', '.join(sorted(known))}."
 
 

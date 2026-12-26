@@ -3,10 +3,12 @@
 A few tables are tried each time. Many, after a change of how results are compared: ``pytest tests/test_comparisons_agree.py --tables 2000 -n 8`` (``--first-table 5000`` for others)."""
 import collections
 
-from random_comparisons import mismatches
+import pytest
+from random_comparisons import mismatches, run_mismatches
 
 
-def test_every_command_says_of_a_random_comparison_what_is_so(tables, tmp_path):
+@pytest.mark.parametrize("mismatches", [mismatches, run_mismatches], ids=["tables", "runs"])
+def test_every_command_says_of_a_random_comparison_what_is_so(mismatches, tables, tmp_path):
     found = []
     for seed in tables:
         (tmp_path / str(seed)).mkdir()

@@ -74,9 +74,9 @@ def test_a_sheet_gate_cell_marks_a_gate_case(tmp_path):
     comp.mkdir(parents=True)
     (comp / "__init__.py").write_text("")
     (comp / "score.py").write_text("")
-    (comp / "cases.csv").write_text("id,heldout,gate\na,,\nb,yes,yes\n")
+    (comp / "cases.csv").write_text("id,heldout,gate\na,no,\nb,TRUE,Y\n")
     found = case_loading.written_cases("gate_sheet", Config(root=tmp_path, package="nopkg"))
-    assert [(c["id"], c["gate"]) for c in found] == [("a", False), ("b", True)]
+    assert [(c["id"], c["gate"], c["heldout"]) for c in found] == [("a", False, False), ("b", True, True)]
 
 
 def test_slices_and_pools_carry_the_failed_gate_cases():

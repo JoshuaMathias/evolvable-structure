@@ -10,7 +10,7 @@ from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, Callable, Collection, Dict, List, Optional
 
-from esoi.terminal_text import sentence
+from esoi.terminal_text import figure, sentence
 from esoi.structure.intent_registry import artifacts
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.registry import Registry, harness_arms
@@ -24,13 +24,14 @@ from esoi.optimization.leaderboard.declared_choice import declared_decision, rat
 from esoi.optimization.leaderboard.arm_selection import selected_impls
 from esoi.optimization.leaderboard.case_identity import describe_cases, unverified
 from esoi.optimization.leaderboard.ranking import cost_known, is_sampled, rank, result_words, tokens_label
-from esoi.optimization.leaderboard.results_log import Row, Rows, all_results, latest_by_impl, per_case_rows
+from esoi.optimization.leaderboard.results_log import Row, Rows, latest_by_impl, per_case_rows
 from esoi.optimization.leaderboard.selection_line import preference
-from esoi.optimization.leaderboard.rival_decisions import best_guess, decisions, interval_label, standing_words, where_they_differ
+from esoi.optimization.leaderboard.rival_decisions import best_guess, decisions, interval_label, replacing, standing_words, where_they_differ
 from esoi.optimization.leaderboard.rival_pairing import incomparable_rivals, rival_pairs, scored_apart, stale_rivals
 from esoi.optimization.leaderboard.score_drop import dropped
 from esoi.optimization.leaderboard.scorer_history import by_another_scorer, noted, with_scorers
 from esoi.optimization.leaderboard.settings_in_use import balance_unused
+from esoi.optimization.leaderboard.stage_standings import counted_results
 from esoi.optimization.leaderboard.switching_policy import policies
 from esoi.optimization.leaderboard.tried_in_order import one_after_the_other
 from esoi.optimization.leaderboard.verdict_labels import declared_rows, failed_or, held_back, in_words, plain_rows, solution_verdicts, verdict_beside
@@ -44,7 +45,7 @@ def format_rows(rows: Rows, sel: Optional[str], eval_dir: Optional[Path] = None)
         kind = arm_kind(r, eval_dir)
         tag = f"  [{kind.upper()}]" if kind else ""
         held = f" (held-out {r['heldout']})" if (r.get("heldout") or "0/0") != "0/0" else ""
-        spent = f" calls={r.get('model_calls', '')} tokens={tokens_label(r)} cost={'$%.4f' % float(r['cost_usd']) if cost_known(r) else 'unknown'}" if is_sampled(r) or not cost_known(r) or float(r["cost_usd"]) else ""
+        spent = f" calls={r.get('model_calls', '')} tokens={tokens_label(r)} cost={'$' + figure(r['cost_usd']) if cost_known(r) else 'unknown'}" if is_sampled(r) or not cost_known(r) or float(r["cost_usd"]) else ""
         lines.append(f"  {mark} {r['impl']:<20} {result_words(r)}{'' if (r.get('balanced') or '').strip() else interval_label(r)}{held}{spent}  {r.get('date', '')}{tag}{flag}")
         if failed := gate_cases.failed_ids(r):   # named by id: the run fails whatever its pass rate
             lines.append(f"      GATE FAILED: {', '.join(failed)}. It may not be adopted, whatever its result")
@@ -111,8 +112,8 @@ def say_comparisons(report: Report, comp: Component) -> None:
     rows, sel = comp.rows, comp.sel
     for own, rival in rival_pairs(rows, sel, report.config.evaluation, comp.history)[0]:
         if own is not rows.get(sel) or rival is not rows.get(rival["impl"]):
-            report.say(f"  = compared on {describe_cases(own)}: {sel} {own['passed']}/{own['cases']} ({own.get('date', '')}) "
-                       f"against {rival['impl']} {rival['passed']}/{rival['cases']} ({rival.get('date', '')})"
+            report.say(f"  = compared on {describe_cases(own)}: {sel} {result_words(own)} ({own.get('date', '')}) "
+                       f"against {rival['impl']} {result_words(rival)} ({rival.get('date', '')})"
                        + (f"; {why}" if (why := scored_apart(rows.get(sel), rows.get(rival["impl"], rival))) else ""))
         if differ := where_they_differ(comp.per_case, own, rival, report.config.per_case):
             report.say(f"  Where they differ: {differ}")
@@ -275,11 +276,10 @@ def say_flags(report: Report, comp: Component, declared=None, waits: bool = Fals
     waiting = cascade_challengers(config, report.registry, comp, report.stale)   # arms that lead an earlier tier and are not yet measured at the latest
     for line in waiting[1]:
         say(f"  ? {line}")
-    ahead = {} if declared is not None or comp.cannot_tell else {d.rival: d for d in decisions(rows, sel, config.evaluation, comp.history, comp.per_case, comp.policy) if d.outcome == "rival" and d.switch and d.rival not in waiting[0]}
+    ahead = [] if declared is not None or comp.cannot_tell else [d for d in replacing(decisions(rows, sel, config.evaluation, comp.history, comp.per_case, comp.policy)) if d.rival not in waiting[0]]
     if ahead and not waits:   # the best of them, which is the one that is promoted
-        best = ahead[rank({name: d.other for name, d in ahead.items()})[0]["impl"]]
-        flagged += int(not best.unsure)
-        say(f"  ! {standing_words(best, sel)}")
+        flagged += int(not ahead[0].unsure)
+        say(f"  ! {standing_words(ahead[0], sel)}")
     for impl, why in (stale_rivals(config, comp.name, rows, sel, report.stale, comp.history) if report.stale else []):
         flagged += 1 if strict else 0
         say(f"  ~ {impl} is a rival the verdict on {sel} rests on, but {why}; re-run it on the current code "
@@ -323,7 +323,7 @@ def board(config: Config, registry: Registry, strict: bool = False, say: Callabl
     rests on a result recorded before the measured code changed or that can't be compared with the code here (``stale`` is ``stale_reasons.stale_reason``; without it
     only the cases are compared), or a selected implementation dropped by more than chance. ``no_drop`` is ``strict`` and more: any drop counts."""
     strict = strict or no_drop
-    history = with_scorers(config, all_results(config.results_path))
+    history = with_scorers(config, counted_results(config, stale or (lambda *asked: "")))
     live = {c for r in registry.solutions for c, _ in harness_arms(config, r.get("metric_command", ""))}
     aside = {c: r["solution_id"] for r in registry.every_solution() if r.get("solution_id") in registry.retired
              for c in [noted_by_hand.component_of(r["solution_id"]), *(c for c, _ in harness_arms(config, r.get("metric_command", "")))] if c not in live and c in history}

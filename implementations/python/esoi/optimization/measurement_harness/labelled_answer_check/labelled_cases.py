@@ -21,6 +21,8 @@ RIGHT, WRONG, EMPTY, FAILED = "right", "wrong", "empty", "error"
 SEPARATORS = {",": "a comma", ";": "a semicolon", "\t": "a tab"}
 TRUTHS = ("true", "false")
 NUMBER = re.compile(r"[+-]?(0|[1-9]\d*)?(\.\d*)?([eE][+-]?\d+)?")      # not one with zeros in front: that is a code, such as 007
+DASHES = re.compile("[\u2010-\u2015\u2212]")
+MEANT = re.compile(r"[^\W_]|(?<=\d)[^\w\s](?=\d)|(?<![^\W\d_])-|-(?!\w)|[+<>=~±≤≥≠$€£¥]")      # what an answer means: letters, digits, what stands between two digits, and signs, but no hyphen that joins words
 WHICH_IS_IT = "If they are separate cases, give each line its own value in a column called id. If one example was copied, take the copies out"
 NOT_INPUT = ("id", "gate", "heldout", "stratum")      # columns that say something about the case, unless a function asks for one by name
 
@@ -38,7 +40,7 @@ class Labels:
     def cases(self) -> List[Dict[str, Any]]:
         """The cases of the file, a line each; ``SetupError`` names the line or the column that can't be used. ``repeats`` says that an earlier line is the same."""
         from esoi.optimization.leaderboard import gate_cases
-        from esoi.optimization.measurement_harness.case_loading import case_rows
+        from esoi.optimization.measurement_harness.case_loading import case_rows, marked
         from esoi.optimization.measurement_harness.run_errors import SetupError
         if not self.path.is_file():
             raise SetupError(f"There is no file {self.path}, which holds the examples")
@@ -56,12 +58,12 @@ class Labels:
             inputs = {c: row[c] or "" for c in columns if c != self.expected}
             expect, asked = as_text(row[self.expected]), self.shown(columns)
             name = row.get("id") or " | ".join(inputs[c] for c in asked) or "(nothing)"
-            if gate_cases.is_gate(row):      # a result lists the gate cases that failed with this sign between them
+            marks = {column: column not in self.given and marked(row, column, f"{self.path.name}, example {name}") for column in ("gate", "heldout")}
+            if marks["gate"]:      # a result lists the gate cases that failed with this sign between them
                 name = name.replace(gate_cases.SEPARATOR, ",")
             seen[name] = seen.get(name, 0) + 1
             same = (row.get("id"), *(inputs[c] for c in asked), expect)
-            out.append({"id": name if seen[name] == 1 else f"{name} ({seen[name]})", "args": inputs, "expect": expect, "gate": gate_cases.is_gate(row),
-                        "heldout": (row.get("heldout") or "").strip().lower() == "yes", "repeats": same in met})
+            out.append({"id": name if seen[name] == 1 else f"{name} ({seen[name]})", "args": inputs, "expect": expect, **marks, "repeats": same in met})
             met.add(same)
         if not any(case["expect"] for case in out):
             raise SetupError(f"The column {self.expected} is empty in every line of {self.path.name}, so there is no right answer to compare with")
@@ -162,12 +164,15 @@ def is_number(answer: Any) -> bool:
 
 
 def same_number(answer: Any, expect: str) -> bool:
-    """Whether a number is the one in the cell. Whole numbers are compared exactly, others without what a computer's rounding adds after the ninth digit."""
+    """Whether a number is the one in the cell. Whole numbers are compared exactly, also when one side is 3.0; others without what a computer's rounding adds, at most a billionth of the number and a millionth in all."""
     if not expect.strip("+-.") or not NUMBER.fullmatch(expect):
         return False
     if Decimal(str(answer)) == Decimal(expect):
         return True
-    return not isinstance(answer, int) and math.isclose(answer, float(expect), rel_tol=1e-9)
+    if isinstance(answer, int) or not math.isfinite(answer) or float(answer).is_integer() and expect.lstrip("+-").isdigit():
+        return False
+    said, wanted = float(answer), float(expect)
+    return abs(said - wanted) <= max(4 * math.ulp(wanted), min(1e-6, 1e-9 * abs(wanted)))
 
 
 def kind_of(answer: Any) -> str:
@@ -181,12 +186,13 @@ def kind_of(answer: Any) -> str:
 
 
 def almost(answer: str, expect: str) -> bool:
-    """Whether a wrong answer is only written otherwise than the right one: other capitals, spaces or signs, or another way to write one number (8 for 8.0, 7 for 007)."""
+    """Whether a wrong answer is only written otherwise than the right one: other capitals, spaces or punctuation, or another way to write one number (8 for 8.0, 7 for 007). What changes
+    the meaning counts: a minus, a plus or another symbol, and what stands between two digits, such as a decimal comma. A hyphen that joins words doesn't."""
     try:
         return float(answer) == float(expect)
     except ValueError:      # not both are numbers
         pass
-    one, other = ("".join(ch for ch in text.casefold() if ch.isalnum()) for text in (answer, expect))
+    one, other = (MEANT.findall(DASHES.sub("-", text.casefold())) for text in (answer, expect))
     return bool(one) and one == other
 
 

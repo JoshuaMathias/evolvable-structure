@@ -1,7 +1,6 @@
 """The one answer of a component's cascade about the selected arm, so the check (S10), ``esoi leaderboard`` and ``esoi select`` say and do the same.
 
-A metric's stage may say what lead a challenger needs and how arms without it are told apart (``lead_requirement``), and a near tie may be settled by structure fit (``structure_tie``). The cascade also
-reads repeated runs of the same code as one result, where the plain comparison reads the latest. Where any of these holds, a plain "a higher pass rate replaces the selected arm" could contradict what is
+A metric's stage may say what lead a challenger needs and how arms without it are told apart (``lead_requirement``), and a near tie may be settled by structure fit (``structure_tie``). Where either holds, a plain "a higher pass rate replaces the selected arm" could contradict what is
 promoted, so the places that compare an arm with its rivals ask ``declared_decision`` first; ``None`` means that the plain comparison applies, and gives the same answer."""
 from __future__ import annotations
 
@@ -9,7 +8,7 @@ import dataclasses
 import datetime
 from typing import Callable, Dict, List, Optional
 
-from esoi.optimization.leaderboard import cascade_stages, ranking, rival_decisions, stage_standings, structure_tie, switching_policy
+from esoi.optimization.leaderboard import cascade_stages, held_out_parts, ranking, results_log, rival_decisions, stage_standings, structure_tie, switching_policy
 from esoi.optimization.leaderboard.results_log import Row
 
 
@@ -20,6 +19,7 @@ def found_decision(config, registry, component: str, history: Dict[str, List[Row
     from esoi.structure.intent_registry.registry import harness_arms
     from esoi.structure.intent_registry.tables import ids
     check = stale or (lambda row: stale_reason(config, component, row, False))
+    history = held_out_parts.selection_view(history, results_log.per_case_rows(config) if (held := switching_policy.holdout_fraction(config)) else None, held)
     for metric in registry.metrics if registry is not None and history else []:
         arms = harness_arms(config, metric.get("command", ""))
         if not arms or arms[0][0] != component or ids(metric.get("measures_metric_ids", "")):
@@ -34,28 +34,18 @@ def found_decision(config, registry, component: str, history: Dict[str, List[Row
 
 def declared_decision(config, registry, component: str, history: Dict[str, List[Row]], incumbent: str,
                       stale: Optional[Callable[[Row], str]] = None, today: Optional[datetime.date] = None) -> Optional[stage_standings.Decision]:
-    """The cascade's decision with ``incumbent`` the selected arm, when it rests on a declared lead, on structure, or on repeated runs; else ``None``. A best guess is chosen like any other, unless
+    """The cascade's decision with ``incumbent`` the selected arm, when it rests on a declared lead or on structure; else ``None``. A best guess is chosen like any other, unless
     ``[switching]`` asks for more."""
     from esoi.structure.intent_registry.tables import ids
     decision, metric = found_decision(config, registry, component, history, incumbent, stale, today)
-    if decision is not None and decision.barred:
-        return with_those_barred(config, decision, metric, component, incumbent)
-    if decision is None or not decision.winner:
+    if decision is None or not decision.barred and not (decision.winner and decision.required):
         return None
-    if decision.required:
-        return decision
-    rows = decision.compared
-    if incumbent not in rows or decision.winner not in rows or decision.kept or all(int(float(r.get("runs") or 1)) < 2 for r in rows.values()):
-        return None
-    if decision.winner == incumbent:
-        best = next((r for r in ranking.rank(rows) if r["impl"] != incumbent), None)
-        text = "" if best is None else f" ({ranking.pass_rate(rows[incumbent]):.3g} against {ranking.pass_rate(best):.3g} of {best['impl']})"
-        return dataclasses.replace(decision, why=f"counting every run of the same code, no other has a higher result{text}")
-    owner = next(iter(ids(metric.get("solution_ids", ""))), "")
-    numbers = f"counting every run of the same code, {decision.winner} has {ranking.pass_rate(rows[decision.winner]):.3g} and {incumbent} {ranking.pass_rate(rows[incumbent]):.3g}"
-    if structure_tie.leads_enough(config, incumbent, rows[incumbent], rows[decision.winner], component, owner):
-        return dataclasses.replace(decision, why=numbers)
-    return dataclasses.replace(decision, winner=incumbent, contenders=[decision.winner], unrated=[], unnamed=[], why=f"{numbers}, a smaller lead than `[switching]` in esoi.toml asks for")
+    if decision.required and decision.winner not in ("", incumbent) and incumbent not in decision.barred and (held := switching_policy.holdout_fraction(config)):   # the held-out cases have to say the same
+        pair = {impl: row for impl, row in decision.compared.items() if impl in (incumbent, decision.winner)}
+        said = rival_decisions.decisions(pair, incumbent, None, None, decision.evidence.per_case, switching_policy.Policy(holdout=held))
+        if said and not said[0].switch:
+            decision = dataclasses.replace(decision, winner=incumbent, contenders=[decision.winner], why=said[0].text)
+    return with_those_barred(config, decision, metric, component, incumbent) if decision.barred else decision
 
 
 def unsure(decision: stage_standings.Decision, incumbent: str, policy: Optional[switching_policy.Policy] = None) -> bool:

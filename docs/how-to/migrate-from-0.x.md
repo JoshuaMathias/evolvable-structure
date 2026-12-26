@@ -40,6 +40,7 @@ If a name you need is not public, it is internal: ask for it to be added to `PUB
 | `python -m esoi.standards_nav` | `python -m esoi.understanding.spec_search.standards_nav` |
 | `python -m esoi.entry` | `python -m esoi.runtime.assemble_by_name.entry_cli` |
 | `python -m esoi (the esoi command)` | unchanged |
+| `esoi intent migrate` | last in 0.21.0: run it there, or follow [the guide by hand](migrate-to-intents.md) |
 
 The `esoi` console script is now `esoi.__main__:main`; reinstall (`pip install -e implementations/python`, or upgrade the wheel) so the script
 is regenerated, or run `python -m esoi` meanwhile.

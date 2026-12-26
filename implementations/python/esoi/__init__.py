@@ -227,7 +227,7 @@ NAMESPACES: Dict[str, Dict[str, Tuple[str, ...]]] = {
         "esoi.optimization.leaderboard.arm_kinds": ('arm_kind', 'invariant_reason'),
         "esoi.optimization.leaderboard.arm_selection": ('selected_impls',),
         "esoi.optimization.leaderboard.case_identity": ('cases_digest',),
-        "esoi.optimization.leaderboard.held_out_parts": ('part_of', 'part_row', 'selection_leader'),
+        "esoi.optimization.leaderboard.held_out_parts": ('part_of', 'part_row'),
         "esoi.optimization.leaderboard.ranking": ('pass_rate', 'passes', 'rank'),
         "esoi.optimization.leaderboard.results_log": ('all_results', 'is_partial', 'per_case_rows', 'slice_results'),
         "esoi.optimization.leaderboard.rival_decisions": ('best_guess', 'challengers', 'decisions'),
