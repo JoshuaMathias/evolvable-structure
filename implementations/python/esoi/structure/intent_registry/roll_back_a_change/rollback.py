@@ -41,7 +41,7 @@ def plan(config: Config, ident: str, field: str = "", why: str = "", apply: bool
     if events and not field and (not allrows or allrows[-1] is events[-1] or not [r for r in allrows if not r["field"].startswith("(")]):   # the latest thing esoi wrote to it was an add, a move or a retirement
         last = events[-1]
         from esoi.structure.intent_registry.specs_edit import move as move_spec
-        from esoi.structure.intent_registry.lifecycle.lifecycle import retire as retire_spec
+        from esoi.structure.intent_registry.lifecycle.lifecycle import retire as retire_spec, take_up
         if last["field"] == "(added)":
             lines = [f"{'Archiving' if apply else 'Would undo the add of'} {ident} (added to {last['after']} by `esoi specs add`): an add is undone by retiring the row, so its history stays"]
             if apply:
@@ -55,7 +55,13 @@ def plan(config: Config, ident: str, field: str = "", why: str = "", apply: bool
             more, error = move_spec(config, ident, last["before"], apply)
             return lines + more, error
         if last["field"] == "(retired)":
-            return [f"{ident} was retired by `esoi retire`; a retirement is lifted by a person writing the knowledge item's status: `esoi knowledge list --intent {ident}` lists it"], None
+            if last["after"]:
+                return [f"{ident} was merged into {last['after']}, and what linked to it links there now, so one step doesn't take it back"] + git_help(config, found, ""), None
+            if apply and not why.strip():
+                return [], "a rollback records why: pass --why TEXT"
+            if apply:
+                take_up(config, ident, why, by)
+            return [f"{'Taken up again' if apply else 'Would take up again (add --apply and --why TEXT to write)'}: {ident}. The reason it was retired for stays with it"], None
     changed = [r for r in allrows if (not field or r["field"] == field) and not r["field"].startswith("(")]
     if not changed:
         return git_help(config, found, field), None

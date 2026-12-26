@@ -216,10 +216,10 @@ def test_after_each_decision_everything_agrees_on_what_is_in_use_and_each_offere
     chair.root = home
 
 
-def test_a_stopped_way_chosen_with_another_says_how_to_take_it_up_again(both):
+def test_a_stopped_way_chosen_with_another_is_taken_up_again(both):
     both(STOP_SECOND)
-    both(f'override fill --implementation "{A}" --implementation "{B}" --why "Again" --by Lina --apply', code=2)
-    both(f'specs set fill:{SECOND} archived ""')
+    both(f'override fill --implementation "{A}" --implementation "{B}" --why "Again" --by Lina')
+    assert state(both)[0] == [FIRST]
     both(f'override fill --implementation "{A}" --implementation "{B}" --why "Again" --by Lina --apply')
     assert state(both)[0] == [FIRST, SECOND]
 

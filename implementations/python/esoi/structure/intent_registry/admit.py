@@ -21,7 +21,7 @@ import re
 from pathlib import Path
 from typing import List, Optional, Sequence
 
-from esoi.terminal_text import failure
+from esoi.terminal_text import failure, quoted
 from esoi.structure.intent_registry.specify_from_code import declarations
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.specs import TEMPLATE_DATA, load_template
@@ -35,13 +35,25 @@ def slug(text: str) -> str:
 
 
 def alternative_key(registry: Registry, solution_id: str, name: str) -> str:
-    """The key of the solution's recorded alternative that ``name`` says, by its key or by its words (``Tuesday market``), or ``""``."""
-    wanted = slug(name)
+    """The key of the solution's recorded alternative that ``name`` says, by its id (``find-buyers:tuesday-market``), its key or its words (``Tuesday market``), or ``""``."""
+    wanted = slug(name.strip().removeprefix(f"{solution_id}:"))
     for row in registry.implementations:
         key = (row.get("implementation_id") or "").split(":", 1)[-1]
         if wanted and row.get("solution_id") == solution_id and wanted in (slug(key), slug(row.get("name") or "")):
             return key
     return ""
+
+
+def way_named(registry: Registry, solution_id: str, name: str) -> str:
+    """``alternative_key`` for every command that somebody names an alternative to: one that isn't there is a ``ValueError`` that says what is, and nothing is made of it."""
+    row = next((r for r in registry.every_solution() if r.get("solution_id") == solution_id), None)
+    if row is None:
+        raise ValueError(f"{solution_id!r} is not a solution here; the solutions are: {', '.join(r['solution_id'] for r in registry.every_solution()[:12]) or 'none yet'}")
+    held = [(r.get("implementation_id") or "").split(":", 1)[-1] for r in registry.implementations if r.get("solution_id") == solution_id] or ids(row.get("implementations", ""))
+    if found := alternative_key(registry, solution_id, name) or (name if name in held else ""):
+        return found
+    raise ValueError(f"{name!r} is not an alternative of {solution_id} (there: {', '.join(held) or 'none'}). Name one of them, or, where it is another one, add it first: "
+                     f"`esoi new implementation {solution_id} {quoted(name)} --apply`, then give the same command again")
 
 
 def solution_folder(config: Config, registry: Registry, solution_id: str) -> Path:
