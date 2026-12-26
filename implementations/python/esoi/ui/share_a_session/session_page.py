@@ -15,7 +15,7 @@ from esoi.optimization.keep_metric_record import next_milestone
 from esoi.structure.intent_registry import intents, milestones, registry
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.tables import ids
-from esoi.ui.share_a_session import owner_page
+from esoi.ui.share_a_session import needs, owner_page
 from esoi.understanding.solution_consideration import knowledge
 
 # The status page: each section in order, whether the specifications fill it, and what stands there until the session writes something.
@@ -188,6 +188,6 @@ def session(project: Config, subject: str = "", path: str = "") -> Tuple[List[st
     data, error = facts(project, subject) if subject else ({}, "say which solution the session is about: `esoi session status SOLUTION`")
     if error or not path:
         return [] if error else status_page(data).splitlines(), error
-    wrote = owner_page.write(path, lambda page: status_page(data, page, Path(path).name.split(".")[0]))
+    wrote = owner_page.write(path, lambda page: needs.renewed(status_page(data, page, Path(path).name.split(".")[0]), needs.beside(path)))
     missing = [f"{level}: {', '.join(names)}" for level, names in gaps(data).items() if names]
     return [f"{'Wrote' if wrote else 'Already current:'} {path}"] + (["Fill these in with `esoi specs`, then run this again:"] + [f"  {m}" for m in missing] if missing else []), None

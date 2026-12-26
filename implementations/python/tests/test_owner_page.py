@@ -7,13 +7,16 @@ an editor replaces while it is read.
 from __future__ import annotations
 
 import csv
+import datetime
 import json
 import re
 
 import pytest
 
 from esoi.__main__ import main
-from esoi.ui.share_a_session import owner_page
+from esoi.ui.share_a_session import needs, owner_page
+
+TODAY = datetime.date.today().isoformat()
 
 
 @pytest.fixture
@@ -185,8 +188,8 @@ def while_waiting(monkeypatch, *steps):
     return left
 
 
-def decided(capsys, title="Sell on Sundays too"):
-    return esoi(capsys, "session", "decide", title, "--page", "work.md", "--now", "We sell on Saturdays.", "--change", "A second day.", "--answer", "Yes, from May.", "--why", "Sundays are busier.")
+def decided(capsys, title="Sell on Sundays too", *more):
+    return esoi(capsys, "session", "decide", title, "--page", "work.md", "--now", "We sell on Saturdays.", "--change", "A second day.", "--answer", "Yes, from May.", "--why", "Sundays are busier.", *more)
 
 
 def test_only_what_the_owner_changed_ends_the_wait(page, capsys, monkeypatch, at_once):
@@ -270,7 +273,7 @@ def test_a_drafted_decision_is_whole_numbered_and_added_once(page, capsys):
     begun(capsys)
     assert decided(capsys)[0] == 0
     held = page.read_text(encoding="utf-8")
-    assert held.endswith("## 2. Sell on Sundays too\n\nNow:     We sell on Saturdays.\nChange:  A second day.\nAnswer:  Yes, from May.\nWhy:     Sundays are busier.\nBy:      AI\n")
+    assert held.endswith(f"## 2. Sell on Sundays too\n\nNow:     We sell on Saturdays.\nChange:  A second day.\nAnswer:  Yes, from May.\nWhy:     Sundays are busier.\nBy:      AI, {TODAY}\n")
     assert decided(capsys)[0] == 2 and page.read_text(encoding="utf-8") == held
     assert "Answer, Why" in esoi(capsys, "session", "decide", "More", "--page", "work.md", "--now", "a", "--change", "b")[1]
     answers(capsys)
@@ -285,4 +288,78 @@ def test_the_page_as_plain_data_for_another_surface(page, capsys):
     assert data["status"] == "Ready" and data["prompt"] == "Help me sleep."
     (question,), (decision,) = data["questions"], data["decisions"]
     assert question["id"].startswith("a-") and question["number"] == 1 and question["answer"] == "My phone,\nmostly"
-    assert decision == {"number": 2, "title": "Sell on Sundays too", "now": "We sell on Saturdays.", "change": "A second day.", "answer": "Yes, from May.", "why": "Sundays are busier.", "by": "AI", "added": "On rye too?"}
+    assert decision == {"number": 2, "title": "Sell on Sundays too", "now": "We sell on Saturdays.", "change": "A second day.", "answer": "Yes, from May.", "why": "Sundays are busier.", "by": f"AI, {TODAY}", "added": "On rye too?"}
+
+
+# ---- what needs the owner ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+def states(path):
+    return {d["number"]: d["state"] for d in needs.of_page(str(path))}
+
+
+def test_whatever_no_command_wrote_is_the_owners_word(page, capsys, at_once):
+    for n in range(1, 6):
+        assert decided(capsys, f"Day {n}", "--needs-you", "your ok, it costs money. If you say nothing, we stay closed.", *["--blocks", "the order", "--sure", "0.6"] * (n == 1))[0] == 0
+    text = page.read_text(encoding="utf-8")
+    assert "Needs you: your ok, it costs money. If you say nothing, we stay closed.\nBlocks:  the order\nBy:      AI, " + TODAY + " (0.6 sure)\n" in text and set(states(page).values()) == {"blocked", "only_you"}
+    parts = text.split("## ")
+    parts[1] = parts[1].replace("Yes, from May.", "No, my knees.")      # over the drafted answer, and "By:" still names the AI
+    parts[2] = parts[2].replace("Why: ", "fine by me\nWhy: ")      # among the drafted fields, without a label
+    parts[3] = parts[3].replace("By: ", "Ana here : go\nBy: ")
+    parts[4] = parts[4].rstrip("\n") + "\nsure?\n\n\n"
+    page.write_text("## ".join(parts), encoding="utf-8")
+    assert states(page) == {1: "answered", 2: "answered", 3: "answered", 4: "only_you", 5: "only_you"}
+    waits(capsys)      # also once the AI has read them
+    assert states(page) == {1: "answered", 2: "answered", 3: "answered", 4: "only_you", 5: "only_you"}
+    listed = esoi(capsys, "session", "needs", "work.md")[1]
+    assert "Blocked until you answer: nothing" in listed and f"[work 4]({page})** Day 4: your ok, it costs money. Is this your answer? \"sure?\"" in listed
+    page.write_text("Status: Complete according to human\n" + page.read_text(encoding="utf-8"), encoding="utf-8")
+    assert "Day 4" not in esoi(capsys, "session", "needs", "work.md")[1]
+
+
+def test_the_list_stands_on_top_of_the_ais_page_and_the_rest_of_it_stays(page, tmp_path, capsys, at_once):
+    status = tmp_path / "work.status.md"
+    status.write_text("# work\n\n## To review\nNothing yet.\n\n## Now\n- Doing now: baking\n", encoding="utf-8")
+    renew = ("session", "needs", "work.md", "--page", "work.status.md")
+    before = status.read_text(encoding="utf-8")
+    assert "Already current" in esoi(capsys, *renew)[1] and status.read_text(encoding="utf-8") == before      # nothing was asked yet
+    page.write_text(page.read_text(encoding="utf-8") + "\n# Questions and answers\n\n## 1. Rye\n\nAnswer:  Yes.\nBy:      you\n", encoding="utf-8")
+    decided(capsys, "Sundays", "--needs-you", "your ok")
+    esoi(capsys, *renew)
+    held = status.read_text(encoding="utf-8")
+    assert "Nothing yet." not in held and "Answered before: 1 -->\n**Blocked until you answer: nothing.**\n\n**Only you" in held and "- **2** Sundays: your ok\n<!-- esoi needs end -->\n\n## Now\n- Doing now: baking\n" in held
+    status.write_text(held.replace("needs end -->\n", "needs end -->\n\n- [The oven](https://example.org): is it straight?\n"), encoding="utf-8")
+    page.write_text(page.read_text(encoding="utf-8") + "ok\n", encoding="utf-8")
+    esoi(capsys, *renew)
+    held = status.read_text(encoding="utf-8")
+    assert "being carried out**\n- **2** Sundays: \"ok\"\n<!--" in held and "Only you" not in held and held.count("The oven") == 1 and held.count("esoi needs end") == 1
+    assert "Already current" in esoi(capsys, *renew)[1] and status.read_text(encoding="utf-8") == held
+    waits(capsys)
+    assert esoi(capsys, "session", "done", "2", "--page", "work.md")[0] == 0 and f"Done:    {TODAY}\nBy: " in page.read_text(encoding="utf-8") and page.read_text(encoding="utf-8").endswith("ok\n")
+    assert owner_page.news(json.loads(next((tmp_path / "esoi" / "interactions" / "pages").glob("*.json")).read_text(encoding="utf-8"))["text"], page.read_text(encoding="utf-8")) == ""      # its own writing is no news
+    esoi(capsys, *renew)
+    assert "Sundays" not in status.read_text(encoding="utf-8")
+    assert esoi(capsys, "session", "needs", "gone.md")[0] == 2 and not (tmp_path / "gone.md").exists() and esoi(capsys, "session", "done", "9", "--page", "work.md")[0] == 2
+
+
+def test_an_answer_is_shown_also_where_none_was_given_before(page, tmp_path, capsys):
+    status = tmp_path / "work.status.md"
+    status.write_text("# work\n", encoding="utf-8")
+    page.write_text("# Questions and answers\n\n## 1. Rye\n\nAnswer:  Yes.\nNeeds you: ok?\nBy:      AI\n", encoding="utf-8")
+    for _ in range(2):
+        esoi(capsys, "session", "needs", "work.md", "--page", "work.status.md")
+        page.write_text(page.read_text(encoding="utf-8").rstrip("\n") + "\nyes\n", encoding="utf-8")
+    assert "being carried out**\n- **1** Rye: \"yes\"" in status.read_text(encoding="utf-8")
+
+
+def test_what_still_waits_is_done_only_with_words_for_it(page, capsys):
+    decided(capsys, "Sundays", "--needs-you", "your sign-in")
+    assert esoi(capsys, "session", "done", "1", "--page", "work.md")[0] == 2 and states(page) == {1: "only_you"}
+    assert esoi(capsys, "session", "done", "1", "--page", "work.md", "--why", "you signed in at noon")[0] == 0 and states(page) == {1: "done"}
+
+
+def test_dates_near_a_new_year_and_dates_that_are_none():
+    day, made = needs.day, datetime.date(2026, 12, 26)
+    assert day("by January 3", made, made) == datetime.date(2027, 1, 3) and day("by Dec 20", made, made) == datetime.date(2026, 12, 20) and day("3. March 2027", None, made) == datetime.date(2027, 3, 3)
+    assert day("before the Monday call", made, made) == datetime.date(2026, 12, 28) and day("before the Monday call", None, made) is None
+    assert day("Mary 20, February 30, we may 3 times", made, made) is None

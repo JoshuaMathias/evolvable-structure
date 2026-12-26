@@ -3,12 +3,13 @@
 * ``esoi session answers --person KEY --page FILE`` carries out what the owner typed behind "Answer:", once, by the same questions and commands as ``esoi next`` at a terminal (``answer_in_place.Round``), and
   adds what ``esoi next`` asked since. A changed answer takes the place of the earlier one, which stays with the act (``earlier``). One that doesn't fit is said with the reason and stays as it was typed.
 * ``esoi session wait --page FILE`` ends once the owner changed the page and stopped saving, and says what changed. What the AI wrote by command is no change (``last_read``).
-* ``esoi session set STATUS --page FILE`` and ``esoi session decide TITLE ...`` write the first line, and a decision that the AI drafted.
+* ``esoi session set STATUS --page FILE`` and ``esoi session decide TITLE ...`` write the first line, and a decision that the AI drafted; ``esoi session done NUMBER`` says that one is carried out (``needs``).
 
 Nothing the owner wrote is changed or removed, also when they save while a command writes. ``as_data`` is the page as plain data. No model is called.
 """
 from __future__ import annotations
 
+import datetime
 import difflib
 import hashlib
 import json
@@ -35,7 +36,9 @@ STATUS = re.compile(r"\A(\ufeff?)\s*[#*_> ]*status[*_ ]*:[*_ ]*(.*)", re.I)     
 SAID_ON_PURPOSE, GONE, EACH = 3, 60, 1.0      # seconds: until a status counts, until a page that is missing was moved, and between two looks
 ANSWER = re.compile(r"^Answer:(.*?)(?=^By:|\Z)", re.M | re.S)      # an answer may take several lines
 BY = re.compile(r"^By:[ \t]*(.*)$", re.M)
-LABELS = "About|Choices|Also|Now|Change|Answer|Why|By"
+LABELS = "About|Choices|Also|Now|Change|Answer|Why|Beware|Needs you|Blocks|Done|By"
+FIELD = re.compile(rf"(?:{LABELS}) *: *", re.I)
+BELOW = re.compile(r"(Beware|Needs you|Blocks|Done) *: *(.*)", re.I)      # what an AI writes below "By:"; the rest there is the owner's
 WHO = "Who decides this?"      # the page says it: whose answers these are
 KNOWN = "knowledge.csv"      # like the results it is only added to, so a changed answer takes out what the earlier one added
 Run = Callable[[List[str]], int]      # the command line itself, called with the words of a command
@@ -75,17 +78,25 @@ def write(path: str, change: Callable[[str], str]) -> bool:
     raise OSError(f"{path} is being saved again and again, or held by another program; nothing was written, so run this again")
 
 
-def last_read(project: Config, path: str, text: Optional[str] = None) -> Optional[str]:
-    """The page as the AI read it last, kept on this computer only; None before the first time. With ``text`` that is kept. A page that was moved is known by its name, once its earlier place is empty."""
-    folder, place = interactions.private(project) / "pages", Path(path).resolve()
-    folder.mkdir(exist_ok=True)
+def kept(project: Config, path: str, **new: Any) -> Dict[str, Any]:
+    """What is kept of a page, on this computer only: its ``text`` as the AI read it last, and the lines of each decision as a command ``drafted`` them. A page that was moved is known by its name, once its earlier place is empty."""
+    folder, place = Path(project.structure) / "interactions" / "pages", Path(path).resolve()
+    if new:
+        (interactions.private(project) / "pages").mkdir(exist_ok=True)
     held = folder / f"{hashlib.sha1(str(place).encode('utf-8')).hexdigest()[:12]}.json"
     moved = [] if held.is_file() else [f for f in folder.glob("*.json") if (was := Path(json.loads(f.read_text(encoding="utf-8"))["path"])).name == place.name and not was.exists()]
     if len(moved) == 1:
         os.replace(moved[0], held)
-    if text is not None:
-        held.write_text(json.dumps({"path": str(place), "text": text}, ensure_ascii=False), encoding="utf-8")
-    return json.loads(held.read_text(encoding="utf-8"))["text"] if held.is_file() else None
+    data = json.loads(held.read_text(encoding="utf-8")) if held.is_file() else {}
+    if new:
+        data = {**data, "path": str(place), **new}
+        held.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    return data
+
+
+def last_read(project: Config, path: str, text: Optional[str] = None) -> Optional[str]:
+    """The page as the AI read it last; None before the first time. With ``text`` that is kept."""
+    return kept(project, path, **({} if text is None else {"text": text})).get("text")
 
 
 def renew(project: Config, path: str, edit: Callable[[str], str], add: Callable[[str], str] = lambda page: page, told: Callable[[str], str] = lambda page: page) -> str:
@@ -118,6 +129,11 @@ def status_of(page: str) -> Optional[str]:
     """One of ``STATUSES``; blank where the page has no such line, None where it says something else."""
     found = STATUS.match(page)
     return next((s for s in STATUSES if s.lower() == plain(found[2]).strip(" .*_").lower()), None) if found else ""
+
+
+def says(page: str) -> str:
+    """What the status line says, also where it is none of ``STATUSES``."""
+    return found[2].strip(" *_") if (found := STATUS.match(page)) else ""
 
 
 def with_status(page: str, status: str) -> str:
@@ -174,27 +190,67 @@ def set_status(project: Config, path: str, status: str) -> Tuple[List[str], Opti
     return [renew(project, path, lambda page: with_status(page, wanted) if status_of(page) in (was, status_of(last_read(project, path) or "")) else page)], None
 
 
-def decide(project: Config, path: str, title: str, parts: Dict[str, str]) -> Tuple[List[str], Optional[str]]:
-    """Add a decision that the AI drafted, numbered like the questions. The owner overrules it by editing it."""
+def decide(project: Config, path: str, title: str, parts: Dict[str, str], more: Dict[str, str]) -> Tuple[List[str], Optional[str]]:
+    """Add a decision that the AI drafted, numbered like the questions, with ``more`` where it says something. The owner overrules it by editing it."""
     if missing := [name for name, text in {"a title": title, **parts}.items() if not text.strip()]:
         return [], f"a decision says what is the case now, what changes, the answer you drafted and why; missing: {', '.join(missing)}"
     if why := held_back(project, path):
         return [], why
     if re.search(rf"^## \d+\. {re.escape(plain(title))}[ \t]*$", read(path), re.M):
         return [], f"{path} has a decision \"{plain(title)}\" already"
-    return [renew(project, path, lambda page: page, lambda page: with_section(page, plain(title), ["", *(f"{name + ':':<8} {plain(text)}" for name, text in parts.items())]))], None
+    lines = [f"{name + ':':<8} {plain(text)}" for name, text in [*list(parts.items())[:-1], *more.items(), *list(parts.items())[-1:]] if text.strip()]
+    said = renew(project, path, lambda page: page, lambda page: with_section(page, plain(title), ["", *lines]))
+    kept(project, path, drafted={**kept(project, path).get("drafted", {}), plain(title): lines})      # what differs from this later is the owner's
+    return [said], None
+
+
+def done(project: Config, path: str, numbers: str, why: str) -> Tuple[List[str], Optional[str]]:
+    """Note that decisions are carried out: "Done:" with the day and what the AI adds (``why``). One that still waits for the owner needs those words, such as how they settled it elsewhere."""
+    from esoi.ui.share_a_session import needs
+    wanted, states = [int(n) for n in re.findall(r"\d+", numbers)], {d["number"]: d["state"] for d in needs.of_page(path)}
+    if not wanted or [n for n in wanted if n not in states]:
+        return [], f"which decisions? `esoi session done NUMBER --page {path}`; there are {', '.join(map(str, states)) or 'none'}"
+    if why_not := held_back(project, path):
+        return [], why_not
+    if (waiting := [str(n) for n in wanted if states[n] in ("blocked", "only_you")]) and not why.strip():
+        return [], f"{', '.join(waiting)} still waits for the owner; where they settled it elsewhere, say how with --why"
+    line = f"Done:    {datetime.date.today()}{', ' * bool(why.strip())}{plain(why)}\n"
+
+    def edit(page: str) -> str:
+        for number, title, block in sections(page):
+            if number in wanted and not re.search(r"^Done *: *\S", block, re.M | re.I):
+                at = max((m.start() for m in BY.finditer(block)), default=len(block.rstrip("\n")) + 1)
+                page = page.replace(f". {title}\n{block}", f". {title}\n{block[:at]}{line}{block[at:]}", 1)
+        return page
+    return [renew(project, path, edit)], None
+
+
+def sections(page: str) -> List[Tuple[int, str, str]]:
+    """``(number, title, what stands under it)`` of each question and decision."""
+    return [(int(number), title.strip(), block) for number, title, block in re.findall(r"^## (\d+)\. (.*)\n((?:(?!^## \d+\.|^# ).*\n?)*)", (re.split(rf"^{ANSWERS}[ \t]*$", page, maxsplit=1, flags=re.M) + [""])[1], re.M)]
+
+
+def lines_of(block: str) -> List[str]:
+    return [line.rstrip() for line in re.sub(r"<!--.*?-->", "", block, flags=re.S).split("\n") if line.strip()]
 
 
 def as_data(page: str) -> Dict[str, Any]:
-    """The page as plain data: ``status``, ``prompt``, and each of the ``questions`` of ``esoi next`` and of the ``decisions`` with what stands behind its labels (``answer``, ``by``, ``now``, ``change``, ...) and what the owner ``added`` below."""
-    head, _, rest = page.partition(ANSWERS)
+    """The page as plain data: ``status``, ``prompt``, and each of the ``questions`` of ``esoi next`` and of the ``decisions`` with what stands behind its labels (``answer``, ``by``, ``now``, ``change``, ...) and what the owner ``added`` below (``asked_again``: what they had added before the AI asked once more)."""
+    head = re.split(rf"^{ANSWERS}[ \t]*$", page, maxsplit=1, flags=re.M)[0]
     found: Dict[str, Any] = {"status": status_of(page) or "", "prompt": re.sub(r"^# Prompt[ \t]*$", "", STATUS.sub("", head, count=1), count=1, flags=re.M).strip(), "questions": [], "decisions": []}
-    for number, title, block in re.findall(r"^## (\d+)\. (.*)\n((?:(?!^## \d+\.|^# ).*\n?)*)", rest, re.M):
-        ident = re.search(r"<!-- esoi (.+?) -->", block)
-        said = {label.lower(): text.strip() for label, text in re.findall(rf"^({LABELS}):(.*(?:\n(?!(?:{LABELS}):).*)*)", block, re.M)}
-        said["by"], _, more = said.get("by", "").partition("\n")
-        said.update({"added": more.strip()} if more.strip() else {})
-        found["questions" if ident else "decisions"].append({"number": int(number), "title": title.strip(), **({"id": ident[1]} if ident else {}), **said})
+    for number, title, block in sections(page):
+        ident, by = re.search(r"<!-- esoi (.+?) -->", block), max(BY.finditer(block), key=lambda m: m.start(), default=None)
+        said = {label.lower(): text.strip() for label, text in re.findall(rf"^({LABELS}):(.*(?:\n(?!(?:{LABELS}):).*)*)", block[:by.start()] if by else block, re.M)}
+        said["by"], added = by[1].strip() if by else "", []
+        for line in lines_of(block[by.end():] if by else ""):
+            if not (field := BELOW.match(line)):
+                added.append(line)
+                continue
+            said[field[1].lower()] = field[2]
+            if added and field[1].lower() == "needs you":      # asked once more after they wrote something
+                said["asked_again"], added = "\n".join(added), []
+        said.update({"added": "\n".join(added)} if added else {})
+        found["questions" if ident else "decisions"].append({"number": number, "title": title, **({"id": ident[1]} if ident else {}), **said})
     return found
 
 
@@ -421,6 +477,8 @@ def session(project: Config, args: Any) -> Tuple[List[str], Optional[str]]:
         return [], "which page? add --page FILE"
     try:
         return {"wait": lambda: wait(project, args.page, args.quiet), "set": lambda: set_status(project, args.page, args.subject), "answers": lambda: answers(project, args.person, args.page, args.run_line, args.config),
-                "decide": lambda: decide(project, args.page, args.subject, {"Now": args.now, "Change": args.change, "Answer": args.answer, "Why": args.why, "By": "AI"})}[args.page_kind]()
+                "done": lambda: done(project, args.page, args.subject, args.why),
+                "decide": lambda: decide(project, args.page, args.subject, {"Now": args.now, "Change": args.change, "Answer": args.answer, "Why": args.why, "By": f"AI, {datetime.date.today()}{f' ({args.sure} sure)' if args.sure is not None else ''}"},
+                                         {"Needs you": args.needs_you, "Blocks": args.blocks})}[args.page_kind]()
     except (OSError, UnicodeDecodeError) as error:
         return [], f"{args.page}: {error}"
