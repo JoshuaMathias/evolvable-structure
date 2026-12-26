@@ -70,7 +70,7 @@ def test_a_clear_difference_is_said_as_sure(folder):
     assert code == 0 and "fewer than 1 of 100 such files would show at least this difference. So by_word is better on examples like these" in said and "not by enough" not in said and "by_letter never gives an expected answer" in said, said
     (folder.root / "examples.csv").write_text("text,size\n" + "tiny,S\n" * 8, encoding="utf-8")      # one example, eight times: no more sure than one
     code, said = folder.compare()
-    assert code == 0 and "1 example in examples.csv\n7 lines there repeat an earlier one and are left out" in said and "not by enough" in said, said
+    assert code == 0 and "8 examples in examples.csv\n7 lines there repeat an earlier one (tiny (2), tiny (3), tiny (4) and others). Every line is counted." in said and "Who is ahead depends on" in said and "So by_word" not in said, said
 
 
 def test_a_name_python_already_uses_is_refused_before_anything_is_written(folder):
@@ -294,7 +294,7 @@ def test_an_answer_that_varies_and_equal_answers_are_said(ways, folder):
 @pytest.mark.parametrize("text, code, words", [
     ("text;size\ntiny;S\nmid;M\n", 0, "2      0      0"), ("text\tsize\ntiny\tS\nmid\tM\n", 0, "2      0      0"), (" text , size \ntiny, S\nmid,M\n", 0, "2      0      0"), ("text|size\ntiny|S\n", 2, "a comma, a semicolon and a tab can be read"),
     ("text,size,size\ntiny,S,M\n", 2, "two columns called size"), ("text,size\ntiny\nmid,M\n", 2, "a line without a cell for size: tiny"), ("text,size\ntiny,\nmid, \n", 2, "is empty in every line"), ("text,size\n", 2, "has no examples"), ("", 2, "has no column"),
-    ("text,size\ntiny,S\ntiny,S\nmid,M\n", 0, "1 line there repeats an earlier one and is left out"), ("text,size\ntiny,S\ntiny,M\nmid,M\n", 0, "tiny is there with two right answers, S and M"),
+    ("text,size\ntiny,S\ntiny,S\nmid,M\n", 0, "1 line there repeats an earlier one (tiny (2)). Every line is counted."), ("text,size\ntiny,S\ntiny,M\nmid,M\n", 0, "tiny is there with two right answers, S and M"),
 ])
 def test_what_a_table_may_look_like(ways, folder, text, code, words):
     put(folder, examples_dot_csv=text)
@@ -409,3 +409,20 @@ def test_the_cache_is_left_out_of_git_without_a_change_to_the_gitignore_of_the_p
     folder.commit()
     assert (folder.root / ".esoi_cache").is_dir() and (folder.root / ".gitignore").read_text() == "mine/\n"
     assert not subprocess.run(["git", "ls-files", ".esoi_cache"], cwd=folder.root, capture_output=True, text=True).stdout
+
+
+def test_four_jobs_of_which_two_pairs_look_the_same_are_four_jobs(folder):
+    """A shop's book of 24 jobs: with every line the two ways are level, and with the pairs taken for one line each they are not, so nobody is said to be ahead."""
+    jobs = [("tyre", 20, "fixed")] * 2 + [("chain", 15, "fixed")] * 2 + [(f"job{n}", n, "fixed" if n < 8 else "hourly") for n in range(20)]
+    (folder.root / "price.py").write_text("def fixed(kind, minutes): return 'fixed'\ndef hourly(kind, minutes): return 'hourly'\n", encoding="utf-8")
+
+    def book(ids):
+        (folder.root / "book.csv").write_text(("id," if ids else "") + "kind,minutes,better\n" + "".join((f"{at}," if ids else "") + f"{kind},{minutes},{better}\n" for at, (kind, minutes, better) in enumerate(jobs)), encoding="utf-8")
+        return folder.esoi("compare", "price.py:fixed", "price.py:hourly", "--cases", "book.csv", "--expected", "better", *(["--keep", "prices"] if ids else []))
+    code, said = book(False)
+    assert code == 0 and "24 examples" in said and "fixed does better on 12, hourly on 12." in said and "With every line, they are level. With each of them once (10 to 12), hourly is ahead, but" in said, said
+    assert "a column called id" in said and "take the copies out" in said and "Right means the same answer as in the column better of book.csv." in said
+    code, said = folder.esoi("compare", "price.py:fixed", "price.py:hourly", "--cases", "book.csv", "--expected", "better", "--keep", "prices")
+    assert code == 2 and "Not kept yet: 2 lines there repeat an earlier one" in said and not (folder.root / "esoi.toml").exists(), said
+    code, said = book(True)
+    assert code == 0 and "They come out level" in said and "repeat" not in said and "12/24" in folder.esoi("leaderboard")[1], said

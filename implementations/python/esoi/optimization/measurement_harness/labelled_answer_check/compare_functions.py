@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Any, Callable, Dict, List, NamedTuple, Optional, Sequence, Tuple
 
 from esoi.optimization.leaderboard import rival_decisions, stats
-from esoi.optimization.measurement_harness.labelled_answer_check.labelled_cases import EMPTY, FAILED, RIGHT, WRONG, Labels, almost, as_text, judge, kind_of
+from esoi.optimization.measurement_harness.labelled_answer_check.labelled_cases import EMPTY, FAILED, RIGHT, WHICH_IS_IT, WRONG, Labels, almost, as_text, judge, kind_of, repeated
 from esoi.optimization.measurement_harness.run_errors import SetupError
 from esoi.runtime.implementation_selection.code_apart import function_at
 from esoi.terminal_text import amount
@@ -151,8 +151,25 @@ def doubts(ways: List[Way], labels: Labels, cases: List[Dict[str, Any]]) -> List
     return lines
 
 
-def how_sure(first: Way, second: Way, labels: Labels, cases: List[Dict[str, Any]], chance: float, corrected: float, functions: int) -> str:
-    """How sure the lead of one of the two is, in plain words, by the exact test every comparison of ESOI uses. ``corrected`` is the chance after Holm's correction for all the functions compared."""
+def leads(ways: List[Way], labels: Labels) -> List[Tuple[str, bool, float]]:
+    """For the first way beside each other one: which is ahead ('' for neither), whether that is sure by the exact test every comparison of ESOI uses, and the test's p. Sure is what holds after Holm's correction
+    for all of them, by what the leaderboard asks of a first look, so that a comparison that is kept says the same there."""
+    counts = [better(ways[0], other, labels) for other in ways[1:]]
+    chances = [stats.mcnemar_exact(*pair) for pair in counts]
+    out = []
+    for other, (more, less), chance, corrected in zip(ways[1:], counts, chances, stats.holm(chances)):
+        lead = average(ways[0], labels) - average(other, labels)
+        out.append(((ways[0].name if lead > 0 else other.name) if lead else "", lead * (more - less) > 0 and corrected < stats.spending_alpha(stats.ALPHA, 1), chance))
+    return out
+
+
+def once(way: Way, cases: List[Dict[str, Any]]) -> Way:
+    """The way on each line that repeats no earlier one."""
+    return Way(way.name, way.target, *([one for one, case in zip(part, cases) if not case["repeats"]] for part in (way.answers, way.outcomes, way.kinds)), way.varies)
+
+
+def how_sure(first: Way, second: Way, labels: Labels, cases: List[Dict[str, Any]], lead: Tuple[str, bool, float], single: Tuple[str, bool, float], functions: int) -> str:
+    """How sure the lead of one of the two is, in plain words. ``single`` is the lead with each repeated line counted once: where the two don't say the same, neither is taken for the answer."""
     if unlike := next((way for way in (first, second) if never_alike(way, cases)), None):
         return f"{first.name} and {second.name} can't be compared: {unlike.name} never writes an answer as {labels.expected} does. For example, {example_of(unlike, cases, labels)}."
     if first.answers == second.answers:
@@ -161,18 +178,21 @@ def how_sure(first: Way, second: Way, labels: Labels, cases: List[Dict[str, Any]
     if not ahead + behind:
         return f"{first.name} and {second.name} answer differently, and neither does better on any of these examples, so the examples don't say which is better."
     counts = f"{first.name} does better on {ahead}, {second.name} on {behind}."
-    often = f"Were the two equally good on all examples of this kind, {'fewer than 1' if chance < 0.01 else f'about {round(100 * chance)}'} of 100 such files would show at least this difference."
-    lead = average(first, labels) - average(second, labels)
-    if not lead:
+    best, sure, chance = lead
+    if lead[:2] != single[:2]:
+        said = [f"{one[0]} is ahead, {'and surely' if one[1] else rival_decisions.NOT_ENOUGH}" if one[0] else "they are level" for one in (lead, single)]
+        fewer = better(once(first, cases), once(second, cases), labels)
+        return (f"{counts} Who is ahead depends on the lines that repeat an earlier one, so nothing is said about it yet. With every line, {said[0]}. With each of them once ({fewer[0]} to {fewer[1]}), {said[1]}. "
+                f"{WHICH_IS_IT}.")
+    if not best:
         return f"{counts} They come out level, so these examples don't say which is better."
-    best = first if lead > 0 else second
-    if (lead > 0) != (ahead > behind):
-        return f"{counts} {best.name} comes out ahead, {rival_decisions.NOT_ENOUGH}."
-    enough = stats.spending_alpha(stats.ALPHA, 1)      # what the leaderboard asks of a first look, so that a comparison that is kept says the same there
-    if corrected < enough:
-        return f"{counts} {often} So {best.name} is better on examples like these."
-    among = f" With {functions} functions compared, one leads this much more often than that." if chance < enough else ""
-    return f"{counts} {best.name} is ahead, {rival_decisions.NOT_ENOUGH}. {often}{among}"
+    if (best == first.name) != (ahead > behind):
+        return f"{counts} {best} comes out ahead, {rival_decisions.NOT_ENOUGH}."
+    often = f"Were the two equally good on all examples of this kind, {'fewer than 1' if chance < 0.01 else f'about {round(100 * chance)}'} of 100 such files would show at least this difference."
+    if sure:
+        return f"{counts} {often} So {best} is better on examples like these."
+    among = f" With {functions} functions compared, one leads this much more often than that." if chance < stats.spending_alpha(stats.ALPHA, 1) else ""
+    return f"{counts} {best} is ahead, {rival_decisions.NOT_ENOUGH}. {often}{among}"
 
 
 def average(way: Way, labels: Labels) -> float:
@@ -188,10 +208,10 @@ def better(first: Way, second: Way, labels: Labels) -> Tuple[int, int]:
 
 def report(ways: List[Way], labels: Labels, cases: List[Dict[str, Any]]) -> List[str]:
     """What a person reads: the counts, where the ways differ, and how sure it is."""
-    without, repeated = sum(not case["expect"] for case in cases), sum(case["times"] - 1 for case in cases)
+    without = sum(not case["expect"] for case in cases)
     lines = [f"{amount(len(cases), 'example')} in {labels.path.name}" + (f". In {without} the {labels.expected} is empty: there, an empty answer is the right one" if without else "")]
-    if repeated:
-        lines.append(f"{amount(repeated, 'line')} there {'repeats' if repeated == 1 else 'repeat'} an earlier one and {'is' if repeated == 1 else 'are'} left out: the same example twice shows nothing more.")
+    if said := repeated(cases):
+        lines.append(f"{said}. Every line is counted.")
     if left := labels.left_out:
         lines.append(f"{amount(len(left), 'line')} there {'has' if len(left) == 1 else 'have'} only empty cells and {'is' if len(left) == 1 else 'are'} left out: line {brief(', '.join(map(str, left)))}.")
     asked: Dict[Any, str] = {}
@@ -209,7 +229,7 @@ def report(ways: List[Way], labels: Labels, cases: List[Dict[str, Any]]) -> List
     outcomes = [RIGHT, WRONG, EMPTY] + [FAILED] * any(FAILED in w.outcomes for w in ways)
     counts = [["", *outcomes] + (["score"] if scored else [])]
     counts += [[w.name, *(str(w.outcomes.count(o)) for o in outcomes)] + ([f"{math.fsum(map(labels.worth, w.outcomes)) / len(cases):.3f}"] if scored else []) for w in ways]
-    lines += ["", *table(counts, range(1, 6))]
+    lines += ["", f"Right means the same answer as in the column {labels.expected} of {labels.path.name}.", *table(counts, range(1, 6))]
     if scored:
         lines.append(f"  The score is the average: a right answer is worth 1, an empty one {labels.empty:g}, a wrong one or an error 0.")
     if said := doubts(ways, labels, cases):
@@ -220,9 +240,8 @@ def report(ways: List[Way], labels: Labels, cases: List[Dict[str, Any]]) -> List
         lines += table([["", labels.expected, *(w.name for w in ways)]] + [[brief(cases[at]["id"]), brief(cases[at]["expect"]) or "(empty)", *(
             f"{brief(w.answers[at]) or '(empty)'}{', right' if w.outcomes[at] == RIGHT else ''}" for w in ways)] for at in differ])
     if comparable:
-        chances = [stats.mcnemar_exact(*better(ways[0], other, labels)) for other in ways[1:]]
-        for other, chance, corrected in zip(ways[1:], chances, stats.holm(chances)):
-            lines += ["", how_sure(ways[0], other, labels, cases, chance, corrected, len(ways))]
+        for other, lead, single in zip(ways[1:], leads(ways, labels), leads([once(way, cases) for way in ways], labels)):
+            lines += ["", how_sure(ways[0], other, labels, cases, lead, single, len(ways))]
         for way in ways:
             if not matched(way, cases) and not never_alike(way, cases):
                 lines += ["", f"{way.name} never gives an expected answer. See whether it writes them as {labels.expected} does: {example_of(way, cases, labels)}."]
@@ -310,6 +329,8 @@ def run_cli(functions: List[str], cases: str, expected: str, given: str = "", em
     ways = [tried(*one, labels, held) for one in chosen(functions)]
     say("\n".join(report(ways, labels, held)))
     if name:
+        if again := repeated(held):
+            raise SetupError(f"Not kept yet: {again}, and a comparison that is kept counts each case as one of its own. {WHICH_IS_IT}")
         return keep(name, ways, labels, say)
     say("\nNothing was written. To keep this and run it again when an example is added: the same command with --keep NAME")
     return 0

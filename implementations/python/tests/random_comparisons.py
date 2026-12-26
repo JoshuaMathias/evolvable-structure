@@ -3,6 +3,7 @@
 ``mismatches(seed, folder)`` makes one table, compares its functions with ``esoi compare --keep``, asks the leaderboard, the promotion, the cascade, the check and the page, and returns every
 difference as ``(cause, what was seen)``. ``test_comparisons_agree`` runs a few of them each time and any number with ``--tables N``."""
 import contextlib
+import copy
 import csv
 import io
 import math
@@ -41,8 +42,20 @@ class Table:
                 answer = self.answer(kind, expect)
                 self.answers[way][text] = answer
                 self.outcomes[way].append("right" if kind == "empty" and not expect.strip() else kind)
-        self.repeated = draw.choice([0, 0, 0, 2])
+        self.repeats = [draw.randrange(size) for _ in range(draw.choice([0, 0, 0, 1, 2, 2, 5]))]
+        for at in self.repeats:
+            self.rows.append(self.rows[at])
+            for way in self.ways:
+                self.outcomes[way].append(self.outcomes[way][at])
+        self.apart = False      # whether each line has an id of its own
         self.blank = draw.choice([0, 0, 0, 1])
+
+    def once(self):
+        """The table without the lines that repeat an earlier one."""
+        single = copy.copy(self)
+        size = len(self.rows) - len(self.repeats)
+        single.rows, single.outcomes = self.rows[:size], {way: said[:size] for way, said in self.outcomes.items()}
+        return single
 
     def chances(self):
         """How often a function is right, wrong, empty or raises."""
@@ -73,10 +86,12 @@ class Table:
         with open(os.path.join(folder, "ways.py"), "w", encoding="utf-8") as file:
             file.write("\n\n\n".join(code) + "\n")
         with open(os.path.join(folder, "table.csv"), "w", encoding="utf-8", newline="") as file:
-            rows = csv.DictWriter(file, ["text", "gate", "heldout", "label"])
+            rows = csv.DictWriter(file, ["id"] * self.apart + ["text", "gate", "heldout", "label"])
             rows.writeheader()
-            for row in self.rows + self.rows[:1] * self.repeated + [dict.fromkeys(self.rows[0], "")] * self.blank:
-                rows.writerow(row)
+            for at, row in enumerate(self.rows):
+                rows.writerow({"id": at, **row} if self.apart else row)
+            for _ in range(self.blank):
+                rows.writerow({})
 
 
 class Reference:
@@ -163,6 +178,13 @@ def mismatches(seed, folder):
     os.chdir(folder)
     try:
         table.write(folder)
+        if table.repeats and comparable(table):      # the same lines are asked about first, and kept once each has an id of its own
+            code, said = compare(table)
+            differs("compare: it ends with 0", code, 0)
+            of_compare(Reference(table), said, differs)
+            differs("compare: a comparison with the same line twice isn't kept", (compare(table, "--keep", "asked")[0], os.path.exists("esoi.toml")), (2, False))
+            table.apart = True
+            table.write(folder)
         ask(table, seed, differs)
     finally:
         os.chdir(place)
@@ -170,11 +192,18 @@ def mismatches(seed, folder):
     return found
 
 
+def comparable(table):
+    return any(r["label"].strip() for r in table.rows) and not any(set(table.outcomes[w]) == {"error"} for w in table.ways)
+
+
+def compare(table, *more):
+    return esoi("compare", *[f"ways.py:{w}" for w in table.ways], "--cases", "table.csv", "--expected", "label", *(["--empty", table.empty] if table.empty is not None else []), "--input", "text", *more)
+
+
 def ask(table, seed, differs):
     called = f"kept{seed}"
-    more = ["--empty", table.empty] if table.empty is not None else []
-    code, said = esoi("compare", *[f"ways.py:{w}" for w in table.ways], "--cases", "table.csv", "--expected", "label", *more, "--input", "text", "--keep", called)
-    if not any(r["label"].strip() for r in table.rows) or any(set(table.outcomes[w]) == {"error"} for w in table.ways):
+    code, said = compare(table, "--keep", called)
+    if not comparable(table):
         return differs("compare: what can't be compared is refused", code, 2)
     ref = Reference(table)
     differs("compare: it ends with 0", code, 0)
@@ -233,7 +262,8 @@ def of_compare(ref, said, differs):
         differs("compare: counts", [int(cells.get(o, 0)) for o in ("right", "wrong", "empty", "error")], ref.counts[way])
         if table.empty is not None:
             differs("compare: score", near(cells.get("score"), ref.score[way]), True)
-    differs("compare: a repeated line is said", "an earlier one" in said, bool(table.repeated))
+    differs("compare: a repeated line is said", "an earlier one" in said, bool(table.repeats) and not table.apart)
+    single = ref if table.apart else Reference(table.once())
     differs("compare: an empty line is said", bool(re.search(r"line.* only empty cells", said)), bool(table.blank))
     for way in ref.ways:
         differs("compare: a failed gate is said", bool(re.search(rf"^{way} .*may not be adopted", said, re.M)), way in ref.gate_failed)
@@ -246,7 +276,9 @@ def of_compare(ref, said, differs):
         best = ref.own if lead > 0 else other
         start = f"{ref.own} does better on {more}, {other} on {less}."
         line = next((x for x in said.splitlines() if x.startswith((start, f"{ref.own} and {other} "))), "")
-        if ref.text(ref.own) == ref.text(other) and table.outcomes[ref.own] == table.outcomes[other]:
+        if (max(lead, 0) > 0, lead == 0, ref.sure[other]) != (single.score[ref.own] > single.score[other], single.score[ref.own] == single.score[other], single.sure[other]) and more + less:
+            wanted = "Who is ahead depends on the lines that repeat an earlier one"
+        elif ref.text(ref.own) == ref.text(other) and table.outcomes[ref.own] == table.outcomes[other]:
             wanted = "give the same answer to every one"
         elif not more + less:
             wanted = "neither does better on any"
