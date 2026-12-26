@@ -1,5 +1,6 @@
 """The example of ``esoi init --example`` after somebody has measured it, for the evaluation cases and tests of what comes after measuring: a selected implementation the package ships (``live`` in the harness), a rival
 (``shout``) kept as an arm of its own, and a recorded result for each. ``esoi init --example`` itself records nothing, so a new project claims no result it has not seen."""
+import subprocess
 from pathlib import Path
 
 from esoi.optimization.leaderboard import case_identity
@@ -87,3 +88,20 @@ def measure(root, written=()):
     tables.write_csv(cfg.results_path, RESULT_COLUMNS, [dict(base, impl="live", passed="2", dev="2/2"), dict(base, impl="shout", passed="1", dev="1/2")])
     check.write_docs(cfg, say=lambda text: None)
     return [*written, *(f"{cfg.evaluation_dir}/{COMPONENT}/impls/{name}" for name in ("__init__.py", "live.py", "shout.py"))]
+
+
+def commit(root):
+    """Commit everything in the folder, a git repository or not yet one; the short id of the commit."""
+    def git(*args):
+        return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", *args], cwd=root, check=True, capture_output=True, text=True).stdout.strip()
+    git("init", "-q")
+    git("add", "-A")
+    git("commit", "-q", "--allow-empty", "-m", "measured")
+    return git("rev-parse", "--short", "HEAD")
+
+
+def under_git(root):
+    """Commit the project and make its results those of that commit. The example's own rows name no commit, so nobody can say whether the code is the one they measured; after this they are current."""
+    results = config.load(Path(root)).results_path
+    named = commit(root)
+    results.write_text(results.read_text(encoding="utf-8").replace("scaffold", named), encoding="utf-8")

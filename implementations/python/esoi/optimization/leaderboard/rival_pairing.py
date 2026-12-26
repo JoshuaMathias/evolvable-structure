@@ -6,7 +6,7 @@ from typing import Callable, Dict, List, Optional, Tuple
 
 from esoi.structure.intent_registry.config import Config
 from esoi.optimization.leaderboard.arm_kinds import is_ablation
-from esoi.optimization.leaderboard.case_identity import cases_key, describe_cases
+from esoi.optimization.leaderboard.case_identity import cases_key, describe_cases, scorers_differ
 from esoi.optimization.leaderboard.results_log import Row, Rows, is_partial
 
 
@@ -16,19 +16,33 @@ def history_of(rows: Rows, history: Optional[Dict[str, List[Row]]] = None) -> Di
 
 
 def newest_shared(mine: List[Row], theirs: List[Row]) -> Optional[Tuple[int, int]]:
-    """``(rival position, selected position)`` of the newest pair of rows scored on the same cases and sample, or None."""
-    newest_own = {cases_key(own): j for j, own in enumerate(mine)}   # the newest row of the selected arm on each set of cases (comparable rows share a key)
+    """``(rival position, selected position)`` of the newest pair of rows scored on the same cases and sample by the same scorer, or None."""
+    by_key: Dict[tuple, List[int]] = {}
+    for j, own in enumerate(mine):   # comparable rows share a key
+        by_key.setdefault(cases_key(own), []).append(j)
     for i in range(len(theirs) - 1, -1, -1):
-        j = newest_own.get(cases_key(theirs[i]))
-        if j is not None:
-            return (i, j)
+        for j in reversed(by_key.get(cases_key(theirs[i]), [])):
+            if not scorers_differ(mine[j], theirs[i]):
+                return (i, j)
     return None
+
+
+SCORED_APART = "another version of the scorer"
+
+
+def scored_apart(own: Optional[Row], rival: Row) -> str:
+    """Why a rival's latest result is not read beside the selected arm's latest one although the cases are the same: different scorers gave the two numbers. '' when none is known to."""
+    if own is None or cases_key(own) != cases_key(rival) or not scorers_differ(own, rival):
+        return ""
+    return f"the latest result of {rival['impl']} was given by {SCORED_APART} than the latest one of {own['impl']}, so the two numbers are not compared"
 
 
 def why_unmatched(selected: str, mine: List[Row], theirs: List[Row], recorded: List[Row]) -> str:
     """Why a rival shares no cases and sample with the selected arm: it has only named cases or slices, or the two ran on other cases."""
     if not theirs:
         return f"scored on {recorded[-1].get('sample')} only; not comparable: named cases only (no run of the whole set)"
+    if why := scored_apart(mine[-1], theirs[-1]):
+        return why
     return f"scored on {describe_cases(theirs[-1])}, {selected} on {describe_cases(mine[-1])}: no run of the two on the same cases and sample"
 
 

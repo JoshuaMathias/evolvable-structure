@@ -1,12 +1,12 @@
 {
  "files": {
   "esoi.toml": "package = \"pkg\"\npackage_dir = \"pkg\"\ncode_paths = [\"pkg\"]\npython_path = [\".\"]\nstructure_dir = \"esoi\"\nevaluation_dir = \"evaluation/components\"\n",
-  "pkg/__init__.py": "",
+  "pkg/__init__.py": "\"\"\"What the package offers.\"\"\"\nSCALE = 1\n\n\ndef unused():\n    return 0\n",
   "pkg/util.py": "def helper():\n    return 1\n",
   "pkg/alpha.py": "from pkg import util\n\n\ndef run():\n    return util.helper()\n",
   "pkg/beta.py": "def run():\n    return open('pkg/beta_prompt.txt').read()\n",
   "pkg/beta_prompt.txt": "say hello\n",
-  "pkg/gamma.py": "from pkg.util import helper\n\n\ndef run():\n    return helper()\n",
+  "pkg/gamma.py": "from pkg import SCALE\nfrom pkg.util import helper\n\n\ndef run():\n    return helper() * SCALE\n",
   "pkg/delta.py": "from pkg import delta_helper\n\n\ndef run():\n    return delta_helper.value()\n",
   "pkg/delta_helper.py": "def value():\n    return 4\n",
   "pkg/orphan_mod.py": "def run():\n    return 5\n",
@@ -160,6 +160,36 @@
     "write",
     "pkg/orphan_mod.py",
     "def run():\n    return 8\n"
+   ],
+   [
+    "commit"
+   ]
+  ],
+  "change-a-value-the-package-init-defines": [
+   [
+    "write",
+    "pkg/__init__.py",
+    "\"\"\"What the package offers.\"\"\"\nSCALE = 3\n\n\ndef unused():\n    return 0\n"
+   ],
+   [
+    "commit"
+   ]
+  ],
+  "change-what-no-arm-uses-in-the-package-init": [
+   [
+    "write",
+    "pkg/__init__.py",
+    "\"\"\"What the package offers.\"\"\"\nSCALE = 1\n\n\ndef unused():\n    return 9\n"
+   ],
+   [
+    "commit"
+   ]
+  ],
+  "hand-on-another-name-in-the-package-init": [
+   [
+    "write",
+    "pkg/__init__.py",
+    "\"\"\"What the package offers.\"\"\"\nfrom pkg.delta_helper import value\nSCALE = 1\n\n\ndef unused():\n    return 0\n"
    ],
    [
     "commit"

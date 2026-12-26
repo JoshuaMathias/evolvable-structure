@@ -12,20 +12,31 @@ from esoi.optimization.leaderboard.results_log import is_partial, per_case_rows
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures import builds_on
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.code_changed import code_changed_reason
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.code_provenance import external_code_paths, parse_code_shas
+from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.code_fingerprint import COLUMN, stored_tree, tree_now
+from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.git_changes import NOT_COMPARABLE, cannot_compare
 from esoi.structure.intent_registry.config import Config
 
 
 def external_reason(config: Config, row: Dict[str, str]) -> str:
     """Why the code a row measured in other repositories (``code_paths`` outside this one) no longer counts."""
     recorded = parse_code_shas(row.get("code_shas", ""))
-    for entry, repo, inside in external_code_paths(config):
+    here = external_code_paths(config)
+    for entry in recorded:
+        if entry in config.code_paths and entry not in {name for name, _, _ in here}:
+            return f"{NOT_COMPARABLE}: it also measured code in {entry}, which is not here, so check that repository out beside this one"
+    for entry, repo, inside in here:
         sha = recorded.get(entry)
         if not sha:
             return f"its latest row records no commit for the code path {entry} in another repository (re-run with --record)"
         if sha.endswith("-dirty"):
             return f"its latest row was recorded on uncommitted code in {entry}"
         done = subprocess.run(["git", "diff", "--name-only", sha, "--", inside], cwd=repo, capture_output=True, text=True)
-        if done.returncode == 0 and done.stdout.split():
+        if done.returncode:
+            held = stored_tree(row.get(COLUMN, ""), entry)
+            if held and held == tree_now(repo, inside):
+                continue
+            return f"for the code in {entry}, {cannot_compare(repo, sha)}"
+        if done.stdout.split():
             changed = done.stdout.split()
             return f"the measured code in {entry} changed since its commit {sha} ({changed[0]}{' and others' if len(changed) > 1 else ''})"
     return ""

@@ -18,7 +18,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 import esoi
-from shared_fixtures.measured_example import init
+from shared_fixtures.measured_example import init, under_git
 from esoi.optimization.keep_metric_record.interface import AFTER, BEFORE
 from esoi.optimization.keep_metric_record.interface import SpecSlice
 
@@ -140,6 +140,8 @@ def run_case(kind: str, args: Dict[str, Any], strategy: Any) -> Dict[str, Any]:
         root = Path(tmp) / "repo"
         init(root, "demo_pkg", say=lambda *_: None)
         edit_world(root, args.get("setup", {}))
+        if args.get("meter") == "recorded_row":   # only a row whose commit is known can be read as current
+            under_git(root)
         bare = Path(tmp) / "bare"
         bare.mkdir()
         folder = {"repo": str(root), "bare": str(bare), "none": None}[args.get("folder", "repo")]

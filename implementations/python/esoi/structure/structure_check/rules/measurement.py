@@ -14,6 +14,7 @@ from typing import Dict, List, Tuple
 
 from esoi.optimization.leaderboard import arm_selection, case_identity, declared_choice, results_log, rival_decisions, switching_policy
 from esoi.optimization.leaderboard import stage_standings
+from esoi.optimization.leaderboard.scorer_history import with_scorers
 from esoi.optimization.leaderboard.interface import selection_view, incomparable_rivals, stale_rivals
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import defect_reason, stale_reason, stale_reasons
 from esoi.optimization.when_metrics_are_run.interface import declares_simulated
@@ -178,12 +179,17 @@ def check_provenance(ctx: Context) -> List[str]:
 def check_selection(ctx: Context) -> List[str]:
     """S10: a selected implementation has a recorded row and no rival beats it on the metric."""
     bad: List[str] = []
-    config, results = ctx.config, ctx.results
+    config = ctx.config
     per_case = results_log.per_case_rows(config)
     chosen = switching_policy.policies(config, ctx.registry, per_case)
     for r in ctx.solutions:
         if ctx.harness_arms(r.get("metric_command", "")):
-            bad += rival_problems(ctx, r, per_case, chosen)
+            found = rival_problems(ctx, r, per_case, chosen)
+            if found:   # numbers of different scorers are never compared; git's history is asked only where a rival seems to win
+                comp = arm_selection.selected_arm(config, r, "", ctx.registry)[0]
+                with_scorers(config, {comp: ctx.history.get(comp, {})})
+                found = rival_problems(ctx, r, per_case, chosen)
+            bad += found
     return bad
 
 
@@ -202,6 +208,8 @@ def rival_problems(ctx: Context, r: Dict[str, str], per_case, chosen) -> List[st
     declared = declared_choice.declared_decision(config, ctx.registry, comp, ctx.history.get(comp, {}), sel, lambda row: stale_reason(config, comp, row, False))
     if declared is not None:   # the metric's stage declares what lead a challenger needs (lead=, tie-break=): that decision, not the plain comparison, says who beats the selected arm
         beaten = [declared.winner] if declared.winner != sel else []
+        if beaten and declared_choice.cannot_tell(config, comp, declared.compared.get(sel), declared.compared.get(declared.winner)):
+            return []   # nobody can tell here whether these numbers are of this code; S20 says so
         if beaten and not ctx.waived("S10", f"{r['solution_id']}:{declared.winner}"):
             return [f"S10 {r['solution_id']}: {declared.winner} beats the selected {sel} under the metric's cascade ({declared.why}); "
                     "adopt the winner or add a waiver naming the pending decision"]
@@ -209,7 +217,8 @@ def rival_problems(ctx: Context, r: Dict[str, str], per_case, chosen) -> List[st
     pick_history, pick_policy = selection_view(pooled, per_case, chosen.get(comp) or switching_policy.Policy())
     if sel not in pick_history:
         return []
-    better = [x["impl"] for x in rival_decisions.challengers({i: rs[-1] for i, rs in pick_history.items()}, sel, config.evaluation, pick_history, per_case, pick_policy)]
+    better = [x["impl"] for x in rival_decisions.challengers({i: rs[-1] for i, rs in pick_history.items()}, sel, config.evaluation, pick_history, per_case, pick_policy)
+              if not declared_choice.cannot_tell(config, comp, pick_history[sel][-1], x)]
     if better and not ctx.waived("S10", f"{r['solution_id']}:{','.join(sorted(better))}"):
         return [f"S10 {r['solution_id']}: {', '.join(better)} beat the selected {sel} in the results log; "
                 "adopt the winner or add a waiver naming the pending decision"]

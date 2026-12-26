@@ -14,12 +14,16 @@ alternatives, measured like any other (the ``staleness_precision`` component):
   the source (no execution), that belongs to no implementation of any solution and that no other implementation's closure imports
   (code shared by two or more arms is nobody's own code). Not in it, whatever the arm imports: test files
   and shared fixtures (``tests/``, ``test_*.py``, ``conftest.py``, everything else in the evaluation folder), the scorer and its
-  datasets, a package ``__init__``, and any file another implementation owns (another arm of the component, or another
-  solution's code: that solution's own recorded selection answers for it). A changed file that is not Python is judged by
+  datasets, and any file another implementation owns (another arm of the component, or another
+  solution's code: that solution's own recorded selection answers for it). Of a package's ``__init__`` only the functions, classes and values
+  count that the arm's code uses, and a name it only hands on leads to the module that defines it (``package_init``). A changed file that is not Python is judged by
   ``component_paths``, except that anything in the evaluation folder that is not the arm's file is not its code. When the arm
   is not Python, or the scan meets a dynamic import it cannot read, it falls back to ``component_paths`` plus the files the
   scan did find, still without tests, fixtures, scorers and datasets (a module that is loaded only by a computed name and that
   another component owns is not seen: see ``docs/how-to/choose-when-a-result-is-stale.md``).
+
+A result whose commit this clone doesn't hold (a shallow clone, a squash, a rebase) is judged by the fingerprint of the code in its row; without one it can't be
+compared, which counts as stale and is said (``code_fingerprint``).
 
 Under every rule a file that the arm's cases read when they ran counts too, wherever it is kept and whether or not a component lists it (``what_it_read``).
 
@@ -32,14 +36,15 @@ import ast
 import hashlib
 import subprocess
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, FrozenSet, List, Optional
 
 from esoi.structure.intent_registry import kept_facts
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.tables import once_per_snapshot
 from esoi.runtime.implementation_selection.declare import implementation, solution
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.stale_scope import judge, scope_for
-from esoi.optimization.when_metrics_are_run.know_what_a_result_measures import git_changes, ownership_index, what_it_read
+from esoi.optimization.when_metrics_are_run.know_what_a_result_measures import code_fingerprint, git_changes, ownership_index, package_init, what_it_read
+from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.source_digest import without_prose
 
 
 def measured_paths(config: Config) -> List[str]:
@@ -73,22 +78,19 @@ def changed_files_of(config: Config, sha: str, until: str) -> Optional[List[str]
 def code_without_prose(text: str) -> Optional[str]:
     """The Python source as its syntax tree with docstrings dropped (comments never reach the tree); ``None`` when it does not parse."""
     try:
-        tree = ast.parse(text)
+        return ast.dump(without_prose(ast.parse(text)))
     except (SyntaxError, ValueError):
         return None
-    for node in ast.walk(tree):
-        body = getattr(node, "body", None)
-        if isinstance(node, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)) and body \
-                and isinstance(body[0], ast.Expr) and isinstance(body[0].value, ast.Constant) and isinstance(body[0].value.value, str):
-            node.body = body[1:] or [ast.Pass()]
-    return ast.dump(tree)
 
 
-def code_changed(config: Config, path: str, base: str, until: str = "") -> bool:
+def code_changed(config: Config, path: str, base: str, until: str = "", names: FrozenSet[str] = frozenset()) -> bool:
     """Whether a changed file's code changed. A Python file that differs only in docstrings and comments did not change (staleness comes only from an
-    implementation's own code); a file that does not parse in either version, and any file that is not Python, is compared as text."""
+    implementation's own code); a file that does not parse in either version, and any file that is not Python, is compared as text. Of a package's
+    ``__init__`` only what the ``names`` used of it stand for is compared, when they are given."""
     if not path.endswith(".py"):
         return True
+    if names:
+        return package_init.names_changed(config, path, base, until, names)
     return once_per_snapshot(("code changed", str(config.root), path, base, until), lambda: code_differs(config, path, base, until))
 
 
@@ -139,8 +141,9 @@ def explain(config: Config, component: str, impl: str, sha: str, rule: Optional[
     out: Dict[str, List[str]] = {"counts": [], "ignored": [], "rule": [scope.rule, scope.note]}
     for path in [*changed, *(p for p in read if p not in changed)]:
         counts, why = judge(config, scope, path)
-        if counts and not code_changed(config, path, base, until):   # read the file's two versions only for a file that would count
-            counts, why = False, "only its docstrings or comments changed"
+        names = scope.names_of(path)
+        if counts and not code_changed(config, path, base, until, names):   # read the file's two versions only for a file that would count
+            counts, why = False, "what the arm uses of it did not change" if names else "only its docstrings or comments changed"
         if path in read and not counts:
             counts, why = True, what_it_read.WHY
         out["counts" if counts else "ignored"].append(f"{path}, {why}")
@@ -156,11 +159,11 @@ def dirty_counts(config: Config, component: str, impl: str) -> bool:
     if not paths:
         return False
     scope = scope_for(config, component, impl)
-    return any(judge(config, scope, path)[0] and code_changed(config, path, "HEAD") for path in paths)
+    return any(judge(config, scope, path)[0] and code_changed(config, path, "HEAD", names=scope.names_of(path)) for path in paths)
 
 
 def count_stale(config: Config, rule: str) -> Dict[str, str]:
-    """``{component/impl: reason}`` for every latest whole-run row that the rule calls stale because measured code changed (a row
+    """``{component/impl: reason}`` for every latest whole-run row that the rule calls stale because measured code changed or can't be compared (a row
     stale for another reason is left out); how a rule would judge the rows now, whatever the repository configured."""
     from esoi.optimization.leaderboard import results_log
     from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.stale_reasons import stale_reason
@@ -222,6 +225,7 @@ def explain_cli(config: Config, component: str, say=print, rule: str = "") -> in
     """``esoi stale --explain COMPONENT [--rule RULE]``: for each recorded arm of the component, the rule in force, the files changed
     since its row's commit that count and who owns them, and the ones that are ignored and who owns those."""
     from esoi.optimization.leaderboard import results_log
+    from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.shared_code import shared_note
     arms = results_log.latest_results(config.results_path, whole=True).get(component)
     if not arms:
         say(f"{component}: no recorded result, so nothing can be stale (a selected arm with no row is advice from esoi check)")
@@ -229,9 +233,15 @@ def explain_cli(config: Config, component: str, say=print, rule: str = "") -> in
     for impl, row in sorted(arms.items()):
         sha = row.get("git_sha", "")
         found = explain(config, component, impl, sha, rule or None) if sha else None
+        shared = shared_note(config, component, row) if not rule else ""
         if found is None:
-            say(f"{component}/{impl}: recorded at {sha or 'no commit'}, which is not known here, so no file can be compared")
+            why = code_fingerprint.judged_without_history(config, component, impl, sha, row.get(code_fingerprint.COLUMN, "")) if sha else "it names no commit, so no file can be compared"
+            say(f"{component}/{impl}: {why or f'recorded at {sha}, which is not known here; the stored fingerprint of the code shows that nothing it measures changed'}")
+            if shared and not why:
+                say(f"  Shared: {shared}")
             continue
         say(f"{component}/{impl}: recorded at {sha}; rule {found['rule'][0]}" + (f" ({found['rule'][1]})" if found["rule"][1] else ""))
         say_changes(found, say)
+        if shared:
+            say(f"  Shared: {shared}")
     return 0

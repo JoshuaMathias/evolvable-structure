@@ -87,3 +87,23 @@ def test_explaining_a_selection_finds_the_specification_folders_once(monkeypatch
     assert commands.run_select(SimpleNamespace(root="/nowhere", cache="", records={}), args) == 0
     assert held == [(True, True)]
     assert not intents.OPEN[0] and not tables.HOLDING_SNAPSHOT[0]
+
+
+def test_promotion_finds_the_folders_and_compares_each_commit_once_however_many_solutions_it_asks_about(monkeypatch):
+    from collections import Counter
+    from pathlib import Path
+
+    from esoi.optimization.promote_the_winner import promote
+    from esoi.optimization.when_metrics_are_run.know_what_a_result_measures import staleness
+    from esoi.structure.intent_registry import config as config_module
+    from esoi.structure.intent_registry import intents
+    from esoi.structure.intent_registry import registry as registry_module
+    config = config_module.load(Path(__file__).resolve().parents[3] / "esoi.toml")
+    loaded = registry_module.load(config)
+    searched, compared = [], Counter()
+    located, changed = intents.located, staleness.changed_files_of
+    monkeypatch.setattr(intents, "located", lambda c: searched.append(1) or located(c))
+    monkeypatch.setattr(staleness, "changed_files_of", lambda c, sha, until: compared.update([(sha, until)]) or changed(c, sha, until))
+    promote.propose(config, loaded, explain=True)
+    assert len(searched) <= 1, f"the folders were searched {len(searched)} times; each search reads the whole tree"
+    assert compared and max(compared.values()) == 1, f"a commit was compared with the code more than once: {compared.most_common(3)}"

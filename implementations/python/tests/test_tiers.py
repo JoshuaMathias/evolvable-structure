@@ -5,6 +5,7 @@ import pytest
 from esoi.optimization.leaderboard import archived, cascade_stages, metric_recursion, tier_one, tiers
 from esoi.optimization.leaderboard.second_reading import agreement
 from esoi.structure.intent_registry import registry, tables
+from shared_fixtures.measured_example import under_git
 
 LIST = ("idea [kind=idea | scale=default | min-pass-rate=0.6] > offline [sample=full | real=no | gate=all-pass] > "
         "one [sample=sample:1 | real=yes | gate=all-pass] > thirty [sample=sample:30 | real=yes | gate=all-pass] > whole [sample=full | real=yes]")
@@ -89,6 +90,7 @@ def set_results(cfg, rates):
         passed = int(int(r["cases"]) * rates.get(r["impl"], 0))
         r.update(passed=str(passed), dev=f"{passed}/{r['cases']}")
     tables.write_csv(cfg.results_path, header, rows)
+    under_git(cfg.root)
 
 
 def edit_implementation(cfg, arm, **cells):

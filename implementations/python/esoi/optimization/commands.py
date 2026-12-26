@@ -36,7 +36,7 @@ def run_stale(config, args: argparse.Namespace) -> int:
         with intents.session():
             counts = {rule: count_stale(config, rule) for rule in RULES}
         for rule, found in counts.items():
-            print(f"{rule}: {amount(len(found), 'row')} stale because measured code changed")
+            print(f"{rule}: {amount(len(found), 'row')} stale because measured code changed or can't be compared")
         return 0
     if args.explain:
         from esoi.structure.intent_registry import intents
@@ -51,13 +51,15 @@ def run_leaderboard(config, args: argparse.Namespace) -> int:
     from esoi.optimization.leaderboard.interface import board_report_board
     from esoi.structure.intent_registry import registry
     from esoi.structure.intent_registry import intents
-    with intents.session():
-        return board_report_board(config, registry.load(config), args.strict, stale=stale_reason, attested=note)
+    with intents.one_state(config):
+        return board_report_board(config, registry.load(config), args.strict, stale=stale_reason, attested=note, no_drop=args.no_drop)
 
 
 def run_cascade(config, args: argparse.Namespace) -> int:
     from esoi.optimization.leaderboard.interface import cascade_report_run_cli
-    return cascade_report_run_cli(config, args.solution, args.strict)
+    from esoi.structure.intent_registry import intents
+    with intents.one_state(config):
+        return cascade_report_run_cli(config, args.solution, args.strict)
 
 
 def run_next_unguarded(config, args: argparse.Namespace) -> int:
@@ -229,7 +231,7 @@ run | add_help=False | Run one implementation over a component's cases
 stale | | Which changed files a recorded result measures (what makes a row stale, and who owns each changed file)
     --explain | metavar=COMPONENT default= | The changed files that count for each arm of the component, and the ones that are ignored
     --rule | default= | Judge by this staleness rule instead of the configured one (repo_wide, component_paths, import_closure)
-    --count | action=store_true | Count the rows each rule calls stale now (measured code changed)
+    --count | action=store_true | Count the rows each rule calls stale now (measured code changed or can't be compared)
 attest | | Say what a program can't: with --result, how one try of an alternative went (a person's note, kept with the results); without it, that an arm's own code changed but not what its result measures (the result counts as current for that commit range)
     component | | With --result, the solution's id; else the component
     impl | nargs=? default= | The alternative, by its name or its words
@@ -249,7 +251,8 @@ attest | | Say what a program can't: with --result, how one try of an alternativ
     --through | default= | The last commit the attestation covers (default HEAD)
     --author,--by | default= | Who says so (default: git user.name and user.email)
 leaderboard | | Rank implementations
-    --strict | action=store_true | Exit 1 when a rival beats a selected implementation
+    --strict | action=store_true | Exit 1 when a rival beats a selected implementation, a verdict rests on a result of older code or one that can't be compared with the code here, or a selected implementation scores lower than its last result on the same cases by more than chance
+    --no-drop | action=store_true | As --strict, and also when a selected implementation scores lower than its last result on the same cases by what chance could explain (for a metric that gives the same score each time)
 cascade | | The stages of a costly metric, what each implementation reached, and what to run next
     solution | nargs=? default= |
     --strict | action=store_true | Exit 1 when the cascade chooses another implementation than `selected`

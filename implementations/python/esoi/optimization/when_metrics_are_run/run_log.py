@@ -67,9 +67,9 @@ def append(path: Path, entry: Dict[str, Any]) -> None:
 class RunLog:
     """One run's rows. ``key`` holds what is the same on every row: component, impl, cases_sha, git_sha, sample, recorded."""
 
-    def __init__(self, path: Path, key: Dict[str, Any], run_id: Optional[str] = None, version: str = "", digests: Optional[Dict[str, str]] = None):
+    def __init__(self, path: Path, key: Dict[str, Any], run_id: Optional[str] = None, version: str = "", digests: Optional[Dict[str, str]] = None, scorer: str = ""):
         self.path, self.key, self.run_id = Path(path), dict(key), run_id or new_run_id()
-        self.version, self.digests = version, digests or {}
+        self.version, self.digests, self.scorer = version, digests or {}, scorer
         self.ended = False
 
     def put(self, kind: str, **values: Any) -> None:
@@ -81,6 +81,8 @@ class RunLog:
     def case(self, row: Dict[str, Any], cost: float = 0.0, reused: bool = False, inputs: Optional[Dict[str, Any]] = None) -> None:
         row = {**row, **(inputs or {})}   # what the case read besides its input (``seen_inputs``), kept only in this log
         stamped = dict(row, version=self.version, case_sha=self.digests.get(str(row["id"]), "")) if self.version else row
+        if self.scorer:
+            stamped = dict(stamped, scorer=self.scorer)   # which version of the scorer gave this outcome
         self.put("case", case_id=row["id"], ok="1" if row.get("ok") else "0", calls=row.get("calls", 0),
                  tokens_in=row.get("tokens_in", 0), tokens_out=row.get("tokens_out", 0), cost_usd=round(cost, 6),
                  seconds=row.get("seconds", 0), row=json.dumps(stamped, default=str), status="reused" if reused else "")
@@ -147,7 +149,7 @@ def case_history(entries: List[Entry], component: str, impl: str, cases_sha: str
     for at, e in enumerate(entries, 1):
         if e["kind"] != "case" or e["component"] != component or e["impl"] != impl or e.get("status") == "reused" or e["case_id"] not in digests:
             continue
-        stored = stored_row(e)
+        stored = {"version": e["git_sha"], **stored_row(e)}
         if same_case(e, stored, cases_sha, digests):
             out.setdefault(e["case_id"], []).append(Outcome(e["ok"] == "1", str(stored.get("version") or e["git_sha"]) + ("" if holds(stored) else OTHER_INPUTS), at))
     return out
@@ -163,7 +165,7 @@ def latest_of_cases(entries: List[Entry], component: str, impl: str, cases_sha: 
 
 def reusable(path: Path, component: str, impl: str, cases_sha: str, git_sha: str,
              is_current: Optional[Callable[[str], bool]] = None, digests: Optional[Dict[str, str]] = None, holds: Callable[[Dict[str, Any]], bool] = lambda row: True) -> Dict[str, Dict[str, Any]]:
-    """{case id: scorer row, with ``cost`` added} of cases already run for this arm, these cases and this code: the same commit, or with
+    """{case id: scorer row, with ``cost``, ``run_id`` and what it read (``noted``) added} of cases already run for this arm, these cases and this code: the same commit, or with
     ``is_current`` any version it says is unchanged; the same case file, or with ``digests`` the same case as written. Nothing is reused for code of no known version (``git_sha`` blank) or with uncommitted
     changes (``-dirty``): it may differ from the run. A case that raised gave no answer, so it is run again."""
     if not git_sha or git_sha.endswith("-dirty"):
@@ -172,14 +174,17 @@ def reusable(path: Path, component: str, impl: str, cases_sha: str, git_sha: str
     entries = read(path)
     for cid, e in (latest_of_cases(entries, component, impl, cases_sha, digests) if digests else latest_by_case(entries, component, impl, cases_sha)).items():
         row = stored_row(e)
-        version = str(row.pop("version", "") or e["git_sha"])
-        row.pop("case_sha", None)
+        said = bool(row)
+        row["version"] = version = str(row.get("version") or e["git_sha"])
         fits = holds(row)
-        row.pop("inputs", None), row.pop("varies", None)
+        noted = {name: row[name] for name in ("inputs", "varies") if name in row}
+        for name in ("version", "case_sha", "inputs", "varies", "scorer"):
+            row.pop(name, None)
         if raised(row) or not fits:   # no answer to reuse: what stopped it may have passed
             continue
-        if not row or not (is_current(version) if is_current else e["git_sha"] == git_sha):
+        if not said or not (is_current(version) if is_current else e["git_sha"] == git_sha):
             continue
         row["cost"] = float(e.get("cost_usd") or 0)
+        row.update(run_id=e["run_id"], noted=noted)
         out[cid] = row
     return out

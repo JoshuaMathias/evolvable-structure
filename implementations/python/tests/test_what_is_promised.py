@@ -285,7 +285,7 @@ def test_a_result_that_no_longer_counts_is_the_reason_given(example):
     said = example("select", "--promote", code=None)
     assert "the measured code changed since its commit" in said and "no run of the two on the same cases" not in said
     assert "greet beats the selected plain" not in said
-    assert "no longer counts" in example("leaderboard")
+    assert "plain is selected, but the measured code changed since its commit" in example("leaderboard")
 
 
 def test_results_written_in_by_hand_are_not_sent_to_a_run(example):

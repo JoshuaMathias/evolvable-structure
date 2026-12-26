@@ -33,6 +33,14 @@ class Seen:
         self.read: Set[str] = set()
         self.written: Set[str] = set()
         self.varies = ""
+        self.inside: List["Seen"] = []   # what was noted apart while this one was watched too (``watching``)
+
+    def take(self, other: "Seen") -> None:
+        self.read |= other.read
+        self.written |= other.written
+        self.varies = self.varies or other.varies
+        for one in other.inside:
+            self.take(one)
 
 
 WATCHED: List[Seen] = []    # the case that runs now, if any: Python keeps an audit hook for good, so the one hook looks here
@@ -62,6 +70,8 @@ def watching() -> Iterator[Seen]:
         sys.addaudithook(heard)
         HOOKED.append(True)
     seen = Seen()
+    if WATCHED:
+        WATCHED[-1].inside.append(seen)
     WATCHED.append(seen)
     try:
         yield seen

@@ -2,6 +2,7 @@
 is kept between runs (``kept_facts``). Only the files changed since the last commit are compared each time."""
 from __future__ import annotations
 
+import re
 import subprocess
 from contextlib import suppress
 from pathlib import Path
@@ -10,6 +11,8 @@ from typing import Dict, List, NamedTuple, Optional, Sequence, Tuple
 from esoi.structure.intent_registry import kept_facts
 from esoi.structure.intent_registry.tables import HOLDING_SNAPSHOT, once_per_snapshot
 
+FULL_HISTORY = "a CI checkout with fetch-depth: 0, or `git fetch --unshallow`"   # how to get what a shallow clone lacks: every message about it says this
+NOT_COMPARABLE = "it can't be compared with the code as it is now"                # how every message begins about a result nobody can judge here
 ABSENT = "000000"
 UNMERGED = "unmerged"
 JUDGED_BY_GIT = ("160000", UNMERGED)   # modes of a path (a submodule, a conflict) whose comparison is left to one plain ``git diff``
@@ -106,6 +109,19 @@ def content_id(root: Path, path: str) -> str:
     top = subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=root, capture_output=True, text=True).stdout.strip()
     done = subprocess.run(["git", "hash-object", "--", path], cwd=top or root, capture_output=True, text=True)
     return done.stdout.strip() if done.returncode == 0 else ""
+
+
+def is_shallow(root: Path) -> bool:
+    return once_per_snapshot(("shallow clone", str(root)), lambda: subprocess.run(["git", "rev-parse", "--is-shallow-repository"], cwd=root, capture_output=True, text=True).stdout.strip() == "true")
+
+
+def cannot_compare(root: Path, commit: str) -> str:
+    """Why nobody can tell here whether the code changed since a commit this clone doesn't hold, and what to do about it."""
+    if not re.fullmatch(r"[0-9a-f]{4,64}", commit):
+        return f"{NOT_COMPARABLE}: {commit!r} is not the name of a commit, so run it again"
+    if is_shallow(root):
+        return f"{NOT_COMPARABLE}: its commit {commit} is not in this shallow clone, so get the full history ({FULL_HISTORY})"
+    return f"{NOT_COMPARABLE}: its commit {commit} is not known here (a squash or a rebase replaces commits), so fetch the branch that has it, or run it again"
 
 
 def changed_since(root: Path, commit: str, paths: Sequence[str]) -> Optional[List[str]]:

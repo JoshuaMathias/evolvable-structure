@@ -16,8 +16,9 @@ from esoi.optimization.measurement_harness.run_arguments import Target, narrow_c
 from esoi.optimization.measurement_harness.run_errors import NothingDue, RunError
 from esoi.optimization.measurement_harness.seen_inputs import Inputs
 from esoi.optimization.when_metrics_are_run.interface import paid_reason, run_log, tier_plan
-from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import VersionCheck, code_provenance
+from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import VersionCheck, code_provenance, scorer_at, scorer_now
 from esoi.runtime.implementation_selection import variants
+from esoi.structure.intent_registry import intents
 
 Case = Dict[str, Any]
 SPEND_STOP = "the default for a run that may spend: a failure is fixed before more is spent (`--keep-going \"reason\"` surveys every case)"
@@ -36,6 +37,7 @@ class Choice:
     tier: str = ""
     notes: List[str] = field(default_factory=list)
     inputs: Any = None   # what the arm's cases read besides their input (``seen_inputs.Inputs``)
+    scorers: Any = None  # which kept outcomes the scorer of today gave (``Scorers``)
 
     @property
     def to_run(self) -> Any:
@@ -64,6 +66,29 @@ class Request:
         return self.guards and self.plannable and not whole and (not args.only or "*" in args.only)
 
 
+class Scorers:
+    """Whether a kept outcome was given by the scorer as it is now."""
+
+    def __init__(self, target: Target):
+        self.target = target
+        with intents.one_state(target.config):
+            self.now = scorer_now(target.config, target.component)
+        self.then: Dict[str, str] = {}   # version -> the scorer's fingerprint at its commit
+
+    def same(self, kept: Dict[str, Any]) -> bool:
+        """An outcome from before the scorer was noted is asked of the history; when that can't tell either, of a commit this clone lacks, it is not the same. Where no git is, the version is a digest of the
+        scorer too."""
+        if not self.now or kept.get("scorer"):
+            return (kept.get("scorer") or self.now) == self.now
+        version = str(kept.get("version") or "").split(";")[0].split("#")[0]
+        if version.startswith("unversioned:") or not version:
+            return True
+        if version not in self.then:
+            with intents.one_state(self.target.config):
+                self.then[version] = scorer_at(self.target.config, self.target.component, version)
+        return self.then[version] == self.now
+
+
 def may_spend(target: Target, args: argparse.Namespace) -> bool:
     """Whether the run may spend money: it was given a call budget, or the arm is known to call a model."""
     latest = results_log.latest_results(target.config.results_path).get(target.component, {}).get(target.impl)
@@ -77,7 +102,8 @@ def choose(request: Request) -> Choice:
     version = VersionCheck(target.config, target.component, target.impl, code_provenance.current_sha(target.config, target.component, target.impl), run_id)
     digests = {str(c["id"]): tier_plan.case_digest(c) for c in request.cases}
     inputs = Inputs(target.config, arm_targets(target.config, target.component, target.impl))
-    history = run_log.case_history(run_log.read(target.config.root / target.config.runs_log), target.component, target.impl, target.cases_sha, digests, inputs.still_holds)
+    scorers = Scorers(target)
+    history = run_log.case_history(run_log.read(target.config.root / target.config.runs_log), target.component, target.impl, target.cases_sha, digests, lambda kept: inputs.still_holds(kept) and scorers.same(kept))
     spends = may_spend(target, args)
 
     def planned(cases: List[Case]) -> tier_plan.TierPlan:
@@ -87,16 +113,16 @@ def choose(request: Request) -> Choice:
         name, cases, sample, plan = tier_in_work(request, spends, planned)
         if plan.next_due():
             request.say(sentence(f"{name}: {plan.describe()}. It runs in that order and stops at the first failure, to be fixed"))
-            return Choice(cases, sample, plan, version, run_id, spends, queued=True, tier=name, inputs=inputs)
+            return Choice(cases, sample, plan, version, run_id, spends, queued=True, tier=name, inputs=inputs, scorers=scorers)
         if plan.all_due():
             raise NothingDue(f"{sentence(name)}: {plan.describe()}. The passes on earlier versions are rechecked once the code is committed, since a result on "
                              "uncommitted code cannot be told apart from the next edit")
         request.say(sentence(f"{name}: every case is settled on this version, so nothing is run again; `--record` writes the result from these runs"))
-        return Choice(plan.ordered(), sample, plan, version, run_id, spends, tier=name, inputs=inputs)
+        return Choice(plan.ordered(), sample, plan, version, run_id, spends, tier=name, inputs=inputs, scorers=scorers)
     cases = narrow_cases(args, target.component, request.cases)
     plan = planned(cases)
     notes = whole_run_notes(args, plan, spends) if request.guards else []
-    return Choice(plan.ordered() if request.guards else cases, sample_label(args, cases, len(request.cases)), plan, version, run_id, spends, notes=notes, inputs=inputs)
+    return Choice(plan.ordered() if request.guards else cases, sample_label(args, cases, len(request.cases)), plan, version, run_id, spends, notes=notes, inputs=inputs, scorers=scorers)
 
 
 def tier_in_work(request: Request, spends: bool, planned: Callable[[List[Case]], tier_plan.TierPlan]) -> Tuple[str, List[Case], str, tier_plan.TierPlan]:

@@ -8,7 +8,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable, Dict, FrozenSet, List, Optional, Tuple
 
-from esoi.optimization.leaderboard import arm_kinds, case_identity, gate_cases, lead_requirement, ranking, stats
+from esoi.optimization.leaderboard import arm_kinds, case_identity, gate_cases, lead_requirement, ranking, stats, rival_pairing
 from esoi.optimization.leaderboard.parent_confirmation.interface import Reading, peer_floor
 from esoi.optimization.leaderboard import results_log
 from esoi.optimization.leaderboard.results_log import Row
@@ -191,7 +191,8 @@ def with_case_runs(config, component: str, row: Row, cases: Optional[FrozenSet[s
     runs: Dict[str, List[Dict[str, str]]] = {}
     for e in entries:
         if e["kind"] == "case" and e["recorded"] == "yes" and e["run_id"] in done and e["component"] == component \
-                and all((e.get(k) or "").strip() == (row.get(k) or "").strip() for k in same) and (cases is None or e["case_id"] in cases):
+                and all((e.get(k) or "").strip() == (row.get(k) or "").strip() for k in same) and (cases is None or e["case_id"] in cases) \
+                and (not row.get("scorer_fingerprint") or run_log.stored_row(e).get("scorer", "") == row["scorer_fingerprint"]):
             runs.setdefault(e["run_id"], []).append(e)
     fresh = [found for found in runs.values() if any(e.get("status") != "reused" for e in found)]
     listed = [e for found in fresh for e in found]
@@ -215,7 +216,7 @@ def keep_case_runs(config, component: str, standing: Dict[str, "Standing"], per_
 
 def pooled_history(history: Dict[str, List[Row]], stale: Callable[[Row], str], config=None) -> Dict[str, List[Row]]:
     """A results history (``{impl: rows, oldest first}``) with each arm's repeated runs on the same cases and sample read as one result: the
-    rows that still count (``stale`` says why a row does not) and share a ``cases_key`` and a commit (``same_version``) become one ``pooled_row``
+    rows that still count (``stale`` says why a row does not) and share a ``cases_key``, a commit and a scorer (``same_version``) become one ``pooled_row``
     placed where the newest of them stood; a row that no longer counts stays as it is, so an old run of other code never joins a pool.
     Named cases and slices are not pooled. With ``config`` a pool also carries the outcomes of each case (``with_case_runs``), which the paired test reads."""
     out: Dict[str, List[Row]] = {}
@@ -224,7 +225,7 @@ def pooled_history(history: Dict[str, List[Row]], stale: Callable[[Row], str], c
         for position, row in enumerate(rows):
             sha = (row.get("git_sha") or "").strip()
             if sha and not sha.endswith("-dirty") and not results_log.is_partial(row) and not stale(row):
-                groups.setdefault((case_identity.cases_key(row), sha), []).append(position)
+                groups.setdefault((case_identity.cases_key(row), sha, row.get("scorer_fingerprint") or ""), []).append(position)
         merged = {members[-1]: pooled_row([rows[i] for i in members]) for members in groups.values() if len(members) > 1}
         if config is not None:
             merged = {i: with_case_runs(config, row.get("component", ""), row) for i, row in merged.items()}
@@ -458,7 +459,7 @@ def decide(stages: List[Stage], standing: Dict[str, Standing], eval_dir: Optiona
     reference = case_identity.largest_run(at_latest)
     at_latest, reused = comparable_rows(counting, at_latest, latest, reference)
     notes += reused
-    notes += [f"{impl} was scored at {stages[latest].name} on other cases or a different sample than {reference['impl']}, "
+    notes += [f"{impl} was scored at {stages[latest].name} {f'by {rival_pairing.SCORED_APART}' if case_identity.scorers_differ(r, reference) else 'on other cases or a different sample'} than {reference['impl']}, "
               "so it is not compared" for impl, r in sorted(at_latest.items()) if not case_identity.comparable(r, reference)]
     selectable_latest = {impl: row for impl, row in at_latest.items() if impl in selectable} or at_latest   # a baseline never decides, even alone
     comparable_selectable = case_identity.comparable_with(selectable_latest, reference)

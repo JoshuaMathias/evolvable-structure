@@ -23,17 +23,45 @@ Set `staleness_rule` in `esoi.toml` to one of:
 |---|---|---|
 | `repo_wide` | any file of `code_paths` or the evaluation folder changed | you want the safest and simplest rule, or the repository has no ownership map |
 | `component_paths` | a file the arm's solution and implementation own in `components.csv` changed, or a file no component owns, or the component's evaluation folder or a shared fixture | the arms are not Python, or you can declare every shared dependency in the ownership map |
-| `import_closure` | the arm's own code changed: its implementation module (the wrapper in `impls/` and the file its specification names) or helper code it imports (transitively, found by reading the source) that belongs to no implementation and that no other implementation imports. A helper imported by two or more arms stales none of them. Never a test or shared fixture, the scorer or datasets, a package `__init__`, or another implementation's file, even if imported. For a changed file that is not Python, the `component_paths` test says so | the arms are Python modules inside the repository |
+| `import_closure` | the arm's own code changed: its implementation module (the wrapper in `impls/` and the file its specification names) or helper code it imports (transitively, found by reading the source) that belongs to no implementation and that no other implementation imports. A helper imported by two or more arms stales none of them. In a package's `__init__.py`, what the arm uses of it counts: the functions, classes and values it reaches there, not the names that file only hands on. Never a test or shared fixture, the scorer or datasets (see [When the scorer changed](#when-the-scorer-changed)), or another implementation's file, even if imported. For a changed file that is not Python, the `component_paths` test says so | the arms are Python modules inside the repository |
 
 With no `staleness_rule`, the library uses the arm the repository's specifications select for the solution `know-what-a-result-measures`
 if it has that solution, else the library default, `import_closure`, which is the arm the staleness precision metric selected.
-Each rule falls back per arm to a safer one, so a result is never silently fresh: `import_closure` becomes `component_paths` for an arm
+Each rule falls back per arm to a safer one: `import_closure` becomes `component_paths` for an arm
 that is not Python or that imports a module by a computed name (the files the scan did find still count, beside the component's own),
 and either becomes `repo_wide` for a component with no entry in the ownership map.
 
-One limit to know: a module that an arm loads only by a name computed at run time, and that another component owns, is not seen by
+Two limits to know. Under `import_closure`, a change in a helper that two or more arms import makes none of them stale, on purpose: it is nobody's own code, and
+one shared edit would otherwise ask for every measurement again. The same holds for one name of a package's `__init__.py` that several arms use.
+The comparison between them may still stand, but the numbers may have moved, so `esoi run --stale --plan`, `esoi stale --explain` and `esoi leaderboard` name the file and the command that measures again
+(`esoi run <component> --impl <arm> --fresh --record`); nothing fails on it. `esoi run --stale --all` measures these again where the last run cost nothing and took at most a minute. And a module that an arm loads only by a name computed at run time, and that another component owns, is not seen by
 either narrow rule. An arm that does this (a plugin loader, an implementation chosen from the specifications) is best served by
 `staleness_rule = "repo_wide"` until the loader's targets are listed in the component that owns the arm.
+
+## When git's history isn't there
+
+Whether code changed is asked of git, which needs the commit a result was recorded at. A shallow clone doesn't have it, and a squash or a rebase can replace it. A result stores a
+fingerprint of its code (`code_fingerprint` in the results log), so where the commit is unknown the fingerprint decides: the same code is current, other code is stale.
+
+A result recorded before fingerprints were stored has none. It is then reported as "can't be compared with the code as it is now", never as unchanged: `esoi run --stale` treats it like a stale
+one, and `esoi leaderboard --strict` fails when a verdict rests on it. What to do:
+
+- In a shallow clone, get the whole history: `fetch-depth: 0` in a CI checkout, or `git fetch --unshallow`.
+- After a squash or a rebase, fetch the branch that has the commit, or run the implementation again (`esoi run <component> --impl <arm> --record`). The new result stores its
+  fingerprint, so the next squash doesn't matter.
+
+## When the scorer changed
+
+A changed scorer doesn't make the measured code stale: the implementation answers as before. But a number of the old scorer can't stand beside one of the new. So each result stores a fingerprint of
+its scorer (`scorer_fingerprint`): `score.py`, the modules of the evaluation folder it imports, and what these use of the project's other modules, without comments and layout. Then:
+
+- **Results of different scorers are not compared.** `esoi leaderboard` and `esoi select` use the newest pair that one scorer gave, and the leaderboard names what to score again. `--strict` fails on it.
+- **`esoi run <component> --impl <arm> --record` scores the kept answers again**, without running the implementation. Answers are kept on the machine that ran, in `.esoi_cache`, for 30 days,
+  when they are plain data. Where they are missing, the implementation is run again, and the output says why.
+- **What may cost money waits for you.** When the scorer calls a model, or the implementation may and its answers are not kept, nothing runs until you add `--rescore`.
+- **A result that doesn't store its scorer** is judged by git's history. What that shows is mentioned and never fails `--strict`.
+
+A file that matches the metric's `rescore_ignores` is left out of the fingerprint.
 
 ## Let a metric say which changes need no rescoring
 
@@ -58,7 +86,9 @@ the globs of a metric whose command runs the component is not counted; every oth
 
 ## What a stale row does
 
-Nothing, until it is worth acting on. `esoi run --stale` reports it as measured code changed and re-runs only a selected arm that was
+`esoi leaderboard` says it beside the verdict, for the selected implementation and for a rival the verdict rests on, and `--strict` fails on both.
+
+Otherwise nothing, until it is worth acting on. `esoi run --stale` reports it as measured code changed and re-runs only a selected arm that was
 never measured, a selected arm whose declared expiration has passed, the selected arms a pending decision or release depends on
 (`--for-decision`), or arms you name (`--include component/impl`). `--all` re-runs every stale arm. `esoi check` never fails on a staleness fact
 (a changed case file, "recorded on other cases"; changed measured code; a row recorded on uncommitted code; circumstances changed since

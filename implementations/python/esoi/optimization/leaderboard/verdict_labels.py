@@ -10,6 +10,7 @@ from esoi.structure.intent_registry.registry import Registry
 from esoi.optimization.leaderboard import declared_choice
 from esoi.optimization.leaderboard.arm_selection import selected_arm
 from esoi.optimization.leaderboard.results_log import Row, Rows, all_results, as_whole, latest_by_impl, per_case_rows
+from esoi.optimization.leaderboard.scorer_history import with_scorers
 from esoi.optimization.leaderboard.rival_decisions import best_guess, decisions
 from esoi.optimization.leaderboard.rival_pairing import rival_pairs
 from esoi.optimization.leaderboard.switching_policy import Policy, policy_for
@@ -67,16 +68,34 @@ def solution_verdicts(config: Config, solutions: List[Row], results: Optional[Di
     """{solution_id: {"verdict", "detail", "component", "selected_by"}} for every solution, judged on the
     first harness arm of its ``metric_command`` (the primary metric; later arms are listed on the board)."""
     if results is None:
-        history = all_results(config.results_path)
+        history = with_scorers(config, all_results(config.results_path))
         results = latest_by_impl(history)
     per_case = per_case_rows(config) if per_case is None else per_case
     with intents.session(), tables.snapshot():      # each verdict asks much the same of the specifications, which are only read here
         return {row["solution_id"]: solution_verdict(config, row, results, history, registry, per_case) for row in solutions}
 
 
+def held_back(config: Config, component: str, label: str, detail: str, selected: str, rivals: List[Row], own: Optional[Row]) -> Tuple[str, str]:
+    """The label and detail, or, where a rival leads on a result whose code can't be compared with the code here, that nothing is recommended and why."""
+    if label != "LOSS" or not (why := declared_choice.cannot_tell(config, component, own, *rivals)):
+        return label, detail
+    return "UNMEASURED", f"{', '.join(r['impl'] for r in rivals)} scored higher than {selected}, but that decides nothing: {why}"
+
+
 def cascade_label(declared, selected: str) -> str:
     """The label of the selected implementation by the cascade's answer (``declared_choice.declared_decision``)."""
     return "LOSS" if declared.winner != selected else ("TIE" if declared.contenders else "WIN")
+
+
+def declared_rows(declared, selected: str) -> Tuple[List[Row], Optional[Row]]:
+    """``(the leading rival's result, the selected implementation's)`` that the cascade's answer rests on."""
+    return [declared.compared.get(declared.winner) or {"impl": declared.winner}], declared.compared.get(selected)
+
+
+def plain_rows(*asked) -> Tuple[List[Row], Optional[Row]]:
+    """The same for the plain comparison, from the arguments of ``verdict``."""
+    ahead = [d for d in decisions(*asked) if d.outcome == "rival" and d.switch]
+    return [d.other for d in ahead], ahead[0].own if ahead else None
 
 
 def solution_verdict(config: Config, row: Row, results: Dict[str, Rows], history: Optional[Dict[str, Dict[str, List[Row]]]],
@@ -88,7 +107,10 @@ def solution_verdict(config: Config, row: Row, results: Dict[str, Rows], history
     declared = declared_choice.declared_decision(config, registry, comp, (history or {}).get(comp, {}), impl) if registry and impl in results.get(comp, {}) else None
     if declared is not None:   # the metric's stage declares what lead a challenger needs: its decision is the verdict, as in S10 and `esoi select`
         label = cascade_label(declared, impl)
-        return dict(verdict=label, detail=(f"beaten by {declared.winner}: " if label == "LOSS" else "") + declared.why, component=comp, selected_by=row.get("selected_by", ""))
-    label, detail = verdict(results.get(comp, {}), impl, config.evaluation, (history or {}).get(comp), per_case,
-                            policy_for(config, row["solution_id"], comp, per_case))
+        label, detail = held_back(config, comp, label, (f"beaten by {declared.winner}: " if label == "LOSS" else "") + declared.why, impl, *declared_rows(declared, impl))
+        return dict(verdict=label, detail=detail, component=comp, selected_by=row.get("selected_by", ""))
+    asked = (results.get(comp, {}), impl, config.evaluation, (history or {}).get(comp), per_case, policy_for(config, row["solution_id"], comp, per_case))
+    label, detail = verdict(*asked)
+    if label == "LOSS":
+        label, detail = held_back(config, comp, label, detail, impl, *plain_rows(*asked))
     return dict(verdict=label, detail=detail, component=comp, selected_by=row.get("selected_by", ""))

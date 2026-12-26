@@ -14,6 +14,7 @@ from esoi.optimization.measurement_harness import interface as harness_interface
 from esoi.runtime.consumer_check import follow
 from esoi.structure.intent_registry import tables
 from esoi.structure.intent_registry import config as config_module
+from shared_fixtures.measured_example import under_git
 
 SOLUTION = "greet-a-person"
 POLITE = 'def build(meter):\n    def run(kind, args):\n        return {"text": "Hello, " + args["name"] + "!"}\n    return run\n'
@@ -39,6 +40,7 @@ def child(repo, selected="live", reasons="greeting-pass-rate", scores=None, extr
     for arm, passed in (scores or {}).items():
         kept.append(dict(template, impl=arm, passed=str(passed), dev=f"{passed}/2"))
     tables.write_csv(repo / "evaluation/components/results.csv", header, kept)
+    under_git(repo)
     return config_module.load(repo)
 
 

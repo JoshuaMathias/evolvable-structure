@@ -50,6 +50,8 @@ def slice_of(root: Path) -> SpecSlice:
 # -- the meters --------------------------------------------------------------------------------
 
 def test_the_recorded_row_meter_reads_the_latest_row_while_it_is_current(greet_repo):
+    assert RecordedRowMeter().measure(slice_of(greet_repo)) is None   # its commit isn't known, so nobody can say that it is current
+    scaffold.under_git(greet_repo)
     assert RecordedRowMeter().measure(slice_of(greet_repo)) == 1.0   # 2 of 2 cases passed
 
 
@@ -155,8 +157,9 @@ def test_the_first_meter_with_a_number_wins_and_unknown_names_are_left_out():
 
 
 def test_after_the_work_the_arm_reads_what_a_current_looking_row_cannot_see(greet_repo):
-    """A change the row's staleness check does not see (here a non-git folder, in the repository a prose file the
+    """A change the row's staleness check does not see (here in a file that two implementations share, in the repository also a prose file the
     configuration leaves out of the measured code) leaves the row looking current: only a run of the arm sees it."""
+    scaffold.under_git(greet_repo)
     (greet_repo / "demo_pkg" / "greet.py").write_text(
         (greet_repo / "demo_pkg" / "greet.py").read_text(encoding="utf-8").replace('f"Hello, {name}!"', 'f"Hi {name}"'),
         encoding="utf-8")

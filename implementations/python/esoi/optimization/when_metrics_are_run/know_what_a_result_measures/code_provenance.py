@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures import ownership_index, staleness
+from esoi.structure.intent_registry import intents
 from esoi.structure.intent_registry.config import Config
 
 
@@ -83,7 +84,8 @@ def current_sha(config: Config, component: str = "", impl: str = "") -> str:
     if not sha:
         return "unversioned:" + unversioned_digest(config)   # no git here: the measured code is identified by a digest of its files
     if component and impl and ownership_index.rule_for(config) != "repo_wide":
-        return sha + ("-dirty" if staleness.dirty_counts(config, component, impl) else "")
+        with intents.one_state(config):   # what each file says is read once and kept
+            return sha + ("-dirty" if staleness.dirty_counts(config, component, impl) else "")
     if git(config, "status", "--porcelain", "--", *own_code_paths(config),
            config.evaluation_dir, f":(exclude){config.results}", f":(exclude){config.per_case}", f":(exclude){config.runs_log}"):
         sha += "-dirty"

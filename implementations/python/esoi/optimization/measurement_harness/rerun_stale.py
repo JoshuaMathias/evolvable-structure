@@ -6,9 +6,10 @@ from dataclasses import dataclass
 from typing import Callable, Dict, List, Optional, Tuple
 
 from esoi.terminal_text import amount
-from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import stale_reasons
+from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import other_scorer, shared_note, stale_reasons
 from esoi.optimization.measurement_harness.case_loading import sample_args
 from esoi.optimization.measurement_harness.component_folder import prepare_path
+from esoi.optimization.measurement_harness.kept_answers import NotRescored, scorer_spends
 from esoi.optimization.measurement_harness.run_component import run_component
 from esoi.optimization.measurement_harness.run_errors import PendingNetwork, RunError, TierNotReached
 from esoi.optimization.when_metrics_are_run.interface import paid_reason, run_guards
@@ -75,10 +76,10 @@ def not_rerun_reason(arm: StaleArm, for_decision: bool, named: bool, run_all: bo
 
 
 def why_stale(arm: StaleArm, full: bool) -> str:
-    """Why an arm's recorded result no longer counts (empty when it is current): a changed file or case, a different sample than the
+    """Why an arm's recorded result no longer counts (empty when it is current): a changed file, case or scorer, a different sample than the
     selected arm's, a sample when ``--full`` asks for the whole set, or an expiration that has passed."""
     config, comp, row = arm.config, arm.comp, arm.row
-    return (stale_reasons.stale_reason(config, comp, row) or other_sample(arm)
+    return (stale_reasons.stale_reason(config, comp, row) or (other_scorer(config, comp, row) if row else "") or other_sample(arm)
             or (full_reason(config, comp, row) if full else "")
             or (stale_reasons.expired_reason(config, comp, row) if arm.is_selected else ""))   # an expiration the metric or project declares and that has passed
 
@@ -99,6 +100,27 @@ def other_sample(arm: StaleArm) -> str:
     return f"it was scored on a different sample ({' '.join(wanted) or 'full set'}) than the selected arm ({' '.join(flags) or 'full set'}), so it is not comparable"
 
 
+QUICK = 60.0   # seconds: a measurement that took no longer is repeated by ``--all`` when only shared code changed
+
+
+def quick_and_free(arm: StaleArm) -> bool:
+    """Whether measuring an arm again costs nothing and is over soon, by its last run and by what its scorer uses."""
+    config, comp, row = arm.config, arm.comp, arm.row or {}
+    try:
+        quick = float(row.get("seconds") or "inf") <= QUICK
+    except ValueError:
+        return False
+    return quick and not paid_reason(config, comp, arm.impl, arm.row) and not scorer_spends(importlib.import_module(f"{comp}.score"), False)
+
+
+def measure_shared(arm: StaleArm, note: str, named: bool, run_all: bool, policy: RerunPolicy, say: Callable[[str], None]) -> str:
+    """An arm whose result is current although code that it shares changed: said, and measured again only when a person named it, or with ``--all`` when that is quick and free."""
+    if not note or not (named or (run_all and quick_and_free(arm))):
+        say(f"{arm.comp}/{arm.impl}: current" + (f"; {note}" if note else ""))
+        return "current"
+    return run_arm(arm, note, policy, say, asked=named, shared=True)
+
+
 def rerun_one(arm: StaleArm, why: str, named: bool, policy: RerunPolicy, say: Callable[[str], None]) -> str:
     """Run (or plan) one stale arm worth running. Returns ``paid`` or ``capped`` when it was skipped, ``failed`` when it could not
     start, else ``ran``."""
@@ -111,31 +133,34 @@ def rerun_one(arm: StaleArm, why: str, named: bool, policy: RerunPolicy, say: Ca
     if capped:
         say(f"{comp}/{impl}: stale, {why}; SKIPPED, not worth running: {capped}")
         return "capped"
-    return run_arm(arm, why, policy, say)
+    return run_arm(arm, why, policy, say, asked=named or policy.include_paid)
 
 
-def run_arm(arm: StaleArm, why: str, policy: RerunPolicy, say: Callable[[str], None]) -> str:
-    """Report and run (or plan) one stale arm that passed the guards: ``planned``, ``offline``, ``failed`` or ``ran``."""
+def run_arm(arm: StaleArm, why: str, policy: RerunPolicy, say: Callable[[str], None], asked: bool = False, shared: bool = False) -> str:
+    """Report and run (or plan) one stale arm that passed the guards (``asked``: a person asked for it by name or with the paid ones, so scoring again may cost money; ``shared``: only shared code changed, so no kept outcome is used): ``planned``, ``offline``, ``failed`` or ``ran``."""
     config, comp, impl, flags, record, plan = arm.config, arm.comp, arm.impl, arm.flags, policy.record, policy.plan
-    say(f"{comp}/{impl}: stale, {why}")
+    say(f"{comp}/{impl}: {why}" if shared else f"{comp}/{impl}: stale, {why}")
     if plan:
         say(f"{comp}/{impl}: would run" + (f" ({' '.join(flags)})" if flags else ""))
         return "planned"
     score = importlib.import_module(f"{comp}.score")
     try:
-        summary, _ = run_component(comp, score.score_case, ["--impl", impl] + flags + (["--record"] if record else ["--keep-going"]), config,
+        summary, _ = run_component(comp, score.score_case, ["--impl", impl] + flags + (["--record"] if record else ["--keep-going"]) + ["--rescore"] * asked + ["--fresh"] * shared, config,
                       lambda text: None, guards=False)
     except PendingNetwork as exc:   # offline: informs, records nothing, is not a failure
         say(f"{comp}/{impl}: {exc}")
         return "offline"
-        if run_guards.run_log.is_outage(summary):
-            say(f"{comp}/{impl}: ERROR, {summary['stopped']}: this looks like an outage, so it is no result; run it again")
-            return "failed"
+    except NotRescored as exc:   # a scorer that may call a model: a person asks for it
+        say(f"{comp}/{impl}: not run, {exc}")
+        return "paid"
     except TierNotReached as exc:   # an earlier tier is measured first: informs, is not a failure
         say(f"{comp}/{impl}: not run, {exc}")
         return "capped"
     except RunError as exc:   # an arm that cannot start (an unknown variant key, a bad circumstance) fails once, loudly
         say(f"{comp}/{impl}: ERROR, {exc}")
+        return "failed"
+    if run_guards.run_log.is_outage(summary):
+        say(f"{comp}/{impl}: ERROR, {summary['stopped']}: this looks like an outage, so it is no result; run it again")
         return "failed"
     say(f"{comp}/{impl}: run" + (f" ({' '.join(flags)})" if flags else "") + (" and recorded" if record else ""))
     return "ran"
@@ -167,7 +192,7 @@ def rerun_stale(config: Config, say: Callable[[str], None] = print, record: bool
     By default a stale row is re-run when it has never been measured (a selected arm), when its metric's expiration has passed
     (never unless a metric or the project declares one), or when a pending decision or release depends on it (``for_decision``, the
     selected arm only) or a person names it (``include``). A rival, and any row nothing depends on, is listed as not re-run.
-    ``run_all`` is the old behaviour: re-run every stale arm. Each plan line says which file changed and which component owns it,
+    ``run_all`` is the old behaviour: re-run every stale arm, and measure again, where that is quick and free, a current one whose shared code changed. Each plan line says which file changed and which component owns it,
     and why the row is or is not re-run.
 
     Each run uses the sample of the selected arm's newest whole-run row (an ``only:`` or ``slice:`` row is never the row
@@ -179,6 +204,7 @@ def rerun_stale(config: Config, say: Callable[[str], None] = print, record: bool
     arm in flight and the next ``--stale`` starts at it, skipping what is already current. ``plan`` lists each arm with its
     decision (current, would run, not re-run, skipped as paid or capped) and runs nothing."""
     from esoi.optimization.leaderboard import arm_selection, results_log
+    from esoi.structure.intent_registry import intents
     from esoi.structure.intent_registry.registry import load
     prepare_path(config)
     latest = results_log.latest_results(config.results_path, whole=True)   # staleness is judged on the newest whole run, not an only: row
@@ -188,17 +214,25 @@ def rerun_stale(config: Config, say: Callable[[str], None] = print, record: bool
     left: List[str] = []
     failed = 0
     target: Dict[str, List[str]] = {}   # component -> run flags of its selected arm's sample
-    for comp, impl in stale_arms(config):
-        row = latest.get(comp, {}).get(impl)
-        if comp not in target:   # stale_arms lists the selected arm of a component first
-            target[comp] = [] if full else sample_args(config, comp, row)
-        flags = target[comp]
-        arm = StaleArm(config, comp, impl, row, (comp, impl) in selected_arms, flags)
-        why = why_stale(arm, full)
-        if not why:
-            say(f"{comp}/{impl}: current")
-            continue
+    judged: List[Tuple[StaleArm, str, str]] = []
+    with intents.one_state(config):      # nothing runs yet, so what many reasons rest on is worked out once
+        for comp, impl in stale_arms(config):
+            row = latest.get(comp, {}).get(impl)
+            if comp not in target:   # stale_arms lists the selected arm of a component first
+                target[comp] = [] if full else sample_args(config, comp, row)
+            arm = StaleArm(config, comp, impl, row, (comp, impl) in selected_arms, target[comp])
+            why = why_stale(arm, full)
+            judged.append((arm, why, "" if why else shared_note(config, comp, row)))
+    ran = False
+    for arm, why, shared in judged:
+        comp, impl = arm.comp, arm.impl
+        why = why_stale(arm, full) if ran else why   # a run may have changed what this result builds on
         named = f"{comp}/{impl}" in (include or ())   # a person named this arm: that is the decision the guard asks for
+        if not why:
+            outcome = measure_shared(arm, shared, named, run_all, RerunPolicy(record, include_paid, plan), say)
+            skipped += [f"{comp}/{impl}"] * (outcome == "paid")
+            failed, ran = failed + (outcome == "failed"), ran or outcome == "ran"
+            continue
         waiting = not_rerun_reason(arm, for_decision, named, run_all)
         if waiting:
             say(f"{comp}/{impl}: {waiting_label(why)}; not re-run: {waiting}")
@@ -207,5 +241,6 @@ def rerun_stale(config: Config, say: Callable[[str], None] = print, record: bool
         outcome = rerun_one(arm, why, named, RerunPolicy(record, include_paid, plan), say)
         skipped += [f"{comp}/{impl}"] * (outcome == "paid")
         failed += outcome == "failed"
+        ran = ran or outcome == "ran"
     say_left_over(left, skipped, say)
     return 1 if failed else 0

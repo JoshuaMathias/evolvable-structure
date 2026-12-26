@@ -4,6 +4,7 @@ import datetime
 from esoi.optimization.leaderboard import cascade_report, cascade_stages, stage_standings
 from esoi.structure.structure_check import check
 from esoi.structure.intent_registry import tables
+from shared_fixtures.measured_example import under_git
 
 TODAY = datetime.date(2026, 10, 29)
 LIST = ("offline [sample=full | real=no | gate=all-pass] > staged [sample=sample | real=yes | gate=competitive | "
@@ -266,6 +267,7 @@ def test_s33_follows_the_cascade_and_a_waiver_names_the_pending_decision(cfg):
 
 def test_the_cascade_command_reports_stages_results_and_the_next_run(cfg, capsys):
     set_cascade(cfg, "whole [sample=full | real=no]")
+    under_git(cfg.root)
     assert cascade_report.run_cli(cfg, "greet-a-person", strict=False) == 0
     out = capsys.readouterr().out
     assert "greeting-pass-rate: whole" in out and "Chosen by the cascade (" in out and "Next for" in out

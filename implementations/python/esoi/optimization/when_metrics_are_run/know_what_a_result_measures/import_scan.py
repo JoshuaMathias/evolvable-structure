@@ -5,7 +5,7 @@ import ast
 import re
 from collections import defaultdict
 from pathlib import Path
-from typing import Dict, Iterable, List, Mapping, Optional, Set, Tuple
+from typing import Dict, Iterable, List, Mapping, NamedTuple, Optional, Set, Tuple
 
 from esoi.structure.intent_registry import kept_facts
 from esoi.structure.intent_registry.config import Config
@@ -217,15 +217,29 @@ def reaching(moved: Set[str], edges: Mapping[str, Iterable[str]], unclear: Set[s
     return found
 
 
+class Reach(NamedTuple):
+    """What the start files reach: the files they import, whether the scan saw every import, the names used of each package's ``__init__`` that defines them."""
+    files: Set[str]
+    complete: bool
+    names: Dict[str, Set[str]]
+
+
 def closure_of(config: Config, starts: List[Path], skip=None) -> Tuple[Set[str], bool]:
-    """``(files, complete)``: the repository files the start files import, transitively, from their source, and whether the scan was
+    """``(files, complete)`` of ``reach_of``."""
+    return reach_of(config, starts, skip)[:2]
+
+
+def reach_of(config: Config, starts: List[Path], skip=None) -> Reach:
+    """The repository files the start files import, transitively, from their source, and whether the scan was
     complete. It is not when a file cannot be read, is not Python, or imports a module by a computed name; the files found so far
     are still returned, for the rule that falls back."""
     roots = search_roots(config)
     root = config.root.resolve()
+    names_of_packages: Dict[str, Set[str]] = {}
     seen: Dict[Path, None] = {}
     queue = [p.resolve() for p in starts]
     complete = True
+    from esoi.optimization.when_metrics_are_run.know_what_a_result_measures import package_init   # it reads imports with the functions above
     while queue:
         here = queue.pop()
         if here in seen or not is_file(here):
@@ -236,5 +250,9 @@ def closure_of(config: Config, starts: List[Path], skip=None) -> Tuple[Set[str],
             continue
         names, whole = found
         complete = complete and whole
-        queue += [p for p in reachable(here, roots, names) if wanted_file(root, p, seen, skip)]
-    return repo_paths(root, seen), complete
+        used, modules = package_init.followed(here, roots)
+        for start, taken in used.items():
+            if (inside := relative_in(root, start)) is not None:
+                names_of_packages.setdefault(inside, set()).update(taken)
+        queue += [p for p in [*reachable(here, roots, names), *modules] if wanted_file(root, p, seen, skip)]
+    return Reach(repo_paths(root, seen), complete, names_of_packages)

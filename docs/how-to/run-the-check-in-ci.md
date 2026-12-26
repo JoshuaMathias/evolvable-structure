@@ -62,4 +62,7 @@ esoi affects --tests --since origin/main | xargs -r python -m pytest -q    # the
 
 - It runs your tests, then `esoi check` (a structure problem fails the job; advisory findings are printed and exit 0), then `esoi hygiene`.
 - It runs no metric. A metric runs on a decision ([when metrics are run](../explanation/when-metrics-are-run.md)), and a stale result only informs.
-- `fetch-depth: 0` gives `esoi hygiene --history` the full history it needs.
+- `fetch-depth: 0` gives `esoi hygiene --history` the full history it needs. Without it, a recorded result whose commit is missing can only be compared by the fingerprint it stores; an older result
+  without one is reported as not comparable, and `esoi leaderboard --strict` fails on it.
+- `esoi leaderboard --strict` also shows when the selected implementation scores lower than before on the same cases, and fails when chance doesn't explain the drop (a two-sided exact test, 5%). For a metric that gives the same number
+  every time, add `--no-drop`: then any drop fails. A metric that a model judges moves by itself, so leave `--no-drop` out there.

@@ -148,7 +148,9 @@ def code_reason(fconf: Config, target: str, arm: str, git_sha: str, cases_sha: s
         return "the foundation's code has no known commit"
     if git_sha.endswith("-dirty"):
         return "it was measured on uncommitted foundation code"
-    return code_changed_reason(fconf, target, {"impl": arm, "git_sha": git_sha})
+    from esoi.optimization.leaderboard import results_log
+    mine = next((r for r in reversed(results_log.held_results(fconf.results_path).get(target, {}).get(arm, [])) if r.get("git_sha") == git_sha), {})   # the foundation's own row holds the fingerprint of its code
+    return code_changed_reason(fconf, target, {"impl": arm, "git_sha": git_sha, "code_fingerprint": mine.get("code_fingerprint", "")})
 
 
 def stale_reason(config: Config, component: str, row: Dict[str, str]) -> str:

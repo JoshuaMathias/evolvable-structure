@@ -35,12 +35,13 @@ from esoi.terminal_text import failure
 from esoi.structure.intent_registry import artifacts
 from esoi.optimization.leaderboard import arm_selection, case_identity, gate_cases, noted_by_hand, noted_standing, ranking, results_log, rival_decisions, structure_tie, switching_policy, cascade_stages
 from esoi.optimization.leaderboard import tiers
+from esoi.optimization.leaderboard.scorer_history import with_scorers
 from esoi.optimization.promote_the_winner import changed_cases
 from esoi.optimization.leaderboard.interface import held_out_parts, rival_pairing, stage_standings
 from esoi.structure.intent_registry import intents
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.specify_from_code.declarations import intent_folder
-from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import stale_reason
+from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import NOT_COMPARABLE, stale_reason
 from esoi.structure.intent_registry.registry import Registry
 from esoi.runtime.implementation_selection.select import load_table
 from esoi.structure.intent_registry.rowedit import edit_row
@@ -378,8 +379,12 @@ def judge_choice(subject: Subject, choice: Choice) -> Proposal:
         old = "; ".join(f"{impl}: {why}" for impl, row in recorded.items() if (why := subject.stale_reason(row)))
         if old:
             return Proposal(sid, "held", current, "", f"{current} stays: a result does not count any more ({old}), so the two can't be compared. {measure_again(subject, winner)}")
+        if len(recorded) == 2 and (apart := rival_pairing.scored_apart(recorded[current], recorded[winner])):
+            return Proposal(sid, "held", current, "", f"{current} stays: {apart}. {measure_again(subject, winner)}")
         proposal.reason = "no run of the two on the same cases and sample"
         return proposal
+    if reason := written_reason_to_stay(subject.registry, sid, winner):
+        return Proposal(sid, "held", current, "", f"{current} stays, for the reason written in waivers.csv: {reason} Remove that waiver once it no longer holds, and {winner} is promoted")
     own, rival = choice.pair
     chosen_on = chosen_on_text(own, rival, current, winner, fraction)
     own, rival = held_out_parts.whole_row(own), held_out_parts.whole_row(rival)
@@ -397,6 +402,12 @@ def judge_choice(subject: Subject, choice: Choice) -> Proposal:
     proposal.selected_by = (cascade_evidence if choice.via_cascade else evidence)(own, rival, current, winner, today, reason)
     proposal.offer = choice.offer
     return left_by_changed_cases(subject, finish_switch(proposal, solution, selected), rival)
+
+
+def written_reason_to_stay(registry: Registry, solution_id: str, winner: str) -> str:
+    """Why the waivers excuse that the winner isn't selected (rule S10 for this winner, S33 for the solution), blank when none does: what somebody wrote down is not switched over."""
+    excused = {("S10", f"{solution_id}:{winner}"), ("S33", solution_id)}
+    return next((reason for w in registry.waivers if (w.get("rule", ""), w.get("path", "")) in excused and (reason := " ".join(w.get("reason", "").split()))), "")
 
 
 def left_by_changed_cases(subject: Subject, proposal: Proposal, rival: Row) -> Proposal:
@@ -477,7 +488,8 @@ def held_back(subject: Subject, policy: switching_policy.Policy) -> Optional[Pro
     if (choice := pick_winner(seen, policy)) is not None:
         rows = choice.pair or tuple(rs[-1] for impl, rs in subject.arms.items() if impl in (subject.current, choice.winner))
         why = "; ".join(f"{row.get('impl', '')}: {text}" for row in rows if (text := subject.stale_reason(row))) or "the results of the code as it was last committed don't show it"
-        return Proposal(sid, "held", subject.current, choice.winner, f"a result does not count yet ({why}). {measure_again(subject, choice.winner)}")
+        ahead = "" if NOT_COMPARABLE in why else choice.winner   # nobody can tell whether the numbers are of this code, so none is said to be preferred
+        return Proposal(sid, "held", subject.current, ahead, f"a result does not count yet ({why}). {measure_again(subject, choice.winner)}")
     asks_less = dataclasses.replace(policy, alpha=switching_policy.ALPHA, min_cases=0, require_significance=False)
     if (choice := pick_winner(seen, asks_less)) is not None:
         rows = {impl: rs[-1] for impl, rs in subject.arms.items() if rs}
@@ -492,9 +504,15 @@ def propose(config: Config, registry: Registry, today: Optional[str] = None,
             stale: Callable = stale_reason, explain: bool = False, component: str = "", solution: str = "") -> List[Proposal]:
     """A proposal for each evaluated solution a rival clearly beats, in specification order; only ``solution``, or those measured by ``component``, when given. With ``explain`` also what is ahead and
     held back (status ``held``), with why. Every command that speaks of a promotion asks here, so none announces what another refuses."""
+    with intents.one_state(config):   # it only reads, and every solution asks much the same of the specifications and of git
+        return proposals_of(config, registry, today, stale, explain, component, solution)
+
+
+def proposals_of(config: Config, registry: Registry, today: Optional[str], stale: Callable, explain: bool, component: str, solution: str) -> List[Proposal]:
+    """``propose``, on the project as it is when it is asked."""
     asked, asked_solution = component, solution
     today = today or datetime.date.today().isoformat()
-    history = results_log.all_results(config.results_path)
+    history = with_scorers(config, results_log.all_results(config.results_path))
     per_case = results_log.per_case_rows(config)
     chosen = switching_policy.policies(config, registry, per_case)
     out: List[Proposal] = []
@@ -620,7 +638,7 @@ def show_and_apply(config: Config, registry: Registry, p: Proposal, dry_run: boo
 def nothing_to_promote(config: Config, registry: Registry, solution_id: str) -> str:
     """Why there is no proposal, as it is: nothing chosen, nothing noted or measured, or no rival that is ahead."""
     rows = [r for r in registry.every_solution() if solution_id in ("", r.get("solution_id"))]
-    results = results_log.all_results(config.results_path)
+    results = with_scorers(config, results_log.all_results(config.results_path))
     ways = [(r.get("implementation_id") or "").split(":", 1)[-1] for r in registry.implementations if r.get("solution_id") == solution_id and not is_archived(r)]
     noted = f"Note how a try went: `esoi attest {solution_id or 'SOLUTION'} {ways[0] if ways else 'WAY'} --result pass --reason \"WHAT HAPPENED\"`" + (", or record a run: `esoi run COMPONENT --impl NAME --record`" if config.has_code else "")
     own = {solution_id.replace("-", "_"), noted_by_hand.component_of(solution_id),

@@ -243,7 +243,7 @@ def test_a_repository_without_circumstances_gets_no_slice_rows_but_does_get_per_
     per_case = list(csv.DictReader((repo / cfg.per_case).open()))   # the outcomes the leaderboard's paired test reads
     assert per_case and {r["circumstances_sha"] for r in per_case} == {""} and {r["circumstances"] for r in per_case} == {""}
     rows = list(csv.DictReader(cfg.results_path.open()))
-    assert set(rows[0]) <= set(record_result.RESULT_COLUMNS)   # no column of the circumstances feature
+    assert set(rows[0]) <= {*record_result.RESULT_COLUMNS, "code_fingerprint", "scorer_fingerprint"}   # no column of the circumstances feature
     assert len(rows) == len(old.splitlines()) + 1 and not any(r["sample"] for r in rows)   # one row per run, no slice rows
     assert stale_reasons.circumstances_stale(cfg, "greet_a_person", rows[-1]) == ""
     assert not [line for line in check.check(cfg) if "circumstance" in line or "per_case" in line]   # esoi check says nothing of it
