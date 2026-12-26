@@ -1,7 +1,7 @@
 """A default finder for Find an applicable solution: lexical, from the project's own specifications. It ranks the solutions of the index by how many of the words of the job appear
 in each one's name, purpose and approach (name and purpose count double), and returns the best first with a likelihood from 0 to 1. It is a word-overlap finder and nothing more: it
-cannot tell that two different words mean the same thing, and the hub of hubs' finding is better. ``esoi find`` uses it only when no finder is adopted (``adopt(function)`` or
-``ESOI_FINDER=module:function`` keeps working and wins); the library's other callers still raise ``FinderNotAdopted`` with none adopted, so a missing finder stays visible there. The specification slice also reads its likelihood (``best_likelihoods``) as the evidence
+cannot tell that two different words mean the same thing, and the hub of hubs' finding is better. It is used by callers that ask ``find_applicable.or_shipped``, such as ``esoi find`` and
+``esoi consider``, and only when no finder is adopted (``adopt(function)`` or ``ESOI_FINDER=module:function`` wins); the others raise ``FinderNotAdopted``. The specification slice also reads its likelihood (``best_likelihoods``) as the evidence
 that a request concerns the solution the adopted finder put first, because this one is not relative to the best candidate."""
 from __future__ import annotations
 

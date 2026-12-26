@@ -133,10 +133,11 @@ def judge(gold: Sequence[str], returned: Sequence[Mapping[str, Any]]) -> Dict[st
 
 def score_case(fn, case: Mapping[str, Any]) -> Dict[str, Any]:
     """One case scored: ``fn(text) -> [{solution_id, role}, ...]`` is the arm; the row carries recall, precision and the misses."""
-    found = judge(case["expect"]["gold"], fn(case["args"]["text"]))
+    returned = fn(case["args"]["text"])
+    found = judge(case["expect"]["gold"], returned)
     note = f"recall {found['recall']} precision {found['precision']} F2 {found['score']}" + (f"; missed {', '.join(found['missed'])}" if found["missed"] else "")
     return dict(ok=found["ok"], got=case.get("kind", ""), note=note, recall=found["recall"], precision=found["precision"],
-                score=found["score"], missed=found["missed"])
+                score=found["score"], missed=found["missed"], finder=next((r["finder"] for r in returned if r.get("finder")), ""))
 
 
 def aggregate(rows: Iterable[Mapping[str, Any]]) -> Dict[str, Any]:
@@ -144,18 +145,22 @@ def aggregate(rows: Iterable[Mapping[str, Any]]) -> Dict[str, Any]:
     rows = [r for r in rows if "recall" in r]
     n = max(len(rows), 1)
     return {"recall": round(sum(r["recall"] for r in rows) / n, 4), "precision": round(sum(r["precision"] for r in rows) / n, 4),
-            "f2": round(sum(r.get("score", 0.0) for r in rows) / n, 4), "missed_cases": sum(bool(r["missed"]) for r in rows)}
+            "f2": round(sum(r.get("score", 0.0) for r in rows) / n, 4), "missed_cases": sum(bool(r["missed"]) for r in rows),
+            **({"finder": ", ".join(used)} if (used := sorted({r["finder"] for r in rows if r.get("finder")})) else {})}
 
 
 def runner(root: Path, arm: str, limit: int = 5, rank=None):
     """``fn(text)`` for one arm over the live specifications of the repository at ``root``, parents included: what ``esoi consider`` returns.
-    ``rank(index, text, limit)`` replaces the named arm (a model arm built with ``relevance.model_arm``)."""
+    ``rank(index, text, limit)`` replaces the named arm (a model arm built with ``relevance.model_arm``; ``arm`` then names the one it takes its candidates from, or is empty). What is found says which
+    finder found it."""
     from esoi.structure.intent_registry import config as config_module
+    from esoi.understanding.find_applicable_solution import find_applicable
     from esoi.understanding.solution_consideration import fan_out, solution_prompt
     from esoi.understanding.spec_search import spec_index
     config = config_module.load(Path(root))
     network = solution_prompt.load(config, stale=False)
     index = spec_index.build(config)
-    if rank is None:
-        return lambda text: fan_out.classify(network, index, text, limit, arm)
-    return lambda text: fan_out.with_parents(network, rank(index, text, limit))
+    use = find_applicable.or_shipped() if arm or rank is None else None
+    by = {"finder": f"{use.__module__}:{use.__qualname__}"} if use else {}
+    rank = rank or (lambda index, text, limit: fan_out.relevance_ranked(index, text, limit, arm))
+    return lambda text: [{**found, **by} for found in fan_out.with_parents(network, rank(index, text, limit))]

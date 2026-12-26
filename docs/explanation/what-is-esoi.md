@@ -83,4 +83,6 @@ What it adds by itself is structure: what you decided, why, and what else could 
 
 - **The people and judges in them are AI of one family**, so they share blind spots. No person outside the author's own projects has been measured.
 - **What decides is whether ESOI fails with people who try it**, and not whether they would adopt it: we don't expect everyone to want it. Three people have to pass, then 8 of 10, 24 of 30 and 90 of 100, and after a miss everything found is fixed before new people are asked. [The rule and how a round is run](../../implementations/python/evaluation/components/would_they_use_it/how_to_run_a_round.md).
+- **Most numbers that ESOI prints were recalculated by somebody new**, who found faults that are mended. Not yet checked independently, and said so where they are printed: a stage that a person judges or that asks for other results
+  (`by=human`, `requires`), scores and comparisons over several repositories, and how far people's ratings agree with an AI's.
 - **In code**, the cost is known: a call through a solution takes a few millionths of a second longer, and a program that does real work is about 1% slower.

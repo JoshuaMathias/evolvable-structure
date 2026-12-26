@@ -143,8 +143,10 @@ each case is next, and stops at the first failure so that it is fixed. The same 
   A case whose own wording changed starts a new history; the other cases of its file keep theirs.
 - **Uncommitted code** has no name a later run could recognise. Its results guide the order, but where a run may spend money the last recheck
   waits for the commit.
-- **Recording costs little.** `--record` reuses each case settled on this version and writes the result. The row names every case that
-  also failed on that version, so an unsteady case is not hidden behind a whole number.
+- **A recorded result counts the first answer of each case** on this version, passed or failed. Trying a failure again shows progress and never
+  changes the number, or a way that varies would look better than it is. So `--record` runs only the cases without an answer, such as those an
+  interrupted run left open, and says when nothing is new. An error counts as no answer unless a recorded run ended with it, since it may be an outage;
+  so a way that sometimes fails with an error can be tried again there.
 - **Named cases** (`--only A,B`) are run as asked, once each, in the same order, stopping at a failure. A pattern (`--only 'CHAT-*'`)
   names a set and is worked like a tier; a stage can name its cases the same way (`sample=only:CHAT-*`). `--failed` runs the cases that failed last.
   A failure that waits for someone's decision is left out by naming the others.
@@ -170,8 +172,8 @@ is not held to this: a free whole run costs only its time, so a baseline that fa
 A comparison between implementations rests on numbers obtained the same way for each. A tier worked to the end was improved on its own
 cases, so its number says that the tier is passed, not how the implementation does on cases it has not seen; held-out cases and later tiers say that.
 
-A later stage that covers cases an earlier stage ran for the same version reuses their rows (the run says so, and `details` records how
-many). Pass `--fresh` to run them again anyway, with `--force "reason"` where the run may spend.
+A later stage takes over the first answers an earlier stage got on the same version (the run says so, and `details` records how
+many). `--fresh --record` makes another independent run of every case, and says first what that is likely to cost; where it may spend it needs `--force "reason"`.
 
 Improving comes before measuring, both for agility and to avoid the waste of reruns: improvements that are known and not blocked are
 finished before a metric is run.

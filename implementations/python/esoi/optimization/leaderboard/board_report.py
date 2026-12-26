@@ -115,7 +115,7 @@ def say_comparisons(report: Report, comp: Component) -> None:
         if own is not seen.get(sel) or rival is not seen.get(rival["impl"]):
             report.say(f"  = compared on {describe_cases(own)}: {sel} {result_words(own)} ({own.get('date', '')}) "
                        f"against {rival['impl']} {result_words(rival)} ({rival.get('date', '')})"
-                       + (f"; {why}" if (why := scored_apart(rows.get(sel), rows.get(rival["impl"], rival))) else ""))
+                       + (f"; {why}, so earlier ones by one scorer are compared" if (why := scored_apart(rows.get(sel), rows.get(rival["impl"], rival))) else ""))
         if differ := where_they_differ(comp.per_case, own, rival, report.config.per_case):
             report.say(f"  Where they differ: {differ}")
 

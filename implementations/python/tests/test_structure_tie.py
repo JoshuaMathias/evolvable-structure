@@ -130,3 +130,12 @@ def test_a_tie_between_names_no_specification_has_says_so_instead_of_passing_in_
     waits = decide(cfg, monkeypatch, standing_of({"measured_one": 18, "measured_two": 18}), "measured_two")
     assert waits.winner == "measured_two" and len(waits.unnamed) == 2
     assert "add `esoi run greet_a_person --impl measured_one` to the artifacts" in structure_tie.what_to_rate(waits)
+
+
+def test_a_stage_that_a_person_judges_says_that_its_numbers_are_not_checked_independently_yet(cfg):
+    from esoi.optimization.leaderboard.provenance import UNCHECKED
+    from esoi.optimization.leaderboard import cascade_stages
+    rows = {impl: [dict(component="c", impl=impl, passed=passed, cases="10", cases_sha="s", git_sha="g", date="2026-12-01", sample="")] for impl, passed in (("a", "9"), ("b", "2"))}
+    said = lambda by: (lambda d: "; ".join(d.notes) + d.why)(stage_standings.decision_for(      # noqa: E731
+        cfg, "c", cascade_stages.parse(f"seen [sample=full{by}]")[0], rows, lambda row: "", incumbent="a")[1])
+    assert "seen decides" in said(" | by=human") and UNCHECKED in said(" | by=human") and UNCHECKED not in said("")

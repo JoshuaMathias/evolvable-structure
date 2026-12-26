@@ -14,15 +14,13 @@ a ``start`` and cases with no ``end``, which also means stopped.
 A case row also keeps, in ``row``, the digest of the case as written (``case_sha``) and the version it ran on (``version``), so the history of a case
 outlives a change to the other cases of its file and to the implementation. Rows written before that are matched by ``cases_sha`` and ``git_sha``.
 
-Four readers use it, all with no model call:
+Three readers use it, all with no model call:
 
   * ``case_history``: every outcome of each case in order, which decides what a tier runs next (``tier_plan``);
 
   * ``failed_cases``: the cases whose latest outcome for the arm (on these cases) is a failure, for ``esoi run --failed``;
-  * ``unsolved_failures``: those failures that stand in the way of a whole run: the case's latest outcome failed and was not part of
-    a recorded whole run (a baseline that fails by design and was recorded by a run that finished is a finished measurement, not an iteration in progress);
-  * ``reusable``: the latest outcome of each case for the same arm, cases and code version, so a later cascade stage does not
-    rerun a case the earlier stage already ran (a changed implementation has another version, so nothing is reused then).
+  * ``reusable``: the outcome each case already has for the same arm, cases and code version, so a later cascade stage does not rerun a case the earlier stage already ran (a changed
+    implementation has another version, so nothing is reused then). For a recorded run it is the first one: a later try of a failure is a way to see progress and never counts.
 """
 from __future__ import annotations
 
@@ -111,14 +109,6 @@ def failed_cases(path: Path, component: str, impl: str, cases_sha: str) -> List[
     return [cid for cid, e in latest_by_case(read(path), component, impl, cases_sha).items() if e["ok"] != "1"]
 
 
-def unsolved_failures(path: Path, component: str, impl: str, cases_sha: str) -> List[str]:
-    """The failed cases that were not part of a recorded whole run (see the module docstring)."""
-    entries = read(path)
-    done = {e["run_id"] for e in entries if e["kind"] == "end" and e["status"] == "done"}
-    return [cid for cid, e in latest_by_case(entries, component, impl, cases_sha).items()
-            if e["ok"] != "1" and not (e["recorded"] == "yes" and not e["sample"] and e["run_id"] in done)]
-
-
 def raised(row: Dict[str, Any]) -> str:
     """The error a case stopped on (``TimeoutError: db down``), or an empty string when the implementation answered, rightly or wrongly."""
     note = str(row.get("note") or "")
@@ -162,33 +152,37 @@ def case_history(entries: List[Entry], component: str, impl: str, cases_sha: str
 OTHER_INPUTS = "#other-inputs"   # the end of a version whose case read something that changed since, or that can change without a sign: no version of today equals it
 
 
-def latest_of_cases(entries: List[Entry], component: str, impl: str, cases_sha: str, digests: Dict[str, str]) -> Dict[str, Entry]:
-    """``latest_by_case`` for each case as it is written now, whatever else changed in its file."""
-    return {cid: entries[found[-1].at - 1] for cid, found in case_history(entries, component, impl, cases_sha, digests).items()}
+FRESH = "fresh"   # how the ``status`` of a run's ``start`` begins when ``--fresh`` asked for it
 
 
-def reusable(path: Path, component: str, impl: str, cases_sha: str, git_sha: str,
-             is_current: Optional[Callable[[str], bool]] = None, digests: Optional[Dict[str, str]] = None, holds: Callable[[Dict[str, Any]], bool] = lambda row: True) -> Dict[str, Dict[str, Any]]:
-    """{case id: scorer row, with ``cost``, ``run_id`` and what it read (``noted``) added} of cases already run for this arm, these cases and this code: the same commit, or with
-    ``is_current`` any version it says is unchanged; the same case file, or with ``digests`` the same case as written. Nothing is reused for code of no known version (``git_sha`` blank) or with uncommitted
-    changes (``-dirty``): it may differ from the run. A case that raised gave no answer, so it is run again."""
+def measured_runs(entries: List[Entry]) -> set:
+    """The recorded runs that ended and in which something answered. An error in one of these is that case's outcome; in any other run it may have been an outage."""
+    done = {e["run_id"] for e in entries if e["kind"] == "end" and e["status"] == "done" and e["recorded"] == "yes"}
+    return {e["run_id"] for e in entries if e["kind"] == "case" and e["run_id"] in done and not raised(stored_row(e))}
+
+
+def reusable(path: Path, component: str, impl: str, cases_sha: str, git_sha: str, is_current: Callable[[str], bool], digests: Dict[str, str],
+             holds: Callable[[Dict[str, Any]], bool] = lambda row: True, first: bool = False) -> Dict[str, Dict[str, Any]]:
+    """{case id: scorer row, with ``cost``, ``run_id`` and what it read (``noted``) added} of cases already run for this arm, the case as written (``digests``) and a version that ``is_current``: the latest
+    outcome, or with ``first`` the first one since the last recorded ``--fresh`` run began. Nothing is reused for code of no known version (``git_sha`` blank) or with uncommitted changes (``-dirty``): it may
+    differ from the run. A case that raised gave no answer, so it is run again, unless a counted run ended with it."""
     if not git_sha or git_sha.endswith("-dirty"):
         return {}
-    out: Dict[str, Dict[str, Any]] = {}
     entries = read(path)
-    for cid, e in (latest_of_cases(entries, component, impl, cases_sha, digests) if digests else latest_by_case(entries, component, impl, cases_sha)).items():
-        row = stored_row(e)
-        said = bool(row)
-        row["version"] = version = str(row.get("version") or e["git_sha"])
-        fits = holds(row)
-        noted = {name: row[name] for name in ("inputs", "varies") if name in row}
-        for name in ("version", "case_sha", "inputs", "varies", "scorer"):
-            row.pop(name, None)
-        if raised(row) or not fits:   # no answer to reuse: what stopped it may have passed
-            continue
-        if not said or not (is_current(version) if is_current else e["git_sha"] == git_sha):
-            continue
-        row["cost"] = float(e.get("cost_usd") or 0)
-        row.update(run_id=e["run_id"], noted=noted)
-        out[cid] = row
-    return out
+    measured = measured_runs(entries) if first else set()
+    found: Dict[str, List[Dict[str, Any]]] = {}
+    for cid, outcomes in case_history(entries, component, impl, cases_sha, digests).items():
+        for outcome in outcomes if first else outcomes[-1:]:
+            e = entries[outcome.at - 1]
+            row = stored_row(e)
+            version = str(row.get("version") or e["git_sha"])
+            if not row or (raised(row) and e["run_id"] not in measured) or not is_current(version) or not holds({**row, "version": version}):
+                continue
+            noted = {name: row[name] for name in ("inputs", "varies") if name in row}
+            kept = {name: value for name, value in row.items() if name not in ("version", "case_sha", "inputs", "varies", "scorer")}
+            found.setdefault(cid, []).append({**kept, "cost": float(e.get("cost_usd") or 0), "run_id": e["run_id"], "noted": noted})
+    began = {e["run_id"]: at for at, e in enumerate(entries) if e["kind"] == "start"}
+    used = {row["run_id"] for rows in found.values() for row in rows}
+    rounds = [began[e["run_id"]] for e in entries if e["kind"] == "start" and e["run_id"] in used and e["recorded"] == "yes" and e["status"].split("; ")[0] == FRESH and not e["sample"].startswith("only:")]
+    since = max(rounds, default=-1) if first else -1
+    return {cid: rows[0] for cid, all_rows in found.items() if (rows := [row for row in all_rows if began.get(row["run_id"], -1) >= since])}

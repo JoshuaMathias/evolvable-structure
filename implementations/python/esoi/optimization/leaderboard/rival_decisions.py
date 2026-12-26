@@ -89,7 +89,7 @@ class Decision:
 
 def same_cases(a: Optional[Dict[str, Any]], b: Optional[Dict[str, Any]]) -> bool:
     """Whether both runs have per-case figures and over the same cases."""
-    return a is not None and b is not None and a.keys() == b.keys()
+    return bool(a) and b is not None and a.keys() == b.keys()
 
 
 SCORE_UNITS = 10 ** 6      # a case's score is kept with six decimals, and compared in whole numbers

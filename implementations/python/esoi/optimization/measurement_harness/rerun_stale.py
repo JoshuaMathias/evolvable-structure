@@ -14,7 +14,7 @@ from esoi.optimization.measurement_harness.component_folder import prepare_path
 from esoi.optimization.measurement_harness.kept_answers import NotRescored, scorer_spends
 from esoi.optimization.measurement_harness.run_component import run_component
 from esoi.optimization.measurement_harness.run_errors import PendingNetwork, RunError, TierNotReached
-from esoi.optimization.when_metrics_are_run.interface import paid_reason, run_guards
+from esoi.optimization.when_metrics_are_run.interface import paid_reason, run_guards, run_log
 from esoi.structure.intent_registry.config import Config
 
 
@@ -179,7 +179,7 @@ def run_arm(arm: StaleArm, why: str, policy: RerunPolicy, say: Callable[[str], N
     except RunError as exc:   # an arm that cannot start (an unknown variant key, a bad circumstance) fails once, loudly
         say(f"{comp}/{impl}: ERROR, {exc}")
         return "failed"
-    if run_guards.run_log.is_outage(summary):
+    if run_log.is_outage(summary):
         say(f"{comp}/{impl}: ERROR, {summary['stopped']}: this looks like an outage, so it is no result; run it again")
         return "failed"
     policy.ran[(comp, impl)] = summary

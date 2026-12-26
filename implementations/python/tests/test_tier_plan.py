@@ -97,14 +97,14 @@ def test_a_settled_tier_is_recorded_from_the_runs_it_already_has_and_a_change_re
         run(cfg, score, "tp_settled")
 
 
-def test_a_recorded_number_names_a_case_that_failed_and_then_passed_on_the_same_version(tmp_path, monkeypatch):
+def test_a_case_that_failed_and_then_passed_on_the_same_version_is_recorded_as_failed(tmp_path, monkeypatch):
     cfg, score, _ = live(tmp_path, "tp_unsteady", monkeypatch, solved="0")
     run(cfg, score, "tp_unsteady")
     monkeypatch.setenv("ESOI_TEST_B", "1")
     _, rows, _ = run(cfg, score, "tp_unsteady")
     assert [r["id"] for r in rows] == ["C2", "C2", "C2", "C3"]
-    summary, _, _ = run(cfg, score, "tp_unsteady", "--record")
-    assert summary["passed"] == 3 and "failed and then passed on this version: C2" in summary["details"]
+    summary, _, lines = run(cfg, score, "tp_unsteady", "--record")      # with nothing open it may be recorded
+    assert summary["passed"] == 2 and any("a later try on this version passed: C2" in line for line in lines)
 
 
 def test_the_history_of_a_case_survives_a_change_to_the_other_cases_of_its_file(tmp_path, monkeypatch):

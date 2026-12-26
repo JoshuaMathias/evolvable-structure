@@ -8,7 +8,7 @@ import argparse
 from dataclasses import dataclass, field
 from typing import Any, Callable, Dict, List, Tuple
 
-from esoi.terminal_text import amount, sentence
+from esoi.terminal_text import amount, figure, sentence
 from esoi.optimization.leaderboard import results_log
 from esoi.optimization.measurement_harness.arm_loading import arm_targets
 from esoi.optimization.measurement_harness.case_loading import sample_label
@@ -95,6 +95,17 @@ def may_spend(target: Target, args: argparse.Namespace) -> bool:
     return args.max_calls is not None or bool(paid_reason(target.config, target.component, variants.base_of(target.impl), latest))
 
 
+def what_it_costs(target: Target, cases: int) -> str:
+    """What running so many cases again is likely to cost, by the newest result."""
+    row = results_log.latest_results(target.config.results_path).get(target.component, {}).get(target.impl) or {}
+    held = float(row.get("cases") or 0)
+    if not held:
+        return "nobody knows yet what a run of it costs"
+    cost, calls = [float(row.get(key) or 0) * cases / held for key in ("cost_usd", "model_calls")]
+    likely = f"about ${figure(cost)}" if cost else f"about {amount(round(calls), 'model call')}, whose price isn't known" if calls else "nothing"
+    return f"{likely}, by the last result"
+
+
 def choose(request: Request) -> Choice:
     """The cases this run covers, in the order the recorded results of each one give."""
     target, args = request.target, request.args
@@ -117,10 +128,12 @@ def choose(request: Request) -> Choice:
         if plan.all_due():
             raise NothingDue(f"{sentence(name)}: {plan.describe()}. The passes on earlier versions are rechecked once the code is committed, since a result on "
                              "uncommitted code cannot be told apart from the next edit")
-        request.say(sentence(f"{name}: every case is settled on this version, so nothing is run again; `--record` writes the result from these runs"))
+        request.say(sentence(f"{name}: every case is settled on this version, so nothing is run again; `--record` writes the result, each case with its first answer on this version"))
         return Choice(plan.ordered(), sample, plan, version, run_id, spends, tier=name, inputs=inputs, scorers=scorers)
     cases = narrow_cases(args, target.component, request.cases)
     plan = planned(cases)
+    if args.fresh and spends:
+        request.say(f"--fresh runs {amount(len(cases), 'case')} again: {what_it_costs(target, len(cases))}")
     notes = whole_run_notes(args, plan, spends) if request.guards else []
     return Choice(plan.ordered() if request.guards else cases, sample_label(args, cases, len(request.cases)), plan, version, run_id, spends, notes=notes, inputs=inputs, scorers=scorers)
 
@@ -160,7 +173,7 @@ def whole_run_notes(args: argparse.Namespace, plan: tier_plan.TierPlan, spends: 
     refused = ""
     if asked:
         refused = tier_plan.survey_refused(plan)
-    elif args.record and not args.only and (known := plan.unsolved()):
+    elif args.record and not args.only and (known := plan.unsolved()) and (args.fresh or any(not any(plan.is_current(o.version) for o in found) for found in plan.history.values())):
         refused = f"{amount(len(known), 'case')} failed and are not solved yet ({tier_plan.named(known)})"
     if refused and not (args.force or "").strip():
         raise RunError(f"The whole set is not run: {refused}. Run the same command without --record, --keep-going or --fresh: it takes the cases in order. "

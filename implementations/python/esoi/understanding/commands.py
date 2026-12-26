@@ -323,12 +323,10 @@ def run_spec(config, args: argparse.Namespace) -> int:
     if args.action == "find":
         from esoi.understanding.find_applicable_solution import find_applicable
         from esoi.understanding.find_applicable_solution.lexical_finder import lexical_finder
-        try:
-            find_applicable.adopted()
-        except find_applicable.FinderNotAdopted:   # no finder adopted: the default lexical one answers, and says so
-            find_applicable.adopt(lexical_finder)
+        finder = find_applicable.or_shipped()
+        if finder is lexical_finder:
             print("(no finder is adopted: the default lexical finder ranks by shared words; the hub of hubs' finding is better)")
-        print(spec_index.render_scan(index, spec_index.find_specs(index, args.target, args.k, args.expand)))
+        print(spec_index.render_scan(index, spec_index.find_specs(index, args.target, args.k, args.expand, finder)))
         return 0
     if args.action == "related":
         return spec_related_action(args, index, config)
@@ -398,11 +396,8 @@ def run_find_unguarded(config, args: argparse.Namespace) -> int:
     loaded = registry_module.load(config)
     decided = already_decided.decisions(config, loaded)
     index = dict(index, entries=with_vocabulary(config, index["entries"], decided))
-    adopted = True
-    try:
-        finder = find_applicable.adopted()
-    except find_applicable.FinderNotAdopted:
-        finder, adopted = lexical_finder, False
+    finder = find_applicable.or_shipped()
+    adopted = finder is not lexical_finder
     found = [c for c in find_applicable.find(index["entries"], args.text, count=args.k, finder=finder) if c["likelihood"] >= NO_CANDIDATE_BELOW]
     found, acts_hit = route_by_act(args.text, found)
     known_ids = {e["id"] for e in index["entries"]}
