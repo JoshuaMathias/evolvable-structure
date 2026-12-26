@@ -140,6 +140,7 @@ def chosen_lines(config: Config, registry: Registry, index: rp.Index, pages: Lis
         held.used_as = already_decided.used_as(registry, sid)
     for sid, one in already_decided.decisions(config, registry).items():
         if sid in out:
+            out[sid].why += f", {one.undecided}" if one.undecided else ""
             out[sid].decided, out[sid].settled = one.chosen if one.what else "", one.lines()[bool(one.what) + bool(one.in_use):]
     for row in registry.every_solution():
         held = out.get(row.get("solution_id", ""))

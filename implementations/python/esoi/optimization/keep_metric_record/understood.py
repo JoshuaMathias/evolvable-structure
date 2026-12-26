@@ -105,7 +105,9 @@ def keep(config: Any, solution_id: str, claim: str, source: str = SAID_BY, add_t
                                 and noted_by_hand.question_of(row.get("claim") or "")[0] == key and (key in (*noted_by_hand.ASKED, "alike") or noted_by_hand.question_of(row["claim"])[1] == lead)]
     ident, _ = knowledge.add(config, {"claim": claim, "kind": "best guess", "source": source, "solution_ids": [solution_id]})
     knowledge.supersede(config, {row["knowledge_id"]: ident for row in before})
-    knowledge.link(config, solution_id, ident)
+    if closed_answers.read(key, said).meaning != "skipped" if key else True:      # what was left out is no answer to show on a page
+        knowledge.link(config, solution_id, ident)
+    knowledge.unlink(config, solution_id, [row["knowledge_id"] for row in before])
     return ident, [noted_by_hand.question_of(row["claim"])[2] for row in before]
 
 

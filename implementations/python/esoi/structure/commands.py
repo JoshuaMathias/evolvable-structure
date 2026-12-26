@@ -6,7 +6,7 @@ import json
 import sys
 from pathlib import Path
 
-from esoi.terminal_text import Failed, amount, failure
+from esoi.terminal_text import Failed, amount, failure, quoted
 from esoi import command_table
 
 
@@ -717,7 +717,7 @@ def run_new(config, args: argparse.Namespace) -> int:
                     specs_edit.rowedit.write_changes(config, where, {"command": f"esoi run {args.id.replace('-', '_')} --impl {coded}"}, "ai")
                 print("\n".join(f"Wrote {rel}" for rel in wrote) + f"\nNext: put a real input and the answer you expect in the example case, then `esoi run {args.id.replace('-', '_')} --impl {coded}`")
                 return 0
-            print(f"Metric metric-{args.id} exists (created by `esoi new solution`): set its text with `esoi specs set metric-{args.id} purpose \"{(args.name or 'WHAT IT MEASURES')}\" --by person`, then `esoi next {args.id}` names the formula and the cases; to combine other metrics: `esoi metric compose {args.id} --use METRIC_A:0.6,METRIC_B:0.4 --apply`; when someone else wants something else, give it a metric of its own: `esoi specs add {row.get('intent_id') or 'INTENT'} metric \"WHAT THEY WANT\" --solution {args.id} --apply`")
+            print(f"Metric metric-{args.id} exists (created by `esoi new solution`): set its text with `esoi specs set metric-{args.id} purpose {quoted(args.name or 'WHAT IT MEASURES')} --by person`, then `esoi next {args.id}` names the formula and the cases; to combine other metrics: `esoi metric compose {args.id} --use METRIC_A:0.6,METRIC_B:0.4 --apply`; when someone else wants something else, give it a metric of its own: `esoi specs add {row.get('intent_id') or 'INTENT'} metric \"WHAT THEY WANT\" --solution {args.id} --apply`")
             return 0
         if row is None:
             print(failure(f"{args.id!r} is not a solution here; `esoi new metric SOLUTION_ID \"WHAT IT MEASURES\" [--apply]`"), file=sys.stderr)
@@ -779,7 +779,7 @@ def run_new(config, args: argparse.Namespace) -> int:
     for rel in written:
         print(f"{'Wrote' if args.apply else 'Would write'} {rel}")
     if not args.apply:
-        said = f' "{args.name}"' if args.name else ""
+        said = f" {quoted(args.name)}" if args.name else ""
         print(f"A dry run: nothing was written. `esoi new solution {args.id}{said} --apply` writes these files" + (f" into intent {args.intent}" if args.intent else "")
               + ("" if said else f". For a small part, say what it is for and it starts as one line: `esoi new solution {args.id} \"WHAT IT IS FOR\" --apply`"))
         return 0
@@ -1036,7 +1036,7 @@ override | | The owner chooses an implementation the metric did not select, with
     solution | |
     --implementation | default= | The implementation the owner chooses
     --ruled-out | action=append default=[] metavar=WHAT:WHY | What was ruled out and why, such as "SQLite: it needs a server" (repeatable; with or without --implementation). Every page and `esoi find` then say so
-    --lift | action=store_true | End the override that holds, so that the results decide again
+    --lift | action=store_true | End the override that holds. A program's results then choose again; results noted by hand only propose
     --why | default= | Why (needed with --apply, and recorded)
     --by | default=person-or-ai | The name of the person who decides: an owner of the intent, or a stand-in the owner let choose (`esoi away --may-choose`); an AI agent that runs the command has to name them, and is never recorded as a person
     --agreed-by | default= | The co-owner whose choice holds now and who agreed to this change; without it a different choice is recorded beside theirs and nothing changes

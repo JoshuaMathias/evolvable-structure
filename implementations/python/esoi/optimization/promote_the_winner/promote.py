@@ -38,6 +38,7 @@ from esoi.optimization.leaderboard import arm_selection, case_identity, gate_cas
 from esoi.optimization.leaderboard import tiers
 from esoi.optimization.leaderboard.scorer_history import with_scorers
 from esoi.optimization.promote_the_winner import changed_cases
+from esoi.optimization.leaderboard.way_in_use import choose_command
 from esoi.optimization.leaderboard.interface import held_out_parts, rival_pairing, stage_standings
 from esoi.structure.intent_registry import intents
 from esoi.structure.intent_registry.config import Config
@@ -421,7 +422,7 @@ def left_by_changed_cases(subject: Subject, proposal: Proposal, rival: Row) -> P
     proposal.selected_by += f"; {found.words}"
     proposal.edits[-1] = f"Evidence: {proposal.selected_by}"
     if found.rests_on_removed:
-        proposal.status, proposal.decide = "propose", override_command(proposal.solution_id, proposal.name or proposal.winner)
+        proposal.status, proposal.decide = "propose", choose_command(proposal.solution_id, proposal.name or proposal.winner)
         proposal.reason = f"{found.words}. {proposal.winner} is ahead only without the cases that were taken out or changed, so a person decides whether that was right"
     return proposal
 
@@ -437,11 +438,6 @@ def finish_switch(proposal: Proposal, solution: Row, selected: str) -> Proposal:
 
 
 BY_HAND = "results noted by hand never choose by themselves"
-
-
-def override_command(solution_id: str, implementation: str) -> str:
-    """The command by which a named person chooses an implementation."""
-    return f'esoi override {solution_id} --implementation {implementation} --why "YOUR REASON" --by NAME --apply'
 
 
 def lift_command(solution_id: str) -> str:
@@ -464,7 +460,7 @@ def noted_choice(subject: Subject, found: noted_standing.Comparison) -> Proposal
     if found.proposed:
         proposal.name = chosen_name(subject, found.proposed)
     proposal.by_sign = found.ahead if found.verdict.once else ""
-    proposal.status, proposal.decide = "propose", override_command(sid, proposal.name or proposal.by_sign or "NAME")
+    proposal.status, proposal.decide = "propose", choose_command(sid, proposal.name or proposal.by_sign or "NAME")
     proposal.reason = reasons or (BY_HAND if found.proposed else found.verdict.text)
     return proposal
 
@@ -479,7 +475,7 @@ def held_by_a_person(config: Config, registry: Registry, solution: Row, proposal
     who = "a person" if held["by"] in ("", "person") else held["by"]
     chosen = f"{who} chose {proposal.current} (“{held['why']}”), and that holds until a person lifts it"
     proposal.reason = chosen + (f"; also: {proposal.reason}" if proposal.decide else "") + (f". {correct}" if (correct := if_the_count_is_wrong(registry, sid)) else "")
-    proposal.status, proposal.decide = "propose", override_command(sid, proposal.name or proposal.winner)
+    proposal.status, proposal.decide = "propose", choose_command(sid, proposal.name or proposal.winner)
     return proposal
 
 
@@ -618,12 +614,12 @@ def show_and_apply(config: Config, registry: Registry, p: Proposal, dry_run: boo
         say(f"  Not selected: {p.reason}")
         say(f"  A person decides: `{p.decide}`")
         if "until a person lifts it" in p.reason:
-            say(f"  Or let the results decide again: `{lift_command(p.solution_id)}`")
+            say(f"  Or end that choice{'' if p.shown else ', so that the results decide again'}: `{lift_command(p.solution_id)}`")
         return 0
     for edit in p.edits:
         say(f"  {edit}")
     if apply_proposals and p.status == "propose" and not dry_run and agent_variable():   # `promotion` leaves this to a person, and an AI agent isn't one
-        say(f"  Not applied: `promotion` leaves this to a person, and an AI agent runs this command. A person decides: `{override_command(p.solution_id, p.name or p.winner)}`")
+        say(f"  Not applied: `promotion` leaves this to a person, and an AI agent runs this command. A person decides: `{choose_command(p.solution_id, p.name or p.winner)}`")
         return 0
     if (p.status == "promote" or (apply_proposals and p.status == "propose")) and not dry_run:
         apply(config, registry, p)
@@ -667,7 +663,7 @@ def run_cli(config: Config, solution_id: str = "", dry_run: bool = False, apply_
         p, found = proposals[0], noted_standing.comparison(config, solution_id, registry)
         title = noted_for_a_person.titles(registry, solution_id)
         holds = noted_for_a_person.with_names(p.reason, title).rstrip(".") + ". To choose another:" if p.status == "held" or p.current else ""
-        for line in noted_for_a_person.to_decide(found, title, p.decide or override_command(solution_id, "NAME"), holds):
+        for line in noted_for_a_person.to_decide(found, title, p.decide or choose_command(solution_id, "NAME"), holds):
             say(line)
         return 0
     if not proposals:

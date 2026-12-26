@@ -18,7 +18,7 @@ from esoi.optimization.keep_metric_record import answer_in_place, next_step
 pty = pytest.importorskip("pty")      # Windows has none
 PERSON = {"PATH": os.environ.get("PATH", ""), "TERM": "xterm", "LANG": "C.UTF-8", "PYTHONIOENCODING": "utf-8", "PYTHONPATH": str(Path(esoi.__file__).parents[1])}
 ANSWERS = ("I want to sleep better", "I wake up rested", "Work goes round in my head", "Write down what is on my mind", "Walk after dinner", "Ask for fewer late shifts", "",
-           "2, because I can start tonight", "Nights I fall asleep at once", "Somebody is woken")
+           "2, because I can start tonight", "I fall asleep at once", "Somebody is woken")
 OPTIONS = ANSWERS[3:6]
 
 
@@ -68,7 +68,7 @@ def test_a_person_alone_gathers_chooses_and_does_in_seven_questions(project):
     assert order == sorted(order) and said.count(answer_in_place.HINT) == 1
     assert all(f"✓ You could do        {one}\n" in said for one in OPTIONS) and "✓ To do               Walk after dinner\n✓ Because             I can start tonight\n" in said
     done = said[said.index("To do now"):]
-    assert re.search(r"What to do +Walk after dinner", done) and re.search(r"Must not happen +Somebody is woken", done) and re.search(r"It works when +Nights I fall asleep", done) and "Solution it applies" not in done
+    assert re.search(r"What to do +Walk after dinner", done) and re.search(r"Must not happen +Somebody is woken", done) and re.search(r"It works when +I fall asleep", done) and "Solution it applies" not in done
     assert "Understood: a way that causes this is stopped until somebody decides, whatever its number." in " ".join(said.split())
     typed_later = [line for line in said.splitlines() if "--apply" in line]      # a question that is answered here needs no command, but what was worked out from one can be said otherwise
     assert "YOUR ANSWER" not in said and all(re.match(r'    esoi answer \S+ "(must not happen|how often): …" --apply', line) for line in typed_later) and said.endswith("  esoi next\n")
@@ -109,7 +109,8 @@ def test_ways_to_try_are_handed_over_in_the_same_table(project):
 def test_an_empty_line_ctrl_d_and_ctrl_c_leave_and_keep_what_was_answered(project, leave):
     code, shown = at_a_terminal(project, "next", typed=(*ANSWERS[:2], leave))
     assert code == 0 and "Traceback" not in shown and "To go on, any time: esoi next" in words(shown)
-    assert "What gets in the way" in subprocess.run([sys.executable, "-m", "esoi", "next"], cwd=project, env={**PERSON, "HOME": str(project)}, capture_output=True, text=True).stdout
+    later = subprocess.run([sys.executable, "-m", "esoi", "next"], cwd=project, env={**PERSON, "HOME": str(project)}, capture_output=True, text=True).stdout
+    assert ("What gets in the way" in later) == (leave != "") and "esoi " in later      # an empty line passes over the question for today
 
 
 def test_an_answer_that_cannot_be_saved_is_one_line_and_the_question_comes_again(project):

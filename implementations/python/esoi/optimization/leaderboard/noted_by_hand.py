@@ -21,6 +21,7 @@ from dataclasses import dataclass
 from typing import Any, Dict, List, Optional, Tuple
 
 from esoi.optimization.leaderboard import closed_answers
+from esoi.terminal_text import quoted
 
 MARK = "by hand"                        # the `sample`, `git_sha` and `cases_sha` of a noted row: no commit and no case file stands behind it
 LOWER = MARK + ", lower is better"      # the `sample` when a person said that a smaller number is the better one; the newest said holds for the metric
@@ -285,9 +286,9 @@ def try_of(row: Row) -> Optional[Try]:
 
 
 def went_well(one: Try) -> bool:
-    """Whether a try worked: at least half of a share; any amount, since what it counts is for the comparison to judge."""
+    """Whether a try worked: at least half of a share. An amount says neither, since what it counts is for the comparison to judge (``way_in_use``)."""
     if one.result.kind != SHARE:
-        return bool(one.result.value)
+        return False
     if says_how_it_went(one.said):
         return one.result.value > 0.5
     return one.result.value <= 0.5 if one.direction == "lower" else one.result.value >= 0.5
@@ -446,7 +447,7 @@ CHANGED = "WHAT YOU CHANGE SO THAT IT CAN'T HAPPEN AGAIN"
 def changed_way(solution_id: str, name: str) -> List[str]:
     """What to do beside stopping. Whether somebody was harmed is for people to say, so both cases are named."""
     return ["If somebody was harmed, don't go on with it in any form before whoever answers for it has looked. If nobody was, and it can be done without that, add the changed way beside it:",
-            f'esoi new implementation {solution_id} "{name}, {CHANGED}" --apply']
+            f"esoi new implementation {solution_id} {quoted(f'{name}, {CHANGED}')} --apply"]
 
 
 # The notes and version control

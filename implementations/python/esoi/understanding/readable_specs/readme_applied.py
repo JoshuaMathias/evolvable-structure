@@ -38,6 +38,8 @@ def standing(view: View, intent: Intent, one: Application) -> List[str]:
     own = origin.solution_id if origin is not None and origin.kind == "intent" and origin.owner == intent.intent_id else ""
     tried = noted_by_hand.tries(view.config, ident) or (noted_by_hand.tries(view.config, own) if own else [])
     went = [f"How it went last: {one_line(noted_by_hand.last_in_words(tried[-1]))}"] if tried else []
+    if any(said == ident for _, said, _ in noted_by_hand.said_about(view.config, intent.intent_id, "done")):
+        went.append("It is done, and nothing more of it is left to do")
     return ([f"Chosen, because: {one_line(one.row[REASON])}"] if one.row.get(REASON) else []) + went
 
 

@@ -41,6 +41,7 @@ IN_ORDER = rf"(?:the )?({'|'.join(ORDINALS)}|\d+(?:st|nd|rd|th))(?: one| option)
 REASONED = r"(?P<because>[\s,;:.-]+(?:because|since|as)\s+(?P<reason>.+))"
 REMARK = r"(?:\s*[,;:]\s*|\.\s+|\s+[-–]\s+)(?P<remark>.+)|\s+(?P<short>i guess|i think|i suppose|please|(?:its|it's|it is|thats|that's)\s.+)"
 UNSURE = re.compile(r"[\d?]|\b(?:or|but|if|unless|maybe|perhaps|wait|actually|instead|rather|except)\b", re.I)      # with one of these a reason can take the choice back
+FILLERS = {"i guess", "i think", "i suppose", "please"}      # said behind a number, and no reason
 PICKED = re.compile(r"(.*?) \(in their words: “(.*)”\)", re.DOTALL)
 
 
@@ -260,6 +261,7 @@ def pick(said: str, options: Sequence[str], remarks: bool = True) -> Picked:
             continue
         number = number or number_said(found[1])
         why = (found["reason"] or found["remark"] or found["short"] or "").strip()
+        why = "" if plain(why) in FILLERS else why
         turned = re.search(r"[,;.]\s*(?:no|not)\b", why, re.I) if found["because"] else TURNING.search(why)
         if not 0 < number <= len(options) or UNSURE.search(why) or turned or (why and not remarks and not re.match(r"[\d#(]|number|option|nr|the \w+$|i |" + "|".join((*NAMED, *ORDINALS)), text, re.I)):
             return Picked()

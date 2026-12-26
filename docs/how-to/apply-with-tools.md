@@ -62,7 +62,7 @@ esoi init
 esoi next                                  # one question at a time, starting with what is on your mind
 ```
 
-Type each answer where it asks. Everything is saved as you go: an empty line stops, and `esoi next` goes on from there.
+Type each answer where it asks. Everything is saved: "skip" passes over a question until tomorrow, an empty line does too and stops.
 
 When the project has Python code, name its package at the top of `esoi.toml`, so esoi reads what the code declares. `esoi check` and `esoi next` say so once they find a declaration:
 

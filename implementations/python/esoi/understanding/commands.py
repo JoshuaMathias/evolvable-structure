@@ -6,7 +6,7 @@ import shlex
 import sys
 from pathlib import Path
 
-from esoi.terminal_text import amount, failure, sentence
+from esoi.terminal_text import amount, failure, quoted, sentence
 from esoi import command_table
 
 
@@ -403,8 +403,8 @@ def run_find_unguarded(config, args: argparse.Namespace) -> int:
     by_id = {e["id"]: e for e in index["entries"]}
     top = next((e["id"] for e in index["entries"] if e["kind"] == "intent" and not e.get("refs")), "") or next((e["id"] for e in index["entries"] if e["kind"] == "intent"), "")
     nothing = {"kind": "create-solution", "applies": "specification-writing", "parameters": {"specification_type": "solutions"},
-               "command": f'esoi specs add {top or "INTENT_ID"} solution "{args.text}"', "holder": {"type": "", "name": ""},
-               "text": f"no solution of this project does this yet: create one through the Specify loop. Dry run: `esoi specs add {top or 'INTENT_ID'} solution \"{args.text}\"` (add --apply to write), then `esoi next NEW_SOLUTION_ID` (the id `specs add` prints) names the field to fill in"}
+               "command": f'esoi specs add {top or "INTENT_ID"} solution {quoted(args.text)}', "holder": {"type": "", "name": ""},
+               "text": f"no solution of this project does this yet: create one through the Specify loop. Dry run: `esoi specs add {top or 'INTENT_ID'} solution {quoted(args.text)}` (add --apply to write), then `esoi next NEW_SOLUTION_ID` (the id `specs add` prints) names the field to fill in"}
     how = ("the adopted finder" if adopted else "the default lexical finder (it ranks by words shared with each solution's name, purpose and approach; it cannot tell that different words mean the same thing, and the hub of hubs' finding is better; adopt one with ESOI_FINDER=module:function)")
     from esoi.understanding.find_applicable_solution.lexical_finder import stems
     life = bool(stems(args.text) & {"life", "area", "balanc", "whole", "health"} - {"health"}) or "my life" in args.text.lower()   # wording about a life, its areas or balance is Life Design: the integrated self
@@ -414,7 +414,7 @@ def run_find_unguarded(config, args: argparse.Namespace) -> int:
     clear = bool(top) and by_entry.get(top["id"], {}).get("command_bearing") and top["likelihood"] >= 0.25 and (len(found) < 2 or top["likelihood"] - found[1]["likelihood"] >= 0.1)   # a command-bearing top hit well ahead of the rest counts
     poor = not found or (max(c["likelihood"] for c in found) < POOR_MATCH and not clear)   # a poor match is not an answer: the way to create one is named beside the candidates
     nothing["new_solution_dry_run"] = f'esoi new solution SOLUTION_ID'
-    nothing["new_intention_dry_run"] = f'esoi intent add NAME --vision "{args.text}"'
+    nothing["new_intention_dry_run"] = f'esoi intent add NAME --vision {quoted(args.text)}'
     said = already_decided.settled_for(args.text, [c["id"] for c in found], decided, config, loaded)
     settled = bool(said.ruled_out or said.noted or said.decided and not poor)
     found = [dict(c, decided=said.by_candidate[c["id"]]) if c["id"] in said.by_candidate else c for c in found]

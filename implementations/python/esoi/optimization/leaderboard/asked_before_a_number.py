@@ -13,7 +13,7 @@ from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
 
 from esoi.optimization.leaderboard import closed_answers
 from esoi.optimization.leaderboard.noted_by_hand import SHARE, Try, figure, said_about
-from esoi.terminal_text import amount
+from esoi.terminal_text import amount, quoted, word
 
 UNEQUAL = 3      # one share out of three times as many as another weighs too differently to be one try like it
 Held = Dict[str, List[Try]]
@@ -35,7 +35,7 @@ class Open:
 
 def in_a_line(question: str, command: str, choices: Sequence[Mapping[str, str]] = ()) -> str:
     """A question with its command, and before it each thing the answer that was given can mean."""
-    return question + "".join(f" {n} {one['label']}: `{one['command']}`." for n, one in enumerate(choices, 1)) + f"{' Or in other words:' if choices else ''} `{command}`"
+    return question + "".join(f" {n} {one['label']}: `{one['command']}`." for n, one in enumerate(choices, 1)) + f"{'' if any(one['command'] == command for one in choices) else f"{' Or in other words:' if choices else ''} `{command}`"}"
 
 
 BEGINS = {"who": "who decides", "never": "must not happen", "often": "how often", "alike": "same conditions", "harm": "it happened with", "separate": "separate events with"}      # how an answer says which question it is for
@@ -44,13 +44,13 @@ BEGINS = {"who": "who decides", "never": "must not happen", "often": "how often"
 def answer_command(solution_id: str, key: str = "", way: str = "") -> str:
     """The command that answers one question about a solution, or with no ``key`` the one that is open."""
     about_what = f"{BEGINS[key]}{f' {way}' if way else ''}: " if key else ""
-    return f'esoi answer {solution_id} "{about_what}YOUR ANSWER" --apply'
+    return f"esoi answer {solution_id} {quoted(about_what + 'YOUR ANSWER')} --apply"
 
 
 def choices(solution_id: str, key: str, said: str, way: str = "") -> Tuple[Mapping[str, str], ...]:
     """What an answer that wasn't read can mean, each with the command that says it and keeps their words."""
     about_what = f"{BEGINS[key]}{f' {way}' if way else ''}"
-    return tuple({"label": one.label, "command": f'esoi answer {solution_id} "{about_what}" --meaning "{one.meaning}" --apply'} for one in closed_answers.choices(key, closed_answers.words_of(said)))
+    return tuple({"label": one.label, "command": f"esoi answer {solution_id} {quoted(about_what)} --meaning {quoted(one.meaning)} --apply"} for one in closed_answers.choices(key, closed_answers.words_of(said)))
 
 
 def not_read(said: str) -> str:
@@ -58,17 +58,12 @@ def not_read(said: str) -> str:
     return f"You said: “{closed_answers.words_of(said)}”. ESOI can't tell for sure what that means. "
 
 
-def quoted(text: str) -> str:
-    """Words as they stand in a command."""
-    return f'"{text}"' if not re.search(r'["$`\\!]', text) else "'" + text.replace("'", "'\"'\"'") + "'"
-
-
 def note_again(solution_id: str, one: Try, *more: str) -> str:
     """The command that says a result again with something added, which replaces the note it repeats."""
     ends = f" ({one.by})"
     reason = one.reason.removesuffix(ends) if one.by else one.reason
     metric = f" --metric {one.metric_id}" if one.metric_id else ""
-    return (f"esoi attest {solution_id} {one.impl} --result {quoted(one.said) if ' ' in one.said else one.said} --on {one.date}{metric}" + (f" --reason {quoted(reason)}" if reason else "") + (f" --by {quoted(one.by)}" if one.by else "")
+    return (f"esoi attest {solution_id} {one.impl} --result {word(one.said)} --on {one.date}{metric}" + (f" --reason {quoted(reason)}" if reason else "") + (f" --by {quoted(one.by)}" if one.by else "")
             + (f" --where {quoted(one.condition)}" if one.condition else "") + "".join(f" {word}" for word in more))
 
 

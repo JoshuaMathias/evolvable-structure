@@ -266,7 +266,7 @@ def override_selection(config: Config, solution: str, implementation: str, why: 
     if refused := not_a_person(by):
         return [], f"an override of the metric's choice is a person's: {refused}"
     if not implementation:
-        return [], "say which one: --implementation NAME (or --lift, to let the results decide again)"
+        return [], "say which one: --implementation NAME (or --lift, to end the choice that holds)"
     found = rowedit.locate(config, solution)
     if found is None or found.kind != "solution":
         return [], f"{solution!r} is not a solution here"
@@ -294,11 +294,12 @@ def override_selection(config: Config, solution: str, implementation: str, why: 
     before = (found.row.get("selected") or "").strip()
     from esoi.optimization.leaderboard.selected_implementation import standing_override
     from esoi.optimization.keep_metric_record import understood
-    from esoi.optimization.leaderboard import noted_standing
-    from esoi.optimization.leaderboard.asked_before_a_number import quoted
+    from esoi.optimization.leaderboard import noted_standing, way_in_use
+    from esoi.terminal_text import quoted
     from esoi.structure.library_adoption import written_for_a_person
     from esoi.understanding.solution_consideration import look_again
     known = noted_standing.crossed_since(config, loaded, solution, implementation)   # a harm noted since: choosing this way again answers it
+    against = way_in_use.known_to(config, loaded, solution, implementation) if (now := way_in_use.way_in_use(config, loaded, solution)).open or now.proposed else ""      # and so it does what the results propose instead
     held_by = standing_override(config, solution, before.split(":", 1)[-1])
     if before == implementation and open_here and any(o["by"].casefold() == by.strip().casefold() for o in open_here["others"]):   # who differed now chooses the same way
         if apply:
@@ -306,7 +307,7 @@ def override_selection(config: Config, solution: str, implementation: str, why: 
         return [f"{solution} stays on {implementation}: {named(by)} {'now agrees' if apply else 'would agree (add --apply to write)'} with {open_here['holds']['by']}"], None
     if before == implementation and settles:
         held_by = None   # settled for the way in use: written as a decision of its own
-    elif before == implementation and (not why.strip() or held_by and not known and " ".join(why.split()) == " ".join(held_by["why"].split())):      # another reason, or another day to look, is a decision of its own
+    elif before == implementation and (not why.strip() or held_by and not known and not now.open and " ".join(why.split()) == " ".join(held_by["why"].split())):      # another reason, or another day to look, is a decision of its own
         return [f"{solution} already selects {implementation}; nothing to change" + ("" if held_by else " (add --why TEXT and --apply to hold it against later results)")], None
     if apply and not why.strip():
         return [], "an override records why: pass --why TEXT"
@@ -324,7 +325,7 @@ def override_selection(config: Config, solution: str, implementation: str, why: 
         lines.append(f"  The results noted by hand: {noted.verdict.text}")
     if apply:
         through = ", written down by an AI agent" if agent_variable() else ""
-        rowedit.write_changes(config, found, {"selected": implementation, "selected_by": f"chosen {today()} by {named(by)}{with_whom}{through}: {why.strip()}" + (f"; {noted_standing.KNOWING}{'; '.join(known)}" if known else "")}, "person")
+        rowedit.write_changes(config, found, {"selected": implementation, "selected_by": f"chosen {today()} by {named(by)}{with_whom}{through}: {why.strip()}" + (f"; {against}" if against else "") + (f"; {noted_standing.KNOWING}{'; '.join(known)}" if known else "")}, "person")
         scope = holder_intent(config, found) or solution
         record(config, scope, f"owner override on {solution}: selected {implementation} over {before or 'the metric choice'}: {why.strip()}", by, "override", through)
         lines.append(f"  Recorded why on {scope}" + (f", as the decision of {by}, written down by an AI agent" if through else ""))
@@ -392,7 +393,8 @@ def rule_out(config: Config, solution: str, said: List[str], why: str, by: str =
 
 
 def lift_override(config: Config, solution: str, why: str, by: str = "person", apply: bool = False, agreed_by: str = "") -> Tuple[List[str], Optional[str]]:
-    """End a person's override, so that the results decide again. What is selected stays until they do."""
+    """End a person's override, so that the results count again: of a program they choose, and of what people noted by hand they only propose. What is selected stays until then."""
+    from esoi.optimization.leaderboard import noted_by_hand
     from esoi.optimization.leaderboard.noted_standing import TAKEN_BACK
     from esoi.optimization.leaderboard.selected_implementation import LIFTED, differing, standing_override
     from esoi.optimization.leaderboard.arm_selection import chosen_name
@@ -413,7 +415,7 @@ def lift_override(config: Config, solution: str, why: str, by: str = "person", a
     if apply and not why.strip():
         return [], "lifting an override records why: pass --why TEXT"
     lines = [f"{'Lifted' if apply else 'Would lift (add --apply and --why TEXT to write)'} the override of {solution}: {held['by'] or 'a person'} chose {held['id']} (“{held['why']}”)",
-             f"  {held['id']} stays selected until the results choose another: `esoi select --promote {solution}`"]
+             f"  {held['id']} stays selected until " + ("a person chooses another: results noted by hand only propose one, and `esoi next` asks" if noted_by_hand.joined(config, solution) else f"the results choose another: `esoi select --promote {solution}`")]
     if apply:
         rowedit.write_changes(config, found, {"selected_by": "; ".join(t for t in ((found.row.get("selected_by") or "").strip(), f"{TAKEN_BACK}{today()}, lifted by {named(by)}: {why.strip()}") if t)}, "person")
         record(config, holder_intent(config, found) or solution, f"{LIFTED.format(solution)} {why.strip()}", by, "override", ", written down by an AI agent" if agent_variable() else "")

@@ -32,12 +32,13 @@ class Decision:
     on: str = ""
     in_use: str = ""           # the way in use, where no person's choice holds
     how: str = ""              # how it came to be in use, as far as that is known
+    undecided: str = ""        # that the results propose another way, which nobody has decided about (``way_in_use``)
     ruled_out: List[Tuple[str, str]] = field(default_factory=list)   # (what, why)
     stopped: List[Tuple[str, str]] = field(default_factory=list)     # (a way that crossed a line, what happened): nobody has decided about it yet
     never: List[str] = field(default_factory=list)
 
     def __bool__(self) -> bool:
-        return bool(self.is_settled or self.stopped)
+        return bool(self.is_settled or self.stopped or self.undecided)
 
     @property
     def is_settled(self) -> bool:
@@ -49,7 +50,7 @@ class Decision:
         if not self.what:
             return ""
         who = " ".join(t for t in (self.on, f"by {self.by}" if self.by else "") if t)
-        return f"Decided: {because(self.what, self.why)}" + (f" ({who})" if who else "")
+        return f"Decided: {because(self.what, self.why)}" + (f" ({who})" if who else "") + (f"; {self.undecided}" if self.undecided else "")
 
     def lines(self) -> List[str]:
         """What is decided and what is in use, then each thing ruled out or stopped, then what must not happen."""
@@ -61,7 +62,7 @@ class Decision:
         return [f"{STOPPED}{because(what, why)}" for what, why in self.stopped]
 
     def settled_lines(self) -> List[str]:
-        return ([self.chosen] if self.what else []) + ([f"In use: {self.in_use}{self.how}"] if self.in_use else []) + [f"Ruled out: {because(what, why or UNSAID)}" for what, why in self.ruled_out] + [NEVER + said for said in self.never]
+        return ([self.chosen] if self.what else []) + ([f"In use: {self.in_use}{self.how}{f', {self.undecided}' if self.undecided else ''}"] if self.in_use else []) + [f"Ruled out: {because(what, why or UNSAID)}" for what, why in self.ruled_out] + [NEVER + said for said in self.never]
 
 
 def because(what: str, why: str) -> str:
@@ -75,7 +76,7 @@ def reason_of(mark: str) -> str:
 
 
 def of_solution(config: Any, loaded: Any, row: Mapping[str, str], held: Mapping[str, Mapping[str, str]], rules: Mapping[str, List[str]]) -> Decision:
-    from esoi.optimization.leaderboard import noted_by_hand, noted_standing
+    from esoi.optimization.leaderboard import noted_by_hand, noted_standing, way_in_use
     from esoi.optimization.leaderboard.arm_selection import chosen_name
     from esoi.optimization.leaderboard.selected_implementation import same
     sid = row.get("solution_id", "")
@@ -92,6 +93,7 @@ def of_solution(config: Any, loaded: Any, row: Mapping[str, str], held: Mapping[
     out.ruled_out = [(title[way], reason_of(i.get("archived", ""))) for way, i in ways.items() if is_archived(i) and not MARK.match(i["archived"]).group("into")]
     if noted_by_hand.joined(config, sid):
         found = noted_standing.comparison(config, sid, loaded)
+        out.undecided = way_in_use.way_in_use(config, loaded, sid, found).undecided
         gone = {what for what, _ in out.ruled_out}
         out.stopped = [(title.get(way, way), "; ".join(noted_standing.harm_in_words(t) for t in tries)) for way, tries in (found.crossed.items() if found else ())
                           if title.get(way, way) not in gone and not (out.what and same(way, selected))]

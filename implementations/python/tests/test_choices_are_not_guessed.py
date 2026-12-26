@@ -10,9 +10,9 @@ LIST = ["Drip bottles", "Ask a neighbour to water", "Give them away"]
 CHOSEN = [
     # a number, with or without a reason
     ("2", "2", "", True), ("2.", "2", "", True), (" 2 ", "2", "", True), ("(2)", "2", "", True), ("2)", "2", "", True), ("#2", "2", "", True), ("two", "2", "", True), ("number 2", "2", "", True), ("option 2", "2", "", True), ("Number two", "2", "", True), ("nr. 2", "2", "", True),
-    ("2, because I can start tonight", "2", "I can start tonight", True), ("2 because its cheap", "2", "its cheap", True), ("2 i guess", "2", "i guess", True), ("2, its the sun", "2", "its the sun", True), ("2 its cheap", "2", "its cheap", True), ("2: cheap", "2", "cheap", True),
+    ("2, because I can start tonight", "2", "I can start tonight", True), ("2 because its cheap", "2", "its cheap", True), ("2 i guess", "2", "", True), ("2, its the sun", "2", "its the sun", True), ("2 its cheap", "2", "its cheap", True), ("2: cheap", "2", "cheap", True),
     ("2 - its cheap", "2", "its cheap", True), ("option 2, its cheap", "2", "its cheap", True), ("the second", "2", "", True), ("the second one", "2", "", True), ("the 2nd", "2", "", True), ("second, its cheap", "2", "its cheap", True), ("the second, its cheap", "2", "its cheap", True), ("3, since I asked already", "3", "I asked already", True),
-    ("i choose 2", "2", "", True), ("2 please", "2", "please", True), ("2 I think", "2", "I think", True), ("2 as it is near", "2", "it is near", True),
+    ("i choose 2", "2", "", True), ("2 please", "2", "", True), ("2 I think", "2", "", True), ("2 as it is near", "2", "it is near", True),
     # the words of one of them
     ("Drip bottles", "1", "", True), ("the drip bottles", "1", "", True), ("drip bottles, cheap", "1", "cheap", True), ("the drip bottles because there cheap", "1", "there cheap", True), ("give them away", "3", "", True),
     # several
@@ -28,7 +28,7 @@ CHOSEN = [
 ]
 WENT = [
     # the numbers of the list: 1 well, 2 not, 3 in between, 4 something was counted
-    ("1", "pass", "", True), ("2", "fail", "", True), ("3", "in-between", "", True), ("4", "counted", "", True), ("2, its the sun", "fail", "its the sun", True), ("2 its the sun", "fail", "its the sun", True), ("1, they ate all of it", "pass", "they ate all of it", True), ("number 2", "fail", "", True), ("3 i guess", "in-between", "i guess", True),
+    ("1", "pass", "", True), ("2", "fail", "", True), ("3", "in-between", "", True), ("4", "counted", "", True), ("2, its the sun", "fail", "its the sun", True), ("2 its the sun", "fail", "its the sun", True), ("1, they ate all of it", "pass", "they ate all of it", True), ("number 2", "fail", "", True), ("3 i guess", "in-between", "", True),
     ("the second", "fail", "", True), ("it went well", "pass", "", True), ("It didn't go well.", "fail", "", True), ("it didnt go well", "fail", "", True), ("it didnt work", "fail", "", True), ("In between", "in-between", "", True), ("it worked", "pass", "", True), ("it worked!", "pass", "", True), ("it went well, they ate all of it", "pass", "", False), ("it went well, one cried", "in between", "", False),
     ("8/10", "8/10", "", True), ("8 out of 10", "8/10", "", True), ("45", "45", "", True), ("80%", "80%", "", True), ("€900", "€900", "", True), ("1200", "1200", "", True), ("12.5", "12.5", "", True),
     ("dont know", "unknown", "", True), ("idk", "unknown", "", True), ("no idea", "unknown", "", True), ("?", "unknown", "", True), ("i dont know", "unknown", "", True),

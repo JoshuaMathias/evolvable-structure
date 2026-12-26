@@ -334,6 +334,8 @@ def board(config: Config, registry: Registry, strict: bool = False, say: Callabl
             from esoi.optimization.leaderboard import selection_line
             for line in noted_standing.report(config, by_hand[component], registry) + [f"  {selection_line.line(config, by_hand[component], registry)}"]:
                 say(line)
+            if undecided := selection_line.preferences(config, registry, by_hand[component]).get(by_hand[component]):
+                say(f"  {undecided}")
         elif component not in apart:
             flagged += say_component(report, Component(component, rows, selected.get(component), history[component], per_case, chosen.get(component)))
     say_solutions(config, registry, results, history, per_case, say)

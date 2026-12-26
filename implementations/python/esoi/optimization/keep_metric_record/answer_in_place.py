@@ -1,7 +1,8 @@
 """``esoi next`` for a person at a terminal: the question is asked, answered where it stands, saved, and the next one follows.
 
 Nothing is decided or written here. Which question comes next is what ``next_milestone`` finds, and an answer is put where it belongs in the command the step names, which then runs as if it had been
-typed. A step whose command waits for no words is printed with it, as ``esoi next --once`` does, and ends the round. Enter on an empty line ends it too, and so do Ctrl-C and Ctrl-D."""
+typed. A step whose command waits for no words is printed with it, as ``esoi next --once`` does, and ends the round. "Skip" passes over a question until tomorrow and goes on with the next one; Enter on an
+empty line passes over it and ends the round; Ctrl-C and Ctrl-D only end it."""
 from __future__ import annotations
 
 import contextlib
@@ -12,7 +13,7 @@ import sys
 from dataclasses import replace
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
-from esoi.optimization.keep_metric_record import in_danger, next_step
+from esoi.optimization.keep_metric_record import in_danger, next_step, specify_acts
 from esoi.optimization.leaderboard import closed_answers, left_open
 from esoi.optimization.keep_metric_record.understood import TAKE_BACK, UNDERSTOOD
 from esoi.structure.intent_registry.who_writes import who_writes
@@ -20,7 +21,7 @@ from esoi.structure.library_adoption import screen
 from esoi.structure.library_adoption.screen import Piece
 from esoi.terminal_text import amount
 
-HINT = "Press Enter on an empty line to stop. Everything is saved as you go."
+HINT = "Type skip to pass over a question, or press Enter to stop. All is saved."
 Act = Dict[str, Any]
 
 
@@ -68,8 +69,8 @@ def looked_back(act: Act, text: str) -> List[str]:
     if found.meaning == "unknown":
         return ["--learned", text, "--apply"]
     flag = {1: "--learned", 2: "--wrong"}.get(found.numbers[0]) if len(found.numbers) == 1 else ""
-    happened = next((p["text"].strip('"') for p in act.get("screen", ()) if p.get("label") == "What happened"), "")      # why it was wrong is what they said about it, where they don't say more
-    return [flag, found.why or happened or "it didn't work", "--apply"] if flag and (found.why or flag == "--wrong") else []
+    happened = next((p["text"].strip('"') for p in act.get("screen", ()) if p.get("label") == "What happened"), "")      # what they said about it stands for why it was wrong, and for what to know next time, where they don't say more
+    return [flag, found.why or happened or "it didn't work", "--apply"] if flag else []
 
 
 #: For each such step: the question, what can be typed, what an answer is called once it is given, and what it is in ``esoi answer``.
@@ -120,8 +121,11 @@ class Round:
             import readline  # noqa: F401
         self.config, self.subject, self.run = config, subject, run
         self.before = ["--config", config_path] if config_path else []
+        self.about = subject      # what the open question belongs to
         self.at: Any = None      # the step whose head was printed last
         self.printed = 0      # how many lines the open question takes
+        self.passes = False      # whether they passed over the question and go on
+        self.ended = False      # whether the terminal was closed, which says nothing about the question
         self.stopped = False      # whether what they wrote comes before every other question
         self.understood: List[Tuple[str, str]] = []      # what was understood of an answer, and the command that says it otherwise
         self.apart = False      # whether an empty line comes before the next question
@@ -131,15 +135,24 @@ class Round:
         print("\n".join(lines))
         self.printed += len(lines)
 
-    def typed(self) -> str:
-        """What was typed, or an empty text to stop."""
+    def typed(self, skips: bool = True) -> str:
+        """What was typed, or an empty text to pass over the question, and to stop where it wasn't "skip". Without ``skips`` that word is an answer of its own."""
+        self.passes = False
         try:
             text = input(screen.prompt()).strip()
         except (EOFError, KeyboardInterrupt):
             print()
+            self.ended = True
             return ""
         self.printed += 1 + (screen.columns(text) + 2) // max(shutil.get_terminal_size((80, 24)).columns, 20)
-        return text
+        self.passes = skips and text.lower().strip(" .") == "skip"
+        return "" if self.passes else text
+
+    def passed_over(self, act: Act) -> bool:
+        """Keep that the question was passed over. True when they go on with the next one."""
+        if not self.ended:
+            left_open.pass_over(self.config, *left_open.asked_of(act, self.about))
+        return self.passes
 
     def several(self) -> List[str]:
         """What is typed one a line, until an empty line."""
@@ -181,7 +194,7 @@ class Round:
             self.show(Piece("row", line, indent=2), *([Piece("command", command.replace("YOUR ANSWER", "…"), indent=4)] if command else []))
         self.understood = []
 
-    def ask(self, step: next_step.Step, questions: Tuple[next_step.Ask, ...]) -> bool:
+    def ask(self, act: Act, step: next_step.Step, questions: Tuple[next_step.Ask, ...]) -> bool:
         """Every question of a step in turn, then its command. False when they stop."""
         while True:
             answers, given = {}, []
@@ -189,11 +202,13 @@ class Round:
                 self.show(*([Piece("row", "")] if self.apart else []), *next_step.asked(questions[0]))
                 self.apart = True
                 texts = self.several()
-                if not texts or self.saved(questions[0].several(texts)):
+                if not texts:
+                    return self.passed_over(act)
+                if self.saved(questions[0].several(texts)):
                     if self.stopped:
                         return False
                     self.settled([(questions[0].label, text) for text in texts])
-                    return bool(texts)
+                    return True
                 continue
             for ask in questions:
                 if ask.when and not ask.when(answers):
@@ -202,7 +217,7 @@ class Round:
                     self.show()
                 self.apart = True
                 self.show(*next_step.asked(ask))
-                while text := self.typed():
+                while text := self.typed(act.get("asks") not in specify_acts.QUESTIONS):
                     if found := ask.read(text) if ask.read else {ask.blank: text}:
                         break
                     if ask.keeps and (words := ask.keeps(answers, text)):      # it is in a file before anything is asked about it
@@ -214,7 +229,7 @@ class Round:
                 else:
                     if ask.keeps and (words := ask.keeps(answers, "")) and self.saved(words[1:]):      # they stop here, and what they typed so far is kept
                         self.settled(given)
-                    return False
+                    return self.passed_over(act)
                 if shown := found.pop("", text):
                     given.append((ask.label, shown))
                 given += [("What happened", said) for blank, said in found.items() if blank in (next_step.HAPPENED, next_step.WHY) and ask.blank != blank]
@@ -244,7 +259,7 @@ class Round:
                     return False
                 self.settled(settled_by(act, label, text, words), again=True)
                 return True
-        return False
+        return self.passed_over(act)
 
     def go(self) -> int:
         from esoi.optimization.keep_metric_record import next_milestone
@@ -254,9 +269,13 @@ class Round:
             found: List[Any] = []
             with intents.session():
                 code = next_milestone.run_cli(self.config, self.subject, brief=True, show=lambda *step: found.append(step))
+                if found and next_step.nothing_left(found[0][0]) and left_open.ask_again(self.config):      # only what they passed over is left
+                    found.clear()
+                    code = next_milestone.run_cli(self.config, self.subject, brief=True, show=lambda *step: found.append(step))
             if not found:
                 return code
             result, subject, begun = found[0]
+            self.about = subject
             act, step = result.get("act") or {}, next_step.step_of(result, subject, begun)
             if act.get("kind") == "apply-option" and self.saved(["answer", act["intent"], "--does-it", act["items"][0]["value"], "--apply"]):
                 continue      # what they chose is a solution of its own: whether another one does it too is nothing to ask a person alone
@@ -282,7 +301,7 @@ class Round:
                 self.show(*rest)
                 return 0
             last, self.printed = step, 0
-            if not (self.reply(act) if replies else self.ask(step, step.questions() or step.outcome)):
+            if not (self.reply(act) if replies else self.ask(act, step, step.questions() or step.outcome)):
                 if self.stopped:
                     return 0
                 print()

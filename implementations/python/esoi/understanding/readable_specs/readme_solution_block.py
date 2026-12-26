@@ -42,7 +42,8 @@ def implementation_line(registry: Registry, view: View, folder: Path, solution: 
         return f"- **{label}:** {one_line(used)}"
     if row is None:
         return f"- **{label}:** {impl_label(registry, sid, picked) if picked or not by_people(view) else 'None chosen yet'}{who_chose(solution)}"
-    return f"- **{label}:** {readme_links.entry(view, folder, row, 'implementation_id')}{who_chose(solution)}"
+    now = already_decided.of_view(view, registry).get(sid)
+    return f"- **{label}:** {readme_links.entry(view, folder, row, 'implementation_id')}{f' ({now.undecided})' if now and now.undecided else ''}{who_chose(solution)}"
 
 
 def ways_lines(registry: Registry, view: View, folder: Path, solution: Dict[str, str]) -> List[str]:

@@ -29,7 +29,7 @@ from datetime import date
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
-from esoi.terminal_text import failure
+from esoi.terminal_text import failure, quoted, word
 from esoi.structure.library_adoption import screen
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.specs import retired_ways
@@ -177,7 +177,7 @@ def alternative_named(loaded: Any, solution_id: str, name: str) -> str:
     if not found:
         held = [(r.get("implementation_id") or "").split(":", 1)[-1] for r in loaded.implementations if r.get("solution_id") == solution_id]
         raise AttestError(f"{name!r} is not an alternative of {solution_id} yet (there: {', '.join(held) or 'none'}); add it with "
-                          f"`esoi new implementation {solution_id} \"{name}\" --apply`")
+                          f"`esoi new implementation {solution_id} {quoted(name)} --apply`")
     return found
 
 
@@ -219,12 +219,11 @@ def metric_named(loaded: Any, solution_id: str, name: str) -> Row:
 
 def said_again(solution_id: str, impl: str, result: str, words: str, author: str, note: NoteWords, **changes: Any) -> str:
     """The command that notes the same with ``changes``, as it can be copied."""
-    from esoi.optimization.leaderboard.asked_before_a_number import quoted
     note = replace(note, **{k: v for k, v in changes.items() if k != "result"})
     texts = (("--reason", words), ("--by", author), ("--on", note.on), ("--where", note.where), ("--metric", note.metric), ("--crossed", note.crossed), ("--happened", note.happened), ("--agreed-by", note.agreed_by))
     flags = (("--lower-is-better", note.direction == "lower"), ("--higher-is-better", note.direction == "higher"), ("--each-separate", note.each), ("--only-there", note.only_there), ("--nothing-crossed", note.nothing_crossed), ("--instead", note.instead))
     result = changes.get("result", result)
-    return f"esoi attest {solution_id} {impl} --result {quoted(result) if ' ' in result else result}" + "".join(f" {flag} {quoted(' '.join(text.split()))}" for flag, text in texts if text.strip()) + "".join(f" {flag}" for flag, on in flags if on)
+    return f"esoi attest {solution_id} {impl} --result {word(result)}" + "".join(f" {flag} {quoted(' '.join(text.split()))}" for flag, text in texts if text.strip()) + "".join(f" {flag}" for flag, on in flags if on)
 
 
 SURELY = "It happened: "      # what a line that was crossed begins with once a person confirmed that its words name one
@@ -459,12 +458,12 @@ def note_result(config: Config, solution_id: str, name: str, result: str, words:
     return row
 
 
-def keep_what_was_said(config: Config, solution_id: str, said: NotAResult, note: NoteWords, say: Callable[[str], None]) -> int:
+def keep_what_was_said(config: Config, solution_id: str, said: NotAResult, note: NoteWords, author: str, say: Callable[[str], None]) -> int:
     """Keep words that aren't a result as what happened, and ask which result they are. What stood beside them in the command is kept with them."""
     from esoi.optimization.keep_metric_record import understood
     from esoi.optimization.leaderboard import closed_answers, left_open
-    words = left_open.with_beside(said.words, {"crossed a line": note.crossed, "happened": note.happened, "where": note.where})
-    if left_open.is_a_number(words) and left_open.direction_open(config, solution_id):      # nobody knows whether more of it is better, and that was asked
+    words = left_open.with_beside(said.words, {"crossed a line": note.crossed, "happened": note.happened, "where": note.where, "said by": author})
+    if left_open.is_a_number(said.words) and left_open.direction_open(config, solution_id):      # nobody knows whether more of it is better, and that was asked
         words = closed_answers.with_meaning("don't know", words)
     return understood.keep_how_it_went(config, solution_id, f"{left_open.lead(said.impl, said.day)}: {words}", say)
 
@@ -512,7 +511,7 @@ def run_cli(config: Config, component: str, impl: str, reason: str, through: str
             except NotAResult as said:
                 if who_writes() == "ai":      # it can read the words it was given, and say them as a result
                     raise
-                return keep_what_was_said(config, component, said, note, say)
+                return keep_what_was_said(config, component, said, note, author, say)
             return 0
         if note != NoteWords():
             raise AttestError("--on, --crossed, --only-there, --happened, --nothing-crossed, --instead, --each-separate, --where, --metric and which way is better go with --result, which says how it went")

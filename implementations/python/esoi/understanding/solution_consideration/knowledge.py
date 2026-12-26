@@ -24,7 +24,7 @@ from __future__ import annotations
 import datetime
 import re
 from pathlib import Path
-from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
+from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 
 from esoi.terminal_text import amount
 from esoi.structure.intent_registry import days, intents
@@ -333,6 +333,17 @@ def link(config, sid: str, knowledge_id: str) -> str:
     if knowledge_id not in (listed or []):
         edit_row(folder, "solutions.csv", "solution_id", sid, {"knowledge": ("knowledge.csv: " if not cell or LINKS.match(cell) else "") + SEP.join((listed or []) + [knowledge_id])})
     return ""
+
+
+def unlink(config, sid: str, gone: Iterable[str]) -> None:
+    """Take items that hold no longer out of their solution's ``knowledge`` field, so that its page shows only what does."""
+    from esoi.structure.intent_registry.rowedit import edit_row
+    from esoi.understanding.readable_specs import spec_knowledge
+    folder, gone = folder_of(config, sid), set(gone)
+    cell = next((r.get("knowledge") or "" for r in read_csv(folder / "solutions.csv") if r.get("solution_id") == sid), "")
+    if gone & set(listed := spec_knowledge.linked_ids(cell) or []):
+        left = [i for i in listed if i not in gone]
+        edit_row(folder, "solutions.csv", "solution_id", sid, {"knowledge": "knowledge.csv: " + SEP.join(left) if left else ""})
 
 
 def a_published_work(source: str) -> bool:

@@ -17,7 +17,7 @@ from esoi.structure.library_adoption import options as choosing
 from esoi.structure.library_adoption.applied import ANSWER_REASON, REASON
 from esoi.structure.library_adoption.apply_in_project import Project
 from esoi.structure.library_adoption.options import STEPS, Doer, Option
-from esoi.optimization.leaderboard.asked_before_a_number import quoted
+from esoi.terminal_text import quoted
 from esoi.structure.library_adoption.screen import Piece, as_data as screen_data, plain, table
 
 OWN = "Why (own words):"      # as whoever chose it, or wants it, said it

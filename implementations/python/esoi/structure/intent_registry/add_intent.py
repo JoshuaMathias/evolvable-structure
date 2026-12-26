@@ -74,10 +74,12 @@ def plan(config: Config, name: str, vision: str, owner: str = "", under: Optiona
         owner_intent = next((i for i in held if row is not None and i.intent_id == row.get("intent_id", "")), None)
         if owner_intent is None:
             import difflib
+
+            from esoi.terminal_text import quoted
             every = [r.get("solution_id", "") for r in registry.load(config).every_solution() if r.get("intent_id")]
             near = difflib.get_close_matches(implements, every, n=3, cutoff=0.4) or every[:3]
             first_near = near[0] if near else "SOLUTION_ID"
-            corrected = f'esoi intent add "{name}" --vision "{vision}"' + (f' --owner "{owner}"' if owner else "") + f" --implements {first_near} --apply"
+            corrected = f"esoi intent add {quoted(name)} --vision {quoted(vision)}" + (f" --owner {quoted(owner)}" if owner else "") + f" --implements {first_near} --apply"
             raise ValueError(f"--implements {implements!r} is not a solution of an intent here. Solutions that exist ({len(every)}): {', '.join(every[:12]) or 'none'}{' ...' if len(every) > 12 else ''}. "
                              f"Add the solution first (`esoi specs add INTENT solution \"TEXT\" --apply`) or use one that exists, for example: {corrected}")
         if under and (config.root / under).resolve() != owner_intent.folder.resolve():

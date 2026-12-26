@@ -29,7 +29,7 @@ import re
 from dataclasses import replace
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
-from esoi.terminal_text import amount, failure, sentence
+from esoi.terminal_text import amount, failure, quoted, sentence
 from esoi.structure.intent_registry import milestones
 from esoi.structure.intent_registry.milestones import Milestone
 from esoi.structure.intent_registry.tables import inherited
@@ -164,7 +164,7 @@ def act_for_tier(config, loaded, solution: Dict[str, str], metric: Dict[str, str
             detail = cascade_report.run_command(component, listed[0], stage)
             return {"kind": "describe", "metric_id": mid, "metric_name": name, "tier": label.lower(), "stage": stage.name, "text": f"{name}, tier {label} ({stage.name}): {detail}"}
         if stage.idea:   # nothing is built to run: the owner, or an AI acting as them, rates the specification, and the prompt for that is one command
-            command = f'esoi spec prompt {sid} --task "rate how likely {sid} achieves the purpose of {name}"'
+            command = f'esoi spec prompt {sid} --task {quoted(f"rate how likely {sid} achieves the purpose of {name}")}'
             return {"kind": "rate", "metric_id": mid, "metric_name": name, "tier": label.lower(), "stage": stage.name, "command": command,
                     "text": f"{name}, tier {label} ({stage.name}): nothing is built to run yet, so the intent owner (or an AI acting as them) rates the specification; `{command}` prints what to answer"}
         return {"kind": "describe", "metric_id": mid, "metric_name": name, "tier": label.lower(), "stage": stage.name,
@@ -1336,11 +1336,9 @@ def run_cli(config, argument: str = "", as_json: bool = False, all_solutions: bo
         if "act" not in result and missing and (have == 0 or not result["next"]):   # with solutions that have milestones the next milestone is the act, as before
             result["act"] = {**specify_first_type_act(loaded, missing, have, subject.intent_id), **({"alone": True} if alone else {}), **({"left": True} if left else {})}
 
-    from esoi.optimization.leaderboard.noted_standing import harms_in_use
-    if isinstance(result, dict) and (harms := harms_in_use(config, loaded)):   # what hurt someone while the way in use was used comes before any other act
-        first_harm = harms[0]
-        result["act"] = {"kind": "harm-in-use", "solution": first_harm.solution_id, "question": first_harm.text, "command": first_harm.keep, "holder": {"type": "person", "name": first_harm.owners}, "text": "\n".join(h.text for h in harms),
-                         "choices": [{"id": "keep", "label": "Keep it, saying why", "command": first_harm.keep}, {"id": "another", "label": "Stop it and use another way", "command": first_harm.stop}, {"id": "changed", "label": "If nobody was harmed, add it again without what crossed the line", "command": first_harm.changed}]}
+    from esoi.optimization.leaderboard import way_in_use
+    if isinstance(result, dict) and (first_of_all := way_in_use.first_act(config, loaded, way_in_use.solutions_of(loaded, kind, subject) if argument else None)):
+        result["act"] = first_of_all
     if isinstance(result, dict) and kind == "solution":   # the top-level kind says what comes first: the act, or an open recovery, not only that a solution was asked about
         first = (result.get("act") or {}).get("kind") or ("recover-first" if any(i["id"].startswith("recover") for i in result.get("also", [])) else "")
         if first:

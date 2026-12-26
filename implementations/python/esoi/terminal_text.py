@@ -20,6 +20,16 @@ def plural(noun: str, n: Any = 2) -> str:
     return noun + ("es" if re.search(r"(s|x|ch|sh)$", noun) else "s")
 
 
+def word(text: str) -> str:
+    """A name, a number or a result as it stands in a command: bare where a shell takes it as it is, and quoted everywhere else."""
+    return text if re.fullmatch(r"[\w.,:/%+@€£-]+", text) else quoted(text)
+
+
+def quoted(text: str) -> str:
+    """Words as they stand in a command, so that every shell hands them on unchanged. Whatever a person said goes through here or ``word`` before it is offered in one."""
+    return f'"{text}"' if not re.search(r'["$`\\!]', text) else "'" + text.replace("'", "'\"'\"'") + "'"
+
+
 def amount(n: Any, noun: str) -> str:
     """A count with its noun: ``1 file``, ``2 files``."""
     return f"{n} {plural(noun, n)}"

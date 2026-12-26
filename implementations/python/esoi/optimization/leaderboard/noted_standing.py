@@ -329,6 +329,18 @@ def is_share(words: str) -> bool:
     return not counts_in_words(words)
 
 
+def takes(words: str, kind: str = "") -> str:
+    """What a result has to be said as: ``NUMBER`` or ``SHARE`` (pass and fail too), as the earlier results are (``kind``), else a number where the metric's words count something; blank where nothing says it yet."""
+    return kind or (NUMBER if counts_in_words(words) else "")
+
+
+def takes_now(config: Any, loaded: Any, solution_id: str, found: Optional["Comparison"] = None) -> str:
+    """The same for the next result of a solution."""
+    if found := found or comparison(config, solution_id, loaded):
+        return takes(found.main.words, found.main.kind)
+    return takes(words_of((metrics_of(loaded, solution_id) or [{}])[0]))
+
+
 def settled(words: str, found: List[Try]) -> List[Try]:
     """The tries with each bare number read as what it is: a share under a metric that is plainly one, and else a number, as it is beside other plain numbers."""
     share = counts_in_words(words) is False and (plainly_pass_or_fail(words) or SHARES.search(words.lower()) is not None)

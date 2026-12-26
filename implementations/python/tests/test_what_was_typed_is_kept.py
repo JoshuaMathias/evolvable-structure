@@ -32,7 +32,7 @@ def every_file(root):
 
 
 def asked(shown):
-    return re.findall(r"^\? (.+?\?)", " ".join(line if line.startswith("? ") else f"\n{line}" for line in words(shown).splitlines()), re.M)
+    return re.findall(r"^\? (.+?\?)", " ".join(f"\n{line}" if line.startswith("? ") else line for line in words(shown).splitlines()), re.M)
 
 
 @pytest.mark.parametrize("unsure", ["dont know", "idk", "no idea", "?", "i dont knwo"])
@@ -61,7 +61,7 @@ def test_every_question_is_asked_in_the_code_and_a_closed_one_understands_who_do
 @pytest.mark.parametrize("typed", ["it was ok, 10 min late", "good but expensive", "so so"])
 def test_words_that_are_no_result_are_in_a_file_before_anything_is_asked_about_them(project, typed):  # noqa: F811
     at_a_terminal(project, "next", typed=ANSWERS)
-    shown = words(at_a_terminal(project, "next", typed=(typed, ""))[1])
+    shown = words(at_a_terminal(project, "next", typed=(typed,))[1])
     assert f"“{typed}”. Which of these is it?" in " ".join(shown.split()) or typed == "so so"
     assert typed in every_file(project)
     if typed != "so so":      # in between is a result
