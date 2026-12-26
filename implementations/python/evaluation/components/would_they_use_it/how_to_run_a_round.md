@@ -24,7 +24,7 @@ The gates come in this order. Rounds are never added together, and every one is 
 
 Everything private or raw stays in a folder outside the repository, here `ROUND`. Commands run from this folder.
 
-1. **See what is next**, and mend first. Everything to change from the last round is fixed, and somebody who didn't fix it checks it. Write how into `recheck` of the finding in `rounds/N.json`: `test: tests/test_x.py::test_y`, or `read: who looked and what they saw`. `esoi run would_they_use_it --impl esoi_as_published --only "K-*"` lists what is open (Tier 2).
+1. **See what is next**, and mend first. Everything to change from the last round is fixed, and somebody who didn't fix it checks it. Write how into `recheck` of the finding in `rounds/N.json`: `test: tests/test_x.py::test_y`, or `read: who looked and what they saw`. `esoi run would_they_use_it --impl esoi_as_published --only "K-*" --force "to see what is open"` lists what is open and runs the tests named (Tier 2).
 
    ```bash
    python rounds.py next
@@ -54,7 +54,7 @@ Everything private or raw stays in a folder outside the repository, here `ROUND`
    python rounds.py show
    ```
 
-10. **Record it** after committing: `esoi run would_they_use_it --impl esoi_as_published --only "R3-*" --record` (`R10-*`, `R30-*`, `R100-*`, and `N-1` for the comparison with Tier 4).
+10. **Record it** after committing: `esoi run would_they_use_it --impl esoi_as_published --only "R3-*" --record` (`R10-*`, `R30-*`, `R100-*`, and `N-1` for the comparison with Tier 4). It refuses while an earlier tier hasn't passed, Tier 1 (the owner's rating of the idea) included; `--force "why"` records it anyway, with the reason.
 
 ## What follows
 
