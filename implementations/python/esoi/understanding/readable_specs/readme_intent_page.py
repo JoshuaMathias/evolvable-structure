@@ -131,6 +131,12 @@ def one_level_below(view: View, registry: Registry, intent: Intent) -> List[str]
     return ["## One level below", "", intro, ""] + lines + [""]
 
 
+def beside(view: View, intent: Intent) -> List[str]:
+    """The section naming the other intents that have no parent either: each stands on its own, and none is a part of another."""
+    others = [i for i in view.intents if i.intent_id and i.is_top and i.intent_id != intent.intent_id] if intent.is_top and intent.intent_id else []
+    return ["## Beside it", "", "Each stands on its own, with a page of its own.", "", *(readme_trail.sub_intent_line(i, intent.folder) for i in others), ""] if others else []
+
+
 def solutions_table(view: View, registry: Registry, intent: Intent) -> List[str]:
     rows = mine(registry.every_solution(), intent.intent_id)
     if not rows:
@@ -299,7 +305,7 @@ def render_glance(registry: Registry, intent: Intent, view: View) -> str:
         lines += ["## Problems and ideals", ""] + shorts
     lines += readme_applied.lines(view, registry, intent)
     lines += solutions_section(view, registry, intent)
-    lines += one_level_below(view, registry, intent)
+    lines += one_level_below(view, registry, intent) + beside(view, intent)
     lines += readme_adopted.lines(view, registry, intent)
     metrics = unattached_metrics(view, registry, intent)
     if metrics:

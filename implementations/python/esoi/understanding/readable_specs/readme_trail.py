@@ -74,10 +74,10 @@ def immediate_parent(steps: List[Step]) -> Optional[Step]:
 
 
 def sub_intent_line(child: Intent, from_folder: Path) -> str:
-    """The list line of a sub-intent: its name linked from ``from_folder``, then its one-liner (the vision statement)."""
+    """The list line of an intent on another one's page, a sub-intent where it has a parent: its name linked from ``from_folder``, then its one-liner (the vision statement)."""
     vision = one_line(one_liner.text(child.row, "intent"))
     name = one_line(child.row.get("name", "")) or child.intent_id
-    return f"- **[{name}]({link(from_folder, child.folder / FILE)})** (sub-intent)" + (f": {vision}" if vision else "")
+    return f"- **[{name}]({link(from_folder, child.folder / FILE)})**{' (sub-intent)' if child.parent else ''}" + (f": {vision}" if vision else "")
 
 
 def sub_intents_of(view: View, solution_ids: List[str]) -> List[Intent]:

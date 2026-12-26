@@ -107,6 +107,42 @@ def plan(config: Config, child: str, solution: str, apply: bool = False, replace
     return lines, None
 
 
+LATER = "None of these, I'll decide later"
+
+
+def place_intent_act(loaded, intent, by_id: Dict[str, Any]) -> Dict[str, Any]:
+    """The act of an intent in a folder below another that is not yet connected to a solution: ask, in plain words, which of the parent's own solutions it helps carry
+    out, with numbered choices read from the parent's real solutions. That it stands on its own is an answer too, and it isn't asked again. The command of each choice is drafted for an AI; a person only answers the number."""
+    name = intent.row.get("name", "") or intent.intent_id
+    pname = (by_id[intent.parent].row.get("name", "") if intent.parent in by_id else "") or intent.parent
+    found = [r for r in loaded.every_solution() if r.get("intent_id", "") == intent.parent]
+    choices = [{"id": r.get("solution_id", ""), "solution_id": r.get("solution_id", ""), "name": r.get("name", "") or r.get("solution_id", ""),
+                "purpose": " ".join((r.get("purpose") or r.get("description") or "").split()),
+                "command": f"esoi place {intent.intent_id} --solution {r.get('solution_id', '')} --apply",
+                "dry_run": f"esoi place {intent.intent_id} --solution {r.get('solution_id', '')}", "preselected": len(found) == 1}
+               for r in found]
+    owners = owners_of(intent)
+    if owners:   # any one listed owner may confirm, and who did is recorded with --by
+        for c in choices:
+            c["command"] += f" --by {owners[0]}"
+            c["dry_run"] += f" --by {owners[0]}"
+    act: Dict[str, Any] = {"kind": "place-intent", "intent": intent.intent_id, "parent": intent.parent, "choices": choices, "owners": owners,
+                           "confirm": ("any one of the owners may confirm; --by NAME records who did" if owners else "no owner is listed; --by NAME is optional"),
+                           "none": {"id": intents.NO_PARENT, "label": f"No, {name} stands on its own", "command": f"esoi place {intent.intent_id} --solution {intents.NO_PARENT} --apply" + (f" --by {owners[0]}" if owners else "")},
+                           "later": {"id": "later", "label": LATER, "command": None}, "holder": {"type": "", "name": ""}}
+    if not found:
+        act["question"] = f"{name} isn't connected to anything yet, and {pname} has no solutions yet, so there is nothing to connect it to. Is {name} a part of {pname}?"
+        act["next_step"] = {"say": f"Specify a solution of {pname} first", "command": f"esoi next {intent.parent}"}
+        act["text"] = act["question"] + f" Next: specify one with `esoi next {intent.parent}`, then come back. If it stands on its own: `{act['none']['command']}`"
+        return act
+    one = len(found) == 1
+    act["question"] = (f"{name} isn't connected to anything yet. {pname} has " + ("this solution" if one else "these solutions") +
+                       f". {'Does' if one else 'Which one does'} {name} help " + ("carry it out?" if one else "carry out?"))
+    lines = [f"- {c['id']}: {c['name']}" + (f": {c['purpose']}" if c["purpose"] else "") + (" (suggested)" if c["preselected"] else "") + f"\n     {c['command']}" for c in choices]
+    act["text"] = "\n".join([act["question"], *lines, f"- {act['none']['id']}: {act['none']['label']}\n     {act['none']['command']}", f"- later: {LATER} (it stays unconnected and tracked)"])
+    return act
+
+
 def run_cli(config: Config, child: str, solution: str, apply: bool, replace: bool, say=print, by: str = "", agreed_by: str = "") -> int:
     lines, error = plan(config, child, solution or "", apply, replace, by or "", agreed_by)
     if error:

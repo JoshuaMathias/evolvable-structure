@@ -524,7 +524,7 @@ class Taking:
         if problems:
             return "", about
         try:
-            return add_intent.plan(self.config, about["name"].text, about["vision_statement"].text, by="ai")[2], about
+            return add_intent.plan(self.config, about["name"].text, about["vision_statement"].text, by="ai", peer=True)[2], about
         except ValueError as error:
             problems.append(str(error))
             return "", about
@@ -860,7 +860,7 @@ class Taking:
     def write_intent(self) -> None:
         from esoi.structure.intent_registry import add_intent
         about = self.new[1]
-        folder, _, iid, _ = add_intent.plan(self.config, about["name"].text, about["vision_statement"].text, apply=True, by="ai")
+        folder, _, iid, _ = add_intent.plan(self.config, about["name"].text, about["vision_statement"].text, apply=True, by="ai", peer=True)      # nobody said that it is a part of another one
         if theirs := ";".join(f for f in INTENT_FIELDS if self.verbatim(about[f]) == "person"):
             rowedit.edit_row(folder, "intent.csv", "intent_id", iid, {"human_written_fields": theirs})
         for f in INTENT_FIELDS:

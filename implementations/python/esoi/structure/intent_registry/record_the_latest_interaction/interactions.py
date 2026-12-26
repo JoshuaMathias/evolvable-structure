@@ -93,8 +93,7 @@ def spec_digest(config: Config, scope: str) -> str:
 
 def choice_ids(act: Dict[str, Any]) -> List[str]:
     ids = [str(c.get("solution_id") or c.get("id")) for c in act.get("choices", [])]
-    if act.get("later"):
-        ids.append("later")
+    ids += [key for key in ("none", "later") if act.get(key)]
     if act.get("kind") == "specify-field":
         ids = ["write"]
     return ids or ["done"]
