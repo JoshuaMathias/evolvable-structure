@@ -35,7 +35,7 @@
      "supported_way": "",
      "way_worked": false,
      "same_as": "",
-     "recheck": ""
+     "recheck": "test: tests/test_flaws_people_met.py::test_joon_a_once_decided_with_a_day_the_first_thing_said_is_to_go_and_do_it"
     },
     {
      "id": "joon-b",
@@ -54,7 +54,7 @@
      "supported_way": "",
      "way_worked": false,
      "same_as": "",
-     "recheck": ""
+     "recheck": "test: tests/test_flaws_people_met.py::test_joon_b_the_files_are_named_before_they_are_made"
     },
     {
      "id": "joon-c",
@@ -73,7 +73,7 @@
      "supported_way": "The dead end prints the command that works: `esoi attest lighting-old-or-new put-the-old-lighting-back --result pass --reason \"WHAT HAPPENED\"`. It is also the reminder's second line and is described in docs/reference/attest.md. In the log it stopped the reminder on the 10th. The first suggested command is still useless at that point; reproduced.",
      "way_worked": true,
      "same_as": "",
-     "recheck": ""
+     "recheck": "test: tests/test_flaws_people_met.py::test_joon_c_on_the_day_the_first_command_notes_how_it_went"
     },
     {
      "id": "joon-d",
@@ -92,7 +92,7 @@
      "supported_way": "Moving the first date before the override works: `esoi answer lighting-old-or-new \"how often: once. Look again on 20 January 2027\" --apply`, then `esoi override`. Tried: nothing on the 10th and one reminder on the 20th. `esoi answer` is described in docs/how-to/apply-by-hand.md as the way to say an answer otherwise, but neither the page nor the override's output says it is needed here. Noting the result early with `esoi attest` before the override did not help: the 10 January reminder still came.",
      "way_worked": true,
      "same_as": "",
-     "recheck": ""
+     "recheck": "test: tests/test_flaws_people_met.py::test_joon_d_deciding_closes_the_earlier_day"
     },
     {
      "id": "joon-e",
@@ -111,7 +111,7 @@
      "supported_way": "",
      "way_worked": false,
      "same_as": "",
-     "recheck": ""
+     "recheck": "test: tests/test_flaws_people_met.py::test_joon_e_no_metric_is_named_where_none_chose"
     }
    ]
   },
@@ -155,7 +155,7 @@
      "supported_way": "",
      "way_worked": false,
      "same_as": "",
-     "recheck": ""
+     "recheck": "test: tests/test_flaws_people_met.py::test_the_page_says_what_was_missing[samira-b]"
     },
     {
      "id": "samira-c",
@@ -174,7 +174,7 @@
      "supported_way": "Yes, a limit: `esoi specs set metric-pick-a-style cascading_conditionals \"by-hand [limit=45]\"`, described in docs/reference/attest.md. Tried: \"paper-fold-updo has 58 ..., above its limit of 45\", and the same for the waves at 55. In this case the output didn't point to it. It also makes the braid the only one left (see samira-b).",
      "way_worked": true,
      "same_as": "",
-     "recheck": ""
+     "recheck": "test: tests/test_flaws_people_met.py::test_samira_c_a_line_in_words_is_never_compared_in_silence"
     },
     {
      "id": "samira-d",
@@ -193,7 +193,7 @@
      "supported_way": "",
      "way_worked": false,
      "same_as": "",
-     "recheck": ""
+     "recheck": "test: tests/test_flaws_people_met.py::test_samira_d_two_signs_ask_which_one_decides_and_the_comparison_names_what_it_ranks_by"
     },
     {
      "id": "samira-e",
@@ -212,7 +212,7 @@
      "supported_way": "Yes, shown in the reply itself (\"or a date such as 5 February 2027\"; \"If not, say it otherwise\"). Giving rhythm and dated day together works. Tried: the full sentence with 2027 offered \"Again and again, and I look on 10 January 2027\", and \"every week, and I look on 10 January 2027\" was understood at once. A date without a year isn't read, and a date alone is taken as \"one time\"; both reproduced.",
      "way_worked": true,
      "same_as": "tove-c",
-     "recheck": ""
+     "recheck": "test: tests/test_flaws_people_met.py::test_samira_e_a_day_without_a_year_is_kept_and_the_form_is_shown"
     },
     {
      "id": "samira-f",
@@ -231,7 +231,7 @@
      "supported_way": "",
      "way_worked": false,
      "same_as": "",
-     "recheck": ""
+     "recheck": "test: tests/test_flaws_people_met.py::test_the_page_says_what_was_missing[samira-f]"
     }
    ]
   },
@@ -256,7 +256,7 @@
      "supported_way": "",
      "way_worked": false,
      "same_as": "",
-     "recheck": ""
+     "recheck": "test: tests/test_flaws_people_met.py::test_tove_a_a_line_about_hours_is_never_offered_as_a_limit_on_money"
     },
     {
      "id": "tove-b",
@@ -275,7 +275,7 @@
      "supported_way": "",
      "way_worked": false,
      "same_as": "",
-     "recheck": ""
+     "recheck": "test: tests/test_flaws_people_met.py::test_tove_b_what_an_ai_writes_is_never_in_the_persons_own_words"
     },
     {
      "id": "tove-c",
@@ -294,7 +294,7 @@
      "supported_way": "Yes: the reply says what it understood and prints the command to say it otherwise (also in docs/how-to/apply-by-hand.md). Rhythm and date together work: in the log \"twice a week, and I look on 31 January 2027\" was understood as about 2 times a week with that day, and \"every week, and I look on ...\" worked when tried. But the question itself offers a date alone as an answer (\"Or give the date on which you will look\"). Reproduced: the date alone gives \"it is done one time\".",
      "way_worked": true,
      "same_as": "",
-     "recheck": ""
+     "recheck": "test: tests/test_flaws_people_met.py::test_tove_c_a_day_leaves_how_often_as_it_is"
     },
     {
      "id": "tove-d",
@@ -313,7 +313,7 @@
      "supported_way": "The full output already says it. Reproduced: the summary line shows 6 of 9 with no mark, but the list of single results under it ends with \"and 3 earlier\". The assistant had cut that list (\"I left out only the list of single cakes\"), so \"nothing says that three are left out\" is not true of the program's whole output, only of the summary line and the later \"What each showed\" line.",
      "way_worked": true,
      "same_as": "",
-     "recheck": ""
+     "recheck": "test: tests/test_flaws_people_met.py::test_tove_d_a_cut_list_says_how_many_there_are"
     },
     {
      "id": "tove-e",
@@ -332,7 +332,7 @@
      "supported_way": "",
      "way_worked": false,
      "same_as": "",
-     "recheck": ""
+     "recheck": "test: tests/test_flaws_people_met.py::test_the_page_says_what_was_missing[tove-e]"
     },
     {
      "id": "tove-f",
@@ -351,7 +351,7 @@
      "supported_way": "",
      "way_worked": false,
      "same_as": "",
-     "recheck": ""
+     "recheck": "test: tests/test_flaws_people_met.py::test_the_page_says_what_was_missing[tove-f]"
     }
    ]
   }
