@@ -15,6 +15,16 @@ def run_run(config, args: argparse.Namespace) -> int:
     return harness.run_cli(args.rest, config)
 
 
+def run_compare(config, args: argparse.Namespace) -> int:
+    from esoi.optimization.measurement_harness.labelled_answer_check.compare_functions import run_cli
+    from esoi.optimization.measurement_harness.run_errors import RunError
+    try:
+        return run_cli(args.functions, args.cases, args.expected, args.input, args.empty, args.keep)
+    except (RunError, ValueError, OSError) as error:
+        print(failure(f"{error}"), file=sys.stderr)
+        return 2
+
+
 def run_cassette(config, args: argparse.Namespace) -> int:
     from esoi.optimization.measurement_harness.interface import cassette_run_cli
     return cassette_run_cli(args.rest, str(config.harness.get("cassette", "")), config.root)
@@ -226,6 +236,13 @@ def run_select(config, args: argparse.Namespace) -> int:
 
 
 TABLE = """
+compare | needs_config=False | Which of two functions gets more of your own examples right, where they differ, and how sure that is. It needs no project and writes nothing
+    functions | nargs=+ metavar=FILE.py:FUNCTION | The functions to compare, the one you use now first
+    --cases | required=True metavar=FILE.csv | Your examples, one per line, with what goes in and the right answer in columns
+    --expected | required=True metavar=COLUMN | The column with the right answer; an empty cell means that no answer is right
+    --input | default= metavar=COLUMNS | The columns to give the function, in order and with commas between them (needed only when the names don't show it)
+    --empty | type=float default=None metavar=WORTH | What an empty answer is worth, from 0 (as bad as a wrong one, which is the default) to 1 (as good as a right one)
+    --keep | default= metavar=NAME | Keep the comparison under this name in the ESOI project here (one is started if there is none), so that `esoi run --stale` repeats it
 run | add_help=False | Run one implementation over a component's cases
     rest | nargs=REMAINDER |
 stale | | Which changed files a recorded result measures (what makes a row stale, and who owns each changed file)

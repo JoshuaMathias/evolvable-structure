@@ -8,12 +8,15 @@ What a script or a nightly job learns from an `esoi` command without reading wha
 | 1 | Looked, and something is wrong or has to change | Stops, and shows the output to a person |
 | 2 | Could not begin: a word, a file or a setting is missing or wrong. Nothing was measured, checked or changed | Stops, and somebody corrects the command or the setup |
 
+`esoi COMMAND --help` says what a command takes, and `esoi --help --all` lists every command; both end with 0, inside a project or not.
+
 An error in the program itself also ends with 1. Commands without a line below follow the table above.
 
 | Command | 1 when |
 |---|---|
 | `esoi run COMPONENT --impl NAME` | a [gate case](../../implementations/python/docs/evaluation-components.md) failed, or every case raised an error. Other failed cases are a result: 0 |
 | `esoi run --stale`, also with `--all` | a result could not be measured again, or an implementation that is in use fails a gate case in the result it has now, whether it was run again or not. With `--plan` nothing runs, so 0 |
+| `esoi compare` | never: it says which is ahead, whichever that is. 2 when a file, a column or a function is not there |
 | `esoi leaderboard` | never: it shows what stands |
 | `esoi leaderboard --strict` | another implementation is to replace the one in use; the one in use failed a gate case or is below its stage's `min-pass-rate`; the comparison rests on a result of older code; or the one in use dropped by more than chance |
 | `esoi leaderboard --no-drop` | the same, and on any drop |

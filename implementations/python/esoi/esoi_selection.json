@@ -159,7 +159,7 @@
   "applies": "evolve-way-of-working",
   "default": "ui",
   "evidence": {
-   "detail": "needs_first is better than least_certain_first (needs_first 1 (95% 0.89 to 1.00) against least_certain_first 0.467 (95% 0.30 to 0.64), difference +0.533; two-sided exact McNemar test, Holm-adjusted p=3.05e-05, 16 of 30 cases disagree)",
+   "detail": "needs_first is better than least_certain_first (1 against 0.467; two-sided exact McNemar test, p=3.05e-05, 16 of 30 cases disagree)",
    "p": 3.1e-05,
    "verdict": "WIN"
   },
@@ -317,7 +317,7 @@
   "applies": "evolve-python-code",
   "default": "stated_and_conditions",
   "evidence": {
-   "detail": "stated_and_conditions leads stated_only (stated_and_conditions 1 (95% 0.74 to 1.00) against stated_only 0.455 (95% 0.21 to 0.72), difference +0.545; best guess, not yet significant, two-sided exact McNemar test, Holm-adjusted p=0.0312, 6 of 11 cases disagree)",
+   "detail": "stated_and_conditions is ahead of stated_only, but it may be chance (1 against 0.455; two-sided exact McNemar test, p=0.0312, 6 of 11 cases disagree)",
    "p": 0.03125,
    "verdict": "WIN"
   },
@@ -330,7 +330,7 @@
   "applies": "evolve-python-code",
   "default": "read-recorded-signals",
   "evidence": {
-   "detail": "recorded_signals is better than count_the_items (recorded_signals 1 (95% 0.82 to 1.00) against count_the_items 0.444 (95% 0.25 to 0.66), difference +0.556; two-sided exact McNemar test, Holm-adjusted p=0.00195, 10 of 18 cases disagree)",
+   "detail": "recorded_signals is better than count_the_items (1 against 0.444; two-sided exact McNemar test, p=0.00195, 10 of 18 cases disagree)",
    "p": 0.001953,
    "verdict": "WIN"
   },
@@ -361,7 +361,7 @@
   "applies": "evolve-data-model",
   "default": "beside_code",
   "evidence": {
-   "detail": "beside_code is better than esoi_folder (beside_code 0.46 (95% 0.33 to 0.60) against esoi_folder 0 (95% 0.00 to 0.07), difference +0.46; two-sided exact McNemar test, Holm-adjusted p=2.38e-07, 23 of 50 cases disagree)",
+   "detail": "beside_code is better than esoi_folder (0.46 against 0; two-sided exact McNemar test, p=2.38e-07, 23 of 50 cases disagree)",
    "p": 0.0,
    "verdict": "WIN"
   },
@@ -409,7 +409,7 @@
   "applies": "evolve-python-code",
   "default": "import_closure",
   "evidence": {
-   "detail": "import_closure is better than component_paths (import_closure 0.836 (95% 0.72 to 0.91) against component_paths 0.618 (95% 0.49 to 0.73), difference +0.218; two-sided exact McNemar test, Holm-adjusted p=0.000488, 12 of 55 cases disagree); import_closure is better than repo_wide (import_closure 0.836 (95% 0.72 to 0.91) against repo_wide 0.218 (95% 0.13 to 0.34), difference +0.618; two-sided exact McNemar test, Holm-adjusted p=2.33e-10, 34 of 55 cases disagree)",
+   "detail": "import_closure is better than component_paths (0.836 against 0.618; two-sided exact McNemar test, p=0.000488, 12 of 55 cases disagree); import_closure is better than repo_wide (0.836 against 0.218; two-sided exact McNemar test, p=2.33e-10, 34 of 55 cases disagree)",
    "p": 0.0,
    "verdict": "WIN"
   },
@@ -425,6 +425,14 @@
   "modules": {
    "review-sheet-and-corrections": "esoi.structure.intent_registry.label_cases.labels"
   }
+ },
+ "labelled-answer-check": {
+  "applies": "evolve-without-breaking-dependents",
+  "default": "labelled-cases",
+  "modules": {
+   "labelled-cases": "esoi.optimization.measurement_harness.labelled_answer_check.interface"
+  },
+  "specializes": "measure-by-perspective"
  },
  "leaderboard": {
   "applies": "evolve-python-code",
@@ -449,7 +457,7 @@
   "applies": "evolve-python-code",
   "default": "live_index",
   "evidence": {
-   "detail": "live_index leads skill_rows (live_index 1 (95% 0.72 to 1.00) against skill_rows 0.6 (95% 0.31 to 0.83), difference +0.4; best guess, not yet significant, two-sided exact McNemar test, Holm-adjusted p=0.125, 4 of 10 cases disagree); live_index leads specs_only (live_index 1 (95% 0.72 to 1.00) against specs_only 0.3 (95% 0.11 to 0.60), difference +0.7; best guess, not yet significant, two-sided exact McNemar test, Holm-adjusted p=0.0312, 7 of 10 cases disagree)",
+   "detail": "live_index is ahead of skill_rows, but it may be chance (1 against 0.6; two-sided exact McNemar test, p=0.125, 4 of 10 cases disagree); live_index is ahead of specs_only, but it may be chance (1 against 0.3; two-sided exact McNemar test, p=0.0312, 7 of 10 cases disagree)",
    "p": 0.03125,
    "verdict": "WIN"
   },
@@ -478,9 +486,9 @@
   "applies": "evolve-python-code",
   "default": "two-questions-one-call",
   "evidence": {
-   "detail": "defined_levels is exactly equal to two_questions on the metric (defined_levels 0.875 (95% 0.69 to 0.96) against two_questions 0.875 (95% 0.69 to 0.96), difference +0), so two_questions stays; one_open_question is exactly equal to two_questions on the metric (one_open_question 0.875 (95% 0.69 to 0.96) against two_questions 0.875 (95% 0.69 to 0.96), difference +0), so two_questions stays",
+   "detail": "two_questions: its pass rate is below the stage's minimum of 0.9, and no other measured on the same cases may take its place",
    "p": 1.0,
-   "verdict": "TIE"
+   "verdict": "FAILED"
   },
   "modules": {
    "defined-levels": "esoi.optimization.provide_measuring_solutions.measuring.structure_fit.interface",
@@ -576,7 +584,7 @@
   "applies": "evolve-python-code",
   "default": "at_a_glance",
   "evidence": {
-   "detail": "at_a_glance leads full_page (at_a_glance 0.5 (95% 0.15 to 0.85) against full_page 0 (95% 0.00 to 0.49), difference +0.5; best guess, not yet significant, two-sided exact McNemar test, Holm-adjusted p=1, 2 of 4 cases disagree); at_a_glance leads links_page (at_a_glance 0.5 (95% 0.15 to 0.85) against links_page 0 (95% 0.00 to 0.49), difference +0.5; best guess, not yet significant, two-sided exact McNemar test, Holm-adjusted p=1, 2 of 4 cases disagree)",
+   "detail": "at_a_glance is ahead of full_page, but it may be chance (0.5 against 0; two-sided exact McNemar test, p=1, 2 of 4 cases disagree); at_a_glance is ahead of links_page, but it may be chance (0.5 against 0; two-sided exact McNemar test, p=1, 2 of 4 cases disagree)",
    "p": 1.0,
    "verdict": "WIN"
   },
@@ -688,7 +696,7 @@
   "applies": "evolve-code",
   "default": "two_pages",
   "evidence": {
-   "detail": "two_pages is better than written_anew (two_pages 1 (95% 0.82 to 1.00) against written_anew 0.556 (95% 0.34 to 0.75), difference +0.444; two-sided exact McNemar test, Holm-adjusted p=0.00781, 8 of 18 cases disagree)",
+   "detail": "two_pages is better than written_anew (1 against 0.556; two-sided exact McNemar test, p=0.00781, 8 of 18 cases disagree)",
    "p": 0.007812,
    "verdict": "WIN"
   },
@@ -712,7 +720,7 @@
   "applies": "evolve-python-code",
   "default": "network_tiered",
   "evidence": {
-   "detail": "network_tiered is better than all_knowledge (network_tiered 0.999 against all_knowledge 0.68, difference +0.318; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.00391, 10 of 22 cases disagree); network_tiered is better than definition_only (network_tiered 0.999 against definition_only 0.331, difference +0.667; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=2.86e-06, 21 of 22 cases disagree); network_tiered is better than no_knowledge (network_tiered 0.999 against no_knowledge 0.681, difference +0.318; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.00391, 10 of 22 cases disagree)",
+   "detail": "network_tiered is better than all_knowledge (0.999 against 0.68; two-sided exact sign test on per-case balanced scores, p=0.00391, 10 of 22 cases disagree); network_tiered is better than definition_only (0.999 against 0.331; two-sided exact sign test on per-case balanced scores, p=2.86e-06, 21 of 22 cases disagree); network_tiered is better than no_knowledge (0.999 against 0.681; two-sided exact sign test on per-case balanced scores, p=0.00391, 10 of 22 cases disagree)",
    "p": 3e-06,
    "verdict": "WIN"
   },
@@ -724,7 +732,7 @@
   "applies": "evolve-python-code",
   "default": "index_with_links",
   "evidence": {
-   "detail": "index_with_links leads lexical_index (index_with_links 0.629 against lexical_index 0.624, difference +0.0055; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1, 4 of 86 cases disagree); index_with_links is better than lexical_then_model (index_with_links 0.629 against lexical_then_model 0.503, difference +0.126; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=8.16e-11, 86 of 86 cases disagree); index_with_links is better than model_classifier (index_with_links 0.629 against model_classifier 0.458, difference +0.171; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=8.16e-11, 86 of 86 cases disagree)",
+   "detail": "index_with_links is ahead of lexical_index, but it may be chance (0.629 against 0.624; two-sided exact sign test on per-case balanced scores, p=1, 4 of 86 cases disagree); index_with_links is better than lexical_then_model (0.629 against 0.503; two-sided exact sign test on per-case balanced scores, p=8.16e-11, 86 of 86 cases disagree); index_with_links is better than model_classifier (0.629 against 0.458; two-sided exact sign test on per-case balanced scores, p=8.16e-11, 86 of 86 cases disagree)",
    "p": 0.0,
    "verdict": "WIN"
   },
@@ -737,7 +745,7 @@
   "applies": "evolve-python-code",
   "default": "lexical-vector-gated",
   "evidence": {
-   "detail": "lexical_only is exactly equal to gated on the metric (lexical_only 1 (95% 0.61 to 1.00) against gated 1 (95% 0.61 to 1.00), difference +0), so gated stays",
+   "detail": "lexical_only is exactly equal to gated on the metric (1 against 1), so gated stays",
    "p": 1.0,
    "verdict": "TIE"
   },
@@ -794,7 +802,7 @@
   "applies": "evolve-python-code",
   "default": "balanced_static",
   "evidence": {
-   "detail": "balanced_static is better than file_size_only (balanced_static 0.997 against file_size_only 0.441, difference +0.555; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=3.11e-08, 43 of 49 cases disagree)",
+   "detail": "balanced_static is better than file_size_only (0.997 against 0.441; two-sided exact sign test on per-case balanced scores, p=3.11e-08, 43 of 49 cases disagree)",
    "p": 0.0,
    "verdict": "WIN"
   },
@@ -836,7 +844,7 @@
   "applies": "evolve-python-code",
   "default": "needs-of-the-next-priority",
   "evidence": {
-   "detail": "needs_first is better than least_certain_first (needs_first 1 (95% 0.89 to 1.00) against least_certain_first 0.467 (95% 0.30 to 0.64), difference +0.533; two-sided exact McNemar test, Holm-adjusted p=3.05e-05, 16 of 30 cases disagree)",
+   "detail": "needs_first is better than least_certain_first (1 against 0.467; two-sided exact McNemar test, p=3.05e-05, 16 of 30 cases disagree)",
    "p": 3.1e-05,
    "verdict": "WIN"
   },
@@ -849,7 +857,7 @@
   "applies": "evolve-python-code",
   "default": "priorities-to-weights",
   "evidence": {
-   "detail": "beaten by stated-priorities: outcome-fitted is exactly equal to priorities-to-weights on the metric (outcome-fitted 0.889 (95% 0.57 to 0.98) against priorities-to-weights 0.889 (95% 0.57 to 0.98), difference +0), so priorities-to-weights stays; best guess, not yet significant: stated-priorities leads priorities-to-weights (stated-priorities 1 (95% 0.70 to 1.00) against priorities-to-weights 0.889 (95% 0.57 to 0.98), difference +0.111; two-sided exact McNemar test, Holm-adjusted p=1, 1 of 9 cases disagree); more cases would settle it",
+   "detail": "outcome-fitted is exactly equal to priorities-to-weights on the metric (0.889 against 0.889), so priorities-to-weights stays; stated-priorities is ahead of priorities-to-weights, but it may be chance (1 against 0.889; two-sided exact McNemar test, p=1, 1 of 9 cases disagree); more cases would settle it",
    "p": 1.0,
    "verdict": "LOSS"
   },

@@ -87,7 +87,7 @@ def current_sha(config: Config, component: str = "", impl: str = "") -> str:
         with intents.one_state(config):   # what each file says is read once and kept
             return sha + ("-dirty" if staleness.dirty_counts(config, component, impl) else "")
     if git(config, "status", "--porcelain", "--", *own_code_paths(config),
-           config.evaluation_dir, f":(exclude){config.results}", f":(exclude){config.per_case}", f":(exclude){config.runs_log}"):
+           config.evaluation_dir, f":(exclude){config.results}", f":(exclude){config.per_case}", f":(exclude){config.runs_log}", ":(exclude,glob)**/__pycache__/**"):
         sha += "-dirty"
     return sha
 

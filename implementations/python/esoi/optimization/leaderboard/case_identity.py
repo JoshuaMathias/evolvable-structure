@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import importlib.util
+import re
 import sys
 from pathlib import Path
 from typing import Dict, List, Tuple
@@ -11,11 +12,18 @@ from esoi.optimization.leaderboard.results_log import Row
 from esoi.structure.intent_registry import project_code
 
 
+def named_in_scorer(folder: Path) -> List[Path]:
+    """The case file a scorer names, ``CASES = "../../../labelled.csv"`` seen from its folder, read without running it: cases a person keeps where they were."""
+    score = folder / "score.py"
+    named = re.search(r"^CASES = ([\"'])(.+)\1$", score.read_text(encoding="utf-8"), re.M) if score.is_file() else None
+    return [(folder / named[2]).resolve()] if named else []
+
+
 def cases_files(component: str, eval_dir: Path) -> List[Path]:
     """The case files a component is scored on: ``cases.json`` (or ``cases.csv`` when the dataset is reviewed as a
-    sheet), plus every ``datasets/*.json`` of a component whose cases live in a dataset folder, plus the ``case_corrections.csv`` people keep."""
+    sheet, or the file the scorer names), plus every ``datasets/*.json`` of a component whose cases live in a dataset folder, plus the ``case_corrections.csv`` people keep."""
     folder = Path(eval_dir) / component
-    main = next((folder / n for n in ("cases.json", "cases.csv") if (folder / n).is_file()), None)
+    main = next((path for path in [folder / "cases.json", folder / "cases.csv", *named_in_scorer(folder)] if path.is_file()), None)
     corrections = folder / "case_corrections.csv"   # people's labels and choices are part of the case set (case_corrections)
     return ([main] if main else []) + sorted((folder / "datasets").glob("*.json")) + ([corrections] if corrections.is_file() else [])
 

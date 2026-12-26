@@ -461,8 +461,8 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
   - **[Faithful measurement](SPECS.md#ideal-faithful-measurement):** The real thing, the problem solved in the wild, is what matters. A measurement has value to the degree that what it measures is what is truly used, in the conditions of its use, and that its result moves when the real outcome does.
 - **Uses:** [Evolve without breaking dependents](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents)
 - **Used by:** [Measure implementations on real cases](measurement_harness/README.md), [Optimize intent](../README.md)
-- **Entry call:** No entry declared
-- **Selected implementation:** **[Labelled Cases Scored against Accepted Answers](measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-checklabelled-cases):** Not yet built. Each answer is scored against its labelled case and the answers accepted for it; for an implementation that learns, labelled cases are split with a fixed seed into learn and test parts.
+- **Entry call:** `esoi.run("labelled-answer-check", {'answer': 'CARD', 'label': 'CARD'})`
+- **Selected implementation:** **[Labelled Cases Scored against Accepted Answers](measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-checklabelled-cases):** Each answer of a function is held against the label of its case and is right, wrong or empty; where the label is empty, an empty answer is right. The cases are a table with one row per case and one column for the label. It compares two functions once, without a project, or measures them again whenever a case is added. What an empty answer is worth beside a wrong one can be set.
 - **Latest result:** not measured yet
 - **Metric:** **[Rate a measure's specification](measurement_harness/labelled_answer_check/SPECS.md#metric-for-check-answers-against-labels):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
   - **Formula:** [(measure-rating, 1)]

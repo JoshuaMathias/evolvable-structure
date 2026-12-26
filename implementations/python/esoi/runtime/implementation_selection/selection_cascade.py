@@ -321,7 +321,8 @@ def load_declared(config: Any, solution_id: str) -> Dict[str, Any]:
             import_recorded(solution_id, name, project, config)
     scopes = [s for s, i in REGISTRY if i == solution_id]
     where = config.package if (config.package or "") in scopes else (scopes[0] if scopes else "")
-    return dict(REGISTRY[(where, solution_id)].implementations) if (where, solution_id) in REGISTRY else {}
+    held = REGISTRY[(where, solution_id)].implementations if (where, solution_id) in REGISTRY else {}
+    return {name: import_ref(target) if isinstance(target, str) else target for name, target in held.items()}
 
 
 def snapshot(config: Any) -> Dict[str, Any]:

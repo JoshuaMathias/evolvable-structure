@@ -14,7 +14,7 @@ from esoi.structure.structure_check.rules.modulefacts import Facts
 SUMMARIES = {
     "S1": "Every file belongs to exactly one component and every component path glob matches a file; a document named in `documents` is a file of that component and has one owning solution.",
     "S2": "Every component row has a role and a layer from the configured set.",
-    "S3": "No Python file at the repository root (unless root_python_files is set, the file is listed in "
+    "S3": "No Python file at the repository root, once the project names its package (unless root_python_files is set, the file is listed in "
           "root_python_allow, or a waiver names it).",
     "S4": "No Python module over the size ceiling (max_lines); split by role or waive with a reason.",
     "S5": "Every module of the package opens with a docstring that states its role.",
@@ -121,7 +121,7 @@ def ownership_problems(ctx: Context) -> List[str]:
             bad.append(f"S1 {f}: belongs to no component (add it to {config.structure_dir}/components.csv: `esoi components set COMPONENT_ID path \"{f}\" --apply` adds a component for it)")
         elif len(owning) > 1:
             bad.append(f"S1 {f}: belongs to several components {owning}")
-    if config.package and not config.root_python_files:      # where no package is named, the project says nothing about where its Python files go
+    if config.package and not config.root_python_files:   # a project that named no package has not chosen where its code goes, and a script at its root is where people keep one
         for f in ctx.files:
             if "/" not in f and f.endswith(".py") and f not in config.root_python_allow and not ctx.waived("S3", f):
                 bad.append(f"S3 {f}: .py file at the repo root (use tests/, scripts/ or the package)")

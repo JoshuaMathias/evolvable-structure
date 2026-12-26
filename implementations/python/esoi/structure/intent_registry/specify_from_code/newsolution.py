@@ -212,6 +212,25 @@ def create(config: Config, solution_id: str, intent_id: Optional[str] = None, ap
     return written
 
 
+def create_kept(config: Config, sid: str, module: str, names: List[str]) -> List[str]:
+    """The specifications of a solution whose ways ``module`` registers and measures (``esoi compare --keep``), the first of ``names`` selected because it is what runs today. Returns the files written."""
+    if sid in {r.get("solution_id") for r in registry_module.load(config).every_solution()}:
+        raise ValueError(f"{sid} exists already; choose another name")
+    folder, fn, template, written = declarations.intent_folder(config, None), sid.replace("-", "_"), load_template(TEMPLATE_DATA), []
+    tables = {name: declarations.table_rows(folder, f"{name}.csv", f"{name[:-1]}_id", template, name[:-1]) for name in ("problems", "ideals", "solutions", "implementations", "metrics")}
+    new = new_spec_rows(tables, sid, module, f"esoi run {fn} --impl {names[0]}")
+    new["solutions"].update(problem_ids="", ideal_ids="", implementations=";".join(names), selected=names[0])
+    new["metrics"].update(purpose="Share of the labelled cases answered right (higher is better)")
+    ways = [{**new["implementations"], "implementation_id": f"{sid}:{name}", "name": declarations.title(name)} for name in names]
+    for name, rows in (("solutions", [new["solutions"]]), ("implementations", ways), ("metrics", [new["metrics"]])):
+        columns, there = tables[name]
+        write_csv(folder / f"{name}.csv", columns, there + rows)
+        written.append(str((folder / f"{name}.csv").relative_to(config.root)))
+    if registry_module.load(config).components:
+        written.append(write_components(config, folder, sid, fn, module, str(Path(module).parent)))
+    return written
+
+
 def create_in_words(config: Config, sid: str, intent_id: Optional[str], apply: bool, purpose: str, by: str = "person") -> List[str]:
     """A solution of a project with no code: its purpose, and nothing for a program. Its alternatives and results are added in words too."""
     if sid in {r.get("solution_id") for r in registry_module.load(config).every_solution()}:

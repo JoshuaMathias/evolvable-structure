@@ -25,7 +25,7 @@ def test_choices_are_read_by_the_arguments_type():
 
 
 @pytest.mark.parametrize("line,words", [("    --n | defualt=3 |", ("line 2", "defualt")), ("    --n | required=yes |", ("line 2", "required")),
-                                        ("    --n | type=float |", ("line 2", "float")), ("    --n | nargs=many |", ("line 2", "nargs")),
+                                        ("    --n | type=date |", ("line 2", "date")), ("    --n | nargs=many |", ("line 2", "nargs")),
                                         ("    --n | default |", ("line 2", "key=value")), ("    --n | type=int choices=a,b |", ("line 2", "choices"))])
 def test_a_mistake_in_a_table_line_fails_with_the_line_named(line, words):
     with pytest.raises(TableError) as caught:
