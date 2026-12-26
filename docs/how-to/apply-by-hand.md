@@ -44,9 +44,9 @@ A nurse has moved to a new country and wants to nurse again.
 6. Which one gets me a written list of missing papers first. I look on 1 March. What must not happen: a month without pay.
 7. Today: write to the board, "Which papers are missing?", and call the hospital's staff office, "Do you help nurses with a foreign diploma get their licence?"
 
-On 1 March the hospital had sent the board's list and the board itself hadn't answered. So: B. The hospital helps with the papers; the board still decides. Lines 1 to 4 didn't change.
+On 1 March the hospital had sent the board's list and the board hadn't answered. So: B. The board still decides. Lines 1 to 4 didn't change.
 
-This is done once and gets one answer, so nobody takes turns or counts tries: start both, and on the day line 6 decides.
+This is done once, so nobody takes turns: start both, and on the day line 6 decides.
 
 **When somebody asks for money first**, find out who really decides, and ask them what costs nothing to ask. Pay nobody before you have in writing what is needed, and from whom.
 
@@ -97,7 +97,7 @@ That many show it 8 times in 10. If you will have fewer, look at an earlier sign
 
 **When practice makes you better**, compare where each way stands now, by its last tries, and not the average of all. Name a safe way to fall back on, and the day on which you would turn to it.
 
-Write down which result would make you choose the other way, and in the end how sure you are. Give both ways a fair chance: similar customers, the same season, and half of them the other way first. When each way is tried with other people, count both groups ("65 of 84"). The support you turn to on the hardest days will always look worse in the count.
+Write down which result would make you choose the other way, and in the end how sure you are. Give both ways a fair chance: similar customers, the same season, **both ways within each kind of work** (all punctures at a fixed price and all services by the hour compare work, not prices), and half of them the other way first. With other people for each way, count both groups ("65 of 84"). The support you turn to on the hardest days will always look worse in the count.
 
 **Something you learn can't be unlearned**, so taking turns doesn't work for studying. For one exam soon, see [the list at the top](#when-to-skip-this). Else split the topics, half for each way, and test yourself on both.
 
