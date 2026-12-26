@@ -20,7 +20,7 @@ from typing import Any, Callable, Dict, List, Optional, Set, Tuple
 
 from esoi.terminal_text import amount
 from esoi.optimization.leaderboard import asked_before_a_number, cascade_stages, closed_answers, ways_side_by_side
-from esoi.optimization.leaderboard.noted_by_hand import (changed_way, NUMBER, ONLY_THERE, SHARE, Row, Try, answers, bare, component_of, changed_since, figure, percent, plain, read_result,
+from esoi.optimization.leaderboard.noted_by_hand import (changed_way, NUMBER, ONLY_THERE, SHARE, Row, Try, answers, bare, component_of, changed_since, counted_as, figure, percent, plain, read_result,
                                                          said_otherwise, says_how_it_went, stands_for, tries, visions_of, was_said, words_of)
 from esoi.optimization.leaderboard.stats import highest_share
 from esoi.optimization.leaderboard.tried_in_order import one_after_the_other
@@ -338,9 +338,10 @@ def takes_now(config: Any, loaded: Any, solution_id: str, found: Optional["Compa
 
 
 def result_blank(config: Any, loaded: Any, solution_id: str, takes: Optional[str] = None) -> str:
-    """What stands for the result in a command to copy: ``pass`` only where results are said that way. Where nothing says yet what a result is, a word that has to be replaced, so that nobody saves a pass and loses the number."""
+    """What stands for the result in a command to copy: ``pass`` only where results are said that way. Where something is counted, as in 8 out of 10, or nothing says yet what a result is, a word that has to be replaced, so that nobody
+    saves a pass and loses the number."""
     takes = takes_now(config, loaded, solution_id) if takes is None else takes
-    return NUMBER.upper() if takes == NUMBER else "pass" if takes else "RESULT"
+    return NUMBER.upper() if takes == NUMBER else "pass" if takes and all(says_how_it_went(t.said) for t in tries(config, solution_id)) else "RESULT"
 
 
 def settled(words: str, found: List[Try], floor: bool = False) -> List[Try]:
@@ -366,9 +367,9 @@ def standing_of(config: Any, solution_id: str, metric: Row, noted: List[Try], lo
     stages, errors = cascade_stages.load_stages(config, metric) if metric else ([], [])
     floor = any(s.min_pass_rate is not None for s in stages)
     counted = settled(words, [one for one, counts in zip(noted, current) if counts], floor)
-    for one in counted:
-        held.setdefault(one.impl, []).append(one)
     direction, why = direction_of(words, counted, floor)
+    for one in counted:
+        held.setdefault(one.impl, []).append(counted_as(one, direction))
     found = Standing(metric, closed_answers.without_better(words), held, aside, direction, why, today=today, stages=stages, unread="; ".join(errors))
     kinds = {t.result.kind for t in counted} - {""}
     if len(kinds) > 1:
@@ -501,6 +502,8 @@ def in_words(found: List[Try], unit: str = "", direction: str = "") -> str:
     said = newest(found)
     if all(t.each and t.result.of for t in found):
         return f"{figure(sum(values))} of {figure(len(values))} ({percent(average(values))}; {count}: {said})"
+    if direction == "lower" and set(values) <= {0.0, 1.0} and all(says_how_it_went(t.said) for t in found):
+        return f"{figure(len(values) - sum(values))} of {figure(len(values))} went well"
     if set(values) <= {0.0, 1.0} and not any(t.result.of for t in found):
         if any(t.result.kind == NUMBER for t in found):   # an amount of 0 or 1 each time: a count, never pass or fail
             return f"{figure(sum(values), unit)} in {len(values)} {'try' if len(values) == 1 else 'tries'}"
@@ -602,7 +605,7 @@ def comparison(config: Any, solution_id: str, loaded: Any = None) -> Optional[Co
                           f"{next(iter(left))} is the only one left that has a result. Not tried yet: {', '.join(untried)}")
     elif using:
         order = compare(left, main.direction, alpha)
-        verdict = Verdict("", False, f"{order.ahead} brought more, and chance alone would rarely give such a gap" if order.sure else "their order may be chance. That matters only if one of them has to go")
+        verdict = Verdict("", False, order.text if not main.direction or len(left) < 2 else f"{order.ahead} brought more, and chance alone would rarely give such a gap" if order.sure else "their order may be chance. That matters only if one of them has to go")
     else:
         verdict = compare(left, main.direction, alpha, gate)
     for one in standings:

@@ -1,4 +1,4 @@
-"""The exact answers ESOI takes: a yes or a no, how often from a list (``OFTEN``), a day as YYYY-MM-DD, a number, a line's number. It has no model, so it works nothing out of a sentence.
+"""The exact answers ESOI takes: a yes or a no, not now, how often from a list (``OFTEN``), a day as YYYY-MM-DD, a number, a line's number. It has no model, so it works nothing out of a sentence.
 
 ``read`` gives the meaning of an answer that is one of these, and a blank one for all other words: they are kept as they were said, and ``choices`` gives what can be picked in their place, by number at a
 terminal or by an exact command. An AI that can read says what somebody's words mean with ``--meaning``, and the meaning is kept in front of the words (``with_meaning``). A longer list of words is no way to
@@ -68,6 +68,13 @@ def one_day(text: str) -> Optional[datetime.date]:
         return datetime.date.fromisoformat(text.strip()) if re.fullmatch(r"\s*\d{4}-\d\d-\d\d\s*", text or "") else None
     except ValueError:
         return None
+
+
+def not_now(said: str) -> Optional[str]:
+    """The day before which somebody doesn't want to decide, blank where they name none: from "not now" or "not before YYYY-MM-DD". None for all other words."""
+    text = plain(said)
+    day = text.removeprefix("not before ")
+    return "" if text == "not now" else day if day != text and one_day(day) else None
 
 
 def says_only_that(said: str) -> bool:

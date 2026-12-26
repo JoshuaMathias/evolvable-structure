@@ -130,7 +130,7 @@ def test_a_day_to_come_a_unit_and_two_kinds_of_number(bread):  # noqa: F811
     measured(bread, "Minutes until they sleep", "--lower-is-better")
     assert bread("attest", SID, ONLINE, "--result", "34", "--on", "2990-01-02")[0] == 2
     code, said = bread("attest", SID, ONLINE, "--result", "34 min")
-    assert code == 0 and "No result is noted yet" in said and "result 34 " not in said      # a unit isn't read, and no number is taken out of the words
+    assert code == 0 and "No result is noted yet" in said and "--result 34 " in said and not noted_by_hand.tries(config_module.load(bread.root), SID)      # what to type is offered, and nothing is noted by itself
     note(bread, ONLINE, "34")
     log = next(bread.root.rglob("results.csv"))
     log.write_text(log.read_text(encoding="utf-8").replace(",34,", ",34 min,").replace(",1,34 min,", ",1,34,"), encoding="utf-8")      # as an earlier version noted it

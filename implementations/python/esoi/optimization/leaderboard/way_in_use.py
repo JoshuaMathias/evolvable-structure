@@ -41,9 +41,12 @@ class WayInUse:
     beside: Mapping[str, str] = field(default_factory=dict)      # ``{way: why}`` of those done at the same time as ``use`` (``ways_side_by_side``)
     ended: Mapping[str, str] = field(default_factory=dict)       # ``{way: why}`` of those that somebody ruled out or retired
     tries: Mapping[str, Sequence[noted_by_hand.Try]] = field(default_factory=dict)      # the results of each way that has one, the way tried last at the end
+    said: Mapping[str, Sequence[left_open.Waiting]] = field(default_factory=dict)      # what was said of a way that is no result, the latest at the end
     day: Optional[datetime.date] = None                    # the day to look at it again
     never: str = ""                                        # what must not happen
     words: str = ""                                        # what they do, as they said it; blank where they only named the solution
+    finished: Sequence[str] = ()                           # the ways that are done, and of which nothing more is left to do
+    better: str = ""                                       # ``higher`` or ``lower``, once somebody said which way of the metric is better; blank until then, and nothing is ranked
 
     @property
     def using(self) -> List[str]:
@@ -61,15 +64,21 @@ class WayInUse:
         return {way: name for way, name in self.title.items() if way not in self.ended}
 
     @property
+    def all_finished(self) -> bool:
+        """Whether something was done for good, and no way is left to do."""
+        return bool(self.finished) and all(way in self.finished for way in self.there)
+
+    @property
     def waits(self) -> bool:
         """Whether the day to look is still to come."""
         return bool(self.day) and self.day > datetime.date.today()
 
     def went(self) -> List[str]:
         """How it went last, one sentence for each way that is done, or was tried where none is chosen; which way it was is said where there is more than one."""
-        ways, several = self.using or list(self.tries), len(self.using) > 1 or not self.use
-        last = {way: f"How it went last: {noted_by_hand.last_in_words(self.tries[way][-1])}" if way in self.tries else "" for way in ways}
-        return [". ".join(filter(None, (self.named(way).rstrip("."), said))) if several else said for way, said in last.items() if several or said]
+        ways, several = self.using or list(dict.fromkeys([*self.tries, *self.said])), len(self.using) > 1 or not self.use
+        last = {way: went_last(self.tries.get(way, ()), self.said.get(way, ()), not self.better) for way in ways}
+        out = [". ".join(filter(None, (self.named(way).rstrip("."), said))) if several else said for way, said in last.items() if several or said]
+        return out + [f"{self.named(way).rstrip('.')} is done, and nothing more of it is left to do" for way in self.finished]
 
     def named(self, way: str) -> str:
         return self.title.get(way, way)
@@ -98,6 +107,20 @@ class WayInUse:
                 "holder": {"type": "person", "name": self.owner}, "text": in_a_line(question, choices[0]["command"], choices)}
 
 
+LAST = "How it went last: "
+NOT_COUNTED = ", not counted yet, because nobody has said whether more or less of it is better"
+
+
+def went_last(tries: Sequence[noted_by_hand.Try], said: Sequence[left_open.Waiting], undirected: bool = False) -> str:
+    """The latest thing said about how it went, a result or words, good or bad; both where they are of one day. Blank for nothing.
+
+    A number that waited for which way is better is written after a crossed line of its day, so what crossed a line on the last day is said too. Until somebody says it (``undirected``), a number is marked as not counted."""
+    day = max([one.date for one in tries] + [one.day for one in said[-1:]], default="")
+    of_the_day = [one for one in tries if one.date == day]
+    last = [f"“{left_open.apart_from_beside(one.words)[0]}” on {one.day}{NOT_COUNTED if undirected and left_open.is_a_number(left_open.number_and_more(left_open.apart_from_beside(one.words)[0])[0]) else ''}" for one in said[-1:] if one.day == day] + [noted_by_hand.last_in_words(one) for one in of_the_day if one.crossed or one is of_the_day[-1]]
+    return f"{LAST}{'. And: '.join(last)}" if last else ""
+
+
 def choose_command(solution_id: str, way: str, by: str = "") -> str:
     """The command by which a named person chooses a way."""
     return f'esoi override {solution_id} --implementation {word(way)} --why "{REASON}" --by {word(by or "NAME")} --apply'
@@ -117,8 +140,9 @@ def way_in_use(config: Any, loaded: Any, solution_id: str, found: Optional[noted
     for one in noted_standing.settled(noted_by_hand.words_of((noted_standing.metrics_of(loaded, solution_id) or [{}])[0]), noted_by_hand.tries(config, solution_id), bool(found and found.main.floor is not None)):
         tries[one.impl] = [*tries.pop(one.impl, []), one]      # the way that was tried last comes last
     held = {way: str(line.get("reason") or "") for way, line in ways_side_by_side.beside(loaded, solution_id).items()}
-    stands = WayInUse(solution_id, use, left, crossed, title=titles, beside=held, ended={way: reason_of(mark) for way, mark in marks.items()}, tries=tries, day=noted_by_hand.day_to_look(config, solution_id),
-                      never=noted_by_hand.answers(config, solution_id).get("never", ""), words=next((said for line in ways_side_by_side.said_lines(loaded, solution_id) if (said := str(line.get("application_answer") or "").strip())), ""))
+    stands = WayInUse(solution_id, use, left, crossed, title=titles, beside=held, ended={way: reason_of(mark) for way, mark in marks.items()}, tries=tries, said=left_open.in_their_words(config, solution_id), day=noted_by_hand.day_to_look(config, solution_id),
+                      never=noted_by_hand.answers(config, solution_id).get("never", ""), words=next((said for line in ways_side_by_side.said_lines(loaded, solution_id) if (said := str(line.get("application_answer") or "").strip())), ""),
+                      finished=[way for _, way, _ in noted_by_hand.said_about(config, solution_id, "done") if way in ways], better=found.main.direction if found else "")
     if not found or not proposed or held:      # where several are done, none has to come first
         return stands
     said = next((r.get("selected_by") or "" for r in loaded.every_solution() if r.get("solution_id") == solution_id), "")

@@ -8,16 +8,22 @@ from esoi.structure.intent_registry import authorship, one_liner
 from esoi.structure.intent_registry.intents import Intent
 from esoi.structure.intent_registry.registry import Registry
 from esoi.structure.intent_registry.specs import HUMAN_COLUMN
-from esoi.understanding.readable_specs.readme_view import DIVIDER, FILE, LIST_LIMIT, NOTE, SPEC_FILES, SPECS_LINE, View, by_people, entry_call, first_sentence, impl_label, leader, link, list_item, metric_names, mine, named, one_line, spec_cell, vision_lines
+from esoi.understanding.readable_specs.readme_view import DIVIDER, DRAFT, FILE, LIST_LIMIT, NOTE, SPEC_FILES, SPECS_LINE, View, by_people, entry_call, first_sentence, impl_label, leader, link, list_item, metric_names, mine, named, one_line, spec_cell, vision_lines
 
 SPECS_PAGE = "SPECS.md"
 
 
 def heading(intent: Intent, view: View) -> List[str]:
     """The title, the vision statement under it, and the breadcrumb line to this page."""
-    name = one_line(intent.row.get("name", "")) or intent.intent_id or "The intent of this project"
-    return [f"# {name}", ""] + vision_lines(intent.row.get("vision_statement", ""), "vision_statement" in authorship.listed(intent.row.get(HUMAN_COLUMN))) + \
+    name, vision = one_line(intent.row.get("name", "")) or intent.intent_id or "The intent of this project", intent.row.get("vision_statement", "")
+    return [f"# {name}", ""] + vision_lines(vision, "vision_statement" in authorship.listed(intent.row.get(HUMAN_COLUMN)), one_line(vision) in drafts(view, intent)) + \
         [readme_trail.breadcrumb(intent.folder, readme_trail.intent_steps(view, intent)), ""]
+
+
+def drafts(view: View, intent: Intent) -> List[str]:
+    """The texts of an intent that somebody worked out or suggested, and its owner has not said yet whether they are right."""
+    from esoi.optimization.leaderboard import left_open
+    return left_open.standing_open(view.config, intent.intent_id)["right"] if view.config is not None and intent.intent_id else []
 
 
 def children_of(view: View, intent: Intent) -> List[Intent]:
@@ -162,10 +168,11 @@ def more(view: View, from_folder: Path, rows: List[dict], key: str, name: str) -
 def short_lists(view: View, registry: Registry, intent: Intent) -> List[str]:
     """Problems then ideals, each a bold linked name and its one-liner (the link goes to the full specification)."""
     out: List[str] = []
+    unsure = drafts(view, intent)
     for title, rows, key, name in (("Problems", mine(registry.problems, intent.intent_id), "problem_id", "problems"),
                                    ("Ideals", mine(registry.ideals, intent.intent_id), "ideal_id", "ideals")):
         if rows:
-            out += [f"**{title}**", ""] + [f"- {readme_links.entry(view, intent.folder, r, key)}" for r in rows[:LIST_LIMIT]]
+            out += [f"**{title}**", ""] + [f"- {readme_links.entry(view, intent.folder, r, key)}" + (DRAFT if one_line(r.get("description") or r.get("state_description")) in unsure else "") for r in rows[:LIST_LIMIT]]
             out += more(view, intent.folder, rows, key, name) + [""]
     return out
 

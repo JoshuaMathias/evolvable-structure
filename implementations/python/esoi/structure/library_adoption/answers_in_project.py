@@ -42,7 +42,7 @@ TO_OWNER = {"": "to do", "name": "the name", "vision_statement": "For", "descrip
 OUTCOMES = "outcomes"
 ASK = "ask"      # in place of what is better: the number is kept, and ``esoi next`` asks it (``--went``)
 OWNER_NAME = "the intent's owner"
-SHAPE = {"said": "THEIR WORDS, AS THEY ARE", "keep": "all, or the ids they want", "cut": ["ids they don't want"], "choose": "what they will do, of several options: its number, id or their own words", "reason": "why they chose it, only where they said why", "reason fills": fields.fills(("applied_solution", "reason")),
+SHAPE = {"said": "THEIR WORDS, AS THEY ARE", "keep": "all, or the ids they want", "cut": ["ids they don't want"], "choose": "what they will do: the number, id or words of an option, or a way to do one, as LINE:WAY or in its words; several in a list. Or \"not now\", or \"not before YYYY-MM-DD\", which is asked again then", "reason": "why they chose it, only where they said why", "reason fills": fields.fills(("applied_solution", "reason")),
          "options": [{"answer": "something else that could be done", "fills": fields.fills(("application", "answer"))}],
          "compare": [{"option": "THE BEST OF THEM", "why": "why it comes first", "fills": fields.fills(("applied_solution", "reason"))}, {"option": "THE STRONGEST OTHER", "first_if": "what would make it come first", "fills": fields.fills(("applied_solution", "reason"))}],
          "rests_on": ["the id of what else the choice depends on"], "choice": {"was": "wrong, reached or again, of what was chosen before", "why": "what shows it"}, "answers": [
@@ -293,17 +293,17 @@ def own_solution(project: Project, one: Application) -> Optional[Dict[str, str]]
     return next((r for r in project.loaded.every_solution() if r.get("solution_id") == origin.solution_id), None) if origin is not None and origin.kind == "intent" else None
 
 
-def ways_of(project: Project, solution_id: str) -> List[Tuple[str, str]]:
-    """``(key, words)`` of each way to do a solution."""
-    return [(i["implementation_id"].split(":", 1)[-1], (i.get("name") or i["implementation_id"]).strip()) for i in project.loaded.implementations if i.get("solution_id") == solution_id and not is_archived(i)]
+def ways_of(project: Project, solution_id: str, every: bool = False) -> List[Tuple[str, str]]:
+    """``(key, words)`` of each way to do a solution; with ``every`` those that were stopped too, of which somebody can still say how they went."""
+    return [(i["implementation_id"].split(":", 1)[-1], (i.get("name") or i["implementation_id"]).strip()) for i in project.loaded.implementations if i.get("solution_id") == solution_id and (every or not is_archived(i))]
 
 
 def ways_before(project: Project, one: Application) -> Dict[str, Tuple[str, bool]]:
     """How each way of a line's solution went the last time, and whether that was well, wherever this project used it."""
-    from esoi.optimization.leaderboard import noted_by_hand
+    from esoi.optimization.leaderboard import noted_by_hand, way_in_use
     own = own_solution(project, one)
-    last = {t.impl: t for t in noted_by_hand.tries(project.config, own["solution_id"])} if own else {}
-    return {way: ("it went in between" if t.said == "in-between" else "it didn't work" if noted_by_hand.says_how_it_went(t.said) else t.said, noted_by_hand.went_well(t)) for way, t in last.items()}
+    now = way_in_use.way_in_use(project.config, project.loaded, own["solution_id"]) if own else way_in_use.WayInUse("")
+    return {way: ("it went in between" if t.said == "in-between" else "it didn't work" if noted_by_hand.says_how_it_went(t.said) else t.said, bool(noted_by_hand.went_well(t, now.better))) for way, t in ((way, tries[-1]) for way, tries in now.tries.items())}
 
 
 def lessons_here(project: Project) -> Dict[str, List[str]]:
@@ -688,33 +688,20 @@ class Taking:
 
     def way_used(self, one: Answer, applied: Application, problems: List[str]) -> str:
         """The way a result belongs to: the one that was said, by its id or its words, or the one that was handed over. What can't be noted is said here, before anything is written."""
-        from esoi.optimization.leaderboard import noted_by_hand, noted_standing
         from esoi.structure.library_adoption import carry_out
         own = own_solution(self.project, applied)
-        ways = ways_of(self.project, own["solution_id"]) if own else []
-        way = next((k for k, words in ways if one.field and taking.plain(one.field) in (taking.plain(k), taking.plain(words))), "")
+        ways, every = ((ways_of(self.project, own["solution_id"]), ways_of(self.project, own["solution_id"], every=True)) if own else ([], []))
+        way = next((k for k, words in every if one.field and taking.plain(one.field) in (taking.plain(k), taking.plain(words))), "")
         if one.field and not way and any(a.about == "way" and taking.plain(a.text) == taking.plain(one.field) for a in self.answers):      # a way this same reply adds
             way = one.field
         kept = [str(applied.row["applied_id"])] if self.wants_all or applied.row["applied_id"] in self.kept else []      # a way they say yes to in this reply is the one they used
         handed = "" if way or not ways else next(iter([w["id"] for w in carry_out.use(self.project, applied, 0, self.record, kept)["ways"]]), "")
-        if one.field and ways and not way:
+        if one.field and every and not way:
             problems.append(f"{one.field!r} is no way to do it; there are {'; '.join(f'{k} ({w})' for k, w in ways)}")
-        try:
-            noted_by_hand.read_result(one.text)
-        except ValueError:
-            if self.by == PERSON:      # their words are kept, and which result they are is asked (``add_outcome``)
-                return way or handed
-            problems.append(f'"{one.text}" doesn\'t say how it went: give pass, fail, a share such as 4 out of 5 or 80%, or a number')
-            return way
         better = str(one.more.get("better") or "")
         if better not in ("", "higher", "lower", ASK):
             problems.append(f'"better" is higher or lower, not {better!r}')
-        if ways and not better and self.by != PERSON and not noted_by_hand.says_how_it_went(one.text):      # a person's number is kept, and which way is better is asked (``add_outcome``)
-            words = noted_by_hand.words_of(next(iter(noted_standing.metrics_of(self.project.loaded, own["solution_id"])), {}))
-            known = noted_standing.direction_of(words, noted_by_hand.tries(self.config, own["solution_id"]))[0]
-            if not known:
-                problems.append(f'"{one.text}": is more of it better or worse{f" for {words!r}" if words else ""}? Add "better": "higher" or "lower" to it')
-        return way or handed
+        return way or handed      # what is no result yet, or a number of which nobody said whether more is better, is kept and asked about (``add_outcome``)
 
     def dropped(self, one: Answer, applied: Optional[Application], problems: List[str]) -> Answer:
         """A way that is set aside keeps what was tried, over which range, and what would make it worth another try: a good way isn't lost to one weak test."""
@@ -826,6 +813,8 @@ class Taking:
         self.project = Project(self.config)
         self.choice.write()
         self.done += self.choice.done
+        self.project = Project(self.config)
+        self.choice.say_what_is_open()
         self.project = Project(self.config)
         from esoi.structure.library_adoption import confirm_screen
         new = [f"{i['id']}|{i['field']}" for i in understood(self.project, self.intent_id, self.record) if i["origin"] == STATED and self.told_before.get((i["id"], i["field"])) != i["answer"]]
@@ -1036,13 +1025,12 @@ class Taking:
         applied, own = self.line(one.belongs)
         one = one if one.words else replace(one, words=in_words(self.given.get("said")))
         better = str(one.more.get("better") or "").replace(ASK, "")
-        ways = ways_of(self.project, own["solution_id"]) if own else []
-        chosen = next((k for k, words in ways if taking.plain(one.field) in (taking.plain(k), taking.plain(words))), "") or (ways[0][0] if ways else "")
+        ways = ways_of(self.project, own["solution_id"], every=True) if own else []
+        chosen = next((k for k, words in ways if taking.plain(one.field) in (taking.plain(k), taking.plain(words))), "") or next((k for k, _ in [*(ways_of(self.project, own["solution_id"]) if own else []), *ways]), "")
 
         def keep_said() -> None:
-            words = "; ".join(dict.fromkeys(filter(None, (one.text, one.words))))
-            words = one.text if closed_answers.unknown(one.text) or one.text in one.words else words
-            left_open.keep_words(self.config, own["solution_id"] if ways else self.intent_id, chosen or one.belongs, datetime.date.today().isoformat(), one.words if one.text in one.words else words)
+            words = one.words if one.text in one.words and not left_open.is_a_number(one.text) else "; ".join(dict.fromkeys(filter(None, (one.text, one.words))))      # a number stands first, so that it is read as one
+            left_open.keep_words(self.config, own["solution_id"] if ways else self.intent_id, chosen or one.belongs, datetime.date.today().isoformat(), words)
             self.done += [f"{left_open.GO_ON}{understood_answers.NOT_KNOWN}"] if closed_answers.unknown(one.text) else [f"kept as what happened, and no result yet: “{words}”"]
         try:
             noted_by_hand.read_result(one.text)
@@ -1051,7 +1039,7 @@ class Taking:
         day = left_open.day_of(self.config, own["solution_id"] if ways else self.intent_id, chosen or one.belongs, one.words.partition("; ")[0]) or left_open.day_of(self.config, own["solution_id"] if ways else self.intent_id, chosen or one.belongs, one.words)
         if ways:
             read, takes = noted_by_hand.read_result(one.text), noted_standing.takes_now(self.config, self.project.loaded, own["solution_id"])
-            if self.by == PERSON and (read.kind == noted_by_hand.NUMBER if takes == noted_by_hand.SHARE else takes and read.kind != takes and not noted_by_hand.bare(one.text)):      # "it worked" where a number is needed: kept, and the number is asked
+            if (read.kind == noted_by_hand.NUMBER if takes == noted_by_hand.SHARE else takes and read.kind != takes and not noted_by_hand.bare(one.text)):      # "it worked" where a number is needed: kept, and the number is asked
                 return keep_said()
             where = short_line(applied) if own["intent_id"] != self.intent_id else ""      # another intent's solution, used here
             try:
@@ -1062,7 +1050,9 @@ class Taking:
                 raise NotThere(str(error)) from error
         else:      # no way of it is written here, as for a library's solution: how it went is noted at this use of it
             note_use(self.config, one.belongs, one.text, one.words, self.person, day)
-        self.record.outcomes.append({"id": one.belongs, "way": chosen, "result": one.text, "words": one.words, "when": day or datetime.date.today().isoformat(), "looked": noted_by_hand.read_result(one.text).value > 0 or noted_by_hand.read_result(one.text).kind == noted_by_hand.NUMBER or noted_by_hand.bare(one.text)})
+        read, better = noted_by_hand.read_result(one.text), better or (noted_standing.direction_of(noted_by_hand.words_of((noted_standing.metrics_of(self.project.loaded, own["solution_id"]) or [{}])[0]), noted_by_hand.tries(self.config, own["solution_id"]))[0] if ways else "higher")
+        nothing_of_it = read.value == 0 and read.kind == noted_by_hand.SHARE and not noted_by_hand.bare(one.text) and (better == "higher" or noted_by_hand.says_how_it_went(one.text))      # then it is looked at what to change
+        self.record.outcomes.append({"id": one.belongs, "way": chosen, "result": one.text, "words": one.words, "when": day or datetime.date.today().isoformat(), "looked": not nothing_of_it})
         self.done.append(f"how {one.belongs} went: {one.text}")
 
 

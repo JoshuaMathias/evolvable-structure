@@ -706,15 +706,14 @@ def test_check_names_hand_noted_lines_changed_or_removed_since_their_commit(brea
 
 
 def test_a_bare_number_is_no_pass_or_fail_and_which_way_is_better_is_asked(bread, monkeypatch):
-    """No list of words knows what a number means, so whatever a metric counts, which way is better is asked before the first one is kept."""
+    """No list of words knows what a number means, so whatever a metric counts, which way is better is asked before the first one is a result."""
     monkeypatch.setenv("AI_AGENT", "test")
     for words in ("Open hours with nobody at the desk", "Rings before someone answers", "Tables free at noon", "Wobble"):
         project = measured(bread, words, "")
         metric = read_csv(bread.root / "esoi" / "metrics.csv")[-1]["metric_id"]
         for number in ("0", "1", "0.5", "8/10"):
             code, said = project("attest", "find-buyers", "Tuesday market", "--result", number, "--metric", metric)
-            assert code == 2 and "Nothing noted yet" in said and "--lower-is-better" in said, words
-        assert "--result fail" in project("attest", "find-buyers", "Tuesday market", "--result", "0", "--metric", metric)[1]
+            assert code == 0 and "No result is noted yet. Is more or less of it better" in said and f'--metric "{metric}" --lower-is-better' in said, words
     assert not list(bread.root.rglob("results.csv"))
     for _ in range(6):
         note(bread, "Tuesday market", "0", "--metric", metric, "--lower-is-better")

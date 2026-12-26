@@ -159,7 +159,7 @@ class Choosing:
             noted = record.of(ident, "")
             reasons[ident] = {"said" if theirs(one.row, REASON) else "why": str(one.row.get(REASON) or "")}
             out.append(Option(ident, held.short_line(one), "line", fields.exact("application", "answer", ident), noted.get("origin") or (STATED if one.wanted else SUGGESTED), noted.get("words", ""), str(one.row.get("certainty") or ""), answer_reason=str(one.row.get(ANSWER_REASON) or "")))
-        there, done = {plain(o.answer) for o in out}, self.done_by_hand(project, intent_id)
+        there, done = {plain(o.answer) for o in out} | {plain(words) for _, _, words in ways_here(project, intent_id)}, self.done_by_hand(project, intent_id)      # what is a way to do a line is no idea beside it
         out += [Option(i["id"], i["answer"], "idea", fields.exact("application", "answer", i["id"]), i["origin"], i["words"], "", i.get("by", ""), i.get("line") or {}) for i in kept.get("ideas", []) if plain(i["answer"]) not in there and i["id"] not in done]
         out += [o for o in planned(self.config, project, intent_id) if o.ident not in applied and o.ident not in kept.get("cut", [])]
         order = (kept.get("comparison") or {}).get("order", [])
@@ -236,7 +236,9 @@ class Choosing:
         kept = self.of(intent_id)
         rows = {str(r["applied_id"]): r for r in project.rows_of(intent_id) if not is_step(r)}
         ideas = {i["id"] for i in kept.get("ideas", [])} - self.done_by_hand(project, intent_id)
-        mine = [i for i in (kept.get("choice") or {}).get("chosen", []) if i in rows or i in ideas]
+        by_words = {plain(words): line for line, _, words in ways_here(project, intent_id)} if kept.get("ideas") else {}
+        way_of = {i["id"]: by_words[plain(i["answer"])] for i in kept.get("ideas", []) if plain(i["answer"]) in by_words}      # an earlier version kept a way they chose as an idea of its own
+        mine = list(dict.fromkeys(i for c in (kept.get("choice") or {}).get("chosen", []) if (i := way_of.get(c, c)) in rows or i in ideas))
         return mine + [i for i in self.by_hand(project, intent_id) if i not in mine and i not in kept.get("past", {})]
 
     def by_hand(self, project: Any, intent_id: str) -> List[str]:
@@ -420,6 +422,31 @@ def plainly(certainty: str) -> bool:
     except ValueError:
         return False
     return level is None or level >= SURE
+
+
+def ways_here(project: Any, intent_id: str) -> List[Tuple[str, str, str]]:
+    """``(line, way, its words)`` of every way to do one of the lines of an intent."""
+    from esoi.structure.library_adoption import answers_in_project as held
+    return [(str(one.row["applied_id"]), key, words) for one in held.readable(project, intent_id) if (own := held.own_solution(project, one)) for key, words in held.ways_of(project, own["solution_id"])] if intent_id in project.intents else []
+
+
+def ruled_out_here(project: Any, intent_id: str) -> List[Tuple[str, str, str, str]]:
+    """``(line, solution, way, its words)`` of every way of an intent's lines that was ruled out."""
+    from esoi.optimization.leaderboard import ways_side_by_side
+    from esoi.structure.intent_registry.specs import retired_ways
+    from esoi.structure.library_adoption import answers_in_project as held
+    found = [(str(one.row["applied_id"]), own["solution_id"]) for one in held.readable(project, intent_id) if (own := held.own_solution(project, one))] if intent_id in project.intents else []
+    return [(line, solution, way, words) for line, solution in found for way, words in ways_side_by_side.titles(project.loaded, solution).items() if way in retired_ways(project.loaded.implementations, solution)]
+
+
+def every_way_here(project: Any, line: str) -> List[str]:
+    """The ways to do a line in the order that ``esoi answer --options LINE`` numbers them, those that were ruled out too."""
+    from esoi.optimization.leaderboard import ways_side_by_side
+    from esoi.structure.library_adoption import answers_in_project as held
+    row = next((r for r in project.loaded.applied if str(r.get("applied_id")) == line), None)
+    one = next((a for a in held.readable(project, str(row["intent_id"])) if str(a.row["applied_id"]) == line), None) if row else None
+    own = held.own_solution(project, one) if one else None
+    return list(ways_side_by_side.titles(project.loaded, own["solution_id"])) if own else []
 
 
 def held_back(project: Any, intent_id: str, record: Any) -> Set[str]:

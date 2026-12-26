@@ -117,7 +117,7 @@ def keep(config: Any, solution_id: str, claim: str, by: str = "", add_to: bool =
     key, lead, said = noted_by_hand.question_of(claim)
     if key == "often" and closed_answers.one_day(said):      # a day answers when they look, and leaves how often it can be tried as it is
         key, lead, claim = "look", noted_by_hand.ASKED["look"], f"{noted_by_hand.ASKED['look']}: {said.strip()}"
-    add_to = add_to or key == "often" and not closed_answers.read(key, said).meaning and bool(closed_answers.pace(noted_by_hand.answers(config, solution_id).get("often", "")))
+    add_to = add_to or key == "done" or key == "often" and not closed_answers.read(key, said).meaning and bool(closed_answers.pace(noted_by_hand.answers(config, solution_id).get("often", "")))
     before = [] if add_to else [row for row in knowledge.rows(config) if solution_id in knowledge.ids(row.get("solution_ids", "")) and (row.get("status") or "active") == "active" and row.get("claim") != knowledge.one_line(claim)
                                 and noted_by_hand.question_of(row.get("claim") or "")[0] == key and (key in (*noted_by_hand.ASKED, "alike") or noted_by_hand.question_of(row["claim"])[1] == lead)]
     ident, _ = knowledge.add(config, {"claim": claim, "kind": "best guess", "source": written_by(by), "solution_ids": [solution_id]})
@@ -150,6 +150,9 @@ def run_cli(config: Any, solution_id: str, text: str, apply: bool, say: Callable
         fail(failure("Nothing was kept: the answer is missing after the question"))
         return 2
     lead, said = (lead_for(config, solution_id, key, given), said) if key else (lead, " ".join(text.split()))
+    if key == "done" and said not in (there := can_be_done(config, solution_id)):
+        fail(failure(f"Nothing was kept: {said!r} is nothing that is done here. It takes one of: {', '.join(there) or 'nothing yet'}"))
+        return 2
     if key == "went" and apply:
         return keep_how_it_went(config, solution_id, f"{lead}: {said}", say, by)
     if not lead:
@@ -164,19 +167,28 @@ def run_cli(config: Any, solution_id: str, text: str, apply: bool, say: Callable
     return 0
 
 
+def can_be_done(config: Any, owner: str) -> List[str]:
+    """What can be done for good: the ways of a solution, or what an intent applies."""
+    from esoi.structure.intent_registry import registry
+    loaded = registry.load(config)
+    return [i["implementation_id"].split(":", 1)[-1] for i in loaded.implementations if i.get("solution_id") == owner] + [str(r.get("applied_id")) for r in loaded.applied if r.get("intent_id") == owner]
+
+
 def keep_how_it_went(config: Any, owner: str, claim: str, say: Callable[[str], None], by: str = "") -> int:
     """Words about how it went, kept, with what they can mean, or, where nobody knows, how to go on."""
+    from esoi.structure.intent_registry import registry
+    from esoi.structure.intent_registry.admit import alternative_key
     way, day, words = left_open.said_of(claim)
+    loaded = registry.load(config)
+    way = alternative_key(loaded, owner, way) or way      # also where it was named by its words
     left_open.keep_words(config, owner, way, day, words, by)
     if left_open.nobody_knows(words):
         say(f"Kept: nobody can say how it went on {day}")
         say(left_open.GO_ON + ("the number is kept; from now on note whether it went well, and what happened" if left_open.is_a_number(closed_answers.words_of(words)) else NOT_KNOWN))
         return 0
-    from esoi.structure.intent_registry import registry
-    loaded = registry.load(config)
     titles = {i["implementation_id"].split(":", 1)[-1]: i.get("name") or i["implementation_id"] for i in loaded.implementations if i.get("solution_id") == owner}
     metric = noted_standing.words_of((noted_standing.metrics_of(loaded, owner) or [{}])[0])
-    for line in left_open.kept_lines(left_open.act(left_open.Waiting(owner, way, day, words), titles, metric), words):
+    for line in left_open.kept_lines(left_open.act(left_open.Waiting(owner, way, day, words), titles, metric, takes=noted_standing.takes_now(config, loaded, owner)), words):
         say(line)
     return 0
 

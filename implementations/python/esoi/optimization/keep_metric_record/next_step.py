@@ -232,7 +232,7 @@ def outcome_of(act: Mapping[str, Any]) -> Tuple[Ask, ...]:
     takes = act.get("takes", "")
     better, numbers = act.get("undirected", ""), "undirected" in act and not takes      # whether something may have been counted: only where nothing says yet what a result is
     place = "NUMBER" if any(word == "NUMBER" or word.endswith("=NUMBER") for word in words) else "pass"
-    more = {"It is done, nothing more of it": f"esoi answer {act['intent']} \"done: {act['applied_id']}\" --apply"} if act.get("done_before") else {}
+    more = {"It is done, nothing more of it": act["finished"]} if act.get("finished") else {}
 
     def way(text: str) -> Dict[str, str]:
         found = closed_answers.pick(text, [name for _, name in ways])

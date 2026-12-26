@@ -36,10 +36,13 @@ SPEC_FILES = (("problems.csv", "problems"), ("ideals.csv", "ideals"), ("solution
                 ("implementations.csv", "implementations"), ("metrics.csv", "metrics"))
 
 
-def vision_lines(text: str, human: bool = False) -> List[str]:
+DRAFT = " (a draft: its owner hasn't said yet whether to keep it)"
+
+
+def vision_lines(text: str, human: bool = False, draft: bool = False) -> List[str]:
     """The vision statement as its page shows it: a bold label (marked ``[human]`` when a person wrote it), then the statement as the specification states it ('' gives no lines)."""
     clean = one_line(text)
-    return [f"**Vision statement{' [human]' if human else ''}:** {clean}", ""] if clean else []
+    return [f"**Vision statement{' [human]' if human else ''}:** {clean}{DRAFT if draft else ''}", ""] if clean else []
 
 
 def impl_row(registry: Registry, solution_id: str, selected: str) -> Optional[Dict[str, str]]:

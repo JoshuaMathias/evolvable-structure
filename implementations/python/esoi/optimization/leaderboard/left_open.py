@@ -2,7 +2,8 @@
 
 * How something went, in words that ESOI can't take as a result ("it was ok, 10 min late", a number such as 1.200 that can be two): kept as ``How it went with WAY on DAY: WORDS`` and asked about first,
   with each thing it can mean and its command, until a result holds these words. Whoever says "don't know" isn't asked about it again; the words stay.
-* A question somebody can't answer now: kept as ``Left open: WHAT``. It isn't asked again by itself, and what to do without it is said (``WITHOUT``)."""
+* A question somebody can't answer now: kept as ``Left open: WHAT``. It isn't asked again by itself, and what to do without it is said (``WITHOUT``).
+* What nobody has confirmed or decided yet, so that every copy of the project shows it: a draft (``RIGHT``), something that could be done (``DO``), what was chosen and has no solution yet (``HOW``), and that they don't decide now (``WHICH``)."""
 from __future__ import annotations
 
 import datetime
@@ -17,7 +18,7 @@ from esoi.terminal_text import quoted, word
 LEFT = "Left open"
 ONE_OF_THEM = "one of the ways"      # stands for the way until somebody says which it was
 AS_APPLIED = "as-applied"      # the way a result is noted under where a library's solution was used
-BESIDE = {"crossed a line": "--crossed", "happened": "--happened", "where": "--where", "said by": "--by"}      # what stood beside words in the command that kept them, and goes back into the one that notes them
+BESIDE = {"crossed a line": "--crossed", "happened": "--happened", "where": "--where", "said by": "--by", "of the metric": "--metric", "separate answers": "--each-separate"}      # what stood beside words in the command that kept them, and goes back into the one that notes them
 GO_ON = "Without it: "      # how a line begins that says how to go on
 WITHOUT = {"problem": "begin with what you could do about it", "ideal": "begin with what you could do about it", "solution": "ask somebody who had the same what they did, and add that",
            "metric": "note after each try whether it went well, and what happened", "vision": "your own first words stand for it until you say more", "another way": "begin with the one you have"}
@@ -67,17 +68,31 @@ def nobody_knows(words: str) -> bool:
     return closed_answers.unknown(closed_answers.apart(words)[0])
 
 
-def waiting(config: Any, owner: str, ways: Sequence[str]) -> Optional[Waiting]:
-    """The first of these words that no result holds and that nobody has left open."""
-    for one in all_of(config, owner) if not put_off(config, owner, WENT) else ():
-        if one.way not in (*ways, ONE_OF_THEM) or nobody_knows(one.words):
-            continue
+def without_result(config: Any, owner: str) -> List[Waiting]:
+    """All words about how something went that no result holds, in the order they were said, also where nobody can say which result they are."""
+    out = []
+    for one in all_of(config, owner):
         noted = [t for t in noted_by_hand.tries(config, owner) if one.way in (t.impl, ONE_OF_THEM)] + [t for t in noted_by_hand.tries(config, one.way) if t.impl == AS_APPLIED]
-        main = apart_from_beside(one.words)[0]
+        main = closed_answers.words_of(apart_from_beside(one.words)[0])
         number, more = number_and_more(main)
-        if not any(t.date == one.day and (main in t.reason or number == t.said.rstrip(".") and more in t.reason) for t in noted):
-            return one
-    return None
+        if not any(t.date == one.day and (main in t.reason or noted_by_hand.as_said(number) == noted_by_hand.as_said(t.said).rstrip(".") and more in t.reason) for t in noted):
+            out.append(one)
+    return out
+
+
+def waiting(config: Any, owner: str, ways: Sequence[str]) -> Optional[Waiting]:
+    """The first of these words that still have to be asked about: nobody has left them open."""
+    return None if put_off(config, owner, WENT) else next((one for one in without_result(config, owner) if one.way in (*ways, ONE_OF_THEM) and not nobody_knows(one.words)), None)
+
+
+def in_their_words(config: Any, owner: str) -> Dict[str, List[Waiting]]:
+    """``{way: what was said of it that is no result, the latest last}``, as they said it; without those who only said that they don't know."""
+    out: Dict[str, List[Waiting]] = {}
+    for one in without_result(config, owner):
+        words = closed_answers.words_of(one.words)
+        if one.way != ONE_OF_THEM and not closed_answers.unknown(words):
+            out.setdefault(one.way, []).append(Waiting(owner, one.way, one.day, words))
+    return {way: sorted(said, key=lambda one: one.day) for way, said in out.items()}
 
 
 def day_of(config: Any, owner: str, way: str, words: str) -> str:
@@ -111,7 +126,7 @@ def with_beside(words: str, beside: Mapping[str, str]) -> str:
 def apart_from_beside(words: str) -> Tuple[str, str]:
     """``(the words, the flags they were given with)`` of what ``with_beside`` put together."""
     main, *more = re.split(rf"; (?=(?:{'|'.join(BESIDE)}): )", words)
-    return main, "".join(f" {BESIDE[what]} {quoted(text)}" for what, _, text in (one.partition(": ") for one in more))
+    return main, "".join(f" {BESIDE[what]}" + (f" {quoted(text)}" if text != "yes" else "") for what, _, text in (one.partition(": ") for one in more))
 
 
 def number_and_more(words: str) -> Tuple[str, str]:
@@ -152,7 +167,7 @@ def choices_of(one: Waiting, ways: Mapping[str, str], metric: str = "", line: st
         if takes in ("", kind) and (not line or ":" in line):
             out = [{"label": "More of it is better", "command": noted(number, " --higher-is-better")}, {"label": "Less of it is better", "command": noted(number, " --lower-is-better")}]
     except noted_by_hand.Unclear as unclear:
-        out = [{"label": can, "command": noted(can)} for can in unclear.can_be]
+        out = [{"label": can, "command": noted(can)} for can in unclear.can_be if takes in ("", noted_by_hand.read_result(can).kind)]
     except ValueError:
         pass
     if not out and takes == noted_by_hand.NUMBER:
@@ -179,6 +194,62 @@ def leave(config: Any, owner: str, what: str) -> List[str]:
     """Keep that a question can't be answered now, and say how to go on without the answer."""
     keep(config, owner, f"{LEFT}: {what}")
     return [f"Kept: nobody knows this yet ({what})", f"{GO_ON}{WITHOUT.get(what, 'go on with what you know')}"]
+
+
+RIGHT, DO, HOW, WHICH = "whether “{}” is right", "whether to do “{}”", "how to do “{}”", "which of these to do"
+STANDS_OPEN = re.compile(r"whether “(?P<right>.*)” is right|whether to do “(?P<do>.*)”|how to do “(?P<how>.*)”")
+
+
+def standing_open(config: Any, owner: str) -> Dict[str, List[str]]:
+    """``{right, do, how: the texts that are open that way}`` of an intent."""
+    out: Dict[str, List[str]] = {"right": [], "do": [], "how": []}
+    for _, said, _ in noted_by_hand.said_about(config, owner, "left"):
+        if found := STANDS_OPEN.fullmatch(said):
+            out[found.lastgroup or ""].append(found[found.lastgroup or ""])
+    return out
+
+
+def set_standing_open(config: Any, owner: str, whats: Sequence[str]) -> None:
+    """Exactly these stand open now, of what ``standing_open`` reads: what was confirmed, chosen or cut since is taken away."""
+    from esoi.structure.intent_registry import rowedit
+    from esoi.structure.intent_registry.who_writes import written_by
+    from esoi.understanding.solution_consideration import knowledge
+    held = {row["knowledge_id"]: said for row in knowledge.rows(config) if owner in knowledge.ids(row.get("solution_ids", "")) and (said := noted_by_hand.question_of(row.get("claim") or ""))[0] == "left" and STANDS_OPEN.fullmatch(said[2])}
+    wanted = [" ".join(what.split()) for what in whats]
+    for ident, (_, _, said) in held.items():
+        if said not in wanted:
+            rowedit.remove_row(knowledge.folder_of(config, owner), knowledge.FILE, "knowledge_id", ident)
+    if new := [what for what in dict.fromkeys(wanted) if what not in [said for _, _, said in held.values()]]:
+        knowledge.add_all(config, [{"claim": f"{LEFT}: {what}", "kind": "best guess", "source": written_by(), "solution_ids": [owner]} for what in new])
+
+
+def not_now(config: Any, intent_id: str, until: str = "") -> None:
+    """They don't decide now which of their options to do, until a day where they name one: nothing is asked about it before."""
+    from esoi.optimization.keep_metric_record import understood
+    if not said_not_now(config, intent_id):
+        keep(config, intent_id, f"{LEFT}: {WHICH}")
+    understood.set_day(config, intent_id, until)
+
+
+def said_not_now(config: Any, intent_id: str) -> bool:
+    return any(said == WHICH for _, said, _ in noted_by_hand.said_about(config, intent_id, "left"))
+
+
+def take_back(config: Any, owner: str, key: str, said: str) -> bool:
+    """What was said under ``key`` doesn't hold any more, so that it is asked or offered again. Whether there was something."""
+    from esoi.structure.intent_registry import rowedit
+    from esoi.understanding.solution_consideration import knowledge
+    held = [row["knowledge_id"] for row in knowledge.rows(config) if owner in knowledge.ids(row.get("solution_ids", "")) and noted_by_hand.question_of(row.get("claim") or "")[0::2] == (key, said)]
+    for ident in held:
+        rowedit.remove_row(knowledge.folder_of(config, owner), knowledge.FILE, "knowledge_id", ident)
+    return bool(held)
+
+
+def decided_now(config: Any, intent_id: str) -> None:
+    """They chose after all, so that it isn't open any more, and neither is the day they named for it."""
+    from esoi.optimization.keep_metric_record import understood
+    if take_back(config, intent_id, "left", WHICH):
+        understood.set_day(config, intent_id, "")
 
 
 def left(config: Any, owner: str, what: str) -> bool:
