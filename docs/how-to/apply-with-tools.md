@@ -1,7 +1,7 @@
 # Apply ESOI with the Python tools
 
 The `esoi` package checks the structure you wrote, runs and records measurements, ranks the alternatives, and builds a review
-sheet. It is one implementation; the specification formats are plain CSV, so another tool could read the same files.
+sheet. It is for projects with code: a plan without code needs only [paper, an AI and an alarm](apply-by-hand.md).
 
 ## Two flows: what to do next, and writing specifications
 

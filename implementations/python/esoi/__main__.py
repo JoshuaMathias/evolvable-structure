@@ -9,7 +9,7 @@ import sys
 import textwrap
 from typing import Any, Collection, List, NoReturn, Optional, Tuple
 
-from esoi.terminal_text import failure
+from esoi.terminal_text import WITHOUT_CODE, failure
 from esoi import __version__
 from esoi.optimization import commands as optimization_commands
 from esoi.runtime import commands as runtime_commands
@@ -19,9 +19,9 @@ from esoi.understanding import commands as understanding_commands
 CONTAINERS = (understanding_commands, structure_commands, optimization_commands, runtime_commands)
 GROUPS = ("Write down and look up", "Shape and check a project", "Measure and choose", "Install what is in use")      # what each of them is for
 
-FIRST = """usage: esoi COMMAND ...
+FIRST = f"""usage: esoi COMMAND ...
 
-ESOI helps you choose between ways of doing something, and shows the next step.
+This program compares ways of doing something in code. {WITHOUT_CODE}
 
 To begin
   compare      Which of two functions gets more of your own examples right, and how sure that is; no project needed

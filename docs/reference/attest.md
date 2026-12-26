@@ -1,7 +1,8 @@
 # `esoi attest`: what a person knows and a program can't
 
-Two uses: [noting how one try of an alternative went](#noting-a-result-by-hand), for work that isn't code, and
-[saying that a result still holds](#a-result-that-still-holds-after-a-change-to-the-arm) after a change to code.
+For a project that keeps its ways with `esoi`. A plan without code needs only [paper, an AI and an alarm](../how-to/apply-by-hand.md).
+
+Two uses: [noting how one try went](#noting-a-result-by-hand), and [saying that a result still holds](#a-result-that-still-holds-after-a-change-to-the-arm) after a change to code.
 
 ## Noting a result by hand
 
@@ -32,7 +33,7 @@ After each note it asks whether anything happened that must not. When the total 
 
 Each note is one line of the results log and keeps the result as you wrote it and the metric's words of that day.
 
-**Which way is better** is never read from the metric's words. Say it with the metric (`esoi new metric <solution> --lower-is-better --apply`) or with the first result, which asks for it. Only `pass` and `fail`, and a floor, say it themselves. The output names it, and that the ways are ranked by the one result noted each time.
+**Which way is better** is never read from the metric's words. Say it with the metric (`esoi new metric <solution> --lower-is-better --apply`) or with the first result, which asks for it. Only `pass` and `fail`, and a floor, say it themselves.
 A number is written without its unit; `3200 euros` is kept as words, and what to type is said. Beside a named metric a bare `0`, `0.1` or `1` is that number, and not a share, a failure or a success, unless its other results are shares. A percentage above 100 is refused.
 
 **Whether the way caused it is for a person to say.** Use `--happened` when you don't know. To correct a crossing, repeat the note with the

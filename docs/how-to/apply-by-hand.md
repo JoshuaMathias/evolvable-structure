@@ -79,7 +79,7 @@ Paste this, with what is on your mind under it and private names left out:
 
 > Help me write seven lines about this. If somebody may be in danger, say first whom to call. Something that treats me or keeps me safe is not tried against something else: say who has to be asked. Where health, law or a lot of money is at stake, say who has to decide. Ask me at most three short questions, only ones that would change the lines, and mark what you assumed. The lines: what I want, as if it were already so; who it is for and who decides; what is in the way; what has to be done about it; two ways to do it, of which one can be what I do now; the one sign, that others could see too, that tells me which is better, whether more or less of it is better, what must not happen to anyone, and the day I look; the cheapest thing I can do today. If I name two signs, ask which one decides. Keep my own words, and say which are yours.
 
-Set an alarm on your phone for the day you look: nothing else here reminds you. This page and an alarm are enough for many. For one plan, [`esoi`](../reference/attest.md) keeps why you chose, and what you ruled out, for your next AI session, and compares results once there are numbers.
+Set an alarm on your phone for the day you look: nothing else here reminds you. This page, an AI and an alarm are enough. Under your lines, write what you chose and why, and what you ruled out, and paste that too the next time you ask an AI.
 
 ### When you can't measure within the hour
 

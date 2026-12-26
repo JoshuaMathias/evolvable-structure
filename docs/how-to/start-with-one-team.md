@@ -42,4 +42,4 @@ difference means something. If you can't tell them apart by the date, keep the w
 
 To stop, stop writing. Nothing depends on it.
 
-When several teams rely on the same thing, or the way of working is code, go on with [the tools](apply-with-tools.md).
+When the way of working is code, go on with [the tools](apply-with-tools.md).

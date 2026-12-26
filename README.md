@@ -12,7 +12,7 @@ The same specifications (problems, ideals, solutions, implementations, metrics) 
 
 - **With paper:** [Apply ESOI by hand](docs/how-to/apply-by-hand.md). Seven lines, about ten minutes, no code.
 - **With too much to do:** [Choose what comes first](docs/how-to/choose-what-comes-first.md), in about fifteen minutes.
-- **With code or an AI agent:** [Quick Start](#quick-start). The `esoi` program compares ways in code. For anything else, an AI can keep your words, results and the day to look with it.
+- **With code or an AI agent:** [Quick Start](#quick-start). The `esoi` program compares ways in code. A plan without code needs only paper, an AI and a phone alarm.
 - **With questions:** [What ESOI is](docs/explanation/what-is-esoi.md).
 
 ![ESOI at a glance: an intent holds a problem, an ideal, a solution, its implementations and the metric that picks the best one](docs/assets/esoi-structure.svg)

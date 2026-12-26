@@ -5,6 +5,8 @@ from __future__ import annotations
 import re
 from typing import Any
 
+WITHOUT_CODE = "For a plan without code, a page is enough:\n  https://github.com/JoshuaMathias/evolvable-structure/blob/main/docs/how-to/apply-by-hand.md"
+
 
 class Failed(str):
     """The text of an error, so that whoever passes text on can tell it from a result."""

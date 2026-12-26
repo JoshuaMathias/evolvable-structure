@@ -6,7 +6,7 @@ import shlex
 import sys
 from pathlib import Path
 
-from esoi.terminal_text import amount, failure, quoted, sentence
+from esoi.terminal_text import WITHOUT_CODE, amount, failure, quoted, sentence
 from esoi import command_table
 
 
@@ -35,12 +35,13 @@ def run_init(config, args: argparse.Namespace) -> int:
     if not args.example:
         init_bare(target, args.force, package=args.package if args.package.isidentifier() else python_name(args.package) if args.package else "")
         if written_for_a_person.new_folder(root):
-            print(f"Started. What you write down is kept as plain text in this folder.\n\nNext, answer one question at a time:\n{go_there}  esoi next")
+            print(f"Started. What you write down is kept as plain text in this folder.\n{WITHOUT_CODE}\n\nNext, answer one question at a time:\n{go_there}  esoi next")
             return 0
-        print(f"Started an ESOI project in {root}: esoi.toml and the folder esoi/, with nothing to describe yet.\n"
-              "What you write goes into about a dozen files: in esoi/ one CSV file each for problems, ideals, solutions, implementations, metrics, knowledge and corrections, and the page SPECS.md; and your results in evaluation/components/results.csv.\n\n"
+        print(f"Started an ESOI project in {root}: esoi.toml and the folder esoi/.\n"
+              "In esoi/, one CSV file each for problems, ideals, solutions, implementations, metrics, knowledge and corrections, and the page SPECS.md. Your results: evaluation/components/results.csv.\n"
+              f"{WITHOUT_CODE}\n\n"
               f"Next, answer one question at a time:\n{go_there}  esoi next\n\n"
-              "Do AI sessions work here too? Add this line to CLAUDE.md or AGENTS.md, so that each one sees what is decided:\n"
+              "Do AI sessions work here too? Add this line to CLAUDE.md or AGENTS.md:\n"
               "  Before you plan or change anything, read \"Already decided\" in esoi/README.md, and don't start on what was ruled out or stopped.\n\n"
               "To see a working example, in a folder of its own:\n  esoi init --example ../esoi-example")
         return 0
