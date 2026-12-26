@@ -178,7 +178,8 @@ def to_do_now(row: Dict[str, str], ways: List[str], noted: Dict[str, int], title
 def said_and_unread(config, loaded, sid: str) -> Optional[Dict[str, Any]]:
     """The question what somebody's words about a try mean, where no result holds them yet: it comes before every other."""
     from esoi.optimization.leaderboard import left_open, noted_standing
-    ways = {i["implementation_id"].split(":", 1)[-1]: (i.get("name") or i["implementation_id"]).strip() for i in loaded.implementations if i.get("solution_id") == sid}
+    from esoi.structure.intent_registry.specs import is_archived
+    ways = {i["implementation_id"].split(":", 1)[-1]: (i.get("name") or i["implementation_id"]).strip() for i in loaded.implementations if i.get("solution_id") == sid and not is_archived(i)}      # what was said of one that was stopped is kept, and nothing is asked about it
     one = left_open.waiting(config, sid, list(ways))
     return left_open.act(one, ways, noted_standing.words_of((noted_standing.metrics_of(loaded, sid) or [{}])[0]), takes=noted_standing.takes_now(config, loaded, sid)) if one else None
 

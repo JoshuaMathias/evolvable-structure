@@ -80,7 +80,7 @@ A metric may name a `measure` row in its `measuring_solution_ids`.
 
 ## Check it
 
-`esoi check` reports rule S70: the origin resolves, a pinned version exists, each binding names a real item of the origin's interface, a pass-down names a parameter of the containing solution, every required parameter has a value (a parameter whose description says optional or default is not required; one still open is to write, not a failure), `serves_*` ids exist in the intent, an answer exists only where the origin has an application question, a certainty is on the scale and never on a draft, and the row copies nothing the origin says. An origin that cannot be read is informed, not failed. It also advises when a solution asks an application question and has no parameters for the answer to choose.
+`esoi check` reports rule S70: the origin resolves, a pinned version exists, each binding names a real item of the origin's interface, a pass-down names a parameter of the containing solution, every required parameter has a value (a parameter whose description says optional or default is not required; one still open is to write, not a failure), `serves_*` ids exist in the intent, a certainty is on the scale and never on a draft, and the row copies nothing the origin says. An origin that cannot be read is informed, not failed. It also advises when a solution asks an application question and has no parameters for the answer to choose.
 
 The intent's page lists what it applies, and shows each in its code view as a call of its origin.
 

@@ -18,7 +18,7 @@ import hashlib
 import json
 import math
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Any, Dict, List, Optional, Tuple
 
 from esoi.optimization.leaderboard import closed_answers
@@ -99,10 +99,10 @@ def amount(text: str, mark: str = "") -> Optional[Tuple[float, str]]:
 
 
 class Unclear(ValueError):
-    """A number that can be read as two, such as 1.200: ``can_be`` holds both, written so that they can't be mistaken."""
+    """A number that isn't taken as it stands: one that can be two, such as 1.200, or one with its unit behind it, which may be another unit the next time. ``can_be`` holds what to write in its place."""
 
-    def __init__(self, said: str, can_be: List[str]) -> None:
-        super().__init__(f"{said} can be {' or '.join(can_be)}, so write it without a sign for the thousands")
+    def __init__(self, said: str, can_be: List[str], so: str = "write it without a sign for the thousands") -> None:
+        super().__init__(f"{said} can be {' or '.join(can_be)}, so {so}" if len(can_be) > 1 else f"write {can_be[0]} in place of {said}: {so}")
         self.said, self.can_be = said, can_be
 
 
@@ -116,12 +116,34 @@ def of_value(value: float, unit: str = "") -> Result:
     return Result(value, NUMBER, unit=unit) if unit or not 0 <= value <= 1 else Result(value, "" if value in (0, 1) else SHARE)
 
 
+UNIT = re.compile(r"(?P<number>.*\d\S?)\s*(?P<unit>(?!(?:st|nd|rd|th)$)[^\W\d_]{2,}|h)\.?")      # "3200 euros", "6 hours", "8 of 10 nights"
+CLOCK = re.compile(r"(\d+):([0-5]\d)")
+
+
+def without_unit(said: str, mark: str) -> None:
+    """``Unclear`` for a number with its unit, and for hours and minutes such as 6:30, with exactly what to write in its place; nothing for any other text."""
+    if found := CLOCK.fullmatch(said):
+        hours, minutes = int(found[1]), int(found[2])
+        raise Unclear(said, [figure(hours + minutes / 60), str(hours * 60 + minutes)], "write the hours or the minutes as one number, the same way each time")
+    if not (found := UNIT.fullmatch(said)):
+        return
+    number = found["number"].strip() + ("%" if found["unit"] in ("percent", "pct") else "")
+    try:
+        read_result(number, mark)
+    except Unclear as unclear:
+        raise Unclear(said, unclear.can_be) from None
+    except ValueError:
+        return
+    raise Unclear(said, [number], "the number alone, in the same unit each time")
+
+
 def read_result(text: str, mark: str = "") -> Result:
     """How it went: ``pass``, ``fail`` or ``in-between``, a share (``0.8``, ``80%``, ``8/10``) or the number the metric counts. ``ValueError`` says what is accepted, and ``Unclear`` that a number can be two, unless ``mark`` says which sign
     stands before the decimals."""
     said = as_said(text).lower()
     if said in WORDS:
         return Result(WORDS[said], SHARE)
+    without_unit(said, mark)
     refused = ValueError(f"--result says how it went: pass, fail, in-between, a share such as 0.8, 80% or 8/10, or the number the metric counts, such as 45, 12000 or €5200; not {text!r}")
     if "/" in said:
         parts = [amount(p, mark) for p in said.split("/")]
@@ -199,7 +221,7 @@ class Try:
 
 def last_in_words(one: Try) -> str:
     """One result as a sentence for a page: how it went, its day and what happened."""
-    said = {"pass": "it went well", "fail": "it didn't go well", "in-between": "in between"}.get(one.said.lower(), one.said)
+    said = {"pass": "it went well", "fail": "it didn't go well", "in-between": "it went in between"}.get(one.said.lower(), one.said)
     return f"{said} on {one.date}" + (f": {one.reason}" if one.reason and one.reason != one.said else "") + (f". It crossed a line: {one.crossed}" if one.crossed else "")
 
 
@@ -218,6 +240,7 @@ def try_of(row: Row) -> Optional[Try]:
         result = next((one for one in map(read_result, unclear.can_be) if math.isclose(one.value, value, rel_tol=1e-6)), None)
         if result is None:
             return None
+        result = replace(result, kind=NUMBER) if re.search(r"[^\W\d_]|:", said) else result      # noted with its unit by an earlier version, "34 min"
     except ValueError:
         if not re.fullmatch(r"[-−]?[\d.,]+\s*[a-z]+", said.lower()) or not re.fullmatch(r"-?[\d.]+(?:e[-+]?\d+)?", row.get("passed") or ""):      # a number noted with its unit by an earlier version, "34 min"
             return None
@@ -231,13 +254,18 @@ def try_of(row: Row) -> Optional[Try]:
                (row.get("formula") or "").strip(), (row.get("by") or "").strip(), (row.get("taken_back") or "").strip(), (row.get("kept") or "") == "yes")
 
 
-def went_well(one: Try) -> bool:
-    """Whether a try worked: at least half of a share. An amount says neither, since what it counts is for the comparison to judge (``way_in_use``)."""
-    if one.result.kind != SHARE:
-        return False
+def counted_as(one: Try, direction: str) -> Try:
+    """A try as it counts where less is better: ``pass`` is then none of what is counted and ``fail`` all of it, so that a word is never ranked the wrong way round."""
+    return replace(one, result=replace(one.result, value=1 - one.result.value)) if direction == "lower" and says_how_it_went(one.said) else one
+
+
+def went_well(one: Try, direction: str) -> Optional[bool]:
+    """Whether a try worked: a word says it by itself, and a share by its better half, once somebody said which way is better (``direction``). None where neither says it: an amount is for the comparison to judge."""
     if says_how_it_went(one.said):
         return one.result.value > 0.5
-    return one.result.value <= 0.5 if one.direction == "lower" else one.result.value >= 0.5
+    if one.result.kind != SHARE or not direction:
+        return None
+    return one.result.value <= 0.5 if direction == "lower" else one.result.value >= 0.5
 
 
 def everywhere(row: Row) -> Row:
@@ -313,7 +341,7 @@ def fold(impls: Dict[str, List[Row]]) -> Dict[str, List[Row]]:
             mine = told_again(mine, row)
         others = [r for r in rows if not is_noted(r)]
         if mine:
-            numbers = [v for r in mine for v in try_of(r).values]
+            numbers = [v for r in mine for v in counted_as(try_of(r), "lower" if lower else "").values]
             mean = sum(numbers) / len(numbers)
             others.append({**mine[-1], "cases": str(len(numbers)), "passed": f"{sum(numbers):.12g}", "balanced": f"{-mean if lower else mean:.12g}", "sample": MARK,
                            "tries": json.dumps(mine), "details": "; ".join(r["details"].strip() for r in mine if (r.get("details") or "").strip())})

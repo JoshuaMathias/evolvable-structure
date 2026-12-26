@@ -232,7 +232,7 @@ def outcome_of(act: Mapping[str, Any]) -> Tuple[Ask, ...]:
     takes = act.get("takes", "")
     better, numbers = act.get("undirected", ""), "undirected" in act and not takes      # whether something may have been counted: only where nothing says yet what a result is
     place = "NUMBER" if any(word == "NUMBER" or word.endswith("=NUMBER") for word in words) else "pass"
-    more = {"It is done, nothing more of it": f"esoi answer {act['intent']} \"done: {act['applied_id']}\" --apply"} if act.get("done_before") else {}
+    more = {"It is done, nothing more of it": act["finished"]} if act.get("finished") else {}
 
     def way(text: str) -> Dict[str, str]:
         found = closed_answers.pick(text, [name for _, name in ways])
@@ -369,10 +369,9 @@ def act_step(act: Dict[str, Any], subject: str, begun: bool) -> Step:
         rest = act.get("remaining", [])
         return Step(f"Everything {subject} needs to begin is written." + (f" {rest[0]['solution']} still has no {rest[0]['missing']}." if rest else " Try it, and note how it goes."),
                     rest[0]["command"] if rest else f"esoi next {subject} --all", "")
-    if kind == "place-intent" and act.get("choices"):
-        chosen = act["choices"][0] if len(act["choices"]) == 1 else None
-        return Step(act["question"] + ("" if chosen else " " + ", ".join(f"{c['id']} ({c['name']})" for c in act["choices"])),
-                    chosen["command"] if chosen else act["choices"][0]["command"].replace(act["choices"][0]["solution_id"], "SOLUTION_ID"), "")
+    if kind == "place-intent":
+        found = tuple({"label": f"Yes, {c['name']}", "command": c["command"]} for c in act["choices"] or [{"name": act["next_step"]["say"].lower(), "command": act["next_step"]["command"]}]) + (act["none"],)
+        return Step(act["question"], found[0]["command"], choices=found, asks=(Ask(COMMAND, act["question"], label="It helps with", read=pick(found), choices=tuple(c["label"] for c in found)),))
     choices = [c for c in act.get("choices", []) if isinstance(c, dict) and c.get("command")]
     if kind == "harm-in-use":      # each of the answers it asks for, with its command
         return Step(act["question"], act["command"], choices=tuple(choices), asks=decide_harm(act))
@@ -412,7 +411,7 @@ def everything(result: Dict[str, Any], subject: str, begun: bool) -> List[str]:
     act = result.get("act") or {}
     says = sentence(act["text"]) if act.get("kind") in ("owners-disagree", "owner-unavailable", "review-after-change", "waiting-for-person") and act.get("text") else step.says
     out = [says] + ([f"  {step.command}"] if says == step.says else []) + ([f"After that: {step.after}."] if step.after and "--all" not in step.after else [])
-    for choice in act.get("choices", []):
+    for choice in [*act.get("choices", []), act.get("none")]:
         if isinstance(choice, dict) and choice.get("command") and choice["command"] != step.command:
             out += [f"Or: {choice.get('label') or choice.get('text') or choice.get('name') or choice.get('id')}", f"  {choice['command']}"]
     aims = [milestone_step(e, subject) for e in [*(result.get("next") or []), result.get("milestone")] if isinstance(e, dict) and e.get("act")]

@@ -411,9 +411,6 @@ def choose_intent_act(loaded, candidates) -> Dict[str, Any]:
             "entry_question": entry["question"], "holder": {"type": "", "name": ""}, "perspective": {"kind": "", "name": ""}, "text": text}
 
 
-LATER = "None of these, I'll decide later"
-
-
 def several_intents_act(config, loaded, several) -> Tuple[Optional[Dict[str, Any]], Any, str]:
     """``(the act, the intent, why it comes first)`` when nothing says which of several intents comes first: the act asks what the others wait on, then what gets worse if late; once a person
     answered, no act and the intent they named with their reason. With neither, equals are asked about as before, and an intent with others below it goes on."""
@@ -428,39 +425,6 @@ def several_intents_act(config, loaded, several) -> Tuple[Optional[Dict[str, Any
     if asked:
         act.update(asked, text=f"{asked['question']} `{asked['command']}` {act['text']}")
     return act, None, ""
-
-
-def place_intent_act(loaded, intent, by_id: Dict[str, Any]) -> Dict[str, Any]:
-    """The act of an intent in a folder below another that is not yet connected to a solution: ask, in plain words, which of the parent's own solutions it helps carry
-    out, with numbered choices read from the parent's real solutions. The command of each choice is drafted for an AI; a person only answers the number."""
-    name = intent.row.get("name", "") or intent.intent_id
-    pname = (by_id[intent.parent].row.get("name", "") if intent.parent in by_id else "") or intent.parent
-    found = [r for r in loaded.every_solution() if r.get("intent_id", "") == intent.parent]
-    choices = [{"id": r.get("solution_id", ""), "solution_id": r.get("solution_id", ""), "name": r.get("name", "") or r.get("solution_id", ""),
-                "purpose": " ".join((r.get("purpose") or r.get("description") or "").split()),
-                "command": f"esoi place {intent.intent_id} --solution {r.get('solution_id', '')} --apply",
-                "dry_run": f"esoi place {intent.intent_id} --solution {r.get('solution_id', '')}", "preselected": len(found) == 1}
-               for r in found]
-    from esoi.structure.intent_registry.place_intent import owners_of
-    owners = owners_of(intent)
-    if owners:   # any one listed owner may confirm, and who did is recorded with --by
-        for c in choices:
-            c["command"] += f" --by {owners[0]}"
-            c["dry_run"] += f" --by {owners[0]}"
-    act: Dict[str, Any] = {"kind": "place-intent", "intent": intent.intent_id, "parent": intent.parent, "choices": choices, "owners": owners,
-                           "confirm": ("any one of the owners may confirm; --by NAME records who did" if owners else "no owner is listed; --by NAME is optional"),
-                           "later": {"id": "later", "label": LATER, "command": None}, "holder": {"type": "", "name": ""}}
-    if not found:
-        act["question"] = f"{name} isn't connected to anything yet, and {pname} has no solutions yet, so there is nothing to connect it to."
-        act["next_step"] = {"say": f"Specify a solution of {pname} first", "command": f"esoi next {intent.parent}"}
-        act["text"] = act["question"] + f" Next: specify one with `esoi next {intent.parent}`, then come back."
-        return act
-    one = len(found) == 1
-    act["question"] = (f"{name} isn't connected to anything yet. {pname} has " + ("this solution" if one else "these solutions") +
-                       f". {'Does' if one else 'Which one does'} {name} help " + ("carry it out?" if one else "carry out?"))
-    lines = [f"- {c['id']}: {c['name']}" + (f": {c['purpose']}" if c["purpose"] else "") + (" (suggested)" if c["preselected"] else "") + f"\n     {c['command']}" for c in choices]
-    act["text"] = "\n".join([act["question"], *lines, f"- later: {LATER} (it stays unconnected and tracked)"])
-    return act
 
 
 def review_act(config, scope: str) -> Optional[Dict[str, Any]]:
@@ -1289,7 +1253,7 @@ def run_cli(config, argument: str = "", as_json: bool = False, all_solutions: bo
     else:
         result = for_intent(config, loaded, subject, today, all_solutions)
         result["has_container"] = containing_solution(config, subject, loaded) is not None
-        from esoi.structure.intent_registry import intents as intents_module
+        from esoi.structure.intent_registry import intents as intents_module, place_intent
         tree = {i.intent_id: i for i in intents_module.discover(config)}
         from esoi.understanding.solution_consideration import experiments
         unplaced = [i for i in tree.values() if not i.is_top and i.intent_id and not (i.row.get("implements") or "").strip()]
@@ -1313,7 +1277,7 @@ def run_cli(config, argument: str = "", as_json: bool = False, all_solutions: bo
         elif waits := carry_out.of_intent(config, loaded, subject.intent_id, person, brief or not config.has_code, alone):      # what was understood and what is open of it, then one line to carry out
             result["act"] = waits
         elif (subject in unplaced or (subject.intent_id in tree and tree[subject.intent_id] in unplaced)) and not (brief and not intent_solutions(loaded, subject.parent)):   # with nothing to connect it to yet, its own first line comes before
-            result["act"] = place_intent_act(loaded, tree[subject.intent_id], tree)
+            result["act"] = place_intent.place_intent_act(loaded, tree[subject.intent_id], tree)
         elif unplaced and subject.is_top:
             result["unplaced"] = [{"intent_id": i.intent_id, "name": i.row.get("name", "") or "(unnamed)"} for i in unplaced if i.parent == subject.intent_id]
         nexts = result.get("next") or []

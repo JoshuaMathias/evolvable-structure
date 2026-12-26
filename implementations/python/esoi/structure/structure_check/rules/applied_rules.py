@@ -3,8 +3,7 @@
 The record and the reasons are in ``esoi.structure.library_adoption.applied`` and ``docs/how-to/apply-a-solution-to-an-intent.md``. S70 reports, for each row,
 that it has an id, an intent of this repository, a kind (``solution`` or ``measure``), and an origin (``@library/solution``, ``@esoi/solution`` or
 ``@intent:intent/solution``) whose chain resolves; that a pinned version is well formed; that each binding names a real parameter of the origin's interface, a
-pass-down names a parameter of the containing solution, and every required parameter is bound; that ``serves_*`` ids exist in the applying intent; that an
-answer exists only where the origin has an application question; and that the row copies no field the origin says (name, purpose, approach, problems, ideals ...).
+pass-down names a parameter of the containing solution, and every required parameter is bound; that ``serves_*`` ids exist in the applying intent; and that the row copies no field the origin says (name, purpose, approach, problems, ideals ...).
 It reports too an id used twice, a column the file does not define, and a metric that names a measure row serving another solution than the one it measures.
 A required parameter without a value waits for its owner's answer (``esoi next`` asks), so it is to write and not wrong.
 It informs of a solution that asks an application question and has no parameters: the question chooses the values of parameters, once, and never asks for an input.
@@ -25,8 +24,8 @@ from esoi.structure.structure_check.rules.base import Context, RuleGroup
 SUMMARIES = {
     "S70": "An applied solution (a row of `applied_solutions.csv`) names an intent of this repository, a kind (`solution` or `measure`) and an origin "
            "(`@library/solution`, `@esoi/solution`, `@intent:intent/solution`) that resolves; each binding names a real parameter of the origin, a pass-down names a "
-           "parameter of the containing solution and every required parameter is bound; its `serves_*` ids exist in the applying intent; it has an answer only if the origin has "
-           "an application question; it copies no field the origin says; ids are unique, columns are the file's own, and a metric names only measure rows that serve "
+           "parameter of the containing solution and every required parameter is bound; its `serves_*` ids exist in the applying intent; "
+           "it copies no field the origin says; ids are unique, columns are the file's own, and a metric names only measure rows that serve "
            "the solution it measures (waive as the applied id). An origin that cannot be read is informed, not failed. "
            "Advisory: a solution that asks an application question has parameters for the answer to choose (waive as the solution id).",
 }

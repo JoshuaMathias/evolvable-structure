@@ -373,7 +373,7 @@ def apply_solution(row: Mapping[str, Any], lookup: Lookup, scope: Optional[Inten
                    applier_owns_origin: Optional[bool] = None, check_version: bool = True) -> Applied:
     """Resolve one applied row (a plain dict with the ``COLUMNS``): read its origin through ``lookup`` at the row's version policy, parse its bindings, and
     check everything the record promises (origin resolves, the pinned version exists, bindings name real parameters, a pass-down names a parameter of the
-    containing solution, required parameters are bound, ``serves_*`` ids exist in the applying intent, an answer only where the origin has a question, no copied
+    containing solution, required parameters are bound, ``serves_*`` ids exist in the applying intent, no copied
     origin field). Returns the ``Applied`` with its ``problems`` (empty when the row is sound); the stored row is never changed.
 
     ``scope`` is what the applying intent holds (``IntentScope``); ``containing_parameters`` are the parameter names of the solution that contains the intent

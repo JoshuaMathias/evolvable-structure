@@ -71,12 +71,12 @@ def test_bindings_name_real_parameters_pass_down_a_containing_parameter_and_cove
     assert check_row(parameters='{"abilities": 1, "levels": "low"}').ok   # an input a person supplies may be given a value
 
 
-def test_the_row_serves_ids_of_its_intent_holds_an_answer_only_where_there_is_a_question_and_copies_nothing():
+def test_the_row_serves_ids_of_its_intent_keeps_their_words_without_a_question_too_and_copies_nothing():
     assert any("serves_problem_ids names 'p9'" in p for p in check_row(serves_problem_ids="p9").problems)
     assert any("serves_ideal_ids names 'i9'" in p for p in check_row(serves_ideal_ids="i9").problems)
     assert any("it carries name, purpose" in p for p in check_row(name="Mine", purpose="Mine").problems)
     quiet = applied.DictLookup({"lib": {"x": {"solution_id": "x", "parameters": ""}}})
-    assert any("no application question" in p for p in applied.apply_solution(row(origin="@lib/x", parameters="", application_answer="hello"), quiet).problems)
+    assert not any("question" in p for p in applied.apply_solution(row(origin="@lib/x", parameters="", application_answer="hello"), quiet).problems)
     assert any("kind" in p for p in check_row(kind="role").problems)
 
 

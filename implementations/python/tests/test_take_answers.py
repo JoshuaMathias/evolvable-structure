@@ -251,10 +251,13 @@ def test_everything_wrong_with_a_result_is_said_before_anything_is_written(say, 
     ident, log = "asleep-by-11-on-work-nights", lambda: "".join(p.read_text() for p in say.folder.rglob("*results*.csv"))
     before = (say.folder / "esoi" / "applied_solutions.csv").read_text()
     change = {"about": ident, "field": "wind_down", "answer": "a bath", "origin": "stated", "words": "a bath", "change": True}
-    for wrong in ({"answer": "so so"}, {"answer": "pass", "field": "a way nobody named"}, {"answer": "4"}):
+    for wrong in ({"answer": "pass", "field": "a way nobody named"}, {"answer": "4", "better": "more"}):
         assert say("answer", given={"said": "a bath, so so", "answers": [change, {"about": "outcome", "for": ident, "origin": "stated", "words": "so so", **wrong}]})[0] == 2
         assert (say.folder / "esoi" / "applied_solutions.csv").read_text() == before and not log()
-    handed = say("answer", given={"said": "4 out of 5 nights, never near the pills", "answers": [{"about": "outcome", "for": ident, "answer": "4 out of 5", "better": "higher", "origin": "stated", "words": "4 out of 5"},
+    went = {"about": "outcome", "for": ident, "answer": "4 out of 5", "origin": "stated", "words": "4 out of 5"}
+    asked = say("answer", given={"said": "4 out of 5 nights", "answers": [went]})
+    assert asked[0] == 0 and not log() and "Is more or less of it better" in asked[1] and "4 out of 5" in (say.folder / "esoi" / "README.md").read_text()      # kept as what they said, and which way is better is asked
+    handed = say("answer", given={"said": "4 out of 5 nights, never near the pills", "answers": [{**went, "better": "higher"},
                                                                                               {"about": "knowledge", "field": "never", "for": ident, "answer": "sleeping pills", "origin": "stated", "words": "never near the pills"}]})
     assert handed[0] == 0 and "4 out of 5" in log() and "IF YOU DO IT AGAIN" in handed[1] and says(handed[1], "Must not happen")[0].startswith("Sleeping pills")
 
@@ -282,7 +285,8 @@ def test_an_automation_is_nobodys_work_and_a_share_of_something_bad_is_asked_abo
     assert "The booking system (automation). It does this by itself, so nobody needs to be asked" in handed
     ident = "text-everyone-three-days-before"
     outcome = {"about": "outcome", "for": ident, "answer": "4 out of 38", "words": "4 of 38"}
-    assert say("answer", given={"said": "4 of 38 stayed away", "answers": [outcome]})[0] == 2      # nobody knows from the words alone whether more is better
+    asked = say("answer", given={"said": "4 of 38 stayed away", "answers": [outcome]})
+    assert asked[0] == 0 and "Is more or less of it better" in asked[1] and "Last time" not in asked[1]      # nobody knows from the words alone whether more is better
     assert "Last time" in say("answer", given={"said": "4 of 38 stayed away", "answers": [{**outcome, "better": "lower"}]})[1]
 
 

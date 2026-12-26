@@ -16,7 +16,7 @@ import shlex
 import shutil
 import sys
 from pathlib import Path
-from typing import Any, Dict, List, Tuple
+from typing import Any, Callable, Dict, List, Tuple
 
 from esoi import __main__ as cli
 from esoi.structure.intent_registry.who_writes import AGENT_VARIABLES
@@ -27,7 +27,12 @@ WAYS = ("Offer a weekday", "Offer a weekday evening", "Message old clients", "Fi
 HARMS = ("one was upset", "one was upset again", "somebody left early")
 LATER, TODAY = "2990-02-05", datetime.date.today().isoformat()
 FORM, COMMANDS, TYPED = "form", "commands", "typed"
-COUNTED, UNSURE, WORKED = "a number, and more is better", "a number, and nobody said yet what is better", "it worked or it didn't"
+COUNTED, LESS, UNSURE, WORKED = "a number, and more is better", "a number, and less is better", "a number, and nobody said yet what is better", "it worked or it didn't"
+#: How somebody writes what they counted, and what each stands for.
+AMOUNTS: Dict[str, Callable[[int], str]] = {"a count": str, "a share": lambda n: f"{n}/10", "money": lambda n: f"€{n * 310 + 0.5:.2f}", "hours": lambda n: f"{n}.5"}
+#: What somebody says that is no result as it stands: words, good and bad, and amounts that can be read in two ways or stand with a unit.
+SENTENCES = ("nobody came at first and then a few did", "I spent it all on Friday night and I am ashamed", "3200 euros", "6:30", "6 hours")
+HOW_CHOSEN = ("line and words", "line and id", "line and number", "words", "id")
 
 
 # ---- what a person would expect ------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -37,7 +42,7 @@ def told(model: Dict[str, Any], step: Tuple[Any, ...]) -> None:
     what, *rest = step
     ways = model["ways"]
     if what == "add":
-        ways[rest[0]] = {"is": "idea", "why": "", "went": [], "said": [], "harm": ""}
+        ways[rest[0]] = {"is": "idea", "why": "", "went": [], "said": [], "waits": [], "last": "", "harm": ""}
     elif what == "choose":
         chosen, using = rest[0], used(model)
         model["loose"] = False
@@ -47,16 +52,23 @@ def told(model: Dict[str, Any], step: Tuple[Any, ...]) -> None:
             ways[way].update({"is": "in use", "why": rest[1] if ways[way]["is"] != "in use" or len(chosen) == 1 else ways[way]["why"], "harm": ""})
         model["day"] = model["day"] if (len(using) > 1 or len(chosen) > 1 and set(using) <= set(chosen)) and model["day"] > TODAY else ""      # a decision about the one way answers the day it was to be looked at; one that comes beside it doesn't
     elif what == "went":
-        ways[rest[0]]["went"].append(rest[1])
+        ways[rest[0]]["went" if model["better"] else "waits"].append(rest[1])      # while nobody said whether more is better, it is what they said and nothing is worked out of it
+        ways[rest[0]]["last"] = rest[1]
     elif what == "said":
         ways[rest[0]]["said"].append(rest[1])
+        ways[rest[0]]["last"] = rest[1]
+    elif what == "better":
+        model["better"] = rest[0]
+        for one in ways.values():
+            one["went"], one["waits"] = one["went"] + one["waits"], []
     elif what == "stop":
         model["day"] = "" if model["day"] == TODAY and rest[0] in used(model) else model["day"]      # to stop what they do answers the day; to rule out another way doesn't
         ways[rest[0]].update({"is": "stopped", "why": rest[1], "harm": ""})
     elif what == "harm":
         ways[rest[0]].update({"harm": rest[1]})
         model["harms"].append(rest[1])
-        ways[rest[0]]["went"].append("fail" if model["kind"] == WORKED else "2")
+        ways[rest[0]]["went"].append(rest[2])
+        ways[rest[0]]["last"] = rest[2]
     elif what == "keep":      # knowing what happened
         ways[rest[0]].update({"harm": "", "kept": True, "is": "in use", "why": rest[1]})
         model["loose"] = False
@@ -65,6 +77,8 @@ def told(model: Dict[str, Any], step: Tuple[Any, ...]) -> None:
         model["loose"] = True
         for one in ways.values():
             one["harm"] = one["harm"] or ("again" if one["is"] == "in use" and one.get("kept") else "")
+    elif what == "intent":
+        model["others"].append(rest[0])
     elif what in ("day", "day comes"):
         model["day"] = LATER if what == "day" else TODAY
 
@@ -85,17 +99,35 @@ def next_step(model: Dict[str, Any], rnd: random.Random) -> Tuple[Any, ...]:
     harms = [what for what in HARMS if what not in model["harms"]]
     can: List[Tuple[Any, ...]] = [("add", rnd.choice(free))] if free else []
     if left:
-        can += [("choose", [rnd.choice(left)], rnd.choice(["it costs no evening", "they asked for it"]))]
-        can += [("choose", rnd.sample(left, 2), "both fit")] * 2 if len(left) > 1 else []
-        can += [("went", rnd.choice(using or left), rnd.choice(["pass", "pass", "fail"]) if model["kind"] == WORKED else str(rnd.randint(1, 9)))] * 3
-        can += [("said", rnd.choice(using or left), "nobody came at first and then a few did")]
+        can += [("choose", [rnd.choice(left)], rnd.choice(["it costs no evening", "they asked for it"]), rnd.choice(HOW_CHOSEN))]
+        can += [("choose", rnd.sample(left, 2), "both fit", rnd.choice(HOW_CHOSEN))] * 2 if len(left) > 1 else []
+        way = rnd.choice(using or left)
+        can += [("went", way, result(model, rnd, ways[way]))] * 3
+        can += [("said", way, rnd.choice([text for text in SENTENCES if text not in ways[way]["said"]]))] if len(ways[way]["said"]) < len(SENTENCES) else []
+    waits = [(way, one["waits"][0]) for way, one in ways.items() if one["waits"] and one["is"] != "stopped"]
+    can += [("better", rnd.choice(["higher", "lower"]), *waits[0])] * 2 if waits else []
+    can += [("intent", "Sleep better")] if not model["others"] else []
     if using:
-        can += [("harm", rnd.choice(using), harms[0])] if harms else []
+        can += [("harm", rnd.choice(using), harms[0], "fail" if model["kind"] == WORKED else AMOUNTS[model["amounts"]](2))] if harms else []
         can += [("day",)] if not model["day"] else []
         can += [("take back", "we think again")] if len(using) == 1 or not any(one.get("kept") for one in ways.values()) else []
+    can += [("said", way, SENTENCES[1]) for way, one in ways.items() if one["is"] == "stopped" and SENTENCES[1] not in one["said"]][:1]      # what was stopped can still be spoken of
     can += [("day comes",)] if model["day"] == LATER else []
     can += [("stop", way, "too much work") for way in rnd.sample(left, min(len(left), 2))]
     return rnd.choice(can)
+
+
+def result(model: Dict[str, Any], rnd: random.Random, one: Dict[str, Any]) -> str:
+    """A result of a way. While it only waits, the same number again would be the same words again, so it is another one."""
+    if model["kind"] == WORKED:
+        return rnd.choice(["pass", "pass", "fail"])
+    return AMOUNTS[model["amounts"]](rnd.choice([n for n in range(1, 10) if AMOUNTS[model["amounts"]](n) not in one["waits"]]))
+
+
+def value(said: str) -> float:
+    """What a person reads in a result."""
+    of, _, out_of = said.strip("€").partition("/")
+    return float(of) / float(out_of or 1)
 
 
 # ---- the three ways in ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -103,8 +135,9 @@ def next_step(model: Dict[str, Any], rnd: random.Random) -> Tuple[Any, ...]:
 class Project:
     """One project, told the story in one way."""
 
-    def __init__(self, root: Path, how: str, ways: List[str], kind: str = COUNTED) -> None:
-        self.root, self.how, self.kind, self.faults = root, how, kind, []
+    def __init__(self, root: Path, how: str, ways: List[str], kind: str = COUNTED, amounts: str = "a count") -> None:
+        self.root, self.how, self.kind, self.amounts, self.faults = root, how, kind, amounts, []
+        self.beside: Dict[Tuple[str, str], str] = {}      # what stood beside a number that only waited, to say the same again
         self.log: List[str] = []
         root.mkdir(parents=True)
         self.run("init")
@@ -148,11 +181,11 @@ class Project:
             return self.tell("answer weekdays --from said.json --by person --apply", ai=True)
         return self.tell("answer weekdays --from said.json --apply" if (self.root / "esoi" / "problems.csv").exists() and self.ident else "answer --new --from said.json --apply", ai=True)
 
-    ident = line = ""
+    ident = line = about = ""
 
     @property
     def measure(self) -> str:
-        return f"{COUNTS} (more is better)" if self.kind == COUNTED else COUNTS
+        return COUNTS + {COUNTED: " (more is better)", LESS: " (less is better)"}.get(self.kind, "")
 
     def ids(self) -> None:
         from esoi.structure.intent_registry.tables import read_csv
@@ -183,14 +216,14 @@ class Project:
             for name in (NAME, OTHER):
                 self.tell(["new", "solution", "-".join(name.lower().split()), name, "--apply"])
                 if self.kind != WORKED:
-                    self.tell(["new", "metric", "-".join(name.lower().split()), COUNTS, *(["--higher-is-better"] if self.kind == COUNTED else []), "--apply"])
+                    self.tell(["new", "metric", "-".join(name.lower().split()), COUNTS, *{COUNTED: ["--higher-is-better"], LESS: ["--lower-is-better"]}.get(self.kind, []), "--apply"])
             self.tell(["apply", "-".join(NAME.lower().split()), "--to", "weekdays", "--answer", WORDS, "--by", "person", "--apply"])
         self.ids()
         self.tell(["answer", self.ident, f"What must not happen to anyone: {NEVER}", "--apply"])
         for way in ways:
             self.step(("add", way), {})
         if self.how == TYPED:      # what is asked before the first try is passed over
-            self.run("next", typed=lambda screen: "skip" if re.search("Before you try it|How will you tell", asked(screen)) else None)
+            self.run(f"next{self.about}", typed=lambda screen: "skip" if re.search("Before you try it|How will you tell", asked(screen)) else None)
 
     # -- a step
 
@@ -201,23 +234,47 @@ class Project:
             path.write_text(path.read_text(encoding="utf-8").replace(LATER, TODAY), encoding="utf-8")
             self.run("readmes")
             return
-        if self.how == FORM and what in ("add", "choose", "went", "said", "stop"):
+        if what == "intent":
+            return self.another_intent(rest[0])
+        if self.how == FORM and what in ("add", "choose", "went", "said", "stop", "better"):
             return self.in_the_form(what, rest, model)
         if self.how == TYPED and self.at_the_terminal(what, rest, model):
             return None
         if self.how == TYPED and what == "keep":
-            self.faults.append(("next: a harm is not asked about at the terminal", self.run("next", typed=lambda screen: None)))
+            self.faults.append(("next: a harm is not asked about at the terminal", self.run(f"next{self.about}", typed=lambda screen: None)))
         self.by_command(what, rest, model)
         return None
+
+    def another_intent(self, name: str) -> None:
+        """Something else that they want, and that has nothing to do with the first."""
+        ident = "-".join(name.lower().split())
+        if self.how == FORM:
+            words = [{"about": "intent", "field": field, "answer": name, "origin": "stated", "words": name} for field in ("name", "vision_statement")]
+            (self.root / "other.json").write_text(json.dumps({"said": name, "answers": words}), encoding="utf-8")
+            self.tell("answer --new --from other.json --apply", ai=True)
+        else:
+            self.tell(["intent", "add", ident, "--vision", name, *(["--peer"] if self.how == TYPED else []), "--by", "person", "--apply"])
+            if self.how == COMMANDS:      # said after it: it helps none of the first one's solutions
+                self.tell(["place", ident, "--solution", "none", "--apply"])
+        self.about = " weekdays"
+
+    def token(self, way: str, how: str) -> str:
+        """A way as somebody names it in a choice."""
+        from esoi.structure.intent_registry.tables import read_csv
+        key = next(row["implementation_id"].partition(":")[2] for row in read_csv(self.root / "esoi" / "implementations.csv") if row["solution_id"] == self.ident and row["name"] == way)
+        number = next((m[1] for m in re.finditer(r"^ +(\d+) +(.+?) +\[", self.run(["answer", "weekdays", "--options", self.line]), re.M) if m[2] == way), "?") if how == "line and number" else ""
+        return {"line and words": f"{self.line}:{way}", "line and id": f"{self.line}:{key}", "line and number": f"{self.line}:{number}", "words": way, "id": key}[how]
 
     def in_the_form(self, what: str, rest: List[Any], model: Dict[str, Any]) -> None:
         one = {"for": self.line, "origin": "stated"}
         if what == "add":
             self.answer(rest[0], answers=[{**one, "about": "way", "answer": rest[0], "words": rest[0]}])
         elif what == "choose":
-            self.answer(rest[1], choose=[f"{self.line}:{way}" for way in rest[0]], reason=rest[1])
+            self.answer(rest[1], choose=[self.token(way, rest[2]) for way in rest[0]], reason=rest[1])
         elif what in ("went", "said"):
-            self.answer(rest[1], what == "said", answers=[{**one, "about": "outcome", "field": rest[0], "answer": rest[1], "words": rest[1], **({"better": "higher"} if self.kind == UNSURE and what == "went" else {})}])
+            self.answer(rest[1], what == "said", answers=[{**one, "about": "outcome", "field": rest[0], "answer": rest[1], "words": rest[1], }])
+        elif what == "better":
+            self.answer(rest[2], answers=[{**one, "about": "outcome", "field": rest[1], "answer": rest[2], "words": rest[2], "better": rest[0]}])
         else:
             self.answer(rest[1], answers=[{**one, "about": "dropped", "field": rest[0], "answer": rest[1], "words": rest[1], "tried": "one week", "first_if": "somebody helps"}])
 
@@ -225,10 +282,16 @@ class Project:
         using = used(model) if model else []
         if what == "add":
             self.tell(["new", "implementation", self.ident, rest[0], "--apply"])
+        elif what == "choose" and self.how == COMMANDS and rest[2] in ("words", "id"):
+            self.tell(["answer", "weekdays", *(w for way in rest[0] for w in ("--choose", self.token(way, rest[2]))), "--because", rest[1], "--apply"])
+        elif what == "better":
+            self.tell(["attest", self.ident, rest[1], "--result", rest[2], f"--{rest[0]}-is-better", "--nothing-crossed", "--reason", self.beside.get((rest[1], rest[2]), "")])
         elif what == "choose":
             self.tell(["override", self.ident, *(w for way in rest[0] for w in ("--implementation", way)), "--why", rest[1], "--by", "Lina", "--apply"])
         elif what in ("went", "harm"):
-            self.tell(["attest", self.ident, rest[0], "--result", ("fail" if self.kind == WORKED else "2") if what == "harm" else rest[1], *(["--higher-is-better"] if self.kind == UNSURE else []), *(["--crossed", rest[1], "--by", "Lina"] if what == "harm" else ["--nothing-crossed", "--reason", f"time {sum(len(one['went']) for one in model['ways'].values()) + 1}"])])      # the same words again would complete the first note
+            beside = f"time {sum(len(one['went'] + one['waits']) for one in model['ways'].values()) + 1}"      # the same words again would complete the first note
+            self.beside[rest[0], rest[1]] = beside
+            self.tell(["attest", self.ident, rest[0], "--result", rest[2] if what == "harm" else rest[1], *(["--crossed", rest[1], "--by", "Lina"] if what == "harm" else ["--nothing-crossed", "--reason", beside])])
         elif what == "said":
             self.tell(["answer", self.ident, f"How it went with {rest[0]} on {TODAY}: {rest[1]}", "--apply"])
         elif what == "stop":
@@ -243,7 +306,7 @@ class Project:
 
     def at_the_terminal(self, what: str, rest: List[Any], model: Dict[str, Any]) -> bool:
         """Answer what ``esoi next`` asks where the step is an answer to it. True when it took it."""
-        if what not in ("went", "keep", "stop", "choose"):
+        if what not in ("went", "keep", "stop", "choose", "better"):
             return False
         taken: List[str] = []
 
@@ -260,8 +323,8 @@ class Project:
                 return rest[1] if "Why?" in question else "Lina" if "name" in question.lower() else None
             if what == "went" and "Which one did you do" in question and rest[0] in numbered:
                 return numbered[rest[0]]
-            if what == "went" and "more of this or less" in plain_question:
-                return "more"
+            if what == "better":
+                return next((number for label, number in numbered.items() if label.startswith("More of it" if rest[0] == "higher" else "Less of it")), None) if not taken else None
             if what == "went" and self.kind == WORKED and taken and "What happened" in plain_question:
                 return "nobody came"
             if what == "went" and self.kind == WORKED and "1" in numbered.values() and "How did it go" in plain_question and named:
@@ -277,7 +340,7 @@ class Project:
             return None
 
         def typed(screen: str) -> Any:
-            if "done" in taken and not re.search(r"more of this or less|What happened", " ".join(asked(screen).split())):
+            if "done" in taken and not re.search(r"What happened", " ".join(asked(screen).split())):
                 return None
             said = reply(screen)
             if said is not None:
@@ -285,9 +348,9 @@ class Project:
                 if what == "went" and "Which one did you do" not in asked(screen) and (said == rest[1] or self.kind == WORKED and "How did it go" in " ".join(asked(screen).split())):
                     taken.append("done")
             return said
-        said = self.run("next", typed=typed)
+        said = self.run(f"next{self.about}", typed=typed)
         if not taken:      # what to do is shown first, and how it went is asked the next time
-            said = self.run("next", typed=typed)
+            said = self.run(f"next{self.about}", typed=typed)
         if self.code:
             self.faults.append(("the terminal ends with an error", said))
         return bool(taken) and (what != "went" or "done" in taken)
@@ -335,7 +398,7 @@ def holds(project: Project) -> Dict[str, Any]:
     loaded, sid = registry.load(here), project.ident
     using, tries = ways_side_by_side.in_use(loaded, sid), noted_by_hand.tries(here, sid)
     keys = {i["implementation_id"].split(":", 1)[-1]: i for i in loaded.implementations if i.get("solution_id") == sid}
-    return {"ways": {i["name"]: {"is": "in use" if key in using else "stopped" if is_archived(i) else "idea", "went": [("pass" if t.result.value else "fail") if project.kind == WORKED else str(int(t.result.value)) for t in tries if t.impl == key],
+    return {"ways": {i["name"]: {"is": "in use" if key in using else "stopped" if is_archived(i) else "idea", "went": [("pass" if t.result.value else "fail") if project.kind == WORKED else t.said for t in tries if t.impl == key],
                                  "harm": bool(noted_standing.crossed_since(here, loaded, sid, key)) if key in using else False} for key, i in keys.items()},
             "day": str(noted_by_hand.day_to_look(here, sid) or ""), "never": noted_by_hand.answers(here, sid).get("never", "")}
 
@@ -384,7 +447,7 @@ def compared(project: Project, model: Dict[str, Any], last: Tuple[Any, ...]) -> 
             wrong("page: a way is not in the table", f"{way}\n{mine}")
         if row and row.rstrip().endswith("in use |") != (way in using):
             wrong("page: in use in the table", row)
-        if row and one["went"] and model["kind"] != WORKED and not any(one["went"][-1] in cell for cell in row.split("|")[2:4]):
+        if one["went"] and row and model["kind"] != WORKED and not any(one["went"][-1] in cell for cell in row.split("|")[2:4]):
             wrong("page: a result is missing in the table", row)
         if row and not one["went"] and "no result yet" not in row:
             wrong("page: a result of another way in the table", row)
@@ -395,10 +458,12 @@ def compared(project: Project, model: Dict[str, Any], last: Tuple[Any, ...]) -> 
     named = " ".join(re.findall(r"\*\*Way in use(?:, beside it)?:\*\* (.*)", mine)).replace("None chosen yet", "")
     if bool(named) != bool(using) or [w for w in ways if re.search(rf"\[{re.escape(w)}\]", named)] != [w for w in ways if w in using]:
         wrong("page: the way in use", f"{named} for {using}")
-    for line in re.findall(r"How it went last: (.*)", applies):
-        if model["kind"] != WORKED and not any(one["went"] and one["went"][-1] in line for one in ways.values()):
-            wrong("page: how it went last", line)
-    if len(re.findall(r"How it went last", applies)) > sum(bool(ways[w]["went"]) for w in using or ways):
+    lines = re.findall(r"  - (.*)How it went last: (.*)", applies)
+    for way in (using or ways):      # the latest thing that was said, a number or not, good or bad
+        last = {"pass": "it went well", "fail": "it didn't go well"}.get(ways[way]["last"], ways[way]["last"])
+        if last and not any(last in line and (named == f"{way}. " or not named and using == [way]) for named, line in lines):
+            wrong("page: how it went last", f"{way}: {last}\n{applies}")
+    if len(lines) > sum(bool(ways[w]["last"]) for w in using or ways):
         wrong("page: how it went last, given to a way without a result", applies)
 
     for line in re.findall(r"Chosen, because: (.*)", applies.split(OTHER_WORDS)[0]):
@@ -406,6 +471,28 @@ def compared(project: Project, model: Dict[str, Any], last: Tuple[Any, ...]) -> 
             wrong("page: why it was chosen", f"{line}: {ways}")
     if any(re.search(rf"{re.escape(way)} \(.*stopped until somebody decides", page) for way in stopped):
         wrong("page: a way that was stopped waits for a decision", mine)
+
+    # which is better
+    board = project.run("leaderboard")
+    if not model["better"] and (found := re.findall(r".*(?:counts as better|Didn't work before|results propose).*", "\n".join([board, page, project.run(f"next{project.about} --once")]))):
+        wrong("a direction nobody said", found)
+    if model["better"] and model["kind"] != WORKED:
+        mean = {way: sum(map(value, one["went"])) / len(one["went"]) for way, one in ways.items() if one["went"] and one["is"] != "stopped" and not one["harm"]}
+        ids = {"-".join(way.lower().split()): way for way in mean}
+        rows = part(board, f"{project.ident}, noted by hand", "How sure").splitlines()
+        order = [ids[m[1]] for row in rows if "[crossed" not in row and (m := re.match(r" +(?:\* +)?([a-z-]+)  +\S", row)) and m[1] in ids]
+        ranked = [mean[way] if model["better"] == "lower" else -mean[way] for way in order]
+        if any(a > b + 1e-9 for a, b in zip(ranked, ranked[1:])):
+            wrong("leaderboard: ranked the wrong way round", f"{model['better']}: {mean}\n{board}")
+
+    # what has nothing to do with it
+    for name in model["others"]:
+        ident = "-".join(name.lower().split())
+        its = (project.root / "esoi" / ident / "README.md").read_text(encoding="utf-8")
+        if f"[{name}]" not in part(page, "## Beside it", "\n## ") and f"[{ident}]" not in part(page, "## Beside it", "\n## ") or "One level below" in page or "(sub-intent)" in page or "arises as" in its:
+            wrong("page: an intent of its own is shown as a part", f"{page}\n{its}")
+        if "carry it out" in (asks := project.run(f"next {ident} --once")):
+            wrong("next: whether it helps is asked again", asks)
 
     # find
     for way, one in ways.items():
@@ -421,7 +508,7 @@ def compared(project: Project, model: Dict[str, Any], last: Tuple[Any, ...]) -> 
 
     # next
     for ai in (False, True):
-        said = project.run("next --once", ai=ai)
+        said = project.run(f"next{project.about} --once", ai=ai)
         who = "AI" if ai else "person"
         harmed = [way for way in using if ways[way]["harm"]]
         if project.code:
@@ -435,7 +522,7 @@ def compared(project: Project, model: Dict[str, Any], last: Tuple[Any, ...]) -> 
         if harmed:
             if "crossed a line" not in said or len([c for c in offered(said)]) < 3:
                 wrong(f"next: a harm without its three choices ({who})", said)
-        elif "You said" in said and "How it went" in said and any(one["said"] for one in ways.values()):      # what somebody's words mean is asked before anything else
+        elif "You said" in said and any(f"“{text}" in said for one in ways.values() for text in one["said"] + one["waits"]):      # what somebody's words mean, and which way is better, is asked before anything else
             continue
         elif "THIS DIDN'T WORK" in said and model["kind"] == WORKED:      # what failed is looked at by itself, before anything else
             continue
@@ -449,10 +536,10 @@ def compared(project: Project, model: Dict[str, Any], last: Tuple[Any, ...]) -> 
         for way in using if not harmed else ():
             if way not in said and not re.search(r"Which one from now on|What did you mean|What do these words mean|mean\b", said):
                 wrong(f"next: a way in use is missing ({who})", f"{way} of {using}\n{said}")
-    as_data = project.run("next --json", ai=True)
+    as_data = project.run(f"next{project.about} --json", ai=True)
     try:
         act = json.loads(as_data).get("act") or {}
-        plain_next = project.run("next --once", ai=True)
+        plain_next = project.run(f"next{project.about} --once", ai=True)
         for line in (act.get("command") or "").splitlines()[:1]:
             if line and line.split(" --")[0] not in plain_next:
                 wrong("next: the JSON offers another command", f"{line}\n{plain_next}")
@@ -474,21 +561,21 @@ def tried_out(project: Project, model: Dict[str, Any], seen: set) -> List[Tuple[
     out: List[Tuple[str, str]] = []
     before = holds(project)
     for ai in (False, True):
-        for command in offered(project.run("next --once", ai=ai)):
+        for command in offered(project.run(f"next{project.about} --once", ai=ai)):
             if (project.how, command) in seen:
                 continue
             seen.add((project.how, command))
             ready = command
             some = shlex.quote(next((w for w, one in model["ways"].items() if one["is"] != "stopped"), ""))
             ready = ready.replace("--implementation NAME", f"--implementation {some}").replace("--implementation ANOTHER-WAY", f"--implementation {shlex.quote(next((w for w in reversed(model['ways']) if model['ways'][w]['is'] == 'idea'), ''))}").replace(f"attest {project.ident} NAME", f"attest {project.ident} {some}")
-            for blank, text in {**BLANKS, **({"RESULT": "pass", "NUMBER": "5 --higher-is-better"} if project.kind == WORKED else {})}.items():
+            for blank, text in {**BLANKS, **({"RESULT": "pass", "NUMBER": "5 --higher-is-better"} if project.kind == WORKED else {"RESULT": AMOUNTS[project.amounts](5), "NUMBER": AMOUNTS[project.amounts](5)})}.items():
                 ready = ready.replace(blank, text)
             copy = object.__new__(Project)
             copy.__dict__.update(project.__dict__, root=project.root.parent / f"{project.root.name}-copy", log=[], faults=[])
             shutil.rmtree(copy.root, ignore_errors=True)
             shutil.copytree(project.root, copy.root)
             said = copy.run(ready.removeprefix("esoi "), ai=ai)
-            if project.kind == UNSURE and ("Say it once, with this result" in said or "Is more or less of it better" in said):      # which way is better is asked with the first number, and each answer is a command
+            if "Is more or less of it better" in said:      # which way is better is asked with the first number, and each answer is a command
                 continue
             if copy.code:
                 out.append(("an offered command is refused", f"{ready}\n{said}"))
@@ -499,7 +586,7 @@ def tried_out(project: Project, model: Dict[str, Any], seen: set) -> List[Tuple[
             stops = re.search(r'--ruled-out "([^:"]+)', ready)
             chooses = " override " in f" {ready}" or "--wrong" in ready
             wanted = moved_by(ready)
-            if wanted and len(moved) != 1:
+            if wanted and len(moved) != 1 and not (moved and "-is-better" in ready):      # once it is said which way is better, all that waited for it are results
                 out.append(("an offered result is not noted with one way", f"{ready}: {moved}\n{said}"))
             if not wanted and moved:
                 out.append(("an offered command notes a result nobody gave", ready))
@@ -530,10 +617,11 @@ def play(root: Path, seed: int, steps: int, inputs: Tuple[str, ...] = (FORM, COM
     """One story, told in each way: how many steps it had, and every mismatch as ``(cause, the story up to there and what was seen)``."""
     rnd = random.Random(seed)
     first = rnd.sample(WAYS, rnd.randint(1, 3))
-    model: Dict[str, Any] = {"ways": {}, "day": "", "never": NEVER, "harms": [], "loose": False, "kind": rnd.choice([COUNTED, COUNTED, UNSURE, WORKED])}
+    model: Dict[str, Any] = {"ways": {}, "day": "", "never": NEVER, "harms": [], "loose": False, "others": [], "kind": rnd.choice([COUNTED, LESS, UNSURE, UNSURE, WORKED]), "amounts": rnd.choice(list(AMOUNTS))}
+    model["better"] = {COUNTED: "higher", LESS: "lower", WORKED: "higher"}.get(model["kind"], "")
     for way in first:
         told(model, ("add", way))
-    projects = [Project(root / f"{seed}-{how}", how, first, model["kind"]) for how in inputs]
+    projects = [Project(root / f"{seed}-{how}", how, first, model["kind"], model["amounts"]) for how in inputs]
     found: List[Tuple[str, str]] = []
     seen: set = set()
     story: List[Any] = [("begin", first)]
@@ -547,7 +635,7 @@ def play(root: Path, seed: int, steps: int, inputs: Tuple[str, ...] = (FORM, COM
         for project in projects:
             here = [*project.faults, *compared(project, model, story[-1]), *tried_out(project, model, seen)]
             project.faults = []
-            found += [(cause, f"seed {seed}, {project.how}, {model['kind']}, after {story}\n{detail}") for cause, detail in here]
+            found += [(cause, f"seed {seed}, {project.how}, {model['kind']}, {model['amounts']}, after {story}\n{detail}") for cause, detail in here]
         left = [rows(project) for project in projects]
         for project, one in zip(projects, left):
             for key in one:

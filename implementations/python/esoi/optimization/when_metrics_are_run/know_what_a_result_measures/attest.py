@@ -19,6 +19,7 @@ whose range runs from the old words to the new ones.
 """
 from __future__ import annotations
 
+import contextlib
 import csv
 import getpass
 import json
@@ -181,10 +182,10 @@ def alternative_named(loaded: Any, solution_id: str, name: str) -> str:
     return found
 
 
-def still_used(loaded: Any, solution_id: str, impl: str) -> None:
-    """Raise ``AttestError`` for a way that was retired: no new result is noted for it."""
+def still_used(loaded: Any, solution_id: str, impl: str, said: str, day: str) -> None:
+    """Raise for a way that was retired: no new result is noted for it, and what was said of it is kept as words."""
     if impl in retired_ways(loaded.implementations, solution_id):
-        raise AttestError(f"nothing noted: {impl} of {solution_id} was retired. To take it up again, empty its `archived`: `esoi specs set {solution_id}:{impl} archived \"\"`")
+        raise NotAResult(f"nothing noted: {impl} of {solution_id} was retired. To take it up again, empty its `archived`: `esoi specs set {solution_id}:{impl} archived \"\"`", said, impl, day, True)
 
 
 @dataclass(frozen=True)
@@ -242,9 +243,9 @@ def check_harm(solution_id: str, impl: str, result: str, words: str, author: str
 class NotAResult(AttestError):
     """Words that aren't a result, or a number of which nobody said whether more is better: ``words`` are kept, and what they can mean is asked."""
 
-    def __init__(self, text: str, words: str, impl: str = "", day: str = "") -> None:
+    def __init__(self, text: str, words: str, impl: str = "", day: str = "", other_kind: bool = False) -> None:
         super().__init__(text)
-        self.words, self.impl, self.day = words, impl, day
+        self.words, self.impl, self.day, self.other_kind = words, impl, day, other_kind      # a number of another kind than the earlier ones is kept, and it is said what can be done
 
 
 def check_kind(solution_id: str, impl: str, result: Any, said: str, held: List[Any], command: str, undirected: bool) -> None:
@@ -347,15 +348,16 @@ BLANKS = ("NUMBER", "SHARE", "RESULT")      # what stands in an offered command 
 
 
 def note_result(config: Config, solution_id: str, name: str, result: str, words: str = "", author: str = "", note: NoteWords = NoteWords(),
-                say: Callable[[str], None] = print) -> Row:
-    """Note how one try of an alternative went, then say how the alternatives stand; ``AttestError`` when something can't be read."""
+                say: Callable[[str], None] = print, waited: bool = False) -> Row:
+    """Note how one try of an alternative went, then say how the alternatives stand; ``AttestError`` when something can't be read. ``waited``: it was said before, also of a way that was retired since."""
     from esoi.optimization.keep_metric_record.understood import TAKE_BACK
     from esoi.optimization.leaderboard import left_open, noted_by_hand, noted_for_a_person, noted_standing
     from esoi.optimization.measurement_harness.record_result import RESULT_COLUMNS, append_row
     from esoi.structure.intent_registry import registry
     loaded = registry.load(config)
     impl = alternative_named(loaded, solution_id, name)
-    still_used(loaded, solution_id, impl)
+    if not waited:
+        still_used(loaded, solution_id, impl, "; ".join(filter(None, (result.strip(), " ".join(words.split())))), note.on or date.today().isoformat())
     check_harm(solution_id, impl, result.strip(), words, author, note)
     if result.strip() in BLANKS:
         raise AttestError(f"nothing noted: put the result in place of {result.strip()}")
@@ -394,13 +396,13 @@ def note_result(config: Config, solution_id: str, name: str, result: str, words:
     now = noted_standing.settled(in_full, held + [as_noted], floor)
     read = now[-1].result   # a bare 0 or 1 is a number, unless the metric is plainly pass or fail
     if not note.instead:
-        check_kind(solution_id, impl, read, result.strip(), held, said_again(solution_id, impl, result.strip(), words, author, note, instead=True), not note.direction and not noted_standing.direction_of(in_full, [now[-1]], floor)[0])
+        try:
+            check_kind(solution_id, impl, read, result.strip(), held, said_again(solution_id, impl, result.strip(), words, author, note, instead=True), not note.direction and not noted_standing.direction_of(in_full, [now[-1]], floor)[0])
+        except AttestError as other:      # what they said of it is kept, beside what was noted before
+            raise NotAResult(str(other), "; ".join(filter(None, (result.strip(), " ".join(words.split())))), impl, day.isoformat(), is_counted(result)) from None
     either_way = not before.words and result.strip() in ("0", "1") and not held   # with no metric yet, nothing says what a bare 0 or 1 is
-    if not note.direction and (either_way or not noted_standing.direction_of(in_full, now, floor)[0]):
-        about = f" for “{before.words}”" if before.words else ""
-        more, less = (said_again(solution_id, impl, result.strip(), words, author, note, direction=one) for one in ("higher", "lower"))
-        raise NotAResult(f"nothing noted yet: is a bigger number better or worse{about}? Say it once, with this result.\n1 More is better:\n  {more}\n2 Less is better:\n  {less}" + (f"\n{result.strip()} is then kept as an amount or a count. If you meant that it went well or badly, write --result pass or --result fail"
-                          if noted_by_hand.bare(result) and 0 <= read.value <= 1 else ""), "; ".join(filter(None, (result.strip(), " ".join(words.split())))), impl, day.isoformat())
+    if not note.direction and not note.crossed and (either_way or not noted_standing.direction_of(in_full, now, floor)[0]):      # what hurt somebody doesn't wait for that question
+        raise NotAResult("which way is better isn't known yet", "; ".join(filter(None, (result.strip(), " ".join(words.split())))), impl, day.isoformat())
     if note.only_there and not (note.crossed.strip() and note.where.strip()):
         raise AttestError("--only-there goes with --crossed and --where: it says that the crossed line rules the way out at that place and not everywhere")
     said = " ".join(words.split()) + (f" ({author.strip()})" if author.strip() else "")
@@ -419,6 +421,8 @@ def note_result(config: Config, solution_id: str, name: str, result: str, words:
     if replaced:
         row["replaced"] = json.dumps(undo_last(config, solution_id, impl, lambda text: None, author, note.agreed_by, replaced), ensure_ascii=False)
     append_row(config.results_path, row, False, noted_by_hand.COLUMNS)
+    if note.direction and not note.metric and not noted_standing.direction_of(in_full, held, floor)[0]:
+        note_those_that_waited(config, solution_id, note.direction)
     never = noted_by_hand.answers(config, solution_id).get("never", "")
     asks_harm = not (note.crossed or note.happened or note.nothing_crossed)
     if person:
@@ -454,11 +458,33 @@ def note_result(config: Config, solution_id: str, name: str, result: str, words:
     return row
 
 
+def note_those_that_waited(config: Config, solution_id: str, direction: str) -> None:
+    """The numbers that were kept while nobody had said which way is better are results from now on, each with its own day, so that it is asked once and not for each of them."""
+    from esoi.optimization.leaderboard import closed_answers, left_open
+    for one in left_open.without_result(config, solution_id):
+        words, more = left_open.apart_from_beside(closed_answers.words_of(one.words))
+        number, beside = left_open.number_and_more(words)
+        if one.way != left_open.ONE_OF_THEM and not more and left_open.is_a_number(number):
+            with contextlib.suppress(AttestError):      # a number of another kind stays what they said
+                note_result(config, solution_id, one.way, number, beside, "", NoteWords(on=one.day, direction=direction), lambda text: None, waited=True)
+
+
+def is_counted(result: str) -> bool:
+    """Whether a result is written as a number of any kind, also as one that can be two."""
+    from esoi.optimization.leaderboard import noted_by_hand
+    try:
+        return bool(noted_by_hand.read_result(result)) and not noted_by_hand.says_how_it_went(result)
+    except noted_by_hand.Unclear:
+        return True
+    except ValueError:
+        return False
+
+
 def keep_what_was_said(config: Config, solution_id: str, said: NotAResult, note: NoteWords, author: str, say: Callable[[str], None]) -> int:
     """Keep words that aren't a result as what happened, and ask which result they are. What stood beside them in the command is kept with them."""
     from esoi.optimization.keep_metric_record import understood
     from esoi.optimization.leaderboard import closed_answers, left_open
-    words = left_open.with_beside(said.words, {"crossed a line": note.crossed, "happened": note.happened, "where": note.where, "said by": author})
+    words = left_open.with_beside(said.words, {"crossed a line": note.crossed, "happened": note.happened, "where": note.where, "said by": author, "of the metric": note.metric, "separate answers": "yes" if note.each else ""})
     if left_open.is_a_number(said.words) and left_open.direction_open(config, solution_id):      # nobody knows whether more of it is better, and that was asked
         words = closed_answers.with_meaning("don't know", words)
     return understood.keep_how_it_went(config, solution_id, f"{left_open.lead(said.impl, said.day)}: {words}", say)
@@ -505,9 +531,10 @@ def run_cli(config: Config, component: str, impl: str, reason: str, through: str
             try:
                 note_result(config, component, impl, result, reason, author, note, say)
             except NotAResult as said:
-                if who_writes() == "ai":      # it can read the words it was given, and say them as a result
-                    raise
-                return keep_what_was_said(config, component, said, note, author, say)
+                kept = keep_what_was_said(config, component, said, note, author, (lambda text: None) if said.other_kind else say)
+                if said.other_kind:
+                    raise AttestError(str(said).replace("nothing noted:", "what was said is kept, and no result is noted:", 1)) from None
+                return kept
             return 0
         if note != NoteWords():
             raise AttestError("--on, --crossed, --only-there, --happened, --nothing-crossed, --instead, --each-separate, --where, --metric and which way is better go with --result, which says how it went")

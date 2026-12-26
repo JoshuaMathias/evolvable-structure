@@ -8,6 +8,7 @@ from collections import Counter
 from pathlib import Path
 
 import stories
+import stories_undecided
 
 STEPS = 7      # of each long story
 
@@ -19,11 +20,16 @@ def mismatches(found) -> str:
 def told(place) -> list:
     root, seed, steps = place
     os.environ["ESOI_REUSE_DIR"] = str(root / "outputs")
-    return stories.play(root, seed, steps)[1]
+    return stories.play(root, seed, steps)[1] + stories_undecided.play(root / "undecided", seed, steps)[1]
 
 
 def test_a_story_told_in_the_form_by_commands_and_at_a_terminal_leaves_the_same_and_shows_what_happened(tmp_path):
     found = [one for seed, steps in ((8, 2), (16, 2)) for one in stories.play(tmp_path / str(seed), seed, steps)[1]]
+    assert not found, mismatches(found)
+
+
+def test_a_story_of_somebody_who_has_not_decided_shows_every_option_and_keeps_not_now(tmp_path):
+    found = stories_undecided.play(tmp_path, 3, 3)[1]
     assert not found, mismatches(found)
 
 
@@ -45,7 +51,7 @@ FIRST, SECOND, THIRD = stories.WAYS[4], stories.WAYS[2], stories.WAYS[0]
 
 def begun(root, how, ways, *steps, kind=stories.COUNTED):
     """A project told these steps, and the model of it."""
-    model = {"ways": {}, "day": "", "never": stories.NEVER, "harms": [], "loose": False, "kind": kind}
+    model = {"ways": {}, "day": "", "never": stories.NEVER, "harms": [], "loose": False, "kind": kind, "others": [], "amounts": "a count", "better": "" if kind == stories.UNSURE else "higher"}
     for way in ways:
         stories.told(model, ("add", way))
     project = stories.Project(root / how, how, list(ways), kind)
@@ -61,14 +67,14 @@ def page(project) -> str:
 
 
 def test_stopping_the_first_of_two_ways_in_the_form_leaves_the_solution_and_the_other_way(tmp_path):
-    project = begun(tmp_path, stories.FORM, (FIRST, SECOND), ("choose", [FIRST, SECOND], "both fit"), ("stop", FIRST, "too loud"))
+    project = begun(tmp_path, stories.FORM, (FIRST, SECOND), ("choose", [FIRST, SECOND], "both fit", "line and words"), ("stop", FIRST, "too loud"))
     assert f"Ruled out: {FIRST}, because: too loud" in page(project) and f"Ruled out: {stories.NAME}" not in page(project)
     said = project.run("next --once")
     assert said.count(SECOND) == 1 and FIRST not in said and stories.WORDS in page(project)
 
 
 def test_each_way_has_its_own_last_result_on_the_page_and_a_way_nobody_tried_has_none(tmp_path):
-    project = begun(tmp_path, stories.FORM, (FIRST, SECOND, THIRD), ("went", FIRST, "3"), ("went", SECOND, "5"), ("choose", [FIRST, SECOND, THIRD], "they fit"))
+    project = begun(tmp_path, stories.FORM, (FIRST, SECOND, THIRD), ("went", FIRST, "3"), ("went", SECOND, "5"), ("choose", [FIRST, SECOND, THIRD], "they fit", "line and words"))
     told_of = stories.part(page(project), "## What it applies", "\n## ")
     assert f"{FIRST}. How it went last: 3" in told_of and f"{SECOND}. How it went last: 5" in told_of and f"  - {THIRD}\n" in told_of
     assert told_of.count(stories.WORDS) == 1
@@ -84,7 +90,7 @@ def test_no_way_is_said_to_be_in_use_before_one_is_chosen(tmp_path):
 
 
 def test_after_harm_a_person_is_offered_to_keep_to_stop_and_to_change_it(tmp_path):
-    project = begun(tmp_path, stories.COMMANDS, (FIRST, SECOND), ("choose", [FIRST], "it is near"), ("harm", FIRST, "one was upset"))
+    project = begun(tmp_path, stories.COMMANDS, (FIRST, SECOND), ("choose", [FIRST], "it is near", "line and words"), ("harm", FIRST, "one was upset", "2"))
     said = project.run("next --once")
     assert [line.split()[1] for line in stories.offered(said)] == ["override", "override", "new"], said
     seen = []
@@ -124,7 +130,7 @@ def test_the_page_shows_what_is_decided_before_the_intent_has_a_name(tmp_path):
 
 
 def test_when_every_way_is_stopped_the_next_thing_asked_is_what_else_could_be_done(tmp_path):
-    project = begun(tmp_path, stories.COMMANDS, (FIRST,), ("choose", [FIRST], "it is near"), ("stop", FIRST, "too loud"))
+    project = begun(tmp_path, stories.COMMANDS, (FIRST,), ("choose", [FIRST], "it is near", "line and words"), ("stop", FIRST, "too loud"))
     project.run(["answer", project.ident, "--look", stories.TODAY, "--apply"])
     said = project.run("next --once")
     assert "How did it go" not in said and "No way to do it is left" in said and "What else could you do?" in said and "too loud" in said

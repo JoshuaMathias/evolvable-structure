@@ -142,7 +142,7 @@ def test_the_interaction_record_offers_once_refuses_a_stale_answer_closes_for_al
     for person in ("key-ann", "key-bo", "key-zed"):
         next_milestone.run_cli(cfg, "", True, say=lambda t: None, person=person, focus="body")
     ann = interactions.pending(cfg, "key-ann")
-    assert len(ann) == 1 and ann[0]["act"]["kind"] == "place-intent" and set(interactions.choice_ids(ann[0]["act"])) == {"keep-fit", "eat-well", "later"}
+    assert len(ann) == 1 and ann[0]["act"]["kind"] == "place-intent" and set(interactions.choice_ids(ann[0]["act"])) == {"keep-fit", "eat-well", "none", "later"}
     next_milestone.run_cli(cfg, "", True, say=lambda t: None, person="key-ann", focus="body")
     assert len(interactions.pending(cfg, "key-ann")) == 1   # offered once, not twice
     ident, out = ann[0]["id"], []

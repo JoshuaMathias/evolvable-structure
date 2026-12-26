@@ -28,13 +28,12 @@ esoi attest <solution> <alternative> --result 8/10 --reason "sunny day, two regu
 `esoi attest <solution> --undo` takes back the last note of a solution, and brings back what it replaced. Your own note only: somebody else's is taken back by that person (`--by NAME`), or by all the owners together (`--by NAME --agreed-by "THE OTHERS"`), and then the solution keeps who took back what. A note that was already committed stays in git, and `esoi check` names
 every hand-noted line that was changed or removed since the last commit.
 
-After each note it asks whether anything happened that must not. When the total changes (12/16, then 12/12) it asks whether anyone left, because a share of only
-those who stayed looks better.
+After each note it asks whether anything happened that must not. When the total changes (12/16, then 12/12) it asks whether anyone left.
 
 Each note is one line of the results log and keeps the result as you wrote it and the metric's words of that day.
 
 **Which way is better** is never read from the metric's words. Say it with the metric (`esoi new metric <solution> --lower-is-better --apply`) or with the first result, which asks for it. Only `pass` and `fail`, and a floor, say it themselves. The output names it, and that the ways are ranked by the one result noted each time.
-A number is written without its unit. Beside a named metric a bare `0`, `0.1` or `1` is that number, and not a share, a failure or a success, unless its other results are shares. A percentage above 100 is refused.
+A number is written without its unit; `3200 euros` is kept as words, and what to type is said. Beside a named metric a bare `0`, `0.1` or `1` is that number, and not a share, a failure or a success, unless its other results are shares. A percentage above 100 is refused.
 
 **Whether the way caused it is for a person to say.** Use `--happened` when you don't know. To correct a crossing, repeat the note with the
 same alternative, result, day and words, and `--happened` in place of `--crossed`. Only whoever raised it can do that with `--by NAME`, or all the owners together
@@ -44,9 +43,9 @@ same alternative, result, day and words, and `--happened` in place of `--crossed
 asks whether the way is ruled out only there (`--only-there`) or everywhere, which holds until you say.
 
 **Where a note is kept.** Notes are plain text in the results log and pages, and git keeps them for good
-once committed, so leave out what others shouldn't read. The first says so.
+once committed, so leave out what others shouldn't read.
 
-**One kind of result for each metric.** A share and a plain number can't be averaged, so the second kind is refused, with the command that replaces the first one (`--instead`). Shares
+**One kind of result for each metric.** A share and a plain number can't be averaged, so the second kind is kept as words, with the command that replaces the first (`--instead`). Shares
 noted with and without `--each-separate` aren't averaged either.
 
 **When the metric's words, its formula, the solution's purpose or the intent's vision change**, older results are set aside, also when the metric or its formula is written for the first time after them. They are shown as from before, and are not averaged with new ones, until you confirm them

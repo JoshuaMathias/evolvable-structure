@@ -4,7 +4,7 @@ writes after; nothing here is kept before all of the reply is found right.
 * ``options``: more that could be done, each in the form of an answer about what to do, as short as its one line;
 * ``compare``: the best few in order, the first with ``why`` it comes first and each other with ``first_if``, what would make it come first. ``LINE:WAY`` in place of an option compares the ways to do one line, and what is said of a way is kept with it: its
   advantages and disadvantages;
-* ``choose``: a number, an id or their own words, or several. ``rests_on`` names what else the choice depends on, and ``reason`` says why they chose it, where their words do;
+* ``choose``: a number, an id or their own words, or several: of an option, or of a way to do one (``LINE:WAY``, or its words). What fits two is asked about. ``rests_on`` names what else the choice depends on, and ``reason`` says why they chose it, where their words do;
 * ``choice``: what became of the one before (``was``: wrong, reached or again) and ``why``."""
 from __future__ import annotations
 
@@ -52,9 +52,10 @@ class Choice:
         self.undecided = False      # they don't know which is better
         self.why_said = ""
         self.leaves = False      # they know nothing that could be done
+        self.not_now = next((until for t in tokens(given.get("choose")) if (until := closed_answers.not_now(t)) is not None), None)      # they don't decide now: blank, or the day until which
         there = self.existing() if given.get("choose") else []
         there = [*there, *(Option("", in_words(b.get("answer")), "idea", {}) for b in given.get("options") or [] if isinstance(b, Mapping) and plain(in_words(b.get("answer"))) not in {plain(o.answer) for o in there})]
-        for token in tokens(given.get("choose")):
+        for token in tokens(given.get("choose")) if self.not_now is None else ():
             numbers, why = plainly(token, there, self.kept.named) if there else ([], "")
             self.why_said = self.why_said or why
             self.asked += numbers or [token]
@@ -78,6 +79,10 @@ class Choice:
     def expand(self, answers: Sequence[Mapping[str, Any]]) -> List[Dict[str, Any]]:
         """The answers of the reply, with the line of each option that was chosen and says already which solution does it."""
         out, words = [dict(a) for a in answers], in_words(self.given.get("said"))
+        for a in [a for a in out if a.get("about") == "solution"]:      # what is a way to do one of their lines already is no second line: it is chosen, where they said it
+            if found := [f"{line}:{way}" for line, way, said in self.ways_here() if plain(said) == plain(in_words(a.get("answer")))]:
+                out.remove(a)
+                self.asked += [w for w in found[:1] if a.get("origin") == STATED and w not in self.asked]
         if not self.asked:
             return out
         there, own = self.existing(), {plain(in_words(a.get("answer"))) for a in out if a.get("about") == "solution"}
@@ -113,6 +118,10 @@ class Choice:
         found = self.existing() + [Option(ident, a.text, "line", {}, a.origin, a.words, a.certainty) for ident, a in new]
         found = list({o.ident: o for o in [*found, *(Option(i["id"], i["answer"], "idea", {}) for i in kept["ideas"])]}.values())
         shown = self.shown_before(found)
+        if self.not_now is not None:
+            kept.pop("undecided", None)
+            kept.pop("unclear", None)
+            self.done.append(f"not now{f', until {self.not_now}' if self.not_now else ''}")
         self.compared(kept, found, shown, problems)
         self.chosen(kept, found, shown, new, problems)
 
@@ -171,13 +180,27 @@ class Choice:
                 if idea["id"] in held:
                     held[ident] = held.pop(idea["id"])
 
+    def ways_here(self) -> List[Tuple[str, str, str]]:
+        """``(line, way, its words)`` of every way to do one of their lines, those that this same reply adds too."""
+        there = choosing.ways_here(self.of.project, self.of.intent_id) if self.there else []
+        return there + [(a.belongs, a.text, a.text) for a in getattr(self.of, "adds", []) if a.about == "way" and (a.belongs, plain(a.text)) not in {(line, plain(words)) for line, _, words in there}]
+
     def way_of(self, said: str) -> Tuple[str, str]:
-        """``(line, way)`` for ``LINE:WAY``, where the line has that way."""
-        from esoi.structure.library_adoption import answers_in_project as answers
+        """``(line, way)`` for ``LINE:WAY``, where the line has that way: each by its id or its words, and the way by its number in ``esoi answer --options LINE`` too."""
         line, _, way = said.partition(":")
-        one = next((a for a in answers.readable(self.of.project, self.of.intent_id) if a.row["applied_id"] == line.strip()), None) if way and self.there else None
-        own = answers.own_solution(self.of.project, one) if one else None
-        return next(((line.strip(), key) for key, words in (answers.ways_of(self.of.project, own["solution_id"]) if own else []) if plain(way) in (plain(key), plain(words))), ("", ""))
+        ident = getattr(self.of, "places", {}).get(line.strip()) or getattr(self.of, "places", {}).get(plain(line)) or line.strip()
+        mine = [(key, words) for one, key, words in self.ways_here() if one == ident] if way.strip() else []
+        there = choosing.every_way_here(self.of.project, ident) if self.there and way.strip().isdigit() else []
+        way = there[int(way) - 1] if 0 < int(way if there else 0) <= len(there) else way
+        return next(((ident, key) for key, words in mine if plain(way) in (plain(key), plain(words))), ("", ""))
+
+    def ways_meant(self, said: str, shown: Sequence[Option]) -> List[Tuple[str, str]]:
+        """Each way that somebody can mean who names one alone: by its words or its id, or by its number on the screen of their answers, where no option has that number."""
+        from esoi.structure.library_adoption import confirm_screen
+        if said.isdigit():
+            numbers = confirm_screen.numbers(self.of.project, self.of.intent_id, self.of.record) if self.there and (len(shown) < 2 or int(said) > len(shown)) else {}
+            return [(line, field[4:]) for (line, field), n in numbers.items() if n == int(said) and field.startswith("way ")]
+        return [(line, way) for line, way, words in self.ways_here() if plain(said) in (plain(way), plain(words))]
 
     def compared(self, kept: Dict[str, Any], found: Sequence[Option], shown: Sequence[Option], problems: List[str]) -> None:
         given = self.given.get("compare") or []
@@ -226,11 +249,22 @@ class Choice:
             problems.append('"reason" says why they chose something, so it goes with "choose"; for a line that is there already, give an answer with its id as "about" and the reason in "reason"')
         self.pick_ways: List[Tuple[str, str]] = []
         letters = {letter: i for i, letter in confirm_screen.letters(of.project, of.intent_id, of.record).items()} if self.there else {}
+        gone = choosing.ruled_out_here(of.project, of.intent_id) if self.there else []
         for token in self.asked:
-            line, way = self.way_of(token)
-            if line:
-                self.pick_ways.append((line, way))
-                kept["ways"].pop(f"{line}:{way}", None)
+            line, _, last = token.rpartition(":")
+            if out := next((f"{solution}:{way}" for one, solution, way, words in gone if plain(last) in (plain(way), plain(words)) and line.strip() in ("", one)), ""):
+                problems.append(f'"{token}" was ruled out. If they want it again, take it up first: `esoi specs set {out} archived ""`')
+                continue
+            named = self.way_of(token)
+            meant = [named] if named[0] else self.ways_meant(token, shown)
+            also = self.kept.named(shown, letters.get(token, token)) if meant and not named[0] and not token.isdigit() else None
+            fit = [f"{line}:{way}" for line, way in meant] + ([also.ident] if also and also.ident not in [line for line, _ in meant] else [])
+            if len(fit) > 1:
+                problems.append(f'"{token}" fits {len(fit)} of them, so say which one: {"; ".join(fit)}')
+                continue
+            if meant:
+                self.pick_ways += meant
+                kept["ways"].pop(fit[0], None)
                 continue
             if token.lower() == "all":
                 idents += [o.ident for o in found if o.kind == "line"]
@@ -260,7 +294,9 @@ class Choice:
                 kept["undecided"] = choosing.today()
                 self.done.append("that they don't know yet which is better")
                 return
-            if idents:
+            now = self.kept.chosen(of.project, of.intent_id) if self.there else []
+            if idents or any(line not in now for line, _ in self.pick_ways):      # whoever picks a way does what it is a way of
+                idents = [*idents, *(line for line, _ in self.pick_ways)]
                 self.kept.choose(of.intent_id, list(dict.fromkeys(idents)), "chosen", taking_list(self.given.get("rests_on")), {"by": of.person or of.by, "words": in_words(self.given.get("said")), "out_of": len(found), "reasons": self.why(idents, found, own)})
                 self.done.append(f"chosen: {'; '.join(o.answer for o in found if o.ident in idents) or in_words(self.given['choose'])}")
             return
@@ -316,9 +352,14 @@ class Choice:
         picked: Dict[str, List[str]] = {}
         for line, way in getattr(self, "pick_ways", []):
             picked.setdefault(line, []).append(way)
+        for line in (self.kept.of(of.intent_id).get("choice") or {}).get("chosen", []) if self.asked else ():      # what was done for good, and is chosen again, isn't done any more
+            left_open.take_back(of.config, of.intent_id, "done", line)
         for line in dict.fromkeys([*picked, *of.stopping]):
-            ways, stopped = picked.get(line, []), of.stopping.get(line, [])
-            own = of.line(line)[1]
+            own, stopped = of.line(line)[1], of.stopping.get(line, [])
+            keys = {plain(words): key for one, key, words in self.ways_here() if one == line}
+            ways = [keys.get(plain(way), way) for way in picked.get(line, [])]
+            for way in ways if own else ():
+                left_open.take_back(of.config, own["solution_id"], "done", way)
             if own and own["intent_id"] == of.intent_id:
                 from esoi.optimization.leaderboard import ways_side_by_side
                 said, wrong = ways_side_by_side.decide(of.config, own["solution_id"], ways, stopped, in_words(self.given.get("reason")) or in_words(self.given.get("said")) or "chosen", of.person or PERSON, True)
@@ -328,6 +369,18 @@ class Choice:
                 row = next(r for r in of.project.rows_of(of.intent_id) if r["applied_id"] == line)
                 rowedit.edit_row(of.project.folder(of.intent_id), "applied_solutions.csv", "applied_id", line, {"implementation_id": f"{str(row['origin']).rpartition('/')[2]}:{way}"})
                 self.done.append(f"the way to do {line}: {way}")
+
+    def say_what_is_open(self) -> None:
+        """What nobody has confirmed or decided is kept with the project too, for its pages and for every copy of it."""
+        from esoi.structure.library_adoption import answers_in_project as answers
+        of, chosen = self.of, self.kept.chosen(self.of.project, self.of.intent_id)
+        drafts = [left_open.RIGHT.format(i["answer"]) for i in answers.understood(of.project, of.intent_id, of.record, every=True) if not i["seen"] and (i["kind"] in ("problem", "ideal", "way", "sign") or i["field"] == "vision_statement")]
+        ideas = [(left_open.HOW if o.ident in chosen else left_open.DO).format(o.answer) for o in self.existing() if o.kind == "idea" and not o.before] if self.kept.known(of.intent_id, of.project) else []
+        left_open.set_standing_open(of.config, of.intent_id, [*drafts, *ideas])
+        if self.not_now is not None:
+            left_open.not_now(of.config, of.intent_id, self.not_now)
+        elif chosen and self.asked:
+            left_open.decided_now(of.config, of.intent_id)
 
     def write(self) -> None:
         of = self.of
