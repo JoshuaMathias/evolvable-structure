@@ -18,7 +18,7 @@ When a new behaviour is wanted, look for the existing solution whose purpose it 
 
 - **Add cases** to the solution's metric, so the new situation is measured.
 - **Adjust the metric**, or its cascade, when the new situation needs a factor or a cheaper first stage.
-- **Add an implementation** (an arm) when the new behaviour is another way of doing the solution's job.
+- **Add an implementation** (an arm) when the new behaviour is another way of doing the solution's job, and one way is expected to be best for every use.
 - **Add a flow step** in the composition arm when the behaviour is one more step in how siblings connect.
 
 A switch that turns a behaviour on or off is an implementation or a variant of the solution that owns the behaviour, so the metric selects its default; never a flag whose default is decided apart from the metric. A caller that needs another arm
@@ -37,6 +37,10 @@ A group of failures on representative cases that keeps a definition of best of i
 arm do not fix, often passes it: that is depth a sibling cannot give ([breadth of cases, depth through the hierarchy](breadth-of-cases-depth-of-solutions.md)).
 A one-off behaviour, a guard, a check or a step in a sibling's flow fails the test. It is an arm, a case set, a metric stage or a
 flow step.
+
+**A use case for which another implementation is expected to be best** also gets a solution of its own, as one that
+[specializes](a-solution-inherits-from-the-one-it-specializes.md#when-to-specialize) the general one. Its distinct purpose is the narrower use, and it writes only
+what differs, so it is the cheapest solution to add. The third condition still holds: it has to be a use that lasts.
 
 ## When you do create one
 

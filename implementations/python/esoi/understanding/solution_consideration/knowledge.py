@@ -28,6 +28,7 @@ from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 
 from esoi.terminal_text import amount
 from esoi.structure.intent_registry import days, intents
+from esoi.structure.intent_registry.days import as_date
 from esoi.structure.intent_registry.tables import SEP, ids, read_csv, write_csv
 from esoi.understanding.solution_consideration import investigations
 from esoi.understanding.find_applicable_solution import find_applicable
@@ -130,13 +131,6 @@ def source_kind(source: str) -> Tuple[str, str]:
     if low.startswith(FIELD_SOURCE):
         return "field", ""
     return "other", ""
-
-
-def as_date(text: str) -> Optional[datetime.date]:
-    try:
-        return datetime.date.fromisoformat((text or "").strip()[:10])
-    except ValueError:
-        return None
 
 
 def item_of(row: Mapping[str, str], on: datetime.date) -> Dict[str, Any]:

@@ -1,8 +1,7 @@
 # Security
 
 To report a vulnerability, use GitHub's private vulnerability reporting on this repository (Security tab, "Report a
-vulnerability"). If that is not available, open an issue that says you have a security concern without including details, and
-a private channel will be arranged.
+vulnerability"). If that is not available, open an issue without details, and a private channel will be arranged.
 
 ## Projects you don't trust
 
@@ -19,16 +18,17 @@ What the other commands run:
 | `esoi compare` | the files of the functions you name, what they import and what the project sets up; with `--keep`, also what `esoi run` runs |
 | `esoi run`, also `run --stale --plan` | the component's `score.py`, its implementations, what they import and what the project sets up |
 | `esoi labels` | the component's `score.py`, which gives its cases |
+| `esoi attest` | a `case_sources.py` in an evaluation component, to see which cases a result was recorded on |
 | `esoi lock` (also `--status` and `--diff`), `requirements`, `install`, `follow` and `consumer check` | the package itself, or the package you name; `lock` also a `case_sources.py` |
 | `esoi next`, after a run failed | the other implementations of that solution, to see which could take over |
 | `esoi run-flow`, also a dry run and `--diagram` | the intent's `flow.py`; with `--apply`, the solutions it calls |
 | `esoi remote`, also `status` | the adapter that `[remote]` in `esoi.toml` names |
-| `esoi check`, `rules`, `next`, `select`, `leaderboard`, `cascade`, `stale`, `attest`, `spec`, `specs`, `consider`, `override`, `override-finding`, `tracker` | what the project sets up, without asking you: `plugins`, `selection` and the `[tier_one]` `verifier` in `esoi.toml`, and a `case_sources.py` in an evaluation component |
+| `esoi check`, `rules`, `next`, `select`, `leaderboard`, `cascade`, `stale`, `spec`, `specs`, `consider`, `override`, `override-finding`, `tracker` | what the project sets up, without asking you: `plugins`, `selection` and the `[tier_one]` `verifier` in `esoi.toml`, and a `case_sources.py` in an evaluation component |
 | `esoi check` and `next`, when `esoi.toml` enables rule S37 | the package, every solution's example and the README's example |
 
 The last row runs in a child process that blocks Python's network connections and other programs, and gets no environment variable that looks like
 a credential (by a name such as `API_KEY`, `TOKEN`, `SECRET` or `PASSWORD`, or an address with a password in it). Everything else
-gets your whole environment. Neither is a sandbox: code in the child process can still read your files. For that, use a container or another account.
+gets your whole environment. Neither is a sandbox: that code can still read your files. For that, use a container or another account.
 
 Two more things to know about a folder from someone else. Run the installed `esoi` command, not `python -m esoi` from inside the folder:
 if it has a Python package named `esoi`, Python runs that one. And if the folder came with its own `.git` (an archive, not a `git clone`), git itself can
@@ -36,7 +36,7 @@ start programs that its settings name; `--no-code` turns off the file system mon
 
 ## What leaves your computer
 
-Nothing by default: there is no telemetry and no update check. Data leaves only in these ways, each of which you or the project sets up:
+What you paste to an AI goes to the company that runs it; what mustn't leave you, do on paper. `esoi` sends nothing by default, only in these ways:
 
 | What you use | What is sent, and where |
 |---|---|
@@ -66,5 +66,5 @@ command. Git is the audit trail. Where it matters who decided, protect the branc
 
 Keep credential files out of the repository. `esoi hygiene` looks for secrets and private data of known shapes, and `--history` looks in everything
 ever committed; `esoi hygiene --shapes` lists the shapes. A clean scan is no proof: it doesn't see a secret of another shape, or in a file it
-names as not scanned. Before you publish something that matters, also run a dedicated scanner such as [gitleaks](https://github.com/gitleaks/gitleaks).
-A secret that was ever pushed has to be replaced, not only deleted.
+names as not scanned. Before you publish, also run a scanner such as [gitleaks](https://github.com/gitleaks/gitleaks).
+A secret that was ever pushed has to be replaced. [Take out what somebody said](docs/how-to/stop-using-esoi.md#take-out-what-somebody-said) says where a person's words are kept.

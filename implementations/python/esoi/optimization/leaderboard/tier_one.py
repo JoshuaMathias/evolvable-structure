@@ -41,9 +41,8 @@ from typing import Dict, List, Optional, Sequence, Tuple
 from esoi.terminal_text import amount
 from esoi.optimization.leaderboard import provenance, rating_scale   # whose judgement it is; scales whose every value is defined
 from esoi.optimization.leaderboard.second_reading.interface import bootstrap_interval, weighted_kappa
-from esoi.optimization.leaderboard.provenance import PEOPLE, ROLES, verified, verifier
+from esoi.optimization.leaderboard.provenance import ROLES, verified, verifier
 
-DEFAULT_SCALE = rating_scale.DEFAULT_NAME
 PURPOSE_QUESTION = "How likely would the implementation achieve the purpose of this metric through implementing the solution?"
 PROBLEM_QUESTION = "How likely would the implementation solve this problem: {}?"
 IDEAL_QUESTION = "How likely would the implementation bring about this ideal: {}?"
@@ -165,25 +164,6 @@ def rated_id(config, loaded, metric: Dict[str, str], arm: str) -> str:
     owners = set(ids(metric.get("solution_ids", "")))
     found = [i for i in ((r.get("implementation_id") or "").strip() for r in loaded.implementations if r.get("solution_id") in owners) if i.rsplit(":", 1)[-1] == arm]
     return found[0] if len(found) == 1 else arm
-
-
-def drop_ratings_of_removed_specs(config, loaded=None) -> List[Dict[str, str]]:
-    """Remove from the ratings file the AI's ratings of a specification that no longer exists, under a metric that rates any specification by its id, and
-    return the rows removed. A person's rating is never removed, and a rating of an existing specification stays whatever its age (its
-    ``spec_sha`` already says whether it describes the specification as it is now). Run after specifications are removed or merged."""
-    from esoi.structure.intent_registry import registry as registry_module
-    loaded = loaded or registry_module.load(config)
-    keys = dict(ENTITY_KEYS)
-    known = {(row.get(keys[entity]) or "").strip() for entity, row in every_spec(config, loaded)}
-    by_any = {m.get("metric_id") for m in loaded.metrics if rates_any_spec(config, m)}
-    rows = read_ratings(config)
-    gone = [r for r in rows if r.get("metric_id") in by_any and (r.get("impl") or "").strip() not in known and provenance.judge_of(r) != "human"]
-    if gone:
-        with open(ratings_path(config), "w", newline="", encoding="utf-8") as fh:
-            writer = csv.DictWriter(fh, fieldnames=RATING_FIELDS, extrasaction="ignore")
-            writer.writeheader()
-            writer.writerows(r for r in rows if r not in gone)
-    return gone
 
 
 def every_spec(config, loaded) -> List[Tuple[str, Dict[str, str]]]:

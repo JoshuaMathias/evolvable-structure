@@ -8,7 +8,7 @@ ESOI is a method, with a command, by Joshua Mathias. It has people and AI write 
 
 | What decides | As planned | With a timing fault corrected afterwards |
 |---|---|---|
-| Share of test cases on which ESOI's program did better | **38%** | 39% |
+| Share of test cases on which ESOI's program did better (a tie counts half) | **38%** | 39% |
 | Interval (95%, bootstrap over problems) | 28% to 49% | 28% to 51% |
 | Sign-flip test: how often a gap this large would turn up if the sides were equal | 5 in 100 (p = 0.046) | 8 in 100 (p = 0.084) |
 | Smallest share worth ESOI's cost, set beforehand | 55% | 55% |
@@ -85,7 +85,7 @@ macOS holds up a program the first time it is started after being built, in four
 
 ## Other faults
 
-- **A leak on one problem.** All sessions shared one folder for temporary files. On ahc027 ESOI's second session took a file there to be its own. It was the other side's program, and ESOI's side went on from it. The plan had promised that this couldn't happen. ESOI won that problem (75%). Without it the result is 37% (26 to 48, p = 0.032) as planned and 38% (27 to 50, p = 0.059) corrected; leaving it out was not planned. No other pair shares a program. But many sessions used the same names for temporary files, so some may have disturbed each other's tests. We can't rule that out.
+- **A leak on one problem.** All sessions shared one folder for temporary files. On ahc027 ESOI's second session took a file there to be its own. It was the other side's program, and ESOI's side went on from it. The plan had promised that this couldn't happen. ESOI won that problem (75%). Without it the result is 37% (26 to 48, p = 0.032) as planned and 38% (27 to 50, p = 0.060) corrected; leaving it out was not planned. No other pair shares a program. But many sessions used the same names for temporary files, so some may have disturbed each other's tests. We can't rule that out.
 - **Trial problems.** The hints were there: on two practice problems ESOI ended with 57% and 36%, although the other side couldn't use git then. We took that for noise and ran the full study instead of practising more first.
 - **Not done:** the longer runs up to twelve sessions, and agents with no guidance at all. So we can't say whether the difference grows (H2), nor whether ESOI is better than nothing (H3).
 

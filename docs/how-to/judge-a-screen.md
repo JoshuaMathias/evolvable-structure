@@ -20,7 +20,7 @@ found = screen_quality.rate(brief, [screen_quality.Frame("phone, 390 wide", "a.p
 found.passed, found.look.cannot_explain, found.look.mend
 ```
 
-State facts in the brief: who, what for, what happened just before. A brief that explains what a label means hides that the screen does not say it.
+State facts in the brief: who, what for, what happened just before. Don't explain a label: the screen has to.
 
 ## Refuse a change that has no rating
 
@@ -32,12 +32,14 @@ State facts in the brief: who, what for, what happened just before. A brief that
    **Check:** rated:evaluation/screens => Rate the screen and stage its rating with the change.
    ```
 
-The hook calls no model. It compares the lines that draw with those that were rated, so a change of logic asks for nothing. For work that is not committed yet, `standards_check.unrated_on_disk(files)`
+The hook calls no model. It compares the lines that draw with those that were rated, so a change of logic asks for nothing. Before a commit, `standards_check.unrated_on_disk(files)`
 gives the same answer, and `records.between(root, folder, scope, base, "HEAD")` reads everything since a release.
 
-The check warns and never blocks: an unrated or failing screen is tracked, and `records.outstanding(root, folder, scope)` lists every one, derived from the records. Put that list in release results.
+The check warns and never blocks: `records.outstanding(root, folder, scope)` lists every unrated or failing screen. Put that list in release results.
 
 ## Know how far to trust it
 
+**A picture can't show** whether all works by keyboard, where the focus goes, or what a screen reader calls each part. Try those yourself, without a mouse and with a screen reader.
+
 Build a set of your own: screens your owner rejected, sound screens many people use, and sound ones with a single fault planted. Report the poor ones let through and the sound ones refused apart, and keep
-some cases unseen until the wording is fixed. A correction from the owner is a new case, and [structure fit](judge-structure-fit.md) is asked of the same change separately.
+some cases unseen until the wording is fixed. An owner's correction is a new case.

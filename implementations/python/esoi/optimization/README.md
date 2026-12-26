@@ -208,7 +208,7 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
 - **Used by:** [Optimize intent](../README.md)
 - **Entry call:** `esoi.run("understand-next-focus", ...)`
 - **Selected implementation:** **[Needs of the Next Priority](keep_metric_record/SPECS.md#understand-next-focusneeds-of-the-next-priority):** Reads a situation stated as plain data: the intents in their owner's order, their solutions, what is held for each, their milestones and the work planned. It finds the next priority, then every candidate (work to carry on, answers that are missing, unconfirmed or aged, milestones to look back at, solutions to take on, and gaps in the specification, each with the solution of this library that fills it), and orders them by three rules one after the other: what the next priority needs, the step of applying ESOI, the least certain. It says when the rules leave a tie and which candidates may ask for attention unasked: a gap in a specification may only when the next priority cannot go on without it, or serves it and no work is left.
-- **Latest result:** `esoi_as_published`, 33% (1 of 3 cases), 2026-12-25
+- **Latest result:** `esoi_as_published`, 33% (1 of 3 cases), 2026-12-26
 - **Metric:** **[Measure the share of tries that turned out right](keep_metric_record/SPECS.md#metric-for-understand-next-focus):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
   - **Formula:** [(measure-success-share, 1)]
   - **Measured by:**

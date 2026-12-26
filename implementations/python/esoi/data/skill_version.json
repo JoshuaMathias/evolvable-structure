@@ -210,8 +210,8 @@
  "skill": {
   "commit": "",
   "committed": false,
-  "copy_sha256": "87a31ea9581979d74b341f94a180f062e403cc17425d7a768c2943e7e6ebab5a",
-  "date": "2026-12-25",
+  "copy_sha256": "0ff109195db0b7165b4f2d5e412ce5e008d97fa47adc7a90fa57c89ddd03317f",
+  "date": "2026-12-26",
   "skill_md_sha256": "388fe118aabf87254d0cdd5d463be3f0985b712e11637801bad18760b79d4a6c"
  },
  "template": {

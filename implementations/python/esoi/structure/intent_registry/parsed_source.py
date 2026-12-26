@@ -50,3 +50,12 @@ def nodes_of(tree: ast.AST) -> Tuple[ast.AST, ...]:
         held = (tree, tuple(ast.walk(tree)))
         WALKS[id(tree)] = held
     return held[1]
+
+
+def dotted(node: ast.AST) -> List[str]:
+    """``["a", "b"]`` for ``a.b``; empty when it doesn't start with a plain name."""
+    parts: List[str] = []
+    while isinstance(node, ast.Attribute):
+        parts.append(node.attr)
+        node = node.value
+    return [node.id, *reversed(parts)] if isinstance(node, ast.Name) else []

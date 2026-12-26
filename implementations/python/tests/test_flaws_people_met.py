@@ -206,6 +206,20 @@ def test_marek_3_whoever_adds_a_way_reads_that_a_treatment_is_not_tried_against_
 
 
 ON_A_PAGE = {      # what somebody looked for on a page and didn't find: where it stands now
+    "tomasz-a": ("how-to/apply-by-hand.md", ("count the classes and not the people", "A class that got it together counts as one")),
+    "tomasz-b": ("how-to/apply-by-hand.md", ("[on different topics](#when-you-cant-measure-within-the-hour) where something is learned", "and swap at the next topic")),
+    "tomasz-c": ("../README.md", ("we take back the claim for such work", "cost 20% more", "By the rule set beforehand that is harm (p = 0.046)")),
+    "tomasz-d": ("../research/open-ended-progress/report.md", ("(a tie counts half)", "p = 0.060")),
+    "greta-a": ("how-to/apply-by-hand.md", ("A vote shows what people accept, and not what works", "what holds when no way gets enough")),
+    "greta-b": ("how-to/apply-by-hand.md", ("The group says what must not happen", "and no veto")),
+    "greta-c": ("how-to/apply-by-hand.md", ("Hear everyone once before the meeting",)),
+    "greta-d": ("how-to/apply-by-hand.md", ("If a group chooses, [bring them all](#when-a-group-decides)", "**Bring every idea**")),
+    "greta-e": ("how-to/apply-by-hand.md", ("cantr_governance_proposals.md", "[Start with one team](start-with-one-team.md)")),
+    "greta-f": ("how-to/apply-by-hand.md", ("The longer form is for a project with many parts", "somebody who is against it, and yourself a year from now")),
+    "oluwa-a": ("how-to/apply-by-hand.md", ("If I know what to do and am not doing it, or if it happens once and can be undone, say so and help me do the first twenty minutes instead",)),
+    "oluwa-b": ("how-to/apply-by-hand.md", ("[If they can't fully say or decide](#when-somebody-cant-fully-say-or-decide)", "Who may decide for them")),
+    "oluwa-c": ("how-to/apply-by-hand.md", ("it is a rule for deciding and no proof", "don't keep a tally that decides nothing")),
+    "oluwa-d": ("../README.md", ("those who used the program", "The paper pages don't need it")),
     "dana-e": ("how-to/choose-what-comes-first.md", ("If it is marked done, ask whether it worked", "When much was done and little changed", "go on to [the seven lines]")),
     "ruben-a": ("how-to/choose-what-comes-first.md", ("they can have different answers", "**In which order?**", "**Which is worth most of your time?**")),
     "ruben-b": ("how-to/choose-what-comes-first.md", ("how sure you are of that and the cheapest look that would tell", "| How sure, and the cheapest look |")),
@@ -214,6 +228,17 @@ ON_A_PAGE = {      # what somebody looked for on a page and didn't find: where i
     "ifeoma-d": ("how-to/apply-by-hand.md", ("whether I get the licence is the licensing board's", "Pay nobody before you have in writing")),
     "samira-b": ("how-to/apply-by-hand.md", ("one that isn't good enough yet but can be by the day stays",)),
     "samira-f": ("how-to/apply-by-hand.md", ("Name a safe way to fall back on",)),
+    "rosa-a": ("how-to/apply-by-hand.md", ("There is one exam, within about two months.** Don't compare ways to study", "For one exam soon, see [the list at the top](#when-to-skip-this)")),
+    "rosa-b": ("how-to/apply-by-hand.md", ("say each answer before you turn the card: an answer you have just read feels known",)),
+    "kaya-a": ("how-to/stop-using-esoi.md", ("takes out a line, not the words", "Delete `esoi/interactions/`", "Git keeps every old version", "Nothing here reaches other copies")),
+    "kaya-b": ("how-to/apply-by-hand.md", ("It goes to the company that runs the AI", "do on paper what mustn't leave you")),
+    "kaya-b2": ("../SECURITY.md", ("What you paste to an AI goes to the company that runs it",)),
+    "kaya-c": ("how-to/choose-what-comes-first.md", ("They decide what is told, written down or passed on; some of it isn't yours to collect",)),
+    "kaya-d": ("how-to/choose-what-comes-first.md", ("A group gets your page as a proposal, with nothing crossed out before", "It goes to the company that runs the AI")),
+    "nadia-c": ("how-to/choose-what-comes-first.md", ("what stops somebody altogether isn't little because they are few", "what is half done at the end counts as not done")),
+    "nadia-d": ("how-to/choose-what-comes-first.md", ("When this and step 5 need the same days, this gets them", "**Tell those who wait** until when")),
+    "nadia-i": ("how-to/judge-a-screen.md", ("works by keyboard, where the focus goes, or what a screen reader calls each part",)),
+    "rosa-e": ("../README.md", ("[when to skip them](docs/how-to/apply-by-hand.md#when-to-skip-this)",)),
     "tove-e": ("how-to/apply-by-hand.md", ("Set an alarm on your phone for the day you look: nothing else here reminds you",)),
     "tove-f": ("how-to/apply-by-hand.md", ("an earlier sign that comes more often (who asks for the price, not who buys)",)),
     "priya-d": ("how-to/choose-what-comes-first.md", ("who carries it", "ask whether it worked")),
@@ -225,3 +250,15 @@ def test_the_page_says_what_was_missing(finding):
     name, passages = ON_A_PAGE[finding]
     page = (Path(cli.__file__).parents[3] / "docs" / name).read_text(encoding="utf-8")
     assert not [passage for passage in passages if passage not in page]
+
+
+def test_tomasz_e_one_number_from_each_way_is_never_the_same_every_time(sell):
+    for way, result, topic in (("Market stall", "19.5", "topic 1"), ("Orders for parties", "14.5", "topic 1"), ("Market stall", "18", "topic 2")):
+        said = sell(f"attest earn-per-hour '{way}' --result {result} --where '{topic}' --higher-is-better")
+    assert "each way gave the same number" not in said and "can't tell yet" in said
+
+
+def test_tomasz_f_after_that_names_a_question_that_is_still_open(sell):
+    sell('answer earn-per-hour "must not happen: a pupil is shamed" --apply')
+    said = sell("next earn-per-hour")
+    assert "After that: What must not happen" not in said and ("Before you try it: Who" not in said or "After that: How often" in said), said

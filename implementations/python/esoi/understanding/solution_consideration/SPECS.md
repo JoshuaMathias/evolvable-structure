@@ -63,7 +63,7 @@
 
 ### solution-consideration
 
-<!-- esoi-base: name=10ef26b7 approach=4c353aa1 purpose=baf8aa44 description=9a4238f1 out_of_scope=ef4b98bb measures_of_success=384c1f25 milestones=95ac2615 knowledge=e08b332a parameters=f97964c7 inputs=daaf45bf outputs=07d5d323 effects=a1b66ba3 usage_notes=ccfac065 problem_ids=099e2742 ideal_ids=ac14523b metric_ids=5b7be2b8 interface_name=ef988755 implementations=16239721 selected=0f08a6b8 authoritative_metric_id=0a12fff7 ideal_ids_limitations=5f6a6478 milestones_sentence=0046a941 -->
+<!-- esoi-base: name=10ef26b7 approach=4c353aa1 purpose=baf8aa44 description=9a4238f1 out_of_scope=ef4b98bb measures_of_success=384c1f25 milestones=95ac2615 knowledge=52e1a44d parameters=f97964c7 inputs=daaf45bf outputs=07d5d323 effects=a1b66ba3 usage_notes=ccfac065 problem_ids=099e2742 ideal_ids=ac14523b metric_ids=5b7be2b8 interface_name=ef988755 implementations=16239721 selected=0f08a6b8 authoritative_metric_id=0a12fff7 ideal_ids_limitations=5f6a6478 milestones_sentence=0046a941 -->
 
 > Chosen now: [Network by Closeness](#solution-considerationnetwork_tiered) (it is the one selected and it leads the metric, 22 of 22 cases).
 
@@ -95,6 +95,7 @@
 - An AI uses what is placed at the start of a long context more reliably than what is placed in its middle, so what decides a judgement is placed first. *(evidence; Liu et al., Lost in the Middle: How Language Models Use Long Contexts, 2023)* <!-- k-solution-consideration-3 -->
 - Showing what is most needed first and deferring the rest keeps attention on what matters, so a briefing is filled in order of closeness and what is cut is named. *(perspective; Progressive disclosure: Nielsen, Nielsen Norman Group, 2006)* <!-- k-solution-consideration-4 -->
 - Given a solution's specification alone, the deciding fact was present in 1 of 22 cases, against 22 of 22 for the briefing formed from the network; so a solution's specification alone does not suffice to judge for it. *(evidence; result:solution_consideration/definition_only@2026-11-08)* <!-- k-solution-consideration-5 -->
+- When a solution is expected to have different implementations for different use cases, it is specialized for each of them, as one would copy and edit a function for a new use instead of calling it: one authoritative metric picks one best implementation, so a best that depends on the use can't be found by ranking them together. Each narrower solution is judged by its own idea of success, and the general one by how well the individual uses succeed. *(assumption; Chosen by the author; docs/explanation/a-solution-inherits-from-the-one-it-specializes.md, When to specialize)* <!-- k-solution-consideration-6 -->
 
 **Parameters:** briefing_attention (How much text a briefing may hold; 24000 characters by default)
 

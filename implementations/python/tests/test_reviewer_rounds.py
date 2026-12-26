@@ -148,6 +148,8 @@ def test_a_folder_for_each_person_has_no_history_and_only_the_uncounted_get_faul
     kept, changed = ((tmp_path / "out" / name / "project/LICENSE").read_text(encoding="utf-8") for name in ("P-1", "P-2"))
     assert faults[0]["old"] in kept and "something else" in changed and faults[0]["old"] not in changed
     assert not (tmp_path / "out/P-1/project/.git").exists() and (tmp_path / "out/P-1/mine/task.md").is_file()
+    held = tmp_path / "out/P-1/project" / rounds.HERE.relative_to(ROOT)
+    assert (held / "rule.py").is_file() and not any((held / found).exists() for found in rounds.TOLD_BEFORE)   # nobody reads what earlier people found
     with pytest.raises(SystemExit, match="P-3"):
         rounds.setup(tmp_path / "other", {"counted": [{"id": "P-3"}], "uncounted": []}, tmp_path / "mine", faults, install=False)
 
@@ -176,7 +178,7 @@ def test_the_metric_reads_the_rounds_and_the_older_rating_stays_apart():
     looked = interface.reader("esoi")
     rows = [score.score_case(looked, {"kind": "seat", "args": {"gate": 3, "seat": n}}) for n in (1, 2, 3)]
     head = score.aggregate(rows)
-    assert (head["does_not_fail"], head["of"], head["gate"], head["low"], head["high"], head["new_each"], head["judges_agree"], head["hidden_met"]) == (0, 3, "missed", 0.0, 0.56, 5.33, "16/17", "3/5")
+    assert (head["does_not_fail"], head["of"], head["gate"], head["low"], head["high"], head["new_each"], head["judges_agree"], head["hidden_met"]) == (1, 3, "missed", 0.06, 0.79, 5.33, "16/16", "3/5")
     person = next(case for case in keep_reviews.cases() if case["id"] == "P-001")
     assert "likely" in score.aggregate([score.score_case(looked, person)])
     with pytest.raises(interface.NotAsked, match="No round with 100"):

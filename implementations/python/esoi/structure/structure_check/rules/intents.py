@@ -23,8 +23,7 @@ CROSS_PROJECT_IMPLEMENTS = re.compile(r"^@[\w.-]+/[\w.-]+(:[\w.-]+)?$")
 SUMMARIES = {
     "S28": "Each intent folder has one intent.csv row with a unique intent_id and every field of the intent template; the "
            "top intent is a root (implements is empty, or names another project's solution as @project_id/solution_id); every intent below it is an implementation of a solution of its parent: a sub-intent is in a folder named by its intent_id, "
-           "names, in implements, an implementation of its parent intent, that implementation names it back in "
-           "sub_intent, and the sub-intent states the opportunities that justify it.",
+           "names, in implements, the solution of its parent intent that it implements, and states the opportunities that justify it.",
     "S29": "A specification id is used once across the whole tree (also across specification types and intents), and every "
            "uses_solution_ids entry names a solution somewhere in the tree other than the implementation's own, or is written "
            "@project_id/solution_id for a solution of another project (listed in the local ESOI index, not read here).",

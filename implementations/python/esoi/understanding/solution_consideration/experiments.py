@@ -24,7 +24,9 @@ from typing import Dict, List, Mapping, Optional, Tuple
 
 from esoi.terminal_text import amount, plural
 from esoi.structure.intent_registry import days, intents
+from esoi.structure.intent_registry.days import as_date
 from esoi.structure.intent_registry.tables import read_csv
+from esoi.understanding.solution_consideration.investigations import to_int
 
 FILE = "experiments.csv"
 COLUMNS = ["experiment_id", "intent_id", "name", "research_question", "owners", "priority", "status", "starts_on", "reevaluate_time", "reevaluate_condition", "held_fixed",
@@ -36,13 +38,6 @@ CHANGED_KINDS = ("knowledge", "problem", "ideal", "solution", "implementation", 
                  "waiver", "decision", "document")
 NEEDS = ("intent_id", "name", "research_question", "status", "starts_on", "in_scope")
 SEP = ";"
-
-
-def as_date(text: str) -> Optional[datetime.date]:
-    try:
-        return datetime.date.fromisoformat((text or "").strip()[:10])
-    except ValueError:
-        return None
 
 
 def parts(cell: str) -> List[str]:
@@ -93,13 +88,6 @@ def commitments(row: Mapping[str, str]) -> Dict[str, str]:
         if eq and subject.strip() and choice.strip():
             out[subject.strip().lower()] = choice.strip().lower()
     return out
-
-
-def to_int(text: str) -> Optional[int]:
-    try:
-        return int((text or "").strip())
-    except ValueError:
-        return None
 
 
 def row_problems(row: Mapping[str, str]) -> List[str]:

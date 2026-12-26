@@ -143,12 +143,6 @@ def split_markers(text: str) -> Tuple[str, set]:
     return found.group(1) + text[found.end():], flags
 
 
-def split_optional(text: str) -> Tuple[str, bool]:
-    """The field line without its markers, and whether one of them was ``optional``."""
-    stripped, flags = split_markers(text)
-    return stripped, "optional" in flags
-
-
 def bare_key(entity: str, text: str) -> Tuple[str, str, bool]:
     """(key, question, mapped) for a field line that carries no label: a known bare question, a short bare label, or a guessed key."""
     lowered = text.lower()

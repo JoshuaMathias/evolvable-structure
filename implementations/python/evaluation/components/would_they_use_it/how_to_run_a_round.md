@@ -59,6 +59,7 @@ Everything private or raw stays in a folder outside the repository, here `ROUND`
 ## What follows
 
 - **A miss:** fix everything to change, have it checked, then ask new people with new tasks. Never without a fix. Earlier people may confirm that their flaw is gone; that isn't counted.
+- **After a miss at the first gate**, people who don't count come before the next round, one at a time and judged by the same rule, on every route (the pages, the program for code). They are newly invented, so that the hundred aren't used up. A flaw that clearly counts is mended and sets that route back to zero. After three in a row without one on each, draw; from then on nothing changes until the round is over.
 - **Nobody of the first three, or two misses in a row at one gate:** stop, and look at the metric and the design. `rounds.py next` says so, and the next round says under `looked` what was decided.
 - **After a hundred:** real people.
 
@@ -68,4 +69,4 @@ Whether they would use it is asked only after the report is in, with [the page o
 
 ## Limits
 
-The people and the judges have so far been AI, so they share blind spots. The copy holds this folder: a reviewer who looks for it can read what earlier people found, and the third judge will see that in the log.
+The people and the judges have so far been AI, so they share blind spots. What earlier people found and `perspectives.csv` are left out of the copies, so a reviewer can't read them there.

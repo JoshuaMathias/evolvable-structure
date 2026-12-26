@@ -1,6 +1,6 @@
 # Apply ESOI by hand
 
-A sheet of paper is enough. Go on to the longer form only when more people or more alternatives depend on it.
+A sheet of paper is enough, also for a club or a family that [decides together](#when-a-group-decides). The longer form is for a project with many parts.
 
 ## When to skip this
 
@@ -10,7 +10,7 @@ A sheet of paper is enough. Go on to the longer form only when more people or mo
 - **It finds out what it is by being made**, as a story or a painting does. Don't write down its ending or a measure. If you are stuck, write two ways back in, try each for an evening, and go where you want to go on.
 - **Someone has died, or left.** Nothing here is needed now. One small thing for tomorrow is enough, the rest of the house can stay as it is, and there is somebody to ring.
 - **It is done for its own sake**, or watching a sign makes you grasp at it. Leave it unmeasured.
-- **There is one exam, and soon.** Don't compare ways to study. Mix them and begin with what you are least sure of.
+- **There is one exam, within about two months.** Don't compare ways to study. Mix the topics in each sitting, begin with what you are least sure of, and say each answer before you turn the card: an answer you have just read feels known.
 - **You don't know yet what you want.** Then line 1 can't be filled in, and that is fine. For a few weeks note what you look forward to and what you put off, spend a day with two people who live differently, and try the cheapest piece of what drew you. Come back when a sentence wants to be written.
 - **Something keeps you safe or well**: a treatment, a medicine, meetings, a sponsor. Don't test it against something else. Keep it, add to it, and ask the people who treat or know you.
 
@@ -19,14 +19,14 @@ On a day with little energy three lines are enough: what matters today, what I d
 ## The short form: seven lines, about ten minutes
 
 1. **What I want**, as if it were already so. Ask what it would give you: sometimes that is the real wish. If there are many things, list them one to a line, pick the one the others wait for, and name what you drop for now.
-2. **Who it is for and who decides**, and what I have really heard from them. Also who it should reach and doesn't, and who does the work and what it costs them. If the one who decides can't be reached: what I do meanwhile, and what waits.
+2. **Who it is for and who decides**, and what I have really heard from them. Also who it should reach and doesn't, and who does the work and what it costs them. If the one who decides can't be reached: what I do meanwhile, and what waits. [If they can't fully say or decide](#when-somebody-cant-fully-say-or-decide), as with dementia or a small child, there is more to it.
 3. **What is in the way.**
 4. **What has to be done about it**, without choosing the way yet.
-5. **Two ways to do it.** The way you do it now can be one. If you have more, drop those that line 6 forbids (one that isn't good enough yet but can be by the day stays), take a cheap look at each of the others, and keep the two that differ most.
-6. **How I will tell which is better**: one thing to look at that someone else could see too, and when. Look before you start too, or you will see which way is better and not whether either helped. Look a last time once the new has worn off. **And what must not happen** to anyone, whatever that one thing says.
+5. **Two ways to do it.** The way you do it now can be one. If a group chooses, [bring them all](#when-a-group-decides). If you try them out and have more, drop those that line 6 forbids (one that isn't good enough yet but can be by the day stays), take a cheap look at each of the others, and keep the two that differ most.
+6. **How I will tell which is better**: one thing to look at that someone else could see too, and when. Look before you start too, or you will see which way is better and not whether either helped. Look a last time once the new has worn off. If you will look fewer than [about ten times](#when-you-cant-measure-within-the-hour) at each way, it is a rule for deciding and no proof: say now what you will do at which count, and don't keep a tally that decides nothing. **And what must not happen** to anyone, whatever that one thing says.
 7. **The cheapest thing I can do today** that would tell me something.
 
-When the day comes, write down what you saw and which way you chose. Then change the line that turned out wrong, and look again at everything that rests on it. When it is line 1, that is lines 3 to 6 and what you saw so far. That is all of ESOI in small.
+When the day comes, write down what you saw and which way you chose. Then change the line that turned out wrong, and look again at everything that rests on it: after line 1, lines 3 to 6 and what you saw.
 
 When a way is tried on people, ask them first; with patients, pupils or a study, ask whether an ethics review is needed. Comparing cases that are already over is safer. Where health, safety, law or a lot of money is at stake, bring what you found to the person who answers for it: it helps them decide.
 
@@ -44,9 +44,9 @@ A nurse has moved to a new country and wants to nurse again.
 6. Which one gets me a written list of missing papers first. I look on 1 March. What must not happen: a month without pay.
 7. Today: write to the board, "Which papers are missing?", and call the hospital's staff office, "Do you help nurses with a foreign diploma get their licence?"
 
-On 1 March the hospital had sent the board's list and the board itself hadn't answered. So: B. The hospital helps with the papers; the board still decides. Lines 1 to 4 didn't change.
+On 1 March the hospital had sent the board's list and the board hadn't answered. So: B. The board still decides. Lines 1 to 4 didn't change.
 
-This is done one time and gets one answer, so nobody takes turns or counts tries: start both, and on the day your own line 6 decides.
+This is done once and gets one answer, so nobody takes turns or counts tries: start both, and on the day line 6 decides.
 
 **When somebody asks for money first**, find out who really decides, and ask them what costs nothing to ask. Pay nobody before you have in writing what is needed, and from whom.
 
@@ -69,17 +69,39 @@ Then there are two lines 1 and two lines 6, and neither person writes the other'
 
 First agree on the signs and on the day to look, before anyone argues for a way. A way counts only if both signs are met: *drums until eight* gave Ana five nights of five and Ben one hour, so it isn't the winner, however good Ana's number is. *Practice pads at home and the club's room on Saturday* met both. "We have no way yet that works for both" is a fair result.
 
-When a choice changes people's hours, pay, load or safety, they agree on what "better" means and can refuse the result. A vote is a good line 6.
+When a choice changes people's hours, pay, load or safety, they agree on what "better" means and can refuse the result.
+
+### When a group decides
+
+A club, a shared house, a parents' council. Your own rules come before this page.
+
+- **Hear everyone once before the meeting**, also those who won't speak there: a slip of paper without a name, or a talk with somebody they trust. Nobody says in the room that they can't pay.
+- **Bring every idea**, each told the way those who had it would tell it. With only two of four, the others are against you before you begin.
+- **A vote shows what people accept, and not what works.** Write down both signs: the vote, and what you will look at afterwards, such as the next bill, with the day.
+- **The group says what must not happen**, before the ways are compared. That somebody can't pay belongs there. "Then I'll leave" is something to talk about and to weigh, and no veto.
+- **Agree beforehand how you vote**: who may, how many votes a way needs, openly or in secret, whether an abstention counts, and what holds when no way gets enough. The safe rule is that all stays as it is until a day you name.
+- **Two meetings are often better than one.** In the first, vote on what has to be found out, who does it and by when. In the second, choose.
+
+A volunteer group wrote its rules down like this: [how they propose, check and decide](../../skill/evolvable-structure/sources/cantr_governance_proposals.md) (it isn't recorded how well they worked). For a team at work: [Start with one team](start-with-one-team.md).
 
 **When the one who decides says no**, ask what they are afraid of and write it down as their line, in their words. Then write what you can do within the no, what would show them that the fear doesn't come true, and when you may ask again.
 
+### When somebody can't fully say or decide
+
+Your father has dementia, or your child is two. What they want still counts, and line 2 has two parts:
+
+- **What you have heard from them.** Ask about one small thing at a time, at the hour of the day that is good for them, and show both ways if you can. Where words fail, what calms or upsets them is an answer: write down what you saw, and not what you think they would say. Ask again on another day.
+- **Who may decide for them**, about what, and whether that is on paper. It differs by country: ask the doctor, a local office or an advice line for carers, before it is urgent.
+
+What must not happen to them goes on line 6 first, and what must not happen to you, who carry it, beside it.
+
 ### With an AI
 
-Paste this, with what is on your mind under it and private names left out:
+Paste this, with what is on your mind under it and private names left out, also of a file. It goes to the company that runs the AI: do on paper what mustn't leave you.
 
-> Help me write seven lines about this. If somebody may be in danger, say first whom to call. Something that treats me or keeps me safe is not tried against something else: say who has to be asked. Where health, law or a lot of money is at stake, say who has to decide. Ask me at most three short questions, only ones that would change the lines, and mark what you assumed. The lines: what I want, as if it were already so; who it is for and who decides; what is in the way; what has to be done about it; two ways to do it, of which one can be what I do now; the one sign, that others could see too, that tells me which is better, whether more or less of it is better, what must not happen to anyone, and the day I look; the cheapest thing I can do today. If I name two signs, ask which one decides. Keep my own words, and say which are yours.
+> Help me with this. If somebody may be in danger, say first whom to call. If I know what to do and am not doing it, or if it happens once and can be undone, say so and help me do the first twenty minutes instead: no plan. Else help me write seven lines about it. Something that treats me or keeps me safe is not tried against something else: say who has to be asked. Where health, law or a lot of money is at stake, say who has to decide. First ask me at most three short questions, only ones that would change the lines, and wait. Mark what you assumed. The lines: what I want, as if it were already so; who it is for and who decides; what is in the way; what has to be done about it; two ways to do it, of which one can be what I do now; the one sign, that others could see too, that tells me which is better, whether more or less of it is better, what must not happen to anyone, and the day I look; the cheapest thing I can do today. If I name two signs, ask which one decides. Keep my own words, and say which are yours.
 
-Set an alarm on your phone for the day you look: nothing else here reminds you. This page and an alarm are enough for many. For one plan, [`esoi`](../reference/attest.md) keeps why you chose, and what you ruled out, for your next AI session, and compares results once there are numbers.
+Set an alarm on your phone for the day you look: nothing else here reminds you. Under your lines, write what you chose and why, and what you ruled out.
 
 ### When you can't measure within the hour
 
@@ -97,9 +119,11 @@ That many show it 8 times in 10. If you will have fewer, look at an earlier sign
 
 **When practice makes you better**, compare where each way stands now, by its last tries, and not the average of all. Name a safe way to fall back on, and the day on which you would turn to it.
 
-Write down which result would make you choose the other way, and in the end how sure you are. Give both ways a fair chance: similar customers, the same season, half of the good district each, and half of them the other way first. When each way is tried with other people, count both groups ("65 of 84"). The support you turn to on the hardest days will always look worse in the count.
+Write down which result would make you choose the other way, and in the end how sure you are. Give both ways a fair chance: similar customers, the same season, **both ways within each kind of work** (all punctures at a fixed price and all services by the hour compare work, not prices), and half of them the other way first. With other people for each way, count both groups ("65 of 84"), but only when chance or a rule fixed beforehand put each person in theirs. The support you turn to on the hardest days will always look worse in the count.
 
-**Something you learn can't be unlearned**, so taking turns doesn't work for studying. Split the topics: one way for half of them, the other for the rest, then test yourself on both.
+**When a whole class, ward or team gets one way, count the classes and not the people.** Those in one class share a teacher, an hour and each other, so 104 pupils in four classes may tell you no more than about thirty would, and a useless way looks proven far too often. Four classes are four tries. Let each class have both ways, on different topics, and compare within the class.
+
+**Something you learn can't be unlearned**, so taking turns on the same topic doesn't work for studying or teaching. For one exam soon, see [the list at the top](#when-to-skip-this). Else split the topics, half for each way, and test on both. With several classes, let half of them have the first topic one way and the other half the other way, and swap at the next topic.
 
 **Several places** can need different ways. Look at each place by itself before you average, and let each choose.
 
@@ -119,7 +143,7 @@ else has to agree. When you choose between several things once, write for each: 
 Text files and a spreadsheet are enough, or a copy of the
 [Project Documentation board](../explanation/project-documentation-board.md). Plan an afternoon for the templates; optional questions can stay empty.
 
-It leaves out step 15 of [the steps](../../skill/evolvable-structure/steps.md) (review from other perspectives): do that before relying on the result.
+It leaves out one thing. Before you rely on the result, read it once as each of these: the people it is for, those who will keep it going, somebody who is against it, and yourself a year from now ([step 15](../../skill/evolvable-structure/steps.md) has more, for projects).
 
 Specifications in CSV files can be edited as a page: see [Edit the specifications where you work](../explanation/edit-the-specs-where-you-work.md).
 
@@ -143,9 +167,9 @@ write that solution's id on the implementation.
 
 ### 3. Make the metric real
 
-Write five to ten cases: an input and what a good output looks like. If there are fewer, such as four classes, use all of them and try both ways in each. Run each implementation on them, by hand if need be,
+Write five to ten cases: an input and what a good output looks like. If there are fewer, such as four classes, use all of them and try both ways in each, [on different topics](#when-you-cant-measure-within-the-hour) where something is learned. Run each implementation on them, by hand if need be,
 and record one row for each in a table with four columns: the date, which way, how it went ("4 of 5"), and what happened. When you change the cases, begin a new table. Two groups of different people can still be
-compared, when they are alike and each person counts once. If you can build only one of the ways, don't build them all to compare: see [When you can choose only once](#when-you-can-choose-only-once).
+compared, when they are alike, each person counts once and each got their way on their own. A class that got it together counts as one. If you can build only one of the ways, don't build them all to compare: see [When you can choose only once](#when-you-can-choose-only-once).
 
 ### 4. Decide and write it down
 
@@ -157,7 +181,7 @@ keeping it anyway until a named decision. Put that under "Which way is chosen" o
 - Add a row to the results table each time an implementation or the cases change.
 - Review the intent's vision statement, problems and ideals when direction changes, and the results when something is rerun.
 - Use [review-sheet.md](../reference/templates/review-sheet.md) to lay the specifications out as a spreadsheet for someone else to review.
-- Copy [repository-standard.md](../reference/templates/repository-standard.md) once the shape has settled, and keep it short.
+- Copy [repository-standard.md](../reference/templates/repository-standard.md) once the shape has settled.
 
 When the files multiply, move to [the tools](apply-with-tools.md), which check that links agree, that every file has an
 owner, and that results are fresh.

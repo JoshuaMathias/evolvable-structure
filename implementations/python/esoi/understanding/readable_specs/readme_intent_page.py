@@ -8,7 +8,7 @@ from esoi.structure.intent_registry import authorship, one_liner
 from esoi.structure.intent_registry.intents import Intent
 from esoi.structure.intent_registry.registry import Registry
 from esoi.structure.intent_registry.specs import HUMAN_COLUMN
-from esoi.understanding.readable_specs.readme_view import DIVIDER, DRAFT, FILE, LIST_LIMIT, NOTE, SPEC_FILES, SPECS_LINE, View, by_people, entry_call, first_sentence, impl_label, leader, link, list_item, metric_names, mine, named, one_line, spec_cell, vision_lines
+from esoi.understanding.readable_specs.readme_view import DRAFT, FILE, LIST_LIMIT, NOTE, SPEC_FILES, SPECS_LINE, View, by_people, impl_label, leader, link, list_item, metric_names, mine, named, one_line, spec_cell, vision_lines
 
 SPECS_PAGE = "SPECS.md"
 
@@ -141,19 +141,6 @@ def beside(view: View, intent: Intent) -> List[str]:
     """The section naming the other intents that have no parent either: each stands on its own, and none is a part of another."""
     others = [i for i in view.intents if i.intent_id and i.is_top and i.intent_id != intent.intent_id] if intent.is_top and intent.intent_id else []
     return ["## Beside it", "", "Each stands on its own, with a page of its own.", "", *(readme_trail.sub_intent_line(i, intent.folder) for i in others), ""] if others else []
-
-
-def solutions_table(view: View, registry: Registry, intent: Intent) -> List[str]:
-    rows = mine(registry.every_solution(), intent.intent_id)
-    if not rows:
-        return []
-    package = view.config.package if view.config else ""
-    lines = ["| Solution | Handle | Entry call | Selected implementation | Metric |", "|---|---|---|---|---|"]
-    for r in rows:
-        lines.append(f"| {spec_cell(r, 'solution_id', 'SPECS.md#' + r.get('solution_id', ''))} | `{r.get('solution_id', '')}` | {entry_call(view, package, r.get('solution_id', ''), r)} | "
-                     f"{impl_label(registry, r.get('solution_id', ''), r.get('selected', ''))} | "
-                     f"{metric_names(r.get('metric', ''))} |")
-    return lines
 
 
 def more(view: View, from_folder: Path, rows: List[dict], key: str, name: str) -> List[str]:

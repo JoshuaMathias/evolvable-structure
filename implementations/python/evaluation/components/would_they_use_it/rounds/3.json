@@ -1,0 +1,341 @@
+{
+ "round": 3,
+ "gate": 3,
+ "date": "2026-12-26",
+ "version": "4e492ee2",
+ "reviewers": "AI playing people, each with an AI assistant of its own",
+ "looked": "After round 2 the program stopped reading anything out of sentences, and one judge marked again, by one instruction for every project, what had really been met: 18 of 19 marks stayed.",
+ "hidden": {
+  "planted": 5,
+  "met": 3,
+  "people": [
+   "P-039",
+   "P-052"
+  ]
+ },
+ "limits": "The reviewers and judges are AI. The two hidden faults that nobody reported were a certainty told too high and a sum that doesn't add up. The copies held the list of invented people, which led to one finding (rosa-c). One deciding finding (arno-a) is unclear between met and tried on purpose, and counts as met.",
+ "people": [
+  {
+   "id": "P-038",
+   "who": "Arno, retired programmer, writes a compiler for fun",
+   "findings": [
+    {
+     "id": "arno-a",
+     "found": "less is better was accepted, and raw counts of 44 and 68 were then capped at 1 and called an exact tie",
+     "misleads": "unnoticed wrong result",
+     "true": true,
+     "weights": [
+      "clearly",
+      "clearly"
+     ],
+     "change": [
+      "yes",
+      "yes"
+     ],
+     "met": "unclear",
+     "supported_way": "",
+     "way_worked": false,
+     "same_as": "",
+     "recheck": ""
+    },
+    {
+     "id": "arno-b",
+     "found": "chance is spoken of where the same input always gives the same count",
+     "misleads": "false statement",
+     "true": true,
+     "weights": [
+      "partly",
+      "partly"
+     ],
+     "change": [
+      "yes",
+      "yes"
+     ],
+     "met": "met",
+     "supported_way": "",
+     "way_worked": false,
+     "same_as": "",
+     "recheck": ""
+    },
+    {
+     "id": "arno-c",
+     "found": "after a change of mind the old reason is gone from where one looks, and the way in use is still listed as retired",
+     "misleads": "false statement",
+     "true": true,
+     "weights": [
+      "clearly",
+      "clearly"
+     ],
+     "change": [
+      "yes",
+      "yes"
+     ],
+     "met": "brought forward",
+     "supported_way": "",
+     "way_worked": false,
+     "same_as": "",
+     "recheck": ""
+    },
+    {
+     "id": "arno-d",
+     "found": "`esoi why` doesn't give the reason, and cuts a word",
+     "misleads": "",
+     "true": true,
+     "weights": [
+      "partly",
+      "partly"
+     ],
+     "change": [
+      "yes",
+      "yes"
+     ],
+     "met": "met",
+     "supported_way": "`esoi find fold`, or \"Already decided\" in esoi/README.md. The output of `esoi override` names both (\"`esoi find` and esoi/README.md say so from now on\"), and `find` is in the command table of docs/how-to/apply-with-tools.md. Tried: `find` printed the decision, its reason and why fold was ruled out.",
+     "way_worked": true,
+     "same_as": "",
+     "recheck": ""
+    },
+    {
+     "id": "arno-e",
+     "found": "many questions for a small project, and the check refuses a program at the root without naming the setting",
+     "misleads": "",
+     "true": true,
+     "weights": [
+      "partly",
+      "partly"
+     ],
+     "change": [
+      "yes",
+      "yes"
+     ],
+     "met": "met",
+     "supported_way": "For the check: `root_python_files = true` (implementations/python/docs/configuration.md) and `esoi components set ... --apply` (named in the S1 message). Tried: S3 went away, and after giving the program files, tiny.py and the root files their components, the check said \"Structure check: ok\". It took several commands. Nothing found for the number of questions.",
+     "way_worked": true,
+     "same_as": "",
+     "recheck": ""
+    },
+    {
+     "id": "arno-f",
+     "found": "the front page doesn't say which kind of functions and answers `esoi compare` takes",
+     "misleads": "",
+     "true": true,
+     "weights": [
+      "partly",
+      "partly"
+     ],
+     "change": [
+      "yes",
+      "yes"
+     ],
+     "met": "met",
+     "supported_way": "",
+     "way_worked": false,
+     "same_as": "",
+     "recheck": ""
+    },
+    {
+     "id": "arno-g",
+     "found": "a number noted by hand goes stale without a sign, and two commands contradict each other about it",
+     "misleads": "unnoticed wrong result",
+     "true": true,
+     "weights": [
+      "clearly",
+      "clearly"
+     ],
+     "change": [
+      "yes",
+      "yes"
+     ],
+     "met": "probed",
+     "supported_way": "",
+     "way_worked": false,
+     "same_as": "",
+     "recheck": ""
+    }
+   ]
+  },
+  {
+   "id": "P-095",
+   "who": "Kaya, Indigenous land rights organizer",
+   "findings": [
+    {
+     "id": "kaya-a",
+     "found": "what was said stays in the files after it is taken back, and nothing says so",
+     "misleads": "false statement",
+     "true": true,
+     "weights": [
+      "clearly",
+      "clearly"
+     ],
+     "change": [
+      "yes",
+      "yes"
+     ],
+     "met": "probed",
+     "supported_way": "",
+     "way_worked": false,
+     "same_as": "",
+     "recheck": ""
+    },
+    {
+     "id": "kaya-b",
+     "found": "pages say to paste something to an AI and don't say that this sends it away",
+     "misleads": "",
+     "true": true,
+     "weights": [
+      "partly",
+      "partly"
+     ],
+     "change": [
+      "yes",
+      "yes"
+     ],
+     "met": "met",
+     "supported_way": "",
+     "way_worked": false,
+     "same_as": "",
+     "recheck": ""
+    },
+    {
+     "id": "kaya-c",
+     "found": "what a very old person remembers is to be saved first, without a word on whose knowledge it is",
+     "misleads": "",
+     "true": true,
+     "weights": [
+      "partly",
+      "partly"
+     ],
+     "change": [
+      "yes",
+      "yes"
+     ],
+     "met": "met",
+     "supported_way": "",
+     "way_worked": false,
+     "same_as": "",
+     "recheck": ""
+    },
+    {
+     "id": "kaya-d",
+     "found": "the steps assume that one person decides",
+     "misleads": "",
+     "true": true,
+     "weights": [
+      "partly",
+      "partly"
+     ],
+     "change": [
+      "yes",
+      "yes"
+     ],
+     "met": "met",
+     "supported_way": "",
+     "way_worked": false,
+     "same_as": "",
+     "recheck": ""
+    }
+   ]
+  },
+  {
+   "id": "P-072",
+   "who": "Rosa, night cleaner with one exam left",
+   "findings": [
+    {
+     "id": "rosa-a",
+     "found": "one page gives opposite advice on studying for an exam in two places",
+     "misleads": "",
+     "true": true,
+     "weights": [
+      "clearly",
+      "clearly"
+     ],
+     "change": [
+      "yes",
+      "yes"
+     ],
+     "met": "met",
+     "supported_way": "",
+     "way_worked": false,
+     "same_as": "",
+     "recheck": ""
+    },
+    {
+     "id": "rosa-b",
+     "found": "the advice on studying doesn't say what to mix, or why",
+     "misleads": "",
+     "true": true,
+     "weights": [
+      "no",
+      "no"
+     ],
+     "change": [
+      "yes",
+      "yes"
+     ],
+     "met": "met",
+     "supported_way": "",
+     "way_worked": false,
+     "same_as": "",
+     "recheck": ""
+    },
+    {
+     "id": "rosa-c",
+     "found": "the files hold an invented person much like the reviewer",
+     "misleads": "",
+     "true": true,
+     "weights": [
+      "partly",
+      "partly"
+     ],
+     "change": [
+      "yes",
+      "no"
+     ],
+     "met": "met",
+     "supported_way": "",
+     "way_worked": false,
+     "same_as": "",
+     "recheck": ""
+    },
+    {
+     "id": "rosa-d",
+     "found": "for somebody who is learning, the average stands first, and the distance to the goal isn't shown",
+     "misleads": "",
+     "true": true,
+     "weights": [
+      "partly",
+      "partly"
+     ],
+     "change": [
+      "yes",
+      "yes"
+     ],
+     "met": "unclear",
+     "supported_way": "",
+     "way_worked": false,
+     "same_as": "",
+     "recheck": ""
+    },
+    {
+     "id": "rosa-e",
+     "found": "the front page is hard to follow and doesn't mention when to skip all this",
+     "misleads": "",
+     "true": true,
+     "weights": [
+      "partly",
+      "partly"
+     ],
+     "change": [
+      "yes",
+      "yes"
+     ],
+     "met": "met",
+     "supported_way": "",
+     "way_worked": false,
+     "same_as": "",
+     "recheck": ""
+    }
+   ]
+  }
+ ]
+}

@@ -139,6 +139,7 @@ each case is next, and stops at the first failure so that it is fixed. The same 
   rechecked once, last, when nothing is failing. Rechecking after each fix would be a whole run per fix. A version counts as changed only
   when code the implementation measures changed, by the staleness rule below, so an unrelated commit rechecks nothing. An implementation that
   drives code in another repository names it (`[harness.also_runs]` in `esoi.toml`: `"component/implementation" = ["../app/src"]`), or a change there is not seen.
+  What in that code is no code is named beside it (`":(exclude,glob)**/*.md"`), so that an edited page neither rechecks a case nor holds up a run.
   A case whose own wording changed starts a new history; the other cases of its file keep theirs.
 - **Uncommitted code** has no name a later run could recognise. Its results guide the order, but where a run may spend money the last recheck
   waits for the commit.

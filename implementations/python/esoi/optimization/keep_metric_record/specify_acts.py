@@ -85,9 +85,9 @@ def first_draft_act(config, loaded, intent, brief: bool = False) -> Optional[Dic
     return alternative_act(config, loaded, signs[0])
 
 
-QUESTIONS = {"who": ("Who is it for, what have you heard from them, and who decides?", "what must not happen"),
-             "never": ("What must not happen to anyone, however well it goes otherwise?", "how often you can try it"),
-             "often": ("How often can you try it? Or give the day on which you will look, as YYYY-MM-DD.", "trying it")}
+QUESTIONS = {"who": ("Who is it for, what have you heard from them, and who decides?", "who it is for"),
+             "never": ("What must not happen to anyone, however well it goes otherwise?", "what must not happen"),
+             "often": ("How often can you try it? Or give the day on which you will look, as YYYY-MM-DD.", "how often you can try it")}      # each question, and what it is about
 LONG_WAIT = 365   # days: when a comparison would take longer, the first try of each way is looked at instead
 
 
@@ -104,10 +104,12 @@ def question_before_trying(config, sid: str, asks: Sequence[str] = tuple(QUESTIO
         answered["often"] = closed_answers.pace(answered.get("often", ""))
     words = answered.get("often", "")
     unlisted = bool(words) and not closed_answers.read("often", words).meaning
-    key = next((k for k in asks if (k not in answered or k == "often" and unlisted) and not left_open.put_off(config, sid, k)), "")
+    left = [k for k in QUESTIONS if (k not in answered or k == "often" and unlisted) and not left_open.put_off(config, sid, k)]
+    key = next((k for k in left if k in asks), "")
     if not key:
         return None
-    asked, after = QUESTIONS[key]
+    asked = QUESTIONS[key][0]
+    after = next((QUESTIONS[k][1] for k in left[left.index(key) + 1:]), "trying it")
     question = (asked_before_a_number.not_read(words) if unlisted and key == "often" else f"Before {'the next try' if tried else 'you try it'}: ") + f"{asked} (To leave it out, answer skip.)"
     return asked_act(sid, key, question, asked_before_a_number.answer_command(sid, key), after, asked_before_a_number.choices(sid, key, kept=unlisted))
 

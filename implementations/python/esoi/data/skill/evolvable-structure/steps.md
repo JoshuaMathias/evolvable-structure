@@ -117,7 +117,7 @@ Where an existing solution fits, Brainstorm specifications has already found and
     different definition of best that could impact the intent's success. A sub-intent also needs an opportunity that
     does not emerge from its parent, worth its upkeep before the next milestone (SKILL.md, "When to split into
     sub-intents"; step 1); risks and uncertainties alone never justify one. Build on a solution that already serves the
-    need. A solution holds alternatives that do the SAME job; arms with different purposes split by purpose. Scope its
+    need. A solution holds alternatives that do the SAME job; arms with different purposes split by purpose. When different implementations are expected to be best for different use cases, specialize the solution for each use case (`principles/documenting.md`, "Specialize when best differs by use case"). Scope its
     role against its siblings. Fill each field as SKILL.md asks, aimed at its core; knowledge carries the person's own principles word for word (Joshua, 2026-10-26). Milestones are ordered priorities, each a value of a metric related to the authoritative one; a condition that
     must keep holding belongs in measures of success, or in its own intent when shared (step 10). Direction is the
     ideals' job (step 8).

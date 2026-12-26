@@ -103,3 +103,9 @@ EB-051-good,EB-051,good,process,pass,,
 EB-051-bad,EB-051,bad,process,fail,,
 EB-052-good,EB-052,good,process,pass,,
 EB-052-bad,EB-052,bad,process,fail,,
+EB-053-good,EB-053,good,code,pass,,
+EB-053-bad,EB-053,bad,code,fail,,
+EB-054-good,EB-054,good,offering,pass,,
+EB-054-bad,EB-054,bad,offering,fail,,
+EB-055-good,EB-055,good,process,pass,,yes
+EB-055-bad,EB-055,bad,process,fail,,yes

@@ -148,3 +148,23 @@ def test_a_version_covers_the_other_repositories_the_arm_runs(tmp_path):
     assert not dirty.committed and not dirty.is_current(first.current) and dirty.is_current(dirty.current)
     git(app, "commit", "-qam", "code")
     assert not versions.VersionCheck(cfg, "comp", "live", "abc", "r4").is_current(first.current)
+
+
+def test_the_pages_of_another_repository_can_be_named_as_no_code(tmp_path):
+    def git(*args):
+        subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.com", *args], cwd=tmp_path / "app", check=True, capture_output=True)
+    (tmp_path / "own").mkdir()
+    (tmp_path / "app/src").mkdir(parents=True)
+    (tmp_path / "app/src/code.py").write_text("X = 1\n")
+    (tmp_path / "app/src/README.md").write_text("one\n")
+    git("init", "-q")
+    git("add", "-A")
+    git("commit", "-qm", "one")
+    cfg = Config(root=tmp_path / "own", package="nopkg", harness={"also_runs": {"comp/live": ["../app/src", ":(exclude,glob)**/*.md"]}})
+    first = versions.VersionCheck(cfg, "comp", "live", "abc", "r1")
+    (tmp_path / "app/src/README.md").write_text("two\n")
+    assert versions.VersionCheck(cfg, "comp", "live", "abc", "r2").committed      # a page being edited does not hold up a run
+    git("commit", "-qam", "page")
+    assert versions.VersionCheck(cfg, "comp", "live", "abc", "r3").is_current(first.current)
+    (tmp_path / "app/src/code.py").write_text("X = 2\n")
+    assert not versions.VersionCheck(cfg, "comp", "live", "abc", "r4").committed

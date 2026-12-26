@@ -76,7 +76,6 @@ from esoi.structure.intent_registry.tables import calls, read_csv
 
 DEFAULTS = {"max_fan_out": 9, "max_depth": 4, "code_floor": 1.0, "coverage_floor": 0.0, "min_lift": 1.0}
 STRONG = ("E1", "E2", "E3", "E4", "E5")
-WEAK = ("W1", "W2", "W3")
 
 
 def limits(cfg, intent_id: str = "") -> Dict[str, float]:

@@ -1,6 +1,6 @@
 # Apply a solution to an intent
 
-An intent that needs what a solution already does applies it instead of writing it again. The intent keeps one row per use in `applied_solutions.csv`, beside its `solutions.csv`. The row says only what is the intent's own; the solution's name, purpose, approach, interface, problems and ideals are read from where the solution lives.
+An intent that needs what a solution already does applies it instead of writing it again. When you expect another implementation to be best for your use, or judge success differently, [specialize it](../explanation/a-solution-inherits-from-the-one-it-specializes.md#when-to-specialize) and apply that. The intent keeps one row per use in `applied_solutions.csv`, beside its `solutions.csv`. The row says only what is the intent's own; the solution's name, purpose, approach, interface, problems and ideals are read from where the solution lives.
 
 ## One solution
 

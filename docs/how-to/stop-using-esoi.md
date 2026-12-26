@@ -1,18 +1,20 @@
 # Stop using ESOI
 
-You can leave at any time, and your code goes on working. The functions you marked `@implementation` are ordinary functions. What needs the package is a call of an `@solution`, because it looks up which implementation is selected.
+Your code goes on working without it. Only a call of an `@solution` needs the package, which looks up what is selected.
 
-1. **Choose for the last time.** Every solution with several implementations needs one selected: `esoi select --promote`, or `esoi override ID --implementation NAME --why "..." --apply`.
-2. **Write the choices as plain code**: `esoi select --standalone plain.py`. The file is a small stand-in for `@solution` and `@implementation` that knows your choices, and it doesn't need the package.
-3. **Import from that file instead of from `esoi`**: replace `from esoi import` with `from plain import` where your code declares solutions, and take out any `Assembler` or `entry` line in `__init__.py`. The rest of your code stays as it is.
-4. **Run your tests**, then delete `esoi/`, `evaluation/components/`, `.esoi_cache/` and `esoi.toml`, and uninstall the package.
+1. **Choose for the last time**, where a solution has several implementations: `esoi select --promote`, or `esoi override ID --implementation NAME --why "..." --apply`.
+2. **Write the choices as plain code**: `esoi select --standalone plain.py`. The file needs no package.
+3. **Replace `from esoi import`** with `from plain import`, and take any `Assembler` or `entry` line out of `__init__.py`.
+4. **Run your tests**, delete `esoi/`, `evaluation/components/`, `.esoi_cache/` and `esoi.toml`, and uninstall the package.
 
-Your cases are plain JSON and your specifications plain CSV, so keep them if they are useful without the tools.
+To ship without the `esoi/` folder, [pin the selections](pin-selections-for-production.md). When it was never code, just stop writing.
 
-## Shipping a build without the `esoi/` folder
+## Take out what somebody said
 
-You don't have to leave for that. `esoi select --snapshot FILE.json` writes the choices to one file that goes with your package; see [Pin selections for production](pin-selections-for-production.md).
+`esoi answer --cut` takes out a line, not the words.
 
-## When it was never code
+1. Delete `esoi/interactions/`, which holds everybody's words whole.
+2. Find the rest, once for each telling word: `grep -rlaiF "WORD" .`. In the CSV files replace the words and keep the row. Then `esoi check --write-docs`, and search again.
+3. **Git keeps every old version.** We have tried no way that keeps the history. To give it up, delete the `.git` folder, then `git init`, `git add .` and `git commit -m "Start again"`.
 
-Stop writing. Nothing depends on the files, and what you learned is in them.
+Nothing here reaches other copies: clones, backups, what was pushed, or what an AI's company was sent.

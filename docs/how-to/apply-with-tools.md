@@ -1,7 +1,7 @@
 # Apply ESOI with the Python tools
 
 The `esoi` package checks the structure you wrote, runs and records measurements, ranks the alternatives, and builds a review
-sheet. It is one implementation; the specification formats are plain CSV, so another tool could read the same files.
+sheet. It is for projects with code: a plan without code needs only [paper, an AI and an alarm](apply-by-hand.md).
 
 ## Two flows: what to do next, and writing specifications
 
@@ -17,8 +17,8 @@ Outputs a solution computes are kept under an exact key (solution, implementatio
 pip install esoi
 ```
 
-Add `@<commit>` after `.git` to pin a version. Python 3.11 or later; no dependencies in the core. For Google Sheets sync add
-the extra: `esoi[sheets]`.
+To pin a version, `esoi==VERSION`. Python 3.11 or later; no dependencies in the core. For Google Sheets sync:
+`esoi[sheets]`.
 
 The tools check the specifications against [the repository standard](../reference/templates/repository-standard.md). An AI agent that applies
 them follows [ESOI applied to AI behaviour](../explanation/esoi-for-ai.md); a piece of work records its metric before and after as in
@@ -189,7 +189,7 @@ tells you whether they are stale; a new field appears as a missing column in you
 
 | Command | Does |
 |---|---|
-| `esoi check [--strict] [--write-docs]` | Runs every rule; `--strict` also rejects results recorded on uncommitted code |
+| `esoi check [--strict] [--write-docs]` | Runs every rule; `--strict` fails on what is not written yet, lists stale results |
 | `esoi rules` | Lists the rules |
 | `esoi run <component> --impl <name> [--record]` | Runs and records one implementation (`--sample N`, `--only IDS`, `--max-calls N` for staged, budgeted runs). With no other flag it works the tier in hand: cases that never passed, then unsteady ones, then cases not run yet, then earlier passes to recheck, saying why each is next and stopping at the first failure to be fixed ([why](../explanation/when-metrics-are-run.md#iterate-on-the-failing-cases-before-the-whole-set)). Every run is saved case by case in `runs.csv` beside the results log, and `--record` writes the first answer of each case on this version, running only the cases that have none. When the scorer changed since, the kept answers are scored again without running the implementation; where that may cost money, only with `--rescore` ([why](choose-when-a-result-is-stale.md#when-the-scorer-changed)). `--only 'CHAT-*'` works a named set the same way. `--keep-going "reason"` surveys every case past its failures, rarely ([when it pays](../explanation/when-metrics-are-run.md#when-to-run-every-case-past-its-failures)); `--fresh` makes another independent run of every case. Refuses a run that cannot inform a decision unless `--differs \"harness: ...\"` or `--force \"reason\"` ([why](../explanation/when-metrics-are-run.md), [how to declare the public benchmark](use-public-evidence.md#4-skip-runs-whose-answer-is-already-public)) |
 | `esoi run --stale [--plan] [--full] [--for-decision \| --all] [--include-paid \| --include C/I]` | Reports every selected implementation and rival whose result is stale and why; re-runs and records only what is worth running (never measured, expired, a pending decision with `--for-decision`, named with `--include`, or everything with `--all`); paid arms are skipped unless included |

@@ -1,25 +1,105 @@
-# See where a session with an AI stands
+# Work with an AI on one page, over days
 
-When an AI works for you over more than one sitting, keep two pages, in any editor. One is mainly for you to write, one mainly for the AI.
+You write in a text file, in any editor. An AI works from it, asks and decides there, and hears from you whenever you save. You run no
+command: the AI does. What you both need is one folder on one computer.
 
-**The AI's page** says what needs your review, which solution the work is on and what it serves, which milestone it has reached inside the
-larger ones, and what is being done now:
-
-```
-esoi session status SOLUTION --page work.status.md
-```
-
-The containing solution, the top intent and the milestones come from the specifications each time. "To review", "Now", "History" and any
-section you add stay as they are.
-
-**Your page** holds your prompt, which you may change whenever you see it more clearly, then every question with its answer:
+To begin, install the program. This is newer than release 0.21.0, so until the next one take it from here:
 
 ```
-esoi next --person KEY
-esoi session answers --person KEY --page work.md
+pip install "esoi @ git+https://github.com/JoshuaMathias/evolvable-structure#subdirectory=implementations/python"
 ```
 
-The second command adds what `esoi next` asked you, once, and what you answered on the command line. Nothing you wrote is changed. When
-you answer on the page instead, whoever works for you carries it out with the command `esoi next` gave.
+Run `esoi init` in a new folder, write what you want into `work.md`, and tell your AI:
 
-An application can show the same on a surface of its own: `esoi.run("share-a-session", ".", "SOLUTION")` returns it as plain data.
+> Work with me on work.md in this folder. How: docs/how-to/see-where-a-session-stands.md of github.com/JoshuaMathias/evolvable-structure.
+
+## What it looks like
+
+You wrote one sentence. The AI added a question, and a decision that it drafted so that the work can go on without you:
+
+```
+Status: Working
+
+I want to sell my bread on Saturdays, without tiring my knees.
+
+
+# Questions and answers
+
+
+## 1. What gets in the way of this now? One sentence is enough.
+<!-- esoi a-36d7d8b244 -->
+
+About:   sell-bread
+Answer:
+By:
+
+
+## 2. Where the oven stands
+
+Now:     The oven is on the floor, so you kneel for each loaf.
+Change:  Put it on the kitchen table.
+Answer:  Yes, on the table.
+Why:     You said your knees hurt from kneeling.
+By:      AI
+```
+
+You type behind the first "Answer:", write over the second, and save. A minute after your last save the AI is told, and only what you changed:
+
+```
+@@ ## 2. Where the oven stands
+ Now:     The oven is on the floor, so you kneel for each loaf.
+ Change:  Put it on the kitchen table.
+-Answer:  Yes, on the table.
++Answer:  No, the table wobbles. On two crates.
+```
+
+## What you can do
+
+- **Change anything at any time**, also your first sentence or an answer from last week. Nothing you wrote is changed or removed.
+- **Answer in your own words, or with the number of a choice.** An answer may take several lines. An answer that can't be used stays as you
+  typed it, and the AI is told why.
+- **Overrule a decision** by editing its answer, or by adding a line under it. A decision holds until you do.
+- **Say where it stands** in the first line:
+
+| The first line | Who writes it | What it means |
+|---|---|---|
+| `Status: Draft` | you | You are still writing. The AI finishes the step it is on and waits |
+| `Status: Ready` | you | Go. The AI hears of it within seconds |
+| `Status: Working` | the AI | It is on it. You can go on writing |
+| `Status: Complete according to AI` | the AI | It thinks it is done, and you look |
+| `Status: Complete according to human` | only you | You accept it |
+
+## What the AI does
+
+The AI writes on your page only with these commands, so that its own words are never taken for yours. KEY is a short name for you.
+
+```
+esoi session wait --page work.md                        # ends once you changed the page, and says what changed
+esoi session set Working --page work.md                 # the first line
+esoi next --person KEY                                  # finds the next question for you
+esoi session answers --person KEY --page work.md        # puts it on the page, and carries out what you typed behind "Answer:", once
+esoi session decide "Where the oven stands" --page work.md --now "..." --change "..." --answer "..." --why "..."
+```
+
+It starts with `wait`, does what the page asks, and then waits again. After a restart, or when you wrote while nothing waited, `wait` tells what it
+missed. What `answers` carries out is written into the project's files as if you had typed it at `esoi next`, the command that asks
+you one question at a time. A changed answer takes the place of the earlier one.
+
+**The AI has a page too.** `esoi session status SOLUTION --page work.status.md` shows what the work is for, which milestone it has reached and
+what you should review. SOLUTION is the id of what is being worked on (`esoi find "WORDS"` finds it). The first part comes from the
+project's files each time. "To review", "Now" and "History" stay as they were written.
+
+## What it doesn't do
+
+- **It doesn't start an AI.** Somebody has to be waiting; until then your words stay on the page.
+- **It doesn't bring the page to another computer.** Use what you have for files. What the AI has read is remembered on its own computer.
+- **It sees only what you saved.** If your editor asks whether to load the page again because it changed, say yes before you go on writing.
+- **It can't stop an AI that edits the page by hand.** Ask it to use the commands.
+- **"By: AI" stays** under a decision you changed. Write your name there if you like.
+
+An application can show the same on a surface of its own. This returns both pages as plain data, yours under `owner`; without `page` it is the
+AI's alone:
+
+```python
+esoi.run("share-a-session", {"project": ".", "solution_id": "SOLUTION", "page": "work.md"})
+```

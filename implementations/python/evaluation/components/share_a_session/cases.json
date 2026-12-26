@@ -1828,5 +1828,475 @@
     "questions": 0
    }
   }
+ },
+ {
+  "id": "SES-020",
+  "kind": "typed",
+  "area": "answers",
+  "description": "what the owner typed behind an answer is read whole, also over several lines",
+  "args": {
+   "page": "# Questions and answers\n\n## 1. Question 1?\n<!-- esoi a-1 -->\n\nAbout:   water\nAnswer:  Drip lines,\nand mulch\nBy:\n",
+   "entries": [
+    {
+     "id": "a-1",
+     "question": "Question 1?",
+     "about": "water",
+     "choices": "",
+     "command": "",
+     "answer": "",
+     "by": ""
+    }
+   ]
+  },
+  "expect": {
+   "eq": {
+    "sections": [],
+    "found": [
+     "Drip lines,\nand mulch"
+    ],
+    "questions": 0
+   }
+  }
+ },
+ {
+  "id": "SES-021",
+  "kind": "typed",
+  "area": "answers",
+  "description": "words that stand under a question and not behind its answer are not taken for the answer",
+  "args": {
+   "page": "# Questions and answers\n\n## 1. Question 1?\n<!-- esoi a-1 -->\n\nAbout:   water\nAnswer:\nBy:\n\nDrip lines?\n",
+   "entries": [
+    {
+     "id": "a-1",
+     "question": "Question 1?",
+     "about": "water",
+     "choices": "",
+     "command": "",
+     "answer": "",
+     "by": ""
+    }
+   ]
+  },
+  "expect": {
+   "eq": {
+    "sections": [],
+    "found": [
+     ""
+    ],
+    "questions": 1
+   }
+  }
+ },
+ {
+  "id": "SES-022",
+  "kind": "typed",
+  "area": "answers",
+  "description": "a question whose comment was deleted is known by its words",
+  "args": {
+   "page": "# Questions and answers\n\n## 1. Question 1?\n\nAbout:   water\nAnswer:  Drip lines\nBy:\n",
+   "entries": [
+    {
+     "id": "a-1",
+     "question": "Question 1?",
+     "about": "water",
+     "choices": "",
+     "command": "",
+     "answer": "",
+     "by": ""
+    }
+   ]
+  },
+  "expect": {
+   "eq": {
+    "sections": [],
+    "found": [
+     "Drip lines"
+    ],
+    "questions": 0
+   }
+  }
+ },
+ {
+  "id": "SES-023",
+  "kind": "typed",
+  "area": "answers",
+  "description": "each answer belongs to its own question, whatever their order on the page",
+  "args": {
+   "page": "# Questions and answers\n\n## 2. Question 2?\n<!-- esoi a-2 -->\n\nAnswer: By hand\nBy:\n\n## 1. Question 1?\n<!-- esoi a-1 -->\n\nAnswer: Drip lines\nBy:\n",
+   "entries": [
+    {
+     "id": "a-1",
+     "question": "Question 1?",
+     "about": "water",
+     "choices": "",
+     "command": "",
+     "answer": "",
+     "by": ""
+    },
+    {
+     "id": "a-2",
+     "question": "Question 2?",
+     "about": "water",
+     "choices": "",
+     "command": "",
+     "answer": "",
+     "by": ""
+    }
+   ]
+  },
+  "expect": {
+   "eq": {
+    "sections": [],
+    "found": [
+     "Drip lines",
+     "By hand"
+    ],
+    "questions": 0
+   }
+  }
+ },
+ {
+  "id": "SES-024",
+  "kind": "changed",
+  "area": "change",
+  "description": "an answer that the owner wrote over a drafted one is told with both, and nothing of the rest",
+  "args": {
+   "old": "Status: Working\n\nWater the beds.\n\n\n# Questions and answers\n\n\n## 1. Where the hose goes\n\nNow:     Over the path.\nChange:  Under it.\nAnswer:  Yes, under it.\nWhy:     You tripped on it.\nBy:      AI\n",
+   "page": "Status: Working\n\nWater the beds.\n\n\n# Questions and answers\n\n\n## 1. Where the hose goes\n\nNow:     Over the path.\nChange:  Under it.\nAnswer:  No, along the wall.\nWhy:     You tripped on it.\nBy:      AI\n",
+   "find": [
+    "## 1. Where the hose goes",
+    "-Answer:  Yes, under it.",
+    "+Answer:  No, along the wall.",
+    "Water the beds."
+   ]
+  },
+  "expect": {
+   "eq": {
+    "sections": [],
+    "found": [
+     "## 1. Where the hose goes",
+     "-Answer:  Yes, under it.",
+     "+Answer:  No, along the wall."
+    ],
+    "questions": 2
+   }
+  }
+ },
+ {
+  "id": "SES-025",
+  "kind": "changed",
+  "area": "change",
+  "description": "spaces and empty lines are no change",
+  "args": {
+   "old": "Status: Working\n\nWater the beds.\n\n\n# Questions and answers\n\n\n## 1. Where the hose goes\n\nNow:     Over the path.\nChange:  Under it.\nAnswer:  Yes, under it.\nWhy:     You tripped on it.\nBy:      AI\n",
+   "page": "Status: Working\n\nWater the beds.\n\n# Questions and answers\n\n## 1. Where the hose goes\n\nNow:     Over the path.\nChange:  Under it.\nAnswer:  Yes, under it.\nWhy:     You tripped on it.\nBy:      AI\n  \n\n",
+   "find": [
+    "Status",
+    "hose"
+   ]
+  },
+  "expect": {
+   "eq": {
+    "sections": [],
+    "found": [],
+    "questions": 0
+   }
+  }
+ },
+ {
+  "id": "SES-026",
+  "kind": "changed",
+  "area": "change",
+  "description": "a word that the owner added anywhere is told under its heading",
+  "args": {
+   "old": "Status: Working\n\nWater the beds.\n\n\n# Questions and answers\n\n\n## 1. Where the hose goes\n\nNow:     Over the path.\nChange:  Under it.\nAnswer:  Yes, under it.\nWhy:     You tripped on it.\nBy:      AI\n",
+   "page": "Status: Working\n\nWater the beds.\n\n\n# Questions and answers\n\n\n## 1. Where the hose goes\n\nNow:     Over the path.\nChange:  Under it.\nAnswer:  Yes, under it.\nWhy:     You tripped on it.\nBy:      AI\nAnd the roses?\n",
+   "find": [
+    "@@ ## 1. Where the hose goes",
+    "+And the roses?"
+   ]
+  },
+  "expect": {
+   "eq": {
+    "sections": [],
+    "found": [
+     "@@ ## 1. Where the hose goes",
+     "+And the roses?"
+    ],
+    "questions": 1
+   }
+  }
+ },
+ {
+  "id": "SES-027",
+  "kind": "held",
+  "area": "status",
+  "description": "only the first line is the status, however it is written, and a drafted decision is no question",
+  "args": {
+   "page": "**Status:** ready\n\nWater the beds.\n\n\n# Questions and answers\n\n\n## 1. Where the hose goes\n\nNow:     Over the path.\nChange:  Under it.\nAnswer:  Yes, under it.\nWhy:     You tripped on it.\nBy:      AI\n"
+  },
+  "expect": {
+   "eq": {
+    "sections": [],
+    "found": [
+     "Ready",
+     "Yes, under it."
+    ],
+    "questions": 0
+   }
+  }
+ },
+ {
+  "id": "SES-028",
+  "kind": "status",
+  "area": "status",
+  "description": "what is known about the solution is shown, and no pointer to the file that holds it",
+  "args": {
+   "facts": {
+    "solution": {
+     "id": "water",
+     "name": "Water the garden",
+     "approach": "Water by what the soil needs.",
+     "purpose": "Keep plants alive.",
+     "description": "One rule for all beds.",
+     "measures_of_success": "",
+     "problems": [
+      {
+       "id": "Plants dry out",
+       "name": "Plants dry out",
+       "line": "Plants dry out",
+       "fields": {
+        "description": "Plants dry out",
+        "who_has_it": "The beds by the wall",
+        "significance": ""
+       },
+       "missing": [
+        "Description",
+        "Significance"
+       ]
+      }
+     ],
+     "ideals": [],
+     "milestones": "",
+     "metric": "",
+     "application_question": "",
+     "out_of_scope": "",
+     "knowledge": "knowledge.csv: k-water-1",
+     "known": [
+      "Clay holds water for a week."
+     ]
+    },
+    "intent": {
+     "id": "garden",
+     "name": "A garden",
+     "vision": "The garden feeds us.",
+     "problems": [
+      {
+       "id": "Little time",
+       "name": "Little time",
+       "line": "Little time",
+       "fields": {
+        "description": "Little time"
+       },
+       "missing": []
+      }
+     ],
+     "ideals": [
+      {
+       "id": "Easy care",
+       "name": "Easy care",
+       "line": "Easy care",
+       "fields": {
+        "principle": "Easy care"
+       },
+       "missing": []
+      }
+     ],
+     "solutions": [
+      {
+       "id": "share",
+       "name": "Share the harvest",
+       "line": "Give away what is left.",
+       "here": false
+      },
+      {
+       "id": "grow",
+       "name": "Grow food",
+       "line": "Eat what we grow.",
+       "here": true
+      }
+     ],
+     "opportunities": "",
+     "solution_coherence": "",
+     "covered": true
+    },
+    "milestones": [
+     {
+      "id": "grow",
+      "name": "Grow food",
+      "milestone": "First tomatoes",
+      "position": 1,
+      "total": 2,
+      "target": "2026-08-01"
+     },
+     {
+      "id": "water",
+      "name": "Water the garden",
+      "milestone": "No dry week",
+      "position": 2,
+      "total": 3,
+      "target": ""
+     }
+    ]
+   },
+   "page": "",
+   "find": [
+    "knowledge.csv",
+    "- Knowledge:",
+    "  - Clay holds water for a week."
+   ],
+   "times": 1
+  },
+  "expect": {
+   "eq": {
+    "sections": [
+     "To review",
+     "Containing solution",
+     "Top intent",
+     "Current milestone",
+     "Now",
+     "History"
+    ],
+    "found": [
+     "- Knowledge:",
+     "  - Clay holds water for a week."
+    ],
+    "questions": 0
+   }
+  }
+ },
+ {
+  "id": "SES-029",
+  "kind": "status",
+  "area": "status",
+  "description": "a long first sentence ends where a clause does",
+  "args": {
+   "facts": {
+    "solution": {
+     "id": "water",
+     "name": "Water the garden",
+     "approach": "Water by what the soil needs.",
+     "purpose": "Keep plants alive.",
+     "description": "One rule for all beds.",
+     "measures_of_success": "",
+     "problems": [
+      {
+       "id": "Plants dry out",
+       "name": "Plants dry out",
+       "line": "Plants dry out",
+       "fields": {
+        "description": "Plants dry out",
+        "who_has_it": "The beds by the wall",
+        "significance": ""
+       },
+       "missing": [
+        "Description",
+        "Significance"
+       ]
+      }
+     ],
+     "ideals": [],
+     "milestones": "",
+     "metric": "Water whenever the soil is dry two fingers deep under the leaves of each bed that we planted this spring or in the one before it, and note for each of them the day on which somebody did so and how much it took in all longer than anyone would like to read on a page",
+     "application_question": "",
+     "out_of_scope": "",
+     "knowledge": ""
+    },
+    "intent": {
+     "id": "garden",
+     "name": "A garden",
+     "vision": "The garden feeds us.",
+     "problems": [
+      {
+       "id": "Little time",
+       "name": "Little time",
+       "line": "Little time",
+       "fields": {
+        "description": "Little time"
+       },
+       "missing": []
+      }
+     ],
+     "ideals": [
+      {
+       "id": "Easy care",
+       "name": "Easy care",
+       "line": "Easy care",
+       "fields": {
+        "principle": "Easy care"
+       },
+       "missing": []
+      }
+     ],
+     "solutions": [
+      {
+       "id": "share",
+       "name": "Share the harvest",
+       "line": "Give away what is left.",
+       "here": false
+      },
+      {
+       "id": "grow",
+       "name": "Grow food",
+       "line": "Eat what we grow.",
+       "here": true
+      }
+     ],
+     "opportunities": "",
+     "solution_coherence": "",
+     "covered": true
+    },
+    "milestones": [
+     {
+      "id": "grow",
+      "name": "Grow food",
+      "milestone": "First tomatoes",
+      "position": 1,
+      "total": 2,
+      "target": "2026-08-01"
+     },
+     {
+      "id": "water",
+      "name": "Water the garden",
+      "milestone": "No dry week",
+      "position": 2,
+      "total": 3,
+      "target": ""
+     }
+    ]
+   },
+   "page": "",
+   "find": [
+    "Water whenever the soil is dry two fingers deep under the leaves of each bed that we planted this spring or in the one before it ...",
+    "longer than"
+   ],
+   "times": 1
+  },
+  "expect": {
+   "eq": {
+    "sections": [
+     "To review",
+     "Containing solution",
+     "Top intent",
+     "Current milestone",
+     "Now",
+     "History"
+    ],
+    "found": [
+     "Water whenever the soil is dry two fingers deep under the leaves of each bed that we planted this spring or in the one before it ..."
+    ],
+    "questions": 0
+   }
+  }
  }
 ]

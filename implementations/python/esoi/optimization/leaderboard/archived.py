@@ -5,7 +5,6 @@ component when every implementation specification naming that arm, among the sol
 (``component_archived``); rule S33 reports a solution whose ``selected`` is archived. Specifications are read again whenever a specification file changes."""
 from __future__ import annotations
 
-from pathlib import Path
 from typing import Dict, FrozenSet, Optional, Tuple
 
 from esoi.structure.intent_registry.specs import is_archived, is_baseline
@@ -70,14 +69,6 @@ def component_baseline(config, component: str, loaded=None) -> FrozenSet[str]:
     records = loaded or registry_module.load_shared(config)
     owners = owners_of(config, records, component)
     return from_rows_by([r for r in records.implementations if r.get("solution_id") in owners], is_baseline)
-
-
-def archived_arms(config, loaded=None) -> FrozenSet[str]:
-    """Every archived arm name of the project (an arm is archived when every specification naming it is): for the stale rerun plan and rule S33."""
-    if loaded is None:
-        from esoi.structure.intent_registry import registry as registry_module
-        loaded = registry_module.load(config)
-    return from_rows(loaded.implementations)
 
 
 def considered(config, solution_id: str, loaded=None) -> int:

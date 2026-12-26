@@ -2,7 +2,7 @@
 
 In plain words: say what you want and what gets in the way. Write down at least two ways to do it, try them on the same examples, and keep the one that does better. When a better way comes along, swap it in without redoing the rest. ESOI doesn't check whether what you write down is true: that stays with you.
 
-**Whom it has helped so far:** people with one choice of their own, played by AI. A journalist with five stories, a nurse in a new country and four others each got something to go on with from the paper pages ([an example like the nurse's](docs/how-to/apply-by-hand.md#an-example-from-a-life)). **Whom not:** all six left the program, five after a serious flaw, and AI agents wrote no better programs with it.
+**Whom it has helped so far:** people with one choice of their own, played by AI. A journalist with five stories, a nurse in a new country and four others each got something to go on with from the paper pages ([an example like the nurse's](docs/how-to/apply-by-hand.md#an-example-from-a-life)). **Whom not:** those who used the program. All six stopped, five after a serious flaw, and AI agents wrote no better programs with it. The paper pages don't need it.
 
 ESOI is a design framework for pragmatic understanding. It ensures every aspect of your ideas or code can measurably improve over time, while maintaining "evolvable structure."
 
@@ -10,20 +10,21 @@ The same specifications (problems, ideals, solutions, implementations, metrics) 
 
 **Start where you are:**
 
-- **With paper:** [Apply ESOI by hand](docs/how-to/apply-by-hand.md). Seven lines, about ten minutes, no code.
+- **With paper:** [Apply ESOI by hand](docs/how-to/apply-by-hand.md). Seven lines, about ten minutes, and [when to skip them](docs/how-to/apply-by-hand.md#when-to-skip-this).
 - **With too much to do:** [Choose what comes first](docs/how-to/choose-what-comes-first.md), in about fifteen minutes.
-- **With code or an AI agent:** [Quick Start](#quick-start). The `esoi` program compares ways in code. For anything else, an AI can keep your words, results and the day to look with it.
+- **With code or an AI agent:** [Quick Start](#quick-start). The `esoi` program compares ways in code. A plan without code needs only paper, an AI and a phone alarm.
+- **With an AI over days:** [Two pages, one for each of you](docs/how-to/see-where-a-session-stands.md).
 - **With questions:** [What ESOI is](docs/explanation/what-is-esoi.md).
 
 ![ESOI at a glance: an intent holds a problem, an ideal, a solution, its implementations and the metric that picks the best one](docs/assets/esoi-structure.svg)
 
 # Latest study
 
-**Do AI agents write better programs over several sessions with ESOI than with a good one-page instructions file?** No. On each of thirty contest problems, both sides wrote a program from the same task description. ESOI's programs did better on 38% of the test cases, where 50% is equal (24 December 2026). Click the chart for the report.
+**Do AI agents write better programs over several sessions with ESOI than with a good one-page instructions file?** No, and we take back the claim for such work. On each of thirty contest problems, both sides wrote a program from the same task description. ESOI's programs did better on 38% of the test cases, where 50% is equal (a tie counts half), and cost 20% more (24 December 2026). By the rule set beforehand that is harm (p = 0.046); with a timing fault corrected afterwards, harm isn't shown (p = 0.084). Click the chart for the report.
 
 [![Thirty problems, each a dot at the share of test cases ESOI's program won: a mean of 38 percent, with a 95 percent interval of 28 to 49](research/open-ended-progress/problems.svg)](research/open-ended-progress/report.md)
 
-**Does ESOI fail with people who try it for a task of their own?** It fails with whoever meets a serious flaw. In the program 2 of 3 did, and after changes 3 of 3 others, so it missed the first of four gates twice (25 December 2026). [The rule and the results](implementations/python/evaluation/components/would_they_use_it/how_to_run_a_round.md).
+**Does ESOI fail with people who try it for a task of their own?** It fails with whoever meets a serious flaw. 2 of 3 did, after changes 3 of 3 others, and after more changes 2 of 3 others, nearly always in the program and once on a page. So it missed the first of four gates three times (26 December 2026). [The rule and the results](implementations/python/evaluation/components/would_they_use_it/how_to_run_a_round.md).
 
 [Every study, with its question, result and limits](research/README.md)
 
@@ -149,7 +150,6 @@ its core; Google Sheets sync is an optional extra (`esoi[sheets]`).
 | [`implementations/python/`](implementations/python/) | The `esoi` package and command (`pip install esoi`): checks, measuring, a leaderboard, a review tracker |
 | [`examples/`](examples/) | Repositories that adopted ESOI, as short testimonials |
 | [`esoi/`](esoi/) | ESOI applied to this repository: its top intent and its specifications |
-| [Edit the specifications where you work](docs/explanation/edit-the-specs-where-you-work.md) | Where the specifications are, how to edit them on GitHub (`SPECS.md`, then `esoi specs apply`), and how to keep a copy in another system in step |
 | [Specifications beside the code](docs/reference/specs-beside-code.md) | The standard for keeping each solution's specifications in the folder that holds its code, with a generated README in each |
 
 ## Contributing and licence

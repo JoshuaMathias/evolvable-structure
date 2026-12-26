@@ -258,7 +258,7 @@ def test_every_prompt_to_paste_guards_other_people():
     found = [(page, said, quote) for page in pages() for said, quote in re.findall(r"^(Paste [^\n]*)\n\n((?:>[^\n]*\n)+)", read(page), re.M)]
     assert found
     for page, said, quote in found:
-        assert "names left out" in said, f"{page}: say to leave names out before the prompt"
+        assert "names left out" in said and "goes to the company that runs the AI" in said, f"{page}: say before the prompt to leave names out, and where it goes"
         assert "danger" in quote and "who has to decide" in quote, f"{page}: the prompt has to say what comes before the task"
 
 

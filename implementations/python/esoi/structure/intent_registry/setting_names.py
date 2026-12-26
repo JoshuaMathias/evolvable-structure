@@ -11,6 +11,7 @@ from typing import Any, Dict, List, Mapping, Sequence
 ANY = "any names"        # the project names what stands here
 NAMED = "*"              # each name the project gives has a table of its own, with these settings
 VALUE = None             # a value, whose kind the module that reads it knows
+GONE = {"best_guess_switch": "Write require_significance = true for false, and leave true out."}      # a name of earlier versions, and what stands for it now
 RULE_COUNT = 76          # the rules S1 to S76 are ESOI's own, and their settings are known; another name is a rule of the project's plugins
 
 FLOORS = dict.fromkeys(("precision", "coverage", "min_lift", "max_fan_out", "max_depth", "max_names_per_sentence"))
@@ -50,6 +51,8 @@ TABLES: Dict[str, Any] = {
 def nearest(name: str, known: Sequence[str]) -> str:
     """What to say after a name nobody knows: the nearest one there is, else all of them."""
     near = difflib.get_close_matches(name, known, 1, 0.5)
+    if name in GONE:
+        return GONE[name]
     return f"Did you mean {near[0]}?" if near else f"The names here are {', '.join(sorted(known))}."
 
 

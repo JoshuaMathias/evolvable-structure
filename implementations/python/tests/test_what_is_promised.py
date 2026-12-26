@@ -44,6 +44,7 @@ def example(tmp_path, monkeypatch, capsys):
 @pytest.mark.parametrize("text, said", [
     ("[switching]\nrequire_significanc = true", "[switching] has no setting require_significanc. Did you mean require_significance?"),
     ("[switching.greet]\nalpa = 0.1", "[switching.greet] has no setting alpa. Did you mean alpha?"),
+    ("[switching]\nbest_guess_switch = false", "[switching] has no setting best_guess_switch. Write require_significance = true for false"),
     ("[balance.greet]\nweigths = {accuracy = 1}", "Did you mean weights?"), ("[records]\ncomplet = true", "Did you mean complete?"),
     ("[rules.S74]\nstale_after = 3", "Did you mean stale_after_days?"), ("[rules.S99]\nenabled = true", "is no rule")])
 def test_a_mistyped_setting_is_an_error_that_names_the_nearest(tmp_path, text, said):

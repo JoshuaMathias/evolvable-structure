@@ -38,6 +38,18 @@ def test_the_pages_of_a_session(tmp_path, monkeypatch, capsys):
     assert main(["session", "status", "greet-a-person"]) == 0 and "## Current milestone" in capsys.readouterr().out
 
 
+def test_the_ai_page_shows_what_is_known_and_the_metric_in_its_own_words():
+    from pathlib import Path
+    from esoi.structure.intent_registry.config import load
+    from esoi.ui.share_a_session import session_page
+    data = session_page.facts(load(Path(__file__).resolve().parents[3]), "understand-next-focus")[0]
+    page = session_page.status_page(data)
+    assert "- Authoritative metric: How far the person whose intent it is agrees" in page and "Ensures a person can see how often" not in page
+    assert "knowledge.csv:" not in page and f"- Knowledge:\n  - {session_page.one_line(data['solution']['known'][0])}" in page
+    long = "One rule for all of the beds in the garden, whatever the weather brings next week or the week after that"
+    assert session_page.one_line(long, 80) == "One rule for all of the beds in the garden ..." and session_page.one_line(long.replace(",", ""), 30) == "One rule for all of the beds ..."
+
+
 def test_a_rating_kept_under_the_full_id_is_found_by_the_name_a_run_uses():
     from pathlib import Path
     from esoi.optimization.leaderboard import tier_one
