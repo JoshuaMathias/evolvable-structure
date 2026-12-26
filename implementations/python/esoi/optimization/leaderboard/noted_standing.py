@@ -510,7 +510,7 @@ class Comparison:
             tried = [t for t in votes if not t.each]
             example = (tried or votes)[-1]
             out.append(f"  Counted as: {example.said} is one try, not {figure(example.result.of)} separate answers" + (f"; {amount(len(votes) - len(tried), 'other')} as separate answers" if len(tried) < len(votes) else "")
-                       + ". If it was a vote or the like, repeat the same note with --each-separate added, which replaces it" if tried else f"  Counted as: {example.said} is {figure(example.result.of)} separate answers, as noted")
+                       + ". If it was a vote or the like, repeat the same note with --each-separate added, which replaces it" if tried else f"  Counted as: {example.said} is {figure(example.result.of)} separate answers, as noted" + (f", and {amount(len(votes) - 1, 'other result')} in the same way" if len(votes) > 1 else ""))
         return out
 
 

@@ -206,6 +206,10 @@ def test_marek_3_whoever_adds_a_way_reads_that_a_treatment_is_not_tried_against_
 
 
 ON_A_PAGE = {      # what somebody looked for on a page and didn't find: where it stands now
+    "nadira-a": ("how-to/apply-by-hand.md", ("### Ask those who have done it", "at least one who gave it up")),
+    "nadira-b": ("how-to/apply-by-hand.md", ("10 of 100 with one way, 25 of 100 with the other",)),
+    "nadira-c": ("how-to/apply-by-hand.md", ("guests book in one week and come in another", "Those who came can't tell you about those who stayed away")),
+    "nadira-d": ("how-to/apply-by-hand.md", ("Would your rule throw out a good way?", "check that it wouldn't throw out a good way")),
     "tomasz-a": ("how-to/apply-by-hand.md", ("count the classes and not the people", "A class that got it together counts as one")),
     "tomasz-b": ("how-to/apply-by-hand.md", ("[on different topics](#when-you-cant-measure-within-the-hour) where something is learned", "and swap at the next topic")),
     "tomasz-c": ("../README.md", ("we take back the claim for such work", "cost 20% more", "By the rule set beforehand that is harm (p = 0.046)")),
@@ -262,3 +266,9 @@ def test_tomasz_f_after_that_names_a_question_that_is_still_open(sell):
     sell('answer earn-per-hour "must not happen: a pupil is shamed" --apply')
     said = sell("next earn-per-hour")
     assert "After that: What must not happen" not in said and ("Before you try it: Who" not in said or "After that: How often" in said), said
+
+
+def test_nadira_f_every_count_is_said_to_be_read_the_same_way(sell):
+    sell("attest earn-per-hour 'Market stall' --result 3/12 --higher-is-better --each-separate")
+    said = sell("attest earn-per-hour 'Orders for parties' --result 5/40 --each-separate")
+    assert "5/40 is 40 separate answers, as noted, and 1 other result in the same way" in said, said
