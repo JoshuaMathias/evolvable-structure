@@ -130,12 +130,12 @@ def test_the_migration_reuses_a_solution_with_the_same_purpose(tmp_path):
     assert read(root / "esoi" / "metrics.csv")[0]["measuring_solution_ids"] == "already"
 
 
-def test_a_metric_states_its_switching_tier_as_the_default_and_the_configuration_overrides_it():
-    config = SimpleNamespace(switching={})
+def test_a_metric_states_its_switching_tier_as_the_default_and_the_configuration_overrides_it(tmp_path):
+    config = SimpleNamespace(switching={}, root=tmp_path, structure=tmp_path)
     assert switching_policy.sufficient_tier_for(config, "s", {"switching_tier": "Tier 3"}) == "3"
     assert switching_policy.sufficient_tier_for(config, "s", {"switching_tier": "final"}) == "final"
     assert switching_policy.sufficient_tier_for(config, "s", {}) == ""
-    stated = SimpleNamespace(switching={"s": {"sufficient_tier": "2"}})
+    stated = SimpleNamespace(switching={"s": {"sufficient_tier": "2"}}, root=tmp_path, structure=tmp_path)
     assert switching_policy.sufficient_tier_for(stated, "s", {"switching_tier": "Tier 3"}) == "2"
 
 
