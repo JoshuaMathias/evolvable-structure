@@ -4,6 +4,7 @@ What a project built on ESOI notices, and what it has to do. One entry says one 
 
 ## Unreleased
 
+- **A project that names no `package` is no longer told where its Python files go** (rule S3). `esoi init` in a folder with a few scripts at its top gave a structure check that failed at once.
 - **`[balance.COMPONENT.own]` holds the settings that only your own scorer reads**, such as the weights of its checks. ESOI never reads them. Since a setting that ESOI doesn't know is an error, move such settings there from `[balance.COMPONENT]`.
 - **When results noted by hand propose another way than the one in use, `esoi next` asks that first**, with the numbers of both and a command for each. It handed out the way in use as what to do now, while `esoi select --promote` proposed the other. `esoi next`, the pages, `esoi leaderboard` and `esoi select` now take it from one place. Whoever keeps the way in use knowing the results is not asked again, until they propose something else. A choice made before this version is asked about once. A way that crossed a line is never handed out, unless somebody decided to go on with it.
 - **How it went is asked as a number where the sign counts something or earlier results are numbers**, also for what an intent applies: `--went NUMBER` and no pass or fail to pick. Words such as "14 minutes late" are kept, and the number is asked. Before, every choice offered there could be refused, and `esoi next` kept coming back to it.

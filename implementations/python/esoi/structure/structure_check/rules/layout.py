@@ -121,7 +121,7 @@ def ownership_problems(ctx: Context) -> List[str]:
             bad.append(f"S1 {f}: belongs to no component (add it to {config.structure_dir}/components.csv: `esoi components set COMPONENT_ID path \"{f}\" --apply` adds a component for it)")
         elif len(owning) > 1:
             bad.append(f"S1 {f}: belongs to several components {owning}")
-    if not config.root_python_files:
+    if config.package and not config.root_python_files:      # where no package is named, the project says nothing about where its Python files go
         for f in ctx.files:
             if "/" not in f and f.endswith(".py") and f not in config.root_python_allow and not ctx.waived("S3", f):
                 bad.append(f"S3 {f}: .py file at the repo root (use tests/, scripts/ or the package)")
