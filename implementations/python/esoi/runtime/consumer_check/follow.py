@@ -32,6 +32,7 @@ from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interfac
 from esoi.optimization.when_metrics_are_run import interface as gating
 from esoi.optimization.leaderboard import arm_selection, case_identity, ranking, results_log, rival_decisions, stage_standings, switching_policy
 from esoi.optimization.leaderboard.interface import rival_pairs
+from esoi.optimization.leaderboard.provenance import UNCHECKED
 from esoi.runtime.implementation_selection import variants
 from esoi.runtime.implementation_selection.interface import lock as lock_module
 from esoi.structure.intent_registry import registry as registry_module
@@ -347,7 +348,7 @@ def render_finding(found: Finding, plan: bool, say: Callable[[str], None]) -> No
     say(f"{found.solution_id}: {headline} ({found.kind}: parent {found.parent_arm}, here {found.child_arm})")
     say(f"  {found.advice}")
     if found.numbers and found.verdict != "keep":
-        say(f"  Numbers: {found.numbers}")
+        say(f"  Numbers, over two repositories ({UNCHECKED}): {found.numbers}")
     if found.stale:
         say(f"  Stale (measured code changed or the row is not current): {found.stale}")
     for step in found.steps:

@@ -5,11 +5,11 @@ import datetime
 import json
 import math
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Callable, Dict, FrozenSet, List, Mapping, Optional, Sequence, Tuple
 
-from esoi.optimization.leaderboard import arm_kinds, case_identity, gate_cases, held_out_parts, lead_requirement, ranking, stats, rival_pairing
+from esoi.optimization.leaderboard import arm_kinds, case_identity, gate_cases, held_out_parts, lead_requirement, provenance, ranking, stats, rival_pairing
 from esoi.optimization.leaderboard.parent_confirmation.interface import Reading, peer_floor
 from esoi.optimization.leaderboard import results_log
 from esoi.optimization.leaderboard.results_log import Row
@@ -522,7 +522,11 @@ def decision_for(config, component: str, stages: List[Stage], history: Dict[str,
             keep_case_runs(config, component, parts[name], evidence.of_part(name).per_case)
     from esoi.optimization.leaderboard import structure_tie
     decision = decide(stages, standing, config.evaluation, incumbent, parts, others, sufficient_index, baseline, evidence)
-    return standing, structure_tie.settled(config, component, stages, standing, decision, incumbent)
+    decision = structure_tie.settled(config, component, stages, standing, decision, incumbent)
+    if new := [s.name for i, s in enumerate(stages) if (s.by in ("human", "both") or s.requirement.requires) and any(i in found.rows for found in standing.values())]:
+        said = f"what {' and '.join(new)} decides (a stage that a person judges, or that asks for other results) is {provenance.UNCHECKED}"
+        decision = replace(decision, notes=decision.notes + [said]) if not decision.why else replace(decision, why=f"{decision.why}; {said}")
+    return standing, decision
 
 
 def decide(stages: List[Stage], standing: Dict[str, Standing], eval_dir: Optional[Path] = None, incumbent: str = "",

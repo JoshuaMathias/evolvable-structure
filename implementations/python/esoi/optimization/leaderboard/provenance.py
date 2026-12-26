@@ -26,6 +26,7 @@ from typing import Dict, Iterable, Tuple
 
 from esoi.structure.intent_registry import project_code
 
+UNCHECKED = "not yet checked independently"      # said beside each number whose working nobody outside its making has recalculated; the list is in docs/explanation/what-is-esoi.md
 JUDGES = ("ai", "human")
 ROLES = ("owner", "rater")
 LEGACY = {"owner": ("human", "owner")}   # judge=owner, from before role existed

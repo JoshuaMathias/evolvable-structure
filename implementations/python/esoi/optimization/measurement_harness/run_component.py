@@ -163,7 +163,7 @@ def say_totals(run: Run, summary: Dict[str, Any], totals: Totals, parts: list, r
     if parts:   # the composed headline weights each part by its share, so its counts are not the raw ones that dev and held-out add up
         raw = foundation_parts.sum_ratio([summary["dev"], summary["heldout"]])
         say(f"Note: {passed}/{total} is the share-weighted equivalent (accuracy times cases); the raw counts are {raw} cases passed, "
-            f"dev {summary['dev']} and held-out {summary['heldout']}")
+            f"dev {summary['dev']} and held-out {summary['heldout']}. A score over several repositories is {foundation_parts.UNCHECKED}")
     if not summary["model_calls"] and cost not in ("", 0, 0.0):
         say(f"Note: no model was called, so the ${figure(cost)} is not money spent: it is the charge the arm's meter priced from the configuration "
             f"(store size, selected context size, source reads), which the balanced score weighs as cost")
