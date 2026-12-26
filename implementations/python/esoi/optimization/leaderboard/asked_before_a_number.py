@@ -41,14 +41,20 @@ class Open:
     question: str
     command: str
     label: str
+    claim: str = ""      # the words an answer to it is kept under; blank where the command notes a result
 
     @property
     def text(self) -> str:
         return f"{self.question} `{self.command}`"
 
 
-def answer_command(solution_id: str, words: str) -> str:
-    return f'esoi knowledge add --solution {solution_id} --claim "{words}: YOUR ANSWER" --source "person: in their own words" --apply'
+BEGINS = {"who": "who decides", "never": "must not happen", "often": "how often", "alike": "same conditions", "harm": "it happened with", "separate": "separate events with"}      # how an answer says which question it is for
+
+
+def answer_command(solution_id: str, key: str = "", way: str = "") -> str:
+    """The command that answers one question about a solution, or with no ``key`` the one that is open."""
+    about_what = f"{BEGINS[key]}{f' {way}' if way else ''}: " if key else ""
+    return f'esoi answer {solution_id} "{about_what}YOUR ANSWER" --apply'
 
 
 def covers(answer: Tuple[str, str, str], position: int, date: str) -> bool:
@@ -60,6 +66,11 @@ def covers(answer: Tuple[str, str, str], position: int, date: str) -> bool:
 
 def about(lead: str, impl: str) -> bool:
     return re.search(rf"\bof {re.escape(impl)}(?![\w-])", lead) is not None
+
+
+def one_event(answer: str) -> bool:
+    """Whether an answer says, or leaves open, that several notes are of one event."""
+    return bool(NO.match(answer) or UNSURE.search(answer) or SAME_EVENT.search(answer))
 
 
 def same_notes(found: List[Try]) -> List[Tuple[int, Try]]:
@@ -84,7 +95,7 @@ def harm(config: Any, solution_id: str, held: Held, never: str) -> Optional[Open
         if silent:
             told = next((a[1] for a in reversed(mine) if not is_no(a[1])), "")
             question = f"Did this happen with {impl}: {never}? {amount(len(silent), 'result')} of it {'does' if len(silent) == 1 else 'do'}n't say. " + (f"You said: “{told}”. Say with which result: repeat that note with --crossed or --happened. Then, for the others, no. " if told else "")
-            return Open(question + "Answer no, or what happened.", answer_command(solution_id, f"Whether it happened with the first {len(found)} results of {impl}"), "Must not happen")
+            return Open(question + "Answer no, or what happened.", answer_command(solution_id, "harm", impl), "Must not happen", f"Whether it happened with the first {len(found)} results of {impl}")
     return None
 
 
@@ -100,8 +111,8 @@ def separate(config: Any, solution_id: str, held: Held) -> Tuple[Optional[Open],
                 many = 1 + sum(1 for _, other in same_notes(found) if (other.date, other.said, other.reason, other.condition) == (one.date, one.said, one.reason, one.condition))
                 words = f" “{one.reason}”" if one.reason else ""
                 return Open(f"{many} notes of {impl} say the same: {one.said}{words} on {one.date}. Was each a separate event, such as another day, person or batch? Answer yes, or no if it is one event noted {many} times.",
-                            answer_command(solution_id, f"Whether each of the first {len(found)} results of {impl} was a separate event"), "Separate events"), held
-            repeats[n] = bool(NO.match(answer) or UNSURE.search(answer) or SAME_EVENT.search(answer))
+                            answer_command(solution_id, "separate", impl), "Separate events", f"Whether each of the first {len(found)} results of {impl} was a separate event"), held
+            repeats[n] = one_event(answer)
         kept[impl] = [one for n, one in enumerate(found) if not repeats.get(n)]
     return None, kept
 
@@ -112,7 +123,7 @@ def alike(config: Any, solution_id: str, held: Held) -> Tuple[Optional[Open], st
         return None, ""
     said = said_about(config, solution_id, "alike")
     if not said:
-        return Open(f"Were {' and '.join(held)} tried under the same conditions: the same kind of people, places and days? Answer yes, or what differed.", answer_command(solution_id, "Whether the ways were tried under the same conditions"), "Same conditions"), ""
+        return Open(f"Were {' and '.join(held)} tried under the same conditions: the same kind of people, places and days? Answer yes, or what differed.", answer_command(solution_id, "alike"), "Same conditions", "Whether the ways were tried under the same conditions"), ""
     answer = said[-1][1]
     if is_yes(answer):
         return None, ""

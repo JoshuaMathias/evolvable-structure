@@ -110,7 +110,7 @@ def entry_step(act: Dict[str, Any]) -> Step:
     return Step(act.get("question") or "What do you want to work on?", f'esoi next --prompt "{ANSWER}"', "a name for it", asks=(Ask(ANSWER, act.get("question") or "What do you want to work on?", label="On your mind"),))
 
 
-WENT = re.compile(r"(?:it )?(?:(worked|works|went well|pass(?:ed)?|yes)|(?:didn['’]?t|did not) (?:work|go well)|fail(?:ed)?|no)\b[\s,.:;]*(.*)", re.IGNORECASE)
+WENT = re.compile(r"(?:it )?(?:(worked|works|went well|pass(?:ed)?|yes)|(?:didn['’]?t|did not) (?:work|go well)|fail(?:ed)?|no(?=\s*(?:$|[,.:;])))\b[\s,.:;]*(.*)", re.IGNORECASE)      # "no problem, it went well" says nothing before its comma
 HAPPENED = "WHAT HAPPENED"
 BETTER = {"more": "--higher-is-better", "less": "--lower-is-better"}
 
@@ -118,7 +118,7 @@ BETTER = {"more": "--higher-is-better", "less": "--lower-is-better"}
 def how_it_went(text: str) -> Dict[str, str]:
     """The result and the words of an answer such as "it worked, I slept at once"; nothing when it doesn't say whether it worked."""
     m = WENT.match(text)
-    return {"pass": "pass" if m[1] else "fail", HAPPENED: m[2] or text} if m else {}
+    return {"pass": "pass" if m[1] else "fail", HAPPENED: m[2] or text, "": ("It worked" if m[1] else "It didn't work") + (f": {m[2]}" if m[2] else "")} if m else {}
 
 
 def outcome_of(act: Mapping[str, Any]) -> Tuple[Ask, ...]:

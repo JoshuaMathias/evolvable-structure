@@ -64,9 +64,10 @@ def known(project, sid="find-buyers", answer="yes"):
     config = config_module.load(project.root)
     for _ in range(9):
         asks = noted_standing.comparison(config, sid).verdict.asks
-        if asks is None or "knowledge add" not in asks.command:
+        if asks is None or not asks.claim:
             break
-        assert project(*shlex.split(asks.command.replace("YOUR ANSWER", answer))[1:])[0] == 0
+        code, said = project(*shlex.split(asks.command.replace("YOUR ANSWER", answer))[1:])
+        assert code == 0, (asks, said)
     return project
 
 
@@ -567,7 +568,7 @@ def test_next_never_presents_the_way_typed_first_as_advice(bread):
 
 def test_the_day_to_look_follows_how_often_it_can_be_tried(bread):
     import datetime
-    from esoi.optimization.keep_metric_record.specify_acts import rhythm
+    from esoi.optimization.leaderboard.how_often import rhythm
     for said, expected in (("every day", ("every", 1)), ("twice a week", ("every", 3.5)), ("every 3 days", ("every", 3)), ("once every two weeks", ("every", 14)), ("Monthly", ("every", 30)), ("once a year", ("every", 365)),
                            ("only once", ("once", 0)), ("2027-03-01", ("date", datetime.date(2027, 3, 1).toordinal())), ("when it rains", ("", 0))):
         assert rhythm(said) == expected, said
@@ -578,7 +579,7 @@ def test_the_day_to_look_follows_how_often_it_can_be_tried(bread):
     said = bread("next")[1]
     assert "after one try of each" in said and str((datetime.date.today() + datetime.timedelta(days=8 * 365)).year) in said
     answer(bread, "often", "2999-01-01")
-    assert "Look again on 2999-01-01, the day you chose" in bread("next")[1]
+    assert "Look on 2999-01-01, the day you chose" in bread("next")[1]
     answer(bread, "often", "when it rains")
     assert "Look again when you said (when it rains)" in bread("next")[1]
     answer(bread, "often", "only once")

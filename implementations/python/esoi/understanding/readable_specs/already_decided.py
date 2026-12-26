@@ -1,9 +1,9 @@
 """What is decided already: which way or answer, why, and what was ruled out with its reason, read from the specifications as they are now.
 
 ``esoi find``, the top of every generated ``esoi/README.md`` and the page of the specifications all say it from here, so a new session or a new colleague meets the decision wherever they
-look first. It is read from fields that exist: a person's choice (``esoi override``, or an answer they are sure of), a retired implementation with its reason (``archived``), a way that crossed a
-line, and what a person said must not happen. A choice that was lifted or replaced isn't in it. A way that results chose is no decision to respect: better results replace it, so it is named only
-beside something that was ruled out."""
+look first. It is read from fields that exist: a person's choice (``esoi override``, or an answer they are sure of), a retired implementation with its reason (``archived``), and what a person
+said must not happen. A way that crossed a line is no decision yet: it is stopped, and stands apart, until somebody decides. A choice that was lifted or replaced isn't in it. A way that results
+chose is no decision to respect: better results replace it, so it is named only beside something that was ruled out."""
 from __future__ import annotations
 
 import re
@@ -14,6 +14,7 @@ from typing import Any, Dict, Iterable, List, Mapping, Tuple
 from esoi.structure.intent_registry.specs import is_archived
 
 NEVER = "Must not happen: "
+STOPPED = "Stopped until somebody decides: "
 SURE = "decided"          # the certainty of an answer that is settled
 MARK = re.compile(r"^(?:\d{4}-\d{2}-\d{2}:\s*)?(?:retired;\s*|merged into (?P<into>\S+);\s*)?")   # what `esoi retire` writes before the reason
 UNSAID = "no reason was written"
@@ -32,9 +33,14 @@ class Decision:
     in_use: str = ""           # the way in use, where no person's choice holds
     how: str = ""              # how it came to be in use, as far as that is known
     ruled_out: List[Tuple[str, str]] = field(default_factory=list)   # (what, why)
+    stopped: List[Tuple[str, str]] = field(default_factory=list)     # (a way that crossed a line, what happened): nobody has decided about it yet
     never: List[str] = field(default_factory=list)
 
     def __bool__(self) -> bool:
+        return bool(self.is_settled or self.stopped)
+
+    @property
+    def is_settled(self) -> bool:
         return bool(self.what or self.ruled_out or self.never)
 
     @property
@@ -46,7 +52,15 @@ class Decision:
         return f"Decided: {because(self.what, self.why)}" + (f" ({who})" if who else "")
 
     def lines(self) -> List[str]:
-        """What is decided and what is in use, then each thing ruled out, then what must not happen."""
+        """What is decided and what is in use, then each thing ruled out or stopped, then what must not happen."""
+        settled = self.settled_lines()
+        at = len(settled) - len(self.never)
+        return settled[:at] + self.stopped_lines() + settled[at:]
+
+    def stopped_lines(self) -> List[str]:
+        return [f"{STOPPED}{because(what, why)}" for what, why in self.stopped]
+
+    def settled_lines(self) -> List[str]:
         return ([self.chosen] if self.what else []) + ([f"In use: {self.in_use}{self.how}"] if self.in_use else []) + [f"Ruled out: {because(what, why or UNSAID)}" for what, why in self.ruled_out] + [NEVER + said for said in self.never]
 
 
@@ -79,7 +93,7 @@ def of_solution(config: Any, loaded: Any, row: Mapping[str, str], held: Mapping[
     if noted_by_hand.joined(config, sid):
         found = noted_standing.comparison(config, sid, loaded)
         gone = {what for what, _ in out.ruled_out}
-        out.ruled_out += [(title.get(way, way), "; ".join(noted_standing.harm_in_words(t) for t in tries)) for way, tries in (found.crossed.items() if found else ())
+        out.stopped = [(title.get(way, way), "; ".join(noted_standing.harm_in_words(t) for t in tries)) for way, tries in (found.crossed.items() if found else ())
                           if title.get(way, way) not in gone and not (out.what and same(way, selected))]
     return out
 
@@ -140,9 +154,10 @@ def settled_for(words: str, found: List[str], every: Mapping[str, Decision], con
     from esoi.structure.library_adoption.applied import parse_origin
     from esoi.understanding.solution_consideration import knowledge
     uses = {r.get("applied_id", ""): o.solution_id for r in loaded.applied if (o := parse_origin(r.get("origin", ""))) is not None and o.kind == "intent"}
-    of = {ident: uses.get(ident, ident) if ident not in every else ident for ident in found}
+    of = {ident: uses.get(ident, ident.partition(":")[0] if ident.partition(":")[0] in every else ident) if ident not in every else ident for ident in found}      # a way stands for its solution too
     first = {sid: ident for ident, sid in reversed(list(of.items())) if sid in every}
     ruled_out = [f"Ruled out: {because(what, why or UNSAID)}" for sid in first for what, why in every[sid].ruled_out if names(words, what)]
+    ruled_out += [line for sid in first for (what, _), line in zip(every[sid].stopped, every[sid].stopped_lines()) if names(words, what)]
     ruled_out += [NEVER + said for sid in first for said in every[sid].never if names(words, said, wholly=True)]
     noted = [NEVER + said for sid in first for said in every[sid].never if NEVER + said not in ruled_out and names(words, said)]
     noted += [i["claim"] for i in knowledge.all_items(config, loaded) if i["status"] == "active" and i["kind"] not in knowledge.EVENT_KINDS and not i["claim"].startswith(NEVER)
@@ -151,13 +166,16 @@ def settled_for(words: str, found: List[str], every: Mapping[str, Decision], con
 
 
 def section(found: Iterable[Decision], limit: int, link: Any, more: str = "") -> List[str]:
-    """``## Already decided``: one entry for each decision, its name linked by ``link(decision)``; empty when nothing is decided."""
-    every = sorted(found, key=lambda one: not one.what)     # what a person chose stands first
+    """``## Already decided``: one entry for each decision, its name linked by ``link(decision)``, and before it what is stopped and waits for a decision; empty when there is neither."""
+    found = list(found)
+    waits = [f"- **{link(one)}:** {flat(because(what, why))}" + (f". It is in use{one.how}" if what == one.in_use else "") for one in found for what, why in one.stopped]
+    out = ["## Stopped until somebody decides", "", "With these ways something happened that must not. Don't go on with them before whoever answers for it has decided: `esoi next` shows the choices.", "", *waits, ""] if waits else []
+    every = sorted((one for one in found if one.is_settled), key=lambda one: not one.what)     # what a person chose stands first
     if not every:
-        return []
-    out = ["## Already decided", "", "These hold until whoever decided changes them (`esoi override`). Don't start on what was ruled out: ask them first.", ""]
+        return out
+    out += ["## Already decided", "", "These hold until whoever decided changes them (`esoi override`). Don't start on what was ruled out: ask them first.", ""]
     for one in every[:limit]:
-        said = one.lines()
+        said = one.settled_lines()
         out.append(f"- **{link(one)}:** {flat(said[0].removeprefix('Decided: '))}")
         out += [f"  - {flat(line)}" for line in said[1:]]
     if len(every) > limit:

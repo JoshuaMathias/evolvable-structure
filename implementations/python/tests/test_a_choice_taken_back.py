@@ -31,4 +31,4 @@ def test_the_page_never_says_that_results_chose_what_a_person_did_and_the_crosse
     assert "chosen by its results" not in plan.page.read_text() and "a choice that was taken back" in plan.page.read_text()
     for command in ("next", "check"):
         said = plan(command, code=0) if command == "next" else plan("check")
-        assert "I lost sleep" in said and "Stop it or keep it?" in said, said
+        assert "I lost sleep" in said and "Stop it, keep it or change it?" in said, said

@@ -157,10 +157,19 @@ def run_cli(config: Config, name: str, vision: str, owner: str, under: Optional[
         return 0
     if apply and implements:
         register_implementation(config, implements, iid)
+    first = str(folder.resolve()) == str(Path(config.structure).resolve())
+    from esoi.structure.library_adoption import written_for_a_person
+    if apply and first and written_for_a_person.reads(config):
+        from esoi.structure.structure_check.interface import write_docs
+        write_docs(config, say=lambda text: None)
+        say(f"Wrote what it is for: {vision.strip() or name}")
+        say("Next, one question at a time, beginning with what gets in the way:")
+        say("  esoi next")
+        return 0
     say(f"{'Wrote' if apply else 'Would write (add --apply to write)'} the intent {iid} in {folder} ({note}):")
     for line in written:
         say(f"  {line}")
-    if apply and str(folder.resolve()) == str(Path(config.structure).resolve()):   # the project's first intent: its pages are written with it, so a new project starts in step
+    if apply and first:   # the project's first intent: its pages are written with it, so a new project starts in step
         from esoi.structure.structure_check.interface import write_docs
         write_docs(config, say=lambda text: None)
         say("  And the pages that show them (README.md, SPECS.md)")

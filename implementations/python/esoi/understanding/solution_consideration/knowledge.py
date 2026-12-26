@@ -91,7 +91,11 @@ def replaced(held: Sequence[Mapping[str, str]]) -> Dict[str, str]:
 
 def close_replaced(config) -> None:
     """Write in ``knowledge.csv`` which records of a choice hold no longer, and what replaced each, so that the file itself reads right."""
-    later = replaced(rows(config))
+    supersede(config, replaced(rows(config)))
+
+
+def supersede(config, later: Mapping[str, str]) -> None:
+    """Mark items as replaced: ``later`` says for each id the id of what replaced it."""
     for folder in {r["folder"] for r in rows(config) if r.get("knowledge_id") in later} if later else ():
         held = [investigations.renamed(r) for r in read_csv(Path(folder) / FILE)]
         write_csv(Path(folder) / FILE, COLUMNS, [{**r, "status": "superseded", "status_by": later[r["knowledge_id"]]} if r.get("knowledge_id") in later else r for r in held])
@@ -287,7 +291,7 @@ def add_all(config, new: Sequence[Mapping[str, Any]]) -> List[Tuple[str, bool]]:
                 seen[folder].setdefault(key_of(row.get("claim"), ids(row.get("solution_ids", "")), row.get("perspective")), []).append(row)
         key, context, given = key_of(item["claim"], solutions, item.get("perspective")), one_line(item.get("context")), item.get("knowledge_id")
         same = next((r for r in files[folder] if r.get("knowledge_id") == given), None) if given else None
-        same = same or next((r for r in seen[folder].get(key, []) if not context or not one_line(r.get("context")) or one_line(r.get("context")) == context), None)
+        same = same or next((r for r in seen[folder].get(key, []) if (r.get("status") or "active").strip().lower() == "active" and (not context or not one_line(r.get("context")) or one_line(r.get("context")) == context)), None)      # what was replaced once can be said again
         if same is not None:
             out.append((same.get("knowledge_id", ""), False))
             continue

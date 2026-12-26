@@ -140,7 +140,7 @@ def section(registry: Registry, view: View, solution: Dict[str, str], unmeasured
 
 def noted_table(registry: Registry, sid: str, picked: str, found: noted_standing.Comparison, people: bool = False) -> List[str]:
     """The alternatives with the results people noted by hand and what was said about each, a crossed line named first, and how sure the comparison is."""
-    lines = [f"**{impl_name(registry, sid, impl)} crossed a line:** {one_line('; '.join(t.crossed for t in held))}.  " for impl, held in sorted(found.crossed.items())]
+    lines = [f"**{impl_name(registry, sid, impl)} crossed a line and is stopped until somebody decides:** {one_line('; '.join(t.crossed for t in held))}.  " for impl, held in sorted(found.crossed.items())]
     lines += [""] if lines else []
     names = [(r.get("implementation_id") or "").partition(":")[2] for r in registry.implementations if r.get("solution_id") == sid]
     for one in found.standings:

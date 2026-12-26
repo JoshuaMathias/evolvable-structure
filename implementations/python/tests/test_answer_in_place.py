@@ -69,7 +69,9 @@ def test_a_person_alone_gathers_chooses_and_does_in_eight_questions(project):
     assert all(f"✓ You could do        {one}\n" in said for one in OPTIONS) and "✓ To do               Walk after dinner\n✓ Because             I can start tonight\n" in said
     done = said[said.index("To do now"):]
     assert re.search(r"What to do +Walk after dinner", done) and re.search(r"Must not happen +Nobody is woken", done) and re.search(r"It works when +Nights I fall asleep", done) and "Solution it applies" not in done
-    assert "YOUR ANSWER" not in said and "--apply" not in said and said.endswith("  esoi next\n")      # a question that is answered here needs no command
+    assert "Understood: a way that causes this is stopped until somebody decides, whatever its number." in " ".join(said.split())
+    typed_later = [line for line in said.splitlines() if "--apply" in line]      # a question that is answered here needs no command, but what was worked out from one can be said otherwise
+    assert "YOUR ANSWER" not in said and all(re.match(r'    esoi answer \S+ "(must not happen|how often): …" --apply', line) for line in typed_later) and said.endswith("  esoi next\n")
     held = "".join(p.read_text(encoding="utf-8") for p in (project / "esoi").glob("*.csv"))
     assert all(answer in held for answer in (*ANSWERS[1:4], ANSWERS[5], "I can start tonight", *ANSWERS[9:]))
 
@@ -83,7 +85,7 @@ def test_who_comes_back_is_asked_how_it_went_and_the_others_come_back_after_a_wr
     at_a_terminal(project, "next", typed=ANSWERS)
     code, shown = at_a_terminal(project, "next", typed=("so so", "it didn't work, it rained", "wrong: it always rains here", "3, since I asked already"))
     said = words(shown)
-    assert code == 0 and said.count(answer_in_place.NOT_UNDERSTOOD) == 1 and "✓ How it went         it didn't work, it rained\n" in said
+    assert code == 0 and said.count(answer_in_place.NOT_UNDERSTOOD) == 1 and "✓ How it went         It didn't work: it rained\n" in said
     assert "Chosen before:" in said and "What will" not in said and "✓ To do               " in said
     assert any("it rained" in p.read_text(encoding="utf-8") for p in project.rglob("*.csv"))
 
@@ -150,7 +152,9 @@ def test_what_was_settled_is_said_by_its_name():
 
 
 def test_an_outcome_is_read_only_where_it_says_whether_it_worked():
-    assert next_step.how_it_went("It didn’t work, it rained") == {"pass": "fail", "WHAT HAPPENED": "it rained"} and next_step.how_it_went("worked") == {"pass": "pass", "WHAT HAPPENED": "worked"}
+    assert next_step.how_it_went("It didn’t work, it rained") == {"pass": "fail", "WHAT HAPPENED": "it rained", "": "It didn't work: it rained"}
+    assert next_step.how_it_went("worked") == {"pass": "pass", "WHAT HAPPENED": "worked", "": "It worked"} and next_step.how_it_went("no, it rained")["pass"] == "fail"
+    assert next_step.how_it_went("No problem, it went great") == {}      # its "no" is about something else
     assert next_step.how_it_went("nobody came") == {} == next_step.how_it_went("a bit")
     step = next_step.Step("", 'esoi answer --went compass:a=pass --said "WHAT HAPPENED" --apply')
     assert step.filled({"pass": "fail", "WHAT HAPPENED": 'he said "pass"; rm x'}) == ["esoi", "answer", "--went", "compass:a=fail", "--said", 'he said "pass"; rm x', "--apply"]

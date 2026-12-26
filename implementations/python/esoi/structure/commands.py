@@ -645,11 +645,25 @@ def run_apply(config, args: argparse.Namespace) -> int:
 
 
 def run_answer(config, args: argparse.Namespace) -> int:
+    from esoi.structure.intent_registry import registry
     from esoi.structure.library_adoption import answers_in_project
+    options = {k: v for k, v in vars(args).items() if v and k in ("given", "said", "keep", "cut", "answer", "certainty", "option", "choose", "options", "does_it", "went", "learned", "new", "json")}
+    if args.words or not options and any(r.get("solution_id") == args.intent for r in registry.load(config).every_solution()):      # one question about a solution, answered in their words
+        from esoi.optimization.keep_metric_record import understood
+        return understood.run_cli(config, args.intent, args.words, args.apply, fail=lambda text: print(text, file=sys.stderr))
     return answers_in_project.run_cli(config, args)
 
 
+def metric_said_back(solution_id: str, words: str) -> list:
+    """Which way counts as better, where it was read from the words of a metric, and how to say it otherwise."""
+    from esoi.optimization.keep_metric_record.understood import UNDERSTOOD
+    from esoi.optimization.leaderboard.noted_by_hand import direction_in_words
+    direction = direction_in_words(words)[0]
+    return [f"{UNDERSTOOD}{'less' if direction == 'lower' else 'more'} of it is better. If not, say it otherwise:", f'  esoi specs set metric-{solution_id} purpose "YOUR ANSWER" --by person'] if direction else []
+
+
 def run_new(config, args: argparse.Namespace) -> int:
+    from esoi.structure.library_adoption import written_for_a_person
     if args.what != "metric" and (args.lower_is_better or args.higher_is_better):
         print(failure("--lower-is-better and --higher-is-better go with `esoi new metric`"), file=sys.stderr)
         return 2
@@ -697,8 +711,14 @@ def run_new(config, args: argparse.Namespace) -> int:
         if error:
             print(failure(f"{error}"), file=sys.stderr)
             return 2
-        for line in lines:
+        if args.apply and written_for_a_person.reads(config):
+            lines = written_for_a_person.wrote(config, "how you will tell", args.name, args.id)
+            print(lines.pop(0))
+        said_back = metric_said_back(args.id, args.name)
+        for line in [*said_back, *lines]:
             print(line)
+        if args.apply and written_for_a_person.reads(config):
+            return 0
         ways = [i["implementation_id"].partition(":")[2] for i in registry_module.load(config).implementations if i.get("solution_id") == args.id and not (i.get("archived") or "").strip()]
         if not specs_edit.is_coded(config, args.id) and len(ways) > 1:
             print(f"Next: try the {len(ways)} ways ({', '.join(ways)}) and note how each goes, `esoi attest {args.id} NAME --result pass`" + ("" if args.apply else "; add --apply to write"))
@@ -713,7 +733,8 @@ def run_new(config, args: argparse.Namespace) -> int:
     if args.what == "implementation":
         from esoi.structure.intent_registry.specify_from_code import newsolution
         try:
-            return print_lines(newsolution.create_implementation(config, args.id, args.name, args.apply), None)
+            lines = newsolution.create_implementation(config, args.id, args.name, args.apply)
+            return print_lines(written_for_a_person.wrote(config, "a way to do it", args.name, args.id) if args.apply and written_for_a_person.reads(config) else lines, None)
         except ValueError as exc:
             print(failure(f"{exc}"), file=sys.stderr)
             return 2
@@ -729,6 +750,8 @@ def run_new(config, args: argparse.Namespace) -> int:
             print(failure(f"Not code? Say in words what it is for, and nothing else is needed: `esoi new solution {args.id} \"WHAT IT IS FOR\" --apply`"), file=sys.stderr)
             print(failure(f"A solution's code lives in a package: add one with `echo 'package = \"{name}\"' >> esoi.toml` and `mkdir {name}`, then run `esoi new solution {args.id}` again"), file=sys.stderr)
         return 2
+    if args.apply and args.name and written_for_a_person.reads(config):
+        return print_lines([*written_for_a_person.wrote(config, "what to get done", args.name, args.id)[:1], f"In commands it is called {args.id}", *written_for_a_person.what_next(config, args.id)], None)
     for rel in written:
         print(f"{'Wrote' if args.apply else 'Would write'} {rel}")
     if not args.apply:
@@ -881,7 +904,8 @@ apply | | Apply solutions that exist to an intent: name one to see its applicati
     --json | action=store_true | As data
     --apply | action=store_true | Write it (a dry run without it)
 answer | | Everything open for an intent, and many answers taken back at once from what somebody said: stated ones are used, implied and suggested ones are shown to the owner as drafts (a dry run without --apply)
-    intent | nargs=? default= | The intent (left out: the only one, or a new one when something was said and nothing exists yet)
+    intent | nargs=? default= | The intent (left out: the only one, or a new one when something was said and nothing exists yet), or the solution whose open question WORDS answer
+    words | nargs=? default= | With a solution: the answer to what `esoi next` asks about it, or to an earlier question the words begin with, such as "how often: every week"; it is said back as it was understood
     --from | dest=given default= metavar=FILE | The reply taken apart: said, keep, cut and answers, as `esoi answer` shows the form (- reads standard input)
     --said | default= | The words as they were said
     --keep | default= | What the owner wants of the drafts: all, or ids joined by commas

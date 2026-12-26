@@ -33,7 +33,8 @@ from typing import Callable, Dict, List, Optional
 
 from esoi.terminal_text import failure
 from esoi.structure.intent_registry import artifacts
-from esoi.optimization.leaderboard import arm_selection, case_identity, gate_cases, noted_by_hand, noted_standing, ranking, results_log, rival_decisions, structure_tie, switching_policy, cascade_stages
+from esoi.structure.library_adoption import screen
+from esoi.optimization.leaderboard import arm_selection, case_identity, gate_cases, noted_by_hand, noted_for_a_person, noted_standing, ranking, results_log, rival_decisions, structure_tie, switching_policy, cascade_stages
 from esoi.optimization.leaderboard import tiers
 from esoi.optimization.leaderboard.scorer_history import with_scorers
 from esoi.optimization.promote_the_winner import changed_cases
@@ -74,6 +75,7 @@ class Proposal:
     name: str = ""                   # the winning implementation's name in the specifications
     decide: str = ""                 # the command by which a person decides, when only a person may: ``--apply`` then writes nothing
     showed: str = ""   # what each alternative showed, when results noted by hand can propose none
+    by_sign: str = ""  # for something done one time, the alternative that the person's own sign points to
     offer: str = ""   # how a rating of structure could settle a near tie
     shown: List[str] = field(default_factory=list)   # the results noted by hand that it rests on, as lines to print
 
@@ -461,7 +463,8 @@ def noted_choice(subject: Subject, found: noted_standing.Comparison) -> Proposal
         return proposal
     if found.proposed:
         proposal.name = chosen_name(subject, found.proposed)
-    proposal.status, proposal.decide = "propose", override_command(sid, proposal.name or "NAME")
+    proposal.by_sign = found.ahead if found.verdict.once else ""
+    proposal.status, proposal.decide = "propose", override_command(sid, proposal.name or proposal.by_sign or "NAME")
     proposal.reason = reasons or (BY_HAND if found.proposed else found.verdict.text)
     return proposal
 
@@ -658,6 +661,13 @@ def run_cli(config: Config, solution_id: str = "", dry_run: bool = False, apply_
         say(failure(f"{solution_id!r} is not a solution here; the solutions are: {', '.join(r['solution_id'] for r in registry.every_solution()[:12]) or 'none yet'}"))
         return 2
     proposals = [p for p in propose(config, registry, explain=True) if not solution_id or p.solution_id == solution_id]
+    if solution_id and screen.styled() and len(proposals) == 1 and proposals[0].shown:      # results noted by hand never select, so all there is to print is what a person decides by
+        p, found = proposals[0], noted_standing.comparison(config, solution_id, registry)
+        title = noted_for_a_person.titles(registry, solution_id)
+        holds = noted_for_a_person.with_names(p.reason, title).rstrip(".") + ". To choose another:" if p.status == "held" or p.current else ""
+        for line in noted_for_a_person.to_decide(found, title, p.decide or override_command(solution_id, "NAME"), holds):
+            say(line)
+        return 0
     if not proposals:
         say(nothing_to_promote(config, registry, solution_id))
         return 0
@@ -677,7 +687,7 @@ def run_cli(config: Config, solution_id: str = "", dry_run: bool = False, apply_
         for line in p.shown:
             say(line)
         if p.shown:
-            say(f"{p.solution_id}: " + (f"proposed: {p.winner}" + (f" in place of {p.current}" if p.current else "") if p.winner else f"nothing is proposed. What each showed: {p.showed}"))
+            say(f"{p.solution_id}: " + (f"proposed: {p.winner}" + (f" in place of {p.current}" if p.current else "") if p.winner else f"by your own sign, {p.by_sign}. What each showed: {p.showed}" if p.by_sign else f"nothing is proposed. What each showed: {p.showed}"))
         else:
             say(f"{p.solution_id}: {p.winner} beats the selected {p.current}" if p.current else
                 f"{p.solution_id}: first selection" + (f" {p.winner}" if p.winner else ""))

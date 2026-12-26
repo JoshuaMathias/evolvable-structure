@@ -293,7 +293,9 @@ def override_selection(config: Config, solution: str, implementation: str, why: 
         declared = []
     before = (found.row.get("selected") or "").strip()
     from esoi.optimization.leaderboard.selected_implementation import standing_override
+    from esoi.optimization.keep_metric_record import understood
     from esoi.optimization.leaderboard import noted_standing
+    from esoi.structure.library_adoption import written_for_a_person
     known = noted_standing.crossed_since(config, loaded, solution, implementation)   # a harm noted since: choosing this way again answers it
     held_by = standing_override(config, solution, before.split(":", 1)[-1])
     if before == implementation and open_here and any(o["by"].casefold() == by.strip().casefold() for o in open_here["others"]):   # who differed now chooses the same way
@@ -310,6 +312,7 @@ def override_selection(config: Config, solution: str, implementation: str, why: 
         return hold_beside(config, found, solution, implementation, why, by, apply, held_by, whose), None
     with_whom = f", agreed by {agreed_by.strip()}" if agreed_by.strip() else ""
     lines = [f"{'Wrote' if apply else 'Would override (add --apply and --why TEXT to write)'} {solution}: selected {before or '(none)'} -> {implementation}, chosen by {named(by)}{with_whom}",
+             *(f"  {line.strip()}" for line in understood.day_said_back(why)),
              f"  It holds until a person lifts it (`esoi override {solution} --lift --why TEXT --apply`): later results only propose a switch, and show this reason"]
     if known:
         lines.append(f"  {noted_standing.KNOWING}{'; '.join(known)}")
@@ -324,6 +327,9 @@ def override_selection(config: Config, solution: str, implementation: str, why: 
         from esoi.optimization.leaderboard import selection_line
         from esoi.runtime.implementation_selection import selection_cascade
         selection_cascade.forget(config.root)   # so that the line below reads the selection just written
+        if written_for_a_person.reads(config):
+            title = next((i.get("name") or implementation for i in loaded.implementations if i.get("implementation_id") == f"{solution}:{implementation}"), implementation)
+            return [*written_for_a_person.chosen(solution, title, why, "; ".join(known)), *understood.day_said_back(why)], None
         lines.append("  " + selection_line.line(config, solution))   # the one answer every command now gives
         from esoi.optimization.leaderboard.selected_implementation import if_the_count_is_wrong, in_words, selected_implementation
         if before != implementation and (correct := if_the_count_is_wrong(loaded, solution)):

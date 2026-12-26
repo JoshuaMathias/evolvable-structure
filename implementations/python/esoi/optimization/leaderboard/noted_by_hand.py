@@ -336,6 +336,7 @@ def tries(config: Any, solution_id: str) -> List[Try]:
 
 ASKED = {"who": "Who it is for and who decides", "never": "What must not happen to anyone", "often": "How often it can be tried"}
 SKIPPED = ("", "skip", "skipped")
+NOTHING = ("no", "none", "nothing", "nobody", "never", "n/a", "not at all")
 #: The words that say which question a claim answers, in what stands before its first ":" or "?". Nobody has to repeat the question word for word.
 KNOWN_BY = {"who": r"\bwho\b.*\b(?:for|decides?)\b", "never": r"\b(?:must|may|should|shall) ?(?:not|never|n['’]?t)\b.*\bhappen|\bmustn['’]?t happen|\bnever happen", "often": r"\bhow (?:often|many times)\b",
             "separate": r"\bseparate events?\b", "alike": r"\bsame conditions?\b", "harm": r"\b(?:it|this|that) happen(?:ed)? with\b"}
@@ -365,7 +366,25 @@ def answers(config: Any, solution_id: str) -> Dict[str, str]:
     """What was answered to each question of ``ASKED`` for a solution, by its key; blank for one that was skipped, and no key for one nobody has answered. Several things that must not happen
     are all kept; of the others the newest answer holds."""
     found = {key: [said for _, said, _ in said_about(config, solution_id, key)] for key in ASKED}
-    return {key: "; ".join(dict.fromkeys(filter(None, said))) if key == "never" else said[-1] for key, said in found.items() if said}
+    return {key: "; ".join(dict.fromkeys(one for one in said if one and not says_nothing(one))) if key == "never" else said[-1] for key, said in found.items() if said}
+
+
+#: Words that tell of harm to people: then a changed way is not offered before whoever answers for it has looked.
+HURT = re.compile(r"\b(?:hurt\w*|injur\w+|harm\w*|wound\w*|burn(?:t|s|ed)|bleed\w*|bled|choked|fell(?! (?:short|behind|through|apart|by|to|from))|falls?|fallen|ill|sick\w*|illness|poison\w*|pain\w*|died|dies|dead|deaths?|killed|suicid\w+|abuse\w*|assault\w*|violen\w+|threat\w*|"
+                  r"unsafe|danger\w*|overdos\w+|hospitali[sz]ed|ambulance|emergency)\b", re.IGNORECASE)
+CHANGED = "WHAT YOU CHANGE SO THAT IT CAN'T HAPPEN AGAIN"
+
+
+def changed_way(solution_id: str, name: str, what: str) -> List[str]:
+    """What to do beside stopping: the sentence and the command that adds the same way without what crossed the line, or for harm to people that it stays stopped."""
+    if HURT.search(what):
+        return ["Somebody may have been harmed, so don't go on with it in any form before whoever answers for it has looked."]
+    return ["If nobody was harmed and it can be done without that, add the changed way beside it:", f'esoi new implementation {solution_id} "{name}, {CHANGED}" --apply']
+
+
+def says_nothing(text: str) -> bool:
+    """Whether words about what must not happen say that there is nothing, or that nothing did."""
+    return text.strip().strip(".!").lower() in NOTHING
 
 
 # The notes and version control

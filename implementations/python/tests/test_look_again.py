@@ -134,14 +134,14 @@ def test_at_a_terminal_the_day_is_shown_once_before_the_first_question(shop):
 @pytest.mark.parametrize("said, day", [
     ("once with each new company from 11 January to 22 January 2027. Look again on 5 February 2027", "2027-02-05"), ("from 2027-01-11 to 2027-01-22", "2027-01-22"), ("5 February 2027", "2027-02-05"), ("every day", None)])
 def test_the_day_chosen_for_looking_is_the_one_named_for_it_else_the_latest(said, day):
-    from esoi.optimization.keep_metric_record.specify_acts import rhythm
+    from esoi.optimization.leaderboard.how_often import rhythm
     found = look_again.day_chosen(said)
     assert (found.isoformat() if found else None) == day
     assert rhythm(said) == (("date", found.toordinal()) if day else ("every", 1))
 
 
 def test_once_with_each_is_not_once():
-    from esoi.optimization.keep_metric_record.specify_acts import rhythm
+    from esoi.optimization.leaderboard.how_often import rhythm
     assert rhythm("once with each new customer") == ("", 0) and rhythm("only once") == ("once", 0)
 
 
@@ -158,7 +158,7 @@ def test_the_day_to_look_is_said_first_also_when_nothing_was_noted(shop):
     for asked, answer in (("Who it is for and who decides", "me"), ("What must not happen to anyone", "nothing"), ("How often it can be tried", TODAY.isoformat())):
         shop("knowledge", "add", "--solution", ID, "--claim", f"{asked}: {answer}", "--source", "person: me", "--apply")
     said = shop("next")
-    assert said.count("has come") == 1 and "nothing is noted yet" in said and "Look again on" not in said and "Nothing more to write" not in said, said
+    assert said.count("has come") == 1 and "nothing is noted yet" in said and "Look on" not in said and "Nothing more to write" not in said, said
     shop("knowledge", "add", "--solution", ID, "--claim", f"How often it can be tried: {(TODAY + DAY).isoformat()}", "--source", "person: me", "--apply")
     said = shop("next")
-    assert "has come" not in said and f"Look again on {(TODAY + DAY).isoformat()}" in said, said
+    assert "has come" not in said and f"Look on {(TODAY + DAY).isoformat()}" in said and "in turn" not in said, said

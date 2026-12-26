@@ -342,6 +342,8 @@ def run_cli(config: Config, strict: bool, write: bool, say: Callable[[str], None
         say(harm.text)
         say(f"  Stop it: {harm.stop}")
         say(f"  Keep it: {harm.keep}")
+        if harm.changed:
+            say(f"  Change it: {harm.changed}")
     for line in look_again.lines(passed):
         say(line)
     if changed:   # git is the audit trail of what people note, so a line that changed is named; whether that was right is theirs to say

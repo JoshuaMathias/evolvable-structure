@@ -13,6 +13,7 @@ from dataclasses import replace
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from esoi.optimization.keep_metric_record import in_danger, next_step
+from esoi.optimization.keep_metric_record.understood import TAKE_BACK, UNDERSTOOD
 from esoi.structure.intent_registry.who_writes import who_writes
 from esoi.structure.library_adoption import screen
 from esoi.structure.library_adoption.applied import PACKAGE
@@ -75,8 +76,8 @@ LATER = "When you have done it, run this again. It asks how it went:"
 
 
 def screen_of(act: Act) -> List[Piece]:
-    """The screen of a step without the commands that answer it, and without what is asked about it afterwards."""
-    pieces = [p for p in screen.of_data(act["screen"]) if p.is_ != "command" and not p.text.endswith(("TO REPLY, TYPE", "SAY HOW IT WENT")) and p.label != "If it was the wrong choice"]
+    """The screen of a step without the commands that answer it (one that adds something new answers nothing, so it stays), and without what is asked about it afterwards."""
+    pieces = [p for p in screen.of_data(act["screen"]) if (p.is_ != "command" or p.text.startswith("esoi new ")) and not p.text.endswith(("TO REPLY, TYPE", "SAY HOW IT WENT")) and p.label != "If it was the wrong choice"]
     return [replace(p, label="It works when", column=pieces[1].column) if p.label == "How to tell that it works" else p for p in pieces]
 
 
@@ -112,6 +113,7 @@ class Round:
         self.at: Any = None      # the step whose head was printed last
         self.printed = 0      # how many lines the open question takes
         self.stopped = False      # whether what they wrote comes before every other question
+        self.understood: List[Tuple[str, str]] = []      # what was understood of an answer, and the command that says it otherwise
         self.apart = False      # whether an empty line comes before the next question
 
     def show(self, *pieces: Piece) -> None:
@@ -149,7 +151,10 @@ class Round:
         if code:
             said = [line for line in (err.getvalue() or out.getvalue()).splitlines() if line.strip()] or ["That could not be saved"]
             self.show(Piece("failed", re.sub(r"^esoi [a-z -]*: error: ", "", said[-1] if said[0].startswith("usage") else said[0])))
-        elif any(in_danger.signs(word) for word in words):      # it is saved, and what comes first stands in place of the next question
+        else:
+            said = out.getvalue().splitlines()
+            self.understood += [(line, said[n + 1].strip() if n + 1 < len(said) and said[n + 1].startswith("  ") else "") for n, line in enumerate(said) if line.startswith((UNDERSTOOD, TAKE_BACK))]
+        if not code and any(in_danger.signs(word) for word in words):      # it is saved, and what comes first stands in place of the next question
             print("\n" + out.getvalue().rstrip())
             self.stopped = True
         return not code
@@ -159,6 +164,9 @@ class Round:
         if screen.styled():      # elsewhere what was typed stands there already
             screen.take_back(0 if again else self.printed)
             self.show(*(Piece("done", text, label=label, column=20) for label, text in answers))
+        for line, command in self.understood:      # what was worked out from it, and how to say it otherwise
+            self.show(Piece("row", line, indent=2), *([Piece("command", command.replace("YOUR ANSWER", "…"), indent=4)] if command else []))
+        self.understood = []
 
     def ask(self, step: next_step.Step, questions: Tuple[next_step.Ask, ...]) -> bool:
         """Every question of a step in turn, then its command. False when they stop."""

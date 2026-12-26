@@ -66,7 +66,7 @@ def test_a_figure_waits_for_what_is_not_known_and_follows_once_it_is_answered(sh
         if asks(shop):
             answer(shop, good)
     after = look(shop)
-    assert "rarely" in after and f"proposed: {MARKET}" in after and "knowledge add" not in after, after
+    assert "rarely" in after and f"proposed: {MARKET}" in after and "esoi answer" not in after, after
 
 
 @pytest.mark.parametrize("unknown,bad,says", [(harm, "yes, on Friday", "Say with which result"), (repeated, "no, it was one day", "with so few results"), (conditions, "no, the market was in the rain", "in the rain")])

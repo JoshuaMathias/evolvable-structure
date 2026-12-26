@@ -13,8 +13,8 @@ esoi attest <solution> <alternative> --result 8/10 --reason "sunny day, two regu
 |---|---|
 | `--result` | how it went: `pass` or `fail`, a share (`0.8`, `80%`, `8/10`), or the number the metric counts (`45`, `12,000`, `€5,200`) |
 | `--reason` | what happened, in a few words; shown beside the result |
-| `--crossed "one patient fell"` | the way caused something that must not happen: it is struck out, whatever the number |
-| `--happened "a patient fell, on another ward"` | something happened while the way was used, and you don't say that the way caused it: shown beside the result, and nothing is struck out |
+| `--crossed "one patient fell"` | the way caused something that must not happen: it is stopped until somebody decides, whatever the number |
+| `--happened "a patient fell, on another ward"` | something happened while the way was used, and you don't say that the way caused it: shown beside the result, and nothing is stopped |
 | `--crossed nothing` | nothing happened that must not |
 | `--each-separate` | `26/30` are thirty separate answers, such as votes; without it, `26/30` is one try |
 | `--where "northern territory"` | the condition it was tried under, such as a place or a week |
@@ -62,6 +62,7 @@ and says what each alternative showed, also which has no result:
 - Four things are known that only people can know. Where one isn't, `esoi next` and the output ask for it, and no chance figure is given until it is answered:
   whether what must not happen did (with each result, or once for all of a way's results so far); whether notes that read the same were separate events; whether the ways
   were tried under the same conditions, unless each result says where (`--where`); and how many cases each result holds, where one is out of three times as many as another.
+- It isn't done one time with one answer from each way (a day to look, and nothing said about trying again). Then the output shows each answer beside the sign you wrote, says which way it points to, and leaves the choice to you.
 - Chance alone would give such a gap less than 5 times in 100. With too few results, or a result for only one alternative, it says so.
 - The alternative crossed no line, not even at one place, and there is another left to compare it with. One that crossed a line is named first.
 - Its average isn't below zero where more is better. When every way loses, the output says that first.
@@ -97,7 +98,7 @@ have to agree: `esoi override <solution> --implementation NAME --why TEXT --by N
 **A running program keeps what it loaded.** After `esoi override` or `esoi select --promote`, restart a program that is already running, so that it uses the new way.
 
 **A harm from the way in use comes first.** When a line was crossed by the way that is selected, `esoi check` and `esoi next` begin with it until a
-person answers: with `esoi override` to another way, or to the same one with the reason why it may go on. The choice then says that it was made knowing of it.
+person answers: with `esoi override` to another way, or to the same one with the reason why it may go on. Where the words tell of no harm to people, it also offers to add the way again without what crossed the line. The choice then says that it was made knowing of it.
 
 ESOI doesn't check whether a note is true.
 

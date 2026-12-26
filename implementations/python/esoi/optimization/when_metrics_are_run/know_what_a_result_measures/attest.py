@@ -30,6 +30,7 @@ from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from esoi.terminal_text import failure
+from esoi.structure.library_adoption import screen
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.specs import retired_ways
 from esoi.structure.intent_registry.tables import read_csv, read_header, write_csv
@@ -235,14 +236,6 @@ def total_changed(held: List[Any], impl: str, now: Any) -> str:
     return f"the total changed from {was} to {is_now}. Did anyone leave, or was anyone not counted? If so the share looks better than it is: note it out of the {was} you had, {figure(now.count)}/{was}."
 
 
-NOTHING = ("no", "none", "nothing", "nobody", "never", "n/a", "not at all")
-
-
-def said_nothing(text: str) -> bool:
-    """Whether what a person wrote after ``--crossed`` or ``--happened`` says that nothing did."""
-    return text.strip().strip(".!").lower() in NOTHING
-
-
 def names_in(text: str) -> List[str]:
     return [name.strip() for name in (text or "").replace(";", ",").split(",") if name.strip()]
 
@@ -303,12 +296,14 @@ def undo_last(config: Config, solution_id: str, name: str = "", say: Callable[[s
 def note_result(config: Config, solution_id: str, name: str, result: str, words: str = "", author: str = "", note: NoteWords = NoteWords(),
                 say: Callable[[str], None] = print) -> Row:
     """Note how one try of an alternative went, then say how the alternatives stand; ``AttestError`` when something can't be read."""
-    from esoi.optimization.leaderboard import noted_by_hand, noted_standing
+    from esoi.optimization.keep_metric_record.understood import TAKE_BACK
+    from esoi.optimization.leaderboard import noted_by_hand, noted_for_a_person, noted_standing
+    from esoi.optimization.leaderboard.noted_by_hand import says_nothing
     from esoi.optimization.measurement_harness.record_result import RESULT_COLUMNS, append_row
     from esoi.structure.intent_registry import registry
     loaded = registry.load(config)
-    kept = said_nothing(note.crossed) or said_nothing(note.happened)      # "nothing" is an answer about what must not happen, and never a line that was crossed
-    note = replace(note, crossed="" if said_nothing(note.crossed) else note.crossed, happened="" if said_nothing(note.happened) else note.happened)
+    kept = says_nothing(note.crossed) or says_nothing(note.happened)      # "nothing" is an answer about what must not happen, and never a line that was crossed
+    note = replace(note, crossed="" if says_nothing(note.crossed) else note.crossed, happened="" if says_nothing(note.happened) else note.happened)
     impl = alternative_named(loaded, solution_id, name)
     still_used(loaded, solution_id, impl)
     metric = metric_named(loaded, solution_id, note.metric)
@@ -348,14 +343,28 @@ def note_result(config: Config, solution_id: str, name: str, result: str, words:
     if raised := noted_by_hand.lifted(json.loads(noted_by_hand.joined(config, solution_id).get(impl, {}).get("tries") or "[]"), row):
         check_lift(config, solution_id, raised, author, note.agreed_by)
         row["agreed_by"] = ", ".join([author.strip(), *names_in(note.agreed_by)]) if names_in(note.agreed_by) else ""
-    if not noted_by_hand.any_noted(config):
+    first, person = not noted_by_hand.any_noted(config), screen.styled()
+    if first and not person:
         say(f"Before your first note: it is stored as plain text in {config.results} and copied into the generated pages, and git keeps it if you commit it")
     append_row(config.results_path, row, False, noted_by_hand.COLUMNS)
+    never = noted_by_hand.answers(config, solution_id).get("never", "")
+    asks_harm = not (note.crossed or note.happened or kept)
+    if person:
+        title = noted_for_a_person.titles(loaded, solution_id)
+        say(f"Noted {title.get(impl, impl)}: {result.strip().replace('/', ' of ')}" + (f", {said.strip()}" if said.strip() else ""))
+        for line in ([noted_for_a_person.with_names(changed, title)] if (changed := total_changed(held, impl, read)) else []) + (
+                [f"Did something happen that must not{f' ({never})' if never else ''}? Then say the same again with --crossed \"WHAT\" at the end"] if asks_harm else []) + (
+                ["If it only happened meanwhile and this way didn't cause it, say the same again with --happened in place of --crossed"] if note.crossed else []) + (
+                [f"Stopped {'only at' if note.only_there else 'everywhere, and not only at'} {' '.join(note.where.split())}. To change that, say the same again {'without' if note.only_there else 'with'} --only-there"] if note.crossed and note.where else []) + (
+                ["Your notes are plain text in this folder, so leave out what others shouldn't read"] if first else []) + [TAKE_BACK, f"  esoi attest {solution_id} --undo{f' --by {shlex.quote(author)}' if author else ''}"]:
+            say(line)
+        for line in noted_for_a_person.after_a_note(noted_standing.comparison(config, solution_id, loaded), title):
+            say(line)
+        return row
     say(f"Noted {impl}: {result.strip()} on {day.isoformat()}" + (f", {said.strip()}" if said.strip() else "") + f". To take it back: `esoi attest {solution_id} --undo{f' --by {shlex.quote(author)}' if author else ''}`")
     if changed := total_changed(held, impl, read):
         say(changed)
-    never = noted_by_hand.answers(config, solution_id).get("never", "")
-    if not (note.crossed or note.happened or kept):
+    if asks_harm:
         say(f"Did anything happen that must not{f' ({never})' if never else ''}? Repeat the command with --crossed \"WHAT\" if this way caused it, --happened \"WHAT\" if you don't know, or --crossed nothing if nothing did.")
     if note.crossed and not author.strip():
         say("Nobody is named as having raised this. Add --by NAME, and only that person, or all the owners together, can take it back")
@@ -363,7 +372,9 @@ def note_result(config: Config, solution_id: str, name: str, result: str, words:
         place = " ".join(note.where.split())
         say(f"This happened at {place}, and {impl} is ruled out {'only there' if note.only_there else 'everywhere for now'}. Is that right? To rule it out {'everywhere, repeat the command without' if note.only_there else f'only at {place}, repeat the command with'} --only-there")
     if note.crossed:
-        say(f"{impl} is struck out{f' at {note.where.strip()}' if note.only_there else ''} for that. If {impl} didn't cause it and it only happened meanwhile, repeat the command with --happened in place of --crossed")
+        say(f"{impl} is stopped{f' at {note.where.strip()}' if note.only_there else ''} for that until somebody decides. If {impl} didn't cause it and it only happened meanwhile, repeat the command with --happened in place of --crossed")
+        for line in noted_by_hand.changed_way(solution_id, noted_for_a_person.titles(loaded, solution_id).get(impl, impl), note.crossed):
+            say("  " * line.startswith("esoi ") + line)
     for line in noted_standing.report(config, solution_id, loaded):
         say(line)
     if len(noted_by_hand.joined(config, solution_id)) > 1:
