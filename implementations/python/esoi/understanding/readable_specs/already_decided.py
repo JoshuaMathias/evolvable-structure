@@ -165,7 +165,7 @@ def decisions(config: Any, loaded: Any) -> Dict[str, Decision]:
 def names(words: str, text: str, wholly: bool = False) -> bool:
     """Whether ``text`` is about the job said in ``words``: all of a short name is in them, or a longer sentence holds at least half of them, all of them where ``wholly``."""
     from esoi.understanding.find_applicable_solution.lexical_finder import stems
-    wanted, said = ({w for w in stems(one) if not w.startswith("syn:")} for one in (words, text))
+    wanted, said = map(stems, (words, text))
     return bool(said and wanted) and (said <= wanted or (wanted <= said if wholly else 2 * len(said & wanted) >= len(wanted) and len(wanted) > 1))
 
 

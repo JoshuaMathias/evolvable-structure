@@ -333,7 +333,7 @@ def run_spec(config, args: argparse.Namespace) -> int:
     return spec_show_action(config, args, index)
 
 
-POOR_MATCH = 0.5   # below this likelihood a candidate is shown, but the create act is offered with it
+POOR_MATCH = 0.4   # below this likelihood a candidate is shown, but the create act is offered with it
 
 
 ACT_COMMANDS = {"owners-disagree": 'esoi place INTENT --solution ID --by NAME --apply   (a placement), or esoi disagree SPEC_ID FIELD --answer "TEXT" --by NAME --apply   (a field); esoi place INTENT --show / esoi disagree SPEC_ID lists the answers', "new-metric": 'esoi new metric SOLUTION_ID "WHAT IT MEASURES, as a share or a count" --apply   (then: esoi metric compose SOLUTION_ID --use METRIC_A:0.6,METRIC_B:0.4 --apply)', "form-metric": 'esoi new metric SOLUTION_ID "WHAT IT MEASURES, as a share or a count" --apply   (or: esoi specs add INTENT metric "TEXT" --solution SOLUTION_ID --apply); then, to combine other metrics with weights: esoi metric compose SOLUTION_ID --use METRIC_A:0.6,METRIC_B:0.4 --apply',
@@ -343,12 +343,12 @@ ACT_COMMANDS = {"owners-disagree": 'esoi place INTENT --solution ID --by NAME --
 def route_by_act(text: str, found: list):
     """An act `esoi next` returns is named in a request when every word of its name is there, or a word that means the same (owners-disagree: collaborators who disagree): its solution is raised to the top
     with the act named, so the request reaches the command that handles it. One rule for every act; the words come from the act's own name and the shared synonym table."""
-    from esoi.understanding.find_applicable_solution.lexical_finder import stems
-    wanted = stems(text)
+    from esoi.understanding.find_applicable_solution.lexical_finder import alike
+    wanted = alike(text)
     hits = []
     for act, sid in ACT_ALIASES.items():
         words = [w for w in act.split("-") if w not in ("or", "of", "the", "a", "an", "to", "and")]
-        if len(words) >= 2 and all(stems(w) <= wanted or stems(w) & wanted for w in words):
+        if len(words) >= 2 and all(alike(w) & wanted for w in words):
             hits.append((act, sid))
     named: dict = {}
     for act, sid in hits:
@@ -396,24 +396,27 @@ def run_find_unguarded(config, args: argparse.Namespace) -> int:
     loaded = registry_module.load(config)
     decided = already_decided.decisions(config, loaded)
     index = dict(index, entries=with_vocabulary(config, index["entries"], decided))
+    by_id = {e["id"]: e for e in index["entries"]}
     finder = find_applicable.or_shipped()
     adopted = finder is not lexical_finder
-    found = [c for c in find_applicable.find(index["entries"], args.text, count=args.k, finder=finder) if c["likelihood"] >= NO_CANDIDATE_BELOW]
+    solutions: dict = {}      # an implementation stands for its solution
+    for c in find_applicable.find(index["entries"], args.text, count=index["n"], finder=finder):
+        ident = c["id"].partition(":")[0] if by_id[c["id"]]["kind"] == "implementation" else c["id"]
+        if c["likelihood"] >= NO_CANDIDATE_BELOW and by_id.get(ident, {}).get("kind") == "solution":
+            solutions.setdefault(ident, dict(c, id=ident))
+    found = list(solutions.values())[:args.k]
     found, acts_hit = route_by_act(args.text, found)
-    known_ids = {e["id"] for e in index["entries"]}
-    found = [c for c in found if c["id"] in known_ids]   # an act's solution that this project does not have is not offered
-    by_id = {e["id"]: e for e in index["entries"]}
+    found = [c for c in found if c["id"] in by_id]   # an act's solution that this project does not have is not offered
     top = next((e["id"] for e in index["entries"] if e["kind"] == "intent" and not e.get("refs")), "") or next((e["id"] for e in index["entries"] if e["kind"] == "intent"), "")
     nothing = {"kind": "create-solution", "applies": "specification-writing", "parameters": {"specification_type": "solutions"},
                "command": f'esoi specs add {top or "INTENT_ID"} solution {quoted(args.text)}', "holder": {"type": "", "name": ""},
                "text": f"no solution of this project does this yet: create one through the Specify loop. Dry run: `esoi specs add {top or 'INTENT_ID'} solution {quoted(args.text)}` (add --apply to write), then `esoi next NEW_SOLUTION_ID` (the id `specs add` prints) names the field to fill in"}
-    how = ("the adopted finder" if adopted else "the default lexical finder (it ranks by words shared with each solution's name, purpose and approach; it cannot tell that different words mean the same thing, and the hub of hubs' finding is better; adopt one with ESOI_FINDER=module:function)")
+    how = ("the adopted finder" if adopted else "the default lexical finder (it ranks by the words of the job that each solution and its problems, ideals and implementations hold; it cannot tell that different words mean the same thing, and the hub of hubs' finding is better; adopt one with ESOI_FINDER=module:function)")
     from esoi.understanding.find_applicable_solution.lexical_finder import stems
     life = bool(stems(args.text) & {"life", "area", "balanc", "whole", "health"} - {"health"}) or "my life" in args.text.lower()   # wording about a life, its areas or balance is Life Design: the integrated self
     life_route = 'esoi intent design NAME --vision "WHAT YOU WANT YOUR LIFE TO BE" --areas "A;B;C" --apply   (a dry run without --apply; --seed writes a labelled default of four areas)'
-    by_entry = {e["id"]: e for e in index["entries"]}
     top = found[0] if found else None
-    clear = bool(top) and by_entry.get(top["id"], {}).get("command_bearing") and top["likelihood"] >= 0.25 and (len(found) < 2 or top["likelihood"] - found[1]["likelihood"] >= 0.1)   # a command-bearing top hit well ahead of the rest counts
+    clear = bool(top) and by_id.get(top["id"], {}).get("command_bearing") and top["likelihood"] >= 0.25 and (len(found) < 2 or top["likelihood"] - found[1]["likelihood"] >= 0.1)   # a command-bearing top hit well ahead of the rest counts
     poor = not found or (max(c["likelihood"] for c in found) < POOR_MATCH and not clear)   # a poor match is not an answer: the way to create one is named beside the candidates
     nothing["new_solution_dry_run"] = f'esoi new solution SOLUTION_ID'
     nothing["new_intention_dry_run"] = f'esoi intent add NAME --vision {quoted(args.text)}'

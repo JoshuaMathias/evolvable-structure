@@ -574,7 +574,7 @@ def prompt_act(loaded, text: str, config=None, person: str = "") -> Dict[str, An
     from esoi.understanding.commands import ACT_COMMANDS, route_by_act   # an act named in the words (form the metric, write the code) is a candidate with its command
     for act_name, act_solution in route_by_act(said, [])[1]:
         choices.append({"id": f"act-{act_name}", "name": f"The act `{act_name}` (carried out by {act_solution})", "purpose": "the act `esoi next` returns for it", "command": ACT_COMMANDS.get(act_name, "esoi next SOLUTION_OR_INTENT_ID")})
-    from esoi.understanding.find_applicable_solution.lexical_finder import stems as word_stems
+    from esoi.understanding.find_applicable_solution.lexical_finder import alike as word_stems
     route_words = {"whole-life": "whole life design areas integrated self everything organized balance", "new-intention": "new intention start begin create goal want", "learn": "learn explain teach what is how does",
                    "find": "find solution search existing", "project-under-way": "project under way existing folder files documents"}
     wanted_all = word_stems(said)

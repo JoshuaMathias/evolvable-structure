@@ -48,9 +48,9 @@ MILESTONE_CHARS = 280
 CANDIDATE_KINDS = ("intent", "problem", "ideal", "solution", "metric")
 LEXICAL_PICKS = 3        # how many of the best lexical matches the default chooser offers
 # Evidence is the lexical finder's likelihood (0 to 1, the share of a passage's words, rarer words counting more) for the chosen solution, never the
-# adopted finder's score: that may be relative to its best candidate (1.0 for any request) and so says only the order. 0.2 is the lowest round value
-# at which none of the labelled unrelated requests (short or long) got a slice; the highest of them reached 0.17 (k-keep-metric-record-7).
-MIN_LEXICAL_SCORE = 0.2
+# adopted finder's score: that may be relative to its best candidate (1.0 for any request) and so says only the order
+# (k-keep-metric-record-7).
+MIN_LEXICAL_SCORE = lexical_finder.NO_CANDIDATE_BELOW
 PASSAGE_BREAK = re.compile(r"\n+|(?<=[.!?;])\s+")   # a long request is judged sentence by sentence: over all its words the evidence is diluted
 
 ARCHIVED_MARK = re.compile(r"^[\(\[]?\s*archived\b[\)\]]?\s*[:\-]?\s*", re.IGNORECASE)

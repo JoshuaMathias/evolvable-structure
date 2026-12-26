@@ -10,7 +10,7 @@ solutions and the more foundational ones that could exist (those with more depen
 the similarity of their problems first and then of their ideals, and the decision is recorded in the repository's consideration file (`[consider]
 solutions` in the configuration; rule S69 flags a solution with no record): a new solution, a measure applied with parameters, or a solution placed
 beneath a match (Place a new solution proposes the implementing intent). ESOI names no algorithm for finding them: Find an applicable solution is specified by its interface and measure, and the repository adopts an implementation
-(`esoi.understanding.find_applicable_solution.find_applicable`), and with none adopted the consideration says so instead of ordering by words.
+(`esoi.understanding.find_applicable_solution.find_applicable`), and with none adopted the lexical finder that comes with ESOI ranks by words.
 
 ## The rule
 

@@ -47,9 +47,9 @@ def exists_of(config, text: str, *itself: str) -> str:
     from esoi.understanding.spec_search import spec_index
     entries = [e for e in spec_index.build(config)["entries"] if e["id"] not in itself and e["id"].partition(":")[0] not in itself]
     by_id = {e["id"]: e for e in entries}
-    found: List[str] = [f"{c['id']}: {by_id[c['id']].get('title', '')}" for c in find_applicable.find(entries, text, count=FOUND, finder=find_applicable.or_shipped())
-                        if c["likelihood"] >= NO_CANDIDATE_BELOW and c["id"] in by_id]
-    return "\n".join(found) or f"nothing found for: {text}"
+    found: List[str] = [f"{c['id']}: {by_id[c['id']].get('title', '')}" for c in find_applicable.find(entries, text, count=len(entries), finder=find_applicable.or_shipped())
+                        if c["likelihood"] >= NO_CANDIDATE_BELOW and by_id[c["id"]]["kind"] in ("solution", "implementation")]
+    return "\n".join(found[:FOUND]) or f"nothing found for: {text}"
 
 
 def brief_for(config, loaded, implementation_id: str, change: str = "", next_priority: str = "", places: str = "") -> interface.Brief:
