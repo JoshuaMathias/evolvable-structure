@@ -2,7 +2,7 @@
 
 In plain words: say what you want and what gets in the way. Write down at least two ways to do it, try them on the same examples, and keep the one that does better. When a better way comes along, swap it in without redoing the rest. ESOI doesn't check whether what you write down is true: that stays with you.
 
-**Whom it has helped so far:** people with one choice of their own, played by AI. A journalist with five stories, a nurse in a new country and four others each got something to go on with from the paper pages ([an example like the nurse's](docs/how-to/apply-by-hand.md#an-example-from-a-life)). **Whom not:** all six left the program, five after a serious flaw, and AI agents wrote no better programs with it.
+**Whom it has helped so far:** people with one choice of their own, played by AI. A journalist with five stories, a nurse in a new country and four others each got something to go on with from the paper pages ([an example like the nurse's](docs/how-to/apply-by-hand.md#an-example-from-a-life)). **Whom not:** all six stopped using the program, five after a serious flaw, and AI agents wrote no better programs with it.
 
 ESOI is a design framework for pragmatic understanding. It ensures every aspect of your ideas or code can measurably improve over time, while maintaining "evolvable structure."
 
