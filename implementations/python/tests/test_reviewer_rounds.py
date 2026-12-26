@@ -148,6 +148,8 @@ def test_a_folder_for_each_person_has_no_history_and_only_the_uncounted_get_faul
     kept, changed = ((tmp_path / "out" / name / "project/LICENSE").read_text(encoding="utf-8") for name in ("P-1", "P-2"))
     assert faults[0]["old"] in kept and "something else" in changed and faults[0]["old"] not in changed
     assert not (tmp_path / "out/P-1/project/.git").exists() and (tmp_path / "out/P-1/mine/task.md").is_file()
+    held = tmp_path / "out/P-1/project" / rounds.HERE.relative_to(ROOT)
+    assert (held / "rule.py").is_file() and not any((held / found).exists() for found in rounds.TOLD_BEFORE)   # nobody reads what earlier people found
     with pytest.raises(SystemExit, match="P-3"):
         rounds.setup(tmp_path / "other", {"counted": [{"id": "P-3"}], "uncounted": []}, tmp_path / "mine", faults, install=False)
 

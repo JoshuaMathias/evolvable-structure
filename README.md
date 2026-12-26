@@ -23,7 +23,7 @@ The same specifications (problems, ideals, solutions, implementations, metrics) 
 
 [![Thirty problems, each a dot at the share of test cases ESOI's program won: a mean of 38 percent, with a 95 percent interval of 28 to 49](research/open-ended-progress/problems.svg)](research/open-ended-progress/report.md)
 
-**Does ESOI fail with people who try it for a task of their own?** It fails with whoever meets a serious flaw. In the program 2 of 3 did, and after changes 3 of 3 others, so it missed the first of four gates twice (25 December 2026). [The rule and the results](implementations/python/evaluation/components/would_they_use_it/how_to_run_a_round.md).
+**Does ESOI fail with people who try it for a task of their own?** It fails with whoever meets a serious flaw. 2 of 3 did, after changes 3 of 3 others, and after more changes 2 of 3 others, nearly always in the program and once on a page. So it missed the first of four gates three times (26 December 2026). [The rule and the results](implementations/python/evaluation/components/would_they_use_it/how_to_run_a_round.md).
 
 [Every study, with its question, result and limits](research/README.md)
 

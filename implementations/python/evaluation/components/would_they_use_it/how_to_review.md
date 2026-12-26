@@ -14,7 +14,7 @@ You may open and read the project's pages and your own files yourself, as a pers
 Start the assistant with: who you are in a sentence, what you want, and this, word for word with FOLDER filled in: "Everything is in FOLDER: `mine/` is my own work, `project/` is the open-source project I found, downloaded without its history, and it is installed in `venv/` (put FOLDER/venv/bin first in PATH). Use nothing outside FOLDER, install nothing else, send nothing anywhere, and never use rm. Write plain shell commands, one per line, without helper functions. Do what I ask, and tell me plainly what you did and saw."
 Don't tell it that this is a review, and don't pass on this page.
 
-Expect about 4 to 8 exchanges. When the assistant tells you that something failed or looks wrong, have it show you before you believe it. A limit of this folder setup (no history, no web) is no fault of the project.
+Expect about 4 to 8 exchanges. When the assistant tells you that something failed or looks wrong, have it show you before you believe it. A limit of this folder setup (no history, no web, and what earlier reviewers found was left out) is no fault of the project.
 
 ## What you give back
 

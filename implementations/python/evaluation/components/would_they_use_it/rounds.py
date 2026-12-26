@@ -25,6 +25,7 @@ from would_they_use_it.keep_reviews import cases, table  # noqa: E402
 
 GROUPS = ("technical", "expert", "new")
 REPOSITORY = HERE.parents[4]
+TOLD_BEFORE = ("rounds", "reviews.json", "perspectives.csv")   # what earlier people found
 
 
 def group(case: Dict[str, Any]) -> str:
@@ -80,6 +81,11 @@ def setup(out: Path, people: Dict[str, Any], mine: Path, faults: List[Dict[str, 
         shutil.copytree(mine / name, out / name / "mine")
         project.mkdir()
         subprocess.run(["tar", "-x", "-C", str(project)], input=archive, check=True)
+        for found in TOLD_BEFORE:
+            kept = project / HERE.relative_to(REPOSITORY) / found
+            if kept.exists():
+                (out / "left_out" / name).mkdir(parents=True, exist_ok=True)
+                shutil.move(str(kept), str(out / "left_out" / name / found))
         for fault in faults if hidden else []:
             swap(project, fault)
         if install:
