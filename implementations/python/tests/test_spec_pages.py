@@ -388,7 +388,7 @@ def test_knowledge_is_a_short_list_with_a_compact_tail_and_edits_reach_knowledge
     folder, after = knowledge_repo(cfg)
     written(after)
     text = page_of(after, folder).read_text()
-    assert "- People answer a spoken greeting faster than a written one. *(evidence; A usability study, 2019 (small))* <!-- k-speak-1 -->" in text
+    assert "- People answer a spoken greeting faster than a written one. *(evidence, not checked; A usability study, 2019 (small))* <!-- k-speak-1 -->" in text
     assert "knowledge.csv:" not in text.split("**Knowledge:**")[1].split("**")[0]
     assert sync.problems_of(sync.plans(after, registry.load(after)), after) == []
     path = page_of(after, folder)

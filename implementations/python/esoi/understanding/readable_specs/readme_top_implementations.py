@@ -101,6 +101,8 @@ def section(registry: Registry, view: View, solution: Dict[str, str], unmeasured
         arms = harness_arms(view.config, metric.get("command", "")) if view.config is not None else []
         rows = view.results.get(arms[0][0], {}) if arms else {}
         ranked = ranking.rank(rows) if rows else []
+        if not rows and by_people(view) and not any(r.get("solution_id") == sid for r in registry.implementations):      # one thing to do has no ways to list
+            continue
         lines += [f"{level} {'Ways to do' if by_people(view) else 'Top implementations of'} {one_line(solution.get('name', '')) or sid}", ""]
         noted = noted_standing.comparison(view.config, sid, registry) if view.config is not None and not arms else None
         if noted is not None:
@@ -140,7 +142,7 @@ def section(registry: Registry, view: View, solution: Dict[str, str], unmeasured
 
 def noted_table(registry: Registry, sid: str, picked: str, found: noted_standing.Comparison, people: bool = False) -> List[str]:
     """The alternatives with the results people noted by hand and what was said about each, a crossed line named first, and how sure the comparison is."""
-    lines = [f"**{impl_name(registry, sid, impl)} crossed a line:** {one_line('; '.join(t.crossed for t in held))}.  " for impl, held in sorted(found.crossed.items())]
+    lines = [f"**{impl_name(registry, sid, impl)} crossed a line and is stopped until somebody decides:** {one_line('; '.join(t.crossed for t in held))}.  " for impl, held in sorted(found.crossed.items())]
     lines += [""] if lines else []
     names = [(r.get("implementation_id") or "").partition(":")[2] for r in registry.implementations if r.get("solution_id") == sid]
     for one in found.standings:

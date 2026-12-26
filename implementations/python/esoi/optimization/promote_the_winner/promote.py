@@ -33,10 +33,12 @@ from typing import Callable, Dict, List, Optional
 
 from esoi.terminal_text import failure
 from esoi.structure.intent_registry import artifacts
-from esoi.optimization.leaderboard import arm_selection, case_identity, gate_cases, noted_by_hand, noted_standing, ranking, results_log, rival_decisions, structure_tie, switching_policy, cascade_stages
+from esoi.structure.library_adoption import screen
+from esoi.optimization.leaderboard import arm_selection, case_identity, gate_cases, noted_by_hand, noted_for_a_person, noted_standing, ranking, results_log, rival_decisions, structure_tie, switching_policy, cascade_stages
 from esoi.optimization.leaderboard import tiers
 from esoi.optimization.leaderboard.scorer_history import with_scorers
 from esoi.optimization.promote_the_winner import changed_cases
+from esoi.optimization.leaderboard.way_in_use import choose_command
 from esoi.optimization.leaderboard.interface import held_out_parts, rival_pairing, stage_standings
 from esoi.structure.intent_registry import intents
 from esoi.structure.intent_registry.config import Config
@@ -74,6 +76,7 @@ class Proposal:
     name: str = ""                   # the winning implementation's name in the specifications
     decide: str = ""                 # the command by which a person decides, when only a person may: ``--apply`` then writes nothing
     showed: str = ""   # what each alternative showed, when results noted by hand can propose none
+    by_sign: str = ""  # for something done one time, the alternative that the person's own sign points to
     offer: str = ""   # how a rating of structure could settle a near tie
     shown: List[str] = field(default_factory=list)   # the results noted by hand that it rests on, as lines to print
 
@@ -419,7 +422,7 @@ def left_by_changed_cases(subject: Subject, proposal: Proposal, rival: Row) -> P
     proposal.selected_by += f"; {found.words}"
     proposal.edits[-1] = f"Evidence: {proposal.selected_by}"
     if found.rests_on_removed:
-        proposal.status, proposal.decide = "propose", override_command(proposal.solution_id, proposal.name or proposal.winner)
+        proposal.status, proposal.decide = "propose", choose_command(proposal.solution_id, proposal.name or proposal.winner)
         proposal.reason = f"{found.words}. {proposal.winner} is ahead only without the cases that were taken out or changed, so a person decides whether that was right"
     return proposal
 
@@ -435,11 +438,6 @@ def finish_switch(proposal: Proposal, solution: Row, selected: str) -> Proposal:
 
 
 BY_HAND = "results noted by hand never choose by themselves"
-
-
-def override_command(solution_id: str, implementation: str) -> str:
-    """The command by which a named person chooses an implementation."""
-    return f'esoi override {solution_id} --implementation {implementation} --why "YOUR REASON" --by NAME --apply'
 
 
 def lift_command(solution_id: str) -> str:
@@ -461,7 +459,8 @@ def noted_choice(subject: Subject, found: noted_standing.Comparison) -> Proposal
         return proposal
     if found.proposed:
         proposal.name = chosen_name(subject, found.proposed)
-    proposal.status, proposal.decide = "propose", override_command(sid, proposal.name or "NAME")
+    proposal.by_sign = found.ahead if found.verdict.once else ""
+    proposal.status, proposal.decide = "propose", choose_command(sid, proposal.name or proposal.by_sign or "NAME")
     proposal.reason = reasons or (BY_HAND if found.proposed else found.verdict.text)
     return proposal
 
@@ -476,7 +475,7 @@ def held_by_a_person(config: Config, registry: Registry, solution: Row, proposal
     who = "a person" if held["by"] in ("", "person") else held["by"]
     chosen = f"{who} chose {proposal.current} (“{held['why']}”), and that holds until a person lifts it"
     proposal.reason = chosen + (f"; also: {proposal.reason}" if proposal.decide else "") + (f". {correct}" if (correct := if_the_count_is_wrong(registry, sid)) else "")
-    proposal.status, proposal.decide = "propose", override_command(sid, proposal.name or proposal.winner)
+    proposal.status, proposal.decide = "propose", choose_command(sid, proposal.name or proposal.winner)
     return proposal
 
 
@@ -615,12 +614,12 @@ def show_and_apply(config: Config, registry: Registry, p: Proposal, dry_run: boo
         say(f"  Not selected: {p.reason}")
         say(f"  A person decides: `{p.decide}`")
         if "until a person lifts it" in p.reason:
-            say(f"  Or let the results decide again: `{lift_command(p.solution_id)}`")
+            say(f"  Or end that choice{'' if p.shown else ', so that the results decide again'}: `{lift_command(p.solution_id)}`")
         return 0
     for edit in p.edits:
         say(f"  {edit}")
     if apply_proposals and p.status == "propose" and not dry_run and agent_variable():   # `promotion` leaves this to a person, and an AI agent isn't one
-        say(f"  Not applied: `promotion` leaves this to a person, and an AI agent runs this command. A person decides: `{override_command(p.solution_id, p.name or p.winner)}`")
+        say(f"  Not applied: `promotion` leaves this to a person, and an AI agent runs this command. A person decides: `{choose_command(p.solution_id, p.name or p.winner)}`")
         return 0
     if (p.status == "promote" or (apply_proposals and p.status == "propose")) and not dry_run:
         apply(config, registry, p)
@@ -645,7 +644,9 @@ def nothing_to_promote(config: Config, registry: Registry, solution_id: str) -> 
            *(c for m in registry.metrics if solution_id in ids(m.get("solution_ids", "")) for c, _ in arm_selection.harness_arms(config, m.get("command", "")))} if solution_id else set(results)
     if not any(results.get(c) for c in own) and not any((r.get("selected") or "").strip() for r in rows):
         return f"Nothing is noted or measured yet{f' for {solution_id}' if solution_id else ''}, and nothing is chosen. {noted}"
-    return "No rival clearly beats a selected implementation: nothing to promote" if any((r.get("selected") or "").strip() for r in rows) else "Nothing is chosen yet, and no result is clearly ahead: nothing to promote"
+    older = [] if not solution_id else [f"{impl}: {why}" for c in sorted(own) for impl, rs in results.get(c, {}).items() if rs and (why := stale_reason(config, c, rs[-1]))]
+    aged = f"\nNot every result is of the code as it is now ({'; '.join(older)}). To measure again: `esoi run --stale`" if older else ""
+    return ("No rival clearly beats a selected implementation: nothing to promote" if any((r.get("selected") or "").strip() for r in rows) else "Nothing is chosen yet, and no result is clearly ahead: nothing to promote") + aged
 
 
 def run_cli(config: Config, solution_id: str = "", dry_run: bool = False, apply_proposals: bool = False, say: Callable[[str], None] = print) -> int:
@@ -658,6 +659,13 @@ def run_cli(config: Config, solution_id: str = "", dry_run: bool = False, apply_
         say(failure(f"{solution_id!r} is not a solution here; the solutions are: {', '.join(r['solution_id'] for r in registry.every_solution()[:12]) or 'none yet'}"))
         return 2
     proposals = [p for p in propose(config, registry, explain=True) if not solution_id or p.solution_id == solution_id]
+    if solution_id and screen.styled() and len(proposals) == 1 and proposals[0].shown:      # results noted by hand never select, so all there is to print is what a person decides by
+        p, found = proposals[0], noted_standing.comparison(config, solution_id, registry)
+        title = noted_for_a_person.titles(registry, solution_id)
+        holds = noted_for_a_person.with_names(p.reason, title).rstrip(".") + ". To choose another:" if p.status == "held" or p.current else ""
+        for line in noted_for_a_person.to_decide(found, title, p.decide or choose_command(solution_id, "NAME"), holds):
+            say(line)
+        return 0
     if not proposals:
         say(nothing_to_promote(config, registry, solution_id))
         return 0
@@ -677,7 +685,7 @@ def run_cli(config: Config, solution_id: str = "", dry_run: bool = False, apply_
         for line in p.shown:
             say(line)
         if p.shown:
-            say(f"{p.solution_id}: " + (f"proposed: {p.winner}" + (f" in place of {p.current}" if p.current else "") if p.winner else f"nothing is proposed. What each showed: {p.showed}"))
+            say(f"{p.solution_id}: " + (f"proposed: {p.winner}" + (f" in place of {p.current}" if p.current else "") if p.winner else f"by your own sign, {p.by_sign}. What each showed: {p.showed}" if p.by_sign else f"nothing is proposed. What each showed: {p.showed}"))
         else:
             say(f"{p.solution_id}: {p.winner} beats the selected {p.current}" if p.current else
                 f"{p.solution_id}: first selection" + (f" {p.winner}" if p.winner else ""))

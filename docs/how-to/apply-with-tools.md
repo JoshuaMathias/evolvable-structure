@@ -62,7 +62,7 @@ esoi init
 esoi next                                  # one question at a time, starting with what is on your mind
 ```
 
-Type each answer where it asks. Everything is saved as you go: an empty line stops, and `esoi next` goes on from there.
+Type each answer where it asks. Everything is saved: "skip" passes over a question until tomorrow, an empty line does too and stops.
 
 When the project has Python code, name its package at the top of `esoi.toml`, so esoi reads what the code declares. `esoi check` and `esoi next` say so once they find a declaration:
 
@@ -186,6 +186,7 @@ tells you whether they are stale; a new field appears as a missing column in you
 | `esoi intent add NAME --vision TEXT [--owner NAME] [--by ai\|owner] [--implements SOLUTION_ID] [--unplaced] [--peer] [--apply]` | Writes an intent: the first of a project is its top intent, later ones are placed below it, or stand beside it with no parent (`--peer`); a dry run without `--apply` |
 | `esoi intent design NAME --vision TEXT --areas "A;B;C" [--apply]` | In an empty project, the integrated self with one area solution and one sub-intent per area |
 | `esoi answer [INTENT] [--from FILE] [--said TEXT] [--keep all\|IDS] [--cut IDS] [--answer NUMBER=ANSWER] [--certainty LETTER=LEVEL] [--option TEXT] [--choose OPTION] [--because WHY] [--options [LINE]] [--does-it SOLUTION] [--went ID=RESULT] [--learned ID=TEXT] [--wrong WHY] [--reached WHAT] [--again WHY] [--json] [--apply]` | Shows everything that is understood and open for an intent, each with the exact field it fills, and takes back many answers at once from what somebody said, each stated, implied or suggested. `--choose` says which of several options they will do and `--because` why, `--options` shows all of them (or every way to do one line), and `--wrong`, `--reached` and `--again` open them again. `IDS` can be the numbers and letters that are shown; see [From what somebody says to somebody doing it](../explanation/how-a-solution-is-applied-from-start-to-finish.md#from-what-somebody-says-to-somebody-doing-it) |
+| `esoi answer SOLUTION ["WORDS"] [--apply]` | Answers what `esoi next` asks about a solution, or an earlier question the words begin with ("how often: every week"), and says it back. What it can't read for sure it asks about (`--meaning`). Without words it shows the question |
 | `esoi apply SOLUTION --to INTENT [--set NAME=VALUE] [--answer TEXT] [--certainty LEVEL] [--by ai\|person] [--apply]` | Shows what a solution asks when it is added to an intent, and keeps the answer; `esoi apply --to INTENT "LINE" "LINE"`, `--drafts FILE` and `--keep`/`--cut` do it for a whole list ([how](apply-a-solution-to-an-intent.md)) |
 | `esoi place CHILD --solution ID [--apply] [--replace]` | Connects an intent to the solution of its parent that it helps carry out; `--solution none` makes it an equal with no parent |
 | `esoi specs add\|write\|move ...` | Adds a specification, writes a field in a mode (upsert, create, update, keep), moves a specification between intents |

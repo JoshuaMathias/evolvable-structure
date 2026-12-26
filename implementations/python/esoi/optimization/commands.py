@@ -23,7 +23,7 @@ def run_cassette(config, args: argparse.Namespace) -> int:
 def run_attest(config, args: argparse.Namespace) -> int:
     from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import NoteWords, attest_run_cli
     return attest_run_cli(config, args.component, args.impl, args.reason, args.through, args.author, args.result, note=NoteWords(
-        on=args.on, direction="lower" if args.lower_is_better else "higher" if args.higher_is_better else "", each=args.each_separate, crossed=args.crossed, happened=args.happened, where=args.where, metric=args.metric, only_there=args.only_there, agreed_by=args.agreed_by), undo=args.undo)
+        on=args.on, direction="lower" if args.lower_is_better else "higher" if args.higher_is_better else "", each=args.each_separate, crossed=args.crossed, happened=args.happened, where=args.where, metric=args.metric, only_there=args.only_there, agreed_by=args.agreed_by, nothing_crossed=args.nothing_crossed, instead=args.instead), undo=args.undo)
 
 
 def run_stale(config, args: argparse.Namespace) -> int:
@@ -236,8 +236,10 @@ attest | | Say what a program can't: with --result, how one try of an alternativ
     component | | With --result, the solution's id; else the component
     impl | nargs=? default= | The alternative, by its name or its words
     --undo | action=store_true | Take back the last result noted by hand for the solution (or for the alternative you name)
-    --result | default= | How it went: pass, fail, a share (0.8, 80%%, 8/10) or the number the metric counts (45, 12,000, €5,200)
-    --crossed | default= metavar=WHAT | With --result: this way caused something that must not happen, such as "one patient fell"; it is then struck out and never proposed, whatever its number. "nothing" says that nothing of the kind happened
+    --result | default= | How it went: pass, fail, in-between, a share (0.8, 80%%, 8/10) or the number the metric counts (45, 12000, €5200)
+    --crossed | default= metavar=WHAT | With --result: this way caused something that must not happen, such as "one patient fell"; it is then stopped until somebody decides, and never proposed, whatever its number.
+    --nothing-crossed | action=store_true | With --result: nothing happened that must not
+    --instead | action=store_true | With --result: this takes the place of the last note of the same alternative, such as one that was written as pass where the number is meant
     --only-there | action=store_true | With --crossed and --where: it rules the way out at that place, and not everywhere
     --happened | default= metavar=WHAT | With --result: something happened while this way was used, and you don't put it down to the way; it is shown beside the result and strikes nothing out. Repeating a note with it in place of --crossed takes the crossing back, which only whoever raised it can do (--by), or all the owners together (--agreed-by)
     --agreed-by | default= metavar=NAMES | With --happened, --only-there or --undo: the other owners who agree to take back a crossed line that someone else raised, as NAME,NAME

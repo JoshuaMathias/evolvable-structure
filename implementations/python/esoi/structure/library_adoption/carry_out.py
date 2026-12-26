@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
-from esoi.optimization.leaderboard import noted_by_hand, tiers
+from esoi.optimization.leaderboard import left_open, noted_by_hand, tiers, way_in_use
 from esoi.structure.intent_registry import operators
 from esoi.structure.intent_registry.who_writes import who_writes
 from esoi.structure.library_adoption import answers_in_project as answers
@@ -20,7 +20,7 @@ from esoi.structure.library_adoption.apply_in_project import LEVELS, YOURS, Proj
 from esoi.structure.library_adoption.apply_to_intent import ANSWER, Application
 from esoi.structure.library_adoption.take_answers import plain as words_alone
 
-SAID = {"pass": "it worked", "fail": "it didn't work"}
+SAID = {"pass": "it worked", "in-between": "it went in between", "fail": "it didn't work"}
 OWNER = {"type": "human", "name": "the intent's owner"}
 
 
@@ -30,19 +30,46 @@ def of_intent(config: Any, loaded: Any, intent_id: str, person: str = "", use_no
     project, record = Project(config, loaded), answers.Record(config, person)
     if intent_id not in project.intents:
         return None
-    if (act := choose_screen.of_intent(project, intent_id, record, person)) is not None:      # what to do is chosen before anything is asked about it
+
+    def open_now(act: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:      # what somebody passed over today waits, and the next thing comes
+        return act if act and (act["kind"] == "carry-out" or not left_open.put_off(config, intent_id, act["kind"])) else None
+    if said := said_and_unread(project, intent_id):
+        return said
+    if (act := open_now(choose_screen.of_intent(project, intent_id, record, person))) is not None:      # what to do is chosen before anything is asked about it
         return stepped(choose_screen.asking(project, intent_id, record, act))
-    if shown := answers.next_act(config, loaded, intent_id, person):
+    if shown := open_now(answers.next_act(config, loaded, intent_id, person)):
         shown = choose_screen.for_somebody_else(project, intent_id, person, shown)
         return stepped(shown if not shown["question"] else choose_screen.with_mention(project, intent_id, record, shown))
     if not any(r.get("intent_id") == intent_id for r in loaded.applied):
         return None
-    act = asked(project, intent_id, person) or (look_back(project, intent_id, person) if use_now else None)
+    act = open_now(asked(project, intent_id, person)) or (open_now(look_back(project, intent_id, person)) if use_now else None)
     if not act and use_now:
         act = carry_out_act(config, loaded, intent_id, person)
-        if act and alone and (needs := still_needs(project, intent_id, act["applied_id"])):
+        if act and alone and act["kind"] == "carry-out" and (needs := still_needs(project, intent_id, act["applied_id"])):
             return needs
     return stepped(choose_screen.with_mention(project, intent_id, record, act))
+
+
+def said_and_unread(project: Project, intent_id: str) -> Optional[Dict[str, Any]]:
+    """The question what somebody's words about something that was done mean, where no result holds them yet."""
+    from esoi.optimization.leaderboard import noted_standing
+    for one in answers.readable(project, intent_id):
+        ident, own = str(one.row["applied_id"]), answers.own_solution(project, one)
+        ways = dict(answers.ways_of(project, own["solution_id"])) if own else {}
+        owner = own["solution_id"] if ways else intent_id
+        if found := left_open.waiting(project.config, owner, list(ways) or [ident]):
+            return left_open.act(found, ways or {ident: answers.short_line(one)}, noted_standing.words_of((noted_standing.metrics_of(project.loaded, owner) or [{}])[0]) if ways else "", f"{intent_id} {ident}{f':{found.way}' if ways else ''}", takes(project, one))
+    return None
+
+
+def takes(project: Project, one: Application) -> str:
+    """What says how this line went: a number, or whether it worked (``noted_standing.takes``)."""
+    from esoi.optimization.leaderboard import noted_standing
+    own = answers.own_solution(project, one)
+    if own and answers.ways_of(project, own["solution_id"]):
+        return noted_standing.takes_now(project.config, project.loaded, own["solution_id"])
+    earlier = noted_by_hand.tries(project.config, str(one.row["applied_id"]))
+    return noted_standing.takes(answers.sign_of(project, one) or "", next((t.result.kind for t in earlier if t.result.kind), ""))
 
 
 def still_needs(project: Project, intent_id: str, applied_id: str) -> Optional[Dict[str, Any]]:
@@ -52,7 +79,7 @@ def still_needs(project: Project, intent_id: str, applied_id: str) -> Optional[D
     own = answers.own_solution(project, one) if one else None
     if own is None:
         return None
-    return (None if answers.sign_of(project, one) else specify_acts.form_metric_act(project.config, project.loaded, own)) or specify_acts.question_before_trying(project.config, own["solution_id"], ("never",))
+    return (None if answers.sign_of(project, one) or left_open.left(project.config, own["solution_id"], "metric") else specify_acts.form_metric_act(project.config, project.loaded, own)) or specify_acts.question_before_trying(project.config, own["solution_id"], ("never",))
 
 
 def stepped(act: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
@@ -109,20 +136,25 @@ def learned(project: Project, one: Application) -> List[str]:
     rows = read_csv(folder / knowledge.FILE) if (folder / knowledge.FILE).is_file() else []
     mine = [r for r in rows if r.get("kind") == "lesson" and (r.get("status") or "active") == "active" and
             (own["solution_id"] in ids(r.get("solution_ids", "")) and r.get("context") in (None, "", one.row["applied_id"]) if own else r.get("context") == one.row["applied_id"])]
-    never = [r["claim"] for r in mine if r["claim"].startswith(answers.NEVER)]
-    if own and (said := noted_by_hand.answers(project.config, own["solution_id"]).get("never", "")):      # as they answered it when they were asked
-        never.append(f"{answers.NEVER}{said}")
+    never = []
+    for claim in (r["claim"] for r in mine if r["claim"].startswith(answers.NEVER)):
+        never += [claim] if claim.removeprefix(answers.NEVER) not in " ".join(never) else []
+    if own and (said := noted_by_hand.answers(project.config, own["solution_id"]).get("never", "")):      # as they answered it when they were asked, which holds what was learned too
+        never = [f"{answers.NEVER}{said}"] + [claim for claim in never if claim.removeprefix(answers.NEVER).rstrip(".") not in said]
     return never + [r["claim"] for r in mine if not r["claim"].startswith(answers.NEVER)][-3:]
 
 
 def in_order(project: Project, solution_id: str, applied_id: str, ways: Sequence[Tuple[str, str]], record: answers.Record, all_seen: bool = False) -> List[Tuple[str, str, str]]:
-    """``(key, words, how it went last)`` of each way the owner has not still to see, the one to use now first: one that worked, then one nobody tried, then those that failed, the longest ago first."""
-    went = {t.impl: (n, "worked" if noted_by_hand.went_well(t) else "didn't work") for n, t in enumerate(noted_by_hand.tries(project.config, solution_id))}
+    """``(key, words, how it went last)`` of each way the owner has not still to see and that isn't stopped by a crossed line, the one to use now first: the one in use, then one that worked, then one nobody tried,
+    then those with a number and those that failed, the longest ago first."""
+    now = way_in_use.way_in_use(project.config, project.loaded, solution_id)
+    ways = [(k, w) for k, w in ways if k == now.use or k not in now.stopped]
+    went = {t.impl: (n, "worked" if noted_by_hand.went_well(t) else t.said if t.result.kind == noted_by_hand.NUMBER else "didn't work") for n, t in enumerate(noted_by_hand.tries(project.config, solution_id))}
     kept = next((k for k in record.choosing.all.values() if applied_id in k.get("lines", [])), {})
     away, order = kept.get("ways", {}), kept.get("ways_order", {}).get(applied_id, [])      # what was set aside, and how the ways compared
     found = [(k, w, went[k][1] if k in went else "") for k, w in ways if (all_seen or record.of(applied_id, f"way {k}").get("seen", True)) and f"{applied_id}:{k}" not in away]
     place = lambda k: order.index(f"{applied_id}:{k}") if f"{applied_id}:{k}" in order else len(order)      # noqa: E731
-    return sorted(found, key=lambda f: ({"worked": 0, "": 1}.get(f[2], 2), went[f[0]][0] if f[2] == "didn't work" else place(f[0])))
+    return sorted(found, key=lambda f: (f[0] != now.use, {"worked": 0, "": 1, "didn't work": 3}.get(f[2], 2), went[f[0]][0] if f[2] not in ("", "worked") else place(f[0])))
 
 
 def values_to_say(one: Application) -> List[Tuple[str, str]]:
@@ -136,7 +168,7 @@ def use(project: Project, one: Application, tried: int, record: answers.Record, 
     own = answers.own_solution(project, one)
     ident = str(one.row["applied_id"])
     ways = in_order(project, own["solution_id"], ident, answers.ways_of(project, own["solution_id"]), record, ident in kept) if own else []
-    chosen = str(one.row.get("implementation_id") or "").split(":", 1)[-1] or ((own or {}).get("selected") or "").split(":", 1)[-1]
+    chosen = "" if own and own.get("selected") and own["intent_id"] == one.row["intent_id"] else str(one.row.get("implementation_id") or "").split(":", 1)[-1]      # what this use of it chose, where the solution itself has none
     ways = [w for w in ways if w[0] == chosen] or ways
     solution, metric, who = answers.solution_id_of(one), answers.metric_of(project, one), recipient(one, project.config.operator_types)
     last = next((o for o in reversed(record.outcomes) if o["id"] == ident), None)
@@ -149,6 +181,8 @@ def use(project: Project, one: Application, tried: int, record: answers.Record, 
         items.append(fields.item("Certainty", confirm_screen.sureness(one.row.get("certainty"), record.of(ident, "").get("certainty_words", "")), fields.exact("application", "certainty", ident), ident))
     items += [fields.item("Enough proof" if name.endswith("tier") else name.replace("_", " "), words, fields.exact("application", "arguments", ident, name), ident) for name, words in values_to_say(one)]
     items += [fields.item("How", answers.filled(one, ways[0][1]), fields.exact("implementation", "description", way), ident, before=[answers.filled(one, w) for w in failed], also_fills=[fields.exact("implementation", "name", way)])] if ways else []
+    if ways and own and (now := way_in_use.way_in_use(project.config, project.loaded, own["solution_id"])).open and ways[0][0] == now.use:      # the question was passed over for today, and this way is not the better one
+        items.append(fields.result("Still to decide", f"The results propose {now.named(now.proposed)}", metric, ident))
     items += [fields.item("What to know about it", one.said("usage_notes"), fields.exact("solution", "usage_notes", solution), ident)] if one.said("usage_notes") else []
     items += [fields.item("To know this time", i.description or i.name.replace("_", " "), fields.exact("solution", "inputs", solution, i.name), ident) for i in one.inputs]
     items += [fields.item("Must not happen" if c.startswith(answers.NEVER) else "Learned before", c.removeprefix(answers.NEVER), fields.exact("solution", "knowledge", solution), ident) for c in learned(project, one)]
@@ -171,7 +205,7 @@ def screen_of(found: Dict[str, Any], others: int = 0) -> List[Piece]:
         text = WHO[found["operator"]["how"]].format(who=fields.capital(found["operator"]["names"] or "Anyone")) if i["label"] == "Who does it" else fields.capital(i["value"])
         rows.append(Piece("answer" if i["label"] == "To do" else "row", text, f"[Result of {fields.shown(i['result_of']).strip('[]')}]" if "result_of" in i else fields.shown(i["field"]), fields.capital(LABELS.get(i["label"], i["label"]))))
         rows += [Piece("row", fields.capital(w), label="Didn't work before") for w in i.get("before", [])]
-    out = [Piece("heading", f"TO {'TRY OUT' if 'Certainty' in items else 'DO'} {'NEXT TIME' if 'Last time' in items else 'NOW'}"), *table(rows), Piece("heading", "AFTERWARDS, SAY HOW IT WENT")]
+    out = [Piece("heading", "IF YOU DO IT AGAIN" if "Last time" in items else f"TO {'TRY OUT' if 'Certainty' in items else 'DO'} NOW"), *table(rows), Piece("heading", "AFTERWARDS, SAY HOW IT WENT")]
     after = [Piece("row", fields.capital(tells["value"]), fields.shown(tells["field"]), "How to tell that it works")] if tells else []
     after += [Piece("row", f"Say so and why: {'another option is' if others == 1 else f'{others} other options are'} kept", label="If it was the wrong choice")] if others else []
     return out + table(after)
@@ -190,7 +224,15 @@ def carry_out_act(config: Any, loaded: Any, intent_id: str, person: str = "") ->
     ready = answers.ready(project, intent_id, record)
     if not ready:
         return None
-    tried = {i: max(sum(o["id"] == i for o in record.outcomes), len(noted_by_hand.tries(config, i))) for i in (str(a.row["applied_id"]) for a in ready)}
+    done = {i for i in (str(a.row["applied_id"]) for a in ready) if any(said == i for _, said, _ in noted_by_hand.said_about(config, intent_id, "done"))}
+    if all(str(a.row["applied_id"]) in done for a in ready):
+        return all_done(project, intent_id, ready, record)
+    ready = [a for a in ready if str(a.row["applied_id"]) not in done]
+    own = {str(a.row["applied_id"]): (answers.own_solution(project, a) or {}).get("solution_id", "") for a in ready}
+    for solution in filter(None, own.values()):
+        if (stopped := way_in_use.way_in_use(config, loaded, solution).nothing_left()) and not left_open.put_off(config, solution, "another way"):
+            return stopped
+    tried = {i: max(sum(o["id"] == i for o in record.outcomes), len(noted_by_hand.tries(config, i)), len(noted_by_hand.tries(config, solution)) if solution else 0) for i, solution in own.items()}
     ready.sort(key=lambda a: (tried[str(a.row["applied_id"])], certainty_of(a) < 0.5))      # in the order they were given, what is only an idea last
     uses = [use(project, a, tried[str(a.row["applied_id"])], record) for a in ready]
     first, rest = uses[0], uses[1:]
@@ -199,12 +241,33 @@ def carry_out_act(config: Any, loaded: Any, intent_id: str, person: str = "") ->
     others = [o for o in record.choosing.options(project, intent_id, record) if o.ident not in record.choosing.chosen(project, intent_id) and not o.before] if record.choosing.known(intent_id, project) else []
     pieces = screen_of(first, len(others)) + ([Piece("heading", "ALSO WAITING"), *table(also)] if also else [])
     question = "\n".join(plain(pieces))
+    result = "NUMBER" if takes(project, next(a for a in ready if str(a.row["applied_id"]) == first["applied_as"])) == noted_by_hand.NUMBER else "pass"
     if who_writes() == "ai":
-        command = f'esoi answer {intent_id} --went {first["applied_as"]}{":" + first["ways"][0]["id"] if len(first["ways"]) > 1 else ""}=pass --said "WHAT HAPPENED" --apply'
+        command = f'esoi answer {intent_id} --went {first["applied_as"]}{":" + first["ways"][0]["id"] if len(first["ways"]) > 1 else ""}={result} --said "WHAT HAPPENED" --apply'
     else:      # the simplest: it is about the line that was just handed over
-        command = f'esoi answer{"" if len(project.intents) == 1 else " " + intent_id} --went pass --said "WHAT HAPPENED" --apply'
+        command = f'esoi answer{"" if len(project.intents) == 1 else " " + intent_id} --went {result} --said "WHAT HAPPENED" --apply'
     return {"kind": "carry-out", "intent": intent_id, "applied_id": first["applied_as"], "question": question, "screen": screen_data(pieces), "command": command, "holder": {"type": first["operator"]["type"], "name": first["operator"]["names"] or "whoever does it"},
-            "uses": uses, "items": [i for u in uses for i in u["items"]], "after": "the next one; or, when it didn't work (`fail` in place of `pass`), what to change", "text": f"{question} `{command}`"}
+            "done_before": bool(tried[first["applied_as"]]), "left_today": left_today(project, intent_id, first), "uses": uses, "items": [i for u in uses for i in u["items"]], "after": "the next one; or, when it didn't work (`fail` in place of `pass`), what to change" if result == "pass" else "the next one", "text": f"{question} `{command}`"}
+
+
+def all_done(project: Project, intent_id: str, found: Sequence[Application], record: answers.Record) -> Dict[str, Any]:
+    """Everything that was chosen is done for good: what became of it, and how something new begins."""
+    last = {o["id"]: o for o in record.outcomes}
+    rows = [Piece("answer", fields.capital(answers.short_line(a)), label="" if n else "Done") for n, a in enumerate(found)]
+    rows += [Piece("row", f"{fields.capital(SAID.get(o['result'].lower(), o['result']))} ({o['when']})" + (f": {o['words']}" if o["words"] and o["words"] != o["result"] else ""), label="How it went") for a in found if (o := last.get(str(a.row["applied_id"])))]
+    command = f'esoi answer{"" if len(project.intents) == 1 else " " + intent_id} --again "WHAT CHANGED" --apply'
+    pieces = [Piece("heading", "NOTHING IS LEFT TO DO"), *table(rows), Piece("row", "If something changes, choose again:", group=True)]
+    question = "\n".join(plain(pieces))
+    return {"kind": "all-done", "intent": intent_id, "question": question, "screen": screen_data(pieces), "command": command, "holder": {"type": "", "name": ""}, "after": "", "text": f"{question} `{command}`"}
+
+
+def left_today(project: Project, intent_id: str, used: Dict[str, Any]) -> bool:
+    """Whether somebody said today that they don't know how this went, so that they aren't asked again."""
+    if left_open.put_off(project.config, intent_id, left_open.WENT):
+        return True
+    one = next(a for a in answers.readable(project, intent_id) if str(a.row["applied_id"]) == used["applied_as"])
+    own, ways = answers.own_solution(project, one), [w["id"] for w in used["ways"]]
+    return left_open.left_today(project.config, own["solution_id"] if own and ways else intent_id, ways or [used["applied_as"]])
 
 
 def look_back(project: Project, intent_id: str, person: str = "") -> Optional[Dict[str, Any]]:

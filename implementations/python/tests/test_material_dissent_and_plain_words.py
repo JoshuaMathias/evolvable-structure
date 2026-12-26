@@ -161,7 +161,7 @@ def test_knowledge_added_to_a_solution_is_on_its_page_and_evidence_nobody_can_ch
     assert "note:" not in cli(*add, "The pool may close.", "--source", "a parent")[1]
     cli("check", "--write-docs")
     page = (tmp_path / "esoi" / "SPECS.md").read_text(encoding="utf-8")
-    assert "- The school closes in June. *(evidence; Facebook)*" in page and "- The pool may close. *(best guess; a parent)*" in page and "The land was sold." in page
+    assert "- The school closes in June. *(evidence, not checked; Facebook)*" in page and "- The pool may close. *(best guess; a parent)*" in page and "The land was sold." in page
 
 
 def test_a_knowledge_field_that_holds_text_is_kept_and_migrating_it_lists_both(cli, tmp_path):

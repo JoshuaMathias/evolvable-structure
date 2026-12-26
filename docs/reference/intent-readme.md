@@ -9,7 +9,7 @@ the CSV files, then run the command. A person's own prose about the network stay
 | Part | Heading | What it holds |
 |---|---|---|
 | 1 | the intent's name | `**Vision statement:** <the statement>` directly under the title, the breadcrumb line (`Top > Container > ... > this page`, each ancestor linked to its README), and, for a sub-intent, the implementation of the parent intent it arises from (linked to the parent); the opportunities are a line of their own |
-| 1a | Already decided | What a person decided and why, what was ruled out and why, and what must not happen, for up to 10 solutions. The top page lists those of the intents below it too. It is left out when nothing is decided. A way that only results chose isn't listed: better results replace it |
+| 1a | Stopped until somebody decides, Already decided | First each way with which something happened that must not, until a person decides about it. Then what a person decided and why, what was ruled out and why, and what must not happen, for up to 10 solutions. The top page lists those of the intents below it too. It is left out when nothing is decided. A way that only results chose isn't listed: better results replace it |
 | 2 | How the solutions fit together | The solution coherence paragraph |
 | 3 | Diagram | The Mermaid diagram of the solutions' connections, the same source as `diagram.md`, with a title and description for screen readers, and the same arrows as a plain list ("A gives X to B") |
 | 3a | Code view | One line for each solution, `outputs = solution_id(inputs, parameter=parameter)`: inputs by position, parameters by name, from the names of the solution's interface items |

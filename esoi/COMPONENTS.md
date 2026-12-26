@@ -206,10 +206,11 @@ Edit the CSV, never this file. The rules are listed by `esoi rules`.
 | Finding Tags Cases | `eval-find-risk-tags` | evaluation | Solutions and files with the tags each is exposed to. | find-risk-tags |
 | Applying Tags Cases | `eval-apply-risk-tags` | evaluation | Found tags with what has to follow from them. | apply-risk-tags |
 | Planning in Periods Cases | `eval-plan-in-periods` | evaluation | Where milestones with the goals planned toward them are collected as cases. | plan-toward-a-milestone-in-periods |
-| Reviews by a Hundred Skeptics | `eval-would-they-use-it` | evaluation | A hundred perspectives, what each found when they looked at the repository with an AI of their own, and how they are asked again. | understand-next-focus |
+| Reviews by a Hundred Skeptics | `eval-would-they-use-it` | evaluation | The overall metric: with how many people who try ESOI for a task of their own it doesn't fail, with the rule, the rounds so far and how to run the next one. Beside it stands the second number: whether a hundred skeptics would use it. | understand-next-focus |
 | Studies of ESOI | `research` | evaluation | Studies that set ESOI beside its alternatives: the protocol written first, what runs it, the reviews and the report. | evolve-without-breaking-dependents |
 | Share a Session | `share-a-session` | tools | The two pages of a session with an AI: where the work stands, renewed from the specifications, and the owner's prompt with what they were asked and answered. | share-a-session |
 | Pages of a Session | `eval-share-a-session` | evaluation | Whether the pages of a session show what the specifications hold and keep every word a side wrote. | share-a-session |
 | Names of the Settings | `setting-names` | core | The names of the settings in esoi.toml, so that a mistyped one is an error, and which tables change nothing because what they name isn't there or wasn't used. | intent-registry |
 | Days in the Calendar | `days` | core | Whether a written day exists, asked before any row is saved, so that no command keeps the thirteenth month or 30 February. | intent-registry |
 | Tried in Order | `tried-in-order` | core | Says when every try of one way came before every try of another, so that the time or the order may explain the gap. | leaderboard, implementation-selection |
+| Way in Use | `way-in-use` | core | The one answer to which way a solution is done now, and whether a person still has to decide between it and the one the results propose. | leaderboard, implementation-selection |

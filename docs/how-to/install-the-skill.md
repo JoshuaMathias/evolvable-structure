@@ -9,7 +9,7 @@ It needs no repository checkout, no Python and no knowledge of any other project
 **The part that costs almost nothing** needs no skill. A project's `esoi/README.md` begins with what is decided already, why, and what was ruled out. To have every new session read it first, add this line to the project's own `CLAUDE.md` or `AGENTS.md`:
 
 ```
-Before you plan or change anything, read "Already decided" in esoi/README.md, and don't start on what was ruled out.
+Before you plan or change anything, read "Already decided" in esoi/README.md, and don't start on what was ruled out or stopped.
 ```
 
 To keep a decision there, with what was ruled out: `esoi override SOLUTION --implementation NAME --why "WHY" --ruled-out "SQLite: it needs a server" --by NAME --apply`.

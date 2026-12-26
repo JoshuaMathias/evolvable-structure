@@ -1,6 +1,7 @@
 """No chance figure and no proposal from results noted by hand before four things are known: separate events, the same conditions, sizes that can be compared, and whether what must not happen did."""
 import re
 import shlex
+import shlex
 
 import pytest
 
@@ -57,7 +58,7 @@ def conditions(shop):
     tried(shop)
 
 
-@pytest.mark.parametrize("unknown,words,good", [(harm, "a child is burnt", "no"), (repeated, "separate event", "yes"), (conditions, "same conditions", "yes, the same week")])
+@pytest.mark.parametrize("unknown,words,good", [(harm, "a child is burnt", "no"), (repeated, "separate event", "yes"), (conditions, "same conditions", "yes, no difference")])
 def test_a_figure_waits_for_what_is_not_known_and_follows_once_it_is_answered(shop, unknown, words, good):
     unknown(shop)
     before = look(shop)
@@ -66,14 +67,14 @@ def test_a_figure_waits_for_what_is_not_known_and_follows_once_it_is_answered(sh
         if asks(shop):
             answer(shop, good)
     after = look(shop)
-    assert "rarely" in after and f"proposed: {MARKET}" in after and "knowledge add" not in after, after
+    assert "rarely" in after and f"proposed: {MARKET}" in after and "esoi answer" not in after, after
 
 
-@pytest.mark.parametrize("unknown,bad,says", [(harm, "yes, on Friday", "Say with which result"), (repeated, "no, it was one day", "with so few results"), (conditions, "no, the market was in the rain", "in the rain")])
+@pytest.mark.parametrize("unknown,bad,says", [(harm, "yes", "With which result?"), (repeated, "no", "with so few results"), (conditions, "no", "not tried under the same conditions")])
 def test_the_other_answer_gives_no_figure_either(shop, unknown, bad, says):
     unknown(shop)
     for _ in range(2):
-        if asks(shop):
+        if asks(shop) and "YOUR ANSWER" in asks(shop).command:
             answer(shop, bad)
     assert not FIGURE.search(look(shop)) and says in look(shop)
 
@@ -83,7 +84,7 @@ def test_each_result_can_say_that_nothing_happened_and_a_new_one_that_does_not_i
     for _ in range(2):
         answer(shop, "no")
     assert asks(shop) is None
-    note(shop, MARKET, "8/10", "--reason", "day 6", "--where", "the square", "--crossed", "nothing")
+    note(shop, MARKET, "8/10", "--reason", "day 6", "--where", "the square", "--nothing-crossed")
     assert asks(shop) is None and "crossed a line" not in look(shop)
     note(shop, MARKET, "8/10", "--reason", "day 7", "--where", "the square")
     assert "1 result of it doesn't say" in asks(shop).question
@@ -101,7 +102,7 @@ def test_shares_of_very_different_sizes_give_no_figure(shop, first, second, more
 
 def test_the_average_of_unequal_shares_says_what_all_of_them_give(shop):
     note(shop, MARKET, "1/1")
-    assert "all together it is 10.1% (101 of 1,001)" in note(shop, MARKET, "100/1000")
+    assert "all together it is 10.1% (101 of 1001)" in note(shop, MARKET, "100/1000")
 
 
 def test_a_total_is_compared_with_the_same_ways_last_one_only(shop):
@@ -129,3 +130,23 @@ def test_nothing_noted_and_nothing_chosen_is_said_as_it_is(shop):
 def test_an_answer_is_known_by_what_it_answers_and_not_by_its_exact_opening(claim, key, said):
     found = noted_by_hand.question_of(claim)
     assert (found[0], found[2]) == (key, said)
+
+
+@pytest.mark.parametrize("unknown, said, means", [(harm, "No: one alto was laughed at", "yes"), (repeated, "one evening, two of us wrote it down", "no"), (conditions, "they were in two towns", "no")])
+def test_an_answer_that_is_not_read_is_kept_and_asked_about_once_and_never_guessed(shop, unknown, said, means):
+    unknown(shop)
+    answer(shop, said)
+    found = asks(shop)
+    assert f"You said: “{said}”" in found.question and [one["label"][:3] for one in found.choices] == ["Yes", "No,", "Nob"] and not FIGURE.search(look(shop))
+    command = next(one["command"] for one in found.choices if f'--meaning "{means}"' in one["command"])
+    assert command in look(shop) and shop(*shlex.split(command)[1:])[0] == 0
+    now = asks(shop)
+    assert now is None or said not in now.question
+    assert not FIGURE.search(look(shop))
+
+
+def test_an_event_that_nobody_can_speak_for_gives_no_figure(shop):
+    harm(shop)
+    while (asked := asks(shop)) and asked.label == "Must not happen":      # once for each way, and never again
+        answer(shop, "I don't know")
+    assert asks(shop) is None and "nobody can say whether this happened with" in look(shop) and not FIGURE.search(look(shop))

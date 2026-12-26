@@ -1,6 +1,6 @@
 # ESOI: Evolvable Structure that Optimizes Intent
 
-In plain words: say what you want and what gets in the way. Write down at least two ways to do it, try them on the same examples, and keep the one that does better. When a better way comes along, swap it in without redoing the rest.
+In plain words: say what you want and what gets in the way. Write down at least two ways to do it, try them on the same examples, and keep the one that does better. When a better way comes along, swap it in without redoing the rest. ESOI doesn't check whether what you write down is true: that stays with you.
 
 ESOI is a design framework for pragmatic understanding. It ensures every aspect of your ideas or code can measurably improve over time, while maintaining "evolvable structure."
 
@@ -20,6 +20,8 @@ The same specifications (problems, ideals, solutions, implementations, metrics) 
 **Do AI agents write better programs over several sessions with ESOI than with a good one-page instructions file?** On thirty programming contest problems, ESOI's programs did better on 38% of the test cases, where 50% is equal (24 December 2026). Click the chart for the report.
 
 [![Thirty problems, each a dot at the share of test cases ESOI's program won: a mean of 38 percent, with a 95 percent interval of 28 to 49](research/open-ended-progress/problems.svg)](research/open-ended-progress/report.md)
+
+**Does ESOI fail with people who try it for a task of their own?** It did with 2 of the first 3, so it missed the first of four gates (25 December 2026; the people are played by AI). [The rule and the results](implementations/python/evaluation/components/would_they_use_it/how_to_run_a_round.md).
 
 [Every study, with its question, result and limits](research/README.md)
 

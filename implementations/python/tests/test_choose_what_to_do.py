@@ -384,7 +384,7 @@ def test_the_ways_of_one_line_are_compared_and_chosen_like_options(say):
 def test_a_person_alone_gets_from_an_idea_to_doing_it_by_what_is_printed(say):
     compared(say)
     say.person()
-    shown = say("answer", "--choose", "Take the tram home", "--apply")[1]
+    shown = say("answer", "--option", "Take the tram home", "--choose", "Take the tram home", "--apply")[1]
     command = next(line.partition("esoi ")[2] for line in shown.splitlines() if line.startswith("Something new does it:"))
     code, shown = say(*shlex.split(command))
     assert code == 0, shown

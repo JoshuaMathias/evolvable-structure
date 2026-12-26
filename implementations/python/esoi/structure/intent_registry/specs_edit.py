@@ -87,6 +87,12 @@ def add(config: Config, intent_id: str, kind: str, text: str, by: str = "person"
         return [], f"the type is one of {', '.join(TYPES)}, not {kind!r}"
     if not (text or "").strip():
         return [], "a specification needs its one-liner text"
+    from esoi.optimization.leaderboard import closed_answers, left_open
+    if closed_answers.unknown(text):      # it is no text of a specification: what is open is kept, and isn't asked again by itself
+        return (left_open.leave(config, solution if kind == "metric" and solution else intent_id, kind) if apply else [f"Would keep that the {kind} isn't known yet (add --apply)"]), None
+    measured = rowedit.locate(config, solution) if kind == "problem" and solution else None
+    if kind == "problem" and solution and (measured is None or measured.kind != "solution"):
+        return [], f"{solution!r} is not a solution here"
     file, key, prefix = TYPES[kind]
     new_id = ident or "-".join(p for p in (prefix, slug(text)) if p)
     taken = {r.get(key) for i in found.values() for r in read_csv(i.folder / file)} | {r.get(key) for r in rowedit_all(config, key)}
@@ -142,6 +148,9 @@ def add(config: Config, intent_id: str, kind: str, text: str, by: str = "person"
         row["command"] = f"esoi run {solution.replace('-', '_')} --impl {coded}" if coded else f"esoi attest {solution} ALTERNATIVE --result RESULT"
     if apply:
         rowedit.add_row(folder, file, header, row, key=key)
+        if measured is not None:      # the problem a solution is there for
+            rowedit.write_changes(config, measured, {"problem_ids": ";".join([*(p for p in ids(measured.row.get("problem_ids", "")) if p in taken), new_id])}, by)
+            lines.append(f"{solution} is linked to {new_id}")
         if kind == "metric":
             located = rowedit.locate(config, solution)
             if not (located.row.get("measures_of_success") or "").strip():      # how somebody will tell, in their words; the metric is made from it

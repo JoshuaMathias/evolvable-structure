@@ -5,11 +5,13 @@ from __future__ import annotations
 
 import datetime
 import re
-from typing import Any, Dict, List, Optional, Sequence, Tuple
+from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
 
-from esoi.terminal_text import amount
+from esoi.terminal_text import amount, sentence
 from esoi.structure.intent_registry.specs import checked_fields, is_archived, load_template
 from esoi.structure.intent_registry.tables import ids, read_csv
+from esoi.optimization.leaderboard import closed_answers
+from esoi.optimization.leaderboard.how_often import one_answer, rhythm
 
 LINKS = {"problem": ("ideal_ids", "solution_ids"), "ideal": ("problem_ids", "solution_ids"), "solution": ("problem_ids", "ideal_ids", "metric_ids"), "metric": ("measuring_solution_ids",)}
 TYPES = (("problem", "problems.csv", "problem_id"), ("ideal", "ideals.csv", "ideal_id"), ("solution", "solutions.csv", "solution_id"), ("metric", "metrics.csv", "metric_id"))
@@ -66,45 +68,55 @@ def first_draft_act(config, loaded, intent, brief: bool = False) -> Optional[Dic
     """The first draft of an intent before any detail of it: what it is for, one problem, one ideal, one solution, how to tell it works, and for a solution that is not code two ways to do it.
     ``draft-types`` stands for a type with no specification yet (``next_milestone.specify_first_type_act`` says which). None when the draft is there. With ``brief``, two ways and a sign for a solution that people carry out end the draft: it says to go and try."""
     from esoi.optimization.keep_metric_record import next_milestone
-    if intent.is_top and not (intent.row.get("vision_statement") or "").strip():
+    from esoi.optimization.leaderboard import left_open
+    if intent.is_top and not (intent.row.get("vision_statement") or "").strip() and not left_open.left(config, intent.intent_id, "vision"):
         return specify_field_act(config, intent)
     mine = [r for r in loaded.every_solution() if r.get("intent_id") == intent.intent_id]
     if brief and not config.has_code and (ready := next((act for r in mine if (act := go_and_try_act(config, loaded, r))), None)):
         return ready   # two ways and a sign are enough to begin: every empty field waits for --all
     if next_milestone.first_missing_type(loaded, intent.intent_id)[0]:
         return {"kind": "draft-types"}
-    if not any(ids(r.get("metric_ids", "")) for r in mine):
+    signs = [r for r in mine if ids(r.get("metric_ids", "")) or left_open.left(config, r["solution_id"], "metric")]
+    if not signs:
         return form_metric_act(config, loaded, mine[0]) if mine else None
     if config.has_code:
         return None
-    return alternative_act(config, loaded, next(r for r in mine if ids(r.get("metric_ids", ""))))
+    return alternative_act(config, loaded, signs[0])
 
 
 QUESTIONS = {"who": ("Who is it for, what have you heard from them, and who decides?", "what must not happen"),
              "never": ("What must not happen to anyone, however well it goes otherwise?", "how often you can try it"),
-             "often": ("How often can you try it: every day, twice a week, once a month, only once? Or give the date on which you will look, as YYYY-MM-DD.", "trying it")}
-PERIODS = {"day": 1, "daily": 1, "night": 1, "evening": 1, "morning": 1, "weekday": 1, "week": 7, "weekly": 7, "weekend": 7, "fortnight": 14, "month": 30, "monthly": 30, "season": 90, "quarter": 90,
-           "year": 365, "yearly": 365, "annually": 365}
-COUNTED = {"once": 1, "one": 1, "twice": 2, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "few": 3}
+             "often": ("How often can you try it: every day, twice a week, once a month, only once? Or give the date on which you will look, such as 5 February 2027.", "trying it")}
 LONG_WAIT = 365   # days: when a comparison would take longer, the first try of each way is looked at instead
 
 
 def question_before_trying(config, sid: str, asks: Sequence[str] = tuple(QUESTIONS)) -> Optional[Dict[str, Any]]:
     """The first question of ``asks`` nobody has answered yet before a way is tried: who it is for and who decides, what must not happen, and how often it can be tried. Each can be skipped.
     None once a way was tried and one is chosen: then it is too late to ask."""
-    from esoi.optimization.leaderboard import noted_by_hand
+    from esoi.optimization.leaderboard import asked_before_a_number, left_open, noted_by_hand
     from esoi.optimization.leaderboard.selected_implementation import selected_implementation
     tried = bool(noted_by_hand.tries(config, sid))
     if tried and (selected_implementation(config, sid) or {}).get("id"):
         return None
     answered = noted_by_hand.answers(config, sid)
-    key = next((k for k in asks if k not in answered), "")
+    held, words = noted_by_hand.unread(config, sid)
+    key = next((k for k in asks if (k not in answered or k == held) and not left_open.put_off(config, sid, k)), "")
     if not key:
         return None
+    if key == held:
+        question = f"{asked_before_a_number.not_read(words)}{QUESTIONS[key][0]}"
+        return asked_act(sid, key, question, asked_before_a_number.answer_command(sid, key), QUESTIONS[key][1], asked_before_a_number.choices(sid, key, words))
     asked, after = QUESTIONS[key]
     question = f"Before {'the next try' if tried else 'you try it'}: {asked} (To leave it out, answer skip.)"
-    command = f'esoi knowledge add --solution {sid} --claim "{noted_by_hand.ASKED[key]}: YOUR ANSWER" --source "person: in their own words" --apply'
-    return {"kind": "add-alternative", "solution": sid, "asks": key, "question": question, "command": command, "after": after, "holder": {"type": "", "name": ""}, "text": f"{question} `{command}`"}
+    command = asked_before_a_number.answer_command(sid, key)
+    return asked_act(sid, key, question, command, after)
+
+
+def asked_act(sid: str, about: str, question: str, command: str, after: str, choices: Sequence[Mapping[str, str]] = ()) -> Dict[str, Any]:
+    """The act that asks one thing about a solution; ``choices`` are what an answer that wasn't read can mean, each with its command."""
+    from esoi.optimization.leaderboard.asked_before_a_number import in_a_line
+    return {"kind": "add-alternative", "solution": sid, "asks": about, "question": question, "command": command, "after": after, **({"choices": [dict(one) for one in choices]} if choices else {}),
+            "holder": {"type": "", "name": ""}, "text": in_a_line(question, command, choices)}
 
 
 def question_after_a_change(sid: str, found: Any, chosen: str) -> Optional[Dict[str, Any]]:
@@ -122,41 +134,24 @@ def question_after_a_change(sid: str, found: Any, chosen: str) -> Optional[Dict[
     return {"kind": "add-alternative", "solution": sid, "question": question, "command": command, "after": f"the same for {', '.join(ways[1:])}" if ways[1:] else "", "holder": {"type": "", "name": ""}, "text": f"{question} `{command}`"}
 
 
-def rhythm(said: str) -> Tuple[str, float]:
-    """How often something can be tried, from a person's plain words: ``("once", 0)``, ``("date", its ordinal)``, ``("every", days between two tries)``, or ``("", 0)`` when the words don't say."""
-    text = said.lower()
-    if found := re.search(r"\b\d{4}-\d\d-\d\d\b", text):
-        try:
-            return "date", datetime.date.fromisoformat(found[0]).toordinal()
-        except ValueError:
-            return "", 0
-    unit = next((m for m in re.finditer(r"[a-z]+", text) if m[0].removesuffix("s") in PERIODS or m[0] in PERIODS), None)
-    if unit is None:
-        return ("once", 0) if re.search(r"\b(once|one time|1 time|one-off|a single time)\b", text) else ("", 0)
-    days = PERIODS.get(unit[0]) or PERIODS[unit[0].removesuffix("s")]
-    before = text[:unit.start()]
-    number = next((int(w) if w.isdigit() else COUNTED[w] for w in re.findall(r"\d+|[a-z]+", before) if (w.isdigit() and int(w)) or w in COUNTED), 1)
-    if apart := re.search(r"\bevery (\d+|two|three|four|five|six|few|other|second)\b", before):   # every three days, every other week
-        return "every", days * (int(apart[1]) or 1 if apart[1].isdigit() else COUNTED.get(apart[1], 2))
-    return "every", days / number
-
-
-def when_to_look(config, sid: str, tries_left: int, ways: int) -> Tuple[str, str, str]:
-    """``(the kind of rhythm, the day to look as a date or blank, that in words)``, from what the person said about how often it can be tried."""
+def when_to_look(config, sid: str, ways: int) -> Tuple[str, str, str]:
+    """``(the kind of rhythm, the day to look as a date or blank, that in words)``, from what the person said about how often it can be tried. The day is counted from when they said it, so it stays where it is and comes."""
     from esoi.optimization.leaderboard import noted_by_hand, noted_standing
     said, today = noted_by_hand.answers(config, sid).get("often", ""), datetime.date.today()
+    given = next((day for _, _, day in reversed(noted_by_hand.said_about(config, sid, "often")) if day), "")
+    began = datetime.date.fromisoformat(given) if given else today
     kind, number = rhythm(said)
     if kind == "date":
         day = datetime.date.fromordinal(int(number)).isoformat()
-        return kind, day, f"Look again on {day}, the day you chose."
+        return kind, day, f"{'Look' if one_answer(said) else 'Look again'} on {day}, the day you chose."
     if kind == "every":
-        days = tries_left * number
+        days = ways * noted_standing.LEAST_TRIES * number
         if days > LONG_WAIT:
-            day = (today + datetime.timedelta(days=round(ways * number))).isoformat()
-            return kind, day, f"At that pace enough tries for a comparison would take until {(today + datetime.timedelta(days=round(days))).year}. So look on {day}, after one try of each, and decide by what you know then."
-        day = (today + datetime.timedelta(days=max(1, round(days)))).isoformat()
-        return kind, day, f"Look again on {day}: by then each way can have {noted_standing.LEAST_TRIES} tries."
-    return kind, "", "" if kind == "once" else f"Look again when you said ({said}), or once each way has {noted_standing.LEAST_TRIES} tries." if said else \
+            day = (began + datetime.timedelta(days=round(ways * number))).isoformat()
+            return kind, day, f"At that pace enough tries for a comparison would take until {(began + datetime.timedelta(days=round(days))).year}. So look on {day}, after one try of each, and decide by what you know then."
+        day = (began + datetime.timedelta(days=max(1, round(days)))).isoformat()
+        return kind, day, f"Look again on {day}: by then each way can have {noted_standing.LEAST_TRIES} tries, the fewest that can show anything."
+    return kind, "", "" if kind == "once" else f"Look again when you said ({closed_answers.words_of(said)}), or once each way has {noted_standing.LEAST_TRIES} tries." if said and not closed_answers.read("often", said).meaning else \
         f"Look again once each way has {noted_standing.LEAST_TRIES} tries, or on a day you choose now."
 
 
@@ -173,27 +168,40 @@ def in_turn(noted: Dict[str, int], left: List[str], title: Dict[str, str]) -> Tu
     return f"Nobody has chosen a way yet, so try {'both' if len(left) == 2 else 'all of them'} in turn. Fewer tries so far: {' and '.join(title.get(w, w) for w in behind)} (tries: {counts}). {first}", behind[0] if len(behind) == 1 else "THE-WAY-YOU-TRIED"
 
 
-def to_do_now(row: Dict[str, str], ways: List[str], noted: Dict[str, int], title: Dict[str, str], careful: str, when: str, never: str) -> List[Dict[str, Any]]:
-    """What to do now as a person sees it: the same table as for something an intent applies (``carry_out.screen_of``), each thing behind its name and their words as they are."""
+def to_do_now(row: Dict[str, str], ways: List[str], noted: Dict[str, int], title: Dict[str, str], careful: str, when: str, never: str, sign: str = "", before: str = "", change: Sequence[str] = ()) -> List[Dict[str, Any]]:
+    """What to do now as a person sees it: the same table as for something an intent applies (``carry_out.screen_of``), each thing behind its name and their words as they are. ``sign``: what decides about
+    something done one time, where nobody takes turns. ``before``: how many tries it takes, said before the first. ``change``: how the stopped way can be tried without what crossed the line."""
     from esoi.structure.library_adoption.screen import Piece, as_data, table
     rows = [Piece("answer", (row.get("purpose") or row.get("name") or row["solution_id"]).strip(), label="What to do")]
     rows += [Piece("row", title.get(way, way) + (f" ({amount(noted[way], "try")} so far)" if noted.get(way) else ""), label="" if n else "How to do it" if len(ways) == 1 else "Ways to try") for n, way in enumerate(ways)]
-    rows += [Piece("row", "In any order you like, each about as often" if len(ways) == 2 else "In any order you like, all about as often", label="In turn")] if len(ways) > 1 else []
-    rows += [Piece("row", text, label=label) for label, text in (("Go carefully", careful), ("Must not happen", never), ("When to look", when.removeprefix("Look again ").replace("on ", "On ", 1) if when.startswith("Look again on ") else when)) if text]
-    return as_data([Piece("heading", "TO DO NOW"), *table(rows)])
+    rows += [Piece("row", "In any order you like, each about as often" if len(ways) == 2 else "In any order you like, all about as often", label="In turn")] if len(ways) > 1 and not sign else []
+    rows += [Piece("row", text, label=label) for label, text in (("Go carefully", careful), ("Must not happen", never), ("You decide by", sign), ("When to look", re.sub(r"^Look (?:again )?on ", "On ", when)), ("Before you start", sentence(before.removeprefix("Before you start: ")))) if text]
+    return as_data([Piece("heading", "TO DO NOW"), *table(rows), *(Piece("command", line, indent=2) if line.startswith("esoi ") else Piece("look", line, indent=2) for line in change)])
+
+
+def said_and_unread(config, loaded, sid: str) -> Optional[Dict[str, Any]]:
+    """The question what somebody's words about a try mean, where no result holds them yet: it comes before every other."""
+    from esoi.optimization.leaderboard import left_open, noted_standing
+    ways = {i["implementation_id"].split(":", 1)[-1]: (i.get("name") or i["implementation_id"]).strip() for i in loaded.implementations if i.get("solution_id") == sid}
+    one = left_open.waiting(config, sid, list(ways))
+    return left_open.act(one, ways, noted_standing.words_of((noted_standing.metrics_of(loaded, sid) or [{}])[0]), takes=noted_standing.takes_now(config, loaded, sid)) if one else None
 
 
 def go_and_try_act(config, loaded, row: Dict[str, str]) -> Optional[Dict[str, Any]]:
     """For a solution that people carry out, with two ways and a sign: what to ask first, then to try the ways in turn and when to look, or that it is time to look. None while a way or the sign is
     missing. It never advises a way: until a person has chosen, it only says which has fewer tries."""
-    from esoi.optimization.leaderboard import noted_by_hand, noted_standing
+    from esoi.optimization.leaderboard import how_many_tries, left_open, noted_by_hand, noted_for_a_person, noted_standing, way_in_use
     sid = row.get("solution_id", "")
     ways = [i["implementation_id"].split(":", 1)[-1] for i in loaded.implementations if i.get("solution_id") == sid and not is_archived(i)]
     if len(ways) < 2 or not ids(row.get("metric_ids", "")):
         return None
-    if asks := question_before_trying(config, sid):
+    if asks := said_and_unread(config, loaded, sid) or question_before_trying(config, sid):
         return asks
-    chosen, found = noted_standing.selected_name(loaded, sid), noted_standing.comparison(config, sid, loaded)
+    found = noted_standing.comparison(config, sid, loaded)
+    now = way_in_use.way_in_use(config, loaded, sid, found)
+    if stopped := now.nothing_left():
+        return stopped if not left_open.put_off(config, sid, "another way") else None
+    chosen, crossed, left, title = now.use, now.stopped, now.left, now.title
     if asks := question_after_a_change(sid, found, chosen):
         return asks
     aside = found.main.aside if found else []   # noted for another vision, purpose or metric: shown as from before, and no try of what is meant now
@@ -201,46 +209,63 @@ def go_and_try_act(config, loaded, row: Dict[str, str]) -> Optional[Dict[str, An
     for one in noted_by_hand.tries(config, sid):
         if one not in aside:
             noted[one.impl] = noted.get(one.impl, 0) + 1
-    crossed = [way for way in ways if way in (found.crossed if found else {})]
-    left = [way for way in ways if way not in crossed]
-    title = {i["implementation_id"].split(":", 1)[-1]: (i.get("name") or i["implementation_id"]).strip() for i in loaded.implementations if i.get("solution_id") == sid}
-    kind, look, when = when_to_look(config, sid, sum(max(0, noted_standing.LEAST_TRIES - noted[way]) for way in left), len(left))
-    never = noted_by_hand.answers(config, sid).get("never", "")
+    kind, look, when = when_to_look(config, sid, len(left))
+    said = noted_by_hand.answers(config, sid)
+    never, once = said.get("never", ""), one_answer(said.get("often", "")) and max(noted.values()) < 2      # one answer from each is all there will be
+    come = bool(look) and look <= datetime.date.today().isoformat()
+    metric = noted_standing.words_of((noted_standing.metrics_of(loaded, sid) or [{}])[0])
+    if come and kind == "every" and noted_by_hand.answers(config, sid) and max(noted.values()) < noted_standing.LEAST_TRIES:
+        when = f"{look} has come, the day by which each way could have {noted_standing.LEAST_TRIES} tries. Decide by what you know now, or go on for a while."
     guard = f" Must not happen: {never.rstrip('.')}." if never else ""
-    choose = f"esoi override {sid} --implementation NAME --why TEXT --by NAME --apply"
-    side_by_side, note_it = f"esoi select --promote {sid}", 'esoi attest {} {} --result ' + ("NUMBER" if found and found.main.kind == noted_by_hand.NUMBER else "pass") + ' --reason "WHAT HAPPENED"'
+    change = noted_by_hand.changed_way(sid, title.get(crossed[0], crossed[0])) if crossed else []
+    change_it, after_turn = "".join(line if n == 0 else f" `{line}`." for n, line in enumerate(change)), ""
+    before = how_many_tries.before_you_start(noted_standing.is_share(metric)) if not any(noted.values()) and not once and len(left) > 1 and chosen not in noted else ""
+    takes = noted_standing.takes_now(config, loaded, sid, found)
+    choose = way_in_use.choose_command(sid, found.ahead if found and once and found.ahead else "NAME")
+    side_by_side, note_it = f"esoi select --promote {sid}", 'esoi attest {} {} --result ' + ("NUMBER" if takes == noted_by_hand.NUMBER else "pass") + ' --reason "WHAT HAPPENED"'
+    if chosen in noted and once and noted[chosen]:      # done, noted and chosen: nothing of it is left to do
+        return None
     if chosen in noted:
         question = f"Nothing more to write: go and do it, this way: {title.get(chosen, chosen)}, which was chosen. Then note how it went.{guard}" + (f" Look again on {look}." if look > datetime.date.today().isoformat() and kind == "date" else "")
         command, after, look = note_it.format(sid, chosen), "", look if kind == "date" else ""
-    elif found and (asks := found.verdict.asks):
-        return {"kind": "add-alternative", "solution": sid, "asks": asks.label, "question": asks.question, "command": asks.command, "after": "how sure the comparison is, and the choice", "holder": {"type": "", "name": ""}, "text": asks.text}
-    elif not left:
-        question, command, after = f"Every way crossed a line ({', '.join(title.get(w, w) for w in crossed)}). Don't go on with any of them before whoever decides has looked at it. What else could you do?", f'esoi new implementation {sid} "YOUR ANSWER" --apply', ""
-    elif kind == "once":
-        question = (f"It can be done only once, so trying both to compare them won't work. Take a cheap look at each first: {'; '.join(title.get(w, w) for w in left)}. Ask two people who did it, or do the smallest piece of it for a day. "
-                    f"Write down what you learn. When you know enough, choose: `{choose}`.{guard}")
-        command, after = f'esoi knowledge add --solution {sid} --claim "WHAT YOU LEARNED" --source "WHO OR WHAT TOLD YOU" --apply', ""
-    elif min(noted[way] for way in left) >= noted_standing.LEAST_TRIES or (kind == "date" and look <= datetime.date.today().isoformat() and any(noted.values())):
+    elif found and (asks := found.verdict.asks) and not left_open.put_off(config, sid, asks.label):
+        return asked_act(sid, asks.label, asks.question, asks.command, "how sure the comparison is, and the choice", asks.choices)
+    elif min(noted[way] for way in left) >= noted_standing.LEAST_TRIES or (kind == "date" and come and any(noted.values()) and not once):
         question = ("There are enough tries to look at." if kind != "date" or min(noted[way] for way in left) >= noted_standing.LEAST_TRIES else f"{look}, the day you chose to look, has come.") + " Look at all of them with your notes, and decide."
         command, after = side_by_side, ""
+    elif once and any(noted[way] for way in left) and (come or found.verdict.once and found.ahead):      # what each showed stands beside their own sign, and nobody waits for more tries
+        question = (f"{look}, the day you chose to look, has come. " if come else "") + f"{noted_for_a_person.with_names(found.verdict.text, title)}. Choose now{'' if come or not look else f', or wait until {look}'}.{guard}"
+        command, after = choose, ""
+    elif kind == "date" and come:      # nothing is noted: whoever forgot, or got no answer, needs the reminder most
+        question = (f"{look}, the day you chose to look, has come, and nothing is noted yet. What happened with each: {'; '.join(title.get(w, w) for w in left)}? No answer or no change is a result too{f'. You decide by: “{metric}”' if once and metric else ''}. Note it, or choose now by what you know: "
+                    f"`{choose}`.{guard}")
+        command, after = note_it.format(sid, "THE-WAY-YOU-TRIED"), f'or another day: `esoi answer {sid} "how often: YYYY-MM-DD" --apply`'
     else:
         if len(left) == 1:
-            turn, way = (f"{' and '.join(title.get(w, w) for w in crossed)} crossed a line, so only {title.get(left[0], left[0])} is left. It is not known whether that would have prevented the harm, so ask this first. If you go on with it, go carefully.", left[0])
+            turn, way = (f"{' and '.join(title.get(w, w) for w in crossed)} crossed a line and is stopped until somebody decides, so {title.get(left[0], left[0])} is left. It is not known whether {title.get(left[0], left[0])} would have prevented it, so ask this first. If you go on with it, go carefully.", left[0])
+            after_turn = f" {change_it}"
+        elif once:
+            turn, way = f"Start with whichever you like, or with all at once: {'; '.join(title.get(w, w) for w in left)}. If only one of them can be done, ask somebody who did the other how it went." + (f" You decide by: “{metric}”." if metric else ""), "THE-WAY-YOU-TRIED"
         else:
             turn, way = in_turn(noted, left, title)
-        question = f"Nothing more to write: go and do it. {turn} Then note how it went. {when}{guard}"
+        question = f"Nothing more to write: go and do it. {turn}{after_turn} Then note how it went.{when and f" {when}"}{guard}{f' {before}' if before else ''}"
         command, after = note_it.format(sid, way), f"`{side_by_side}` shows them side by side"
     doing = question.startswith("Nothing more to write")
-    shown = to_do_now(row, [chosen] if chosen in noted else left, noted, title, "" if len(left) > 1 or chosen in noted else turn, when if chosen not in noted or kind == "date" else "", never) if doing else []
-    return {"kind": "add-alternative", "solution": sid, **({"screen": shown} if shown else {}), "question": question, "command": command, "after": after, "look_on": look, "tries": noted, "ways": {way: title.get(way, way) for way in left}, "undirected": noted_standing.undirected(config, sid, loaded, found), "holder": {"type": "", "name": ""}, "text": f"{question} `{command}`"}
+    shown = to_do_now(row, [chosen] if chosen in noted else left, noted, title, "" if len(left) > 1 or chosen in noted else turn, when if chosen not in noted or kind == "date" else "", never, (metric or "what each brings") if once and chosen not in noted else "", before, change if after_turn else ()) if doing else []
+    return {"kind": "add-alternative", "solution": sid, **({"screen": shown} if shown else {}), "question": question, "command": command, "after": after, "look_on": look, "takes": takes, "tries": noted, "ways": {way: title.get(way, way) for way in ways if way in left or way == chosen}, "undirected": "" if left_open.direction_open(config, sid) else noted_standing.undirected(config, sid, loaded, found), "left_today": left_open.left_today(config, sid, ways), "holder": {"type": "", "name": ""}, "text": f"{question} `{command}`"}
 
 
 def alternative_act(config, loaded, row: Dict[str, str]) -> Optional[Dict[str, Any]]:
     """For a solution that is carried out by people and not by code: a way to do it, until there are two to compare, then a first try of each, noted by hand."""
+    from esoi.optimization.leaderboard import left_open
     sid = row.get("solution_id", "")
     ways = [i for i in loaded.implementations if i.get("solution_id") == sid and not is_archived(i)]
+    if asks := said_and_unread(config, loaded, sid):
+        return asks
+    if len(ways) < 2 and (left_open.left if ways else left_open.put_off)(config, sid, "another way"):
+        return None
     if len(ways) > 1:
-        from esoi.optimization.leaderboard import noted_by_hand
+        from esoi.optimization.leaderboard import noted_by_hand, noted_standing
         noted = noted_by_hand.joined(config, sid)
         untried = [w for w in ways if w["implementation_id"].split(":", 1)[-1] not in noted]
         if not untried:
@@ -250,14 +275,53 @@ def alternative_act(config, loaded, row: Dict[str, str]) -> Optional[Dict[str, A
         names = [w.get("name") or w["implementation_id"].split(":", 1)[-1] for w in untried]
         both = len(untried) > 1
         name = "THE-WAY-YOU-TRIED" if both else untried[0]["implementation_id"].split(":", 1)[-1]
-        question = (f"Try each way once: {'; '.join(names)}. Which comes first is your choice, not advice." if both else f"Try this way once too: {names[0]}.") + " How did it go? (Write fail in place of pass when it did not go well.)"
-        command = f'esoi attest {sid} {name} --result pass --reason "WHAT HAPPENED"'
+        question = (f"Try each way once: {'; '.join(names)}. Which comes first is your choice, not advice." if both else f"Try this way once too: {names[0]}.") + (" What was the number?" if (takes := noted_standing.takes_now(config, loaded, sid)) == noted_by_hand.NUMBER else " How did it go? (Write fail in place of pass when it did not go well.)")
+        command = f'esoi attest {sid} {name} --result {"NUMBER" if takes == noted_by_hand.NUMBER else "pass"} --reason "WHAT HAPPENED"'
         after = "a try of the other way" if both else "the details, which can wait"
-        return {"kind": "add-alternative", "solution": sid, "question": question, "command": command, "after": after, "holder": {"type": "", "name": ""}, "text": f"{question} Note it with `{command}`. After that: {after}."}
+        return {"kind": "add-alternative", "solution": sid, "question": question, "command": command, "after": after, "takes": takes, "ways": {w["implementation_id"].split(":", 1)[-1]: name for w, name in zip(untried, names)}, "undirected": noted_standing.undirected(config, sid, loaded, noted_standing.comparison(config, sid, loaded)),
+                "left_today": left_open.left_today(config, sid, [name]), "holder": {"type": "", "name": ""}, "text": f"{question} Note it with `{command}`. After that: {after}."}
     question = f"What is {'another' if ways else 'one'} way to do it, in a few words? (For: {row.get('name') or sid})"
     command = f'esoi new implementation {sid} "YOUR ANSWER" --apply'
     after = "trying each, and noting how it went" if ways else "a second way, to compare it with"
     return {"kind": "add-alternative", "solution": sid, "question": question, "command": command, "after": after, "holder": {"type": "", "name": ""}, "text": f"{question} Write it with `{command}`. After that: {after}."}
+
+
+def by_people_act(config, loaded, row: Dict[str, str]) -> Optional[Dict[str, Any]]:
+    """What a solution that people carry out still needs before it is tried: a way to do it and a sign, then how the one way went."""
+    from esoi.optimization.leaderboard import left_open, noted_by_hand, noted_standing
+    sid = row["solution_id"]
+    if act := alternative_act(config, loaded, row):
+        return act
+    ways = [i for i in loaded.implementations if i.get("solution_id") == sid and not is_archived(i)]
+    if not ids(row.get("metric_ids", "")) and not left_open.left(config, sid, "metric"):
+        return form_metric_act(config, loaded, row)
+    if asks := question_before_trying(config, sid, ("never",)):
+        return asks
+    if len(ways) != 1:
+        return None
+    way, name = ways[0]["implementation_id"].split(":", 1)[-1], ways[0].get("name") or ways[0]["implementation_id"]
+    never, question = noted_by_hand.answers(config, sid).get("never", ""), f"Nothing more to write: go and do it: {name}. Then note how it went."
+    question += f" Must not happen: {never.rstrip('.')}." if never else ""
+    takes = noted_standing.takes_now(config, loaded, sid)
+    command = f'esoi attest {sid} {way} --result {"NUMBER" if takes == noted_by_hand.NUMBER else "pass"} --reason "WHAT HAPPENED"'
+    return {"kind": "add-alternative", "solution": sid, "question": question, "command": command, "after": "", "takes": takes, "ways": {way: name}, "undirected": noted_standing.undirected(config, sid, loaded, noted_standing.comparison(config, sid, loaded)),
+            "left_today": left_open.left_today(config, sid, [way]), "holder": {"type": "", "name": ""}, "text": f"{question} `{command}`"}
+
+
+def still_to_ask(config, loaded, intent, missing: str, alone: bool) -> Tuple[str, bool]:
+    """``(the type to ask about next, whether they said that they don't know)``: a type nobody can answer isn't asked again, and with a vision a person alone isn't asked for an ideal, because it says already how it is once it goes well."""
+    from esoi.optimization.keep_metric_record.next_milestone import SPECIFICATION_TYPES
+    from esoi.optimization.leaderboard import left_open
+    from esoi.optimization.keep_metric_record.next_milestone import intent_solutions
+    if not missing:
+        return "", False
+    left = [t for t, _ in SPECIFICATION_TYPES if left_open.left(config, intent.intent_id, t.removesuffix("s"))]
+    answered = ["ideals"] if alone and not intent_solutions(loaded, intent.intent_id) and ((intent.row.get("vision_statement") or "").strip() or left_open.left(config, intent.intent_id, "vision")) else []
+    if missing not in (*left, *answered):
+        return missing, False
+    held = {"problems": loaded.problems, "ideals": loaded.ideals, "solutions": intent_solutions(loaded, intent.intent_id)}
+    rest = [t for t, _ in SPECIFICATION_TYPES if t not in (*left, *answered) and not any(r.get("intent_id", "") == intent.intent_id for r in held[t])]
+    return (rest[0], False) if rest else ("solutions", True) if "solutions" in left and not held["solutions"] else ("", False)
 
 
 def solution_gap_act(row: Dict[str, str]) -> Optional[Dict[str, Any]]:
@@ -349,10 +413,9 @@ def add_problem_act(loaded, row: Dict[str, str]) -> Optional[Dict[str, Any]]:
     if any(p in known for p in ids(row.get("problem_ids", ""))):
         return None
     sid, intent = row.get("solution_id", ""), row.get("intent_id", "")
-    command = f'esoi specs add {intent} problem "WHAT GOES WRONG WITHOUT {sid}, in one sentence"'
-    return {"kind": "add-problem", "solution": sid, "intent": intent, "command": command, "then": f'esoi specs set {sid} problem_ids PROBLEM_ID --by person', "holder": {"type": "", "name": ""},
-            "text": f"{sid} names no problem that exists, and a solution is there because of one. Write the problem: `{command}` shows what would be written (add --apply to write it), "
-                    f"then link it with `esoi specs set {sid} problem_ids PROBLEM_ID --by person`."}
+    command = f'esoi specs add {intent} problem "WHAT GOES WRONG WITHOUT IT" --solution {sid} --apply'
+    return {"kind": "add-problem", "solution": sid, "intent": intent, "command": command, "holder": {"type": "", "name": ""},
+            "text": f"{sid} names no problem that exists, and a solution is there because of one. In one sentence, what goes wrong without it? `{command}` writes the problem and links it (without --apply it shows what would be written)."}
 
 
 FORMULA_WORDS = ("a metric that combines other metrics has their ids with weights, [(metric-id, weight), ...], written by `esoi metric compose SOLUTION_ID --use A:0.6,B:0.4 --apply`; "

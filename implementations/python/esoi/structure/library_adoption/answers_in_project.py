@@ -21,6 +21,7 @@ from esoi.structure.intent_registry import authorship, rowedit
 from esoi.structure.intent_registry.record_the_latest_interaction import interactions
 from esoi.structure.intent_registry.specs import is_archived
 from esoi.structure.intent_registry.tables import id_of
+from esoi.optimization.leaderboard import left_open
 from esoi.structure.library_adoption import apply_to_intent as applying
 from esoi.structure.library_adoption import exact_fields as fields
 from esoi.structure.library_adoption import take_answers as taking
@@ -299,7 +300,7 @@ def ways_before(project: Project, one: Application) -> Dict[str, Tuple[str, bool
     from esoi.optimization.leaderboard import noted_by_hand
     own = own_solution(project, one)
     last = {t.impl: t for t in noted_by_hand.tries(project.config, own["solution_id"])} if own else {}
-    return {way: ("it didn't work" if noted_by_hand.says_how_it_went(t.said) else t.said, noted_by_hand.went_well(t)) for way, t in last.items()}
+    return {way: ("it went in between" if t.said == "in-between" else "it didn't work" if noted_by_hand.says_how_it_went(t.said) else t.said, noted_by_hand.went_well(t)) for way, t in last.items()}
 
 
 def lessons_here(project: Project) -> Dict[str, List[str]]:
@@ -695,12 +696,14 @@ class Taking:
         try:
             read = noted_by_hand.read_result(one.text)
         except ValueError:
+            if self.by == PERSON:      # their words are kept, and which result they are is asked (``add_outcome``)
+                return way or handed
             problems.append(f'"{one.text}" doesn\'t say how it went: give pass, fail, a share such as 4 out of 5 or 80%, or a number')
             return way
         better = str(one.more.get("better") or "")
         if better not in ("", "higher", "lower"):
             problems.append(f'"better" is higher or lower, not {better!r}')
-        if ways and not better and not noted_by_hand.says_how_it_went(one.text):
+        if ways and not better and self.by != PERSON and not noted_by_hand.says_how_it_went(one.text):      # a person's number is kept, and which way is better is asked (``add_outcome``)
             words = noted_by_hand.words_of(next(iter(noted_standing.metrics_of(self.project.loaded, own["solution_id"])), {}))
             known = noted_standing.direction_of(words, noted_by_hand.tries(self.config, own["solution_id"]))[0]
             if not known and (read.kind != noted_by_hand.SHARE or noted_by_hand.may_be_turned(words)):
@@ -1020,21 +1023,38 @@ class Taking:
     def add_outcome(self, one: Answer) -> None:
         """How it went: a result of the way that was used, where the project has the solution's ways, and what it means for the line in any case."""
         import datetime
-        from esoi.optimization.leaderboard import noted_by_hand
-        from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.attest import AttestError, NoteWords, note_result
+        from esoi.optimization.keep_metric_record import understood as understood_answers
+        from esoi.optimization.leaderboard import closed_answers, noted_by_hand, noted_standing
+        from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.attest import AttestError, NotAResult, NoteWords, note_result
         applied, own = self.line(one.belongs)
         ways = ways_of(self.project, own["solution_id"]) if own else []
         chosen = next((k for k, words in ways if taking.plain(one.field) in (taking.plain(k), taking.plain(words))), "") or (ways[0][0] if ways else "")
+
+        def keep_said() -> None:
+            words = "; ".join(dict.fromkeys(filter(None, (one.text, one.words))))
+            words = one.text if closed_answers.unknown(one.text) or one.text in one.words else words
+            left_open.keep_words(self.config, own["solution_id"] if ways else self.intent_id, chosen or one.belongs, datetime.date.today().isoformat(), one.words if one.text in one.words else words)
+            self.done += [f"{left_open.GO_ON}{understood_answers.NOT_KNOWN}"] if closed_answers.unknown(one.text) else [f"kept as what happened, and no result yet: “{words}”"]
+        try:
+            noted_by_hand.read_result(one.text)
+        except ValueError:
+            return keep_said()
+        day = left_open.day_of(self.config, own["solution_id"] if ways else self.intent_id, chosen or one.belongs, one.words.partition("; ")[0]) or left_open.day_of(self.config, own["solution_id"] if ways else self.intent_id, chosen or one.belongs, one.words)
         if ways:
-            share = noted_by_hand.read_result(one.text).kind == noted_by_hand.SHARE and not noted_by_hand.says_how_it_went(one.text)      # so many times that it worked: more is better, unless they say otherwise
+            read, takes = noted_by_hand.read_result(one.text), noted_standing.takes_now(self.config, self.project.loaded, own["solution_id"])
+            if self.by == PERSON and (read.kind == noted_by_hand.NUMBER if takes == noted_by_hand.SHARE else takes and read.kind != takes and not noted_by_hand.bare(one.text)):      # "it worked" where a number is needed: kept, and the number is asked
+                return keep_said()
+            share = read.kind == noted_by_hand.SHARE and not noted_by_hand.says_how_it_went(one.text)      # so many times that it worked: more is better, unless they say otherwise
             where = short_line(applied) if own["intent_id"] != self.intent_id else ""      # another intent's solution, used here
             try:
-                note_result(self.config, own["solution_id"], chosen, one.text, one.words, self.person, NoteWords(direction=str(one.more.get("better") or ("higher" if share else "")), where=where), say=lambda text: None)
+                note_result(self.config, own["solution_id"], chosen, one.text, one.words, self.person, NoteWords(on=day, direction=str(one.more.get("better") or ("higher" if share else "")), where=where), say=lambda text: None)
+            except NotAResult:      # which way is better isn't known yet
+                return keep_said()
             except AttestError as error:
                 raise NotThere(str(error)) from error
         else:      # no way of it is written here, as for a library's solution: how it went is noted at this use of it
-            note_use(self.config, one.belongs, one.text, one.words, self.person)
-        self.record.outcomes.append({"id": one.belongs, "way": chosen, "result": one.text, "words": one.words, "when": datetime.date.today().isoformat(), "looked": noted_by_hand.read_result(one.text).value > 0})
+            note_use(self.config, one.belongs, one.text, one.words, self.person, day)
+        self.record.outcomes.append({"id": one.belongs, "way": chosen, "result": one.text, "words": one.words, "when": day or datetime.date.today().isoformat(), "looked": noted_by_hand.read_result(one.text).value > 0 or noted_by_hand.read_result(one.text).kind == noted_by_hand.NUMBER or noted_by_hand.bare(one.text)})
         self.done.append(f"how {one.belongs} went: {one.text}")
 
 
@@ -1043,7 +1063,7 @@ def of_its_solution(field: str) -> bool:
     return field == "works when" or field.startswith("way ")
 
 
-def note_use(config: Any, applied_id: str, result: str, words: str, by: str) -> None:
+def note_use(config: Any, applied_id: str, result: str, words: str, by: str, day: str = "") -> None:
     """Keep how one use of an applied solution went with the project's other results, under the id of the applied row."""
     import datetime
     from esoi.optimization.leaderboard import noted_by_hand
@@ -1052,12 +1072,12 @@ def note_use(config: Any, applied_id: str, result: str, words: str, by: str) -> 
         read = noted_by_hand.read_result(result)
     except ValueError as error:
         raise NotThere(str(error)) from error
-    row = {**dict.fromkeys(RESULT_COLUMNS, ""), "date": datetime.date.today().isoformat(), "component": noted_by_hand.component_of(applied_id), "impl": AS_APPLIED, "cases": "1", "passed": f"{read.value:.12g}", "git_sha": noted_by_hand.MARK,
+    row = {**dict.fromkeys(RESULT_COLUMNS, ""), "date": day or datetime.date.today().isoformat(), "component": noted_by_hand.component_of(applied_id), "impl": AS_APPLIED, "cases": "1", "passed": f"{read.value:.12g}", "git_sha": noted_by_hand.MARK,
            "cases_sha": noted_by_hand.MARK, "model": "none", "details": words, "sample": noted_by_hand.MARK, "said": result.strip(), "by": by}
     append_row(config.results_path, row, False, noted_by_hand.COLUMNS)
 
 
-AS_APPLIED = "as-applied"
+AS_APPLIED = left_open.AS_APPLIED
 NEVER = "Must not happen: "
 
 

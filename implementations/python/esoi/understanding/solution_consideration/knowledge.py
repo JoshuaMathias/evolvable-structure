@@ -24,7 +24,7 @@ from __future__ import annotations
 import datetime
 import re
 from pathlib import Path
-from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
+from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 
 from esoi.terminal_text import amount
 from esoi.structure.intent_registry import days, intents
@@ -91,7 +91,11 @@ def replaced(held: Sequence[Mapping[str, str]]) -> Dict[str, str]:
 
 def close_replaced(config) -> None:
     """Write in ``knowledge.csv`` which records of a choice hold no longer, and what replaced each, so that the file itself reads right."""
-    later = replaced(rows(config))
+    supersede(config, replaced(rows(config)))
+
+
+def supersede(config, later: Mapping[str, str]) -> None:
+    """Mark items as replaced: ``later`` says for each id the id of what replaced it."""
     for folder in {r["folder"] for r in rows(config) if r.get("knowledge_id") in later} if later else ():
         held = [investigations.renamed(r) for r in read_csv(Path(folder) / FILE)]
         write_csv(Path(folder) / FILE, COLUMNS, [{**r, "status": "superseded", "status_by": later[r["knowledge_id"]]} if r.get("knowledge_id") in later else r for r in held])
@@ -287,7 +291,7 @@ def add_all(config, new: Sequence[Mapping[str, Any]]) -> List[Tuple[str, bool]]:
                 seen[folder].setdefault(key_of(row.get("claim"), ids(row.get("solution_ids", "")), row.get("perspective")), []).append(row)
         key, context, given = key_of(item["claim"], solutions, item.get("perspective")), one_line(item.get("context")), item.get("knowledge_id")
         same = next((r for r in files[folder] if r.get("knowledge_id") == given), None) if given else None
-        same = same or next((r for r in seen[folder].get(key, []) if not context or not one_line(r.get("context")) or one_line(r.get("context")) == context), None)
+        same = same or next((r for r in seen[folder].get(key, []) if (r.get("status") or "active").strip().lower() == "active" and (not context or not one_line(r.get("context")) or one_line(r.get("context")) == context)), None)      # what was replaced once can be said again
         if same is not None:
             out.append((same.get("knowledge_id", ""), False))
             continue
@@ -331,9 +335,25 @@ def link(config, sid: str, knowledge_id: str) -> str:
     return ""
 
 
+def unlink(config, sid: str, gone: Iterable[str]) -> None:
+    """Take items that hold no longer out of their solution's ``knowledge`` field, so that its page shows only what does."""
+    from esoi.structure.intent_registry.rowedit import edit_row
+    from esoi.understanding.readable_specs import spec_knowledge
+    folder, gone = folder_of(config, sid), set(gone)
+    cell = next((r.get("knowledge") or "" for r in read_csv(folder / "solutions.csv") if r.get("solution_id") == sid), "")
+    if gone & set(listed := spec_knowledge.linked_ids(cell) or []):
+        left = [i for i in listed if i not in gone]
+        edit_row(folder, "solutions.csv", "solution_id", sid, {"knowledge": "knowledge.csv: " + SEP.join(left) if left else ""})
+
+
+def a_published_work(source: str) -> bool:
+    """Whether a source reads like a work somebody can look up, a name and a year ("Rogers, Diffusion of Innovations, 1962"), and not like something that was told."""
+    return bool(re.search(r"\b(1[5-9]|20)\d\d\b", source) and re.search(r"\b[A-Z][a-z]{2,}", source) and not re.search(r"\b(told|said|says|heard|rumou?rs?|person|spoke|conversation|phone|call)\b", source, re.I))
+
+
 def unchecked_evidence(kind: str, source: str) -> str:
     """The remark on a claim called evidence whose source nobody could look up, or an empty string. ESOI never judges whether a claim is true."""
-    if (kind or "").strip().lower() != "evidence" or source_kind(source)[0] in ("result", "evidence", "mistake") or re.search(r"\b(doi:|10\.\d{4,}/|file:|isbn)", source, re.I):
+    if (kind or "").strip().lower() != "evidence" or source_kind(source)[0] in ("result", "evidence", "mistake") or re.search(r"\b(doi:|10\.\d{4,}/|file:|isbn)", source, re.I) or a_published_work(source):
         return ""
     return (f"this is called evidence, but nobody can look up {source.strip()!r}: name where it can be checked (`--source \"url:https://... grade B\"`, `result:COMPONENT/ARM@DATE`, `file:NAME`), or call it a guess "
             "(`--kind \"best guess\"`). ESOI does not check whether a claim is true")

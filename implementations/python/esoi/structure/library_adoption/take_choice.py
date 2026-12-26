@@ -8,8 +8,10 @@ writes after; nothing here is kept before all of the reply is found right.
 * ``choice``: what became of the one before (``was``: wrong, reached or again) and ``why``."""
 from __future__ import annotations
 
+import re
 from typing import Any, Dict, List, Mapping, Sequence, Tuple
 
+from esoi.optimization.leaderboard import closed_answers, left_open
 from esoi.structure.library_adoption import options as choosing
 from esoi.structure.library_adoption import take_answers as taking
 from esoi.structure.library_adoption.applied import REASON
@@ -24,7 +26,7 @@ COMPARED = ("option", "why", "first_if", "fills")
 
 
 def tokens(said: Any) -> List[str]:
-    """What was chosen, one by one: ``"1, 3"`` is two numbers, and any other text is one choice in their words."""
+    """What was chosen, one by one: ``"1, 3"`` is two numbers, and any other text is one choice as it was typed."""
     if isinstance(said, (list, tuple)):
         return [t for s in said for t in tokens(s)]
     text = in_words(said).strip(" .")
@@ -32,12 +34,30 @@ def tokens(said: Any) -> List[str]:
     return [p for p in parts if p] if all(p.isdigit() or not p for p in parts) else [text]
 
 
+def plainly(token: str, there: Sequence[Option], named: Any) -> Tuple[List[str], str]:
+    """``(the numbers of the options that are meant, the reason behind them)`` for a choice in words such as "option 2, its cheap"; none for one that isn't plain, and for an option named by its number, its id or its words."""
+    if named(there, token) or token.isdigit():
+        return [], ""
+    found = closed_answers.pick(token, [o.answer for o in there])
+    return [str(n) for n in found.numbers], found.why
+
+
 class Choice:
     """The options part of one reply (``taking`` is the ``Taking`` it belongs to)."""
 
     def __init__(self, of: Any, given: Dict[str, Any]) -> None:
         self.of, self.given = of, given
-        self.asked = tokens(given.get("choose"))
+        self.asked: List[str] = []
+        self.unclear = ""      # a choice that isn't plainly one of the options: kept, and asked about
+        self.undecided = False      # they don't know which is better
+        self.why_said = ""
+        self.leaves = False      # they know nothing that could be done
+        there = self.existing() if given.get("choose") else []
+        there = [*there, *(Option("", in_words(b.get("answer")), "idea", {}) for b in given.get("options") or [] if isinstance(b, Mapping) and plain(in_words(b.get("answer"))) not in {plain(o.answer) for o in there})]
+        for token in tokens(given.get("choose")):
+            numbers, why = plainly(token, there, self.kept.named) if there else ([], "")
+            self.why_said = self.why_said or why
+            self.asked += numbers or [token]
         self.expanded: set = set()      # the lines that a choice adds, which nobody else has to be asked for
         self.done: List[str] = []
         self.mentioned: List[str] = []
@@ -128,7 +148,10 @@ class Choice:
         problems += wrong
         taken = self.of.project.taken()
         for b, a in zip(brought, read):
-            if a.text:
+            if closed_answers.unknown(a.text):
+                self.leaves = all(closed_answers.unknown(one.text) for one in read)
+            elif a.text:
+                self.kept.all[self.of.intent_id].pop("undecided", None)
                 self.kept.bring(self.of.project, self.of.intent_id, a.text, a.origin, a.words, self.of.person or self.of.by, {k: b[k] for k in LINE_KEYS if b.get(k)}, taken)
                 self.done.append(f"an option: {a.text}")
         if brought:
@@ -198,7 +221,7 @@ class Choice:
     def chosen(self, kept: Dict[str, Any], found: Sequence[Option], shown: Sequence[Option], new: Sequence[Tuple[str, Answer]], problems: List[str]) -> None:
         """What they do now: what they named, else what they plainly said or said yes to."""
         from esoi.structure.library_adoption import confirm_screen
-        of, idents, own = self.of, [], in_words(self.given.get("reason"))
+        of, idents, own = self.of, [], in_words(self.given.get("reason")) or self.why_said
         if own and not self.asked:
             problems.append('"reason" says why they chose something, so it goes with "choose"; for a line that is there already, give an answer with its id as "about" and the reason in "reason"')
         self.pick_ways: List[Tuple[str, str]] = []
@@ -215,12 +238,30 @@ class Choice:
             one = self.kept.named(shown, letters.get(token, token))
             if one is None and (token.isdigit() or not token):
                 problems.append(f"{token} is not an option; there are {len(found)}: {'; '.join(o.answer for o in shown)}")
-            elif one is None:      # something else, in their own words
+            elif one is None and closed_answers.unknown(token):
+                self.undecided = True
+            elif one is None and (not shown or of.by != PERSON and not re.search(r"[\d?]", token)):      # there is nothing yet that it could be instead, or whoever reads their words says that it is new
                 stated = taking.said_so(token, of.record.said)
                 idents.append(self.kept.bring(of.project, of.intent_id, token, STATED if stated else taking.SUGGESTED, token if stated else "", of.person or of.by, {}, of.project.taken())["id"])
+            elif one is None and of.by == PERSON:
+                self.unclear = token
+            elif one is None:
+                problems.append(f'"{token}" is not plainly one of the options; there are {"; ".join(f"{n} {o.answer}" for n, o in enumerate(shown, 1))}. What is new goes in "options" first, and then in "choose" with the same words')
             else:
                 idents.append(one.ident)
         if self.asked and not problems:
+            earlier = str(kept.pop("unclear", "") or "")
+            kept.pop("undecided", None)
+            if self.unclear:
+                kept["unclear"] = self.unclear
+                self.done.append(f"“{self.unclear}”, and nothing is chosen yet")
+                return
+            if self.undecided:
+                kept["undecided"] = choosing.today()
+                self.done.append("that they don't know yet which is better")
+                return
+            if idents and len(self.asked) == 1 and self.asked[0].isdigit() and not own:      # "2 but only if it's cheap", and then 2: what stood behind it is why
+                own = closed_answers.behind(earlier, int(self.asked[0]))
             if idents:
                 self.kept.choose(of.intent_id, list(dict.fromkeys(idents)), "chosen", taking_list(self.given.get("rests_on")), {"by": of.person or of.by, "words": in_words(self.given.get("said")), "out_of": len(found), "reasons": self.why(idents, found, own)})
                 self.done.append(f"chosen: {'; '.join(o.answer for o in found if o.ident in idents) or in_words(self.given['choose'])}")
@@ -273,6 +314,8 @@ class Choice:
     def write(self) -> None:
         from esoi.structure.intent_registry import rowedit
         of = self.of
+        if self.leaves:
+            self.done += left_open.leave(of.config, of.intent_id, "solution")
         if not self.kept.known(of.intent_id, of.project):
             return
         for line, way in getattr(self, "pick_ways", []):
@@ -305,8 +348,9 @@ class Choice:
             for key in ("why", "said"):
                 kept["notes"].get(ident, {}).pop(key, None)
         for ident, row in rows.items():
-            if chosen and ident not in [*chosen, *kept["past"]] and row.get(REASON):
-                kept["notes"].setdefault(ident, {})["said" if choosing.theirs(row, REASON) else "why"] = row[REASON]
+            if chosen and ident not in chosen and row.get(REASON):
+                if ident not in kept["past"]:      # what was tried has a better reason than the one it was chosen for: what became of it
+                    kept["notes"].setdefault(ident, {})["said" if choosing.theirs(row, REASON) else "why"] = row[REASON]
                 of.project.say_why(of.intent_id, ident, REASON, "")
 
     def who(self, problems: List[str], owners: Sequence[str]) -> None:

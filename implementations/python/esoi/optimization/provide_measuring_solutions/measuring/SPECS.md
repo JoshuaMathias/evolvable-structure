@@ -118,7 +118,7 @@
 > - [measure-by-agent-trial](#measure-by-agent-trial): Print one self-contained brief for the agent, have it submit its result in a fixed form, reject a malformed result with how to fix it, and score the stored results. No implementation is selected yet.
 > - [measure-by-perspective](#measure-by-perspective): Carry the perspective and the holder as optional parameters of the class, each resolved from the tier that places the solution, then the classes the solution specializes, then the default of this class. No implementation is selected yet.
 > - [compare-with-alternatives](#compare-with-alternatives): Write the protocol first: question, alternatives, tasks, one deciding measure, analysis and limits. Try the setup on tasks that are never counted, freeze what is measured, run every alternative on the same tasks, analyse as written, have reviewers who weren't involved look for faults, and publish a report and one chart. No implementation is selected yet.
-> - [ask-skeptics-to-try-it](#ask-skeptics-to-try-it): Choose perspectives that differ in expertise, need and patience, including people who won't understand it. Give each its own copy and no word of what others said. Solve what serves the project's purpose, and say plainly what it isn't for. Keep some perspectives unasked for the round that counts. No implementation is selected yet.
+> - [ask-skeptics-to-try-it](#ask-skeptics-to-try-it): Choose perspectives that differ in expertise, need and patience, including people who won't understand it. Draw them at random, and write each one's task before they start. Give each a copy of its own and no word of what others said, and hide known faults in the copies of a few who don't count, to see whether faults are noticed. Ask three, then ten, then thirty, then a hundred, and go back after a miss with everything fixed and with new people. No implementation is selected yet.
 > - [measure-change-quality](change_quality/SPECS.md#measure-change-quality): Find what applies to a change from its files, hand that over before the work, and judge the work by the same finding. Chosen now: [Each Rule, Then Together](change_quality/SPECS.md#measure-change-qualityeach-rule-then-together) (it is the one selected).
 > - [metric-refinement](metric_refinement/SPECS.md#metric-refinement): Hold each metric to its intent owner's own judgement of what it should value, compare alternative forms of the metric by that judgement, and refine it wherever its results and that judgement differ. Chosen now: [Fit Rated by the Intent Owner](metric_refinement/SPECS.md#metric-refinementowner-rated-fit) (it is the one selected).
 > - [measure-screen-quality](screen_quality/SPECS.md#measure-screen-quality): Look at each changed screen as the person who meets it for the first time and then as an expert designer, and let no single weakness hide behind the rest. Chosen now: [Rating after a First Look](screen_quality/SPECS.md#measure-screen-qualitylook-first-then-rate) (it is the one selected).
@@ -1025,7 +1025,7 @@
 
 ### ask-skeptics-to-try-it
 
-<!-- esoi-base: name=14c52b5d approach=b00370ba purpose=38c41093 description=b0f8d552 out_of_scope=397ae1fe measures_of_success=03df2a06 milestones=d31925ff limitations=2de372e9 parameters=00ddc68d application_question=2b13f4f8 specializes=54ae9b14 problem_ids=2371ee41 ideal_ids=4a4d2e68 milestones_sentence=7742d1ed perspective=e5624e31 holder=32e83e92 -->
+<!-- esoi-base: name=14c52b5d approach=2a199279 purpose=38c41093 description=4dfcda91 out_of_scope=397ae1fe measures_of_success=03df2a06 milestones=d31925ff limitations=2de372e9 parameters=faee3a4d application_question=2b13f4f8 specializes=54ae9b14 problem_ids=2371ee41 ideal_ids=4a4d2e68 milestones_sentence=f47e5a00 perspective=e5624e31 holder=32e83e92 -->
 
 > No implementation is selected yet.
 
@@ -1033,11 +1033,11 @@
 
 **Name:** Ask skeptics to try it
 
-**Approach:** Choose perspectives that differ in expertise, need and patience, including people who won't understand it. Give each its own copy and no word of what others said. Solve what serves the project's purpose, and say plainly what it isn't for. Keep some perspectives unasked for the round that counts.
+**Approach:** Choose perspectives that differ in expertise, need and patience, including people who won't understand it. Draw them at random, and write each one's task before they start. Give each a copy of its own and no word of what others said, and hide known faults in the copies of a few who don't count, to see whether faults are noticed. Ask three, then ten, then thirty, then a hundred, and go back after a miss with everything fixed and with new people.
 
 **Purpose:** Ensures what would stop people from using a project is found and solved before they meet it.
 
-**Description:** Before real people meet a project, others look at it as they would: each with a case of their own, a usual way they are content with, a doubt, and an AI that can read and run everything. Each tests it in the way that suits them, reports what they found with where and how, rates it and their usual way on the same statements, and decides whether to use it. What they find is checked, and solved where it serves what the project is for, before the next round.
+**Description:** Before real people meet a project, others try it as they would: each with a real task of their own, a usual way they are content with, a doubt, and an AI that can read and run everything. Each does their task as far as they really would and tells the author what they noticed, with what they did and what happened. Judges who don't know the project weigh each finding, and the project fails with a person who met a flaw that clearly makes it look careless or unreliable. What they find is fixed where the owner would have changed it, had they thought of it, and checked before the next round. Whether they would use it is a second number, asked afterwards.
 
 **Out of scope:** Showing that a project does better than an alternative, which is `compare-with-alternatives`.
 
@@ -1045,11 +1045,11 @@
 
 **Milestones:**
 - bar-set-first
-  - **Sentence:** The statements, the bar and the perspectives are written before anyone looks.
+  - **Sentence:** The rule, the numbers, the perspectives and the tasks are written before anyone looks.
 - dozen-asked
-  - **Sentence:** A dozen have looked, and what they found is checked and solved or answered.
+  - **Sentence:** Three and then ten have tried it, and it failed with no more of them than the bar allows.
 - thirty-asked
-  - **Sentence:** Thirty have looked at one version in one run.
+  - **Sentence:** Thirty have tried one version in one run.
 - hundred-asked
   - **Sentence:** A hundred have, the thirty among them.
 - people-asked
@@ -1058,10 +1058,10 @@
 **Limitations:** AI taking a perspective decides what someone would do and not what they did, and those of one model family share blind spots, so a hundred of them are not a hundred people. Improving after each round makes later rounds easier for the same perspectives.
 
 **Parameters:**
-- containing_solution (the project or solution they look at)
-- perspectives (who, their case, usual way, doubt and way of testing)
-- statements (what they rate, half of it whether they would use it and be better off)
-- bar (the rating and the share of perspectives that pass, set before anyone looks)
+- containing_solution (the project or solution they try)
+- perspectives (who, their case, usual way and doubt)
+- failing (which flaw makes the project fail with a person, who weighs it, and what excuses it)
+- bar (how many people of each round it must not fail with, set before anyone looks)
 
 **Application question:** Who would be hardest to convince, and what would they try first?
 

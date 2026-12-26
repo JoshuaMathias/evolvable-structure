@@ -6,7 +6,7 @@ import shlex
 import sys
 from pathlib import Path
 
-from esoi.terminal_text import amount, failure, sentence
+from esoi.terminal_text import amount, failure, quoted, sentence
 from esoi import command_table
 
 
@@ -19,6 +19,7 @@ def project_file(folder: Path) -> str:
 
 def run_init(config, args: argparse.Namespace) -> int:
     from esoi.standards.the_standard.scaffold import init, init_bare, python_name
+    from esoi.structure.library_adoption import written_for_a_person
     target = Path(args.dir)
     named = getattr(args, "config", None)
     if str(args.dir) == "." and named:   # `esoi --config DIR init`: DIR is the folder to write into (never its parent)
@@ -33,10 +34,13 @@ def run_init(config, args: argparse.Namespace) -> int:
     go_there = "" if root == Path.cwd().resolve() else f"  cd {shlex.quote(str(target))}\n"
     if not args.example:
         init_bare(target, args.force, package=args.package if args.package.isidentifier() else python_name(args.package) if args.package else "")
+        if written_for_a_person.new_folder(root):
+            print(f"Started. What you write down is kept as plain text in this folder.\n\nNext, answer one question at a time:\n{go_there}  esoi next")
+            return 0
         print(f"Started an ESOI project in {root}: esoi.toml and the folder esoi/, with nothing to describe yet.\n\n"
               f"Next, answer one question at a time:\n{go_there}  esoi next\n\n"
               "Do AI sessions work here too? Add this line to CLAUDE.md or AGENTS.md, so that each one sees what is decided:\n"
-              "  Before you plan or change anything, read \"Already decided\" in esoi/README.md, and don't start on what was ruled out.\n\n"
+              "  Before you plan or change anything, read \"Already decided\" in esoi/README.md, and don't start on what was ruled out or stopped.\n\n"
               "To see a working example, in a folder of its own:\n  esoi init --example ../esoi-example")
         return 0
     mixed = target / python_name(args.package or root.name)
@@ -250,6 +254,8 @@ def still_asked(config, solution_id: str, claim: str) -> str:
 
 def run_knowledge(config, args: argparse.Namespace) -> int:
     """``esoi knowledge``: add one item, migrate free-text Knowledge cells, list items, or export cards."""
+    from esoi.optimization.keep_metric_record import understood
+    from esoi.optimization.leaderboard import noted_by_hand
     from esoi.understanding.solution_consideration import knowledge
     if args.action == "cards":
         return knowledge_cards(config, args)
@@ -274,7 +280,11 @@ def run_knowledge(config, args: argparse.Namespace) -> int:
         except ValueError as exc:
             print(failure(f"{exc}"), file=sys.stderr)
             return 2
+        if created and args.solution and (key := noted_by_hand.question_of(args.claim)[0]) and key != "never":      # the newest answer to a question holds; of what must not happen, all of it
+            understood.keep(config, args.solution, args.claim)
         print(f"{'Added' if created else 'Already held:'} {found}")
+        for line in understood.said_back(args.solution or args.intent, args.claim):
+            print(line)
         if args.solution and (args.kind or "best guess").strip().lower() in knowledge.KINDS:
             print(knowledge.link(config, args.solution, found) or f"Listed under {args.solution}" + ("; its page (SPECS.md) shows it after `esoi check --write-docs`" if config.has_code else ""))
             if created and not config.has_code and (still := still_asked(config, args.solution, args.claim)):
@@ -393,8 +403,8 @@ def run_find_unguarded(config, args: argparse.Namespace) -> int:
     by_id = {e["id"]: e for e in index["entries"]}
     top = next((e["id"] for e in index["entries"] if e["kind"] == "intent" and not e.get("refs")), "") or next((e["id"] for e in index["entries"] if e["kind"] == "intent"), "")
     nothing = {"kind": "create-solution", "applies": "specification-writing", "parameters": {"specification_type": "solutions"},
-               "command": f'esoi specs add {top or "INTENT_ID"} solution "{args.text}"', "holder": {"type": "", "name": ""},
-               "text": f"no solution of this project does this yet: create one through the Specify loop. Dry run: `esoi specs add {top or 'INTENT_ID'} solution \"{args.text}\"` (add --apply to write), then `esoi next NEW_SOLUTION_ID` (the id `specs add` prints) names the field to fill in"}
+               "command": f'esoi specs add {top or "INTENT_ID"} solution {quoted(args.text)}', "holder": {"type": "", "name": ""},
+               "text": f"no solution of this project does this yet: create one through the Specify loop. Dry run: `esoi specs add {top or 'INTENT_ID'} solution {quoted(args.text)}` (add --apply to write), then `esoi next NEW_SOLUTION_ID` (the id `specs add` prints) names the field to fill in"}
     how = ("the adopted finder" if adopted else "the default lexical finder (it ranks by words shared with each solution's name, purpose and approach; it cannot tell that different words mean the same thing, and the hub of hubs' finding is better; adopt one with ESOI_FINDER=module:function)")
     from esoi.understanding.find_applicable_solution.lexical_finder import stems
     life = bool(stems(args.text) & {"life", "area", "balanc", "whole", "health"} - {"health"}) or "my life" in args.text.lower()   # wording about a life, its areas or balance is Life Design: the integrated self
@@ -404,7 +414,7 @@ def run_find_unguarded(config, args: argparse.Namespace) -> int:
     clear = bool(top) and by_entry.get(top["id"], {}).get("command_bearing") and top["likelihood"] >= 0.25 and (len(found) < 2 or top["likelihood"] - found[1]["likelihood"] >= 0.1)   # a command-bearing top hit well ahead of the rest counts
     poor = not found or (max(c["likelihood"] for c in found) < POOR_MATCH and not clear)   # a poor match is not an answer: the way to create one is named beside the candidates
     nothing["new_solution_dry_run"] = f'esoi new solution SOLUTION_ID'
-    nothing["new_intention_dry_run"] = f'esoi intent add NAME --vision "{args.text}"'
+    nothing["new_intention_dry_run"] = f'esoi intent add NAME --vision {quoted(args.text)}'
     said = already_decided.settled_for(args.text, [c["id"] for c in found], decided, config, loaded)
     settled = bool(said.ruled_out or said.noted or said.decided and not poor)
     found = [dict(c, decided=said.by_candidate[c["id"]]) if c["id"] in said.by_candidate else c for c in found]
@@ -420,7 +430,7 @@ def run_find_unguarded(config, args: argparse.Namespace) -> int:
         print("  None")
     if settled:
         if said.ruled_out:
-            print("\n".join(["This was ruled out already:", *(f"  {line}" for line in said.ruled_out), "Don't start on it. If something has changed, ask whoever decided; they change it with `esoi override`."]))
+            print("\n".join(["This was stopped, or something with it must not happen:" if any(line.startswith(already_decided.STOPPED) for line in said.ruled_out) else "This was ruled out already:", *(f"  {line}" for line in said.ruled_out), "Don't start on it before whoever answers for it has decided (`esoi override`)." if any(line.startswith(already_decided.STOPPED) for line in said.ruled_out) else "Don't start on it. If something has changed, ask whoever decided; they change it with `esoi override`."]))
         if said.noted:
             print("\n".join(["Already noted about this. Read it before you start:", *(f"  {line}" for line in said.noted)]))
         if not said.ruled_out and not said.noted:

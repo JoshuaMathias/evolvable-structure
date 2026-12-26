@@ -6,7 +6,7 @@ import json
 import sys
 from pathlib import Path
 
-from esoi.terminal_text import Failed, amount, failure
+from esoi.terminal_text import Failed, amount, failure, quoted
 from esoi import command_table
 
 
@@ -645,11 +645,47 @@ def run_apply(config, args: argparse.Namespace) -> int:
 
 
 def run_answer(config, args: argparse.Namespace) -> int:
+    from esoi.structure.intent_registry import registry
     from esoi.structure.library_adoption import answers_in_project
+    options = {k: v for k, v in vars(args).items() if v and k in ("given", "said", "keep", "cut", "answer", "certainty", "option", "choose", "options", "does_it", "went", "learned", "new", "json")}
+    if args.words or args.meaning or not options and any(r.get("solution_id") == args.intent for r in registry.load(config).every_solution()):      # one question about a solution, answered in their words
+        from esoi.optimization.keep_metric_record import understood
+        return understood.run_cli(config, args.intent, args.words, args.apply, fail=lambda text: print(text, file=sys.stderr), means=args.meaning)
     return answers_in_project.run_cli(config, args)
 
 
+def turn_metric(config, solution_id: str, direction: str, by: str, apply: bool) -> int:
+    """``esoi new metric SOLUTION --lower-is-better`` for a metric that is written: its words stay, and what they say of better at their end is said the other way."""
+    from esoi.optimization.keep_metric_record import understood
+    from esoi.optimization.leaderboard import closed_answers
+    from esoi.structure.intent_registry import registry, rowedit
+    ident = f"metric-{solution_id}"
+    row = next(m for m in registry.load(config).metrics if m.get("metric_id") == ident)
+    before = " ".join((row.get("purpose") or row.get("name") or "").split())
+    words = f"{closed_answers.without_better(before)} ({direction} is better)"
+    if closed_answers.read("better", before).meaning == direction:
+        print(f"{ident} says so already: {before}")
+        return 0
+    if apply:
+        try:
+            rowedit.set_fields(config, ident, {"purpose": words, **({"name": words} if (row.get("name") or "") == (row.get("purpose") or "") else {})}, by)
+        except (rowedit.UnknownField, KeyError, ValueError) as exc:
+            print(failure(f"{exc}"), file=sys.stderr)
+            return 2
+    print(f"{'Wrote' if apply else 'Would write'} {ident}: {words}")
+    return print_lines(understood.metric_said_back(solution_id, words) + ([] if apply else ["Nothing is written yet: add --apply"]), None)
+
+
 def run_new(config, args: argparse.Namespace) -> int:
+    from esoi.optimization.keep_metric_record import understood
+    from esoi.optimization.leaderboard import closed_answers, left_open
+    from esoi.structure.library_adoption import written_for_a_person
+    if args.what == "implementation" and args.id and closed_answers.unknown(args.name or ""):      # no other way comes to mind: the one there is can be tried
+        if args.apply:
+            print("\n".join(left_open.leave(config, args.id, "another way")))
+        else:
+            print("Would keep that no other way is known yet (add --apply)")
+        return 0
     if args.what != "metric" and (args.lower_is_better or args.higher_is_better):
         print(failure("--lower-is-better and --higher-is-better go with `esoi new metric`"), file=sys.stderr)
         return 2
@@ -662,6 +698,8 @@ def run_new(config, args: argparse.Namespace) -> int:
                 listed = ", ".join(r["solution_id"] for r in every[:12]) or 'none yet (esoi specs add INTENT solution "TEXT" --apply)'
                 print(failure(f'Say which solution: `esoi new metric SOLUTION_ID "WHAT IT MEASURES" --apply`; the solutions are: {listed}'), file=sys.stderr)
                 return 2
+        if not args.name and (args.lower_is_better or args.higher_is_better) and any(m.get("metric_id") == f"metric-{args.id}" for m in registry_module.load(config).metrics):
+            return turn_metric(config, args.id, "lower" if args.lower_is_better else "higher", args.by, args.apply)
         if args.name and (args.lower_is_better or args.higher_is_better):      # kept in the metric's own words, where every result noted later reads it
             from esoi.optimization.leaderboard.noted_by_hand import direction_in_words
             wanted = "lower" if args.lower_is_better else "higher"
@@ -679,7 +717,7 @@ def run_new(config, args: argparse.Namespace) -> int:
                     specs_edit.rowedit.write_changes(config, where, {"command": f"esoi run {args.id.replace('-', '_')} --impl {coded}"}, "ai")
                 print("\n".join(f"Wrote {rel}" for rel in wrote) + f"\nNext: put a real input and the answer you expect in the example case, then `esoi run {args.id.replace('-', '_')} --impl {coded}`")
                 return 0
-            print(f"Metric metric-{args.id} exists (created by `esoi new solution`): set its text with `esoi specs set metric-{args.id} purpose \"{(args.name or 'WHAT IT MEASURES')}\" --by person`, then `esoi next {args.id}` names the formula and the cases; to combine other metrics: `esoi metric compose {args.id} --use METRIC_A:0.6,METRIC_B:0.4 --apply`; when someone else wants something else, give it a metric of its own: `esoi specs add {row.get('intent_id') or 'INTENT'} metric \"WHAT THEY WANT\" --solution {args.id} --apply`")
+            print(f"Metric metric-{args.id} exists (created by `esoi new solution`): set its text with `esoi specs set metric-{args.id} purpose {quoted(args.name or 'WHAT IT MEASURES')} --by person`, then `esoi next {args.id}` names the formula and the cases; to combine other metrics: `esoi metric compose {args.id} --use METRIC_A:0.6,METRIC_B:0.4 --apply`; when someone else wants something else, give it a metric of its own: `esoi specs add {row.get('intent_id') or 'INTENT'} metric \"WHAT THEY WANT\" --solution {args.id} --apply`")
             return 0
         if row is None:
             print(failure(f"{args.id!r} is not a solution here; `esoi new metric SOLUTION_ID \"WHAT IT MEASURES\" [--apply]`"), file=sys.stderr)
@@ -697,8 +735,14 @@ def run_new(config, args: argparse.Namespace) -> int:
         if error:
             print(failure(f"{error}"), file=sys.stderr)
             return 2
-        for line in lines:
+        if args.apply and written_for_a_person.reads(config):
+            lines = written_for_a_person.wrote(config, "how you will tell", args.name, args.id)
+            print(lines.pop(0))
+        said_back = understood.metric_said_back(args.id, args.name)
+        for line in [*said_back, *lines]:
             print(line)
+        if args.apply and written_for_a_person.reads(config):
+            return 0
         ways = [i["implementation_id"].partition(":")[2] for i in registry_module.load(config).implementations if i.get("solution_id") == args.id and not (i.get("archived") or "").strip()]
         if not specs_edit.is_coded(config, args.id) and len(ways) > 1:
             print(f"Next: try the {len(ways)} ways ({', '.join(ways)}) and note how each goes, `esoi attest {args.id} NAME --result pass`" + ("" if args.apply else "; add --apply to write"))
@@ -713,7 +757,8 @@ def run_new(config, args: argparse.Namespace) -> int:
     if args.what == "implementation":
         from esoi.structure.intent_registry.specify_from_code import newsolution
         try:
-            return print_lines(newsolution.create_implementation(config, args.id, args.name, args.apply), None)
+            lines = newsolution.create_implementation(config, args.id, args.name, args.apply)
+            return print_lines(written_for_a_person.wrote(config, "a way to do it", args.name, args.id) if args.apply and written_for_a_person.reads(config) else lines, None)
         except ValueError as exc:
             print(failure(f"{exc}"), file=sys.stderr)
             return 2
@@ -729,10 +774,12 @@ def run_new(config, args: argparse.Namespace) -> int:
             print(failure(f"Not code? Say in words what it is for, and nothing else is needed: `esoi new solution {args.id} \"WHAT IT IS FOR\" --apply`"), file=sys.stderr)
             print(failure(f"A solution's code lives in a package: add one with `echo 'package = \"{name}\"' >> esoi.toml` and `mkdir {name}`, then run `esoi new solution {args.id}` again"), file=sys.stderr)
         return 2
+    if args.apply and args.name and written_for_a_person.reads(config):
+        return print_lines([*written_for_a_person.wrote(config, "what to get done", args.name, args.id)[:1], f"In commands it is called {args.id}", *written_for_a_person.what_next(config, args.id)], None)
     for rel in written:
         print(f"{'Wrote' if args.apply else 'Would write'} {rel}")
     if not args.apply:
-        said = f' "{args.name}"' if args.name else ""
+        said = f" {quoted(args.name)}" if args.name else ""
         print(f"A dry run: nothing was written. `esoi new solution {args.id}{said} --apply` writes these files" + (f" into intent {args.intent}" if args.intent else "")
               + ("" if said else f". For a small part, say what it is for and it starts as one line: `esoi new solution {args.id} \"WHAT IT IS FOR\" --apply`"))
         return 0
@@ -881,14 +928,16 @@ apply | | Apply solutions that exist to an intent: name one to see its applicati
     --json | action=store_true | As data
     --apply | action=store_true | Write it (a dry run without it)
 answer | | Everything open for an intent, and many answers taken back at once from what somebody said: stated ones are used, implied and suggested ones are shown to the owner as drafts (a dry run without --apply)
-    intent | nargs=? default= | The intent (left out: the only one, or a new one when something was said and nothing exists yet)
+    intent | nargs=? default= | The intent (left out: the only one, or a new one when something was said and nothing exists yet), or the solution whose open question WORDS answer
+    words | nargs=? default= | With a solution: the answer to what `esoi next` asks about it, or to an earlier question the words begin with, such as "how often: every week"; it is said back as it was understood
+    --meaning | default= metavar=ANSWER | With a solution and WORDS that name a question ("how often"): what the answer that is kept means, such as "every week". The words that were given stay beside it
     --from | dest=given default= metavar=FILE | The reply taken apart: said, keep, cut and answers, as `esoi answer` shows the form (- reads standard input)
     --said | default= | The words as they were said
     --keep | default= | What the owner wants of the drafts: all, or ids joined by commas
     --cut | default= | What the owner doesn't want: ids joined by commas
     --answer | action=append default=[] metavar=NUMBER=ANSWER | The owner's own answer to something that is shown with a number (repeatable)
     --certainty | action=append default=[] metavar=LETTER=LEVEL | How sure the owner is of a line or a value now: Open, Guessing, "Between a few", Leaning or Decided (repeatable)
-    --choose | action=append default=[] metavar=OPTION | What they will do, of several options: its number, its id or their own words (repeatable)
+    --choose | action=append default=[] metavar=OPTION | What they will do, of several options: its number, its id or its own words (repeatable); something new is given with --option too
     --option | action=append default=[] metavar=TEXT | Something that could be done, as they say it (repeatable): shown beside the others, to choose from
     --because | default= metavar=WHY | Why they chose it, with --choose: kept as they said it, as the reason of that solution in this intent
     --options | nargs=* default=None metavar=LINE | Show every option of the intent with what is known of it, or every way to do one line
@@ -987,7 +1036,7 @@ override | | The owner chooses an implementation the metric did not select, with
     solution | |
     --implementation | default= | The implementation the owner chooses
     --ruled-out | action=append default=[] metavar=WHAT:WHY | What was ruled out and why, such as "SQLite: it needs a server" (repeatable; with or without --implementation). Every page and `esoi find` then say so
-    --lift | action=store_true | End the override that holds, so that the results decide again
+    --lift | action=store_true | End the override that holds. A program's results then choose again; results noted by hand only propose
     --why | default= | Why (needed with --apply, and recorded)
     --by | default=person-or-ai | The name of the person who decides: an owner of the intent, or a stand-in the owner let choose (`esoi away --may-choose`); an AI agent that runs the command has to name them, and is never recorded as a person
     --agreed-by | default= | The co-owner whose choice holds now and who agreed to this change; without it a different choice is recorded beside theirs and nothing changes

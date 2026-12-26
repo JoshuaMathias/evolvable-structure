@@ -38,9 +38,12 @@ def implementation_line(registry: Registry, view: View, folder: Path, solution: 
         label += " (retired: choose another)"
     if not picked and (settled := already_decided.of_view(view, registry).get(sid)) and settled.what:   # an answer in words is the decision: nothing is left to select
         return f"- **Decided:** {one_line(already_decided.because(settled.what, settled.why))}"
+    if row is None and not picked and by_people(view) and (used := already_decided.used_as(registry, sid)):
+        return f"- **{label}:** {one_line(used)}"
     if row is None:
         return f"- **{label}:** {impl_label(registry, sid, picked) if picked or not by_people(view) else 'None chosen yet'}{who_chose(solution)}"
-    return f"- **{label}:** {readme_links.entry(view, folder, row, 'implementation_id')}{who_chose(solution)}"
+    now = already_decided.of_view(view, registry).get(sid)
+    return f"- **{label}:** {readme_links.entry(view, folder, row, 'implementation_id')}{f' ({now.undecided})' if now and now.undecided else ''}{who_chose(solution)}"
 
 
 def ways_lines(registry: Registry, view: View, folder: Path, solution: Dict[str, str]) -> List[str]:

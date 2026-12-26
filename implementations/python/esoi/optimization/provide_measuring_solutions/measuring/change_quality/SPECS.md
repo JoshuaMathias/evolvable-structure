@@ -89,9 +89,9 @@
 **Limitations:** A rule is routed by words in the lines written, so one about something missing from them is only found when it applies always. Files that no record names have no owner. A model judging house rules calls many sound works broken.
 
 **Knowledge:**
-- Rules routed by what a whole file contains were most of the rules there are, because a long file holds nearly every word. Routed by the lines being written, a usual change had about ten of thirty. *(evidence; owner:the first project to use it, 2026-12-22)* <!-- k-change-quality-1 -->
-- A model asked whether each house rule holds called at least one broken on 23 of 26 sound screens, so its word on a rule is advice and not a gate. *(evidence; owner:the first project to use it, 2026-12-22)* <!-- k-change-quality-2 -->
-- Structure fit, tested on briefs written with care, refused 10 of 11 real changes of code when its brief was filled by code from the lines written, good work included. It needs a brief that says what the change is for. *(evidence; owner:the first project to use it, 2026-12-22)* <!-- k-change-quality-3 -->
+- Rules routed by what a whole file contains were most of the rules there are, because a long file holds nearly every word. Routed by the lines being written, a usual change had about ten of thirty. *(evidence, not checked; owner:the first project to use it, 2026-12-22)* <!-- k-change-quality-1 -->
+- A model asked whether each house rule holds called at least one broken on 23 of 26 sound screens, so its word on a rule is advice and not a gate. *(evidence, not checked; owner:the first project to use it, 2026-12-22)* <!-- k-change-quality-2 -->
+- Structure fit, tested on briefs written with care, refused 10 of 11 real changes of code when its brief was filled by code from the lines written, good work included. It needs a brief that says what the change is for. *(evidence, not checked; owner:the first project to use it, 2026-12-22)* <!-- k-change-quality-3 -->
 
 **Tags:** [{"tag": "measurement", "risk_ids": ["prob-duplicate-solution", "prob-existing-solution-unused"]}]
 

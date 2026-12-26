@@ -42,12 +42,13 @@ include = [
 [docs]
 wiki_extra = ["skill/evolvable-structure/steps.md"]
 
-# What each skeptic said last, on a sheet a person reads; its id and the account are private (.esoi_sheets.env, not in git).
+# What each person's last look brought, on a sheet a person reads; its id and the account are private (.esoi_sheets.env, not in git).
+# The columns that decide come first: Passed (1 or 0, colored), What decided it, Findings to change. The ratings are the second number.
 [sheets.after_run.would_they_use_it]
 csv = "implementations/python/evaluation/components/would_they_use_it/perspectives.csv"
 title = "Perspectives"
 key = "Id"
-colors = ["Rating of ESOI", "Their usual way"]
+colors = ["Passed", "Rating of ESOI", "Their usual way"]
 person = ["Your feedback (never overwritten)"]
 
 [hygiene]

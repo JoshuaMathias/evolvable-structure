@@ -17,6 +17,7 @@ from esoi.structure.library_adoption import options as choosing
 from esoi.structure.library_adoption.applied import ANSWER_REASON, REASON
 from esoi.structure.library_adoption.apply_in_project import Project
 from esoi.structure.library_adoption.options import STEPS, Doer, Option
+from esoi.terminal_text import quoted
 from esoi.structure.library_adoption.screen import Piece, as_data as screen_data, plain, table
 
 OWN = "Why (own words):"      # as whoever chose it, or wants it, said it
@@ -111,15 +112,29 @@ def choose(project: Project, intent_id: str, record: Any, found: Sequence[Option
     pieces += [Piece("note", said, group=True)] if (said := count_said(kept, found, changed) if len(found) > 1 else "") and (changed or "before the last" in said or not said.endswith(f"{len(found)} of the {len(found)}.")) else []
     pieces += [Piece("row", fields.capital(who.limits), label="Choose within:", column=16, group=True)] if who.limits else []
     asks = "What will you do?"
+    unclear = str(kept.get("unclear") or "")
+    if unclear:      # what they typed stands behind the options, as one more of them
+        more["unclear"] = unclear
+        pieces += [Piece("heading", "WHICH OF THESE DO YOU MEAN?"), Piece("words", f'"{unclear}"', label="You said:", column=10), Piece("answer", f"Something new: {unclear}", number=str(len(found) + 1), indent=2)]
     if by_ai:
         pieces.append(Piece("note", f"{asks} Reply with a number, or in your own words." + (f' "Show all" lists the other {rest}.' if rest else ""), group=True))
     else:
-        rows = [Piece("command", f"esoi answer{here} --choose 1 --apply", label="Number 1:"), Piece("command", f'esoi answer{here} --choose "YOUR OWN WORDS" --apply', label="Something else:")]
+        rows = [Piece("command", f"esoi answer{here} --choose 1 --apply", label="Number 1:"), Piece("command", f"esoi answer{here} --option {quoted(unclear)} --choose {quoted(unclear)} --apply" if unclear else f'esoi answer{here} --option "YOUR OWN WORDS" --choose "YOUR OWN WORDS" --apply', label=f"Number {len(found) + 1}:" if unclear else "Something else:")]
         rows += [Piece("command", f"esoi answer{here} --options", label=f"Show the other {rest}:")] if rest else []
         pieces += [Piece("heading", f"{asks.upper()} TO REPLY, TYPE"), *table(rows, 0)]
     command = f"esoi answer {intent_id} --from FILE --apply" if by_ai else f"esoi answer{here} --choose 1 --apply"
     picks = [{"id": o.ident, "label": fields.capital(o.answer), "command": f'esoi answer {intent_id} --choose {o.ident} --said "THEIR WORDS" --apply'} for o in found]
     return act("choose-option", intent_id, who, "\n".join(plain(pieces)), pieces, command, "only what the chosen one still needs is asked", answer_with={"said": "THEIR WORDS, AS THEY ARE", "choose": "the number, the id or their own words; several in a list"}, choices=picks, **more)
+
+
+def decide_later(project: Project, intent_id: str, record: Any, found: Sequence[Option]) -> Dict[str, Any]:
+    """They don't know which is better: how to go on without knowing, and no question until something new is there."""
+    here = "" if len(project.intents) == 1 else f" {intent_id}"
+    command = f"esoi answer{here} --choose NUMBER --apply"
+    pieces = [Piece("heading", "YOU DON'T KNOW YET WHICH IS BETTER"), *(p for n, o in enumerate(found, 1) for p in entry(n, o, False)),
+              Piece("row", "Go on with the one that is easiest to try for a short time, and note how it went. A first try shows more than thinking about it.", group=True), Piece("command", command, label="To begin with one:", group=True)]
+    return act("choose-later", intent_id, choosing.doer(project, intent_id, 4, record.choosing.of(intent_id)), "\n".join(plain(pieces)), pieces, command, "only what the chosen one still needs is asked", options=items(project, intent_id, record, found),
+               choices=[{"id": o.ident, "label": fields.capital(o.answer), "command": command.replace("NUMBER", str(n))} for n, o in enumerate(found, 1)])
 
 
 def apply_option(project: Project, intent_id: str, one: Option, by_ai: bool) -> Dict[str, Any]:
@@ -168,6 +183,8 @@ def of_intent(project: Project, intent_id: str, record: Any, person: str = "") -
         missing.append(compare(project, intent_id, record, found, new, []))
     if missing and (by_ai or person in choosing.doer(project, intent_id, choosing.STEP_OF[missing[0]["kind"]]).names):      # a person is stopped for it only when it was handed to them
         return missing[0]
+    if kept.get("undecided") and not by_ai:
+        return decide_later(project, intent_id, record, found)
     return choose(project, intent_id, record, found, why, person, by_ai, missing)
 
 

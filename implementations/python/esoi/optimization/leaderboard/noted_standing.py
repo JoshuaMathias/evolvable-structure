@@ -19,12 +19,12 @@ from itertools import combinations
 from typing import Any, Callable, Dict, List, Optional, Set, Tuple
 
 from esoi.terminal_text import amount
-from esoi.optimization.leaderboard import asked_before_a_number, cascade_stages, limits_in_words
-from esoi.optimization.leaderboard.noted_by_hand import (NUMBER, ONLY_THERE, SHARES, Row, Try, answers, bare, component_of, changed_since, counts_in_words, direction_in_words, figure, percent, plain, plainly_pass_or_fail, read_result,
+from esoi.optimization.leaderboard import asked_before_a_number, cascade_stages, how_often, limits_in_words
+from esoi.optimization.leaderboard.noted_by_hand import (changed_way, NUMBER, ONLY_THERE, SHARE, SHARES, Row, Try, answers, bare, component_of, changed_since, counts_in_words, direction_in_words, figure, percent, plain, plainly_pass_or_fail, read_result,
                                                          said_otherwise, says_how_it_went, stands_for, tries, visions_of, was_said, words_of)
 from esoi.optimization.leaderboard.stats import highest_share
 from esoi.optimization.leaderboard.tried_in_order import one_after_the_other
-from esoi.structure.intent_registry.specs import retired_ways
+from esoi.structure.intent_registry.specs import is_archived, retired_ways
 from esoi.structure.intent_registry.tables import ids
 
 EXACT = 200_000      # up to this many ways to share out the results, every one is counted; above it, a fixed sample of them
@@ -98,6 +98,20 @@ class Verdict:
     fair: bool = True
     asks: Optional[asked_before_a_number.Open] = None   # what has to be known before the numbers say more
     level: bool = False    # the best ones are exactly level, so more of the same numbers may never choose
+    short: str = ""        # the same for whoever sees what each showed just above it
+    once: bool = False     # it is done one time and gets one answer: the person's own sign decides, and no number of tries is asked for
+
+
+def by_their_sign(held: Dict[str, List[Try]], untried: List[str], direction: str, words: str) -> Verdict:
+    """The verdict on something that is done one time: what each way showed beside the sign the person wrote before, with no chance in it. A way that brought nothing yet is one of the answers."""
+    means = {impl: average([v for t in found for v in t.values]) * (-1 if direction == "lower" else 1) for impl, found in held.items()}
+    best = max(means, key=lambda i: means[i])
+    level = [impl for impl in means if math.isclose(means[impl], means[best], abs_tol=1e-12)]
+    failed = all(t.result.kind == SHARE and not t.result.value for t in held[best])
+    showed = "; ".join([f"{impl}: {', '.join(t.said for t in found)}" for impl, found in held.items()] + [f"{impl}: nothing yet" for impl in untried])
+    ends = "None of them has it, so change a line or look again on another day" if failed and len(level) == len(means) else f"{listed(level)} are level, so choose by what else you care about" if len(level) > 1 else f"That points to “{best}”, unless something you wrote down speaks against it"
+    begins = f"it is done one time, so your own sign decides{f': “{words}”' if words else ''}. "
+    return Verdict("" if failed or len(level) > 1 else best, False, f"{begins}{showed}. {ends}", once=True, short=begins + ends)
 
 
 def average(values: Values) -> float:
@@ -152,7 +166,7 @@ def compare(held: Dict[str, List[Try]], direction: str, alpha: float = SURE, gat
     if passed.asks:
         return Verdict(best, False, f"{best} is ahead so far, and how sure that is can't be said before this is known. {passed.asks.text}" + note, asks=passed.asks)
     if passed.unfair:
-        return Verdict("", False, f"this comparison isn't fair, because the ways were not tried under the same conditions ({passed.unfair}). Say with each result where it was tried (--where), and compare them under the same one", False)
+        return Verdict("", False, f"this can't count as a fair comparison, because {passed.unfair}." + (" Say with each result where it was tried (--where), and compare them under the same one" if passed.where else " Ask somebody who was there, or choose by what you know"), False)
     if passed.held is not held and sum(map(len, passed.held.values())) < sum(len([t for t in found if t.condition in shared]) for found in held.values()):   # one event noted several times counts once
         return compare(passed.held, direction, alpha)
     odds = min(1.0, max(chance_within(p) for p in pairs.values()) * rivals)   # the least certain of the comparisons, corrected for how many there are
@@ -294,6 +308,9 @@ class Standing:
         return f"every way loses on “{self.words}”: " + ", ".join(f"{impl} {figure(m, self.unit)}" for impl, m in sorted(means.items(), key=lambda x: -x[1])) + ". The best of them is still below zero, so ask first whether to do any of them"
 
 
+BY_ITS_KIND = "a share is how much went well"      # said when nobody named the better direction, so that whoever noted it can say otherwise
+
+
 def direction_of(words: str, found: List[Try]) -> Tuple[str, str]:
     """``(lower or higher, where that comes from)``: what a person said last, else the metric's plain words, else a share is how much went well; blank when a person has to say it."""
     said = [t.direction for t in found if t.direction]
@@ -304,7 +321,24 @@ def direction_of(words: str, found: List[Try]) -> Tuple[str, str]:
         return direction, "in the metric's own words"
     share = bool(found) and all(t.result.kind != NUMBER for t in found)
     plain = not words or plainly_pass_or_fail(words) or all(says_how_it_went(t.said) for t in found)   # anything else is asked: no list of words knows which way is better
-    return ("higher", "a share is how much went well") if share and plain and not doubt else ("", "")
+    return ("higher", BY_ITS_KIND) if share and plain and not doubt else ("", "")
+
+
+def is_share(words: str) -> bool:
+    """Whether results under a metric's words are most likely so many of so many, or pass and fail, and not amounts."""
+    return not counts_in_words(words)
+
+
+def takes(words: str, kind: str = "") -> str:
+    """What a result has to be said as: ``NUMBER`` or ``SHARE`` (pass and fail too), as the earlier results are (``kind``), else a number where the metric's words count something; blank where nothing says it yet."""
+    return kind or (NUMBER if counts_in_words(words) else "")
+
+
+def takes_now(config: Any, loaded: Any, solution_id: str, found: Optional["Comparison"] = None) -> str:
+    """The same for the next result of a solution."""
+    if found := found or comparison(config, solution_id, loaded):
+        return takes(found.main.words, found.main.kind)
+    return takes(words_of((metrics_of(loaded, solution_id) or [{}])[0]))
 
 
 def settled(words: str, found: List[Try]) -> List[Try]:
@@ -449,6 +483,11 @@ def in_words(found: List[Try], unit: str = "", direction: str = "") -> str:
         if any(t.result.kind == NUMBER for t in found):   # an amount of 0 or 1 each time: a count, never pass or fail
             return f"{figure(sum(values), unit)} in {len(values)} {'try' if len(values) == 1 else 'tries'}"
         return f"{figure(sum(values))} of {len(values)}" + (" went well" if direction != "lower" else "")
+    if apart := [t for t in found if t.each and t.result.of]:      # counted in two ways, so an average of the two would be of nothing
+        whole = [t for t in found if t not in apart]
+        return f"not averaged, because they are counted in two ways ({count}): {', '.join(t.said for t in apart)} as separate answers, {', '.join(t.said for t in whole)} as one try{' each' if len(whole) > 1 else ''}"
+    if (amounts := [t for t in found if t.result.kind == NUMBER]) and (shares := [t for t in found if t.result.kind == SHARE]):      # 52 and 50%: an average of the two would be of nothing
+        return f"not averaged, because {', '.join(t.said for t in shares)} {'are shares' if len(shares) > 1 else 'is a share'} and {', '.join(t.said for t in amounts)} {'are amounts' if len(amounts) > 1 else 'is an amount'} ({count})"
     mean = figure(average(values), unit) if any(t.result.kind == NUMBER for t in found) else percent(average(values))
     return f"{mean}" + (" on average" if len(found) > 1 else "") + f" ({count}: {said})" + asked_before_a_number.pooled(found)
 
@@ -477,7 +516,9 @@ def person_reasons(standings: List[Standing], crossed: Dict[str, List[Try]], sho
         out.append("not every alternative passes: " + "; ".join(f"{impl} {why[0]}" for impl, why in sorted(short.items()) if impl not in crossed) if set(short) - set(crossed) else "")
     if verdict.asks:
         out.append(f"one thing has to be known first ({verdict.asks.label[:1].lower()}{verdict.asks.label[1:]}), as asked above")
-    if not verdict.sure and not out and main.direction:
+    if verdict.once:
+        out.append("it is done one time, so your own sign decides and not a number of tries")
+    elif not verdict.sure and not out and main.direction:
         out.append("the best ones are level, so the numbers don't choose between them" if verdict.level else "the numbers can't tell yet" if verdict.fair else "the comparison isn't fair")
     return [reason for reason in out if reason]
 
@@ -518,7 +559,9 @@ def comparison(config: Any, solution_id: str, loaded: Any = None) -> Optional[Co
         """The results of the alternatives not struck out, without those of a place where one is ruled out."""
         kept = {impl: [t for t in found if (impl, t.condition) not in barred] for impl, found in one.held.items() if impl not in crossed and impl not in retired}
         return {impl: found for impl, found in kept.items() if found}
-    never, alpha = answers(config, solution_id).get("never", ""), policy_for(config, solution_id).alpha
+    said, alpha = answers(config, solution_id), policy_for(config, solution_id).alpha
+    never = said.get("never", "")
+    untried = [way for i in loaded.implementations if i.get("solution_id") == solution_id and not is_archived(i) and (way := i.get("implementation_id", "").split(":", 1)[-1]) not in (*everyone, *retired)]
 
     def gate(held: Dict[str, List[Try]]) -> asked_before_a_number.Gate:
         return asked_before_a_number.gate(config, solution_id, held, never)
@@ -526,9 +569,12 @@ def comparison(config: Any, solution_id: str, loaded: Any = None) -> Optional[Co
     if main.problem:
         verdict = Verdict("", False, f"not ranked: {main.problem}")
     elif main.held and not left:
-        verdict = Verdict("", False, "no alternative is left to choose: " + "; ".join([f"{i} was retired" for i in sorted(retired) if i in main.held] + [f"{i} crossed a line" for i in sorted(crossed) if i in main.held] + [f"{i} {short[i][0]}" for i in sorted(short) if i not in crossed]))
+        verdict = Verdict("", False, ("no alternative with a result is left to choose, and not tried yet: " + ", ".join(untried) + ". " if untried else "no alternative is left to choose: ") + "; ".join([f"{i} was retired" for i in sorted(retired) if i in main.held] + [f"{i} crossed a line" for i in sorted(crossed) if i in main.held] + [f"{i} {short[i][0]}" for i in sorted(short) if i not in crossed]))
+    elif left and main.direction and how_often.one_answer(said.get("often", "")) and all(len(found) == 1 and not found[0].each for found in main.held.values()) and len(left) + len(untried) > 1:
+        verdict = by_their_sign(left, untried, main.direction, main.words)
     elif len(left) == 1 and len(main.held) > 1:
-        verdict = Verdict(next(iter(left)), False, f"{next(iter(left))} is the only one left to choose, so there is nothing to compare it with")
+        verdict = Verdict(next(iter(left)), False, f"{next(iter(left))} is the only one left to choose, so there is nothing to compare it with" if not untried else
+                          f"{next(iter(left))} is the only one left that has a result. Not tried yet: {', '.join(untried)}")
     else:
         verdict = compare(left, main.direction, alpha, gate)
     for one in standings:
@@ -547,10 +593,11 @@ class Harm:
     impl: str
     what: str
     owners: str
+    name: str = ""      # what a person called the way
 
     @property
     def text(self) -> str:
-        return (f"{self.impl}, the way in use for {self.solution_id}, crossed a line: {self.what}. Stop it or keep it? "
+        return (f"{self.impl}, the way in use for {self.solution_id}, crossed a line: {self.what}. Stop it, keep it or change it? "
                 f"{self.owners or 'Whoever answers for it'} decides, before it is used again.")
 
     def command(self, implementation: str, why: str) -> str:
@@ -564,14 +611,21 @@ class Harm:
     def stop(self) -> str:
         return self.command("ANOTHER_WAY", "WHAT HAPPENED")
 
+    @property
+    def changed(self) -> str:
+        """The command that adds the same way without what crossed the line."""
+        return "".join(changed_way(self.solution_id, self.name or self.impl)[1:])
 
+
+TAKEN_BACK = "no longer held since "   # what `selected_by` says once a person took their choice back: then nobody has answered the crossed line any more
 KNOWING = "knowing that it crossed a line: "   # what a choice made after a crossing says, which answers it
 
 
 def crossed_since(config: Any, loaded: Any, solution_id: str, impl: str) -> List[str]:
     """What crossed a line while ``impl`` was used, except what the recorded choice of it already names."""
     row = next((r for r in loaded.every_solution() if r.get("solution_id") == solution_id), {})
-    answered = (row.get("selected_by") or "").partition(KNOWING)[2] if selected_name(loaded, solution_id) == impl else ""
+    said = (row.get("selected_by") or "").rpartition(KNOWING)[2] if KNOWING in (row.get("selected_by") or "") else ""
+    answered = said if selected_name(loaded, solution_id) == impl and TAKEN_BACK not in said else ""
     found = comparison(config, solution_id, loaded)
     harms = [t for t in (found.crossed.get(impl, []) + found.there.get(impl, []) if found else [])]
     return [harm_in_words(t) for t in harms if harm_in_words(t) not in answered and f"{t.crossed} ({t.date})" not in answered]
@@ -589,7 +643,8 @@ def harms_in_use(config: Any, loaded: Any = None) -> List[Harm]:
     for sid in dict.fromkeys(r.get("solution_id", "") for r in loaded.every_solution()):
         impl = selected_name(loaded, sid)
         if impl and (what := crossed_since(config, loaded, sid, impl)):
-            out.append(Harm(sid, impl, "; ".join(what), ", ".join(owners_for(config, sid)[1])))
+            name = next((i.get("name") or impl for i in loaded.implementations if i.get("implementation_id") == f"{sid}:{impl}"), impl)
+            out.append(Harm(sid, impl, "; ".join(what), ", ".join(owners_for(config, sid)[1]), name))
     return out
 
 

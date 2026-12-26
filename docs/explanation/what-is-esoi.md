@@ -8,10 +8,10 @@ a measurement pick the best.
 
 | Specification | One sentence | Example: a weekly newsletter |
 |---|---|---|
-| **Problem** | What is in the way: a challenge, or how the ideal is not reached. | Readers stop opening it after a month. |
-| **Ideal** | The future state you want, in one dimension. | Most readers open it every week. |
+| **Problem** | What is in the way of the intent, for someone. | Readers stop opening it after a month. |
+| **Ideal** | What it is like when the intent is reached, seen from one side. | Most readers open it every week. |
 | **Solution** | How one or more problems can be addressed: what has to be done and what makes it good, and not which way it is carried out. | Give each issue a reason to be opened. |
-| **Implementation** | One built way of doing it. With two or more there is a choice; with one, there is nothing to choose between yet. | A: one story per issue. B: three short tips. |
+| **Implementation** | One way of carrying it out, built already or still an idea. With two or more there is a choice; with one, there is nothing to choose between yet. | A: one story per issue. B: three short tips. |
 | **Metric** | How to measure the distance between an implementation and the ideal. | Share of readers who open 4 issues in a row. |
 
 The **intent** is the container: a name and a vision statement. The five specifications live inside it.
@@ -74,13 +74,13 @@ and is marked as one. A poor metric picks a poor winner.
 
 What it adds by itself is structure: what you decided, why, and what else could be done stay findable, so quality can build up over time. How much that is worth in one situation is measured, and other research can inform it too. These are all the finished studies:
 
-| Study | Question, in short | Result, as of 24 December 2026 |
+| Study | Question, in short | Result, as of 25 December 2026 |
 |---|---|---|
 | [Open-ended progress](../../research/open-ended-progress/report.md) | Do AI agents that are told to keep using ESOI do better work over many sessions than with a good instructions file? | **ESOI's programs did better on 38% of the test cases, where 50% is equal** (interval 28% to 49%), and cost more. The claim is withdrawn for such work. |
 | [The same instruction](../../research/carrying-an-instruction/report.md) | Given the same instruction from a person, does ESOI lead to work that is worth more later, to better choices of what to do next, and to less correcting? | **9 of 30 preferred the work with ESOI, 14 the work without it**, 7 were undecided. The claim is withdrawn for such work. [A page written to repair it](../how-to/work-for-somebody.md) isn't shown to help either. |
 | [Advice on what to do next](../../implementations/python/evaluation/components/attention_where_it_matters/) | Does our [guide for helpers](../how-to/help-someone-see-what-to-do-next.md) make an AI's advice on somebody's life or work better? | **4 of 30 were likely to be helped with our guide, 9 of 30 without it**, with equal averages. The judges gave nearly all answers of both kinds the same level, so this could hardly have shown a small difference. |
-| [AI skeptics](../../implementations/python/evaluation/components/would_they_use_it/) | Would people who doubt ESOI, each with a case of their own, use it and be better off than with their usual way? | **None of 30 AI skeptics would yet choose it over their usual way; 7 would try it on something small.** 11 were content with their usual way by the same bar, 19 said that ESOI isn't for them, and 4 that something has to change first. Four earlier rounds with 48 others ended the same way. |
+| [AI skeptics](../../implementations/python/evaluation/components/would_they_use_it/) | When people try ESOI for a real task of their own, do they meet a flaw that clearly makes it look careless or unreliable? Beside it: would they use it? | **ESOI failed with 2 of the first 3, so it missed the first gate, 3 of 3.** They found 15 things to change. The second number decides nothing: None of 30 AI skeptics would yet choose it over their usual way, and 7 would try it on something small. 11 were content with their usual way by the same bar, 19 said that ESOI isn't for them, and 4 that something has to change first. Four earlier rounds with 48 others ended the same way. |
 
 - **The people and judges in them are AI of one family**, so they share blind spots. No person outside the author's own projects has been measured.
-- **What the skeptics were asked is whether they would adopt ESOI.** We ask them for a second thing too: which flaws they find that we would mend had we thought of them ourselves. The last round still brought new ones, by an AI's judgement of what we would say. We don't expect everyone to want ESOI.
+- **What decides is whether ESOI fails with people who try it**, and not whether they would adopt it: we don't expect everyone to want it. Three people have to pass, then 8 of 10, 24 of 30 and 90 of 100, and after a miss everything found is fixed before new people are asked. [The rule and how a round is run](../../implementations/python/evaluation/components/would_they_use_it/how_to_run_a_round.md).
 - **In code**, the cost is known: a call through a solution takes a few millionths of a second longer, and a program that does real work is about 1% slower.
