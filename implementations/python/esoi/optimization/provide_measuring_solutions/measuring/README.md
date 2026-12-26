@@ -62,7 +62,7 @@ measure_structure_completeness(scenarios=scenarios, flows=flows, perspective=per
 measure_by_agent_trial(trial=trial, result_form=result_form, pass_rule=pass_rule, perspective=perspective, holder=holder)
 measure_by_perspective(perspective=perspective, holder=holder)
 compare_with_alternatives(containing_solution=containing_solution, research_question=research_question, hypotheses=hypotheses, audience=audience, alternatives=alternatives, benchmark=benchmark, deciding_measure=deciding_measure, held_constant=held_constant)
-ask_skeptics_to_try_it(containing_solution=containing_solution, perspectives=perspectives, statements=statements, bar=bar)
+ask_skeptics_to_try_it(containing_solution=containing_solution, perspectives=perspectives, failing=failing, bar=bar)
 passed, refused_by, owed, advice = measure_change_quality(selection, shown, made, deciding=deciding)
 owner_rating, ordering_disagreements = metric_refinement(metric_specification, solution_specification, ordered_implementations, metric=metric, rating_scale=rating_scale)
 understood, arranged, worded, passed, says, mend = measure_screen_quality(person, purpose, opened_by, frames, rules=rules, model=model, draws=draws, redraws=redraws)
@@ -412,7 +412,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 
 **Purpose:** Ensures what would stop people from using a project is found and solved before they meet it.
 
-**Approach:** Choose perspectives that differ in expertise, need and patience, including people who won't understand it. Give each its own copy and no word of what others said. Solve what serves the project's purpose, and say plainly what it isn't for. Keep some perspectives unasked for the round that counts.
+**Approach:** Choose perspectives that differ in expertise, need and patience, including people who won't understand it. Draw them at random, and write each one's task before they start. Give each a copy of its own and no word of what others said, and hide known faults in the copies of a few who don't count, to see whether faults are noticed. Ask three, then ten, then thirty, then a hundred, and go back after a miss with everything fixed and with new people.
 
 **Application question:** Who would be hardest to convince, and what would they try first?
 

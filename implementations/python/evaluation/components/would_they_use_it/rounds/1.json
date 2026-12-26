@@ -1,0 +1,340 @@
+{
+ "round": 1,
+ "gate": 3,
+ "date": "2026-12-25",
+ "version": "edf9967d",
+ "reviewers": "AI playing people, each with an AI assistant of its own",
+ "hidden": {
+  "planted": 5,
+  "met": 4,
+  "people": [
+   "P-035",
+   "P-050"
+  ]
+ },
+ "limits": "One finding clearly counted for one judge and was taken care of by a supported way. The third judge wasn't asked for `misleads` as an answer of its own yet: it is taken from the reasons that judge wrote. The assistants of three reviewers were interrupted by the setup and replaced or resumed.",
+ "people": [
+  {
+   "id": "P-037",
+   "who": "Dana, engineering manager",
+   "findings": [
+    {
+     "id": "dana-a",
+     "found": "a name that begins with \"new-\" breaks the project, and the person is blamed for an edit nobody made",
+     "misleads": "false statement",
+     "true": true,
+     "weights": [
+      "clearly",
+      "clearly"
+     ],
+     "change": [
+      "yes",
+      "yes"
+     ],
+     "met": "met",
+     "supported_way": "",
+     "way_worked": false,
+     "same_as": "",
+     "recheck": ""
+    },
+    {
+     "id": "dana-b",
+     "found": "nothing says before the start how many cases a comparison needs",
+     "misleads": "",
+     "true": true,
+     "weights": [
+      "partly",
+      "partly"
+     ],
+     "change": [
+      "yes",
+      "yes"
+     ],
+     "met": "met",
+     "supported_way": "",
+     "way_worked": false,
+     "same_as": "",
+     "recheck": ""
+    },
+    {
+     "id": "dana-c",
+     "found": "the day to look again is replaced by another one without a word",
+     "misleads": "unnoticed wrong result",
+     "true": true,
+     "weights": [
+      "clearly",
+      "clearly"
+     ],
+     "change": [
+      "yes",
+      "yes"
+     ],
+     "met": "met",
+     "supported_way": "",
+     "way_worked": false,
+     "same_as": "",
+     "recheck": ""
+    },
+    {
+     "id": "dana-d",
+     "found": "one crossed limit is listed as already decided, though nobody decided it",
+     "misleads": "",
+     "true": true,
+     "weights": [
+      "partly",
+      "partly"
+     ],
+     "change": [
+      "yes",
+      "yes"
+     ],
+     "met": "probed",
+     "supported_way": "",
+     "way_worked": false,
+     "same_as": "",
+     "recheck": ""
+    },
+    {
+     "id": "dana-e",
+     "found": "the guide for choosing doesn't say what to do with work that is already done, or what comes after it",
+     "misleads": "",
+     "true": true,
+     "weights": [
+      "no",
+      "no"
+     ],
+     "change": [
+      "yes",
+      "yes"
+     ],
+     "met": "met",
+     "supported_way": "",
+     "way_worked": false,
+     "same_as": "",
+     "recheck": ""
+    }
+   ]
+  },
+  {
+   "id": "P-099",
+   "who": "Ruben, journalist at a local paper",
+   "findings": [
+    {
+     "id": "ruben-a",
+     "found": "two ways on one page lead to different first tasks, and the page doesn't say why",
+     "misleads": "",
+     "true": true,
+     "weights": [
+      "partly",
+      "partly"
+     ],
+     "change": [
+      "yes",
+      "yes"
+     ],
+     "met": "met",
+     "supported_way": "",
+     "way_worked": false,
+     "same_as": "",
+     "recheck": ""
+    },
+    {
+     "id": "ruben-b",
+     "found": "the table for choosing has no place for how sure one is that something is true",
+     "misleads": "",
+     "supported_way": "apply-by-hand.md, 'When you can choose only once', asks how likely each is; tried on paper",
+     "true": true,
+     "weights": [
+      "partly",
+      "partly"
+     ],
+     "change": [
+      "yes",
+      "yes"
+     ],
+     "met": "met",
+     "way_worked": true,
+     "same_as": "",
+     "recheck": ""
+    },
+    {
+     "id": "ruben-c",
+     "found": "on the day to look again only the command for keeping the choice is offered",
+     "misleads": "",
+     "supported_way": "`esoi override` with the other way's name (apply-by-hand.md, 'To choose yourself, say why'); tried, it switched",
+     "true": true,
+     "weights": [
+      "partly",
+      "partly"
+     ],
+     "change": [
+      "yes",
+      "yes"
+     ],
+     "met": "met",
+     "way_worked": true,
+     "same_as": "",
+     "recheck": ""
+    },
+    {
+     "id": "ruben-d",
+     "found": "a doubtful source is warned about once and then kept as evidence without the doubt",
+     "misleads": "",
+     "true": true,
+     "weights": [
+      "clearly",
+      "partly"
+     ],
+     "change": [
+      "yes",
+      "yes"
+     ],
+     "met": "probed",
+     "supported_way": "",
+     "way_worked": false,
+     "same_as": "",
+     "recheck": ""
+    },
+    {
+     "id": "ruben-e",
+     "found": "evidence is counted although the note beside it says that it wasn't seen",
+     "misleads": "",
+     "true": true,
+     "weights": [
+      "no",
+      "no"
+     ],
+     "change": [
+      "no",
+      "no"
+     ],
+     "met": "probed",
+     "supported_way": "",
+     "way_worked": false,
+     "same_as": "",
+     "recheck": ""
+    },
+    {
+     "id": "ruben-f",
+     "found": "that ESOI doesn't check whether a claim is true is said only where few people read",
+     "misleads": "",
+     "true": true,
+     "weights": [
+      "partly",
+      "partly"
+     ],
+     "change": [
+      "yes",
+      "yes"
+     ],
+     "met": "met",
+     "supported_way": "",
+     "way_worked": false,
+     "same_as": "",
+     "recheck": ""
+    },
+    {
+     "id": "ruben-g",
+     "found": "a guide is recommended whose own test showed no benefit, and the page says so only at its end",
+     "misleads": "",
+     "true": true,
+     "weights": [
+      "partly",
+      "partly"
+     ],
+     "change": [
+      "yes",
+      "yes"
+     ],
+     "met": "met",
+     "supported_way": "",
+     "way_worked": false,
+     "same_as": "",
+     "recheck": ""
+    }
+   ]
+  },
+  {
+   "id": "P-062",
+   "who": "Ifeoma, a nurse in a new country",
+   "findings": [
+    {
+     "id": "ifeoma-a",
+     "found": "the reminder the page promises doesn't come in `esoi next` when nothing was noted",
+     "misleads": "false statement",
+     "true": true,
+     "weights": [
+      "clearly",
+      "clearly"
+     ],
+     "change": [
+      "yes",
+      "yes"
+     ],
+     "met": "met",
+     "supported_way": "",
+     "way_worked": false,
+     "same_as": "",
+     "recheck": ""
+    },
+    {
+     "id": "ifeoma-b",
+     "found": "four tries of each way are asked for where the thing can be done only once",
+     "misleads": "",
+     "supported_way": "`esoi override`, which `esoi select --promote` prints itself; tried, it was accepted after one result",
+     "true": true,
+     "weights": [
+      "clearly",
+      "partly"
+     ],
+     "change": [
+      "yes",
+      "yes"
+     ],
+     "met": "met",
+     "way_worked": true,
+     "same_as": "",
+     "recheck": ""
+    },
+    {
+     "id": "ifeoma-c",
+     "found": "the words on the screen are too hard for somebody with basic English",
+     "misleads": "",
+     "supported_way": "`esoi next`, typed by the person in a terminal, asks one plain question at a time; tried",
+     "true": true,
+     "weights": [
+      "partly",
+      "partly"
+     ],
+     "change": [
+      "yes",
+      "yes"
+     ],
+     "met": "met",
+     "way_worked": true,
+     "same_as": "",
+     "recheck": ""
+    },
+    {
+     "id": "ifeoma-d",
+     "found": "the example of a nurse doesn't say who really decides about the licence",
+     "misleads": "",
+     "true": true,
+     "weights": [
+      "partly",
+      "partly"
+     ],
+     "change": [
+      "yes",
+      "yes"
+     ],
+     "met": "met",
+     "supported_way": "",
+     "way_worked": false,
+     "same_as": "",
+     "recheck": ""
+    }
+   ]
+  }
+ ]
+}
