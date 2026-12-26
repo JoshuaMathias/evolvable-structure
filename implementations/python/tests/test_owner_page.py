@@ -157,3 +157,51 @@ def test_the_same_kind_of_step_asks_its_new_question_also_when_the_earlier_one_w
         asked(capsys)
     held = page.read_text(encoding="utf-8")
     assert "How is it once this goes well?" in held and "What is one way to get there?" in held
+
+
+# ---- waiting for the owner, the status and drafted decisions --------------------------------------------------------------------------------------------------------------------------------
+
+@pytest.fixture
+def at_once(monkeypatch):
+    monkeypatch.setattr(owner_page, "EACH", 0.01)
+    monkeypatch.setattr(owner_page, "SAID_ON_PURPOSE", 0.05)
+
+
+def waits(capsys, quiet="0.1"):
+    code, said = esoi(capsys, "session", "wait", "--page", "work.md", "--quiet", quiet)
+    assert code == 0, said
+    return said
+
+
+def while_waiting(monkeypatch, *steps):
+    """Each step is done at one look of the command at the page."""
+    left, sleep = list(steps), owner_page.time.sleep
+
+    def look(seconds):
+        if seconds == owner_page.EACH and left:
+            left.pop(0)()
+        sleep(seconds)
+    monkeypatch.setattr(owner_page.time, "sleep", look)
+    return left
+
+
+def test_the_wait_goes_on_while_they_still_save_and_while_the_page_is_missing(page, capsys, monkeypatch, at_once):
+    waits(capsys)
+    saves = [lambda n=n: page.write_text(f"# Prompt\nHelp me {'slee' + 'p' * n}\n", encoding="utf-8") for n in range(5)]
+    other = page.with_name("elsewhere.tmp")
+    left = while_waiting(monkeypatch, *saves, lambda: page.rename(other), *[lambda: None] * 5, lambda: page.write_text("", encoding="utf-8"), lambda: other.replace(page), lambda: page.write_text("# Prompt\nDone\n", encoding="utf-8"))
+    said = waits(capsys)
+    assert not left and "+Done" in said and "-Help me sleep." in said and "slee\n" not in said
+
+
+def test_a_page_that_was_moved_is_named_and_what_was_read_goes_with_it(page, tmp_path, capsys, monkeypatch, at_once):
+    waits(capsys)
+    monkeypatch.setattr(owner_page, "GONE", 0.05)
+    (tmp_path / "plans").mkdir()
+    page.rename(tmp_path / "plans" / "work.md")
+    code, said = esoi(capsys, "session", "wait", "--page", "work.md")
+    assert code == 2 and str(tmp_path / "plans" / "work.md") in said
+    (tmp_path / "plans" / "work.md").write_text("# Prompt\nHelp me sleep.\nSoon.\n", encoding="utf-8")
+    said = esoi(capsys, "session", "wait", "--page", "plans/work.md", "--quiet", "0")[1]
+    assert "+Soon." in said and "+Help me" not in said
+    assert esoi(capsys, "session", "wait", "--page", "no-such.md")[0] == 2

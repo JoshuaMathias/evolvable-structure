@@ -158,7 +158,7 @@ def run_session(config, args: argparse.Namespace) -> int:
     from esoi.ui.share_a_session import owner_page, session_page
     if args.page_kind == "status":
         return print_lines(*session_page.session(config, args.subject, args.page))
-    return print_lines(*owner_page.answers(config, args.person, args.page, args.run_line, args.config))
+    return print_lines(*owner_page.session(config, args))
 
 
 def run_learn(config, args: argparse.Namespace) -> int:
@@ -989,10 +989,11 @@ interpret | | Hand a request in the person's own words, with the open acts and t
     --person | default= | The opaque key of the person
     --paid-ok | action=store_true | A classifier declared PAID = True is refused without this
     --json | action=store_true | As data
-session | | The two pages of a session with an AI. status: the AI's page about the solution the work is on, renewed from the specifications, with what the session wrote kept. answers: the owner's page; what they typed behind "Answer:" is carried out as if given to `esoi next`, and what `esoi next --person KEY` asked since is added
-    page_kind | choices=status,answers | Which page
+session | | The two pages of a session with an AI, in any editor: docs/how-to/see-where-a-session-stands.md. status: the AI's page about the solution the work is on, renewed from the specifications, with what the session wrote kept. answers: the owner's page; what they typed behind "Answer:" is carried out as if given to `esoi next`, and what `esoi next --person KEY` asked since is added
+    page_kind | choices=status,answers,wait | The page or what to do. wait: end once the owner changed their page and stopped saving, and print what changed.
     subject | nargs=? default= | For status: the solution id the session is about
     --person | default= | For answers: the opaque key of the person
+    --quiet | type=float default=60 metavar=SECONDS | For wait: how long the owner has not saved
     --page | default= metavar=FILE | The page to renew in place (left out: print it)
 learn | | Explain one topic of ESOI from its own text, only when the person lacks it: with no topic it names the topics (the six specification types intent, problem, ideal, solution, implementation and metric, then the principles); an id that is not one is refused with the list; the judge (ESOI_JUDGE) or the person's own answer decides
     topic | nargs=? default= |

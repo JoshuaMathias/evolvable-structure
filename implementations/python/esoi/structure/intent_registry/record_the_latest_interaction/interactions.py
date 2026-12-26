@@ -35,11 +35,20 @@ def resolved(person: str) -> bool:
     return bool(KEY.match(person or "")) and len(person) <= 64 and person.lower() not in NOT_RESOLVED
 
 
+def private(config: Config) -> Path:
+    """The folder for what people said. It stays on this machine; empty its .gitignore to share it."""
+    folder = Path(config.structure) / "interactions"
+    folder.mkdir(parents=True, exist_ok=True)
+    if not (folder / ".gitignore").exists():
+        (folder / ".gitignore").write_text("*\n", encoding="utf-8")
+    return folder
+
+
 class FileStore:
     """The default arm: one JSON file per person key, beside the specifications, which version control leaves out by default."""
 
     def __init__(self, config: Config) -> None:
-        self.folder = Path(config.structure) / "interactions"
+        self.config, self.folder = config, Path(config.structure) / "interactions"
 
     def load(self, person: str) -> Dict[str, Any]:
         try:
@@ -51,11 +60,7 @@ class FileStore:
         return sorted(p.stem for p in self.folder.glob("*.json")) if self.folder.is_dir() else []
 
     def save(self, person: str, record: Dict[str, Any]) -> None:
-        self.folder.mkdir(parents=True, exist_ok=True)
-        ignore = self.folder / ".gitignore"
-        if not ignore.exists():      # it holds what people said, so it stays on this machine; empty the file to share it
-            ignore.write_text("*\n", encoding="utf-8")
-        (self.folder / f"{person}.json").write_text(json.dumps(record, indent=1, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
+        (private(self.config) / f"{person}.json").write_text(json.dumps(record, indent=1, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
 def store_for(config: Config):
