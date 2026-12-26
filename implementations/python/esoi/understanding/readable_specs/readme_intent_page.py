@@ -15,9 +15,14 @@ SPECS_PAGE = "SPECS.md"
 
 def heading(intent: Intent, view: View) -> List[str]:
     """The title, the vision statement under it, and the breadcrumb line to this page."""
-    name = one_line(intent.row.get("name", "")) or intent.intent_id
+    name = one_line(intent.row.get("name", "")) or intent.intent_id or "The intent of this project"
     return [f"# {name}", ""] + vision_lines(intent.row.get("vision_statement", ""), "vision_statement" in authorship.listed(intent.row.get(HUMAN_COLUMN))) + \
         [readme_trail.breadcrumb(intent.folder, readme_trail.intent_steps(view, intent)), ""]
+
+
+def children_of(view: View, intent: Intent) -> List[Intent]:
+    """The sub-intents of an intent; none for one without an id yet, which every top intent would name as its parent, itself too."""
+    return [i for i in view.intents if intent.intent_id and i.parent == intent.intent_id]
 
 
 def arising(intent: Intent) -> str:
@@ -90,7 +95,7 @@ def navigation(view: View, registry: Registry, intent: Intent) -> List[str]:
         return []
     root = view.config.root
     out: List[str] = []
-    for child in [i for i in view.intents if i.parent == intent.intent_id]:
+    for child in children_of(view, intent):
         name = one_line(child.row.get("name", "")) or child.intent_id
         said = one_line(one_liner.text(child.row, "intent"))
         out.append(f"- Sub-intent: **[{name}]({link(intent.folder, child.folder / FILE)})**" + (f": {said}" if said else ""))
@@ -107,7 +112,7 @@ def one_level_below(view: View, registry: Registry, intent: Intent) -> List[str]
     deeper: a sub-intent with its vision statement, a solution with its own page (a solution with implementations) with its purpose, and a
     solution with no page of its own with its purpose and where its implementations are. A sub-intent is the implementation of one solution
     (``implements`` names ``solution:implementation``), so that solution is shown by the sub-intent."""
-    children = [i for i in view.intents if i.parent == intent.intent_id]
+    children = children_of(view, intent)
     refined = {i.row.get("implements", "").partition(":")[0].strip() for i in children}
     held = readme_trail.solution_folders(view)
     lines: List[str] = []
@@ -264,7 +269,7 @@ def solutions_section(view: View, registry: Registry, intent: Intent) -> List[st
     rows = mine(registry.every_solution(), intent.intent_id)
     if not rows:
         return []
-    refined = {i.row.get("implements", "").partition(":")[0].strip() for i in view.intents if i.parent == intent.intent_id}
+    refined = {i.row.get("implements", "").partition(":")[0].strip() for i in children_of(view, intent)}
     held = readme_trail.solution_folders(view)
     lines: List[str] = ["## Solutions", ""]
     unmeasured: List[str] = []

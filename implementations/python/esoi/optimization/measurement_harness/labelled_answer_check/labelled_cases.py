@@ -10,7 +10,7 @@ import math
 import os
 import re
 import unicodedata
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from decimal import Decimal
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple
@@ -32,6 +32,7 @@ class Labels:
     expected: str
     given: Tuple[str, ...] = ()
     empty: Optional[float] = None
+    left_out: List[int] = field(default_factory=list, compare=False)      # the lines with only empty cells, once the cases are read
 
     def cases(self) -> List[Dict[str, Any]]:
         """The cases of the file; ``SetupError`` names the line or the column that can't be used."""
@@ -40,7 +41,8 @@ class Labels:
         from esoi.optimization.measurement_harness.run_errors import SetupError
         if not self.path.is_file():
             raise SetupError(f"There is no file {self.path}, which holds the examples")
-        rows = case_rows(self.path, self.path.name, needs_id=False, separator=self.separator())
+        self.left_out.clear()
+        rows = case_rows(self.path, self.path.name, needs_id=False, separator=self.separator(), left_out=self.left_out)
         if not rows:
             raise SetupError(f"{self.path.name} has no examples")
         columns = [c for c in rows[0] if c]
@@ -56,6 +58,8 @@ class Labels:
                 met[same].update(times=met[same]["times"] + 1, gate=met[same]["gate"] or gate_cases.is_gate(row))
                 continue
             name = row.get("id") or " | ".join(inputs[c] for c in asked) or "(nothing)"
+            if gate_cases.is_gate(row):      # a result lists the gate cases that failed with this sign between them
+                name = name.replace(gate_cases.SEPARATOR, ",")
             seen[name] = seen.get(name, 0) + 1
             met[same] = {"id": name if seen[name] == 1 else f"{name} ({seen[name]})", "args": inputs, "expect": expect, "gate": gate_cases.is_gate(row),
                         "heldout": (row.get("heldout") or "").strip().lower() == "yes", "times": 1}

@@ -12,7 +12,7 @@ import re
 from pathlib import Path
 from typing import Dict, List, Tuple
 
-from esoi.optimization.leaderboard import arm_selection, case_identity, declared_choice, results_log, rival_decisions, switching_policy
+from esoi.optimization.leaderboard import arm_selection, case_identity, declared_choice, ranking, results_log, rival_decisions, switching_policy
 from esoi.optimization.leaderboard import stage_standings
 from esoi.optimization.leaderboard.scorer_history import with_scorers
 from esoi.optimization.leaderboard.interface import selection_view, incomparable_rivals, stale_rivals
@@ -34,7 +34,7 @@ NUMBER_IN_PROSE = re.compile(
 
 SUMMARIES = {
     "S10": "A measured solution's selected implementation has a recorded row and no rival beats it on the metric, or a "
-           "waiver names the pending decision. A lead that may be chance is advice, never an error.",
+           "waiver names the pending decision. A lead that may be chance, or that rests on code not committed or changed since, is advice, never an error.",
     "S12": "Every evaluation implementation drives live package code or declares itself an alternative "
            "(ALTERNATIVE = True, or a docstring opening ALTERNATIVE, ABLATION or VALIDITY); a "
            "selected or measured implementation must be live, or waived.",
@@ -217,6 +217,9 @@ def rival_problems(ctx: Context, r: Dict[str, str], per_case, chosen) -> List[st
             if declared_choice.unsure(declared, sel, chosen.get(comp)):
                 ctx.advisory.append(f"S10 {r['solution_id']}: {declared_choice.replacement_words(declared, sel, chosen.get(comp))} ({declared.why}). {SETTLE}")
                 return []
+            if wait := declared_choice.not_counting_yet(config, comp, declared.compared.get(sel), declared.compared.get(declared.winner)):
+                ctx.advisory.append(f"S10 {r['solution_id']}: {declared_choice.replacement_words(declared, sel, chosen.get(comp))} ({declared.why}). {wait}")
+                return []
             return [f"S10 {r['solution_id']}: {declared_choice.replacement_words(declared, sel, chosen.get(comp))} under the metric's cascade ({declared.why}); "
                     "adopt the winner or add a waiver naming the pending decision"]
         return []
@@ -225,10 +228,15 @@ def rival_problems(ctx: Context, r: Dict[str, str], per_case, chosen) -> List[st
         return []
     ahead = [d for d in rival_decisions.decisions({i: rs[-1] for i, rs in pick_history.items()}, sel, config.evaluation, pick_history, per_case, pick_policy)
              if d.outcome == "rival" and d.switch and not declared_choice.cannot_tell(config, comp, pick_history[sel][-1], d.other)]
+    order = [row["impl"] for row in ranking.rank({d.rival: d.other for d in ahead})]
+    ahead.sort(key=lambda d: order.index(d.rival))      # the best first, which is the one that is promoted
     better = [d.rival for d in ahead]
     if better and not ctx.waived("S10", f"{r['solution_id']}:{','.join(sorted(better))}"):
         if not (sure := [d for d in ahead if not d.unsure]):
             ctx.advisory.append(f"S10 {r['solution_id']}: {'; '.join(rival_decisions.standing_words(d, sel) for d in ahead)}. {SETTLE}")
+            return []
+        if wait := declared_choice.not_counting_yet(config, comp, pick_history[sel][-1], *(d.other for d in sure)):
+            ctx.advisory.append(f"S10 {r['solution_id']}: {'; '.join(rival_decisions.standing_words(d, sel) for d in sure)}. {wait}")
             return []
         return [f"S10 {r['solution_id']}: {'; '.join(rival_decisions.standing_words(d, sel) for d in sure)} in the results log; "
                 "adopt the winner or add a waiver naming the pending decision"]

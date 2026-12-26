@@ -33,7 +33,7 @@ from esoi.optimization.leaderboard.scorer_history import by_another_scorer, note
 from esoi.optimization.leaderboard.settings_in_use import balance_unused
 from esoi.optimization.leaderboard.switching_policy import policies
 from esoi.optimization.leaderboard.tried_in_order import one_after_the_other
-from esoi.optimization.leaderboard.verdict_labels import cascade_label, declared_rows, failed_or, held_back, in_words, plain_rows, solution_verdicts, verdict
+from esoi.optimization.leaderboard.verdict_labels import declared_rows, failed_or, held_back, in_words, plain_rows, solution_verdicts, verdict_beside
 
 
 def format_rows(rows: Rows, sel: Optional[str], eval_dir: Optional[Path] = None) -> List[str]:
@@ -137,13 +137,13 @@ def carried_out_by_people(config: Config, component: str) -> bool:
 def say_component(report: Report, comp: Component) -> int:
     """Print one component's verdict, rows, comparisons and flags; returns how many flags count against a strict run."""
     config, say, sel, rows = report.config, report.say, comp.sel, comp.rows
-    label, detail = verdict(rows, sel, config.evaluation, comp.history, comp.per_case, comp.policy) if sel else ("UNMEASURED", "no selected implementation: " + best_guess(rows, config.evaluation)[1])
+    label, detail = "UNMEASURED", "" if sel else "no selected implementation: " + best_guess(rows, config.evaluation)[1]
     if not sel and (unread := command_missing(config, report.registry, comp.name)):
         detail = unread
     stale = (lambda row: report.stale(config, comp.name, row, False)) if report.stale else None
     declared = declared_decision(config, report.registry, comp.name, comp.history, sel, stale) if sel else None
-    if declared is not None and (label == "LOSS") != (declared.winner != sel):   # the cascade's answer is the one that is promoted, so the heading says it too
-        label, detail = cascade_label(declared, sel), f"{declared.why}. The latest run of each alone: {detail}"
+    if sel:
+        label, detail = verdict_beside(declared, rows, sel, config.evaluation, comp.history, comp.per_case, comp.policy)
     if label == "LOSS" and report.stale:
         found = declared_rows(declared, sel) if declared is not None else plain_rows(rows, sel, config.evaluation, comp.history, comp.per_case, comp.policy)
         told = held_back(config, comp.name, label, detail, sel, *found)

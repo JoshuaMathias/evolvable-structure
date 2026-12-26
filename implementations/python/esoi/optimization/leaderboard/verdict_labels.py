@@ -52,6 +52,17 @@ def verdict(rows: Rows, selected: str, eval_dir: Optional[Path] = None,
     return failed_or(label, detail, rows[selected])
 
 
+def verdict_beside(declared, rows: Rows, selected: str, *asked) -> Tuple[str, str]:
+    """``verdict`` where the cascade has an answer too (``declared``, or None): that answer is the one that is promoted, so it is said where the two differ, or where the selected
+    implementation may not be used, whatever the lead."""
+    label, detail = verdict(rows, selected, *asked)
+    if declared is None:
+        return label, detail
+    if (label == "LOSS") != (declared.winner != selected):
+        return cascade_label(declared, selected), f"{declared.why}. The latest run of each alone: {detail}"
+    return (label, declared.why) if label == "LOSS" and selected in declared.barred else (label, detail)
+
+
 def failed_or(label: str, detail: str, own: Optional[Row], declared=None) -> Tuple[str, str]:
     """The verdict, or FAILED for a selected implementation that failed a gate case or is below its stage's minimum (what ``declared``, the cascade's answer, bars), and that no other one may replace."""
     why = (declared.barred.get(own["impl"], "") if declared is not None and own else "") or gate_cases.why_failed(own or {})
@@ -119,8 +130,8 @@ def solution_verdict(config: Config, row: Row, results: Dict[str, Rows], history
         return dict(verdict="UNMEASURED", detail="no harness metric", component="", selected_by=row.get("selected_by", ""))
     declared = declared_choice.declared_decision(config, registry, comp, (history or {}).get(comp, {}), impl) if registry and impl in results.get(comp, {}) else None
     if declared is not None:   # the metric's stage declares what lead a challenger needs: its decision is the verdict, as in S10 and `esoi select`
-        label = cascade_label(declared, impl)
-        label, detail = held_back(config, comp, label, (f"{declared.winner} is to replace {impl}: " if label == "LOSS" else "") + declared.why, impl, *declared_rows(declared, impl))
+        label, detail = verdict_beside(declared, results[comp], impl, config.evaluation, (history or {}).get(comp), per_case, policy_for(config, row["solution_id"], comp, per_case))
+        label, detail = held_back(config, comp, label, detail, impl, *declared_rows(declared, impl))
         label, detail = failed_or(label, detail, results[comp][impl], declared)
         return dict(verdict=label, detail=detail, component=comp, selected_by=row.get("selected_by", ""))
     asked = (results.get(comp, {}), impl, config.evaluation, (history or {}).get(comp), per_case, policy_for(config, row["solution_id"], comp, per_case))

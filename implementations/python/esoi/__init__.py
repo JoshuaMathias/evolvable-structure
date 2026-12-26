@@ -26,6 +26,12 @@ breaking a caller: the flat names in ``PUBLIC`` (``from esoi import Assembler``)
 ``optimization``, ``runtime``), each one folder per solution; import from them only inside esoi. ``tests/test_public_api.py`` resolves
 every name below.
 """
+import os
+import sys
+
+if sys.orig_argv[1:3] == ["-m", "esoi"] and sys.path[:1] == [os.getcwd()] != [os.path.dirname(os.path.dirname(os.path.abspath(__file__)))]:
+    del sys.path[0]      # as the command `esoi` does: a file of the project called select.py or json.py isn't read in place of Python's own
+
 import importlib
 import types
 from typing import Any, Dict, Tuple

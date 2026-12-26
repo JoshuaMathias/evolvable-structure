@@ -1,0 +1,332 @@
+"""Random tables of examples and random functions, and what every command has to say about them, worked out here in plain Python without any code of ESOI.
+
+``mismatches(seed, folder)`` makes one table, compares its functions with ``esoi compare --keep``, asks the leaderboard, the promotion, the cascade, the check and the page, and returns every
+difference as ``(cause, what was seen)``. ``test_comparisons_agree`` runs a few of them each time and any number with ``--tables N``."""
+import contextlib
+import csv
+import io
+import math
+import os
+import random
+import re
+import sys
+from fractions import Fraction
+from math import comb
+
+RAISES = "!raises"
+FIRST_LOOK = 0.05 * 6 / math.pi ** 2      # the share of 0.05 that the first of any number of looks at the same two may spend
+WORDS = ["CARD", "NEPH", "OBST", "PSYC", "GERI"]
+
+
+class Table:
+    """One table with what each function answers and what each answer is, right or wrong by the way it was made."""
+
+    def __init__(self, seed):
+        draw = self.draw = random.Random(seed)
+        self.name = f"table {seed}"
+        self.kind = draw.choice(["word", "word", "number", "truth"])
+        self.ways = [f"w{i}" for i in range(draw.choice([2, 2, 3, 4]))]
+        size = draw.choice([1, 3, 6, 10, 20, 30, 45] + [400] * (draw.random() < 0.1))
+        self.empty = draw.choice([None, None, "0.7", "0.35", "0.01", "0.99", "0"])
+        self.floor = draw.choice([None, None, "0.3", "0.5", "0.8", "none"])      # "none": a stage without a minimum
+        self.gates = draw.random() < 0.35
+        self.rows, self.outcomes, self.answers = [], {w: [] for w in self.ways}, {w: {} for w in self.ways}
+        chances = {w: self.chances() for w in self.ways}
+        separator = draw.choice([" ", "; ", ", ", " | ", ' "'])
+        for n in range(size):
+            text, expect = f"case{separator}{n}", self.cell()
+            self.rows.append({"text": text, "gate": "yes" if self.gates and draw.random() < 0.1 else "", "heldout": "yes" if draw.random() < 0.2 else "", "label": expect})
+            for way in self.ways:
+                kind = draw.choices(["right", "wrong", "empty", "error"], chances[way])[0]
+                answer = self.answer(kind, expect)
+                self.answers[way][text] = answer
+                self.outcomes[way].append("right" if kind == "empty" and not expect.strip() else kind)
+        self.repeated = draw.choice([0, 0, 0, 2])
+        self.blank = draw.choice([0, 0, 0, 1])
+
+    def chances(self):
+        """How often a function is right, wrong, empty or raises."""
+        draw = self.draw
+        return draw.choice([[1, 0, 0, 0], [0.9, 0.1, 0, 0], [draw.random(), draw.random(), draw.random(), 0], [draw.random(), draw.random(), draw.random(), draw.random() / 3], [0.5, 0.5, 0, 0], [0.1, 0.3, 0.6, 0], [0.4, 0, 0.5, 0.1]])
+
+    def cell(self):
+        draw = self.draw
+        if draw.random() < 0.1:
+            return draw.choice(["", " "])
+        plain = {"word": draw.choice(WORDS), "number": draw.choice(["3", "3.0", "12", "0.5", "-4"]), "truth": draw.choice(["TRUE", "FALSE", "true", "False"])}[self.kind]
+        return plain + " " * (draw.random() < 0.1)
+
+    def answer(self, kind, expect):
+        draw, cell = self.draw, expect.strip()
+        if kind == "error":
+            return RAISES
+        if kind == "empty" or kind == "right" and not cell:
+            return draw.choice([None, "", "  ", float("nan")])
+        if kind == "right":
+            return {"word": cell, "number": draw.choice([cell, float(cell)]) if self.kind == "number" else 0, "truth": cell.lower() == "true"}[self.kind]
+        return {"word": draw.choice([w for w in WORDS if w != cell]), "number": draw.choice([77, 78.5]), "truth": cell.lower() != "true"}[self.kind]
+
+    def write(self, folder):
+        code = ["nan = float('nan')", f"SAID = {self.answers!r}"]
+        for way in self.ways:
+            code.append(f"def {way}(text):\n    said = SAID[{way!r}][text]\n    if said == {RAISES!r}:\n        raise ValueError('not this one')\n    return said")
+        with open(os.path.join(folder, "ways.py"), "w", encoding="utf-8") as file:
+            file.write("\n\n\n".join(code) + "\n")
+        with open(os.path.join(folder, "table.csv"), "w", encoding="utf-8", newline="") as file:
+            rows = csv.DictWriter(file, ["text", "gate", "heldout", "label"])
+            rows.writeheader()
+            for row in self.rows + self.rows[:1] * self.repeated + [dict.fromkeys(self.rows[0], "")] * self.blank:
+                rows.writerow(row)
+
+
+class Reference:
+    """What is so about a table: counts, scores, who is ahead, how sure that is and who may be adopted. ``w0`` is in use."""
+
+    def __init__(self, table):
+        self.table, self.ways, self.own = table, table.ways, table.ways[0]
+        worth = {"right": Fraction(1), "empty": Fraction(table.empty or 0), "wrong": Fraction(0), "error": Fraction(0)}
+        self.worth = {w: [worth[o] for o in table.outcomes[w]] for w in self.ways}
+        self.score = {w: sum(self.worth[w]) / len(table.rows) for w in self.ways}
+        if table.empty is not None:      # a score is kept with four decimals, and two that are the same there are level
+            self.score = {w: round(float(score), 4) for w, score in self.score.items()}
+        self.counts = {w: [table.outcomes[w].count(o) for o in ("right", "wrong", "empty", "error")] for w in self.ways}
+        self.passed = {w: Fraction(self.counts[w][0], len(table.rows)) for w in self.ways}
+        self.gate_failed = {w for w in self.ways if any(r["gate"] and o != "right" for r, o in zip(table.rows, table.outcomes[w]))}
+        floor = Fraction(table.floor) if table.floor not in (None, "none") else 0
+        self.barred = self.gate_failed | {w for w in self.ways if self.passed[w] < floor}
+        fine = sorted((w for w in self.ways if w not in self.barred), key=lambda w: (-self.score[w], w))
+        self.sure = self.sure_leads(self.own, [w for w in self.ways if w != self.own])
+        best = fine[0] if fine else ""
+        self.winner = best if best != self.own and best and (self.own in self.barred or self.score[best] > self.score[self.own]) else ""
+        self.certain = bool(self.winner) and (self.own in self.barred or self.sure[self.winner])
+        self.wrong = self.own in self.barred or self.certain        # what a command that is to fail on it fails on
+        self.first, self.fine = best, fine
+
+    def split(self, one, other):
+        return (sum(a > b for a, b in zip(self.worth[one], self.worth[other])), sum(a < b for a, b in zip(self.worth[one], self.worth[other])))
+
+    def chance(self, one, other):
+        """The two-sided exact sign test."""
+        more, less = self.split(one, other)
+        n = more + less
+        return min(Fraction(1), Fraction(2 * sum(comb(n, i) for i in range(min(more, less) + 1)), 2 ** n)) if n else Fraction(1)
+
+    def corrected(self, one, others):
+        """Holm's correction: ``{other: p}``."""
+        out, least = {}, Fraction(0)
+        for at, other in enumerate(sorted(others, key=lambda w: self.chance(one, w))):
+            least = max(least, min(Fraction(1), (len(others) - at) * self.chance(one, other)))
+            out[other] = least
+        return out
+
+    def sure_leads(self, one, others):
+        """Whether the one of each pair that has the higher score is shown to be better."""
+        found = {}
+        for other, p in self.corrected(one, others).items():
+            more, less = self.split(one, other)
+            lead = self.score[one] - self.score[other]
+            found[other] = p < FIRST_LOOK and lead * (more - less) > 0
+        return found
+
+    def text(self, way):
+        """The answers of a way as they are compared."""
+        return ["" if a is None or a != a else str(a).strip() for a in self.table.answers[way].values()]
+
+    def matched(self, way):
+        return any(o == "right" and r["label"].strip() for r, o in zip(self.table.rows, self.table.outcomes[way]))
+
+
+def esoi(*words):
+    """A command of ESOI in this process, as a person types it: ``(exit code, what it says)``."""
+    from esoi.__main__ import main
+    said = io.StringIO()
+    with contextlib.redirect_stdout(said), contextlib.redirect_stderr(said):
+        try:
+            code = main(list(words))
+        except SystemExit as end:
+            code = end.code or 0
+        except Exception as error:
+            code = f"{type(error).__name__}: {error}"
+    return code, said.getvalue()
+
+
+def mismatches(seed, folder):
+    """Every difference between what the commands say of the table of ``seed`` and what is so."""
+    table = Table(seed)
+    found = []
+
+    def differs(cause, seen, wanted):
+        if seen != wanted:
+            found.append((cause, f"{table.name}: {seen!r}, and it is {wanted!r}"))
+
+    place, path = os.getcwd(), list(sys.path)
+    os.chdir(folder)
+    try:
+        table.write(folder)
+        ask(table, seed, differs)
+    finally:
+        os.chdir(place)
+        sys.path[:] = path
+    return found
+
+
+def ask(table, seed, differs):
+    called = f"kept{seed}"
+    more = ["--empty", table.empty] if table.empty is not None else []
+    code, said = esoi("compare", *[f"ways.py:{w}" for w in table.ways], "--cases", "table.csv", "--expected", "label", *more, "--input", "text", "--keep", called)
+    if not any(r["label"].strip() for r in table.rows) or any(set(table.outcomes[w]) == {"error"} for w in table.ways):
+        return differs("compare: what can't be compared is refused", code, 2)
+    ref = Reference(table)
+    differs("compare: it ends with 0", code, 0)
+    if code != 0:
+        return
+    of_compare(ref, said, differs)
+    with open("esoi/README.md", encoding="utf-8") as file:
+        differs("page: it shows the comparison at once", "| 1 | " in file.read(), True)
+    if table.floor:
+        path = "esoi/metrics.csv"
+        rows = list(csv.DictReader(open(path, encoding="utf-8")))
+        rows[0]["cascading_conditionals"] = f"whole [sample=full | real=yes | tier=1{'' if table.floor == 'none' else f' | min-pass-rate={table.floor}'}]"
+        with open(path, "w", encoding="utf-8", newline="") as file:
+            out = csv.DictWriter(file, rows[0])
+            out.writeheader()
+            out.writerows(rows)
+    of_leaderboard(ref, differs)
+    of_choice(ref, called, differs)
+    of_page(ref, ref.own, differs)
+    if ref.winner:
+        of_decision(ref, differs)
+
+
+def of_compare(ref, said, differs):
+    table = ref.table
+    lines = [line.split() for line in said.split("Kept as")[0].splitlines()]
+    header = next(line for line in lines if line[:3] == ["right", "wrong", "empty"])
+    for way in ref.ways:
+        cells = dict(zip(header, next(line for line in lines if line[:1] == [way] and len(line) == len(header) + 1)[1:]))
+        differs("compare: counts", [int(cells.get(o, 0)) for o in ("right", "wrong", "empty", "error")], ref.counts[way])
+        if table.empty is not None:
+            differs("compare: score", near(cells.get("score"), ref.score[way]), True)
+    differs("compare: a repeated line is said", "an earlier one" in said, bool(table.repeated))
+    differs("compare: an empty line is said", bool(re.search(r"line.* only empty cells", said)), bool(table.blank))
+    for way in ref.ways:
+        differs("compare: a failed gate is said", bool(re.search(rf"^{way} .*may not be adopted", said, re.M)), way in ref.gate_failed)
+    if not any(map(ref.matched, ref.ways)):
+        return differs("compare: nothing is right", "No answer of any of these functions is the expected one" in said and "does better" not in said, True)
+    others = ref.ways[1:]
+    for other in others:
+        more, less = ref.split(ref.own, other)
+        lead = ref.score[ref.own] - ref.score[other]
+        best = ref.own if lead > 0 else other
+        start = f"{ref.own} does better on {more}, {other} on {less}."
+        line = next((x for x in said.splitlines() if x.startswith((start, f"{ref.own} and {other} "))), "")
+        if ref.text(ref.own) == ref.text(other) and table.outcomes[ref.own] == table.outcomes[other]:
+            wanted = "give the same answer to every one"
+        elif not more + less:
+            wanted = "neither does better on any"
+        elif not lead:
+            wanted = "They come out level"
+        else:
+            wanted = f"So {best} is better" if ref.sure[other] else f"{best} (is|comes out) ahead, but it may be chance"
+        differs("compare: who is ahead and how sure", (bool(re.search(wanted, line)), " is better on " in line), (True, wanted.startswith("So ")))
+        if "of 100 such tries" in line:
+            per = ref.chance(ref.own, other)
+            times = {f"about {n}" for n in (round(100 * float(per) - 1e-6), round(100 * float(per) + 1e-6))} if per >= Fraction(1, 100) else {"fewer than 1"}
+            differs("compare: how often by chance", any(f"in {n} of 100" in line for n in times), True)
+
+
+def of_leaderboard(ref, differs):
+    code, said = esoi("leaderboard", "--strict")
+    differs("leaderboard: exit code of --strict", code, int(ref.wrong))
+    for way in ref.ways:
+        row = next((line for line in said.splitlines() if re.match(rf"  [* ] {way} ", line)), "")
+        shown = re.search(r"score (\S+) \((\d+)/(\d+) passed\)", row) if ref.table.empty is not None else re.search(r"(\d+)/(\d+)", row)
+        total = len(ref.table.rows)
+        differs("leaderboard: result", shown and shown.groups()[-2:], (str(ref.counts[way][0]), str(total)))
+        if ref.table.empty is not None:
+            differs("leaderboard: score", near(shown and shown.group(1), ref.score[way]), True)
+    label = next((line for line in said.splitlines() if line.startswith("Component kept")), "").partition(") ")[2].partition(":")[0]
+    if ref.winner:
+        wanted = "LOSS"
+    elif ref.own in ref.barred:
+        wanted = "GATE FAILED" if ref.own in ref.gate_failed else "BELOW MINIMUM"
+    else:
+        wanted = ""
+    differs("leaderboard: verdict", label.startswith(wanted) if wanted else label.split(" ")[0] in ("WIN", "TIE"), True)
+    second = next((line for line in said.partition("By solution")[2].splitlines() if re.match(r"  [A-Z].* kept", line)), "").partition(" kept")[0].strip()
+    differs("leaderboard: one verdict", label, second)
+    differs("leaderboard: who is to replace what is in use", replaced(ref, said, "! "), ref.winner)
+    if ref.winner:
+        differs("leaderboard: how sure", certain(said), ref.certain)
+    corrected = ref.corrected(ref.own, ref.ways[1:])
+    for other in ref.ways[1:]:
+        for shown in re.findall(rf"(?:{ref.own} is (?:better than|ahead of) {other}|{other} is (?:better than|ahead of) {ref.own})\b[^)]*?, p=([\d.e-]+)", said):
+            differs("leaderboard: p", abs(float(shown) - float(corrected[other])) <= 0.006 * float(corrected[other]), True)
+
+
+def near(shown, score):
+    """Whether a printed score is the one meant, with three decimals."""
+    return shown is not None and abs(float(shown) - float(score)) <= 0.00056
+
+
+def replaced(ref, said, before=""):
+    """The way that a command says is to replace the one in use."""
+    found = re.search(rf"{re.escape(before)}(w\d) (?:beats|is ahead of|is to replace) the selected {ref.own}\b", said)
+    return found.group(1) if found else ""
+
+
+def certain(said):
+    line = next(line for line in said.splitlines() if re.search(r"w\d (?:beats|is ahead of|is to replace) the selected", line))
+    return "may be chance" not in line
+
+
+def of_choice(ref, called, differs):
+    code, said = esoi("select", "--promote", "--dry-run")
+    differs("promote: exit code", code, int(ref.wrong))
+    differs("promote: who", replaced(ref, said) if "Not promoted" not in said else "", ref.winner)
+    if ref.winner and replaced(ref, said):
+        differs("promote: how sure", certain(said), ref.certain)
+    if ref.table.floor:
+        code, said = esoi("cascade", "--strict")
+        differs("cascade: exit code", code, int(ref.wrong))
+        prefers = re.search(r"the metric prefers (w\d)", said, re.I)
+        differs("cascade: who", prefers.group(1) if prefers else "", ref.winner)
+    code, said = esoi("check", "--write-docs")
+    differs("check: exit code", code, int(ref.certain))
+    code, said = esoi("check", "--findings")
+    differs("check: S10 names it", replaced(ref, "\n".join(line for line in said.splitlines() if "S10 " in line)), ref.winner)
+
+
+def of_decision(ref, differs):
+    """What is said once the best one was adopted: nothing is left to change, and the page shows what is in use without a further command."""
+    differs("decision: it is adopted", esoi("select", "--promote")[0], 0)
+    for words in (("leaderboard", "--strict"), ("select", "--promote", "--dry-run"), ("cascade", "--strict"), ("check",)):
+        differs(f"decision: nothing is left for {words[0]}", esoi(*words)[0], 0)
+    of_page(ref, ref.winner, differs)
+
+
+def of_page(ref, own, differs):
+    with open("esoi/README.md", encoding="utf-8") as file:
+        page = file.read()
+    if "Nothing is written here yet" in page:
+        return differs("page: it shows the comparison", False, True)
+    shown = {}
+    for line in page.splitlines():
+        if row := re.match(r"\| \d+ \| [^|]*?(w\d)[^|]* \| ([^|]*) \| [^|]* \| ([^|]*) \|", line, re.I):
+            shown[row.group(1).lower()] = (row.group(2), row.group(3).strip())
+    ranked = sorted(ref.ways, key=lambda w: (-ref.score[w], w))
+    differs("page: which ways", list(shown), ranked[:3] + [own] * (own not in ranked[:3]))
+    for way, (cell, used) in shown.items():
+        right = f"({ref.counts[way][0]} of {len(ref.table.rows)} cases)"
+        wanted = f"score {float(ref.score[way]):.2f} {right}" if ref.table.empty is not None else f"{100 * float(ref.score[way]):.0f}% {right}"
+        differs("page: result", cell.replace(", may not be adopted", ""), wanted)
+        differs("page: who may be adopted", "may not be adopted" in cell, way in ref.barred)
+        differs("page: what is in use", used == "selected", way == own)
+    sure = next((line for line in page.splitlines() if line.startswith("How sure: ")), "")
+    others = [w for w in ref.fine if w != ref.first]
+    if not others:
+        return differs("page: how sure", sure, "")
+    level = [w for w in others if ref.score[w] == ref.score[ref.first]]
+    leads = ref.sure_leads(ref.first, others)
+    wanted = "are level" if level else "not yet" if not all(leads.values()) else "chance alone would rarely"
+    differs("page: how sure", wanted in sure, True)

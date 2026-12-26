@@ -15,6 +15,7 @@ paid stage has to buy its price in accuracy, and the metric says by how much. St
 """
 from __future__ import annotations
 
+import math
 from typing import Any, Dict, List, Mapping, Optional, Sequence
 
 PARTS = ("accuracy", "cost", "time")
@@ -77,9 +78,11 @@ def by_score(component: str) -> str:
 
 
 def grades(rows: Sequence[Mapping[str, Any]]) -> Optional[List[float]]:
-    """The graded ``score`` of each case, between 0 and 1, or ``None`` unless the scorer grades every one."""
-    found = [row.get("score") for row in rows]
-    if not found or any(not isinstance(v, (int, float)) or isinstance(v, bool) or not 0 <= v <= 1 for v in found):
+    """The graded ``score`` of each case, between 0 and 1, or ``None`` unless the scorer grades every one. A case that raised an error never reached the scorer: it counts 0 beside graded ones."""
+    from esoi.optimization.when_metrics_are_run.run_log import raised
+    given = [row.get("score") for row in rows]
+    found = [0 if v is None and raised(row) else v for v, row in zip(given, rows)]
+    if all(v is None for v in given) or any(not isinstance(v, (int, float)) or isinstance(v, bool) or not 0 <= v <= 1 for v in found):
         return None
     return [float(v) for v in found]
 
@@ -88,7 +91,7 @@ def graded_credit(rows: Sequence[Mapping[str, Any]]) -> Optional[float]:
     """The accuracy credit of a run whose scorer grades every case (such as an F-score of a multi-label case): the sum of the scores, so ``balanced`` takes the mean score as its accuracy.
     ``None`` when any row has no score, and the accuracy is then the share of cases passed."""
     found = grades(rows)
-    return None if found is None else float(sum(found))
+    return None if found is None else math.fsum(found)      # the same whatever the order of the cases
 
 
 def case_scores(accuracies: Sequence[float], costs: Sequence[float], seconds: Sequence[float], table: Optional[Mapping[str, Any]]) -> List[float]:

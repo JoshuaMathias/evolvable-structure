@@ -43,8 +43,6 @@ Part of [Measuring Solutions](../README.md)
 
 `one_open_question` may not be adopted, whatever its result: its pass rate is below the stage's minimum of 0.9.
 
-How sure: not yet. The lead of `refuses_everything` over `defined_levels`, `one_open_question`, `two_questions` could be chance, and more cases would settle it.
-
 1 more compared; the full list is in the results log.
 
 **How it is scored:** **[Check answers against labels](SPECS.md#metric-for-measure-structure-fit)**. Show the people who rely on an implementation's answers how well it does on cases it has not seen.
