@@ -35,7 +35,7 @@ class Open:
 
 def in_a_line(question: str, command: str, choices: Sequence[Mapping[str, str]] = ()) -> str:
     """A question with its command, and before it each thing the answer that was given can mean."""
-    return question + "".join(f" {n} {one['label']}: `{one['command']}`." for n, one in enumerate(choices, 1)) + f"{'' if any(one['command'] == command for one in choices) else f"{' Or in other words:' if choices else ''} `{command}`"}"
+    return question + "".join(f" {n} {one['label']}: `{one['command']}`." for n, one in enumerate(choices, 1)) + ("" if any(one["command"] == command for one in choices) else f"{' Or in other words:' if choices else ''} `{command}`")
 
 
 BEGINS = {"who": "who decides", "never": "must not happen", "often": "how often", "look": "the day to look", "alike": "same conditions", "harm": "it happened with", "separate": "separate events with"}      # how an answer says which question it is for

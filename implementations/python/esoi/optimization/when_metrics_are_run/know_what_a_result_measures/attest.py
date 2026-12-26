@@ -340,7 +340,8 @@ def note_result(config: Config, solution_id: str, name: str, result: str, words:
     from esoi.optimization.keep_metric_record.understood import TAKE_BACK
     from esoi.optimization.leaderboard import left_open, noted_by_hand, noted_for_a_person, noted_standing
     from esoi.optimization.measurement_harness.record_result import RESULT_COLUMNS, append_row
-    from esoi.structure.intent_registry import registry
+    from esoi.optimization.when_metrics_are_run.know_what_a_result_measures import code_fingerprint
+    from esoi.structure.intent_registry import artifacts, registry
     loaded = registry.load(config)
     impl = way_named(loaded, solution_id, name)
     if not waited:
@@ -398,6 +399,9 @@ def note_result(config: Config, solution_id: str, name: str, result: str, words:
            "sample": {"lower": noted_by_hand.LOWER, "higher": noted_by_hand.HIGHER}.get(note.direction, noted_by_hand.MARK),
            "metric_id": metric.get("metric_id", ""), **before.today, "said": result.strip(), "each_separate": "yes" if note.each else "",
            "crossed": " ".join(note.crossed.split()) + (noted_by_hand.ONLY_THERE if note.only_there else ""), "condition": " ".join(note.where.split()), "happened": " ".join(note.happened.split())}
+    way = next((r for r in loaded.implementations if r.get("implementation_id") == f"{solution_id}:{impl}"), {})
+    if (path := artifacts.code_of(way).partition(":")[0]) and (now_holds := code_fingerprint.content_of(config, path, False)) != "gone":
+        row[code_fingerprint.COLUMN] = f"{code_fingerprint.NOTED_FOR}{path}:{now_holds}"
     row["by"], row["kept"] = author.strip(), "yes" if note.nothing_crossed else ""
     if raised := noted_by_hand.lifted(json.loads(noted_by_hand.joined(config, solution_id).get(impl, {}).get("tries") or "[]"), row):
         check_lift(config, solution_id, raised, author, note.agreed_by)
@@ -407,7 +411,7 @@ def note_result(config: Config, solution_id: str, name: str, result: str, words:
         say(f"Before your first note: it is stored as plain text in {config.results} and copied into the generated pages, and git keeps it if you commit it")
     if replaced:
         row["replaced"] = json.dumps(undo_last(config, solution_id, impl, lambda text: None, author, note.agreed_by, replaced), ensure_ascii=False)
-    append_row(config.results_path, row, False, noted_by_hand.COLUMNS)
+    append_row(config.results_path, row, False, [*noted_by_hand.COLUMNS, code_fingerprint.COLUMN])
     if note.direction and not note.metric and not noted_standing.direction_of(in_full, held, floor)[0]:
         note_those_that_waited(config, solution_id, note.direction)
     never = noted_by_hand.answers(config, solution_id).get("never", "")

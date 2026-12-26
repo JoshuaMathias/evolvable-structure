@@ -12,7 +12,7 @@ import re
 from pathlib import Path
 from typing import Dict, List, Tuple
 
-from esoi.optimization.leaderboard import arm_selection, case_identity, decided, declared_choice, ranking, results_log, rival_decisions, switching_policy
+from esoi.optimization.leaderboard import arm_selection, case_identity, decided, declared_choice, noted_by_hand, ranking, results_log, rival_decisions, switching_policy
 from esoi.optimization.leaderboard import stage_standings
 from esoi.optimization.leaderboard.scorer_history import with_scorers
 from esoi.optimization.leaderboard.interface import incomparable_rivals, stale_rivals
@@ -402,6 +402,10 @@ def stale_findings(ctx: Context, sid: str, arm: Tuple[str, str], row: Dict[str, 
 def check_complete_solutions(ctx: Context) -> List[str]:
     """S20: every solution has its fields, implementations and a current recorded run."""
     bad: List[str] = []
+    for sid in [r["solution_id"] for r in ctx.every_solution()]:
+        by_hand = noted_by_hand.component_of(sid)
+        ctx.advisory += [f"S20 {sid}: {impl}: {why}; note how it does now: `esoi attest {sid} {impl} --result RESULT`" for impl, row in ctx.results.get(by_hand, {}).items()
+                         if (why := stale_reason(ctx.config, by_hand, row)) and not ctx.waived("S20", f"{sid}:{impl}")]
     for r in ctx.solutions:
         bad += empty_solution_fields(ctx, r)
         bad += recorded_run_problems(ctx, r)

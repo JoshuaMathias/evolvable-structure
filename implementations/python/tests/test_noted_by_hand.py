@@ -856,3 +856,27 @@ def test_no_order_is_given_where_one_way_has_no_average(bread):
 def test_the_correction_for_several_rivals_is_said():
     assert "chance" in verdict(a=[9, 8, 9, 8, 9], b=[5, 9, 5, 9, 5]).text and "multiplied" not in verdict(a=[9, 8, 9, 8, 9], b=[5, 9, 5, 9, 5]).text
     assert "times in 100, already multiplied by 2 because a is compared with 2 others." in verdict(a=[9, 8, 9, 8, 9], b=[5, 9, 5, 9, 5], c=[5, 9, 5, 9, 6]).text
+
+
+def test_a_number_noted_for_code_that_changed_since_says_so_everywhere(bread):
+    measured(bread, "Milliseconds", better="--lower-is-better")
+    (bread.root / "market.py").write_text("def go():\n    return 1\n")
+    assert bread("specs", "set", "find-buyers:tuesday-market", "artifacts", "market.py::go", "--by", "person")[0] == 0
+    note(bread, "Tuesday market", "44")
+    note(bread, "Ask ten customers", "60")
+    places = ("leaderboard",), ("check", "--findings"), ("stale", "--explain", "find_buyers_by_hand")
+    counted = lambda: {line.partition(": ")[2] for line in bread("stale", "--count")[1].splitlines()}
+    says = "tuesday-market: market.py changed since it was noted by hand"
+    assert not any(says in bread(*words)[1] for words in places) and counted() == {"0 rows stale because measured code changed or can't be compared"}
+    explained = bread(*places[2])[1]
+    assert "tuesday-market: noted by hand, and no file that it was noted for changed" in explained and "ask-ten-customers: noted by hand, and the notes name no file" in explained
+    (bread.root / "market.py").write_text("def go():\n    return 1  # a remark changes nothing\n")
+    assert not any(says in bread(*words)[1] for words in places)
+    (bread.root / "market.py").write_text("def go():\n    return 2\n")
+    for words in places:
+        code, said = bread(*words)
+        assert code == 0 and says in said, said
+    assert counted() == {"1 row stale because measured code changed or can't be compared"}
+    note(bread, "Tuesday market", "40")
+    assert "market.py changed since 1 of its 2 results were noted by hand" in bread("leaderboard")[1]
+    assert bread("run", "--stale", "--plan")[0] == 0

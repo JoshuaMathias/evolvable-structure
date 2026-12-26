@@ -1,6 +1,8 @@
 """This repository's own structure: ESOI applied to itself, and the hygiene rules of a public repository."""
 import re
 import subprocess
+import sys
+import tokenize
 from pathlib import Path
 
 import pytest
@@ -49,4 +51,22 @@ def test_adopters_are_named_only_in_the_examples_and_the_rules_about_editing():
     bad = [str(p.relative_to(REPO)) for p in tracked()
            if (REPO / "examples") not in p.parents and (REPO / "skill") not in p.parents and PACKAGE / "esoi" / "data" / "skill" not in p.parents
            and p not in allowed and not p.name.endswith(".csv") and names.search(p.read_text(errors="ignore"))]
+    assert bad == []
+
+
+@pytest.mark.skipif(sys.version_info < (3, 12), reason="an older Python refuses such a file by itself")
+def test_no_text_with_values_holds_its_own_quote_which_python_3_11_cannot_read():
+    bad = []
+    for path in (PACKAGE / "esoi").rglob("*.py"):
+        inside = []
+        with open(path, encoding="utf-8") as file:
+            for token in tokenize.generate_tokens(file.readline):
+                kind = tokenize.tok_name[token.type]
+                quote = token.string.lstrip("rRfFbBuU") if kind == "FSTRING_START" else token.string.lstrip("rRfFbBuU")[:1]
+                if inside and kind in ("STRING", "FSTRING_START") and (quote in inside or (kind == "STRING" and "\\" in token.string)):
+                    bad.append(f"{path.relative_to(REPO)}:{token.start[0]}")
+                if kind == "FSTRING_START":
+                    inside.append(quote)
+                elif kind == "FSTRING_END":
+                    inside.pop()
     assert bad == []

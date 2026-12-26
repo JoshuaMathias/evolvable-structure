@@ -23,6 +23,10 @@ ORIGINS = (STATED, IMPLIED, SUGGESTED)
 OPEN = "Open"
 KEYS = ("about", "field", "for", "answer", "origin", "words", "certainty", "certainty_words", "change", "solution", "new", "values", "operator", "problems", "ideals", "better", "tried", "first_if", "reason", "answer_reason", "reason fills", "answer_reason fills", "fills", "new fills", "values fills", "operator fills", "certainty fills", "problems and ideals fill")      # what ends in fills only says which field it is
 REASONS = ("reason", "answer_reason")      # why this solution and no other, and why this answer and no other: only where their words say it
+#: The fields that can be named with an answer about something new; what else is named would be lost, so it is refused.
+FIELDS = {"intent": ("name", "vision_statement"), "problem": ("description",), "ideal": ("state_description",), "solution": ("application_answer", "answer"), "measure": ("measures_of_success", "purpose"), "way": ("name", "description")}
+KINDS = (*FIELDS, "outcome", "knowledge", "dropped")
+ONLY_FOR = {**dict.fromkeys(("solution", "new", "values", "operator", "problems", "ideals"), ("solution",)), "better": ("outcome",), "tried": ("dropped",), "first_if": ("dropped",)}
 PART_KEYS = ("answer", "origin", "words", "certainty", "certainty_words")
 
 
@@ -96,6 +100,10 @@ def plain(text: str) -> str:
     return " ".join(re.findall(r"[^\W_]+", (text or "").lower().replace("’", "'").replace("'", "")))
 
 
+def fold(field: str) -> str:
+    return field.strip().lower().replace(" ", "_").removeprefix("application:_")
+
+
 def said_so(words: str, said: Iterable[str]) -> bool:
     """Whether the words are found in what the person said; parts left out are marked with ``...``."""
     whole = [f" {plain(s)} " for s in said]
@@ -142,7 +150,12 @@ def read(given: Iterable[Mapping[str, Any]], said: Sequence[str]) -> Tuple[List[
         where = f'"{in_words(item.get("answer")) or " ".join(str(item.get(k) or "") for k in ("about", "field")).strip()}"'
         if unknown := sorted(set(item) - set(KEYS)):
             problems.append(f"{where}: {', '.join(unknown)} is not known; an answer has {', '.join(KEYS)}")
-        if not str(item.get("about") or "").strip():
+        about, named = str(item.get("about") or "").strip(), str(item.get("field") or "").strip()
+        if misplaced := sorted(k for k, there in ONLY_FOR.items() if item.get(k) and about in KINDS and about not in there):
+            problems.append(f"{where}: {', '.join(misplaced)} is not known for \"about\": \"{about}\"")
+        if named and about in FIELDS and fold(named) not in FIELDS[about]:
+            problems.append(f"{where}: {named!r} is not known here; \"about\": \"{about}\" " + (f"has {', '.join(FIELDS[about])}" if FIELDS[about] else "takes no field"))
+        if not about:
             problems.append(f"{where}: say in \"about\" what it answers")
             continue
         one = Answer(str(item["about"]).strip(), str(item.get("field") or "").strip(), item.get("answer") if item.get("answer") is not None else "", str(item.get("origin") or "").strip(), in_words(item.get("words")),

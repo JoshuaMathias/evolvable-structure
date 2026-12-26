@@ -629,7 +629,7 @@ class Taking:
                     problems.append(f"{a.about!r}: a reason goes with a line of what to do: {', '.join(mine) or 'there is none yet'}")
             if a.only_why:
                 continue
-            if a.only_sure:
+            if a.only_sure or self.unsure_of(a, mine.get(there.get(a.about) or by_words.get(taking.plain(a.about), ""))):
                 ident = there.get(a.about) or by_words.get(taking.plain(a.about), "")
                 if ident in mine and a.field in ("", *(c.name for c in mine[ident].choices)):
                     self.sure.append(replace(a, about=ident))
@@ -685,6 +685,13 @@ class Taking:
         touched = {*self.cut, *(i for i, _ in self.cut_parts), *(i for i, _ in self.saw()), *(a.about for a in [*self.changes, *self.sure])}
         self.unmentioned = [] if self.new or open_before or not replied else list(dict.fromkeys(i["id"] for i in understood(self.project, self.intent_id, self.record) if not i["seen"] and i["id"] not in touched and not self.record.passed_over(i["id"])))
         self.sorted = taking.sort(self.changes, held, [(d["id"], d["field"]) for d in self.record.differs])
+        for one, before in self.sorted.differs:
+            if (one.about, one.field) == (self.intent_id, "name"):
+                problems.append(f'Is "{one.text}" a new intent, or a new name for "{in_words(before.answer)}"? For a new one add --new; for a new name add "change": true to that answer. Nothing is written yet')
+
+    def unsure_of(self, one: Answer, line: Optional[Application]) -> bool:
+        """Whether ``Open`` is said of something they decided before: it is how sure they are of it now, and no answer that is still missing."""
+        return one.unknown and line is not None and not line.drafted and (bool(line.answer) if not one.field else any(c.name == one.field and c.held and not c.draft for c in line.choices))
 
     def way_used(self, one: Answer, applied: Application, problems: List[str]) -> str:
         """The way a result belongs to: the one that was said, by its id or its words, or the one that was handed over. What can't be noted is said here, before anything is written."""

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import datetime
+import json
 import subprocess
 from typing import Dict, Optional
 
@@ -12,7 +13,7 @@ from esoi.optimization.leaderboard.results_log import is_partial, per_case_rows
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures import builds_on, what_it_read
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.code_changed import code_changed_reason
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.code_provenance import external_code_paths, parse_code_shas
-from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.code_fingerprint import COLUMN, stored_tree, tree_now
+from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.code_fingerprint import COLUMN, NOTED_FOR, content_of, stored_tree, tree_now
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.git_changes import NOT_COMPARABLE, cannot_compare
 from esoi.structure.intent_registry.config import Config
 from esoi.terminal_text import figure
@@ -83,11 +84,18 @@ def stale_reason(config: Config, component: str, row: Optional[Dict[str, str]], 
     measured code, in this repository or in another one named by ``code_paths``, has changed since its commit."""
     if row is None:
         return "it has no recorded result"
-    if is_noted(row):   # a person saw it happen: no code or case file can change under it (its metric's expiration still can pass)
-        return ""
+    if is_noted(row):   # a person saw it happen, so no case or commit stands behind it; only the file that it was noted for can be another now
+        return changed_since_noted(config, row) if strict else ""
     from esoi.structure.intent_registry.tables import once_per_snapshot
     return once_per_snapshot(("stale_reason", str(config.root), config.staleness_rule, component, strict, tuple(sorted(row.items()))),
                              lambda: worked_out_reason(config, component, row, strict))
+
+
+def changed_since_noted(config: Config, row: Dict[str, str]) -> str:
+    """Which file of a way is another now than when its results were noted by hand, and for how many of them; blank where none is, or where a note names no file."""
+    noted = json.loads(row.get("tries") or "[]") or [row]
+    changed = [path for one in noted for path, _, was in [(one.get(COLUMN) or "").removeprefix(NOTED_FOR).rpartition(":")] if path and content_of(config, path, False) != was]
+    return f"{changed[-1]} changed since {'it was' if len(noted) == 1 else f'{len(changed)} of its {len(noted)} results were'} noted by hand" if changed else ""
 
 
 def worked_out_reason(config: Config, component: str, row: Dict[str, str], strict: bool) -> str:
