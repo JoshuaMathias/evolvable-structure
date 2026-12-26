@@ -48,7 +48,7 @@ def archived_ids(config, items=None) -> dict:
     found = {}
     for item in all_items(config) if items is None else items:
         kind, body = event_of(item)
-        if kind == "archived":
+        if kind == "archived" and (item.get("status") or "active") == "active":
             ident, _, rest = body.partition(": ")
             found[ident.strip()] = rest.strip()
     return found

@@ -71,11 +71,13 @@ def stamp() -> str:
     return datetime.datetime.now().isoformat(timespec="seconds")
 
 
-def record(config: Config, intent_id: str, claim: str, by: str, kind: str = "lesson", through: str = "") -> None:
+def record(config: Config, intent_id: str, claim: str, by: str, kind: str = "lesson", through: str = "") -> str:
+    """Keep what was decided as knowledge on an intent; its id."""
     from esoi.understanding.solution_consideration import knowledge
-    knowledge.add(config, {"claim": f"{claim} @ {stamp()}", "kind": kind, "source": f"person:{by}, {today()}{through}", "solution_ids": [intent_id], "perspective": by})
+    ident, _ = knowledge.add(config, {"claim": f"{claim} @ {stamp()}", "kind": kind, "source": f"person:{by}, {today()}{through}", "solution_ids": [intent_id], "perspective": by})
     if kind == "override":
         knowledge.close_replaced(config)
+    return ident
 
 
 def absences(config: Config, intent_id: str) -> Dict[str, Dict[str, str]]:
@@ -227,6 +229,19 @@ def retire(config: Config, ident: str, why: str, into: str = "", by: str = "pers
     return lines, None
 
 
+def take_up(config: Config, ident: str, why: str, by: str) -> None:
+    """Let a retired specification count again. The record of its retirement stays, with its reason, and says that it holds no longer."""
+    from esoi.structure.intent_registry import corrections
+    from esoi.understanding.solution_consideration import knowledge
+    found = rowedit.locate(config, ident)
+    if found.kind == "implementation":
+        rowedit.write_changes(config, found, {"archived": ""}, "person")
+    corrections.event(config, ident, found.kind, "(taken up)", "", "", by, "take-up")
+    ended = [r["knowledge_id"] for r in knowledge.rows(config) if (r.get("status") or "active") == "active" and str(r.get("claim")).startswith((f"retired {found.kind} {ident}: ", f"{ident}: "))]
+    now = record(config, holder_intent(config, found) or ident, f"taken up again: {found.kind} {ident}: {why.strip()}", by)
+    knowledge.supersede(config, dict.fromkeys(ended, now))
+
+
 def named(by: str) -> str:
     """The name of who decided as a sentence says it."""
     return "a person (no name given)" if by.strip().lower() in ("", "person") else by.strip()
@@ -281,16 +296,8 @@ def override_selection(config: Config, solution: str, implementation: str, why: 
     settles = bool(open_here) and by.strip().casefold() in [o.casefold() for o in deciders(config, scope)[2]]   # the owners here chose differently: an owner of the intent above settles it
     if (refused := not_theirs(config, scope, by)) and not settles:
         return [], refused
-    from esoi.structure.intent_registry.admit import alternative_key
     loaded = registry.load(config)
-    held = [i.get("implementation_id", "").split(":", 1)[-1] for i in loaded.implementations if i.get("solution_id") == solution]
-    implementation = implementation if implementation in held else alternative_key(loaded, solution, implementation) or implementation   # its words name it too
-    if implementation in retired_ways(loaded.implementations, solution):
-        return [], f"{implementation} was retired, so it can't be chosen for {solution}. To take it up again, empty its `archived`: `esoi specs set {solution}:{implementation} archived \"\"`"
-    listed = [t.strip() for t in (found.row.get("implementations") or "").split(SEP) if t.strip()] or held
-    if implementation not in set(listed) | set(held):
-        return [], (f"{implementation!r} is not an implementation of {solution}; known: {', '.join(sorted(set(listed) | set(held)))}" if (listed or held) else
-                    f"{solution} has no implementation recorded yet, so there is nothing to choose between: record one with `esoi admit {solution} NAME --why TEXT`")
+    ended = next((str(i["archived"]) for i in loaded.implementations if i.get("implementation_id") == f"{solution}:{implementation}" and is_archived(i)), "")
     try:   # what `esoi select` can run: the implementations the code declares for the solution
         import os
         from esoi.runtime.implementation_selection import selection_cascade, selection_registry
@@ -314,7 +321,7 @@ def override_selection(config: Config, solution: str, implementation: str, why: 
         return [f"{solution} stays on {implementation}: {named(by)} {'now agrees' if apply else 'would agree (add --apply to write)'} with {open_here['holds']['by']}"], None
     if before == implementation and settles:
         held_by = None   # settled for the way in use: written as a decision of its own
-    elif before == implementation and (not why.strip() or held_by and not moved_on and not known and not now.open and not look and not now.day and " ".join(why.split()) == " ".join(held_by["why"].split())):      # another reason, or another day to look, is a decision of its own
+    elif before == implementation and not ended and (not why.strip() or held_by and not moved_on and not known and not now.open and not look and not now.day and " ".join(why.split()) == " ".join(held_by["why"].split())):      # another reason, or another day to look, is a decision of its own
         return [f"{solution} already selects {implementation}; nothing to change" + ("" if held_by and not moved_on else " (add --why TEXT and --apply to keep it on the results there are now)")], None
     if apply and not why.strip():
         return [], "an override records why: pass --why TEXT"
@@ -328,12 +335,16 @@ def override_selection(config: Config, solution: str, implementation: str, why: 
     lines = [f"{'Wrote' if apply else 'Would override (add --apply and --why TEXT to write)'} {solution}: {moved}, chosen by {named(by)}{with_whom}",
              *(f"  {line}" for line in told),
              f"  It holds until a person lifts it (`esoi override {solution} --lift --why TEXT --apply`): later results only propose a switch, and show this reason"]
+    back = [f"{implementation} was ruled out ({ended.rstrip('.')}). This choice takes it up again, and what was said then stays with it"] if ended else []
+    lines += [f"  {line}" for line in back]
     if known:
         lines.append(f"  {noted_standing.KNOWING}{'; '.join(known)}")
     if noted := noted_standing.comparison(config, solution, loaded):
         lines.append(f"  The results noted by hand: {noted.verdict.text}")
     if apply:
         through = ", written down by an AI agent" if agent_variable() else ""
+        if ended:
+            take_up(config, f"{solution}:{implementation}", why, by)
         rowedit.write_changes(config, found, {"selected": implementation, "selected_by": f"chosen {today()} by {named(by)}{with_whom}{through}: {why.strip()}" + (f"; {rests}" if rests else "") + (f"; {against}" if against else "") + (f"; {noted_standing.KNOWING}{'; '.join(answered)}" if answered else "")}, "person")
         scope = holder_intent(config, found) or solution
         record(config, scope, f"owner override on {solution}: selected {implementation}{f' over {before}' if before else ''}: {why.strip()}", by, "override", through)
@@ -344,7 +355,7 @@ def override_selection(config: Config, solution: str, implementation: str, why: 
         selection_cascade.forget(config.root)   # so that the line below reads the selection just written
         if written_for_a_person.reads(config):
             title = next((i.get("name") or implementation for i in loaded.implementations if i.get("implementation_id") == f"{solution}:{implementation}"), implementation)
-            return [*written_for_a_person.chosen(solution, title, why, "; ".join(known)), *told], None
+            return [*written_for_a_person.chosen(solution, title, why, "; ".join(known)), *back, *told], None
         lines.append("  " + selection_line.line(config, solution))   # the one answer every command now gives
         from esoi.optimization.leaderboard.selected_implementation import if_the_count_is_wrong, in_words, selected_implementation
         if before != implementation and (correct := if_the_count_is_wrong(loaded, solution)):
@@ -363,40 +374,30 @@ def same_way(one: str, other: str) -> bool:
     return same(one, other)
 
 
-def rule_out(config: Config, solution: str, said: List[str], why: str, by: str = "person", apply: bool = False, instead: str = "", ends: bool = False) -> Tuple[List[str], Optional[str]]:
-    """Keep that a way was ruled out, and why, each of ``said`` as ``WHAT: WHY`` (or ``WHAT``, with the reason in ``why``). It is an implementation that is retired: the one that is recorded, else one
-    that is added in those words. So ``esoi find`` and the pages say it, and nothing chooses it. ``instead`` is the way chosen in the same command."""
-    from esoi.structure.intent_registry import admit
+def rule_out(config: Config, solution: str, wanted: List[Tuple[str, str]], by: str = "person", apply: bool = False, instead: bool = False, ends: bool = False) -> Tuple[List[str], Optional[str]]:
+    """Keep that ways of a solution were ruled out, ``(way, why)`` each: the implementation is retired, so ``esoi find`` and the pages say it, and nothing chooses it. ``instead``: another is
+    chosen in the same command."""
     if refused := not_a_person(by):
         return [], f"ruling something out is a person's: {refused}"
-    found = rowedit.locate(config, solution)
-    if found is None or found.kind != "solution":
-        return [], f"{solution!r} is not a solution here"
-    if refused := not_theirs(config, holder_intent(config, found), by):
+    if refused := not_theirs(config, holder_intent(config, rowedit.locate(config, solution)), by):
         return [], refused
-    wanted = [(what.strip(), reason.strip() or why.strip()) for what, _, reason in (one.partition(": ") for one in said)]
-    if unsaid := [what for what, reason in wanted if not what or not reason]:
-        return [], f"say why {unsaid[0] or 'it'} was ruled out: --ruled-out \"WHAT: WHY\""
+    if unsaid := [way for way, reason in wanted if not reason]:
+        return [], f"say why {unsaid[0]} was ruled out: --ruled-out \"WHAT: WHY\""
     lines: List[str] = []
-    for what, reason in wanted:
-        loaded = registry.load(config)
-        key = admit.alternative_key(loaded, solution, what)
-        row = next((i for i in loaded.implementations if i.get("implementation_id") == f"{solution}:{key}"), None) if key else None
-        if instead and same_way(key or admit.slug(what), admit.alternative_key(loaded, solution, instead) or instead):
-            return lines, f"{what} is the way chosen in the same command, so it can't be ruled out"
-        if row is not None and is_archived(row):
-            lines.append(f"{what} is ruled out already ({row['archived']})")
+    for way, reason in wanted:
+        found = rowedit.locate(config, f"{solution}:{way}")
+        if found is None:
+            return lines, f"{way} is only in the code of {solution}, so nothing can be kept about it yet: `esoi specs sync` writes it down"
+        if is_archived(found.row):
+            lines.append(f"{way} is ruled out already ({found.row['archived']})")
             continue
-        if row is not None and way_in_use(config, rowedit.locate(config, row["implementation_id"])) and not (instead and not apply or ends):
-            return lines, f"{what} is the way in use for {solution}. Choose another in the same command: `esoi override {solution} --implementation NAME --why TEXT --ruled-out \"{what}: WHY\" --apply`"
+        if way_in_use(config, found) and not (instead and not apply or ends):
+            return lines, f"{way} is the way in use for {solution}. Choose another in the same command: `esoi override {solution} --implementation NAME --why TEXT --ruled-out \"{way}: WHY\" --apply`"
         if apply:
-            if row is None:
-                admit.admit(config, loaded, solution, what, what)
-                key = admit.slug(what)
-            _, error = retire(config, f"{solution}:{key}", reason, by=by, apply=True, ends=ends)
+            _, error = retire(config, found.ident, reason, by=by, apply=True, ends=ends)
             if error:
                 return lines, error
-        lines.append(f"{'Ruled out' if apply else 'Would rule out (add --apply to write)'} for {solution}: {what}, because: {reason}")
+        lines.append(f"{'Ruled out' if apply else 'Would rule out (add --apply to write)'} for {solution}: {found.row.get('name') or way}, because: {reason}")
     if apply:
         lines.append("  `esoi find` and esoi/README.md say so from now on" + (" (the page after `esoi check --write-docs`)" if config.has_code else ""))
     return lines, None

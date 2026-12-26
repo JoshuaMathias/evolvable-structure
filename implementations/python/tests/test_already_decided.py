@@ -31,7 +31,7 @@ def shop(tmp_path, monkeypatch, capsys):
     run("init")
     run("intent", "add", "bakery", "--vision", "Neighbours buy my bread", "--apply")
     run("new", "solution", "keep-orders", "Keep the orders", "--apply")
-    for way in ("Paper book", "A shared phone"):
+    for way in ("Paper book", "A shared phone", "SQLite"):
         run("new", "implementation", "keep-orders", way, "--apply")
     run.root = tmp_path
     return run
@@ -106,7 +106,8 @@ def test_a_choice_that_was_withdrawn_or_corrected_is_current_nowhere(shop):
     listed = [line for line in shop("knowledge", "list").splitlines() if "override" in line]
     assert sum("SUPERSEDED" in line for line in listed) == 2
     for place, text in places(shop, "keep orders").items():
-        assert "it is cheap" in text and "everyone can read it" not in text.partition("## Knowledge")[0], place
+        said = [line for line in text.partition("## Knowledge")[0].splitlines() if "everyone can read it" in line]
+        assert "it is cheap" in text and all("Before that: " in line for line in said), place
 
 
 def test_records_written_before_the_status_was_kept_read_as_replaced_too(shop):
@@ -124,7 +125,7 @@ def test_the_way_in_use_can_be_stopped_before_another_is_chosen_and_never_in_one
     shop("override", "keep-orders", "--ruled-out", "Paper book: too slow", "--by", "Lena", "--apply")
     assert "Ruled out: Paper book, because: too slow" in (page := (shop.root / "esoi" / "README.md").read_text()) and "None chosen yet" in page
     shop("override", "keep-orders", "--implementation", "A shared phone", "--why", "quicker", "--by", "Lena", "--apply")
-    assert "say why" in shop("override", "keep-orders", "--ruled-out", "Flyers", "--by", "Lena", "--apply", code=2).lower()
+    assert "say why" in shop("override", "keep-orders", "--ruled-out", "Paper book", "--by", "Lena", "--apply", code=2).lower()
 
 
 def test_init_and_the_install_page_offer_the_line_for_the_projects_own_instructions_and_write_none(tmp_path, capsys, monkeypatch):

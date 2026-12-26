@@ -32,6 +32,7 @@ from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from esoi.terminal_text import failure, quoted, word
 from esoi.structure.library_adoption import screen
+from esoi.structure.intent_registry.admit import way_named
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.specs import retired_ways
 from esoi.structure.intent_registry.who_writes import who_writes
@@ -168,24 +169,10 @@ def attest(config: Config, component: str, impl: str, reason: str, through: str 
     return entry
 
 
-def alternative_named(loaded: Any, solution_id: str, name: str) -> str:
-    """The key of the solution's alternative that ``name`` says, by its key or its words, or raise ``AttestError`` naming what there is."""
-    from esoi.structure.intent_registry.admit import alternative_key
-    if solution_id not in {r.get("solution_id") for r in loaded.every_solution()}:
-        known = ", ".join(r["solution_id"] for r in loaded.every_solution()[:12]) or "none yet"
-        raise AttestError(f"{solution_id!r} is not a solution here; the solutions are: {known}")
-    found = alternative_key(loaded, solution_id, name)
-    if not found:
-        held = [(r.get("implementation_id") or "").split(":", 1)[-1] for r in loaded.implementations if r.get("solution_id") == solution_id]
-        raise AttestError(f"{name!r} is not an alternative of {solution_id} yet (there: {', '.join(held) or 'none'}); add it with "
-                          f"`esoi new implementation {solution_id} {quoted(name)} --apply`")
-    return found
-
-
 def still_used(loaded: Any, solution_id: str, impl: str, said: str, day: str) -> None:
     """Raise for a way that was retired: no new result is noted for it, and what was said of it is kept as words."""
     if impl in retired_ways(loaded.implementations, solution_id):
-        raise NotAResult(f"nothing noted: {impl} of {solution_id} was retired. To take it up again, empty its `archived`: `esoi specs set {solution_id}:{impl} archived \"\"`", said, impl, day, True)
+        raise NotAResult(f"nothing noted: {impl} of {solution_id} was retired. To take it up again: `esoi rollback {solution_id}:{impl} --why \"WHY\" --by NAME --apply`", said, impl, day, True)
 
 
 @dataclass(frozen=True)
@@ -305,7 +292,7 @@ def undo_last(config: Config, solution_id: str, name: str = "", say: Callable[[s
     from esoi.structure.intent_registry import registry
     from esoi.structure.intent_registry.record_the_latest_interaction.interactions import owners_for
     loaded = registry.load(config)
-    impl = alternative_named(loaded, solution_id, name) if name else ""
+    impl = way_named(loaded, solution_id, name) if name else ""
     component, path = noted_by_hand.component_of(solution_id), config.results_path
     text = path.read_bytes().decode("utf-8") if path.is_file() else ""
     lines, reader, header, last, start = text.splitlines(keepends=True), csv.reader(io.StringIO(text, newline="")), [], None, 0
@@ -355,7 +342,7 @@ def note_result(config: Config, solution_id: str, name: str, result: str, words:
     from esoi.optimization.measurement_harness.record_result import RESULT_COLUMNS, append_row
     from esoi.structure.intent_registry import registry
     loaded = registry.load(config)
-    impl = alternative_named(loaded, solution_id, name)
+    impl = way_named(loaded, solution_id, name)
     if not waited:
         still_used(loaded, solution_id, impl, "; ".join(filter(None, (result.strip(), " ".join(words.split())))), note.on or date.today().isoformat())
     check_harm(solution_id, impl, result.strip(), words, author, note)
@@ -498,7 +485,7 @@ def confirm_words(config: Config, solution_id: str, name: str, reason: str, auth
     if not noted_by_hand.joined(config, solution_id):
         return False
     loaded = registry.load(config)
-    impl = alternative_named(loaded, solution_id, name)
+    impl = way_named(loaded, solution_id, name)
     if not reason.strip():
         raise AttestError("say how it went with --result, or, to count results noted under the metric's older words, why they still count with --reason")
     component, wrote = noted_by_hand.component_of(solution_id), 0
@@ -540,7 +527,7 @@ def run_cli(config: Config, component: str, impl: str, reason: str, through: str
             raise AttestError("--on, --crossed, --only-there, --happened, --nothing-crossed, --instead, --each-separate, --where, --metric and which way is better go with --result, which says how it went")
         if not confirm_words(config, component, impl, reason, author, say):
             attest(config, component, impl, reason, through, author, say)
-    except AttestError as exc:
+    except ValueError as exc:
         say(failure(f"{exc}"))
         return 2
     return 0

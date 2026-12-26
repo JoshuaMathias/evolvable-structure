@@ -115,21 +115,28 @@ def decide(config: Any, solution_id: str, said: Sequence[str], ruled_out: Sequen
     from esoi.optimization.keep_metric_record import understood
     from esoi.optimization.leaderboard import noted_by_hand
     from esoi.structure.intent_registry import registry
-    from esoi.structure.intent_registry.admit import alternative_key
+    from esoi.structure.intent_registry.admit import way_named
     from esoi.structure.intent_registry.lifecycle import lifecycle
-    loaded, dropped = registry.load(config), [one.partition(": ")[0].strip() for one in ruled_out]
-    gone, using = [alternative_key(loaded, solution_id, one) or one for one in dropped], in_use(loaded, solution_id)
+    loaded = registry.load(config)
+    try:
+        said = list(dict.fromkeys(way_named(loaded, solution_id, one) for one in said))
+        wanted = [(way_named(loaded, solution_id, what), reason.strip() or ("" if said else why.strip())) for what, _, reason in (one.partition(": ") for one in ruled_out)]
+    except ValueError as unknown:
+        return [], f"{unknown}"
+    gone, using = [way for way, _ in wanted], in_use(loaded, solution_id)
+    if both := [way for way in said if way in gone]:
+        return [], f"{both[0]} is the way chosen in the same command, so it can't be ruled out"
     rest, goes_on = [way for way in using if way not in gone], False
     if not said and len(using) > 1 and using[0] in gone and rest:
         said, why, goes_on = rest[:1], str(beside(loaded, solution_id)[rest[0]].get("reason") or "it goes on"), True
     lines: List[str] = []
     if said or not ruled_out:
-        if ruled_out and (error := lifecycle.rule_out(config, solution_id, ruled_out, "", by, False, (said or [""])[0])[1]):      # nothing is written when half of it can't be
+        if ruled_out and (error := lifecycle.rule_out(config, solution_id, wanted, by, False, bool(said))[1]):      # nothing is written when half of it can't be
             return [], error
-        lines, error = choose(config, solution_id, said, why, by, apply, agreed_by, look, dropped)
+        lines, error = choose(config, solution_id, said, why, by, apply, agreed_by, look, gone)
         if error or not ruled_out:
             return lines, error
-    more, error = lifecycle.rule_out(config, solution_id, ruled_out, "" if said else why, by, apply, (said or [""])[0], not config.has_code and not runs_code(config, solution_id))      # what people do can be stopped before they know what comes in its place
+    more, error = lifecycle.rule_out(config, solution_id, wanted, by, apply, bool(said), not config.has_code and not runs_code(config, solution_id))      # what people do can be stopped before they know what comes in its place
     if apply and not error and set(gone) & set(using) and (due := noted_by_hand.day_to_look(config, solution_id)) and due <= datetime.date.today():      # to stop what they do is an answer to the day that has come
         understood.set_day(config, solution_id, "", by)
     return ([] if goes_on else lines) + more, error
@@ -139,19 +146,15 @@ def keep_command(solution_id: str, using: Sequence[str]) -> str:
     return f"esoi override {solution_id} {' '.join(f'--implementation {word(way)}' for way in using)} --why \"WHY THEY STAY\" --by NAME --look YYYY-MM-DD --apply"
 
 
-def choose(config: Any, solution_id: str, said: Sequence[str], why: str, by: str = "person", apply: bool = False, agreed_by: str = "", look: str = "", dropped: Sequence[str] = ()) -> Tuple[List[str], Optional[str]]:
+def choose(config: Any, solution_id: str, ways: Sequence[str], why: str, by: str = "person", apply: bool = False, agreed_by: str = "", look: str = "", gone: Sequence[str] = ()) -> Tuple[List[str], Optional[str]]:
     """``esoi override`` for one way or several. One way, where one is in use, takes its place as ever. Where several are in use, or several are named, each named one is in use and none is dropped
-    but those of ``dropped``, which the same command rules out. While several are in use, or one comes beside the one in use, a day that is still to come stays: it is for all of them."""
+    but those of ``gone``, which the same command rules out. While several are in use, or one comes beside the one in use, a day that is still to come stays: it is for all of them."""
     import datetime
     from esoi.optimization.leaderboard import noted_by_hand
     from esoi.optimization.leaderboard.selected_implementation import standing_override
     from esoi.structure.intent_registry import registry, rowedit
-    from esoi.structure.intent_registry.admit import alternative_key
     from esoi.structure.intent_registry.lifecycle import lifecycle
-    loaded, said = registry.load(config), list(dict.fromkeys(said))
-    before = in_use(loaded, solution_id)
-    ways = list(dict.fromkeys(alternative_key(loaded, solution_id, one) or one for one in said))
-    gone = {alternative_key(loaded, solution_id, one) or one for one in dropped}
+    loaded, before = registry.load(config), in_use(registry.load(config), solution_id)
     using = [way for way in before if way not in gone]
     if (len(before) > 1 or len(ways) > 1 and set(before) <= set(ways)) and not look and (day := noted_by_hand.day_to_look(config, solution_id)) and day > datetime.date.today():
         look = str(day)
@@ -161,14 +164,7 @@ def choose(config: Any, solution_id: str, said: Sequence[str], why: str, by: str
     if len(ways) < 2 and (not using or len(before) < 2 or using == ways or ways == using[:1] == before[:1]):
         return one_way(ways[0] if ways else "")
     found = rowedit.locate(config, solution_id)
-    there = {i["implementation_id"].split(":", 1)[-1] for i in loaded.implementations if i.get("solution_id") == solution_id and not is_archived(i)}
-    title = {way: name for way, name in titles(loaded, solution_id).items() if way in there}
-    if found is None or found.kind != "solution":
-        return [], f"{solution_id!r} is not a solution here"
-    if retired := [way for way in ways if way in lifecycle.retired_ways(loaded.implementations, solution_id)]:      # said with how to take it up again
-        return one_way(retired[0])
-    if missing := [way for way in ways if way not in title]:
-        return [], f"{missing[0]!r} is not a way to do {solution_id} now; there {'is' if len(title) == 1 else 'are'} {', '.join(title) or 'none yet'}"
+    title, retired = titles(loaded, solution_id), lifecycle.retired_ways(loaded.implementations, solution_id)
     if refused := lifecycle.not_a_person(by) or lifecycle.not_theirs(config, lifecycle.holder_intent(config, found), by):
         return [], refused
     if runs_code(config, solution_id):
@@ -200,9 +196,12 @@ def choose(config: Any, solution_id: str, said: Sequence[str], why: str, by: str
         from esoi.optimization.keep_metric_record import understood
         understood.set_day(config, solution_id, "", by)
     if apply:
+        for way in [one for one in others if one in retired]:
+            lifecycle.take_up(config, f"{solution_id}:{way}", why, by)
         write(config, solution_id, main, others, title, why, by, using if len(before) > 1 else ())
     now = list(dict.fromkeys([main, *(using if len(before) > 1 else []), *others]))
     out = [f"{'In use' if apply else 'Would be in use (add --apply and --why TEXT to write)'} for {solution_id}, side by side: {'; '.join(title.get(way, way) for way in now)}"]
+    out += [f"  {title[way]} was ruled out before, and is taken up again with this" for way in others if way in retired]
     return [*out, *first, "To stop one of them and go on with the rest:", *(f"  {stop_command(solution_id, way)}" for way in now)], None
 
 

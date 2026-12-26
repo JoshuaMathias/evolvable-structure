@@ -61,7 +61,7 @@ def knowledge_of(config: Config, ident: str) -> List[Dict[str, Any]]:
 
 
 def name_of(node: Dict[str, Any]) -> str:
-    return str(node["row"].get("name") or node["row"].get("purpose") or node["row"].get("description") or node["row"].get("state_description") or node["id"])[:70]
+    return str(node["row"].get("name") or node["row"].get("purpose") or node["row"].get("description") or node["row"].get("state_description") or node["id"])
 
 
 def why(config: Config, ident: str, depth: int = 6) -> Tuple[Dict[str, Any], Optional[str]]:
@@ -82,20 +82,14 @@ def why(config: Config, ident: str, depth: int = 6) -> Tuple[Dict[str, Any], Opt
         node = nodes[i]
         entry: Dict[str, Any] = {"id": i, "kind": node["kind"], "name": name_of(node), "because": [], "knowledge": []}
         if node["kind"] == "solution":
-            chosen = (node["row"].get("selected") or "").strip()
-            if chosen:
-                entry["selected"] = chosen
-                entry["selected_how"] = f"`esoi select {i}` shows which layer of the selection cascade chose it, and `esoi leaderboard` the results behind it"
-            elif node["row"].get(BEST):
-                entry["selected"] = f"{node['row'][BEST]}, the one of the solution it specializes"
-                entry["selected_how"] = f"`esoi select {i}` shows it"
+            entry["selected"] = (node["row"].get("selected") or "").strip() or (f"{node['row'][BEST]}, the one of the solution it specializes" if node["row"].get(BEST) else "")
             if (node["row"].get("archived") or "").strip():
                 entry["archived"] = node["row"]["archived"]
             entry["uses"] = [{"id": s, "name": name_of(nodes[s]) if s in nodes else "not a solution here"} for s in rests_on.uses(loaded, i)]
         if node["kind"] in ("solution", "intent"):
             entry["look_again"] = still_open(held.get(i, []))
-        entry["knowledge"] = [{"kind": k.get("kind"), "claim": str(k.get("claim", ""))[:600], "source": str(k.get("source", ""))[:300]} for k in held.get(i, [])
-                              if k.get("kind") in ASSUMPTION_KINDS and " @ 20" not in str(k.get("claim", ""))[-30:]][:6]
+        entry["knowledge"] = [{"kind": k.get("kind"), "claim": str(k.get("claim", "")), "source": str(k.get("source", ""))} for k in held.get(i, [])
+                              if k.get("status") == "active" and k.get("kind") in ASSUMPTION_KINDS and " @ 20" not in str(k.get("claim", ""))[-30:]]
         if i in seen:
             entry["shown_above"] = True   # the links go round (a problem and the ideal that opposes it): it is not walked again
             at = next((n for n, e in enumerate(stack) if e["id"] == i), None)
@@ -124,12 +118,21 @@ def why(config: Config, ident: str, depth: int = 6) -> Tuple[Dict[str, Any], Opt
         return entry
     tree = walk(ident, 0)
     roots = [r for r in read_csv(config.structure / "roots.csv")] if (config.structure / "roots.csv").is_file() else []
-    return {"id": ident, "trace": tree, "roots_file": "roots.csv" if roots else ""}, None
+    return {"id": ident, "decided": reasons(config, loaded, nodes[ident]), "trace": tree, "roots_file": "roots.csv" if roots else ""}, None
+
+
+def reasons(config: Config, loaded: Any, node: Dict[str, Any]) -> List[str]:
+    """Why the way in use of a solution, or of the one an alternative belongs to, was chosen, and why others were not; empty for anything else."""
+    from esoi.understanding.readable_specs import already_decided
+    sid = node["id"].split(":", 1)[0] if node["kind"] in ("solution", "implementation") else ""
+    row = next((r for r in loaded.every_solution() if r.get("solution_id") == sid), {})
+    held, said = already_decided.decisions(config, loaded).get(sid) if sid else None, (row.get("selected_by") or "").strip()
+    return (held.lines() if held else []) + ([f"In use: {row['selected']}, {said}"] if said and not (held and held.what) else []) or ([f"No reason is written for {sid}. To write one: `esoi override {sid} --implementation NAME --why \"WHY\" --by NAME --apply`"] if sid else [])
 
 
 def render_why(found: Dict[str, Any]) -> List[str]:
     """One line for each distinct specification, the links that lead further up under it; a specification reached again is named where it is reached, not shown again."""
-    lines: List[str] = []
+    lines: List[str] = [*found["decided"], *([""] if found["decided"] else [])]
     roots: List[str] = []
 
     def show(e: Dict[str, Any], depth: int) -> None:
@@ -137,8 +140,6 @@ def render_why(found: Dict[str, Any]) -> List[str]:
         lines.append(f"{pad}{e['kind']} {e['id']}: {e['name']}" + (f" (selected: {e['selected']})" if e.get("selected") else "") + (f" [ARCHIVED {e['archived']}]" if e.get("archived") else ""))
         for k in e["knowledge"]:
             lines.append(f"{pad}  Knowledge ({k['kind']}): {k['claim']}  [{k['source']}]")
-        if e.get("selected_how"):
-            lines.append(f"{pad}  Chosen how: {e['selected_how']}")
         for used in e.get("uses", []):
             lines.append(f"{pad}  Uses: {used['id']}: {used['name']}")
         for waiting in e.get("look_again", []):

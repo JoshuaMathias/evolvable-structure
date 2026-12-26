@@ -2,17 +2,19 @@
 
 ``esoi find``, the top of every generated ``esoi/README.md`` and the page of the specifications all say it from here, so a new session or a new colleague meets the decision wherever they
 look first. It is read from fields that exist: a person's choice (``esoi override``, or an answer they are sure of), a retired implementation with its reason (``archived``), and what a person
-said must not happen. A way that crossed a line is no decision yet: it is stopped, and stands apart, until somebody decides. A choice that was lifted or replaced isn't in it. A way that results
-chose is no decision to respect: better results replace it, so it is named only beside something that was ruled out."""
+said must not happen. A way that crossed a line is no decision yet: it is stopped, and stands apart, until somebody decides. A way that results
+chose is no decision to respect: better results replace it, so it is named only beside something that was ruled out. What a person decided before stays in one line, with its reason and day."""
 from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Dict, Iterable, List, Mapping, Tuple
+from typing import Any, Dict, Iterable, List, Mapping, Sequence, Tuple
 
 
 NEVER = "Must not happen: "
+BEFORE = "Before that: "
+RETIRED = re.compile(r"retired implementation ([^:\s]+):(\S+): (.*?)(?: @ \S+)?$", re.S)      # what `esoi retire` keeps
 STOPPED = "Stopped until somebody decides: "
 SURE = "decided"          # the certainty of an answer that is settled
 UNSAID = "no reason was written"
@@ -35,9 +37,10 @@ class Decision:
     ruled_out: List[Tuple[str, str]] = field(default_factory=list)   # (what, why)
     stopped: List[Tuple[str, str]] = field(default_factory=list)     # (a way that crossed a line, what happened): nobody has decided about it yet
     never: List[str] = field(default_factory=list)
+    before: str = ""           # what a person decided before that, with its reason and day, and why the way that is taken up again was ruled out
 
     def __bool__(self) -> bool:
-        return bool(self.is_settled or self.stopped or self.undecided)
+        return bool(self.is_settled or self.stopped or self.undecided or self.before)
 
     @property
     def is_settled(self) -> bool:
@@ -48,8 +51,7 @@ class Decision:
         """What a person decided, and why."""
         if not self.what:
             return ""
-        who = " ".join(t for t in (self.on, f"by {self.by}" if self.by else "") if t)
-        return f"Decided: {because(self.what, self.why)}" + (f" ({who})" if who else "") + (f"; {self.undecided}" if self.undecided else "")
+        return f"Decided: {because(self.what, self.why)}{when(self.on, self.by)}" + (f"; {self.undecided}" if self.undecided else "")
 
     def lines(self) -> List[str]:
         """What is decided and what is in use, then each thing ruled out or stopped, then what must not happen."""
@@ -61,7 +63,13 @@ class Decision:
         return [f"{STOPPED}{because(what, why)}" for what, why in self.stopped]
 
     def settled_lines(self) -> List[str]:
-        return ([self.chosen] if self.what else []) + ([f"In use: {self.in_use}{self.how}{f', {self.undecided}' if self.undecided else ''}"] if self.in_use else []) + [f"Also in use: {because(what, why)}" for what, why in self.also] + [f"Ruled out: {because(what, why or UNSAID)}" for what, why in self.ruled_out] + [NEVER + said for said in self.never]
+        return ([self.chosen] if self.what else []) + ([f"In use: {self.in_use}{self.how}{f', {self.undecided}' if self.undecided else ''}"] if self.in_use else []) + ([BEFORE + self.before] if self.before else []) + [f"Also in use: {because(what, why)}" for what, why in self.also] + [f"Ruled out: {because(what, why or UNSAID)}" for what, why in self.ruled_out] + [NEVER + said for said in self.never]
+
+
+def when(on: str, by: str) -> str:
+    """The day of a decision and who made it, behind it in brackets; a person who gave no name isn't named."""
+    who = " ".join(t for t in (on, f"by {by}" if by and by.lower() != "person" else "") if t)
+    return f" ({who})" if who else ""
 
 
 def because(what: str, why: str) -> str:
@@ -69,7 +77,8 @@ def because(what: str, why: str) -> str:
     return what + ("" if not why else f" ({why})" if why == UNSAID else f", {why}" if why.lower().startswith("because") else f", because: {why}")
 
 
-def of_solution(config: Any, loaded: Any, row: Mapping[str, str], held: Mapping[str, Mapping[str, str]], rules: Mapping[str, List[str]]) -> Decision:
+def of_solution(config: Any, loaded: Any, row: Mapping[str, str], made: Sequence[Mapping[str, str]], retired: Mapping[str, Tuple[str, str]], rules: Mapping[str, List[str]]) -> Decision:
+    """``made`` are the choices recorded for it (``choices_made``), and ``retired`` why and when each of its ways was retired, also one that was taken up again."""
     from esoi.optimization.leaderboard import noted_by_hand, noted_standing, way_in_use
     from esoi.optimization.leaderboard.arm_selection import chosen_name
     from esoi.optimization.leaderboard.selected_implementation import same
@@ -78,13 +87,17 @@ def of_solution(config: Any, loaded: Any, row: Mapping[str, str], held: Mapping[
     now = way_in_use.way_in_use(config, loaded, sid)
     title = now.title
     out = Decision(sid, (row.get("name") or sid).strip(), row.get("intent_id", ""), never=list(rules.get(sid, ())))
-    selected, choice = chosen_name(dict(row), loaded), held.get(sid)
+    selected, choice = chosen_name(dict(row), loaded), made[-1] if made and not made[-1]["lifted"] else None
     named = next((title[w] for w in title if same(w, selected)), selected) if selected else ""
     if choice and selected and same(choice["id"], selected):
-        out.what, out.why, out.by, out.on = named, choice["why"], choice["by"] if choice["by"].lower() != "person" else "", choice["on"]
+        out.what, out.why, out.by, out.on = named, choice["why"], choice["by"], choice["on"]
     else:
         out.in_use, by = named, row.get("selected_by") or ""
         out.how = ", still from a choice that was taken back" if noted_standing.TAKEN_BACK in by else ", chosen by its results" if re.match(r"(?:promoted|selected) .*esoi select --promote", by) else ""
+    earlier = [one for one in made[:-1] if not (same(one["id"], selected) and one["why"] == out.why)] if out.what else made
+    before = [because(next((title[w] for w in title if same(w, one["id"])), one["id"]), one["why"]) + when(one["on"], one["by"]) for one in earlier[-1:]]
+    before += [f"{now.named(way)} was ruled out, {because('', why).lstrip(', ')}{when(on, '')}" for way, (why, on) in retired.items() if way in title and way not in now.ended]
+    out.before = "; ".join(before)
     out.also = [(now.named(way), why) for way, why in now.beside.items()]
     out.ruled_out = [(now.named(way), why) for way, why in now.ended.items() if not way_in_use.MARK.match(ways[way]["archived"]).group("into")]
     if noted_by_hand.joined(config, sid):
@@ -121,18 +134,21 @@ def used_as(registry: Any, solution_id: str) -> str:
 def decisions(config: Any, loaded: Any) -> Dict[str, Decision]:
     """``{solution id, or the id of a use whose solution is elsewhere: Decision}``, in the order of the specifications; only where something is decided or ruled out."""
     from esoi.optimization.leaderboard import ways_side_by_side
-    from esoi.optimization.leaderboard.selected_implementation import held_overrides
+    from esoi.optimization.leaderboard.selected_implementation import choices_made
     from esoi.structure.library_adoption.applied import parse_origin
     from esoi.understanding.solution_consideration import knowledge
     items = knowledge.all_items(config, loaded)
-    held = held_overrides(items)
+    made = choices_made(items)
     rules: Dict[str, List[str]] = {}
+    retired: Dict[str, Dict[str, Tuple[str, str]]] = {}
     for item in items:
+        if gone_once := RETIRED.match(item["claim"]):
+            retired.setdefault(gone_once[1], {})[gone_once[2]] = (gone_once[3], item["recorded"])
         if item["status"] == "active" and item["claim"].startswith(NEVER):
             for sid in item["solution_ids"]:
                 rules.setdefault(sid, []).append(item["claim"][len(NEVER):])
     gone = knowledge.archived_ids(config, items)
-    out = {row["solution_id"]: of_solution(config, loaded, row, held, rules) for row in loaded.every_solution() if row.get("solution_id") and row["solution_id"] not in gone}
+    out = {row["solution_id"]: of_solution(config, loaded, row, made.get(row["solution_id"], []), retired.get(row["solution_id"], {}), rules) for row in loaded.every_solution() if row.get("solution_id") and row["solution_id"] not in gone}
     for row in ways_side_by_side.without_ways(loaded, loaded.applied):
         if (row.get("kind") or "solution") != "solution":
             continue

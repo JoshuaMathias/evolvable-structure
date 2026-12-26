@@ -1021,7 +1021,7 @@ class Taking:
         import datetime
         from esoi.optimization.keep_metric_record import understood as understood_answers
         from esoi.optimization.leaderboard import closed_answers, noted_by_hand, noted_standing
-        from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.attest import AttestError, NotAResult, NoteWords, note_result
+        from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.attest import NotAResult, NoteWords, note_result
         applied, own = self.line(one.belongs)
         one = one if one.words else replace(one, words=in_words(self.given.get("said")))
         better = str(one.more.get("better") or "").replace(ASK, "")
@@ -1046,7 +1046,7 @@ class Taking:
                 note_result(self.config, own["solution_id"], chosen, one.text, one.words, self.person, NoteWords(on=day, direction=better, where=where), say=lambda text: None)
             except NotAResult:      # which way is better isn't known yet
                 return keep_said()
-            except AttestError as error:
+            except ValueError as error:
                 raise NotThere(str(error)) from error
         else:      # no way of it is written here, as for a library's solution: how it went is noted at this use of it
             note_use(self.config, one.belongs, one.text, one.words, self.person, day)

@@ -20,19 +20,25 @@ def code_names(config, solution_id: str) -> List[str]:
         return []
 
 
-def held_overrides(items: List[Any]) -> Dict[str, Dict[str, str]]:
-    """``{solution: {id, by, why, on}}``: for each solution the newest recorded override that nobody lifted since."""
+def choices_made(items: List[Any]) -> Dict[str, List[Dict[str, str]]]:
+    """``{solution: [{id, by, why, on, lifted}, ...]}``: every recorded override, the oldest first."""
     from esoi.understanding.solution_consideration import knowledge
-    found: Dict[str, Dict[str, str]] = {}
+    found: Dict[str, List[Dict[str, str]]] = {}
     for item in sorted(items, key=lambda i: str(i.get("claim", "")).rpartition(" @ ")[2]):
         kind, body = knowledge.event_of(item)
         if kind != "override":
             continue
         if lifted := re.match(LIFTED.format(r"(\S+)"), body):
-            found.pop(lifted.group(1), None)
+            for one in found.get(lifted.group(1), [])[-1:]:
+                one["lifted"] = "yes"
         elif named := re.match(r"owner override on (\S+): .*?selected (\S+?)(?: over (?:the metric choice|\S+?))?: (.*)", body):
-            found[named.group(1)] = {"id": named.group(2), "by": str(item.get("perspective", "")).strip(), "why": named.group(3).strip(), "on": str(item.get("recorded", ""))}
+            found.setdefault(named.group(1), []).append({"id": named.group(2), "by": str(item.get("perspective", "")).strip(), "why": named.group(3).strip(), "on": str(item.get("recorded", "")), "lifted": ""})
     return found
+
+
+def held_overrides(items: List[Any]) -> Dict[str, Dict[str, str]]:
+    """``{solution: {id, by, why, on}}``: for each solution the newest recorded override that nobody lifted since."""
+    return {sid: made[-1] for sid, made in choices_made(items).items() if not made[-1]["lifted"]}
 
 
 def recorded_override(config, solution_id: str) -> Optional[Dict[str, str]]:
