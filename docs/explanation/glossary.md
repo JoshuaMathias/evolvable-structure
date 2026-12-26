@@ -4,7 +4,7 @@ Each term once, in plain words, and what it is not. The author's own definitions
 
 ## The terms
 
-Three words are taken as given: a **person** who wants something, something that is **done or made**, and what can be **observed** afterwards. The others are built from them, in this order.
+Three words are taken as given: a **person** who wants something, something that is **done or made**, and what can be **observed** afterwards. The others are built from them and from each other.
 
 | Term | What it means | What it is not |
 |---|---|---|
@@ -12,8 +12,8 @@ Three words are taken as given: a **person** who wants something, something that
 | **Problem** | What is in the way of the intent, for someone. | A missing solution ("we have no app") |
 | **Ideal** | What it is like when the intent is reached, seen from one side. | A number to hit |
 | **Solution** | How one or more problems can be addressed: what has to be done, what goes in and comes out, and what makes it good. Its name is a verb phrase. It says what, down to the point where two different ways could both satisfy it. | The way it is carried out. In "reach neighbours who don't read", the leaflet with pictures is one way |
-| **Implementation** | One way of carrying out a solution that exists or could be made. Its name is a noun phrase. | The only way: the present one is an implementation too |
-| **Metric** | How to tell which implementation of a solution does best what the solution is for. Each solution has one that decides. | The ideal itself; it can be wrong and is improved like the rest |
+| **Implementation** | One way of carrying out a solution, built already or still an idea. Its name is a noun phrase. | The only way: the present one is an implementation too |
+| **Metric** | How to measure the distance between an implementation and the ideal, so that implementations can be compared. Each solution has one that decides. | The ideal itself; it can be wrong and is improved like the rest |
 | **Case** | One occasion on which an implementation is tried: an input and what a good result looks like, or one real event. | |
 | **Specification** (spec) | One filled-in description of any of the above. | The thing it describes |
 | **Interface** | The part of a solution that others rely on: what they give and what they get. In code it is written as a function signature or a `typing.Protocol`. | The whole solution, which also says why and what is best |

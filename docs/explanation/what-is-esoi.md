@@ -8,10 +8,10 @@ a measurement pick the best.
 
 | Specification | One sentence | Example: a weekly newsletter |
 |---|---|---|
-| **Problem** | What is in the way: a challenge, or how the ideal is not reached. | Readers stop opening it after a month. |
-| **Ideal** | The future state you want, in one dimension. | Most readers open it every week. |
+| **Problem** | What is in the way of the intent, for someone. | Readers stop opening it after a month. |
+| **Ideal** | What it is like when the intent is reached, seen from one side. | Most readers open it every week. |
 | **Solution** | How one or more problems can be addressed: what has to be done and what makes it good, and not which way it is carried out. | Give each issue a reason to be opened. |
-| **Implementation** | One built way of doing it. With two or more there is a choice; with one, there is nothing to choose between yet. | A: one story per issue. B: three short tips. |
+| **Implementation** | One way of carrying it out, built already or still an idea. With two or more there is a choice; with one, there is nothing to choose between yet. | A: one story per issue. B: three short tips. |
 | **Metric** | How to measure the distance between an implementation and the ideal. | Share of readers who open 4 issues in a row. |
 
 The **intent** is the container: a name and a vision statement. The five specifications live inside it.
