@@ -33,8 +33,8 @@ class Drop:
 
         def shown(row: Row) -> str:
             return f"{pass_rate(row):.3g}" if balanced else f"{row['passed']}/{row['cases']}"
-        size = ("no test is possible, so it may be chance" if self.test is None else
-                f"{'larger than chance explains' if self.beyond_chance else 'a drop of this size can be chance'} (p={self.test.p:.3g}, {self.test.test.split(' (')[0]})")
+        size = ("no test is possible of whether other cases would drop too" if self.test is None else
+                f"{'enough' if self.beyond_chance else 'too little'} to expect the same on other cases (p={self.test.p:.3g}, {self.test.test.split(' (')[0]})")
         if not self.one_scorer:
             size = "which scorer gave the earlier result isn't known, so it may have been another one"
         return (f"{self.now['impl']} dropped from {shown(self.before)} to {shown(self.now)} on the same cases since {self.before.get('git_sha') or 'an unnamed commit'} "

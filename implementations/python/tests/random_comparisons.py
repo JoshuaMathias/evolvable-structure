@@ -253,12 +253,12 @@ def of_compare(ref, said, differs):
         elif not lead:
             wanted = "They come out level"
         else:
-            wanted = f"So {best} is better" if ref.sure[other] else f"{best} (is|comes out) ahead, but it may be chance"
+            wanted = f"So {best} is better" if ref.sure[other] else f"{best} (is|comes out) ahead, but not by enough to expect the same on other cases"
         differs("compare: who is ahead and how sure", (bool(re.search(wanted, line)), " is better on " in line), (True, wanted.startswith("So ")))
-        if "of 100 such tries" in line:
+        if "of 100 such files" in line:
             per = ref.chance(ref.own, other)
             times = {f"about {n}" for n in (round(100 * float(per) - 1e-6), round(100 * float(per) + 1e-6))} if per >= Fraction(1, 100) else {"fewer than 1"}
-            differs("compare: how often by chance", any(f"in {n} of 100" in line for n in times), True)
+            differs("compare: how often by chance", any(f", {n} of 100" in line for n in times), True)
 
 
 def of_leaderboard(ref, differs):
@@ -303,7 +303,7 @@ def replaced(ref, said, before=""):
 
 def certain(said):
     line = next(line for line in said.splitlines() if re.search(r"w\d (?:beats|is ahead of|is to replace) the selected", line))
-    return "may be chance" not in line
+    return "not by enough" not in line
 
 
 def of_choice(ref, called, differs):
@@ -354,5 +354,5 @@ def of_page(ref, own, differs):
         return differs("page: how sure", sure, "")
     level = [w for w in others if ref.score[w] == ref.score[ref.first]]
     leads = ref.sure_leads(ref.first, others)
-    wanted = "are level" if level else "not yet" if not all(leads.values()) else "chance alone would rarely"
+    wanted = "are level" if level else "not yet" if not all(leads.values()) else "large enough"
     differs("page: how sure", wanted in sure, True)

@@ -87,8 +87,8 @@ def how_sure(config, component: str, rows: Dict[str, Dict[str, str]]) -> str:
     if level:
         return f"How sure: `{first}` and {', '.join(f'`{n}`' for n in level)} are level."
     if open_:
-        return f"How sure: not yet. The lead of `{first}` over {', '.join(f'`{n}`' for n in open_)} could be chance, and more cases would settle it."
-    return f"How sure: chance alone would rarely give `{first}` a lead this large."
+        return f"How sure: not yet. The lead of `{first}` over {', '.join(f'`{n}`' for n in open_)} isn't enough to expect the same on other cases, and more would settle it."
+    return f"How sure: the lead of `{first}` is large enough to expect it on other cases like these."
 
 
 def section(registry: Registry, view: View, solution: Dict[str, str], unmeasured: Optional[List[str]] = None, level: str = "###",

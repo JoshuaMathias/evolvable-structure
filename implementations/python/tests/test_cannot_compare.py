@@ -200,7 +200,7 @@ def result(passed, sha, cases=16, **more):
 
 def test_a_drop_is_told_from_what_to_what_and_since_when_and_fails_only_beyond_chance():
     small = score_drop.dropped({"a": [result(12, "s1"), result(11, "s2")]}, "a")
-    assert "dropped from 12/16 to 11/16" in small.text() and "since s1" in small.text() and "can be chance" in small.text() and not small.beyond_chance
+    assert "dropped from 12/16 to 11/16" in small.text() and "since s1" in small.text() and "too little to expect the same on other cases" in small.text() and not small.beyond_chance
     assert score_drop.dropped({"a": [result(16, "s1"), result(3, "s2")]}, "a").beyond_chance
     assert score_drop.dropped({"a": [result(12, "s1"), result(11, "s2"), result(11, "s2")]}, "a").before["git_sha"] == "s1"      # measuring it twice doesn't hide it
     assert score_drop.dropped({"a": [result(11, "s1"), result(12, "s2")]}, "a") is None

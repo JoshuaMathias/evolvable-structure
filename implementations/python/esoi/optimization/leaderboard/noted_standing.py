@@ -160,8 +160,11 @@ def compare(held: Dict[str, List[Try]], direction: str, alpha: float = SURE, gat
     if order := one_after_the_other({impl: [(t.date, f"{t.condition} {t.reason}") for t in found] for impl, found in held.items()}):
         note += f" {order}"
     pairs = {impl: list(zip(parts[best], parts[impl])) for impl in ranked[1:]}
+    values, counted = [{v for p in found for v in p} for found in parts.values()], all(t.result.kind == NUMBER for found in held.values() for t in found)
+    exact = (f"{best} is ahead, and each way gave the same number every time. What isn't known is whether other examples would show it too, so note results from others."
+             if all(len(v) == 1 for v in values) and counted and any(len(found) > 1 for found in held.values()) else "")
     if max(least_chance(p) for p in pairs.values()) * rivals >= alpha:
-        return Verdict(best, False, f"can't tell yet: {best} is ahead, but with so few results any gap could be chance. {how_many_more(pairs, rivals, alpha)}" + note)
+        return Verdict(best, False, exact + note if exact else f"can't tell yet: {best} is ahead, but with so few results the next ones may go the other way. {how_many_more(pairs, rivals, alpha)}{' Where the same example gives the same number every time, note other examples.' if counted else ''}" + note)
     passed = gate({impl: [t for t in found if t.condition in shared] for impl, found in held.items()})
     if passed.asks:
         return Verdict(best, False, f"{best} is ahead so far, and how sure that is can't be said before this is known. {passed.asks.text}" + note, asks=passed.asks)
@@ -172,8 +175,8 @@ def compare(held: Dict[str, List[Try]], direction: str, alpha: float = SURE, gat
     odds = min(1.0, max(chance_within(p) for p in pairs.values()) * rivals)   # the least certain of the comparisons, corrected for how many there are
     if odds < alpha:
         times = max(1, round(odds * 100))
-        return Verdict(best, True, f"{best} is ahead, and chance alone would rarely give a gap this large ({'less than once' if odds < 0.005 else f'about {times} time' + ('s' if times > 1 else '')} in 100)." + note)
-    return Verdict(best, False, f"can't tell yet: {best} is ahead, but chance alone would give a gap this large about {round(odds * 100)} times in 100. More results would settle it." + note)
+        return Verdict(best, True, exact + note if exact else f"{best} is ahead, and chance alone would rarely give a gap this large ({'less than once' if odds < 0.005 else f'about {times} time' + ('s' if times > 1 else '')} in 100)." + note)
+    return Verdict(best, False, exact + note if exact else f"can't tell yet: {best} is ahead, but chance alone would give a gap this large about {round(odds * 100)} times in 100. More results would settle it." + note)
 
 
 @dataclass

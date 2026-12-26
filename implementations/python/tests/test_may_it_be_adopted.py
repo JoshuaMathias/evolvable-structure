@@ -23,7 +23,7 @@ class Case(NamedTuple):
 FLOOR = "min-pass-rate=0.9"
 SITUATIONS = {
     "ahead and fine": Case([(GREET, 10), (BOTH, 5)], "", "", True, True),
-    "ahead, but it may be chance": Case([(GREET, 2), (BOTH, 5)], "", "", True),
+    "ahead, but not by enough to expect the same on other cases": Case([(GREET, 2), (BOTH, 5)], "", "", True),
     "level": Case([(BOTH, 5)], "", "", False),
     "ahead, and its gate failed": Case([(GREET, 10), (BOTH, 5)], "plain", "", False, barred=("greet",)),
     "the way in use failed its gate": Case([(GREET, 2), (BOTH, 5)], "greet", "", True, in_use_fails=True, barred=("plain",)),
@@ -68,7 +68,7 @@ def test_every_command_and_page_gives_the_one_answer_and_its_exit_code(shop, nam
         assert code == expected, (command, said)
         if command[0] == "run":
             continue
-        switches = "greet: `esoi select --promote greet-a-person` selects it" in said or "greet beats the selected plain" in said or "greet is to replace the selected plain" in said or "greet is ahead of the selected plain, but it may be chance\n  solutions.csv" in said
+        switches = "greet: `esoi select --promote greet-a-person` selects it" in said or "greet beats the selected plain" in said or "greet is to replace the selected plain" in said or "greet is ahead of the selected plain, but not by enough to expect the same on other cases\n  solutions.csv" in said
         assert switches == case.adopt, (command, said)
         assert case.sure or "beats" not in said and "better than" not in said, (command, said)      # no word is surer than the comparison
         if case.in_use_fails and not case.adopt:
@@ -76,7 +76,7 @@ def test_every_command_and_page_gives_the_one_answer_and_its_exit_code(shop, nam
     code, said = shop.esoi("check", "--write-docs")
     unsure = case.adopt and not case.sure and not case.in_use_fails
     assert ("S10 " in said) == (case.adopt and not unsure), said
-    assert ("S10 greet-a-person: greet is ahead of the selected plain, but it may be chance. More cases would settle it" in shop.esoi("check", "--findings")[1]) == unsure
+    assert ("S10 greet-a-person: greet is ahead of the selected plain, but not by enough to expect the same on other cases. More cases would settle it" in shop.esoi("check", "--findings")[1]) == unsure
     page = (shop.root / "esoi" / "README.md").read_text(encoding="utf-8")
     for impl in ("plain", "greet"):
         assert (f"`{impl}` may not be adopted, whatever its result" in page) == (impl in case.barred), page

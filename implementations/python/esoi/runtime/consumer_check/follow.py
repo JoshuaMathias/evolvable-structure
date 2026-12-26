@@ -249,7 +249,7 @@ def add_stale(config: Config, comp: str, found: Finding, recorded: Tuple[Tuple[s
 def verdict_advice(outcome: str, kind: str, sid: str, parent_arm: str, child_arm: str, numbers: str, sure: bool) -> Tuple[str, str]:
     """``(verdict, advice)`` for the parent's arm against the child's, from the decision's outcome, and whether that is ``sure`` or may be chance."""
     override = kind == "override"
-    chance = "" if sure else f", {rival_decisions.MAY_BE_CHANCE}"
+    chance = "" if sure else f", {rival_decisions.NOT_ENOUGH}"
     if outcome == "rival":
         return "drop", (f"override can be dropped: on your own metric {parent_arm} {'now beats' if sure else 'is now ahead of'} {child_arm}{chance}; remove the override of {sid}"
                         if override else f"adopt {parent_arm}: it {'beats' if sure else 'is ahead of'} {child_arm} on your own metric{chance}; update the lock: esoi lock --update --solution {sid}")

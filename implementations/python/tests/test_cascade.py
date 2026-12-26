@@ -262,7 +262,7 @@ def test_s33_follows_the_cascade_and_a_waiver_names_the_pending_decision(cfg):
         r["passed"], r["dev"] = ("2", "2/2") if r["impl"] == "shout" else ("0", "0/2")
     tables.write_csv(cfg.results_path, tables.read_header(cfg.results_path), results)
     problems, advice = check.check_all(cfg)[:2]
-    assert not any(line.startswith("S33") for line in problems) and any(line.startswith("S33") and "may be chance" in line for line in advice)      # 2 of 2 against none is no sure lead
+    assert not any(line.startswith("S33") for line in problems) and any(line.startswith("S33") and "isn't enough" in line for line in advice)      # 2 of 2 against none is no sure lead
     for r in results:
         r["cases"], r["passed"], r["dev"] = ("40", "40", "40/40") if r["impl"] == "shout" else ("40", "0", "0/40")
     tables.write_csv(cfg.results_path, tables.read_header(cfg.results_path), results)

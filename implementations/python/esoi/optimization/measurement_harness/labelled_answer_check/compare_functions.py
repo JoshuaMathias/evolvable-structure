@@ -13,7 +13,7 @@ from importlib.machinery import PathFinder
 from pathlib import Path
 from typing import Any, Callable, Dict, List, NamedTuple, Optional, Sequence, Tuple
 
-from esoi.optimization.leaderboard import stats
+from esoi.optimization.leaderboard import rival_decisions, stats
 from esoi.optimization.measurement_harness.labelled_answer_check.labelled_cases import EMPTY, FAILED, RIGHT, WRONG, Labels, almost, as_text, judge, kind_of
 from esoi.optimization.measurement_harness.run_errors import SetupError
 from esoi.runtime.implementation_selection.code_apart import function_at
@@ -161,18 +161,18 @@ def how_sure(first: Way, second: Way, labels: Labels, cases: List[Dict[str, Any]
     if not ahead + behind:
         return f"{first.name} and {second.name} answer differently, and neither does better on any of these examples, so the examples don't say which is better."
     counts = f"{first.name} does better on {ahead}, {second.name} on {behind}."
-    often = f"Two ways that are equally good would differ at least this much in {'fewer than 1' if chance < 0.01 else f'about {round(100 * chance)}'} of 100 such tries."
+    often = f"Were the two equally good on all examples of this kind, {'fewer than 1' if chance < 0.01 else f'about {round(100 * chance)}'} of 100 such files would show at least this difference."
     lead = average(first, labels) - average(second, labels)
     if not lead:
         return f"{counts} They come out level, so these examples don't say which is better."
     best = first if lead > 0 else second
     if (lead > 0) != (ahead > behind):
-        return f"{counts} {best.name} comes out ahead, but it may be chance."
+        return f"{counts} {best.name} comes out ahead, {rival_decisions.NOT_ENOUGH}."
     enough = stats.spending_alpha(stats.ALPHA, 1)      # what the leaderboard asks of a first look, so that a comparison that is kept says the same there
     if corrected < enough:
         return f"{counts} {often} So {best.name} is better on examples like these."
-    among = f" Among {functions} functions one leads this much by chance more often than that." if chance < enough else ""
-    return f"{counts} {best.name} is ahead, but it may be chance. {often}{among}"
+    among = f" With {functions} functions compared, one leads this much more often than that." if chance < enough else ""
+    return f"{counts} {best.name} is ahead, {rival_decisions.NOT_ENOUGH}. {often}{among}"
 
 
 def average(way: Way, labels: Labels) -> float:

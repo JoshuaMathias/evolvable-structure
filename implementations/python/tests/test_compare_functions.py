@@ -58,7 +58,7 @@ def test_it_counts_right_wrong_and_empty_shows_every_difference_and_leaves_no_tr
     assert ["right", "wrong", "empty"] in lines and ["by_word", "6", "0", "1"] in lines and ["by_letter", "5", "1", "1"] in lines, said
     assert "In 2 the size is empty: there, an empty answer is the right one" in said
     assert "They answer 3 of 7 differently" in said and all(word in said for word in ("tiny", "middling", "sofa")) and "medium " not in said.split("differently:")[1]
-    assert "by_word does better on 2, by_letter on 1. by_word is ahead, but it may be chance" in said and "beat" not in said
+    assert "by_word does better on 2, by_letter on 1. by_word is ahead, but not by enough to expect the same on other cases" in said and "beat" not in said
     assert "--keep NAME" in said.splitlines()[-1]
     assert sorted(p.name for p in folder.root.rglob("*")) == ["examples.csv", "sizes.py"]      # not even bytecode
 
@@ -67,10 +67,10 @@ def test_a_clear_difference_is_said_as_sure(folder):
     (folder.root / "sizes.py").write_text("def by_word(text): return 'S'\ndef by_letter(text): return 'M'\n", encoding="utf-8")
     (folder.root / "examples.csv").write_text("text,size\n" + "".join(f"tiny{n},S\n" for n in range(8)), encoding="utf-8")
     code, said = folder.compare()
-    assert code == 0 and "in fewer than 1 of 100 such tries. So by_word is better on examples like these" in said and "may be chance" not in said and "by_letter never gives an expected answer" in said, said
+    assert code == 0 and "fewer than 1 of 100 such files would show at least this difference. So by_word is better on examples like these" in said and "not by enough" not in said and "by_letter never gives an expected answer" in said, said
     (folder.root / "examples.csv").write_text("text,size\n" + "tiny,S\n" * 8, encoding="utf-8")      # one example, eight times: no more sure than one
     code, said = folder.compare()
-    assert code == 0 and "1 example in examples.csv\n7 lines there repeat an earlier one and are left out" in said and "may be chance" in said, said
+    assert code == 0 and "1 example in examples.csv\n7 lines there repeat an earlier one and are left out" in said and "not by enough" in said, said
 
 
 def test_a_name_python_already_uses_is_refused_before_anything_is_written(folder):
@@ -138,7 +138,7 @@ def test_kept_it_is_measured_again_when_an_example_is_added(folder, empty):
     folder.commit()
     assert not subprocess.run(["git", "ls-files", ".esoi_cache"], cwd=folder.root, capture_output=True, text=True).stdout
     code, said = folder.esoi("leaderboard")
-    assert code == 0 and "by-word is ahead of by-letter, but it may be chance" in said and "your own code calls it, and ESOI measures it" in said, said
+    assert code == 0 and "by-word is ahead of by-letter, but not by enough to expect the same on other cases" in said and "your own code calls it, and ESOI measures it" in said, said
     assert ("score 0.9" in said) == bool(empty)      # the number that decides is the number shown
     with open(folder.root / "examples.csv", "a", encoding="utf-8") as examples:
         examples.write("" .join(f"{word},{word[0].upper()}\n" for word in ("shorty", "mid", "lengthy")))
@@ -313,12 +313,12 @@ def test_among_several_functions_a_lead_is_corrected_as_the_leaderboard_corrects
     put(folder, ways_dot_py="def one(n): return 'x' if int(n) > 7 else 'y'\ndef two(n): return 'x'\ndef three(n): return 'x' if int(n) > 5 else 'y'\n",
         examples_dot_csv="n,size\n" + "".join(f"{n},x\n" for n in range(1, 11)))
     code, said = folder.compare("--keep", "which way", functions=("ways.py:one", "ways.py:two", "ways.py:three"))
-    assert code == 0 and "in about 2 of 100 such tries. Among 3 functions one leads this much by chance more often than that." in said and "is better on examples like these" not in said, said
+    assert code == 0 and "about 2 of 100 such files would show at least this difference. With 3 functions compared, one leads this much more often than that." in said and "is better on examples like these" not in said, said
     assert "p=0.0312, 7 of 10 cases disagree; p=0.0156 before the correction for 2 rivals; a first look needs p below 0.0304" in folder.esoi("leaderboard")[1]
     code, said = folder.esoi("check")
     assert code == 0 and "Structure check: ok" in said, said
     assert folder.esoi("leaderboard", "--strict")[0] == 0 and folder.esoi("cascade", "--strict")[0] == 0 and folder.esoi("select", "--promote", "--dry-run")[0] == 0
-    assert "two is ahead of the selected one, but it may be chance" in folder.esoi("check", "--findings")[1]
+    assert "two is ahead of the selected one, but not by enough to expect the same on other cases" in folder.esoi("check", "--findings")[1]
 
 
 ONE_SIDED = "def good(text):\n    return text\n\n\ndef bad(text):\n    return 'x'\n"
@@ -337,7 +337,7 @@ def test_the_page_shows_the_comparison_at_once_and_what_was_adopted_without_a_fu
         return (folder.root / "esoi" / "README.md").read_text(encoding="utf-8")
     assert page().startswith("# The intent of this project\n") and "Nothing is written" not in page() and "[](" not in page()
     assert "| 1 | `good` | 100% (9 of 9 cases) | free |  |" in page() and "| 2 | `bad` | 0% (0 of 9 cases) | n/a | selected |" in page()
-    assert "chance alone would rarely give `good` a lead this large" in page()
+    assert "the lead of `good` is large enough to expect it on other cases like these" in page()
     code, said = folder.esoi("select", "--promote")
     assert code == 0 and "Promoted" in said, said
     assert "| 1 | `good` | 100% (9 of 9 cases) | free | selected |" in page() and "`good` was promoted 20" in page()
@@ -362,7 +362,7 @@ def test_a_line_of_empty_cells_a_failed_gate_and_what_a_first_look_needs_are_sai
     code, said = folder.compare("--input", "text", "--keep", "letters", functions=("sizes.py:bad", "sizes.py:good"))
     assert code == 0 and "2 lines there have only empty cells and are left out: line 3, 9." in said, said
     assert "bad may not be adopted, whatever its result: it is not right at a,b, marked gate in examples.csv." in said      # the sign between the gate cases of a result
-    assert "about 3 of 100 such tries" in said and "good is ahead, but it may be chance" in said, said      # 6 to 0 is p=0.031, and the leaderboard asks 0.0304 of a first look
+    assert "about 3 of 100 such files" in said and "good is ahead, but not by enough to expect the same on other cases" in said, said      # 6 to 0 is p=0.031, and the leaderboard asks 0.0304 of a first look
     assert "GATE FAILED: a,b" in folder.esoi("leaderboard")[1]
 
 
@@ -372,7 +372,7 @@ def test_an_error_at_one_example_leaves_the_others_their_score(folder):
     code, said = folder.compare("--empty", "0.8", "--keep", "letters", functions=("sizes.py:guess", "sizes.py:careful"))
     assert code == 0 and "0.250" in said and "0.700" in said, said
     board = folder.esoi("leaderboard")[1]
-    assert "score 0.7 (2/4 passed)" in board and "! careful is ahead of the selected guess, but it may be chance" in board, board
+    assert "score 0.7 (2/4 passed)" in board and "! careful is ahead of the selected guess, but not by enough to expect the same on other cases" in board, board
 
 
 def test_a_decision_with_a_name_and_a_reason_answers_the_finding_until_the_results_change(folder):

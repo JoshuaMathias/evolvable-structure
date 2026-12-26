@@ -63,7 +63,7 @@ keep the selected arm. What changes with the evidence is the wording of the verd
 
 - **Significant lead.** "b is better than a (0.75 against 0.5; two-sided exact McNemar test, p=0.00635,
   12 of 40 cases disagree)". Here b alone passes 11 of the 12 and a alone passes 1.
-- **Best guess.** "b is ahead of a, but it may be chance (0.7 against 0.567; two-sided exact McNemar test, p=0.125,
+- **Best guess.** "b is ahead of a, but not by enough to expect the same on other cases (0.7 against 0.567; two-sided exact McNemar test, p=0.125,
   4 of 30 cases disagree); more cases would settle it". Here b alone
   passes all 4.
 
