@@ -29,7 +29,8 @@ class Decision:
     why: str = ""
     by: str = ""               # who chose it, with a name, and when
     on: str = ""
-    in_use: str = ""           # the way that results chose, where no person did
+    in_use: str = ""           # the way in use, where no person's choice holds
+    how: str = ""              # how it came to be in use, as far as that is known
     ruled_out: List[Tuple[str, str]] = field(default_factory=list)   # (what, why)
     never: List[str] = field(default_factory=list)
 
@@ -46,7 +47,7 @@ class Decision:
 
     def lines(self) -> List[str]:
         """What is decided and what is in use, then each thing ruled out, then what must not happen."""
-        return ([self.chosen] if self.what else []) + ([f"In use: {self.in_use}, chosen by its results"] if self.in_use else []) + [f"Ruled out: {because(what, why or UNSAID)}" for what, why in self.ruled_out] + [NEVER + said for said in self.never]
+        return ([self.chosen] if self.what else []) + ([f"In use: {self.in_use}{self.how}"] if self.in_use else []) + [f"Ruled out: {because(what, why or UNSAID)}" for what, why in self.ruled_out] + [NEVER + said for said in self.never]
 
 
 def because(what: str, why: str) -> str:
@@ -72,7 +73,8 @@ def of_solution(config: Any, loaded: Any, row: Mapping[str, str], held: Mapping[
     if choice and selected and same(choice["id"], selected):
         out.what, out.why, out.by, out.on = named, choice["why"], choice["by"] if choice["by"].lower() != "person" else "", choice["on"]
     else:
-        out.in_use = named
+        out.in_use, by = named, row.get("selected_by") or ""
+        out.how = ", still from a choice that was taken back" if noted_standing.TAKEN_BACK in by else ", chosen by its results" if re.match(r"(?:promoted|selected) .*esoi select --promote", by) else ""
     out.ruled_out = [(title[way], reason_of(i.get("archived", ""))) for way, i in ways.items() if is_archived(i) and not MARK.match(i["archived"]).group("into")]
     if noted_by_hand.joined(config, sid):
         found = noted_standing.comparison(config, sid, loaded)

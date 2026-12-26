@@ -565,13 +565,15 @@ class Harm:
         return self.command("ANOTHER_WAY", "WHAT HAPPENED")
 
 
+TAKEN_BACK = "no longer held since "   # what `selected_by` says once a person took their choice back: then nobody has answered the crossed line any more
 KNOWING = "knowing that it crossed a line: "   # what a choice made after a crossing says, which answers it
 
 
 def crossed_since(config: Any, loaded: Any, solution_id: str, impl: str) -> List[str]:
     """What crossed a line while ``impl`` was used, except what the recorded choice of it already names."""
     row = next((r for r in loaded.every_solution() if r.get("solution_id") == solution_id), {})
-    answered = (row.get("selected_by") or "").partition(KNOWING)[2] if selected_name(loaded, solution_id) == impl else ""
+    said = (row.get("selected_by") or "").rpartition(KNOWING)[2] if KNOWING in (row.get("selected_by") or "") else ""
+    answered = said if selected_name(loaded, solution_id) == impl and TAKEN_BACK not in said else ""
     found = comparison(config, solution_id, loaded)
     harms = [t for t in (found.crossed.get(impl, []) + found.there.get(impl, []) if found else [])]
     return [harm_in_words(t) for t in harms if harm_in_words(t) not in answered and f"{t.crossed} ({t.date})" not in answered]

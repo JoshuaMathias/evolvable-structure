@@ -129,3 +129,17 @@ def test_nothing_noted_and_nothing_chosen_is_said_as_it_is(shop):
 def test_an_answer_is_known_by_what_it_answers_and_not_by_its_exact_opening(claim, key, said):
     found = noted_by_hand.question_of(claim)
     assert (found[0], found[2]) == (key, said)
+
+
+@pytest.mark.parametrize("said, yes", [("yes", True), ("Yes, the same kind of people", True), ("they were", True), ("each week was different", False), ("yes, but the second week had exams", False), ("all on other days", False),
+                                       ("I can't say", False), ("not known", False), ("maybe", False), ("it wasn't", False)])
+def test_an_answer_that_only_begins_like_a_yes_is_none(said, yes):
+    from esoi.optimization.leaderboard.asked_before_a_number import is_yes
+    assert is_yes(said) == yes
+
+
+@pytest.mark.parametrize("said, no", [("no", True), ("No, never", True), ("nothing happened", True), ("nobody lost sleep", True), ("not once", True), ("not known", False), ("nobody checked", False), ("I didn't look", False),
+                                      ("didn't check", False), ("no, except on Monday", False), ("not often", False), ("no idea", False)])
+def test_what_must_not_happen_is_ruled_out_only_by_a_plain_no(said, no):
+    from esoi.optimization.leaderboard.asked_before_a_number import is_no
+    assert is_no(said) == no

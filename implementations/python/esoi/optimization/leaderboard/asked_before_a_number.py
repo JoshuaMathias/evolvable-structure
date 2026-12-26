@@ -15,10 +15,24 @@ from esoi.optimization.leaderboard.noted_by_hand import SHARE, Try, figure, said
 from esoi.terminal_text import amount
 
 UNEQUAL = 3      # one share out of three times as many as another weighs too differently to be one try like it
-NO = re.compile(r"(?:no|none|nothing|never|not|nobody|nein|didn['’]t|did not|it didn['’]t|neither)\b", re.IGNORECASE)
-UNSURE = re.compile(r"\b(?:don.?t know|do not know|can.?t (?:say|tell)|cannot (?:say|tell)|not sure|unsure|no idea|nobody knows|perhaps|maybe)\b", re.IGNORECASE)   # an open answer, which is not a no
+NO = re.compile(r"(?:no|none|nothing|never|not (?:once|at all|yet|with|that)|not$|nobody|nein|didn['’]t|did not|it didn['’]t|neither)\b", re.IGNORECASE)
 YES = re.compile(r"(?:yes|y|yep|all|each|same|separate|they were|it was)\b", re.IGNORECASE)
+UNSURE = re.compile(r"\b(?:(?:don|didn|can|couldn|wouldn)['’]?t (?:know|say|tell|note|check|look|ask|notice|remember)|(?:do|did|can|could) ?not (?:know|say|tell|note|check|look|ask|notice|remember)"
+                    r"|not (?:sure|known|noted|checked|certain)|unsure|unknown|no idea|nobody (?:knows|noted|checked|looked|asked|can say)|perhaps|maybe|probably|i think)\b", re.IGNORECASE)   # an open answer: neither yes nor no
+TURNS = re.compile(r"\b(?:but|except|apart from|only|although|different(?:ly)?|differed|varied|changed|unlike|other|not|no)\b|n['’]t\b", re.IGNORECASE)   # what takes back the first word, as in "each week was different"
+SAME_EVENT = re.compile(r"\b(?:same|one|single) (?:event|thing|time|occasion)\b", re.IGNORECASE)
 Held = Dict[str, List[Try]]
+
+
+def is_yes(answer: str) -> bool:
+    """Whether an answer says yes and nothing that takes it back. An answer that only begins like a yes is none."""
+    return bool(YES.match(answer)) and not UNSURE.search(answer) and not TURNS.search(answer)
+
+
+def is_no(answer: str) -> bool:
+    """Whether an answer says no without a doubt and without an exception: "not known" and "no, except on Monday" are none."""
+    first = NO.match(answer)
+    return bool(first) and not UNSURE.search(answer) and not re.search(r"\b(?:but|except|apart from|only|although)\b", answer[first.end():], re.IGNORECASE)
 
 
 @dataclass(frozen=True)
@@ -66,9 +80,9 @@ def harm(config: Any, solution_id: str, held: Held, never: str) -> Optional[Open
     said = said_about(config, solution_id, "harm")
     for impl, found in held.items():
         mine = [a for a in said if about(a[0], impl)]
-        silent = [n for n, one in enumerate(found) if not (one.crossed or one.happened or one.kept) and not any(covers(a, n, one.date) and NO.match(a[1]) for a in mine)]
+        silent = [n for n, one in enumerate(found) if not (one.crossed or one.happened or one.kept) and not any(covers(a, n, one.date) and is_no(a[1]) for a in mine)]
         if silent:
-            told = next((a[1] for a in reversed(mine) if not NO.match(a[1])), "")
+            told = next((a[1] for a in reversed(mine) if not is_no(a[1])), "")
             question = f"Did this happen with {impl}: {never}? {amount(len(silent), 'result')} of it {'does' if len(silent) == 1 else 'do'}n't say. " + (f"You said: “{told}”. Say with which result: repeat that note with --crossed or --happened. Then, for the others, no. " if told else "")
             return Open(question + "Answer no, or what happened.", answer_command(solution_id, f"Whether it happened with the first {len(found)} results of {impl}"), "Must not happen")
     return None
@@ -87,7 +101,7 @@ def separate(config: Any, solution_id: str, held: Held) -> Tuple[Optional[Open],
                 words = f" “{one.reason}”" if one.reason else ""
                 return Open(f"{many} notes of {impl} say the same: {one.said}{words} on {one.date}. Was each a separate event, such as another day, person or batch? Answer yes, or no if it is one event noted {many} times.",
                             answer_command(solution_id, f"Whether each of the first {len(found)} results of {impl} was a separate event"), "Separate events"), held
-            repeats[n] = NO.match(answer) is not None
+            repeats[n] = bool(NO.match(answer) or UNSURE.search(answer) or SAME_EVENT.search(answer))
         kept[impl] = [one for n, one in enumerate(found) if not repeats.get(n)]
     return None, kept
 
@@ -100,7 +114,7 @@ def alike(config: Any, solution_id: str, held: Held) -> Tuple[Optional[Open], st
     if not said:
         return Open(f"Were {' and '.join(held)} tried under the same conditions: the same kind of people, places and days? Answer yes, or what differed.", answer_command(solution_id, "Whether the ways were tried under the same conditions"), "Same conditions"), ""
     answer = said[-1][1]
-    if YES.match(answer):
+    if is_yes(answer):
         return None, ""
     return None, f"nobody can say whether the ways were tried under the same conditions ({answer})" if not answer or UNSURE.search(answer) else f"the ways were not tried under the same conditions ({answer})"
 

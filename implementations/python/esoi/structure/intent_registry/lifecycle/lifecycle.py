@@ -383,6 +383,7 @@ def rule_out(config: Config, solution: str, said: List[str], why: str, by: str =
 
 def lift_override(config: Config, solution: str, why: str, by: str = "person", apply: bool = False, agreed_by: str = "") -> Tuple[List[str], Optional[str]]:
     """End a person's override, so that the results decide again. What is selected stays until they do."""
+    from esoi.optimization.leaderboard.noted_standing import TAKEN_BACK
     from esoi.optimization.leaderboard.selected_implementation import LIFTED, differing, standing_override
     from esoi.optimization.leaderboard.arm_selection import chosen_name
     if refused := not_a_person(by):
@@ -404,7 +405,7 @@ def lift_override(config: Config, solution: str, why: str, by: str = "person", a
     lines = [f"{'Lifted' if apply else 'Would lift (add --apply and --why TEXT to write)'} the override of {solution}: {held['by'] or 'a person'} chose {held['id']} (“{held['why']}”)",
              f"  {held['id']} stays selected until the results choose another: `esoi select --promote {solution}`"]
     if apply:
-        rowedit.write_changes(config, found, {"selected_by": "; ".join(t for t in ((found.row.get("selected_by") or "").strip(), f"no longer held since {today()}, lifted by {named(by)}: {why.strip()}") if t)}, "person")
+        rowedit.write_changes(config, found, {"selected_by": "; ".join(t for t in ((found.row.get("selected_by") or "").strip(), f"{TAKEN_BACK}{today()}, lifted by {named(by)}: {why.strip()}") if t)}, "person")
         record(config, holder_intent(config, found) or solution, f"{LIFTED.format(solution)} {why.strip()}", by, "override", ", written down by an AI agent" if agent_variable() else "")
     return lines, None
 
