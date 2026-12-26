@@ -302,3 +302,15 @@ def test_a_written_reason_not_to_switch_is_kept_until_it_is_removed(shop, rule, 
     waivers.write_text(before or "rule,path,reason\n")
     _, said = shop.esoi("select", "greet-a-person", "--promote")
     assert "plain stays" not in said and "promoted 20" in chosen.read_text(), said
+
+
+def test_after_a_change_of_the_code_a_promotion_says_that_the_results_are_of_older_code(shop):
+    shop.run("plain", "greet")
+    shop.select("greet")
+    shop.commit()
+    assert "older" not in shop.esoi("select", "--promote", "greet-a-person")[1] and "as it is now" not in shop.esoi("select", "--promote", "greet-a-person")[1]
+    shop.code.write_text(shop.code.read_text().replace("    words = [", "    raise ValueError('broken')\n    words = ["))
+    for commits in (lambda: None, shop.commit):
+        commits()
+        _, said = shop.esoi("select", "--promote", "greet-a-person")
+        assert "Not every result is of the code as it is now (" in said and "greet: " in said and "`esoi run --stale`" in said, said

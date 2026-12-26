@@ -648,7 +648,9 @@ def nothing_to_promote(config: Config, registry: Registry, solution_id: str) -> 
            *(c for m in registry.metrics if solution_id in ids(m.get("solution_ids", "")) for c, _ in arm_selection.harness_arms(config, m.get("command", "")))} if solution_id else set(results)
     if not any(results.get(c) for c in own) and not any((r.get("selected") or "").strip() for r in rows):
         return f"Nothing is noted or measured yet{f' for {solution_id}' if solution_id else ''}, and nothing is chosen. {noted}"
-    return "No rival clearly beats a selected implementation: nothing to promote" if any((r.get("selected") or "").strip() for r in rows) else "Nothing is chosen yet, and no result is clearly ahead: nothing to promote"
+    older = [] if not solution_id else [f"{impl}: {why}" for c in sorted(own) for impl, rs in results.get(c, {}).items() if rs and (why := stale_reason(config, c, rs[-1]))]
+    aged = f"\nNot every result is of the code as it is now ({'; '.join(older)}). To measure again: `esoi run --stale`" if older else ""
+    return ("No rival clearly beats a selected implementation: nothing to promote" if any((r.get("selected") or "").strip() for r in rows) else "Nothing is chosen yet, and no result is clearly ahead: nothing to promote") + aged
 
 
 def run_cli(config: Config, solution_id: str = "", dry_run: bool = False, apply_proposals: bool = False, say: Callable[[str], None] = print) -> int:

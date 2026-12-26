@@ -101,6 +101,8 @@ def section(registry: Registry, view: View, solution: Dict[str, str], unmeasured
         arms = harness_arms(view.config, metric.get("command", "")) if view.config is not None else []
         rows = view.results.get(arms[0][0], {}) if arms else {}
         ranked = ranking.rank(rows) if rows else []
+        if not rows and by_people(view) and not any(r.get("solution_id") == sid for r in registry.implementations):      # one thing to do has no ways to list
+            continue
         lines += [f"{level} {'Ways to do' if by_people(view) else 'Top implementations of'} {one_line(solution.get('name', '')) or sid}", ""]
         noted = noted_standing.comparison(view.config, sid, registry) if view.config is not None and not arms else None
         if noted is not None:

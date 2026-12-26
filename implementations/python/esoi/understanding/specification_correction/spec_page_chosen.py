@@ -47,6 +47,7 @@ class Chosen:
     status: str = ""              # "" (plain), "kept" (the chosen one is a kept incumbent) or "challenger" (leader names a challenger)
     parent: str = ""              # the solution the chosen implementation is inherited from, when it is
     inherited: str = ""           # what else the solution takes from the one it specializes, in words
+    used_as: str = ""             # the answers of the lines that apply it, where no way is selected
     decided: str = ""             # what a person decided where no way is selected: an answer they are sure of
     settled: List[str] = field(default_factory=list)   # what was ruled out, and what must not happen (``already_decided``)
 
@@ -73,7 +74,7 @@ class Chosen:
         if not self.chosen and self.decided:
             return f"> {self.decided}." + note
         if not self.chosen:
-            return "> No implementation is selected yet." + note
+            return (f"> In use: {self.used_as}." if self.used_as else "> No implementation is selected yet.") + note
         return f"> Chosen now: {self.shown(index, folder, self.chosen)} ({self.why})." + note
 
 
@@ -135,6 +136,8 @@ def chosen_lines(config: Config, registry: Registry, index: rp.Index, pages: Lis
                               by_metric if by_metric != selected else "")
         else:
             out[sid] = Chosen(folder_of[sid], sid, by_metric, leads)
+    for sid, held in out.items():
+        held.used_as = already_decided.used_as(registry, sid)
     for sid, one in already_decided.decisions(config, registry).items():
         if sid in out:
             out[sid].decided, out[sid].settled = one.chosen if one.what else "", one.lines()[bool(one.what) + bool(one.in_use):]

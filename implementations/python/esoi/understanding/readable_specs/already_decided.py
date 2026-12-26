@@ -99,11 +99,27 @@ def of_solution(config: Any, loaded: Any, row: Mapping[str, str], held: Mapping[
 
 
 def add_answer(out: Decision, row: Mapping[str, Any]) -> None:
-    """The answer a person is sure of, where no way was chosen: it is what was decided."""
-    answer = " ".join(str(row.get("application_answer") or "").split())
-    if out.what or not answer or str(row.get("state") or "") == "option" or str(row.get("by") or "") == "ai draft" or str(row.get("certainty") or "").strip().lower() != SURE:
+    """The answer a person is sure of or chose among several, where no way was chosen: it is what was decided. One that turned out wrong is ruled out."""
+    from esoi.structure.library_adoption.applied import CHOSEN, STATE, only_an_option, ruled_out
+    answer = " ".join(str(row.get("application_answer") or "").split()) or (out.name if row.get(STATE) else "")
+    if answer and (why := ruled_out(row)):
+        out.ruled_out.append((answer, why))
+        return
+    sure = str(row.get("certainty") or "").strip().lower() == SURE or row.get(STATE) == CHOSEN
+    if out.what or not answer or only_an_option(row) or str(row.get("by") or "") == "ai draft" or not sure:
         return
     out.what, out.why = answer, " ".join(str(row.get("answer_reason") or row.get("reason") or "").split())
+
+
+def used_as(registry: Any, solution_id: str) -> str:
+    """The answers of the lines that apply a solution and are what somebody does, or, where all of them are only options, that it wasn't chosen or was ruled out. Blank where no line applies it."""
+    from esoi.structure.library_adoption.applied import only_an_option, parse_origin, ruled_out
+    lines = [r for r in registry.applied if (o := parse_origin(str(r.get("origin") or ""))) is not None and o.solution_id == solution_id and o.kind == "intent"]
+    mine = [r for r in lines if not only_an_option(r)]
+    if lines and not mine:
+        return "None. " + "; ".join(dict.fromkeys(f"Ruled out: {why}" if (why := ruled_out(r)) else "Not chosen" for r in lines))
+    name = next((s.get("name") or solution_id for s in registry.every_solution() if s.get("solution_id") == solution_id), solution_id)
+    return "; ".join(" ".join(str(r.get("application_answer") or name).split()).rstrip(".") for r in mine)
 
 
 def decisions(config: Any, loaded: Any) -> Dict[str, Decision]:
@@ -176,7 +192,9 @@ def section(found: Iterable[Decision], limit: int, link: Any, more: str = "") ->
     out += ["## Already decided", "", "These hold until whoever decided changes them (`esoi override`). Don't start on what was ruled out: ask them first.", ""]
     for one in every[:limit]:
         said = one.settled_lines()
-        out.append(f"- **{link(one)}:** {flat(said[0].removeprefix('Decided: '))}")
+        first = flat(said[0].removeprefix("Decided: "))
+        rest = first.removeprefix(flat(one.name)) if one.what == one.name else ""      # what was chosen is the solution itself, so its name stands there once
+        out.append(f"- **{link(one)}:** {'Chosen' + rest if one.what == one.name else first}")
         out += [f"  - {flat(line)}" for line in said[1:]]
     if len(every) > limit:
         out.append(f"- And {len(every) - limit} more, each at its solution" + (f" in {more}" if more else ""))

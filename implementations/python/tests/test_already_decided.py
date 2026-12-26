@@ -83,7 +83,7 @@ def test_an_answer_somebody_is_sure_of_is_a_decision_and_a_guess_is_none(shop):
         shop("readmes")
         page = (shop.root / "esoi" / "README.md").read_text()
         assert ("## Already decided" in page) is settled
-    assert page.count("In a book at the till") == 1
+    assert "- **In a book at the till** ([Keep orders]" in page and "**Way in use:** None chosen yet" not in page      # somebody does it, though they aren't sure
 
 
 def test_a_settled_solution_is_never_shown_as_without_a_choice(shop):
