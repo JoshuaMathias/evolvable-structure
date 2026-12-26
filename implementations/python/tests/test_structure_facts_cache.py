@@ -102,6 +102,7 @@ def test_a_deleted_broken_or_unwritable_cache_does_not_break_the_load(repo, monk
         fresh_process(monkeypatch, parsed)
         assert shape(project.load(repo)) == expected
     (repo / CACHE).unlink()
+    (repo / CACHE.parent / ".gitignore").unlink()   # the cache's own, which keeps it out of git
     (repo / CACHE.parent).rmdir()
     (repo / fact_cache.CACHE_DIR).write_text("a file where the folder should be")   # the cache cannot be created
     fresh_process(monkeypatch, parsed)
