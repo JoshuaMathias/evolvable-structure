@@ -46,7 +46,7 @@ A nurse has moved to a new country and wants to nurse again.
 
 On 1 March the hospital had sent the board's list and the board hadn't answered. So: B. The board still decides. Lines 1 to 4 didn't change.
 
-This is done once, so nobody takes turns: start both, and on the day line 6 decides.
+This is done once and gets one answer, so nobody takes turns or counts tries: start both, and on the day line 6 decides.
 
 **When somebody asks for money first**, find out who really decides, and ask them what costs nothing to ask. Pay nobody before you have in writing what is needed, and from whom.
 
