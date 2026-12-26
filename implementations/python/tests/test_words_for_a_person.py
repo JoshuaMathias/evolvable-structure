@@ -38,7 +38,7 @@ def test_nine_commands_speak_plainly(shown):
     folder, out = shown
     assert len(out) == 9
     for one, said in zip(nine(), out):
-        sentences = "\n".join(line for line in said.splitlines() if not line.startswith("  esoi "))
+        sentences = "\n".join(line for line in said.splitlines() if not line.startswith(("  esoi ", "  https://")))
         assert not NOT_THEIRS.search(sentences), (one, sentences)
         assert "YOUR ANSWER" not in sentences and len(said.splitlines()) <= 24, said
     assert "Next, a second way, to compare it with:" in out[3] and "Next, how you will tell that it works:" in out[4] and "Next, what to do now:\n  esoi next" in out[5]

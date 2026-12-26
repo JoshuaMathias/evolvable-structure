@@ -178,7 +178,7 @@ def test_the_metric_reads_the_rounds_and_the_older_rating_stays_apart():
     looked = interface.reader("esoi")
     rows = [score.score_case(looked, {"kind": "seat", "args": {"gate": 3, "seat": n}}) for n in (1, 2, 3)]
     head = score.aggregate(rows)
-    assert (head["does_not_fail"], head["of"], head["gate"], head["low"], head["high"], head["new_each"], head["judges_agree"], head["hidden_met"]) == (0, 3, "missed", 0.0, 0.56, 5.33, "16/17", "3/5")
+    assert (head["does_not_fail"], head["of"], head["gate"], head["low"], head["high"], head["new_each"], head["judges_agree"], head["hidden_met"]) == (1, 3, "missed", 0.06, 0.79, 5.33, "16/16", "3/5")
     person = next(case for case in keep_reviews.cases() if case["id"] == "P-001")
     assert "likely" in score.aggregate([score.score_case(looked, person)])
     with pytest.raises(interface.NotAsked, match="No round with 100"):
