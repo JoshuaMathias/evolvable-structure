@@ -15,7 +15,7 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
-from esoi.terminal_text import amount
+from esoi.terminal_text import amount, word
 
 RIGHT, WRONG, EMPTY, FAILED = "right", "wrong", "empty", "error"
 SEPARATORS = {",": "a comma", ";": "a semicolon", "\t": "a tab"}
@@ -122,7 +122,7 @@ class Labels:
             return [], {p.name: inputs[p.name] for p in taken if p.name in inputs}
         if len(needed or single[:1]) == 1 and len(left) == 1 and not any(p.kind is p.KEYWORD_ONLY and p.name in needed for p in taken):
             return [inputs[left[0]]], {}
-        raise SetupError(f"{name} takes {', '.join(needed) or 'nothing'}, and {self.path.name} has {', '.join(left) or 'no other column'}: say which columns to give it, in order, with --input {','.join(left) or 'COLUMN'}")
+        raise SetupError(f"{name} takes {', '.join(needed) or 'nothing'}, and {self.path.name} has {', '.join(left) or 'no other column'}: say which columns to give it, in order, with --input {word(','.join(left)) if left else 'COLUMN'}")
 
     def worth(self, outcome: str) -> float:
         return 1.0 if outcome == RIGHT else (self.empty or 0.0) if outcome == EMPTY else 0.0

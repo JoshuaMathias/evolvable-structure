@@ -17,7 +17,7 @@ from esoi.optimization.leaderboard import rival_decisions, stats
 from esoi.optimization.measurement_harness.labelled_answer_check.labelled_cases import EMPTY, FAILED, RIGHT, WHICH_IS_IT, WRONG, Labels, almost, as_text, judge, kind_of, repeated
 from esoi.optimization.measurement_harness.run_errors import SetupError
 from esoi.runtime.implementation_selection.code_apart import function_at
-from esoi.terminal_text import amount
+from esoi.terminal_text import amount, quoted
 
 SCORE = '''"""{title}: how each way does on the labelled cases."""
 from esoi import labelled, register
@@ -26,6 +26,9 @@ CASES = {cases}
 load_cases, score_case, adapt, aggregate = labelled(__file__, CASES, {expected}{options})
 {ways}
 '''
+
+
+FEW = 3      # so many different right answers, such as yes and no, have a place each in a table
 
 
 class Way(NamedTuple):
@@ -230,6 +233,12 @@ def report(ways: List[Way], labels: Labels, cases: List[Dict[str, Any]]) -> List
     lines += ["", f"Right means the same answer as in the column {labels.expected} of {labels.path.name}.", *table(counts, range(1, 6))]
     if scored:
         lines.append(f"  The score is the average: a right answer is worth 1, an empty one {labels.empty:g}, a wrong one or an error 0.")
+    wrong = [(way, [case["expect"] for case, outcome in zip(cases, way.outcomes) if outcome == WRONG]) for way in ways]
+    expected = sorted({case["expect"] for case in cases if case["expect"]})
+    if 1 < len(expected) <= FEW and any(said for _, said in wrong):      # a wrong yes and a wrong no can cost very different things
+        lines += ["", *table([[f"wrong where {labels.expected} is", *map(brief, expected)], *([way.name, *(str(said.count(one)) for one in expected)] for way, said in wrong)], range(1, FEW + 1))]
+    if len(ways) > 1 and (alike := sum(all(way.outcomes[at] == WRONG for way in ways) for at in range(len(cases)))):
+        lines += ["", f"{'Both' if len(ways) == 2 else 'All'} are wrong on {'the same line' if alike == 1 else f'the same {alike} lines'}."]
     if said := doubts(ways, labels, cases):
         lines += ["", *said]
     differ = [at for at in range(len(cases)) if len({(w.answers[at], w.outcomes[at]) for w in ways}) > 1]
@@ -258,7 +267,7 @@ def keep(name: str, ways: List[Way], labels: Labels, say: Callable[[str], None])
     sid = newsolution.slug(name)
     component = sid.replace("-", "_")
     if component in sys.modules or PathFinder.find_spec(component, [str(Path.cwd()), *sys.path]):      # its folder is imported by this name, and Python would find the other one
-        raise SetupError(f"Python has a module named {component} here, so the comparison needs another name, such as --keep \"{name} compared\"")
+        raise SetupError(f"Python has a module named {component} here, so the comparison needs another name, such as --keep {quoted(name + ' compared')}")
     try:
         config = config_module.load(None)
         before = own_files(config)
