@@ -176,7 +176,7 @@ def compare(held: Dict[str, List[Try]], direction: str, alpha: float = SURE, gat
     pairs = {impl: list(zip(parts[best], parts[impl])) for impl in ranked[1:]}
     values, counted = [{v for p in found for v in p} for found in parts.values()], all(t.result.kind == NUMBER for found in held.values() for t in found)
     exact = (f"{best} is ahead, and each way gave the same number every time. What isn't known is whether other examples would show it too, so note results from others."
-             if all(len(v) == 1 for v in values) and counted and any(len(found) > 1 for found in held.values()) else "")
+             if all(len(v) == 1 for v in values) and counted and all(sum(map(len, found)) > 1 for found in parts.values()) else "")
     if max(least_chance(p) for p in pairs.values()) * rivals >= alpha:
         return stands(best, False, exact or f"can't tell yet: {best} is ahead, but with so few results the next ones may go the other way. {how_many_more(pairs, rivals, alpha)}{' Where the same example gives the same number every time, note other examples.' if counted else ''}")
     passed = gate({impl: [t for t in found if t.condition in shared] for impl, found in held.items()})

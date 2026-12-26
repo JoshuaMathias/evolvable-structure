@@ -206,6 +206,10 @@ def test_marek_3_whoever_adds_a_way_reads_that_a_treatment_is_not_tried_against_
 
 
 ON_A_PAGE = {      # what somebody looked for on a page and didn't find: where it stands now
+    "tomasz-a": ("how-to/apply-by-hand.md", ("count the classes and not the people", "A class that got it together counts as one")),
+    "tomasz-b": ("how-to/apply-by-hand.md", ("[on different topics](#when-you-cant-measure-within-the-hour) where something is learned", "and swap at the next topic")),
+    "tomasz-c": ("../README.md", ("we take back the claim for such work", "cost 20% more", "By the rule set beforehand that is harm (p = 0.046)")),
+    "tomasz-d": ("../research/open-ended-progress/report.md", ("(a tie counts half)", "p = 0.060")),
     "greta-a": ("how-to/apply-by-hand.md", ("A vote shows what people accept, and not what works", "what holds when no way gets enough")),
     "greta-b": ("how-to/apply-by-hand.md", ("The group says what must not happen", "and no veto")),
     "greta-c": ("how-to/apply-by-hand.md", ("Hear everyone once before the meeting",)),
@@ -246,3 +250,15 @@ def test_the_page_says_what_was_missing(finding):
     name, passages = ON_A_PAGE[finding]
     page = (Path(cli.__file__).parents[3] / "docs" / name).read_text(encoding="utf-8")
     assert not [passage for passage in passages if passage not in page]
+
+
+def test_tomasz_e_one_number_from_each_way_is_never_the_same_every_time(sell):
+    for way, result, topic in (("Market stall", "19.5", "topic 1"), ("Orders for parties", "14.5", "topic 1"), ("Market stall", "18", "topic 2")):
+        said = sell(f"attest earn-per-hour '{way}' --result {result} --where '{topic}' --higher-is-better")
+    assert "each way gave the same number" not in said and "can't tell yet" in said
+
+
+def test_tomasz_f_after_that_names_a_question_that_is_still_open(sell):
+    sell('answer earn-per-hour "must not happen: a pupil is shamed" --apply')
+    said = sell("next earn-per-hour")
+    assert "After that: What must not happen" not in said and ("Before you try it: Who" not in said or "After that: How often" in said), said

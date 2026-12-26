@@ -119,9 +119,11 @@ That many show it 8 times in 10. If you will have fewer, look at an earlier sign
 
 **When practice makes you better**, compare where each way stands now, by its last tries, and not the average of all. Name a safe way to fall back on, and the day on which you would turn to it.
 
-Write down which result would make you choose the other way, and in the end how sure you are. Give both ways a fair chance: similar customers, the same season, **both ways within each kind of work** (all punctures at a fixed price and all services by the hour compare work, not prices), and half of them the other way first. With other people for each way, count both groups ("65 of 84"). The support you turn to on the hardest days will always look worse in the count.
+Write down which result would make you choose the other way, and in the end how sure you are. Give both ways a fair chance: similar customers, the same season, **both ways within each kind of work** (all punctures at a fixed price and all services by the hour compare work, not prices), and half of them the other way first. With other people for each way, count both groups ("65 of 84"), but only when chance or a rule fixed beforehand put each person in theirs. The support you turn to on the hardest days will always look worse in the count.
 
-**Something you learn can't be unlearned**, so taking turns doesn't work for studying. For one exam soon, see [the list at the top](#when-to-skip-this). Else split the topics, half for each way, and test yourself on both.
+**When a whole class, ward or team gets one way, count the classes and not the people.** Those in one class share a teacher, an hour and each other, so 104 pupils in four classes may tell you no more than about thirty would, and a useless way looks proven far too often. Four classes are four tries. Let each class have both ways, on different topics, and compare within the class.
+
+**Something you learn can't be unlearned**, so taking turns on the same topic doesn't work for studying or teaching. For one exam soon, see [the list at the top](#when-to-skip-this). Else split the topics, half for each way, and test on both. With several classes, let half of them have the first topic one way and the other half the other way, and swap at the next topic.
 
 **Several places** can need different ways. Look at each place by itself before you average, and let each choose.
 
@@ -165,9 +167,9 @@ write that solution's id on the implementation.
 
 ### 3. Make the metric real
 
-Write five to ten cases: an input and what a good output looks like. If there are fewer, such as four classes, use all of them and try both ways in each. Run each implementation on them, by hand if need be,
+Write five to ten cases: an input and what a good output looks like. If there are fewer, such as four classes, use all of them and try both ways in each, [on different topics](#when-you-cant-measure-within-the-hour) where something is learned. Run each implementation on them, by hand if need be,
 and record one row for each in a table with four columns: the date, which way, how it went ("4 of 5"), and what happened. When you change the cases, begin a new table. Two groups of different people can still be
-compared, when they are alike and each person counts once. If you can build only one of the ways, don't build them all to compare: see [When you can choose only once](#when-you-can-choose-only-once).
+compared, when they are alike, each person counts once and each got their way on their own. A class that got it together counts as one. If you can build only one of the ways, don't build them all to compare: see [When you can choose only once](#when-you-can-choose-only-once).
 
 ### 4. Decide and write it down
 

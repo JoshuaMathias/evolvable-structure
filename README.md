@@ -20,7 +20,7 @@ The same specifications (problems, ideals, solutions, implementations, metrics) 
 
 # Latest study
 
-**Do AI agents write better programs over several sessions with ESOI than with a good one-page instructions file?** No. On each of thirty contest problems, both sides wrote a program from the same task description. ESOI's programs did better on 38% of the test cases, where 50% is equal (24 December 2026). Click the chart for the report.
+**Do AI agents write better programs over several sessions with ESOI than with a good one-page instructions file?** No, and we take back the claim for such work. On each of thirty contest problems, both sides wrote a program from the same task description. ESOI's did better on 38% of the test cases, where 50% is equal and a tie counts half, and cost 20% more (24 December 2026). By the rule set beforehand that is harm (p = 0.046); with a timing fault corrected afterwards, harm isn't shown (p = 0.084). Click the chart for the report.
 
 [![Thirty problems, each a dot at the share of test cases ESOI's program won: a mean of 38 percent, with a 95 percent interval of 28 to 49](research/open-ended-progress/problems.svg)](research/open-ended-progress/report.md)
 
