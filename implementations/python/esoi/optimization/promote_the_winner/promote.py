@@ -78,6 +78,8 @@ class Proposal:
     showed: str = ""   # what each alternative showed, when results noted by hand can propose none
     by_sign: str = ""  # for something done one time, the alternative that the person's own sign points to
     offer: str = ""   # how a rating of structure could settle a near tie
+    how: str = ""            # how the winner stands to the one in use, no surer than it is
+    failing: bool = False   # the one in use failed a gate case, or is below its stage's minimum, and nothing may take its place
     shown: List[str] = field(default_factory=list)   # the results noted by hand that it rests on, as lines to print
 
 
@@ -135,19 +137,19 @@ def new_selected(subject: Subject, winner: str) -> str:
     return f"{sid}:{winner}" if old.startswith(f"{sid}:") else winner
 
 
-def evidence(own: Row, rival: Row, current: str, winner: str, today: str, why: str = "") -> str:
+def evidence(own: Row, rival: Row, current: str, winner: str, today: str, why: str = "", sure: bool = True) -> str:
     sample = f", sample {rival['sample']}" if (rival.get("sample") or "").strip() else ""
-    return (f"promoted {today} by esoi select --promote on the solution's own metric: {winner} beat {current} on the same cases "
-            f"(cases_sha {rival.get('cases_sha', '')}{sample}); {winner} {rival.get('passed', '')}/{rival.get('cases', '')} "
-            f"run {rival.get('date', '')} at {rival.get('git_sha', '')}; {current} {own.get('passed', '')}/{own.get('cases', '')} "
+    return (f"promoted {today} by esoi select --promote on the solution's own metric: {winner} {'beat' if sure else 'was chosen over'} {current} on the same cases "
+            f"(cases_sha {rival.get('cases_sha', '')}{sample}); {winner} {ranking.result_words(rival)} "
+            f"run {rival.get('date', '')} at {rival.get('git_sha', '')}; {current} {ranking.result_words(own)} "
             f"run {own.get('date', '')} at {own.get('git_sha', '')}" + (f"; rule: {why}" if why else ""))
 
 
-def cascade_evidence(own: Row, rival: Row, current: str, winner: str, today: str, why: str = "") -> str:
+def cascade_evidence(own: Row, rival: Row, current: str, winner: str, today: str, why: str = "", sure: bool = True) -> str:
     return (f"promoted {today} by esoi select --promote on the solution's metric cascade: {winner} is chosen over {current} by the "
             f"latest stage run; at their latest shared stage (cases_sha {rival.get('cases_sha', '')}) {winner} "
-            f"{rival.get('passed', '')}/{rival.get('cases', '')} run {rival.get('date', '')} at {rival.get('git_sha', '')}; "
-            f"{current} {own.get('passed', '')}/{own.get('cases', '')} run {own.get('date', '')} at {own.get('git_sha', '')}" + (f"; rule: {why}" if why else ""))
+            f"{ranking.result_words(rival)} run {rival.get('date', '')} at {rival.get('git_sha', '')}; "
+            f"{current} {ranking.result_words(own)} run {own.get('date', '')} at {own.get('git_sha', '')}" + (f"; rule: {why}" if why else ""))
 
 
 def solution_stages(config: Config, registry: Registry, solution: Row) -> List[cascade_stages.Stage]:
@@ -185,19 +187,19 @@ def first_choice(subject: Subject) -> Proposal:
     if none_reason:
         proposal.reason = none_reason
         return proposal
-    winner_name, why_guess = rival_decisions.best_guess(rows, config.evaluation)
+    kept_out = {impl: why for impl, row in rows.items() if (why := gate_cases.why_unconfirmed(row) or (stage_standings.gate_met(stage, row, None, config.evaluation)[1] if stage else ""))}
+    if len(kept_out) < len(rows):   # the best of those that may be selected
+        rows = {impl: row for impl, row in rows.items() if impl not in kept_out}
+    winner_name = rival_decisions.best_guess(rows, config.evaluation)[0]
     ranked = ranking.rank(case_identity.comparable_with(rows, case_identity.largest_run(rows)))
     where = stage.name if stage else "the results log"
     if winner_name is None:   # exactly equal estimates, or nothing to choose from: the metric cannot break it
-        proposal.reason = (f"a tie at {where}: " + ", ".join(f"{r['impl']} {r.get('passed', '')}/{r.get('cases', '')}" for r in ranked)
+        proposal.reason = (f"a tie at {where}: " + ", ".join(f"{r['impl']} {ranking.result_words(r)}" for r in ranked)
                            + "; the metric cannot break it (best guess on the point estimate), so no arm is selected")
         return proposal
     leader = rows[winner_name]
-    if unconfirmed := gate_cases.why_unconfirmed(leader):
-        proposal.reason = f"{leader['impl']} leads at {where} but cannot be selected: {unconfirmed}"
-        return proposal
-    if stage is not None and not stage_standings.gate_met(stage, leader, None, config.evaluation)[0]:
-        proposal.reason = f"{leader['impl']} leads at {where} but does not meet that stage's gate"
+    if winner_name in kept_out:
+        proposal.reason = f"{leader['impl']} leads at {where} but cannot be selected: {kept_out[winner_name]}"
         return proposal
     return first_selection(subject, proposal, leader, ranked, where)
 
@@ -208,9 +210,9 @@ def first_selection(subject: Subject, proposal: Proposal, leader: Row, ranked: L
     sid = solution["solution_id"]
     proposal.winner, proposal.status = leader["impl"], "propose"
     proposal.selected, proposal.name = new_selected(subject, proposal.winner), chosen_name(subject, proposal.winner)
-    others = ", ".join(f"{r['impl']} {r.get('passed', '')}/{r.get('cases', '')}" for r in ranked[1:]) or "no other arm has a result"
+    others = ", ".join(f"{r['impl']} {ranking.result_words(r)}" for r in ranked[1:]) or "no other arm has a result"
     proposal.selected_by = (f"selected {today} by esoi select --promote as a best guess (no incumbent to test against) on the solution's metric: {proposal.winner} "
-                            f"{leader.get('passed', '')}/{leader.get('cases', '')} at {where} (cases_sha {leader.get('cases_sha', '')}, "
+                            f"{ranking.result_words(leader)} at {where} (cases_sha {leader.get('cases_sha', '')}, "
                             f"run {leader.get('date', '')} at {leader.get('git_sha', '')}); {others}")
     proposal.edits = [f"solutions.csv {sid}: selected '' -> {proposal.selected!r}", f"Evidence: {proposal.selected_by}"]
     automatic = is_automatic(solution)
@@ -262,7 +264,7 @@ def cascade_choice(subject: Subject, via: tuple, pick_policy: switching_policy.P
     winner, pair, decision = via
     if winner is None:
         return None
-    if pair is not None and not decision.required:   # a cascade names the leader at its latest stage; switching still takes a shown (or allowed guessed) gain
+    if pair is not None and not decision.required and subject.current not in decision.barred:   # a cascade names the leader at its latest stage; switching still takes a shown (or allowed guessed) gain
         current = subject.current                      # (a stage with a lead requirement has already asked for its own lead, and may pick a cheaper arm)
         shown = rival_decisions.decisions({current: pair[0], winner: pair[1]}, current, subject.config.evaluation, None, subject.per_case, pick_policy)
         if not any(d.outcome == "rival" and d.switch for d in shown):
@@ -360,7 +362,7 @@ def chosen_on_text(own: Row, rival: Row, current: str, winner: str, fraction: fl
 
 
 def claim_evidence(subject: Subject, choice: Choice, own: Row, rival: Row, chosen_on: str):
-    """The pair of rows and the rule text the evidence rests on; with a held-out share, the held-out claim's rows."""
+    """The pair of rows and the rule text the evidence rests on, and whether the lead is sure; with a held-out share, the held-out claim's rows."""
     arms = subject.arms
     decided = next((d for d in rival_decisions.decisions({impl: rs[-1] for impl, rs in arms.items()}, subject.current, subject.config.evaluation,
                                                          arms, subject.per_case, choice.claim_policy) if d.rival == choice.winner), None)
@@ -369,7 +371,7 @@ def claim_evidence(subject: Subject, choice: Choice, own: Row, rival: Row, chose
     reason = f"{decided.rule}: {decided.text}" if decided else ""
     if choice.fraction:
         reason = f"{chosen_on}; its claim is the held-out result, {reason}"
-    return own, rival, reason
+    return own, rival, reason, bool(decided and decided.significant)
 
 
 def judge_choice(subject: Subject, choice: Choice) -> Proposal:
@@ -400,9 +402,11 @@ def judge_choice(subject: Subject, choice: Choice) -> Proposal:
         proposal.reason = f"no implementation specification or impls file of {winner} to point `selected` at"
         return proposal
     proposal.selected, proposal.name = selected, chosen_name(subject, winner)
-    own, rival, reason = claim_evidence(subject, choice, own, rival, chosen_on)
+    own, rival, reason, sure = claim_evidence(subject, choice, own, rival, chosen_on)
+    proposal.how = (f"{winner} is to replace the selected {current}, which {fails}" if (fails := gate_cases.why_failed(own)) else f"{winner} beats the selected {current}" if sure
+                    else f"{winner} is ahead of the selected {current}, but it may be chance")
     reason = "; ".join(x for x in (reason, choice.why) if x)
-    proposal.selected_by = (cascade_evidence if choice.via_cascade else evidence)(own, rival, current, winner, today, reason)
+    proposal.selected_by = (cascade_evidence if choice.via_cascade else evidence)(own, rival, current, winner, today, reason, sure)
     proposal.offer = choice.offer
     return left_by_changed_cases(subject, finish_switch(proposal, solution, selected), rival)
 
@@ -479,10 +483,28 @@ def held_by_a_person(config: Config, registry: Registry, solution: Row, proposal
     return proposal
 
 
+def ruled_out(subject: Subject, policy: switching_policy.Policy) -> Optional[Proposal]:
+    """What the gate cases and a stage's minimum keep from being promoted: the one in use fails them and nothing may take its place, or the one that is ahead fails them. None otherwise."""
+    sid, current = subject.solution["solution_id"], subject.current
+    rows = {impl: rs[-1] for impl, rs in subject.arms.items() if rs}
+    via = stage_standings.solution_choice(subject.config, subject.registry, subject.solution, subject.component, current, subject.arms, subject.stale)
+    barred = dict(via[2].barred) if via is not None else {}
+    if current in rows and (why := barred.pop(current, "") or gate_cases.why_failed(rows[current])):
+        return Proposal(sid, "held", current, "", f"{current} is in use although {why if why.startswith('its') else 'it ' + why}, and nothing measured on the same cases may take its place", failing=True)
+    found = [d for d in rival_decisions.decisions(rows, current, subject.config.evaluation, subject.arms, subject.per_case, policy) if d.outcome == "rival"] if current in rows else []
+    ahead = ranking.rank({d.rival: d.other for d in found if d.barred or d.rival in barred})
+    if not ahead:
+        return None
+    name = ahead[0]["impl"]
+    return Proposal(sid, "held", current, name, f"it may not be adopted, whatever its result: {barred.get(name) or next(d.barred for d in found if d.rival == name)}")
+
+
 def held_back(subject: Subject, policy: switching_policy.Policy) -> Optional[Proposal]:
-    """The implementation that is ahead without being promoted, and why: its results don't count yet (uncommitted or changed code), the lead isn't what the project asks for, or a
+    """The implementation that is ahead without being promoted, and why: it failed a gate, its results don't count yet (uncommitted or changed code), the lead isn't what the project asks for, or a
     rating could settle a near tie. None when there is nothing to say."""
     sid = subject.solution["solution_id"]
+    if (out := ruled_out(subject, policy)) is not None:
+        return out
     seen = dataclasses.replace(subject, stale=lambda config, component, row, strict: subject.stale(config, component, row, False))   # every result as if its code were committed
     if (choice := pick_winner(seen, policy)) is not None:
         rows = choice.pair or tuple(rs[-1] for impl, rs in subject.arms.items() if impl in (subject.current, choice.winner))
@@ -559,7 +581,9 @@ def after_run(config: Config, component: str) -> List[str]:
             lines.append(f"{p.solution_id}: the metric prefers {p.winner}{over}. " + (f"{p.reason}. To switch anyway, a person runs `{p.decide}`" if p.decide else
                                                                                        f"Next: `esoi select --promote {p.solution_id}{' --apply' if p.status == 'propose' else ''}`"))
         elif p.winner and p.current:
-            lines.append(f"{p.solution_id}: {p.winner} is ahead of {p.current}, and is not promoted yet: {p.reason}")
+            lines.append(f"{p.solution_id}: {p.winner} is ahead of {p.current}, and is not promoted: {p.reason}")
+        elif p.failing:
+            lines.append(f"{p.solution_id}: {p.reason}")
     return lines
 
 
@@ -650,7 +674,7 @@ def nothing_to_promote(config: Config, registry: Registry, solution_id: str) -> 
 
 
 def run_cli(config: Config, solution_id: str = "", dry_run: bool = False, apply_proposals: bool = False, say: Callable[[str], None] = print) -> int:
-    """Print each proposal; apply those the policy allows, and say why what is ahead is not promoted and what to do. Exit 1 when a rival wins and nothing could be applied, except
+    """Print each proposal; apply those the policy allows, and say why what is ahead is not promoted and what to do. Exit 1 when what is in use fails its gate, or a rival wins and nothing could be applied, except
     that a choice which hand-noted results leave to a person is an answer, not a failure (exit 0)."""
     from esoi.structure.intent_registry import registry as registry_module
     from esoi.understanding.review_tracker.interface import tracker
@@ -672,7 +696,7 @@ def run_cli(config: Config, solution_id: str = "", dry_run: bool = False, apply_
     if not solution_id and all(p.shown and p.status == "held" for p in proposals):
         say("Nothing to promote: what is selected is ahead on the results noted by hand, or they can't tell")
         return 0
-    applied = 0
+    applied, failing = 0, False
     for p in (p for p in proposals if p.status == "held"):
         if p.shown:
             if solution_id:   # asked for by name: show the comparison although nothing changes
@@ -680,6 +704,7 @@ def run_cli(config: Config, solution_id: str = "", dry_run: bool = False, apply_
                     say(line)
             continue
         say(f"{p.solution_id}: {p.winner} is ahead of the selected {p.current}\n  Not promoted: {p.reason}" if p.winner else f"{p.solution_id}: {p.reason}")
+        failing |= p.failing
     proposals = [p for p in proposals if p.status != "held"]
     for p in proposals:
         for line in p.shown:
@@ -687,7 +712,7 @@ def run_cli(config: Config, solution_id: str = "", dry_run: bool = False, apply_
         if p.shown:
             say(f"{p.solution_id}: " + (f"proposed: {p.winner}" + (f" in place of {p.current}" if p.current else "") if p.winner else f"by your own sign, {p.by_sign}. What each showed: {p.showed}" if p.by_sign else f"nothing is proposed. What each showed: {p.showed}"))
         else:
-            say(f"{p.solution_id}: {p.winner} beats the selected {p.current}" if p.current else
+            say(f"{p.solution_id}: {p.how or f'{p.winner} is ahead of the selected {p.current}'}" if p.current else
                 f"{p.solution_id}: first selection" + (f" {p.winner}" if p.winner else ""))
         if p.status == "blocked":
             say(f"  Not promoted: {p.reason}")
@@ -699,4 +724,4 @@ def run_cli(config: Config, solution_id: str = "", dry_run: bool = False, apply_
         loaded = registry_module.load(config)
         tracker.write(config, loaded, say=lambda text: None)
         say("Rebuilt the review tracker; commit the specifications, then `esoi run --stale` so the new selection has a current row")
-    return 0 if applied == len([p for p in proposals if not (p.shown and p.decide)]) else 1
+    return 0 if applied == len([p for p in proposals if not (p.shown and p.decide)]) and not failing else 1

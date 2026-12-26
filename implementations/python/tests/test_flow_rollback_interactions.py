@@ -63,9 +63,9 @@ def test_a_paid_call_needs_approval_and_a_dry_run_never_calls(project, monkeypat
     monkeypatch.setattr(flow_run, "is_paid", lambda config, solution: True)
     out = []
     assert flow_run.run_flow(cfg, "my-life", False, say=out.append) == 0 and not run_records.flow_record("my-life", tmp)
-    flow_run.run_flow(cfg, "my-life", True, say=out.append)
+    assert flow_run.run_flow(cfg, "my-life", True, say=out.append) == 1      # refused, and the exit code says so
     assert run_records.flow_record("my-life", tmp)["outcome"] == "paid-refused"
-    flow_run.run_flow(cfg, "my-life", True, say=out.append, paid_ok=True)
+    assert flow_run.run_flow(cfg, "my-life", True, say=out.append, paid_ok=True) == 0
     assert run_records.flow_record("my-life", tmp)["outcome"] == "done"
 
 
@@ -75,7 +75,7 @@ def test_the_budget_is_checked_before_a_call_and_an_unmeasured_cap_stops_the_run
     flow_run.run_flow(cfg, "my-life", True, say=lambda t: None)
     assert run_records.flow_record("my-life", tmp)["outcome"] == "budget-out" and not run_records.flow_record("my-life", tmp)["done"]   # the estimate passes the cap: no call was made
     write_flow(tmp, {"budget": {"tokens": 100}, "steps": [call("a", ROOT)]})
-    flow_run.run_flow(cfg, "my-life", True, say=lambda t: None)
+    assert flow_run.run_flow(cfg, "my-life", True, say=lambda t: None) == 1
     record = run_records.flow_record("my-life", tmp)
     assert record["outcome"] == "budget-unmeasurable" and "cannot be kept" in record["why"]   # no usage reported while a tokens cap is set
 
@@ -86,7 +86,7 @@ def test_every_iteration_of_a_loop_is_kept_resumed_without_rerunning_and_remaini
     flow_run.run_flow(cfg, "my-life", True, budget={"calls": 1}, say=lambda t: None)
     record = run_records.flow_record("my-life", tmp)
     assert record["outcome"] == "budget-out" and record["done"] == ["j@0"] and record["remaining"] == ["j"]   # a looped step is not done after its first item
-    flow_run.run_flow(cfg, "my-life", True, say=lambda t: None)
+    assert flow_run.run_flow(cfg, "my-life", True, say=lambda t: None) == 0
     record = run_records.flow_record("my-life", tmp)
     assert sorted(record["outputs"]) == ["j@0", "j@1"] and [s["ran"] for s in record["steps"] if s["kind"] == "call"] == [False, True]   # the finished iteration was not re-run
 
@@ -245,7 +245,7 @@ def test_a_flow_input_may_be_an_object_a_call_to_an_undeclared_solution_is_plain
         run.value_of({1, 2}, "s.input")
     assert "an input is an expression" in str(refused.value) and "s.input" in str(refused.value)   # a plain message naming the step and the accepted shapes
     write_flow(tmp, {"steps": [{"id": "b", "call": "evaluate-a-condition", "input": "'1'"}]})
-    flow_run.run_flow(cfg, "my-life", True, say=lambda t: None)
+    assert flow_run.run_flow(cfg, "my-life", True, say=lambda t: None) == 1
     record = run_records.flow_record("my-life", tmp)
     assert record["outcome"] == "failed" and "declares no interface in this project" in record["why"] and "`if`, `repeat_until` and `bind`" in record["why"]
     assert not run_records.unresolved(tmp)   # it is not a failed run, so no failure record

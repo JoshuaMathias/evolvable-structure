@@ -427,7 +427,7 @@
   "expect": {
    "contains": [
     "selected: a",
-    "! b should replace the selected a"
+    "! b beats the selected a"
    ],
    "eq": {
     "exit": 1,
@@ -502,7 +502,7 @@
   },
   "expect": {
    "not_contains": [
-    "beats the selected"
+    "  ! "
    ],
    "eq": {
     "exit": 0,
@@ -1690,7 +1690,7 @@
     "verdict": "LOSS"
    },
    "contains": [
-    "best guess, not yet significant",
+    "but it may be chance",
     "p=0.125",
     "4 of 30 cases disagree",
     "more cases would settle it"
@@ -1765,7 +1765,7 @@
     "verdict": "LOSS"
    },
    "contains": [
-    "best guess, not yet significant",
+    "but it may be chance",
     "allow a test"
    ]
   },
@@ -1901,7 +1901,7 @@
     "verdict": "LOSS"
    },
    "contains": [
-    "best guess, not yet significant"
+    "but it may be chance"
    ]
   },
   "note": "Changed 2026-10-31: alpha is a stricter-policy key; without require_significance the higher arm wins and the verdict says its lead is not yet significant at that alpha."
@@ -1967,7 +1967,7 @@
     "verdict": "LOSS"
    },
    "contains": [
-    "best guess, not yet significant",
+    "but it may be chance",
     "more cases would settle it"
    ]
   },

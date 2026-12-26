@@ -40,7 +40,7 @@ def where(config: Config, ident: str, say: Say = print) -> int:
     found = locate(config, ident)
     if found is None:
         say(failure(f"No specification has the id {ident!r}{nearest_ids(config, ident)} (`esoi spec find TEXT` searches)"))
-        return 1
+        return 2
     rows = [r.get(found.key, "").strip() for r in read_csv(found.path)]
     from esoi.understanding.solution_consideration.knowledge import archived_ids
     gone = archived_ids(config).get(ident) or (found.row.get("archived") or "").strip()
@@ -81,7 +81,7 @@ def show(config: Config, ident: str, out: str, say: Say = print) -> int:
     doc = document(config, ident)
     if doc is None:
         say(failure(f"No specification has the id {ident!r}{nearest_ids(config, ident)} (`esoi spec find TEXT` searches)"))
-        return 1
+        return 2
     if out:
         Path(out).write_text(doc, encoding="utf-8")
         say(f"Wrote {out}; change the fields, then `esoi specs edit {ident} --file {out}`")
@@ -162,7 +162,7 @@ def edit_text(config: Config, ident: str, text: str, prefer: str, by: str, probl
     found = locate(config, ident)
     if found is None:
         say(failure(f"No specification has the id {ident!r}"))
-        return 1
+        return 2
     keys = {k: v[1] for k, v in KINDS.items()}
     columns = {found.kind: [c for c in found.header if not edges.split_column(c) and c != HUMAN_COLUMN]}
     template = load_for(config)
@@ -217,7 +217,7 @@ def edit(config: Config, ident: str, file: str, prefer: str, by: str, problems: 
     doc = document(config, ident)
     if doc is None:
         say(failure(f"No specification has the id {ident!r}{nearest_ids(config, ident)} (`esoi spec find TEXT` searches)"))
-        return 1
+        return 2
     editor = os.environ.get("VISUAL") or os.environ.get("EDITOR")
     if not editor:
         say(failure("Set $VISUAL or $EDITOR, or use `esoi specs show ID --out FILE`, edit the file, then `esoi specs edit ID --file FILE`"))

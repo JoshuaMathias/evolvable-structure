@@ -136,7 +136,7 @@ def test_the_entry_call_and_the_check_agree(example):
 
 def test_a_winner_comes_first_and_the_cases_are_named(example):
     said = example("leaderboard")
-    assert "greet leads plain (greet 1 " in said and "difference +0.6" in said and "difference -" not in said
+    assert "greet is ahead of plain, but it may be chance (1 against 0.4; " in said
     assert re.search(r"Where they differ: greet did better on G-\d, G-\d, G-\d\n", said)
 
 
@@ -244,17 +244,17 @@ def results(example, *found):
 def test_in_a_near_tie_the_higher_result_is_used_at_once_and_everything_agrees(example):
     results(example, ("plain", "1"), ("greet", "5"), ("greet", "0"), ("greet", "2"))          # greet's own runs differ by more than its lead
     board, found = example("leaderboard"), example("check", "--findings", code=None)
-    assert "LOSS" in board and "greet should replace the selected plain" in board and f"`esoi structure-fit {GREET}`" in board
-    assert "S10 greet-a-person: greet beats the selected plain" in found
+    assert "LOSS" in board and "! greet is to replace the selected plain" in board and f"`esoi structure-fit {GREET}`" in board
+    assert "S10 greet-a-person: greet is to replace the selected plain" in found
     choice = example("select", "--promote", code=None)
     assert "selected 'plain' -> 'greet'" in choice and f"`esoi structure-fit {PLAIN}`" in choice
-    assert "should replace the selected plain" not in example("leaderboard") and "S10" not in example("check", code=None)
+    assert "! greet" not in example("leaderboard") and "S10" not in example("check", code=None)
 
 
 def test_the_leaderboard_counts_the_repeated_runs_that_the_choice_counts(example):
     results(example, ("greet", "2"), ("plain", "5"), ("plain", "5"), ("plain", "0"))          # the latest run of plain is below greet, all its runs together are above
     board = example("leaderboard")
-    assert "(selected: plain) WIN" in board and "greet should replace" not in board and "plain is chosen, as the best guess" in board
+    assert "(selected: plain) WIN" in board and "! greet" not in board and "plain is chosen, as the best guess" in board
     assert "S10" not in example("check", code=None) and "->" not in example("select", "--promote", code=None)
 
 
@@ -265,7 +265,7 @@ def test_equal_results_keep_what_is_in_use_and_structure_can_settle_it(example):
     config = config_module.load(example.root)
     for one, level in ((PLAIN, 0.75), (GREET, 1)):
         tier_one.record_structure(config, one, [(level, "why"), (1, "why")], {"change": "c"})
-    assert "greet should replace the selected plain" in example("leaderboard")
+    assert "greet is to replace the selected plain" in example("leaderboard")
     assert "selected 'plain' -> 'greet'" in example("select", "--promote", code=None)
 
 
@@ -273,7 +273,7 @@ def test_a_project_that_asks_for_significance_keeps_what_is_in_use(example):
     results(example, ("plain", "1"), ("greet", "5"), ("greet", "0"), ("greet", "2"))
     toml = example.root / "esoi.toml"
     toml.write_text(toml.read_text() + "\n[switching]\nrequire_significance = true\n")
-    assert "should replace the selected plain" not in example("leaderboard") and not re.search("S(10|33) greet", example("check", code=None))
+    assert "! greet" not in example("leaderboard") and not re.search("S(10|33) greet", example("check", code=None))
     assert "->" not in example("select", "--promote", code=None)
 
 

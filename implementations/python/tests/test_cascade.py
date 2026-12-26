@@ -270,7 +270,7 @@ def test_the_cascade_command_reports_stages_results_and_the_next_run(cfg, capsys
     under_git(cfg.root)
     assert cascade_report.run_cli(cfg, "greet-a-person", strict=False) == 0
     out = capsys.readouterr().out
-    assert "greeting-pass-rate: whole" in out and "Chosen by the cascade (" in out and "Next for" in out
+    assert "greeting-pass-rate: whole" in out and "Ahead in the cascade: " in out and "Next for" in out
 
 
 def test_promotion_follows_the_cascade_when_the_metric_has_one(cfg):

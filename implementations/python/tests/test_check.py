@@ -159,7 +159,7 @@ def test_results_rules_s10_s16_s20(cfg):
         if r["impl"] == "shout":
             r["passed"] = "2"
     tables.write_csv(results, cols, rows)
-    assert any(line.startswith("S10 greet-a-person") and "shout beat" in line for line in check.check(cfg))
+    assert any(line.startswith("S10 greet-a-person") and "shout is ahead of" in line for line in check.check(cfg))
     for r in rows:
         r["cases_sha"] = ""
     tables.write_csv(results, cols, rows)

@@ -5,6 +5,7 @@ import importlib
 from typing import Callable, List
 
 from esoi.terminal_text import failure
+from esoi.optimization.leaderboard import gate_cases
 from esoi.optimization.measurement_harness.agent_trial import agent_trial, asks_for_trial
 from esoi.optimization.measurement_harness.component_folder import discover_components, prepare_path
 from esoi.optimization.measurement_harness.rerun_stale import rerun_stale
@@ -61,7 +62,7 @@ def run_cli(argv: List[str], config: Config, say: Callable[[str], None] = print)
             return agent_trial(argv[0], argv[1:], config, say)
         outcome = run_component(argv[0], score.score_case, argv[1:], config, say)
         record_failed_cases(config, argv, outcome)
-        if run_log.is_outage(outcome[0]):   # nothing was measured, so a script must not go on as if it was
+        if run_log.is_outage(outcome[0]) or gate_cases.failed_ids(outcome[0]):   # nothing was measured, or a case that must pass failed: a script must not go on
             return 1
     except (NothingDue, PendingNetwork) as exc:   # informs; it is not a failure
         say(f"{exc}")

@@ -4,9 +4,9 @@ from typing import List, Protocol, Tuple, runtime_checkable
 from esoi.runtime.implementation_selection.declare import implementation, solution
 from esoi.structure.intent_registry import intents
 from esoi.structure.intent_registry.registry import load_project
-from esoi.optimization.promote_the_winner.promote import after_run, apply as promote_apply, propose, run_cli
+from esoi.optimization.promote_the_winner.promote import after_run, apply as promote_apply, propose, run_cli, solution_stages
 
-__all__ = ["WinnerPromoting", "after_run", "promote_apply", "propose", "run_cli"]
+__all__ = ["WinnerPromoting", "after_run", "promote_apply", "propose", "run_cli", "solution_stages"]
 
 
 @solution("promote-the-winner", kind="evaluate", entry="proposals", example=".")

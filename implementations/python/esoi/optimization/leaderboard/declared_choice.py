@@ -38,6 +38,8 @@ def declared_decision(config, registry, component: str, history: Dict[str, List[
     ``[switching]`` asks for more."""
     from esoi.structure.intent_registry.tables import ids
     decision, metric = found_decision(config, registry, component, history, incumbent, stale, today)
+    if decision is not None and decision.barred:
+        return with_those_barred(config, decision, metric, component, incumbent)
     if decision is None or not decision.winner:
         return None
     if decision.required:
@@ -54,6 +56,21 @@ def declared_decision(config, registry, component: str, history: Dict[str, List[
     if structure_tie.leads_enough(config, incumbent, rows[incumbent], rows[decision.winner], component, owner):
         return dataclasses.replace(decision, why=numbers)
     return dataclasses.replace(decision, winner=incumbent, contenders=[decision.winner], unrated=[], unnamed=[], why=f"{numbers}, a smaller lead than `[switching]` in esoi.toml asks for")
+
+
+def with_those_barred(config, decision: stage_standings.Decision, metric, component: str, incumbent: str) -> stage_standings.Decision:
+    """The decision where a gate case or a stage's minimum rules somebody out: the arm in use stays unless one that may be adopted leads it, or it is itself ruled out and another isn't."""
+    from esoi.structure.intent_registry.tables import ids
+    out = "; ".join(f"{impl} may not be adopted, whatever its result: {why}" for impl, why in decision.barred.items() if impl != incumbent)
+    mine, rows, winner = decision.barred.get(incumbent, ""), decision.compared, decision.winner
+    if not winner:
+        return dataclasses.replace(decision, winner=incumbent, contenders=[], why=f"{incumbent}: {mine}, and no other may take its place" if mine else out)
+    if mine:
+        return dataclasses.replace(decision, why="; ".join(filter(None, (f"{incumbent}: {mine}, and {winner} is the best of those that may be adopted", out))))
+    owner = next(iter(ids(metric.get("solution_ids", ""))), "")
+    if winner != incumbent and incumbent in rows and winner in rows and not decision.required and not structure_tie.leads_enough(config, incumbent, rows[incumbent], rows[winner], component, owner):
+        winner = incumbent
+    return dataclasses.replace(decision, winner=winner, why="; ".join(filter(None, (decision.why, out))))
 
 
 def cannot_tell(config, component: str, *rows: Optional[Row]) -> str:

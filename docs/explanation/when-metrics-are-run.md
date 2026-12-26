@@ -232,10 +232,10 @@ compared, and kept answers are scored again without running anything ([how](../h
 **What can't be compared is not unchanged.** Where git doesn't know a result's commit and the result stores no fingerprint of its code, every command says so and treats it like a stale one.
 
 **A stale row is information, not an order to re-run.** `esoi run --stale` reports each stale row with the changed file and the
-component that owns it, and re-runs only what is worth running: a selected arm that was never measured, a selected arm whose
+component that owns it, and re-runs what is worth running: whatever is free and over in seconds (a minute in all), a selected arm that was never measured, a selected arm whose
 metric (or the project) declares an expiration that has passed, a selected arm a pending decision or release depends on
-(`--for-decision`), or an arm a person names (`--include`). Rival arms and rows nothing depends on are listed as not re-run.
-`--all` is the older behaviour, re-running every stale arm. `esoi check` counts a stale row as a to do only where the situation makes it matter (its metric's
+(`--for-decision`), or an arm a person names (`--include`). The rest is listed as not re-run, with the time and money it would take.
+`--all` re-runs every stale arm. `esoi check` counts a stale row as a to do only where the situation makes it matter (its metric's
 expiration has passed, or `esoi check --for-decision` says a decision or release depends on the results); every other stale row is one
 information line with a count, outside the to-do count, and none fails the check or blocks a commit.
 

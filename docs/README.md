@@ -139,6 +139,7 @@ Facts to look up.
 - [Start from the flow](how-to/start-from-the-flow.md): write the flow the coherence paragraph describes, in the medium of the implementation, then what it reaches; rule S50.
 - [Operator: who carries a solution out](reference/operator.md): how the field is written, when nobody else can do it, and lists.
 - [Names and ids](reference/names-and-ids.md): the name leads every generated output, the id is the handle; rule S46.
+- [Exit codes](reference/exit-codes.md): what 0, 1 and 2 mean for a script or a nightly job, command by command.
 - [`esoi attest`](reference/attest.md): a recorded, reasoned attestation that an arm's changed code did not move its result.
 - [Component documents](reference/component-documents.md): the `documents` column of components.csv, whose document a file is, rule S1 for it.
 - [Knowledge search standard](reference/knowledge-search-standard.md): one research standard: every knowledge search as a small systematic review, and trials, observations and interviews, in three sizes; the specification format (`investigations.csv`, `investigation_items.csv`) and the worked example.

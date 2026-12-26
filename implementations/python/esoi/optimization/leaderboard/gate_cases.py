@@ -37,6 +37,11 @@ def failed_ids(row: Mapping[str, Any]) -> List[str]:
     return [i for i in str(row.get(FAILED) or "").split(SEPARATOR) if i]
 
 
+def in_plain_words(failed: Sequence[str]) -> str:
+    """What a failed gate means, as every run says it."""
+    return f"GATE FAILED: {', '.join(failed)}. The run fails (exit code 1), and this implementation may not be adopted, whatever its result"
+
+
 def not_run(row: Mapping[str, Any]) -> Optional[Tuple[int, int]]:
     """``(ran, total)`` when a result row scored fewer gate cases than its case set holds (a sample or ``--only`` run), else ``None``."""
     text = str(row.get(RAN) or "")

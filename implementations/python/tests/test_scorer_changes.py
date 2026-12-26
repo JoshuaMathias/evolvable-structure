@@ -162,7 +162,7 @@ def test_results_of_two_scorers_are_not_compared_and_the_leaderboard_says_what_t
     assert f"`esoi run {COMP} --impl shout --record`" in said and "dropped" not in said
     project.plan(run_all=True)
     code, said = project.board(strict=True)
-    assert project.row("shout")["passed"] == "1" and "shout should replace the selected live" in said and "another version" not in said
+    assert project.row("shout")["passed"] == "1" and "shout is ahead of live" in said and "another version" not in said
 
 
 def test_older_results_that_do_not_note_their_scorer_inform_and_do_not_fail(project):
@@ -234,7 +234,7 @@ def test_repeated_runs_of_two_scorers_never_choose_between_two_implementations(p
     for _ in range(2):
         project.run("shout", "--record", "--fresh")
     said = project.board()[1]
-    assert "shout is not comparable with live" in said and "! shout should replace" not in said and "prefers shout" not in said and "counting every run" not in said
+    assert "shout is not comparable with live" in said and "! shout" not in said and "prefers shout" not in said and "counting every run" not in said
     older = project.config.results_path   # no result notes its scorer: git's history says it, for the check too
     for noted in {row["scorer_fingerprint"] for row in map(project.row, ("live", "shout"))}:
         older.write_text(older.read_text().replace(noted, ""))

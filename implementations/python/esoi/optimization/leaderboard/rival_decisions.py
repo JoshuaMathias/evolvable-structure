@@ -3,7 +3,7 @@
 The rule is pragmatic and statistical. The authoritative metric is the pass rate, or the balanced score when the component sets
 ``[balance.<component>]``. By default the arm with the highest result on it at the latest comparable stage wins, significant or
 not; the verdict states whether the lead is significant (McNemar for pass or fail per case, an exact sign test on paired balanced
-scores, Holm-adjusted across the rivals at ``alpha`` 0.05 spent by the look the claim is, ``stats.spending_alpha``) or "best guess, not yet significant".
+scores, Holm-adjusted across the rivals at ``alpha`` 0.05 spent by the look the claim is, ``stats.spending_alpha``) or that it may be chance.
 The case is the unit of evidence: repeated runs of a case are aggregated within it and never add to the number of cases. Without per-case
 rows, aggregate pass counts on the same cases and sample get Fisher's exact two-sided test, and the verdict says it is unpaired. ``pair_tests`` is the one
 procedure, which the lead a cascade stage requires (``lead_requirement``) uses too. With
@@ -17,7 +17,7 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-from esoi.optimization.leaderboard import stats
+from esoi.optimization.leaderboard import gate_cases, stats
 from esoi.optimization.leaderboard.arm_kinds import is_ablation
 from esoi.optimization.leaderboard.case_identity import comparable_with, largest_run, unverified
 from esoi.optimization.leaderboard.held_out_parts import case_numbers, case_outcomes, part_of, part_row
@@ -25,6 +25,9 @@ from esoi.optimization.leaderboard.ranking import estimate, pass_rate, rank, use
 from esoi.optimization.leaderboard.results_log import Row, Rows, is_partial
 from esoi.optimization.leaderboard.rival_pairing import looks_between, rival_pairs
 from esoi.optimization.leaderboard.switching_policy import ALPHA, Policy
+
+
+MAY_BE_CHANCE = "but it may be chance"      # said of every lead that no test shows
 
 
 def best_guess(rows: Rows, eval_dir: Optional[Path] = None) -> Tuple[Optional[str], str]:
@@ -59,6 +62,7 @@ class Decision:
     switch: bool = False
     significant: bool = False          # the lead (or deficit) passed the two-sided test at the policy's alpha
     p_incumbent: Optional[float] = None   # the same two-sided p, read from the selected arm's side
+    barred: str = ""                  # why the rival may not be adopted whatever its result: a gate case failed, or was not run
 
     @property
     def rule(self) -> str:
@@ -165,11 +169,9 @@ def interval_label(row: Row) -> str:
 
 
 def figures_of(first: Row, second: Row) -> str:
-    """Both results on the metric with the 95% Wilson interval of a pass rate (each case counted once), and their difference: the higher one first, so a lead never reads as a loss."""
-    first, second = (second, first) if pass_rate(second) > pass_rate(first) else (first, second)
-    def shown(row: Row) -> str:
-        return f"{row['impl']} {pass_rate(row):.3g}" + ("" if uses_balanced(row, row) else interval_label(row))
-    return f"{shown(first)} against {shown(second)}, difference {pass_rate(first) - pass_rate(second):+.3g}"
+    """Both results on the metric, the higher one first, so a lead never reads as a loss."""
+    high, low = sorted((pass_rate(first), pass_rate(second)), reverse=True)
+    return f"{high:.3g} against {low:.3g}"
 
 
 @dataclass(frozen=True)
@@ -211,7 +213,7 @@ def decisions(rows: Rows, selected: str, eval_dir: Optional[Path] = None, histor
     sign test on per-case balanced scores). With only aggregate pass counts on the same cases and sample it is Fisher's exact test on
     the 2 by 2 table of passed and failed cases. Otherwise (a balanced aggregate, a figure with no case count) the point estimates are
     compared and labelled a best guess. A higher rival replaces the selected arm by default, its text saying whether the lead is
-    significant or "best guess, not yet significant"; with ``policy.require_significance`` only a significant lead replaces it.
+    significant or may be chance; with ``policy.require_significance`` only a significant lead replaces it.
     Exactly equal estimates keep the selected arm."""
     policy = policy or Policy()
     pairs = rival_pairs(rows, selected, eval_dir, history)[0]
@@ -221,8 +223,19 @@ def decisions(rows: Rows, selected: str, eval_dir: Optional[Path] = None, histor
     for (own, rival), test in zip(pairs, pair_tests(pairs, per_case, history, policy)):
         decision = untested_decision(own, rival, selected, policy) if test is None else tested_decision(own, rival, selected, policy, test)
         decision.p_incumbent = None if test is None else test.p
-        out.append(decision)
+        out.append(gates_first(decision, selected))
     return out
+
+
+def gates_first(decision: Decision, selected: str) -> Decision:
+    """The decision once the gate cases are heard, which count before any result: a rival that failed one, or did not run them all, is never adopted, and one that passes them all replaces a
+    selected arm that failed one, whichever has the higher result."""
+    name, theirs, mine = decision.rival, gate_cases.why_unconfirmed(decision.other), gate_cases.why_failed(decision.own)
+    if theirs:
+        return replace(decision, switch=False, barred=theirs, text=f"{name} may not be adopted, whatever its result: {theirs}")
+    if mine:
+        return replace(decision, outcome="rival", switch=True, text=f"{selected} {mine}, and {name} failed none, so it is to be replaced")
+    return decision
 
 
 def pair_tests(pairs: List[Tuple[Row, Row]], per_case: Optional[List[Row]], history: Optional[Dict[str, List[Row]]], policy: Policy) -> List[Optional[PairTest]]:
@@ -273,14 +286,15 @@ def untested_decision(own: Row, rival: Row, selected: str, policy: Policy) -> De
     name = rival["impl"]
     mine, theirs = estimate(own), estimate(rival)
     figures = figures_of(rival, own)
-    note = f"best guess, not yet significant: {figures} on the point estimate; no case counts or per-case rows allow a test"
+    first, second = (name, selected) if theirs > mine else (selected, name)
+    note = f"{first} is ahead of {second}, {MAY_BE_CHANCE} ({figures}; a best guess, since no case counts or per-case rows allow a test)"
     if theirs > mine and policy.require_significance:
         return Decision(name, "rival", "best guess", note + f"; the {policy.source('require_significance')} requires significance, so {selected} stays", own, rival)
     if theirs > mine:
         return Decision(name, "rival", "best guess", note, own, rival, switch=True)
     if mine > theirs:
         return Decision(name, "incumbent", "best guess", note, own, rival)
-    return Decision(name, "tie", "best guess", note + f"; exactly equal, so {selected} stays", own, rival)
+    return Decision(name, "tie", "best guess", f"{name} is exactly equal to {selected} on the metric ({figures}), so {selected} stays", own, rival)
 
 
 def lead_not_shown_reason(policy: Policy, enough: bool, shared: int, p: float) -> str:
@@ -297,14 +311,14 @@ def tested_decision(own: Row, rival: Row, selected: str, policy: Policy, found: 
     name = rival["impl"]
     mine, theirs = estimate(own), estimate(rival)
     figures = figures_of(rival, own)
-    tested = f"{found.test}, Holm-adjusted p={found.p:.3g}, {found.counted}"
+    tested = f"{found.test}, p={found.p:.3g}, {found.counted}"
     args = (own, rival, found.p, found.differ, found.shared)
     enough = found.shared >= policy.min_cases
     if theirs > mine and found.shows(1) and enough:
         return Decision(name, "rival", "significance", f"{name} is better than {selected} ({figures}; {tested})", *args, switch=True, significant=True)
     if theirs > mine and not policy.require_significance:
         why = f"; {policy.source('min_cases')} asks for {policy.min_cases} shared cases and there are {found.shared}" if not enough else ""
-        return Decision(name, "rival", "significance", f"best guess, not yet significant: {name} leads {selected} ({figures}; {tested}); more cases would settle it{why}",
+        return Decision(name, "rival", "significance", f"{name} is ahead of {selected}, {MAY_BE_CHANCE} ({figures}; {tested}); more cases would settle it{why}",
                         *args, switch=True)
     if theirs > mine:
         return Decision(name, "tie", "significance", f"{name} is not shown better than {selected} (p={found.p:.3g}, {found.counted}); more cases "
@@ -312,8 +326,15 @@ def tested_decision(own: Row, rival: Row, selected: str, policy: Policy, found: 
     if mine > theirs and found.shows(-1):
         return Decision(name, "incumbent", "significance", f"{selected} is better than {name} ({figures}; {tested})", *args, significant=True)
     if mine > theirs:
-        return Decision(name, "incumbent", "significance", f"{selected} leads {name} ({figures}; best guess, not yet significant, {tested})", *args)
+        return Decision(name, "incumbent", "significance", f"{selected} is ahead of {name}, {MAY_BE_CHANCE} ({figures}; {tested})", *args)
     return Decision(name, "tie", "significance", f"{name} is exactly equal to {selected} on the metric ({figures}), so {selected} stays{found.unused}", *args)
+
+
+def standing_words(decision: Decision, selected: str) -> str:
+    """A rival that is to replace the selected arm, in words no surer than the comparison is."""
+    if why := gate_cases.why_failed(decision.own):
+        return f"{decision.rival} is to replace the selected {selected}, which {why}"
+    return f"{decision.rival} beats the selected {selected}" if decision.significant else f"{decision.rival} is ahead of the selected {selected}, {MAY_BE_CHANCE}"
 
 
 def challengers(rows: Rows, selected: str, eval_dir: Optional[Path] = None,

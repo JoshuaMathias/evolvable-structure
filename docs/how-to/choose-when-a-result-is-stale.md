@@ -88,9 +88,9 @@ the globs of a metric whose command runs the component is not counted; every oth
 
 `esoi leaderboard` says it beside the verdict, for the selected implementation and for a rival the verdict rests on, and `--strict` fails on both.
 
-Otherwise nothing, until it is worth acting on. `esoi run --stale` reports it as measured code changed and re-runs only a selected arm that was
+Otherwise nothing, until it is worth acting on. `esoi run --stale` reports it as measured code changed and re-runs what is free and over in seconds (a minute in all), a selected arm that was
 never measured, a selected arm whose declared expiration has passed, the selected arms a pending decision or release depends on
-(`--for-decision`), or arms you name (`--include component/impl`). `--all` re-runs every stale arm. `esoi check` never fails on a staleness fact
+(`--for-decision`), or arms you name (`--include component/impl`). `--all` re-runs every stale arm. It ends with 1 when an arm in use fails a gate case ([exit codes](../reference/exit-codes.md)). `esoi check` never fails on a staleness fact
 (a changed case file, "recorded on other cases"; changed measured code; a row recorded on uncommitted code; circumstances changed since
 the slice rows were derived). Whether one is a to do depends on the situation:
 

@@ -125,7 +125,7 @@ def test_a_lead_on_code_that_cannot_be_compared_recommends_nothing(project, repe
     project.score('got.startswith("H")')
     for impl in ("live", "shout") * (2 if repeated else 1):
         project.run(impl, "--record", "--fresh")
-    assert "! shout should replace the selected live" in project.board()[1] and "S10" in "".join(check.check(project.config))
+    assert "Shout is ahead, and is not promoted: a call can't run shout" in project.board()[1] and "S10" in "".join(check.check(project.config))
     path = project.config.results_path
     lines = path.read_text().splitlines()
     columns = lines[0].split(",")
@@ -137,5 +137,5 @@ def test_a_lead_on_code_that_cannot_be_compared_recommends_nothing(project, repe
         kept.append(",".join(cells))
     path.write_text("\n".join(kept) + "\n")
     code, said = project.board(strict=True)
-    assert code == 1 and "! shout should replace" not in said and "prefers shout" not in said and "beaten by" not in said and "shout scored higher than live, but that decides nothing: shout: it can't be compared" in said
+    assert code == 1 and "! shout" not in said and "prefers shout" not in said and "beaten by" not in said and "shout scored higher than live, but that decides nothing: shout: it can't be compared" in said
     assert "S10" not in "".join(check.check(project.config))

@@ -1,0 +1,36 @@
+# Exit codes
+
+What a script or a nightly job learns from an `esoi` command without reading what it prints. The words and the code always say the same.
+
+| Code | Means | What a job does |
+|---|---|---|
+| 0 | Done, and nothing is wrong. Also when there was nothing to do, or a command only shows what stands | Goes on |
+| 1 | Looked, and something is wrong or has to change | Stops, and shows the output to a person |
+| 2 | Could not begin: a word, a file or a setting is missing or wrong. Nothing was measured, checked or changed | Stops, and somebody corrects the command or the setup |
+
+An error in the program itself also ends with 1. Commands without a line below follow the table above.
+
+| Command | 1 when |
+|---|---|
+| `esoi run COMPONENT --impl NAME` | a [gate case](../../implementations/python/docs/evaluation-components.md) failed, or every case raised an error. Other failed cases are a result: 0 |
+| `esoi run --stale`, also with `--all` | a result could not be measured again, or an implementation that is in use fails a gate case in the result it has now, whether it was run again or not. With `--plan` nothing runs, so 0 |
+| `esoi leaderboard` | never: it shows what stands |
+| `esoi leaderboard --strict` | another implementation is to replace the one in use; the one in use failed a gate case or is below its stage's `min-pass-rate`; the comparison rests on a result of older code; or the one in use dropped by more than chance |
+| `esoi leaderboard --no-drop` | the same, and on any drop |
+| `esoi cascade --strict` | another implementation is to replace the one in use, or the one in use failed a gate case or is below its stage's minimum. Without `--strict`: never |
+| `esoi select --promote` | something was to be changed and was not: it waits for a person, the code can't be called, or the results don't count yet. Also when the one in use may not be used and no other may take its place. 0 once it is switched, or when there is nothing to switch |
+| `esoi select --promote --dry-run` | there is something to change, or the one in use may not be used |
+| `esoi run-flow INTENT --apply` | a step failed or was refused, for example a paid one without `--paid-ok`. 0 when the flow is done, waits for a person or reached a limit you set. 2 for an answer that is not one of the choices |
+| `esoi check` | a rule finds a problem. What is only not written yet, and advice, is 0. With `--strict`, also results of uncommitted code |
+| `--check` of `esoi readmes`, `esoi specs pages`, `esoi diagram`, and `esoi tracker check`, `esoi template check` | a generated page is out of date |
+| `esoi hygiene` | it found something that must not be published |
+
+`esoi lock --status` has [codes of its own](lock.md), 3 and 4.
+
+## A nightly job
+
+```bash
+esoi run --stale --all && esoi leaderboard --strict
+```
+
+The first measures again what is no longer current, and fails when what you use breaks a case that must pass. The second fails when something else is to be used instead.

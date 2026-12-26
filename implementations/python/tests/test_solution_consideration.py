@@ -124,7 +124,7 @@ def test_the_command_line_prints_a_prompt_and_the_fan_out(toy, capsys):
     assert cli.main(["--config", root, "consider", "graph groups cards", "--no-stale"]) == 0
     out = json.loads(capsys.readouterr().out)
     assert out["prompts"][0]["solution_id"] == "card-builder"
-    assert cli.main(["--config", root, "spec", "prompt", "nothing", "--no-stale"]) == 1
+    assert cli.main(["--config", root, "spec", "prompt", "nothing", "--no-stale"]) == 2
 
 
 def test_knowledge_is_offered_beside_the_stable_prompt_not_dumped_into_it(net):

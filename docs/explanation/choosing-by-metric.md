@@ -61,10 +61,10 @@ wins and is selected, significant or not.** Repeated runs of the same code count
 should a solution whose lead is measured at a cheap stage because the costly stages have not been reached. Exactly equal results
 keep the selected arm. What changes with the evidence is the wording of the verdict, never the choice:
 
-- **Significant lead.** "b is better than a (b 0.75 (95% 0.60 to 0.86) against a 0.5 (95% 0.35 to 0.65), difference +0.25; two-sided
-  exact McNemar test, Holm-adjusted p=0.00635, 12 of 40 cases disagree)". Here b alone passes 11 of the 12 and a alone passes 1.
-- **Best guess.** "best guess, not yet significant: b leads a (b 0.7 (95% 0.52 to 0.83) against a 0.567 (95% 0.39 to 0.73),
-  difference +0.133; two-sided exact McNemar test, Holm-adjusted p=0.125, 4 of 30 cases disagree); more cases would settle it". Here b alone
+- **Significant lead.** "b is better than a (0.75 against 0.5; two-sided exact McNemar test, p=0.00635,
+  12 of 40 cases disagree)". Here b alone passes 11 of the 12 and a alone passes 1.
+- **Best guess.** "b is ahead of a, but it may be chance (0.7 against 0.567; two-sided exact McNemar test, p=0.125,
+  4 of 30 cases disagree); more cases would settle it". Here b alone
   passes all 4.
 
 When both arms have per-case results on the same cases (`esoi run --record` keeps them in `per_case.csv`), the leaderboard asks

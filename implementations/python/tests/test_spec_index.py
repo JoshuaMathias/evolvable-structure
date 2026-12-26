@@ -73,5 +73,5 @@ def test_the_command_line_finds_shows_and_writes_the_index(cfg, repo, tmp_path, 
     assert cli.main(["--config", str(repo), "spec", "find", solution_id.replace("-", " ")]) == 0
     assert solution_id in capsys.readouterr().out
     assert cli.main(["--config", str(repo), "spec", "show", solution_id, "--tier", "2"]) == 0
-    assert cli.main(["--config", str(repo), "spec", "show", "nope"]) == 1
+    assert cli.main(["--config", str(repo), "spec", "show", "nope"]) == 2
     assert cli.main(["--config", str(repo), "spec", "find"]) == 2

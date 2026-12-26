@@ -6,7 +6,7 @@ import json
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Callable, Dict, FrozenSet, List, Optional, Tuple
+from typing import Callable, Dict, FrozenSet, List, Mapping, Optional, Sequence, Tuple
 
 from esoi.optimization.leaderboard import arm_kinds, case_identity, gate_cases, lead_requirement, ranking, stats, rival_pairing
 from esoi.optimization.leaderboard.parent_confirmation.interface import Reading, peer_floor
@@ -275,6 +275,7 @@ class Decision:
     evidence: lead_requirement.Evidence = field(default_factory=lead_requirement.Evidence, repr=False, compare=False)   # what the leads among them are tested on
     unrated: List[str] = field(default_factory=list)   # the implementation ids of a near tie that have no structure fit rating yet: rating them settles it
     unnamed: List[str] = field(default_factory=list)   # those of a near tie that no specification names, each as ``<component> --impl <arm>``
+    barred: Dict[str, str] = field(default_factory=dict)   # the arms that may not be adopted at ``stage``, whatever their result, each with why: a failed gate case, or less than the stage's minimum
     direction: str = ""              # where the next work goes, when a near tie is settled and it is not the arm in use
 
 
@@ -448,14 +449,15 @@ def decide(stages: List[Stage], standing: Dict[str, Standing], eval_dir: Optiona
         at_latest = {impl: row for impl, row in at_latest.items() if impl not in blocked}
         if not at_latest:
             return Decision(stage=latest, notes=notes + [f"no arm meets what the {stages[latest].name} stage requires"], required=True)
-    gated = {impl: why for impl, row in sorted(at_latest.items()) if (why := gate_cases.why_failed(row))}   # a failed gate case bars the arm whatever its pass rate
+    gated = {impl: why for impl, row in sorted(at_latest.items()) if (why := gate_cases.why_failed(row) or below_minimum(stages[latest], row))}   # this bars the arm whatever its result
     if gated:
         notes += [f"{impl} is not selectable at {stages[latest].name}: {why}" for impl, why in gated.items()]
         counting = {impl: s for impl, s in counting.items() if impl not in gated}
         selectable = {impl: s for impl, s in selectable.items() if impl not in gated}
+        compared = list(at_latest.values())
         at_latest = {impl: row for impl, row in at_latest.items() if impl not in gated}
         if not at_latest:
-            return Decision(stage=latest, notes=notes + [f"no arm passes every gate case at {stages[latest].name}"], required=True)
+            return Decision(stage=latest, notes=notes + [f"no arm passes every gate case at {stages[latest].name}" if any(map(gate_cases.why_failed, compared)) else f"no arm reaches the minimum of {stages[latest].name}"], required=True, barred=gated)
     reference = case_identity.largest_run(at_latest)
     at_latest, reused = comparable_rows(counting, at_latest, latest, reference)
     notes += reused
@@ -494,12 +496,23 @@ def decide(stages: List[Stage], standing: Dict[str, Standing], eval_dir: Optiona
               f"run it at {stages[latest].name} to settle which is better" for impl, at in challengers.items()]
     return Decision(winner, latest, leader, sorted(held), notes, "" if held else choice.why, requirement.declared, choice.contenders,
                     stages[latest].name if used else "", list(challengers), {impl: stages[at].name for impl, at in challengers.items()}, taken, compared=comparable_selectable,
-                    evidence=evidence)
+                    evidence=evidence, barred=gated)
 
 
 def ranking_order(at_latest: Dict[str, Row], reference: Row) -> List[str]:
     """The arms scored on the same cases as ``reference``, best first."""
     return [r["impl"] for r in ranking.rank(case_identity.comparable_with(at_latest, reference))]
+
+
+def below_minimum(stage: Stage, row: Row) -> str:
+    """Why a result misses the share of cases that the stage asks for at least, or an empty string."""
+    return f"its pass rate is below the stage's minimum of {stage.min_pass_rate:g}" if stage.min_pass_rate is not None and ranking.accuracy(row) < stage.min_pass_rate else ""
+
+
+def not_adoptable(stages: Sequence[Stage], rows: Mapping[str, Row]) -> Dict[str, str]:
+    """The implementations that may not be adopted whatever their result, each with why: a gate case failed or was not run, or the result is below its stage's minimum."""
+    at = {impl: stage_index(stages, row) for impl, row in rows.items()}
+    return {impl: why for impl, row in rows.items() if (why := gate_cases.why_unconfirmed(row) or ("" if at[impl] is None else below_minimum(stages[at[impl]], row)))}
 
 
 def gate_met(stage: Stage, row: Row, selected_row: Optional[Row], eval_dir: Optional[Path] = None) -> Tuple[bool, str]:
@@ -510,9 +523,8 @@ def gate_met(stage: Stage, row: Row, selected_row: Optional[Row], eval_dir: Opti
         return False, "not every case passed"
     if stage.gate == "competitive" and selected_row is not None and ranking.higher(selected_row, row):
         return False, f"{selected_row['impl']} has a better result at this stage"
-    if stage.min_pass_rate is not None and ranking.accuracy(row) < stage.min_pass_rate:
-        return False, f"its pass rate is below the stage's minimum of {stage.min_pass_rate:g}"
-    return True, ""
+    low = below_minimum(stage, row)
+    return not low, low
 
 
 def next_stage(stages: List[Stage], mine: Standing, selected: Optional[Standing] = None,
@@ -572,7 +584,7 @@ def solution_choice(config, registry, solution: Row, component: str, current: st
     standing, decision = decision_for(config, component, stages, history, lambda row: stale(config, component, row, True), today, current,
                                       sufficient=switching_policy.sufficient_tier_for(config, solution.get("solution_id", ""), chosen_metric))
     if not decision.winner:
-        return None
+        return (None, None, decision) if decision.barred else None
     if decision.winner == current:
         return None, None, decision
     return decision.winner, shared_pair(stages, standing, current, decision.winner), decision

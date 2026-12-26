@@ -72,7 +72,7 @@ def test_a_half_written_last_line_is_skipped_told_of_and_never_continued(shop, n
     assert lines[line - 1] == whole.splitlines()[-1][:45] and "greet" in lines[line]   # the new row stands on a line of its own
     assert path.read_text().endswith("\n")
     code, said = shop.esoi("select", "--promote", "--dry-run")
-    assert "greet beats the selected plain" in said
+    assert "greet is ahead of the selected plain, but it may be chance" in said
 
 
 def test_a_run_in_which_every_case_raised_is_an_outage_and_promotes_nothing(shop):
@@ -150,7 +150,7 @@ def test_a_winner_a_call_cannot_run_is_not_promoted(shop):
 def test_a_run_never_announces_a_promotion_the_next_command_refuses(shop):
     shop.code.write_text(shop.code.read_text().replace("    words = [", "    name = str(name)\n    words = ["))   # not committed
     (_, first), (_, said) = shop.run("plain", "greet")
-    assert "Next: `esoi select --promote" not in said and "not promoted yet" in said and "commit" in said, said
+    assert "Next: `esoi select --promote" not in said and "is not promoted" in said and "commit" in said, said
     code, refused = shop.esoi("select", "--promote")
     assert "Not promoted" in refused and "\n  promoted" not in refused and "commit the code" in refused, refused
     shop.commit()
@@ -163,9 +163,8 @@ def test_every_command_leads_with_what_a_call_runs_now(shop):
     shop.run("plain", "greet")
     first = "Selected implementation of greet-a-person: plain (a call runs plain now;"
     for command in (["select", "greet-a-person"], ["leaderboard"]):
-        lines = [line.strip() for line in shop.esoi(*command)[1].splitlines()]
-        at = next(i for i, line in enumerate(lines) if line.startswith(first))
-        assert lines[at + 1].startswith("the metric prefers greet: `esoi select --promote greet-a-person`")
+        said = shop.esoi(*command)[1]
+        assert any(line.strip().startswith(first) for line in said.splitlines()) and said.lower().count("the metric prefers greet: `esoi select --promote greet-a-person`") == 1, said
     assert "(selected: plain)" in shop.esoi("leaderboard")[1]
     shop.select("shout")   # nothing declares it: a real call fails, and the answer says so
     assert "a call fails now" in shop.esoi("spec", "show", "greet-a-person")[1]

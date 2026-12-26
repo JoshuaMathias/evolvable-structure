@@ -421,11 +421,12 @@ def committed_repo(repo):
     return cfg
 
 
-def test_stale_by_default_informs_and_reruns_nothing_a_decision_does_not_depend_on(repo):
+def test_stale_by_default_informs_and_reruns_nothing_slow_that_no_decision_depends_on(repo, monkeypatch):
     cfg = committed_repo(repo)
     cases = cfg.evaluation / "greet_a_person" / "cases.json"
     cases.write_text(cases.read_text() + " ")
     git(repo, "commit", "-q", "-am", "cases changed")
+    monkeypatch.setattr(rerun_stale, "ONE", -1)   # as if each took longer than what is simply run
     before = cfg.results_path.read_text()
     lines = []
     assert rerun_stale.rerun_stale(cfg, lines.append) == 0

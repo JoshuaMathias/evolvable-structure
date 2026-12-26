@@ -39,8 +39,6 @@ Part of [Pragmatic Optimization](../README.md)
 |---|---|---|---|---|
 | 1 | `live_harness` | 100% (33 of 33 cases) | free |  |
 
-The one in use is chosen at the deciding stage of the cascade (see the leaderboard), which can differ from the latest run ranked here.
-
 **How it is scored:** **[Reproduce results from kept records](SPECS.md#metric-for-measure-implementations-on-real-cases)**. Ensures a result describes the implementation as those who depend on the solution experience it, and can be produced again by anyone.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
