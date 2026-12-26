@@ -401,7 +401,7 @@ the standard provenance above, so an AI's relabelling and a person's are told ap
 `no` takes a case out of the metric. The labels as written stay in the case file, so the AI's labels and the people's corrections
 are both kept (`case_corrections.pairs` lists them side by side for whatever learns to label better). A person's correction counts
 under the same rule as any person's judgement; only the owner's rows apply, a rater's being kept to learn from; and
-`esoi.tier_status` lists each case taken out with whose judgement took it out. A correction names a field the case already has; one that adds a field says so with a leading `+`. The file is part of the case
+`esoi.tier_status` lists each case taken out with whose judgement took it out. A correction names a field the case already has; one that adds a field says so with a leading `+`. A row with `field=confirmed` (`esoi labels --confirm`) says that a person found a label right; it changes no case, so results keep counting. Otherwise the file is part of the case
 set, so a correction stales every result recorded before it; a row that fails any of this stops the run.
 Advisory rule S62 informs where the
 specifications depart from this default, and when the owner has not rated a metric a metric's metric names; it never fails the check.

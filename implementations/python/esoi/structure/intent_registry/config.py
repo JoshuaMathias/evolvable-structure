@@ -194,6 +194,11 @@ class Config:
         return str(Path(self.results).with_name("runs.csv"))
 
     @property
+    def written_by_runs(self) -> Tuple[str, ...]:
+        """The files ESOI itself keeps of results beside the results log. They are never measured code: writing one changes no result."""
+        return (self.results, self.per_case, self.runs_log, str(Path(self.results).with_name("attestations.csv")))
+
+    @property
     def tracker_dir(self) -> Path:
         return self.structure / self.tracker_folder
 

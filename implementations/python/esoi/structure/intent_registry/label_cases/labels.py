@@ -73,13 +73,17 @@ def correct(config: Config, component: str, case: str, field: str, value: str, w
         return [], f"{case!r} is not a case of {component}; cases: {', '.join(list(cases)[:12])}"
     if not by.strip() or not why.strip():
         return [], "a label is a person's judgement: --by NAME and --why WHERE (where their words are) are needed"
-    if not field.startswith("+") and field != case_corrections.INCLUDE and not case_corrections.has(cases[case], field):
+    rows = case_corrections.read(config.evaluation / component)
+    if not field:      # a confirmation; a case that was taken out comes back by it, which changes the cases
+        choices = [r["value"] for r in rows if r["case_id"] == case and r["field"] == case_corrections.INCLUDE]
+        field, value = (case_corrections.INCLUDE, "yes") if choices[-1:] == ["no"] else (case_corrections.CONFIRMED, "yes")
+    elif not field.startswith("+") and field != case_corrections.INCLUDE and not case_corrections.has(cases[case], field):
         return [], f"{field!r} is not a field of {case}; a field the case lacks is added with a leading + (for example +expect.contains)"
     row = {"case_id": case, "field": field, "value": value, "judge": "human", "by": by.strip(), "evidence": why.strip(), "date": datetime.date.today().isoformat(), "role": "owner"}
     lines = [f"{'Wrote' if apply else 'Would write (add --apply to write)'} {component} {case}: {field} = {value} by {by.strip()} ({why.strip()})"]
     if apply:
         path = config.evaluation / component / case_corrections.FILE
-        rows = case_corrections.read(config.evaluation / component)
         write_csv(path, list(case_corrections.FIELDS), rows + [row])
-        lines.append("  The correction stales earlier results of this component (it is part of the case set): rerun with `esoi run`")
+        lines.append("  No case changes by it, so every result keeps counting" if field == case_corrections.CONFIRMED else
+                     "  The correction stales earlier results of this component (it is part of the case set): rerun with `esoi run`")
     return lines, None

@@ -52,7 +52,9 @@ def cases_digest(component: str, eval_dir: Path) -> str:
     files = cases_files(component, eval_dir)
     if not files:
         return ""
-    return hashlib.sha256(b"".join(f.read_bytes().replace(b"\r\n", b"\n") for f in files)).hexdigest()[:8]
+    from esoi.optimization.measurement_harness import case_corrections
+    said = [f.read_bytes().replace(b"\r\n", b"\n") for f in files]
+    return hashlib.sha256(b"".join(case_corrections.without_confirmations(text) if f.name == case_corrections.FILE else text for f, text in zip(files, said))).hexdigest()[:8]
 
 
 def unverified(row: Row) -> bool:

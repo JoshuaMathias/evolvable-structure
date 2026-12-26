@@ -65,13 +65,12 @@ def parse_code_shas(cell: str) -> Dict[str, str]:
 def unversioned_digest(config: Config) -> str:
     """A short digest of the measured code and the evaluation folder (not the results logs), for a project that is not under git."""
     import hashlib
-    skip = {str(config.results), str(config.per_case), str(config.runs_log)}
     digest = hashlib.sha256()
     for entry in list(own_code_paths(config)) + [config.evaluation_dir]:
         base = Path(config.root) / entry
         for path in sorted(base.rglob("*") if base.is_dir() else [base]):
             rel = str(path.relative_to(config.root)) if path.is_file() and path.is_relative_to(config.root) else ""
-            if rel and "__pycache__" not in rel and rel not in skip and not rel.endswith((".pyc", "results.csv", "per_case.csv", "runs.csv")):
+            if rel and "__pycache__" not in rel and rel not in config.written_by_runs and not rel.endswith((".pyc", "results.csv", "per_case.csv", "runs.csv")):
                 digest.update(rel.encode() + path.read_bytes())
     return digest.hexdigest()[:10]
 
@@ -86,8 +85,7 @@ def current_sha(config: Config, component: str = "", impl: str = "") -> str:
     if component and impl and ownership_index.rule_for(config) != "repo_wide":
         with intents.one_state(config):   # what each file says is read once and kept
             return sha + ("-dirty" if staleness.dirty_counts(config, component, impl) else "")
-    if git(config, "status", "--porcelain", "--", *own_code_paths(config),
-           config.evaluation_dir, f":(exclude){config.results}", f":(exclude){config.per_case}", f":(exclude){config.runs_log}", ":(exclude,glob)**/__pycache__/**"):
+    if git(config, "status", "--porcelain", "--", *staleness.measured_paths(config), ":(exclude,glob)**/__pycache__/**"):
         sha += "-dirty"
     return sha
 
@@ -96,6 +94,5 @@ def changed_since(config: Config, sha: str) -> Optional[List[str]]:
     """Tracked files of the measured code (and the evaluation folder, except the results log) that differ from the
     working tree since the commit a result was recorded at; ``None`` when that commit is not known here."""
     base = sha.removesuffix("-dirty")
-    done = subprocess.run(["git", "diff", "--name-only", base, "--", *own_code_paths(config), config.evaluation_dir,
-                           f":(exclude){config.results}", f":(exclude){config.per_case}", f":(exclude){config.runs_log}"], cwd=config.root, capture_output=True, text=True)
+    done = subprocess.run(["git", "diff", "--name-only", base, "--", *staleness.measured_paths(config)], cwd=config.root, capture_output=True, text=True)
     return done.stdout.split() if done.returncode == 0 else None

@@ -102,7 +102,7 @@ class Inputs:
         self.config, self.root, self.targets = config, config.root.resolve(), [t for t in targets if t is not None]
         self.code = [(self.root / p).resolve() for p in [*(p for p in own_code_paths(config) if not p.startswith(":(")), config.evaluation_dir]]
         self.passing = [*installed(), Path(tempfile.gettempdir()).resolve(), Path(__file__).resolve().parents[2], (self.root / ".git")]
-        self.logs = {(self.root / p).resolve() for p in (config.results, config.per_case, config.runs_log)}
+        self.logs = {(self.root / p).resolve() for p in config.written_by_runs}
         self.static: Optional[str] = None
         self.placed: Dict[str, Optional[Path]] = {}      # the file of each module met, or None for one that is not of the project: asked at every case, and there are hundreds
 

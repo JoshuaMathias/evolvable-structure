@@ -49,8 +49,7 @@ from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.source_d
 
 def measured_paths(config: Config) -> List[str]:
     from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.code_provenance import own_code_paths
-    return [*own_code_paths(config), config.evaluation_dir, f":(exclude){config.results}", f":(exclude){config.per_case}",
-            f":(exclude){config.runs_log}"]
+    return [*own_code_paths(config), config.evaluation_dir, *(f":(exclude){path}" for path in config.written_by_runs)]
 
 
 def changed_files(config: Config, sha: str, until: str = "") -> Optional[List[str]]:
