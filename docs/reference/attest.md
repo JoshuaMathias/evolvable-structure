@@ -11,12 +11,12 @@ esoi attest <solution> <alternative> --result 8/10 --reason "sunny day, two regu
 
 | Option | Meaning |
 |---|---|
-| `--result` | how it went: `pass`, `fail` or `in-between`, a share (`0.8`, `80%`, `8/10`), or the number the metric counts (`45`, `12,000`, `€5,200`) |
+| `--result` | how it went: `pass`, `fail` or `in-between`, a share (`0.8`, `80%`, `8/10`), or the number the metric counts (`45`, `€5200`; not `1.200`) |
 | `--reason` | what happened, in a few words; shown beside the result |
 | `--crossed "one patient fell"` | the way caused something that must not happen: it is stopped until somebody decides, whatever the number |
 | `--happened "a patient fell, on another ward"` | something happened meanwhile, and you don't say that the way caused it: shown beside the result, nothing is stopped |
 | `--nothing-crossed` | nothing happened that must not (`--crossed "nobody was hurt"` is refused and asked about) |
-| `--instead` | replaces the last note of the same way, such as `pass` where a number was meant |
+| `--instead` | replaces the way's last note, or that of `--on` |
 | `--each-separate` | `26/30` are thirty separate answers, such as votes; without it, `26/30` is one try |
 | `--where "northern territory"` | the condition it was tried under, such as a place or a week |
 | `--only-there` | with `--crossed` and `--where`: the way is ruled out at that place, and not everywhere |
@@ -25,7 +25,7 @@ esoi attest <solution> <alternative> --result 8/10 --reason "sunny day, two regu
 | `--agreed-by "NAME, NAME"` | the other owners who agree that a line somebody else raised was not crossed |
 | `--on YYYY-MM-DD`, `--by NAME` | the day (default today), and who says so (`--author` is the same) |
 
-`esoi attest <solution> --undo` takes back the last note of a solution, and names it. Your own note only: somebody else's is taken back by that person (`--by NAME`), or by all the owners together (`--by NAME --agreed-by "THE OTHERS"`), and then the solution keeps who took back what. A note that was already committed stays in git, and `esoi check` names
+`esoi attest <solution> --undo` takes back the last note of a solution, and brings back what it replaced. Your own note only: somebody else's is taken back by that person (`--by NAME`), or by all the owners together (`--by NAME --agreed-by "THE OTHERS"`), and then the solution keeps who took back what. A note that was already committed stays in git, and `esoi check` names
 every hand-noted line that was changed or removed since the last commit.
 
 After each note it asks whether anything happened that must not. When the total changes (12/16, then 12/12) it asks whether anyone left, because a share of only
