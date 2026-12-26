@@ -1,4 +1,4 @@
-"""Refuse a run that cannot inform a decision (an unsolved failure, a capped arm, a public result) unless it says why it runs anyway."""
+"""Refuse a run that cannot inform a decision (a capped arm, a public result) unless it says why it runs anyway."""
 from __future__ import annotations
 
 import argparse
@@ -7,7 +7,7 @@ from typing import Callable, List
 from esoi.optimization.leaderboard import results_log
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import stale_reason
 from esoi.optimization.measurement_harness.run_errors import RunError
-from esoi.optimization.when_metrics_are_run.interface import paid_reason, ceiling_reason, check_differs, force_reason, public_reason, unsolved_reason
+from esoi.optimization.when_metrics_are_run.interface import paid_reason, ceiling_reason, check_differs, force_reason, public_reason
 from esoi.runtime.implementation_selection import variants
 from esoi.structure.intent_registry.config import Config
 
@@ -44,8 +44,6 @@ def check_guards(config: Config, component: str, impl: str, sample: str, args: a
     ``details`` are returned. The ceiling guard and the public-first guard are in ``esoi.optimization.when_metrics_are_run.run_guards``."""
     forced, differs, capped, public, lines = guard_findings(config, component, impl, sample, args)
     notes: List[str] = []
-    unsolved = "" if getattr(args, "failed", False) or getattr(args, "queued", False) or sample else unsolved_reason(config, component, impl)
-    settle(unsolved, forced, f"`{impl}` is not run on the whole set: {unsolved}", f"forced past unsolved failures: {forced}", notes)
     for line in lines:
         say(f"Public result: {line}")
     settle(capped, forced, f"`{impl}` is not run: {capped}", f"forced past ceiling: {forced}", notes)

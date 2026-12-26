@@ -1,4 +1,4 @@
-"""Three guards that stop ``esoi run`` from spending on a measurement that cannot inform a decision. No model call, no network.
+"""Two guards that stop ``esoi run`` from spending on a measurement that cannot inform a decision. No model call, no network.
 
 **Ceiling.** When another arm of the same component already passed every case on the same cases and sample, an arm that may
 spend money cannot beat it on accuracy, and is refused unless it can still win on what the metric weighs besides accuracy:
@@ -17,11 +17,7 @@ The name is matched, ignoring case, ``_``, ``-`` and spaces, against the ``compa
 an independent row exists for the arm's candidate (the implementation name or an ``[evidence.aliases]`` target) on that
 benchmark, the number is already public, so a run is refused unless it says what differs from the public one.
 
-**Unsolved failures.** While the arm's earlier cases that failed in a development run have not been rerun to a pass, a plain
-unrecorded ``esoi run`` reruns just those cases (what ``--failed`` does), and a recorded run of every case is refused
-(``unsolved_reason``): the failing cases are solved first.
-
-All three are bypassed with ``--force REASON``, and the public one with ``--differs "harness: ..."`` (harness, prompt, settings,
+Both are bypassed with ``--force REASON``, and the public one with ``--differs "harness: ..."`` (harness, prompt, settings,
 corpus or metric). The reason is recorded in the row's ``details``.
 """
 from __future__ import annotations
@@ -30,10 +26,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
-from esoi.terminal_text import amount
 from esoi.optimization.when_metrics_are_run.public_evidence import evidence_records
 from esoi.optimization.leaderboard import arm_kinds, case_identity, results_log
-from esoi.optimization.when_metrics_are_run import run_log
 from esoi.runtime.implementation_selection import variants
 from esoi.structure.intent_registry.config import Config
 
@@ -124,27 +118,6 @@ def cap_holder(cap: Cap, name: str, rows: List[Row]) -> Optional[Row]:
     if arm_kinds.is_ablation(best, cap.config.evaluation) or cap.stale(cap.config, cap.component, best) or can_exceed(cap.config, cap.component, cap.own, best):
         return None
     return best
-
-
-def unsolved_cases(config: Config, component: str, impl: str) -> List[str]:
-    """The ids of the arm's failed cases that have not passed since, in the order they were run (``run_log.unsolved_failures``)."""
-    return run_log.unsolved_failures(Path(config.root) / config.runs_log, component, impl,
-                                     case_identity.cases_digest(component, config.evaluation))
-
-
-def unsolved_reason(config: Config, component: str, impl: str) -> str:
-    """Why a run of every case is premature: cases of the arm's latest runs failed and were not rerun to a pass (an empty
-    string when none). The iterative use of a metric fixes a failing case at once and reruns only the failing cases
-    (``esoi run --failed``) until they pass; the whole set waits for that. A failure inside a finished, recorded whole run is a
-    measurement, not work in progress, and is not counted (``run_log.unsolved_failures``)."""
-    failing = run_log.unsolved_failures(Path(config.root) / config.runs_log, component, impl,
-                                        case_identity.cases_digest(component, config.evaluation))
-    if not failing:
-        return ""
-    shown = ", ".join(failing[:8]) + (f" and {len(failing) - 8} more" if len(failing) > 8 else "")
-    return (f"{amount(len(failing), 'case')} failed in the latest run and have not passed since ({shown}); run `esoi run {component} "
-            f"--impl {impl} --failed` until they pass, or pass --force \"reason\" to run the whole set anyway "
-            "(the reason is recorded in the row's details)")
 
 
 def declared_benchmark(config: Config, component: str) -> str:

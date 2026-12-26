@@ -6,12 +6,12 @@ from esoi.runtime.implementation_selection.declare import implementation, soluti
 from esoi.structure.intent_registry.registry import load_project
 from esoi.structure.intent_registry.tables import read_lines
 from esoi.optimization.when_metrics_are_run import run_guards, run_log, tier_plan
-from esoi.optimization.when_metrics_are_run.run_guards import ceiling_reason, check_differs, force_reason, public_reason, unsolved_cases, unsolved_reason
+from esoi.optimization.when_metrics_are_run.run_guards import ceiling_reason, check_differs, force_reason, public_reason
 from esoi.optimization.when_metrics_are_run.run_log import failed_cases
 
 
 # What the harness and the consumer checks need to refuse a paid run: the budget error and the questions of whether an arm is paid and where it lives.
-__all__ = ["BudgetExceeded", "SIMULATED_MODEL", "WhenMetricsAreRun", "ceiling_reason", "check_differs", "declared_live", "declares_simulated", "failed_cases", "force_reason", "impl_path", "paid_reason", "price_for", "public_reason", "run_guards", "run_log", "tier_plan", "unsolved_cases", "unsolved_reason"]
+__all__ = ["BudgetExceeded", "SIMULATED_MODEL", "WhenMetricsAreRun", "ceiling_reason", "check_differs", "declared_live", "declares_simulated", "failed_cases", "force_reason", "impl_path", "paid_reason", "price_for", "public_reason", "run_guards", "run_log", "tier_plan"]
 
 
 @solution("when-metrics-are-run", kind="event", entry="describe", example=".")

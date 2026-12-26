@@ -159,6 +159,14 @@ def mean_of(rows: List[Row], key: str) -> str:
 
 
 REUSED = re.compile(r"\breused (\d+) case(?:s|\(s\))? already run for this implementation version")   # what a run notes in its details (``run_component.run_notes``)
+TRIED_AGAIN = "failed and then passed on this version"      # what an earlier version noted
+
+
+def tried_again(row: Row) -> bool:
+    """Whether a result took passes from earlier runs and tried only the failures again. One that reused nothing was a whole run."""
+    return TRIED_AGAIN in (row.get("details") or "") and REUSED.search(row["details"]) is not None
+
+
 REPLAYED = re.compile(r"\breplayed \d+ model call(?:s|\(s\))? from the cassette")
 
 
@@ -180,16 +188,19 @@ def without_replays(rows: List[Row]) -> List[Row]:
     return [r for r in rows if any(r is k for k in kept)]
 
 
-def with_case_runs(config, component: str, row: Row, cases: Optional[FrozenSet[str]] = None) -> Row:
+def with_case_runs(config, component: str, row: Row, cases: Optional[FrozenSet[str]] = None, older: bool = False) -> Row:
     """A pool of repeated runs with every outcome of each case (``case_runs``, see ``rival_decisions.case_runs``), read from the log of runs, so the runs of a case are
     aggregated within it. The row is returned as it is when it is one run, or when the log does not hold exactly the runs pooled: the case then
-    has the outcome of the newest run. A reused outcome counts only where the case has no other. ``cases`` limits it to a part of the cases."""
-    if int(float(row.get("runs") or 0)) < 2:
+    has the outcome of the newest run. A reused outcome counts only where the case has no other. ``cases`` limits it to a part of the cases. An ``older`` result, which
+    a run judged by another scorer followed, is read from the log too, or has no outcomes: the ones that are kept are the newer run's."""
+    if int(float(row.get("runs") or 0)) < 2 and not older:
         return row
+    row = {**row, "case_runs": "{}", "case_scores": "{}"} if older else row
+    wanted = tuple(int(float(row.get(key) or row.get(single) or 1)) for key, single in (("runs", ""), ("cases_total", "cases"))) + (int(float(row.get("passed_total") or row.get("passed") or 0)),)
     runs = {at: [e for e in found if cases is None or e["case_id"] in cases] for at, found in recorded_runs(config, component, row).items()}
     fresh = [found for found in runs.values() if any(e.get("status") != "reused" for e in found)]
     listed = [e for found in fresh for e in found]
-    if len(fresh) != int(float(row["runs"])) or len(listed) != int(float(row["cases_total"])) or sum(e["ok"] == "1" for e in listed) != int(float(row["passed_total"])):
+    if (len(fresh), len(listed), sum(e["ok"] == "1" for e in listed)) != wanted:
         return row
     outcomes: Dict[str, str] = {}
     for e in (e for e in listed if e.get("status") != "reused"):
@@ -253,6 +264,12 @@ def scored_by_case(config, component: str, row: Row) -> Row:
     ``not_known``: why it can't be, so that the two are never compared."""
     from esoi.optimization.measurement_harness import balance
     table = config.balance.get(component)
+    slice_of, whole = results_log.slice_id(row), results_log.as_whole(row)
+    run = row
+    if slice_of:      # what is noted of a run stands in the row of its whole
+        run = next((r for r in reversed(results_log.all_results(config.results_path).get(component, {}).get(row["impl"], [])) if all((r.get(k) or "") == (whole.get(k) or "") for k in ("date", "git_sha", "cases_sha", "sample"))), row)
+    if tried_again(run):
+        return {**row, "not_known": "cases that had failed were tried again until they passed, and an earlier version counted that. The first answers count"}
     if row.get("score_basis") == balance.TOTAL_ONLY:
         return {**row, "not_known": f"the score isn't known: [balance.{component}] counts what each case cost and took, and only the total was kept"}
     if row.get("score_basis") or table is None or not str(row.get("balanced") or "").strip() or str(row.get("details") or "").startswith("DISQUALIFIED"):
@@ -263,7 +280,6 @@ def scored_by_case(config, component: str, row: Row) -> Row:
         return {**row, "not_known": f"the score isn't known: [balance.{component}] can't be used ({exc})"}
     if not (weights["cost"] or weights["time"]):      # both definitions are the same then
         return row
-    slice_of, whole = results_log.slice_id(row), results_log.as_whole(row)
     kept = held_out_parts.run_rows(once_per_snapshot(("per-case log", str(config.root / config.per_case)), lambda: results_log.per_case_rows(config)), whole)
     if slice_of:
         kept = [r for r in kept if slice_of in ids(r.get("circumstances", ""))]
@@ -318,6 +334,9 @@ def pooled_history(history: Dict[str, List[Row]], stale: Callable[[Row], str], c
         merged = {members[-1]: pooled_row([rows[i] for i in members]) for members in groups.values() if len(members) > 1}
         if config is not None:
             merged = {i: with_case_runs(config, row.get("component", ""), row) for i, row in merged.items()}
+            latest = {case_identity.cases_key(row): row for row in rows}
+            merged.update({i: with_case_runs(config, row.get("component", ""), merged.get(i, row), older=True) for i, row in enumerate(rows)
+                           if not results_log.is_partial(row) and case_identity.scorers_differ(row, latest[case_identity.cases_key(row)])})
         dropped = {i for members in groups.values() if len(members) > 1 for i in members[:-1]}
         out[impl] = [merged.get(i, row) for i, row in enumerate(rows) if i not in dropped]
     return out
@@ -329,7 +348,9 @@ def pooled_row(rows: List[Row]) -> Row:
     the per-run figures (model calls, tokens, cost, seconds) averaged, so a pooled arm is ranked in the same units as an arm run once
     and ``cases`` still identifies the case set. One row is returned as it is: a single run is a pool of one. A replayed run adds nothing
     (``without_replays``), and a pool steadies a rate without adding cases: every test counts each case once (``rival_decisions.pass_counts``)."""
-    rows = without_replays(rows)
+    if tried_again(rows[-1]):      # what is kept of each case is that run's
+        return rows[-1]
+    rows = without_replays([r for r in rows if not tried_again(r)])
     if str(rows[-1].get("balanced") or "").strip():      # runs without a score, or whose score isn't known, are not pooled with it
         rows = [r for r in rows if str(r.get("balanced") or "").strip() and not r.get("not_known")] or rows
     if len(rows) < 2:

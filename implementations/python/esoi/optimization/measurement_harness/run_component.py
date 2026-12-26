@@ -9,7 +9,7 @@ the repository. ``esoi run <component> --impl <name>`` drives it:
   * ``CallMeter`` counts every model call a run makes, so cost is checked against the harness, not guessed;
     ``--max-calls`` aborts a run that exceeds its budget (``BudgetExceeded``).
   * the plain command works the tier in hand one case at a time, in the order the recorded results of each case give, says why each is next and
-    stops at the first failure (``case_choice``, ``when_metrics_are_run.tier_plan``). ``--record`` reuses what is settled on this version.
+    stops at the first failure (``case_choice``, ``when_metrics_are_run.tier_plan``). ``--record`` counts the first answer of each case on this version.
   * ``--only`` runs named cases (a pattern such as ``OVR-*`` names a set that is worked like a tier), ``--sample N`` runs N cases spread over the strata (the same cases every time;
     a smaller N is a prefix of a larger one, so a cheap first run is part of the bigger run).
   * cases of a tier are refused while an earlier stage of the metric has not passed for the implementation (``tier_order``).
@@ -40,14 +40,14 @@ from typing import Any, Callable, Dict, List, NamedTuple, Optional, Tuple
 from esoi.terminal_text import amount, figure, sentence
 from esoi.structure.intent_registry import registry
 from esoi.structure.intent_registry.interface import circumstances
-from esoi.optimization.leaderboard import gate_cases
+from esoi.optimization.leaderboard import gate_cases, results_log
 from esoi.optimization.leaderboard.case_identity import cases_digest
 from esoi.optimization.measurement_harness import balance, kept_answers
 from esoi.optimization.measurement_harness.resource_metering.interface import cassette as cassettes
-from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import builds_on
+from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import builds_on, stale_reason
 from esoi.optimization.measurement_harness.arm_loading import load_impl, spelled
 from esoi.optimization.measurement_harness.resource_metering.interface import CallMeter
-from esoi.optimization.measurement_harness.case_choice import SPEND_STOP, Choice, Request, choose
+from esoi.optimization.measurement_harness.case_choice import SPEND_STOP, Choice, Request, choose, what_it_costs
 from esoi.optimization.measurement_harness.case_loading import load_cases
 from esoi.optimization.measurement_harness.check_guards import check_guards, written_reasons
 from esoi.optimization.measurement_harness.tier_order import tier_order_notes
@@ -319,10 +319,22 @@ def stop_rule(config: Config, component: str, impl: str, args: argparse.Namespac
     return stops, why
 
 
-def solved_on_this_version(choice: Choice, rows: List[Dict[str, Any]]) -> List[str]:
-    """The note that says which passing cases had also failed on this version, so a recorded number does not hide an unsteady case."""
-    unsteady = [str(r["id"]) for r in rows if r["ok"] and any(not o.ok and choice.version.is_current(o.version) for o in choice.plan.history.get(str(r["id"]), []))]
-    return [f"failed and then passed on this version: {', '.join(unsteady)}"] if unsteady else []
+def passed_later(choice: Choice, rows: List[Dict[str, Any]]) -> str:
+    """What to say of cases that count as failed and have passed since on this version."""
+    later = [str(r["id"]) for r in rows if not r["ok"] and any(o.ok and choice.version.is_current(o.version) for o in choice.plan.history.get(str(r["id"]), []))]
+    return f"Counted as failed, although a later try on this version passed: {tier_plan.named(later)}. Only the first answer of each case counts, or a way that varies would look better than it is" if later else ""
+
+
+def nothing_new(run: Run, summary: Dict[str, Any], reused: Dict[str, Any]) -> str:
+    """What to say in place of recording a result that is there already: every case has its answer on this version, and the newest result holds them. Blank otherwise."""
+    config, component = run.config, run.component
+    row = results_log.latest_results(config.results_path, whole=not run.sample.startswith("only:")).get(component, {}).get(run.impl)
+    if run.builds or reused["cases"] < len(run.cases) or row is None or (row.get("sample") or "").strip() != run.sample or stale_reason(config, component, row, False):
+        return ""
+    if any(abs(float(row.get(key) or 0) - float(summary.get(key) or 0)) > 1e-6 for key in ("cases", "passed", "balanced")) or bool(row.get("balanced")) != ("balanced" in summary):
+        return ""
+    again = f'--fresh --force "REASON"`: {what_it_costs(Target(config, component, run.impl, ""), len(run.cases))}' if run.choice.spends else "--fresh`"
+    return f"Nothing new to record: each case has its answer on this version, and the result is there already ({row['passed']}/{row['cases']}, {row['date']}). Another independent run: the same command with `{again}"
 
 
 def measure_run(run: Run, tools: Tools) -> tuple:
@@ -378,7 +390,7 @@ def run_component(component: str, scorer: Callable, argv: List[str], config: Con
     log = run_log.RunLog(runs_path, dict(component=component, impl=impl, cases_sha=cases_sha, git_sha=version.current.split(";")[0].split("#")[0],
                                          sample=choice.sample, recorded="yes" if args.record else "no"), choice.run_id, version.current,
                          {str(c["id"]): tier_plan.case_digest(c) for c in choice.cases}, choice.scorers.now)
-    log.begin("; ".join(choice.notes))
+    log.begin("; ".join([run_log.FRESH] * args.fresh + choice.notes))
     stops, stop_why = stop_rule(config, component, impl, args, choice, guards, score)
     run = Run(config, component, impl, args, say, choice.sample, builds, circs, choice.cases, stops, stop_why, choice)
     tools = Tools(scorer, fn, score, meter, guard, log, reuse, choice.plan.heard if choice.queued else (lambda row: None), choice.inputs, again,
@@ -391,8 +403,11 @@ def run_component(component: str, scorer: Callable, argv: List[str], config: Con
     say_totals(run, summary, totals, parts, rows)
     add_component_headline(summary, score, rows, component, say)
     notes += tell_raised(run, summary, rows, stopped)
-    if args.record:
-        notes += solved_on_this_version(choice, rows)
+    if args.record and (said := nothing_new(run, summary, reused)):
+        say(said)
+        return summary, rows
+    if args.record and not args.fresh and (said := passed_later(choice, rows)):
+        say(said)
     finish_run(run, summary, rows, notes + run_notes(meter, reused, parts, builds), stopped)
     if args.record:
         record_run(run, summary, rows, parts)
@@ -405,26 +420,26 @@ def run_component(component: str, scorer: Callable, argv: List[str], config: Con
 
 
 def scored_before(target: Target, args: argparse.Namespace, choice: Choice, score: Any) -> Dict[str, Dict[str, Any]]:
-    """The newest outcome of each case that this version of the implementation has and that would hold had the scorer not changed since."""
+    """The outcome of each case that this version of the implementation has and that would hold had the scorer not changed since."""
     if args.fresh or getattr(score, "NO_REUSE", False) or (args.only and "*" not in args.only and not choice.queued) or not choice.version.committed:
         return {}
     digests = {str(c["id"]): tier_plan.case_digest(c) for c in choice.cases}
     version = choice.version
     return run_log.reusable(target.config.root / target.config.runs_log, target.component, target.impl, target.cases_sha, version.current.split(";")[0].split("#")[0], version.is_current, digests,
-                            lambda kept: not choice.scorers.same(kept) and choice.inputs.still_holds(kept))
+                            lambda kept: not choice.scorers.same(kept) and choice.inputs.still_holds(kept), args.record)
 
 
 def rows_to_reuse(config: Config, component: str, impl: str, cases_sha: str, args: argparse.Namespace, choice: Choice, score: Any) -> Dict[str, Dict[str, Any]]:
     """The rows this version already has for the cases, so they are not run again: none for ``--fresh``, for named cases (asked for by name to be
-    run), in the plain command (it takes only cases that are due) or for a scorer that reads stored results (``NO_REUSE``). A case that
-    still needs a pass is always run again: what made it fail may have been mended where no version shows it, such as in a file the implementation reads."""
+    run), in the plain command (it takes only cases that are due) or for a scorer that reads stored results (``NO_REUSE``). A recorded
+    run takes the first answer of each case, passed or failed. In any other a case that still needs a pass is run again: what made it fail may have been mended where no version shows it."""
     survey = args.keep_going is not None and choice.spends
     if args.fresh or choice.queued or getattr(score, "NO_REUSE", False) or (args.only and "*" not in args.only and not survey):
         return {}
     version = choice.version
     digests = {str(c["id"]): tier_plan.case_digest(c) for c in choice.cases}
     found = run_log.reusable(config.root / config.runs_log, component, impl, cases_sha, version.current.split(";")[0].split("#")[0], version.is_current, digests,
-                             lambda kept: choice.inputs.still_holds(kept) and choice.scorers.same(kept))
-    settled = set(choice.plan.settled())
+                             lambda kept: choice.inputs.still_holds(kept) and choice.scorers.same(kept), args.record)
+    settled = set(found if args.record else choice.plan.settled())
     timed = balance.rounding_matters(config.balance.get(component))      # an earlier esoi wrote a short time down as 0.0
     return {cid: row for cid, row in found.items() if cid in settled and not (timed and not float(row.get("seconds") or 0))}

@@ -10,6 +10,7 @@ from pathlib import Path
 
 import pytest
 
+from esoi.optimization.when_metrics_are_run import run_log
 from esoi import config as config_module, harness, scaffold
 from esoi.__main__ import main
 from esoi.optimization.leaderboard import results_log, rival_decisions, stage_standings
@@ -162,13 +163,12 @@ def test_a_reused_case_keeps_the_time_it_took_and_a_time_written_down_as_nothing
         return results_log.latest_by_impl(results_log.all_results(config.results_path))["greet_a_person"][name]
 
     commit()
-    for name in ("near", "far", "near"):
-        assert main(["run", "greet_a_person", "--impl", name, "--record", "--keep-going"]) == 0
-        if name == "near" and "reused 20 cases" not in newest(name)["details"]:
-            first = newest(name)
+    for name in ("near", "far"):
+        assert main(["run", "greet_a_person", "--impl", name, "--keep-going"]) == main(["run", "greet_a_person", "--impl", name, "--record", "--keep-going"]) == 0
         commit()
     again = newest("near")
-    assert "reused 20 cases" in again["details"] and (again["seconds"], again["balanced"]) == (first["seconds"], first["balanced"]) and 0.08 < float(first["seconds"]) < 5
+    took = sum([float(e["seconds"] or 0) for e in run_log.read(config.root / config.runs_log) if (e["impl"], e["kind"], e["status"]) == ("near", "case", "")][-20:])
+    assert "reused 20 cases" in again["details"] and float(again["seconds"]) == pytest.approx(took) and 0.08 < took < 5
     assert compared(config).outcome == "incumbent" and compared(config).disagree == 20      # far is as good, and quicker in every case
     log = config.root / config.runs_log
     older = re.sub(rf",{again['seconds']},{again['balanced']},", ",0.0,1.0,", config.results_path.read_text().replace(f",each case,{again['slowest_case']}", ",,"))

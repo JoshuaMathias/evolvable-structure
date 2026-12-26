@@ -34,7 +34,7 @@ def scored_apart(own: Optional[Row], rival: Row) -> str:
     """Why a rival's latest result is not read beside the selected arm's latest one although the cases are the same: different scorers gave the two numbers. '' when none is known to."""
     if own is None or cases_key(own) != cases_key(rival) or not scorers_differ(own, rival):
         return ""
-    return f"the latest result of {rival['impl']} was given by {SCORED_APART} than the latest one of {own['impl']}, so the two numbers are not compared"
+    return f"the latest result of {rival['impl']} was given by {SCORED_APART} than the latest one of {own['impl']}"
 
 
 def why_unmatched(selected: str, mine: List[Row], theirs: List[Row], recorded: List[Row]) -> str:
@@ -42,7 +42,7 @@ def why_unmatched(selected: str, mine: List[Row], theirs: List[Row], recorded: L
     if not theirs:
         return f"scored on {recorded[-1].get('sample')} only; not comparable: named cases only (no run of the whole set)"
     if why := scored_apart(mine[-1], theirs[-1]):
-        return why
+        return f"{why}, so the two numbers are not compared"
     return f"scored on {describe_cases(theirs[-1])}, {selected} on {describe_cases(mine[-1])}: no run of the two on the same cases and sample"
 
 
