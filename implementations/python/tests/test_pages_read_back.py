@@ -21,11 +21,10 @@ def project(tmp_path, monkeypatch, capsys):
 
 @pytest.mark.parametrize("name", ["new-companies-stay", "new-hires", "newsletter", "new"])
 def test_an_id_that_begins_with_new_is_no_new_entry(project, name):
-    if name != "new":
-        project("intent", "add", name, "--vision", "They stay", "--apply")
-        project("new", "solution", f"{name}-first-week", "Help in the first week", "--apply")
-        assert "Structure check: ok" in project("check") and "Structure check: ok" in project("check", "--write-docs")
-        project("specs", "apply")
+    project("intent", "add", name, "--vision", "They stay", "--apply")
+    project("new", "solution", f"{name}-first-week", "Help in the first week", "--apply")
+    assert "Structure check: ok" in project("check") and "Structure check: ok" in project("check", "--write-docs")
+    project("specs", "apply")
     assert bool(NEW.match(name)) == (name == "new")
 
 
@@ -50,3 +49,19 @@ def test_the_doubt_about_a_source_stays_with_the_claim_on_the_page(project, tmp_
 def test_a_work_with_a_name_and_a_year_can_be_looked_up_and_hearsay_with_a_year_cannot():
     assert not unchecked_evidence("evidence", "Rogers, Diffusion of Innovations, 1962")
     assert unchecked_evidence("evidence", "Mrs Miller told me in 2026") and unchecked_evidence("evidence", "a friend")
+
+
+def test_a_solution_and_a_way_called_new_are_read_back_and_a_new_heading_still_starts_one(project, tmp_path):
+    project("intent", "add", "Baking", "--vision", "Everybody eats", "--apply")
+    project("new", "solution", "new", "Bake what is new", "--apply")
+    project("new", "implementation", "new", "New", "--apply")
+    page = tmp_path / "esoi" / "SPECS.md"
+    page.write_text(page.read_text(encoding="utf-8").replace("Bake what is new", "Bake what is newer"), encoding="utf-8")
+    project("specs", "apply")
+    table = tmp_path / "esoi" / "solutions.csv"
+    assert "Bake what is newer" in table.read_text(encoding="utf-8") and "Structure check: ok" in project("check")
+    text = page.read_text(encoding="utf-8")
+    at = text.index("## Solutions")
+    page.write_text(text[:at] + "## Solutions\n\n### New: Deliver it\n\n- **Purpose:** Bring it to them\n" + text[at + len("## Solutions"):], encoding="utf-8")
+    project("specs", "apply")
+    assert "Bring it to them" in table.read_text(encoding="utf-8")

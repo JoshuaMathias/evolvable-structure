@@ -40,7 +40,8 @@ class ParsedSpec:
 
     @property
     def is_new(self) -> bool:
-        return bool(NEW.match(self.heading))
+        """Whether a person started it on the page. A specification whose id is `new` has the hashes that ESOI wrote beneath its heading."""
+        return self.base is None and bool(NEW.match(self.heading))
 
 
 def base_of(text: str) -> Optional[Dict[str, str]]:
