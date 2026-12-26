@@ -628,7 +628,7 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
 - **Used by:** [Rate a measure's specification](provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating/README.md), [Optimize intent](../README.md)
 - **Entry call:** `esoi.run("weighing-metric-parts", ...)`
 - **Selected implementation:** **[Priorities to Weights](measurement_harness/weighing/SPECS.md#weighing-metric-partspriorities-to-weights):** Turns the priorities of the solution into weights in proportion to their strength, the positive weights summing to 1 and a cost taking a negative weight, and writes each weight's reason, which is its priority's own, once in the weights record. It takes the level meanings and the pass bar from what the evidence standard supports (the finest difference between results and the certainty a result needs to pass) and normalizes each output by the bounds that output names. Nothing is asked of the owner.
-- **Latest result:** Stated Pairwise Priorities (`stated-priorities`), 100% (9 of 9 cases), 2026-12-23
+- **Latest result:** Stated Pairwise Priorities (`stated-priorities`), 100% (9 of 9 cases), 2026-12-26
 - **Metric:** **[Measure implementations on real cases](measurement_harness/weighing/SPECS.md#metric-for-weigh-metric-parts):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness.Passed share, 1)]
   - **Measured by:**
