@@ -339,9 +339,9 @@ def takes_now(config: Any, loaded: Any, solution_id: str, found: Optional["Compa
 
 
 def result_blank(config: Any, loaded: Any, solution_id: str, takes: Optional[str] = None) -> str:
-    """What stands for the result in a command to copy: ``pass`` only where results are said that way. Where a metric may count something, a word that has to be replaced, so that nobody saves a pass and loses the number."""
+    """What stands for the result in a command to copy: ``pass`` only where results are said that way. Where nothing says yet what a result is, a word that has to be replaced, so that nobody saves a pass and loses the number."""
     takes = takes_now(config, loaded, solution_id) if takes is None else takes
-    return NUMBER.upper() if takes == NUMBER else "RESULT" if not takes and words_of((metrics_of(loaded, solution_id) or [{}])[0]) else "pass"
+    return NUMBER.upper() if takes == NUMBER else "pass" if takes else "RESULT"
 
 
 def settled(words: str, found: List[Try], floor: bool = False) -> List[Try]:
@@ -512,7 +512,9 @@ def in_words(found: List[Try], unit: str = "", direction: str = "") -> str:
     if (amounts := [t for t in found if t.result.kind == NUMBER]) and (shares := [t for t in found if t.result.kind == SHARE]):      # 52 and 50%: an average of the two would be of nothing
         return f"not averaged, because {', '.join(t.said for t in shares)} {'are shares' if len(shares) > 1 else 'is a share'} and {', '.join(t.said for t in amounts)} {'are amounts' if len(amounts) > 1 else 'is an amount'} ({count})"
     mean = figure(average(values), unit) if any(t.result.kind == NUMBER for t in found) else percent(average(values))
-    return f"{mean}" + (" on average" if len(found) > 1 else "") + f" ({count}: {said})" + asked_before_a_number.pooled(found)
+    in_time = sorted(found, key=lambda t: t.date)
+    ends = f"; the first was {in_time[0].said} on {in_time[0].date}, the latest {in_time[-1].said} on {in_time[-1].date}" if len(found) > 1 else ""      # an average hides practice and a change, so both ends stand beside it
+    return f"{mean}" + (" on average" if len(found) > 1 else "") + f" ({count}: {said})" + ends + asked_before_a_number.pooled(found)
 
 
 def person_reasons(standings: List[Standing], crossed: Dict[str, List[Try]], short: Dict[str, List[str]], verdict: Verdict) -> List[str]:

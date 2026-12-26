@@ -201,7 +201,7 @@ def run_override(config, args: argparse.Namespace) -> int:
     if args.implementation or not args.ruled_out:
         if args.ruled_out and (error := lifecycle.rule_out(config, args.solution, args.ruled_out, "", args.by, False, (args.implementation or [""])[0])[1]):   # nothing is written when half of it can't be
             return print_lines([], error)
-        code = print_lines(*ways_side_by_side.choose(config, args.solution, args.implementation, args.why, args.by, args.apply, args.agreed_by, args.look, bool(args.ruled_out)))
+        code = print_lines(*ways_side_by_side.choose(config, args.solution, args.implementation, args.why, args.by, args.apply, args.agreed_by, args.look, [one.partition(": ")[0].strip() for one in args.ruled_out]))
         if code or not args.ruled_out:
             return code
     return print_lines(*lifecycle.rule_out(config, args.solution, args.ruled_out, "" if args.implementation else args.why, args.by, args.apply, (args.implementation or [""])[0]))

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import List
 
+from esoi.optimization.leaderboard import ways_side_by_side
 from esoi.structure.intent_registry import one_liner
 from esoi.structure.intent_registry.intents import Intent
 from esoi.structure.intent_registry.registry import Registry
@@ -60,6 +61,12 @@ def block(view: View, intent: Intent, one: Application) -> List[str]:
     return out
 
 
+def together(view: View, registry: Registry, intent: Intent, found: List[Application]) -> List[str]:
+    """Ways of one solution that are done side by side and say nothing more than which they are, on one line: the solution isn't used twice."""
+    ways = [one_line(next((i.get("name") or "" for i in registry.implementations if i.get("implementation_id") == a.row.get("implementation_id")), "") or ways_side_by_side.way_of(a.row)) for a in found]
+    return [f"- **{named(view, intent, found[0])}**: {'; '.join(ways)}"]
+
+
 def lines(view: View, registry: Registry, intent: Intent) -> List[str]:
     """The section, empty when the intent applies no solution or none can be read."""
     if view.config is None or not any(r.get("intent_id") == intent.intent_id for r in registry.applied):
@@ -67,5 +74,13 @@ def lines(view: View, registry: Registry, intent: Intent) -> List[str]:
     from esoi.structure.library_adoption.apply_in_project import Project
     found = [a for a in Project(view.config, registry).applications(intent.intent_id) if a.applied.read_through]
     found.sort(key=lambda a: str(a.row.get("state") or ""))      # what they do first, then the other options, then what was ruled out
+
+    def beside(one: Application) -> List[Application]:
+        plain = [a for a in found if a.row["origin"] == one.row["origin"] and ways_side_by_side.way_of(a.row) and not (a.answer or a.values or a.open)]
+        return plain if one in plain else []
+
+    def shown(one: Application) -> List[str]:
+        same = beside(one)
+        return block(view, intent, one) if len(same) < 2 else together(view, registry, intent, same) if one is same[0] else []
     file = link(intent.folder, intent.folder / "applied_solutions.csv")
-    return ["## What it applies", "", f"Solutions, each with this intent's own answer ([the file]({file})).", "", *(line for one in found for line in block(view, intent, one)), ""] if found else []
+    return ["## What it applies", "", f"Solutions, each with this intent's own answer ([the file]({file})).", "", *(line for one in found for line in shown(one)), ""] if found else []

@@ -615,7 +615,7 @@ class Taking:
                      for a in self.answers if a.certainty and not a.unknown and a.about != "solution" and there.get(a.about, by_words.get(taking.plain(a.about))) not in mine]
         self.changes: List[Answer] = []
         self.adds: List[Answer] = []
-        self.places = {**{w: i for w, i in by_words.items()}, **{i: i for i in by_words.values()}}
+        self.places = {**{w: i for w, i in by_words.items()}, **{i: i for i in (*mine, *by_words.values())}}      # two lines can have the same words, and each its id
         for a in self.answers:
             if a.about == "solution" or (self.new and a.about == "intent"):
                 continue
@@ -642,7 +642,7 @@ class Taking:
                 if not line and taking.plain(a.belongs) in coming:      # what is wrong with that line is said already
                     continue
                 if not line:
-                    problems.append(f'"{a.text}": say in "for" which line it goes with: {", ".join(dict.fromkeys(by_words.values())) or "there is none yet"}')
+                    problems.append(f'"{a.text}": say in "for" which line it goes with: {", ".join(dict.fromkeys((*mine, *by_words.values()))) or "there is none yet"}')
                 if a.about == "outcome" and line in mine:
                     a = replace(a, field=self.way_used(a, mine[line], problems))
                 if a.about == "dropped" and line:

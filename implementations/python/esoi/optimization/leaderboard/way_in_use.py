@@ -106,7 +106,7 @@ def first_act(config: Any, loaded: Any, solutions: Optional[Sequence[str]] = Non
     if harms := noted_standing.harms_in_use(config, loaded):
         one = harms[0]
         return {"kind": "harm-in-use", "solution": one.solution_id, "question": one.text, "command": one.keep, "holder": {"type": "person", "name": one.owners}, "text": "\n".join(h.text for h in harms),
-                "choices": [{"id": "keep", "label": "Keep it, saying why", "command": one.keep}, {"id": "another", "label": "Stop it and use another way", "command": one.stop},
+                "choices": [{"id": "keep", "label": "Keep it, saying why", "command": one.keep}, {"id": "another", "label": "Stop it and go on with the rest" if one.using else "Stop it and use another way", "command": one.stop},
                             {"id": "changed", "label": "If nobody was harmed, add it again without what crossed the line", "command": one.changed}]}
     return next((one.act() for one in open_decisions(config, loaded, solutions)), None)
 

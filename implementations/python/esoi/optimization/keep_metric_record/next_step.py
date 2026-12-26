@@ -361,6 +361,8 @@ def act_step(act: Dict[str, Any], subject: str, begun: bool) -> Step:
         return Step(act["question"] + ("" if chosen else " " + ", ".join(f"{c['id']} ({c['name']})" for c in act["choices"])),
                     chosen["command"] if chosen else act["choices"][0]["command"].replace(act["choices"][0]["solution_id"], "SOLUTION_ID"), "")
     choices = [c for c in act.get("choices", []) if isinstance(c, dict) and c.get("command")]
+    if kind == "harm-in-use":      # each of the answers it asks for, with its command
+        return Step(act["question"], act["command"], choices=tuple(choices))
     says = act.get("question") or sentence(first_sentence(act.get("text", "")))
     command = act.get("command") or (choices[0]["command"] if choices else "") or (act.get("next_step") or {}).get("command", "")
     return Step(says, command.replace("YOUR TEXT", ANSWER) or f"esoi next {subject} --all", "other choices, listed with `--all`" if len(choices) > 1 else "")

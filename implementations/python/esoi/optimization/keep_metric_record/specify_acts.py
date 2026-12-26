@@ -183,6 +183,34 @@ def said_and_unread(config, loaded, sid: str) -> Optional[Dict[str, Any]]:
     return left_open.act(one, ways, noted_standing.words_of((noted_standing.metrics_of(loaded, sid) or [{}])[0]), takes=noted_standing.takes_now(config, loaded, sid)) if one else None
 
 
+#: What only writes more down. A day that somebody set speaks in its place, before it has come and once it has.
+PLANNING = ("specify-first-type", "specify-next-type", "specify-field", "specify-solution-field", "add-problem", "form-metric", "gather-options")
+
+
+def undecided_until_act(config, loaded, rows: Sequence[Dict[str, str]]) -> Optional[Dict[str, Any]]:
+    """The nearest day to come that somebody set for a solution without choosing a way yet, with the ways there are."""
+    from esoi.optimization.leaderboard import noted_by_hand, way_in_use
+    found = [(day, r["solution_id"], r) for r in rows if (day := noted_by_hand.day_to_look(config, r.get("solution_id", ""))) and day > datetime.date.today()]
+    if not found:
+        return None
+    day, sid, row = min(found, key=lambda one: one[:2])
+    title = way_in_use.way_in_use(config, loaded, sid).title
+    ways = "; ".join(one.rstrip(".") for one in title.values())
+    question = f"Nothing until {day}, the day to look at this again: {(row.get('name') or sid).strip().rstrip('.')}. " + (f"No way is chosen yet of: {ways}. " if ways else "") + "On that day `esoi next` begins with it; nothing reaches you by itself, so set an alarm on your phone." + (
+        " To choose a way before:" if ways else " To write down a way to do it before:")
+    command = way_in_use.choose_command(sid, "NAME") if ways else f'esoi new implementation {sid} "YOUR ANSWER" --apply'
+    return {"kind": "add-alternative", "solution": sid, "question": question, "command": command, "after": "", "until": day.isoformat(), "look_on": day.isoformat(), "holder": {"type": "", "name": ""}, "text": f"{question} `{command}`"}
+
+
+def day_before_planning(config, loaded, result: Dict[str, Any], rows: Sequence[Dict[str, str]]) -> bool:
+    """Put a day to come in the place of a question that only writes more down. True where such a question is left, so that it waits for a day that has come."""
+    if (result.get("act") or {}).get("kind") not in PLANNING:
+        return False
+    if waits := undecided_until_act(config, loaded, rows):
+        result["act"] = waits
+    return not waits
+
+
 def nothing_until_act(config, loaded, rows: Sequence[Dict[str, str]]) -> Optional[Dict[str, Any]]:
     """Once somebody has decided and set a day that is still to come: to go and do it until then. The nearest day of ``rows`` speaks; everything else that is open waits for ``--all``."""
     from esoi.optimization.leaderboard import left_open, noted_by_hand, noted_standing, ways_side_by_side

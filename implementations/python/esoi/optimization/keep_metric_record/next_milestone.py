@@ -1384,11 +1384,13 @@ def run_cli(config, argument: str = "", as_json: bool = False, all_solutions: bo
         from esoi.understanding.solution_consideration import look_again
         asked = json.dumps(result.get("act") or {}, ensure_ascii=False)
         row = subject if kind == "solution" else subject[0] if kind == "milestone" else {}
+        planning = brief and not config.has_code and specify_acts.day_before_planning(config, loaded, result, [row] if row else [r for r in loaded.every_solution() if kind == "intent" and r.get("intent_id") == subject.intent_id])
         due = [one for one in look_again.within(look_again.passed(config, loaded, with_experiments=False), [subject.intent_id] if argument and kind == "intent" else None, row.get("solution_id", "")) if not (one.day in asked and " has come" in asked)]
         if due:
             result["look_again"] = [{"id": one.ident, "day": one.day, "text": one.text, "commands": list(one.answer)} for one in due]
             if not as_json and show is None:      # at a terminal the screen shows them (``answer_in_place``)
-                say("\n".join(look_again.lines(due)) + "\n")
+                say("\n".join(look_again.lines(due)) + "\n" + (f"\nEverything else: `esoi next{' ' + argument if argument else ''} --all`." if planning else ""))
+            result.update({"only_the_day": True} if planning else {})
     if comes_first:
         result["comes_first"] = comes_first
     if said_before:
@@ -1400,9 +1402,8 @@ def run_cli(config, argument: str = "", as_json: bool = False, all_solutions: bo
     elif (brief or not (config.has_code or rules)) and not result.get("error"):
         named = argument or (subject.intent_id if kind == "intent" else subject.get("solution_id", "") if kind == "solution" else "")
         if show:
-            show(result, named, True)
-            return 0
-        for line in next_step.lines(result, named, True, screen.name_here(config, named) if say is print else "") if brief else next_step.everything(result, named, True):
+            return show(result, named, True) or 0
+        for line in [] if result.get("only_the_day") else next_step.lines(result, named, True, screen.name_here(config, named) if say is print else "") if brief else next_step.everything(result, named, True):
             say(line)
     else:
         for line in render(loaded, result):
