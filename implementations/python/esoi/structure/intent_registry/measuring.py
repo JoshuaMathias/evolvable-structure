@@ -102,14 +102,16 @@ def text_of(owner: Row, key: str, adopted: Optional[Callable[[Row], Optional[Row
 def resolve(metrics: List[Row], solutions: Iterable[Row], adopted: Optional[Callable[[Row], Optional[Row]]] = None) -> List[str]:
     """Give each metric that names a measuring solution its ``name``, ``purpose`` and ``limitations`` from the first measuring solution that has them, in place, so
     every reader of ``metric.get("purpose")`` sees one source; a measuring solution adopted from a library has the library's words (``adopted`` returns the
-    library row of an adopting row). A metric with no measuring solution (or whose measuring solution leaves a field empty) keeps its own old text. Returns the
+    library row of an adopting row), which fill only what the metric leaves empty: they say how anything is measured, not what this metric ensures. A metric with no measuring solution (or whose measuring solution leaves a field empty) keeps its own old text. Returns the
     ids of the metrics that held the text themselves before this (``legacy_text``)."""
     by_id = {s.get("solution_id", ""): s for s in solutions}
     held = [m.get("metric_id", "") for m in metrics if holds_text(m)]
     for metric in metrics:
         owners = [by_id[i] for i in measuring_ids(metric) if i in by_id]
         for key in TEXT:
-            found = next((t for t in (text_of(o, key, adopted) for o in owners) if t), "")
+            found = next((t for t in (text_of(o, key, None) for o in owners) if t), "")
+            if not found and not (metric.get(key) or "").strip():      # a library's words for a general way of measuring never replace what this metric says it ensures
+                found = next((t for t in (text_of(o, key, adopted) for o in owners) if t), "")
             if found:
                 metric[key] = found
     return held

@@ -59,6 +59,12 @@ def test_a_metric_reads_its_text_from_the_measuring_solution_and_falls_back_to_i
     assert metrics[1]["purpose"] == "Old purpose" and legacy == ["m2"]
 
 
+def test_a_library_way_of_measuring_does_not_replace_what_the_metric_says_it_ensures():
+    metrics = [{"metric_id": "m", "measuring_solution_ids": "s1", "purpose": "Ensures that bread rises.", "limitations": ""}]
+    measuring.resolve(metrics, [{"solution_id": "s1", "adopts": "@lib/s1", "purpose": ""}], lambda row: {"purpose": "Let people rely on results.", "limitations": "Only what is run."})
+    assert metrics[0]["purpose"] == "Ensures that bread rises." and metrics[0]["limitations"] == "Only what is run."
+
+
 def test_a_measuring_solution_adopted_from_a_library_gives_the_library_words_unless_the_row_states_its_own():
     metrics = [{"metric_id": "m1", "measuring_solution_ids": "s1", "name": "", "purpose": ""},
                {"metric_id": "m2", "measuring_solution_ids": "s2", "name": "", "purpose": ""}]
