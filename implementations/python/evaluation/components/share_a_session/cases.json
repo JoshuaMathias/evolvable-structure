@@ -1828,5 +1828,131 @@
     "questions": 0
    }
   }
+ },
+ {
+  "id": "SES-020",
+  "kind": "typed",
+  "area": "answers",
+  "description": "what the owner typed behind an answer is read whole, also over several lines",
+  "args": {
+   "page": "# Questions and answers\n\n## 1. Question 1?\n<!-- esoi a-1 -->\n\nAbout:   water\nAnswer:  Drip lines,\nand mulch\nBy:\n",
+   "entries": [
+    {
+     "id": "a-1",
+     "question": "Question 1?",
+     "about": "water",
+     "choices": "",
+     "command": "",
+     "answer": "",
+     "by": ""
+    }
+   ]
+  },
+  "expect": {
+   "eq": {
+    "sections": [],
+    "found": [
+     "Drip lines,\nand mulch"
+    ],
+    "questions": 0
+   }
+  }
+ },
+ {
+  "id": "SES-021",
+  "kind": "typed",
+  "area": "answers",
+  "description": "words that stand under a question and not behind its answer are not taken for the answer",
+  "args": {
+   "page": "# Questions and answers\n\n## 1. Question 1?\n<!-- esoi a-1 -->\n\nAbout:   water\nAnswer:\nBy:\n\nDrip lines?\n",
+   "entries": [
+    {
+     "id": "a-1",
+     "question": "Question 1?",
+     "about": "water",
+     "choices": "",
+     "command": "",
+     "answer": "",
+     "by": ""
+    }
+   ]
+  },
+  "expect": {
+   "eq": {
+    "sections": [],
+    "found": [
+     ""
+    ],
+    "questions": 1
+   }
+  }
+ },
+ {
+  "id": "SES-022",
+  "kind": "typed",
+  "area": "answers",
+  "description": "a question whose comment was deleted is known by its words",
+  "args": {
+   "page": "# Questions and answers\n\n## 1. Question 1?\n\nAbout:   water\nAnswer:  Drip lines\nBy:\n",
+   "entries": [
+    {
+     "id": "a-1",
+     "question": "Question 1?",
+     "about": "water",
+     "choices": "",
+     "command": "",
+     "answer": "",
+     "by": ""
+    }
+   ]
+  },
+  "expect": {
+   "eq": {
+    "sections": [],
+    "found": [
+     "Drip lines"
+    ],
+    "questions": 0
+   }
+  }
+ },
+ {
+  "id": "SES-023",
+  "kind": "typed",
+  "area": "answers",
+  "description": "each answer belongs to its own question, whatever their order on the page",
+  "args": {
+   "page": "# Questions and answers\n\n## 2. Question 2?\n<!-- esoi a-2 -->\n\nAnswer: By hand\nBy:\n\n## 1. Question 1?\n<!-- esoi a-1 -->\n\nAnswer: Drip lines\nBy:\n",
+   "entries": [
+    {
+     "id": "a-1",
+     "question": "Question 1?",
+     "about": "water",
+     "choices": "",
+     "command": "",
+     "answer": "",
+     "by": ""
+    },
+    {
+     "id": "a-2",
+     "question": "Question 2?",
+     "about": "water",
+     "choices": "",
+     "command": "",
+     "answer": "",
+     "by": ""
+    }
+   ]
+  },
+  "expect": {
+   "eq": {
+    "sections": [],
+    "found": [
+     "Drip lines",
+     "By hand"
+    ],
+    "questions": 0
+   }
+  }
  }
 ]

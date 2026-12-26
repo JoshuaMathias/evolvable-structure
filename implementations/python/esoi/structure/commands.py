@@ -155,8 +155,10 @@ def run_interpret(config, args: argparse.Namespace) -> int:
 
 
 def run_session(config, args: argparse.Namespace) -> int:
-    from esoi.ui.share_a_session import session_page
-    return print_lines(*session_page.session(config, args.page_kind, args.subject, args.person, args.page))
+    from esoi.ui.share_a_session import owner_page, session_page
+    if args.page_kind == "status":
+        return print_lines(*session_page.session(config, args.subject, args.page))
+    return print_lines(*owner_page.answers(config, args.person, args.page, args.run_line, args.config))
 
 
 def run_learn(config, args: argparse.Namespace) -> int:
@@ -987,7 +989,7 @@ interpret | | Hand a request in the person's own words, with the open acts and t
     --person | default= | The opaque key of the person
     --paid-ok | action=store_true | A classifier declared PAID = True is refused without this
     --json | action=store_true | As data
-session | | The two pages of a session with an AI. status: the AI's page about the solution the work is on, renewed from the specifications, with what the session wrote kept. answers: the owner's page, with what `esoi next --person KEY` asked and what they answered
+session | | The two pages of a session with an AI. status: the AI's page about the solution the work is on, renewed from the specifications, with what the session wrote kept. answers: the owner's page; what they typed behind "Answer:" is carried out as if given to `esoi next`, and what `esoi next --person KEY` asked since is added
     page_kind | choices=status,answers | Which page
     subject | nargs=? default= | For status: the solution id the session is about
     --person | default= | For answers: the opaque key of the person

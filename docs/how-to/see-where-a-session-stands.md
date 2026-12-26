@@ -19,7 +19,8 @@ esoi next --person KEY
 esoi session answers --person KEY --page work.md
 ```
 
-The second command adds what `esoi next` asked you, once, and what you answered on the command line. Nothing you wrote is changed. When
-you answer on the page instead, whoever works for you carries it out with the command `esoi next` gave.
+The second command carries out what you typed behind "Answer:" since the last time, as if you had given it to `esoi next`, and adds what
+`esoi next` asked since. It says what it took and what that changed. When you change an answer, the new one replaces the earlier one. An
+answer that doesn't fit stays as you typed it, and the command says why.
 
 An application can show the same on a surface of its own: `esoi.run("share-a-session", ".", "SOLUTION")` returns it as plain data.

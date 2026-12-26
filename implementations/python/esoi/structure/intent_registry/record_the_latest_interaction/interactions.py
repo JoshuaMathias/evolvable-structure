@@ -1,7 +1,8 @@
 """The latest-interaction record: what ESOI offered a person last, and what became of it. ESOI is not a chatbot: it owns the schema and the interface; a caller (a chat, an agent runner, a UI) owns the
 conversation and the words, and decides who the person is. The person is an OPAQUE KEY the caller supplies; ESOI never resolves identity and writes no real name.
 
-Schema, one record per person key: ``{"person", "revision", "focus", "acts": [{"id", "scope", "act", "spec_digest", "status", "offered", "reoffer_at", "answered_by", "answer", "answered"}]}``.
+Schema, one record per person key: ``{"person", "revision", "focus", "acts": [{"id", "scope", "act", "spec_digest", "status", "offered", "reoffer_at", "answered_by", "answer", "answered", "earlier"}]}``
+(``earlier``: the answers that a later one took the place of).
 ``act`` is the act as ``esoi next`` returned it (its kind, the solution and the choices with their exact commands); ``scope`` is an intent id, a solution id or ``overall``; ``spec_digest`` is the
 digest of that scope's specifications when it was offered; ``status`` is ``open``, ``answered``, ``deferred`` or ``stale`` (offered, then the specifications changed); ``focus`` is the last focus the caller
 named, kept only as the default for the next call. The store is pluggable: the file store (``esoi/interactions/KEY.json``, kept out of version control unless its .gitignore is emptied, because it holds what people said; not the throwaway cache) is the default arm, and
@@ -113,6 +114,8 @@ def offer(config: Config, person: str, scope: str, act: Dict[str, Any]) -> Dict[
     record = store.load(person)
     ident = act_id(scope, act)
     entry = next((a for a in record["acts"] if a["id"] == ident and a["status"] in ("open", "deferred")), None)
+    if entry and any(entry["act"].get(k) != act.get(k) for k in ("question", "parameters")) and not act.get("screen"):      # the same kind of step asks for something else by now
+        entry["status"], entry = "superseded", None
     if act.get("screen"):      # one screen of a scope is current: what an earlier one asked is no longer what is asked
         for other in record["acts"]:
             if other["scope"] == scope and other["id"] != ident and other["status"] == "open" and other["act"].get("screen"):
@@ -176,6 +179,21 @@ def owners_for(config: Config, *names: str) -> Tuple[str, List[str]]:
         if name in solutions and solutions[name] in found:
             return solutions[name], owners_of(found[solutions[name]])
     return "", []
+
+
+def close(store: Any, person: str, record: Dict[str, Any], entry: Dict[str, Any], answer: str, by: str) -> None:
+    """Keep the answer to an act, with the one it takes the place of, and close the act for everybody else it was offered to: one authorized answer is enough."""
+    if entry["answer"] and entry["status"] == "answered":
+        entry.setdefault("earlier", []).append({k: entry[k] for k in ("answer", "answered_by", "answered")})
+    entry.update(status="answered", answered_by=by, answer=answer, answered=now())
+    record["revision"] += 1
+    store.save(person, record)
+    for other in (store.keys() if hasattr(store, "keys") else []):
+        theirs = store.load(other) if other != person else {"acts": []}
+        for a in (a for a in theirs["acts"] if a["id"] == entry["id"] and a["status"] in ("open", "deferred")):
+            a.update({k: entry[k] for k in ("status", "answered_by", "answer", "answered")})
+            theirs["revision"] += 1
+            store.save(other, theirs)
 
 
 def reply(config: Config, person: str, ident: str, choice: str, answer: str = "", revision: Optional[int] = None, apply: bool = False, as_ai: str = "", say=print) -> int:
@@ -263,18 +281,7 @@ def reply(config: Config, person: str, ident: str, choice: str, answer: str = ""
     if not apply:
         say(f"Would answer {ident} with {choice} (add --apply to write): {what}")
         return 0
-    entry.update(status="answered", answered_by=as_ai or person, answer=f"{choice} | {answer.strip()}" if answer.strip() else choice, answered=now())
-    record["revision"] += 1
-    store.save(person, record)
-    for other in (store.keys() if hasattr(store, "keys") else []):   # the same act offered to another person is closed too: one authorized answer is enough
-        if other == person:
-            continue
-        theirs = store.load(other)
-        for a in theirs["acts"]:
-            if a["id"] == ident and a["status"] in ("open", "deferred"):
-                a.update(status="answered", answered_by=as_ai or person, answer=entry["answer"], answered=entry["answered"])
-                theirs["revision"] += 1
-                store.save(other, theirs)
+    close(store, person, record, entry, f"{choice} | {answer.strip()}" if answer.strip() else choice, as_ai or person)
     if answer.strip() and entry["scope"] != "overall":   # an answer that teaches is kept as knowledge on what it is about
         from esoi.understanding.solution_consideration import knowledge
         try:

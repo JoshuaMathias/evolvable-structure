@@ -58,7 +58,7 @@
 
 ### share-a-session
 
-<!-- esoi-base: name=9d58e473 approach=d281d553 purpose=47b9b580 description=d472b509 out_of_scope=3c171a49 measures_of_success=3b87a302 milestones=6e6d01b5 limitations=549d0b1f knowledge=fa96bb22 parameters=aacf3b59 inputs=70160eee outputs=d37e1d50 effects=14a70d1f usage_notes=35463ec4 application_question=6a4814d7 problem_ids=c46df006 ideal_ids=b60b19d0 metric_ids=d010c393 interface_name=1e109708 implementations=fef5b75f selected=ea039aa3 authoritative_metric_id=d010c393 milestones_sentence=442cd508 -->
+<!-- esoi-base: name=9d58e473 approach=d281d553 purpose=47b9b580 description=d472b509 out_of_scope=3c171a49 measures_of_success=3b87a302 milestones=6e6d01b5 limitations=549d0b1f knowledge=fa96bb22 parameters=aacf3b59 inputs=70160eee outputs=d37e1d50 effects=fad1f53a usage_notes=2051a84b application_question=6a4814d7 problem_ids=c46df006 ideal_ids=b60b19d0 metric_ids=d010c393 interface_name=1e109708 implementations=fef5b75f selected=ea039aa3 authoritative_metric_id=d010c393 milestones_sentence=442cd508 -->
 
 > Chosen now: [Two pages, renewed in place](#share-a-sessiontwo_pages) (it is the one selected and it leads the metric, 18 of 18 cases).
 
@@ -100,9 +100,9 @@
 - answers_page (the owner's page: their prompt, then each question with its answer)
 - facts (the same as plain data)
 
-**Effects:** Writes the page named by --page, and nothing without it.
+**Effects:** Writes the page named by --page, and nothing without it. `esoi session answers` also writes what each answer on the page says into the specifications and results, as `esoi next` would.
 
-**Usage notes:** `esoi session status SOLUTION --page FILE` whenever the milestone or the specifications changed; `esoi session answers --person KEY --page FILE` after `esoi next --person KEY`. The page is the owner's record and not a command: an answer typed on it is carried out by whoever acts for the owner, with the command `esoi next` gave.
+**Usage notes:** `esoi session status SOLUTION --page FILE` whenever the milestone or the specifications changed; `esoi session answers --person KEY --page FILE` after `esoi next --person KEY`, and again whenever the owner typed an answer. An answer on the page is carried out with the command `esoi next` would have run, as the owner's words, once; one that doesn't fit is named with the reason and stays as it was typed.
 
 **Application question:** Where do you want to see what your AI is working on, and answer it?
 
@@ -133,19 +133,20 @@
 
 ### share-a-session:two_pages
 
-<!-- esoi-base: name=1deabc51 description=56d6d5a6 advantages=5e3a35b1 disadvantages=e4c228d9 artifacts=3767a6be solution_id=38036ec7 uses_solution_ids=d3af1813 -->
+<!-- esoi-base: name=1deabc51 description=44567bbb advantages=5e3a35b1 disadvantages=2d1daf02 artifacts=256a1db5 solution_id=38036ec7 uses_solution_ids=d3af1813 -->
 
 **Name:** Two pages, renewed in place
 
-**Description:** The AI's page has six sections. Three are written again from the specifications at every renewal, together with the milestone line under the title: Containing solution, Top intent and Current milestone. Three are the session's own and are never touched: To review, Now and History, with any section somebody adds. The owner's page is added to, and an empty answer is filled in; nothing else on it changes. `esoi next` is the command that tells an owner their next step as a question: each question it asked is put at the end of the page once, whole, with its choices, and an answer given on the command line is written where the answer is still empty.
+**Description:** The AI's page has six sections. Three are written again from the specifications at every renewal, together with the milestone line under the title: Containing solution, Top intent and Current milestone. Three are the session's own and are never touched: To review, Now and History, with any section somebody adds. The owner's page is added to, and an empty answer is filled in; nothing else on it changes. What the owner types behind "Answer:" is carried out by the questions and commands of `esoi next`, once; a changed answer replaces the earlier one, which is kept. `esoi next` is the command that tells an owner their next step as a question: each question it asked is put at the end of the page once, whole, with its choices, and an answer given on the command line is written where the answer is still empty.
 
 **Advantages:** Because the page never holds a second copy of the specifications that somebody has to keep current, the purpose and milestone it shows are the ones the work is judged by. Because nothing the owner wrote is touched, the owner can change their prompt or an answer at any moment and find it as they left it.
 
-**Disadvantages:** Words typed into the three sections drawn from the specifications are replaced at the next renewal, so a correction there has to be made in the specification. An answer typed on the owner's page changes no specification until the AI carries it out.
+**Disadvantages:** Words typed into the three sections drawn from the specifications are replaced at the next renewal, so a correction there has to be made in the specification. An answer typed on the owner's page changes a specification only once somebody runs `esoi session answers`. A question that asks for something to be done, and not for words, still needs its command.
 
 **Artifacts:**
 - [implementations/python/esoi/ui/share_a_session/interface.py](interface.py)
 - [implementations/python/esoi/ui/share_a_session/session_page.py](session_page.py)
+- [implementations/python/esoi/ui/share_a_session/owner_page.py](owner_page.py)
 
 **Solution id:** [share-a-session](#share-a-session) (Share a session)
 
