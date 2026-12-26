@@ -43,4 +43,4 @@ For: *a thesis I can finish by June.* Five need data that comes after May: cross
 
 ## What this doesn't do
 
-It doesn't settle a quarrel between two who both may decide. Nor is it shown to beat a talk with somebody who knows your work: [what is shown](../explanation/what-is-esoi.md).
+It doesn't settle a quarrel. For that, see [When two people want different things](apply-by-hand.md#when-two-people-want-different-things) and [When a group decides](apply-by-hand.md#when-a-group-decides). Nor is it shown to beat a talk with somebody who knows your work: [what is shown](../explanation/what-is-esoi.md).
