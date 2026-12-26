@@ -177,7 +177,8 @@ the reason beside it, or, where the solution's `promotion` cell says `proposal`,
 [declare, call, measure, promote](graceful-selection.md).
 
 A person's override comes first: what someone chose with `esoi override` stays selected until a person lifts it (`esoi override ID --lift
---why TEXT --apply`), and results that disagree only propose a switch, with the recorded reason. Results that people noted by hand
+--why TEXT --apply`), and results that disagree only propose a switch, with the recorded reason. The results it was decided on are written beside it, and `esoi check` is content with it
+until one of them changes; then the same command decides again. A waiver of S10 or S33 excuses the finding until somebody removes it. Results that people noted by hand
 never select by themselves; a person decides with them in view ([when the results choose](../reference/attest.md#when-the-results-choose-and-when-a-person-does)).
 
 ## Stand-ins

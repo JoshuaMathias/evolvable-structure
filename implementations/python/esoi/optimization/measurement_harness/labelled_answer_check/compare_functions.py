@@ -244,7 +244,9 @@ def keep(name: str, ways: List[Way], labels: Labels, say: Callable[[str], None])
         raise SetupError(f"Python has a module named {component} here, so the comparison needs another name, such as --keep \"{name} compared\"")
     try:
         config = config_module.load(None)
+        before = own_files(config)
     except ConfigError:
+        before = own_files(config_module.from_mapping({}, Path.cwd()))
         init_bare(Path.cwd())
         config = config_module.load(None)
     folder = config.evaluation / component
@@ -261,7 +263,7 @@ def keep(name: str, ways: List[Way], labels: Labels, say: Callable[[str], None])
     score = folder / "score.py"
     score.write_text(SCORE.format(title=newsolution.declarations.title(sid), cases=json.dumps(Path(os.path.relpath(labels.path.resolve(), folder.resolve())).as_posix(), ensure_ascii=False), expected=json.dumps(labels.expected, ensure_ascii=False), options=options,
                                   ways="\n".join(f'register("{sid}", "{name}", {json.dumps(place_of(w, config), ensure_ascii=False)})' for name, w in zip(names, ways))), encoding="utf-8")
-    wrote = [str(score.relative_to(config.root)), *newsolution.create_kept(config, sid, score.relative_to(config.root).as_posix(), names)]
+    newsolution.create_kept(config, sid, score.relative_to(config.root).as_posix(), names)
     settings = config.root / "esoi.toml"
     text = settings.read_text(encoding="utf-8").rstrip("\n")
     if not config.code_paths:   # what the results measure: a change of it makes them stale
@@ -271,20 +273,22 @@ def keep(name: str, ways: List[Way], labels: Labels, say: Callable[[str], None])
         text += f"\n\n[balance.{component}]\nweights = {{ accuracy = 1 }}      # the score decides, so an empty answer counts for {labels.empty:g}"
     if text != settings.read_text(encoding="utf-8").rstrip("\n"):
         settings.write_text(text + "\n", encoding="utf-8")
-        wrote.append("esoi.toml")
-    cache = config.root / ".esoi_cache"
-    if not cache.exists():      # what it keeps there is this machine's, and stays out of the project's history without a change to its own .gitignore
-        cache.mkdir()
-        (cache / ".gitignore").write_text("*\n", encoding="utf-8")
     config = config_module.load(None)
     for way, called in zip(ways, names):
         said: List[str] = []
         if run_cli([component, "--impl", called, "--record", "--keep-going"], config, said.append) > 1:
             raise SetupError(f"{sid} is written, and {way.name} could not be measured: {said[-1] if said else 'no reason given'}")
     readme.write(config, registry_module.load(config), lambda line: None)      # the project's page shows the comparison at once
-    say(f"\nKept as {sid}, with {ways[0].name} as the one in use. Written: {', '.join(dict.fromkeys(wrote))}")
+    say(f"\nKept as {sid}, with {ways[0].name} as the one in use. Written: {', '.join(sorted(rel for rel, stamp in own_files(config).items() if before.get(rel) != stamp))}"
+        "; and .esoi_cache/, which only this machine needs and git ignores")
     say(f"Add examples to {labels.path.name} whenever you like, then measure all of it again and see which is ahead:\n  esoi run --stale\n  esoi leaderboard")
     return 0
+
+
+def own_files(config) -> Dict[str, tuple]:
+    """The files of the project that ESOI writes, each with its time and size."""
+    found = [config.root / "esoi.toml", *config.structure.rglob("*"), *config.evaluation.rglob("*")]
+    return {p.relative_to(config.root).as_posix(): (p.stat().st_mtime_ns, p.stat().st_size) for p in found if p.is_file() and "__pycache__" not in p.parts}
 
 
 def place_of(way: Way, config) -> str:

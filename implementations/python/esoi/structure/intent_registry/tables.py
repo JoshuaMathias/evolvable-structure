@@ -216,6 +216,16 @@ def read_log(path: Path) -> List[Dict[str, str]]:
     return [dict(zip(header, cells)) for cells, why in lines if not why]
 
 
+def kept_here(path: Path) -> Path:
+    """``path`` with its folder made, for a file that only this machine needs. ``.esoi_cache`` ignores itself, by a ``.gitignore`` of its own, so ``git add .`` leaves it out and the project's own is not
+    touched."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    for folder in path.parents:
+        if folder.name == ".esoi_cache" and not (folder / ".gitignore").exists():
+            (folder / ".gitignore").write_text("*\n", encoding="utf-8")
+    return path
+
+
 def append_log(path: Path, text: str) -> None:
     """Add whole lines to a log in one write, so that two runs writing together don't mix. Half a line that an earlier run left is ended first, so the new row never joins it."""
     path = Path(path)

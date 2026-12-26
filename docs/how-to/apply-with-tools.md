@@ -170,7 +170,7 @@ Code the measurement depends on may sit in a sibling repository: name it in `cod
 records that repository's commit in a `code_shas` column. Give `prices` in the configuration and a model run's `cost_usd` is
 computed from its tokens; with no price it is left blank, never `0`.
 
-`esoi check` keeps a small cache of what it learned about each module in `.esoi_cache/` (gitignored), so a second run reads
+`esoi check` keeps a small cache of what it learned about each module in `.esoi_cache/` (git ignores it, by a `.gitignore` inside that folder), so a second run reads
 only the files that changed; `cache = false` in the configuration turns it off.
 
 ## Keeping the templates in step with the skill

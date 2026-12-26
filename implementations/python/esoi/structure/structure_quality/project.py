@@ -21,7 +21,7 @@ from typing import Dict, Iterable, List, Optional, Set, Tuple
 
 from esoi.structure.intent_registry.import_base import import_base
 from esoi.structure.intent_registry.parsed_source import nodes_of, tree_of
-from esoi.structure.intent_registry.tables import read_csv
+from esoi.structure.intent_registry.tables import kept_here, read_csv
 from esoi.structure.structure_quality.complexity import cyclomatic
 
 SKIPPED = {".git", "node_modules", "venv", ".venv", "__pycache__", "build", "dist", "site-packages", ".esoi_cache", ".tox", ".mypy_cache"}
@@ -368,7 +368,7 @@ class FactCache:
             del self.entries[p]
         temporary = ""
         try:
-            self.path.parent.mkdir(exist_ok=True)
+            kept_here(self.path)
             handle, temporary = tempfile.mkstemp(dir=self.path.parent, prefix=CACHE_FILE, suffix=".tmp")
             os.chmod(temporary, 0o664 & ~current_umask())   # mkstemp makes it private; the folder is shared with the repository's other users
             with os.fdopen(handle, "w", encoding="utf-8") as out:

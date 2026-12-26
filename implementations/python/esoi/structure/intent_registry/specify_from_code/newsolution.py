@@ -212,11 +212,11 @@ def create(config: Config, solution_id: str, intent_id: Optional[str] = None, ap
     return written
 
 
-def create_kept(config: Config, sid: str, module: str, names: List[str]) -> List[str]:
-    """The specifications of a solution whose ways ``module`` registers and measures (``esoi compare --keep``), the first of ``names`` selected because it is what runs today. Returns the files written."""
+def create_kept(config: Config, sid: str, module: str, names: List[str]) -> None:
+    """The specifications of a solution whose ways ``module`` registers and measures (``esoi compare --keep``), the first of ``names`` selected because it is what runs today."""
     if sid in {r.get("solution_id") for r in registry_module.load(config).every_solution()}:
         raise ValueError(f"{sid} exists already; choose another name")
-    folder, fn, template, written = declarations.intent_folder(config, None), sid.replace("-", "_"), load_template(TEMPLATE_DATA), []
+    folder, fn, template = declarations.intent_folder(config, None), sid.replace("-", "_"), load_template(TEMPLATE_DATA)
     tables = {name: declarations.table_rows(folder, f"{name}.csv", f"{name[:-1]}_id", template, name[:-1]) for name in ("problems", "ideals", "solutions", "implementations", "metrics")}
     new = new_spec_rows(tables, sid, module, f"esoi run {fn} --impl {names[0]}")
     new["solutions"].update(problem_ids="", ideal_ids="", implementations=";".join(names), selected=names[0])
@@ -225,10 +225,8 @@ def create_kept(config: Config, sid: str, module: str, names: List[str]) -> List
     for name, rows in (("solutions", [new["solutions"]]), ("implementations", ways), ("metrics", [new["metrics"]])):
         columns, there = tables[name]
         write_csv(folder / f"{name}.csv", columns, there + rows)
-        written.append(str((folder / f"{name}.csv").relative_to(config.root)))
     if registry_module.load(config).components:
-        written.append(write_components(config, folder, sid, fn, module, str(Path(module).parent)))
-    return written
+        write_components(config, folder, sid, fn, module, str(Path(module).parent))
 
 
 def create_in_words(config: Config, sid: str, intent_id: Optional[str], apply: bool, purpose: str, by: str = "person") -> List[str]:
@@ -316,7 +314,7 @@ def create_implementation(config: Config, solution_id: str, name: str, apply: bo
     rows_path = folder / "implementations.csv"
     header = read_header(rows_path) if rows_path.is_file() else ["implementation_id", "solution_id", "name", "description", "advantages", "disadvantages", "artifacts", "sub_intent", "uses_solution_ids"]
     new_row = {c: "" for c in header} | {"implementation_id": f"{solution_id}:{name}", "solution_id": solution_id, "name": name, "description": f"The {name} implementation of {solution_id} (a stub until its code is written).", "artifacts": rel}
-    lines = [f"{'Wrote' if apply else 'Would write'} {rel} (a `build` stub) and the implementation {solution_id}:{name} in {rows_path.relative_to(config.root)}"]
+    lines = [f"{'Wrote' if apply else 'Would write'} {rel} (a `build` stub) and the implementation {solution_id}:{name} in {rows_path.relative_to(config.root)}, named in solutions.csv beside it"]
     if apply:
         path = config.root / rel
         path.parent.mkdir(parents=True, exist_ok=True)

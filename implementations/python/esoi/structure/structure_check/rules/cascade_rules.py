@@ -10,7 +10,7 @@ from dataclasses import dataclass
 from typing import Dict, List, Tuple
 
 from esoi.terminal_text import amount
-from esoi.optimization.leaderboard import arm_selection, cascade_stages, declared_choice, results_log, stats, switching_policy
+from esoi.optimization.leaderboard import arm_selection, cascade_stages, decided, declared_choice, results_log, stats, switching_policy
 from esoi.optimization.leaderboard.stage_standings import decision_for
 from esoi.structure.intent_registry import circumstances
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import defect_reason, stale_reason
@@ -27,7 +27,7 @@ SUMMARIES = {
            "one JSON cell per field keyed by stage name (`cascading_conditionals_instruction` and so on), and names only stages the cascade has.",
     "S33": "Where a metric's cascade has counting results, the solution's selected implementation is the one the cascade "
            "chooses (the highest result at the latest stage run, or the arm the stage's `lead`, `lead-on` and `tie-break` requirement lets stand, unless another scored higher at an earlier shared stage "
-           "and has not been run there yet), or a waiver names the pending decision (waive as `<solution>`). A lead that may be chance, or that rests on code not committed or changed since, is advice. A metric whose "
+           "and has not been run there yet), or a waiver names the pending decision (waive as `<solution>`), or a person decided to keep it (`esoi override`) on the results there are now. A lead that may be chance, or that rests on code not committed or changed since, is advice. A metric whose "
            "parent is another metric of the same solution ranks one kind of its work and is not compared with `selected`. "
            "An archived implementation (`archived` on `implementations.csv`) is never chosen and never `selected`. Neither is a baseline "
            "(`baseline` on `implementations.csv`): it is a workaround kept to measure against, not an implementation of the approach.",
@@ -68,15 +68,23 @@ def disagreement_lines(ctx: Context, metric: Dict[str, str], component: str, sel
         if refines_own_metric(metric, sid, ctx.registry.metrics):
             continue
         selected = recorded_selection(ctx, sid, component, selected)
-        if not (differs(selected, current) or differs(selected, recorded)) or ctx.waived("S33", sid):
+        if not (differs(selected, current) or differs(selected, recorded)):
+            continue
+        owner = next((s for s in ctx.registry.solutions if s["solution_id"] == sid), None)
+        ahead = current.winner if differs(selected, current) else recorded.winner
+        said = decided.answer(ctx.config, ctx.registry, owner or {"solution_id": sid}, component, selected, [ahead], ("S33",))
+        if said is not None and said.waiver[0]:
+            ctx.mark_used([said.waiver])
             continue
         line = disagreement_line(sid, mid, selected, current if differs(selected, current) else recorded, stages)
-        if current.winner == recorded.winner and declared_choice.unsure(current, selected, policy):
+        if said is not None and not said.changed:
+            advice.append(f"{line}. {said.beside(sid, selected)}")
+        elif current.winner == recorded.winner and declared_choice.unsure(current, selected, policy):
             advice.append(line + "; that lead may be chance, and more cases would settle it")
         elif current.winner == recorded.winner and (wait := declared_choice.not_counting_yet(ctx.config, component, current.compared.get(selected), current.compared.get(current.winner))):
             advice.append(f"{line}. {wait}")
         elif current.winner == recorded.winner and current.winner != selected:   # current and recorded results agree: a real disagreement
-            bad.append(line + "; switch `selected` (esoi select --promote) or waive naming the pending decision")
+            bad.append(f"{line}. " + (said.beside(sid, selected) if said is not None else f"Switch `selected` (`esoi select --promote`), or say why {selected} stays: {decided.keep_command(sid, selected)}"))
         else:   # the choice differs only because some results were recorded on other cases, so it informs
             advice.append(line + advice_tail(component, selected))
     return bad, advice

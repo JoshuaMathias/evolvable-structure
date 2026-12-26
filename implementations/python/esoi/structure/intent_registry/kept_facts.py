@@ -21,6 +21,8 @@ from contextlib import contextmanager
 from pathlib import Path
 from typing import Any, Callable, Dict, Iterator, List, Optional, Sequence, Tuple, TypeVar
 
+from esoi.structure.intent_registry.tables import kept_here
+
 T = TypeVar("T")
 FILE = "facts.sqlite"
 VERSION = 1
@@ -47,7 +49,7 @@ class Facts:
 
     def connect(self) -> Optional[sqlite3.Connection]:
         try:
-            self.path.parent.mkdir(exist_ok=True)
+            kept_here(self.path)
             return self.opened()
         except sqlite3.DatabaseError as error:
             if isinstance(error, sqlite3.OperationalError):   # locked, or a folder that can't be written

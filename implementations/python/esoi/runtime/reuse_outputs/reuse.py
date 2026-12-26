@@ -18,6 +18,8 @@ import threading
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Mapping, Optional
 
+from esoi.structure.intent_registry.tables import kept_here
+
 KEEP = ("never", "always", "until expiration")
 STORE_ENV = "ESOI_REUSE_DIR"
 STORE = "outputs"
@@ -94,7 +96,7 @@ def record(solution_name: str, call_inputs: Any, call_parameters: Any, implement
     path = store_path(directory)
     key = digest(solution_name, call_inputs, call_parameters)
     stamp = datetime.datetime.now(datetime.timezone.utc)
-    path.mkdir(parents=True, exist_ok=True)
+    kept_here(path / f"{key}.json")
     old = read_entry(path / f"{key}.json")
     entry = {"solution": solution_name, "implementation_version": implementation_version, "outputs": outputs, "recorded": stamp.isoformat(timespec="seconds"),
              "expiration": (stamp + datetime.timedelta(days=expiration_days)).isoformat(timespec="seconds") if expiration_days else None}
