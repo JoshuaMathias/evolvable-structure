@@ -144,7 +144,7 @@ def alike(config: Any, solution_id: str, held: Held) -> Tuple[Optional[Open], st
     answer = said[-1][1] if said else ""
     meaning = closed_answers.read("alike", answer).meaning if answer else "unknown" if said else ""
     if not meaning:
-        return Open(f"{not_read(answer) if said else ''}Were {' and '.join(held)} tried under the same conditions: the same kind of people, places and days? Answer yes, no or don't know.", answer_command(solution_id, "alike"), "Same conditions",
+        return Open(f"{not_read(answer) if said else ''}Were {' and '.join(held)} tried under the same conditions: the same kind of work, people, places and days? Answer yes, no or don't know.", answer_command(solution_id, "alike"), "Same conditions",
                     "Whether the ways were tried under the same conditions", choices(solution_id, "alike") if said else ()), ""
     words = f" ({closed_answers.words_of(answer)})" if answer else ""
     return None, {"yes": "", "unknown": f"nobody can say whether the ways were tried under the same conditions{words}", "no": f"the ways were not tried under the same conditions{words}"}[meaning]

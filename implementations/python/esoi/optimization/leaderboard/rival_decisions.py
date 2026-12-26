@@ -27,7 +27,7 @@ from esoi.optimization.leaderboard.rival_pairing import looks_between, rival_pai
 from esoi.optimization.leaderboard.switching_policy import ALPHA, Policy
 
 
-MAY_BE_CHANCE = "but it may be chance"      # said of every lead that no test shows
+NOT_ENOUGH = "but not by enough to expect the same on other cases"      # said of every lead that no test shows: what is open is whether these cases are like the ones to come, also where the same case gives the same result each time
 
 
 def best_guess(rows: Rows, eval_dir: Optional[Path] = None) -> Tuple[Optional[str], str]:
@@ -296,7 +296,7 @@ def untested_decision(own: Row, rival: Row, selected: str, policy: Policy) -> De
     mine, theirs = estimate(own), estimate(rival)
     figures = figures_of(rival, own)
     first, second = (name, selected) if theirs > mine else (selected, name)
-    note = f"{first} is ahead of {second}, {MAY_BE_CHANCE} ({figures}; a best guess, since no case counts or per-case rows allow a test)"
+    note = f"{first} is ahead of {second}, {NOT_ENOUGH} ({figures}; a best guess, since no case counts or per-case rows allow a test)"
     if theirs > mine and policy.require_significance:
         return Decision(name, "rival", "best guess", note + f"; the {policy.source('require_significance')} requires significance, so {selected} stays", own, rival)
     if theirs > mine:
@@ -327,7 +327,7 @@ def tested_decision(own: Row, rival: Row, selected: str, policy: Policy, found: 
         return Decision(name, "rival", "significance", f"{name} is better than {selected} ({figures}; {tested})", *args, switch=True, significant=True)
     if theirs > mine and not policy.require_significance:
         why = f"; {policy.source('min_cases')} asks for {policy.min_cases} shared cases and there are {found.shared}" if not enough else ""
-        return Decision(name, "rival", "significance", f"{name} is ahead of {selected}, {MAY_BE_CHANCE} ({figures}; {tested}); more cases would settle it{why}",
+        return Decision(name, "rival", "significance", f"{name} is ahead of {selected}, {NOT_ENOUGH} ({figures}; {tested}); more cases would settle it{why}",
                         *args, switch=True)
     if theirs > mine:
         return Decision(name, "tie", "significance", f"{name} is not shown better than {selected} (p={found.p:.3g}, {found.counted}); more cases "
@@ -335,7 +335,7 @@ def tested_decision(own: Row, rival: Row, selected: str, policy: Policy, found: 
     if mine > theirs and found.shows(-1):
         return Decision(name, "incumbent", "significance", f"{selected} is better than {name} ({figures}; {tested})", *args, significant=True)
     if mine > theirs:
-        return Decision(name, "incumbent", "significance", f"{selected} is ahead of {name}, {MAY_BE_CHANCE} ({figures}; {tested})", *args)
+        return Decision(name, "incumbent", "significance", f"{selected} is ahead of {name}, {NOT_ENOUGH} ({figures}; {tested})", *args)
     return Decision(name, "tie", "significance", f"{name} is exactly equal to {selected} on the metric ({figures}), so {selected} stays{found.unused}", *args)
 
 
@@ -343,7 +343,7 @@ def standing_words(decision: Decision, selected: str) -> str:
     """A rival that is to replace the selected arm, in words no surer than the comparison is."""
     if why := gate_cases.why_failed(decision.own):
         return f"{decision.rival} is to replace the selected {selected}, because it {why}"
-    return f"{decision.rival} beats the selected {selected}" if decision.significant else f"{decision.rival} is ahead of the selected {selected}, {MAY_BE_CHANCE}"
+    return f"{decision.rival} beats the selected {selected}" if decision.significant else f"{decision.rival} is ahead of the selected {selected}, {NOT_ENOUGH}"
 
 
 def challengers(rows: Rows, selected: str, eval_dir: Optional[Path] = None,

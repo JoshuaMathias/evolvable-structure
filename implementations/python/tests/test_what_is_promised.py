@@ -140,7 +140,7 @@ def test_the_entry_call_and_the_check_agree(example):
 
 def test_a_winner_comes_first_and_the_cases_are_named(example):
     said = example("leaderboard")
-    assert "greet is ahead of plain, but it may be chance (1 against 0.4; " in said
+    assert "greet is ahead of plain, but not by enough to expect the same on other cases (1 against 0.4; " in said
     assert re.search(r"Where they differ: greet did better on G-\d, G-\d, G-\d\n", said)
 
 
@@ -188,7 +188,7 @@ def test_a_guess_is_shown_as_one(example):
     assert "A guess, not a measurement: plain" in example("leaderboard")
     example("readmes")
     page = (example.root / "esoi" / "README.md").read_text()
-    assert "a guess typed in" in page and "How sure: not yet. The lead of `greet` over `plain` could be chance" in page
+    assert "a guess typed in" in page and "How sure: not yet. The lead of `greet` over `plain` isn't enough to expect the same on other cases" in page
 
 
 def test_a_fix_fits_its_finding():
@@ -248,8 +248,8 @@ def results(example, *found):
 def test_in_a_near_tie_the_higher_result_is_used_at_once_and_everything_agrees(example):
     results(example, ("plain", "1"), ("greet", "5"), ("greet", "0"), ("greet", "2"))          # greet's own runs differ by more than its lead
     board, found = example("leaderboard"), example("check", "--findings", code=None)
-    assert "LOSS" in board and "! greet is ahead of the selected plain, but it may be chance" in board and f"`esoi structure-fit {GREET}`" in board
-    assert "S10 greet-a-person: greet is ahead of the selected plain, but it may be chance (" in found and "Structure check: ok" in found
+    assert "LOSS" in board and "! greet is ahead of the selected plain, but not by enough to expect the same on other cases" in board and f"`esoi structure-fit {GREET}`" in board
+    assert "S10 greet-a-person: greet is ahead of the selected plain, but not by enough to expect the same on other cases (" in found and "Structure check: ok" in found
     choice = example("select", "--promote", code=None)
     assert "selected 'plain' -> 'greet'" in choice and f"`esoi structure-fit {PLAIN}`" in choice
     assert "! greet" not in example("leaderboard") and "S10" not in example("check", code=None)

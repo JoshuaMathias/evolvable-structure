@@ -70,7 +70,7 @@ def unsure(decision: stage_standings.Decision, incumbent: str, policy: Optional[
 def replacement_words(decision: stage_standings.Decision, incumbent: str, policy: Optional[switching_policy.Policy] = None) -> str:
     """The cascade's winner beside the selected arm it is to replace, in words no surer than the lead is. Where the two are level and something else decides, there is no lead to speak of."""
     ahead = unsure(decision, incumbent, policy) and ranking.higher(decision.compared[decision.winner], decision.compared[incumbent])
-    return f"{decision.winner} is ahead of the selected {incumbent}, {rival_decisions.MAY_BE_CHANCE}" if ahead else f"{decision.winner} is to replace the selected {incumbent}"
+    return f"{decision.winner} is ahead of the selected {incumbent}, {rival_decisions.NOT_ENOUGH}" if ahead else f"{decision.winner} is to replace the selected {incumbent}"
 
 
 def with_those_barred(config, decision: stage_standings.Decision, metric, component: str, incumbent: str) -> stage_standings.Decision:

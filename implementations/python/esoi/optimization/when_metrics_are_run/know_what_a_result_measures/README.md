@@ -37,7 +37,7 @@ Part of [Run metrics when they can change a decision](../README.md)
 | 2 | Changes within the Owning Part (`component_paths`) | 62% (34 of 55 cases) | free |  |
 | 3 | Any Change Overtakes Every Result (`repo_wide`) | 22% (12 of 55 cases) | free |  |
 
-How sure: chance alone would rarely give `import_closure` a lead this large.
+How sure: the lead of `import_closure` is large enough to expect it on other cases like these.
 
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-check-result-freshness)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.

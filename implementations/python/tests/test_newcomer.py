@@ -154,7 +154,7 @@ def test_the_commands_of_the_quick_start_run_in_the_project_init_writes(project)
     assert command(project, "-c", call).strip() == "Hello, grace!"
     for name in ("plain", "greet"):
         esoi(project, "run", "greet_a_person", "--impl", name, "--record")
-    assert "greet is ahead of the selected plain, but it may be chance" in esoi(project, "select", "--promote")
+    assert "greet is ahead of the selected plain, but not by enough to expect the same on other cases" in esoi(project, "select", "--promote")
     assert command(project, "-c", call).strip() == "Hello, Grace!"    # the choice changes what the same call does
     esoi(project, "lock")
     assert (project / "esoi.lock.json").is_file()

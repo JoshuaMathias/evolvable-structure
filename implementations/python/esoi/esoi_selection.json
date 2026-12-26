@@ -317,7 +317,7 @@
   "applies": "evolve-python-code",
   "default": "stated_and_conditions",
   "evidence": {
-   "detail": "stated_and_conditions is ahead of stated_only, but it may be chance (1 against 0.455; two-sided exact McNemar test, p=0.0312, 6 of 11 cases disagree; a first look needs p below 0.0304)",
+   "detail": "stated_and_conditions is ahead of stated_only, but not by enough to expect the same on other cases (1 against 0.455; two-sided exact McNemar test, p=0.0312, 6 of 11 cases disagree; a first look needs p below 0.0304)",
    "p": 0.03125,
    "verdict": "WIN"
   },
@@ -457,7 +457,7 @@
   "applies": "evolve-python-code",
   "default": "live_index",
   "evidence": {
-   "detail": "live_index is ahead of skill_rows, but it may be chance (1 against 0.6; two-sided exact McNemar test, p=0.125, 4 of 10 cases disagree); live_index is ahead of specs_only, but it may be chance (1 against 0.3; two-sided exact McNemar test, p=0.0312, 7 of 10 cases disagree; p=0.0156 before the correction for 2 rivals; a first look needs p below 0.0304)",
+   "detail": "live_index is ahead of skill_rows, but not by enough to expect the same on other cases (1 against 0.6; two-sided exact McNemar test, p=0.125, 4 of 10 cases disagree); live_index is ahead of specs_only, but not by enough to expect the same on other cases (1 against 0.3; two-sided exact McNemar test, p=0.0312, 7 of 10 cases disagree; p=0.0156 before the correction for 2 rivals; a first look needs p below 0.0304)",
    "p": 0.03125,
    "verdict": "WIN"
   },
@@ -584,7 +584,7 @@
   "applies": "evolve-python-code",
   "default": "at_a_glance",
   "evidence": {
-   "detail": "at_a_glance is ahead of full_page, but it may be chance (0.5 against 0; two-sided exact McNemar test, p=1, 2 of 4 cases disagree; p=0.5 before the correction for 2 rivals); at_a_glance is ahead of links_page, but it may be chance (0.5 against 0; two-sided exact McNemar test, p=1, 2 of 4 cases disagree; p=0.5 before the correction for 2 rivals)",
+   "detail": "at_a_glance is ahead of full_page, but not by enough to expect the same on other cases (0.5 against 0; two-sided exact McNemar test, p=1, 2 of 4 cases disagree; p=0.5 before the correction for 2 rivals); at_a_glance is ahead of links_page, but not by enough to expect the same on other cases (0.5 against 0; two-sided exact McNemar test, p=1, 2 of 4 cases disagree; p=0.5 before the correction for 2 rivals)",
    "p": 1.0,
    "verdict": "WIN"
   },
@@ -732,7 +732,7 @@
   "applies": "evolve-python-code",
   "default": "index_with_links",
   "evidence": {
-   "detail": "index_with_links is ahead of lexical_index, but it may be chance (0.629 against 0.624; two-sided exact sign test on per-case balanced scores, p=1, 4 of 86 cases disagree); index_with_links is better than lexical_then_model (0.629 against 0.503; two-sided exact sign test on per-case balanced scores, p=8.16e-11, 86 of 86 cases disagree; p=2.72e-11 before the correction for 3 rivals); index_with_links is better than model_classifier (0.629 against 0.458; two-sided exact sign test on per-case balanced scores, p=8.16e-11, 86 of 86 cases disagree; p=2.72e-11 before the correction for 3 rivals)",
+   "detail": "index_with_links is ahead of lexical_index, but not by enough to expect the same on other cases (0.629 against 0.624; two-sided exact sign test on per-case balanced scores, p=1, 4 of 86 cases disagree); index_with_links is better than lexical_then_model (0.629 against 0.503; two-sided exact sign test on per-case balanced scores, p=8.16e-11, 86 of 86 cases disagree; p=2.72e-11 before the correction for 3 rivals); index_with_links is better than model_classifier (0.629 against 0.458; two-sided exact sign test on per-case balanced scores, p=8.16e-11, 86 of 86 cases disagree; p=2.72e-11 before the correction for 3 rivals)",
    "p": 0.0,
    "verdict": "WIN"
   },
@@ -857,7 +857,7 @@
   "applies": "evolve-python-code",
   "default": "priorities-to-weights",
   "evidence": {
-   "detail": "outcome-fitted is exactly equal to priorities-to-weights on the metric (0.889 against 0.889), so priorities-to-weights stays; stated-priorities is ahead of priorities-to-weights, but it may be chance (1 against 0.889; two-sided exact McNemar test, p=1, 1 of 9 cases disagree); more cases would settle it",
+   "detail": "outcome-fitted is exactly equal to priorities-to-weights on the metric (0.889 against 0.889), so priorities-to-weights stays; stated-priorities is ahead of priorities-to-weights, but not by enough to expect the same on other cases (1 against 0.889; two-sided exact McNemar test, p=1, 1 of 9 cases disagree); more cases would settle it",
    "p": 1.0,
    "verdict": "LOSS"
   },

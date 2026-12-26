@@ -21,6 +21,7 @@ RIGHT, WRONG, EMPTY, FAILED = "right", "wrong", "empty", "error"
 SEPARATORS = {",": "a comma", ";": "a semicolon", "\t": "a tab"}
 TRUTHS = ("true", "false")
 NUMBER = re.compile(r"[+-]?(0|[1-9]\d*)?(\.\d*)?([eE][+-]?\d+)?")      # not one with zeros in front: that is a code, such as 007
+WHICH_IS_IT = "If they are separate cases, give each line its own value in a column called id. If one example was copied, take the copies out"
 NOT_INPUT = ("id", "gate", "heldout", "stratum")      # columns that say something about the case, unless a function asks for one by name
 
 
@@ -35,7 +36,7 @@ class Labels:
     left_out: List[int] = field(default_factory=list, compare=False)      # the lines with only empty cells, once the cases are read
 
     def cases(self) -> List[Dict[str, Any]]:
-        """The cases of the file; ``SetupError`` names the line or the column that can't be used."""
+        """The cases of the file, a line each; ``SetupError`` names the line or the column that can't be used. ``repeats`` says that an earlier line is the same."""
         from esoi.optimization.leaderboard import gate_cases
         from esoi.optimization.measurement_harness.case_loading import case_rows
         from esoi.optimization.measurement_harness.run_errors import SetupError
@@ -48,22 +49,20 @@ class Labels:
         columns = [c for c in rows[0] if c]
         if self.expected in self.given:
             raise SetupError(f"The column {self.expected} holds the right answers, so it can't be given to the functions too")
-        out, seen, met = [], {}, {}
+        out, seen, met = [], {}, set()
         for row in rows:
             if short := next((c for c in (self.expected, *self.given) if row[c] is None), ""):
                 raise SetupError(f"{self.path.name} has a line without a cell for {short}: {', '.join(v for v in row.values() if v)}. Leave the cell empty, with its separator, if no answer is right")
             inputs = {c: row[c] or "" for c in columns if c != self.expected}
             expect, asked = as_text(row[self.expected]), self.shown(columns)
-            if (same := (row.get("id"), *(inputs[c] for c in asked), expect)) in met:      # the same example again says nothing new, and would make a lead look surer than it is
-                met[same].update(times=met[same]["times"] + 1, gate=met[same]["gate"] or gate_cases.is_gate(row))
-                continue
             name = row.get("id") or " | ".join(inputs[c] for c in asked) or "(nothing)"
             if gate_cases.is_gate(row):      # a result lists the gate cases that failed with this sign between them
                 name = name.replace(gate_cases.SEPARATOR, ",")
             seen[name] = seen.get(name, 0) + 1
-            met[same] = {"id": name if seen[name] == 1 else f"{name} ({seen[name]})", "args": inputs, "expect": expect, "gate": gate_cases.is_gate(row),
-                        "heldout": (row.get("heldout") or "").strip().lower() == "yes", "times": 1}
-            out.append(met[same])
+            same = (row.get("id"), *(inputs[c] for c in asked), expect)
+            out.append({"id": name if seen[name] == 1 else f"{name} ({seen[name]})", "args": inputs, "expect": expect, "gate": gate_cases.is_gate(row),
+                        "heldout": (row.get("heldout") or "").strip().lower() == "yes", "repeats": same in met})
+            met.add(same)
         if not any(case["expect"] for case in out):
             raise SetupError(f"The column {self.expected} is empty in every line of {self.path.name}, so there is no right answer to compare with")
         return out
@@ -129,6 +128,12 @@ class Labels:
         return 1.0 if outcome == RIGHT else (self.empty or 0.0) if outcome == EMPTY else 0.0
 
 
+def repeated(cases: List[Dict[str, Any]]) -> str:
+    """How many lines repeat an earlier one, and which, or ''."""
+    found = [case["id"] for case in cases if case["repeats"]]
+    return f"{amount(len(found), 'line')} there {'repeats' if len(found) == 1 else 'repeat'} an earlier one ({', '.join(found[:3])}{' and others' if found[3:] else ''})" if found else ""
+
+
 def judge(answer: Any, expect: str) -> str:
     """Whether an answer is right, wrong or empty, beside the cell with the right one. None, a missing number (NaN) and a text of spaces are no answer, which is right where the cell is empty. Text has to
     be the same letter by letter, without the spaces around it; TRUE, True and true are the same; a number counts by its value, so 1 is 1.0."""
@@ -189,6 +194,13 @@ def labelled(score_file: str, cases: str, expected: str, empty: Optional[float] 
     """``load_cases, score_case, adapt, aggregate`` for the ``score.py`` of a component, whose ``__file__`` is ``score_file`` and from whose folder ``cases`` is found."""
     labels = Labels(Path(os.path.normpath(Path(score_file).parent / cases)), expected, given, empty)
 
+    def load_cases() -> List[Dict[str, Any]]:
+        from esoi.optimization.measurement_harness.run_errors import SetupError
+        cases = labels.cases()
+        if said := repeated(cases):      # results that are kept count each case as one of its own, so a copy would make a lead look surer than it is
+            raise SetupError(f"{labels.path.name}: {said}. {WHICH_IS_IT}. Nothing was measured")
+        return cases
+
     def score_case(fn: Callable, case: Dict[str, Any]) -> Dict[str, Any]:
         answer = fn("label", case["args"])
         outcome = judge(answer, case["expect"])
@@ -202,4 +214,4 @@ def labelled(score_file: str, cases: str, expected: str, empty: Optional[float] 
         failed = sum(one.startswith("raised ") for one in said)
         return {**{outcome: said.count(outcome) for outcome in (RIGHT, WRONG, EMPTY)}, **({FAILED: failed} if failed else {})}
 
-    return labels.cases, score_case, adapt, aggregate
+    return load_cases, score_case, adapt, aggregate

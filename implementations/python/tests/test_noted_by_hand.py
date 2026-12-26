@@ -810,3 +810,14 @@ def test_who_differed_can_come_round_and_the_owner_above_settles_only_what_is_op
     code, said = choose("Coo", "department-recruiters", "--why", "closer to the work")
     assert code == 0 and "chosen by Coo" in said and "chose different ways" not in bread("next", "hiring")[1]
     assert "not changed" in choose("Hanna", "central-team", "--why", "still")[1]   # and what was settled isn't undone by one of them
+
+
+def test_a_count_that_is_the_same_every_time_is_never_called_luck(bread):
+    """What is open then is whether other examples show it too, and more notes of the same example can't tell."""
+    measured(bread, "Numbers left in the program", "--lower-is-better")
+    for at, (way, result) in enumerate((("Tuesday market", "44"), ("ask-ten-customers", "68")) * 3):
+        note(bread, way, result, "--reason", f"counted, time {at}")
+        said = bread("leaderboard")[1]
+        assert "chance" not in said, said
+        assert result == "44" or "note other examples" in said or "note results from others" in said, said
+    assert "each way gave the same number every time" in said and "note results from others" in said

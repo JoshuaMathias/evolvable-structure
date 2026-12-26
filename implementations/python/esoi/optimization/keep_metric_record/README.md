@@ -80,7 +80,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 | 1 | `needs_first` | 100% (30 of 30 cases) | free |  |
 | 2 | `least_certain_first` | 47% (14 of 30 cases) | free |  |
 
-How sure: chance alone would rarely give `needs_first` a lead this large.
+How sure: the lead of `needs_first` is large enough to expect it on other cases like these.
 
 **How it is scored:** **[Measure the share of tries that turned out right](SPECS.md#metric-for-understand-next-focus)**. Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.

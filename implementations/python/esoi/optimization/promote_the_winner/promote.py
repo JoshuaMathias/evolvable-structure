@@ -412,7 +412,7 @@ def judge_choice(subject: Subject, choice: Choice) -> Proposal:
     proposal.selected, proposal.name = selected, chosen_name(subject, winner)
     own, rival = claimed_own, claimed_rival
     proposal.how = (f"{winner} is to replace the selected {current}, because {'' if fails.startswith('its') else 'it '}{fails}" if (fails := gate_cases.why_failed(own) or choice.unfit) else f"{winner} beats the selected {current}" if sure
-                    else f"{winner} is ahead of the selected {current}, but it may be chance")
+                    else f"{winner} is ahead of the selected {current}, {rival_decisions.NOT_ENOUGH}")
     reason = "; ".join(x for x in (reason, choice.why) if x)
     proposal.selected_by = (cascade_evidence if choice.via_cascade else evidence)(own, rival, current, winner, today, reason, sure)
     proposal.offer = choice.offer

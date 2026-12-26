@@ -124,7 +124,7 @@ def ownership_problems(ctx: Context) -> List[str]:
     if config.package and not config.root_python_files:   # a project that named no package has not chosen where its code goes, and a script at its root is where people keep one
         for f in ctx.files:
             if "/" not in f and f.endswith(".py") and f not in config.root_python_allow and not ctx.waived("S3", f):
-                bad.append(f"S3 {f}: .py file at the repo root (use tests/, scripts/ or the package)")
+                bad.append(f"S3 {f}: .py file at the repo root (use tests/, scripts/ or the package, or allow it: `root_python_files = true` in esoi.toml)")
     return bad
 
 

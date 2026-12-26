@@ -38,7 +38,7 @@ Part of [Pragmatic Understanding](../README.md)
 | 1 | `recorded_signals` | 100% (18 of 18 cases) | free |  |
 | 2 | `count_the_items` | 44% (8 of 18 cases) | free |  |
 
-How sure: chance alone would rarely give `recorded_signals` a lead this large.
+How sure: the lead of `recorded_signals` is large enough to expect it on other cases like these.
 
 **How it is scored:** **[Measure the share of tries that turned out right](SPECS.md#metric-for-ground-problems-in-context)**. Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.

@@ -231,7 +231,7 @@ def run_select(config, args: argparse.Namespace) -> int:
 
 
 TABLE = """
-compare | needs_config=False | Which of two functions gets more of your own examples right, where they differ, and how sure that is. It needs no project and writes nothing
+compare | needs_config=False | Which of two functions gets more of your own examples right, where they differ, and how sure that is. Each function gets text, as the table has it, and gives back a text, a number, or true or false, which is right or wrong; for other inputs, or an amount such as a length, start a project (`esoi init`). It needs no project itself and writes nothing
     functions | nargs=+ metavar=FILE.py:FUNCTION | The functions to compare, the one you use now first
     --cases | required=True metavar=FILE.csv | Your examples, one per line, with what goes in and the right answer in columns
     --expected | required=True metavar=COLUMN | The column with the right answer; an empty cell means that no answer is right

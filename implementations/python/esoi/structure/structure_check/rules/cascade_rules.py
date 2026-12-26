@@ -80,7 +80,7 @@ def disagreement_lines(ctx: Context, metric: Dict[str, str], component: str, sel
         if said is not None and not said.changed:
             advice.append(f"{line}. {said.beside(sid, selected)}")
         elif current.winner == recorded.winner and declared_choice.unsure(current, selected, policy):
-            advice.append(line + "; that lead may be chance, and more cases would settle it")
+            advice.append(line + "; that lead isn't enough to expect the same on other cases, and more would settle it")
         elif current.winner == recorded.winner and (wait := declared_choice.not_counting_yet(ctx.config, component, current.compared.get(selected), current.compared.get(current.winner))):
             advice.append(f"{line}. {wait}")
         elif current.winner == recorded.winner and current.winner != selected:   # current and recorded results agree: a real disagreement

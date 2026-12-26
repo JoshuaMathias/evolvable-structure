@@ -72,7 +72,7 @@ def test_a_half_written_last_line_is_skipped_told_of_and_never_continued(shop, n
     assert lines[line - 1] == whole.splitlines()[-1][:45] and "greet" in lines[line]   # the new row stands on a line of its own
     assert path.read_text().endswith("\n")
     code, said = shop.esoi("select", "--promote", "--dry-run")
-    assert "greet is ahead of the selected plain, but it may be chance" in said
+    assert "greet is ahead of the selected plain, but not by enough to expect the same on other cases" in said
 
 
 def test_a_run_in_which_every_case_raised_is_an_outage_and_promotes_nothing(shop):

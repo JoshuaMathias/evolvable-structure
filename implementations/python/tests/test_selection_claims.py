@@ -81,7 +81,7 @@ def test_in_sample_significant_but_held_out_is_not():
     assert whole.significant and whole.p < 0.05                      # in sample the lead looks real
     held = rival_decisions.decisions(data, "a", per_case=every, policy=switching_policy.Policy(holdout=0.3))[0]
     assert not held.significant and held.p > 0.05 and held.outcome == "rival"
-    assert "but it may be chance" in held.text and "1 of " in held.text   # one case of the held-out part disagrees
+    assert "but not by enough to expect the same on other cases" in held.text and "1 of " in held.text   # one case of the held-out part disagrees
     assert held.other["part"] == "heldout" and int(held.other["cases"]) < 30
 
 
