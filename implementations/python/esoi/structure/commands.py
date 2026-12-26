@@ -649,13 +649,12 @@ def run_answer(config, args: argparse.Namespace) -> int:
     return answers_in_project.run_cli(config, args)
 
 
-def turn_metric(config, solution_id: str, direction: str, by: str, apply: bool) -> int:
+def turn_metric(config, solution_id: str, row, direction: str, by: str, apply: bool) -> int:
     """``esoi new metric SOLUTION --lower-is-better`` for a metric that is written: its words stay, with which way is better behind them."""
     from esoi.optimization.keep_metric_record import understood
     from esoi.optimization.leaderboard import closed_answers
-    from esoi.structure.intent_registry import registry, rowedit
-    ident = f"metric-{solution_id}"
-    row = next(m for m in registry.load(config).metrics if m.get("metric_id") == ident)
+    from esoi.structure.intent_registry import measuring, rowedit
+    ident = next((sid for sid in measuring.measuring_ids(row) if (held := rowedit.locate(config, sid)) and (held.row.get("purpose") or "").strip()), row["metric_id"])      # where its words are kept
     before = " ".join((row.get("purpose") or row.get("name") or "").split())
     words = f"{closed_answers.without_better(before)} ({direction} is better)"
     if closed_answers.better(before) == direction:
@@ -668,12 +667,12 @@ def turn_metric(config, solution_id: str, direction: str, by: str, apply: bool) 
             print(failure(f"{exc}"), file=sys.stderr)
             return 2
     print(f"{'Wrote' if apply else 'Would write'} {ident}: {words}")
-    return print_lines(understood.metric_said_back(solution_id, words) + ([] if apply else ["Nothing is written yet: add --apply"]), None)
+    return print_lines(understood.metric_said_back(solution_id, words, metric_id=ident) + ([] if apply else ["Nothing is written yet: add --apply"]), None)
 
 
 def run_new(config, args: argparse.Namespace) -> int:
     from esoi.optimization.keep_metric_record import understood
-    from esoi.optimization.leaderboard import closed_answers, left_open, noted_by_hand
+    from esoi.optimization.leaderboard import closed_answers, left_open, noted_by_hand, noted_standing
     from esoi.structure.library_adoption import written_for_a_person
     if args.what == "implementation" and args.id and closed_answers.unknown(args.name or ""):      # no other way comes to mind: the one there is can be tried
         if args.apply:
@@ -693,8 +692,8 @@ def run_new(config, args: argparse.Namespace) -> int:
                 listed = ", ".join(r["solution_id"] for r in every[:12]) or 'none yet (esoi specs add INTENT solution "TEXT" --apply)'
                 print(failure(f'Say which solution: `esoi new metric SOLUTION_ID "WHAT IT MEASURES" --apply`; the solutions are: {listed}'), file=sys.stderr)
                 return 2
-        if not args.name and (args.lower_is_better or args.higher_is_better) and any(m.get("metric_id") == f"metric-{args.id}" for m in registry_module.load(config).metrics):
-            return turn_metric(config, args.id, "lower" if args.lower_is_better else "higher", args.by, args.apply)
+        if not args.name and (args.lower_is_better or args.higher_is_better) and (held := noted_standing.metrics_of(registry_module.load(config), args.id)):
+            return turn_metric(config, args.id, held[0], "lower" if args.lower_is_better else "higher", args.by, args.apply)
         if args.name and (args.lower_is_better or args.higher_is_better):      # kept in the metric's own words, where every result noted later reads it
             from esoi.optimization.leaderboard.closed_answers import better
             wanted = "lower" if args.lower_is_better else "higher"

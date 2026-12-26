@@ -122,6 +122,16 @@ def understood(argv: List[str]) -> Tuple[argparse.Namespace, Any, bool]:
 
 
 def main(argv: Optional[List[str]] = None) -> int:
+    """Carry out one command; a file of the project that can't be read as it is ends it with a line that says what to mend."""
+    from esoi.structure.intent_registry.config import ConfigError
+    try:
+        return carried_out(argv)
+    except ConfigError as exc:
+        print(failure(exc), file=sys.stderr)
+        return 2
+
+
+def carried_out(argv: Optional[List[str]] = None) -> int:
     from esoi.structure.library_adoption import screen
     with screen.dressed():
         args, config, goes_on = understood(sys.argv[1:] if argv is None else list(argv))

@@ -7,6 +7,7 @@ import pytest
 from esoi.optimization.leaderboard import arm_selection, rival_decisions, switching_policy
 from esoi.optimization.leaderboard import stats
 from esoi.structure.intent_registry import tables
+from esoi.structure.intent_registry.config import ConfigError
 from test_cascade import set_cascade
 
 
@@ -108,6 +109,9 @@ def test_holdout_is_read_from_the_selection_table_and_is_not_a_solution_choice(c
     held = dataclasses.replace(cfg, selection={"holdout": 0.3})
     assert switching_policy.holdout_fraction(held) == 0.3 and held.selection_choices == {}
     assert switching_policy.holdout_fraction(cfg) == 0.0
+    for wrong in (20, -0.1, 1, "0.2", None):
+        with pytest.raises(ConfigError, match="holdout is"):
+            dataclasses.replace(cfg, selection={"holdout": wrong})
 
 
 def test_promotion_changes_selected_and_never_the_metric_command(cfg):

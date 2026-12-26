@@ -9,21 +9,8 @@ from esoi.optimization.leaderboard.results_log import Row, Rows
 
 def pass_rate(row: Row) -> float:
     """The score a row is ranked by. A row recorded with a balanced score (its component sets ``[balance.<component>]``,
-    see ``esoi.optimization.measurement_harness.balance``) ranks by that, so accuracy bought with a large price in money or time does not win by itself.
-    Otherwise passed over cases; a blank or malformed count reads as zero, so one bad line cannot stop the whole board."""
-    try:
-        if str(row.get("balanced") or "").strip():
-            return float(row["balanced"])
-    except ValueError:
-        pass
-    def count(name: str) -> int:
-        try:
-            return int(float(row.get(name) or 0))
-        except ValueError:
-            return 0
-    if count("runs") > 1:   # a pool of repeated runs (``stage_standings.pooled_row``): every run's cases count
-        return count("passed_total") / max(count("cases_total"), 1)
-    return count("passed") / max(count("cases"), 1)
+    see ``esoi.optimization.measurement_harness.balance``) ranks by that, so accuracy bought with a large price in money or time does not win by itself. Otherwise passed over cases."""
+    return float(row["balanced"]) if str(row.get("balanced") or "").strip() else accuracy(row)
 
 
 def result_words(row: Row) -> str:
@@ -54,14 +41,10 @@ SIMULATED = "simulated"
 
 
 def accuracy(row: Row) -> float:
-    """The share of cases passed (a pooled row's totals, else its own counts), never the balanced score: what a pass bar
+    """The share of cases passed (the totals of a pool of repeated runs, ``stage_standings.pooled_row``, else its own counts), never the balanced score: what a pass bar
     (``all-pass``, ``min-pass-rate``) reads."""
-    try:
-        passed = float(row.get("passed_total") or row.get("passed") or 0)
-        cases = float(row.get("cases_total") or row.get("cases") or 0)
-    except ValueError:
-        return 0.0
-    return passed / cases if cases else 0.0
+    passed, cases = ("passed_total", "cases_total") if float(row.get("runs") or 0) > 1 else ("passed", "cases")
+    return float(row.get(passed) or 0) / max(float(row.get(cases) or 0), 1)
 
 
 def is_simulated(row: Row) -> bool:
@@ -82,10 +65,7 @@ def higher(row: Row, other: Row) -> bool:
 
 
 def passes(row: Row) -> int:
-    try:
-        return int(float(row.get("passed") or 0))
-    except ValueError:
-        return 0
+    return int(float(row.get("passed") or 0))
 
 
 def cost_per_passing(row: Row) -> Optional[Tuple[str, float]]:

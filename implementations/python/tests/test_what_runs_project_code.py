@@ -42,7 +42,7 @@ USES = {
     "milestones": ["milestones migrate"], "version": ["version"], "evolvability": ["evolvability"], "parts": ["parts"], "hygiene": ["hygiene"],
     "compare": ["compare demo/greet.py:greet tools/other.py:greet --cases table.csv --expected label"], "run": [f"run {COMPONENT} --impl {WAY} --record"], "stale": ["stale --count", f"stale --explain {COMPONENT}"],
     "attest": [f"attest {COMPONENT} live --reason 'Only a comment changed'", f"attest {SOLUTION} live --result 3/4 --reason 'It went well' --higher-is-better"], "leaderboard": ["leaderboard"], "cascade": ["cascade"], "next": ["next", f"next {SOLUTION}"], "evidence": ["evidence list", "evidence rank"],
-    "structure-fit": [f"structure-fit {SOLUTION}:{WAY}"], "evidence-table": ["evidence-table"], "cassette": ["cassette stats there"], "select": ["select", "select --promote"], "lock": ["lock"],
+    "structure-fit": [f"structure-fit {SOLUTION}:{WAY}"], "cassette": ["cassette stats there"], "select": ["select", "select --promote"], "lock": ["lock"],
     "requirements": ["requirements"], "install": ["install"], "consumer": ["consumer check --registry used.csv --library kit"], "follow": ["follow --parent kit"],
 }
 

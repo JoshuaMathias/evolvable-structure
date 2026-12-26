@@ -14,8 +14,9 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
-from esoi.structure.intent_registry import authorship, days, intents
+from esoi.structure.intent_registry import authorship, days, intents, measuring
 from esoi.structure.intent_registry.config import Config
+from esoi.terminal_text import quoted
 from esoi.structure.intent_registry.specs import FILES, HUMAN_COLUMN, REVIEW_COLUMN
 from esoi.structure.intent_registry.tables import SEP, ids, read_csv, read_header, write_csv
 
@@ -136,6 +137,9 @@ def set_fields(config: Config, ident: str, changes: Dict[str, object], by: str =
     if wrong:
         raise UnknownField(f"{found.name} has no field {', '.join(repr(f) for f in wrong)}; the fields are: {', '.join(allowed)}")
     new = {field: cell_of(value) for field, value in changes.items()}
+    for sid in measuring.measuring_ids(found.row) if found.kind == "metric" else ():      # its words are read from the solution that carries it out, so they would be written here and never read
+        if held := [f for f in changes if f in measuring.TEXT and ((owner := locate(config, sid)) and owner.row.get(f) or "").strip()]:
+            raise UnknownField(f"{found.ident} takes its {held[0]} from {sid}: `esoi specs set {sid} {held[0]} {quoted(new[held[0]])}`")
     done = {field: (found.row.get(field, ""), text) for field, text in new.items() if found.row.get(field, "") != text}
     if done:
         if done.get("selected", ("", ""))[1] and "selected_by" not in new:   # a selection is never without who made it and when

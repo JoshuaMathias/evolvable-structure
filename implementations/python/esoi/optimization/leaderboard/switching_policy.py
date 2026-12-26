@@ -83,13 +83,8 @@ def sufficient_tier_for(config: Config, solution_ids, metric=None) -> str:
 
 
 def holdout_fraction(config: Config) -> float:
-    """``[selection] holdout`` as a fraction between 0 and 1 (0, the default, keeps no case out: every claim is on the cases the choice used)."""
-    table = getattr(config, "selection", None)
-    try:
-        value = float(table.get("holdout", 0)) if isinstance(table, dict) else 0.0
-    except (TypeError, ValueError):
-        return 0.0
-    return value if 0 < value < 1 else 0.0
+    """``[selection] holdout``: the share of the cases kept out of the choice (0, the default, keeps no case out: every claim is on the cases the choice used)."""
+    return float(config.selection.get("holdout", 0)) if isinstance(getattr(config, "selection", None), dict) else 0.0
 
 
 def policies(config: Config, registry: Registry, per_case: Optional[List[Row]]) -> Dict[str, Policy]:

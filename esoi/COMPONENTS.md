@@ -84,7 +84,7 @@ Edit the CSV, never this file. The rules are listed by `esoi rules`.
 | Specification Search Cases | `eval-spec_search` | evaluation | Cases and scorer for Specification search. | spec-search |
 | Public Evidence Cases | `eval-public_evidence` | evaluation | Cases for grading evidence and for ranking candidates on one shared basis. | public-evidence |
 | Choice Statistics | `stats` | core | Wilson interval, exact paired McNemar test and Holm correction for choosing by metric. | leaderboard |
-| Evidence Table | `evidence-table` | tools | Markdown table of every evaluated solution's arms with intervals, verdicts and public evidence, written between markers. | leaderboard |
+| Evidence Table | `evidence-table` | tools | A recorded result as the cells of a table: pass rate with its interval, cost, seconds and public evidence. | leaderboard |
 | One-Line Entry | `one-line-entry` | tools | One line for any solution or intent: run(id, input) through the declared interface, and its offline check. | implementation-selection, structure-check, apply-framework |
 | Standards Navigation | `standards-navigation` | tools | Showing an author only the standards whose risk tags and paths match the file in hand, checking a commit against them on the lines it adds, and measuring on past commits whether the standards shown for a task were the ones its work needed. | esoi-for-ai |
 | Specs Beside the Code | `beside-code-specs` | tools | Specs kept beside the code: where each spec belongs, the moves that put it there or back, and the advisory rule S40. | intent-registry |

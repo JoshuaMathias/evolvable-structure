@@ -150,10 +150,7 @@ page line reads "The metric's leader at <tier>, the tier stated as sufficient fo
 A slice verdict for one circumstance (see [measure per circumstance](../how-to/measure-per-circumstance.md)) always requires
 significance, because an add-on must show its marginal value over the baseline.
 
-`esoi select --promote` follows the same verdict. `esoi evidence-table --file README.md` writes a table of every arm (interval,
-cost per passing case and seconds for information, the verdict and its p-value, and below it the rule in force, written from your `[switching]` settings) between two marker lines
-(`<!-- esoi:evidence-table:begin -->` and `<!-- esoi:evidence-table:end -->`), with what others measured beside it and never
-added to it. The mathematics is in `esoi/optimization/leaderboard/stats.py`, standard library only.
+`esoi select --promote` follows the same verdict. The mathematics is in `esoi/optimization/leaderboard/stats.py`, standard library only.
 
 Whether a consumer takes a new selection the day it ships is the consumer's choice, not the library's: see
 [pin selections for production and update on your schedule](../how-to/pin-selections-for-production.md).
