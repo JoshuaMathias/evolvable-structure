@@ -4,11 +4,12 @@ down where a person can change them (``[balance.<component>]`` in the configurat
 Why: an implementation that is two points more accurate but ten times as slow and expensive is not necessarily better, so a
 metric that ranks by accuracy alone picks it anyway. Each of the three parts is turned into a score between 0 and 1:
 
-  accuracy score = cases passed / cases run (or the mean of each case's graded ``score`` when the scorer grades every case)
-  cost score     = 1 - (dollars per case / cost budget per case), never below 0 (a run that spends the whole budget scores 0)
-  time score     = 1 - (seconds per case / time budget per case), never below 0
+  accuracy score = 1 when the case passed and 0 when not (or its graded ``score`` when the scorer grades every case)
+  cost score     = 1 - (what the case cost / cost budget per case), never below 0 (a case that spends the whole budget scores 0)
+  time score     = 1 - (what the case took / time budget per case), never below 0
 
-and the balanced score is the weighted sum (weights sum to 1). The weights are never assumed: they express what the solution's own ideals say the parts
+and the balanced score of a case is the weighted sum (weights sum to 1). A run scores the mean of its cases, and a part of a run the mean of its own: one definition for the
+score, the test and the parts. The weights are never assumed: they express what the solution's own ideals say the parts
 are worth against each other, and the solution ``weighing-metric-parts`` (``measurement_harness/weighing``) decides them and says how; a table with no weights
 is refused. Free and instant arms score full marks on cost and time, so a
 paid stage has to buy its price in accuracy, and the metric says by how much. Standard library only.
@@ -22,6 +23,8 @@ from typing import Any, Dict, List, Mapping, Optional, Sequence
 from esoi.optimization.measurement_harness.run_errors import SetupError
 
 PARTS = ("accuracy", "cost", "time")
+BY_CASE = "each case"      # the ``score_basis`` of a result: every case was scored with its own cost and time. A result without it was scored on the averages, by an earlier version
+TOTAL_ONLY = "total only"      # the same of a result without a score, because what each case cost or took isn't known
 AS_A_SCORE = ("Give each case a score from 0 to 1, where 1 is best. For a count, take the most it can be, the same for every implementation: "
               "count / most where more is better, 1 - count / most where less is. Nothing was recorded")
 
@@ -61,29 +64,24 @@ def settings(table: Optional[Mapping[str, Any]]) -> Optional[Dict[str, Any]]:
     return {"weights": weights, "cost_per_case_usd": cost_budget or 1.0, "seconds_per_case": seconds_budget or 1.0, "source": str(table.get("source", ""))}
 
 
-def rounding_matters(table: Optional[Mapping[str, Any]], part: str, cases: int = 1) -> bool:
-    """Whether what results lost before version 0.22 could move this score by a hundredth: the time of each case was kept to 0.1 s and the cost of a run to $0.0001."""
+def rounding_matters(table: Optional[Mapping[str, Any]]) -> bool:
+    """Whether the time that results lost before version 0.22, when each was kept to 0.1 s, could move this score by a hundredth."""
     cfg = settings(table)
-    if cfg is None:
-        return False
-    lost = 0.05 / cfg["seconds_per_case"] if part == "time" else 0.00005 / max(cases, 1) / cfg["cost_per_case_usd"]
-    return cfg["weights"][part] * lost >= 0.01
+    return cfg is not None and cfg["weights"]["time"] * 0.05 / cfg["seconds_per_case"] >= 0.01
 
 
-def balanced(passed: int, cases: int, cost_usd: Any, seconds: float, table: Optional[Mapping[str, Any]]) -> Dict[str, Any]:
-    """``{accuracy, cost_per_case, seconds_per_case, balanced}`` for one run, or ``{}`` when the component sets no balance
-    or a cost that counts is unknown (a score never treats an unknown price as free)."""
-    cfg = settings(table)
-    unknown = cost_usd == "" or cost_usd is None
-    if cfg is None or cases <= 0 or (unknown and cfg["weights"]["cost"]):
+def balanced(credits: Sequence[float], costs: Sequence[Optional[float]], seconds: Sequence[Optional[float]], table: Optional[Mapping[str, Any]],
+             shares: Optional[Sequence[float]] = None) -> Dict[str, Any]:
+    """``{accuracy, cost_per_case, seconds_per_case, balanced}`` of a run: the mean over its cases (``shares``: how much each counts, where that isn't the same). ``{}`` when the component sets no
+    balance, or where the cost or time of a case counts and isn't known: it is neither taken for free nor shared out."""
+    scores = case_scores(credits, costs, seconds, table)
+    if not scores:
         return {}
-    accuracy = passed / cases
-    per_cost, per_time = 0.0 if unknown else float(cost_usd) / cases, float(seconds) / cases
-    w = cfg["weights"]
-    score = (w["accuracy"] * accuracy + w["cost"] * clamp(1 - per_cost / cfg["cost_per_case_usd"])
-             + w["time"] * clamp(1 - per_time / cfg["seconds_per_case"]))
-    return {"accuracy": round(accuracy, 4), "cost_per_case": "" if unknown else per_cost, "seconds_per_case": per_time,
-            "balanced": round(score, 4)}
+    shares = shares or [1.0] * len(scores)
+
+    def mean(values: Sequence[Optional[float]]) -> Any:
+        return "" if None in values else math.fsum(s * v for s, v in zip(shares, values)) / math.fsum(shares)
+    return {"accuracy": round(mean(credits), 4), "cost_per_case": mean(costs), "seconds_per_case": mean(seconds), "balanced": round(mean(scores), 4)}
 
 
 def by_score(component: str) -> str:
@@ -106,20 +104,17 @@ def grades(rows: Sequence[Mapping[str, Any]]) -> Optional[List[float]]:
     return [0.0 if raised(row) else float(row["score"]) for row in rows] if graded else None
 
 
-def graded_credit(rows: Sequence[Mapping[str, Any]]) -> Optional[float]:
-    """The accuracy credit of a run whose scorer grades every case (such as an F-score of a multi-label case): the sum of the scores, so ``balanced`` takes the mean score as its accuracy.
-    ``None`` when no row has a score, and the accuracy is then the share of cases passed."""
-    found = grades(rows)
-    return None if found is None else math.fsum(found)      # the same whatever the order of the cases
+def credits_of(rows: Sequence[Mapping[str, Any]]) -> List[float]:
+    """What each case counts for accuracy: its graded score, or 1 when it passed and 0 when not."""
+    return grades(rows) or [1.0 if row["ok"] else 0.0 for row in rows]
 
 
-def case_scores(accuracies: Sequence[float], costs: Sequence[float], seconds: Sequence[float], table: Optional[Mapping[str, Any]]) -> List[float]:
-    """The balanced score of each case on its own (its graded score, or 1 when it passed and 0 when not; that case's share of the cost and its own seconds, against the
-    same budgets and weights as ``balanced``), or ``[]`` when the component sets no balance. These are the per-case numbers the
-    leaderboard's sign-flip test compares when a solution's authoritative metric is the balanced score."""
+def case_scores(credits: Sequence[float], costs: Sequence[Optional[float]], seconds: Sequence[Optional[float]], table: Optional[Mapping[str, Any]]) -> List[float]:
+    """The balanced score of each case, from what it counts for accuracy (``credits_of``), its own cost and its own time, or ``[]`` when the component sets no balance or a cost or time that
+    counts isn't known (None). The leaderboard's sign-flip test compares these numbers, and their mean is the score of the run."""
     cfg = settings(table)
-    if cfg is None:
+    if cfg is None or any(cfg["weights"][part] and None in values for part, values in (("cost", costs), ("time", seconds))):
         return []
     w = cfg["weights"]
-    return [round(w["accuracy"] * float(accuracy) + w["cost"] * clamp(1 - cost / cfg["cost_per_case_usd"])
-                  + w["time"] * clamp(1 - sec / cfg["seconds_per_case"]), 6) for accuracy, cost, sec in zip(accuracies, costs, seconds)]
+    return [round(w["accuracy"] * float(credit) + w["cost"] * clamp(1 - (cost or 0) / cfg["cost_per_case_usd"])
+                  + w["time"] * clamp(1 - (sec or 0) / cfg["seconds_per_case"]), 6) for credit, cost, sec in zip(credits, costs, seconds)]

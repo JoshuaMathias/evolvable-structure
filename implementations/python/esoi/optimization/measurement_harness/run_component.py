@@ -57,7 +57,7 @@ from esoi.optimization.measurement_harness.record_result import record_result
 from esoi.optimization.measurement_harness.record_slices import record_slices
 from esoi.optimization.measurement_harness.run_arguments import Target, build_parser, failed_case_names
 from esoi.optimization.measurement_harness.run_cases import Tools, run_cases
-from esoi.optimization.measurement_harness.resource_metering.interface import run_cost
+from esoi.optimization.measurement_harness.resource_metering.interface import case_costs, run_cost
 from esoi.optimization.measurement_harness.run_errors import RunError
 from esoi.optimization.when_metrics_are_run.interface import SIMULATED_MODEL, declared_live, declares_simulated, impl_path, run_guards, run_log, tier_plan
 from esoi.optimization.measurement_harness import foundation_parts
@@ -144,14 +144,14 @@ class Totals(NamedTuple):
 def score_summary(run: Run, summary: Dict[str, Any], parts: list, rows: list) -> Totals:
     """Add the balanced score (blended with the foundation's parts when there are any); returns the run's totals."""
     config, component, builds = run.config, run.component, run.builds
-    cost = run_cost(config, summary, summary["model"])
-    credit = balance.graded_credit(rows)
-    if parts:
-        summary.update(foundation_parts.blend(summary, cost, parts, builds, config.balance.get(component), credit))
-        return Totals(summary["passed"], summary["cases"], run_cost(config, summary, summary["model"]))
-    summary.update(balance.balanced(summary["passed"] if credit is None else credit, len(rows), cost, summary["seconds"],
-                                    config.balance.get(component)))
-    return Totals(summary["passed"], len(rows), cost)
+    cost, table = run_cost(config, summary, summary["model"]), config.balance.get(component)
+    summary.update(foundation_parts.blend(config, summary, cost, parts, builds, table, rows) if parts else
+                   balance.balanced(balance.credits_of(rows), case_costs(config, summary, rows), [r["seconds"] for r in rows], table))
+    if "balanced" in summary:
+        summary.update(score_basis=balance.BY_CASE, slowest_case=max(r["seconds"] for r in rows) if rows else "")
+    elif table:
+        summary["score_basis"] = balance.TOTAL_ONLY
+    return Totals(summary["passed"], summary["cases"], run_cost(config, summary, summary["model"]) if parts else cost)
 
 
 def say_totals(run: Run, summary: Dict[str, Any], totals: Totals, parts: list, rows: list) -> None:
@@ -172,9 +172,11 @@ def say_totals(run: Run, summary: Dict[str, Any], totals: Totals, parts: list, r
     elif missing := gate_cases.not_run(summary):
         say(f"Note: only {missing[0]} of {missing[1]} gate cases were run, so the gates are not shown to hold; an arm is promoted only on a run of every gate case")
     if "balanced" in summary:
-        priced = f"${figure(summary['cost_per_case'])}/case" if summary["cost_per_case"] != "" else "cost unknown"
-        say(f"Balanced score {summary['balanced']} = accuracy {summary['accuracy']}, {priced}, "
-            f"{figure(summary['seconds_per_case'])}s/case (weights and budgets: [balance.{component}] in the configuration)")
+        priced = f"${figure(summary['cost_per_case'])}/case (${figure(cost)} in all)" if summary["cost_per_case"] != "" else "cost unknown"
+        say(f"Balanced score {summary['balanced']}, the mean of its cases: accuracy {summary['accuracy']}, {priced}, {figure(summary['seconds_per_case'])}s/case "
+            f"(slowest {figure(summary['slowest_case'])}s); weights and budgets: [balance.{component}] in the configuration")
+    elif component in run.config.balance:
+        say(f"No balanced score: what each case cost{' or took' if parts else ''} isn't known, only the total, and [balance.{component}] counts it case by case")
     elif (found := balance.grades(rows)) and component not in run.config.balance and any(g != bool(r["ok"]) for g, r in zip(found, rows)):
         say(f"Note: each case has a score of its own, {sum(found) / len(found):.4g} on average, and only pass or fail decides yet. To decide by the scores, write in esoi.toml, then run each implementation again:")
         say(balance.by_score(component))
@@ -226,7 +228,7 @@ def record_run(run: Run, summary: Dict[str, Any], rows: list, parts: list) -> No
         key = dict(component=component, impl=summary["impl"], cases_sha=cases_digest(component, config.evaluation),
                    circumstances_sha=circumstances.digest(circs) if circs else "", sample=summary["sample"])
         joined = [dict(key, case_id=f"{p.name}:{r['case_id']}", heldout="", ok=r["ok"], calls=r.get("calls", 0), tokens_in=0,
-                       tokens_out=0, seconds=r.get("seconds", 0), circumstances="", score="") for p in parts for r in p.per_case]
+                       tokens_out=0, seconds=r.get("seconds", 0), cost_usd=r.get("cost_usd", ""), circumstances="", score="") for p in parts for r in p.per_case]
         if joined:
             write_per_case(config, joined)
 
@@ -424,5 +426,5 @@ def rows_to_reuse(config: Config, component: str, impl: str, cases_sha: str, arg
     found = run_log.reusable(config.root / config.runs_log, component, impl, cases_sha, version.current.split(";")[0].split("#")[0], version.is_current, digests,
                              lambda kept: choice.inputs.still_holds(kept) and choice.scorers.same(kept))
     settled = set(choice.plan.settled())
-    timed = balance.rounding_matters(config.balance.get(component), "time")      # an earlier esoi wrote a short time down as 0.0
+    timed = balance.rounding_matters(config.balance.get(component))      # an earlier esoi wrote a short time down as 0.0
     return {cid: row for cid, row in found.items() if cid in settled and not (timed and not float(row.get("seconds") or 0))}

@@ -3,19 +3,20 @@ from __future__ import annotations
 
 import datetime
 import json
+import math
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable, Dict, FrozenSet, List, Mapping, Optional, Sequence, Tuple
 
-from esoi.optimization.leaderboard import arm_kinds, case_identity, gate_cases, lead_requirement, ranking, stats, rival_pairing
+from esoi.optimization.leaderboard import arm_kinds, case_identity, gate_cases, held_out_parts, lead_requirement, ranking, stats, rival_pairing
 from esoi.optimization.leaderboard.parent_confirmation.interface import Reading, peer_floor
 from esoi.optimization.leaderboard import results_log
 from esoi.optimization.leaderboard.results_log import Row
 from esoi.optimization.leaderboard.held_out_parts import whole_row
 from esoi.optimization.leaderboard.cascade_stages import Stage, load_stages
 from esoi.structure.intent_registry import intents
-from esoi.structure.intent_registry.tables import once_per_snapshot
+from esoi.structure.intent_registry.tables import ids, once_per_snapshot
 
 PEER_READING = Reading(lead_requirement.target, lead_requirement.counts, lead_requirement.PEER, stats.fisher_exact_two_sided)   # what the ``peer`` floor takes from ``lead_requirement`` and ``stats``
 
@@ -185,17 +186,7 @@ def with_case_runs(config, component: str, row: Row, cases: Optional[FrozenSet[s
     has the outcome of the newest run. A reused outcome counts only where the case has no other. ``cases`` limits it to a part of the cases."""
     if int(float(row.get("runs") or 0)) < 2:
         return row
-    from esoi.optimization.when_metrics_are_run import run_log
-    path = config.root / config.runs_log
-    entries = once_per_snapshot(("runs log", str(path)), lambda: run_log.read(path))
-    done = {e["run_id"] for e in entries if e["kind"] == "end" and e["status"] == "done"}
-    same = ("impl", "cases_sha", "git_sha", "sample")
-    runs: Dict[str, List[Dict[str, str]]] = {}
-    for e in entries:
-        if e["kind"] == "case" and e["recorded"] == "yes" and e["run_id"] in done and e["component"] == component \
-                and all((e.get(k) or "").strip() == (row.get(k) or "").strip() for k in same) and (cases is None or e["case_id"] in cases) \
-                and (not row.get("scorer_fingerprint") or run_log.stored_row(e).get("scorer", "") == row["scorer_fingerprint"]):
-            runs.setdefault(e["run_id"], []).append(e)
+    runs = {at: [e for e in found if cases is None or e["case_id"] in cases] for at, found in recorded_runs(config, component, row).items()}
     fresh = [found for found in runs.values() if any(e.get("status") != "reused" for e in found)]
     listed = [e for found in fresh for e in found]
     if len(fresh) != int(float(row["runs"])) or len(listed) != int(float(row["cases_total"])) or sum(e["ok"] == "1" for e in listed) != int(float(row["passed_total"])):
@@ -206,25 +197,91 @@ def with_case_runs(config, component: str, row: Row, cases: Optional[FrozenSet[s
     for e in listed:
         outcomes.setdefault(e["case_id"], "1" if e["ok"] == "1" else "0")
     found = dict(row, case_runs=json.dumps(outcomes))
-    if str(row.get("balanced") or "").strip() and (scores := scores_of_runs(config, component, row, listed, len(fresh))):
+    if str(row.get("balanced") or "").strip() and (scores := scores_of_runs(config, component, row, fresh)) and abs(sum(scores.values()) / len(scores) - float(row["balanced"])) < 0.0006:      # else the weights changed since
         found["case_scores"] = json.dumps(scores)
     return found
 
 
-def scores_of_runs(config, component: str, row: Row, listed: List[Dict[str, str]], runs: int) -> Dict[str, float]:
-    """``{case id: its mean score}`` over the pooled runs, worked out as each run did it; empty where that is not the score the runs were recorded with (the weights changed since)."""
-    from esoi.optimization.measurement_harness.record_slices import case_balanced_scores
+def recorded_runs(config, component: str, row: Row) -> Dict[str, List[Row]]:
+    """``{run id: its case entries}`` of the recorded runs that ended, in the log of runs, of the implementation, cases, version, sample and scorer of a result."""
     from esoi.optimization.when_metrics_are_run import run_log
+    path = config.root / config.runs_log
+    entries = once_per_snapshot(("runs log", str(path)), lambda: run_log.read(path))
+    done = {e["run_id"] for e in entries if e["kind"] == "end" and e["status"] == "done"}
+    runs: Dict[str, List[Row]] = {}
+    for e in entries:
+        if e["kind"] == "case" and e["recorded"] == "yes" and e["run_id"] in done and e["component"] == component \
+                and all((e.get(k) or "").strip() == (row.get(k) or "").strip() for k in ("impl", "cases_sha", "git_sha", "sample")) \
+                and (not row.get("scorer_fingerprint") or run_log.stored_row(e).get("scorer", "") == row["scorer_fingerprint"]):
+            runs.setdefault(e["run_id"], []).append(e)
+    return runs
+
+
+def costs_and_times(config, row: Row, run: List[Row]) -> Tuple[List[Row], list, list]:
+    """``(its cases, what each cost, how long each took)`` of a run in the log of runs."""
+    from esoi.optimization.measurement_harness.resource_metering.interface import case_costs
+    from esoi.optimization.when_metrics_are_run import run_log
+    cases = [{**run_log.stored_row(e), "id": e["case_id"], "ok": e["ok"] == "1", "calls": int(e["calls"] or 0), **{k: float(e[k] or 0) for k in ("tokens_in", "tokens_out", "seconds", "cost_usd")}} for e in run]
+    spent = {"model": row.get("model"), "model_calls": sum(r["calls"] for r in cases), **{k: math.fsum(r[k] for r in cases) for k in ("tokens_in", "tokens_out", "cost_usd")}}
+    return cases, case_costs(config, spent, cases), [r["seconds"] for r in cases]
+
+
+def scores_of_runs(config, component: str, row: Row, runs: List[List[Row]]) -> Dict[str, float]:
+    """``{case id: its mean score}`` over runs in the log of runs, each case with its own cost and time (``balance.case_scores``); empty where they aren't known."""
+    from esoi.optimization.measurement_harness import balance
     sums: Dict[str, float] = {}
-    by_run: Dict[str, List[Row]] = {}
-    for e in listed:
-        by_run.setdefault(e["run_id"], []).append(e)
-    for found in by_run.values():
-        scored = [{**run_log.stored_row(e), "id": e["case_id"], "ok": e["ok"] == "1", "calls": int(e["calls"] or 0), **{k: float(e[k] or 0) for k in ("tokens_in", "tokens_out", "seconds")}} for e in found]
-        spent = {"model": row.get("model"), "model_calls": sum(r["calls"] for r in scored), "cli_reported_cost_usd": sum(float(e["cost_usd"] or 0) for e in found), **{k: sum(r[k] for r in scored) for k in ("tokens_in", "tokens_out")}}
-        for e, score in zip(found, case_balanced_scores(config, component, spent, scored)):
-            sums[e["case_id"]] = sums.get(e["case_id"], 0.0) + score / runs
-    return {c: round(score, 6) for c, score in sums.items()} if sums and abs(sum(sums.values()) / len(sums) - float(row["balanced"])) < 0.0006 else {}
+    for run in runs:
+        cases, costs, seconds = costs_and_times(config, row, run)
+        scores = balance.case_scores(balance.credits_of(cases), costs, seconds, config.balance.get(component))
+        if not scores:
+            return {}
+        for r, score in zip(cases, scores):
+            sums[str(r["id"])] = sums.get(str(r["id"]), 0.0) + score / len(runs)
+    return {c: round(score, 6) for c, score in sums.items()}
+
+
+def made_of(table, row: Row, scores: List[float], costs: list, seconds: list) -> bool:
+    """Whether an earlier version's score of a run rests on the same accuracy and the same weights as these scores of its cases: it scored the averages of the run as if they were one case."""
+    from esoi.optimization.measurement_harness import balance
+    rest = balance.case_scores([0.0] * len(scores), costs, seconds, table)
+    average = balance.case_scores([0.0], [math.fsum(costs) / len(costs)], [float(row.get("seconds") or 0) / len(scores)], table)
+    return abs((math.fsum(scores) - math.fsum(rest)) / len(scores) + average[0] - float(row["balanced"])) < 0.0006
+
+
+def scored_by_case(config, component: str, row: Row) -> Row:
+    """A result with the score it has when each case is scored with its own cost and time. One that an earlier version scored on the averages is worked out again from what was kept of its cases, or has
+    ``not_known``: why it can't be, so that the two are never compared."""
+    from esoi.optimization.measurement_harness import balance
+    table = config.balance.get(component)
+    if row.get("score_basis") == balance.TOTAL_ONLY:
+        return {**row, "not_known": f"the score isn't known: [balance.{component}] counts what each case cost and took, and only the total was kept"}
+    if row.get("score_basis") or table is None or not str(row.get("balanced") or "").strip() or str(row.get("details") or "").startswith("DISQUALIFIED"):
+        return row
+    try:
+        weights = balance.settings(table)["weights"]
+    except ValueError as exc:
+        return {**row, "not_known": f"the score isn't known: [balance.{component}] can't be used ({exc})"}
+    if not (weights["cost"] or weights["time"]):      # both definitions are the same then
+        return row
+    slice_of, whole = results_log.slice_id(row), results_log.as_whole(row)
+    kept = held_out_parts.run_rows(once_per_snapshot(("per-case log", str(config.root / config.per_case)), lambda: results_log.per_case_rows(config)), whole)
+    if slice_of:
+        kept = [r for r in kept if slice_of in ids(r.get("circumstances", ""))]
+    names = {r["case_id"] for r in kept}
+    fits = lambda found: len(found) == int(float(row.get("cases") or 0)) and sum(stats.passed(r.get("ok")) for r in found) == int(float(row.get("passed") or 0))      # noqa: E731
+    timed = lambda found: not balance.rounding_matters(table) or all(float(r.get("seconds") or 0) for r in found)      # noqa: E731
+    runs = [part for found in recorded_runs(config, component, whole).values() if fits(part := [e for e in found if not slice_of or e["case_id"] in names]) and timed(part)]
+    scores: Dict[str, float] = {}
+    if runs:
+        run = min(reversed(runs), key=lambda found: abs(math.fsum(float(e["seconds"] or 0) for e in found) - float(row.get("seconds") or 0)))
+        scores, (_, costs, seconds) = scores_of_runs(config, component, row, [run]), costs_and_times(config, row, run)
+    elif (not weights["cost"] or (str(row.get("cost_usd") or "").strip() and not float(row["cost_usd"]))) and fits(kept) and timed(kept) and all(str(r.get("score") or "").strip() for r in kept):
+        scores, costs, seconds = {r["case_id"]: float(r["score"]) for r in kept}, [0.0] * len(kept), [float(r.get("seconds") or 0) for r in kept]
+    if scores and not made_of(table, row, list(scores.values()), [c or 0 for c in costs], seconds):
+        scores = {}
+    if not scores:
+        return {**row, "not_known": f"the score isn't known: an earlier version worked it out on the averages of the run, [balance.{component}] counts each case, and what is kept of its cases doesn't give that score"}
+    return {**row, "balanced": f"{math.fsum(scores.values()) / len(scores):.4f}", "case_scores": json.dumps(scores)}
 
 
 def keep_case_runs(config, component: str, standing: Dict[str, "Standing"], per_case: Optional[List[Row]] = None) -> None:
@@ -249,9 +306,9 @@ def pooled_history(history: Dict[str, List[Row]], stale: Callable[[Row], str], c
     rows that still count (``stale`` says why a row does not) and share a ``cases_key``, a commit and a scorer (``same_version``) become one ``pooled_row``
     placed where the newest of them stood; a row that no longer counts stays as it is, so an old run of other code never joins a pool.
     Named cases and slices are not pooled. With ``config`` a pool also carries the outcomes of each case (``with_case_runs``), which the paired test reads."""
-    from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.stale_reasons import not_known
     out: Dict[str, List[Row]] = {}
     for impl, rows in history.items():
+        rows = rows if config is None else [scored_by_case(config, row.get("component", ""), row) for row in rows]
         groups: Dict[tuple, List[int]] = {}
         for position, row in enumerate(rows):
             sha = (row.get("git_sha") or "").strip()
@@ -263,10 +320,6 @@ def pooled_history(history: Dict[str, List[Row]], stale: Callable[[Row], str], c
             merged = {i: with_case_runs(config, row.get("component", ""), row) for i, row in merged.items()}
         dropped = {i for members in groups.values() if len(members) > 1 for i in members[:-1]}
         out[impl] = [merged.get(i, row) for i, row in enumerate(rows) if i not in dropped]
-        if config is not None:
-            for row in out[impl]:
-                if why := not_known(config, row.get("component", ""), row):
-                    row["not_known"] = why
     return out
 
 
@@ -277,8 +330,8 @@ def pooled_row(rows: List[Row]) -> Row:
     and ``cases`` still identifies the case set. One row is returned as it is: a single run is a pool of one. A replayed run adds nothing
     (``without_replays``), and a pool steadies a rate without adding cases: every test counts each case once (``rival_decisions.pass_counts``)."""
     rows = without_replays(rows)
-    if str(rows[-1].get("balanced") or "").strip():      # runs from before the score was written down hold another number, so they are not pooled with it
-        rows = [r for r in rows if str(r.get("balanced") or "").strip()]
+    if str(rows[-1].get("balanced") or "").strip():      # runs without a score, or whose score isn't known, are not pooled with it
+        rows = [r for r in rows if str(r.get("balanced") or "").strip() and not r.get("not_known")] or rows
     if len(rows) < 2:
         return rows[-1]
     pooled = dict(rows[-1])
@@ -443,7 +496,7 @@ def decision_for(config, component: str, stages: List[Stage], history: Dict[str,
     if names:
         found = results_log.slice_results(config.results_path).get(component, {})
         for name in names:
-            parts[name] = standings(stages, {impl: [results_log.as_whole(r) for r in rows] for impl, rows in found.get(name, {}).items()},
+            parts[name] = standings(stages, {impl: [results_log.as_whole(scored_by_case(config, component, r)) for r in rows] for impl, rows in found.get(name, {}).items()},
                                     today, stale, config.evaluation)
             keep_case_runs(config, component, parts[name], evidence.of_part(name).per_case)
     from esoi.optimization.leaderboard import structure_tie

@@ -115,6 +115,7 @@ def run_cases(cases: Iterable[Dict[str, Any]], tools: Tools, say: Callable[[str]
             reused["cases"] += 1
             rows.append(row)
             log.case(row, spent, reused=True)
+            row["cost_usd"] = round(spent, 12)
             say(f"[{row['id']:9}] {'PASS' if row['ok'] else 'FAIL'} reused from an earlier run of this implementation version, which read the same")
             continue
         if (found := rescore_one(case, tools, reused)) is not None:
@@ -125,6 +126,7 @@ def run_cases(cases: Iterable[Dict[str, Any]], tools: Tools, say: Callable[[str]
         if balance.grades([rows[0], row]) and tools.less:      # stops the run at its case, before the next one is paid for
             raise SetupError(tools.less)
         log.case(row, spent, inputs=noted)
+        row["cost_usd"] = round(spent, 12)
         say(f"[{row['id']:9}] {'PASS' if row['ok'] else 'ERROR' if run_log.raised(row) else 'FAIL'} calls={row['calls']} {row.get('got', '')} | {row.get('note', '')}")
         tools.heard(row)
         failed += not row["ok"]

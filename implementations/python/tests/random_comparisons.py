@@ -427,21 +427,20 @@ class Runs:
         self.budget = draw.choice([0.02, 0.000002])      # dollars for a case: also so little that a run costs less than a hundredth of a cent
         self.said = {c: {} for c in self.cases}
         for way in self.ways:
-            good, dear = draw.choice([0.2, 0.5, 0.8, 1]), draw.choice([0.0, 0.005, 0.95]) * self.budget
+            good, dear = draw.choice([0.2, 0.5, 0.8, 1]), draw.choice([0.0, 0.005, 0.95, 4]) * self.budget      # also cases dearer than the budget, which count no less than nothing
             for case in self.cases:
                 self.said[case][way] = [{"ok": draw.random() < good, "score": round(min(1, max(0, good + draw.uniform(-0.4, 0.4))), draw.choice([1, 3])), "cost": round(draw.random() * dear, 10)} for _ in range(self.times[way])]
 
         self.staged = draw.random() < 0.5      # whether a stage of the metric decides
 
     def worth(self, way, case, at):
-        """What one run of a case is worth, in millionths. A run's cost is shared out equally among its cases."""
+        """What one run of a case is worth, in millionths, with what that case itself cost."""
         said = self.said[case][way][at]
         if self.by == "passes":
             return 10 ** 6 * said["ok"]
         if self.by == "score":
             return round(10 ** 6 * said["score"])
-        spent = sum(self.said[c][way][at]["cost"] for c in self.cases) / len(self.cases)
-        return round(10 ** 6 * (0.7 * said["score"] + 0.3 * (1 - spent / self.budget)))
+        return round(10 ** 6 * (0.7 * said["score"] + 0.3 * max(0, 1 - said["cost"] / self.budget)))
 
     def mean(self, way, cases):
         """The result of a way on some of the cases, over every run of it, with four decimals."""

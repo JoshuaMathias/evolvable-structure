@@ -46,7 +46,8 @@ def format_rows(rows: Rows, sel: Optional[str], eval_dir: Optional[Path] = None)
         tag = f"  [{kind.upper()}]" if kind else ""
         held = f" (held-out {r['heldout']})" if (r.get("heldout") or "0/0") != "0/0" else ""
         spent = f" calls={r.get('model_calls', '')} tokens={tokens_label(r)} cost={'$' + figure(r['cost_usd']) if cost_known(r) else 'unknown'}" if is_sampled(r) or not cost_known(r) or float(r["cost_usd"]) else ""
-        lines.append(f"  {mark} {r['impl']:<20} {result_words(r)}{'' if (r.get('balanced') or '').strip() else interval_label(r)}{held}{spent}  {r.get('date', '')}{tag}{flag}")
+        slowest = f" slowest case={figure(r['slowest_case'])}s" if r.get("slowest_case") else ""
+        lines.append(f"  {mark} {r['impl']:<20} {result_words(r)}{'' if (r.get('balanced') or '').strip() else interval_label(r)}{held}{spent}{slowest}  {r.get('date', '')}{tag}{flag}")
         if failed := gate_cases.failed_ids(r):   # named by id: the run fails whatever its pass rate
             lines.append(f"      GATE FAILED: {', '.join(failed)}. It may not be adopted, whatever its result")
         gap = held_out_gap(r)

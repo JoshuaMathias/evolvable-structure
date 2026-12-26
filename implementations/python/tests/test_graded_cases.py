@@ -79,7 +79,7 @@ def test_scores_that_only_repeat_pass_or_fail_are_not_mentioned(measured):
 
 def test_a_part_that_is_not_named_counts_nothing_and_needs_no_budget_or_price():
     table = {"weights": {"accuracy": 1}}
-    assert balance.balanced(3, 4, "", 900.0, table)["balanced"] == 0.75 and balance.case_scores([0.3], [5.0], [900.0], table) == [0.3]
+    assert balance.balanced([1, 1, 1, 0], [None] * 4, [900.0] * 4, table)["balanced"] == 0.75 and balance.case_scores([0.3], [5.0], [900.0], table) == [0.3]
     with pytest.raises(ValueError, match="budgets"):
         balance.settings({"weights": {"accuracy": 0.5, "time": 0.5}})
     with pytest.raises(ValueError, match="summing to 1"):
@@ -170,17 +170,63 @@ def test_a_reused_case_keeps_the_time_it_took_and_a_time_written_down_as_nothing
     again = newest("near")
     assert "reused 20 cases" in again["details"] and (again["seconds"], again["balanced"]) == (first["seconds"], first["balanced"]) and 0.08 < float(first["seconds"]) < 5
     assert compared(config).outcome == "incumbent" and compared(config).disagree == 20      # far is as good, and quicker in every case
-    config.results_path.write_text(re.sub(rf",{again['seconds']},{again['balanced']},", ",0.0,0.9,", config.results_path.read_text()))
-    commit()
+    log = config.root / config.runs_log
+    older = re.sub(rf",{again['seconds']},{again['balanced']},", ",0.0,1.0,", config.results_path.read_text().replace(f",each case,{again['slowest_case']}", ",,"))
+    for kept in (True, False):      # an earlier version's score is worked out again from the log of runs, and isn't known without it
+        config.results_path.write_text(older if not kept else config.results_path.read_text().replace(",each case,", ",,"))
+        if not kept:
+            log.write_text("")
+            (config.root / config.per_case).write_text("")
+        commit()
+        capsys.readouterr()
+        main(["leaderboard"])
+        said = capsys.readouterr().out
+        assert ("score not known" in said and "worked it out on the averages" in said and "best guess: near" not in said) is not kept, said
+
+
+COUNTS_COST = "\n[balance.greet_a_person]\nweights = { accuracy = 0.5, cost = 0.5 }\ncost_per_case_usd = 0.1\n"
+SPEND = "(setattr(meter, 'cost_usd', meter.cost_usd + ({})), 1.0)[1]"
+
+
+def test_the_score_its_parts_and_the_test_are_one_quantity_when_a_case_costs_more_than_the_others(measured, capsys):
+    config, said = measured(COUNTS_COST, near=SPEND.format("0.4 if n == 1 else 0"), far=SPEND.format("0.02"))
+    assert "the mean of its cases" in said[0] and "$0.4 in all" in said[0]
+    rows = results_log.latest_by_impl(results_log.all_results(config.results_path))["greet_a_person"]
+    assert float(rows["near"]["balanced"]) == 0.975 and float(rows["far"]["balanced"]) == 0.9      # on the averages both would have 0.9
+    kept = {name: [r for r in results_log.per_case_rows(config) if r["impl"] == name] for name in rows}
+    assert sum(float(r["score"]) for r in kept["near"]) / 20 == pytest.approx(0.975) and sum(float(r["cost_usd"]) for r in kept["near"]) == pytest.approx(0.4)
+    assert compared(config).outcome == "rival" and compared(config).significant and compared(config).disagree == 20
+    big = results_log.slice_results(config.results_path)["greet_a_person"]["big"]["near"][-1]
+    assert (float(big["balanced"]), float(big["cost_usd"])) == (1.0, 0.0)      # the dear case isn't one of them
+
+    older = config.results_path.read_text().replace(",each case,", ",,").replace(",0.975,", ",0.9,")
+    config.results_path.write_text(older)
     capsys.readouterr()
     main(["leaderboard"])
+    assert "score 0.975 (20/20 passed)" in capsys.readouterr().out      # worked out again from the log of runs
+    config.results_path.write_text(older.replace(",0.9,", ",0.7,"))
+    main(["leaderboard"])
+    assert "score not known (20/20 passed)" in capsys.readouterr().out      # what is kept doesn't give the score that was recorded
+
+
+def test_a_cost_that_is_known_only_in_total_is_shown_and_gives_no_score(measured, tmp_path, capsys):
+    config, _ = measured(COUNTS_COST, near=SPEND.format("0"), far=SPEND.format("0"))
+    arm = tmp_path / "evaluation" / "components" / "greet_a_person" / "impls" / "near.py"
+    arm.write_text(arm.read_text().replace("def build(meter):\n", "def build(meter):\n    meter.cost_usd += 0.4\n"))
+    sys.modules.pop("greet_a_person.impls.near", None)
+    capsys.readouterr()
+    assert main(["run", "greet_a_person", "--impl", "near", "--record", "--fresh"]) == 0
     said = capsys.readouterr().out
-    assert "score not known" in said and "a time was written down as 0.0 s" in said and "best guess: near" not in said
+    assert "cost $0.4" in said and "No balanced score" in said
+    main(["leaderboard"])
+    said = capsys.readouterr().out
+    assert "near                 score not known (20/20 passed)" in said and "only the total was kept" in said and "p=" not in said
 
 
 def test_a_small_cost_is_not_rounded_away():
     from esoi.optimization.measurement_harness.run_component import figure
     table = {"weights": {"accuracy": 0.5, "cost": 0.5}, "cost_per_case_usd": 0.00002}
-    assert [balance.balanced(10, 10, 10 * cost, 1, table)["balanced"] for cost in (0.000001, 0.000004, 0.000009)] == [0.975, 0.9, 0.775]
+    assert [balance.balanced([1] * 10, [cost] * 10, [0.1] * 10, table)["balanced"] for cost in (0.000001, 0.000004, 0.000009)] == [0.975, 0.9, 0.775]
     assert (figure(0.0000132), figure(0), figure(1.5), figure(0.0)) == ("0.0000132", "0", "1.5", "0")
-    assert balance.rounding_matters(table, "cost", 10) and not balance.rounding_matters(table, "time") and not balance.rounding_matters(None, "time")
+    assert not balance.rounding_matters(table) and not balance.rounding_matters(None)
+    assert balance.rounding_matters({"weights": {"accuracy": 0.5, "time": 0.5}, "seconds_per_case": 0.1})

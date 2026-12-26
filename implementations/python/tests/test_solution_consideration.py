@@ -201,8 +201,8 @@ def test_cards_carry_kind_and_source_and_the_stable_part_is_managed(toy, capsys)
 
 def test_a_graded_scorer_sets_the_accuracy_of_the_balanced_score():
     from esoi.optimization.measurement_harness import balance
-    assert balance.graded_credit([{"score": 0.5}, {"score": 1.0}]) == 1.5
-    assert balance.graded_credit([{"ok": True}, {"ok": False}]) is None
+    assert balance.credits_of([{"ok": True, "score": 0.5}, {"ok": True, "score": 1.0}]) == [0.5, 1.0]
+    assert balance.credits_of([{"ok": True}, {"ok": False}]) == [1.0, 0.0]
     assert relevance_cases.f_score(1.0, 0.03) < relevance_cases.f_score(0.66, 0.24)   # returning everything does not win
 
 

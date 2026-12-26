@@ -16,7 +16,7 @@ def pass_rate(row: Row) -> float:
 def result_words(row: Row) -> str:
     """The result as it is shown: the number that decides, and beside a score how many cases passed; of repeated runs of one version, all of them."""
     passed, runs = (f"{row['passed_total']}/{row['cases_total']}", f" in {row['runs']} runs") if row.get("runs") else (f"{row.get('passed', '')}/{row.get('cases', '')}", "")
-    return f"score {'not known' if row.get('not_known') else format(pass_rate(row), '.3g')} ({passed} passed{runs})" if str(row.get("balanced") or "").strip() else passed + runs
+    return f"score {'not known' if row.get('not_known') else format(pass_rate(row), '.3g')} ({passed} passed{runs})" if row.get("not_known") or str(row.get("balanced") or "").strip() else passed + runs
 
 
 def passed_words(row: Row) -> str:

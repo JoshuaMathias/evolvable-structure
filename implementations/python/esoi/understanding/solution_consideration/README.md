@@ -39,8 +39,8 @@ Part of [Pragmatic Understanding](../README.md)
 | # | Implementation | Result | Cost per pass | In use |
 |---|---|---|---|---|
 | 1 | Network by Closeness (`network_tiered`) | score 1.00 (22 of 22 cases) | free | selected |
-| 2 | No Knowledge Included (`no_knowledge`) | score 0.68 (12 of 22 cases) | free |  |
-| 3 | All Knowledge Included (`all_knowledge`) | score 0.68 (12 of 22 cases) | free |  |
+| 2 | All Knowledge Included (`all_knowledge`) | score 0.68 (12 of 22 cases) | free |  |
+| 3 | No Knowledge Included (`no_knowledge`) | score 0.68 (12 of 22 cases) | free |  |
 
 How sure: the lead of `network_tiered` is large enough to expect it on other cases like these.
 

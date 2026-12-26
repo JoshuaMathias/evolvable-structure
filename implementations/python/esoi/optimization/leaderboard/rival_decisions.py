@@ -101,7 +101,7 @@ def case_leads(per_case: Optional[List[Row]], own: Row, rival: Row) -> Optional[
         a, b = case_numbers(per_case, own), case_numbers(per_case, rival)
         if not same_cases(a, b):
             return None
-        return {c: round(b[c] * SCORE_UNITS) - round(a[c] * SCORE_UNITS) for c in a}, "exact sign-flip test on the scores of each case" if not (own.get("case_scores") or rival.get("case_scores")) else f"exact sign-flip test on the mean score of each case over {max(runs_of(own), runs_of(rival))} runs"
+        return {c: round(b[c] * SCORE_UNITS) - round(a[c] * SCORE_UNITS) for c in a}, "exact sign-flip test on the scores of each case" if max(runs_of(own), runs_of(rival)) < 2 else f"exact sign-flip test on the mean score of each case over {max(runs_of(own), runs_of(rival))} runs"
     a, b = case_runs(per_case, own), case_runs(per_case, rival)
     if not same_cases(a, b):
         return None

@@ -516,7 +516,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
 - **Used by:** [Consider existing solutions](solution_consideration/README.md), [Communicate intent](../README.md)
 - **Entry call:** `esoi.run("solution-relevance", ...)`
 - **Selected implementation:** **[Word Matches Weighted by Connections](solution_relevance/SPECS.md#solution-relevanceindex_with_links):** A matter is matched by its words against every specification, a word counting more the rarer it is and more in a name than in the body. Each match counts toward the solutions that specification names, and counts again at half weight for each solution or implementation it connects to, so a solution approached through several of its specifications rises. Scores are summed per solution, and a solution scoring under a quarter of the best is left out.
-- **Latest result:** Word Matches Weighted by Connections (`index_with_links`), score 0.63 (53 of 86 cases), 2026-11-08
+- **Latest result:** Word Matches Weighted by Connections (`index_with_links`), score not known (53 of 86 cases), 2026-11-08
 - **Metric:** **[Rate a measure's specification](solution_consideration/SPECS.md#metric-for-consider-existing-solutions-fit):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
   - **Formula:** [(measure-rating, 1)]
   - **Measured by:**

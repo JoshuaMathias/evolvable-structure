@@ -26,8 +26,8 @@ The rule when ``esoi run`` runs the consumer's arm over a whole set:
 3. When the row is missing or stale, nothing stale is mixed in. ``on_stale = "run"`` runs the foundation's cases through the FOUNDATION'S scorer
    (its ``score_case``, one code path): with the foundation's own build of the named arm, or, for an arm that names none, through the consumer
    score module's ``foundation_fn(foundation_name, fn)`` adapter (it returns None for a foundation the arm cannot be adapted to: the arm does not build on it). ``on_stale = "report"`` refuses the run and says why the foundation is stale.
-4. The number is the blend of the parts at their shares: per-case accuracy, cost and seconds are weighted by share, then folded by the consumer's
-   own ``[balance.<component>]`` (the weights stay the consumer's). The row records ``builds_on``: ``name=component:arm@git_sha/cases_sha`` for each
+4. The number is the blend of the parts at their shares: each case is scored by the consumer's own ``[balance.<component>]`` with its own cost and time, and a part's
+   cases carry its share together. Where a part kept only its total cost or time and that counts, there is no score. The row records ``builds_on``: ``name=component:arm@git_sha/cases_sha`` for each
    part, and the row is STALE when the foundation's cases or the foundation arm's code changed since (``stale_reason``), so an improvement to the
    foundation (a new case kind, a scorer fix) reaches the consumer's number the next time it is run.
 5. A sampled or ``--only`` run scores the consumer's own cases only and says so; composition is for whole sets.
@@ -45,6 +45,7 @@ from typing import Any, Callable, Dict, List, Optional, Tuple
 from esoi.terminal_text import amount
 from esoi.optimization.leaderboard import case_identity, results_log
 from esoi.optimization.measurement_harness import arm_loading, balance, case_loading, component_folder, kept_answers, run_errors
+from esoi.optimization.measurement_harness.resource_metering.interface import case_costs
 from esoi.optimization.when_metrics_are_run.interface import BudgetExceeded, paid_reason
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import Foundation, builds_on_identity, declared, declared_arms, load_config, current_sha, stale_reason, other_scorer, SCORER_CHANGED
 from esoi.structure.intent_registry.config import Config
@@ -96,14 +97,14 @@ def part_from_row(f: Foundation, arm: str, row: Dict[str, str], fconf: Config) -
 
 def score_one(score: Any, fn: Callable, case: Dict[str, Any], meter: Any) -> Dict[str, Any]:
     """One foundation case through the foundation's scorer; a case that raises fails and the run goes on (a budget stop does not)."""
-    before, t0 = meter.calls, time.perf_counter()
+    before, cost0, t0 = meter.calls, meter.cost_usd, time.perf_counter()
     try:
         row = score.score_case(fn, case)
     except BudgetExceeded:
         raise
     except Exception as exc:
         row = dict(ok=False, note=f"{type(exc).__name__}: {exc}")
-    row.update(id=case["id"], calls=meter.calls - before, seconds=round(time.perf_counter() - t0, 7), heldout=bool(case.get("heldout")))
+    row.update(id=case["id"], calls=meter.calls - before, seconds=round(time.perf_counter() - t0, 7), cost_usd=round(meter.cost_usd - cost0, 12), heldout=bool(case.get("heldout")))
     return row
 
 
@@ -115,7 +116,7 @@ def run_summary(f: Foundation, arm: str, rows: List[Dict[str, Any]], spend: Tupl
                 meter.tokens_in - spent["tin"], meter.tokens_out - spent["tout"], round(meter.cost_usd - spent["cost"], 12),
                 round(sum(r["seconds"] for r in rows), 7), f"{sum(bool(r['ok']) for r in rows if not r['heldout'])}/{len(rows) - len(held)}",
                 f"{sum(bool(r['ok']) for r in held)}/{len(held)}", "run", ident, reason,
-                [dict(case_id=str(r["id"]), ok="1" if r["ok"] else "0", calls=r["calls"], seconds=r["seconds"]) for r in rows])
+                [dict(case_id=str(r["id"]), ok="1" if r["ok"] else "0", calls=r["calls"], seconds=r["seconds"], cost_usd=r["cost_usd"]) for r in rows])
 
 
 @dataclass(frozen=True)
@@ -180,10 +181,14 @@ def part_shares(own: Dict[str, Any], parts: List[Part], foundations: List[Founda
     return {k: v / total for k, v in weights.items()}
 
 
-def weighted_per_case(shares: Dict[str, float], own_cases: int, own_value: float, parts: List[Part], value_of: Callable[[Part], float]) -> float:
-    """The share-weighted per-case figure: the consumer's own value per own case plus each part's value per its cases."""
-    own_term = shares.get("", 0.0) * own_value / own_cases if own_cases else 0.0
-    return own_term + sum(shares[p.name] * value_of(p) / p.cases for p in parts if p.cases)
+def cases_of(part: Part) -> Tuple[List[float], List[Optional[float]], List[Optional[float]]]:
+    """What each case of a part counts for accuracy, cost and took; None where only the total of the part is known and isn't nothing."""
+    def each(total: Any, column: str) -> List[Optional[float]]:
+        found = [str(r.get(column, "")).strip() for r in part.per_case]
+        if total != "" and not float(total):
+            return [0.0] * part.cases
+        return [float(v) for v in found] if len(found) == part.cases and all(found) else [None] * part.cases
+    return [part.passed / part.cases] * part.cases, each(part.cost, "cost_usd"), each(part.seconds, "seconds")      # the mean of what passed is the same however it is spread
 
 
 def totals(own: Dict[str, Any], own_cost: Any, parts: List[Part], passed: float, cases: int) -> Dict[str, Any]:
@@ -198,19 +203,15 @@ def totals(own: Dict[str, Any], own_cost: Any, parts: List[Part], passed: float,
                 builds_on=";".join(column("identity")))
 
 
-def blend(own: Dict[str, Any], own_cost: Any, parts: List[Part], foundations: List[Foundation], table: Optional[Dict[str, Any]], credit: Optional[float] = None) -> Dict[str, Any]:
-    """The composed summary fields: parts and the consumer's own cases weighted by share (shares renormalised over the parts present), then
-    folded by the consumer's ``[balance.<component>]``. ``own`` is the consumer's own run summary (``cases``, ``passed``, ``seconds`` ...), and ``credit`` the sum of its graded scores."""
+def blend(config: Config, own: Dict[str, Any], own_cost: Any, parts: List[Part], foundations: List[Foundation], table: Optional[Dict[str, Any]], rows: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """The composed summary fields: the consumer's own cases (``own`` is its run summary, ``rows`` its cases) and those of each part, weighted by share (shares renormalised over the parts present),
+    each case scored by the consumer's ``[balance.<component>]``."""
     shares = part_shares(own, parts, foundations)
-    cases = own["cases"] + sum(p.cases for p in parts)
-    accuracy = weighted_per_case(shares, own["cases"], own["passed"] if credit is None else credit, parts, lambda p: p.passed)
-    unknown = (own["cases"] and own_cost == "") or any(p.cost == "" for p in parts)
-    cost_pc = None if unknown else weighted_per_case(shares, own["cases"], float(own_cost or 0), parts, lambda p: float(p.cost))
-    seconds_pc = weighted_per_case(shares, own["cases"], own["seconds"], parts, lambda p: p.seconds)
-    out = totals(own, own_cost, parts, accuracy * cases, cases)
-    if cost_pc is not None:
-        out.update(balance.balanced(accuracy * cases, cases, cost_pc * cases, seconds_pc * cases, table))
-    return out
+    found = [(shares.get("", 0.0), (balance.credits_of(rows), case_costs(config, own, rows), [r["seconds"] for r in rows]))] + [(shares[p.name], cases_of(p)) for p in parts]
+    credits, costs, seconds = ([v for _, columns in found for v in columns[n]] for n in range(3))
+    weights = [share / len(columns[0]) for share, columns in found for _ in columns[0]]
+    accuracy = sum(w * c for w, c in zip(weights, credits)) / sum(weights)
+    return {**totals(own, own_cost, parts, accuracy * len(credits), len(credits)), **balance.balanced(credits, costs, seconds, table, weights)}
 
 
 def sum_ratio(cells: List[str]) -> str:
