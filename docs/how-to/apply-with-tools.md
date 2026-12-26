@@ -91,6 +91,21 @@ The example is a top intent (a folder with an `intent.csv`) holding a single top
 
 ## An existing repository
 
+**To choose between two functions you have**, no setup is needed. With your examples in a CSV file, one per line, and the right answer in a column of it:
+
+```bash
+esoi compare wards.py:by_rules wards.py:by_closest --cases labelled.csv --expected ward
+```
+
+It shows how many each gets right, wrong and empty, every example where they differ, and how sure the difference is. Your folder stays as it is.
+
+- **What goes in** is the column called as the function's parameter, or the only other column. `--input town,date` names the columns, in the order the function takes them.
+- **An empty cell in the answer column** means that no answer is right, so a function that gives none is right there.
+- **An empty answer** counts as a wrong one. If it is better than a wrong one, say how much: with `--empty 0.7`, a right answer is worth 1, an empty one 0.7 and a wrong one 0, and the average of these decides.
+- **To keep it**, add `--keep "ward from text"`. That starts a project if there is none, and writes a `score.py` with one line for the examples and one for each function. After you add an example, `esoi run --stale` runs all of them again and `esoi leaderboard` says which is ahead. Your code calls the functions as before.
+
+**To specify the whole repository:**
+
 1. Run `esoi init` at the root: it writes `esoi.toml` and `esoi/` and leaves your files alone. Then complete `esoi.toml` (see the [configuration reference](../../implementations/python/docs/configuration.md)):
    at least the package name, and the layers of your code.
 2. Write `components.csv` first: every file in exactly one component. `esoi check` names the files that are not.
@@ -173,6 +188,7 @@ tells you whether they are stale; a new field appears as a missing column in you
 | `esoi run <component> --impl <name> [--record]` | Runs and records one implementation (`--sample N`, `--only IDS`, `--max-calls N` for staged, budgeted runs). With no other flag it works the tier in hand: cases that never passed, then unsteady ones, then cases not run yet, then earlier passes to recheck, saying why each is next and stopping at the first failure to be fixed ([why](../explanation/when-metrics-are-run.md#iterate-on-the-failing-cases-before-the-whole-set)). Every run is saved case by case in `runs.csv` beside the results log, and `--record` reuses what is settled on this version. When the scorer changed since, the kept answers are scored again without running the implementation; where that may cost money, only with `--rescore` ([why](choose-when-a-result-is-stale.md#when-the-scorer-changed)). `--only 'CHAT-*'` works a named set the same way. `--keep-going "reason"` surveys every case past its failures, rarely ([when it pays](../explanation/when-metrics-are-run.md#when-to-run-every-case-past-its-failures)); `--fresh` repeats settled cases. Refuses a run that cannot inform a decision unless `--differs \"harness: ...\"` or `--force \"reason\"` ([why](../explanation/when-metrics-are-run.md), [how to declare the public benchmark](use-public-evidence.md#4-skip-runs-whose-answer-is-already-public)) |
 | `esoi run --stale [--plan] [--full] [--for-decision \| --all] [--include-paid \| --include C/I]` | Reports every selected implementation and rival whose result is stale and why; re-runs and records only what is worth running (never measured, expired, a pending decision with `--for-decision`, named with `--include`, or everything with `--all`); paid arms are skipped unless included |
 | `esoi stale --explain COMPONENT \| --count` | The changed files that count for each arm of a component and who owns them; how many rows each staleness rule calls stale now |
+| `esoi compare FILE.py:FUNCTION ... --cases FILE.csv --expected COLUMN` | Runs functions on your own examples: how many each gets right, where they differ and how sure that is; writes nothing, or with `--keep NAME` what repeats it |
 | `esoi leaderboard [--strict] [--no-drop]` | Ranks implementations, names the cases where two of them differ, prints a verdict per solution, and says when the selected one dropped, or a result is stale, can't be compared or was scored by an older scorer; `--strict` fails on these (on a drop only beyond chance) and on a failed gate case, `--no-drop` on any drop too ([exit codes](../reference/exit-codes.md)) |
 | `esoi tracker build\|check` | Builds the review sheet tabs |
 | `esoi diagram [--check]` | Draws each intent's solution diagram (Mermaid, `diagram.md` beside its specifications) from the solutions' outputs and the implementations' `uses_solution_ids`; `--check` lists the ones out of date. `esoi check --write-docs` writes them too |

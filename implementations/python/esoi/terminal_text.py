@@ -38,7 +38,7 @@ def amount(n: Any, noun: str) -> str:
 def sentence(text: Any) -> str:
     """The text with a capital at its start, unless it starts with something that is written exactly so: a command, a path, an id with a hyphen, a field."""
     text = str(text)
-    return text[:1].upper() + text[1:] if re.match(r"[a-z][a-z']*[ ,:;.]", text) and not re.match(r"(esoi|git|pip) ", text) else text
+    return text[:1].upper() + text[1:] if re.match(r"[a-z][a-z']*([ ,:;]|\.( |$))", text) and not re.match(r"(esoi|git|pip) ", text) else text
 
 
 def failure(text: Any) -> Failed:

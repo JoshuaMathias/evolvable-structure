@@ -153,7 +153,8 @@ def explain(config: Config, component: str, impl: str, sha: str, rule: Optional[
 def dirty_counts(config: Config, component: str, impl: str) -> bool:
     """Whether uncommitted changes touch what the arm measures (the ``-dirty`` mark of a recorded row). A new file git does not hold yet counts: no commit has its code."""
     asked = (["diff", "--name-only", "--no-renames", "HEAD"], ["ls-files", "--others", "--exclude-standard"])
-    paths = [p for words in asked for p in subprocess.run(["git", *words, "--", *measured_paths(config)], cwd=config.root, capture_output=True, text=True).stdout.split("\n") if p]
+    paths = [p for words in asked for p in subprocess.run(["git", *words, "--", *measured_paths(config)], cwd=config.root, capture_output=True, text=True).stdout.split("\n")
+             if p and not p.endswith(".pyc")]      # what Python writes by itself is nobody's change
     if ownership_index.data_patterns(config):
         paths += [p for words in asked for p in subprocess.run(["git", *words], cwd=config.root, capture_output=True, text=True).stdout.split("\n") if p and ownership_index.data_of(config, p)]
     if not paths:

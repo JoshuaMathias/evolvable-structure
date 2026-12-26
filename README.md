@@ -42,6 +42,14 @@ Install the latest `esoi` Python package:
 pip install esoi
 ```
 
+**Two functions, and a table of examples?** One command says how many each gets right, where they differ, and how sure that is. It needs no project and writes nothing:
+
+```bash
+esoi compare wards.py:by_rules wards.py:by_closest --cases labelled.csv --expected ward
+```
+
+`wards.py` and `labelled.csv` are your own files, and `ward` is the column with the right answer. `--keep NAME` adds the comparison to a project, to run again when you add an example.
+
 Start a project with a small example to run and change, in a new folder:
 
 ```bash

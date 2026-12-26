@@ -184,7 +184,7 @@ def run_arm(arm: StaleArm, why: str, policy: RerunPolicy, say: Callable[[str], N
         return "failed"
     policy.ran[(comp, impl)] = summary
     before = f", {result_words(arm.row)} before" if arm.row and result_words(arm.row) != result_words(summary) else ""
-    say(f"{comp}/{impl}: run" + (f" ({' '.join(flags)})" if flags else "") + (" and recorded" if record else ", not recorded") + f": {result_words(summary)}{before}")
+    say(f"{comp}/{impl}: run" + (f" ({' '.join(flags)})" if flags else "") + (" and recorded" if record else ", not recorded (its code has changes that are not committed)") + f": {result_words(summary)}{before}")
     return "ran"
 
 
@@ -199,7 +199,8 @@ def cost_words(arms: List[StaleArm]) -> str:
 def say_left_over(left: List[StaleArm], skipped: List[str], policy: RerunPolicy, say: Callable[[str], None]) -> None:
     """The closing lines: what was run, what was not with its cost, and how to run the paid arms that were skipped."""
     if policy.ran:
-        say(f"Ran {amount(len(policy.ran), 'result')} in {sum(float(s.get('seconds') or 0) for s in policy.ran.values()):.0f} seconds")
+        took = round(sum(float(s.get("seconds") or 0) for s in policy.ran.values()))
+        say(f"Ran {amount(len(policy.ran), 'result')} in {amount(took, 'second') if took else 'less than a second'}")
     if left:
         say(f"{amount(len(left), 'result')} not re-run. To run {'it' if len(left) == 1 else 'them'}: `esoi run --stale --all`, which takes {cost_words(left)} (`--for-decision` for those in use, `--include COMPONENT/IMPL` for one)")
     if skipped:

@@ -38,6 +38,7 @@ __version__ = "0.21.0"   # the package's version: pyproject.toml carries the sam
 
 # Flat public names: name -> (module, attribute). A name here may differ from the attribute when the attribute alone would be unclear.
 PUBLIC: Dict[str, Tuple[str, str]] = {
+    "labelled": ("esoi.optimization.measurement_harness.labelled_answer_check.labelled_cases", "labelled"),
     "AFTER": ("esoi.optimization.keep_metric_record.metric_meter", "AFTER"),
     "AppliedSolution": ("esoi.structure.library_adoption.applied", "Applied"),
     "ApplyIntentScope": ("esoi.structure.library_adoption.applied", "IntentScope"),

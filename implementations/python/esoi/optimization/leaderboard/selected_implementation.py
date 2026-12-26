@@ -161,7 +161,7 @@ def selected_implementation(config, solution_id: str, loaded: Optional[Any] = No
         chosen, source = declared[0] if declared else "", "code"
     runs = ran["name"]
     prefers = lead if lead and not same(lead, chosen) and lead != arm else ""
-    note, arm_file, stub = "", "", ""
+    note, arm_file, stub, measured = "", "", "", ""
     if chosen and source != "inherited" and not same(chosen, runs):
         from esoi.structure.intent_registry.registry import harness_arms
         arms = harness_arms(config, row.get("metric_command", ""))
@@ -170,7 +170,10 @@ def selected_implementation(config, solution_id: str, loaded: Optional[Any] = No
             arm_file = str(candidate.relative_to(config.root)) if candidate.is_file() else ""
             if arm_file and 'NotImplementedError("write the ' in candidate.read_text(encoding="utf-8"):   # the stub `esoi new implementation` wrote is not code yet
                 stub, arm_file = arm_file, ""
-        if stub:
+            measured = "yes" if not declared and only_measured(config, solution_id, chosen, arms[0][0]) else ""
+        if measured:
+            pass      # nothing is to be declared: the project's own code calls the function, and which one is changed there
+        elif stub:
             note = f"{chosen} has only a stub ({stub}); write the stub's code"
         elif arm_file and arm_selection.measures_the_package(config, arms[0][0], chosen):
             note = f"{chosen} is the name the metric gives to measuring the package's own code"
@@ -181,7 +184,14 @@ def selected_implementation(config, solution_id: str, loaded: Optional[Any] = No
         else:
             note = f"{chosen} has no code declared; declare it with `@implementation` in the code" if chosen not in declared else ""
     return {"id": chosen, "source": source, "runs": runs, "note": note, "by": by, "why": why, "arm_file": arm_file, "stub": stub,
-            "arm": arm, "prefers": prefers, "leads": "yes" if lead and not prefers else "", "declared": declared[0] if declared else "", "decided": ran["source"], "error": ran["error"]}
+            "arm": arm, "prefers": prefers, "leads": "yes" if lead and not prefers else "", "declared": declared[0] if declared else "", "measured": measured, "decided": ran["source"], "error": ran["error"]}
+
+
+def only_measured(config, solution_id: str, name: str, component: str) -> bool:
+    """Whether the way is a function of the project that the component's scorer names and nothing calls through ESOI, as ``esoi compare --keep`` writes it."""
+    from esoi.structure.intent_registry.specify_from_code import declarations
+    scorer = config.evaluation / component / "score.py"
+    return scorer.is_file() and (solution_id, name) in declarations.declared_in(scorer, "score.py").implementations
 
 
 def in_words(config, solution_id: str, name: str, loaded) -> bool:
@@ -201,7 +211,7 @@ def describe(found: Dict[str, str], solution_id: str) -> str:
     if found["runs"]:
         now = f"a call runs {found['runs']} now" + (f", decided by {found['decided']}" if not same(found["runs"], found["id"]) else "")
     else:
-        now = "a call fails now" if found["error"] else "no code to call"
+        now = "a call fails now" if found["error"] else "your own code calls it, and ESOI measures it" if found.get("measured") else "no code to call"
     return f"Selected implementation of {solution_id}: {found['id'] or 'none'} ({now}; source: {where}" + (f"; {found['note']}" if found["note"] else "") + ")"
 
 

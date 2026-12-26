@@ -92,8 +92,8 @@ def load_cases(component: str, config: Config) -> List[dict]:
     return case_corrections.apply(written_cases(component, config), rows, config, stage_requires_person(config, component))
 
 
-def case_rows(path: Path, shown: str) -> List[dict]:
-    """The cases of a file. One that can't be read is a ``SetupError`` that names the file as ``shown``, the line and what is wrong there."""
+def case_rows(path: Path, shown: str, needs_id: bool = True) -> List[dict]:
+    """The cases of a file, each with an id unless the reader gives them one. One that can't be read is a ``SetupError`` that names the file as ``shown``, the line and what is wrong there."""
     def unreadable(line: int, why: str) -> SetupError:
         return SetupError(f"{shown}, line {line} can't be read: {why}. Mend that line and run again; nothing was measured, so this says nothing about the implementation")
     data = path.read_bytes()
@@ -118,7 +118,9 @@ def case_rows(path: Path, shown: str) -> List[dict]:
         for case in reader:
             if not any(value for value in case.values()):   # an empty row of a sheet
                 continue
-            if not case.get("id"):
+            if None in case:
+                raise unreadable(reader.line_num, "it has more cells than the header (a comma inside a cell needs quotes around the cell)")
+            if needs_id and not case.get("id"):
                 raise unreadable(reader.line_num, "the case has no id" if "id" in (reader.fieldnames or ()) else "the header has no `id` column")
             cases.append(case)
         return cases

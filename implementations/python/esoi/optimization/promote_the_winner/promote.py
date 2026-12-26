@@ -653,6 +653,9 @@ def show_and_apply(config: Config, registry: Registry, p: Proposal, dry_run: boo
             from esoi.runtime.run_a_solution_flow import run_records
             run_records.resolve_failures(p.solution_id, config.root, p.current)
         say(f"  {'Promoted' if p.status == 'promote' else 'Applied'} ({p.reason})")
+        from esoi.optimization.leaderboard.selected_implementation import selected_implementation
+        if (found := selected_implementation(config, p.solution_id)) and found["measured"]:
+            say(f"  Your own code calls the function: change it there to the one of {p.winner}")
         return 1
     say(f"  Proposal only ({'dry run' if dry_run else p.reason})")
     return 0

@@ -165,7 +165,7 @@ def component_link_problems(ctx: Context) -> List[str]:
     linked = {sid for r in ctx.components for sid in ids(r["solutions"])}
     for r in ctx.solutions:
         sid = r["solution_id"]
-        if sid not in linked and not ctx.waived("S11", f"solution:{sid}"):
+        if ctx.components and sid not in linked and not ctx.waived("S11", f"solution:{sid}"):
             bad.append(f"S11 {sid}: no component lists it in `solutions` (link it in components.csv or add a waiver)")
     return bad
 

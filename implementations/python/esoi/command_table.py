@@ -5,7 +5,7 @@ A table is text. A line that starts at the left edge is a command, ``name | opti
 ``flags | options | help``, where flags are comma-separated (``--from`` or a bare ``name`` for a positional) and options are space-separated
 ``key=value`` pairs. The keys are a closed list, and a value is read by what its key means, never by how it looks:
 
-* an argument takes ``action``, ``default``, ``choices`` (a comma list, each read by the argument's ``type``), ``type`` (``int``), ``nargs`` (``?``, ``*``, ``+``,
+* an argument takes ``action``, ``default``, ``choices`` (a comma list, each read by the argument's ``type``), ``type`` (``int``, ``float``), ``nargs`` (``?``, ``*``, ``+``,
   ``REMAINDER`` or a whole number), ``metavar`` (a comma pair makes a tuple), ``dest``, ``required`` (``True`` or ``False``), ``hidden`` (``True``: accepted and not shown in the help), and ``group=NAME`` to put arguments in one
   mutually exclusive group;
 * ``default`` is the text after the ``=`` (empty for the empty string, so ``default=8`` is ``"8"`` and ``type=int`` makes ``argparse`` turn it into 8), except the two words
@@ -20,7 +20,7 @@ from __future__ import annotations
 import argparse
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
-TYPES = {"int": int}
+TYPES = {"int": int, "float": float}
 ARGUMENT_KEYS = ("action", "default", "choices", "type", "nargs", "metavar", "dest", "required", "group", "hidden")
 COMMAND_KEYS = ("add_help", "needs_config", "aliases")
 NARGS_WORDS = {"?": "?", "*": "*", "+": "+", "REMAINDER": argparse.REMAINDER}

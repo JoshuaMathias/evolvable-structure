@@ -83,6 +83,13 @@ def test_a_waiver_excuses_a_violation_and_an_unused_one_is_reported(cfg):
     assert any("has no reason" in line for line in check.check(cfg))
 
 
+def test_a_script_at_the_root_is_fine_until_the_project_names_its_package(cfg):
+    (cfg.root / "stray.py").write_text('"""x."""\n')
+    assert any(line.startswith("S3") for line in check.check(cfg))
+    cfg.package = ""
+    assert not any(line.startswith("S3") for line in check.check(cfg))
+
+
 def test_a_disabled_rule_is_silent_and_its_waivers_are_not_flagged(cfg):
     (cfg.root / "stray.py").write_text('"""x."""\n')
     assert any(line.startswith("S3") for line in check.check(cfg))

@@ -15,6 +15,7 @@ Edit the CSV, never this file. The rules are listed by `esoi rules`.
 | Specs Core | `specs-core` | core | Loading the configuration and the CSV specs, and checking the intent specs against the template. | intent-registry |
 | Template Reader | `template-reader` | core | Reading the intent template from its source and keeping the parsed copy. | template-sync |
 | Declarative Case Checks | `expectations` | core | The declarative check that case-driven evaluations share, and the corrections and choices people make to a component's cases, kept apart from the labels as written. | measurement-harness |
+| Labelled Answer Checks | `labelled-answer-check-code` | core | Holds each answer against the label of its case, for a component of the harness and for `esoi compare`, which needs no project. | labelled-answer-check |
 | Scripted Case Checks | `scripted-check-code` | core | A case states what its output must hold and expect.check runs it with no model. | scripted-check |
 | Call Metering | `call-metering` | core | Counting the model calls, tokens and source reads of a run. | resource-metering |
 | Balanced Score | `balanced-score` | core | Folding accuracy, cost and time of a metric run into one score with written weights and budgets. | measurement-harness, leaderboard |
@@ -167,6 +168,7 @@ Edit the CSV, never this file. The rules are listed by `esoi rules`.
 | Milestone Rules | `rules-milestones` | tools | The rules about structured milestones: they can be read and name real metrics and tiers (S66),  a logged milestone_work.csv row still names a real, open milestone, and its latest_artifacts resolves (S67). | structure-check |
 | Measuring Solutions | `measuring-solutions` | tools | A metric is tied to its solutions: the solution that carries it out holds its name, purpose and limitations (read with a fallback to the metric row,  advisory S68) and `esoi migrate metrics` moves the old columns. | intent-registry |
 | Knowledge Template | `knowledge-template` | core | The library-defined prompts of a knowledge item (claim, kind, source, perspective, context, status, expiration), generated into docs/reference/templates/knowledge.md and given to a solution's brief. | solution-consideration |
+| Interface of Labelled answer check | `interface-labelled-answer-check` | tools | The Protocol declared with @solution for Check answers against labels and its selected arm. | labelled-answer-check |
 | Interface of Scripted check | `interface-scripted-check` | tools | The Protocol declared with @solution for Scripted check and its selected arm. | scripted-check |
 | Interface of Resource metering | `interface-resource-metering` | tools | The Protocol declared with @solution for Resource metering and its selected arm. | resource-metering |
 | Weighing Methods | `weighing-code` | core | Deciding the weights of a metric's parts from the owner's stated priorities, the ideals each part serves, or recorded results against an outcome, with the source that says how. | weighing-metric-parts |

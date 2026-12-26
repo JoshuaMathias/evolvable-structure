@@ -113,7 +113,7 @@ def test_uncommitted_code_is_run_and_not_recorded(shop):      # noqa: F811
     shop.code.write_text(shop.code.read_text().replace('return f"Hello, {name}!"', 'return "Hello, " + name + "!"'), encoding="utf-8")
     before = shop.log.read_text()
     code, said = shop.esoi("run", "--stale")
-    assert code == 0 and "greet_a_person/plain: run, not recorded: 5/5" in said and shop.log.read_text() == before
+    assert code == 0 and "greet_a_person/plain: run, not recorded (its code has changes that are not committed): 5/5" in said and shop.log.read_text() == before
 
 
 def test_the_exit_code_says_what_the_words_say(shop):      # noqa: F811

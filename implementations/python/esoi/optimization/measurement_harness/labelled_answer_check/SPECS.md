@@ -8,7 +8,7 @@
 
 ### labelled-answer-check
 
-<!-- esoi-base: name=66eafac8 approach=c42793fb purpose=15a254d1 description=ea6af5a4 out_of_scope=05c13723 measures_of_success=40e93fc7 milestones=75c8d91a limitations=e45a37c3 knowledge=f2fcb33d parameters=03e48b37 inputs=00dd3f06 outputs=509f08fc application_question=93a66dc0 specializes=585c7005 problem_ids=4ac3ed85 ideal_ids=d27fc6ad metric_ids=eb8e1cbd implementations=63e2a7e2 authoritative_metric_id=eb8e1cbd -->
+<!-- esoi-base: name=66eafac8 approach=c42793fb purpose=15a254d1 description=ea6af5a4 out_of_scope=05c13723 measures_of_success=40e93fc7 milestones=75c8d91a limitations=e45a37c3 knowledge=f2fcb33d parameters=03e48b37 inputs=00dd3f06 outputs=509f08fc application_question=93a66dc0 specializes=585c7005 problem_ids=4ac3ed85 ideal_ids=d27fc6ad metric_ids=eb8e1cbd interface_name=a97eff91 implementations=63e2a7e2 selected=63e2a7e2 authoritative_metric_id=eb8e1cbd -->
 
 > Chosen now: [Labelled Cases Scored against Accepted Answers](#labelled-answer-checklabelled-cases) (it is the one selected).
 
@@ -52,35 +52,44 @@
 **Metric ids:**
 - [metric-labelled-answer-check](#metric-for-check-answers-against-labels)
 
+**Interface name:** LabelledAnswerChecking
+
 **Implementations:**
 - [labelled-cases](#labelled-answer-checklabelled-cases) (Labelled Cases Scored against Accepted Answers)
+
+**Selected:** [labelled-cases](#labelled-answer-checklabelled-cases) (Labelled Cases Scored against Accepted Answers)
 
 **Authoritative metric id:** [metric-labelled-answer-check](#metric-for-check-answers-against-labels)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Effects, Usage notes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Effects, Usage notes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
 ### labelled-answer-check:labelled-cases
 
-<!-- esoi-base: name=97bcdcaf description=dbd4dc67 advantages=cfdf827b disadvantages=fd20edc6 solution_id=06a1716c uses_solution_ids=cd5d3589 -->
+<!-- esoi-base: name=97bcdcaf description=df3f14b9 advantages=538b2d09 disadvantages=cc91b39c artifacts=585e3069 solution_id=06a1716c uses_solution_ids=cd5d3589 -->
 
 **Name:** Labelled Cases Scored against Accepted Answers
 
-**Description:** Not yet built. Each answer is scored against its labelled case and the answers accepted for it; for an implementation that learns, labelled cases are split with a fixed seed into learn and test parts.
+**Description:** Each answer of a function is held against the label of its case and is right, wrong or empty; where the label is empty, an empty answer is right. The cases are a table with one row per case and one column for the label. It compares two functions once, without a project, or measures them again whenever a case is added. What an empty answer is worth beside a wrong one can be set.
 
-**Advantages:** Because the accepted answers and the splits are fixed before scoring, the result predicts new cases.
+**Advantages:** A person's own examples are used as they are, wrong and empty answers are told apart, and the same check serves the first look and every later run.
 
-**Disadvantages:** Labelling cases costs a person's time, and an answer the labellers did not foresee is scored wrong until they accept it.
+**Disadvantages:** An answer has to say exactly what the label says. Other accepted answers, and learning from a part of the cases, are not built yet.
+
+**Artifacts:**
+- [implementations/python/esoi/optimization/measurement_harness/labelled_answer_check/interface.py::LabelledCases](interface.py)
+- [implementations/python/esoi/optimization/measurement_harness/labelled_answer_check/labelled_cases.py::judge](labelled_cases.py)
+- [implementations/python/esoi/optimization/measurement_harness/labelled_answer_check/compare_functions.py](compare_functions.py)
 
 **Solution id:** [labelled-answer-check](#labelled-answer-check) (Check answers against labels)
 
 **Uses solution ids:**
 - [evolve-without-breaking-dependents](../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents) (Evolve without breaking dependents)
 
-> Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Sub intent.
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
 ## Metrics
 

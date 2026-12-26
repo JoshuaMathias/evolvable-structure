@@ -22,13 +22,14 @@ Part of [Measure implementations on real cases](../README.md)
   - **[Faithful measurement](../../SPECS.md#ideal-faithful-measurement):** The real thing, the problem solved in the wild, is what matters. A measurement has value to the degree that what it measures is what is truly used, in the conditions of its use, and that its result moves when the real outcome does.
 - **Uses:** [Evolve without breaking dependents](../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents)
 - **Used by:** [Measure implementations on real cases](../README.md), [Optimize intent](../../../README.md)
-- **Entry call:** No entry declared
-- **Selected implementation:** **[Labelled Cases Scored against Accepted Answers](SPECS.md#labelled-answer-checklabelled-cases):** Not yet built. Each answer is scored against its labelled case and the answers accepted for it; for an implementation that learns, labelled cases are split with a fixed seed into learn and test parts.
+- **Entry call:** `esoi.run("labelled-answer-check", {'answer': 'CARD', 'label': 'CARD'})`
+- **Selected implementation:** **[Labelled Cases Scored against Accepted Answers](SPECS.md#labelled-answer-checklabelled-cases):** Each answer of a function is held against the label of its case and is right, wrong or empty; where the label is empty, an empty answer is right. The cases are a table with one row per case and one column for the label. It compares two functions once, without a project, or measures them again whenever a case is added. What an empty answer is worth beside a wrong one can be set.
 - **Metric:** **[Rate a measure's specification](SPECS.md#metric-for-check-answers-against-labels):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
   - **Formula:** [(measure-rating, 1)]
   - **Measured by:**
     - **[Rate a measure's specification](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating/README.md):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
       - **Parameters:** Measure: scoring answers against labelled cases. Intended measurement: how well an implementation answers cases it has not seen. Scale: measurement-quality. Rater: whoever wrote it, then someone who did not. Holder: ai or human.
+- Implemented by: [`implementations/python/esoi/optimization/measurement_harness/labelled_answer_check/compare_functions.py`](compare_functions.py), [`implementations/python/esoi/optimization/measurement_harness/labelled_answer_check/interface.py`](interface.py), [`implementations/python/esoi/optimization/measurement_harness/labelled_answer_check/labelled_cases.py`](labelled_cases.py)
 
 ### Top implementations of Check answers against labels
 
@@ -45,7 +46,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Labelled Cases Scored against Accepted Answers](SPECS.md#labelled-answer-checklabelled-cases)** | `labelled-answer-check:labelled-cases` | Not yet built. Each answer is scored against its labelled case and the answers accepted for it; for an implementation that learns, labelled cases are split with a fixed seed into learn and test parts. | no code yet | selected | [Evolve without breaking dependents](../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents) |
+| **[Labelled Cases Scored against Accepted Answers](SPECS.md#labelled-answer-checklabelled-cases)** | `labelled-answer-check:labelled-cases` | Each answer of a function is held against the label of its case and is right, wrong or empty; where the label is empty, an empty answer is right. The cases are a table with one row per case and one column for the label. It compares two functions once, without a project, or measures them again whenever a case is added. What an empty answer is worth beside a wrong one can be set. | [`interface.py`](interface.py) | selected | [Evolve without breaking dependents](../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents) |
 
 ## Metrics
 
