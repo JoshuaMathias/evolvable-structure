@@ -123,6 +123,11 @@ class Config:
         names = self.layer_names
         if len(set(names)) != len(names):
             raise ConfigError("layers lists a layer twice")
+        asked = self.switching if isinstance(self.switching, dict) else {}
+        for name, one in [("switching", asked), *((f"switching.{name}", one) for name, one in asked.items() if isinstance(one, dict))]:
+            alpha, least = one.get("alpha", 0.05), one.get("min_cases", 0)
+            if not isinstance(alpha, (int, float)) or not 0 < alpha <= 0.05 or not isinstance(least, int) or least < 0:
+                raise ConfigError(f"[{name}] has alpha = {alpha!r} and min_cases = {least!r}: alpha is above 0 and at most 0.05, and min_cases is a whole number from 0. A project can ask for more than ESOI does, not for less")
         held = self.selection.get("holdout", 0) if isinstance(self.selection, dict) else 0
         if not isinstance(held, (int, float)) or not 0 <= held < 1:
             raise ConfigError(f"[selection] holdout is {held!r}: write the share of the cases to keep out of the choice, from 0 to below 1, such as 0.2")

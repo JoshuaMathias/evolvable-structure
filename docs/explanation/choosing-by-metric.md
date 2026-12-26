@@ -121,9 +121,8 @@ require_stage = "whole"       # a cascade stage the winner must have a result at
 `require_significance = true` is the opt-in: with it, a lead that is not significant is a TIE and the verdict says so ("b is not
 shown better than a (p=0.125, 4 of 30 cases disagree); more cases would settle it"). `alpha` and `min_cases` set what counts as
 significant, so by themselves they only change the wording of a verdict; with `require_significance` they decide whether the
-selected arm stays. A value looser than the library default is read as the default. The verdict names the requirement that kept the
-selected arm, for example "it is significant at alpha 0.05 but the solution requires alpha 0.01". `best_guess_switch = false` from
-earlier versions is still read, as an alias of `require_significance = true`; it is deprecated.
+selected arm stays. A looser value than ESOI's own is refused when the configuration is read. The verdict names the requirement that kept the
+selected arm, for example "it is significant at alpha 0.05 but the solution requires alpha 0.01".
 
 ### Switch at a tier that is sufficient for you, optional
 

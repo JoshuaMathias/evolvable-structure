@@ -148,7 +148,7 @@ def way_in_use(config: Any, loaded: Any, solution_id: str, found: Optional[noted
     said = next((r.get("selected_by") or "" for r in loaded.every_solution() if r.get("solution_id") == solution_id), "")
     owners, one = owners_for(config, solution_id)[1], found.main
     better = f" ({'less' if one.direction == 'lower' else 'more'} is better)" if one.direction and one.kind == noted_by_hand.NUMBER else ""
-    shown = "; ".join(f"{ways[way]}: {noted_standing.in_words(one.held[way], one.unit, one.direction)}" for way in dict.fromkeys((proposed, *([use] if use else left))) if way in ways and one.held.get(way))
+    shown = "; ".join(f"{ways[way]}: {one.shown(way)}" for way in dict.fromkeys((proposed, *([use] if use else left))) if way in ways and one.held.get(way))
     numbers = f"By “{one.words}”{better}: {shown}. {one.ranked_by}." if one.words else f"{shown}."
     return replace(stands, proposed=proposed, open=not (standing_override(config, solution_id, use) and f"{KNOWING}{proposed}" in said), owner=owners[0] if len(owners) == 1 else "", numbers=numbers)
 

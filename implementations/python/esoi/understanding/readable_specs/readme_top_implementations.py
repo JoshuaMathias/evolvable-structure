@@ -162,7 +162,7 @@ def noted_table(registry: Registry, stands: way_in_use.WayInUse, found: noted_st
             held = one.held.get(impl, [])
             told = [(t.date, noted_standing.told(t)) for t in held] + [(w.day, f"“{w.words}” on {w.day}") for w in (stands.said.get(impl, ()) if one is found.main else ())]
             said = "<br>".join(one_line(text) for _, text in sorted(told, key=lambda t: t[0])[-noted_standing.SHOWN:])
-            lines.append(f"| {impl_name(registry, sid, impl)} | {one_line(noted_standing.in_words(held, one.unit, one.direction)) if held else 'no result yet'} | {said} | {('in use' if people else 'selected') if impl in using else ''} |")
+            lines.append(f"| {impl_name(registry, sid, impl)} | {one_line(one.shown(impl)) if held else 'no result yet'} | {said} | {('in use' if people else 'selected') if impl in using else ''} |")
         lines += ["", *([f"Set aside, because noted under other words: {amount(len(one.aside), 'older result')}.", ""] if one.aside else [])]
     return lines + [f"{one_line('H' + '; '.join(line.strip() for line in found.how_sure())[1:]).rstrip('.')}. Note: {noted_standing.CAUTION}."]
 

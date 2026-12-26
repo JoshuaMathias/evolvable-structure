@@ -8,7 +8,7 @@ import re
 from typing import Any, Dict, List
 
 from esoi.optimization.leaderboard import noted_standing
-from esoi.optimization.leaderboard.noted_by_hand import NUMBER, ONLY_THERE, Try, changed_way, says_how_it_went
+from esoi.optimization.leaderboard.noted_by_hand import NUMBER, ONLY_THERE, changed_way, says_how_it_went
 from esoi.structure.intent_registry.specs import is_archived
 from esoi.structure.library_adoption.screen import Piece, lines, table
 
@@ -25,12 +25,12 @@ def with_names(text: str, title: Dict[str, str]) -> str:
     return text[:1].upper() + text[1:]
 
 
-def result(found: List[Try], unit: str, direction: str) -> str:
+def result(standing: noted_standing.Standing, way: str) -> str:
     """One way's results, as short as they can be said."""
-    if len(found) == 1:
+    if len(found := standing.held[way]) == 1:
         one = found[0]
         return {1.0: "it went well", 0.5: "in between", 0.0: "it didn't go well"}[one.result.value] if says_how_it_went(one.said) else one.said.replace("/", " of ")
-    return re.sub(r"; \d+ results?: ", ": ", noted_standing.in_words(found, unit, direction))
+    return re.sub(r"; \d+ results?: ", ": ", standing.shown(way))
 
 
 def rows(found: noted_standing.Comparison, title: Dict[str, str], reasons: bool) -> List[Piece]:
@@ -43,7 +43,7 @@ def rows(found: noted_standing.Comparison, title: Dict[str, str], reasons: bool)
         for way, name in title.items():
             held = one.held.get(way, [])
             stopped = "; ".join(t.crossed.removesuffix(ONLY_THERE) for t in [*found.crossed.get(way, []), *found.there.get(way, [])])
-            shown.append(Piece("row", (result(held, one.unit, one.direction) if held else "nothing noted yet") + (f". Stopped until somebody decides: {stopped}" if stopped else ""), label=name))
+            shown.append(Piece("row", (result(one, way) if held else "nothing noted yet") + (f". Stopped until somebody decides: {stopped}" if stopped else ""), label=name))
             if reasons:
                 shown += [Piece("row", noted_standing.told(t)) for t in held[-noted_standing.SHOWN:] if t.reason or t.crossed or t.happened]
         out += table(shown)
@@ -61,7 +61,7 @@ def next_question(found: noted_standing.Comparison, title: Dict[str, str]) -> Li
         return [Piece("title", f"{said}.") if n == 0 else Piece("command", said, indent=2) for n, said in enumerate(worth)] + [Piece("row", with_names(line.strip(), title)) for line in found.unchecked] + (
             [Piece("row", with_names(verdict.text, title).rstrip(".") + ".")] if len(found.main.held) > 1 else [])
     if verdict.asks:
-        return [Piece("title", with_names(f"{verdict.ahead} is ahead so far. How sure that is depends on something only you know. To be asked:", title)), Piece("command", "esoi next", indent=2)]
+        return [Piece("title", with_names(f"{verdict.ahead} is ahead so far. " * bool(verdict.ahead) + "How sure that is depends on something only you know. To be asked:", title)), Piece("command", "esoi next", indent=2)]
     if len(found.main.held) < 2 and not verdict.once and not found.crossed:
         return [Piece("title", "Next: try the other way too, and note how it went." if len(title) == 2 else "Next: try the others too, and note how each went.")]
     return [Piece("title", with_names(verdict.short or verdict.text, title).rstrip(".") + ".")] + [Piece("row", with_names(line.strip(), title)) for line in found.unchecked]

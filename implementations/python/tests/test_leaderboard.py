@@ -1,6 +1,7 @@
 """Ranking, verdicts, noise margins and arm tags."""
 import itertools
 import random
+import re
 
 import pytest
 
@@ -8,7 +9,7 @@ from esoi import scaffold
 from esoi.__main__ import main
 from esoi.optimization.leaderboard import arm_kinds, board_report, case_identity, held_out_parts, ranking, results_log, rival_decisions, rival_pairing, switching_policy, verdict_labels
 from esoi.optimization.leaderboard import stats
-from esoi.structure.intent_registry.config import Config
+from esoi.structure.intent_registry.config import Config, ConfigError
 from esoi.structure.intent_registry.registry import Registry
 
 
@@ -350,17 +351,19 @@ def test_best_guess_selects_the_best_point_estimate_or_nothing_on_an_exact_tie()
 
 
 def test_policy_only_gets_stricter_and_a_solution_overrides_the_project(tmp_path):
-    cfg = Config(root=tmp_path, switching={"alpha": 0.02, "min_cases": 20, "s": {"alpha": 0.01}, "t": {"alpha": 0.2, "min_cases": -3}})
+    cfg = Config(root=tmp_path, switching={"alpha": 0.02, "min_cases": 20, "s": {"alpha": 0.01}, "t": {"alpha": 0.05}})
     s = switching_policy.policy_for(cfg, "s", "c", [])
     assert (s.alpha, s.min_cases, s.source("alpha"), s.source("min_cases")) == (0.01, 20, "solution", "project")
     t = switching_policy.policy_for(cfg, "t", "c", [])
-    assert (t.alpha, t.min_cases) == (0.05, 0)   # looser than the library default is read as the default
+    assert (t.alpha, t.min_cases) == (0.05, 20)
+    for wrong in ({"alpha": 0.3}, {"alpha": 0}, {"alpha": "0.01"}, {"min_cases": -3}, {"min_cases": 2.5}):      # none is read as another one that ESOI can follow
+        for asked, name in ((wrong, "switching"), ({"t": wrong}, "switching.t")):
+            with pytest.raises(ConfigError, match=re.escape(f"[{name}] has alpha")):
+                Config(root=tmp_path, switching=asked)
     assert switching_policy.policy_for(Config(root=tmp_path), "s", "c", []) == switching_policy.Policy()
     assert not s.require_significance
-    strict = Config(root=tmp_path, switching={"s": {"require_significance": True}, "t": {"best_guess_switch": False}, "u": {"best_guess_switch": True}})
+    strict = Config(root=tmp_path, switching={"s": {"require_significance": True}})
     assert switching_policy.policy_for(strict, "s").require_significance and switching_policy.policy_for(strict, "s").source("require_significance") == "solution"
-    assert switching_policy.policy_for(strict, "t").require_significance   # the deprecated alias of require_significance = true
-    assert not switching_policy.policy_for(strict, "u").require_significance   # true cannot be looser than the default
 
 
 def test_with_require_significance_a_stricter_alpha_or_minimum_of_cases_keeps_the_selected_arm_and_names_the_requirement(tmp_path):
@@ -392,3 +395,10 @@ def test_the_verdict_on_graded_scores_weighs_how_large_each_difference_is():
         sums = [abs(sum(sign * lead for sign, lead in zip(signs, leads))) for signs in itertools.product((1, -1), repeat=cases)]
         assert found.p == pytest.approx(sum(one >= abs(sum(leads)) - 1e-9 for one in sums) / len(sums)), (first, second)
         assert found.outcome == ("rival" if theirs > mine else "incumbent" if theirs < mine else "tie") and found.significant == (theirs != mine and found.p < stats.spending_alpha(0.05, 1))
+
+
+@pytest.mark.parametrize("passed, cases, shown", [(2995, 3000, "0.996 to 0.999"), (3, 4, "0.30 to 0.95"), (0, 5, "0.00 to 0.43"), (3000, 3000, "0.999 to 1.000"), (1, 9000, "0.000 to 0.001")])
+def test_an_interval_holds_its_own_rate(passed, cases, shown):
+    assert stats.interval_shown(passed, cases) == shown
+    low, high = map(float, shown.split(" to "))
+    assert low <= passed / cases <= high and low < high

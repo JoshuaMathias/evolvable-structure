@@ -156,10 +156,9 @@ def pass_counts(row: Row) -> Tuple[int, int]:
 def interval_label(row: Row) -> str:
     """`` (95% 0.38 to 0.96)``: the Wilson interval of the pass rate, each case counted once, or blank when the row has no usable counts."""
     try:
-        low, high = stats.wilson_interval(*pass_counts(row))
+        return f" (95% {stats.interval_shown(*pass_counts(row))})"
     except (KeyError, ValueError):
         return ""
-    return f" (95% {low:.2f} to {high:.2f})"
 
 
 def figures_of(first: Row, second: Row) -> str:

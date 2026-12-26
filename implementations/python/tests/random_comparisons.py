@@ -321,6 +321,11 @@ def of_leaderboard(ref, differs):
     second = next((line for line in said.partition("By solution")[2].splitlines() if re.match(r"  [A-Z].* kept", line)), "").partition(" kept")[0].strip()
     differs("leaderboard: one verdict", label, second)
     differs("leaderboard: who is to replace what is in use", replaced(ref, said, "! "), ref.winner)
+    for passed, total, low, high in re.findall(r"(\d+)/(\d+) \(95% ([\d.]+) to ([\d.]+)\)", said):
+        differs("leaderboard: the interval holds its own rate", float(low) <= int(passed) / int(total) <= float(high) and low != high, True)
+    level = [w for w in ref.fine if ref.winner and w != ref.winner and ref.score[w] == ref.score[ref.winner]]
+    prefers = re.search(r"The metric prefers w\d((?: and w\d)*) equally", said)
+    differs("leaderboard: who else is as good", re.findall(r"w\d", prefers.group(1)) if prefers else [], level)
     if ref.winner:
         differs("leaderboard: how sure", certain(said), ref.certain)
     corrected = ref.corrected(ref.own, ref.ways[1:])

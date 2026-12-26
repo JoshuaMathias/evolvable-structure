@@ -81,6 +81,7 @@ class Proposal:
     how: str = ""            # how the winner stands to the one in use, no surer than it is
     failing: bool = False   # the one in use failed a gate case, or is below its stage's minimum, and nothing may take its place
     settled: bool = False    # a person decided to stay with the one in use, on these very results
+    level: str = ""          # the others that are exactly as good by the metric: `` and c equally``
     unsure: bool = False     # the winner is only ahead by what may be chance, so nothing is wrong while it isn't adopted
     shown: List[str] = field(default_factory=list)   # the results noted by hand that it rests on, as lines to print
 
@@ -252,6 +253,7 @@ class Choice:
     why: str = ""   # the lead requirement's phrase when the cascade's stage declares one
     unfit: str = ""   # why the one in use may not be used by its own metric, whatever the lead
     offer: str = ""   # how a rating of structure could settle it, when the lead is a near tie
+    level: tuple = ()   # the other rivals that are to replace it as much
 
 
 def cascade_choice(subject: Subject, via: tuple, policy: switching_policy.Policy, claim: Optional[rival_decisions.Decision]) -> Optional[Choice]:
@@ -280,9 +282,13 @@ def pick_winner(subject: Subject, policy: switching_policy.Policy) -> Optional[C
     view = held_out_parts.selection_view(subject.arms, subject.per_case, policy.holdout)
     via = stage_standings.solution_choice(subject.config, subject.registry, subject.solution, subject.component, subject.current, view, subject.stale)
     if via is not None:   # the metric has cascading conditionals: the latest stage run decides (esoi.optimization.leaderboard.stage_standings)
-        return cascade_choice(subject, via, policy, next((d for d in found if d.rival == via[0]), None))
-    best = next(iter(rival_decisions.replacing(found)), None)
-    return None if best is None else Choice(best.rival, (best.own, best.other), False, policy, best)
+        choice = cascade_choice(subject, via, policy, next((d for d in found if d.rival == via[0]), None))
+    else:
+        best = next(iter(rival_decisions.replacing(found)), None)
+        choice = None if best is None else Choice(best.rival, (best.own, best.other), False, policy, best)
+    if choice is not None and choice.claim is not None:
+        choice.level = tuple(d.rival for d in rival_decisions.replacing(found) if d.rival != choice.winner and ranking.estimate(d.other) == ranking.estimate(choice.claim.other))
+    return choice
 
 
 def block_reason(subject: Subject, choice: Choice, own: Row, rival: Row) -> str:
@@ -391,6 +397,9 @@ def judge_choice(subject: Subject, choice: Choice) -> Proposal:
                     else f"{winner} is ahead of the selected {current}, {rival_decisions.NOT_ENOUGH}")
     reason = "; ".join(x for x in (reason, choice.why) if x)
     proposal.selected_by = (cascade_evidence if choice.via_cascade else evidence)(own, rival, current, winner, today, reason, sure)
+    if choice.level:
+        proposal.level = f" and {' and '.join(choice.level)} equally"
+        proposal.selected_by += f"; {' and '.join(choice.level)} {'is' if len(choice.level) == 1 else 'are'} exactly as good by the metric, and {winner} costs less or comes first by its name"
     proposal.offer = choice.offer
     return left_by_changed_cases(subject, finish_switch(proposal, solution, selected), rival)
 
@@ -561,7 +570,7 @@ def after_run(config: Config, component: str) -> List[str]:
     for p in propose(config, registry_module.load(config), explain=True, component=component):
         if p.status in ("promote", "propose"):
             over = f" to {p.current}, which is in use" if p.current else ""
-            lines.append(f"{p.solution_id}: the metric prefers {p.winner}{over}. " + (f"{p.reason}. To switch anyway, a person runs `{p.decide}`" if p.decide else
+            lines.append(f"{p.solution_id}: the metric prefers {p.winner}{p.level}{over}. " + (f"{p.reason}. To switch anyway, a person runs `{p.decide}`" if p.decide else
                                                                                        f"Next: `esoi select --promote {p.solution_id}{' --apply' if p.status == 'propose' else ''}`"))
         elif p.winner and p.current:
             lines.append(f"{p.solution_id}: {p.winner} is ahead of {p.current}, and is not promoted: {p.reason}")
