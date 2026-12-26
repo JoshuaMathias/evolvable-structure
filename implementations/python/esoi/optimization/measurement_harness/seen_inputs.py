@@ -18,6 +18,7 @@ from pathlib import Path
 from typing import Any, Dict, Iterator, List, Optional, Set
 
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.code_provenance import own_code_paths
+from esoi.runtime.implementation_selection.code_apart import project_modules
 from esoi.structure.intent_registry.config import Config
 
 INPUTS, VARIES = "inputs", "varies"     # the two parts a case's kept row gains
@@ -119,7 +120,7 @@ class Inputs:
     def modules(self) -> List[Path]:
         """The files of the loaded modules that belong to the project or stand beside it, outside the measured code."""
         out = []
-        for module in list(sys.modules.values()):
+        for module in [*sys.modules.values(), *project_modules()]:
             name = getattr(module, "__file__", None)
             path = Path(name).resolve() if isinstance(name, str) else None
             if path is None or path.suffix != ".py" or any(path.is_relative_to(p) for p in self.code):
@@ -144,7 +145,7 @@ class Inputs:
         from esoi.runtime.implementation_selection.settings import varying
         package = (self.config.package or "").split(".")[0]
         held = [v for v in vars(target).values() if getattr(v, "__module__", "").split(".")[0] == package and package] if inspect.ismodule(target) else [target]   # a wrapper: what it takes from the package
-        for one in held:
+        for one in map(inspect.unwrap, held):
             if not (inspect.isfunction(one) or inspect.isclass(one)):
                 continue
             try:

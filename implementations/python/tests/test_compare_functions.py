@@ -61,12 +61,14 @@ def test_it_counts_right_wrong_and_empty_shows_every_difference_and_leaves_no_tr
     assert sorted(p.name for p in folder.root.rglob("*")) == ["examples.csv", "sizes.py"]      # not even bytecode
 
 
-def test_a_clear_difference_is_said_as_sure_and_no_difference_as_none(folder):
-    (folder.root / "examples.csv").write_text("text,size\n" + "".join(f"tiny,S\nsmall,S\n" for _ in range(8)), encoding="utf-8")
+def test_a_clear_difference_is_said_as_sure(folder):
+    (folder.root / "sizes.py").write_text("def by_word(text): return 'S'\ndef by_letter(text): return 'M'\n", encoding="utf-8")
+    (folder.root / "examples.csv").write_text("text,size\n" + "".join(f"tiny{n},S\n" for n in range(8)), encoding="utf-8")
     code, said = folder.compare()
-    assert code == 0 and "So by_word is better on examples like these" in said and "may be chance" not in said and "tiny (8)" in said
-    code, said = folder.compare(functions=("sizes.py:by_word", "sizes.py:by_word"))
-    assert "do equally well on every one of these examples" in said and "differently" not in said
+    assert code == 0 and "in fewer than 1 of 100 such tries. So by_word is better on examples like these" in said and "may be chance" not in said and "by_letter never gives an expected answer" in said, said
+    (folder.root / "examples.csv").write_text("text,size\n" + "tiny,S\n" * 8, encoding="utf-8")      # one example, eight times: no more sure than one
+    code, said = folder.compare()
+    assert code == 0 and "1 example in examples.csv\n7 lines there repeat an earlier one and are left out" in said and "may be chance" in said, said
 
 
 def test_a_name_python_already_uses_is_refused_before_anything_is_written(folder):
@@ -93,10 +95,10 @@ def test_what_an_empty_answer_is_worth_decides_and_is_shown(folder):
     assert folder.compare("--empty", "2")[0] == 2
 
 
-def test_an_error_in_a_function_counts_as_wrong_and_is_shown(folder):
+def test_an_error_in_a_function_is_counted_as_one_and_is_shown(folder):
     (folder.root / "examples.csv").write_text("text,size\nbroken,B\nsmall,S\n", encoding="utf-8")
     code, said = folder.compare()
-    assert code == 0 and "ValueError: can't read it" in said and ["by_word", "1", "1", "0"] in [line.split() for line in said.splitlines()]
+    assert code == 0 and "ValueError: can't read it" in said and ["by_word", "1", "0", "0", "1"] in [line.split() for line in said.splitlines()]
 
 
 @pytest.mark.parametrize("functions, more, words", [
@@ -143,3 +145,172 @@ def test_kept_it_is_measured_again_when_an_example_is_added(folder, empty):
     assert folder.esoi("check")[0] == 0
     code, said = folder.compare("--keep", "size from text")
     assert code == 2 and "is there already" in said
+
+
+def counts(said):
+    """What the table says of each way: its cells by its name."""
+    return {cells[0]: cells[1:] for line in said.splitlines() if (cells := line.split()) and all(c.isdigit() for c in cells[1:]) and cells[1:]}
+
+
+def put(folder, **files):
+    for name, text in files.items():
+        path = folder.root / name.replace("__", "/").replace("_dot_", ".")
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+
+
+SAYS = "import helper\n\n\ndef f(text):\n    from helper import SAID\n    return helper.SAID if SAID == helper.SAID else 'mixed'\n"
+
+
+def test_two_files_of_one_name_are_two_functions_with_what_lies_beside_each(folder):
+    put(folder, old__ways_dot_py=SAYS, old__helper_dot_py="SAID = 'S'\n", new__ways_dot_v2_dot_py=SAYS, new__ways_dot_py=SAYS, new__helper_dot_py="SAID = 'M'\n",
+        std__select_dot_py="def f(text):\n    return 'L'\n", std__json_dot_py="def f(text):\n    return ''\n", examples_dot_csv="text,size\na,S\nb,M\nc,M\n")
+    code, said = folder.compare(functions=("old/ways.py:f", "new/ways.py:f"))
+    assert code == 0 and counts(said) == {"old/ways.py:f": ["1", "2", "0"], "new/ways.py:f": ["2", "1", "0"]}, said
+    assert "old/ways.py:f does better on 1, new/ways.py:f on 2" in said
+    code, said = folder.compare(functions=("old/ways.py:f", "new/ways.v2.py:f", "std/json.py:f", "std/select.py:f"))
+    assert code == 0 and counts(said)["new/ways.v2.py:f"] == ["2", "1", "0"] and counts(said)["std/select.py:f"] == ["0", "3", "0"] and counts(said)["std/json.py:f"] == ["0", "0", "3"], said
+
+
+def test_kept_two_files_of_one_name_stay_apart_and_what_lies_beside_them_counts(folder):
+    put(folder, old__ways_dot_py=SAYS, old__helper_dot_py="SAID = 'S'\n", new__ways_dot_v2_dot_py=SAYS, new__helper_dot_py="SAID = 'M'\n", examples_dot_csv="text,size\na,S\nb,M\nc,M\n")
+    code, said = folder.compare("--keep", "both versions", functions=("old/ways.py:f", "new/ways.v2.py:f"))
+    assert code == 0 and "Kept as both-versions" in said, said
+    written = (folder.root / "evaluation/components/both_versions/score.py").read_text(encoding="utf-8")
+    assert '"old/ways.py:f"' in written and '"new/ways.v2.py:f"' in written
+    said = folder.esoi("leaderboard")[1]
+    assert "1/3" in said and "2/3" in said and "is ahead" in said, said
+    put(folder, new__helper_dot_py="SAID = 'S'\n")      # imported by the function, and named nowhere
+    code, said = folder.esoi("run", "--stale")
+    assert code == 0 and "1/3, 2/3 before" in said, said
+    (folder.root / "examples.csv").unlink()
+    code, said = folder.esoi("run", "--stale", "--all")      # `esoi` asserts that there is no traceback
+    assert code == 1 and "There is no file" in said, said
+
+
+@pytest.mark.parametrize("other", ["sizes.py:by_word", "./sizes.py:by_word", "sizes:by_word", "sizes.py:again", "copy/uses.py:by_word"])
+def test_one_function_under_two_names_is_said_to_be_one(folder, other):
+    (folder.root / "sizes.py").write_text(CODE + "\n\nagain = by_word\n", encoding="utf-8")
+    put(folder, copy__uses_dot_py="import sys\nfrom pathlib import Path\nsys.path.insert(0, str(Path(__file__).parents[1]))\nfrom sizes import by_word\n")
+    code, said = folder.compare(functions=("sizes.py:by_word", other))
+    assert code == 2 and "are the same function" in said, said
+
+
+@pytest.mark.parametrize("answer, cell, outcome", [
+    (True, "TRUE", "right"), (True, "true", "right"), (False, "False", "right"), (False, "TRUE", "wrong"), ("TRUE", "True", "right"), (True, "1", "wrong"), (1, "TRUE", "wrong"),
+    (1, "1.0", "right"), (1.0, "1", "right"), (1, " 1 ", "right"), (0.1 + 0.2, "0.3", "right"), (1, "1.01", "wrong"), (10**17 + 1, str(10**17), "wrong"), (7, "007", "wrong"), ("007", "007", "right"), ("1.10", "1.1", "wrong"),
+    (1000, "1e3", "right"), (1, "nan", "wrong"), (float("inf"), "inf", "right"), (None, "", "right"), ("", "  ", "right"), (float("nan"), "", "right"), ("  ", "", "right"), (None, "A", "empty"), (0, "", "wrong"), (False, "", "wrong"),
+    (" A\n", "A ", "right"), ("a", "A", "wrong"), ("Cafe\u0301", "Caf\u00e9", "right"), (["A"], "A", "wrong"), ("None", "", "wrong"),
+])
+def test_how_an_answer_is_compared_with_a_cell(answer, cell, outcome):
+    from esoi.optimization.measurement_harness.labelled_answer_check.labelled_cases import judge
+    assert judge(answer, cell) == outcome
+
+
+WAYS = '''import enum
+import random
+import sys
+
+
+class Size(enum.Enum):
+    S = "S"
+
+
+def right(text): return {"tiny": "S", "mid": "M", "big": "L"}[text]
+def yes(text): return True
+def small(text): return right(text).lower()
+def in_list(text): return [right(text)]
+def as_enum(text): return Size.S
+def as_bytes(text): return right(text).encode()
+def nothing(text): return None
+def other(text): return "X"
+def another(text): return "Y"
+def ends(text): sys.exit(3)
+def ends_once(text): return sys.exit(0) if text == "mid" else right(text)
+def raises(text): raise ValueError("no " + text)
+def two(text, unit): return text
+def waits(text): yield right(text)
+async def later(text): return right(text)
+def guesses(text): return random.choice("SML")
+def peeks(text, size): return size
+'''
+
+
+@pytest.fixture
+def ways(folder):
+    put(folder, ways_dot_py=WAYS, examples_dot_csv="text,size\ntiny,S\nmid,M\nbig,L\n")
+    return lambda *names, more=(): folder.compare(*more, functions=[f"ways.py:{n}" for n in names])
+
+
+@pytest.mark.parametrize("name, words", [("yes", "size is S (a text) and yes answers True (a truth value)"), ("small", "size is S and small answers s"), ("in_list", "(Python's list)"),
+                                         ("as_enum", "(Python's Size)"), ("as_bytes", "(Python's bytes)")])
+def test_answers_that_could_never_be_right_are_not_compared(ways, name, words):
+    code, said = ways("right", name)
+    assert code == 0 and f"right and {name} can't be compared: {name} never writes an answer as size does" in said and words in said and "does better" not in said and "of 100" not in said, said
+
+
+def test_when_nothing_is_right_that_comes_first_and_nobody_is_called_as_good(ways):
+    for names in (("other", "another"), ("small", "yes"), ("nothing", "other"), ("other",)):
+        code, said = ways(*names)
+        assert code == 0 and "equally well" not in said and "does better" not in said and "of 100" not in said, said
+        assert said.split("\n\n")[1].startswith("No answer of ") and all(f"{name} answers" in said.split("\n\n")[1] for name in names), said
+
+
+@pytest.mark.parametrize("name, words", [("ends", "it ends the program (exit code 3)"), ("raises", "The first, at tiny: ValueError: no tiny"), ("waits", "gives back generator"), ("later", "gives back coroutine"),
+                                         ("two", "two() takes text, unit, and examples.csv has text"), ("peeks", "peeks() takes text, size")])
+def test_a_function_that_gives_no_answer_at_all_is_not_compared(ways, name, words):
+    code, said = ways("right", name)
+    assert code == 2 and words in said and "wrong" not in said, said
+
+
+def test_an_error_is_no_wrong_answer_and_other_inputs_are_refused(ways):
+    code, said = ways("right", "ends_once")
+    assert code == 0 and counts(said) == {"right": ["3", "0", "0", "0"], "ends_once": ["2", "0", "0", "1"]} and "The first, at mid: RuntimeError: it ends the program" in said, said
+    code, said = ways("two", more=("--input", "text"))
+    assert code == 2 and "two() takes 2 inputs (text, unit), and --input gives 1 (text)" in said
+    code, said = ways("right", more=("--input", "text,size"))
+    assert code == 2 and "holds the right answers" in said
+
+
+def test_functions_made_by_one_line_are_not_one_function(folder):
+    put(folder, made_dot_py="def make(word):\n    return lambda text: word\n\n\na, b = make('S'), make('M')\nc, d = [lambda text, word=word: word for word in 'SM']\n", examples_dot_csv="text,the \"size\"\ntiny,S\nmid,S\n")
+    for one, other in ("ab", "cd"):
+        code, said = folder.esoi("compare", f"made.py:{one}", f"made.py:{other}", "--cases", "examples.csv", "--expected", 'the "size"', "--keep", f"{one} or {other}")
+        assert code == 0 and counts(said) == {one: ["2", "0", "0"], other: ["0", "2", "0"]}, said
+
+
+def test_an_answer_that_varies_and_equal_answers_are_said(ways, folder):
+    assert "guesses uses random numbers" in ways("right", "guesses")[1]
+    put(folder, ways_dot_py=WAYS + "\n\ndef same(text): return right(text)\n")
+    code, said = ways("right", "same")
+    assert code == 0 and "give the same answer to every one of these examples, so the examples don't tell them apart" in said
+
+
+@pytest.mark.parametrize("text, code, words", [
+    ("text;size\ntiny;S\nmid;M\n", 0, "2      0      0"), ("text\tsize\ntiny\tS\nmid\tM\n", 0, "2      0      0"), (" text , size \ntiny, S\nmid,M\n", 0, "2      0      0"), ("text|size\ntiny|S\n", 2, "a comma, a semicolon and a tab can be read"),
+    ("text,size,size\ntiny,S,M\n", 2, "two columns called size"), ("text,size\ntiny\nmid,M\n", 2, "a line without a cell for size: tiny"), ("text,size\ntiny,\nmid, \n", 2, "is empty in every line"), ("text,size\n", 2, "has no examples"), ("", 2, "has no column"),
+    ("text,size\ntiny,S\ntiny,S\nmid,M\n", 0, "1 line there repeats an earlier one and is left out"), ("text,size\ntiny,S\ntiny,M\nmid,M\n", 0, "tiny is there with two right answers, S and M"),
+])
+def test_what_a_table_may_look_like(ways, folder, text, code, words):
+    put(folder, examples_dot_csv=text)
+    found, said = ways("right")
+    assert found == code and words in said, said
+
+
+def test_a_table_of_another_encoding_is_refused(ways, folder):
+    (folder.root / "examples.csv").write_bytes("text,size\r\ntiny,S\r\n".encode("utf-16"))
+    code, said = ways("right")
+    assert code == 2 and "it is not UTF-8 text" in said
+
+
+def test_among_several_functions_a_lead_is_corrected_as_the_leaderboard_corrects_it(folder):
+    """One account of one comparison: `compare` says the chance of the pair, the leaderboard that and what it is among all, and neither is surer than the other."""
+    put(folder, ways_dot_py="def one(n): return 'x' if int(n) > 6 else 'y'\ndef two(n): return 'x'\ndef three(n): return 'x' if int(n) > 5 else 'y'\n",
+        examples_dot_csv="n,size\n" + "".join(f"{n},x\n" for n in range(1, 11)))
+    code, said = folder.compare("--keep", "which way", functions=("ways.py:one", "ways.py:two", "ways.py:three"))
+    assert code == 0 and "in about 3 of 100 such tries. Among 3 functions one leads this much by chance more often than that." in said and "is better on examples like these" not in said, said
+    assert "p=0.0625, 6 of 10 cases disagree; p=0.0312 before the correction for 2 rivals" in folder.esoi("leaderboard")[1]
+    code, said = folder.esoi("check")
+    assert code == 0 and "Structure check: ok" in said, said
+    assert folder.esoi("leaderboard", "--strict")[0] == 0 and folder.esoi("cascade", "--strict")[0] == 0 and folder.esoi("select", "--promote", "--dry-run")[0] == 0
+    assert "two is ahead of the selected one, but it may be chance" in folder.esoi("check", "--findings")[1]

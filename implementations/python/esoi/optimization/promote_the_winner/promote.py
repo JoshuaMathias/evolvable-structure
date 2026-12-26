@@ -81,6 +81,7 @@ class Proposal:
     offer: str = ""   # how a rating of structure could settle a near tie
     how: str = ""            # how the winner stands to the one in use, no surer than it is
     failing: bool = False   # the one in use failed a gate case, or is below its stage's minimum, and nothing may take its place
+    unsure: bool = False     # the winner is only ahead by what may be chance, so nothing is wrong while it isn't adopted
     shown: List[str] = field(default_factory=list)   # the results noted by hand that it rests on, as lines to print
 
 
@@ -247,6 +248,7 @@ class Choice:
     via_cascade: bool
     claim_policy: switching_policy.Policy
     fraction: float
+    asked: bool = False   # the project itself says that the lead is enough, or that the one in use may not be used
     why: str = ""   # the lead requirement's phrase when the cascade's stage declares one
     offer: str = ""   # how a rating of structure could settle it, when the lead is a near tie
 
@@ -270,7 +272,7 @@ def cascade_choice(subject: Subject, via: tuple, pick_policy: switching_policy.P
         shown = rival_decisions.decisions({current: pair[0], winner: pair[1]}, current, subject.config.evaluation, None, subject.per_case, pick_policy)
         if not any(d.outcome == "rival" and d.switch for d in shown):
             return None
-    return Choice(winner, pair, True, claim_policy, claim_policy.holdout, decision.why, structure_tie.what_to_rate(decision))
+    return Choice(winner, pair, True, claim_policy, claim_policy.holdout, decision.required or subject.current in decision.barred, decision.why, structure_tie.what_to_rate(decision))
 
 
 def pick_winner(subject: Subject, claim_policy: switching_policy.Policy) -> Optional[Choice]:
@@ -394,6 +396,8 @@ def judge_choice(subject: Subject, choice: Choice) -> Proposal:
     own, rival = choice.pair
     chosen_on = chosen_on_text(own, rival, current, winner, fraction)
     own, rival = held_out_parts.whole_row(own), held_out_parts.whole_row(rival)
+    claimed_own, claimed_rival, reason, sure = claim_evidence(subject, choice, own, rival, chosen_on)
+    proposal.unsure = not (sure or choice.asked or gate_cases.why_failed(own))
     blocked = block_reason(subject, choice, own, rival)
     if blocked:
         proposal.reason = blocked
@@ -403,7 +407,7 @@ def judge_choice(subject: Subject, choice: Choice) -> Proposal:
         proposal.reason = f"no implementation specification or impls file of {winner} to point `selected` at"
         return proposal
     proposal.selected, proposal.name = selected, chosen_name(subject, winner)
-    own, rival, reason, sure = claim_evidence(subject, choice, own, rival, chosen_on)
+    own, rival = claimed_own, claimed_rival
     proposal.how = (f"{winner} is to replace the selected {current}, which {fails}" if (fails := gate_cases.why_failed(own)) else f"{winner} beats the selected {current}" if sure
                     else f"{winner} is ahead of the selected {current}, but it may be chance")
     reason = "; ".join(x for x in (reason, choice.why) if x)
@@ -681,8 +685,8 @@ def nothing_to_promote(config: Config, registry: Registry, solution_id: str) -> 
 
 
 def run_cli(config: Config, solution_id: str = "", dry_run: bool = False, apply_proposals: bool = False, say: Callable[[str], None] = print) -> int:
-    """Print each proposal; apply those the policy allows, and say why what is ahead is not promoted and what to do. Exit 1 when what is in use fails its gate, or a rival wins and nothing could be applied, except
-    that a choice which hand-noted results leave to a person is an answer, not a failure (exit 0)."""
+    """Print each proposal; apply those the policy allows, and say why what is ahead is not promoted and what to do. Exit 1 when what is in use fails its gate, or a rival wins and nothing could be applied. A lead that
+    may be chance and a choice which hand-noted results leave to a person are answers, not failures (exit 0)."""
     from esoi.structure.intent_registry import registry as registry_module
     from esoi.understanding.review_tracker.interface import tracker
     registry = registry_module.load(config)
@@ -703,7 +707,7 @@ def run_cli(config: Config, solution_id: str = "", dry_run: bool = False, apply_
     if not solution_id and all(p.shown and p.status == "held" for p in proposals):
         say("Nothing to promote: what is selected is ahead on the results noted by hand, or they can't tell")
         return 0
-    applied, failing = 0, False
+    applied, failing, left = 0, False, False
     for p in (p for p in proposals if p.status == "held"):
         if p.shown:
             if solution_id:   # asked for by name: show the comparison although nothing changes
@@ -723,12 +727,16 @@ def run_cli(config: Config, solution_id: str = "", dry_run: bool = False, apply_
                 f"{p.solution_id}: first selection" + (f" {p.winner}" if p.winner else ""))
         if p.status == "blocked":
             say(f"  Not promoted: {p.reason}")
+            left |= not p.unsure
             continue
-        applied += show_and_apply(config, registry, p, dry_run, apply_proposals, say)
+        done = show_and_apply(config, registry, p, dry_run, apply_proposals, say)
+        applied += done
+        asked = not dry_run and (p.status == "promote" or apply_proposals)      # it was to be applied, and wasn't
+        left |= not done and not (p.shown and p.decide) and (asked or not p.unsure)
         if p.offer:
             say(f"  {p.offer[0].upper()}{p.offer[1:]}")
     if applied:
         loaded = registry_module.load(config)
         tracker.write(config, loaded, say=lambda text: None)
         say("Rebuilt the review tracker; commit the specifications, then `esoi run --stale` so the new selection has a current row")
-    return 0 if applied == len([p for p in proposals if not (p.shown and p.decide)]) and not failing else 1
+    return int(left or failing)

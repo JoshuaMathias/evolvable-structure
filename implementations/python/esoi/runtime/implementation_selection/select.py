@@ -43,9 +43,15 @@ from typing import Any, Dict, List, Mapping, Optional, Tuple
 Table = Mapping[str, Mapping[str, Any]]
 
 
-def import_ref(ref: str) -> Any:
-    """Import ``package.module:Attr`` and return the attribute."""
-    module, _, attr = ref.partition(":")
+def import_ref(ref: str, root: Optional[Path] = None) -> Any:
+    """Import ``package.module:Attr`` and return the attribute. ``path/to/file.py:function``, seen from ``root``, is loaded by its path, apart from every other file (``code_apart``)."""
+    module, _, attr = ref.rpartition(":")
+    if module.endswith(".py"):
+        from esoi.runtime.implementation_selection.code_apart import function_at
+        found = function_at(Path(root or ".") / module, attr)
+        if found is None:
+            raise AttributeError(f"{module} has no function {attr}")
+        return found
     return getattr(importlib.import_module(module), attr)
 
 

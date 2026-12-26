@@ -125,7 +125,7 @@ def test_a_lead_on_code_that_cannot_be_compared_recommends_nothing(project, repe
     project.score('got.startswith("H")')
     for impl in ("live", "shout") * (2 if repeated else 1):
         project.run(impl, "--record", "--fresh")
-    assert "Shout is ahead, and is not promoted: a call can't run shout" in project.board()[1] and "S10" in "".join(check.check(project.config))
+    assert "Shout is ahead, and is not promoted: a call can't run shout" in project.board()[1] and "S10" in "".join([*check.check(project.config), *check.check_all(project.config)[1]])
     path = project.config.results_path
     lines = path.read_text().splitlines()
     columns = lines[0].split(",")

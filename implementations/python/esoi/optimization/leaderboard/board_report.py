@@ -20,7 +20,7 @@ from esoi.runtime.implementation_selection.variants import base_of
 from esoi.optimization.leaderboard import gate_cases, noted_by_hand, noted_standing
 from esoi.optimization.leaderboard.arm_kinds import arm_kind, guesses, invariant_reason
 from esoi.optimization.leaderboard.held_out_parts import held_out_gap
-from esoi.optimization.leaderboard.declared_choice import declared_decision, rating_offer
+from esoi.optimization.leaderboard.declared_choice import declared_decision, rating_offer, replacement_words, unsure
 from esoi.optimization.leaderboard.arm_selection import selected_impls
 from esoi.optimization.leaderboard.case_identity import describe_cases, unverified
 from esoi.optimization.leaderboard.ranking import cost_known, is_sampled, rank, result_words, tokens_label
@@ -172,7 +172,7 @@ def say_component(report: Report, comp: Component) -> int:
     flagged = say_drop(report, comp) + say_own_age(report, comp) + say_scorers(report, comp) + say_shared(report, comp)
     asked = report.asked.get((official or {}).get("solution", ""))
     waits = asked is not None and asked.status in ("held", "blocked")
-    flagged += say_flags(report, comp, declared, waits) + int(waits and asked.status == "blocked")
+    flagged += say_flags(report, comp, declared, waits) + int(waits and asked.status == "blocked" and not asked.unsure)
     if asked is not None and (said := preference(asked)):
         say(f"  {sentence(said)}")
     return flagged + int(report.strict and label == "FAILED")
@@ -270,15 +270,16 @@ def say_flags(report: Report, comp: Component, declared=None, waits: bool = Fals
     if comp.cannot_tell:   # a lead nobody can check here recommends nothing; the stale lines say what to do
         say(f"  ? {comp.cannot_tell[0].upper()}{comp.cannot_tell[1:]}")
     elif declared is not None and not (waits and declared.winner != sel):   # the metric's stage says what lead a challenger needs: its decision replaces the plain comparison
-        say(f"  Why {declared.winner} stands: {declared.why}" if declared.winner == sel else f"  ! {declared.winner} is to replace the selected {sel}")
-        flagged += int(declared.winner != sel)
+        say(f"  Why {declared.winner} stands: {declared.why}" if declared.winner == sel else f"  ! {replacement_words(declared, sel, comp.policy)}")
+        flagged += int(declared.winner != sel and not unsure(declared, sel, comp.policy))
     waiting = cascade_challengers(config, report.registry, comp, report.stale)   # arms that lead an earlier tier and are not yet measured at the latest
     for line in waiting[1]:
         say(f"  ? {line}")
     ahead = {} if declared is not None or comp.cannot_tell else {d.rival: d for d in decisions(rows, sel, config.evaluation, comp.history, comp.per_case, comp.policy) if d.outcome == "rival" and d.switch and d.rival not in waiting[0]}
     if ahead and not waits:   # the best of them, which is the one that is promoted
-        flagged += 1
-        say(f"  ! {standing_words(ahead[rank({name: d.other for name, d in ahead.items()})[0]['impl']], sel)}")
+        best = ahead[rank({name: d.other for name, d in ahead.items()})[0]["impl"]]
+        flagged += int(not best.unsure)
+        say(f"  ! {standing_words(best, sel)}")
     for impl, why in (stale_rivals(config, comp.name, rows, sel, report.stale, comp.history) if report.stale else []):
         flagged += 1 if strict else 0
         say(f"  ~ {impl} is a rival the verdict on {sel} rests on, but {why}; re-run it on the current code "

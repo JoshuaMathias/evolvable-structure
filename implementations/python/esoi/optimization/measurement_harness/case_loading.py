@@ -92,8 +92,8 @@ def load_cases(component: str, config: Config) -> List[dict]:
     return case_corrections.apply(written_cases(component, config), rows, config, stage_requires_person(config, component))
 
 
-def case_rows(path: Path, shown: str, needs_id: bool = True) -> List[dict]:
-    """The cases of a file, each with an id unless the reader gives them one. One that can't be read is a ``SetupError`` that names the file as ``shown``, the line and what is wrong there."""
+def case_rows(path: Path, shown: str, needs_id: bool = True, separator: str = ",") -> List[dict]:
+    """The cases of a file, each with an id unless the reader gives them one, and ``separator`` between the cells of a table. One that can't be read is a ``SetupError`` that names the file as ``shown``, the line and what is wrong there."""
     def unreadable(line: int, why: str) -> SetupError:
         return SetupError(f"{shown}, line {line} can't be read: {why}. Mend that line and run again; nothing was measured, so this says nothing about the implementation")
     data = path.read_bytes()
@@ -112,14 +112,15 @@ def case_rows(path: Path, shown: str, needs_id: bool = True) -> List[dict]:
             if not isinstance(case, dict) or "id" not in case:
                 raise SetupError(f"{shown}: case {at} of {len(cases)} has no \"id\". Give it one and run again; nothing was measured")
         return cases
-    reader = csv.DictReader(io.StringIO(text, newline=""), strict=True)
+    reader = csv.DictReader(io.StringIO(text, newline=""), strict=True, delimiter=separator)
     try:
+        reader.fieldnames = [name.strip() for name in reader.fieldnames or ()]
         cases = []
         for case in reader:
             if not any(value for value in case.values()):   # an empty row of a sheet
                 continue
             if None in case:
-                raise unreadable(reader.line_num, "it has more cells than the header (a comma inside a cell needs quotes around the cell)")
+                raise unreadable(reader.line_num, f"it has more cells than the header (a {'tab' if separator == chr(9) else 'comma' if separator == ',' else 'semicolon'} inside a cell needs quotes around the cell)")
             if needs_id and not case.get("id"):
                 raise unreadable(reader.line_num, "the case has no id" if "id" in (reader.fieldnames or ()) else "the header has no `id` column")
             cases.append(case)

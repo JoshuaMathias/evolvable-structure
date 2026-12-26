@@ -204,7 +204,7 @@ def run_cli(config, solution: str = "", strict: bool = False, say: Callable[[str
                 say(f"  {chosen_line}")
             if owner in prefers and (said := selection_line.preference(prefers[owner])):
                 say(f"  {sentence(said)}")
-                behind += prefers[owner].failing or prefers[owner].status in ("promote", "propose", "blocked")
+                behind += prefers[owner].failing or prefers[owner].status in ("promote", "propose", "blocked") and not prefers[owner].unsure
     if solution and not found:
         say(f"No cascading conditionals are recorded for {solution}")
     return 1 if strict and behind else 0
