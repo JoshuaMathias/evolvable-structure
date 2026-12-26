@@ -9,6 +9,7 @@ from esoi.optimization.leaderboard import gate_cases
 from esoi.optimization.measurement_harness.agent_trial import agent_trial, asks_for_trial
 from esoi.optimization.measurement_harness.component_folder import discover_components, prepare_path
 from esoi.optimization.measurement_harness.rerun_stale import rerun_stale
+from esoi.optimization.measurement_harness.run_arguments import build_stale_parser
 from esoi.optimization.measurement_harness.run_component import run_component
 from esoi.optimization.measurement_harness.run_errors import NothingDue, PendingNetwork, RunError, SetupError, TierNotReached
 from esoi.optimization.when_metrics_are_run.interface import run_log
@@ -18,20 +19,18 @@ from esoi.structure.intent_registry.config import Config
 def run_cli(argv: List[str], config: Config, say: Callable[[str], None] = print) -> int:
     """``esoi run <component> --impl <name> [flags]``, or ``esoi run --stale`` to re-run what is stale."""
     prepare_path(config)
-    if argv and argv[0] == "--stale":
-        include = [argv[i + 1] for i, word in enumerate(argv[:-1]) if word == "--include"]
+    if "--stale" in argv:
+        asked = build_stale_parser().parse_args(argv)
         from esoi.structure.intent_registry import intents
         with intents.session():   # the specification folders are found once for the whole listing
-            return rerun_stale(config, say, record="--no-record" not in argv, include_paid="--include-paid" in argv,
-                               include=include, full="--full" in argv, plan="--plan" in argv, run_all="--all" in argv,
-                               for_decision="--for-decision" in argv)
+            return rerun_stale(config, say, record=not asked.no_record, include_paid=asked.include_paid, include=asked.include, full=asked.full, plan=asked.plan, run_all=asked.all, for_decision=asked.for_decision)
     components = discover_components(config)
     if argv and not argv[0].startswith("-") and (lacking := what_is_missing(config, argv[0], components)):
         say(failure(f"{lacking}"))
         return 2
     if not argv or argv[0] not in components:
-        say("usage: esoi run <component> --impl <name> [--only IDS|PATTERN | --failed] [--sample N] [--max-calls N] [--cassette DIR [--cassette-only]] [--keep-going REASON] [--fallback] [--fresh] [--record] [--differs WHAT] [--force REASON]  |  esoi run <component> --impl <name> --brief [--scenario ID] | --submit FILE (an arm an agent carries out)  |  esoi run --stale [--plan] [--full] [--for-decision | --all] [--include-paid | --include COMPONENT/IMPL]")
-        say("Components: " + (", ".join(components) or "none found under " + config.evaluation_dir))
+        named = f"There is no component {argv[0]} here. " if argv and not argv[0].startswith("-") else "Name the component to run: `esoi run COMPONENT --impl NAME`. "
+        say(failure(f"{named}The components are: {', '.join(components) or 'none yet, under ' + config.evaluation_dir}. All it takes: `esoi run --help`"))
         return 2
     score = importlib.import_module(f"{argv[0]}.score")
     if "--impl" not in argv and not any(a.startswith("--impl=") for a in argv):   # no implementation named: the selected one runs, and what it is said plainly

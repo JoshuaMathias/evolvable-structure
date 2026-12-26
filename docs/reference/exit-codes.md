@@ -8,6 +8,8 @@ What a script or a nightly job learns from an `esoi` command without reading wha
 | 1 | Looked, and something is wrong or has to change | Stops, and shows the output to a person |
 | 2 | Could not begin: a word, a file or a setting is missing or wrong. Nothing was measured, checked or changed | Stops, and somebody corrects the command or the setup |
 
+`esoi COMMAND --help` says what a command takes, and `esoi --help --all` lists every command; both end with 0, inside a project or not.
+
 An error in the program itself also ends with 1. Commands without a line below follow the table above.
 
 | Command | 1 when |

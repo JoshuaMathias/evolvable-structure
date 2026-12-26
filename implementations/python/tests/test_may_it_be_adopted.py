@@ -119,7 +119,7 @@ def test_uncommitted_code_is_run_and_not_recorded(shop):      # noqa: F811
 def test_the_exit_code_says_what_the_words_say(shop):      # noqa: F811
     """1: looked, and something is wrong; 2: could not begin. The words of each stand beside its code, as docs/reference/exit-codes.md has them."""
     measured(shop, SITUATIONS["level"])
-    for command, code, words in ((["run", "greet_a_person", "--impl", "greet"], 0, "5/5 passed"), (["run", "nowhere", "--impl", "greet"], 2, "Components: greet_a_person"), (["run", "greet_a_person", "--impl", "nobody"], 2, "nobody"),
+    for command, code, words in ((["run", "greet_a_person", "--impl", "greet"], 0, "5/5 passed"), (["run", "nowhere", "--impl", "greet"], 2, "no component nowhere here"), (["run", "--stale", "--al"], 2, "--al"), (["run", "greet_a_person", "--impl", "nobody"], 2, "nobody"),
                                  (["select", "nothing-like-it"], 2, "nothing-like-it"), (["select", "--promote", "nothing-like-it"], 2, "nothing-like-it"), (["cascade", "nothing-like-it"], 2, "nothing-like-it"), (["spec", "show", "nothing-like-it"], 2, "nothing-like-it"),
                                  (["specs", "show", "nothing-like-it"], 2, "nothing-like-it"), (["consider", "nothing-like-it"], 2, "--solution ID"), (["sheet-sync", "check"], 2, "needs a sheet id"),
                                  (["leaderboad"], 2, "leaderboad"), (["run", "--stale", "--plan"], 0, ""), (["check"], 0, "Structure check: ok"), (["hygiene"], 0, "clean")):

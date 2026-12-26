@@ -42,6 +42,27 @@ def build_parser(component: str) -> argparse.ArgumentParser:
     return ap
 
 
+def build_stale_parser() -> argparse.ArgumentParser:
+    """The argument parser of ``esoi run --stale``."""
+    ap = argparse.ArgumentParser(prog="esoi run --stale", allow_abbrev=False, description="Measure again what is no longer current: what is free and takes seconds is run, and for the rest it says what running it takes.")
+    ap.add_argument("--stale", action="store_true", help=argparse.SUPPRESS)
+    ap.add_argument("--plan", action="store_true", help="Say what would run and why, and run nothing")
+    which = ap.add_mutually_exclusive_group()
+    which.add_argument("--all", action="store_true", help="Run every one that costs no money, however long it takes")
+    which.add_argument("--for-decision", action="store_true", help="Run those a decision or a release rests on")
+    ap.add_argument("--full", action="store_true", help="Run every case, not the sample the latest result used")
+    ap.add_argument("--include", action="append", default=[], metavar="COMPONENT/IMPL", help="Run this one too, even if it costs money (can be repeated)")
+    ap.add_argument("--include-paid", action="store_true", help="Run also those that may cost money")
+    ap.add_argument("--no-record", action="store_true", help="Show the results without keeping them")
+    return ap
+
+
+def run_help() -> str:
+    """The help of ``esoi run``: its two forms, one after the other. It needs no project."""
+    return (build_parser("COMPONENT").format_help() + "\nWhere a person or an AI agent carries a way out: --brief [--scenario ID] prints what to do, and --submit FILE takes the result.\n\n"
+            + build_stale_parser().format_help() + "\nIt ends with 0 when the run is done, 1 when a case that must pass failed or nothing could be measured, and 2 when it could not begin.")
+
+
 @dataclass(frozen=True)
 class Target:
     """What is being run: the configuration, the component, the implementation and the digest of the cases."""
