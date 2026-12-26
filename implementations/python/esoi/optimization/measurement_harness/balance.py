@@ -107,7 +107,7 @@ def graded_credit(rows: Sequence[Mapping[str, Any]]) -> Optional[float]:
 def case_scores(accuracies: Sequence[float], costs: Sequence[float], seconds: Sequence[float], table: Optional[Mapping[str, Any]]) -> List[float]:
     """The balanced score of each case on its own (its graded score, or 1 when it passed and 0 when not; that case's share of the cost and its own seconds, against the
     same budgets and weights as ``balanced``), or ``[]`` when the component sets no balance. These are the per-case numbers the
-    leaderboard's exact sign test compares when a solution's authoritative metric is the balanced score."""
+    leaderboard's sign-flip test compares when a solution's authoritative metric is the balanced score."""
     cfg = settings(table)
     if cfg is None:
         return []

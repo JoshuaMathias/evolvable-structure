@@ -426,3 +426,15 @@ def test_four_jobs_of_which_two_pairs_look_the_same_are_four_jobs(folder):
     assert code == 2 and "Not kept yet: 2 lines there repeat an earlier one" in said and not (folder.root / "esoi.toml").exists(), said
     code, said = book(True)
     assert code == 0 and "They come out level" in said and "repeat" not in said and "12/24" in folder.esoi("leaderboard")[1], said
+
+
+def test_many_small_leads_against_a_few_large_ones_are_weighed_by_their_size(folder):
+    """28 lines: one function wins 20 of them by 0.2 and the other 3 by 1. Counted by who won it would be sure, and by what each is worth it is not; the leaderboard says the same."""
+    (folder.root / "sizes.py").write_text("def often_right(text): return 'M' if text.startswith('large') else 'S'\ndef careful(text): return '' if text.startswith('small') else 'S'\n", encoding="utf-8")
+    (folder.root / "examples.csv").write_text("text,size\n" + "".join(f"{kind}{n},S\n" for kind, times in (("small", 20), ("large", 3), ("same", 5)) for n in range(times)), encoding="utf-8")
+    both = ("sizes.py:often_right", "sizes.py:careful")
+    code, said = folder.compare("--empty", "0.8", "--keep", "sizing", functions=both)
+    assert code == 0 and "often_right does better on 20, careful on 3. often_right is ahead, but not by enough" in said and "about 71 of 100 such files" in said, said
+    assert "p=0.705" in folder.esoi("leaderboard")[1]
+    code, said = folder.compare("--empty", "0.99", functions=both)      # 20 times 0.01 against 3 times 1: the other one leads now
+    assert "Where careful does better it is by more: it has 0.993 on average, and the other 0.893. careful is ahead, but not by enough" in said, said

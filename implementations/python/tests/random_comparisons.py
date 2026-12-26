@@ -11,8 +11,8 @@ import os
 import random
 import re
 import sys
+from collections import Counter
 from fractions import Fraction
-from math import comb
 
 RAISES = "!raises"
 FIRST_LOOK = 0.05 * 6 / math.pi ** 2      # the share of 0.05 that the first of any number of looks at the same two may spend
@@ -121,10 +121,15 @@ class Reference:
         return (sum(a > b for a, b in zip(self.worth[one], self.worth[other])), sum(a < b for a, b in zip(self.worth[one], self.worth[other])))
 
     def chance(self, one, other):
-        """The two-sided exact sign test."""
-        more, less = self.split(one, other)
-        n = more + less
-        return min(Fraction(1), Fraction(2 * sum(comb(n, i) for i in range(min(more, less) + 1)), 2 ** n)) if n else Fraction(1)
+        """How often the differences add up to at least this much, either way, when the sign of each is a coin flip: counted sum by sum."""
+        sums, leads = Counter({Fraction(0): 1}), [a - b for a, b in zip(self.worth[one], self.worth[other]) if a != b]
+        for lead in leads:
+            flipped = Counter()
+            for one_sum, ways in sums.items():
+                flipped[one_sum + lead] += ways
+                flipped[one_sum - lead] += ways
+            sums = flipped
+        return Fraction(sum(ways for one_sum, ways in sums.items() if abs(one_sum) >= abs(sum(leads))), 2 ** len(leads))
 
     def corrected(self, one, others):
         """Holm's correction: ``{other: p}``."""
@@ -138,9 +143,7 @@ class Reference:
         """Whether the one of each pair that has the higher score is shown to be better."""
         found = {}
         for other, p in self.corrected(one, others).items():
-            more, less = self.split(one, other)
-            lead = self.score[one] - self.score[other]
-            found[other] = p < FIRST_LOOK and lead * (more - less) > 0
+            found[other] = p < FIRST_LOOK and self.score[one] != self.score[other]
         return found
 
     def text(self, way):
@@ -285,7 +288,7 @@ def of_compare(ref, said, differs):
         elif not lead:
             wanted = "They come out level"
         else:
-            wanted = f"So {best} is better" if ref.sure[other] else f"{best} (is|comes out) ahead, but not by enough to expect the same on other cases"
+            wanted = f"So {best} is better" if ref.sure[other] else f"{best} is ahead, but not by enough to expect the same on other cases"
         differs("compare: who is ahead and how sure", (bool(re.search(wanted, line)), " is better on " in line), (True, wanted.startswith("So ")))
         if "of 100 such files" in line:
             per = ref.chance(ref.own, other)

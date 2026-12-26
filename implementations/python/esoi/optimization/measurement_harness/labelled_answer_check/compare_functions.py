@@ -152,15 +152,13 @@ def doubts(ways: List[Way], labels: Labels, cases: List[Dict[str, Any]]) -> List
 
 
 def leads(ways: List[Way], labels: Labels) -> List[Tuple[str, bool, float]]:
-    """For the first way beside each other one: which is ahead ('' for neither), whether that is sure by the exact test every comparison of ESOI uses, and the test's p. Sure is what holds after Holm's correction
+    """For the first way beside each other one: which is ahead ('' for neither), whether that is sure by the test every comparison of ESOI uses, and the test's p. Sure is what holds after Holm's correction
     for all of them, by what the leaderboard asks of a first look, so that a comparison that is kept says the same there."""
-    counts = [better(ways[0], other, labels) for other in ways[1:]]
-    chances = [stats.mcnemar_exact(*pair) for pair in counts]
-    out = []
-    for other, (more, less), chance, corrected in zip(ways[1:], counts, chances, stats.holm(chances)):
-        lead = average(ways[0], labels) - average(other, labels)
-        out.append(((ways[0].name if lead > 0 else other.name) if lead else "", lead * (more - less) > 0 and corrected < stats.spending_alpha(stats.ALPHA, 1), chance))
-    return out
+    kept = [[round(labels.worth(one) * rival_decisions.SCORE_UNITS) for one in way.outcomes] for way in ways]
+    chances = [stats.sign_flip(tuple(a - b for a, b in zip(kept[0], other)))[0] for other in kept[1:]]
+    ahead = [average(ways[0], labels) - average(other, labels) for other in ways[1:]]
+    return [((ways[0].name if lead > 0 else other.name) if lead else "", bool(lead) and corrected < stats.spending_alpha(stats.ALPHA, 1), chance)
+            for other, lead, chance, corrected in zip(ways[1:], ahead, chances, stats.holm(chances))]
 
 
 def once(way: Way, cases: List[Dict[str, Any]]) -> Way:
@@ -186,8 +184,8 @@ def how_sure(first: Way, second: Way, labels: Labels, cases: List[Dict[str, Any]
                 f"{WHICH_IS_IT}.")
     if not best:
         return f"{counts} They come out level, so these examples don't say which is better."
-    if (best == first.name) != (ahead > behind):
-        return f"{counts} {best} comes out ahead, {rival_decisions.NOT_ENOUGH}."
+    if (ahead - behind) * (1 if best == first.name else -1) <= 0:
+        counts += f" Where {best} does better it is by more: it has {average(first if best == first.name else second, labels):.3f} on average, and the other {average(second if best == first.name else first, labels):.3f}."
     often = f"Were the two equally good on all examples of this kind, {'fewer than 1' if chance < 0.01 else f'about {round(100 * chance)}'} of 100 such files would show at least this difference."
     if sure:
         return f"{counts} {often} So {best} is better on examples like these."

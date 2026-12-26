@@ -1,4 +1,7 @@
 """Ranking, verdicts, noise margins and arm tags."""
+import itertools
+import random
+
 import pytest
 
 from esoi import scaffold
@@ -304,13 +307,13 @@ def test_a_per_case_log_from_another_run_is_not_used():
     assert found.basis == "significance" and "Fisher" in found.text
 
 
-def test_a_balanced_metric_is_tested_with_an_exact_sign_test_on_per_case_scores():
+def test_a_balanced_metric_is_tested_with_an_exact_sign_flip_test_on_per_case_scores():
     a = row("a", 20, 20, balanced="0.80")
     b = row("b", 20, 20, balanced="0.85")
     ok = [True] * 20
     log = per_case("a", ok, scores=[0.80] * 20) + per_case("b", ok, scores=[0.80] * 4 + [0.85] * 16)   # same passes, b cheaper in 16
     found = rival_decisions.decisions(rows(a, b), "a", per_case=log)[0]
-    assert found.basis == "significance" and found.outcome == "rival" and "sign test" in found.text and found.p == pytest.approx(2 * 0.5 ** 16)
+    assert found.basis == "significance" and found.outcome == "rival" and "sign-flip test" in found.text and found.p == pytest.approx(2 * 0.5 ** 16)
     nothing = rival_decisions.decisions(rows(a, b), "a", per_case=per_case("a", ok) + per_case("b", ok))[0]   # no per-case scores recorded
     assert nothing.basis == "best guess"
 
@@ -374,3 +377,18 @@ def test_alpha_and_min_cases_alone_only_change_what_counts_as_significant(tmp_pa
     data, log = arms([True] * 20 + [False] * 20, [True] * 20 + [False] * 8 + [True] * 12)
     found = rival_decisions.decisions(data, "a", per_case=log, policy=switching_policy.Policy(alpha=0.0001))[0]
     assert found.switch and not found.significant and "but not by enough to expect the same on other cases" in found.text
+
+
+def test_the_verdict_on_graded_scores_weighs_how_large_each_difference_is():
+    """Random tables of up to 12 cases against a count of every choice of signs; the arm that leads on average is the one the test speaks for."""
+    draw = random.Random(3)
+    for _ in range(60):
+        cases = draw.randint(2, 12)
+        first, second = ([draw.choice([0, 1, round(draw.random(), 4)]) for _ in range(cases)] for _ in range(2))
+        mine, theirs = ([round(sum(scores) / cases, 4) for scores in (first, second)])
+        found = rival_decisions.decisions(rows(row("a", cases, cases, balanced=str(mine)), row("b", cases, cases, balanced=str(theirs))), "a",
+                                          per_case=per_case("a", [True] * cases, scores=first) + per_case("b", [True] * cases, scores=second))[0]
+        leads = [b - a for a, b in zip(first, second)]
+        sums = [abs(sum(sign * lead for sign, lead in zip(signs, leads))) for signs in itertools.product((1, -1), repeat=cases)]
+        assert found.p == pytest.approx(sum(one >= abs(sum(leads)) - 1e-9 for one in sums) / len(sums)), (first, second)
+        assert found.outcome == ("rival" if theirs > mine else "incumbent" if theirs < mine else "tie") and found.significant == (theirs != mine and found.p < stats.spending_alpha(0.05, 1))

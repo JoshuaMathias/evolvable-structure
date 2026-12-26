@@ -2,7 +2,7 @@
 
 The rule is pragmatic and statistical. The authoritative metric is the pass rate, or the balanced score when the component sets
 ``[balance.<component>]``. By default the arm with the highest result on it at the latest comparable stage wins, significant or
-not; the verdict states whether the lead is significant (McNemar for pass or fail per case, an exact sign test on paired balanced
+not; the verdict states whether the lead is significant (McNemar for pass or fail per case, an exact sign-flip test on paired balanced
 scores, Holm-adjusted across the rivals at ``alpha`` 0.05 spent by the look the claim is, ``stats.spending_alpha``) or that it may be chance.
 The case is the unit of evidence: repeated runs of a case are aggregated within it and never add to the number of cases. Without per-case
 rows, aggregate pass counts on the same cases and sample get Fisher's exact two-sided test, and the verdict says it is unpaired. ``pair_tests`` is the one
@@ -13,6 +13,7 @@ into a stricter policy (``esoi.optimization.leaderboard.switching_policy``)."""
 from __future__ import annotations
 
 import json
+import math
 from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
@@ -92,34 +93,25 @@ def case_runs(per_case: Optional[List[Row]], row: Row) -> Optional[Dict[str, str
     return None if single is None else {c: "1" if ok else "0" for c, ok in single.items()}
 
 
+SCORE_UNITS = 10 ** 6      # a case's score is kept with six decimals, and compared in whole numbers
+
+
 def case_leads(per_case: Optional[List[Row]], own: Row, rival: Row) -> Optional[Tuple[Dict[str, int], str]]:
-    """``({case id: 1 where the rival did better, -1 where the selected arm did, else 0}, test name)`` from the per-case outcomes of these two
-    results, or ``None``. Pass or fail per case uses McNemar's exact test; a balanced-score metric compares the scores of each case with the exact
-    sign test (cases with equal scores are left out). Repeated runs of a case are one case: its pass rates over the same number of runs of each arm (the
-    newest ones, since one run against several would favour an arm by the number of its runs) are compared, and each case counts once however often it was run."""
+    """``({case id: by how much the rival did better, below 0 where the selected arm did}, test name)`` in whole numbers from the per-case outcomes of these two
+    results, or ``None``. Pass or fail per case is McNemar's exact test; a balanced-score metric compares the scores of each case. Repeated runs of a case are one case: its pass rates over the same
+    number of runs of each arm (the newest ones, since one run against several would favour an arm by the number of its runs) are compared, and each case counts once however often it was run."""
     if uses_balanced(own, rival):
         a, b = case_numbers(per_case, own), case_numbers(per_case, rival)
         if not same_cases(a, b):
             return None
-        return {c: (round(b[c] - a[c], 9) > 0) - (round(b[c] - a[c], 9) < 0) for c in a}, "exact sign test on per-case balanced scores"
+        return {c: round(b[c] * SCORE_UNITS) - round(a[c] * SCORE_UNITS) for c in a}, "exact sign-flip test on the scores of each case"
     a, b = case_runs(per_case, own), case_runs(per_case, rival)
     if not same_cases(a, b):
         return None
-    leads, most = {}, 0
-    for case in a:
-        runs = min(len(a[case]), len(b[case]))
-        mine, theirs = a[case][-runs:].count("1"), b[case][-runs:].count("1")
-        leads[case], most = (theirs > mine) - (mine > theirs), max(most, runs)
-    return leads, "exact McNemar test" if most < 2 else f"exact sign test on each case's pass rate over {most} runs"
-
-
-def disagreements(per_case: Optional[List[Row]], own: Row, rival: Row) -> Optional[Tuple[int, int, int, str]]:
-    """``(cases the rival is ahead on, cases the selected arm is ahead on, shared cases, test name)``, or ``None`` when ``case_leads`` has none."""
-    found = case_leads(per_case, own, rival)
-    if found is None:
-        return None
-    leads = list(found[0].values())
-    return leads.count(1), leads.count(-1), len(leads), found[1]
+    runs = {case: min(len(a[case]), len(b[case])) for case in a}
+    whole = math.lcm(*filter(None, runs.values()))
+    leads = {case: (b[case][-n:].count("1") - a[case][-n:].count("1")) * whole // n if n else 0 for case, n in runs.items()}
+    return leads, "exact McNemar test" if whole < 2 else f"exact sign-flip test on each case's pass rate over {max(runs.values())} runs"
 
 
 NAMED_CASES = 6   # how many cases a line names before it counts the rest
@@ -130,7 +122,7 @@ def where_they_differ(per_case: Optional[List[Row]], own: Row, rival: Row, kept_
     leads = (case_leads(per_case, own, rival) or ({}, ""))[0]
     said = []
     for row, sign in ((own, -1), (rival, 1)):
-        cases = [c for c, lead in leads.items() if lead == sign]
+        cases = [c for c, lead in leads.items() if lead * sign > 0]
         if cases:
             said.append(f"{row['impl']} did better on {', '.join(cases[:NAMED_CASES])}" + (f" and {len(cases) - NAMED_CASES} more" if len(cases) > NAMED_CASES else ""))
     return "; ".join(said) + (f" (all of them are in {kept_in})" if " more" in "".join(said) else "") if said else ""
@@ -215,7 +207,7 @@ def decisions(rows: Rows, selected: str, eval_dir: Optional[Path] = None, histor
 
     The test is two-sided and exact (the direction is read from the data, so it is not tested one-sided) and says whether a lead is significant: its Holm-adjusted p-value (across the rivals) is below
     ``policy.alpha`` (default 0.05). With per-case rows for both arms the test is paired (McNemar for pass or fail per case, a
-    sign test on per-case balanced scores). With only aggregate pass counts on the same cases and sample it is Fisher's exact test on
+    sign-flip test on the size of the differences of per-case balanced scores). With only aggregate pass counts on the same cases and sample it is Fisher's exact test on
     the 2 by 2 table of passed and failed cases. Otherwise (a balanced aggregate, a figure with no case count) the point estimates are
     compared and labelled a best guess. A higher rival replaces the selected arm by default, its text saying whether the lead is
     significant or may be chance; with ``policy.require_significance`` only a significant lead replaces it.
@@ -273,14 +265,15 @@ def held_out_pair(per_case: Optional[List[Row]], own: Row, rival: Row, holdout: 
 def exact_test_of(per_case: Optional[List[Row]], own: Row, rival: Row, policy: Policy) -> Optional[PairTest]:
     """The exact test of one pair before any correction: paired when the outcomes of the same cases are kept for both, else Fisher on the pass counts (which
     says it is unpaired), else ``None``."""
-    found = disagreements(per_case, own, rival) if not policy.holdout or part_of(own) else None
+    found = case_leads(per_case, own, rival) if not policy.holdout or part_of(own) else None
     if found is not None:
-        ahead, behind, shared, test = found
-        two = stats.mcnemar_exact(ahead, behind)   # two-sided: a direction picked from the data is not tested one-sided
+        leads, test = tuple(found[0].values()), found[1]
+        differ, toward, shared = sum(map(bool, leads)), sum(leads), len(leads)
+        two, exact = stats.sign_flip(leads)   # two-sided: a direction picked from the data is not tested one-sided
         most = max(runs_of(own), runs_of(rival))
         newest = f", counting the newest of up to {most} runs of a case" if most > 1 and "runs" not in test else ""
-        return PairTest(two, policy.alpha, (ahead > behind) - (ahead < behind), ahead + behind, shared, test.replace("exact", "two-sided exact"),
-                        f"{ahead + behind} of {shared} cases disagree{newest}{scores_unused(per_case, own, rival)}", True, scores_unused(per_case, own, rival))
+        return PairTest(two, policy.alpha, (toward > 0) - (toward < 0), differ, shared, test.replace("exact", "two-sided exact") if exact else test.replace("exact", "two-sided") + f" ({stats.FLIPS:,} random flips)",
+                        f"{differ} of {shared} cases disagree{newest}{scores_unused(per_case, own, rival)}", True, scores_unused(per_case, own, rival))
     agg = aggregate_counts(own, rival) if not policy.holdout else None
     if agg is None:
         return None
