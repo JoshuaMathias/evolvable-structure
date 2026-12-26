@@ -10,6 +10,8 @@ import os
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+from esoi.structure.intent_registry.tables import kept_here
+
 
 def folder(root: Optional[Path] = None) -> Path:
     named = os.environ.get("ESOI_REUSE_DIR", "")
@@ -32,8 +34,7 @@ def read_json(path: Path, default: Any) -> Any:
 
 
 def write_json(path: Path, data: Any) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, indent=1, sort_keys=True, ensure_ascii=False, default=str), encoding="utf-8")
+    kept_here(path).write_text(json.dumps(data, indent=1, sort_keys=True, ensure_ascii=False, default=str), encoding="utf-8")
 
 
 def failures(root: Optional[Path] = None) -> List[Dict[str, Any]]:

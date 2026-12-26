@@ -55,3 +55,11 @@ def test_the_environment_can_name_the_finder(monkeypatch):
     monkeypatch.setenv(find_applicable.FINDER_ENV, "nothing")
     with pytest.raises(find_applicable.FinderNotAdopted):
         find_applicable.find(ENTRIES, "x")
+
+
+def test_a_solution_is_found_by_its_id_or_its_name_whatever_the_finder_makes_of_the_words():
+    entries = [{"id": "one", "kind": "solution", "title": "Ward of a note", "refs": []}, {"id": "two", "kind": "solution", "title": "", "refs": []}]
+    for text in ("one", " One", "ward of a NOTE"):
+        assert find_applicable.find(entries, text, finder=lambda *a: [("two", 0.4), ("one", 0.1)]) == [
+            {"id": "one", "likelihood": 1.0, "adapting_parameter": ""}, {"id": "two", "likelihood": 0.4, "adapting_parameter": ""}]
+    assert find_applicable.find(entries, "?", finder=lambda *a: []) == []

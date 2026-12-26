@@ -25,7 +25,7 @@ from typing import Any, Dict, List, NamedTuple, Optional, Set, Tuple
 
 from esoi.structure.intent_registry import artifacts, kept_facts
 from esoi.structure.intent_registry.parsed_source import nodes_of, tree_of
-from esoi.structure.intent_registry.tables import glob_re
+from esoi.structure.intent_registry.tables import glob_re, kept_here
 from esoi.structure.structure_check.rules.base import Context
 
 VERSION = 1
@@ -244,7 +244,7 @@ def read_held(path: Path) -> Optional[Dict[str, Any]]:
 
 def write_held(path: Path, held: Dict[str, Any]) -> None:
     try:
-        path.parent.mkdir(exist_ok=True)
+        kept_here(path)
         handle, temporary = tempfile.mkstemp(dir=path.parent, prefix=".entry-", suffix=".tmp")
         with os.fdopen(handle, "w", encoding="utf-8") as out:
             json.dump(held, out)

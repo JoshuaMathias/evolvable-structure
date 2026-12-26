@@ -20,6 +20,8 @@ import importlib
 import os
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
+from esoi.structure.intent_registry.tables import id_of
+
 FINDER_ENV = "ESOI_FINDER"
 Finder = Callable[..., Sequence[Any]]
 adopted_by_call: Dict[str, Optional[Finder]] = {"finder": None}
@@ -81,12 +83,16 @@ def in_scope(entries: Sequence[Mapping[str, Any]], scope: Sequence[str] = ()) ->
 def find(entries: Sequence[Mapping[str, Any]], purpose: str, approach: str = "", problems: str = "", ideals: str = "", count: int = 5,
          scope: Sequence[str] = (), finder: Optional[Finder] = None) -> List[Dict[str, Any]]:
     """Find an applicable solution: at most ``count`` candidates from ``entries`` (narrowed to ``scope``), best first, each as
-    ``{"id", "likelihood", "adapting_parameter"}``. A finder that returns an id no entry in scope has is refused."""
+    ``{"id", "likelihood", "adapting_parameter"}``. A solution whose id or name is the text itself comes first, whatever the finder makes of the words. A finder that returns an id no entry in scope has
+    is refused."""
     use = adopted(finder)
     pool = in_scope(entries, scope)
     if not pool or not (purpose or "").strip():
         return []
-    found = [candidate_of(c) for c in use(pool, purpose, approach, problems, ideals, count)][:count]
+    wanted = id_of(purpose)
+    named = [str(e["id"]) for e in pool if wanted and e.get("kind") == "solution" and wanted in (id_of(str(e["id"])), id_of(str(e.get("title") or "")))]
+    found = [candidate_of((ident, 1.0)) for ident in named]
+    found = [*found, *(c for c in map(candidate_of, use(pool, purpose, approach, problems, ideals, count)) if c["id"] not in named)][:count]
     known = {e["id"] for e in pool}
     stray = [c["id"] for c in found if c["id"] not in known]
     if stray:

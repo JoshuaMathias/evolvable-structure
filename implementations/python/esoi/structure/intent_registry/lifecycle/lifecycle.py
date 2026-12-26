@@ -300,20 +300,22 @@ def override_selection(config: Config, solution: str, implementation: str, why: 
     before = (found.row.get("selected") or "").strip()
     from esoi.optimization.leaderboard.selected_implementation import standing_override
     from esoi.optimization.keep_metric_record import understood
-    from esoi.optimization.leaderboard import noted_by_hand, noted_standing, way_in_use
+    from esoi.optimization.leaderboard import decided, noted_by_hand, noted_standing, way_in_use
     from esoi.structure.library_adoption import written_for_a_person
     known = noted_standing.crossed_since(config, loaded, solution, implementation)   # a harm noted since: choosing this way again answers it, and what was answered before stays answered
     answered = noted_standing.crossed_since(config, loaded, solution, implementation, every=True)
     against = way_in_use.known_to(config, loaded, solution, implementation) if (now := way_in_use.way_in_use(config, loaded, solution)).open or now.proposed else ""      # and so it does what the results propose instead
     held_by = standing_override(config, solution, before.split(":", 1)[-1])
+    rests, was = decided.rested_on(config, loaded, solution), found.row.get("selected_by") or ""
+    moved_on = bool(held_by and rests and rests not in was)      # the results are no longer those that were decided on, so the same choice is a new decision
     if before == implementation and open_here and any(o["by"].casefold() == by.strip().casefold() for o in open_here["others"]):   # who differed now chooses the same way
         if apply:
             record(config, scope or solution, f"{DIFFERS} {solution}: selected {implementation} over {before}: {why.strip() or 'agreed'}", by, "override", ", written down by an AI agent" if agent_variable() else "")
         return [f"{solution} stays on {implementation}: {named(by)} {'now agrees' if apply else 'would agree (add --apply to write)'} with {open_here['holds']['by']}"], None
     if before == implementation and settles:
         held_by = None   # settled for the way in use: written as a decision of its own
-    elif before == implementation and (not why.strip() or held_by and not known and not now.open and not look and not now.day and " ".join(why.split()) == " ".join(held_by["why"].split())):      # another reason, or another day to look, is a decision of its own
-        return [f"{solution} already selects {implementation}; nothing to change" + ("" if held_by else " (add --why TEXT and --apply to hold it against later results)")], None
+    elif before == implementation and (not why.strip() or held_by and not moved_on and not known and not now.open and not look and not now.day and " ".join(why.split()) == " ".join(held_by["why"].split())):      # another reason, or another day to look, is a decision of its own
+        return [f"{solution} already selects {implementation}; nothing to change" + ("" if held_by and not moved_on else " (add --why TEXT and --apply to keep it on the results there are now)")], None
     if apply and not why.strip():
         return [], "an override records why: pass --why TEXT"
     if held_by and not same_way(held_by["id"], implementation) and (whose := of_another_owner(config, scope, held_by, by, agreed_by)):
@@ -332,7 +334,7 @@ def override_selection(config: Config, solution: str, implementation: str, why: 
         lines.append(f"  The results noted by hand: {noted.verdict.text}")
     if apply:
         through = ", written down by an AI agent" if agent_variable() else ""
-        rowedit.write_changes(config, found, {"selected": implementation, "selected_by": f"chosen {today()} by {named(by)}{with_whom}{through}: {why.strip()}" + (f"; {against}" if against else "") + (f"; {noted_standing.KNOWING}{'; '.join(answered)}" if answered else "")}, "person")
+        rowedit.write_changes(config, found, {"selected": implementation, "selected_by": f"chosen {today()} by {named(by)}{with_whom}{through}: {why.strip()}" + (f"; {rests}" if rests else "") + (f"; {against}" if against else "") + (f"; {noted_standing.KNOWING}{'; '.join(answered)}" if answered else "")}, "person")
         scope = holder_intent(config, found) or solution
         record(config, scope, f"owner override on {solution}: selected {implementation}{f' over {before}' if before else ''}: {why.strip()}", by, "override", through)
         understood.set_day(config, solution, look, by)

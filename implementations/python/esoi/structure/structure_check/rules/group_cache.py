@@ -37,6 +37,7 @@ from dataclasses import asdict
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
+from esoi.structure.intent_registry.tables import kept_here
 from esoi.structure.structure_check.rules.base import Context, RuleGroup
 
 FILE_KINDS = ("records", "code", "results", "docs", "config")
@@ -159,7 +160,7 @@ class Store:
         if not self.enabled or not (self.dirty or len(kept) != len(self.entries)):
             return
         try:
-            self.path.parent.mkdir(exist_ok=True)
+            kept_here(self.path)
             handle, temp = tempfile.mkstemp(dir=self.path.parent, prefix=".groups-", suffix=".tmp")
             with os.fdopen(handle, "w", encoding="utf-8") as out:
                 json.dump({"version": VERSION, "groups": kept}, out)

@@ -10,7 +10,9 @@ What a script or a nightly job learns from an `esoi` command without reading wha
 
 `esoi COMMAND --help` says what a command takes, and `esoi --help --all` lists every command; both end with 0, inside a project or not.
 
-An error in the program itself also ends with 1. Commands without a line below follow the table above. A lead that may be chance is told and is never a reason for 1.
+An error in the program itself also ends with 1. Commands without a line below follow the table above. A lead that may be chance is told and is never a reason for 1. Nor is a lead that somebody
+answered with `esoi override SOLUTION --implementation THE_ONE_IN_USE --why "WHY" --by NAME --apply`: `check`, `leaderboard --strict`, `cascade --strict` and `select --promote` then say who decided and why, and
+end with 1 again once the results are others than those it was decided on. A failed gate case or a result below the stage's minimum is 1 whatever was decided.
 
 | Command | 1 when |
 |---|---|

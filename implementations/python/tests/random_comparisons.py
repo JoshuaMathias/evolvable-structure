@@ -195,7 +195,33 @@ def ask(table, seed, differs):
     of_choice(ref, called, differs)
     of_page(ref, ref.own, differs)
     if ref.winner:
+        of_staying(ref, called, differs)
         of_decision(ref, differs)
+
+
+def of_staying(ref, called, differs):
+    """What is said once somebody decided, with a name and a reason, to stay with the one in use: nothing is wrong for as long as the results are those that were decided on, unless it may not be used."""
+    stay = ("override", called, "--implementation", ref.own, "--why", "The staff can read it", "--by", "Ana", "--apply")
+    commands = [("leaderboard", "--strict"), ("select", "--promote", "--dry-run"), ("check",)] + [("cascade", "--strict")] * bool(ref.table.floor)
+    out = ref.own in ref.barred
+
+    def said(when, wrong, words):
+        for command in commands:
+            differs(f"{when}: exit code of {command[0]}", esoi(*command)[0], int(ref.certain if wrong and command[0] == "check" else ref.wrong if wrong else out))
+        line = next((x for x in esoi("check", "--findings")[1].splitlines() if x.strip().startswith("S10 ")), "")
+        differs(f"{when}: S10 says who and why", words in line and "Ana chose" in line and "The staff can read it" in line, not out and (ref.certain or not wrong))
+
+    differs("staying: it is written", esoi(*stay)[0], 0)
+    said("staying", False, "comes back when the results change")
+    path = "esoi/solutions.csv"
+    with open(path, encoding="utf-8") as file:
+        text = file.read()
+    with open(path, "w", encoding="utf-8") as file:
+        file.write(re.sub(r"on cases \w+", "on cases 0ther", text))
+    said("staying, other results", True, "the results have changed since")
+    differs("staying: it is decided again", esoi(*stay)[0], 0)
+    said("staying again", False, "comes back when the results change")
+    differs("staying: it is lifted", esoi("override", called, "--lift", "--why", "They use the other now", "--by", "Ana", "--apply")[0], 0)
 
 
 def of_compare(ref, said, differs):

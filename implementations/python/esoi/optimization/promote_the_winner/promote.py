@@ -34,7 +34,7 @@ from typing import Callable, Dict, List, Optional
 from esoi.terminal_text import failure
 from esoi.structure.intent_registry import artifacts
 from esoi.structure.library_adoption import screen
-from esoi.optimization.leaderboard import arm_selection, case_identity, gate_cases, noted_by_hand, noted_for_a_person, noted_standing, ranking, results_log, rival_decisions, structure_tie, switching_policy, cascade_stages
+from esoi.optimization.leaderboard import arm_selection, case_identity, decided, gate_cases, noted_by_hand, noted_for_a_person, noted_standing, ranking, results_log, rival_decisions, structure_tie, switching_policy, cascade_stages
 from esoi.optimization.leaderboard import tiers
 from esoi.optimization.leaderboard.scorer_history import with_scorers
 from esoi.optimization.promote_the_winner import changed_cases
@@ -81,6 +81,7 @@ class Proposal:
     offer: str = ""   # how a rating of structure could settle a near tie
     how: str = ""            # how the winner stands to the one in use, no surer than it is
     failing: bool = False   # the one in use failed a gate case, or is below its stage's minimum, and nothing may take its place
+    settled: bool = False    # a person decided to stay with the one in use, on these very results
     unsure: bool = False     # the winner is only ahead by what may be chance, so nothing is wrong while it isn't adopted
     shown: List[str] = field(default_factory=list)   # the results noted by hand that it rests on, as lines to print
 
@@ -393,8 +394,8 @@ def judge_choice(subject: Subject, choice: Choice) -> Proposal:
             return Proposal(sid, "held", current, "", f"{current} stays: {apart}. {measure_again(subject, winner)}")
         proposal.reason = "no run of the two on the same cases and sample"
         return proposal
-    if reason := written_reason_to_stay(subject.registry, sid, winner):
-        return Proposal(sid, "held", current, "", f"{current} stays, for the reason written in waivers.csv: {reason} Remove that waiver once it no longer holds, and {winner} is promoted")
+    if excused := decided.waived(subject.registry, sid, [winner], ("S10", "S33")):
+        return Proposal(sid, "held", current, "", f"{current} stays, for the reason written in waivers.csv: {excused.why} Remove that waiver once it no longer holds, and {winner} is promoted")
     own, rival = choice.pair
     chosen_on = chosen_on_text(own, rival, current, winner, fraction)
     own, rival = held_out_parts.whole_row(own), held_out_parts.whole_row(rival)
@@ -416,12 +417,6 @@ def judge_choice(subject: Subject, choice: Choice) -> Proposal:
     proposal.selected_by = (cascade_evidence if choice.via_cascade else evidence)(own, rival, current, winner, today, reason, sure)
     proposal.offer = choice.offer
     return left_by_changed_cases(subject, finish_switch(proposal, solution, selected), rival)
-
-
-def written_reason_to_stay(registry: Registry, solution_id: str, winner: str) -> str:
-    """Why the waivers excuse that the winner isn't selected (rule S10 for this winner, S33 for the solution), blank when none does: what somebody wrote down is not switched over."""
-    excused = {("S10", f"{solution_id}:{winner}"), ("S33", solution_id)}
-    return next((reason for w in registry.waivers if (w.get("rule", ""), w.get("path", "")) in excused and (reason := " ".join(w.get("reason", "").split()))), "")
 
 
 def left_by_changed_cases(subject: Subject, proposal: Proposal, rival: Row) -> Proposal:
@@ -486,8 +481,10 @@ def held_by_a_person(config: Config, registry: Registry, solution: Row, proposal
     held = standing_override(config, sid, arm_selection.chosen_name(solution, registry)) if proposal.current and proposal.winner and proposal.winner != proposal.current else None
     if held is None or proposal.status not in ("promote", "propose"):
         return proposal
+    said = decided.answer(config, registry, solution, arm_selection.selected_arm(config, solution, "", registry)[0], proposal.current, [proposal.winner], ())
     who = "a person" if held["by"] in ("", "person") else held["by"]
-    chosen = f"{who} chose {proposal.current} (“{held['why']}”), and that holds until a person lifts it"
+    chosen = f"{who} chose {proposal.current} (“{held['why']}”), and that holds until a person lifts it" + (f"; {said.changed}" if said is not None and said.changed else "")
+    proposal.settled = said is not None and not said.changed
     proposal.reason = chosen + (f"; also: {proposal.reason}" if proposal.decide else "") + (f". {correct}" if (correct := if_the_count_is_wrong(registry, sid)) else "")
     proposal.status, proposal.decide = "propose", choose_command(sid, proposal.name or proposal.winner)
     return proposal
@@ -734,7 +731,7 @@ def run_cli(config: Config, solution_id: str = "", dry_run: bool = False, apply_
         done = show_and_apply(config, registry, p, dry_run, apply_proposals, say)
         applied += done
         asked = not dry_run and (p.status == "promote" or apply_proposals)      # it was to be applied, and wasn't
-        left |= not done and not (p.shown and p.decide) and (asked or not p.unsure)
+        left |= not done and not p.settled and not (p.shown and p.decide) and (asked or not p.unsure)
         if p.offer:
             say(f"  {p.offer[0].upper()}{p.offer[1:]}")
     if applied:

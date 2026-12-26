@@ -9,7 +9,7 @@ own stay open: `prices`, `balance`, `adopts` and the like take any name, and `[r
 package = "mylib"                      # the importable package the module rules look at ("" turns them off)
 package_dir = "src/mylib"              # where it lives (default: the package name)
 python_path = ["src"]                  # folders put on sys.path when evaluations run
-cache = true                           # remember per-module facts in .esoi_cache/ (gitignored); false turns it off
+cache = true                           # remember per-module facts in .esoi_cache/, which git ignores; false turns it off
 layers = ["core", "adapters", ["cli", "tools"]]   # inner to outer; a nested list shares one rank
 other_layers = ["docs", "evaluation", "examples", "scripts", "tests", "vendor", "prompts"]   # non-code areas a component may name
 max_lines = 1500                       # the size ceiling for a Python module (rule S4)

@@ -20,6 +20,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional
 
+from esoi.structure.intent_registry.tables import kept_here
+
 CACHE_DIR = ".esoi_cache"
 CACHE_FILE = "modules.json"
 VERSION = 1
@@ -194,7 +196,7 @@ class Cache:
             return
         files = {k: v for k, v in self.entries.items() if keep is None or k in keep}
         try:
-            self.path.parent.mkdir(exist_ok=True)
+            kept_here(self.path)
             self.path.write_text(json.dumps({"version": VERSION, "fingerprint": self.fingerprint, "files": files,
                                                          "memos": self.memos,
                                                          "digests": {k: v for k, v in self.digests.items() if keep is None or k in keep}}), encoding="utf-8")

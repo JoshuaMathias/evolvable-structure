@@ -1,5 +1,7 @@
 """``esoi compare``: two functions of a person's own on their own table of examples, without a project and without a trace; and what ``--keep`` writes, which runs again when an example is added."""
+import datetime
 import os
+import re
 import subprocess
 import sys
 
@@ -128,6 +130,9 @@ def test_kept_it_is_measured_again_when_an_example_is_added(folder, empty):
     folder.commit()
     code, said = folder.compare(*empty, "--keep", "size from text")
     assert code == 0 and "Kept as size-from-text, with by_word as the one in use" in said, said
+    new = subprocess.run(["git", "ls-files", "--others", "--exclude-standard"], cwd=folder.root, capture_output=True, text=True).stdout.split()
+    named = said.partition("Written: ")[2].partition("; and .esoi_cache/")[0].split(", ")
+    assert sorted(named) == sorted(f for f in new if "__pycache__" not in f), said      # every file that git sees is named
     scorer = folder.root / "evaluation" / "components" / "size_from_text" / "score.py"
     assert len(scorer.read_text().splitlines()) == 7
     folder.commit()
@@ -348,7 +353,7 @@ def test_before_a_commit_the_check_and_the_promotion_say_the_same(folder):
     folder.commit()
     assert folder.esoi("run", "--stale")[0] == 0
     code, said = folder.esoi("check")
-    assert code == 1 and "S10 letters: good beats the selected bad in the results log; adopt the winner" in said, said
+    assert code == 1 and "S10 letters: good beats the selected bad. Adopt the winner, or say why bad stays: `esoi override letters --implementation bad" in said, said
 
 
 def test_a_line_of_empty_cells_a_failed_gate_and_what_a_first_look_needs_are_said(folder):
@@ -368,3 +373,39 @@ def test_an_error_at_one_example_leaves_the_others_their_score(folder):
     assert code == 0 and "0.250" in said and "0.700" in said, said
     board = folder.esoi("leaderboard")[1]
     assert "score 0.7 (2/4 passed)" in board and "! careful is ahead of the selected guess, but it may be chance" in board, board
+
+
+def test_a_decision_with_a_name_and_a_reason_answers_the_finding_until_the_results_change(folder):
+    one_sided(folder)
+    folder.commit()
+    folder.compare("--keep", "letters", functions=("select.py:bad", "select.py:good"))
+    folder.commit()
+    folder.esoi("run", "--stale")
+    said_by_all = [("check",), ("leaderboard", "--strict"), ("select", "--promote", "--dry-run")]
+    assert [folder.esoi(*c)[0] for c in said_by_all] == [1, 1, 1]
+    stay = ("override", "letters", "--implementation", "bad", "--why", "The staff can read it", "--by", "Ana", "--apply")
+    assert folder.esoi(*stay)[0] == 0
+    assert [folder.esoi(*c)[0] for c in said_by_all] == [0, 0, 0]
+    assert "good beats the selected bad. Ana chose bad on 20" in (said := folder.esoi("check", "--findings")[1]) and "(“The staff can read it”). This comes back when the results change" in said, said
+    solutions, knowledge = folder.root / "esoi/solutions.csv", folder.root / "esoi/knowledge.csv"
+    written, noted = solutions.read_text(), knowledge.read_text()
+    assert "decided on these results: good 9/9 on cases " in written and ", bad 0/9 on cases " in written, written
+
+    solutions.write_text(re.sub("; decided on these results: [^\";\\n]*", "", written))      # as an earlier version wrote it: the days say whether the results are later
+    assert folder.esoi("check")[0] == 0
+    knowledge.write_text(noted.replace(datetime.date.today().isoformat(), "2026-01-01"))
+    code, said = folder.esoi("check")
+    assert code == 1 and "and the results have changed since: bad 0/9, good 9/9. To stay with bad on these results: `esoi override letters --implementation bad" in said, said
+    knowledge.write_text(noted)
+    solutions.write_text(re.sub("decided on these results: [^\";\\n]*", "decided before there was any result", written))
+    assert [folder.esoi(*c)[0] for c in said_by_all] == [1, 1, 1]
+    assert folder.esoi(*stay)[0] == 0 and solutions.read_text() == written and folder.esoi("check")[0] == 0      # the same words again, on the results there are now
+
+
+def test_the_cache_is_left_out_of_git_without_a_change_to_the_gitignore_of_the_project(folder):
+    (folder.root / ".gitignore").write_text("mine/\n", encoding="utf-8")
+    assert folder.esoi("init")[0] == 0
+    folder.esoi("check")
+    folder.commit()
+    assert (folder.root / ".esoi_cache").is_dir() and (folder.root / ".gitignore").read_text() == "mine/\n"
+    assert not subprocess.run(["git", "ls-files", ".esoi_cache"], cwd=folder.root, capture_output=True, text=True).stdout

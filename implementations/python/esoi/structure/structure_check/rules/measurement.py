@@ -12,7 +12,7 @@ import re
 from pathlib import Path
 from typing import Dict, List, Tuple
 
-from esoi.optimization.leaderboard import arm_selection, case_identity, declared_choice, ranking, results_log, rival_decisions, switching_policy
+from esoi.optimization.leaderboard import arm_selection, case_identity, decided, declared_choice, ranking, results_log, rival_decisions, switching_policy
 from esoi.optimization.leaderboard import stage_standings
 from esoi.optimization.leaderboard.scorer_history import with_scorers
 from esoi.optimization.leaderboard.interface import selection_view, incomparable_rivals, stale_rivals
@@ -34,7 +34,7 @@ NUMBER_IN_PROSE = re.compile(
 
 SUMMARIES = {
     "S10": "A measured solution's selected implementation has a recorded row and no rival beats it on the metric, or a "
-           "waiver names the pending decision. A lead that may be chance, or that rests on code not committed or changed since, is advice, never an error.",
+           "waiver names the pending decision, or a person decided to keep it (`esoi override`, with a name and a reason) on the results there are now. A lead that may be chance, or that rests on code not committed or changed since, is advice, never an error.",
     "S12": "Every evaluation implementation drives live package code or declares itself an alternative "
            "(ALTERNATIVE = True, or a docstring opening ALTERNATIVE, ABLATION or VALIDITY); a "
            "selected or measured implementation must be live, or waived.",
@@ -213,16 +213,10 @@ def rival_problems(ctx: Context, r: Dict[str, str], per_case, chosen) -> List[st
         beaten = [declared.winner] if declared.winner != sel else []
         if beaten and declared_choice.cannot_tell(config, comp, declared.compared.get(sel), declared.compared.get(declared.winner)):
             return []   # nobody can tell here whether these numbers are of this code; S20 says so
-        if beaten and not ctx.waived("S10", f"{r['solution_id']}:{declared.winner}"):
-            if declared_choice.unsure(declared, sel, chosen.get(comp)):
-                ctx.advisory.append(f"S10 {r['solution_id']}: {declared_choice.replacement_words(declared, sel, chosen.get(comp))} ({declared.why}). {SETTLE}")
-                return []
-            if wait := declared_choice.not_counting_yet(config, comp, declared.compared.get(sel), declared.compared.get(declared.winner)):
-                ctx.advisory.append(f"S10 {r['solution_id']}: {declared_choice.replacement_words(declared, sel, chosen.get(comp))} ({declared.why}). {wait}")
-                return []
-            return [f"S10 {r['solution_id']}: {declared_choice.replacement_words(declared, sel, chosen.get(comp))} under the metric's cascade ({declared.why}); "
-                    "adopt the winner or add a waiver naming the pending decision"]
-        return []
+        if not beaten:
+            return []
+        words = f"{declared_choice.replacement_words(declared, sel, chosen.get(comp))} ({declared.why})"
+        return beaten_or_answered(ctx, r, comp, sel, beaten, words, declared_choice.unsure(declared, sel, chosen.get(comp)), [declared.compared.get(sel), declared.compared.get(declared.winner)])
     pick_history, pick_policy = selection_view(pooled, per_case, chosen.get(comp) or switching_policy.Policy())
     if sel not in pick_history:
         return []
@@ -230,17 +224,23 @@ def rival_problems(ctx: Context, r: Dict[str, str], per_case, chosen) -> List[st
              if d.outcome == "rival" and d.switch and not declared_choice.cannot_tell(config, comp, pick_history[sel][-1], d.other)]
     order = [row["impl"] for row in ranking.rank({d.rival: d.other for d in ahead})]
     ahead.sort(key=lambda d: order.index(d.rival))      # the best first, which is the one that is promoted
-    better = [d.rival for d in ahead]
-    if better and not ctx.waived("S10", f"{r['solution_id']}:{','.join(sorted(better))}"):
-        if not (sure := [d for d in ahead if not d.unsure]):
-            ctx.advisory.append(f"S10 {r['solution_id']}: {'; '.join(rival_decisions.standing_words(d, sel) for d in ahead)}. {SETTLE}")
-            return []
-        if wait := declared_choice.not_counting_yet(config, comp, pick_history[sel][-1], *(d.other for d in sure)):
-            ctx.advisory.append(f"S10 {r['solution_id']}: {'; '.join(rival_decisions.standing_words(d, sel) for d in sure)}. {wait}")
-            return []
-        return [f"S10 {r['solution_id']}: {'; '.join(rival_decisions.standing_words(d, sel) for d in sure)} in the results log; "
-                "adopt the winner or add a waiver naming the pending decision"]
-    return []
+    if not ahead:
+        return []
+    said = [d for d in ahead if not d.unsure] or ahead
+    return beaten_or_answered(ctx, r, comp, sel, [d.rival for d in ahead], "; ".join(rival_decisions.standing_words(d, sel) for d in said), said[0].unsure, [pick_history[sel][-1], *(d.other for d in said)])
+
+
+def beaten_or_answered(ctx: Context, r: Dict[str, str], comp: str, sel: str, better: List[str], words: str, unsure: bool, rows: List[Dict[str, str]]) -> List[str]:
+    """The finding that ``better`` are ahead of the one in use: nothing where a waiver excuses it, advice where somebody decided, the lead may be chance or a result does not count yet, else a problem."""
+    said = decided.answer(ctx.config, ctx.registry, r, comp, sel, better, ("S10",))
+    if said is not None and said.waiver[0]:
+        ctx.mark_used([said.waiver])
+        return []
+    line = f"S10 {r['solution_id']}: {words}"
+    if advice := said.beside(r["solution_id"], sel) if said is not None and not said.changed else SETTLE if unsure else declared_choice.not_counting_yet(ctx.config, comp, *rows):
+        ctx.advisory.append(f"{line}. {advice}")
+        return []
+    return [f"{line}. " + (said.beside(r["solution_id"], sel) if said is not None else f"Adopt the winner, or say why {sel} stays: {decided.keep_command(r['solution_id'], sel)}")]
 
 
 def check_arms_have_rows(ctx: Context) -> List[str]:

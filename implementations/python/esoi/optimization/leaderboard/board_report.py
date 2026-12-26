@@ -171,7 +171,7 @@ def say_component(report: Report, comp: Component) -> int:
         say(f"  {offer[0].upper()}{offer[1:]}")
     flagged = say_drop(report, comp) + say_own_age(report, comp) + say_scorers(report, comp) + say_shared(report, comp)
     asked = report.asked.get((official or {}).get("solution", ""))
-    waits = asked is not None and asked.status in ("held", "blocked")
+    waits = asked is not None and (asked.status in ("held", "blocked") or asked.settled)
     flagged += say_flags(report, comp, declared, waits) + int(waits and asked.status == "blocked" and not asked.unsure)
     if asked is not None and (said := preference(asked)):
         say(f"  {sentence(said)}")

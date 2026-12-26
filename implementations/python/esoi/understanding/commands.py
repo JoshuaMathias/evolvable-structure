@@ -623,8 +623,10 @@ def register(sub) -> None:
 
 
 def run_find(config, args: argparse.Namespace) -> int:
+    from esoi.structure.intent_registry import intents
     try:
-        return run_find_unguarded(config, args)
+        with intents.session():      # it only reads, and what was decided is asked of every solution
+            return run_find_unguarded(config, args)
     except (ValueError, KeyError, TypeError, OSError, ImportError) as error:
         print(failure(f"`esoi find` could not do that: {error} ({type(error).__name__})"), file=sys.stderr)
         return 2

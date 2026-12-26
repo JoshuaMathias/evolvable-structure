@@ -12,7 +12,7 @@ the tabs are a map of tab title to CSV path:
     [sheets]
     sheet_id_env = "ESOI_SHEET_ID"                  # the variable that holds the id (the default)
     credentials_env = "ESOI_SHEETS_CREDENTIALS"     # the variable that holds the key file path (the default)
-    state_file = ".esoi_sync_state.json"            # last-synced row hashes (gitignored)
+    state_file = ".esoi_sync_state.json"            # last-synced row hashes (name it in .gitignore)
     [sheets.tabs]
     Problems = { csv = "esoi/tracker/problems.csv", key = "problem_id", prefix = "PROB-" }
 
