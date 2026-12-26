@@ -4,6 +4,7 @@ What a project built on ESOI notices, and what it has to do. One entry says one 
 
 ## Unreleased
 
+- **ESOI runs on Python 3.11 again.** `requires-python` allows it, but a few files used a way of writing text that only 3.12 reads, so `esoi next` ended with a SyntaxError there. A test now looks for it. Nothing to do.
 - **A number noted by hand says when its code has changed since.** Where a way names a file in `artifacts`, `esoi attest … --result` keeps a digest of it. Once the code is another, `esoi leaderboard`, `esoi check --findings` (S20, advice, exit code 0) and `esoi stale --explain` say so, with the command that notes how it does now, and `esoi stale --count` counts it. For notes made before, nobody can tell, and `--explain` says that. `esoi run --stale` leaves notes alone.
 - **`esoi intent migrate` is gone.** It moved the two-level layout (`overall = …` in `esoi.toml`) of early versions to intents. **0.21.0 is the last version that has it.** A project that still has that layout runs it there before it updates, or follows `docs/how-to/migrate-to-intents.md`. The layout is still read and checked.
 - **A setting that isn't followed is refused.** `[switching]` with `alpha` above 0.05 or a `min_cases` below 0 was quietly read as another value; now every command ends with 2 and names it. **`best_guess_switch` is gone:** write `require_significance = true` for `false`, and leave `true` out.

@@ -169,7 +169,7 @@ def to_do_now(row: Dict[str, str], ways: List[str], noted: Dict[str, int], title
     something done one time, where nobody takes turns. ``before``: how many tries it takes, said before the first. ``change``: how the stopped way can be tried without what crossed the line."""
     from esoi.structure.library_adoption.screen import Piece, as_data, table
     rows = [Piece("answer", (row.get("purpose") or row.get("name") or row["solution_id"]).strip(), label="What to do")]
-    rows += [Piece("row", title.get(way, way) + (f" ({amount(noted[way], "try")} so far)" if noted.get(way) else ""), label="" if n else "How to do it" if len(ways) == 1 else "Ways to try") for n, way in enumerate(ways)]
+    rows += [Piece("row", title.get(way, way) + (f" ({amount(noted[way], 'try')} so far)" if noted.get(way) else ""), label="" if n else "How to do it" if len(ways) == 1 else "Ways to try") for n, way in enumerate(ways)]
     rows += [Piece("row", "In any order you like, each about as often" if len(ways) == 2 else "In any order you like, all about as often", label="In turn")] if len(ways) > 1 and not sign else []
     rows += [Piece("row", text, label=label) for label, text in (("Go carefully", careful), ("Must not happen", never), ("You decide by", sign), ("When to look", re.sub(r"^Look (?:again )?on ", "On ", when)), ("Before you start", sentence(before.removeprefix("Before you start: ")))) if text]
     return as_data([Piece("heading", "TO DO NOW"), *table(rows), *(Piece("command", line, indent=2) if line.startswith("esoi ") else Piece("look", line, indent=2) for line in change)])
@@ -291,7 +291,7 @@ def go_and_try_act(config, loaded, row: Dict[str, str]) -> Optional[Dict[str, An
             turn, way = f"Start with whichever you like, or with all at once: {'; '.join(title.get(w, w) for w in left)}. If only one of them can be done, ask somebody who did the other how it went." + (f" You decide by: “{metric}”." if metric else ""), "THE-WAY-YOU-TRIED"
         else:
             turn, way = in_turn(noted, left, title)
-        question = f"Nothing more to write: go and do it. {turn}{after_turn} Then note how it went{', or its number' if metric and not once else ''}.{when and f" {when}"}{guard}{f' {before}' if before else ''}"
+        question = f"Nothing more to write: go and do it. {turn}{after_turn} Then note how it went{', or its number' if metric and not once else ''}.{' ' * bool(when)}{when}{guard}{f' {before}' if before else ''}"
         command, after = note_it.format(sid, way), f"`{side_by_side}` shows them side by side"
     doing = question.startswith("Nothing more to write")
     shown = to_do_now(row, [chosen] if chosen in noted else left, noted, title, "" if len(left) > 1 or chosen in noted else turn, when if chosen not in noted or kind == "date" else "", never, (metric or "what each brings") if once and chosen not in noted else "", before, change if after_turn else ()) if doing else []
