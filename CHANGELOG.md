@@ -4,6 +4,9 @@ What a project built on ESOI notices, and what it has to do. One entry says one 
 
 ## Unreleased
 
+## 0.22.1 (2026-12-26)
+
+- **0.22.0 isn't on PyPI; this is the version to install from there.** Three of ESOI's own tests failed on a machine without a terminal, which stopped the publishing. Nothing in the package was wrong.
 - **The paper page takes the sign you really care about, also when only you can know it**: *yes* or *no* each evening, before you talk about it. It asks whether the ways exclude each other, says that a mix is a way of its own, and leads from line 5 to what to do when you can choose only once. The front page says "tested with people played by AI" where it said "helped".
 - **A result whose `passed` or `cases` is blank is no longer read as 0.** It is told ("result 2 in results.csv doesn't say how many cases passed"), shown as "score not known" and left out of every verdict, and `esoi run --stale` measures it again. A blank `cases` beside a number in `passed` ended with exit code 2 before; now the other results are still ranked. A score recorded as one number, with both counts blank, is compared as before.
 - **With `[selection] holdout`, a verdict says that its figures are of the cases held out**: "0.9 against 0.5 on the 12 cases held out". The lines beside it show each result on all cases. A script that reads the figures out of the sentence has to expect the added words.
