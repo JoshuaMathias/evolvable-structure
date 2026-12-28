@@ -100,6 +100,11 @@ goals = plan_toward_a_milestone_in_periods(milestone, readings, periods=periods,
 promotion_outcome = promote_the_winner(determination, kept_results, specification, solution=solution, apply_mode=apply_mode, promotion_setting=promotion_setting)
 measuring_solution, parameters = provide_measuring_solutions(measured_solution, metric=metric)
 may_proceed, reason_declined, stale_results, worth_renewing, continue, stop_reason, selection_confidence = when_metrics_are_run(current_state, kept_runs, others_measurements, sequential_stopping_inputs, tiers=tiers, expiry=expiry, run_limit=run_limit, spend_approver=spend_approver, measurement_policy=measurement_policy, spend_bound=spend_bound, interval_validity=interval_validity)
+may_proceed, reason_declined, stale_results, worth_renewing, continue, stop_reason, selection_confidence = skip_a_tier(current_state, kept_runs, others_measurements, sequential_stopping_inputs, answer=answer)
+may_proceed, reason_declined, stale_results, worth_renewing, continue, stop_reason, selection_confidence = run_past_the_ceiling(current_state, kept_runs, others_measurements, sequential_stopping_inputs, answer=answer)
+may_proceed, reason_declined, stale_results, worth_renewing, continue, stop_reason, selection_confidence = run_despite_a_public_result(current_state, kept_runs, others_measurements, sequential_stopping_inputs, answer=answer)
+may_proceed, reason_declined, stale_results, worth_renewing, continue, stop_reason, selection_confidence = run_past_unsolved_failures(current_state, kept_runs, others_measurements, sequential_stopping_inputs, answer=answer)
+may_proceed, reason_declined, stale_results, worth_renewing, continue, stop_reason, selection_confidence = repeat_settled_cases(current_state, kept_runs, others_measurements, sequential_stopping_inputs, answer=answer)
 parent_result, parent_passed_share, confirmed, confirmed_reason, rank_agreement = parent_confirmation(part_results, parent_results, parent_metric=parent_metric, setting=setting, leaders=leaders, extra_leaders=extra_leaders)
 rated_lower = discriminating_cases(metric_cases, worse_implementations, likely_faults=likely_faults, perspective=perspective, holder=holder)
 case_answers, accepted_share, confusions = labelled_answer_check(implementation, labelled_cases=labelled_cases, accepted_answers=accepted_answers, parts=parts, part_assignment=part_assignment, seed=seed)
@@ -388,6 +393,96 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
   - **Measured by:**
     - **[Measure implementations on real cases](measurement_harness/README.md):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
       - **Parameters:** Cases: occasions when a metric could be run or a result relied on, each with the decision that is right for it. Pass rule: an occasion passes when a measurement worth its cost is run, one not worth its cost is declined, and a result that no longer describes its implementation is reported before anything rests on it. Ensures: Ensures measurement is run where what it teaches is worth its cost, and that no decision rests on a result that no longer describes what was decided between. Limits: Whether a measurement was worth its cost is known only afterwards, and only for those that were run; the worth of a declined measurement is an estimate. A case made for the metric has a right outcome by construction. Each occasion weighs the same, though one costly mistake can outweigh many small ones.
+
+### [Run a tier before the one below has passed](when_metrics_are_run/README.md) ([`skip-a-tier`](when_metrics_are_run/SPECS.md#skip-a-tier))
+
+**Purpose:** Let the person or AI who is about to override see whether something else should be done instead.
+
+**Approach (inherited from when-metrics-are-run):** Order known improvements before measurement. Run a metric only while what may be learned outweighs its cost. Check after each round of cases and stop once the two best are clearly different.
+
+**Application question:** What will this tier show that passing the tier below would not, and why can it not wait until that one has passed?
+
+**Out of scope (inherited from when-metrics-are-run):** What a metric measures, and how.
+
+**Inherited:** approach, effects, inputs, knowledge, limitations, measures of success, metrics, milestones, out of scope, outputs, tags, usage notes, the current best implementation (on-a-decision) from when-metrics-are-run
+
+- **Used by:** [Optimize intent](../README.md)
+- **Entry call:** `esoi run --stale --plan`
+- **Selected implementation (inherited from when-metrics-are-run):** **[When a Decision Depends on It](when_metrics_are_run/SPECS.md#when-metrics-are-runon-a-decision):** A metric is run when a choice depends on its result: a new alternative, a change of selection, a suspected decline, or a release. Between such moments a change to an implementation only informs: the results that no longer describe it are listed, and none is renewed for its own sake. A run that may spend money begins with a small sample inside a limit set beforehand, with the approval the project's policy names, and a run whose outcome is already known is declined with the reason.
+- **Latest result:** not measured yet
+- **Metric (inherited from when-metrics-are-run):** **[Measure implementations on real cases](when_metrics_are_run/SPECS.md#metric-for-run-metrics-when-they-can-change-a-decision):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+
+### [Run an arm that cannot do better than one already kept](when_metrics_are_run/README.md) ([`run-past-the-ceiling`](when_metrics_are_run/SPECS.md#run-past-the-ceiling))
+
+**Purpose:** Let the person or AI who is about to override see whether something else should be done instead.
+
+**Approach (inherited from when-metrics-are-run):** Order known improvements before measurement. Run a metric only while what may be learned outweighs its cost. Check after each round of cases and stop once the two best are clearly different.
+
+**Application question:** A result already kept cannot be beaten here. What decision could this run still change?
+
+**Out of scope (inherited from when-metrics-are-run):** What a metric measures, and how.
+
+**Inherited:** approach, effects, inputs, knowledge, limitations, measures of success, metrics, milestones, out of scope, outputs, tags, usage notes, the current best implementation (on-a-decision) from when-metrics-are-run
+
+- **Used by:** [Optimize intent](../README.md)
+- **Entry call:** `esoi run --stale --plan`
+- **Selected implementation (inherited from when-metrics-are-run):** **[When a Decision Depends on It](when_metrics_are_run/SPECS.md#when-metrics-are-runon-a-decision):** A metric is run when a choice depends on its result: a new alternative, a change of selection, a suspected decline, or a release. Between such moments a change to an implementation only informs: the results that no longer describe it are listed, and none is renewed for its own sake. A run that may spend money begins with a small sample inside a limit set beforehand, with the approval the project's policy names, and a run whose outcome is already known is declined with the reason.
+- **Latest result:** not measured yet
+- **Metric (inherited from when-metrics-are-run):** **[Measure implementations on real cases](when_metrics_are_run/SPECS.md#metric-for-run-metrics-when-they-can-change-a-decision):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+
+### [Run although a public result exists](when_metrics_are_run/README.md) ([`run-despite-a-public-result`](when_metrics_are_run/SPECS.md#run-despite-a-public-result))
+
+**Purpose:** Let the person or AI who is about to override see whether something else should be done instead.
+
+**Approach (inherited from when-metrics-are-run):** Order known improvements before measurement. Run a metric only while what may be learned outweighs its cost. Check after each round of cases and stop once the two best are clearly different.
+
+**Application question:** Others have already measured this. What differs here that makes their result not answer it?
+
+**Out of scope (inherited from when-metrics-are-run):** What a metric measures, and how.
+
+**Inherited:** approach, effects, inputs, knowledge, limitations, measures of success, metrics, milestones, out of scope, outputs, tags, usage notes, the current best implementation (on-a-decision) from when-metrics-are-run
+
+- **Used by:** [Optimize intent](../README.md)
+- **Entry call:** `esoi run --stale --plan`
+- **Selected implementation (inherited from when-metrics-are-run):** **[When a Decision Depends on It](when_metrics_are_run/SPECS.md#when-metrics-are-runon-a-decision):** A metric is run when a choice depends on its result: a new alternative, a change of selection, a suspected decline, or a release. Between such moments a change to an implementation only informs: the results that no longer describe it are listed, and none is renewed for its own sake. A run that may spend money begins with a small sample inside a limit set beforehand, with the approval the project's policy names, and a run whose outcome is already known is declined with the reason.
+- **Latest result:** not measured yet
+- **Metric (inherited from when-metrics-are-run):** **[Measure implementations on real cases](when_metrics_are_run/SPECS.md#metric-for-run-metrics-when-they-can-change-a-decision):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+
+### [Run the whole set while failed cases are unsolved](when_metrics_are_run/README.md) ([`run-past-unsolved-failures`](when_metrics_are_run/SPECS.md#run-past-unsolved-failures))
+
+**Purpose:** Let the person or AI who is about to override see whether something else should be done instead.
+
+**Approach (inherited from when-metrics-are-run):** Order known improvements before measurement. Run a metric only while what may be learned outweighs its cost. Check after each round of cases and stop once the two best are clearly different.
+
+**Application question:** Has each failed case been run alone since its last fix? What would the whole set tell you that those runs would not?
+
+**Out of scope (inherited from when-metrics-are-run):** What a metric measures, and how.
+
+**Inherited:** approach, effects, inputs, knowledge, limitations, measures of success, metrics, milestones, out of scope, outputs, tags, usage notes, the current best implementation (on-a-decision) from when-metrics-are-run
+
+- **Used by:** [Optimize intent](../README.md)
+- **Entry call:** `esoi run --stale --plan`
+- **Selected implementation (inherited from when-metrics-are-run):** **[When a Decision Depends on It](when_metrics_are_run/SPECS.md#when-metrics-are-runon-a-decision):** A metric is run when a choice depends on its result: a new alternative, a change of selection, a suspected decline, or a release. Between such moments a change to an implementation only informs: the results that no longer describe it are listed, and none is renewed for its own sake. A run that may spend money begins with a small sample inside a limit set beforehand, with the approval the project's policy names, and a run whose outcome is already known is declined with the reason.
+- **Latest result:** not measured yet
+- **Metric (inherited from when-metrics-are-run):** **[Measure implementations on real cases](when_metrics_are_run/SPECS.md#metric-for-run-metrics-when-they-can-change-a-decision):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+
+### [Pay to repeat cases already settled](when_metrics_are_run/README.md) ([`repeat-settled-cases`](when_metrics_are_run/SPECS.md#repeat-settled-cases))
+
+**Purpose:** Let the person or AI who is about to override see whether something else should be done instead.
+
+**Approach (inherited from when-metrics-are-run):** Order known improvements before measurement. Run a metric only while what may be learned outweighs its cost. Check after each round of cases and stop once the two best are clearly different.
+
+**Application question:** These cases are settled on this version. What makes you doubt the results kept, and would a few of them show it?
+
+**Out of scope (inherited from when-metrics-are-run):** What a metric measures, and how.
+
+**Inherited:** approach, effects, inputs, knowledge, limitations, measures of success, metrics, milestones, out of scope, outputs, tags, usage notes, the current best implementation (on-a-decision) from when-metrics-are-run
+
+- **Used by:** [Optimize intent](../README.md)
+- **Entry call:** `esoi run --stale --plan`
+- **Selected implementation (inherited from when-metrics-are-run):** **[When a Decision Depends on It](when_metrics_are_run/SPECS.md#when-metrics-are-runon-a-decision):** A metric is run when a choice depends on its result: a new alternative, a change of selection, a suspected decline, or a release. Between such moments a change to an implementation only informs: the results that no longer describe it are listed, and none is renewed for its own sake. A run that may spend money begins with a small sample inside a limit set beforehand, with the approval the project's policy names, and a run whose outcome is already known is declined with the reason.
+- **Latest result:** not measured yet
+- **Metric (inherited from when-metrics-are-run):** **[Measure implementations on real cases](when_metrics_are_run/SPECS.md#metric-for-run-metrics-when-they-can-change-a-decision):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 
 ### [Confirm against the parent metric](leaderboard/parent_confirmation/README.md) ([`parent-confirmation`](leaderboard/parent_confirmation/SPECS.md#parent-confirmation))
 
@@ -702,6 +797,11 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - **[Plan toward a milestone in periods](plan_in_periods/README.md)** (solution with implementations): Show what to reach in each period, from now until a milestone is due.
 - **[Promote the best implementation](promote_the_winner/README.md)** (solution with implementations): Make the best implementation of each solution its selection, for all who depend on it.
 - **[Run metrics when they can change a decision](when_metrics_are_run/README.md)** (solution with implementations and parts below it): Spare the people who run metrics from paying for measurements that cannot change a decision, and from skipping the ones a decision needs.
+- **[Run a tier before the one below has passed](when_metrics_are_run/README.md)** (solution with implementations and parts below it): Let the person or AI who is about to override see whether something else should be done instead.
+- **[Run an arm that cannot do better than one already kept](when_metrics_are_run/README.md)** (solution with implementations and parts below it): Let the person or AI who is about to override see whether something else should be done instead.
+- **[Run although a public result exists](when_metrics_are_run/README.md)** (solution with implementations and parts below it): Let the person or AI who is about to override see whether something else should be done instead.
+- **[Run the whole set while failed cases are unsolved](when_metrics_are_run/README.md)** (solution with implementations and parts below it): Let the person or AI who is about to override see whether something else should be done instead.
+- **[Pay to repeat cases already settled](when_metrics_are_run/README.md)** (solution with implementations and parts below it): Let the person or AI who is about to override see whether something else should be done instead.
 
 ## Specification files
 

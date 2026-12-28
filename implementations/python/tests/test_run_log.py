@@ -99,12 +99,12 @@ def test_a_recorded_run_counts_the_first_answer_of_each_case_and_says_when_nothi
     monkeypatch.setenv("ESOI_TEST_B", "1")
     _, rows, _ = run(cfg, score, "rl_first", "--failed")      # trying again is a way to see progress
     assert [r["ok"] for r in rows] == [True]
-    whole, _, lines = run(cfg, score, "rl_first", "--record", "--keep-going", "every one", "--force", "C2 varies")
+    whole, _, lines = run(cfg, score, "rl_first", "--record", "--keep-going", "every one", "--force", "run-past-unsolved-failures: C2 varies")
     assert whole["passed"] == 2 and whole["model_calls"] == 3 and any("a later try on this version passed: C2" in line for line in lines)
     held = cfg.results_path.read_text()
     _, _, lines = run(cfg, score, "rl_first", "--record")
     assert cfg.results_path.read_text() == held and "Nothing new to record" in lines[-1] and "`--fresh --force" in lines[-1] and "about 3 model calls" in lines[-1]
-    fresh, _, lines = run(cfg, score, "rl_first", "--fresh", "--record", "--force", "how much it varies")
+    fresh, _, lines = run(cfg, score, "rl_first", "--fresh", "--record", "--force", "repeat-settled-cases: how much it varies", "--force", "run-past-unsolved-failures: how much it varies")
     assert fresh["passed"] == 3 and any("--fresh runs 3 cases again: about 3 model calls" in line for line in lines)
     assert "Nothing new" in run(cfg, score, "rl_first", "--record")[2][-1]
 
@@ -116,8 +116,8 @@ def test_an_interrupted_fresh_run_is_taken_up_where_it_stopped_and_not_mixed_wit
     assert run(cfg, score, "rl_round", "--record")[0]["passed"] == 3
     monkeypatch.setenv("ESOI_TEST_B", "0")
     with pytest.raises(paid_gating.BudgetExceeded):
-        run(cfg, score, "rl_round", "--fresh", "--record", "--keep-going", "all", "--force", "noise", "--max-calls", "2")
-    second, _, lines = run(cfg, score, "rl_round", "--record", "--keep-going", "the rest", "--force", "noise")
+        run(cfg, score, "rl_round", "--fresh", "--record", "--keep-going", "all", "--force", "repeat-settled-cases: noise", "--force", "run-past-unsolved-failures: noise", "--max-calls", "2")
+    second, _, lines = run(cfg, score, "rl_round", "--record", "--keep-going", "the rest", "--force", "repeat-settled-cases: noise", "--force", "run-past-unsolved-failures: noise")
     assert second["passed"] == 2 and sum("reused" in line for line in lines) == 2
 
 
@@ -131,7 +131,7 @@ def test_a_later_stage_reuses_cases_run_for_the_same_code_and_reruns_them_after_
     second, rows, lines = run(cfg, score, "rl_reuse", "--record")
     assert len(rows) == 3 and second["model_calls"] == 3   # the spend of the reused case is counted once, in its own row
     assert sum("reused" in line for line in lines) == 1 and "reused 1 case" in second["details"]
-    again, _, lines = run(cfg, score, "rl_reuse", "--fresh", "--force", "checking --fresh")
+    again, _, lines = run(cfg, score, "rl_reuse", "--fresh", "--force", "repeat-settled-cases: checking --fresh")
     assert not any("reused" in line for line in lines)
     version[0] = "def5678"
     _, _, lines = run(cfg, score, "rl_reuse")
@@ -220,7 +220,7 @@ def test_a_recorded_run_stops_at_the_first_failure_when_its_stage_says_so_and_re
     from esoi.optimization.leaderboard import results_log
     assert results_log.all_results(cfg.results_path).get("rl_tier_stop") is None             # never a result
     assert results_log.all_results(cfg.results_path, stopped=True)["rl_tier_stop"]["live"]
-    _, rows, _ = run(cfg, score, "rl_tier_stop", "--record", "--keep-going", "--force", "checking keep-going")   # --keep-going still runs every case
+    _, rows, _ = run(cfg, score, "rl_tier_stop", "--record", "--keep-going", "--force", "run-past-unsolved-failures: checking keep-going")   # --keep-going still runs every case
     assert len(rows) == 3
 
 
@@ -305,7 +305,7 @@ def test_a_result_in_which_failures_were_tried_again_has_no_verdict_until_the_fi
     counted = lambda: stage_standings.counted_results(cfg)["rl_older"]["live"][-1]      # noqa: E731
     cfg.results_path.write_text("\n".join([head, first, later, ""]))
     assert "tried again until they passed" in counted()["not_known"]
-    again, _, _ = run(cfg, score, "rl_older", "--record", "--force", "the answers are there")
+    again, _, _ = run(cfg, score, "rl_older", "--record", "--force", "run-past-unsolved-failures: the answers are there")
     assert again["passed"] == 2 and sum(e["case_id"] == "C2" and e["status"] != "reused" for e in entries(cfg, "case")) == 1
     assert counted()["passed"] == "2" and not counted().get("runs") and not counted().get("not_known")
     assert not stage_standings.tried_again(dict(details="failed and then passed on this version: C2"))      # a whole run of its own

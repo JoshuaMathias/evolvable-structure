@@ -15,6 +15,7 @@ from esoi.optimization.measurement_harness.case_loading import sample_label
 from esoi.optimization.measurement_harness.run_arguments import Target, narrow_cases
 from esoi.optimization.measurement_harness.run_errors import NothingDue, RunError
 from esoi.optimization.measurement_harness.seen_inputs import Inputs
+from esoi.optimization.when_metrics_are_run import force_questions
 from esoi.optimization.when_metrics_are_run.interface import paid_reason, run_log, tier_plan
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import VersionCheck, code_provenance, scorer_at, scorer_now
 from esoi.runtime.implementation_selection import variants
@@ -164,18 +165,22 @@ def whole_run_notes(args: argparse.Namespace, plan: tier_plan.TierPlan, spends: 
     asked = args.keep_going is not None
     if not spends or len(plan.cases) < 2 or args.failed:
         return []
-    reason = " ".join(str(args.keep_going or args.force or "").split())
+    try:
+        forced = force_questions.answers(args.force)
+    except ValueError as exc:
+        raise RunError(str(exc)) from exc
+    reason = " ".join(str(args.keep_going or "").split())
     if asked and not reason:
         raise RunError("--keep-going needs a reason here, because the run may spend money and going past a failure delays its fix: "
                        "--keep-going \"why all the failures are needed at once\". Without it, the run stops at the first failure")
-    if args.fresh and not (args.only or args.cassette or args.cassette_only or reason):   # a cassette replays what it holds at no cost
-        raise RunError("--fresh repeats cases already settled on this version, and the run may spend money: add --force \"reason\", or leave --fresh out")
+    if args.fresh and not (args.only or args.cassette or args.cassette_only or reason or "repeat-settled-cases" in forced):   # a cassette replays what it holds at no cost
+        raise RunError(f"--fresh repeats cases already settled on this version, and the run may spend money: leave --fresh out. {force_questions.ask('repeat-settled-cases')}")
     refused = ""
     if asked:
         refused = tier_plan.survey_refused(plan)
     elif args.record and not args.only and (known := plan.unsolved()) and (args.fresh or any(not any(plan.is_current(o.version) for o in found) for found in plan.history.values())):
         refused = f"{amount(len(known), 'case')} failed and are not solved yet ({tier_plan.named(known)})"
-    if refused and not (args.force or "").strip():
+    if refused and "run-past-unsolved-failures" not in forced:
         raise RunError(f"The whole set is not run: {refused}. Run the same command without --record, --keep-going or --fresh: it takes the cases in order. "
-                       "--force \"reason\" runs the whole set anyway")
+                       f"{force_questions.ask('run-past-unsolved-failures')}")
     return [f"survey past failures: {reason}"] if asked else []

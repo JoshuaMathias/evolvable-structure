@@ -35,8 +35,8 @@ def build_parser(component: str) -> argparse.ArgumentParser:
                     help="With a cassette, error on a call it does not hold: proves a variant that should be free is free")
     ap.add_argument("--out", default=None, help="Results json path (default: a temporary folder)")
     ap.add_argument("--record", action="store_true", help="Write the result, each case with its first answer on this version; only cases that have none are run")
-    ap.add_argument("--force", default=None, metavar="REASON",
-                    help="Run although a guard refuses (a perfect arm already caps this one, or a public result exists); the reason is recorded in details")
+    ap.add_argument("--force", default=None, action="append", metavar="GUARD: ANSWER",
+                    help="Run although a guard refuses, by answering that guard's question (the refusal asks it); once for each guard; the answer is recorded in details")
     ap.add_argument("--differs", default=None, metavar="WHAT",
                     help='Run although a public result exists, saying what differs: "harness: ...", "prompt: ...", "settings", "corpus" or "metric"')
     return ap

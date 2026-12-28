@@ -333,7 +333,7 @@ def nothing_new(run: Run, summary: Dict[str, Any], reused: Dict[str, Any]) -> st
         return ""
     if any(abs(float(row.get(key) or 0) - float(summary.get(key) or 0)) > 1e-6 for key in ("cases", "passed", "balanced")) or bool(row.get("balanced")) != ("balanced" in summary):
         return ""
-    again = f'--fresh --force "REASON"`: {what_it_costs(Target(config, component, run.impl, ""), len(run.cases))}' if run.choice.spends else "--fresh`"
+    again = f'--fresh --force "repeat-settled-cases: ANSWER"`: {what_it_costs(Target(config, component, run.impl, ""), len(run.cases))}' if run.choice.spends else "--fresh`"
     return f"Nothing new to record: each case has its answer on this version, and the result is there already ({row['passed']}/{row['cases']}, {row['date']}). Another independent run: the same command with `{again}"
 
 

@@ -163,6 +163,6 @@ Run it only to learn what differs from the public number, and say what:
 esoi run rank_documents --impl fast-retriever --record --differs "harness: our tool set and a longer context"
 ```
 
-`--differs` must start with `harness`, `prompt`, `settings`, `corpus` or `metric`. `--force "reason"` overrides any refusal. Either
+`--differs` must start with `harness`, `prompt`, `settings`, `corpus` or `metric`. `--force "GUARD: answer"` overrides any refusal. Either
 is recorded in the row's `details`. `esoi run --stale` re-records an arm already run and does not ask again. A component with no
 declared benchmark is never refused.

@@ -194,6 +194,156 @@
 
 > Not filled in (add a line such as `**Specializes:** text` to fill one): Specializes, Parent problem ids, Parent ideal ids.
 
+### skip-a-tier
+
+<!-- esoi-base: name=38c214aa purpose=6a99673f description=0a0009d2 parameters=8284dfbb application_question=c3510774 specializes=a8083038 -->
+
+> Chosen now: [When a Decision Depends on It](#when-metrics-are-runon-a-decision) (inherited from when-metrics-are-run until this solution selects its own).
+
+> Inherited, and not written here: approach, effects, inputs, knowledge, limitations, measures of success, metrics, milestones, out of scope, outputs, tags, usage notes, the current best implementation (on-a-decision) from when-metrics-are-run.
+
+**Name:** Run a tier before the one below has passed
+
+**Approach:**
+
+**Purpose:** Let the person or AI who is about to override see whether something else should be done instead.
+
+**Description:** A guard declines the run; whoever wants it anyway answers this solution's question, and the answer is kept with the result.
+
+**Measures of success:**
+
+**Milestones:**
+
+**Parameters:** answer (why this run is made although the guard declines it)
+
+**Application question:** What will this tier show that passing the tier below would not, and why can it not wait until that one has passed?
+
+**Specializes:** when-metrics-are-run
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
+
+> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Limitations, Knowledge, Tags, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+
+### run-past-the-ceiling
+
+<!-- esoi-base: name=79c641f7 purpose=6a99673f description=0a0009d2 parameters=8284dfbb application_question=00dc9d4b specializes=a8083038 -->
+
+> Chosen now: [When a Decision Depends on It](#when-metrics-are-runon-a-decision) (inherited from when-metrics-are-run until this solution selects its own).
+
+> Inherited, and not written here: approach, effects, inputs, knowledge, limitations, measures of success, metrics, milestones, out of scope, outputs, tags, usage notes, the current best implementation (on-a-decision) from when-metrics-are-run.
+
+**Name:** Run an arm that cannot do better than one already kept
+
+**Approach:**
+
+**Purpose:** Let the person or AI who is about to override see whether something else should be done instead.
+
+**Description:** A guard declines the run; whoever wants it anyway answers this solution's question, and the answer is kept with the result.
+
+**Measures of success:**
+
+**Milestones:**
+
+**Parameters:** answer (why this run is made although the guard declines it)
+
+**Application question:** A result already kept cannot be beaten here. What decision could this run still change?
+
+**Specializes:** when-metrics-are-run
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
+
+> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Limitations, Knowledge, Tags, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+
+### run-despite-a-public-result
+
+<!-- esoi-base: name=11f1b3d0 purpose=6a99673f description=0a0009d2 parameters=8284dfbb application_question=267d7e7a specializes=a8083038 -->
+
+> Chosen now: [When a Decision Depends on It](#when-metrics-are-runon-a-decision) (inherited from when-metrics-are-run until this solution selects its own).
+
+> Inherited, and not written here: approach, effects, inputs, knowledge, limitations, measures of success, metrics, milestones, out of scope, outputs, tags, usage notes, the current best implementation (on-a-decision) from when-metrics-are-run.
+
+**Name:** Run although a public result exists
+
+**Approach:**
+
+**Purpose:** Let the person or AI who is about to override see whether something else should be done instead.
+
+**Description:** A guard declines the run; whoever wants it anyway answers this solution's question, and the answer is kept with the result.
+
+**Measures of success:**
+
+**Milestones:**
+
+**Parameters:** answer (why this run is made although the guard declines it)
+
+**Application question:** Others have already measured this. What differs here that makes their result not answer it?
+
+**Specializes:** when-metrics-are-run
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
+
+> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Limitations, Knowledge, Tags, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+
+### run-past-unsolved-failures
+
+<!-- esoi-base: name=48f8d634 purpose=6a99673f description=0a0009d2 parameters=8284dfbb application_question=19edddb2 specializes=a8083038 -->
+
+> Chosen now: [When a Decision Depends on It](#when-metrics-are-runon-a-decision) (inherited from when-metrics-are-run until this solution selects its own).
+
+> Inherited, and not written here: approach, effects, inputs, knowledge, limitations, measures of success, metrics, milestones, out of scope, outputs, tags, usage notes, the current best implementation (on-a-decision) from when-metrics-are-run.
+
+**Name:** Run the whole set while failed cases are unsolved
+
+**Approach:**
+
+**Purpose:** Let the person or AI who is about to override see whether something else should be done instead.
+
+**Description:** A guard declines the run; whoever wants it anyway answers this solution's question, and the answer is kept with the result.
+
+**Measures of success:**
+
+**Milestones:**
+
+**Parameters:** answer (why this run is made although the guard declines it)
+
+**Application question:** Has each failed case been run alone since its last fix? What would the whole set tell you that those runs would not?
+
+**Specializes:** when-metrics-are-run
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
+
+> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Limitations, Knowledge, Tags, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+
+### repeat-settled-cases
+
+<!-- esoi-base: name=09831226 purpose=6a99673f description=0a0009d2 parameters=8284dfbb application_question=7e8878cc specializes=a8083038 -->
+
+> Chosen now: [When a Decision Depends on It](#when-metrics-are-runon-a-decision) (inherited from when-metrics-are-run until this solution selects its own).
+
+> Inherited, and not written here: approach, effects, inputs, knowledge, limitations, measures of success, metrics, milestones, out of scope, outputs, tags, usage notes, the current best implementation (on-a-decision) from when-metrics-are-run.
+
+**Name:** Pay to repeat cases already settled
+
+**Approach:**
+
+**Purpose:** Let the person or AI who is about to override see whether something else should be done instead.
+
+**Description:** A guard declines the run; whoever wants it anyway answers this solution's question, and the answer is kept with the result.
+
+**Measures of success:**
+
+**Milestones:**
+
+**Parameters:** answer (why this run is made although the guard declines it)
+
+**Application question:** These cases are settled on this version. What makes you doubt the results kept, and would a few of them show it?
+
+**Specializes:** when-metrics-are-run
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
+
+> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Limitations, Knowledge, Tags, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+
 ## Implementations
 
 ### when-metrics-are-run:on-a-decision

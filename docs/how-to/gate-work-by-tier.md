@@ -56,7 +56,7 @@ Any specification (an intent, problem, ideal, solution, implementation or metric
 `esoi run` applies the same gate itself, on the metric that runs the component: cases of a tier are not run while an earlier
 stage has not passed for that implementation, whether the plain command chose them or `--only`, `--sample` or `--failed` named
 them. A case belongs to the first stage whose `only:` pattern or `sample:N` set holds it. The refusal names the tier, the stage
-that stops it and the command that runs that stage; `--force "reason"` runs anyway and records the reason in the row's details.
+that stops it and the command that runs that stage; `--force "GUARD: answer"` runs anyway and records the reason in the row's details.
 A stage passes on recorded results, so record a settled tier (`--record`) before running the next. A `real=no` stage on the full
 set stays runnable by an implementation that calls no model. Ablation and validity arms are not gated.
 

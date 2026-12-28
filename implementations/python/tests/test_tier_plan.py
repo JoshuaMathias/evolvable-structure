@@ -72,7 +72,7 @@ def test_a_run_that_may_spend_goes_past_a_failure_only_with_a_reason_and_nothing
     for flags in (("--keep-going", "which failures share a cause"), ("--record",), ("--only", "C*", "--keep-going", "a reason")):
         with pytest.raises(run_errors.RunError, match="C2"):
             run(cfg, score, "tp_survey", *flags)
-    summary, rows, _ = run(cfg, score, "tp_survey", "--keep-going", "comparing two designs", "--force", "C2 waits for a decision")
+    summary, rows, _ = run(cfg, score, "tp_survey", "--keep-going", "comparing two designs", "--force", "run-past-unsolved-failures: C2 waits for a decision")
     assert len(rows) == 3 and "survey past failures: comparing two designs" in summary["details"]
 
 

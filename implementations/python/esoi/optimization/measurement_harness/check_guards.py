@@ -7,7 +7,8 @@ from typing import Callable, List
 from esoi.optimization.leaderboard import results_log
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import stale_reason
 from esoi.optimization.measurement_harness.run_errors import RunError
-from esoi.optimization.when_metrics_are_run.interface import paid_reason, ceiling_reason, check_differs, force_reason, public_reason
+from esoi.optimization.when_metrics_are_run import force_questions
+from esoi.optimization.when_metrics_are_run.interface import paid_reason, ceiling_reason, check_differs, public_reason
 from esoi.runtime.implementation_selection import variants
 from esoi.structure.intent_registry.config import Config
 
@@ -22,7 +23,7 @@ def capped_reason(config: Config, component: str, impl: str, sample: str) -> str
 def written_reasons(args: argparse.Namespace) -> tuple:
     """``(forced, differs)``; one that is not written as it has to be is a ``RunError``."""
     try:
-        return force_reason(args.force), check_differs(args.differs) if args.differs is not None else ""
+        return force_questions.answers(args.force), check_differs(args.differs) if args.differs is not None else ""
     except ValueError as exc:
         raise RunError(str(exc)) from exc
 
@@ -46,10 +47,12 @@ def check_guards(config: Config, component: str, impl: str, sample: str, args: a
     notes: List[str] = []
     for line in lines:
         say(f"Public result: {line}")
-    settle(capped, forced, f"`{impl}` is not run: {capped}", f"forced past ceiling: {forced}", notes)
-    if public and not (differs or forced):
-        raise RunError(f"`{impl}` is not run: {public}")
-    notes += [f"differs from public: {differs}" if differs else f"forced past public result: {forced}"] if public else []
+    over = forced.get("run-past-the-ceiling", "")
+    settle(capped, over, f"`{impl}` is not run: {capped}. {force_questions.ask('run-past-the-ceiling')}", f"forced past ceiling: {over}", notes)
+    despite = forced.get("run-despite-a-public-result", "")
+    if public and not (differs or despite):
+        raise RunError(f"`{impl}` is not run: {public}. {force_questions.ask('run-despite-a-public-result')}")
+    notes += [f"differs from public: {differs}" if differs else f"forced past public result: {despite}"] if public else []
     return notes
 
 

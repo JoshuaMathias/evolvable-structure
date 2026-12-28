@@ -83,7 +83,7 @@ def test_force_needs_a_reason_and_records_it(tmp_path, monkeypatch):
     cfg, score = make(tmp_path, monkeypatch, "to_force")
     with pytest.raises(run_errors.RunError, match="--force needs a reason"):
         run(cfg, score, "to_force", "--only", "BRD-*", "--force", "  ")
-    summary, ids, lines = run(cfg, score, "to_force", "--only", "BRD-*", "--force", "looking at one failure")
+    summary, ids, lines = run(cfg, score, "to_force", "--only", "BRD-*", "--force", "skip-a-tier: looking at one failure")
     assert ids == ["BRD-1", "BRD-2"] and "forced past tier order: looking at one failure" in summary["details"]
     assert any(line.startswith("Forced past tier order") for line in lines)
 

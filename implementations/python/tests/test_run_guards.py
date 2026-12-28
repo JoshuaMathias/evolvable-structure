@@ -75,7 +75,7 @@ def test_pass_or_fail_metric_refuses_even_an_arm_with_no_record_but_lets_a_known
 def test_force_runs_it_and_records_the_reason(tmp_path):
     cfg = project(tmp_path, "c3")
     record(cfg, "c3", "cheap", 0.01)
-    code, _ = run(cfg, "c3", "big", "--record", "--force", "checking a new model version")
+    code, _ = run(cfg, "c3", "big", "--record", "--force", "run-past-the-ceiling: checking a new model version")
     assert code == 0 and "forced past ceiling: checking a new model version" in last_details(cfg)
     assert run(cfg, "c3", "big", "--force", "  ")[0] == 2   # an override needs a reason
 
@@ -161,7 +161,7 @@ def test_differs_and_force_run_it_and_are_recorded(tmp_path):
     with_evidence(cfg, "p2", aliases={"big-model": "big"})
     assert run(cfg, "p2", "big", "--record", "--differs", "harness: our retrieval tool set")[0] == 0
     assert "differs from public: harness: our retrieval tool set" in last_details(cfg)
-    assert run(cfg, "p2", "big", "--record", "--force", "re-checking the source")[0] == 0
+    assert run(cfg, "p2", "big", "--record", "--force", "run-despite-a-public-result: re-checking the source")[0] == 0
     assert "forced past public result: re-checking the source" in last_details(cfg)
     assert run(cfg, "p2", "big", "--differs", "because I want to")[0] == 2   # must name what differs
 

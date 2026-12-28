@@ -106,12 +106,12 @@ Two cases are known in advance to teach nothing, so the tools refuse them (`esoi
   time (`[balance.<component>]`) refuses it only when its recorded cost and seconds per case are both known and neither is lower,
   because a cheaper or faster arm can still win the balanced score; an unknown cost or time is never read as a loss. An arm that
   cannot spend money is never refused, since running it is free. `esoi run --stale` skips such an arm and says so (an arm named
-  with `--include` is a person's decision and runs). `--force "reason"` runs it anyway.
+  with `--include` is a person's decision and runs). `--force "GUARD: answer"` runs it anyway.
 - **The result is already public.** A number that an independent source published for the same candidate on the same benchmark
   need not be measured again to be known. A component declares its public benchmark, and when the project's evidence has an
   independent row for the arm on it, the run is refused and the public value is printed. A run is worth its cost only where
   something differs from what is known: the implementation or method, or the metric. So the run states what differs
-  (`--differs "harness: ..."`, or `prompt`, `settings`, `corpus`, `metric`), or `--force "reason"`.
+  (`--differs "harness: ..."`, or `prompt`, `settings`, `corpus`, `metric`), or `--force "GUARD: answer"`.
 
 Every override is recorded in the row's `details`, so a later reader sees why a run that looked redundant was made.
 
@@ -165,7 +165,7 @@ It does not pay at the beginning, when the first failure usually shows a cause m
 how much a number moves by chance: the passes in a row above answer that for the cases where it matters.
 
 `--keep-going "reason"` runs it. Where a run may spend money the reason is required and kept with the run, and the run is refused while a case is
-unsolved or fewer than three pass (half the set, when it is smaller than six); `--force "reason"` overrides that. A recorded run that may spend stops at
+unsolved or fewer than three pass (half the set, when it is smaller than six); `--force "GUARD: answer"` overrides that. A recorded run that may spend stops at
 its first failure too, unless a reason is given or the metric itself asks for every case (`stop=never`, or the final tier). A run that cannot spend
 is not held to this: a free whole run costs only its time, so a baseline that fails by design is recorded as before.
 
@@ -173,7 +173,7 @@ A comparison between implementations rests on numbers obtained the same way for 
 cases, so its number says that the tier is passed, not how the implementation does on cases it has not seen; held-out cases and later tiers say that.
 
 A later stage takes over the first answers an earlier stage got on the same version (the run says so, and `details` records how
-many). `--fresh --record` makes another independent run of every case, and says first what that is likely to cost; where it may spend it needs `--force "reason"`.
+many). `--fresh --record` makes another independent run of every case, and says first what that is likely to cost; where it may spend it needs `--force "GUARD: answer"`.
 
 Improving comes before measuring, both for agility and to avoid the waste of reruns: improvements that are known and not blocked are
 finished before a metric is run.
@@ -293,3 +293,7 @@ change). The first two are counted by hand or from the results log; the third is
 The Python implementation reports a stale result and the file behind it (`esoi check` as one information line with a count, each row listed by `esoi check --findings` or `--strict`, `esoi run --stale --plan`,
 `esoi stale --explain <component>`), re-runs and re-records what is worth running (`esoi run --stale`), runs a staged sample with a budget (`esoi run <component> --impl <name> --sample 3 --max-calls N`), and
 records the time the check itself takes. See [apply-with-tools.md](../how-to/apply-with-tools.md).
+
+## Forcing a run past a guard
+
+Each guard that `--force` passes is a solution with its own application question, and the refusal asks it. Answer with `--force "GUARD: your answer"`, once for each guard; a bare reason is refused. The answer is recorded with the result. When answering shows there is something else to do, do that instead. The guards are `skip-a-tier`, `run-past-the-ceiling`, `run-despite-a-public-result`, `run-past-unsolved-failures` and `repeat-settled-cases`.

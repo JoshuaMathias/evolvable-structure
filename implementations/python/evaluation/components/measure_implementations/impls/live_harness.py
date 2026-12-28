@@ -37,7 +37,7 @@ def record(args):
 
 def run(args):
     with harness_fixture.mini_component() as (config, name):
-        keep_going = [] if args.get("stop_at_first_failure") else ["--keep-going", "every case is wanted", "--force", "nothing is being fixed"]   # an unrecorded run otherwise stops at the first failure
+        keep_going = [] if args.get("stop_at_first_failure") else ["--keep-going", "every case is wanted", "--force", "run-past-unsolved-failures: nothing is being fixed"]   # an unrecorded run otherwise stops at the first failure
         argv = ["--impl", args["impl"]] + keep_going + list(args.get("argv", []))
         score = importlib.import_module(f"{name}.score")
         try:
