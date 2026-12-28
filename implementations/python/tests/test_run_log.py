@@ -324,3 +324,10 @@ def test_an_earlier_result_is_not_read_with_the_answers_that_another_scorer_judg
     assert outcomes() == '{"C1": "1", "C2": "0", "C3": "1"}'
     (cfg.root / cfg.runs_log).write_text("")
     assert outcomes() == "{}"
+
+
+def test_a_failure_the_scorer_says_does_not_halt_stays_a_failure_and_the_run_goes_on(tmp_path, monkeypatch):
+    monkeypatch.delenv("ESOI_TEST_B", raising=False)
+    cfg, score = make(tmp_path, "rl_no_halt")
+    _, rows, _ = run(cfg, lambda fn, case: {**score(fn, case), "halts": False}, "rl_no_halt")
+    assert [r["id"] for r in rows] == ["C1", "C2", "C3"] and not rows[1]["ok"]

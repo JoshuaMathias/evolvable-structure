@@ -106,6 +106,7 @@ class TierPlan:
         self.history: History = {cid: list(history.get(cid, [])) for cid in self.cases}
         self.version, self.is_current, self.say, self.recheck = version, is_current, say, recheck
         self.clock = max((o.at for found in self.history.values() for o in found), default=0)
+        self.passed_over: set = set()      # failed in this run without ending it: still unsolved, and not handed out again before a fix
 
     def all_due(self) -> List[Due]:
         """Every case that is not settled, in the order to run them (the recheck of earlier passes included, whether or not it may run now)."""
@@ -121,7 +122,7 @@ class TierPlan:
 
     def next_due(self) -> List[Due]:
         """What may run now: ``all_due`` without the recheck when it is held back."""
-        return [d for d in self.all_due() if self.recheck or d.group != EARLIER]
+        return [d for d in self.all_due() if (self.recheck or d.group != EARLIER) and d.case_id not in self.passed_over]
 
     def ordered(self) -> List[Dict[str, Any]]:
         """Every case once, the due ones first and in order, for a run that covers the whole tier."""
@@ -131,6 +132,8 @@ class TierPlan:
     def heard(self, row: Dict[str, Any]) -> None:
         self.clock += 1
         self.history[str(row["id"])].append(Outcome(bool(row.get("ok")), self.version, self.clock))
+        if not row.get("ok") and not row.get("halts", True):
+            self.passed_over.add(str(row["id"]))
 
     def __iter__(self) -> Iterator[Dict[str, Any]]:
         while found := self.next_due():
