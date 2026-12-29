@@ -100,7 +100,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 - **Used by:** [Provide measuring solutions](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
-- **Metric (inherited from measure-by-perspective):** **[Measure metric discrimination](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.
+- **Metric (inherited from measure-by-perspective):** **[Measure the share of tries that turned out right](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
 ### [Measure metric discrimination](SPECS.md#measure-case-discrimination) ([`measure-case-discrimination`](SPECS.md#measure-case-discrimination))
 
@@ -115,7 +115,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 - **Used by:** [Provide measuring solutions](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
-- **Metric (inherited from measure-by-perspective):** **[Measure metric discrimination](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.
+- **Metric (inherited from measure-by-perspective):** **[Measure the share of tries that turned out right](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
 ### [Reproduce results from kept records](SPECS.md#measure-provenance-completeness) ([`measure-provenance-completeness`](SPECS.md#measure-provenance-completeness))
 
@@ -130,7 +130,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 - **Used by:** [Provide measuring solutions](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
-- **Metric (inherited from measure-by-perspective):** **[Measure metric discrimination](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.
+- **Metric (inherited from measure-by-perspective):** **[Measure the share of tries that turned out right](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
 ### [Measure application effort](SPECS.md#measure-adoption-effort) ([`measure-adoption-effort`](SPECS.md#measure-adoption-effort))
 
@@ -145,7 +145,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 - **Used by:** [Provide measuring solutions](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
-- **Metric (inherited from measure-by-perspective):** **[Measure metric discrimination](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.
+- **Metric (inherited from measure-by-perspective):** **[Measure the share of tries that turned out right](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
 ### [Measure intent fidelity](SPECS.md#measure-intent-fidelity) ([`measure-intent-fidelity`](SPECS.md#measure-intent-fidelity))
 
@@ -160,7 +160,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 - **Used by:** [Provide measuring solutions](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
-- **Metric (inherited from measure-by-perspective):** **[Measure metric discrimination](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.
+- **Metric (inherited from measure-by-perspective):** **[Measure the share of tries that turned out right](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
 ### [Measure evolvability](SPECS.md#measure-evolvability) ([`measure-evolvability`](SPECS.md#measure-evolvability))
 
@@ -175,7 +175,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 - **Used by:** [Provide measuring solutions](../README.md), [Provide evolvable approaches](../../../structure/provide_evolvable_approaches/README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
-- **Metric (inherited from measure-by-perspective):** **[Measure metric discrimination](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.
+- **Metric (inherited from measure-by-perspective):** **[Measure the share of tries that turned out right](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
 ### [Measure intent owner value efficiency](SPECS.md#measure-intent-owner-value-efficiency) ([`measure-intent-owner-value-efficiency`](SPECS.md#measure-intent-owner-value-efficiency))
 
@@ -190,7 +190,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 - **Used by:** [Provide measuring solutions](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
-- **Metric (inherited from measure-by-perspective):** **[Measure metric discrimination](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.
+- **Metric (inherited from measure-by-perspective):** **[Measure the share of tries that turned out right](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
 ### [Measure contribution reach](SPECS.md#measure-contribution-reach) ([`measure-contribution-reach`](SPECS.md#measure-contribution-reach))
 
@@ -205,7 +205,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 - **Used by:** [Provide measuring solutions](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
-- **Metric (inherited from measure-by-perspective):** **[Measure metric discrimination](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.
+- **Metric (inherited from measure-by-perspective):** **[Measure the share of tries that turned out right](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
 ### [Measure structure return for cost](SPECS.md#measure-structure-cost-against-catches) ([`measure-structure-cost-against-catches`](SPECS.md#measure-structure-cost-against-catches))
 
@@ -220,7 +220,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 - **Used by:** [Provide measuring solutions](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
-- **Metric (inherited from measure-by-perspective):** **[Measure metric discrimination](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.
+- **Metric (inherited from measure-by-perspective):** **[Measure the share of tries that turned out right](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
 ### [Measure steps followed](SPECS.md#measure-steps-followed) ([`measure-steps-followed`](SPECS.md#measure-steps-followed))
 
@@ -235,7 +235,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 - **Used by:** [Provide measuring solutions](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
-- **Metric (inherited from measure-by-perspective):** **[Measure metric discrimination](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.
+- **Metric (inherited from measure-by-perspective):** **[Measure the share of tries that turned out right](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
 ### [Measure solution applicability](SPECS.md#measure-solution-applicability) ([`measure-solution-applicability`](SPECS.md#measure-solution-applicability))
 
@@ -257,7 +257,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 - **Used by:** [Provide measuring solutions](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
-- **Metric (inherited from measure-by-perspective):** **[Measure metric discrimination](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.
+- **Metric (inherited from measure-by-perspective):** **[Measure the share of tries that turned out right](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
 ### [Measure a count against a target](SPECS.md#measure-count-against-target) ([`measure-count-against-target`](SPECS.md#measure-count-against-target))
 
@@ -274,7 +274,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 - **Used by:** [Provide measuring solutions](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
-- **Metric (inherited from measure-by-perspective):** **[Measure metric discrimination](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.
+- **Metric (inherited from measure-by-perspective):** **[Measure the share of tries that turned out right](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
 ### [Measure the share of tries that turned out right](SPECS.md#measure-success-share) ([`measure-success-share`](SPECS.md#measure-success-share))
 
@@ -291,7 +291,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 - **Used by:** [Provide measuring solutions](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
-- **Metric (inherited from measure-by-perspective):** **[Measure metric discrimination](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.
+- **Metric (inherited from measure-by-perspective):** **[Measure the share of tries that turned out right](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
 ### [Measure days done in a row](SPECS.md#measure-daily-streak) ([`measure-daily-streak`](SPECS.md#measure-daily-streak))
 
@@ -308,7 +308,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 - **Used by:** [Provide measuring solutions](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
-- **Metric (inherited from measure-by-perspective):** **[Measure metric discrimination](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.
+- **Metric (inherited from measure-by-perspective):** **[Measure the share of tries that turned out right](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
 ### [Measure an outcome reached by a date](SPECS.md#measure-outcome-by-date) ([`measure-outcome-by-date`](SPECS.md#measure-outcome-by-date))
 
@@ -325,7 +325,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 - **Used by:** [Provide measuring solutions](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
-- **Metric (inherited from measure-by-perspective):** **[Measure metric discrimination](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.
+- **Metric (inherited from measure-by-perspective):** **[Measure the share of tries that turned out right](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
 ### [Rate a field against its definition](SPECS.md#measure-field-rating) ([`measure-field-rating`](SPECS.md#measure-field-rating))
 
@@ -342,7 +342,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 - **Used by:** [Provide measuring solutions](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
-- **Metric (inherited from measure-by-perspective):** **[Measure metric discrimination](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.
+- **Metric (inherited from measure-by-perspective):** **[Measure the share of tries that turned out right](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
 ### [Measure perspective coverage](SPECS.md#measure-perspective-coverage) ([`measure-perspective-coverage`](SPECS.md#measure-perspective-coverage))
 
@@ -363,7 +363,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 - **Used by:** [Provide measuring solutions](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
-- **Metric (inherited from measure-by-perspective):** **[Measure metric discrimination](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.
+- **Metric (inherited from measure-by-perspective):** **[Measure the share of tries that turned out right](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
 ### [Measure structure completeness](SPECS.md#measure-structure-completeness) ([`measure-structure-completeness`](SPECS.md#measure-structure-completeness))
 
@@ -380,7 +380,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 - **Used by:** [Provide measuring solutions](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
-- **Metric (inherited from measure-by-perspective):** **[Measure metric discrimination](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.
+- **Metric (inherited from measure-by-perspective):** **[Measure the share of tries that turned out right](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
 ### [Measure by an agent trial](SPECS.md#measure-by-agent-trial) ([`measure-by-agent-trial`](SPECS.md#measure-by-agent-trial))
 
@@ -395,7 +395,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 - **Used by:** [Provide measuring solutions](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
-- **Metric (inherited from measure-by-perspective):** **[Measure metric discrimination](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.
+- **Metric (inherited from measure-by-perspective):** **[Measure the share of tries that turned out right](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
 ### [Measure from a perspective](SPECS.md#measure-by-perspective) ([`measure-by-perspective`](SPECS.md#measure-by-perspective))
 
@@ -408,18 +408,18 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 - **Used by:** [Provide measuring solutions](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
-- **Metric:** **[Measure metric discrimination](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.
-  - **Formula:** [(measure-case-discrimination, 1)]
+- **Metric:** **[Measure the share of tries that turned out right](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+  - **Formula:** [(measure-success-share, 1)]
   - **Measured by:**
-    - **[Measure metric discrimination](SPECS.md#measure-case-discrimination):** Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.
-      - **Parameters:** Likely faults: whatever the measuring solution being measured is there to notice, each made worse in one of a pair. Rating metrics: that measuring solution. Holder: code.
+    - **[Measure the share of tries that turned out right](SPECS.md#measure-success-share):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+      - **Parameters:** Right outcome: the measuring solution scores the better of a pair higher, for what it is there to compare. Holder: code.
 
 #### Top implementations of Measure from a perspective
 
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
-**How it is scored:** **[Measure metric discrimination](SPECS.md#metric-for-measure-from-a-perspective)**. Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.
+**How it is scored:** **[Measure the share of tries that turned out right](SPECS.md#metric-for-measure-from-a-perspective)**. Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ### [Compare with alternatives](SPECS.md#compare-with-alternatives) ([`compare-with-alternatives`](SPECS.md#compare-with-alternatives))
@@ -441,7 +441,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - **Used by:** [Provide measuring solutions](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
-- **Metric (inherited from measure-by-perspective):** **[Measure metric discrimination](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.
+- **Metric (inherited from measure-by-perspective):** **[Measure the share of tries that turned out right](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
 ### [Ask skeptics to try it](SPECS.md#ask-skeptics-to-try-it) ([`ask-skeptics-to-try-it`](SPECS.md#ask-skeptics-to-try-it))
 
@@ -462,7 +462,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - **Used by:** [Provide measuring solutions](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
-- **Metric (inherited from measure-by-perspective):** **[Measure metric discrimination](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.
+- **Metric (inherited from measure-by-perspective):** **[Measure the share of tries that turned out right](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
 ### [Measure change quality](change_quality/README.md) ([`measure-change-quality`](change_quality/SPECS.md#measure-change-quality))
 

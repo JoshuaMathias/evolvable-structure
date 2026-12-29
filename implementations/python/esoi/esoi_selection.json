@@ -95,6 +95,7 @@
    "likelihood-calibration": "esoi",
    "local-application-index": "esoi",
    "measure-by-perspective": "esoi",
+   "measure-case-discrimination": "esoi",
    "measure-change-quality": "esoi",
    "measure-count-against-target": "esoi",
    "measure-daily-streak": "esoi",

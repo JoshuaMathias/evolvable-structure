@@ -1092,15 +1092,15 @@
 
 ### Metric for Measure from a perspective
 
-<!-- esoi-base: purpose=e4c6c37d limitations=fdfd98d2 cascading_conditionals=4999ea3a formula=3206ccef expiration=934dad1e solution_ids=585c7005 measuring_solution_ids=2a39cbde run_policy_ids=a8083038 cascading_conditionals_instruction=970f6216 cascading_conditionals_pass=ae6429b2 cascading_conditionals_when=7de91da9 parameters=5d6f359a -->
+<!-- esoi-base: purpose=e4c6c37d limitations=fdfd98d2 cascading_conditionals=4999ea3a formula=740fdc59 expiration=934dad1e solution_ids=585c7005 measuring_solution_ids=f9028ead run_policy_ids=a8083038 cascading_conditionals_instruction=970f6216 cascading_conditionals_pass=ae6429b2 cascading_conditionals_when=7de91da9 parameters=d9117d9c -->
 
 **Metric id:** metric-measure-by-perspective · **Measures:** [measure-by-perspective](#measure-by-perspective)
 
-**Formula:** [(measure-case-discrimination, 1)]
+**Formula:** [(measure-success-share, 1)]
 
 > **Measured by:**
 >
-> - **Measure metric discrimination** ([measure-case-discrimination](#measure-case-discrimination)): Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.
+> - **Measure the share of tries that turned out right** ([measure-success-share](#measure-success-share)): Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
 **Purpose:** The share of pairs in which a measuring solution scores the better one higher, over pairs whose better one is known and which differ in what the measuring solution is there to compare.
 
@@ -1133,16 +1133,16 @@
 - [measure-by-perspective](#measure-by-perspective) (Measure from a perspective)
 
 **Measuring solution ids:**
-- [measure-case-discrimination](#measure-case-discrimination) (Measure metric discrimination)
+- [measure-success-share](#measure-success-share) (Measure the share of tries that turned out right)
 
 **Run policy ids:**
 - [when-metrics-are-run](../../when_metrics_are_run/SPECS.md#when-metrics-are-run) (Run metrics when they can change a decision)
 
 **Parameters:**
 
-- **Measure metric discrimination** ([measure-case-discrimination](#measure-case-discrimination))
-  - **Question:** What would a hurried first attempt at the solution get wrong, and which of those faults does each metric rate lower?
-  - **Answer:** Likely faults: whatever the measuring solution being measured is there to notice, each made worse in one of a pair. Rating metrics: that measuring solution. Holder: code.
+- **Measure the share of tries that turned out right** ([measure-success-share](#measure-success-share))
+  - **Question:** What counts as a try, and what makes one turn out right?
+  - **Answer:** Right outcome: the measuring solution scores the better of a pair higher, for what it is there to compare. Holder: code.
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 
