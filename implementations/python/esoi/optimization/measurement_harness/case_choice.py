@@ -108,7 +108,13 @@ def what_it_costs(target: Target, cases: int) -> str:
 
 
 def choose(request: Request) -> Choice:
-    """The cases this run covers, in the order the recorded results of each one give."""
+    """The cases this run covers, in the order the recorded results of each one give. Choosing only reads the project, and asks the same of
+    it for every case, so it is judged as one state: the specification folders are found once, not once a case."""
+    with intents.one_state(request.target.config):
+        return chosen(request)
+
+
+def chosen(request: Request) -> Choice:
     target, args = request.target, request.args
     run_id = run_log.new_run_id()
     version = VersionCheck(target.config, target.component, target.impl, code_provenance.current_sha(target.config, target.component, target.impl), run_id)
