@@ -4,6 +4,7 @@ What a project built on ESOI notices, and what it has to do. One entry says one 
 
 ## Unreleased
 
+- **Two new solutions about what to do first.** Measure leverage (`measure-leverage`) rates every candidate step on how much it would change in the long run, on a new `leverage` scale that leaves urgency out. Choose the highest leverage step (`choose-highest-leverage`) names one for a period, with why, its next small step and a date for the person to confirm. Both take your own model; nothing to change unless you use them.
 - **`esoi run` on one component is much faster on a large project.** Choosing its cases and checking the stage order found the specification folders again for every answer. One project that took over 100 seconds for a free check now takes 12.
 
 ## 0.22.1 (2026-12-26)

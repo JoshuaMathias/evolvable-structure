@@ -1,12 +1,12 @@
-# Plan toward a milestone in periods
+# plan_in_periods
 
-**Purpose:** Show what to reach in each period, from now until a milestone is due.
-
-Breadcrumb: [Top](../../../../../esoi/README.md) > [Pragmatic Optimization](../README.md) > Plan toward a milestone in periods
+Breadcrumb: [Top](../../../../../esoi/README.md) > [Pragmatic Optimization](../README.md) > plan_in_periods
 
 Part of [Pragmatic Optimization](../README.md)
 
 ## [Plan toward a milestone in periods](README.md) ([`plan-toward-a-milestone-in-periods`](SPECS.md#plan-toward-a-milestone-in-periods))
+
+**Purpose:** Show what to reach in each period, from now until a milestone is due.
 
 **Approach:** Divide the distance from today's readings to the milestone into goals for shorter periods, each a condition on the same outputs and due within the milestone's target time.
 
@@ -35,6 +35,56 @@ Part of [Pragmatic Optimization](../README.md)
 
 **How it is scored:** **[Measure the share of tries that turned out right](../SPECS.md#metric-for-plan-toward-a-milestone-in-periods)**. Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
+## [Choose the highest leverage step](README.md) ([`choose-highest-leverage`](SPECS.md#choose-highest-leverage))
+
+**Purpose:** Keep what would change the most from being crowded out of a period by what merely presses.
+
+**Approach:** Name the one thing in scope with the most leverage, say why, and give its next small step a near date that the person confirms.
+
+**Application question:** What would change the most if it were done this period?
+
+**Out of scope:** Dividing a milestone into goals. Ordering the other work. Writing anything without a confirmation.
+
+- **Problems:**
+  - **[The period fills with what presses](SPECS.md#prob-period-filled-by-urgency):** What is urgent or easy is done first in a period, and the step that would change the most has no near date of its own, so it waits.
+- **Ideals:**
+  - **[Greatest difference first](../provide_measuring_solutions/measuring/leverage/SPECS.md#ideal-greatest-difference-first):** What changes the most in the long run deserves a near step before what merely presses.
+- **Uses:** [Measure leverage](../provide_measuring_solutions/measuring/leverage/README.md), [Evolve Python code](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code)
+- **Used by:** [Optimize intent](../../README.md)
+- **Entry call:** `esoi.run("choose-highest-leverage", ...)`
+- **Selected implementation:** **[Top of the Leverage Ranking](SPECS.md#choose-highest-leveragetop-of-leverage-rating):** Takes the first place of Measure leverage, and dates its next small step as many days ahead as the rating said it needs, never after the period ends.
+- **Metric:** **[Check answers against labels](SPECS.md#metric-for-choose-the-highest-leverage-step):** Show the people who rely on an implementation's answers how well it does on cases it has not seen.
+  - **Formula:** [(labelled-answer-check, 1)]
+  - **Measured by:**
+    - **[Check answers against labels](../measurement_harness/labelled_answer_check/README.md):** Show the people who rely on an implementation's answers how well it does on cases it has not seen.
+      - **Parameters:** Cases: a period's candidates and what matters. Accepted answer: the step the person added.
+- Implemented by: [`implementations/python/esoi/optimization/plan_in_periods/interface.py`](interface.py)
+
+### Top implementations of Choose the highest leverage step
+
+| Implementation | Result | In use |
+|---|---|---|
+| Top of the Leverage Ranking (`top-of-leverage-rating`) | not measured | selected |
+
+*No implementation has a recorded result yet, so the choice is not backed by a measurement.*
+
+**How it is scored:** **[Check answers against labels](SPECS.md#metric-for-choose-the-highest-leverage-step)**. Show the people who rely on an implementation's answers how well it does on cases it has not seen.
+Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
+## Implementations
+
+| Implementation | Handle | Purpose | Code | Selected | Depends on |
+|---|---|---|---|---|---|
+| **[Top of the Leverage Ranking](SPECS.md#choose-highest-leveragetop-of-leverage-rating)** | `choose-highest-leverage:top-of-leverage-rating` | Takes the first place of Measure leverage, and dates its next small step as many days ahead as the rating said it needs, never after the period ends. | [`interface.py`](interface.py) | selected | [Measure leverage](../provide_measuring_solutions/measuring/leverage/README.md), [Evolve Python code](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) |
+
+## Metrics
+
+- **[Check answers against labels](SPECS.md#metric-for-choose-the-highest-leverage-step):** Show the people who rely on an implementation's answers how well it does on cases it has not seen.
+
+## Problems
+
+- **[The period fills with what presses](SPECS.md#prob-period-filled-by-urgency):** What is urgent or easy is done first in a period, and the step that would change the most has no near date of its own, so it waits.
 
 ## Where to go next
 

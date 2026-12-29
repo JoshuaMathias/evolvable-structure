@@ -215,3 +215,6 @@ Edit the CSV, never this file. The rules are listed by `esoi rules`.
 | Days in the Calendar | `days` | core | Whether a written day exists, asked before any row is saved, so that no command keeps the thirteenth month or 30 February. | intent-registry |
 | Tried in Order | `tried-in-order` | core | Says when every try of one way came before every try of another, so that the time or the order may explain the gap. | leaderboard, implementation-selection |
 | Way in Use | `way-in-use` | core | The one answer to which way a solution is done now, and whether a person still has to decide between it and the one the results propose. | leaderboard, implementation-selection |
+| Leverage | `leverage` | tools | Rates every candidate step of a scope on how much it would change in the long run, and computes the order. | measure-leverage |
+| Leverage Scale | `leverage-scale` | core | The wording of the leverage scale, kept in one place. | measure-leverage, rating-scales |
+| Highest Leverage Choice | `highest-leverage` | tools | Names the one thing with the most leverage in a period and dates its next small step, for the person to confirm. | choose-highest-leverage |

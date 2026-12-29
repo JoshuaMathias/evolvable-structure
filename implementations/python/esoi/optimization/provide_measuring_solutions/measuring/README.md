@@ -64,6 +64,7 @@ measure_by_perspective(perspective=perspective, holder=holder)
 compare_with_alternatives(containing_solution=containing_solution, research_question=research_question, hypotheses=hypotheses, audience=audience, alternatives=alternatives, benchmark=benchmark, deciding_measure=deciding_measure, held_constant=held_constant)
 ask_skeptics_to_try_it(containing_solution=containing_solution, perspectives=perspectives, failing=failing, bar=bar)
 passed, refused_by, owed, advice = measure_change_quality(selection, shown, made, deciding=deciding)
+ranked, step = measure_leverage(candidates, context, medium=medium, owner=owner, audience=audience, area_meanings=area_meanings)
 owner_rating, ordering_disagreements = metric_refinement(metric_specification, solution_specification, ordered_implementations, metric=metric, rating_scale=rating_scale)
 understood, arranged, worded, passed, says, mend = measure_screen_quality(person, purpose, opened_by, frames, rules=rules, model=model, draws=draws, redraws=redraws)
 belongs, builds, score, passed = measure_structure_fit(change, solution, next_priority, exists, places=places, words=words)
@@ -75,6 +76,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 
 - **[Measure restated per metric](SPECS.md#prob-measure-restated-per-metric):** A metric that needs a measure writes one of its own, so the same measure exists several times with fixed parameters and each copy is improved alone.
 - **[A rule that is written and not met](change_quality/SPECS.md#prob-rule-known-and-not-met):** The rules that apply to a change are written down somewhere, and whoever makes the change is not told which they are, so a fault that a rule already forbids is made again.
+- **[Leverage goes unjudged](leverage/SPECS.md#prob-urgent-crowds-out-leverage):** Nothing judges how much each thing that could be done would change in the long run, so it cannot be weighed against what has a date.
 - **[A screen that passes and confuses](screen_quality/SPECS.md#prob-screen-passes-and-confuses):** A screen can follow every written rule and pass every script while the person who meets it cannot tell what it is, why it is there or what it wants.
 - **[Progress lost behind a good result](structure_fit/SPECS.md#prob-metric-blind-to-structure):** A metric reads what an implementation does now, so work that passes can sit in the wrong place, repeat what exists or have to be redone for the next change, and nothing in its result shows it.
 
@@ -82,6 +84,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 
 - **[Measure defined once](SPECS.md#ideal-measure-defined-once):** A way of measuring has one definition wherever it is used, and each metric that uses it gives only its own parameters.
 - **[Foretold judgement](change_quality/SPECS.md#ideal-told-what-it-is-judged-by):** Work goes well when those who do it are told beforehand exactly what it will be judged by, and nothing that does not concern it.
+- **[Greatest difference first](leverage/SPECS.md#ideal-greatest-difference-first):** What changes the most in the long run deserves a near step before what merely presses.
 - **[Self-explaining screens](screen_quality/SPECS.md#ideal-screen-explains-itself):** A screen is good when the person it is for understands it without the person who made it.
 - **[Foresighted measurement](structure_fit/SPECS.md#ideal-metric-sees-the-next-change):** A result is worth more when the next one can be built on it, and a measure that sees only the first rewards work that has to be done again.
 
@@ -453,6 +456,33 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
     - **[Check answers against labels](../../measurement_harness/labelled_answer_check/README.md):** Show the people who rely on an implementation's answers how well it does on cases it has not seen.
       - **Parameters:** Labelled work: sound and poor. Accepted answers: whether each rule holds. Limits: a house rule says little about work made elsewhere.
 
+### [Measure leverage](leverage/README.md) ([`measure-leverage`](leverage/SPECS.md#measure-leverage))
+
+**Purpose:** Ensures the steps with the most lasting effect are seen as such by whoever decides what to do next.
+
+**Approach:** Rate every candidate against the others on how large, how lasting and how enabling its effect is, and keep urgency out of the rating.
+
+**Application question:** What are you trying to bring about, and what could you do toward it?
+
+**Out of scope:** Dates and urgency. The order of the work. Whether a step was done well.
+
+**Inherited:** knowledge, parameters from content-representation
+
+- **Problems:**
+  - **[Leverage goes unjudged](leverage/SPECS.md#prob-urgent-crowds-out-leverage):** Nothing judges how much each thing that could be done would change in the long run, so it cannot be weighed against what has a date.
+- **Ideals:**
+  - **[Greatest difference first](leverage/SPECS.md#ideal-greatest-difference-first):** What changes the most in the long run deserves a near step before what merely presses.
+- **Uses:** [Define rating scales](metric_refinement/measurement-quality/rating_scales/README.md), [Evolve Python code](../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code)
+- **Used by:** [Choose the highest leverage step](../../plan_in_periods/README.md), [Provide measuring solutions](../README.md)
+- **Entry call:** `esoi.run("measure-leverage", ...)`
+- **Selected implementation:** **[Rating of All Candidates Together](leverage/SPECS.md#measure-leveragerate-all-together):** One call to a model with every candidate listed and every level of the three questions defined, so each is judged against the others. The reply also carries each candidate's reason and next small step.
+- **Latest result:** not measured yet
+- **Metric:** **[Check answers against labels](leverage/SPECS.md#metric-for-measure-leverage):** Show the people who rely on an implementation's answers how well it does on cases it has not seen.
+  - **Formula:** [(labelled-answer-check, 1)]
+  - **Measured by:**
+    - **[Check answers against labels](../../measurement_harness/labelled_answer_check/README.md):** Show the people who rely on an implementation's answers how well it does on cases it has not seen.
+      - **Parameters:** Labelled cases: a scope's candidates and what matters to its owner. Accepted answer: the candidate ranked first.
+
 ### [Refine metrics toward owner value](metric_refinement/README.md) ([`metric-refinement`](metric_refinement/SPECS.md#metric-refinement))
 
 **Purpose:** Refine each metric toward what its intent owner values.
@@ -560,12 +590,13 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - **[Compare with alternatives](SPECS.md#compare-with-alternatives)**: Ensures people deciding whether to use something can see what it does better or worse than their alternatives, on work like theirs.
 - **[Ask skeptics to try it](SPECS.md#ask-skeptics-to-try-it)**: Ensures what would stop people from using a project is found and solved before they meet it.
 - **[Measure change quality](change_quality/README.md)** (solution with implementations): Ensures a change holds the rules that apply to it, and that whoever makes it knows them first.
+- **[Measure leverage](leverage/README.md)** (solution with implementations): Ensures the steps with the most lasting effect are seen as such by whoever decides what to do next.
 - **[Measure screen quality](screen_quality/README.md)** (solution with implementations): Ensures a screen makes sense to the person who meets it before its owner or anyone else is shown it.
 - **[Measure structure fit](structure_fit/README.md)** (solution with implementations): Ensures a metric prefers the work that later progress can build on.
 
 ## Specification files
 
-- Specifications beside the code: [implementations/python/esoi/optimization/provide_measuring_solutions/measuring/change_quality](change_quality/README.md), [implementations/python/esoi/optimization/provide_measuring_solutions/measuring/metric_refinement](metric_refinement/README.md), [implementations/python/esoi/optimization/provide_measuring_solutions/measuring/screen_quality](screen_quality/README.md), [implementations/python/esoi/optimization/provide_measuring_solutions/measuring/structure_fit](structure_fit/README.md)
+- Specifications beside the code: [implementations/python/esoi/optimization/provide_measuring_solutions/measuring/change_quality](change_quality/README.md), [implementations/python/esoi/optimization/provide_measuring_solutions/measuring/leverage](leverage/README.md), [implementations/python/esoi/optimization/provide_measuring_solutions/measuring/metric_refinement](metric_refinement/README.md), [implementations/python/esoi/optimization/provide_measuring_solutions/measuring/screen_quality](screen_quality/README.md), [implementations/python/esoi/optimization/provide_measuring_solutions/measuring/structure_fit](structure_fit/README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 - Specifications: [intent.csv](intent.csv), [problems.csv](problems.csv), [ideals.csv](ideals.csv), [solutions.csv](solutions.csv)
 - This intent's solutions, problems and ideals are kept in the folders beside the code listed above; `esoi specs where ID` names the file of any specification

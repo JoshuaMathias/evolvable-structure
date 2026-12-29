@@ -257,6 +257,10 @@ NAMESPACES: Dict[str, Dict[str, Tuple[str, ...]]] = {
     "screen_quality": {
         "esoi.optimization.provide_measuring_solutions.measuring.screen_quality.interface": ('Brief', 'Frame', 'Look', 'Rating', 'prompt', 'rate', 'rating', 'read'),
     },
+    "leverage": {
+        "esoi.optimization.provide_measuring_solutions.measuring.leverage.interface": ('Candidate', 'Leverage', 'prompt', 'rank', 'read'),
+        "esoi.optimization.plan_in_periods.interface": ('Choice', 'choice', 'choose'),
+    },
     "structure_fit": {
         "esoi.optimization.provide_measuring_solutions.measuring.structure_fit.interface": ('BELONGS', 'BUILDS', 'Brief', 'Contender', 'Fit', 'PRINCIPLES', 'Principle', 'Settled', 'defined_levels_prompt', 'fit', 'found_by_principle', 'prompt', 'rate', 'rated_by', 'read', 'settle', 'worth_rating'),
     },
