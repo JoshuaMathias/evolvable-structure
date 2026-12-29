@@ -38,7 +38,7 @@ from pathlib import Path
 from typing import Any, Callable, Dict, List, NamedTuple, Optional, Tuple
 
 from esoi.terminal_text import amount, figure, sentence
-from esoi.structure.intent_registry import registry
+from esoi.structure.intent_registry import intents, registry
 from esoi.structure.intent_registry.interface import circumstances
 from esoi.optimization.leaderboard import gate_cases, results_log
 from esoi.optimization.leaderboard.case_identity import cases_digest
@@ -381,9 +381,12 @@ def run_component(component: str, scorer: Callable, argv: List[str], config: Con
     fn = load_impl(impl, component, config)(meter)
     score = importlib.import_module(f"{component}.score")
     builds = foundations_to_compose(config, component, choice, say)
-    reuse = rows_to_reuse(config, component, impl, cases_sha, args, choice, score)
+    with intents.one_state(config):    # only reads: asking whether each recorded version still holds
+        reuse = rows_to_reuse(config, component, impl, cases_sha, args, choice, score)
     target = Target(config, component, impl, cases_sha)
-    again, told = kept_answers.to_score_again(target, scored_before(target, args, choice, score), score, choice.spends, args.rescore)
+    with intents.one_state(config):
+        before = scored_before(target, args, choice, score)
+    again, told = kept_answers.to_score_again(target, before, score, choice.spends, args.rescore)
     if told:
         say(told)
     version = choice.version
