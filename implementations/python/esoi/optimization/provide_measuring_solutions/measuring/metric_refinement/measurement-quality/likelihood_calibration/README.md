@@ -104,11 +104,12 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Application question:** What shows, later, that it really did its job?
 
-**Inherited:** knowledge from measure-by-perspective
+**Inherited:** knowledge, metrics from measure-by-perspective
 
 - **Used by:** [Rate a measure's specification](../measure_rating/README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
+- **Metric (inherited from measure-by-perspective):** **[Measure metric discrimination](../../../SPECS.md#metric-for-measure-from-a-perspective):** Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.
 
 ### [Observe outcomes of results](SPECS.md#outcome-observation) ([`outcome-observation`](SPECS.md#outcome-observation))
 

@@ -12,7 +12,7 @@
 
 > No implementation is selected yet.
 
-> Inherited, and not written here: knowledge from measure-by-perspective.
+> Inherited, and not written here: knowledge, metrics from measure-by-perspective.
 
 **Name:** Rate scale levels
 

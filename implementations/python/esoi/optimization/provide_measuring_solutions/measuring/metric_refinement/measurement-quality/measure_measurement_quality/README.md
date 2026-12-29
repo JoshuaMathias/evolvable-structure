@@ -14,10 +14,11 @@ Part of [Measurement Quality](../README.md)
 
 **Out of scope:** Judging a measure from the results of running it.
 
-**Inherited:** knowledge from measure-by-perspective
+**Inherited:** knowledge, metrics from measure-by-perspective
 
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
+- **Metric (inherited from measure-by-perspective):** **[Measure metric discrimination](../../../SPECS.md#metric-for-measure-from-a-perspective):** Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.
 
 ## Where to go next
 

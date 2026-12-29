@@ -130,7 +130,7 @@
 
 > No implementation is selected yet.
 
-> Inherited, and not written here: knowledge from measure-by-perspective.
+> Inherited, and not written here: knowledge, metrics from measure-by-perspective.
 
 **Name:** Measure exploration yield
 
@@ -170,7 +170,7 @@
 
 > No implementation is selected yet.
 
-> Inherited, and not written here: knowledge from measure-by-perspective.
+> Inherited, and not written here: knowledge, metrics from measure-by-perspective.
 
 **Name:** Measure metric discrimination
 
@@ -210,7 +210,7 @@
 
 > No implementation is selected yet.
 
-> Inherited, and not written here: knowledge from measure-by-perspective.
+> Inherited, and not written here: knowledge, metrics from measure-by-perspective.
 
 **Name:** Reproduce results from kept records
 
@@ -250,7 +250,7 @@
 
 > No implementation is selected yet.
 
-> Inherited, and not written here: knowledge from measure-by-perspective.
+> Inherited, and not written here: knowledge, metrics from measure-by-perspective.
 
 **Name:** Measure application effort
 
@@ -292,7 +292,7 @@
 
 > No implementation is selected yet.
 
-> Inherited, and not written here: knowledge from measure-by-perspective.
+> Inherited, and not written here: knowledge, metrics from measure-by-perspective.
 
 **Name:** Measure intent fidelity
 
@@ -334,7 +334,7 @@
 
 > No implementation is selected yet.
 
-> Inherited, and not written here: knowledge from measure-by-perspective.
+> Inherited, and not written here: knowledge, metrics from measure-by-perspective.
 
 **Name:** Measure evolvability
 
@@ -376,7 +376,7 @@
 
 > No implementation is selected yet.
 
-> Inherited, and not written here: knowledge from measure-by-perspective.
+> Inherited, and not written here: knowledge, metrics from measure-by-perspective.
 
 **Name [human]:** Measure intent owner value efficiency
 
@@ -418,7 +418,7 @@
 
 > No implementation is selected yet.
 
-> Inherited, and not written here: knowledge from measure-by-perspective.
+> Inherited, and not written here: knowledge, metrics from measure-by-perspective.
 
 **Name:** Measure contribution reach
 
@@ -460,7 +460,7 @@
 
 > No implementation is selected yet.
 
-> Inherited, and not written here: knowledge from measure-by-perspective.
+> Inherited, and not written here: knowledge, metrics from measure-by-perspective.
 
 **Name:** Measure structure return for cost
 
@@ -500,7 +500,7 @@
 
 > No implementation is selected yet.
 
-> Inherited, and not written here: knowledge from measure-by-perspective.
+> Inherited, and not written here: knowledge, metrics from measure-by-perspective.
 
 **Name:** Measure steps followed
 
@@ -540,7 +540,7 @@
 
 > No implementation is selected yet.
 
-> Inherited, and not written here: application question, knowledge, limitations from measure-by-perspective.
+> Inherited, and not written here: application question, knowledge, limitations, metrics from measure-by-perspective.
 
 **Name:** Measure solution applicability
 
@@ -583,7 +583,7 @@
 
 > No implementation is selected yet.
 
-> Inherited, and not written here: knowledge from measure-by-perspective.
+> Inherited, and not written here: knowledge, metrics from measure-by-perspective.
 
 **Name:** Measure a count against a target
 
@@ -625,7 +625,7 @@
 
 > No implementation is selected yet.
 
-> Inherited, and not written here: knowledge from measure-by-perspective.
+> Inherited, and not written here: knowledge, metrics from measure-by-perspective.
 
 **Name:** Measure the share of tries that turned out right
 
@@ -667,7 +667,7 @@
 
 > No implementation is selected yet.
 
-> Inherited, and not written here: knowledge from measure-by-perspective.
+> Inherited, and not written here: knowledge, metrics from measure-by-perspective.
 
 **Name:** Measure days done in a row
 
@@ -709,7 +709,7 @@
 
 > No implementation is selected yet.
 
-> Inherited, and not written here: knowledge from measure-by-perspective.
+> Inherited, and not written here: knowledge, metrics from measure-by-perspective.
 
 **Name:** Measure an outcome reached by a date
 
@@ -751,7 +751,7 @@
 
 > No implementation is selected yet.
 
-> Inherited, and not written here: knowledge from measure-by-perspective.
+> Inherited, and not written here: knowledge, metrics from measure-by-perspective.
 
 **Name:** Rate a field against its definition
 
@@ -792,6 +792,8 @@
 <!-- esoi-base: name=5bbcf091 approach=35ddeb73 purpose=03947e61 description=71c8454c out_of_scope=1d00fb99 measures_of_success=386393e5 milestones=fec458ff limitations=50855aed knowledge=4a3309dd parameters=8373fc17 inputs=a88d0d75 outputs=398d3bdc application_question=51068ae3 specializes=585c7005 problem_ids=6f893b60 ideal_ids=7260319a milestones_sentence=f55c8867 -->
 
 > No implementation is selected yet.
+
+> Inherited, and not written here: metrics from measure-by-perspective.
 
 **Name:** Measure perspective coverage
 
@@ -843,7 +845,7 @@
 
 > No implementation is selected yet.
 
-> Inherited, and not written here: knowledge from measure-by-perspective; tags from measure-by-agent-trial.
+> Inherited, and not written here: knowledge, metrics from measure-by-perspective; tags from measure-by-agent-trial.
 
 **Name:** Measure structure completeness
 
@@ -885,7 +887,7 @@
 
 > No implementation is selected yet.
 
-> Inherited, and not written here: knowledge from measure-by-perspective.
+> Inherited, and not written here: knowledge, metrics from measure-by-perspective.
 
 **Name:** Measure by an agent trial
 
@@ -925,7 +927,7 @@
 
 ### measure-by-perspective
 
-<!-- esoi-base: name=7533d985 approach=e9813b2d purpose=745e45e9 description=1970a6b3 measures_of_success=cfda784f milestones=a4372b3d limitations=f197479f knowledge=4fe2accb parameters=b1672d0c application_question=9a7241c8 milestones_sentence=5402958d perspective=3c1a5654 holder=5694d08a -->
+<!-- esoi-base: name=7533d985 approach=e9813b2d purpose=745e45e9 description=1970a6b3 measures_of_success=80b67179 milestones=a4372b3d limitations=f197479f knowledge=4fe2accb parameters=b1672d0c application_question=9a7241c8 metric_ids=20132675 authoritative_metric_id=20132675 milestones_sentence=5402958d perspective=3c1a5654 holder=5694d08a -->
 
 > No implementation is selected yet.
 
@@ -937,7 +939,7 @@
 
 **Description:** Every measuring solution is applied from some perspective and held by someone. The perspective is what the measure is applied from: nothing at all for code that needs no one, an actor of a solution, the intent owner, a named person or rep, or a domain expert. The holder is who applies it: code, an AI or a human, each optionally named. This class is the parent that all measuring solutions specialize. It carries two optional parameters, perspective and holder, with a few documented defaults for kinds of metric, so a tier that places a solution can state either and a class below can set the defaults for its kind of measure.
 
-**Measures of success:** The share of acts that name the perspective they are carried out from and who holds them.
+**Measures of success:** How often a measuring solution scores the better of two higher, for what it is there to compare. The share of acts that name the perspective they are carried out from and who holds them.
 
 **Milestones:**
 - perspective-named
@@ -955,13 +957,18 @@
 
 **Application question:** Through whose eyes should this be judged, and who does the judging?
 
+**Metric ids:**
+- [metric-measure-by-perspective](#metric-for-measure-from-a-perspective)
+
+**Authoritative metric id:** [metric-measure-by-perspective](#metric-for-measure-from-a-perspective)
+
 **Perspective:** automated
 
 **Holder:** code
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Tags, Inputs, Outputs, Effects, Usage notes, Specializes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Tags, Inputs, Outputs, Effects, Usage notes, Specializes, Problem ids, Ideal ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ### compare-with-alternatives
 
@@ -969,7 +976,7 @@
 
 > No implementation is selected yet.
 
-> Inherited, and not written here: knowledge from measure-by-perspective.
+> Inherited, and not written here: knowledge, metrics from measure-by-perspective.
 
 **Name:** Compare with alternatives
 
@@ -1029,7 +1036,7 @@
 
 > No implementation is selected yet.
 
-> Inherited, and not written here: knowledge from measure-by-perspective; tags from measure-by-agent-trial.
+> Inherited, and not written here: knowledge, metrics from measure-by-perspective; tags from measure-by-agent-trial.
 
 **Name:** Ask skeptics to try it
 
@@ -1080,3 +1087,63 @@
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Inputs, Outputs, Effects, Usage notes, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+
+## Metrics
+
+### Metric for Measure from a perspective
+
+<!-- esoi-base: purpose=e4c6c37d limitations=fdfd98d2 cascading_conditionals=4999ea3a formula=3206ccef expiration=934dad1e solution_ids=585c7005 measuring_solution_ids=2a39cbde run_policy_ids=a8083038 cascading_conditionals_instruction=970f6216 cascading_conditionals_pass=ae6429b2 cascading_conditionals_when=7de91da9 parameters=5d6f359a -->
+
+**Metric id:** metric-measure-by-perspective · **Measures:** [measure-by-perspective](#measure-by-perspective)
+
+**Formula:** [(measure-case-discrimination, 1)]
+
+> **Measured by:**
+>
+> - **Measure metric discrimination** ([measure-case-discrimination](#measure-case-discrimination)): Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.
+
+**Purpose:** The share of pairs in which a measuring solution scores the better one higher, over pairs whose better one is known and which differ in what the measuring solution is there to compare.
+
+**Limitations:** It sees only differences someone thought to put in a pair. It shows that the order is right and not that the distance between two scores is.
+
+**Cascading conditionals:**
+- idea [kind=idea | scale=specification-quality | tier=1]
+  - **Instruction:** The implementation's specification is rated on the default first-tier questions from the intent owner's perspective, with one thing to look for: given two of what it compares, would its result put the better one higher, and for the reason it is there to notice?
+  - **Pass:** Every answer is Sound or Full.
+  - **When:** Before an implementation is built.
+- known-pairs [sample=full | real=no | gate=all-pass | tier=2]
+  - **Instruction:** Pairs kept beside the measuring solution, each with a deliberately worse one, are scored at no cost where code can score them.
+  - **Pass:** The better one is scored higher in every pair.
+  - **When:** After the idea tier passes.
+- simulated-pairs [sample=sample:3 | real=yes | gate=all-pass | tier=3]
+  - **Instruction:** Three simulated pairs are scored, each differing in one thing the measuring solution is there to notice, without telling the scorer which is better.
+  - **Pass:** The better one is scored higher in every pair.
+  - **When:** After the known pairs pass, when a decision depends on the measuring solution.
+- thirty-pairs [sample=sample:30 | real=yes | min-pass-rate=0.9 | tier=4]
+  - **Instruction:** Thirty simulated or real pairs across diverse uses are scored in the same way, some of them close.
+  - **Pass:** The better one is scored higher in at least 27 of 30 pairs.
+  - **When:** After the simulated pairs pass, when a decision depends on the measuring solution.
+- in-use [sample=sample:30 | real=yes | tier=final]
+  - **Instruction:** Thirty or more pairs whose real outcome became known later are traced back to the scores given before it was known.
+  - **When:** As outcomes become known. No separate run is needed.
+
+**Expiration:** Results expire for a measuring solution when what it reads, asks or scores changes.
+
+**Solution ids:**
+- [measure-by-perspective](#measure-by-perspective) (Measure from a perspective)
+
+**Measuring solution ids:**
+- [measure-case-discrimination](#measure-case-discrimination) (Measure metric discrimination)
+
+**Run policy ids:**
+- [when-metrics-are-run](../../when_metrics_are_run/SPECS.md#when-metrics-are-run) (Run metrics when they can change a decision)
+
+**Parameters:**
+
+- **Measure metric discrimination** ([measure-case-discrimination](#measure-case-discrimination))
+  - **Question:** What would a hurried first attempt at the solution get wrong, and which of those faults does each metric rate lower?
+  - **Answer:** Likely faults: whatever the measuring solution being measured is there to notice, each made worse in one of a pair. Rating metrics: that measuring solution. Holder: code.
+
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
+
+> Not filled in (add a line such as `**Command:** text` to fill one): Command, Parent metric ids.

@@ -181,11 +181,12 @@ agreement, agreement_range, disagreed_cases, kappa, kappa_range = second_reading
 
 **Out of scope:** Judging a measure from the results of running it.
 
-**Inherited:** knowledge from measure-by-perspective
+**Inherited:** knowledge, metrics from measure-by-perspective
 
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
 - **Latest result:** not measured yet
+- **Metric (inherited from measure-by-perspective):** **[Measure metric discrimination](../../SPECS.md#metric-for-measure-from-a-perspective):** Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.
 
 ### [Rate a measure's specification](measure_rating/README.md) ([`measure-rating`](measure_rating/SPECS.md#measure-rating))
 
@@ -227,11 +228,12 @@ agreement, agreement_range, disagreed_cases, kappa, kappa_range = second_reading
 
 **Application question:** Which rating scale do you want rated?
 
-**Inherited:** knowledge from measure-by-perspective
+**Inherited:** knowledge, metrics from measure-by-perspective
 
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
 - **Latest result:** not measured yet
+- **Metric (inherited from measure-by-perspective):** **[Measure metric discrimination](../../SPECS.md#metric-for-measure-from-a-perspective):** Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.
 
 ### [Set measure priorities from ideals](measurement_philosophy/README.md) ([`measurement-philosophy`](measurement_philosophy/SPECS.md#measurement-philosophy))
 
