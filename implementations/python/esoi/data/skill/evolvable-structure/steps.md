@@ -127,7 +127,7 @@ Where an existing solution fits, Brainstorm specifications has already found and
 12. **Define the interfaces, and what stays stable.** For each solution, write its interface (parameters, inputs,
     outputs, effects) so implementations can change behind it without breaking what depends on it (3). Decide which
     parts are meant to stay stable and which are meant to change, from the purpose and what is likely to change next:
-    this is the structure's niche of changeability (5).
+    this is the structure's niche of changeability (5). Sort every item with `principles/interfaces.md`, which says what is a parameter.
 
 #### Metrics of the solutions
 

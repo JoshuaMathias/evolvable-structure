@@ -12,6 +12,9 @@ One place for how the text of a specification's values, and the text a tool prin
 4. **No em dashes.** Use two sentences, a comma, a colon or parentheses.
 5. **A comma separates listed terms**, not a semicolon: `outputs a, b, c`. The author, 2026-12-16, said once; the style of values and of what tools print follows it.
 6. **Say specification**, not record, for one filled-in template; "record" is what a metric records.
+7. **Text in parentheses starts in lower case** unless it is a full sentence or starts with a proper name. The author, 2026-12-28.
+   - Before: `priority_ability (Who you are when the ability is yours)`
+   - After: `priority_ability (who you are when the ability is yours)`
 
 ## Tool output
 
