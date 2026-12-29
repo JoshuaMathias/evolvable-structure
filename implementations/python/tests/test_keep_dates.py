@@ -34,3 +34,12 @@ def test_unknown_origin_is_shown_as_the_persons_and_a_bad_reply_fails():
     assert "date set by the person" in prompt([Dated("a", "a", date(2027, 1, 15), "")], "", TODAY)
     with pytest.raises(ValueError):
         read_moves("no", [], TODAY)
+
+
+def test_the_guards_judge_the_day_a_move_lands_on():
+    items = [Dated("small", "b", date(2027, 1, 31)), Dated("large", "c", date(2027, 2, 15))]
+    month_end = lambda one, to: date(2027, 1, 31) if to.month == 1 else date(2027, 2, 28)      # noqa: E731
+    assert read_moves(reply((1, "2027-01-20", "w", 2)), items, TODAY, month_end) == [], "lands where it already is"
+    assert [(m.to, m.reason) for m in read_moves(reply((1, "2027-02-10", "w", 2)), items, TODAY, month_end)] == [("2027-02-28", "wrong-first")]
+    early = [Dated("small", "b", date(2027, 1, 31)), Dated("large", "c", date(2027, 2, 28))]
+    assert read_moves(reply((1, "2027-03-01", "w", 2)), early, TODAY, lambda one, to: date(2027, 2, 28)) == [], "a tie with the other item changes nothing that comes first"

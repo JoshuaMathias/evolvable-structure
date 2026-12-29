@@ -12,7 +12,7 @@ from typing import Any, Callable, Dict, List, Mapping, Optional, Protocol, Seque
 
 from esoi.runtime.implementation_selection.declare import implementation, solution
 
-__all__ = ["AI", "DateKeeping", "Dated", "Move", "keep", "prompt", "read_moves"]
+__all__ = ["AI", "DateKeeping", "Dated", "Land", "Move", "keep", "prompt", "read_moves"]
 
 AI = "ai"
 PERSON = "person"
@@ -58,13 +58,18 @@ def prompt(items: Sequence[Dated], context: str, today: date, language: str = ""
         "must change which of the two comes first.",
         "A date set by the AI may move whenever a better date exists.",
         "A new date is today or later, and one the person can really meet given the other dates.",
-        "\"why\" is one short plain sentence to the person saying why this date moved. Do not use dashes as punctuation." + (f" Write it in {language}." if language else ""),
+        "\"why\" is one short plain sentence to the person saying why the new date is better, worded so it reads right both before and after the move: what happened (it passed, something is not done yet) or what it now makes room for, naming that "
+        "in their own words and how the two are connected. Never only say that something matters more. Do not use dashes as punctuation." + (f" Write it in {language}." if language else ""),
         "", 'Reply with only JSON: {"moves": [{"number": 1, "to": "YYYY-MM-DD", "why": "...", "over": null}]}. An empty list is a good answer.',
     ])
 
 
-def read_moves(reply: str, items: Sequence[Dated], today: date) -> List[Move]:
-    """The moves the reply asks for that are allowed. A reply that is not the asked shape raises ValueError."""
+#: The day a proposed date would really be due, where the caller's dates are coarser than a day (the end of its week or month, say).
+Land = Callable[[Dated, date], date]
+
+
+def read_moves(reply: str, items: Sequence[Dated], today: date, land: Optional[Land] = None) -> List[Move]:
+    """The moves the reply asks for that are allowed, judged on the day each would land on. A reply that is not the asked shape raises ValueError."""
     start, end = reply.find("{"), reply.rfind("}")
     if start < 0 or end < start:
         raise ValueError("the reply has no JSON object")
@@ -85,10 +90,12 @@ def read_moves(reply: str, items: Sequence[Dated], today: date) -> List[Move]:
             to = date.fromisoformat(str(row.get("to")))
         except ValueError:
             continue
+        if land is not None:
+            to = land(one, to)
         if not why or to < today or to == one.by:
             continue
         over = item(row.get("over"))
-        reorders = over is not None and over.id != one.id and (one.by > over.by, one.by < over.by) != (to > over.by, to < over.by)
+        reorders = over is not None and over.id != one.id and to != over.by and (one.by == over.by or (one.by > over.by) != (to > over.by))      # landing on the same day puts neither first
         reason = PASSED if one.by < today else WRONG_FIRST if reorders else BETTER
         if reason == BETTER and one.set_by != AI:
             continue
@@ -96,9 +103,9 @@ def read_moves(reply: str, items: Sequence[Dated], today: date) -> List[Move]:
     return list(moves.values())
 
 
-def keep(items: Sequence[Dated], context: str, ask_model: AskModel, today: date, language: str = "") -> List[Move]:
+def keep(items: Sequence[Dated], context: str, ask_model: AskModel, today: date, language: str = "", land: Optional[Land] = None) -> List[Move]:
     """One call of the caller's model, or none when there is nothing dated."""
-    return read_moves(ask_model(prompt(items, context, today, language)), items, today) if items else []
+    return read_moves(ask_model(prompt(items, context, today, language)), items, today, land) if items else []
 
 
 @solution("keep-next-dates-true", kind="evaluate", entry="keep", example={
