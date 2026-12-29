@@ -4,6 +4,8 @@ What a project built on ESOI notices, and what it has to do. One entry says one 
 
 ## Unreleased
 
+- **`esoi run` on one component is much faster on a large project.** Choosing its cases and checking the stage order found the specification folders again for every answer. One project that took over 100 seconds for a free check now takes 12.
+
 ## 0.22.1 (2026-12-26)
 
 - **0.22.0 isn't on PyPI; this is the version to install from there.** Three of ESOI's own tests failed on a machine without a terminal, which stopped the publishing. Nothing in the package was wrong.
