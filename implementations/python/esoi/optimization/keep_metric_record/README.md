@@ -85,6 +85,41 @@ How sure: the lead of `needs_first` is large enough to expect it on other cases 
 **How it is scored:** **[Measure the share of tries that turned out right](SPECS.md#metric-for-understand-next-focus)**. Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
+## [Know which scope applies now](README.md) ([`know-scope-for-now`](SPECS.md#know-scope-for-now))
+
+**Purpose:** Keep what is next fitting the time of day and week it is asked in.
+
+**Approach:** Read the actor's own schedule, take the most particular block that holds now, and say nothing when no block does.
+
+**Application question:** Which part of your plans is this time for?
+
+**Out of scope:** Making a schedule. Ordering what lies inside a scope.
+
+- **Problems:**
+  - **[What is next ignores the time](SPECS.md#prob-next-ignores-the-time):** What is named as next does not fit the time it is asked in, because the person's schedule is not read.
+- **Ideals:**
+  - **[Greatest difference first](../provide_measuring_solutions/measuring/leverage/SPECS.md#ideal-greatest-difference-first):** What changes the most in the long run deserves a near step before what merely presses.
+- **Uses:** [Evolve Python code](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code)
+- **Used by:** [Optimize intent](../../README.md)
+- **Entry call:** `esoi.run("know-scope-for-now", ...)`
+- **Selected implementation:** **[Shortest Block Holding Now](SPECS.md#know-scope-for-nowshortest-block-holding-now):** Rules: of the actor's blocks that hold the moment, their own before everyone's, then the shortest.
+- **Metric:** **[Check answers against labels](SPECS.md#metric-for-know-which-scope-applies-now):** Show the people who rely on an implementation's answers how well it does on cases it has not seen.
+  - **Formula:** [(labelled-answer-check, 1)]
+  - **Measured by:**
+    - **[Check answers against labels](../measurement_harness/labelled_answer_check/README.md):** Show the people who rely on an implementation's answers how well it does on cases it has not seen.
+- Implemented by: [`implementations/python/esoi/optimization/keep_metric_record/schedule.py`](schedule.py)
+
+### Top implementations of Know which scope applies now
+
+| Implementation | Result | In use |
+|---|---|---|
+| Shortest Block Holding Now (`shortest-block-holding-now`) | not measured | selected |
+
+*No implementation has a recorded result yet, so the choice is not backed by a measurement.*
+
+**How it is scored:** **[Check answers against labels](SPECS.md#metric-for-know-which-scope-applies-now)**. Show the people who rely on an implementation's answers how well it does on cases it has not seen.
+Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
 ## Implementations
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
@@ -92,6 +127,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 | **[Readings Taken by a Program](SPECS.md#keep-metric-recordlibrary-modules)** | `keep-metric-record:library-modules` | A program reads the metric before and after each piece of work and calls no model. Before the work, it finds in the intent specification the solution the request serves and that solution's next milestone, and reads the solution's metric from its latest current result or from an offline run within a time limit. After the work, it reads the metric again, writes both readings to a ledger of its own, and sets them beside what the worker reported. The source of the specification, the means of reading and the ledger are each given to it, so each can be replaced alone. | [`interface.py`](interface.py) | selected | [Search specifications](../../understanding/spec_search/README.md), [Compare implementations by metric](../leaderboard/README.md), [Check result freshness](../when_metrics_are_run/know_what_a_result_measures/README.md), [Measure implementations on real cases](../measurement_harness/README.md), [Run metrics when they can change a decision](../when_metrics_are_run/README.md), [Evolve Python code](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) |
 | **[esoi next](SPECS.md#understand-next-focusesoi-next)** | `understand-next-focus:esoi-next` | The command line `esoi next [solution / intent / milestone id]` is the interface: it finds the subject, its first milestone not met, and the first measurement toward it, and prints it, with --json for an AI. No code changes for this specification. | [`next_milestone.py`](next_milestone.py) |  | [Review the impact of a change](../../structure/intent_registry/review_the_impact_of_a_change/README.md), [Interpret a request](../../structure/intent_registry/interpret_a_request/README.md), [Import existing material](../../structure/intent_registry/import_existing_material/README.md) |
 | **[Needs of the Next Priority](SPECS.md#understand-next-focusneeds-of-the-next-priority)** | `understand-next-focus:needs-of-the-next-priority` | Reads a situation stated as plain data: the intents in their owner's order, their solutions, what is held for each, their milestones and the work planned. It finds the next priority, then every candidate (work to carry on, answers that are missing, unconfirmed or aged, milestones to look back at, solutions to take on, and gaps in the specification, each with the solution of this library that fills it), and orders them by three rules one after the other: what the next priority needs, the step of applying ESOI, the least certain. It says when the rules leave a tie and which candidates may ask for attention unasked: a gap in a specification may only when the next priority cannot go on without it, or serves it and no work is left. | [`interface.py`](interface.py) | selected | [Hold intent specifications](../../structure/intent_registry/README.md), [Follow application steps](../../ui/the_steps/README.md), [Evolve Python code](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) |
+| **[Shortest Block Holding Now](SPECS.md#know-scope-for-nowshortest-block-holding-now)** | `know-scope-for-now:shortest-block-holding-now` | Rules: of the actor's blocks that hold the moment, their own before everyone's, then the shortest. | [`schedule.py`](schedule.py) | selected | [Evolve Python code](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) |
 
 ## Metrics
 
@@ -99,6 +135,11 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - **[Measure the share of tries that turned out right](SPECS.md#metric-for-understand-next-focus):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make. (leader `needs_first`, 30 of 30 cases)
 - **[Measure the share of tries that turned out right](SPECS.md#metric-for-understand-next-focus-attention-where-it-matters):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make. (leader `same_ai_alone`, 9 of 30 cases)
 - **[Ask skeptics to try it](SPECS.md#metric-for-understand-next-focus-would-they-use-it):** Ensures what would stop people from using a project is found and solved before they meet it. (leader `their_usual_way`, 11 of 30 cases)
+- **[Check answers against labels](SPECS.md#metric-for-know-which-scope-applies-now):** Show the people who rely on an implementation's answers how well it does on cases it has not seen.
+
+## Problems
+
+- **[What is next ignores the time](SPECS.md#prob-next-ignores-the-time):** What is named as next does not fit the time it is asked in, because the person's schedule is not read.
 
 ## Where to go next
 

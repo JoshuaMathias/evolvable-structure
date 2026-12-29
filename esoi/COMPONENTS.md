@@ -218,3 +218,5 @@ Edit the CSV, never this file. The rules are listed by `esoi rules`.
 | Leverage | `leverage` | tools | Rates every candidate step of a scope on how much it would change in the long run, and computes the order. | measure-leverage |
 | Leverage Scale | `leverage-scale` | core | The wording of the leverage scale, kept in one place. | measure-leverage, rating-scales |
 | Highest Leverage Choice | `highest-leverage` | tools | Names the one thing with the most leverage in a period and dates its next small step, for the person to confirm. | choose-highest-leverage |
+| Keep Next Dates True | `keep-next-dates` | tools | Chooses which next dates to move and why, holding a person's date unless it passed or puts the wrong thing first. | keep-next-dates-true |
+| Scope For Now | `scope-for-now` | core | Says which scope of an actor's intents the present moment belongs to, from their schedule. | know-scope-for-now |

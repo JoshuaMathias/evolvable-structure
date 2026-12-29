@@ -72,19 +72,58 @@ Result is the share of the metric's cases an implementation passes (its balanced
 **How it is scored:** **[Check answers against labels](SPECS.md#metric-for-choose-the-highest-leverage-step)**. Show the people who rely on an implementation's answers how well it does on cases it has not seen.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
+## [Keep next dates true](README.md) ([`keep-next-dates-true`](SPECS.md#keep-next-dates-true))
+
+**Purpose:** Keep the order of what comes next right without asking a person to maintain it.
+
+**Approach:** Move a date only when it no longer says what comes next, move a person's own date only for a clear reason, and show every move with why and a way back.
+
+**Application question:** Which of these dates no longer says what comes next?
+
+**Out of scope:** Choosing how items without a date are ordered. Deciding what a milestone says. Ordering between items that share a date.
+
+- **Problems:**
+  - **[Dates stop saying what is next](SPECS.md#prob-dates-stop-saying-what-is-next):** Dates are set once and then pass or fall out of order, so they no longer say what to do next, and keeping them right is work or a stream of questions.
+- **Ideals:**
+  - **[Greatest difference first](../provide_measuring_solutions/measuring/leverage/SPECS.md#ideal-greatest-difference-first):** What changes the most in the long run deserves a near step before what merely presses.
+- **Uses:** [Evolve Python code](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code)
+- **Used by:** [Optimize intent](../../README.md)
+- **Entry call:** `esoi.run("keep-next-dates-true", ...)`
+- **Selected implementation:** **[One Call Guarded by Who Set It](SPECS.md#keep-next-dates-trueone-call-guarded-by-who-set-it):** One model call sees every dated item and proposes moves. Code then drops any move of a person's date that neither passed nor changes its order with the item named as the reason.
+- **Metric:** **[Check answers against labels](SPECS.md#metric-for-keep-next-dates-true):** Show the people who rely on an implementation's answers how well it does on cases it has not seen.
+  - **Formula:** [(labelled-answer-check, 1)]
+  - **Measured by:**
+    - **[Check answers against labels](../measurement_harness/labelled_answer_check/README.md):** Show the people who rely on an implementation's answers how well it does on cases it has not seen.
+      - **Parameters:** Cases: a set of dated items and what matters. Accepted answer: the moves the person leaves standing.
+- Implemented by: [`implementations/python/esoi/optimization/plan_in_periods/keep_dates.py`](keep_dates.py)
+
+### Top implementations of Keep next dates true
+
+| Implementation | Result | In use |
+|---|---|---|
+| One Call Guarded by Who Set It (`one-call-guarded-by-who-set-it`) | not measured | selected |
+
+*No implementation has a recorded result yet, so the choice is not backed by a measurement.*
+
+**How it is scored:** **[Check answers against labels](SPECS.md#metric-for-keep-next-dates-true)**. Show the people who rely on an implementation's answers how well it does on cases it has not seen.
+Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
 ## Implementations
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
 | **[Top of the Leverage Ranking](SPECS.md#choose-highest-leveragetop-of-leverage-rating)** | `choose-highest-leverage:top-of-leverage-rating` | Takes the first place of Measure leverage, and dates its next small step as many days ahead as the rating said it needs, never after the period ends. | [`interface.py`](interface.py) | selected | [Measure leverage](../provide_measuring_solutions/measuring/leverage/README.md), [Evolve Python code](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) |
+| **[One Call Guarded by Who Set It](SPECS.md#keep-next-dates-trueone-call-guarded-by-who-set-it)** | `keep-next-dates-true:one-call-guarded-by-who-set-it` | One model call sees every dated item and proposes moves. Code then drops any move of a person's date that neither passed nor changes its order with the item named as the reason. | [`keep_dates.py`](keep_dates.py) | selected | [Evolve Python code](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) |
 
 ## Metrics
 
 - **[Check answers against labels](SPECS.md#metric-for-choose-the-highest-leverage-step):** Show the people who rely on an implementation's answers how well it does on cases it has not seen.
+- **[Check answers against labels](SPECS.md#metric-for-keep-next-dates-true):** Show the people who rely on an implementation's answers how well it does on cases it has not seen.
 
 ## Problems
 
 - **[The period fills with what presses](SPECS.md#prob-period-filled-by-urgency):** What is urgent or easy is done first in a period, and the step that would change the most has no near date of its own, so it waits.
+- **[Dates stop saying what is next](SPECS.md#prob-dates-stop-saying-what-is-next):** Dates are set once and then pass or fall out of order, so they no longer say what to do next, and keeping them right is work or a stream of questions.
 
 ## Where to go next
 

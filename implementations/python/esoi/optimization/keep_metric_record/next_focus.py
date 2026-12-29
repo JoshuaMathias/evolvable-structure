@@ -12,7 +12,9 @@ What comes next is always one solution to apply (a ``Candidate``):
 * ``take_on``     a solution of a containing intent that nothing carries out yet.
 * ``specify``     something the specification lacks (``lack``), with the solution of this library that supplies it (``applies``).
 
-The next priority (``next_priority``) is the earliest unmet milestone, or the earliest planned work of milestone size, of the first intent in the owner's order that has one.
+Priority is hierarchical (``branches``): from the highest containing solution down, at each level the branch whose next milestone date is soonest comes first. An intent's next date is that of its
+earliest unmet milestone or planned work of milestone size. The owner's order only settles ties, and an undated branch comes after a dated one. Where the actor's schedule gives the present
+moment to a scope (``schedule``), what lies in that scope comes first. The next priority (``next_priority``) is the earliest of the first branch that has one.
 
 The order (``in_order``), one rule after the other:
 
@@ -34,6 +36,7 @@ from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 
 from esoi.terminal_text import failure
 from esoi.optimization.keep_metric_record.next_milestone import SPECIFICATION_TYPES, order as by_target
+from esoi.optimization.keep_metric_record.schedule import Block, block_now
 from esoi.structure.library_adoption.applied import use_record_of
 from esoi.structure.library_adoption.apply_to_intent import KEEP, apply_to_intent
 
@@ -160,6 +163,7 @@ class IntentHeld:
     unplaced: Tuple[str, ...] = ()     # what is carried out but belongs under no solution
     matches: Tuple[Match, ...] = ()
     settled: bool = True               # False while it is so new that nobody should be asked about its gaps
+    under: Tuple[Reach, ...] = ()      # the solutions that contain it, highest first: ``key`` names the solution, ``target`` is its next milestone's date
 
 
 @dataclass(frozen=True)
@@ -173,6 +177,8 @@ class Situation:
     work_due: Optional[bool] = None
     kinds: Tuple[str, ...] = ()
     set_aside: Tuple[str, ...] = ()
+    schedule: Tuple[Block, ...] = ()   # the actor's own blocks of time, each given to an intent or a containing solution
+    actor: str = ""                    # who is asking what is next; schedules differ between them
 
 
 def built(kind: Any, value: Any) -> Any:
@@ -238,15 +244,35 @@ def next_unmet(solution: SolutionInUse) -> Optional[Reach]:
     return next((m for m in solution.milestones if not m.met), None)
 
 
+def aims(intent: IntentHeld, now: datetime.datetime) -> List[Dict[str, Any]]:
+    """What the intent is working toward, the earliest target first."""
+    found = [{"target": m.target, "priority": Priority(intent.intent_id, m.sentence, m.target, s.solution_id, milestone=m.key)} for s in intent.solutions if (m := next_unmet(s))]
+    found += [{"target": w.end, "priority": Priority(intent.intent_id, w.name, w.end, w.solution_id, work_id=w.work_id)}
+              for w in intent.work if w.milestone_size and not w.done and not is_over(w.end, now)]
+    return by_target(found)
+
+
+def branches(held: Situation) -> List[IntentHeld]:
+    """The intents in the order of priority: level by level from the top, the soonest next date first, the owner's order where dates are equal or missing. A scope the actor's schedule
+    gives the present moment to comes before everything outside it."""
+    now = now_of(held)
+    block = block_now(held.schedule, now, held.actor)
+
+    def level(target: str, key: str = "") -> Tuple[str, str]:
+        return (target[:10] if target else "9999", key)
+
+    def place_of(one: Tuple[int, IntentHeld]) -> Tuple[Any, ...]:
+        number, intent = one
+        own = aims(intent, now)
+        outside = bool(block) and block.scope not in (intent.intent_id, *(r.key for r in intent.under))
+        return outside, (*(level(r.target, r.key) for r in intent.under), level(own[0]["target"] if own else "")), number
+
+    return [intent for _, intent in sorted(enumerate(held.intents), key=place_of)]
+
+
 def next_priority(held: Situation) -> Optional[Priority]:
     now = now_of(held)
-    for intent in held.intents:
-        found = [{"target": m.target, "priority": Priority(intent.intent_id, m.sentence, m.target, s.solution_id, milestone=m.key)} for s in intent.solutions if (m := next_unmet(s))]
-        found += [{"target": w.end, "priority": Priority(intent.intent_id, w.name, w.end, w.solution_id, work_id=w.work_id)}
-                  for w in intent.work if w.milestone_size and not w.done and not is_over(w.end, now)]
-        if found:
-            return by_target(found)[0]["priority"]
-    return None
+    return next((found[0]["priority"] for intent in branches(held) if (found := aims(intent, now))), None)
 
 
 def offered(held: Situation) -> List[Tuple[SolutionInUse, Optional[Reach]]]:
@@ -382,7 +408,7 @@ def is_work_due(held: Situation) -> bool:
 
 def stand(one: Candidate, priority: Optional[Priority], held: Situation) -> Candidate:
     """The candidate with how much the next priority needs it. With no priority anywhere, the first intent's gaps serve what comes next: having one."""
-    rank = next((n for n, i in enumerate(held.intents) if i.intent_id == one.intent_id), len(held.intents))
+    rank = next((n for n, i in enumerate(branches(held)) if i.intent_id == one.intent_id), len(held.intents))
     if one.kind == DO:
         return dataclasses.replace(one, rank=rank, needed=DOING)
     if priority is None:

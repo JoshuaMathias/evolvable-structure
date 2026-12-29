@@ -18,7 +18,7 @@ This sub-intent is an implementation of the solution `optimize-intent` of its pa
 
 ## How the solutions fit together
 
-These solutions make improvement by metric continuous. Provide measuring solutions gives every metric a measuring solution to apply with its own parameters, held in one hierarchy apart from the intents of the solutions they measure. In that hierarchy, Refine metrics toward owner value holds each metric to its intent owner's judgement, and has Compare implementations by metric compare alternative forms of a metric by the owner's ratings. Explore alternatives widens what is compared beyond what a solution's contributors already know, and each alternative found enters the comparison as an idea. Test metrics with known-worse implementations supplies deliberately worse implementations, which shows whether a metric rates a worse implementation lower. Replay real use measures an implementation on what people really asked, so a metric is judged on real use. Weigh metric parts folds accuracy, cost and time into one number, with weights from Set measure priorities from ideals, which records why and refuses to decide when its evidence decides nothing. Measure implementations on real cases measures every implementation as it is truly used, keeps each result with what produced it, and settles a case a script can decide with a scripted check before it spends a model call. Run metrics when they can change a decision weighs what a run costs against what it could change. It learns which results still describe what they measured from Check result freshness, and turns for what others have already measured to Grade public evidence. Grade public evidence grades what others report and sets each grade beside the standings that Compare implementations by metric holds. Compare implementations by metric reads each solution, its implementations and its metric from Hold intent specifications, and determines the best implementation tier by tier, stating how certain its lead is. It holds a part to the whole it serves by consulting Confirm against the parent metric. Promote the best implementation makes the implementation that Compare implementations by metric determines best its solution's selection, acting only on a lead stated certain and only on results produced on the same cases. Select implementations by context then serves that selection to all who depend on the solution. Work toward the next milestone finds the solution a request serves through Search specifications, directs the work to that solution's next priority, and shows what the work changed in the metric. It reads the metric's latest result from Compare implementations by metric. It trusts that result only when Check result freshness judges it current. It otherwise makes an offline run, within the limits that Run metrics when they can change a decision sets for it. Plan toward a milestone in periods turns each milestone into goals for shorter periods, so Work toward the next milestone knows what is next down to the day.
+These solutions make improvement by metric continuous. Provide measuring solutions gives every metric a measuring solution to apply with its own parameters, held in one hierarchy apart from the intents of the solutions they measure. In that hierarchy, Refine metrics toward owner value holds each metric to its intent owner's judgement, and has Compare implementations by metric compare alternative forms of a metric by the owner's ratings. Explore alternatives widens what is compared beyond what a solution's contributors already know, and each alternative found enters the comparison as an idea. Test metrics with known-worse implementations supplies deliberately worse implementations, which shows whether a metric rates a worse implementation lower. Replay real use measures an implementation on what people really asked, so a metric is judged on real use. Weigh metric parts folds accuracy, cost and time into one number, with weights from Set measure priorities from ideals, which records why and refuses to decide when its evidence decides nothing. Measure implementations on real cases measures every implementation as it is truly used, keeps each result with what produced it, and settles a case a script can decide with a scripted check before it spends a model call. Run metrics when they can change a decision weighs what a run costs against what it could change. It learns which results still describe what they measured from Check result freshness, and turns for what others have already measured to Grade public evidence. Grade public evidence grades what others report and sets each grade beside the standings that Compare implementations by metric holds. Compare implementations by metric reads each solution, its implementations and its metric from Hold intent specifications, and determines the best implementation tier by tier, stating how certain its lead is. It holds a part to the whole it serves by consulting Confirm against the parent metric. Promote the best implementation makes the implementation that Compare implementations by metric determines best its solution's selection, acting only on a lead stated certain and only on results produced on the same cases. Select implementations by context then serves that selection to all who depend on the solution. Work toward the next milestone finds the solution a request serves through Search specifications, directs the work to that solution's next priority, and shows what the work changed in the metric. It reads the metric's latest result from Compare implementations by metric. It trusts that result only when Check result freshness judges it current. It otherwise makes an offline run, within the limits that Run metrics when they can change a decision sets for it. Plan toward a milestone in periods turns each milestone into goals for shorter periods, so Work toward the next milestone knows what is next down to the day. Choose the highest leverage step names the one thing in a period that would change the most, rated by Measure leverage, and Keep next dates true moves a date that no longer says what comes next. Understand next focus orders from the highest containing solution down, and Know which scope applies now says which part the present moment belongs to.
 
 ## Diagram
 
@@ -94,10 +94,12 @@ Each solution as a function call: inputs by position, parameters by name, output
 alternative_ideas = alternative_exploration(solution_specification, implementations, known_results, perspectives=perspectives, stopping_gain=stopping_gain, specification_type=specification_type)
 before_work, after_work = keep_metric_record(work_request, intent_specification, kept_results, metric_reading_means=metric_reading_means, reading_time_limit=reading_time_limit)
 next_focus, candidates, priority = understand_next_focus(recipient, intent, current_focus, situation, scope=scope)
+scope = know_scope_for_now(blocks=blocks, now=now, actor=actor)
 standings = leaderboard(kept_results, metric_tiers, idea_ratings, project_lead_requirement=project_lead_requirement, caller_sufficient_tier=caller_sufficient_tier)
 result, case_outcomes, passed_share, passed_range, balanced_score, held_out_passed_share, kind_shares, repeat_agreement, gate_failures = measurement_harness(cases, scorer, implementation, services, cases=cases, pass_rule=pass_rule, gates=gates, held_out_cases=held_out_cases, repeats=repeats, spend_limit=spend_limit, weights=weights, cost_budget=cost_budget, time_budget=time_budget, implementation=implementation, perspective=perspective, holder=holder)
 goals = plan_toward_a_milestone_in_periods(milestone, readings, periods=periods, division=division)
 chosen, by, others = choose_highest_leverage(candidates, context, period)
+moves = keep_next_dates_true(items=items, context=context, today=today)
 promotion_outcome = promote_the_winner(determination, kept_results, specification, solution=solution, apply_mode=apply_mode, promotion_setting=promotion_setting)
 measuring_solution, parameters = provide_measuring_solutions(measured_solution, metric=metric)
 may_proceed, reason_declined, stale_results, worth_renewing, continue, stop_reason, selection_confidence = when_metrics_are_run(current_state, kept_runs, others_measurements, sequential_stopping_inputs, tiers=tiers, expiry=expiry, run_limit=run_limit, spend_approver=spend_approver, measurement_policy=measurement_policy, spend_bound=spend_bound, interval_validity=interval_validity)
@@ -131,9 +133,9 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
 - **[Unaccounted improvement](SPECS.md#prob-improvement-unaccounted):** Work to improve an implementation begins without knowing which priority it should serve, and ends without knowing what it changed in the metric it was meant to raise.
 - **[Next step unknown](SPECS.md#prob-next-step-unknown):** Whoever should act next, a person or an AI, cannot tell which solution interface to use or which measurement to make toward a milestone, so progress waits for someone to decide it.
 - **[Narrow exploration](alternative_exploration/SPECS.md#prob-alternatives-unconsidered):** The alternatives compared for a solution are those its contributors already know, so a better way that lies in another field, perspective or method goes unproposed.
+- **[What is next ignores the time](keep_metric_record/SPECS.md#prob-next-ignores-the-time):** What is named as next does not fit the time it is asked in, because the person's schedule is not read.
 - **[Measurement of a copy](measurement_harness/SPECS.md#prob-evaluation-detached-from-shipped-code):** What is measured is a copy, a part or an earlier form of an implementation, and not the implementation as it is truly used.
-- **[The period fills with what presses](plan_in_periods/SPECS.md#prob-period-filled-by-urgency):** What is urgent or easy is done first in a period, and the step that would change the most has no near date of its own, so it waits.
-- and 3 more: all 13 are in [promote_the_winner/SPECS.md](promote_the_winner/SPECS.md#problems)
+- and 5 more: all 15 are in [plan_in_periods/SPECS.md](plan_in_periods/SPECS.md#problems)
 
 **Ideals**
 
@@ -230,6 +232,30 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
   - **Measured by:**
     - **[Ask skeptics to try it](provide_measuring_solutions/measuring/SPECS.md#ask-skeptics-to-try-it):** Ensures what would stop people from using a project is found and solved before they meet it.
       - **Parameters:** Containing solution: ESOI. Perspectives: the hundred kept with the cases, drawn at random for three and ten; the first thirty for Tier 4. Failing: a flaw met in their own task that clearly justifies "careless", "novice" or "I can't rely on this", and that no supported way takes care of. Bar: it doesn't fail with 3 of 3, 8 of 10, 24 of 30 and 90 of 100.
+
+### [Know which scope applies now](keep_metric_record/README.md) ([`know-scope-for-now`](keep_metric_record/SPECS.md#know-scope-for-now))
+
+**Purpose:** Keep what is next fitting the time of day and week it is asked in.
+
+**Approach:** Read the actor's own schedule, take the most particular block that holds now, and say nothing when no block does.
+
+**Application question:** Which part of your plans is this time for?
+
+**Out of scope:** Making a schedule. Ordering what lies inside a scope.
+
+- **Problems:**
+  - **[What is next ignores the time](keep_metric_record/SPECS.md#prob-next-ignores-the-time):** What is named as next does not fit the time it is asked in, because the person's schedule is not read.
+- **Ideals:**
+  - **[Greatest difference first](provide_measuring_solutions/measuring/leverage/SPECS.md#ideal-greatest-difference-first):** What changes the most in the long run deserves a near step before what merely presses.
+- **Uses:** [Evolve Python code](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code)
+- **Used by:** [Optimize intent](../README.md)
+- **Entry call:** `esoi.run("know-scope-for-now", ...)`
+- **Selected implementation:** **[Shortest Block Holding Now](keep_metric_record/SPECS.md#know-scope-for-nowshortest-block-holding-now):** Rules: of the actor's blocks that hold the moment, their own before everyone's, then the shortest.
+- **Latest result:** not measured yet
+- **Metric:** **[Check answers against labels](keep_metric_record/SPECS.md#metric-for-know-which-scope-applies-now):** Show the people who rely on an implementation's answers how well it does on cases it has not seen.
+  - **Formula:** [(labelled-answer-check, 1)]
+  - **Measured by:**
+    - **[Check answers against labels](measurement_harness/labelled_answer_check/README.md):** Show the people who rely on an implementation's answers how well it does on cases it has not seen.
 
 ### [Compare implementations by metric](leaderboard/README.md) ([`leaderboard`](leaderboard/SPECS.md#leaderboard))
 
@@ -339,6 +365,31 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
   - **Measured by:**
     - **[Check answers against labels](measurement_harness/labelled_answer_check/README.md):** Show the people who rely on an implementation's answers how well it does on cases it has not seen.
       - **Parameters:** Cases: a period's candidates and what matters. Accepted answer: the step the person added.
+
+### [Keep next dates true](plan_in_periods/README.md) ([`keep-next-dates-true`](plan_in_periods/SPECS.md#keep-next-dates-true))
+
+**Purpose:** Keep the order of what comes next right without asking a person to maintain it.
+
+**Approach:** Move a date only when it no longer says what comes next, move a person's own date only for a clear reason, and show every move with why and a way back.
+
+**Application question:** Which of these dates no longer says what comes next?
+
+**Out of scope:** Choosing how items without a date are ordered. Deciding what a milestone says. Ordering between items that share a date.
+
+- **Problems:**
+  - **[Dates stop saying what is next](plan_in_periods/SPECS.md#prob-dates-stop-saying-what-is-next):** Dates are set once and then pass or fall out of order, so they no longer say what to do next, and keeping them right is work or a stream of questions.
+- **Ideals:**
+  - **[Greatest difference first](provide_measuring_solutions/measuring/leverage/SPECS.md#ideal-greatest-difference-first):** What changes the most in the long run deserves a near step before what merely presses.
+- **Uses:** [Evolve Python code](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code)
+- **Used by:** [Optimize intent](../README.md)
+- **Entry call:** `esoi.run("keep-next-dates-true", ...)`
+- **Selected implementation:** **[One Call Guarded by Who Set It](plan_in_periods/SPECS.md#keep-next-dates-trueone-call-guarded-by-who-set-it):** One model call sees every dated item and proposes moves. Code then drops any move of a person's date that neither passed nor changes its order with the item named as the reason.
+- **Latest result:** not measured yet
+- **Metric:** **[Check answers against labels](plan_in_periods/SPECS.md#metric-for-keep-next-dates-true):** Show the people who rely on an implementation's answers how well it does on cases it has not seen.
+  - **Formula:** [(labelled-answer-check, 1)]
+  - **Measured by:**
+    - **[Check answers against labels](measurement_harness/labelled_answer_check/README.md):** Show the people who rely on an implementation's answers how well it does on cases it has not seen.
+      - **Parameters:** Cases: a set of dated items and what matters. Accepted answer: the moves the person leaves standing.
 
 ### [Promote the best implementation](promote_the_winner/README.md) ([`promote-the-winner`](promote_the_winner/SPECS.md#promote-the-winner))
 
@@ -818,10 +869,12 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - **[Explore alternatives](alternative_exploration/README.md)** (solution with implementations): Widen the alternatives compared for a solution beyond what its contributors already know.
 - **[Work toward the next milestone](keep_metric_record/README.md)** (solution with implementations): Direct each piece of work to its solution's next priority, and show what it changed.
 - **[Understand next focus](keep_metric_record/README.md)** (solution with implementations): Direct present attention where it's most useful.
+- **[Know which scope applies now](keep_metric_record/README.md)** (solution with implementations): Keep what is next fitting the time of day and week it is asked in.
 - **[Compare implementations by metric](leaderboard/README.md)** (solution with implementations and parts below it): Determine the best implementation of each solution by its metric.
 - **[Measure implementations on real cases](measurement_harness/README.md)** (solution with implementations and parts below it): Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 - **[Plan toward a milestone in periods](plan_in_periods/README.md)** (solution with implementations): Show what to reach in each period, from now until a milestone is due.
 - **[Choose the highest leverage step](plan_in_periods/README.md)** (solution with implementations): Keep what would change the most from being crowded out of a period by what merely presses.
+- **[Keep next dates true](plan_in_periods/README.md)** (solution with implementations): Keep the order of what comes next right without asking a person to maintain it.
 - **[Promote the best implementation](promote_the_winner/README.md)** (solution with implementations): Make the best implementation of each solution its selection, for all who depend on it.
 - **[Run metrics when they can change a decision](when_metrics_are_run/README.md)** (solution with implementations and parts below it): Spare the people who run metrics from paying for measurements that cannot change a decision, and from skipping the ones a decision needs.
 - **[Run a tier before the one below has passed](when_metrics_are_run/README.md)** (solution with implementations and parts below it): Let the person or AI who is about to override see whether something else should be done instead.

@@ -5,6 +5,8 @@ What a project built on ESOI notices, and what it has to do. One entry says one 
 ## Unreleased
 
 - **Two new solutions about what to do first.** Measure leverage (`measure-leverage`) rates every candidate step on how much it would change in the long run, on a new `leverage` scale that leaves urgency out. Choose the highest leverage step (`choose-highest-leverage`) names one for a period, with why, its next small step and a date for the person to confirm. Both take your own model; nothing to change unless you use them.
+- **Keep next dates true** (`keep-next-dates-true`). Given dated items and who set each date, your model proposes moves with why; a person's date moves only if it passed or changes what comes first. Nothing to change unless you use it.
+- **What is next is ordered by date, level by level.** `esoi next` and `understand-next-focus` put first the branch whose next milestone date is soonest, no longer the first intent in the owner's order (that now settles ties). `know-scope-for-now` reads an actor's schedule. Pass `schedule`, `actor` and each intent's `under` to use them.
 - **`esoi run` on one component is much faster on a large project.** Choosing its cases and checking the stage order found the specification folders again for every answer. One project that took over 100 seconds for a free check now takes 12.
 
 ## 0.22.1 (2026-12-26)

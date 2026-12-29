@@ -39,7 +39,7 @@
 
 ### ideal-greatest-difference-first
 
-<!-- esoi-base: name=3b0bb1d1 principle=75b05d73 state_description=c4367a7d hints_of_measurement=07dd915c problem_ids=64db14f4 solution_ids=2b261833 parent_ideal_ids=357834a0 -->
+<!-- esoi-base: name=3b0bb1d1 principle=75b05d73 state_description=c4367a7d hints_of_measurement=07dd915c problem_ids=65f6036c solution_ids=4a5b862a parent_ideal_ids=357834a0 -->
 
 **Name:** Greatest difference first
 
@@ -52,10 +52,14 @@
 **Problem ids:**
 - [prob-urgent-crowds-out-leverage](#prob-urgent-crowds-out-leverage) (Leverage goes unjudged)
 - [prob-period-filled-by-urgency](../../../plan_in_periods/SPECS.md#prob-period-filled-by-urgency) (The period fills with what presses)
+- [prob-dates-stop-saying-what-is-next](../../../plan_in_periods/SPECS.md#prob-dates-stop-saying-what-is-next) (Dates stop saying what is next)
+- [prob-next-ignores-the-time](../../../keep_metric_record/SPECS.md#prob-next-ignores-the-time) (What is next ignores the time)
 
 **Solution ids:**
 - [measure-leverage](#measure-leverage) (Measure leverage)
 - [choose-highest-leverage](../../../plan_in_periods/SPECS.md#choose-highest-leverage) (Choose the highest leverage step)
+- [keep-next-dates-true](../../../plan_in_periods/SPECS.md#keep-next-dates-true) (Keep next dates true)
+- [know-scope-for-now](../../../keep_metric_record/SPECS.md#know-scope-for-now) (Know which scope applies now)
 
 **Parent ideal ids:**
 - [ideal-lasting-progress](../../../../SPECS.md#ideal-lasting-progress) (Lasting progress)
