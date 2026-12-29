@@ -124,6 +124,7 @@
    "real-use-replay": "esoi",
    "record-the-latest-interaction": "esoi",
    "remote-copy-sync": "esoi",
+   "repeat-settled-cases": "esoi",
    "retire-a-specification": "esoi",
    "retrofit-an-existing-project": "esoi",
    "reuse-outputs": "esoi",
@@ -131,9 +132,13 @@
    "review-tracker": "esoi",
    "roll-back-a-change": "esoi",
    "run-a-solution-flow": "esoi",
+   "run-despite-a-public-result": "esoi",
+   "run-past-the-ceiling": "esoi",
+   "run-past-unsolved-failures": "esoi",
    "second-reading": "esoi",
    "share-a-session": "esoi",
    "skill-distribution": "esoi",
+   "skip-a-tier": "esoi",
    "solution-consideration": "esoi",
    "solution-placement": "esoi",
    "solution-relevance": "esoi",
@@ -608,6 +613,16 @@
    "adapter_sync": "esoi.understanding.remote_copy_sync.interface"
   }
  },
+ "repeat-settled-cases": {
+  "default": "",
+  "inherits": [
+   "",
+   "when-metrics-are-run",
+   "on-a-decision"
+  ],
+  "modules": {},
+  "specializes": "when-metrics-are-run"
+ },
  "resource-metering": {
   "applies": "evolve-python-code",
   "default": "call-meter-and-run-cost",
@@ -676,6 +691,36 @@
    "recorded-flow-function": "esoi.runtime.run_a_solution_flow.flow_function"
   }
  },
+ "run-despite-a-public-result": {
+  "default": "",
+  "inherits": [
+   "",
+   "when-metrics-are-run",
+   "on-a-decision"
+  ],
+  "modules": {},
+  "specializes": "when-metrics-are-run"
+ },
+ "run-past-the-ceiling": {
+  "default": "",
+  "inherits": [
+   "",
+   "when-metrics-are-run",
+   "on-a-decision"
+  ],
+  "modules": {},
+  "specializes": "when-metrics-are-run"
+ },
+ "run-past-unsolved-failures": {
+  "default": "",
+  "inherits": [
+   "",
+   "when-metrics-are-run",
+   "on-a-decision"
+  ],
+  "modules": {},
+  "specializes": "when-metrics-are-run"
+ },
  "scripted-check": {
   "applies": "evolve-python-code",
   "default": "expect-checks",
@@ -715,6 +760,16 @@
   "modules": {
    "generated-public-copy": "esoi.structure.skill_distribution.interface"
   }
+ },
+ "skip-a-tier": {
+  "default": "",
+  "inherits": [
+   "",
+   "when-metrics-are-run",
+   "on-a-decision"
+  ],
+  "modules": {},
+  "specializes": "when-metrics-are-run"
  },
  "solution-consideration": {
   "applies": "evolve-python-code",
