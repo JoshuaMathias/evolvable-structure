@@ -16,7 +16,8 @@ WHY = "read by its cases when it ran"
 
 
 def noted(config: Config) -> Dict[Tuple[str, str], Dict[str, Tuple[str, str]]]:
-    """``{(component, arm): {file: (its digest then, the commit it ran at)}}`` from the newest outcome of each case, read again only when the log changed."""
+    """``{(component, arm): {file: (its digest then, the commit it ran at)}}`` from the newest outcome of each case, read again only when the log changed.
+    Where cases held different content of one file, the case that ran last speaks: a tier run again on the changed file is not out of date because of cases that have not run since."""
     path = config.root / config.runs_log
     try:
         info = path.stat()
@@ -27,7 +28,9 @@ def noted(config: Config) -> Dict[Tuple[str, str], Dict[str, Tuple[str, str]]]:
         newest: Dict[Tuple[str, str], Dict[str, run_log.Entry]] = {}
         for entry in run_log.read(path):
             if entry["kind"] == "case" and entry.get("status") != "reused" and '"inputs"' in (entry.get("row") or ""):
-                newest.setdefault((entry["component"], entry["impl"]), {})[entry["case_id"]] = entry
+                held_by_case = newest.setdefault((entry["component"], entry["impl"]), {})
+                held_by_case.pop(entry["case_id"], None)      # put last again: the cases stand in the order they last ran
+                held_by_case[entry["case_id"]] = entry
         READ[key] = {arm: {file: (str(held), entry["git_sha"]) for entry in entries.values() for file, held in (run_log.stored_row(entry).get("inputs") or {}).items()}
                      for arm, entries in newest.items()}
     return READ[key]
