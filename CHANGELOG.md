@@ -4,6 +4,7 @@ What a project built on ESOI notices, and what it has to do. One entry says one 
 
 ## Unreleased
 
+- **A tier is passed when each case has passed once, and twice where it had failed; a case that passed twice is not run again.** Before, a case could need up to five passes, and each change to the code rechecked every case. Now a change rechecks, once, the cases that passed only once. `--record` keeps the pass of a case confirmed on earlier versions. When a change bears on such a case, name it: `--only A,B`. [How a tier is worked](docs/explanation/when-metrics-are-run.md#iterate-on-the-failing-cases-before-the-whole-set).
 - **`esoi run` on one component is much faster on a large project.** Choosing its cases and checking the stage order found the specification folders again for every answer. One project that took over 100 seconds for a free check now takes 12.
 
 ## 0.22.1 (2026-12-26)

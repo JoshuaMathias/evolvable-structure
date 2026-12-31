@@ -169,9 +169,9 @@ These steps are not solutions of their own. Build is the work of implementing wh
     result with the date, the implementation, the version measured and which cases were used. Run a stage of the
     cascade only when its value is worth its cost; a stage not run stays empty (null), never estimated (10). Save every
     run, including one stopped midway. While improving an implementation, work the tier case by case and fix each
-    failure as it is noticed (11): cases that never passed first, then cases that sometimes fail until they pass twice in a
-    row (more when results disagree with nothing changed), then cases not run yet, then one recheck of the passes an earlier
-    version earned. Run every case past its failures only rarely, for a stated reason, and not before some cases pass
+    failure as it is noticed (11): cases that never passed first, then cases that have failed, until each has passed
+    twice since, then cases not run yet. The tier is passed when every case has passed once, and twice where it had failed. After a substantial change, recheck once the cases that passed
+    only once; a case that passed twice isn't run again unless a change bears on it or the implementation is a different one. Run every case past its failures only rarely, for a stated reason, and not before some cases pass
     (`metrics.md` "Working a tier").
 19. **Select by the metric, and record it in one place.** The best implementation by the authoritative metric becomes
     the default, ideally used automatically (4): the highest result at the latest stage ever run, unless a rival

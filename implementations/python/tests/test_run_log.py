@@ -85,8 +85,8 @@ def test_the_plain_command_takes_the_failing_case_first(tmp_path, monkeypatch):
     monkeypatch.setenv("ESOI_TEST_B", "1")
     _, rows, _ = run(cfg, score, "rl_failed", "--failed")
     assert rows[0]["ok"]
-    _, rows, _ = run(cfg, score, "rl_failed")   # the last failures and the pass are on one version, so C2 is asked for more passes; C1 is settled
-    assert [r["id"] for r in rows] == ["C2", "C2", "C3"]
+    _, rows, _ = run(cfg, score, "rl_failed")   # C2 has failed, so it is asked for a second pass; C1 is settled
+    assert [r["id"] for r in rows] == ["C2", "C3"]
     with pytest.raises(run_errors.RunError, match="nothing to rerun"):
         run(cfg, score, "rl_failed", "--failed")
 
@@ -131,10 +131,10 @@ def test_a_later_stage_reuses_cases_run_for_the_same_code_and_reruns_them_after_
     second, rows, lines = run(cfg, score, "rl_reuse", "--record")
     assert len(rows) == 3 and second["model_calls"] == 3   # the spend of the reused case is counted once, in its own row
     assert sum("reused" in line for line in lines) == 1 and "reused 1 case" in second["details"]
-    again, _, lines = run(cfg, score, "rl_reuse", "--fresh", "--force", "repeat-settled-cases: checking --fresh")
-    assert not any("reused" in line for line in lines)
     version[0] = "def5678"
-    _, _, lines = run(cfg, score, "rl_reuse")
+    _, _, lines = run(cfg, score, "rl_reuse")          # each passed once, on the version before
+    assert not any("reused" in line for line in lines)
+    again, _, lines = run(cfg, score, "rl_reuse", "--fresh", "--force", "repeat-settled-cases: checking --fresh")
     assert not any("reused" in line for line in lines)
     version[0] = "def5678-dirty"
     assert run_log.reusable(cfg.root / cfg.runs_log, "rl_reuse", "live", case_identity.cases_digest("rl_reuse", cfg.evaluation), "def5678-dirty", lambda version: True, {}) == {}

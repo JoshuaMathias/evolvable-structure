@@ -127,16 +127,17 @@ each case is next, and stops at the first failure so that it is fixed. The same 
 | Order | Cases | Settled when |
 |---|---|---|
 | 1. Never passed | failed every time so far, the latest failure first | it passes, and is then unsteady |
-| 2. Unsteady | has failed and has passed, those that failed last first | it passes twice in a row, or more often when results disagree (below) |
+| 2. Unsteady | has failed and has passed, those that failed last first | it has passed twice since it last failed |
 | 3. Not run yet | no recorded result, in the order of the set | it passes once |
-| 4. Passed on an earlier version | the code it measures has changed since, those that ever failed first | it passes once on this version |
+| 4. Passed once, on an earlier version | the code it measures has changed since, those that ever failed first | it passes a second time, and is then not run again for later versions |
 
-- **More passes when results disagree.** After a fix, two passes in a row settle a case. When a case passes on the very version it
-  failed on, nothing explains the pass, so each time the results on that version changed sides asks for one more pass, up to five. A case that
-  passes half the time gets two in a row one time in four, so two alone would settle many cases that still fail.
-- **What a new version keeps.** Every result stays in the case's history, so a change never sends the work back to the start: failures are
-  still first, and a run of passes carries over. What a change takes away is the right to call the tier passed, so an earlier pass is
-  rechecked once, last, when nothing is failing. Rechecking after each fix would be a whole run per fix. A version counts as changed only
+- **One pass each passes the tier, and two where a case had failed.** This is the default for every tier, the hundred cases of tier 5 included.
+  The goal is to get each case to green efficiently: a second pass is worth its cost where a failure gives a reason to doubt, and running every
+  case two or three times seldom is. A metric that needs more says so.
+- **What a new version keeps.** Every result stays in the case's history, so a change never sends the work back to the start. After a
+  substantial change the cases that passed only once are run once more, last, when nothing is failing. A case that has passed twice since it
+  last failed is not run again for later versions: a recorded result keeps its pass. When a change bears on such a case, name it (`--only A,B`).
+  Another implementation has a history of its own. A version counts as changed only
   when code the implementation measures changed, by the staleness rule below, so an unrelated commit rechecks nothing. An implementation that
   drives code in another repository names it (`[harness.also_runs]` in `esoi.toml`: `"component/implementation" = ["../app/src"]`), or a change there is not seen.
   What in that code is no code is named beside it (`":(exclude,glob)**/*.md"`), so that an edited page neither rechecks a case nor holds up a run.
@@ -162,7 +163,7 @@ broken everywhere, and the answer changes what is done next:
 - giving two implementations comparable numbers, or a before and after for a decision someone is about to make.
 
 It does not pay at the beginning, when the first failure usually shows a cause many cases share, nor while known failures wait, nor to see
-how much a number moves by chance: the passes in a row above answer that for the cases where it matters.
+how much a number moves by chance: the second pass above answers that for the cases where it matters.
 
 `--keep-going "reason"` runs it. Where a run may spend money the reason is required and kept with the run, and the run is refused while a case is
 unsolved or fewer than three pass (half the set, when it is smaller than six); `--force "GUARD: answer"` overrides that. A recorded run that may spend stops at
