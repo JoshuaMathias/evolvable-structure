@@ -75,7 +75,7 @@ theories = construct_theory(phenomenon, observations, known_theories, kind=kind)
 
 **Approach:** Compare cases that differ, or one case with what would otherwise be expected, and state the fewest laws that account for the difference without contradicting each other or the cases.
 
-**Application question:** What do you want to understand, and which cases of it do you know?
+**Application question:** What do you want to understand, and when have you seen it happen, or not happen?
 
 **Out of scope:** Choosing what to do about it, and deciding whether it is worth wanting.
 
@@ -299,7 +299,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Approach:** Find the theories that already answer the question, then propose others that would account for the cases those leave unexplained, each as laws that differ from the others in some case.
 
-**Application question:** Which explanations have you already considered, and what do they leave unexplained?
+**Application question:** What explanations have you already considered, and what do they leave unexplained?
 
 **Out of scope:** Choosing among the theories, which Measure scientific utility informs.
 

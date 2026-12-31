@@ -36,7 +36,7 @@ from esoi.understanding.spec_search.identifiers import tokens
 
 FILE = "knowledge.csv"
 COLUMNS = ["knowledge_id", "claim", "kind", "source", "perspective", "context", "solution_ids", "status", "status_by", "recorded", "expiration", "investigation_id"]
-KINDS = ("assumption", "best guess", "evidence", "theory", "perspective", "lesson")
+KINDS = ("assumption", "best guess", "evidence", "theory", "perspective", "feedback", "lesson")
 #: Kinds that record an event on a specification or intent, so a reader finds it by its kind and not by a prefix of the claim: `away` (an owner is away), `review` and `reviewed` (a change waits to
 #: be looked at, and the look is done), `override` (an owner's decision over a metric's choice or a finding), `archived` (a specification is retired, with the date and reason).
 EVENT_KINDS = ("away", "review", "reviewed", "override", "archived")
@@ -410,6 +410,8 @@ def problems(config, registry, history, on: Optional[datetime.date] = None) -> L
         item = item_of(row, on)
         if not item["source"]:
             out.append((key, "has no source; name a result, a graded address, a person's words with the date, or a mistake"))
+        if item["kind"] == "feedback" and item["source"] and not item["source"].lower().startswith("person:"):
+            out.append((key, "is feedback and doesn't say who gave it; write its source as `person:<who>, <date>`"))
         if item["kind"] not in KINDS + EVENT_KINDS:
             out.append((key, f"kind {item['kind']!r} is not one of {', '.join(KINDS + EVENT_KINDS)}"))
         if (row.get("status") or "active").strip().lower() not in STATUSES:

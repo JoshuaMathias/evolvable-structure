@@ -37,6 +37,10 @@
     "arm": "structure",
     "root": "ensure-structure"
    },
+   "theory-guided-strategy": {
+    "arm": "theory-guided-strategy",
+    "root": "reach-an-intended-state"
+   },
    "ui": {
     "arm": "ui",
     "root": "apply-framework"
@@ -57,6 +61,7 @@
    "brainstorm-specifications": "esoi",
    "communicate-intent": "esoi",
    "compare-with-alternatives": "esoi",
+   "construct-theory": "esoi",
    "consumer-check": "esoi",
    "contextual-knowledge": "esoi",
    "define-intent": "esoi",
@@ -76,6 +81,16 @@
    "evolve-research": "esoi",
    "evolve-way-of-working": "esoi",
    "evolve-without-breaking-dependents": "esoi",
+   "explain-a-phenomenon": "esoi",
+   "explain-change": "esoi",
+   "explain-events": "esoi",
+   "explain-evolution": "esoi",
+   "explain-experience": "esoi",
+   "explain-interaction": "esoi",
+   "explain-meaning": "esoi",
+   "explain-structure": "esoi",
+   "explain-systems": "esoi",
+   "explain-value": "esoi",
    "find-applicable-solution": "esoi",
    "find-risk-tags": "esoi",
    "ground-problems-in-context": "esoi",
@@ -99,6 +114,7 @@
    "measure-change-quality": "esoi",
    "measure-count-against-target": "esoi",
    "measure-daily-streak": "esoi",
+   "measure-fit-with-theory": "esoi",
    "measure-measurement-quality": "esoi",
    "measure-outcome-by-date": "esoi",
    "measure-rating-quality": "esoi",
@@ -120,6 +136,7 @@
    "provide-measuring-solutions": "esoi",
    "public-evidence": "esoi",
    "rating-scales": "esoi",
+   "reach-an-intended-state": "esoi",
    "readable-specs": "esoi",
    "real-use-replay": "esoi",
    "record-the-latest-interaction": "esoi",
@@ -233,6 +250,16 @@
    "understanding": "esoi.understanding.flow"
   }
  },
+ "construct-theory": {
+  "default": "",
+  "inherits": [
+   "",
+   "brainstorm-specifications",
+   "propose-from-context"
+  ],
+  "modules": {},
+  "specializes": "brainstorm-specifications"
+ },
  "consumer-check": {
   "applies": "evolve-python-code",
   "default": "consumer-command",
@@ -317,6 +344,96 @@
    "declared-interface": "esoi.runtime.implementation_selection.declare"
   },
   "specializes": "evolve-code"
+ },
+ "explain-change": {
+  "default": "",
+  "inherits": [
+   "",
+   "explain-a-phenomenon",
+   "laws-from-cases"
+  ],
+  "modules": {},
+  "specializes": "explain-a-phenomenon"
+ },
+ "explain-events": {
+  "default": "",
+  "inherits": [
+   "",
+   "explain-a-phenomenon",
+   "laws-from-cases"
+  ],
+  "modules": {},
+  "specializes": "explain-a-phenomenon"
+ },
+ "explain-evolution": {
+  "default": "",
+  "inherits": [
+   "",
+   "explain-a-phenomenon",
+   "laws-from-cases"
+  ],
+  "modules": {},
+  "specializes": "explain-change"
+ },
+ "explain-experience": {
+  "default": "",
+  "inherits": [
+   "",
+   "explain-a-phenomenon",
+   "laws-from-cases"
+  ],
+  "modules": {},
+  "specializes": "explain-a-phenomenon"
+ },
+ "explain-interaction": {
+  "default": "",
+  "inherits": [
+   "",
+   "explain-a-phenomenon",
+   "laws-from-cases"
+  ],
+  "modules": {},
+  "specializes": "explain-a-phenomenon"
+ },
+ "explain-meaning": {
+  "default": "",
+  "inherits": [
+   "",
+   "explain-a-phenomenon",
+   "laws-from-cases"
+  ],
+  "modules": {},
+  "specializes": "explain-a-phenomenon"
+ },
+ "explain-structure": {
+  "default": "",
+  "inherits": [
+   "",
+   "explain-a-phenomenon",
+   "laws-from-cases"
+  ],
+  "modules": {},
+  "specializes": "explain-a-phenomenon"
+ },
+ "explain-systems": {
+  "default": "",
+  "inherits": [
+   "",
+   "explain-a-phenomenon",
+   "laws-from-cases"
+  ],
+  "modules": {},
+  "specializes": "explain-a-phenomenon"
+ },
+ "explain-value": {
+  "default": "",
+  "inherits": [
+   "",
+   "explain-a-phenomenon",
+   "laws-from-cases"
+  ],
+  "modules": {},
+  "specializes": "explain-a-phenomenon"
  },
  "find-risk-tags": {
   "applies": "evolve-python-code",

@@ -59,6 +59,28 @@ ideal. This helps in both directions:
 [Measure fit with theory](../../implementations/python/esoi/optimization/provide_measuring_solutions/measuring/README.md) finds both. The set as a whole can also do better or worse
 than its parts suggest, since one solution can strengthen or undo another. So compare whole sets on the result they are for, and not only one part at a time.
 
+## One flow through every level
+
+The levels sort solutions by what they are for. Carrying them out is one flow that passes through all of them: airing the bedroom, a part of "cooler room", may come between two
+steps of "calmer mind". So a level is not a turn that has to end before the next one starts. Interfaces keep the two views in agreement:
+
+- **The same thing has the same name everywhere.** `attention` in one solution is `attention` in the next, at every level, so what one gives another can take.
+- **A solution's interface is what crosses its border.** Its inputs are what the solutions inside it need from elsewhere. Its outputs are what they give that is used elsewhere. What
+  one of them gives only to another inside stays inside.
+- **Nothing is read before something gives it, and nothing is given that nobody uses.** Writing the whole flow once, as code, shows both.
+
+## One ideal, served from another intent
+
+An intent that is shared by many people holds the ideals. A person's own strategies belong to that person's intent, and they are not one more level of the shared one. The person picks the ideals that
+apply and serves them as it suits their life. One strategy may serve several ideals, also ideals of different solutions, and one ideal may need several strategies. So the question to
+ask of a personal strategy is not "which solution is this under?" but "which ideals does it serve?", and of the whole set: "is any ideal served by nothing?" *Measure fit with theory* asks exactly this.
+
+This is what makes ideals reusable. A law holds for everyone in the context it states, while the problems differ from person to person and from month to month. Someone who recognizes a problem can start from the
+ideals and solutions that others found for it.
+
+A metric compares implementations by how well they achieve the ideals of their solution, so every measuring solution already rests on theory through those ideals. It needs no separate
+setting for it. *Measure fit with theory* is for the time before there are results.
+
 ## A theory is an implementation
 
 "Why do people sleep deeply?" is a question, and in ESOI a question of this kind is a solution, [Explain a phenomenon](../../implementations/python/esoi/structure/reach_an_intended_state/theory-guided-strategy/README.md).

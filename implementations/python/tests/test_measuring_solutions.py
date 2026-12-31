@@ -163,6 +163,18 @@ def test_the_same_claim_from_distinct_perspectives_is_two_knowledge_items(tmp_pa
     assert [r["perspective"] for r in rows] == ["Joshua", "the dissertation's field"] and rows[1]["context"] == "ESOI, 2026"
 
 
+def test_feedback_is_a_kind_of_knowledge_that_names_who_gave_it(tmp_path):
+    from types import SimpleNamespace
+    from esoi.structure.intent_registry.config import load
+    from esoi.understanding.solution_consideration import knowledge
+    config = load(make_repo(tmp_path))
+    given = {"kind": "feedback", "solution_ids": ["sol"]}
+    knowledge.add(config, {**given, "claim": "The page is too long.", "source": "person:Ana, 2026-12-30"})
+    nameless, _ = knowledge.add(config, {**given, "claim": "The button is hard to find.", "source": "a survey"})
+    registry = SimpleNamespace(every_solution=lambda: [{"solution_id": "sol"}])
+    assert [key for key, problem in knowledge.problems(config, registry, {}) if "who gave it" in problem] == [nameless]
+
+
 OLD = {"approach": "See the metric's record and cascading conditionals.", "description": "Carries out metric-speed for sol.",
        "measures_of_success": "metric-speed is recorded for every implementation of sol.", "milestones": "carries-out-metric",
        "milestones_sentence": json.dumps({"carries-out-metric": "metric-speed is carried out and its result recorded."})}

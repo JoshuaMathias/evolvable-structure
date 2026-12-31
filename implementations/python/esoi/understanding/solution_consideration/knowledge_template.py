@@ -11,14 +11,14 @@ from __future__ import annotations
 
 from typing import Dict, List
 
-DEFINITION = ("A piece of knowledge that informs a solution's definition or implementations: a chosen assumption, a best guess, evidence, a theory, a perspective or "
+DEFINITION = ("A piece of knowledge that informs a solution's definition or implementations: a chosen assumption, a best guess, evidence, a theory, a perspective, feedback or "
               "a lesson, with where it comes from and where it holds. Each item holds one perspective, a person's or a domain's: similar claims from distinct perspectives are "
               "separate items, each worded from its own perspective, never merged into one. Defined by the ESOI library, not by the template in the author's SKILL.md.")
 CONNECTS = "The Solutions it informs."
 PROMPTS = (
     ("claim", "What is known, in one sentence?", True),
-    ("kind", "Is it a chosen assumption, a best guess, evidence, a theory, a perspective, or a lesson?", True),
-    ("source", "Where does it come from: a measured result, public evidence with its grade, a person's own words, or a mistake?", True),
+    ("kind", "Is it a chosen assumption, a best guess, evidence, a theory (what causes something), a perspective, feedback on this solution, or a lesson?", True),
+    ("source", "Where does it come from: a measured result, public evidence with its grade, a person's own words (for feedback, who gave it), or a mistake?", True),
     ("perspective", "From whose perspective does it hold: a person's, or a domain's (a field of study or tradition)?", False),
     ("context", "In what context (population, conditions, time) does it hold?", False),
     ("status", "Does it still hold, or has it been superseded, contradicted or expired, and by what?", True),

@@ -136,7 +136,7 @@
 
 ### explain-a-phenomenon
 
-<!-- esoi-base: name=cc3b6744 approach=32d6eda5 purpose=ff7463c6 description=bda22e3c out_of_scope=85f64256 measures_of_success=c5a60bed milestones=ce18d58c limitations=97d98fb4 parameters=3c86b1a5 inputs=0e708d1f outputs=7986faee usage_notes=683ea20f application_question=73f5beb8 problem_ids=7677992a ideal_ids=624188dc metric_ids=8633155f implementations=a03ab71c selected=a03ab71c authoritative_metric_id=8633155f milestones_sentence=a56d64af -->
+<!-- esoi-base: name=cc3b6744 approach=32d6eda5 purpose=ff7463c6 description=bda22e3c out_of_scope=85f64256 measures_of_success=c5a60bed milestones=ce18d58c limitations=97d98fb4 parameters=3c86b1a5 inputs=0e708d1f outputs=7986faee usage_notes=683ea20f application_question=ac9b2061 problem_ids=7677992a ideal_ids=624188dc metric_ids=8633155f implementations=a03ab71c selected=a03ab71c authoritative_metric_id=8633155f milestones_sentence=a56d64af -->
 
 > Chosen now: [Laws from Cases that Differ](#explain-a-phenomenonlaws-from-cases) (it is the one selected).
 
@@ -166,7 +166,7 @@
 
 **Usage notes:** Take the kind whose required statements come closest to what the question asks for, and the most specific one if several do. If none comes close, use this solution itself. A sentence that tells someone what to do is not a law, however kindly it is put: it is a solution, or a way of doing one. A sentence that says what is worth wanting is a value, and belongs to an owner. One that praises something and also makes a claim is sorted by the claim.
 
-**Application question:** What do you want to understand, and which cases of it do you know?
+**Application question:** What do you want to understand, and when have you seen it happen, or not happen?
 
 **Problem ids:**
 - [prob-strategy-without-theory](#prob-strategy-without-theory) (Strategy without a theory)
@@ -496,7 +496,7 @@
 
 ### construct-theory
 
-<!-- esoi-base: name=d18f22d0 approach=3474f745 purpose=79977786 description=12ef9fe8 out_of_scope=429e9cb7 measures_of_success=c2ea3e06 milestones=d42f175a limitations=1d8efdfe parameters=91fc5df4 inputs=b8d27129 outputs=294a32fb application_question=af44bf76 specializes=79552eed problem_ids=7677992a ideal_ids=624188dc milestones_sentence=82e36dfc -->
+<!-- esoi-base: name=d18f22d0 approach=3474f745 purpose=79977786 description=12ef9fe8 out_of_scope=429e9cb7 measures_of_success=c2ea3e06 milestones=d42f175a limitations=1d8efdfe parameters=91fc5df4 inputs=b8d27129 outputs=294a32fb application_question=3dd05c35 specializes=79552eed problem_ids=7677992a ideal_ids=624188dc milestones_sentence=82e36dfc -->
 
 > Chosen now: [Proposals for What a Search Leaves Uncovered](../../../understanding/brainstorm_specifications/SPECS.md#brainstorm-specificationspropose-from-context) (inherited from brainstorm-specifications until this solution selects its own).
 
@@ -526,7 +526,7 @@
 
 **Outputs:** theories (each a new implementation of the solution that asks the question, with its laws)
 
-**Application question:** Which explanations have you already considered, and what do they leave unexplained?
+**Application question:** What explanations have you already considered, and what do they leave unexplained?
 
 **Specializes:** brainstorm-specifications
 
@@ -607,7 +607,7 @@
 **Parameters:**
 
 - **Measure scientific utility** ([measure-scientific-utility](../../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-scientific-utility))
-  - **Question:** Which explanations are you comparing, and which cases were they not made from?
+  - **Question:** What could explain this, and what have you seen that those explanations were not made from?
   - **Answer:** Theory: the implementation compared. Observations: cases that the theory was not made from.
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.

@@ -473,7 +473,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Approach:** Score each tested law by how likely it is to hold in the next case it speaks about, times how much it says, then weigh the average by how much of what was observed the theory accounts for.
 
-**Application question:** Which explanations are you comparing, and which cases were they not made from?
+**Application question:** What could explain this, and what have you seen that those explanations were not made from?
 
 **Out of scope:** Whether the phenomenon matters, and what to do about it.
 
@@ -494,7 +494,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Approach:** For each law, rate how far all the parts of the strategy together move the cause it names, then average over the laws by the strength each one states.
 
-**Application question:** Which part of what you do acts on this cause, and how fully?
+**Application question:** What do you do that acts on this cause, and how fully does it?
 
 **Out of scope:** Whether the theory is right, which Measure scientific utility tells, and whether the strategy worked, which only results tell.
 
