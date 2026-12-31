@@ -67,8 +67,8 @@ by one metric: how well their laws hold, and how much they say.
 
 ## What a theory can't tell
 
-That deep sleep is worth having is not a law. No case could contradict it. It is a value, and comes from the owner of the intent. A theory says what follows from what, and the
-owner says which of it to want. So the root of a strategy is always someone's intention.
+That deep sleep is worth having is not a law. No case could contradict it. It is a value. Values come from root assumptions: the ones the owner of the intent states and, where
+the owner states none, [ESOI's own](../../implementations/python/esoi/standards/apply_philosophy/SPECS.md). A theory says what follows from what, and the owner says which of it to want. So the root of a strategy is always someone's intention.
 
 A sentence that tells someone what to do, such as "avoid screens at night", is neither a law nor a value. It is a solution. When an ideal's principle reads like that, ask why it
 works, and the answer is the principle.

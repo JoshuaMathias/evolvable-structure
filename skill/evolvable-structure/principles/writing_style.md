@@ -15,6 +15,9 @@ One place for how the text of a specification's values, and the text a tool prin
 7. **Text in parentheses starts in lower case** unless it is a full sentence or starts with a proper name. The author, 2026-12-28.
    - Before: `priority_ability (Who you are when the ability is yours)`
    - After: `priority_ability (who you are when the ability is yours)`
+8. **A specification's name in running text is in italics**, so the eye sees where the name begins and ends. In a link, table cell, diagram or heading it stands as it is. The author, 2026-12-30: "it's hard to read otherwise".
+   - Before: `Make the bedroom darker gives the darkness that Sleep through the night needs.`
+   - After: `*Make the bedroom darker* gives the darkness that *Sleep through the night* needs.`
 
 ## Tool output
 
