@@ -23,6 +23,7 @@ from esoi.structure.intent_registry.config import Config
 
 INPUTS, VARIES = "inputs", "varies"     # the two parts a case's kept row gains
 GONE = "gone"
+KERNEL = ("/proc/", "/sys/", "/dev/")     # what the running system says about itself: it differs every time and is nobody's data
 NOT_DATA = (".py", ".pyc", ".pyi", ".so", ".pyd", ".dylib")
 UNSEEN = {"socket.connect": "a network connection", "subprocess.Popen": "another program", "os.system": "another program", "os.posix_spawn": "another program"}
 
@@ -99,6 +100,10 @@ def installed() -> List[Path]:
     return [Path(p).resolve() for p in dict.fromkeys(named) if p]
 
 
+def of_the_system(path: Path) -> bool:
+    return f"{path}/".startswith(KERNEL)
+
+
 class Inputs:
     """Notes and compares the inputs of one arm's cases."""
 
@@ -112,7 +117,7 @@ class Inputs:
 
     def counts(self, path: Path) -> bool:
         """Whether a path read while a case ran is an input: not Python's own, not a temporary file, not a log or cache, and not measured code, which the commit covers."""
-        if path in self.logs or not path.exists() or any(part in (".esoi_cache", "__pycache__") for part in path.parts):
+        if of_the_system(path) or path in self.logs or not path.exists() or any(part in (".esoi_cache", "__pycache__") for part in path.parts):
             return False
         if not path.is_relative_to(self.root) and any(path.is_relative_to(p) for p in self.passing):
             return False
@@ -169,4 +174,5 @@ class Inputs:
             return not (why.startswith(("files", "a database")) if paid else why)
         if kept.get(VARIES) and not paid:
             return False
-        return all(digest_of(Path(os.path.normpath(self.root / name))) == held for name, held in (kept.get(INPUTS) or {}).items())
+        held_files = ((Path(os.path.normpath(self.root / name)), held) for name, held in (kept.get(INPUTS) or {}).items())
+        return all(digest_of(path) == held for path, held in held_files if not of_the_system(path))

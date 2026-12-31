@@ -35,13 +35,14 @@ def noted(config: Config) -> Dict[Tuple[str, str], Dict[str, Tuple[str, str]]]:
 
 def changed(config: Config, component: str, impl: str, sha: str, until: str = "") -> List[str]:
     """The files the arm's cases read that are not what they were. For a range of commits git alone says so; for today the digest does, except that a change before ``sha`` (one that a person attested) counts no more."""
-    from esoi.optimization.measurement_harness.seen_inputs import digest_of
+    from esoi.optimization.measurement_harness.seen_inputs import digest_of, of_the_system
     files, base = noted(config).get((component, impl), {}), sha.removesuffix("-dirty")
     if not files:
         return []
     if until:
+        files = [p for p in files if not of_the_system(Path(os.path.normpath(config.root / p)))]
         return sorted(p for p in git_changes.compared(config.root, [base, until, "--", *files]) or {})
-    differing = [p for p, (held, _) in files.items() if digest_of(Path(os.path.normpath(config.root / p))) != held]
+    differing = [p for p, (held, _) in files.items() if not of_the_system(path := Path(os.path.normpath(config.root / p))) and digest_of(path) != held]
     if not differing:
         return []
     since = git_changes.changed_since(config.root, base, differing) or []
