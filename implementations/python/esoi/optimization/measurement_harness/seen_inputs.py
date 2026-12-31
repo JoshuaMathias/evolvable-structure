@@ -101,7 +101,8 @@ def installed() -> List[Path]:
 
 
 def of_the_system(path: Path) -> bool:
-    return f"{path}/".startswith(KERNEL)
+    """Whether a path is nobody's data: the running system's own files, or anything in a folder of cached copies."""
+    return f"{path}/".startswith(KERNEL) or any("cache" in part.lower() for part in path.parts[:-1])
 
 
 class Inputs:
@@ -117,7 +118,7 @@ class Inputs:
 
     def counts(self, path: Path) -> bool:
         """Whether a path read while a case ran is an input: not Python's own, not a temporary file, not a log or cache, and not measured code, which the commit covers."""
-        if of_the_system(path) or path in self.logs or not path.exists() or any(part in (".esoi_cache", "__pycache__") for part in path.parts):
+        if of_the_system(path) or path in self.logs or not path.exists() or path.name in (".esoi_cache", "__pycache__"):
             return False
         if not path.is_relative_to(self.root) and any(path.is_relative_to(p) for p in self.passing):
             return False
