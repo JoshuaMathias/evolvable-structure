@@ -68,6 +68,33 @@
 
 > Not filled in (add a line such as `**Context:** text` to fill one): Context, Parent problem ids, Parent ideal ids.
 
+### prob-worth-known-only-afterwards
+
+<!-- esoi-base: name=2c6fc27c description=24d3a532 who_has_it=726c6849 significance=e200ed7d impediment=90466a40 constraints=517a7365 workarounds=4050d824 solution_ids=55ab2804 ideal_ids=624188dc -->
+
+**Name:** Worth known only afterwards
+
+**Description:** How good an explanation or a strategy is becomes clear only after someone has relied on it, although the cases already known and the reasons already given say much of it beforehand.
+
+**Who has it:** Those who choose what to believe or what to do before results exist.
+
+**Significance:** On one extreme, months go into a strategy that left out what its own reasons called for; on the other extreme, a confident explanation is preferred to a tested one.
+
+**Impediment:** An explanation that sounds complete and a strategy that has many parts both look good at a glance. Which cases a claim was tested on, and which reason no part serves, has to be asked for.
+
+**Constraints:** Use what is already known, at little cost. Say plainly that a rating beforehand is not a result.
+
+**Workarounds:** Asking an expert, choosing the most convincing account, and trying it to see.
+
+**Solution ids:**
+- [measure-scientific-utility](#measure-scientific-utility) (Measure scientific utility)
+- [measure-fit-with-theory](#measure-fit-with-theory) (Measure fit with theory)
+
+**Ideal ids:**
+- [ideal-every-step-has-its-reason](../../../structure/reach_an_intended_state/theory-guided-strategy/SPECS.md#ideal-every-step-has-its-reason) (Reasoned action)
+
+> Not filled in (add a line such as `**Context:** text` to fill one): Context, Parent problem ids, Parent ideal ids.
+
 ## Ideals
 
 ### ideal-measure-defined-once
@@ -119,6 +146,8 @@
 > - [measure-by-perspective](#measure-by-perspective): Carry the perspective and the holder as optional parameters of the class, each resolved from the tier that places the solution, then the classes the solution specializes, then the default of this class. No implementation is selected yet.
 > - [compare-with-alternatives](#compare-with-alternatives): Write the protocol first: question, alternatives, tasks, one deciding measure, analysis and limits. Try the setup on tasks that are never counted, freeze what is measured, run every alternative on the same tasks, analyse as written, have reviewers who weren't involved look for faults, and publish a report and one chart. No implementation is selected yet.
 > - [ask-skeptics-to-try-it](#ask-skeptics-to-try-it): Choose perspectives that differ in expertise, need and patience, including people who won't understand it. Draw them at random, and write each one's task before they start. Give each a copy of its own and no word of what others said, and hide known faults in the copies of a few who don't count, to see whether faults are noticed. Ask three, then ten, then thirty, then a hundred, and go back after a miss with everything fixed and with new people. No implementation is selected yet.
+> - [measure-scientific-utility](#measure-scientific-utility): Score each tested law by how likely it is to hold in the next case it speaks about, times how much it says, then weigh the average by how much of what was observed the theory accounts for. No implementation is selected yet.
+> - [measure-fit-with-theory](#measure-fit-with-theory): For each law, rate how far all the parts of the strategy together move the cause it names, then average over the laws by the strength each one states. No implementation is selected yet.
 > - [measure-change-quality](change_quality/SPECS.md#measure-change-quality): Find what applies to a change from its files, hand that over before the work, and judge the work by the same finding. Chosen now: [Each Rule, Then Together](change_quality/SPECS.md#measure-change-qualityeach-rule-then-together) (it is the one selected).
 > - [metric-refinement](metric_refinement/SPECS.md#metric-refinement): Hold each metric to its intent owner's own judgement of what it should value, compare alternative forms of the metric by that judgement, and refine it wherever its results and that judgement differ. Chosen now: [Fit Rated by the Intent Owner](metric_refinement/SPECS.md#metric-refinementowner-rated-fit) (it is the one selected).
 > - [measure-screen-quality](screen_quality/SPECS.md#measure-screen-quality): Look at each changed screen as the person who meets it for the first time and then as an expert designer, and let no single weakness hide behind the rest. Chosen now: [Rating after a First Look](screen_quality/SPECS.md#measure-screen-qualitylook-first-then-rate) (it is the one selected).
@@ -1087,6 +1116,100 @@
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Inputs, Outputs, Effects, Usage notes, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+
+### measure-scientific-utility
+
+<!-- esoi-base: name=dce5fa60 approach=cf386b52 purpose=2ee5e123 description=64a40bbc out_of_scope=0754610f measures_of_success=06e5d814 milestones=956174e3 limitations=b63d9e33 inputs=0d0b3da1 outputs=057e39dd usage_notes=c604e97a application_question=517d4432 specializes=585c7005 problem_ids=8b518aa4 ideal_ids=624188dc milestones_sentence=82271c6a -->
+
+> No implementation is selected yet.
+
+> Inherited, and not written here: knowledge, metrics, parameters from measure-by-perspective.
+
+**Name:** Measure scientific utility
+
+**Approach:** Score each tested law by how likely it is to hold in the next case it speaks about, times how much it says, then weigh the average by how much of what was observed the theory accounts for.
+
+**Purpose:** Tell which theory explains the cases best.
+
+**Description:** A theory is useful when it says something definite and keeps holding. Each law that a case has tested is scored for how likely it is to hold in the next case it speaks about, times how much it says. The average over those laws is multiplied by the share of the observations that the theory accounts for, so a theory gains nothing from a bold law that no case has tested, or from leaving out what it can't explain.
+
+**Out of scope:** Whether the phenomenon matters, and what to do about it.
+
+**Measures of success:** How often the theory that scored higher also holds better in cases that became known later.
+
+**Milestones:**
+- hundred-theories-compared
+  - **Sentence:** In each of a hundred cases that cover the kinds of explanation, the better theory scores higher.
+
+**Limitations:** It sees only the observations given. A theory that no case has tested yet has no score, even if it is right.
+
+**Inputs:** theory (its laws), observations (cases the theory was not made from, each with how reliable it is, from 0 to 1)
+
+**Outputs:** score (from 0 to 1), weakest_law (the law that lowers the score most), untested_laws (the predictions still to test)
+
+**Usage notes:** A law speaks about a case in which the cause it names is present or changes. How likely it is to hold is the share of those cases that agree with it, each counted as much as it is reliable. A law is read as a tendency unless it says always, every, only or never, and one contradiction of reliability 0.8 or more brings a law that says so to 0. How much a law says is 0 when it rules nothing out, 0.5 when it gives a direction or a category, and 1 when it also gives how much, so that a number could be wrong. An observation is accounted for when a law speaks about it and agrees with it, and counts as much as it is reliable. A law that no case speaks about is left out and listed as a prediction still to test, so it neither helps nor harms. A theory with no tested law has no score yet. That one thing has no effect on another can count against a theory, and explains nothing itself.
+
+**Application question:** Which explanations are you comparing, and which cases were they not made from?
+
+**Specializes:** measure-by-perspective
+
+**Problem ids:**
+- [prob-worth-known-only-afterwards](#prob-worth-known-only-afterwards) (Worth known only afterwards)
+
+**Ideal ids:**
+- [ideal-every-step-has-its-reason](../../../structure/reach_an_intended_state/theory-guided-strategy/SPECS.md#ideal-every-step-has-its-reason) (Reasoned action)
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
+
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Parameters, Effects, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Perspective, Holder.
+
+### measure-fit-with-theory
+
+<!-- esoi-base: name=6a92f7d0 approach=28d5b406 purpose=7981aae6 description=45e74ae2 out_of_scope=c7704966 measures_of_success=f552b02e milestones=b985bb3e limitations=69f06a38 parameters=ff5e4a69 inputs=60db30fd outputs=1381baad usage_notes=ee17ffea application_question=4b1e9946 specializes=585c7005 problem_ids=8b518aa4 ideal_ids=624188dc milestones_sentence=625a53d3 -->
+
+> No implementation is selected yet.
+
+> Inherited, and not written here: knowledge, metrics from measure-by-perspective.
+
+**Name:** Measure fit with theory
+
+**Approach:** For each law, rate how far all the parts of the strategy together move the cause it names, then average over the laws by the strength each one states.
+
+**Purpose:** Show how fully a strategy acts on the causes its theory names, and where it is weakest.
+
+**Description:** Before a strategy has results, the theory it rests on already says what it should act on. Each law is read as a question: which part of the strategy moves the cause this law names, and how far? What no part moves is where the strategy is weakest, and a part that moves no cause of the theory is either not needed or shows what the theory has missed.
+
+**Out of scope:** Whether the theory is right, which Measure scientific utility tells, and whether the strategy worked, which only results tell.
+
+**Measures of success:** How often the strategy that scored higher reached its intended state more often.
+
+**Milestones:**
+- hundred-strategies-read
+  - **Sentence:** In each of a hundred cases, the law served least and the parts no law explains are the ones an expert names.
+
+**Limitations:** A full fit with a weak theory says little, so the theory's scientific utility is stated beside the score.
+
+**Parameters:** theory (the laws the strategy is read against)
+
+**Inputs:** strategy (its solutions, or what a person does)
+
+**Outputs:** score (from 0 to 1), weakest_law (the law served least; of several, the one that states the strongest relationship), unexplained_solutions (the parts that move no cause any law names), harmful_solutions (the parts that move a cause the wrong way)
+
+**Usage notes:** Rate each law 0 when nothing moves its cause, the parts cancel out or they move it the wrong way, 0.5 when they move it but not enough for the intended state, and 1 when they move it enough. The score is never above that of a cause the theory calls necessary. A law that the owner has marked as served elsewhere is left out and listed, and a part that moves only its cause is still explained. A part that moves a cause the wrong way is listed as harmful, not as unexplained.
+
+**Application question:** Which part of what you do acts on this cause, and how fully?
+
+**Specializes:** measure-by-perspective
+
+**Problem ids:**
+- [prob-worth-known-only-afterwards](#prob-worth-known-only-afterwards) (Worth known only afterwards)
+
+**Ideal ids:**
+- [ideal-every-step-has-its-reason](../../../structure/reach_an_intended_state/theory-guided-strategy/SPECS.md#ideal-every-step-has-its-reason) (Reasoned action)
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
+
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Effects, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Perspective, Holder.
 
 ## Metrics
 

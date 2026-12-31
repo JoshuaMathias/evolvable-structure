@@ -4,6 +4,7 @@ What a project built on ESOI notices, and what it has to do. One entry says one 
 
 ## Unreleased
 
+- **Theory and strategy have solutions of their own.** *Reach an intended state* is the root of every strategy. *Explain a phenomenon* asks why something is as it is, with eight kinds from structure to experience (and evolution as a kind of change), and each theory that answers is an implementation. *Construct theory* proposes the theories worth comparing. *Measure scientific utility* tells which explains the cases best, and *Measure fit with theory* shows which reason a strategy serves least. [A strategy and its theory are one ladder](docs/explanation/a-strategy-and-its-theory-are-one-ladder.md).
 - **A tier is passed when each case has passed once, and twice where it had failed; a case that passed twice is not run again.** Before, a case could need up to five passes, and each change to the code rechecked every case. Now a change rechecks, once, the cases that passed only once. `--record` keeps the pass of a case confirmed on earlier versions. When a change bears on such a case, name it: `--only A,B`. [How a tier is worked](docs/explanation/when-metrics-are-run.md#iterate-on-the-failing-cases-before-the-whole-set).
 - **`esoi run` on one component is much faster on a large project.** Choosing its cases and checking the stage order found the specification folders again for every answer. One project that took over 100 seconds for a free check now takes 12.
 

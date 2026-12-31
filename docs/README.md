@@ -135,6 +135,7 @@ Facts to look up.
 - [The skill text API](reference/skill-text.md): `esoi.skill_text` and `esoi.skill_dir`, the packaged skill read from Python.
 - [The lock: file, API, command line and exit codes](reference/lock.md): `esoi lock`, `esoi.runtime.implementation_selection.lock`, the status plan.
 - [Scope the role of a solution](how-to/scope-the-role-of-a-solution.md): purpose, exclusions and what a solution uses; rule S49.
+- [A strategy and its theory are one ladder](explanation/a-strategy-and-its-theory-are-one-ladder.md): what to do and why it works, read down as a strategy and up as a theory.
 - [A solution holds alternatives of one job](explanation/a-solution-holds-alternatives-of-one-job.md): read the implementation list for purpose and specificity; split by purpose.
 - [Start from the flow](how-to/start-from-the-flow.md): write the flow the coherence paragraph describes, in the medium of the implementation, then what it reaches; rule S50.
 - [Operator: who carries a solution out](reference/operator.md): how the field is written, when nobody else can do it, and lists.
