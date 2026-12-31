@@ -19,15 +19,15 @@ def code_changed_reason(config: Config, component: str, row: Dict[str, str]) -> 
     ignores = rescore_ignores(config, component)
     own = measured(config, component, row.get("impl", "")) if ignores else (lambda path: False)
     if ownership_index.rule_for(config) == "repo_wide":
-        read = what_it_read.changed(config, component, row.get("impl", ""), sha)
+        read = what_it_read.changed(config, component, row.get("impl", ""), sha, sample=row.get("sample") or "")
         since = changed_since(config, sha)
         if since is None and not read:
             return code_fingerprint.judged_without_history(config, component, row.get("impl", ""), sha, stored)
         changed = [*read, *(p for p in since or [] if p not in read and not ignored(p, ignores, own))]
         return f"the measured code changed since its commit {sha} ({changed[0]}{' and others' if len(changed) > 1 else ''})" if changed else ""
-    found = staleness.explain(config, component, row.get("impl", ""), sha)
+    found = staleness.explain(config, component, row.get("impl", ""), sha, sample=row.get("sample") or "")
     if found is None:
-        read = what_it_read.changed(config, component, row.get("impl", ""), sha)
+        read = what_it_read.changed(config, component, row.get("impl", ""), sha, sample=row.get("sample") or "")
         return f"a file its cases read changed since its commit {sha} ({read[0]})" if read else code_fingerprint.judged_without_history(config, component, row.get("impl", ""), sha, stored)
     counts = [c for c in found["counts"] if c.endswith(what_it_read.WHY) or not ignored(c.split(", ", 1)[0], ignores, own)]
     if not counts:
