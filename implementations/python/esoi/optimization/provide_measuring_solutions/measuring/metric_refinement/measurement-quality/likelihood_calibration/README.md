@@ -104,11 +104,12 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Application question:** What shows, later, that it really did its job?
 
-**Inherited:** knowledge from measure-by-perspective
+**Inherited:** knowledge, metrics from measure-by-perspective
 
 - **Used by:** [Rate a measure's specification](../measure_rating/README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
+- **Metric (inherited from measure-by-perspective):** **[Measure the share of tries that turned out right](../../../SPECS.md#metric-for-measure-from-a-perspective):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
 ### [Observe outcomes of results](SPECS.md#outcome-observation) ([`outcome-observation`](SPECS.md#outcome-observation))
 

@@ -7,12 +7,13 @@
 
 **Sub-intents**:
 - [evolvability](provide_evolvable_approaches/evolvability/SPECS.md#evolvability) (Evolvable Approaches)
+- [theory-guided-strategy](reach_an_intended_state/theory-guided-strategy/SPECS.md#theory-guided-strategy) (Theory-guided Strategy)
 
 ## Intent
 
 ### structure
 
-<!-- esoi-base: name=e7e1f186 vision_statement=a38ed4ad opportunities=cecec44a solution_coherence=aba2ded2 solution_diagram=9074288b implements=664cb3d9 description=298be656 advantages=ac512d41 disadvantages=62d9ca2e artifacts=e6f31a83 uses_solution_ids=266719e3 -->
+<!-- esoi-base: name=e7e1f186 vision_statement=a38ed4ad opportunities=cecec44a solution_coherence=43c18ec0 solution_diagram=9074288b implements=664cb3d9 description=298be656 advantages=ac512d41 disadvantages=62d9ca2e artifacts=e6f31a83 uses_solution_ids=266719e3 -->
 
 **Name:** Structure Tools
 
@@ -20,7 +21,7 @@
 
 **Opportunities:** A structure that verifies and measures itself could be kept almost entirely by AI. A library of reusable problems, ideals, solutions and metrics, each adaptable to the intent that takes it up, could let an intent begin from what other intents have specified. Metrics may gain the most from a library of their own, in which measures used across an industry are matched to solutions by meaning and each metric's implementations keep improving. Ideals could be shared as values and truths. A shared problem is the least certain to be worthwhile, since a problem is tied closely to the intent that has it.
 
-**Solution coherence:** An intent keeps the benefit of what is built on it when one network says what stays, what may change and what comes next, and when that network is known to be sound after every change. Hold intent specifications holds the network, in which each solution's specification stays stable for those who depend on it, its implementations may change, and its milestones give the next priority. It takes the fields of every specification from the author's templates through Follow the specification template, so a refinement of the templates reaches everything written to them. It leaves what is built to state its own facts through Derive facts from what is built, so no one specifies them a second time. Adopt solutions defined elsewhere lets an intent build on solutions defined under another intent, and resolves each reference against the specifications in Hold intent specifications. Map parts to purposes gives every part of what is built a solution it serves, which it reads from Hold intent specifications, so a change of intent shows the parts it touches. Check the structure rules verifies on every change that the whole is still sound. It reads the network from Hold intent specifications, the fields a specification must have from Follow the specification template, and the solution each part serves from Map parts to purposes. It then reports where the work is divided worst, which it learns from Assess how a structure divides work, without stopping a change for it. It verifies that the pages people read and correct, and the tables they review, still say what the specifications say, through Display specifications readably, Correct specifications in place and Review intents with their results. It verifies each metric's tiers through Compare implementations by metric, and each selected implementation through Select implementations by context. Distribute guidance delivers the author's current guidance, whole and safe to share, to every project that adopts the library's standards, so a project benefits from the standards without copying them. Weigh structure against its cost keeps all of this worth its cost by weighing each rule that Check the structure rules runs against the mistakes the rule prevents. Provide evolvable approaches gives each solution an approach that lets its implementations change without disturbing those who depend on it, and Adopt solutions defined elsewhere follows each solution to the approach it names.
+**Solution coherence:** An intent keeps the benefit of what is built on it when one network says what stays, what may change and what comes next, and when that network is known to be sound after every change. Hold intent specifications holds the network, in which each solution's specification stays stable for those who depend on it, its implementations may change, and its milestones give the next priority. It takes the fields of every specification from the author's templates through Follow the specification template, so a refinement of the templates reaches everything written to them. It leaves what is built to state its own facts through Derive facts from what is built, so no one specifies them a second time. Adopt solutions defined elsewhere lets an intent build on solutions defined under another intent, and resolves each reference against the specifications in Hold intent specifications. Map parts to purposes gives every part of what is built a solution it serves, which it reads from Hold intent specifications, so a change of intent shows the parts it touches. Check the structure rules verifies on every change that the whole is still sound. It reads the network from Hold intent specifications, the fields a specification must have from Follow the specification template, and the solution each part serves from Map parts to purposes. It then reports where the work is divided worst, which it learns from Assess how a structure divides work, without stopping a change for it. It verifies that the pages people read and correct, and the tables they review, still say what the specifications say, through Display specifications readably, Correct specifications in place and Review intents with their results. It verifies each metric's tiers through Compare implementations by metric, and each selected implementation through Select implementations by context. Distribute guidance delivers the author's current guidance, whole and safe to share, to every project that adopts the library's standards, so a project benefits from the standards without copying them. Weigh structure against its cost keeps all of this worth its cost by weighing each rule that Check the structure rules runs against the mistakes the rule prevents. Provide evolvable approaches gives each solution an approach that lets its implementations change without disturbing those who depend on it, and Adopt solutions defined elsewhere follows each solution to the approach it names. Reach an intended state is the job that every strategy in any field carries out, so an intent of any kind can apply it from here.
 
 **Solution diagram:** flowchart LR; n0["Distribute guidance"]; n1["Hold intent specifications"]; n2["Follow the specification template"]; n3["Derive facts from what is built"]; n4["Adopt solutions defined elsewhere"]; n5["Map parts to purposes"]; n6["Check the structure rules"]; n7["Assess how a structure divides work"]; n8["Display specifications readably"]; n9["Correct specifications in place"]; n10["Review intents with their results"]; n11["Compare implementations by metric"]; n12["Select implementations by context"]; n13["Weigh structure against its cost"]; n2 -->|"The fields of each specification template"| n1; n3 -->|"The facts that what is built states of itself"| n1; n1 -->|"The specifications a reference resolves to"| n4; n1 -->|"The solutions a part may serve"| n5; n1 -->|"The network to verify"| n6; n2 -->|"The fields a specification must have"| n6; n5 -->|"The solution each part serves"| n6; n7 -->|"How well the work is divided, and where it is worst"| n6; n8 -->|"The pages people read"| n6; n9 -->|"The corrections people make on a page"| n6; n10 -->|"The tables people review"| n6; n11 -->|"The tiers of each metric"| n6; n12 -->|"The implementation selected for each solution"| n6; n6 -->|"The rules run and the exceptions granted"| n13
 
@@ -162,6 +163,32 @@
 - [prob-progress-waits-on-people](../SPECS.md#prob-progress-waits-on-people) (Progress waits on people)
 
 > Not filled in (add a line such as `**Context:** text` to fill one): Context, Impediment, Constraints, Workarounds, Parent ideal ids.
+
+### prob-effort-apart-from-intention
+
+<!-- esoi-base: name=709895c6 description=b2a747e8 who_has_it=323b41d3 significance=65bc2e4b impediment=e80540c7 constraints=103afb1a workarounds=4c8fae72 solution_ids=3e4e0e92 ideal_ids=624188dc -->
+
+**Name:** Effort apart from intention
+
+**Description:** What someone wants to be different and what they do each day are decided apart, so much of the effort goes to what the result hardly depends on.
+
+**Who has it:** People and organizations with something they want to change.
+
+**Significance:** On one extreme, people work hard for years and stay where they were; on the other extreme, they wait for a perfect plan and don't begin.
+
+**Impediment:** An intention is a state, and a day is made of actions. The connection between them runs through several levels of cause, and few people have those in view when they choose what to do.
+
+**Constraints:** Let someone begin today with what they know. Leave what is worth intending to them.
+
+**Workarounds:** Goals, task lists, programs made by others, and working harder.
+
+**Solution ids:**
+- [reach-an-intended-state](reach_an_intended_state/SPECS.md#reach-an-intended-state) (Reach an intended state)
+
+**Ideal ids:**
+- [ideal-every-step-has-its-reason](reach_an_intended_state/theory-guided-strategy/SPECS.md#ideal-every-step-has-its-reason) (Reasoned action)
+
+> Not filled in (add a line such as `**Context:** text` to fill one): Context, Parent problem ids, Parent ideal ids.
 
 ## Ideals
 

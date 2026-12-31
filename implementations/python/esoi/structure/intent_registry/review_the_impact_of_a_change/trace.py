@@ -22,7 +22,7 @@ UP = {"problem": ("ideal_ids", "parent_problem_ids", "parent_ideal_ids"), "ideal
       "solution": ("problem_ids", "ideal_ids", "parent_problem_ids", "parent_ideal_ids", "specializes", "applies", "authoritative_metric_id"),
       "metric": ("measuring_solution_ids", "parent_metric_ids", "solution_ids"), "implementation": ("solution_id",), "intent": ("implements",)}
 KEYS = {"problem": "problem_id", "ideal": "ideal_id", "solution": "solution_id", "metric": "metric_id", "implementation": "implementation_id"}
-ASSUMPTION_KINDS = ("assumption", "theory", "perspective", "evidence", "best guess", "lesson")
+ASSUMPTION_KINDS = ("assumption", "theory", "perspective", "evidence", "best guess", "feedback", "lesson")
 
 
 def today() -> str:

@@ -10,7 +10,7 @@ One row per piece of knowledge a solution's definition or implementations rest o
 |---|---|
 | `knowledge_id` | a stable id, `k-<solution id>-<n>` by default |
 | `claim` | one sentence |
-| `kind` | assumption, best guess, evidence, theory, perspective or lesson |
+| `kind` | assumption, best guess, evidence, theory, perspective, feedback or lesson |
 | `source` | `result:<component>/<arm>@<date>`, `url:<address> grade <A-D>` (each letter as [the public evidence grade](../how-to/use-public-evidence.md#the-grade-in-short) defines it), `person:<who>, <date>: "<their words>"`, `mistake:<spec id>`, or free text (the weakest) |
 | `perspective` | from whose perspective it holds, a person's or a domain's (a field of study or tradition, as for a dissertation or a research system) (optional; a row without it stays valid; a library field, defined here and not in the template) |
 | `context` | in what context (population, conditions, time) it holds (optional; a library field, one question apart from the perspective) |
@@ -33,9 +33,9 @@ and not by `SKILL.md`: [the knowledge template](templates/knowledge.md). Write e
 
 1. **One claim sentence** that says what the knowledge implies for the solution, not only what it is a fact about ("A measurement is worth running only
    when what it could change in the decision is worth more than it costs", not "Value of information").
-2. **A kind**: `assumption` (chosen, not shown), `best guess`, `evidence` (measured or observed), `theory`, `perspective` (a view that informs without
-   being shown) or `lesson` (a recorded mistake that taught it). The template names assumptions, best guesses, evidence, theories and perspectives; `lesson` is
-   the library's addition for knowledge that came from a recorded mistake.
+2. **A kind**: `assumption` (chosen, not shown), `best guess`, `evidence` (measured or observed), `theory` (what causes something), `perspective` (a view that informs without
+   being shown), `feedback` (what someone said about this solution or its use; its source names who) or `lesson` (a recorded mistake that taught it). The template names assumptions, best guesses, evidence, theories and perspectives; `feedback` and
+   `lesson` are the library's additions. A root assumption is an `assumption` whose source is the intent's owner.
 3. **A source** a reader can follow: the author and year, a result, a link with its grade, a person's words, or "chosen by the author" for an assumption.
 
 On the specs page a solution's knowledge is that list, one bullet per item, the claim first and a compact tail for the kind and source:
@@ -82,5 +82,5 @@ tagged `solution:<id>` with their kind and source as fields, and an inactive ite
 
 ## Rule S61
 
-Each row has a source, a known kind, status and solution; an active row past its expiration is flagged; a row sourced on a result is
+Each row has a source, a known kind, status and solution; the source of `feedback` names a person; an active row past its expiration is flagged; a row sourced on a result is
 flagged when a newer result of the same arm departs from it by a tenth or more. Waive one row by its id.

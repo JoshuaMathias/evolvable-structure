@@ -67,3 +67,13 @@ def test_a_project_s_own_specifications_are_a_situation(cfg):
     found = rules.next_focus(held)
     assert held.intents and found.priority and all(c.kind in (rules.LOOK_BACK, rules.SPECIFY) for c in found.candidates)
     assert not any(c.lack == "problems" for c in found.candidates if c.intent_id == found.priority.intent_id)
+
+
+def test_the_level_lacks_a_line_for_what_has_only_a_name_and_for_a_problem_nothing_serves():
+    from types import SimpleNamespace
+    solution = {"solution_id": "water", "intent_id": "garden", "name": "Water", "approach": "Water before the heat.", "problem_ids": "prob-dry"}
+    problem = lambda ident, said: {"problem_id": ident, "intent_id": "garden", "description": said}      # noqa: E731
+    loaded = SimpleNamespace(problems=[problem("prob-dry", "The soil dries out."), problem("prob-slugs", "Slugs eat the leaves.")], ideals=[],
+                             every_solution=lambda: [solution, {**solution, "solution_id": "fence", "approach": ""}, {**solution, "solution_id": "bought", "approach": "", "adopts": "@shop/bought"},
+                                                     {**solution, "solution_id": "cook", "intent_id": "kitchen", "approach": ""}])
+    assert rules.outline_gaps(loaded, "garden") == ("fence", "prob-slugs")

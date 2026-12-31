@@ -37,6 +37,10 @@
     "arm": "structure",
     "root": "ensure-structure"
    },
+   "theory-guided-strategy": {
+    "arm": "theory-guided-strategy",
+    "root": "reach-an-intended-state"
+   },
    "ui": {
     "arm": "ui",
     "root": "apply-framework"
@@ -58,6 +62,7 @@
    "choose-highest-leverage": "esoi",
    "communicate-intent": "esoi",
    "compare-with-alternatives": "esoi",
+   "construct-theory": "esoi",
    "consumer-check": "esoi",
    "contextual-knowledge": "esoi",
    "define-intent": "esoi",
@@ -77,6 +82,16 @@
    "evolve-research": "esoi",
    "evolve-way-of-working": "esoi",
    "evolve-without-breaking-dependents": "esoi",
+   "explain-a-phenomenon": "esoi",
+   "explain-change": "esoi",
+   "explain-events": "esoi",
+   "explain-evolution": "esoi",
+   "explain-experience": "esoi",
+   "explain-interaction": "esoi",
+   "explain-meaning": "esoi",
+   "explain-structure": "esoi",
+   "explain-systems": "esoi",
+   "explain-value": "esoi",
    "find-applicable-solution": "esoi",
    "find-risk-tags": "esoi",
    "ground-problems-in-context": "esoi",
@@ -88,6 +103,8 @@
    "interpret-philosophy": "esoi",
    "judge-context-sufficiency": "esoi",
    "keep-metric-record": "esoi",
+   "keep-next-dates-true": "esoi",
+   "know-scope-for-now": "esoi",
    "know-what-a-result-measures": "esoi",
    "label-cases": "esoi",
    "leaderboard": "esoi",
@@ -100,6 +117,7 @@
    "measure-change-quality": "esoi",
    "measure-count-against-target": "esoi",
    "measure-daily-streak": "esoi",
+   "measure-fit-with-theory": "esoi",
    "measure-leverage": "esoi",
    "measure-measurement-quality": "esoi",
    "measure-outcome-by-date": "esoi",
@@ -122,6 +140,7 @@
    "provide-measuring-solutions": "esoi",
    "public-evidence": "esoi",
    "rating-scales": "esoi",
+   "reach-an-intended-state": "esoi",
    "readable-specs": "esoi",
    "real-use-replay": "esoi",
    "record-the-latest-interaction": "esoi",
@@ -242,6 +261,16 @@
    "understanding": "esoi.understanding.flow"
   }
  },
+ "construct-theory": {
+  "default": "",
+  "inherits": [
+   "",
+   "brainstorm-specifications",
+   "propose-from-context"
+  ],
+  "modules": {},
+  "specializes": "brainstorm-specifications"
+ },
  "consumer-check": {
   "applies": "evolve-python-code",
   "default": "consumer-command",
@@ -326,6 +355,96 @@
    "declared-interface": "esoi.runtime.implementation_selection.declare"
   },
   "specializes": "evolve-code"
+ },
+ "explain-change": {
+  "default": "",
+  "inherits": [
+   "",
+   "explain-a-phenomenon",
+   "laws-from-cases"
+  ],
+  "modules": {},
+  "specializes": "explain-a-phenomenon"
+ },
+ "explain-events": {
+  "default": "",
+  "inherits": [
+   "",
+   "explain-a-phenomenon",
+   "laws-from-cases"
+  ],
+  "modules": {},
+  "specializes": "explain-a-phenomenon"
+ },
+ "explain-evolution": {
+  "default": "",
+  "inherits": [
+   "",
+   "explain-a-phenomenon",
+   "laws-from-cases"
+  ],
+  "modules": {},
+  "specializes": "explain-change"
+ },
+ "explain-experience": {
+  "default": "",
+  "inherits": [
+   "",
+   "explain-a-phenomenon",
+   "laws-from-cases"
+  ],
+  "modules": {},
+  "specializes": "explain-a-phenomenon"
+ },
+ "explain-interaction": {
+  "default": "",
+  "inherits": [
+   "",
+   "explain-a-phenomenon",
+   "laws-from-cases"
+  ],
+  "modules": {},
+  "specializes": "explain-a-phenomenon"
+ },
+ "explain-meaning": {
+  "default": "",
+  "inherits": [
+   "",
+   "explain-a-phenomenon",
+   "laws-from-cases"
+  ],
+  "modules": {},
+  "specializes": "explain-a-phenomenon"
+ },
+ "explain-structure": {
+  "default": "",
+  "inherits": [
+   "",
+   "explain-a-phenomenon",
+   "laws-from-cases"
+  ],
+  "modules": {},
+  "specializes": "explain-a-phenomenon"
+ },
+ "explain-systems": {
+  "default": "",
+  "inherits": [
+   "",
+   "explain-a-phenomenon",
+   "laws-from-cases"
+  ],
+  "modules": {},
+  "specializes": "explain-a-phenomenon"
+ },
+ "explain-value": {
+  "default": "",
+  "inherits": [
+   "",
+   "explain-a-phenomenon",
+   "laws-from-cases"
+  ],
+  "modules": {},
+  "specializes": "explain-a-phenomenon"
  },
  "find-risk-tags": {
   "applies": "evolve-python-code",
@@ -417,6 +536,20 @@
   },
   "modules": {
    "library-modules": "esoi.optimization.keep_metric_record.interface"
+  }
+ },
+ "keep-next-dates-true": {
+  "applies": "evolve-python-code",
+  "default": "one-call-guarded-by-who-set-it",
+  "modules": {
+   "one-call-guarded-by-who-set-it": "esoi.optimization.plan_in_periods.keep_dates"
+  }
+ },
+ "know-scope-for-now": {
+  "applies": "evolve-python-code",
+  "default": "shortest-block-holding-now",
+  "modules": {
+   "shortest-block-holding-now": "esoi.optimization.keep_metric_record.schedule"
   }
  },
  "know-what-a-result-measures": {
@@ -929,9 +1062,9 @@
   "applies": "evolve-python-code",
   "default": "priorities-to-weights",
   "evidence": {
-   "detail": "outcome-fitted is exactly equal to priorities-to-weights on the metric (0.889 against 0.889), so priorities-to-weights stays; stated-priorities is ahead of priorities-to-weights, but not by enough to expect the same on other cases (1 against 0.889; two-sided exact McNemar test, p=1, 1 of 9 cases disagree); more cases would settle it",
+   "detail": "stated-priorities scored higher than priorities-to-weights, but that decides nothing: priorities-to-weights: it can't be compared with the code as it is now: its commit 64f22ee1 is not known here (a squash or a rebase replaces commits), so fetch the branch that has it, or run it again",
    "p": 1.0,
-   "verdict": "LOSS"
+   "verdict": "UNMEASURED"
   },
   "modules": {
    "framework-judged": "esoi.optimization.measurement_harness.weighing.interface",

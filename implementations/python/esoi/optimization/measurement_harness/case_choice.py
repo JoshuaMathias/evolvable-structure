@@ -135,7 +135,7 @@ def chosen(request: Request) -> Choice:
         if plan.all_due():
             raise NothingDue(f"{sentence(name)}: {plan.describe()}. The passes on earlier versions are rechecked once the code is committed, since a result on "
                              "uncommitted code cannot be told apart from the next edit")
-        request.say(sentence(f"{name}: every case is settled on this version, so nothing is run again; `--record` writes the result, each case with its first answer on this version"))
+        request.say(sentence(f"{name}: every case is settled, so nothing is run again; `--record` writes the result, each case with its first answer on this version, or the pass it was confirmed with"))
         return Choice(plan.ordered(), sample, plan, version, run_id, spends, tier=name, inputs=inputs, scorers=scorers)
     cases = narrow_cases(args, target.component, request.cases)
     plan = planned(cases)

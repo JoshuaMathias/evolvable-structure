@@ -34,6 +34,10 @@ average use, and may hand everyone something that is best for nobody.
 | Success means something different depending on the use case | Specialize the solution for each such use case | Copy it and change the test it has to pass |
 | You don't know yet | Keep one solution and [measure per circumstance](../how-to/measure-per-circumstance.md). Specialize when a difference shows and matters | Call it, and watch the results |
 
+**When the narrower solution stands for a whole category of uses,** what sets it apart has to hold for everything in the category: the same different idea of success, or
+the same parameter, input or output that the general solution doesn't ask for. What differs only for some members belongs to them, or to a narrower category. Name the
+full set of categories first, a name and a purpose each, before specifying any of them in detail: seeing the others is what shows where one ends.
+
 The difference has to matter to the intent, and the use case has to be known before the work starts, so that everyone can tell which solution is theirs. Don't
 specialize for a use that happens once.
 

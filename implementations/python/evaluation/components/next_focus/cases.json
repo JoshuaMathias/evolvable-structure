@@ -2092,5 +2092,139 @@
     ]
    }
   }
+ },
+ {
+  "id": "NXF-031",
+  "kind": "situation",
+  "area": "situation",
+  "description": "a problem that nothing serves is at the priority's level: it gets its line before the priority is planned in detail",
+  "args": {
+   "now": "2026-06-15T09:00:00+00:00",
+   "work_due": false,
+   "intents": [
+    {
+     "intent_id": "garden",
+     "outline": [
+      "prob-slugs"
+     ],
+     "solutions": [
+      {
+       "solution_id": "water",
+       "has_metric": true,
+       "has_last_milestone": true,
+       "milestones": [
+        {
+         "key": "tomatoes",
+         "measured": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "expect": {
+   "eq": {
+    "priority": "tomatoes",
+    "order": [
+     "specify/outline:prob-slugs",
+     "specify/plan:water"
+    ],
+    "asks": [
+     "specify/outline:prob-slugs",
+     "specify/plan:water"
+    ]
+   }
+  }
+ },
+ {
+  "id": "NXF-032",
+  "kind": "situation",
+  "area": "situation",
+  "description": "work of today is carried on first, also while the level still lacks a line",
+  "args": {
+   "now": "2026-06-15T09:00:00+00:00",
+   "intents": [
+    {
+     "intent_id": "garden",
+     "outline": [
+      "prob-slugs"
+     ],
+     "solutions": [
+      {
+       "solution_id": "water",
+       "has_metric": true,
+       "has_last_milestone": true,
+       "milestones": [
+        {
+         "key": "tomatoes",
+         "measured": true
+        }
+       ]
+      }
+     ],
+     "work": [
+      {
+       "work_id": "week-1",
+       "solution_id": "water",
+       "start": "2026-06-14",
+       "end": "2026-06-20"
+      }
+     ]
+    }
+   ]
+  },
+  "expect": {
+   "eq": {
+    "priority": "tomatoes",
+    "order": [
+     "do:week-1",
+     "specify/outline:prob-slugs"
+    ]
+   }
+  }
+ },
+ {
+  "id": "NXF-033",
+  "kind": "situation",
+  "area": "situation",
+  "description": "a line that another intent lacks doesn't come before what the priority waits for",
+  "args": {
+   "now": "2026-06-15T09:00:00+00:00",
+   "work_due": false,
+   "intents": [
+    {
+     "intent_id": "garden",
+     "solutions": [
+      {
+       "solution_id": "water",
+       "has_metric": true,
+       "has_last_milestone": true,
+       "milestones": [
+        {
+         "key": "tomatoes",
+         "measured": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "intent_id": "kitchen",
+     "outline": [
+      "prob-dull-knives"
+     ]
+    }
+   ]
+  },
+  "expect": {
+   "eq": {
+    "priority": "tomatoes",
+    "order": [
+     "specify/plan:water",
+     "specify/outline:prob-dull-knives"
+    ]
+   }
+  }
  }
 ]

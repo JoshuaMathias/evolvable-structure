@@ -12,10 +12,11 @@ Part of [Measurement Quality](../README.md)
 
 **Application question:** Which rating scale do you want rated?
 
-**Inherited:** knowledge from measure-by-perspective
+**Inherited:** knowledge, metrics from measure-by-perspective
 
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
+- **Metric (inherited from measure-by-perspective):** **[Measure the share of tries that turned out right](../../../SPECS.md#metric-for-measure-from-a-perspective):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
 ## Where to go next
 

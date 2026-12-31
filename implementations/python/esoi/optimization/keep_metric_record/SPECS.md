@@ -105,7 +105,7 @@
 
 <!-- esoi-base: name=ac3abcb3 approach=8b186c80 purpose=10b23abc description=ccabe2c3 out_of_scope=24f6e30e measures_of_success=f895a465 milestones=ead9b0bd knowledge=1f626460 parameters=38f71004 inputs=754f6eae outputs=f08353dd effects=436e9d2b usage_notes=55ef668f problem_ids=de7c4411 ideal_ids=26a989c7 metric_ids=1d4e4bbe interface_name=a70d35ee implementations=58c36e0d selected=3dcd9d7a authoritative_metric_id=b1f8e4ae milestones_sentence=695a5fa1 -->
 
-> Chosen now: [Needs of the Next Priority](#understand-next-focusneeds-of-the-next-priority) (it is the one selected and the metric determines it best, 30 of 30 cases).
+> Chosen now: [Needs of the Next Priority](#understand-next-focusneeds-of-the-next-priority) (it is the one selected and it leads the metric, 30 of 30 cases).
 
 **Name:** Understand next focus
 

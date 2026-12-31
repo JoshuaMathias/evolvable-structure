@@ -434,7 +434,7 @@ def scored_before(target: Target, args: argparse.Namespace, choice: Choice, scor
 
 def rows_to_reuse(config: Config, component: str, impl: str, cases_sha: str, args: argparse.Namespace, choice: Choice, score: Any) -> Dict[str, Dict[str, Any]]:
     """The rows this version already has for the cases, so they are not run again: none for ``--fresh``, for named cases (asked for by name to be
-    run), in the plain command (it takes only cases that are due) or for a scorer that reads stored results (``NO_REUSE``). A recorded
+    run), in the plain command (it takes only cases that are due) or for a scorer that reads stored results (``NO_REUSE``). A case confirmed on earlier versions keeps its pass. A recorded
     run takes the first answer of each case, passed or failed. In any other a case that still needs a pass is run again: what made it fail may have been mended where no version shows it."""
     survey = args.keep_going is not None and choice.spends
     if args.fresh or choice.queued or getattr(score, "NO_REUSE", False) or (args.only and "*" not in args.only and not survey):
@@ -443,6 +443,9 @@ def rows_to_reuse(config: Config, component: str, impl: str, cases_sha: str, arg
     digests = {str(c["id"]): tier_plan.case_digest(c) for c in choice.cases}
     found = run_log.reusable(config.root / config.runs_log, component, impl, cases_sha, version.current.split(";")[0].split("#")[0], version.is_current, digests,
                              lambda kept: choice.inputs.still_holds(kept) and choice.scorers.same(kept), args.record)
+    if confirmed := [cid for cid in choice.plan.confirmed() if cid not in found]:      # not run again: the latest pass stands
+        found.update({cid: row for cid, row in run_log.reusable(config.root / config.runs_log, component, impl, cases_sha, version.current.split(";")[0].split("#")[0], lambda v: True,
+                                                                {cid: digests[cid] for cid in confirmed}, choice.scorers.same).items() if row["ok"]})
     settled = set(found if args.record else choice.plan.settled())
     timed = balance.rounding_matters(config.balance.get(component))      # an earlier esoi wrote a short time down as 0.0
     return {cid: row for cid, row in found.items() if cid in settled and not (timed and not float(row.get("seconds") or 0))}

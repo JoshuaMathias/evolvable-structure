@@ -18,7 +18,7 @@ moment to a scope (``schedule``), what lies in that scope comes first. The next 
 
 The order (``in_order``), one rule after the other:
 
-1. ``needed``: how much the next priority needs it. Doing the work comes before specifying it.
+1. ``needed``: how much the next priority needs it. Doing the work comes before specifying it, and one line for everything at the priority's level (``outline``) comes before detail for any of it.
 2. ``step``: the order in which this framework is applied (the numbered steps), among things needed alike: what is built on comes before what is built on it.
 3. ``certainty``: the least settled first, among things of the same step; nothing held is the least settled.
 
@@ -66,6 +66,7 @@ class Lack:
 
 LACKS: Dict[str, Lack] = {
     "problems": Lack(5, "brainstorm-specifications"), "ideals": Lack(8, "brainstorm-specifications"), "solutions": Lack(11, "brainstorm-specifications"),
+    "outline": Lack(5, "specification-writing", 1.0),                  # one with only a name, or a problem nothing serves: the whole level is said in one line each before anything is detailed
     "library": Lack(6, "library-adoption", 1.0),                       # a specification that already exists fits the intent
     "ending": Lack(11, "specification-writing", 1.0),                  # a result already written could be the solution's last milestone
     "last_milestone": Lack(11, "specification-writing"),
@@ -157,6 +158,7 @@ class IntentHeld:
     intent_id: str
     name: str = ""
     lacking: Tuple[str, ...] = ()      # the specification types it has none of (``problems``, ``ideals``, ``solutions``)
+    outline: Tuple[str, ...] = ()      # ids of its specifications without their one-liner, and of problems no ideal or solution serves
     solutions: Tuple[SolutionInUse, ...] = ()
     work: Tuple[Work, ...] = ()
     unserved_ideals: Tuple[str, ...] = ()
@@ -367,6 +369,8 @@ def lacking(intent: IntentHeld, now: datetime.datetime) -> List[Candidate]:
     missing = next((t for t, _ in SPECIFICATION_TYPES if t in intent.lacking), "")
     if missing:
         add(missing)
+    elif intent.outline:
+        add("outline", intent.outline)
     for match in intent.matches:
         if match.lack not in LACKS:
             raise ValueError(f"a match is for one of {', '.join(LACKS)}, not {match.lack!r}")
@@ -418,6 +422,8 @@ def stand(one: Candidate, priority: Optional[Priority], held: Situation) -> Cand
     mine = bool(priority.solution_id) and one.solution_id == priority.solution_id
     if one.kind == LOOK_BACK and mine and one.milestone == priority.milestone:
         return dataclasses.replace(one, rank=rank, needed=HOLDS_UP, step=PRIORITY_STANDS)
+    if one.lack == "outline":       # knowing the whole level can change how the priority itself is specified
+        return dataclasses.replace(one, rank=rank, needed=HOLDS_UP)
     on_priority = bool(priority.work_id) and priority.work_id in one.about
     if (one.lack in ("plan", "purpose") and on_priority) or (one.lack == "plan" and mine and one.milestone and one.milestone == priority.milestone):
         return dataclasses.replace(one, rank=rank, needed=HOLDS_UP)
@@ -509,6 +515,17 @@ def in_use(config: Any, loaded: Any, intent_id: str) -> List[SolutionInUse]:
     return out
 
 
+def outline_gaps(loaded: Any, intent_id: str) -> Tuple[str, ...]:
+    """The specifications of an intent that its level still lacks a line for: each problem, ideal and solution without its one-liner (the template says which field that is), and each problem that no
+    ideal and no solution serves. In the order they are written, each once."""
+    from esoi.structure.intent_registry import one_liner
+    from esoi.structure.intent_registry.tables import ids
+    rows = {t: [r for r in found if r.get("intent_id", "") == intent_id] for t, found in (("problem", loaded.problems), ("ideal", loaded.ideals), ("solution", loaded.every_solution()))}
+    unsaid = [r[f"{t}_id"] for t, found in rows.items() for r in found if not one_liner.text(r, t) and not (r.get("adopts") or "").strip()]
+    served = {p for r in (*loaded.ideals, *loaded.every_solution()) for p in ids(r.get("problem_ids", ""))} | {r["problem_id"] for r in rows["problem"] if ids(r.get("ideal_ids", ""))}
+    return tuple(dict.fromkeys([*unsaid, *(r["problem_id"] for r in rows["problem"] if r["problem_id"] not in served)]))
+
+
 def of_project(config: Any, intent_id: str = "", now: str = "") -> Situation:
     """The situation a project's own specifications describe: its intents (or one) with their types, solutions, metrics and milestones, and the solutions they
     apply with what their owner answered. Specifications hold no planned work."""
@@ -528,7 +545,7 @@ def of_project(config: Any, intent_id: str = "", now: str = "") -> Situation:
                                            has_last_milestone=bool(reaches) or not own, carried_out=bool(row.get("implementations") or row.get(BEST)), operator=row.get("operator", "")))
         solutions += in_use(config, loaded, i)
         held = {"problems": loaded.problems, "ideals": loaded.ideals, "solutions": solutions}
-        intents.append(IntentHeld(i, i, tuple(t for t, _ in SPECIFICATION_TYPES if not (held[t] if t == "solutions" else of(held[t], i))), tuple(solutions)))
+        intents.append(IntentHeld(i, i, tuple(t for t, _ in SPECIFICATION_TYPES if not (held[t] if t == "solutions" else of(held[t], i))), outline_gaps(loaded, i), tuple(solutions)))
     return Situation(tuple(intents), now=now)
 
 
