@@ -4,6 +4,8 @@ What a project built on ESOI notices, and what it has to do. One entry says one 
 
 ## Unreleased
 
+## 0.24.0 (2027-01-01)
+
 - **A feature follows the audience in use.** A result of a stage with `applies=<solution>` now notes which implementation of it was in use. When another one is selected, also in the project you adopt it from, that tier counts as not run. `esoi check --findings` says when a stage applies a solution that doesn't exist. Nothing to change; earlier results are judged as before. [How](docs/how-to/gate-work-by-tier.md#measure-every-feature-with-the-same-audience)
 - **Starting all tests runs the ones that matter.** Where all tests would take over ten minutes, `pytest` in a project with an `esoi.toml` now runs what failed, what was seen to run the changed code and a spread over the rest, and says what it left out. In 16% of the time it found 32 of the 33 planted faults that the tests can find. **If your continuous integration must run every test, add `--all-tests` there**, or `[tests] choose = false` to `esoi.toml`. Python 3.12 or later. [How](docs/how-to/run-the-check-in-ci.md#while-you-develop-only-what-the-change-can-reach)
 
