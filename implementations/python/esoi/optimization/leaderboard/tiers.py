@@ -50,6 +50,18 @@ TIER_QUESTIONS = {
 }
 
 
+#: The measuring solution that holds each tier's defaults and guidance, with the question it asks in plain words (its application question). Every tier from 6 up to the final one shares one.
+TIER_SOLUTIONS = {
+    1: ("measure-idea-quality", "Is it worth trying?"),
+    2: ("measure-artifact-quality", "Is the implementation itself high quality?"),
+    3: ("measure-primary-use", "Does it work for its primary use case?"),
+    4: ("measure-diverse-perspectives", "Does it hold for people and situations that differ?"),
+    5: ("measure-comprehensive-perspectives", "Is any kind of use or any point of view left out?"),
+    6: ("measure-scaled-robustness", "Does it keep holding at a larger scale?"),
+    FINAL: ("measure-reality", "What happens when people really rely on it?"),
+}
+
+
 #: What passing each tier shows, for somebody who has never heard of tiers.
 IN_PLAIN_WORDS = {1: "it looks better", 2: "it was checked and does what it says, without being used", 3: "it worked once in real use", 4: "it held up in many different cases",
                   5: "it held up across the whole range of cases"}
@@ -77,6 +89,11 @@ def number(tier) -> int:
 def question(tier: Optional[int]) -> str:
     """The question the skill says a tier answers (blank for tiers 5 and up and the final tier, which it leaves to the metric)."""
     return TIER_QUESTIONS.get(tier or 0, "")
+
+
+def solution_of(tier: Optional[int]) -> Tuple[str, str]:
+    """The measuring solution of a tier and the question it asks in plain words (two blanks for no tier)."""
+    return ("", "") if not tier else TIER_SOLUTIONS[tier if tier == FINAL else min(tier, 6)]
 
 
 def base_tier(stage: Stage) -> int:

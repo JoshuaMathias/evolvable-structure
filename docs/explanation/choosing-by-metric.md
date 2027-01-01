@@ -342,8 +342,27 @@ is the last stage, and public evidence has no tier.
 | 2 | Free checks on the implementation: unit tests, a formal review, a syntax check, a policy | How likely is it that the implementation correctly implements its specification? | never |
 | 3 | A real case end to end, mocking nothing relevant to the purpose ([what counts as real](metrics-must-be-real.md#what-real-means)) | How likely is it that the implementation works as intended? | never |
 | 4 | 30 diverse representative cases, or sufficient edge cases when deterministic | How likely does the implementation correctly handle a diverse set of cases? | yes, while one implementation is under consideration |
-| 5+ | Whatever lies between, as needed | | never |
+| 5 | 100 cases that cover every relevant kind of use and of perspective, chosen by a documented way | | never |
+| 6+ | Whatever lies between, as needed: 300 cases, then 1,000 | | never |
 | final | As objective as possible, within the solution's scope | | never |
+
+**Each tier has a solution of its own, with its defaults and guidance,** so a metric words only what is different for it. What a metric states itself always wins.
+
+| Tier | It asks, in plain words | Solution |
+|---|---|---|
+| 1 | Is it worth trying? | [Measure idea quality](../../implementations/python/esoi/optimization/provide_measuring_solutions/measuring/SPECS.md#measure-idea-quality): the alternatives side by side, before anything is built |
+| 2 | Is the implementation itself high quality? | [Measure artifact quality](../../implementations/python/esoi/optimization/provide_measuring_solutions/measuring/SPECS.md#measure-artifact-quality): critical thinking and the free checks |
+| 3 | Does it work for its primary use case? | [Measure primary use](../../implementations/python/esoi/optimization/provide_measuring_solutions/measuring/SPECS.md#measure-primary-use): tried through the solution's interface |
+| 4 | Does it hold for people and situations that differ? | [Measure diverse perspectives](../../implementations/python/esoi/optimization/provide_measuring_solutions/measuring/SPECS.md#measure-diverse-perspectives) |
+| 5 | Is any kind of use or any point of view left out? | [Measure comprehensive perspectives](../../implementations/python/esoi/optimization/provide_measuring_solutions/measuring/SPECS.md#measure-comprehensive-perspectives) |
+| 6+ | Does it keep holding at a larger scale? | [Measure scaled robustness](../../implementations/python/esoi/optimization/provide_measuring_solutions/measuring/SPECS.md#measure-scaled-robustness) |
+| final | What happens when people really rely on it? | [Measure reality](../../implementations/python/esoi/optimization/provide_measuring_solutions/measuring/SPECS.md#measure-reality) |
+
+`esoi cascade` and `esoi next` name the solution beside the next measurement. To have a stage apply it, with its perspective and holder, write `applies=measure-primary-use` on the stage.
+
+**When the perspectives are complete** is settled by [Measure perspective coverage](../../implementations/python/esoi/optimization/provide_measuring_solutions/measuring/SPECS.md#measure-perspective-coverage). List the kinds of use and the kinds of perspective first. Ask each perspective: would it argue
+that there is a better option than all the existing alternatives, justified by data or evidence that has not been proven wrong? They are complete when every kind on both lists was heard and each such argument is answered,
+by comparing its option or by evidence that shows it wrong. A voice that fits no kind shows that a list lacks one. In code: `esoi.run("measure-perspective-coverage", {"uses": ..., "perspectives": ..., "heard": ...})`.
 
 A tier's question is what its stage's result answers. Tiers 2 to 4 answer it with measured results against the stage's bar, never by
 someone writing a number; a stage that is itself a judgement (a formal review, an expert model) answers each question with a level of a

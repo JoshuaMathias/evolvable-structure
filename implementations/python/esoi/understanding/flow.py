@@ -69,7 +69,10 @@ def settle_specifications(suggestions=(), problems=(), source_material="", solut
                           "for how to carry it out, (3) it lasts beyond the present situation. A survivor that fails a part extends an existing specification instead of being added.", best)
     coherence = ask_model("Lay the survivors against the intent's solution-coherence paragraph. A gap is a missing link between what the paragraph says and a survivor; a surplus is a "
                           "survivor the paragraph does not reach.", {"survivors": survivors, "solution_coherence": solution_coherence})
-    coverage = call("measure-perspective-coverage", {"survivors": survivors, "intent": intent})
+    heard = ask_model("List the kinds of use this intent has and the kinds of perspective that would judge the survivors differently, then hear at least one perspective of each kind. Would this "
+                      "perspective argue that there is a better option than all the existing alternatives, justified by data or evidence that has not been proven wrong? Answer with uses, perspectives "
+                      "and heard: for each perspective who, kind, uses, found and argues (option, evidence, answered).", {"survivors": survivors, "intent": intent})
+    coverage = call("measure-perspective-coverage", heard)
     settled = ask_model("Settle every tie between a suggestion and the person's own words in the source material in favour of the person's own words, over AI suggestions.",
                         {"survivors": survivors, "source_material": source_material, "coverage": coverage})
     decided = ask_person("Keep, cut, merge or reword each survivor? The set is the owner's to decide.", show={"set": settled, "gaps_and_surplus": coherence},

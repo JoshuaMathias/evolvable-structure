@@ -4,6 +4,9 @@ What a project built on ESOI notices, and what it has to do. One entry says one 
 
 ## Unreleased
 
+- **Every tier has a solution of its own**, the final one included, which holds its defaults and guidance: `measure-idea-quality`, `measure-artifact-quality`, `measure-primary-use`, `measure-diverse-perspectives`, `measure-comprehensive-perspectives`, `measure-scaled-robustness` and `measure-reality`. `esoi cascade` and `esoi next` name it with its question, such as "Does it work for its primary use case?". What a metric states itself still wins; nothing to change.
+- **Measure perspective coverage can be called, and a short list no longer gets a full score.** Give it the kinds of use, the kinds of perspective and who was heard: it says which kinds are missing, which argument for a better option nobody has answered, and whom to hear next. It calls no model. **To do** if your `flow.py` calls `measure-perspective-coverage` with `survivors`: give it `uses`, `perspectives` and `heard`, as `settle_specifications` in `esoi/understanding/flow.py` does.
+
 ## 0.23.0 (2026-12-31)
 
 - **Two new solutions about what to do first.** Measure leverage (`measure-leverage`) rates every candidate step on how much it would change in the long run, on a new `leverage` scale that leaves urgency out. Choose the highest leverage step (`choose-highest-leverage`) names one for a period, with why, its next small step and a date for the person to confirm. Both take your own model; nothing to change unless you use them.

@@ -100,7 +100,9 @@ def report_next_stages(config, stages, standing, component: str, chosen: str, sa
             say(f"  Next for {impl}: nothing ({why})")
             continue
         extra = f"; also check: {stages[index].when}" if stages[index].when else ""
-        say(f"  Next for {impl}: {stages[index].name} ({why}): {run_command(component, impl, stages[index])}{extra}")
+        from esoi.optimization.leaderboard import tiers
+        guide, asks = tiers.solution_of(tiers.stage_tiers(stages)[index])
+        say(f"  Next for {impl}: {stages[index].name} ({why}): {run_command(component, impl, stages[index])}{extra}" + (f"; it asks: {asks} ({guide})" if guide else ""))
 
 
 def rate_ideas(config, loaded, metric: dict, stages, owners: List[str]) -> str:

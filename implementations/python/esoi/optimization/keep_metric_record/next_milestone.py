@@ -173,6 +173,13 @@ def act_for_tier(config, loaded, solution: Dict[str, str], metric: Dict[str, str
             "text": "none left to run; record the milestone as met (`esoi next --met MILESTONE_ID DATE`)"}
 
 
+def with_guidance(act: Dict[str, Any]) -> Dict[str, Any]:
+    """The act with the question its tier asks and the solution that says how to answer it (``tiers.TIER_SOLUTIONS``)."""
+    from esoi.optimization.leaderboard import tiers
+    guide, asks = tiers.solution_of(tiers.number(act["tier"])) if act.get("tier") and act["kind"] != "mark-met" else ("", "")
+    return {**act, "asks": asks, "guided_by": guide, "text": f"{act['text']}. It asks: {asks} ({guide})"} if guide else act
+
+
 def act_for(config, loaded, solution: Dict[str, str], found: Milestone, today: Optional[datetime.date]) -> Dict[str, Any]:
     """The next measurement toward one structured milestone."""
     by_id = {m.get("metric_id", ""): m for m in loaded.metrics}
@@ -184,7 +191,7 @@ def act_for(config, loaded, solution: Dict[str, str], found: Milestone, today: O
             return {"kind": "describe", "metric_id": ref.metric_id, "metric_name": ref.metric_id, "text": f"{ref.metric_id} is not a metric record"}
         if ref.kind == "tier":
             try:
-                return act_for_tier(config, loaded, solution, metric, ref, today)
+                return with_guidance(act_for_tier(config, loaded, solution, metric, ref, today))
             except (ValueError, OSError) as exc:
                 name = metric.get("name", "") or ref.metric_id
                 return {"kind": "describe", "metric_id": ref.metric_id, "metric_name": name, "text": f"the cascade of {name} cannot be read: {exc}"}
