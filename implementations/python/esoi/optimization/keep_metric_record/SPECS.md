@@ -4,6 +4,31 @@
 
 **Go to**: [Overview of this folder](README.md) · Part of intent: [Pragmatic Optimization](../SPECS.md#optimization)
 
+## Problems
+
+### prob-next-ignores-the-time
+
+<!-- esoi-base: name=53e4d8ad description=5babf3b5 who_has_it=58b87d5c significance=b6090c6a solution_ids=66f6d23d ideal_ids=298a5e95 parent_problem_ids=0b42a250 -->
+
+**Name:** What is next ignores the time
+
+**Description:** What is named as next does not fit the time it is asked in, because the person's schedule is not read.
+
+**Who has it:** People and agents who keep set times for parts of their work.
+
+**Significance:** On one extreme, set times and habits are ignored and never take hold; on the other extreme, a schedule blocks what cannot wait.
+
+**Solution ids:**
+- [know-scope-for-now](#know-scope-for-now) (Know which scope applies now)
+
+**Ideal ids:**
+- [ideal-greatest-difference-first](../provide_measuring_solutions/measuring/leverage/SPECS.md#ideal-greatest-difference-first) (Greatest difference first)
+
+**Parent problem ids:**
+- [prob-work-does-not-last](../../SPECS.md#prob-work-does-not-last) (Short-lived work)
+
+> Not filled in (add a line such as `**Context:** text` to fill one): Context, Impediment, Constraints, Workarounds, Parent ideal ids.
+
 ## Solutions
 
 ### keep-metric-record
@@ -78,9 +103,9 @@
 
 ### understand-next-focus
 
-<!-- esoi-base: name=ac3abcb3 approach=8b186c80 purpose=10b23abc description=55b8dfcc out_of_scope=24f6e30e measures_of_success=f895a465 milestones=ead9b0bd knowledge=1f626460 parameters=38f71004 inputs=754f6eae outputs=f08353dd effects=436e9d2b usage_notes=55ef668f problem_ids=de7c4411 ideal_ids=26a989c7 metric_ids=1d4e4bbe interface_name=a70d35ee implementations=58c36e0d selected=3dcd9d7a authoritative_metric_id=b1f8e4ae milestones_sentence=695a5fa1 -->
+<!-- esoi-base: name=ac3abcb3 approach=8b186c80 purpose=10b23abc description=ccabe2c3 out_of_scope=24f6e30e measures_of_success=f895a465 milestones=ead9b0bd knowledge=1f626460 parameters=38f71004 inputs=754f6eae outputs=f08353dd effects=436e9d2b usage_notes=55ef668f problem_ids=de7c4411 ideal_ids=26a989c7 metric_ids=1d4e4bbe interface_name=a70d35ee implementations=58c36e0d selected=3dcd9d7a authoritative_metric_id=b1f8e4ae milestones_sentence=695a5fa1 -->
 
-> Chosen now: [Needs of the Next Priority](#understand-next-focusneeds-of-the-next-priority) (it is the one selected and the metric determines it best, 30 of 30 cases).
+> Chosen now: [Needs of the Next Priority](#understand-next-focusneeds-of-the-next-priority) (it is the one selected and it leads the metric, 30 of 30 cases).
 
 **Name:** Understand next focus
 
@@ -88,7 +113,7 @@
 
 **Purpose:** Direct present attention where it's most useful.
 
-**Description:** Whoever needs to know what to do next, a person or an AI, should get it by asking for the next step, and the answer is always a solution interface or a measurement to make, never an open list of options. Whose intent is served and who acts on it are different, so a request names the recipient whose attention is directed and, separately, the intent the focus advances, and the same interface answers what the owner should focus on and what an actor should focus on to advance the owner's intent. A person with no intent yet asks through the entry question of start-where-owner-is. `esoi next` is its command line.
+**Description:** Whoever needs to know what to do next, a person or an AI, should get it by asking for the next step, and the answer is always a solution interface or a measurement to make, never an open list of options. Whose intent is served and who acts on it are different, so a request names the recipient whose attention is directed and, separately, the intent the focus advances, and the same interface answers what the owner should focus on and what an actor should focus on to advance the owner's intent. A person with no intent yet asks through the entry question of start-where-owner-is. `esoi next` is its command line. Priority is hierarchical: from the highest containing solution down, at each level the branch whose next milestone date is soonest comes first, the owner's order only settling ties, and a scope the actor's schedule gives the present moment to comes before the rest.
 
 **Out of scope:** Doing the focus (the recipient does it, through the solution returned); the entry for a person with no intent (start-where-owner-is).
 
@@ -154,6 +179,65 @@
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Application question, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
+
+### know-scope-for-now
+
+<!-- esoi-base: name=3827ce2a approach=53cc65f5 purpose=fd205087 description=a370ad64 out_of_scope=9d728508 measures_of_success=c0ae1311 milestones=44ba794a limitations=f6a182d8 parameters=b81e461c outputs=5f161c91 effects=dc937b59 usage_notes=a136519d application_question=d30ec64b problem_ids=982614be ideal_ids=298a5e95 metric_ids=d18847de interface_name=04104358 implementations=1404c1f9 selected=1404c1f9 authoritative_metric_id=d18847de milestones_sentence=c4a9c8c5 -->
+
+> Chosen now: [Shortest Block Holding Now](#know-scope-for-nowshortest-block-holding-now) (it is the one selected).
+
+**Name:** Know which scope applies now
+
+**Approach:** Read the actor's own schedule, take the most particular block that holds now, and say nothing when no block does.
+
+**Purpose:** Keep what is next fitting the time of day and week it is asked in.
+
+**Description:** What is next depends on who is asking and when: a schedule gives blocks of time to a part of their intents. This says which scope the present moment belongs to for the named actor, or none, so what is next is chosen inside it first.
+
+**Out of scope:** Making a schedule. Ordering what lies inside a scope.
+
+**Measures of success:** The scope named is the one the actor says they are in.
+
+**Milestones:**
+- rules-hold
+  - **Sentence:** Tier 2: every schedule case passes.
+
+**Limitations:** It knows only the blocks it is given.
+
+**Parameters:**
+- blocks (scope, start, end, days, actor)
+- now
+- actor
+
+**Outputs:** scope
+
+**Effects:** None
+
+**Usage notes:** Give the actor's wall time. A moment outside every block is not an error.
+
+**Application question:** What part of your plans is this time for?
+
+**Problem ids:**
+- [prob-next-ignores-the-time](#prob-next-ignores-the-time) (What is next ignores the time)
+
+**Ideal ids:**
+- [ideal-greatest-difference-first](../provide_measuring_solutions/measuring/leverage/SPECS.md#ideal-greatest-difference-first) (Greatest difference first)
+
+**Metric ids:**
+- [metric-scope-as-scheduled](#metric-for-know-which-scope-applies-now)
+
+**Interface name:** ScopeKnowing
+
+**Implementations:**
+- [shortest-block-holding-now](#know-scope-for-nowshortest-block-holding-now) (Shortest Block Holding Now)
+
+**Selected:** [shortest-block-holding-now](#know-scope-for-nowshortest-block-holding-now) (Shortest Block Holding Now)
+
+**Authoritative metric id:** [metric-scope-as-scheduled](#metric-for-know-which-scope-applies-now)
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
+
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Inputs, Specializes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
@@ -231,6 +315,28 @@
 **Uses solution ids:**
 - [intent-registry](../../structure/intent_registry/SPECS.md#intent-registry) (Hold intent specifications)
 - [the-steps](../../ui/the_steps/SPECS.md#the-steps) (Follow application steps)
+- [evolve-python-code](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) (Evolve Python code)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
+
+### know-scope-for-now:shortest-block-holding-now
+
+<!-- esoi-base: name=168985ad description=bbe745f7 advantages=4d1c410d disadvantages=6484db5d artifacts=e0148dee solution_id=66f6d23d uses_solution_ids=06474cab -->
+
+**Name:** Shortest Block Holding Now
+
+**Description:** Rules: of the actor's blocks that hold the moment, their own before everyone's, then the shortest.
+
+**Advantages:** No model, no cost, the same answer every time.
+
+**Disadvantages:** No judgement about whether something outside the block cannot wait.
+
+**Artifacts:**
+- [implementations/python/esoi/optimization/keep_metric_record/schedule.py::ShortestBlockHoldingNow](schedule.py)
+
+**Solution id:** [know-scope-for-now](#know-scope-for-now) (Know which scope applies now)
+
+**Uses solution ids:**
 - [evolve-python-code](../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code) (Evolve Python code)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
@@ -491,3 +597,42 @@
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 
 > Not filled in (add a line such as `**Switching tier:** text` to fill one): Switching tier, Parent metric ids, Run policy ids.
+
+### Metric for Know which scope applies now
+
+<!-- esoi-base: purpose=5df82461 cascading_conditionals=6d55bb54 formula=6d3b68c5 solution_ids=66f6d23d measuring_solution_ids=06a1716c command=e54843f8 parent_metric_ids=3845908f cascading_conditionals_instruction=a9f399b5 cascading_conditionals_pass=6b411f6a cascading_conditionals_when=86be29fa -->
+
+**Metric id:** metric-scope-as-scheduled · **Measures:** [know-scope-for-now](#know-scope-for-now)
+
+**Formula:** [(labelled-answer-check, 1)]
+
+> **Measured by:**
+>
+> - **Check answers against labels** ([labelled-answer-check](../measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check)): Show the people who rely on an implementation's answers how well it does on cases it has not seen.
+
+**Purpose:** Ensures the scope named is the one the schedule gives.
+
+**Cascading conditionals:**
+- idea [kind=idea | scale=specification-quality | tier=1]
+  - **Instruction:** The implementation's specification is rated on the default first tier questions.
+  - **Pass:** Every answer is Sound or Full.
+  - **When:** Before an implementation is built.
+- form [sample=full | real=no | gate=all-pass | tier=final]
+  - **Instruction:** Tests with no model.
+  - **Pass:** Every test passes.
+  - **When:** On every change to the code.
+
+**Solution ids:**
+- [know-scope-for-now](#know-scope-for-now) (Know which scope applies now)
+
+**Measuring solution ids:**
+- [labelled-answer-check](../measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check) (Check answers against labels)
+
+**Command:** python -m pytest implementations/python/tests/test_priority_hierarchy.py
+
+**Parent metric ids:**
+- [metric-evolvability](../../SPECS.md#metric-for-ensure-structure-evolvability)
+
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
+
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Switching tier, Expiration, Parameters, Run policy ids.

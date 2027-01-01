@@ -36,6 +36,17 @@ def is_partial(row: Row) -> bool:
     return bool(slice_id(row)) or (row.get("sample") or "").strip().startswith("only:")
 
 
+def blank_counts(row: Row) -> str:
+    """What a measured result leaves blank that its pass rate needs: nothing for one that says both, and for a score recorded as one number without any count."""
+    missing = [words for name, words in (("passed", "how many cases passed"), ("cases", "how many cases there were")) if not str(row.get(name) or "").strip()]
+    return "" if len(missing) == 2 and str(row.get("balanced") or "").strip() else " or ".join(missing)
+
+
+def if_counted(row: Row, why: str) -> str:
+    """``why`` a result misses a share of cases that must pass, or that it doesn't say how many did."""
+    return why if str(row.get("passed") or "").strip() else "its result doesn't say how many cases passed"
+
+
 READ: Dict[tuple, Dict[str, Dict[str, List[Row]]]] = {}   # (path, modification time, size, slices) -> what that read of the log found
 
 
@@ -74,12 +85,15 @@ def read_results(path: Path, slices: bool, stopped: bool = False) -> Dict[str, D
             if not re.fullmatch(r"\s*([-+]?(\d+\.?\d*|\.\d+)([eE][-+]?\d+)?)?\s*", str(row.get(name) or "")):
                 raise ConfigError(f"In {Path(path).name}, result {number} ({row['component']}, {row['impl']}, {row.get('date', '')}) has {name} = {row[name]!r}, which is no number: mend that line, then ask again")
         count = {name: float(row.get(name) or 0) for name in ("cases", "passed")}
-        if not noted_by_hand.is_noted(row) and (min(count.values()) < 0 or count["passed"] > count["cases"] or count["cases"] % 1):
-            raise ConfigError(f"In {Path(path).name}, result {number} ({row['component']}, {row['impl']}, {row.get('date', '')}) says that {row.get('passed') or 0} of {row.get('cases') or 0} cases passed, which can't be: mend that line, then ask again")
+        blank = "" if noted_by_hand.is_noted(row) else blank_counts(row)
+        if not blank and not noted_by_hand.is_noted(row) and (min(count.values()) < 0 or count["passed"] > count["cases"] or count["cases"] % 1):
+            raise ConfigError(f"In {Path(path).name}, result {number} ({row['component']}, {row['impl']}, {row.get('date', '')}) says that {row.get('passed')} of {row.get('cases')} cases passed, which can't be: mend that line, then ask again")
         if bool(slice_id(row)) != slices or is_stopped(row) != stopped:
             continue
         if noted_by_hand.is_noted(row):
             row["line"] = str(number)   # where it stands in the log: what a person said last about a metric holds
+        elif blank:
+            row["not_known"] = f"result {number} in {Path(path).name} doesn't say {blank}"      # never read as 0: told, and left out of every verdict
         out.setdefault(row["component"], {}).setdefault(row["impl"], []).append(row)
     for impls in out.values():
         for history in impls.values():

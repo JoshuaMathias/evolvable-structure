@@ -144,7 +144,7 @@ def test_a_failure_is_not_kept_once_what_made_it_fail_is_mended(tmp_path, where)
     code, words = tmp_path / "trial/greet.py", tmp_path / "words.txt"
     words.write_text("Bye")
     code.write_text(code.read_text().replace('return f"Hello, {name}!"', f'return open({str(words)!r}).read() + f", {{name}}!"'))
-    run = ("run", "greet_a_person", "--impl", "plain", "--keep-going", "--force", "to see all")
+    run = ("run", "greet_a_person", "--impl", "plain", "--keep-going", "--force", "run-past-unsolved-failures: to see all")
     assert set(outcomes(esoi(tmp_path, *run)).values()) == {("FAIL", False)}
     if where == "words.txt":
         words.write_text("Hello")
@@ -157,7 +157,7 @@ def test_a_failure_is_not_kept_once_what_made_it_fail_is_mended(tmp_path, where)
 def test_a_name_given_to_other_code_does_not_keep_its_results(tmp_path):
     esoi(tmp_path, "init", ".", "--example", "--package", "trial")
     code = tmp_path / "trial/greet.py"
-    run = ("run", "greet_a_person", "--impl", "plain", "--keep-going", "--force", "to see all")
+    run = ("run", "greet_a_person", "--impl", "plain", "--keep-going", "--force", "run-past-unsolved-failures: to see all")
     assert outcomes(esoi(tmp_path, *run))["G-3"] == ("FAIL", False)
     text = code.read_text().replace('"greet-a-person", "plain"', '"greet-a-person", "typed"').replace('"greet-a-person", "greet"', '"greet-a-person", "plain"')
     code.write_text(text)

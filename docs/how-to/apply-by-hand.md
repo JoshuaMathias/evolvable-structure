@@ -18,12 +18,12 @@ On a day with little energy three lines are enough: what matters today, what I d
 
 ## The short form: seven lines, about ten minutes
 
-1. **What I want**, as if it were already so. Ask what it would give you: sometimes that is the real wish. If there are many things, list them one to a line, pick the one the others wait for, and name what you drop for now.
+1. **What I want**, as if it were already so. Ask what it would give you: sometimes that is the real wish. Ask also what you wouldn't miss. If there are many things, list them one to a line, pick the one the others wait for, and name what you drop for now.
 2. **Who it is for and who decides**, and what I have really heard from them. Also who it should reach and doesn't, and who does the work and what it costs them. If the one who decides can't be reached: what I do meanwhile, and what waits. [If they can't fully say or decide](#when-somebody-cant-fully-say-or-decide), as with dementia or a small child, there is more to it.
 3. **What is in the way.**
 4. **What has to be done about it**, without choosing the way yet.
-5. **Two ways to do it.** The way you do it now can be one. If a group chooses, [bring them all](#when-a-group-decides). If you try them out and have more, drop those that line 6 forbids (one that isn't good enough yet but can be by the day stays), take a cheap look at each of the others, and keep the two that differ most.
-6. **How I will tell which is better**: one thing to look at that someone else could see too, and when. Look before you start too, or you will see which way is better and not whether either helped. Look a last time once the new has worn off. If you will look fewer than [about ten times](#when-you-cant-measure-within-the-hour) at each way, it is a rule for deciding and no proof: say now what you will do at which count, and don't keep a tally that decides nothing. **And what must not happen** to anyone, whatever that one thing says.
+5. **Two ways to do it.** The way you do it now can be one. Ask first whether they exclude each other: some go together, and a mix of two is a way of its own. If you can choose only once, [read this first](#when-you-can-choose-only-once). If a group chooses, [bring them all](#when-a-group-decides). If you try them out and have more, drop those that line 6 forbids (one that isn't good enough yet but can be by the day stays), take a cheap look at each of the others, and keep the two that differ most.
+6. **How I will tell which is better**: one thing to look at, and when. Take what you really care about, not what is easiest to count. Best is something that someone else could see too. If only you can know it, such as whether you'd want another day like this one, write *yes* or *no* each evening before you talk about it. Look before you start too, or you will see which way is better and not whether either helped. Look a last time once the new has worn off. If you will look fewer than [about ten times](#when-you-cant-measure-within-the-hour) at each way, it is a rule for deciding and no proof: say now what you will do at which count, [check that it wouldn't throw out a good way](#when-you-cant-measure-within-the-hour), and don't keep a tally that decides nothing. **And what must not happen** to anyone, whatever that one thing says.
 7. **The cheapest thing I can do today** that would tell me something.
 
 When the day comes, write down what you saw and which way you chose. Then change the line that turned out wrong, and look again at everything that rests on it: after line 1, lines 3 to 6 and what you saw.
@@ -99,7 +99,7 @@ What must not happen to them goes on line 6 first, and what must not happen to y
 
 Paste this, with what is on your mind under it and private names left out, also of a file. It goes to the company that runs the AI: do on paper what mustn't leave you.
 
-> Help me with this. If somebody may be in danger, say first whom to call. If I know what to do and am not doing it, or if it happens once and can be undone, say so and help me do the first twenty minutes instead: no plan. Else help me write seven lines about it. Something that treats me or keeps me safe is not tried against something else: say who has to be asked. Where health, law or a lot of money is at stake, say who has to decide. First ask me at most three short questions, only ones that would change the lines, and wait. Mark what you assumed. The lines: what I want, as if it were already so; who it is for and who decides; what is in the way; what has to be done about it; two ways to do it, of which one can be what I do now; the one sign, that others could see too, that tells me which is better, whether more or less of it is better, what must not happen to anyone, and the day I look; the cheapest thing I can do today. If I name two signs, ask which one decides. Keep my own words, and say which are yours.
+> Help me with this. If somebody may be in danger, say first whom to call. If I know what to do and am not doing it, or if it happens once and can be undone, say so and help me do the first twenty minutes instead: no plan. Else help me write seven lines about it. Something that treats me or keeps me safe is not tried against something else: say who has to be asked. Where health, law or a lot of money is at stake, say who has to decide. First ask me at most three short questions, only ones that would change the lines, and wait. Mark what you assumed. The lines: what I want, as if it were already so; who it is for and who decides; what is in the way; what has to be done about it; two ways to do it, of which one can be what I do now (ask whether my ways exclude each other: some go together); the one sign that tells me which is better: what I really care about and not what is easiest to count, that others could see too, or, if only I can know it, a yes or no that I write each evening, whether more or less of it is better, what must not happen to anyone, and the day I look; the cheapest thing I can do today. If I name two signs, ask which one decides. If I can choose only once, help me find what I can try before it, and what I can begin small while what I have now still goes on. Keep my own words, and say which are yours.
 
 Set an alarm on your phone for the day you look: nothing else here reminds you. Under your lines, write what you chose and why, and what you ruled out.
 
@@ -111,6 +111,7 @@ A case is then one real event: a customer you talked to, a week, a planting. Bef
 |---|---|
 | 2 of 10 with one way, 9 of 10 with the other | about 10 |
 | 5 of 10 with one way, 8 of 10 with the other | about 45 |
+| 10 of 100 with one way, 25 of 100 with the other | about 120 |
 | 40 of 100 with one way, 55 of 100 with the other | about 190 |
 | An amount: a gap as large as its usual ups and downs | about 17 |
 | An amount: a gap half as large as its usual ups and downs | about 65 |
@@ -119,11 +120,15 @@ That many show it 8 times in 10. If you will have fewer, look at an earlier sign
 
 **When practice makes you better**, compare where each way stands now, by its last tries, and not the average of all. Name a safe way to fall back on, and the day on which you would turn to it.
 
-Write down which result would make you choose the other way, and in the end how sure you are. Give both ways a fair chance: similar customers, the same season, **both ways within each kind of work** (all punctures at a fixed price and all services by the hour compare work, not prices), and half of them the other way first. With other people for each way, count both groups ("65 of 84"), but only when chance or a rule fixed beforehand put each person in theirs. The support you turn to on the hardest days will always look worse in the count.
+Write down which result would make you choose the other way, and in the end how sure you are.
 
-**When a whole class, ward or team gets one way, count the classes and not the people.** Those in one class share a teacher, an hour and each other, so 104 pupils in four classes may tell you no more than about thirty would, and a useless way looks proven far too often. Four classes are four tries. Let each class have both ways, on different topics, and compare within the class.
+**Before you start, look for what would fool you.** Every comparison that goes wrong goes wrong in one of these ways, whatever it is about. Where an answer is no, change the plan, or decide without comparing.
 
-**Something you learn can't be unlearned**, so taking turns on the same topic doesn't work for studying or teaching. For one exam soon, see [the list at the top](#when-to-skip-this). Else split the topics, half for each way, and test on both. With several classes, let half of them have the first topic one way and the other half the other way, and swap at the next topic.
+1. **Is each try separate from the others?** A whole class, ward or team that gets one way is one try, so count the classes and not the people: those in one class share a teacher, an hour and each other, and 104 pupils in four classes may tell you no more than about thirty would. Let each class have both ways and compare within the class.
+2. **Does a try show only the way it had?** What is learned can't be unlearned, pain and sleep carry over, and guests book in one week and come in another, so taking turns by the week mixes them. Then stay longer with each and rest in between; or give each person one way when you first meet them, by a coin or by turns, and count them under it whenever they come back; or, for studying and teaching, split the topics, half for each way, and test on both. With several classes, let half of them have the first topic one way and the other half the other way, and swap at the next topic. For one exam soon, see [the list at the top](#when-to-skip-this).
+3. **Do both ways get the same chance?** Similar customers, the same season, half of them the other way first, and **both ways within each kind of work** (all punctures at a fixed price and all services by the hour compare work, not prices). Two groups of people can be counted against each other ("65 of 84") only when chance or a rule fixed beforehand put each person in theirs. The support you turn to on the hardest days will always look worse in the count.
+4. **Who is missing from the count?** Those who came can't tell you about those who stayed away. Count everybody who was offered a way, and ask two or three who said no.
+5. **Would your rule throw out a good way?** Say the way is as good as you hope: how often would your count still reject it? A way that works for 1 in 10 brings nothing at all in ten tries about one time in three. Give up on "none" only after three times as many tries as one success should take: thirty, for 1 in 10. And ask the same the other way round: how often would a useless way pass?
 
 **Several places** can need different ways. Look at each place by itself before you average, and let each choose.
 
@@ -133,10 +138,21 @@ Write down which result would make you choose the other way, and in the end how 
 
 Ask also who gains if the number rises, and how they could raise it without the result. If that is easy, let someone else keep a second sign.
 
+### Ask those who have done it
+
+You can't try much yourself, but others have. Ask three to five who tried what you are thinking of, and at least one who gave it up: those who failed don't come to you by themselves.
+
+- What was it before, and what after? Did you count it, or is it how it felt?
+- What else changed that year?
+- What did it cost you that you hadn't expected?
+- What would you do in my place, and why might it not work for me?
+
+Each of them is one case. Believe most what was counted, what several say who don't know each other, and what comes from people whose work is like yours. Write on line 2 what you heard and on line 5 what they would try. It tells you what is worth trying, and seldom which way is better for you.
+
 ### When you can choose only once
 
-Leaving a profession or selling a house can't be tried twice. Measure what comes before it: talk to three people who did it, live for a month on the new income, ask what you would regret. Keep what can be undone open as long as it costs little, and say who
-else has to agree. When you choose between several things once, write for each: what it would let you decide or do, how likely that is, what it costs if you are wrong, and the cheapest look at it you could take first. [Choose what comes first](choose-what-comes-first.md) does this for a whole list. When a body or a contract sets the date and not you, begin the next thing small while the present one still pays.
+Leaving a profession or selling a house can't be tried twice. When a body or a contract sets the date and not you, begin the next thing small while the present one still pays. Measure what comes before it: [ask three people who did it](#ask-those-who-have-done-it), live for a month on the new income, ask what you would regret. Keep what can be undone open as long as it costs little, and say who
+else has to agree. When you choose between several things once, write for each: what it would let you decide or do, how likely that is, what it costs if you are wrong, and the cheapest look at it you could take first. [Choose what comes first](choose-what-comes-first.md) does this for a whole list.
 
 ## The longer form
 

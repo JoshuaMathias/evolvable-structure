@@ -10,6 +10,7 @@ from typing import Any, Dict, List, Optional
 from esoi.optimization.leaderboard import gate_cases
 from esoi.optimization.leaderboard.case_identity import cases_digest
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import code_shas, current_sha, external_code_paths, recorded_fingerprint, scorer_now
+from esoi.optimization.when_metrics_are_run.know_what_a_result_measures import applied_way
 from esoi.optimization.measurement_harness.resource_metering.interface import run_cost
 from esoi.structure.intent_registry import intents
 from esoi.structure.intent_registry.config import Config
@@ -36,7 +37,8 @@ def record_result(summary: Dict[str, Any], config: Config, date: Optional[str] =
     with intents.one_state(config):
         row["code_fingerprint"] = recorded_fingerprint(config, comp, row.get("impl", ""), row["git_sha"])
         row["scorer_fingerprint"] = scorer_now(config, comp)
-    append_row(target, row, wanted, [c for c in ("code_fingerprint", "scorer_fingerprint", "builds_on", "stopped", "score_basis", "slowest_case") + gate_cases.COLUMNS if row.get(c)])
+        row[applied_way.COLUMN] = applied_way.noted(config, comp, row)
+    append_row(target, row, wanted, [c for c in ("code_fingerprint", "scorer_fingerprint", applied_way.COLUMN, "builds_on", "stopped", "score_basis", "slowest_case") + gate_cases.COLUMNS if row.get(c)])
     return row
 
 

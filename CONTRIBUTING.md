@@ -22,7 +22,7 @@ Reading, installing and using `esoi` is open to everyone.
 ```bash
 python3 -m venv .venv && . .venv/bin/activate
 pip install -e "implementations/python[dev]"
-python -m pytest implementations/python/tests     # offline, no network
+python -m pytest implementations/python/tests     # offline, no network; runs the tests that matter for your change, --all-tests runs every one
 python -m esoi check                              # ESOI applied to this repository
 ```
 

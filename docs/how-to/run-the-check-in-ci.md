@@ -43,7 +43,20 @@ jobs:
 
 ## While you develop: only what the change can reach
 
-The whole suite and a check from nothing belong before a push and here, in continuous integration. In between, one changed file should cost one file:
+**Starting all tests runs the ones that matter.** In a project with an `esoi.toml` and ESOI installed, `pytest` chooses for whoever starts all tests, a person or an AI, once all of them would take longer than ten minutes:
+
+```toml
+[tests]
+seconds = 600       # of tests, added up; several processes finish sooner
+# choose = false    # always run all of them
+```
+
+- **What it runs:** what failed the last time and the changed tests, then the tests that were seen to run the code that changed since the last release, then a spread over everything else. It says in one line what it left out.
+- **What always runs as asked:** a test, file, `-k` or `-m` that you name, a run that measures coverage, and everything with `pytest --all-tests`.
+- **How it knows:** it notes what each test runs during the runs that happen anyway, in `.esoi_cache/`, so it never needs one full run. It takes Python 3.12 or later; before that all tests run. A runner that starts without `.esoi_cache/` knows nothing yet, and gets the changed tests and an even spread.
+- **What gets through:** of 60 faults planted in ESOI's own code, the 611 tests seen by then found 33. The choice found 32 of those in 16% of their time; tests picked at random found 21. It can't see what a test starts as another program, or code that only runs on import.
+
+Without it, or for one file, ask for the tests that a change can reach:
 
 ```bash
 esoi check                                              # remembers what it worked out about every file that did not change
@@ -55,7 +68,7 @@ esoi affects --tests --since origin/main | xargs -r python -m pytest -q    # the
   the example ran, a file it read, a module it can import, the specifications, the configuration or the installed packages. `esoi check --full` works everything out again, and a
   runner that starts without `.esoi_cache/` does so by itself. Knowing what an example ran takes Python 3.12 or later; before that every example runs after each change.
 - `esoi affects --tests` prints the test files that import a changed file, directly or not, that name a solution whose implementation rests on it, or that name a changed document or table. It runs nothing and reads only what the
-  files say, so a path put together from parts, or a module loaded by a name that is worked out, escapes it. That is why the whole suite still runs before a push.
+  files say, so a path put together from parts, or a module loaded by a name that is worked out, escapes it. That is why it isn't the only thing to run before a release.
 - With nothing to run, `xargs -r` starts nothing; `pytest $(esoi affects --tests)` would run everything then.
 
 ## What it does

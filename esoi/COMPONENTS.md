@@ -215,3 +215,10 @@ Edit the CSV, never this file. The rules are listed by `esoi rules`.
 | Days in the Calendar | `days` | core | Whether a written day exists, asked before any row is saved, so that no command keeps the thirteenth month or 30 February. | intent-registry |
 | Tried in Order | `tried-in-order` | core | Says when every try of one way came before every try of another, so that the time or the order may explain the gap. | leaderboard, implementation-selection |
 | Way in Use | `way-in-use` | core | The one answer to which way a solution is done now, and whether a person still has to decide between it and the one the results propose. | leaderboard, implementation-selection |
+| Leverage | `leverage` | tools | Rates every candidate step of a scope on how much it would change in the long run, and computes the order. | measure-leverage |
+| Leverage Scale | `leverage-scale` | core | The wording of the leverage scale, kept in one place. | measure-leverage, rating-scales |
+| Highest Leverage Choice | `highest-leverage` | tools | Names the one thing with the most leverage in a period and dates its next small step, for the person to confirm. | choose-highest-leverage |
+| Keep Next Dates True | `keep-next-dates` | tools | Chooses which next dates to move and why, holding a person's date unless it passed or puts the wrong thing first. | keep-next-dates-true |
+| Scope For Now | `scope-for-now` | core | Says which scope of an actor's intents the present moment belongs to, from their schedule. | know-scope-for-now |
+| Theory and Strategy Cases | `theory-and-strategy-cases` | docs | 130 cases, with the answers expected, for the kinds of explanation, the two measures of a theory and a strategy, and the step from one level of a strategy to the next. | explain-a-phenomenon, measure-scientific-utility, measure-fit-with-theory, reach-an-intended-state |
+| Perspective Coverage | `perspective-coverage` | tools | Says which kinds of use and of perspective were not heard, which arguments for a better option stand, and whom to hear next. | measure-perspective-coverage |

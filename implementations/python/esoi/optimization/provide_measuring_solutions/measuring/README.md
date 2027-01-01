@@ -57,13 +57,23 @@ share, tries_counted = measure_success_share(tries, right_outcome=right_outcome,
 current_streak, longest_streak = measure_daily_streak(days, done_definition=done_definition, rest_days=rest_days)
 reached, reached_on = measure_outcome_by_date(evidence, outcome=outcome, deadline=deadline)
 part_likelihoods, verdict, questions = measure_field_rating(field_definition, value, sufficient_line=sufficient_line, perspective=perspective, holder=holder)
-share, perspectives_missing = measure_perspective_coverage(subject, perspectives_listed, subject=subject, perspectives=perspectives)
+result = measure_perspective_coverage(heard, uses=uses, perspectives=perspectives, new_enough=new_enough, second_look=second_look)
 measure_structure_completeness(scenarios=scenarios, flows=flows, perspective=perspective, holder=holder)
 measure_by_agent_trial(trial=trial, result_form=result_form, pass_rule=pass_rule, perspective=perspective, holder=holder)
 measure_by_perspective(perspective=perspective, holder=holder)
 compare_with_alternatives(containing_solution=containing_solution, research_question=research_question, hypotheses=hypotheses, audience=audience, alternatives=alternatives, benchmark=benchmark, deciding_measure=deciding_measure, held_constant=held_constant)
 ask_skeptics_to_try_it(containing_solution=containing_solution, perspectives=perspectives, failing=failing, bar=bar)
+score, weakest_law, untested_laws = measure_scientific_utility(theory, observations, perspective=perspective, holder=holder)
+score, weakest_law, unexplained_solutions, harmful_solutions = measure_fit_with_theory(strategy, theory=theory)
+measure_idea_quality(perspective=perspective, holder=holder)
+measure_artifact_quality(perspective=perspective, holder=holder)
+measure_primary_use(perspective=perspective, holder=holder)
+measure_diverse_perspectives(perspective=perspective, holder=holder)
+measure_comprehensive_perspectives(perspective=perspective, holder=holder)
+measure_scaled_robustness(perspective=perspective, holder=holder)
+measure_reality(perspective=perspective, holder=holder)
 passed, refused_by, owed, advice = measure_change_quality(selection, shown, made, deciding=deciding)
+ranked, step = measure_leverage(candidates, context, medium=medium, owner=owner, audience=audience, area_meanings=area_meanings)
 owner_rating, ordering_disagreements = metric_refinement(metric_specification, solution_specification, ordered_implementations, metric=metric, rating_scale=rating_scale)
 understood, arranged, worded, passed, says, mend = measure_screen_quality(person, purpose, opened_by, frames, rules=rules, model=model, draws=draws, redraws=redraws)
 belongs, builds, score, passed = measure_structure_fit(change, solution, next_priority, exists, places=places, words=words)
@@ -74,7 +84,9 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 **Problems**
 
 - **[Measure restated per metric](SPECS.md#prob-measure-restated-per-metric):** A metric that needs a measure writes one of its own, so the same measure exists several times with fixed parameters and each copy is improved alone.
+- **[Worth known only afterwards](SPECS.md#prob-worth-known-only-afterwards):** How good an explanation or a strategy is becomes clear only after someone has relied on it, although the cases already known and the reasons already given say much of it beforehand.
 - **[A rule that is written and not met](change_quality/SPECS.md#prob-rule-known-and-not-met):** The rules that apply to a change are written down somewhere, and whoever makes the change is not told which they are, so a fault that a rule already forbids is made again.
+- **[Leverage goes unjudged](leverage/SPECS.md#prob-urgent-crowds-out-leverage):** Nothing judges how much each thing that could be done would change in the long run, so it cannot be weighed against what has a date.
 - **[A screen that passes and confuses](screen_quality/SPECS.md#prob-screen-passes-and-confuses):** A screen can follow every written rule and pass every script while the person who meets it cannot tell what it is, why it is there or what it wants.
 - **[Progress lost behind a good result](structure_fit/SPECS.md#prob-metric-blind-to-structure):** A metric reads what an implementation does now, so work that passes can sit in the wrong place, repeat what exists or have to be redone for the next change, and nothing in its result shows it.
 
@@ -82,6 +94,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 
 - **[Measure defined once](SPECS.md#ideal-measure-defined-once):** A way of measuring has one definition wherever it is used, and each metric that uses it gives only its own parameters.
 - **[Foretold judgement](change_quality/SPECS.md#ideal-told-what-it-is-judged-by):** Work goes well when those who do it are told beforehand exactly what it will be judged by, and nothing that does not concern it.
+- **[Greatest difference first](leverage/SPECS.md#ideal-greatest-difference-first):** What changes the most in the long run deserves a near step before what merely presses.
 - **[Self-explaining screens](screen_quality/SPECS.md#ideal-screen-explains-itself):** A screen is good when the person it is for understands it without the person who made it.
 - **[Foresighted measurement](structure_fit/SPECS.md#ideal-metric-sees-the-next-change):** A result is worth more when the next one can be built on it, and a measure that sees only the first rewards work that has to be done again.
 
@@ -95,11 +108,12 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 
 **Application question:** Where do new ideas for this come from?
 
-**Inherited:** knowledge from measure-by-perspective
+**Inherited:** knowledge, metrics from measure-by-perspective
 
 - **Used by:** [Provide measuring solutions](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
+- **Metric (inherited from measure-by-perspective):** **[Measure the share of tries that turned out right](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
 ### [Measure metric discrimination](SPECS.md#measure-case-discrimination) ([`measure-case-discrimination`](SPECS.md#measure-case-discrimination))
 
@@ -109,11 +123,12 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 
 **Application question:** What would a hurried first attempt at the solution get wrong, and which of those faults does each metric rate lower?
 
-**Inherited:** knowledge from measure-by-perspective
+**Inherited:** knowledge, metrics from measure-by-perspective
 
 - **Used by:** [Provide measuring solutions](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
+- **Metric (inherited from measure-by-perspective):** **[Measure the share of tries that turned out right](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
 ### [Reproduce results from kept records](SPECS.md#measure-provenance-completeness) ([`measure-provenance-completeness`](SPECS.md#measure-provenance-completeness))
 
@@ -123,11 +138,12 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 
 **Application question:** Who could arrive at your result again from what you wrote down?
 
-**Inherited:** knowledge from measure-by-perspective
+**Inherited:** knowledge, metrics from measure-by-perspective
 
 - **Used by:** [Provide measuring solutions](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
+- **Metric (inherited from measure-by-perspective):** **[Measure the share of tries that turned out right](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
 ### [Measure application effort](SPECS.md#measure-adoption-effort) ([`measure-adoption-effort`](SPECS.md#measure-adoption-effort))
 
@@ -137,11 +153,12 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 
 **Application question:** What would you try it on first, and what might you change about that later?
 
-**Inherited:** knowledge from measure-by-perspective
+**Inherited:** knowledge, metrics from measure-by-perspective
 
 - **Used by:** [Provide measuring solutions](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
+- **Metric (inherited from measure-by-perspective):** **[Measure the share of tries that turned out right](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
 ### [Measure intent fidelity](SPECS.md#measure-intent-fidelity) ([`measure-intent-fidelity`](SPECS.md#measure-intent-fidelity))
 
@@ -151,11 +168,12 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 
 **Application question:** What do others decide for you, and when have they decided it the way you would?
 
-**Inherited:** knowledge from measure-by-perspective
+**Inherited:** knowledge, metrics from measure-by-perspective
 
 - **Used by:** [Provide measuring solutions](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
+- **Metric (inherited from measure-by-perspective):** **[Measure the share of tries that turned out right](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
 ### [Measure evolvability](SPECS.md#measure-evolvability) ([`measure-evolvability`](SPECS.md#measure-evolvability))
 
@@ -165,11 +183,12 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 
 **Application question:** What is likely to change, and what must you still have afterwards?
 
-**Inherited:** knowledge from measure-by-perspective
+**Inherited:** knowledge, metrics from measure-by-perspective
 
 - **Used by:** [Provide measuring solutions](../README.md), [Provide evolvable approaches](../../../structure/provide_evolvable_approaches/README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
+- **Metric (inherited from measure-by-perspective):** **[Measure the share of tries that turned out right](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
 ### [Measure intent owner value efficiency](SPECS.md#measure-intent-owner-value-efficiency) ([`measure-intent-owner-value-efficiency`](SPECS.md#measure-intent-owner-value-efficiency))
 
@@ -179,11 +198,12 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 
 **Application question:** What do you spend on this, and how do you tell you're getting closer?
 
-**Inherited:** knowledge from measure-by-perspective
+**Inherited:** knowledge, metrics from measure-by-perspective
 
 - **Used by:** [Provide measuring solutions](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
+- **Metric (inherited from measure-by-perspective):** **[Measure the share of tries that turned out right](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
 ### [Measure contribution reach](SPECS.md#measure-contribution-reach) ([`measure-contribution-reach`](SPECS.md#measure-contribution-reach))
 
@@ -193,11 +213,12 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 
 **Application question:** What did you improve, and who relies on it?
 
-**Inherited:** knowledge from measure-by-perspective
+**Inherited:** knowledge, metrics from measure-by-perspective
 
 - **Used by:** [Provide measuring solutions](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
+- **Metric (inherited from measure-by-perspective):** **[Measure the share of tries that turned out right](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
 ### [Measure structure return for cost](SPECS.md#measure-structure-cost-against-catches) ([`measure-structure-cost-against-catches`](SPECS.md#measure-structure-cost-against-catches))
 
@@ -207,11 +228,12 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 
 **Application question:** What stretch of work do you want to look back on?
 
-**Inherited:** knowledge from measure-by-perspective
+**Inherited:** knowledge, metrics from measure-by-perspective
 
 - **Used by:** [Provide measuring solutions](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
+- **Metric (inherited from measure-by-perspective):** **[Measure the share of tries that turned out right](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
 ### [Measure steps followed](SPECS.md#measure-steps-followed) ([`measure-steps-followed`](SPECS.md#measure-steps-followed))
 
@@ -221,11 +243,12 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 
 **Application question:** What steps should people get through, and what might change on the way?
 
-**Inherited:** knowledge from measure-by-perspective
+**Inherited:** knowledge, metrics from measure-by-perspective
 
 - **Used by:** [Provide measuring solutions](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
+- **Metric (inherited from measure-by-perspective):** **[Measure the share of tries that turned out right](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
 ### [Measure solution applicability](SPECS.md#measure-solution-applicability) ([`measure-solution-applicability`](SPECS.md#measure-solution-applicability))
 
@@ -237,7 +260,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 
 **Out of scope:** Whether the job is worth doing.
 
-**Inherited:** application question, knowledge, limitations from measure-by-perspective
+**Inherited:** application question, knowledge, limitations, metrics from measure-by-perspective
 
 - **Problems:**
   - **[Duplicate solution](../../../SPECS.md#prob-duplicate-solution):** A new solution is added that duplicates an existing one.
@@ -247,6 +270,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 - **Used by:** [Provide measuring solutions](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
+- **Metric (inherited from measure-by-perspective):** **[Measure the share of tries that turned out right](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
 ### [Measure a count against a target](SPECS.md#measure-count-against-target) ([`measure-count-against-target`](SPECS.md#measure-count-against-target))
 
@@ -258,11 +282,12 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 
 **Out of scope:** Whether the target is a good one, and the quality of each occurrence.
 
-**Inherited:** knowledge from measure-by-perspective
+**Inherited:** knowledge, metrics from measure-by-perspective
 
 - **Used by:** [Provide measuring solutions](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
+- **Metric (inherited from measure-by-perspective):** **[Measure the share of tries that turned out right](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
 ### [Measure the share of tries that turned out right](SPECS.md#measure-success-share) ([`measure-success-share`](SPECS.md#measure-success-share))
 
@@ -274,11 +299,12 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 
 **Out of scope:** Why a try went wrong, and whether trying more often is itself worth doing.
 
-**Inherited:** knowledge from measure-by-perspective
+**Inherited:** knowledge, metrics from measure-by-perspective
 
 - **Used by:** [Provide measuring solutions](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
+- **Metric (inherited from measure-by-perspective):** **[Measure the share of tries that turned out right](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
 ### [Measure days done in a row](SPECS.md#measure-daily-streak) ([`measure-daily-streak`](SPECS.md#measure-daily-streak))
 
@@ -290,11 +316,12 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 
 **Out of scope:** How well the practice was done on a day it counted, and whether the practice is worth doing.
 
-**Inherited:** knowledge from measure-by-perspective
+**Inherited:** knowledge, metrics from measure-by-perspective
 
 - **Used by:** [Provide measuring solutions](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
+- **Metric (inherited from measure-by-perspective):** **[Measure the share of tries that turned out right](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
 ### [Measure an outcome reached by a date](SPECS.md#measure-outcome-by-date) ([`measure-outcome-by-date`](SPECS.md#measure-outcome-by-date))
 
@@ -306,11 +333,12 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 
 **Out of scope:** Progress toward the outcome before the deadline, and whether the deadline was a good one.
 
-**Inherited:** knowledge from measure-by-perspective
+**Inherited:** knowledge, metrics from measure-by-perspective
 
 - **Used by:** [Provide measuring solutions](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
+- **Metric (inherited from measure-by-perspective):** **[Measure the share of tries that turned out right](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
 ### [Rate a field against its definition](SPECS.md#measure-field-rating) ([`measure-field-rating`](SPECS.md#measure-field-rating))
 
@@ -322,29 +350,34 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 
 **Out of scope:** Whether the definition itself is a good one, and how a failing value should be rewritten beyond the question asked.
 
-**Inherited:** knowledge from measure-by-perspective
+**Inherited:** knowledge, metrics from measure-by-perspective
 
 - **Used by:** [Provide measuring solutions](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
+- **Metric (inherited from measure-by-perspective):** **[Measure the share of tries that turned out right](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
 ### [Measure perspective coverage](SPECS.md#measure-perspective-coverage) ([`measure-perspective-coverage`](SPECS.md#measure-perspective-coverage))
 
-**Purpose:** Ensures a person can see how many of the perspectives that bear on a set of specifications, a metric or a result either contributed to it or were named as missing.
+**Purpose:** Ensures a person can see whether every kind of use and every kind of perspective that bears on a set of specifications, a metric or a result was heard, and what they still argue for.
 
-**Approach:** List the perspectives that bear on what is measured: the people served, the people who maintain the work, a critic looking for risk and someone a year from now, and any other that would judge differently. Divide the number that contributed or were named as missing by the number listed.
+**Approach:** List the kinds of use and the kinds of perspective, and have someone who hasn't seen the lists make their own, to find what is missing. Hear the kind heard least until every kind was heard. An argument for a better option is answered when that option is compared with the others, or when evidence shows it wrong.
 
 **Application question:** What do you want to be sure about, and whose points of view matter for it?
 
 **Out of scope:** Whether a perspective's view is right, and how much weight each perspective carries, which the weighing decides.
 
+**Inherited:** metrics from measure-by-perspective
+
 - **Problems:**
   - **[Perspectives unrecorded](metric_refinement/measurement-quality/SPECS.md#prob-perspectives-unrecorded):** Which perspectives were considered in specifying a solution or judging a measure, and which that would judge differently were missing, is not recorded, so a measure can reflect one position while appearing neutral.
 - **Ideals:**
   - **[Whole evidence in context](metric_refinement/measurement-quality/SPECS.md#ideal-whole-evidence):** A judgement rests on as much of the reachable data as is reasonable, from every perspective that would judge differently, with each claim held in the context it was seen from.
+- **Uses:** [Evolve Python code](../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code)
 - **Used by:** [Provide measuring solutions](../README.md)
-- **Entry call:** No entry declared
-- **Selected implementation:** None selected
+- **Entry call:** `esoi.run("measure-perspective-coverage", ...)`
+- **Selected implementation:** **[Every Kind on Two Lists](SPECS.md#measure-perspective-coverageevery-kind-on-two-lists):** Two lists given by the caller, the kinds of use and the kinds of perspective. A voice that fits neither shows that a list lacks a kind. An argument with evidence stands until its option is among those compared or evidence shows it wrong. How much would still be new is estimated from how many findings one voice and two voices brought (Chao and Jost 2012). It calls no model: it gives the question to ask and reads the answer.
+- **Metric (inherited from measure-by-perspective):** **[Measure the share of tries that turned out right](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
 ### [Measure structure completeness](SPECS.md#measure-structure-completeness) ([`measure-structure-completeness`](SPECS.md#measure-structure-completeness))
 
@@ -356,11 +389,12 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 
 **Out of scope:** Whether a handler does its work well, and whether the scenarios cover everything people will do.
 
-**Inherited:** knowledge from measure-by-perspective; tags from measure-by-agent-trial
+**Inherited:** knowledge, metrics from measure-by-perspective; tags from measure-by-agent-trial
 
 - **Used by:** [Provide measuring solutions](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
+- **Metric (inherited from measure-by-perspective):** **[Measure the share of tries that turned out right](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
 ### [Measure by an agent trial](SPECS.md#measure-by-agent-trial) ([`measure-by-agent-trial`](SPECS.md#measure-by-agent-trial))
 
@@ -370,11 +404,12 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 
 **Application question:** What should an AI be able to do here on its own, and how will you tell that it did?
 
-**Inherited:** knowledge from measure-by-perspective
+**Inherited:** knowledge, metrics from measure-by-perspective
 
 - **Used by:** [Provide measuring solutions](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
+- **Metric (inherited from measure-by-perspective):** **[Measure the share of tries that turned out right](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
 ### [Measure from a perspective](SPECS.md#measure-by-perspective) ([`measure-by-perspective`](SPECS.md#measure-by-perspective))
 
@@ -387,6 +422,19 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 - **Used by:** [Provide measuring solutions](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
+- **Metric:** **[Measure the share of tries that turned out right](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+  - **Formula:** [(measure-success-share, 1)]
+  - **Measured by:**
+    - **[Measure the share of tries that turned out right](SPECS.md#measure-success-share):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+      - **Parameters:** Right outcome: the measuring solution scores the better of a pair higher, for what it is there to compare. Holder: code.
+
+#### Top implementations of Measure from a perspective
+
+
+*No implementation has a recorded result yet, so the choice is not backed by a measurement.*
+
+**How it is scored:** **[Measure the share of tries that turned out right](SPECS.md#metric-for-measure-from-a-perspective)**. Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ### [Compare with alternatives](SPECS.md#compare-with-alternatives) ([`compare-with-alternatives`](SPECS.md#compare-with-alternatives))
 
@@ -398,7 +446,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 
 **Out of scope:** Choosing between implementations inside a solution day to day, which the solution's own metric does; finding what puts people off, which is `ask-skeptics-to-try-it`.
 
-**Inherited:** knowledge from measure-by-perspective
+**Inherited:** knowledge, metrics from measure-by-perspective
 
 - **Problems:**
   - **[Measure restated per metric](SPECS.md#prob-measure-restated-per-metric):** A metric that needs a measure writes one of its own, so the same measure exists several times with fixed parameters and each copy is improved alone.
@@ -407,6 +455,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 - **Used by:** [Provide measuring solutions](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
+- **Metric (inherited from measure-by-perspective):** **[Measure the share of tries that turned out right](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
 ### [Ask skeptics to try it](SPECS.md#ask-skeptics-to-try-it) ([`ask-skeptics-to-try-it`](SPECS.md#ask-skeptics-to-try-it))
 
@@ -418,7 +467,7 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 
 **Out of scope:** Showing that a project does better than an alternative, which is `compare-with-alternatives`.
 
-**Inherited:** knowledge from measure-by-perspective; tags from measure-by-agent-trial
+**Inherited:** knowledge, metrics from measure-by-perspective; tags from measure-by-agent-trial
 
 - **Problems:**
   - **[Measure restated per metric](SPECS.md#prob-measure-restated-per-metric):** A metric that needs a measure writes one of its own, so the same measure exists several times with fixed parameters and each copy is improved alone.
@@ -427,6 +476,200 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
 - **Used by:** [Provide measuring solutions](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
+- **Metric (inherited from measure-by-perspective):** **[Measure the share of tries that turned out right](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+
+### [Measure scientific utility](SPECS.md#measure-scientific-utility) ([`measure-scientific-utility`](SPECS.md#measure-scientific-utility))
+
+**Purpose:** Tell which theory explains the cases best.
+
+**Approach:** Score each tested law by how likely it is to hold in the next case it speaks about, times how much it says, then weigh the average by how much of what was observed the theory accounts for.
+
+**Application question:** What could explain this, and what have you seen that those explanations were not made from?
+
+**Out of scope:** Whether the phenomenon matters, and what to do about it.
+
+**Inherited:** knowledge, metrics, parameters from measure-by-perspective
+
+- **Problems:**
+  - **[Worth known only afterwards](SPECS.md#prob-worth-known-only-afterwards):** How good an explanation or a strategy is becomes clear only after someone has relied on it, although the cases already known and the reasons already given say much of it beforehand.
+- **Ideals:**
+  - **[Reasoned action](../../../structure/reach_an_intended_state/theory-guided-strategy/SPECS.md#ideal-every-step-has-its-reason):** What someone does works to the extent that it acts on what the result depends on.
+- **Used by:** [Provide measuring solutions](../README.md), [Reach an intended state](../../../structure/reach_an_intended_state/README.md)
+- **Entry call:** No entry declared
+- **Selected implementation:** None selected
+- **Metric (inherited from measure-by-perspective):** **[Measure the share of tries that turned out right](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+
+### [Measure fit with theory](SPECS.md#measure-fit-with-theory) ([`measure-fit-with-theory`](SPECS.md#measure-fit-with-theory))
+
+**Purpose:** Show how fully a strategy acts on the causes its theory names, and where it is weakest.
+
+**Approach:** For each law, rate how far all the parts of the strategy together move the cause it names, then average over the laws by the strength each one states.
+
+**Application question:** What do you do that acts on this cause, and how fully does it?
+
+**Out of scope:** Whether the theory is right, which Measure scientific utility tells, and whether the strategy worked, which only results tell.
+
+**Inherited:** knowledge, metrics from measure-by-perspective
+
+- **Problems:**
+  - **[Worth known only afterwards](SPECS.md#prob-worth-known-only-afterwards):** How good an explanation or a strategy is becomes clear only after someone has relied on it, although the cases already known and the reasons already given say much of it beforehand.
+- **Ideals:**
+  - **[Reasoned action](../../../structure/reach_an_intended_state/theory-guided-strategy/SPECS.md#ideal-every-step-has-its-reason):** What someone does works to the extent that it acts on what the result depends on.
+- **Used by:** [Provide measuring solutions](../README.md), [Reach an intended state](../../../structure/reach_an_intended_state/README.md)
+- **Entry call:** No entry declared
+- **Selected implementation:** None selected
+- **Metric (inherited from measure-by-perspective):** **[Measure the share of tries that turned out right](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+
+### [Measure idea quality](SPECS.md#measure-idea-quality) ([`measure-idea-quality`](SPECS.md#measure-idea-quality))
+
+**Purpose:** Ensures effort goes into the alternatives most worth trying.
+
+**Approach:** Put the alternatives side by side, look for one that nobody has proposed yet, and rate each from its specification with a level and a reason.
+
+**Application question:** Is it worth trying?
+
+**Out of scope:** Whether what is built matches the idea, and how it does in use.
+
+**Inherited:** metrics, parameters from measure-by-perspective
+
+- **Problems:**
+  - **[Measure restated per metric](SPECS.md#prob-measure-restated-per-metric):** A metric that needs a measure writes one of its own, so the same measure exists several times with fixed parameters and each copy is improved alone.
+- **Ideals:**
+  - **[Measure defined once](SPECS.md#ideal-measure-defined-once):** A way of measuring has one definition wherever it is used, and each metric that uses it gives only its own parameters.
+- **Used by:** [Provide measuring solutions](../README.md)
+- **Entry call:** No entry declared
+- **Selected implementation:** None selected
+- **Metric (inherited from measure-by-perspective):** **[Measure the share of tries that turned out right](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+
+### [Measure artifact quality](SPECS.md#measure-artifact-quality) ([`measure-artifact-quality`](SPECS.md#measure-artifact-quality))
+
+**Purpose:** Ensures an implementation is good work in itself before anyone relies on it.
+
+**Approach:** Run every free check that applies, then read the artifact against its specification as its strongest critic would, and answer each objection with evidence or a change.
+
+**Application question:** Is the implementation itself high quality?
+
+**Out of scope:** Whether the idea was worth building, and whether it works for someone.
+
+**Inherited:** metrics, parameters from measure-by-perspective
+
+- **Problems:**
+  - **[Measure restated per metric](SPECS.md#prob-measure-restated-per-metric):** A metric that needs a measure writes one of its own, so the same measure exists several times with fixed parameters and each copy is improved alone.
+- **Ideals:**
+  - **[Measure defined once](SPECS.md#ideal-measure-defined-once):** A way of measuring has one definition wherever it is used, and each metric that uses it gives only its own parameters.
+- **Used by:** [Provide measuring solutions](../README.md)
+- **Entry call:** No entry declared
+- **Selected implementation:** None selected
+- **Metric (inherited from measure-by-perspective):** **[Measure the share of tries that turned out right](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+
+### [Measure primary use](SPECS.md#measure-primary-use) ([`measure-primary-use`](SPECS.md#measure-primary-use))
+
+**Purpose:** Ensures a solution does the job it exists for.
+
+**Approach:** Take the most typical use, go through the interface alone from start to finish, and judge the result by what the user came for.
+
+**Application question:** Does it work for its primary use case?
+
+**Out of scope:** Unusual uses and people, which the next tiers bring.
+
+**Inherited:** metrics, parameters from measure-by-perspective
+
+- **Problems:**
+  - **[Measure restated per metric](SPECS.md#prob-measure-restated-per-metric):** A metric that needs a measure writes one of its own, so the same measure exists several times with fixed parameters and each copy is improved alone.
+- **Ideals:**
+  - **[Measure defined once](SPECS.md#ideal-measure-defined-once):** A way of measuring has one definition wherever it is used, and each metric that uses it gives only its own parameters.
+- **Used by:** [Provide measuring solutions](../README.md)
+- **Entry call:** No entry declared
+- **Selected implementation:** None selected
+- **Metric (inherited from measure-by-perspective):** **[Measure the share of tries that turned out right](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+
+### [Measure diverse perspectives](SPECS.md#measure-diverse-perspectives) ([`measure-diverse-perspectives`](SPECS.md#measure-diverse-perspectives))
+
+**Purpose:** Ensures a solution serves people and situations that differ from those its author had in mind.
+
+**Approach:** List the kinds of use and the kinds of perspective, take at least one case of each kind, and spread the rest evenly over them.
+
+**Application question:** Does it hold for people and situations that differ?
+
+**Out of scope:** Every relevant kind, which the next tier covers.
+
+**Inherited:** metrics, parameters from measure-by-perspective
+
+- **Problems:**
+  - **[Measure restated per metric](SPECS.md#prob-measure-restated-per-metric):** A metric that needs a measure writes one of its own, so the same measure exists several times with fixed parameters and each copy is improved alone.
+  - **[Perspectives unrecorded](metric_refinement/measurement-quality/SPECS.md#prob-perspectives-unrecorded):** Which perspectives were considered in specifying a solution or judging a measure, and which that would judge differently were missing, is not recorded, so a measure can reflect one position while appearing neutral.
+- **Ideals:**
+  - **[Measure defined once](SPECS.md#ideal-measure-defined-once):** A way of measuring has one definition wherever it is used, and each metric that uses it gives only its own parameters.
+  - **[Whole evidence in context](metric_refinement/measurement-quality/SPECS.md#ideal-whole-evidence):** A judgement rests on as much of the reachable data as is reasonable, from every perspective that would judge differently, with each claim held in the context it was seen from.
+- **Used by:** [Provide measuring solutions](../README.md)
+- **Entry call:** No entry declared
+- **Selected implementation:** None selected
+- **Metric (inherited from measure-by-perspective):** **[Measure the share of tries that turned out right](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+
+### [Measure comprehensive perspectives](SPECS.md#measure-comprehensive-perspectives) ([`measure-comprehensive-perspectives`](SPECS.md#measure-comprehensive-perspectives))
+
+**Purpose:** Ensures no relevant use or point of view is left out without anyone knowing.
+
+**Approach:** Cover both lists, and answer every argument for a better option by comparing it or by evidence. Show beside the result how likely the next perspective is to bring something new.
+
+**Application question:** Is any kind of use or any point of view left out?
+
+**Out of scope:** How it holds at a larger scale, and what happens in reality.
+
+**Inherited:** metrics, parameters from measure-by-perspective
+
+- **Problems:**
+  - **[Measure restated per metric](SPECS.md#prob-measure-restated-per-metric):** A metric that needs a measure writes one of its own, so the same measure exists several times with fixed parameters and each copy is improved alone.
+  - **[Perspectives unrecorded](metric_refinement/measurement-quality/SPECS.md#prob-perspectives-unrecorded):** Which perspectives were considered in specifying a solution or judging a measure, and which that would judge differently were missing, is not recorded, so a measure can reflect one position while appearing neutral.
+- **Ideals:**
+  - **[Measure defined once](SPECS.md#ideal-measure-defined-once):** A way of measuring has one definition wherever it is used, and each metric that uses it gives only its own parameters.
+  - **[Whole evidence in context](metric_refinement/measurement-quality/SPECS.md#ideal-whole-evidence):** A judgement rests on as much of the reachable data as is reasonable, from every perspective that would judge differently, with each claim held in the context it was seen from.
+- **Used by:** [Provide measuring solutions](../README.md)
+- **Entry call:** No entry declared
+- **Selected implementation:** None selected
+- **Metric (inherited from measure-by-perspective):** **[Measure the share of tries that turned out right](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+
+### [Measure scaled robustness](SPECS.md#measure-scaled-robustness) ([`measure-scaled-robustness`](SPECS.md#measure-scaled-robustness))
+
+**Purpose:** Ensures a solution that many rely on keeps holding when rare things happen and use grows.
+
+**Approach:** Keep the shares of the kinds as they are in use, raise the number, and look at the rare failures one by one and not only at the average.
+
+**Application question:** Does it keep holding at a larger scale?
+
+**Out of scope:** New kinds of use, which belong in the tier before.
+
+**Inherited:** metrics, parameters from measure-by-perspective
+
+- **Problems:**
+  - **[Measure restated per metric](SPECS.md#prob-measure-restated-per-metric):** A metric that needs a measure writes one of its own, so the same measure exists several times with fixed parameters and each copy is improved alone.
+- **Ideals:**
+  - **[Measure defined once](SPECS.md#ideal-measure-defined-once):** A way of measuring has one definition wherever it is used, and each metric that uses it gives only its own parameters.
+- **Used by:** [Provide measuring solutions](../README.md)
+- **Entry call:** No entry declared
+- **Selected implementation:** None selected
+- **Metric (inherited from measure-by-perspective):** **[Measure the share of tries that turned out right](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+
+### [Measure reality](SPECS.md#measure-reality) ([`measure-reality`](SPECS.md#measure-reality))
+
+**Purpose:** Ensures a solution is judged in the end by what it changed for the people it is for.
+
+**Approach:** Name beforehand the outcome that would show the ideal was reached, observe it where the solution is used, and compare it with what the earlier tiers foretold.
+
+**Application question:** What happens when people really rely on it?
+
+**Out of scope:** Choosing between ideas quickly, for which it comes too late.
+
+**Inherited:** metrics, parameters from measure-by-perspective
+
+- **Problems:**
+  - **[Measure restated per metric](SPECS.md#prob-measure-restated-per-metric):** A metric that needs a measure writes one of its own, so the same measure exists several times with fixed parameters and each copy is improved alone.
+- **Ideals:**
+  - **[Measure defined once](SPECS.md#ideal-measure-defined-once):** A way of measuring has one definition wherever it is used, and each metric that uses it gives only its own parameters.
+- **Used by:** [Provide measuring solutions](../README.md)
+- **Entry call:** No entry declared
+- **Selected implementation:** None selected
+- **Metric (inherited from measure-by-perspective):** **[Measure the share of tries that turned out right](SPECS.md#metric-for-measure-from-a-perspective):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
 ### [Measure change quality](change_quality/README.md) ([`measure-change-quality`](change_quality/SPECS.md#measure-change-quality))
 
@@ -452,6 +695,33 @@ belongs, builds, score, passed = measure_structure_fit(change, solution, next_pr
   - **Measured by:**
     - **[Check answers against labels](../../measurement_harness/labelled_answer_check/README.md):** Show the people who rely on an implementation's answers how well it does on cases it has not seen.
       - **Parameters:** Labelled work: sound and poor. Accepted answers: whether each rule holds. Limits: a house rule says little about work made elsewhere.
+
+### [Measure leverage](leverage/README.md) ([`measure-leverage`](leverage/SPECS.md#measure-leverage))
+
+**Purpose:** Ensures the steps with the most lasting effect are seen as such by whoever decides what to do next.
+
+**Approach:** Rate every candidate against the others on how large, how lasting and how enabling its effect is, and keep urgency out of the rating.
+
+**Application question:** What are you trying to bring about, and what could you do toward it?
+
+**Out of scope:** Dates and urgency. The order of the work. Whether a step was done well.
+
+**Inherited:** knowledge, parameters from content-representation
+
+- **Problems:**
+  - **[Leverage goes unjudged](leverage/SPECS.md#prob-urgent-crowds-out-leverage):** Nothing judges how much each thing that could be done would change in the long run, so it cannot be weighed against what has a date.
+- **Ideals:**
+  - **[Greatest difference first](leverage/SPECS.md#ideal-greatest-difference-first):** What changes the most in the long run deserves a near step before what merely presses.
+- **Uses:** [Define rating scales](metric_refinement/measurement-quality/rating_scales/README.md), [Evolve Python code](../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code)
+- **Used by:** [Choose the highest leverage step](../../plan_in_periods/README.md), [Provide measuring solutions](../README.md)
+- **Entry call:** `esoi.run("measure-leverage", ...)`
+- **Selected implementation:** **[Rating of All Candidates Together](leverage/SPECS.md#measure-leveragerate-all-together):** One call to a model with every candidate listed and every level of the three questions defined, so each is judged against the others. The reply also carries each candidate's reason and next small step.
+- **Latest result:** not measured yet
+- **Metric:** **[Check answers against labels](leverage/SPECS.md#metric-for-measure-leverage):** Show the people who rely on an implementation's answers how well it does on cases it has not seen.
+  - **Formula:** [(labelled-answer-check, 1)]
+  - **Measured by:**
+    - **[Check answers against labels](../../measurement_harness/labelled_answer_check/README.md):** Show the people who rely on an implementation's answers how well it does on cases it has not seen.
+      - **Parameters:** Labelled cases: a scope's candidates and what matters to its owner. Accepted answer: the candidate ranked first.
 
 ### [Refine metrics toward owner value](metric_refinement/README.md) ([`metric-refinement`](metric_refinement/SPECS.md#metric-refinement))
 
@@ -553,21 +823,31 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - **[Measure days done in a row](SPECS.md#measure-daily-streak)**: Ensures a person can see how many days in a row they have done a daily practice.
 - **[Measure an outcome reached by a date](SPECS.md#measure-outcome-by-date)**: Ensures a person can see whether a result they named was reached by the date they set.
 - **[Rate a field against its definition](SPECS.md#measure-field-rating)**: Say how well a value meets its field's definition, part by part, and what to ask for each part that fails.
-- **[Measure perspective coverage](SPECS.md#measure-perspective-coverage)**: Ensures a person can see how many of the perspectives that bear on a set of specifications, a metric or a result either contributed to it or were named as missing.
+- **[Measure perspective coverage](SPECS.md#measure-perspective-coverage)**: Ensures a person can see whether every kind of use and every kind of perspective that bears on a set of specifications, a metric or a result was heard, and what they still argue for.
 - **[Measure structure completeness](SPECS.md#measure-structure-completeness)**: Ensures everything people can do through a structure has a named handler at every step, with nothing ambiguous or contradictory.
 - **[Measure by an agent trial](SPECS.md#measure-by-agent-trial)**: Ensures a trial that an AI can carry out is handed to one, with a fixed result form that is validated.
 - **[Measure from a perspective](SPECS.md#measure-by-perspective)**: Ensures everyone who applies a measuring solution is told from which perspective and by whom.
 - **[Compare with alternatives](SPECS.md#compare-with-alternatives)**: Ensures people deciding whether to use something can see what it does better or worse than their alternatives, on work like theirs.
 - **[Ask skeptics to try it](SPECS.md#ask-skeptics-to-try-it)**: Ensures what would stop people from using a project is found and solved before they meet it.
+- **[Measure scientific utility](SPECS.md#measure-scientific-utility)**: Tell which theory explains the cases best.
+- **[Measure fit with theory](SPECS.md#measure-fit-with-theory)**: Show how fully a strategy acts on the causes its theory names, and where it is weakest.
+- **[Measure idea quality](SPECS.md#measure-idea-quality)**: Ensures effort goes into the alternatives most worth trying.
+- **[Measure artifact quality](SPECS.md#measure-artifact-quality)**: Ensures an implementation is good work in itself before anyone relies on it.
+- **[Measure primary use](SPECS.md#measure-primary-use)**: Ensures a solution does the job it exists for.
+- **[Measure diverse perspectives](SPECS.md#measure-diverse-perspectives)**: Ensures a solution serves people and situations that differ from those its author had in mind.
+- **[Measure comprehensive perspectives](SPECS.md#measure-comprehensive-perspectives)**: Ensures no relevant use or point of view is left out without anyone knowing.
+- **[Measure scaled robustness](SPECS.md#measure-scaled-robustness)**: Ensures a solution that many rely on keeps holding when rare things happen and use grows.
+- **[Measure reality](SPECS.md#measure-reality)**: Ensures a solution is judged in the end by what it changed for the people it is for.
 - **[Measure change quality](change_quality/README.md)** (solution with implementations): Ensures a change holds the rules that apply to it, and that whoever makes it knows them first.
+- **[Measure leverage](leverage/README.md)** (solution with implementations): Ensures the steps with the most lasting effect are seen as such by whoever decides what to do next.
 - **[Measure screen quality](screen_quality/README.md)** (solution with implementations): Ensures a screen makes sense to the person who meets it before its owner or anyone else is shown it.
 - **[Measure structure fit](structure_fit/README.md)** (solution with implementations): Ensures a metric prefers the work that later progress can build on.
 
 ## Specification files
 
-- Specifications beside the code: [implementations/python/esoi/optimization/provide_measuring_solutions/measuring/change_quality](change_quality/README.md), [implementations/python/esoi/optimization/provide_measuring_solutions/measuring/metric_refinement](metric_refinement/README.md), [implementations/python/esoi/optimization/provide_measuring_solutions/measuring/screen_quality](screen_quality/README.md), [implementations/python/esoi/optimization/provide_measuring_solutions/measuring/structure_fit](structure_fit/README.md)
+- Specifications beside the code: [implementations/python/esoi/optimization/provide_measuring_solutions/measuring/change_quality](change_quality/README.md), [implementations/python/esoi/optimization/provide_measuring_solutions/measuring/leverage](leverage/README.md), [implementations/python/esoi/optimization/provide_measuring_solutions/measuring/metric_refinement](metric_refinement/README.md), [implementations/python/esoi/optimization/provide_measuring_solutions/measuring/screen_quality](screen_quality/README.md), [implementations/python/esoi/optimization/provide_measuring_solutions/measuring/structure_fit](structure_fit/README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
-- Specifications: [intent.csv](intent.csv), [problems.csv](problems.csv), [ideals.csv](ideals.csv), [solutions.csv](solutions.csv)
+- Specifications: [intent.csv](intent.csv), [problems.csv](problems.csv), [ideals.csv](ideals.csv), [solutions.csv](solutions.csv), [implementations.csv](implementations.csv), [metrics.csv](metrics.csv)
 - This intent's solutions, problems and ideals are kept in the folders beside the code listed above; `esoi specs where ID` names the file of any specification
 - Diagram page: [diagram.md](diagram.md)
 

@@ -39,7 +39,7 @@ from typing import Any, Dict, Tuple
 from esoi.runtime.implementation_selection.declare import implementation, override, register, resolve, solution
 from esoi.runtime.implementation_selection.selection_registry import SelectionError
 
-__version__ = "0.21.0"   # the package's version: pyproject.toml carries the same number (a test keeps them equal)
+__version__ = "0.24.0"   # the package's version: pyproject.toml carries the same number (a test keeps them equal)
 
 
 # Flat public names: name -> (module, attribute). A name here may differ from the attribute when the attribute alone would be unclear.
@@ -256,6 +256,10 @@ NAMESPACES: Dict[str, Dict[str, Tuple[str, ...]]] = {
     },
     "screen_quality": {
         "esoi.optimization.provide_measuring_solutions.measuring.screen_quality.interface": ('Brief', 'Frame', 'Look', 'Rating', 'prompt', 'rate', 'rating', 'read'),
+    },
+    "leverage": {
+        "esoi.optimization.provide_measuring_solutions.measuring.leverage.interface": ('Candidate', 'Leverage', 'prompt', 'rank', 'read'),
+        "esoi.optimization.plan_in_periods.interface": ('Choice', 'choice', 'choose'),
     },
     "structure_fit": {
         "esoi.optimization.provide_measuring_solutions.measuring.structure_fit.interface": ('BELONGS', 'BUILDS', 'Brief', 'Contender', 'Fit', 'PRINCIPLES', 'Principle', 'Settled', 'defined_levels_prompt', 'fit', 'found_by_principle', 'prompt', 'rate', 'rated_by', 'read', 'settle', 'worth_rating'),

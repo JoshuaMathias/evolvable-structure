@@ -181,11 +181,12 @@ agreement, agreement_range, disagreed_cases, kappa, kappa_range = second_reading
 
 **Out of scope:** Judging a measure from the results of running it.
 
-**Inherited:** knowledge from measure-by-perspective
+**Inherited:** knowledge, metrics from measure-by-perspective
 
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
 - **Latest result:** not measured yet
+- **Metric (inherited from measure-by-perspective):** **[Measure the share of tries that turned out right](../../SPECS.md#metric-for-measure-from-a-perspective):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
 ### [Rate a measure's specification](measure_rating/README.md) ([`measure-rating`](measure_rating/SPECS.md#measure-rating))
 
@@ -227,11 +228,12 @@ agreement, agreement_range, disagreed_cases, kappa, kappa_range = second_reading
 
 **Application question:** Which rating scale do you want rated?
 
-**Inherited:** knowledge from measure-by-perspective
+**Inherited:** knowledge, metrics from measure-by-perspective
 
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
 - **Latest result:** not measured yet
+- **Metric (inherited from measure-by-perspective):** **[Measure the share of tries that turned out right](../../SPECS.md#metric-for-measure-from-a-perspective):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
 ### [Set measure priorities from ideals](measurement_philosophy/README.md) ([`measurement-philosophy`](measurement_philosophy/SPECS.md#measurement-philosophy))
 
@@ -310,7 +312,7 @@ agreement, agreement_range, disagreed_cases, kappa, kappa_range = second_reading
   - **[Checkable levels](SPECS.md#ideal-checkable-levels):** Every level of every scale states a degree of the likelihood that the rated thing fulfills its role, in terms a rater can see, so two raters with the same evidence reach the same level.
   - **[Role reflected](SPECS.md#ideal-role-reflected):** What a metric reports is the chance that the solution does the job its intent assigns it, and not a quantity that merely goes with it.
 - **Uses:** [Apply a measure across intents](metric_application/README.md), [Compare second readings](second_reading/README.md), [Evolve without breaking dependents](../../../../../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents)
-- **Used by:** [Choose approaches by likelihood](../../../../../understanding/approach_choice/README.md), [Write specifications](../../../../../understanding/specification_writing/README.md), [Refine metrics toward owner value](../README.md), [Measure screen quality](../../screen_quality/README.md), [Measure structure fit](../../structure_fit/README.md), [Rate a measure's specification](measure_rating/README.md)
+- **Used by:** [Choose approaches by likelihood](../../../../../understanding/approach_choice/README.md), [Write specifications](../../../../../understanding/specification_writing/README.md), [Measure leverage](../../leverage/README.md), [Refine metrics toward owner value](../README.md), [Measure screen quality](../../screen_quality/README.md), [Measure structure fit](../../structure_fit/README.md), [Rate a measure's specification](measure_rating/README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[rating_scale.py Form Check and Rating-Quality](rating_scales/SPECS.md#rating-scalesdefined-levels-and-rating-quality):** Checks a scale's form in code (the parser refuses an undefined part, and problem() reports a missing area meaning) and leaves judgement to rating-quality, which applies measurement-quality to the scale, so rating effort goes only to what code cannot check. Selected because: the only implementation.
 - **Latest result:** not measured yet

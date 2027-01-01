@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any, Callable, Dict, List
 
 from esoi.runtime.implementation_selection.declare import implementation, solution
+from esoi.understanding.find_applicable_solution import find_applicable
 from esoi.understanding.spec_search import spec_index
 
 DEFAULT_LIMIT = 5
@@ -52,14 +53,14 @@ def relevant_solutions(index: Dict[str, Any], text: str, limit: int = DEFAULT_LI
 @implementation("solution-relevance", "lexical_index")
 def lexical_index(index: Dict[str, Any], text: str, limit: int = DEFAULT_LIMIT) -> List[Dict[str, Any]]:
     """The baseline: the field-weighted lexical hits of the index, each mapped to the solution it belongs to."""
-    return rank_solutions(index, spec_index.find_specs(index, text, k=max(limit * 4, 12)), limit)
+    return rank_solutions(index, spec_index.find_specs(index, text, k=max(limit * 4, 12), finder=find_applicable.or_shipped()), limit)
 
 
 @implementation("solution-relevance", "index_with_links")
 def index_with_links(index: Dict[str, Any], text: str, limit: int = DEFAULT_LIMIT) -> List[Dict[str, Any]]:
     """The lexical hits plus the specifications each hit links to, so a problem, metric or ideal that matched brings its solutions; a linked
     specification scores half of the hit that brought it."""
-    hits = spec_index.find_specs(index, text, k=max(limit * 4, 12))
+    hits = spec_index.find_specs(index, text, k=max(limit * 4, 12), finder=find_applicable.or_shipped())
     by_id = {e["id"]: e for e in index["entries"]}
     linked = [{"id": ref, "kind": by_id[ref]["kind"], "score": h["score"], "matched": [], "via": h["id"]}
               for h in hits for ref in by_id[h["id"]]["refs"] if by_id[ref]["kind"] in ("solution", "implementation")]

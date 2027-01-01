@@ -56,7 +56,7 @@ the condition for moving on, joined by `` | ``::
   ``failure-if-one`` (at the first failing case while only one implementation is under consideration) or ``never``. Blank, the tier's default
   applies: ``failure-if-one`` at tier 4, ``never`` otherwise.
 * ``applies``: the id of the measuring solution the stage applies, with the stage's own keys (``sample``, ``real``, ``by``) and the metric's ``parameters`` as its parameters;
-  ``esoi next`` names it with the parts of the cases still without a passing result, and who performs it (the ``perspective`` on its ``specializes`` chain, ``automated`` when none).
+  applying the measuring solution of a tier (``tier_solutions``) gives the stage that tier's defaults for every key it leaves out; ``esoi next`` names it with the parts of the cases still without a passing result, and who performs it (the ``perspective`` on its ``specializes`` chain, ``automated`` when none).
 * ``perspective``: the perspective the tier's measuring solution is applied from (an actor, the intent owner, a named person or rep, a domain expert), overriding the default its class chain gives (``perspective``, from ``measure-by-perspective`` down); the value is ``kind`` or ``kind:name`` (the kind is open, the name optional for any kind; ``automated`` needs no one).
 * ``holder``: who applies the tier's measuring solution (``ai``, ``human`` or ``code``, each optionally ``:name``, the list open), overriding the default its class chain gives; separate from ``perspective``.
 * ``by``: who performs the stage, ``ai``, ``human``, ``both`` (the two together) or ``either`` (an AI or a human, whichever is
@@ -100,6 +100,7 @@ from typing import Dict, List, Optional, Tuple
 
 from esoi.optimization.leaderboard.lead_requirement import Requirement, build_requirement
 from esoi.optimization.leaderboard.results_log import Row
+from esoi.optimization.leaderboard.tier_solutions import with_defaults
 from esoi.structure.intent_registry import edges as edge_fields
 
 
@@ -299,6 +300,7 @@ def stage_kind(values: Dict[str, str], problems: List[str]) -> str:
 
 
 def build(name: str, values: Dict[str, str]) -> Tuple[Stage, List[str]]:
+    values = with_defaults(values)
     problems: List[str] = []
     sample = values.get("sample", "")
     if sample and not SAMPLE_LABEL.match(sample):

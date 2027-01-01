@@ -8,13 +8,14 @@ import argparse
 from dataclasses import dataclass, field
 from typing import Any, Callable, Dict, List, Tuple
 
-from esoi.terminal_text import amount, sentence
+from esoi.terminal_text import amount, figure, sentence
 from esoi.optimization.leaderboard import results_log
 from esoi.optimization.measurement_harness.arm_loading import arm_targets
 from esoi.optimization.measurement_harness.case_loading import sample_label
 from esoi.optimization.measurement_harness.run_arguments import Target, narrow_cases
 from esoi.optimization.measurement_harness.run_errors import NothingDue, RunError
 from esoi.optimization.measurement_harness.seen_inputs import Inputs
+from esoi.optimization.when_metrics_are_run import force_questions
 from esoi.optimization.when_metrics_are_run.interface import paid_reason, run_log, tier_plan
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import VersionCheck, code_provenance, scorer_at, scorer_now
 from esoi.runtime.implementation_selection import variants
@@ -95,8 +96,25 @@ def may_spend(target: Target, args: argparse.Namespace) -> bool:
     return args.max_calls is not None or bool(paid_reason(target.config, target.component, variants.base_of(target.impl), latest))
 
 
+def what_it_costs(target: Target, cases: int) -> str:
+    """What running so many cases again is likely to cost, by the newest result."""
+    row = results_log.latest_results(target.config.results_path).get(target.component, {}).get(target.impl) or {}
+    held = float(row.get("cases") or 0)
+    if not held:
+        return "nobody knows yet what a run of it costs"
+    cost, calls = [float(row.get(key) or 0) * cases / held for key in ("cost_usd", "model_calls")]
+    likely = f"about ${figure(cost)}" if cost else f"about {amount(round(calls), 'model call')}, whose price isn't known" if calls else "nothing"
+    return f"{likely}, by the last result"
+
+
 def choose(request: Request) -> Choice:
-    """The cases this run covers, in the order the recorded results of each one give."""
+    """The cases this run covers, in the order the recorded results of each one give. Choosing only reads the project, and asks the same of
+    it for every case, so it is judged as one state: the specification folders are found once, not once a case."""
+    with intents.one_state(request.target.config):
+        return chosen(request)
+
+
+def chosen(request: Request) -> Choice:
     target, args = request.target, request.args
     run_id = run_log.new_run_id()
     version = VersionCheck(target.config, target.component, target.impl, code_provenance.current_sha(target.config, target.component, target.impl), run_id)
@@ -117,10 +135,12 @@ def choose(request: Request) -> Choice:
         if plan.all_due():
             raise NothingDue(f"{sentence(name)}: {plan.describe()}. The passes on earlier versions are rechecked once the code is committed, since a result on "
                              "uncommitted code cannot be told apart from the next edit")
-        request.say(sentence(f"{name}: every case is settled on this version, so nothing is run again; `--record` writes the result from these runs"))
+        request.say(sentence(f"{name}: every case is settled, so nothing is run again; `--record` writes the result, each case with its first answer on this version, or the pass it was confirmed with"))
         return Choice(plan.ordered(), sample, plan, version, run_id, spends, tier=name, inputs=inputs, scorers=scorers)
     cases = narrow_cases(args, target.component, request.cases)
     plan = planned(cases)
+    if args.fresh and spends:
+        request.say(f"--fresh runs {amount(len(cases), 'case')} again: {what_it_costs(target, len(cases))}")
     notes = whole_run_notes(args, plan, spends) if request.guards else []
     return Choice(plan.ordered() if request.guards else cases, sample_label(args, cases, len(request.cases)), plan, version, run_id, spends, notes=notes, inputs=inputs, scorers=scorers)
 
@@ -151,18 +171,22 @@ def whole_run_notes(args: argparse.Namespace, plan: tier_plan.TierPlan, spends: 
     asked = args.keep_going is not None
     if not spends or len(plan.cases) < 2 or args.failed:
         return []
-    reason = " ".join(str(args.keep_going or args.force or "").split())
+    try:
+        forced = force_questions.answers(args.force)
+    except ValueError as exc:
+        raise RunError(str(exc)) from exc
+    reason = " ".join(str(args.keep_going or "").split())
     if asked and not reason:
         raise RunError("--keep-going needs a reason here, because the run may spend money and going past a failure delays its fix: "
                        "--keep-going \"why all the failures are needed at once\". Without it, the run stops at the first failure")
-    if args.fresh and not (args.only or args.cassette or args.cassette_only or reason):   # a cassette replays what it holds at no cost
-        raise RunError("--fresh repeats cases already settled on this version, and the run may spend money: add --force \"reason\", or leave --fresh out")
+    if args.fresh and not (args.only or args.cassette or args.cassette_only or reason or "repeat-settled-cases" in forced):   # a cassette replays what it holds at no cost
+        raise RunError(f"--fresh repeats cases already settled on this version, and the run may spend money: leave --fresh out. {force_questions.ask('repeat-settled-cases')}")
     refused = ""
     if asked:
         refused = tier_plan.survey_refused(plan)
-    elif args.record and not args.only and (known := plan.unsolved()):
+    elif args.record and not args.only and (known := plan.unsolved()) and (args.fresh or any(not any(plan.is_current(o.version) for o in found) for found in plan.history.values())):
         refused = f"{amount(len(known), 'case')} failed and are not solved yet ({tier_plan.named(known)})"
-    if refused and not (args.force or "").strip():
+    if refused and "run-past-unsolved-failures" not in forced:
         raise RunError(f"The whole set is not run: {refused}. Run the same command without --record, --keep-going or --fresh: it takes the cases in order. "
-                       "--force \"reason\" runs the whole set anyway")
+                       f"{force_questions.ask('run-past-unsolved-failures')}")
     return [f"survey past failures: {reason}"] if asked else []

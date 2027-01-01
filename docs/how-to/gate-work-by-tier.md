@@ -1,5 +1,33 @@
 # Gate work by tier
 
+## Tell an AI to pass a tier
+
+Say it in one sentence, with the metric or the solution it measures:
+
+> Pass tier 5 of story-reaches-its-people.
+
+The AI goes on until this command ends with 0, which it does only when that tier and every one before it are passed:
+
+```bash
+esoi cascade story-reaches-its-people --tier 5
+```
+
+Until then it ends with 1 and says what the tier asks, what is missing and the next command. `--impl NAME` asks about one way in place of any of them, and `--tier final` about the last tier. It reads recorded results and runs nothing, so it costs nothing to ask again.
+
+A way to measure, such as a panel of a hundred simulated people, has no tier 5 for your page: the tier belongs to the metric of what you measure with it. Name the way on that metric's stage (`full-audience [applies=ask-the-people | tier=5 | sample=sample:100 | min-pass-rate=0.9]`). Asked about the way itself, the command names the metrics that use it.
+
+## Measure every feature with the same audience
+
+The feature names the way to measure, never the audience itself. Who the people are is the implementation in use of that one solution, so a change of strategy is made in one place:
+
+1. The audience is a solution, here `ask-the-people`, with one implementation for each audience you consider.
+2. If it is in another project, the feature's project [adopts it](adopt-a-solution-from-a-library.md): `[adopts.niche] repo = "../niche"` in `esoi.toml`, and a row in `solutions.csv` with `@niche/ask-the-people` under `adopts`. `esoi check --findings` says when a stage applies a solution that neither this project nor ESOI has.
+3. The feature's metric applies it at the tier where it is worth the cost: tier 4 for the feature's own cases, tier 5 for everyone it serves. Then "Pass tier 5 of period review's metric" asks for both. A small change stops at tier 2 or 3.
+
+Each result recorded at such a stage notes which implementation was in use. When another one is selected, the tier counts as not run for every feature that applies it, and `esoi cascade NAME --tier 5` says so. The cheaper tiers stand. Results from before this was noted are judged as they were.
+
+## From a program
+
 A program that must refuse work until an implementation has earned it (a study that may not run a costly metric yet, a release
 that waits for tier 4) reads the tiers of a solution's cascade instead of keeping its own list. The tiers are explained in
 [choosing by metric](../explanation/choosing-by-metric.md#standard-tiers).
@@ -56,7 +84,7 @@ Any specification (an intent, problem, ideal, solution, implementation or metric
 `esoi run` applies the same gate itself, on the metric that runs the component: cases of a tier are not run while an earlier
 stage has not passed for that implementation, whether the plain command chose them or `--only`, `--sample` or `--failed` named
 them. A case belongs to the first stage whose `only:` pattern or `sample:N` set holds it. The refusal names the tier, the stage
-that stops it and the command that runs that stage; `--force "reason"` runs anyway and records the reason in the row's details.
+that stops it and the command that runs that stage; `--force "GUARD: answer"` runs anyway and records the reason in the row's details.
 A stage passes on recorded results, so record a settled tier (`--record`) before running the next. A `real=no` stage on the full
 set stays runnable by an implementation that calls no model. Ablation and validity arms are not gated.
 

@@ -11,6 +11,7 @@ from typing import Dict, List, Tuple
 
 from esoi.terminal_text import amount
 from esoi.optimization.leaderboard import arm_selection, cascade_stages, decided, declared_choice, results_log, stats, switching_policy
+from esoi.optimization.leaderboard.provenance import UNCHECKED
 from esoi.optimization.leaderboard.stage_standings import decision_for
 from esoi.structure.intent_registry import circumstances
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import defect_reason, stale_reason
@@ -162,10 +163,10 @@ def run(ctx: Context) -> list:
         ctx.advisory.extend(f"S63 {mid}: {', '.join(arms)} are answered at the same level on every question, so its scale cannot choose "
                             "between them; if they differ in a way that matters, define a level that separates them"
                             for mid, arms in tier_one.undistinguished(ctx.config, ctx.registry) if not ctx.waived("S63", mid))
-        ctx.advisory.extend(f"S63 {mid}: a person's blind ratings agree with the AI's at weighted kappa {kappa:g} over {n} questions "
+        ctx.advisory.extend(f"S63 {mid}: a person's blind ratings agree with the AI's at weighted kappa {kappa:g} ({UNCHECKED}) over {n} questions "
                             f"({stats.CONFIDENCE:.0%} interval {interval[0]:g} to {interval[1]:g}), below {tier_one.KAPPA_FLOOR:g}, so its anchors leave raters "
                             "choosing differently; rewrite the levels so each describes the whole construct unmistakably"
-                            if interval else f"S63 {mid}: blind agreement weighted kappa {kappa:g} over {n} questions, below {tier_one.KAPPA_FLOOR:g}"
+                            if interval else f"S63 {mid}: blind agreement weighted kappa {kappa:g} ({UNCHECKED}) over {n} questions, below {tier_one.KAPPA_FLOOR:g}"
                             for mid, (kappa, n, interval) in tier_one.agreement_detail(ctx.config, ctx.registry).items()
                             if kappa is not None and n >= tier_one.KAPPA_EVIDENCE and kappa < tier_one.KAPPA_FLOOR and not ctx.waived("S63", mid))
         ctx.advisory.extend(f"S63 {mid}: {arm}'s tier 1 rating no longer counts: {why}" for mid, arm, why in tier_one.stopped_counting(ctx.config, ctx.registry)
@@ -187,11 +188,16 @@ def run(ctx: Context) -> list:
     if in_words:
         ctx.advisory.append(f"S32 metrics.csv: the expiration of {', '.join(in_words[:3])}{f' and {len(in_words) - 3} more' if len(in_words) > 3 else ''} is a sentence, which ESOI can't watch: you decide when to measure "
                             f"again. To be told after some days: `esoi specs set {in_words[0]} expiration \"90 days\"`")
+    from esoi.structure.library_adoption.applied import package_solutions
+    known = {r.get("solution_id") for r in ctx.registry.every_solution()} | set(package_solutions())
     chosen = switching_policy.policies(ctx.config, ctx.registry, results_log.per_case_rows(ctx.config))
     for metric in ctx.registry.metrics:
         stages, errors = cascade_stages.load_stages(ctx.config, metric)
         mid = metric.get("metric_id", "")
         bad.extend(f"S32 metrics.csv {mid}: {why}" for why in errors)
+        ctx.advisory.extend(f"S32 metrics.csv {mid}: stage {st.name} applies {st.applies}, which is no solution of this project or of ESOI. Correct the id, or adopt it from the project "
+                            f"that has it: a row in solutions.csv with `{st.applies}` and `@<project>/{st.applies}` under adopts"
+                            for st in stages if st.applies and st.applies not in known)
         from esoi.optimization.leaderboard import rating_scale
         bad.extend(f"S32 metrics.csv {mid}: stage {st.name}'s scale does not define its values: {why}"
                    for st in stages if st.idea and (why := rating_scale.problem(st.scale, ctx.config.root)))

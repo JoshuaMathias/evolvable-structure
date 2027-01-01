@@ -11,20 +11,6 @@ from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.import_s
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.ownership_index import Index, normal, signature
 
 
-def foreign_files(config: Config, index: Index, own: Set[str]) -> Set[str]:
-    """Files that belong to another implementation: every file an implementation specification names (any solution), and every module in
-    an ``impls`` folder of the evaluation folder, except the arm's own."""
-    found: Set[str] = set()
-    for row in index.implementations:
-        path = (artifacts.code_of(row)).partition("::")[0].strip()
-        if path and not path.startswith("@"):
-            found.add(path)
-    root = config.root.resolve()
-    for path in config.evaluation.glob("*/impls/*.py"):
-        found.add(path.resolve().relative_to(root).as_posix())
-    return found - own
-
-
 def evaluation_prefix(config: Config) -> str:
     """The evaluation folder from the repository root, with a trailing slash (computed once per call that needs it)."""
     root = config.root.resolve()
@@ -63,6 +49,7 @@ WORLDS: Dict[str, World] = {}
 
 
 def all_implementation_files(config: Config, index: Index) -> Set[str]:
+    """Every file an implementation specification names (any solution), and every module in an ``impls`` folder of the evaluation folder."""
     found: Set[str] = set()
     for row in index.implementations:
         path = (artifacts.code_of(row)).partition("::")[0].strip()

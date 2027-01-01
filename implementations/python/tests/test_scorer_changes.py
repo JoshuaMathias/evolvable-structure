@@ -55,6 +55,8 @@ class Project:
         (self.folder / "score.py").write_text(SCORE.format(ok=ok, asks=asks, top=top))
         for name in [m for m in sys.modules if m.split(".")[0] == COMP]:
             del sys.modules[name]
+        for kept in (self.folder / "__pycache__").glob("score.*"):      # Python takes a file of the same size, written in the same second, for the one it compiled
+            kept.unlink()
         return commit(self.root, "scorer")
 
     def runs(self, impl="live"):

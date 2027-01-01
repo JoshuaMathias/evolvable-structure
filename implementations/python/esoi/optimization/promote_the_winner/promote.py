@@ -376,7 +376,7 @@ def judge_choice(subject: Subject, choice: Choice) -> Proposal:
         if old:
             return Proposal(sid, "held", current, "", f"{current} stays: a result does not count any more ({old}), so the two can't be compared. {measure_again(subject, winner)}")
         if len(recorded) == 2 and (apart := rival_pairing.scored_apart(recorded[current], recorded[winner])):
-            return Proposal(sid, "held", current, "", f"{current} stays: {apart}. {measure_again(subject, winner)}")
+            return Proposal(sid, "held", current, "", f"{current} stays: {apart}, so the two numbers are not compared. {measure_again(subject, winner)}")
         proposal.reason = "no run of the two on the same cases and sample"
         return proposal
     if excused := decided.waived(subject.registry, sid, [winner], ("S10", "S33")):

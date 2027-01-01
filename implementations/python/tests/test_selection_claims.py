@@ -93,7 +93,7 @@ def scored(impl, scores, oks):
 def test_the_held_out_part_is_judged_by_the_score_that_decides_for_the_whole():
     (a, a_log), (b, b_log) = scored("a", [0.5] * 40, [True] * 30 + [False] * 10), scored("b", [0.9] * 40, [False] * 30 + [True] * 10)
     held = rival_decisions.decisions({"a": a, "b": b}, "a", per_case=a_log + b_log, policy=switching_policy.Policy(holdout=0.4))[0]
-    assert held.switch and held.significant and "0.9 against 0.5" in held.text and (held.own["balanced"], held.other["balanced"]) == ("0.5000", "0.9000")
+    assert held.switch and held.significant and f"0.9 against 0.5 on the {held.other['cases']} cases held out" in held.text and (held.own["balanced"], held.other["balanced"]) == ("0.5000", "0.9000")
 
 
 @pytest.mark.parametrize("fraction, said", [(1e-9, "none is held out"), (1 - 1e-9, "every one is held out")])

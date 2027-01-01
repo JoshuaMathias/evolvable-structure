@@ -21,14 +21,14 @@ def plan_of(now="2", **found):
 
 
 def test_the_order_is_never_passed_then_sometimes_then_not_run_then_earlier_passes():
-    plan = plan_of(settled="P2", old="P1", old_unsteady="F0 P1 P1", new="", sometimes="F1 P2", failing_again="P1 F2", never="F1", never_latest="F1 F1 F2")
-    assert [d.case_id for d in plan.next_due()] == ["never_latest", "never", "failing_again", "sometimes", "new", "old_unsteady", "old"]
-    assert plan.settled() == ["settled"] and plan.unsolved() == ["never_latest", "never", "failing_again", "sometimes"]
-    assert plan.describe() == "8 cases: 2 never passed, 2 unsteady, 1 not run yet, 2 passed on an earlier version, 1 settled"
+    plan = plan_of(settled="P2", confirmed="P1 P1", old="P1", old_failed="F0 P1", new="", fixed="F1 P2 P2", sometimes="F2 P2", failing_again="P1 F2", never="F1", never_latest="F1 F1 F2")
+    assert [d.case_id for d in plan.next_due()] == ["never_latest", "never", "failing_again", "old_failed", "sometimes", "new", "old"]
+    assert plan.settled() == ["settled", "confirmed", "fixed"] and plan.confirmed() == ["confirmed"] and plan.unsolved() == ["never_latest", "never", "failing_again", "old_failed", "sometimes"]
+    assert plan.describe() == "10 cases: 2 never passed, 3 unsteady, 1 not run yet, 1 passed once on an earlier version, 3 settled"
 
 
-@pytest.mark.parametrize("text, needed", [("P1", 1), ("F1", 2), ("F1 P2", 2), ("P1 F1 P2", 2), ("F1 P1", 3), ("P1 F1 P1", 4), ("F1 P1 F1 P1", 5), ("F1 P1 F1 P1 F1 P1", 5)])
-def test_a_case_that_failed_needs_two_passes_and_more_when_one_version_gave_both_results(text, needed):
+@pytest.mark.parametrize("text, needed", [("P1", 1), ("P1 P2", 1), ("F1", 2), ("F1 P2", 2), ("P1 F1 P1", 2), ("F1 P1 F1 P1 F1 P1", 2)])
+def test_one_pass_settles_a_case_and_two_are_needed_after_a_failure(text, needed):
     assert tier_plan.passes_needed(history(text)) == needed
 
 
@@ -48,7 +48,7 @@ def test_a_held_back_recheck_is_counted_and_not_run():
 def test_a_survey_waits_for_known_failures_and_a_few_passes():
     assert "already" not in tier_plan.survey_refused(plan_of(a="P2", b="P2", c="P2", d="", e="", f=""))
     assert tier_plan.survey_refused(plan_of(a="P2", b="P2", c="P2", d="", e="", f="")) == ""
-    assert "not solved yet (a)" in tier_plan.survey_refused(plan_of(a="F1 P2", b="P2", c="P2", d="P2", e="", f=""))
+    assert "not solved yet (a)" in tier_plan.survey_refused(plan_of(a="F2 P2", b="P2", c="P2", d="P2", e="", f=""))
     assert "waits for 3" in tier_plan.survey_refused(plan_of(a="P2", b="", c="", d="", e="", f=""))
 
 
@@ -72,7 +72,7 @@ def test_a_run_that_may_spend_goes_past_a_failure_only_with_a_reason_and_nothing
     for flags in (("--keep-going", "which failures share a cause"), ("--record",), ("--only", "C*", "--keep-going", "a reason")):
         with pytest.raises(run_errors.RunError, match="C2"):
             run(cfg, score, "tp_survey", *flags)
-    summary, rows, _ = run(cfg, score, "tp_survey", "--keep-going", "comparing two designs", "--force", "C2 waits for a decision")
+    summary, rows, _ = run(cfg, score, "tp_survey", "--keep-going", "comparing two designs", "--force", "run-past-unsolved-failures: C2 waits for a decision")
     assert len(rows) == 3 and "survey past failures: comparing two designs" in summary["details"]
 
 
@@ -92,19 +92,31 @@ def test_a_settled_tier_is_recorded_from_the_runs_it_already_has_and_a_change_re
     version[0] = "def5678"
     _, rows, lines = run(cfg, score, "tp_settled")
     assert len(rows) == 3 and any("earlier version" in line for line in lines)
+    version[0] = "aaa9999"                                         # each case has passed twice: a third version runs none of them
+    _, rows, lines = run(cfg, score, "tp_settled")
+    assert any("every case is settled" in line for line in lines) and sum("reused" in line for line in lines) == 3
+    summary, _, lines = run(cfg, score, "tp_settled", "--record")
+    assert summary["passed"] == 3 and sum("reused" in line for line in lines) == 3
+    _, rows, lines = run(cfg, score, "tp_settled", "--only", "C1")   # a change that bears on a case: named, it runs
+    assert [r["id"] for r in rows] == ["C1"] and not any("reused" in line for line in lines)
+
+
+def test_passes_on_an_earlier_version_wait_for_the_commit_where_a_run_may_spend(tmp_path, monkeypatch):
+    cfg, score, version = live(tmp_path, "tp_dirty", monkeypatch)
+    run(cfg, score, "tp_dirty")
     version[0] = "def5678-dirty"
     with pytest.raises(run_errors.NothingDue, match="once the code is committed"):
-        run(cfg, score, "tp_settled")
+        run(cfg, score, "tp_dirty")
 
 
-def test_a_recorded_number_names_a_case_that_failed_and_then_passed_on_the_same_version(tmp_path, monkeypatch):
+def test_a_case_that_failed_and_then_passed_on_the_same_version_is_recorded_as_failed(tmp_path, monkeypatch):
     cfg, score, _ = live(tmp_path, "tp_unsteady", monkeypatch, solved="0")
     run(cfg, score, "tp_unsteady")
     monkeypatch.setenv("ESOI_TEST_B", "1")
     _, rows, _ = run(cfg, score, "tp_unsteady")
-    assert [r["id"] for r in rows] == ["C2", "C2", "C2", "C3"]
-    summary, _, _ = run(cfg, score, "tp_unsteady", "--record")
-    assert summary["passed"] == 3 and "failed and then passed on this version: C2" in summary["details"]
+    assert [r["id"] for r in rows] == ["C2", "C2", "C3"]
+    summary, _, lines = run(cfg, score, "tp_unsteady", "--record")      # with nothing open it may be recorded
+    assert summary["passed"] == 2 and any("a later try on this version passed: C2" in line for line in lines)
 
 
 def test_the_history_of_a_case_survives_a_change_to_the_other_cases_of_its_file(tmp_path, monkeypatch):

@@ -15,14 +15,14 @@ def pass_rate(row: Row) -> float:
 
 def result_words(row: Row) -> str:
     """The result as it is shown: the number that decides, and beside a score how many cases passed; of repeated runs of one version, all of them."""
-    passed, runs = (f"{row['passed_total']}/{row['cases_total']}", f" in {row['runs']} runs") if row.get("runs") else (f"{row.get('passed', '')}/{row.get('cases', '')}", "")
+    passed, runs = (f"{row['passed_total']}/{row['cases_total']}", f" in {row['runs']} runs") if row.get("runs") else (f"{row.get('passed') or '?'}/{row.get('cases') or '?'}", "")
     return f"score {'not known' if row.get('not_known') else format(pass_rate(row), '.3g')} ({passed} passed{runs})" if row.get("not_known") or str(row.get("balanced") or "").strip() else passed + runs
 
 
 def passed_words(row: Row) -> str:
     """How many cases passed, as a page says it."""
-    cases = f"{int(float(row.get('cases') or 0))} cases"
-    return f"{row['passed_total']} of {row['cases_total']} in {row['runs']} runs of {cases}" if row.get("runs") else f"{passes(row)} of {cases}"
+    cases = f"{str(row.get('cases') or '').strip() and int(float(row['cases'])) or '?'} cases"
+    return f"{row['passed_total']} of {row['cases_total']} in {row['runs']} runs of {cases}" if row.get("runs") else f"{passes(row) if str(row.get('passed') or '').strip() else '?'} of {cases}"
 
 
 def dollars(row: Row) -> float:

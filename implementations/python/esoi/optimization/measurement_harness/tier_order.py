@@ -19,9 +19,9 @@ from esoi.optimization.leaderboard.cascade_stages import Stage
 from esoi.optimization.measurement_harness.case_loading import stratified_sample
 from esoi.optimization.measurement_harness.run_arguments import matches_any
 from esoi.optimization.measurement_harness.run_errors import TierNotReached
-from esoi.optimization.when_metrics_are_run.interface import force_reason
+from esoi.optimization.when_metrics_are_run import force_questions
 from esoi.optimization.when_metrics_are_run.paid_gating import declared_live
-from esoi.structure.intent_registry import registry as registry_module
+from esoi.structure.intent_registry import intents, registry as registry_module
 from esoi.structure.intent_registry.config import Config
 
 Case = Dict[str, Any]
@@ -106,14 +106,15 @@ def refusal(config: Config, component: str, impl: str, chosen: List[Case], cases
 def tier_order_notes(config: Config, component: str, impl: str, chosen: List[Case], cases: List[Case], sample: str,
                      args: argparse.Namespace, say: Callable[[str], None]) -> List[str]:
     """Refuse (``TierNotReached``) a run that skips a tier, unless ``--force`` says why; the note to record in ``details`` is returned."""
-    why = refusal(config, component, impl, chosen, cases, sample, args.max_calls)
+    with intents.one_state(config):    # only reads, and every stage asks much the same of the project
+        why = refusal(config, component, impl, chosen, cases, sample, args.max_calls)
     if not why:
         return []
     try:
-        forced = force_reason(args.force)
+        forced = force_questions.answers(args.force).get("skip-a-tier", "")
     except ValueError as exc:
         raise TierNotReached(str(exc)) from exc
     if not forced:
-        raise TierNotReached(f"`{impl}` is not run: {why}. --force \"reason\" runs these cases anyway (the reason is recorded in the row's details)")
+        raise TierNotReached(f"`{impl}` is not run: {why}. {force_questions.ask('skip-a-tier')}")
     say(f"Forced past tier order: {why}")
     return [f"forced past tier order: {forced}"]

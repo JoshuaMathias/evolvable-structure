@@ -35,10 +35,10 @@ from dataclasses import dataclass, field
 from typing import Callable, Dict, List, Optional, Sequence, Tuple
 
 from esoi.terminal_text import amount
-from esoi.optimization.leaderboard import gate_cases
+from esoi.optimization.leaderboard import gate_cases, results_log
 from esoi.optimization.leaderboard.cascade_stages import FINAL_TIER, Stage, load_stages
+from esoi.optimization.leaderboard.tier_solutions import FINAL, SCALED, TIER_SOLUTIONS   # FINAL: written tiers are 1 to 98 below it
 
-FINAL = 99                     # the number the final tier sorts as; written tiers are 1 to 98 below it
 REPRESENTATIVE = 30            # the skill's tier 4: "a diverse set of 30 representative cases"
 # What each tier's stage answers. Tiers 2 to 4 answer by measured results against the stage's bar, never by a number someone writes; a judged
 # stage answers each question with a level of a defined scale and a reason (rating_scale), as tier 1 does.
@@ -77,6 +77,11 @@ def number(tier) -> int:
 def question(tier: Optional[int]) -> str:
     """The question the skill says a tier answers (blank for tiers 5 and up and the final tier, which it leaves to the metric)."""
     return TIER_QUESTIONS.get(tier or 0, "")
+
+
+def solution_of(tier: Optional[int]) -> Tuple[str, str]:
+    """The measuring solution of a tier and the question it asks in plain words (two blanks for no tier)."""
+    return ("", "") if not tier else TIER_SOLUTIONS[tier if tier == FINAL else min(tier, SCALED)]
 
 
 def base_tier(stage: Stage) -> int:
@@ -175,9 +180,9 @@ def bar_passed(c: Cascade, arm: str, index: int) -> Tuple[bool, str]:
         return False, "the stage states no absolute bar (gate=all-pass or min-pass-rate), so no result passes it"
     rate = ranking.accuracy(row)
     if stage.gate == "all-pass" and rate < 1:
-        return False, "not every case passed"
+        return False, results_log.if_counted(row, "not every case passed")
     if stage.min_pass_rate is not None and rate < stage.min_pass_rate:
-        return False, f"its pass rate {rate:.2f} is below the stage's minimum of {stage.min_pass_rate:g}"
+        return False, results_log.if_counted(row, f"its pass rate {rate:.2f} is below the stage's minimum of {stage.min_pass_rate:g}")
     if stage.gate == "competitive":
         rivals = [s.rows[index] for name, s in c.standing.items() if name != arm and index in s.rows
                   and case_identity.comparable(s.rows[index], row)]
@@ -322,7 +327,7 @@ def resolve(loaded, solution_id: str, impl: str) -> Tuple[str, str]:
     return arm, ""
 
 
-STALE_KEYS = ("impl", "git_sha", "cases_sha", "sample", "builds_on", "code_shas", "code_fingerprint")   # what a row's staleness depends on (stale_reasons.stale_reason)
+STALE_KEYS = ("impl", "git_sha", "cases_sha", "sample", "builds_on", "code_shas", "code_fingerprint", "applied")   # what a row's staleness depends on (stale_reasons.stale_reason)
 
 
 KNOWN_STALE: Dict[Tuple, str] = {}   # (project root, the tree's state, component, row key) -> why the row is stale, for this process
@@ -367,7 +372,7 @@ def remembered(stale: Callable[[Dict[str, str]], str], config=None, component: s
         key = tuple((row.get(k) or "") for k in STALE_KEYS)
         if state and any(k[:2] != (str(config.root), state) for k in list(KNOWN_STALE)[:1]):
             KNOWN_STALE.clear()   # the repository moved on: only answers for its current state are kept
-        store, full = (KNOWN_STALE, (str(config.root), state, component) + key) if state else (local, key)
+        store, full = (KNOWN_STALE, (str(config.root), state, component) + key) if state and not (row.get("applied") and config.adopts) else (local, key)   # another project's choice is not in this one's state
         if full not in store:
             store[full] = stale(row)
         return store[full]
@@ -376,7 +381,7 @@ def remembered(stale: Callable[[Dict[str, str]], str], config=None, component: s
 
 def load_cascade(config, solution_id: str, today: Optional[datetime.date], loaded=None) -> Tuple[Optional[Cascade], str]:
     """The solution's cascade with its results read, or a reason there is none."""
-    from esoi.optimization.leaderboard import cascade_report, inherited_gate, results_log, stage_standings
+    from esoi.optimization.leaderboard import cascade_report, inherited_gate, stage_standings
     from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import stale_reason
     from esoi.structure.intent_registry import registry as registry_module
     loaded = loaded or registry_module.load(config)
@@ -390,7 +395,7 @@ def cascade_of(config, loaded, solution_id: str, metric: Dict[str, str], stages:
                component: str = "") -> Cascade:
     """The cascade of a given metric of a solution with its results read (``load_cascade`` for the metric that decides; a milestone may name another).
     ``component`` names which of the metric command's components is read (default: the first)."""
-    from esoi.optimization.leaderboard import cascade_report, inherited_gate, results_log, stage_standings
+    from esoi.optimization.leaderboard import cascade_report, inherited_gate, stage_standings
     from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import stale_reason
     component = component or cascade_report.metric_arm(config, loaded, metric, [solution_id])[0]
     history = results_log.all_results(config.results_path).get(component, {}) if component else {}

@@ -72,11 +72,11 @@ def test_an_unknown_tier_is_an_error_at_once():
         decide({"a": [staged("a", 6)]}, "9")
 
 
-def test_the_setting_is_read_per_solution_over_the_project():
-    config = SimpleNamespace(switching={"sufficient_tier": "2", "mine": {"sufficient_tier": "staged"}, "other": {"alpha": 0.01}}, selection={})
+def test_the_setting_is_read_per_solution_over_the_project(tmp_path):
+    config = SimpleNamespace(switching={"sufficient_tier": "2", "mine": {"sufficient_tier": "staged"}, "other": {"alpha": 0.01}}, selection={}, root=tmp_path, structure=tmp_path)
     assert switching_policy.sufficient_tier_for(config, "mine") == "staged"
     assert switching_policy.sufficient_tier_for(config, "other") == "2"
-    assert switching_policy.sufficient_tier_for(SimpleNamespace(switching={}, selection={}), "mine") == ""
+    assert switching_policy.sufficient_tier_for(SimpleNamespace(switching={}, selection={}, root=tmp_path, structure=tmp_path), "mine") == ""
 
 
 TWO = "staged [sample=sample | real=yes | gate=competitive] > whole [sample=full | real=yes]"

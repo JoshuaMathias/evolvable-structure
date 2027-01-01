@@ -37,6 +37,10 @@
     "arm": "structure",
     "root": "ensure-structure"
    },
+   "theory-guided-strategy": {
+    "arm": "theory-guided-strategy",
+    "root": "reach-an-intended-state"
+   },
    "ui": {
     "arm": "ui",
     "root": "apply-framework"
@@ -55,8 +59,10 @@
    "approach-choice": "esoi",
    "assemble-by-name": "esoi",
    "brainstorm-specifications": "esoi",
+   "choose-highest-leverage": "esoi",
    "communicate-intent": "esoi",
    "compare-with-alternatives": "esoi",
+   "construct-theory": "esoi",
    "consumer-check": "esoi",
    "contextual-knowledge": "esoi",
    "define-intent": "esoi",
@@ -76,6 +82,16 @@
    "evolve-research": "esoi",
    "evolve-way-of-working": "esoi",
    "evolve-without-breaking-dependents": "esoi",
+   "explain-a-phenomenon": "esoi",
+   "explain-change": "esoi",
+   "explain-events": "esoi",
+   "explain-evolution": "esoi",
+   "explain-experience": "esoi",
+   "explain-interaction": "esoi",
+   "explain-meaning": "esoi",
+   "explain-structure": "esoi",
+   "explain-systems": "esoi",
+   "explain-value": "esoi",
    "find-applicable-solution": "esoi",
    "find-risk-tags": "esoi",
    "ground-problems-in-context": "esoi",
@@ -87,6 +103,8 @@
    "interpret-philosophy": "esoi",
    "judge-context-sufficiency": "esoi",
    "keep-metric-record": "esoi",
+   "keep-next-dates-true": "esoi",
+   "know-scope-for-now": "esoi",
    "know-what-a-result-measures": "esoi",
    "label-cases": "esoi",
    "leaderboard": "esoi",
@@ -94,14 +112,23 @@
    "library-adoption": "esoi",
    "likelihood-calibration": "esoi",
    "local-application-index": "esoi",
+   "measure-artifact-quality": "esoi",
    "measure-by-perspective": "esoi",
    "measure-case-discrimination": "esoi",
    "measure-change-quality": "esoi",
+   "measure-comprehensive-perspectives": "esoi",
    "measure-count-against-target": "esoi",
    "measure-daily-streak": "esoi",
+   "measure-diverse-perspectives": "esoi",
+   "measure-fit-with-theory": "esoi",
+   "measure-idea-quality": "esoi",
+   "measure-leverage": "esoi",
    "measure-measurement-quality": "esoi",
    "measure-outcome-by-date": "esoi",
+   "measure-primary-use": "esoi",
    "measure-rating-quality": "esoi",
+   "measure-reality": "esoi",
+   "measure-scaled-robustness": "esoi",
    "measure-screen-quality": "esoi",
    "measure-structure-completeness": "esoi",
    "measure-structure-fit": "esoi",
@@ -120,10 +147,12 @@
    "provide-measuring-solutions": "esoi",
    "public-evidence": "esoi",
    "rating-scales": "esoi",
+   "reach-an-intended-state": "esoi",
    "readable-specs": "esoi",
    "real-use-replay": "esoi",
    "record-the-latest-interaction": "esoi",
    "remote-copy-sync": "esoi",
+   "repeat-settled-cases": "esoi",
    "retire-a-specification": "esoi",
    "retrofit-an-existing-project": "esoi",
    "reuse-outputs": "esoi",
@@ -131,9 +160,13 @@
    "review-tracker": "esoi",
    "roll-back-a-change": "esoi",
    "run-a-solution-flow": "esoi",
+   "run-despite-a-public-result": "esoi",
+   "run-past-the-ceiling": "esoi",
+   "run-past-unsolved-failures": "esoi",
    "second-reading": "esoi",
    "share-a-session": "esoi",
    "skill-distribution": "esoi",
+   "skip-a-tier": "esoi",
    "solution-consideration": "esoi",
    "solution-placement": "esoi",
    "solution-relevance": "esoi",
@@ -221,12 +254,29 @@
    "propose-from-context": "esoi.understanding.brainstorm_specifications.interface"
   }
  },
+ "choose-highest-leverage": {
+  "applies": "evolve-python-code",
+  "default": "top-of-leverage-rating",
+  "modules": {
+   "top-of-leverage-rating": "esoi.optimization.plan_in_periods.interface"
+  }
+ },
  "communicate-intent": {
   "applies": "evolve-documentation",
   "default": "understanding",
   "modules": {
    "understanding": "esoi.understanding.flow"
   }
+ },
+ "construct-theory": {
+  "default": "",
+  "inherits": [
+   "",
+   "brainstorm-specifications",
+   "propose-from-context"
+  ],
+  "modules": {},
+  "specializes": "brainstorm-specifications"
  },
  "consumer-check": {
   "applies": "evolve-python-code",
@@ -312,6 +362,96 @@
    "declared-interface": "esoi.runtime.implementation_selection.declare"
   },
   "specializes": "evolve-code"
+ },
+ "explain-change": {
+  "default": "",
+  "inherits": [
+   "",
+   "explain-a-phenomenon",
+   "laws-from-cases"
+  ],
+  "modules": {},
+  "specializes": "explain-a-phenomenon"
+ },
+ "explain-events": {
+  "default": "",
+  "inherits": [
+   "",
+   "explain-a-phenomenon",
+   "laws-from-cases"
+  ],
+  "modules": {},
+  "specializes": "explain-a-phenomenon"
+ },
+ "explain-evolution": {
+  "default": "",
+  "inherits": [
+   "",
+   "explain-a-phenomenon",
+   "laws-from-cases"
+  ],
+  "modules": {},
+  "specializes": "explain-change"
+ },
+ "explain-experience": {
+  "default": "",
+  "inherits": [
+   "",
+   "explain-a-phenomenon",
+   "laws-from-cases"
+  ],
+  "modules": {},
+  "specializes": "explain-a-phenomenon"
+ },
+ "explain-interaction": {
+  "default": "",
+  "inherits": [
+   "",
+   "explain-a-phenomenon",
+   "laws-from-cases"
+  ],
+  "modules": {},
+  "specializes": "explain-a-phenomenon"
+ },
+ "explain-meaning": {
+  "default": "",
+  "inherits": [
+   "",
+   "explain-a-phenomenon",
+   "laws-from-cases"
+  ],
+  "modules": {},
+  "specializes": "explain-a-phenomenon"
+ },
+ "explain-structure": {
+  "default": "",
+  "inherits": [
+   "",
+   "explain-a-phenomenon",
+   "laws-from-cases"
+  ],
+  "modules": {},
+  "specializes": "explain-a-phenomenon"
+ },
+ "explain-systems": {
+  "default": "",
+  "inherits": [
+   "",
+   "explain-a-phenomenon",
+   "laws-from-cases"
+  ],
+  "modules": {},
+  "specializes": "explain-a-phenomenon"
+ },
+ "explain-value": {
+  "default": "",
+  "inherits": [
+   "",
+   "explain-a-phenomenon",
+   "laws-from-cases"
+  ],
+  "modules": {},
+  "specializes": "explain-a-phenomenon"
  },
  "find-risk-tags": {
   "applies": "evolve-python-code",
@@ -405,6 +545,20 @@
    "library-modules": "esoi.optimization.keep_metric_record.interface"
   }
  },
+ "keep-next-dates-true": {
+  "applies": "evolve-python-code",
+  "default": "one-call-guarded-by-who-set-it",
+  "modules": {
+   "one-call-guarded-by-who-set-it": "esoi.optimization.plan_in_periods.keep_dates"
+  }
+ },
+ "know-scope-for-now": {
+  "applies": "evolve-python-code",
+  "default": "shortest-block-holding-now",
+  "modules": {
+   "shortest-block-holding-now": "esoi.optimization.keep_metric_record.schedule"
+  }
+ },
  "know-what-a-result-measures": {
   "applies": "evolve-python-code",
   "default": "import_closure",
@@ -470,6 +624,22 @@
   "default": "each-rule-then-together",
   "modules": {
    "each-rule-then-together": "esoi.optimization.provide_measuring_solutions.measuring.change_quality.interface"
+  },
+  "specializes": "measure-by-perspective"
+ },
+ "measure-leverage": {
+  "applies": "evolve-python-code",
+  "default": "rate-all-together",
+  "modules": {
+   "rate-all-together": "esoi.optimization.provide_measuring_solutions.measuring.leverage.interface"
+  },
+  "specializes": "content-representation"
+ },
+ "measure-perspective-coverage": {
+  "applies": "evolve-python-code",
+  "default": "every-kind-on-two-lists",
+  "modules": {
+   "every-kind-on-two-lists": "esoi.optimization.provide_measuring_solutions.measuring.perspective_coverage.interface"
   },
   "specializes": "measure-by-perspective"
  },
@@ -608,6 +778,16 @@
    "adapter_sync": "esoi.understanding.remote_copy_sync.interface"
   }
  },
+ "repeat-settled-cases": {
+  "default": "",
+  "inherits": [
+   "",
+   "when-metrics-are-run",
+   "on-a-decision"
+  ],
+  "modules": {},
+  "specializes": "when-metrics-are-run"
+ },
  "resource-metering": {
   "applies": "evolve-python-code",
   "default": "call-meter-and-run-cost",
@@ -676,6 +856,36 @@
    "recorded-flow-function": "esoi.runtime.run_a_solution_flow.flow_function"
   }
  },
+ "run-despite-a-public-result": {
+  "default": "",
+  "inherits": [
+   "",
+   "when-metrics-are-run",
+   "on-a-decision"
+  ],
+  "modules": {},
+  "specializes": "when-metrics-are-run"
+ },
+ "run-past-the-ceiling": {
+  "default": "",
+  "inherits": [
+   "",
+   "when-metrics-are-run",
+   "on-a-decision"
+  ],
+  "modules": {},
+  "specializes": "when-metrics-are-run"
+ },
+ "run-past-unsolved-failures": {
+  "default": "",
+  "inherits": [
+   "",
+   "when-metrics-are-run",
+   "on-a-decision"
+  ],
+  "modules": {},
+  "specializes": "when-metrics-are-run"
+ },
  "scripted-check": {
   "applies": "evolve-python-code",
   "default": "expect-checks",
@@ -716,6 +926,16 @@
    "generated-public-copy": "esoi.structure.skill_distribution.interface"
   }
  },
+ "skip-a-tier": {
+  "default": "",
+  "inherits": [
+   "",
+   "when-metrics-are-run",
+   "on-a-decision"
+  ],
+  "modules": {},
+  "specializes": "when-metrics-are-run"
+ },
  "solution-consideration": {
   "applies": "evolve-python-code",
   "default": "network_tiered",
@@ -732,9 +952,9 @@
   "applies": "evolve-python-code",
   "default": "index_with_links",
   "evidence": {
-   "detail": "no verdict between lexical_index and index_with_links: of index_with_links, the score isn't known: an earlier version worked it out on the averages of the run, [balance.solution_relevance] counts each case, and what is kept of its cases doesn't give that score. Next: `esoi run solution_relevance --impl index_with_links --record`; no verdict between lexical_then_model and index_with_links: of index_with_links, the score isn't known: an earlier version worked it out on the averages of the run, [balance.solution_relevance] counts each case, and what is kept of its cases doesn't give that score. Next: `esoi run solution_relevance --impl index_with_links --record`; no verdict between model_classifier and index_with_links: of index_with_links, the score isn't known: an earlier version worked it out on the averages of the run, [balance.solution_relevance] counts each case, and what is kept of its cases doesn't give that score. Next: `esoi run solution_relevance --impl index_with_links --record`",
-   "p": null,
-   "verdict": "UNMEASURED"
+   "detail": "index_with_links is ahead of lexical_index, but not by enough to expect the same on other cases (0.563 against 0.558; two-sided sign-flip test on the scores of each case (100,000 random flips), p=0.556, 86 of 86 cases disagree); index_with_links is better than lexical_then_model (0.563 against 0.437; two-sided sign-flip test on the scores of each case (100,000 random flips), p=3e-05, 86 of 86 cases disagree; p=1e-05 before the correction for 3 rivals); index_with_links is better than model_classifier (0.563 against 0.387; two-sided sign-flip test on the scores of each case (100,000 random flips), p=3e-05, 86 of 86 cases disagree; p=1e-05 before the correction for 3 rivals)",
+   "p": 3e-05,
+   "verdict": "WIN"
   },
   "modules": {
    "index_with_links": "esoi.understanding.solution_relevance.relevance",

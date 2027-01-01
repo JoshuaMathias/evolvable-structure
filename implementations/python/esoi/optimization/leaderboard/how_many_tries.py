@@ -11,7 +11,7 @@ from typing import List
 
 SURE, POWER = 0.05, 0.8
 Z = NormalDist().inv_cdf(1 - SURE / 2), NormalDist().inv_cdf(POWER)
-SHARES = ((0.2, 0.9), (0.5, 0.8), (0.4, 0.55))      # the examples of the table
+SHARES = ((0.2, 0.9), (0.5, 0.8), (0.1, 0.25), (0.4, 0.55))      # the examples of the table
 AMOUNTS = ((1, "as large as"), (0.5, "half as large as"))
 
 

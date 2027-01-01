@@ -11,13 +11,14 @@ first: each a mapping ``{"id", "likelihood", "adapting_parameter"}`` (``likeliho
 parameters of its interface, by name, and the values that would fit the job, or an empty string), and an empty list when nothing applies. A pair
 ``(id, likelihood)`` is accepted as a candidate with no adapting parameter.
 
-A repository adopts a finder with ``adopt(function)`` or by naming it ``module:function`` in ``ESOI_FINDER``. With none adopted every search raises
-``FinderNotAdopted`` naming this: nothing here falls back to matching words, so a missing implementation is visible.
+A repository adopts a finder with ``adopt(function)`` or by naming it ``module:function`` in ``ESOI_FINDER``. With none adopted ``adopted`` raises ``FinderNotAdopted`` naming this, so a missing
+implementation is visible; a caller that also serves without one asks ``or_shipped``, which gives the lexical finder of this folder.
 """
 from __future__ import annotations
 
 import importlib
 import os
+import sys
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
 from esoi.structure.intent_registry.tables import id_of
@@ -53,14 +54,21 @@ def named(spec: str) -> Finder:
 
 def adopted(finder: Optional[Finder] = None) -> Finder:
     """The finder to use: the one passed, else the one adopted by a call, else the one the environment names. Raises ``FinderNotAdopted`` when there is none."""
-    if finder is not None:
-        return finder
-    if adopted_by_call["finder"] is not None:
-        return adopted_by_call["finder"]
-    spec = os.environ.get(FINDER_ENV, "").strip()
-    if spec:
-        return named(spec)
-    raise FinderNotAdopted(NOT_ADOPTED)
+    use = finder or adopted_by_call["finder"]
+    if use is None and (spec := os.environ.get(FINDER_ENV, "").strip()):
+        use = named(spec)
+    if use is None:
+        raise FinderNotAdopted(NOT_ADOPTED)
+    sys.audit("esoi.chosen_code", getattr(sys.modules.get(getattr(use, "__module__", "")), "__file__", None) or "")   # a case that runs now used it, which no import shows (``seen_inputs``)
+    return use
+
+
+def or_shipped(finder: Optional[Finder] = None) -> Finder:
+    """``adopted``, or the finder that comes with ESOI where none was passed, adopted or named: for a caller that also serves somebody who only installed ESOI."""
+    if finder is None and adopted_by_call["finder"] is None and not os.environ.get(FINDER_ENV, "").strip():
+        from esoi.understanding.find_applicable_solution.lexical_finder import lexical_finder
+        return lexical_finder
+    return adopted(finder)
 
 
 def candidate_of(found: Any) -> Dict[str, Any]:

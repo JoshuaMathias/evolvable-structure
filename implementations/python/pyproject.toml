@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "esoi"
-version = "0.21.0"
+version = "0.24.0"
 description = "Evolvable Structure that Optimizes Intent: specifications, checks, measured selection and a leaderboard for any repository."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -30,6 +30,10 @@ dev = ["pytest>=7.0"]
 
 [project.scripts]
 esoi = "esoi.__main__:main"
+
+# pytest loads it by itself; it does nothing in a project without an esoi.toml, or whose esoi.toml says `[tests] choose = false`.
+[project.entry-points.pytest11]
+esoi = "esoi.structure.intent_registry.review_the_impact_of_a_change.pytest_hook"
 
 [project.urls]
 Homepage = "https://github.com/JoshuaMathias/evolvable-structure"

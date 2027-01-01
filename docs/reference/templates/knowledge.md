@@ -2,7 +2,7 @@
 
 # Knowledge (template)
 
-> A piece of knowledge that informs a solution's definition or implementations: a chosen assumption, a best guess, evidence, a theory, a perspective or a lesson, with where it comes from and where it holds. Each item holds one perspective, a person's or a domain's: similar claims from distinct perspectives are separate items, each worded from its own perspective, never merged into one. Defined by the ESOI library, not by the template in the author's SKILL.md.
+> A piece of knowledge that informs a solution's definition or implementations: a chosen assumption, a best guess, evidence, a theory, a perspective, feedback or a lesson, with where it comes from and where it holds. Each item holds one perspective, a person's or a domain's: similar claims from distinct perspectives are separate items, each worded from its own perspective, never merged into one. Defined by the ESOI library, not by the template in the author's SKILL.md.
 
 Copy this file once per specification. Answer the questions; those marked optional can stay empty, and the others can be one line. Give the specification a short stable id (a few lowercase words joined by hyphens) so other specifications can link to it.
 
@@ -18,13 +18,13 @@ _What is known, in one sentence?_
 
 ## Kind
 
-_Is it a chosen assumption, a best guess, evidence, a theory, a perspective, or a lesson?_
+_Is it a chosen assumption, a best guess, evidence, a theory (what causes something), a perspective, feedback on this solution, or a lesson?_
 
 <!-- your answer -->
 
 ## Source
 
-_Where does it come from: a measured result, public evidence with its grade, a person's own words, or a mistake?_
+_Where does it come from: a measured result, public evidence with its grade, a person's own words (for feedback, who gave it), or a mistake?_
 
 <!-- your answer -->
 

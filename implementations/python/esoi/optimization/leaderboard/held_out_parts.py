@@ -22,7 +22,7 @@ def part_row(per_case: Optional[List[Row]], row: Row, fraction: float, heldout: 
     Cost and calls stay those of the whole run; the row is marked with ``part`` so the tests read only that part."""
     scored = bool(str(row.get("balanced") or "").strip())
     found, scores = case_runs(per_case, row), case_numbers(per_case, row) if scored else {}
-    if found is None or scores is None:
+    if not found or scores is None:
         return None
     mine = {c: runs for c, runs in found.items() if stats.in_heldout(c, fraction) == heldout}
     out = {k: v for k, v in row.items() if k != "runs" or row.get("case_runs")}      # a pool whose earlier runs are not kept case by case is judged by its newest run

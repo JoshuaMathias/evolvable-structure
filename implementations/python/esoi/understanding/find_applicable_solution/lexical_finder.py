@@ -1,15 +1,21 @@
-"""A default finder for Find an applicable solution: lexical, from the project's own specifications. It ranks the solutions of the index by how many of the words of the job appear
-in each one's name, purpose and approach (name and purpose count double), and returns the best first with a likelihood from 0 to 1. It is a word-overlap finder and nothing more: it
-cannot tell that two different words mean the same thing, and the hub of hubs' finding is better. ``esoi find`` uses it only when no finder is adopted (``adopt(function)`` or
-``ESOI_FINDER=module:function`` keeps working and wins); the library's other callers still raise ``FinderNotAdopted`` with none adopted, so a missing finder stays visible there. The specification slice also reads its likelihood (``best_likelihoods``) as the evidence
-that a request concerns the solution the adopted finder put first, because this one is not relative to the best candidate."""
+"""The finder that comes with ESOI: lexical, from the project's own specifications of every kind. The likelihood of an entry is the share of the job's words that it holds, where a rare word counts
+more than a common one, and a word of its id or name (3) more than one of its summary, purpose or approach (2) or of its other words (1). To a solution, the best of
+the problems, ideals, metrics and implementations that are linked to it adds half its likelihood of what is missing. It can't tell that two different words mean the same thing; the hub of hubs' finding is better. Callers
+that ask ``find_applicable.or_shipped``, such as ``esoi find`` and ``esoi consider``, use it when no finder is adopted (``adopt(function)`` or ``ESOI_FINDER=module:function`` wins); the others raise ``FinderNotAdopted``. The specification slice also reads its likelihood (``best_likelihoods``) as the evidence that a request concerns the
+solution the adopted finder put first."""
 from __future__ import annotations
 
+import math
+from functools import lru_cache
+from pathlib import Path
 from typing import Any, Dict, List, Mapping, Sequence
 
+from esoi.structure.intent_registry.tables import parse_csv
 from esoi.understanding.spec_search.identifiers import tokens
 
-NO_CANDIDATE_BELOW = 0.2   # a likelihood under this is no candidate
+NO_CANDIDATE_BELOW = 0.23   # a likelihood under this is no candidate
+FIELDS = ((1, ("vocab",)), (2, ("summary", "purpose", "approach")), (3, ("id", "title")))      # the weight of a word by where it stands, lightest first; `vocab`: added by `esoi find`
+BRINGING = 20      # how many of the best matches bring the solutions they are linked to
 
 
 def stem(word: str) -> str:
@@ -20,77 +26,53 @@ def stem(word: str) -> str:
     return word
 
 
-_GROUPS: dict = {}
-
-
-def groups() -> dict:
-    """``{stem: group id}`` read once from ``data/find_synonyms.csv``: words that mean the same thing for finding a solution (owner and collaborator, cap and budget). One table for every solution."""
-    if not _GROUPS:
-        import csv
-        from pathlib import Path
-        path = Path(__file__).resolve().parents[2] / "data" / "find_synonyms.csv"
-        if path.is_file():
-            for row in csv.DictReader(open(path, encoding="utf-8")):
-                for w in row["words"].split(";"):
-                    _GROUPS.setdefault(stem(w.strip().lower()), row["group"])
-        _GROUPS.setdefault("", "")
-    return _GROUPS
-
-
 def stems(text: str) -> set:
-    base = {stem(t) for t in tokens(text)}
-    table = groups()
-    return base | {"syn:" + table[w] for w in base if table.get(w)}
+    return {stem(t) for t in tokens(text)}
+
+
+def alike(text: str) -> set:
+    """``stems`` with the group of each word that ``data/find_synonyms.csv`` lists (owner and collaborator, cap and budget), so that a request names an act of `esoi next` in other words. The ranking
+    doesn't use it: it found fewer of the solutions that a request concerns with it."""
+    words = stems(text)
+    return words | {"syn:" + group for group, alike in groups().items() if words & alike}
+
+
+@lru_cache(maxsize=1)
+def groups() -> Dict[str, set]:
+    return {row["group"]: {stem(w) for w in row["words"].split(";")} for row in parse_csv(Path(__file__).resolve().parents[2] / "data" / "find_synonyms.csv")}
 
 
 def lexical_finder(entries: Sequence[Mapping[str, Any]], purpose: str, approach: str = "", problems: str = "", ideals: str = "", count: int = 5) -> List[Dict[str, Any]]:
-    """``entries`` are index entries; returns ``[{"id", "likelihood", "adapting_parameter"}]`` best first for the solutions among them. A word counts by how rare it is among the solutions (a word in
-    every solution says little), a name or purpose word counts double, and the vocabulary of a solution includes the problems and ideals it links to, so a request in the words of the problem it
-    solves finds it."""
-    wanted = stems(" ".join([purpose, approach, problems, ideals]))
-    if not wanted:
-        return []
-    scored = scored_against(documents(entries), wanted)
-    return [{"id": i, "likelihood": round(l, 3), "adapting_parameter": ""} for l, i in scored[:count]]
+    """The ``count`` entries that hold most of the job's words, best first, each ``{"id", "likelihood", "adapting_parameter"}``."""
+    found = ranked(worded(entries), " ".join([purpose, approach, problems, ideals]))
+    return [{"id": i, "likelihood": round(likelihood, 3), "adapting_parameter": ""} for i, likelihood in found[:count]]
 
 
 def best_likelihoods(entries: Sequence[Mapping[str, Any]], texts: Sequence[str]) -> Dict[str, float]:
-    """``{solution id: its highest likelihood over the texts}``, each text scored on its own as a job: the evidence a long request holds, which one score over all its words would dilute."""
-    docs = documents(entries)
+    """``{id: its highest likelihood over the texts}``, each text a job of its own: the evidence a long request holds, which one likelihood over all its words would dilute."""
+    words = worded(entries)
     best: Dict[str, float] = {}
-    for text in dict.fromkeys(texts):
-        wanted = stems(text)
-        for likelihood, sid in scored_against(docs, wanted) if wanted else ():
-            best[sid] = max(best.get(sid, 0.0), likelihood)
+    for ident, likelihood in (found for text in dict.fromkeys(texts) for found in ranked(words, text)):
+        best[ident] = max(best.get(ident, 0.0), likelihood)
     return best
 
 
-def documents(entries: Sequence[Mapping[str, Any]]) -> List[tuple]:
-    """``(id, name and purpose words, the other words)`` of each solution among the entries."""
-    by_id = {str(e["id"]): e for e in entries}
-    docs = []
-    for entry in entries:
-        if entry.get("kind") != "solution":
-            continue
-        double = stems(" ".join(str(entry.get(k, "")) for k in ("title", "purpose")))
-        single = stems(" ".join(str(entry.get(k, "")) for k in ("approach", "summary", "vocab")))   # `vocab`: what the solution's usage, outputs and commands say, added by `esoi find`
-        for ref in entry.get("refs", []):   # the problems and ideals it answers say in other words what it is for
-            linked = by_id.get(str(ref))
-            if linked is not None and linked.get("kind") in ("problem", "ideal"):
-                single |= stems(" ".join(str(linked.get(k, "")) for k in ("title", "summary")))
-        docs.append((str(entry["id"]), double, single - double))
-    return docs
+def worded(entries: Sequence[Mapping[str, Any]]) -> List[tuple]:
+    """``(entry, {word: the weight of the heaviest field that holds it})`` of each entry."""
+    return [(e, {w: weight for weight, fields in FIELDS for w in stems(" ".join(str(e.get(f, "")) for f in fields).replace("-", " ").replace("_", " "))}) for e in entries]
 
 
-def scored_against(docs: Sequence[tuple], wanted: set) -> List[tuple]:
-    """``(likelihood, solution id)`` of the solutions that share a word with ``wanted``, best first."""
-    seen = {w: sum(1 for _, d, one in docs if w in d or w in one) for w in wanted}
-    weight = {w: 1.0 / (1 + seen[w]) ** 0.5 for w in wanted}   # a rarer word is worth more
-    total = sum(weight.values()) * 2 or 1.0
-    scored = []
-    for sid, double, single in docs:
-        hits = sum(weight[w] * 2 for w in wanted & double) + sum(weight[w] for w in wanted & single)
-        if hits:
-            scored.append((min(1.0, hits / total * 1.4), sid))
-    scored.sort(key=lambda s: (-s[0], s[1]))
-    return scored
+def ranked(words: Sequence[tuple], job: str) -> List[tuple]:
+    """``(id, likelihood)`` of the entries that share a word with the job, best first."""
+    rarity = {w: 1 + math.log((len(words) + 1) / (1 + sum(w in held for _, held in words))) for w in stems(job)}
+    most = sum(rarity.values()) * FIELDS[-1][0]
+    share = {str(e["id"]): sum(held[w] * r for w, r in rarity.items() if w in held) / most for e, held in words if rarity.keys() & held.keys()}
+    solutions = {str(e["id"]) for e, _ in words if e.get("kind") == "solution"}
+    refs = {str(e["id"]): e.get("refs", ()) for e, _ in words}
+    brought: Dict[str, float] = {}      # the best of them for each solution: many that hold the same word say no more than one
+    for ident in sorted(share, key=lambda i: (-share[i], i))[:BRINGING]:
+        for solution in solutions.intersection(refs[ident]) if ident not in solutions else ():
+            brought[solution] = max(brought.get(solution, 0.0), share[ident])
+    for solution, likelihood in brought.items():
+        share[solution] = share.get(solution, 0.0) + (1 - share.get(solution, 0.0)) * likelihood / 2
+    return sorted(share.items(), key=lambda s: (-s[1], s[0]))

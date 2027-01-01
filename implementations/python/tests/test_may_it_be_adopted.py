@@ -124,7 +124,7 @@ def test_the_exit_code_says_what_the_words_say(shop):      # noqa: F811
     measured(shop, SITUATIONS["level"])
     for command, code, words in ((["run", "greet_a_person", "--impl", "greet"], 0, "5/5 passed"), (["run", "nowhere", "--impl", "greet"], 2, "no component nowhere here"), (["run", "--stale", "--al"], 2, "--al"), (["run", "greet_a_person", "--impl", "nobody"], 2, "nobody"),
                                  (["select", "nothing-like-it"], 2, "nothing-like-it"), (["select", "--promote", "nothing-like-it"], 2, "nothing-like-it"), (["cascade", "nothing-like-it"], 2, "nothing-like-it"), (["spec", "show", "nothing-like-it"], 2, "nothing-like-it"),
-                                 (["specs", "show", "nothing-like-it"], 2, "nothing-like-it"), (["consider", "nothing-like-it"], 2, "--solution ID"), (["sheet-sync", "check"], 2, "needs a sheet id"),
+                                 (["specs", "show", "nothing-like-it"], 2, "nothing-like-it"), (["consider"], 2, "--solution ID"), (["consider", "nothing-like-it"], 0, '"prompts": []'), (["sheet-sync", "check"], 2, "needs a sheet id"),
                                  (["leaderboad"], 2, "leaderboad"), (["run", "--stale", "--plan"], 0, ""), (["check"], 0, "Structure check: ok"), (["hygiene"], 0, "clean")):
         found, said = shop.esoi(*command)
         assert found == code and words in said, (command, found, said)

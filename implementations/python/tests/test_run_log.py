@@ -1,5 +1,5 @@
 """The iterative use of metrics: every run is saved, an unrecorded run stops at the first failure, only the failing cases are rerun,
-the whole set waits for them, and a later stage reuses the cases an earlier one ran."""
+a recorded run counts first answers, and a later stage reuses the cases an earlier one ran."""
 import importlib
 
 import pytest
@@ -7,12 +7,11 @@ import pytest
 from esoi.optimization.leaderboard import cascade_stages, stage_standings
 from esoi.optimization.when_metrics_are_run import run_log
 from esoi.optimization.leaderboard import case_identity
-from esoi.optimization.measurement_harness import component_folder
+from esoi.optimization.measurement_harness import component_folder, record_result
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures import code_provenance
 from esoi.optimization.when_metrics_are_run import paid_gating
 from esoi.optimization.measurement_harness import run_component
 from esoi.optimization.measurement_harness import run_errors
-from esoi.optimization.when_metrics_are_run import run_guards
 from esoi.structure.intent_registry.config import Config
 
 BUILD = ('def build(meter):\n    def run(kind, args):\n        meter.record()\n        return {"n": args["n"] if args["n"] != 2 '
@@ -73,37 +72,53 @@ def test_a_budget_abort_keeps_the_cases_scored_before_it(tmp_path):
     assert entries(cfg, "end")[0]["status"] == "stopped: BudgetExceeded"
 
 
-def test_the_plain_command_takes_the_failing_case_first_and_a_recorded_whole_run_waits_for_it(tmp_path, monkeypatch):
+def test_the_plain_command_takes_the_failing_case_first(tmp_path, monkeypatch):
     monkeypatch.delenv("ESOI_TEST_B", raising=False)
     cfg, score = make(tmp_path, "rl_failed")
     run(cfg, score, "rl_failed")   # stops at C2
     _, rows, lines = run(cfg, score, "rl_failed")   # a plain run takes the failing case first, and says why
     assert [r["id"] for r in rows] == ["C2"] and any("Next: C2, because it has never passed" in line for line in lines)
-    with pytest.raises(run_errors.RunError, match="not run on the whole set.*C2.*--failed"):
-        run(cfg, score, "rl_failed", "--record")
     with pytest.raises(run_errors.RunError, match="drop --only"):
         run(cfg, score, "rl_failed", "--failed", "--only", "C1")
     _, rows, _ = run(cfg, score, "rl_failed", "--failed")
     assert [r["id"] for r in rows] == ["C2"] and not rows[0]["ok"]
-    summary, _, _ = run(cfg, score, "rl_failed", "--force", "checking the guard", "--keep-going")
-    assert "forced past unsolved failures: checking the guard" in summary["details"]
     monkeypatch.setenv("ESOI_TEST_B", "1")
     _, rows, _ = run(cfg, score, "rl_failed", "--failed")
     assert rows[0]["ok"]
-    _, rows, _ = run(cfg, score, "rl_failed")   # the last failures and the pass are on one version, so C2 is asked for more passes; C1 and C3 are settled
-    assert [r["id"] for r in rows] == ["C2", "C2"]
+    _, rows, _ = run(cfg, score, "rl_failed")   # C2 has failed, so it is asked for a second pass; C1 is settled
+    assert [r["id"] for r in rows] == ["C2", "C3"]
     with pytest.raises(run_errors.RunError, match="nothing to rerun"):
         run(cfg, score, "rl_failed", "--failed")
 
 
-def test_a_failure_inside_a_finished_recorded_whole_run_is_a_measurement_not_work_in_progress(tmp_path, monkeypatch):
-    monkeypatch.delenv("ESOI_TEST_B", raising=False)
-    cfg, score = make(tmp_path, "rl_baseline")
-    run(cfg, score, "rl_baseline", "--record")
-    assert run_guards.unsolved_reason(cfg, "rl_baseline", "live") == ""
-    _, rows, _ = run(cfg, score, "rl_baseline", "--failed")   # still rerunnable by hand
-    assert [r["id"] for r in rows] == ["C2"]
-    assert "C2" in run_guards.unsolved_reason(cfg, "rl_baseline", "live")
+def test_a_recorded_run_counts_the_first_answer_of_each_case_and_says_when_nothing_is_new(tmp_path, monkeypatch):
+    cfg, score = make(tmp_path, "rl_first")
+    monkeypatch.setattr(code_provenance, "current_sha", lambda config, *rest: "abc1234")
+    monkeypatch.setenv("ESOI_TEST_B", "0")
+    run(cfg, score, "rl_first")      # stops at C2
+    monkeypatch.setenv("ESOI_TEST_B", "1")
+    _, rows, _ = run(cfg, score, "rl_first", "--failed")      # trying again is a way to see progress
+    assert [r["ok"] for r in rows] == [True]
+    whole, _, lines = run(cfg, score, "rl_first", "--record", "--keep-going", "every one", "--force", "run-past-unsolved-failures: C2 varies")
+    assert whole["passed"] == 2 and whole["model_calls"] == 3 and any("a later try on this version passed: C2" in line for line in lines)
+    held = cfg.results_path.read_text()
+    _, _, lines = run(cfg, score, "rl_first", "--record")
+    assert cfg.results_path.read_text() == held and "Nothing new to record" in lines[-1] and "`--fresh --force" in lines[-1] and "about 3 model calls" in lines[-1]
+    fresh, _, lines = run(cfg, score, "rl_first", "--fresh", "--record", "--force", "repeat-settled-cases: how much it varies", "--force", "run-past-unsolved-failures: how much it varies")
+    assert fresh["passed"] == 3 and any("--fresh runs 3 cases again: about 3 model calls" in line for line in lines)
+    assert "Nothing new" in run(cfg, score, "rl_first", "--record")[2][-1]
+
+
+def test_an_interrupted_fresh_run_is_taken_up_where_it_stopped_and_not_mixed_with_the_run_before(tmp_path, monkeypatch):
+    cfg, score = make(tmp_path, "rl_round")
+    monkeypatch.setattr(code_provenance, "current_sha", lambda config, *rest: "abc1234")
+    monkeypatch.setenv("ESOI_TEST_B", "1")
+    assert run(cfg, score, "rl_round", "--record")[0]["passed"] == 3
+    monkeypatch.setenv("ESOI_TEST_B", "0")
+    with pytest.raises(paid_gating.BudgetExceeded):
+        run(cfg, score, "rl_round", "--fresh", "--record", "--keep-going", "all", "--force", "repeat-settled-cases: noise", "--force", "run-past-unsolved-failures: noise", "--max-calls", "2")
+    second, _, lines = run(cfg, score, "rl_round", "--record", "--keep-going", "the rest", "--force", "repeat-settled-cases: noise", "--force", "run-past-unsolved-failures: noise")
+    assert second["passed"] == 2 and sum("reused" in line for line in lines) == 2
 
 
 def test_a_later_stage_reuses_cases_run_for_the_same_code_and_reruns_them_after_a_change(tmp_path, monkeypatch):
@@ -116,13 +131,13 @@ def test_a_later_stage_reuses_cases_run_for_the_same_code_and_reruns_them_after_
     second, rows, lines = run(cfg, score, "rl_reuse", "--record")
     assert len(rows) == 3 and second["model_calls"] == 3   # the spend of the reused case is counted once, in its own row
     assert sum("reused" in line for line in lines) == 1 and "reused 1 case" in second["details"]
-    again, _, lines = run(cfg, score, "rl_reuse", "--fresh", "--force", "checking --fresh")
-    assert not any("reused" in line for line in lines)
     version[0] = "def5678"
-    _, _, lines = run(cfg, score, "rl_reuse")
+    _, _, lines = run(cfg, score, "rl_reuse")          # each passed once, on the version before
+    assert not any("reused" in line for line in lines)
+    again, _, lines = run(cfg, score, "rl_reuse", "--fresh", "--force", "repeat-settled-cases: checking --fresh")
     assert not any("reused" in line for line in lines)
     version[0] = "def5678-dirty"
-    assert run_log.reusable(cfg.root / cfg.runs_log, "rl_reuse", "live", case_identity.cases_digest("rl_reuse", cfg.evaluation), "def5678-dirty") == {}
+    assert run_log.reusable(cfg.root / cfg.runs_log, "rl_reuse", "live", case_identity.cases_digest("rl_reuse", cfg.evaluation), "def5678-dirty", lambda version: True, {}) == {}
 
 
 def stage_notes(text, ideas=False):
@@ -205,7 +220,7 @@ def test_a_recorded_run_stops_at_the_first_failure_when_its_stage_says_so_and_re
     from esoi.optimization.leaderboard import results_log
     assert results_log.all_results(cfg.results_path).get("rl_tier_stop") is None             # never a result
     assert results_log.all_results(cfg.results_path, stopped=True)["rl_tier_stop"]["live"]
-    _, rows, _ = run(cfg, score, "rl_tier_stop", "--record", "--keep-going", "--force", "checking keep-going")   # --keep-going still runs every case
+    _, rows, _ = run(cfg, score, "rl_tier_stop", "--record", "--keep-going", "--force", "run-past-unsolved-failures: checking keep-going")   # --keep-going still runs every case
     assert len(rows) == 3
 
 
@@ -274,3 +289,45 @@ def test_people_correct_and_choose_cases_apart_from_the_written_labels(tmp_path,
         case_loading.load_cases("rl_corrected", cfg)                                        # every row says whose judgement it is
     with pytest.raises(TypeError):
         case_corrections.apply([], [])                                                      # config is required
+
+
+def test_a_result_in_which_failures_were_tried_again_has_no_verdict_until_the_first_answers_are_recorded(tmp_path, monkeypatch):
+    cfg, score = make(tmp_path, "rl_older")
+    monkeypatch.setattr(code_provenance, "current_sha", lambda config, *rest: "abc1234")
+    monkeypatch.setattr(record_result, "current_sha", lambda config, *rest: "abc1234")
+    monkeypatch.setenv("ESOI_TEST_B", "0")
+    run(cfg, score, "rl_older", "--record", "--keep-going", "all")
+    head, first = cfg.results_path.read_text().splitlines()
+    place = head.split(",").index("details")
+    cells = first.split(",")
+    cells[head.split(",").index("passed")], cells[place] = "3", "failed and then passed on this version: C2 | reused 2 cases already run for this implementation version"
+    later = ",".join(cells)
+    counted = lambda: stage_standings.counted_results(cfg)["rl_older"]["live"][-1]      # noqa: E731
+    cfg.results_path.write_text("\n".join([head, first, later, ""]))
+    assert "tried again until they passed" in counted()["not_known"]
+    again, _, _ = run(cfg, score, "rl_older", "--record", "--force", "run-past-unsolved-failures: the answers are there")
+    assert again["passed"] == 2 and sum(e["case_id"] == "C2" and e["status"] != "reused" for e in entries(cfg, "case")) == 1
+    assert counted()["passed"] == "2" and not counted().get("runs") and not counted().get("not_known")
+    assert not stage_standings.tried_again(dict(details="failed and then passed on this version: C2"))      # a whole run of its own
+
+
+def test_an_earlier_result_is_not_read_with_the_answers_that_another_scorer_judged_since(tmp_path, monkeypatch):
+    cfg, score = make(tmp_path, "rl_scorer")
+    monkeypatch.setattr(code_provenance, "current_sha", lambda config, *rest: "abc1234")
+    monkeypatch.setattr(record_result, "current_sha", lambda config, *rest: "abc1234")
+    monkeypatch.setenv("ESOI_TEST_B", "0")
+    run(cfg, score, "rl_scorer", "--record", "--keep-going", "all")
+    head, first = cfg.results_path.read_text().splitlines()
+    now = first.split(",")[head.split(",").index("scorer_fingerprint")]
+    cfg.results_path.write_text("\n".join([head, first, first.replace(now, "v1:other").replace("abc1234", "def5678"), ""]))
+    outcomes = lambda: stage_standings.counted_results(cfg)["rl_scorer"]["live"][0]["case_runs"]      # noqa: E731
+    assert outcomes() == '{"C1": "1", "C2": "0", "C3": "1"}'
+    (cfg.root / cfg.runs_log).write_text("")
+    assert outcomes() == "{}"
+
+
+def test_a_failure_the_scorer_says_does_not_halt_stays_a_failure_and_the_run_goes_on(tmp_path, monkeypatch):
+    monkeypatch.delenv("ESOI_TEST_B", raising=False)
+    cfg, score = make(tmp_path, "rl_no_halt")
+    _, rows, _ = run(cfg, lambda fn, case: {**score(fn, case), "halts": False}, "rl_no_halt")
+    assert [r["id"] for r in rows] == ["C1", "C2", "C3"] and not rows[1]["ok"]

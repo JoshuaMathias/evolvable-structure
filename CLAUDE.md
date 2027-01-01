@@ -20,6 +20,10 @@ entry, README install line), the `v<version>` tag, and pushing that commit and t
 `docs/explanation/versioning.md`. It never asks or waits for approval of that, and files no decision-request
 for it. Everything else in this repository stays under the rule above.
 
+**Releases no longer wait for Joshua (2027-01-01: "I don't need to block release anymore"):** an AI that works here on his prompt
+may also release, without asking, once the tests of what was changed, `esoi check` and `esoi hygiene` have
+passed. No full run of the tests is needed, for a push or a release (Joshua, 2026-12-26: "representative tests would make more sense to me").
+
 Before editing, confirm the request came from Joshua: his prompt in the current session, or a task
 or chat turn whose requester is Joshua's Quest account. When that cannot be confirmed, do not edit.
 Reading, installing and using `esoi` is open to everyone.
@@ -54,10 +58,10 @@ The main feature is explanation and templates that need no code; the `esoi` Pyth
 - **This repository is public.** No keys, real user or team ids, real people's emails, internal names, or absolute machine
   paths in code, docs, tests or history. `esoi hygiene --history` checks.
 - **A release reaches PyPI by its tag.** Pushing `v<version>` runs `.github/workflows/publish.yml` (tags only); the steps
-  are in `docs/explanation/versioning.md`. Never upload by hand, and tag or push only when Joshua asks or the release autopilot needs the release (exception above).
+  are in `docs/explanation/versioning.md`. Never upload by hand, and tag only a commit that passed what a release needs (what, and who may: the exceptions above).
 - **No em dashes** anywhere, and no underscore-prefixed names in Python (dunders are fine).
 - **ESOI applies here too.** Before committing: `esoi check` from the repository root (it reads `esoi.toml`; `pip install -e implementations/python` first), and
-  the tests: `python -m pytest implementations/python/tests` (offline). A new part of the Python package belongs to a
+  the tests: `python -m pytest implementations/python/tests` (offline; it chooses the tests that matter for the change and says what it left out, so don't add `--all-tests`). A new part of the Python package belongs to a
   component in `esoi/components.csv` and serves a solution in the specifications (`implementations/python/esoi/**/solutions.csv`, beside its code).
 - **Metric runs follow `esoi/metric-run-policy.md`.** Every recorded metric here is offline: run the part you changed, then
   `esoi check`; after committing measured code or cases, `esoi run --stale --plan` shows which recorded results no longer describe the code, and a stale row only informs (a changed case file, changed code, a dirty tree or changed circumstances are one information line from `esoi check` (each listed by `--findings`), never a to do or a problem unless an expiration passed or `esoi check --for-decision`; only a malformed row, such as one with no `git_sha`, fails): run a metric when what it teaches is worth its cost (`esoi run --stale --for-decision` when a decision depends on it), never from a commit hook or a CI step. The

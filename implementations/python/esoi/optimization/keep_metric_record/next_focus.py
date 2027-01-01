@@ -12,11 +12,13 @@ What comes next is always one solution to apply (a ``Candidate``):
 * ``take_on``     a solution of a containing intent that nothing carries out yet.
 * ``specify``     something the specification lacks (``lack``), with the solution of this library that supplies it (``applies``).
 
-The next priority (``next_priority``) is the earliest unmet milestone, or the earliest planned work of milestone size, of the first intent in the owner's order that has one.
+Priority is hierarchical (``branches``): from the highest containing solution down, at each level the branch whose next milestone date is soonest comes first. An intent's next date is that of its
+earliest unmet milestone or planned work of milestone size. The owner's order only settles ties, and an undated branch comes after a dated one. Where the actor's schedule gives the present
+moment to a scope (``schedule``), what lies in that scope comes first. The next priority (``next_priority``) is the earliest of the first branch that has one.
 
 The order (``in_order``), one rule after the other:
 
-1. ``needed``: how much the next priority needs it. Doing the work comes before specifying it.
+1. ``needed``: how much the next priority needs it. Doing the work comes before specifying it, and one line for everything at the priority's level (``outline``) comes before detail for any of it.
 2. ``step``: the order in which this framework is applied (the numbered steps), among things needed alike: what is built on comes before what is built on it.
 3. ``certainty``: the least settled first, among things of the same step; nothing held is the least settled.
 
@@ -34,6 +36,7 @@ from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 
 from esoi.terminal_text import failure
 from esoi.optimization.keep_metric_record.next_milestone import SPECIFICATION_TYPES, order as by_target
+from esoi.optimization.keep_metric_record.schedule import Block, block_now
 from esoi.structure.library_adoption.applied import use_record_of
 from esoi.structure.library_adoption.apply_to_intent import KEEP, apply_to_intent
 
@@ -63,6 +66,7 @@ class Lack:
 
 LACKS: Dict[str, Lack] = {
     "problems": Lack(5, "brainstorm-specifications"), "ideals": Lack(8, "brainstorm-specifications"), "solutions": Lack(11, "brainstorm-specifications"),
+    "outline": Lack(5, "specification-writing", 1.0),                  # one with only a name, or a problem nothing serves: the whole level is said in one line each before anything is detailed
     "library": Lack(6, "library-adoption", 1.0),                       # a specification that already exists fits the intent
     "ending": Lack(11, "specification-writing", 1.0),                  # a result already written could be the solution's last milestone
     "last_milestone": Lack(11, "specification-writing"),
@@ -154,12 +158,14 @@ class IntentHeld:
     intent_id: str
     name: str = ""
     lacking: Tuple[str, ...] = ()      # the specification types it has none of (``problems``, ``ideals``, ``solutions``)
+    outline: Tuple[str, ...] = ()      # ids of its specifications without their one-liner, and of problems no ideal or solution serves
     solutions: Tuple[SolutionInUse, ...] = ()
     work: Tuple[Work, ...] = ()
     unserved_ideals: Tuple[str, ...] = ()
     unplaced: Tuple[str, ...] = ()     # what is carried out but belongs under no solution
     matches: Tuple[Match, ...] = ()
     settled: bool = True               # False while it is so new that nobody should be asked about its gaps
+    under: Tuple[Reach, ...] = ()      # the solutions that contain it, highest first: ``key`` names the solution, ``target`` is its next milestone's date
 
 
 @dataclass(frozen=True)
@@ -173,6 +179,8 @@ class Situation:
     work_due: Optional[bool] = None
     kinds: Tuple[str, ...] = ()
     set_aside: Tuple[str, ...] = ()
+    schedule: Tuple[Block, ...] = ()   # the actor's own blocks of time, each given to an intent or a containing solution
+    actor: str = ""                    # who is asking what is next; schedules differ between them
 
 
 def built(kind: Any, value: Any) -> Any:
@@ -238,15 +246,35 @@ def next_unmet(solution: SolutionInUse) -> Optional[Reach]:
     return next((m for m in solution.milestones if not m.met), None)
 
 
+def aims(intent: IntentHeld, now: datetime.datetime) -> List[Dict[str, Any]]:
+    """What the intent is working toward, the earliest target first."""
+    found = [{"target": m.target, "priority": Priority(intent.intent_id, m.sentence, m.target, s.solution_id, milestone=m.key)} for s in intent.solutions if (m := next_unmet(s))]
+    found += [{"target": w.end, "priority": Priority(intent.intent_id, w.name, w.end, w.solution_id, work_id=w.work_id)}
+              for w in intent.work if w.milestone_size and not w.done and not is_over(w.end, now)]
+    return by_target(found)
+
+
+def branches(held: Situation) -> List[IntentHeld]:
+    """The intents in the order of priority: level by level from the top, the soonest next date first, the owner's order where dates are equal or missing. A scope the actor's schedule
+    gives the present moment to comes before everything outside it."""
+    now = now_of(held)
+    block = block_now(held.schedule, now, held.actor)
+
+    def level(target: str, key: str = "") -> Tuple[str, str]:
+        return (target[:10] if target else "9999", key)
+
+    def place_of(one: Tuple[int, IntentHeld]) -> Tuple[Any, ...]:
+        number, intent = one
+        own = aims(intent, now)
+        outside = bool(block) and block.scope not in (intent.intent_id, *(r.key for r in intent.under))
+        return outside, (*(level(r.target, r.key) for r in intent.under), level(own[0]["target"] if own else "")), number
+
+    return [intent for _, intent in sorted(enumerate(held.intents), key=place_of)]
+
+
 def next_priority(held: Situation) -> Optional[Priority]:
     now = now_of(held)
-    for intent in held.intents:
-        found = [{"target": m.target, "priority": Priority(intent.intent_id, m.sentence, m.target, s.solution_id, milestone=m.key)} for s in intent.solutions if (m := next_unmet(s))]
-        found += [{"target": w.end, "priority": Priority(intent.intent_id, w.name, w.end, w.solution_id, work_id=w.work_id)}
-                  for w in intent.work if w.milestone_size and not w.done and not is_over(w.end, now)]
-        if found:
-            return by_target(found)[0]["priority"]
-    return None
+    return next((found[0]["priority"] for intent in branches(held) if (found := aims(intent, now))), None)
 
 
 def offered(held: Situation) -> List[Tuple[SolutionInUse, Optional[Reach]]]:
@@ -341,6 +369,8 @@ def lacking(intent: IntentHeld, now: datetime.datetime) -> List[Candidate]:
     missing = next((t for t, _ in SPECIFICATION_TYPES if t in intent.lacking), "")
     if missing:
         add(missing)
+    elif intent.outline:
+        add("outline", intent.outline)
     for match in intent.matches:
         if match.lack not in LACKS:
             raise ValueError(f"a match is for one of {', '.join(LACKS)}, not {match.lack!r}")
@@ -382,7 +412,7 @@ def is_work_due(held: Situation) -> bool:
 
 def stand(one: Candidate, priority: Optional[Priority], held: Situation) -> Candidate:
     """The candidate with how much the next priority needs it. With no priority anywhere, the first intent's gaps serve what comes next: having one."""
-    rank = next((n for n, i in enumerate(held.intents) if i.intent_id == one.intent_id), len(held.intents))
+    rank = next((n for n, i in enumerate(branches(held)) if i.intent_id == one.intent_id), len(held.intents))
     if one.kind == DO:
         return dataclasses.replace(one, rank=rank, needed=DOING)
     if priority is None:
@@ -392,6 +422,8 @@ def stand(one: Candidate, priority: Optional[Priority], held: Situation) -> Cand
     mine = bool(priority.solution_id) and one.solution_id == priority.solution_id
     if one.kind == LOOK_BACK and mine and one.milestone == priority.milestone:
         return dataclasses.replace(one, rank=rank, needed=HOLDS_UP, step=PRIORITY_STANDS)
+    if one.lack == "outline":       # knowing the whole level can change how the priority itself is specified
+        return dataclasses.replace(one, rank=rank, needed=HOLDS_UP)
     on_priority = bool(priority.work_id) and priority.work_id in one.about
     if (one.lack in ("plan", "purpose") and on_priority) or (one.lack == "plan" and mine and one.milestone and one.milestone == priority.milestone):
         return dataclasses.replace(one, rank=rank, needed=HOLDS_UP)
@@ -483,6 +515,17 @@ def in_use(config: Any, loaded: Any, intent_id: str) -> List[SolutionInUse]:
     return out
 
 
+def outline_gaps(loaded: Any, intent_id: str) -> Tuple[str, ...]:
+    """The specifications of an intent that its level still lacks a line for: each problem, ideal and solution without its one-liner (the template says which field that is), and each problem that no
+    ideal and no solution serves. In the order they are written, each once."""
+    from esoi.structure.intent_registry import one_liner
+    from esoi.structure.intent_registry.tables import ids
+    rows = {t: [r for r in found if r.get("intent_id", "") == intent_id] for t, found in (("problem", loaded.problems), ("ideal", loaded.ideals), ("solution", loaded.every_solution()))}
+    unsaid = [r[f"{t}_id"] for t, found in rows.items() for r in found if not one_liner.text(r, t) and not (r.get("adopts") or "").strip()]
+    served = {p for r in (*loaded.ideals, *loaded.every_solution()) for p in ids(r.get("problem_ids", ""))} | {r["problem_id"] for r in rows["problem"] if ids(r.get("ideal_ids", ""))}
+    return tuple(dict.fromkeys([*unsaid, *(r["problem_id"] for r in rows["problem"] if r["problem_id"] not in served)]))
+
+
 def of_project(config: Any, intent_id: str = "", now: str = "") -> Situation:
     """The situation a project's own specifications describe: its intents (or one) with their types, solutions, metrics and milestones, and the solutions they
     apply with what their owner answered. Specifications hold no planned work."""
@@ -502,7 +545,7 @@ def of_project(config: Any, intent_id: str = "", now: str = "") -> Situation:
                                            has_last_milestone=bool(reaches) or not own, carried_out=bool(row.get("implementations") or row.get(BEST)), operator=row.get("operator", "")))
         solutions += in_use(config, loaded, i)
         held = {"problems": loaded.problems, "ideals": loaded.ideals, "solutions": solutions}
-        intents.append(IntentHeld(i, i, tuple(t for t, _ in SPECIFICATION_TYPES if not (held[t] if t == "solutions" else of(held[t], i))), tuple(solutions)))
+        intents.append(IntentHeld(i, i, tuple(t for t, _ in SPECIFICATION_TYPES if not (held[t] if t == "solutions" else of(held[t], i))), outline_gaps(loaded, i), tuple(solutions)))
     return Situation(tuple(intents), now=now)
 
 

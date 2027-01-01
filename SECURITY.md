@@ -18,6 +18,7 @@ What the other commands run:
 | `esoi compare` | the files of the functions you name, what they import and what the project sets up; with `--keep`, also what `esoi run` runs |
 | `esoi run`, also `run --stale --plan` | the component's `score.py`, its implementations, what they import and what the project sets up |
 | `esoi labels` | the component's `score.py`, which gives its cases |
+| `esoi attest` | a `case_sources.py` in an evaluation component, to see which cases a result was recorded on |
 | `esoi lock` (also `--status` and `--diff`), `requirements`, `install`, `follow` and `consumer check` | the package itself, or the package you name; `lock` also a `case_sources.py` |
 | `esoi next`, after a run failed | the other implementations of that solution, to see which could take over |
 | `esoi run-flow`, also a dry run and `--diagram` | the intent's `flow.py`; with `--apply`, the solutions it calls |

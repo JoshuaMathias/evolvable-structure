@@ -44,6 +44,7 @@ from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from esoi.terminal_text import amount
 from esoi.optimization.leaderboard import case_identity, results_log
+from esoi.optimization.leaderboard.provenance import UNCHECKED
 from esoi.optimization.measurement_harness import arm_loading, balance, case_loading, component_folder, kept_answers, run_errors
 from esoi.optimization.measurement_harness.resource_metering.interface import case_costs
 from esoi.optimization.when_metrics_are_run.interface import BudgetExceeded, paid_reason
@@ -228,4 +229,4 @@ def sum_ratio(cells: List[str]) -> str:
 def note_for(part: Part, share: float) -> str:
     accuracy = part.passed / part.cases if part.cases else 0.0
     how = "reused, none run again" if part.how == "reused" else f"run through the foundation's scorer ({part.reason})"
-    return f"builds on {part.name} at share {share:g}: {part.cases} cases, accuracy {accuracy:.3f}, {how}"
+    return f"builds on {part.name} at share {share:g}: {part.cases} cases, accuracy {accuracy:.3f}, {how}; a score over several repositories is {UNCHECKED}"

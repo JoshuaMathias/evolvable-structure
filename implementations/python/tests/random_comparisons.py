@@ -429,9 +429,10 @@ class Runs:
         for way in self.ways:
             good, dear = draw.choice([0.2, 0.5, 0.8, 1]), draw.choice([0.0, 0.005, 0.95, 4]) * self.budget      # also cases dearer than the budget, which count no less than nothing
             for case in self.cases:
-                self.said[case][way] = [{"ok": draw.random() < good, "score": round(min(1, max(0, good + draw.uniform(-0.4, 0.4))), draw.choice([1, 3])), "cost": round(draw.random() * dear, 10)} for _ in range(self.times[way])]
+                self.said[case][way] = [{"ok": draw.random() < good, "score": round(min(1, max(0, good + draw.uniform(-0.4, 0.4))), draw.choice([1, 3])), "cost": round(draw.random() * dear, 10)} for _ in range(self.times[way] + 1)]      # the last one is what it answers when somebody tries again
 
         self.staged = draw.random() < 0.5      # whether a stage of the metric decides
+        self.tried_again = draw.random() < 0.6      # whether somebody goes on trying what failed, and records the same code once more
         self.few = []      # the cases ``w0`` was run on, where it has only a sample and its rivals have a run of every case too
         self.sampled = not self.held_out and not self.staged and len(self.cases) >= 6 and draw.random() < 0.7
         if self.sampled:
@@ -454,11 +455,11 @@ class Runs:
         """By how much a way did better than ``w0`` on a case: passes over the same number of the newest runs of each, scores over every run."""
         if self.by == "passes":
             both = min(self.times["w0"], self.times[way])
-            return sum(self.said[case][way][-both:][at]["ok"] - self.said[case]["w0"][-both:][at]["ok"] for at in range(both))
+            return sum(self.said[case][way][self.times[way] - at]["ok"] - self.said[case]["w0"][self.times["w0"] - at]["ok"] for at in range(1, both + 1))
         return round(sum(self.worth(way, case, at) for at in range(self.times[way])) / self.times[way]) - round(sum(self.worth("w0", case, at) for at in range(self.times["w0"])) / self.times["w0"])
 
     def write(self, folder):
-        code = [f"def {w}(said):\n    with open({os.path.join(folder, '.git', 'run')!r}) as file:\n        return said['{w}'][int(file.read())]" for w in self.ways]
+        code = ["import sys"] + [f"def {w}(said):\n    return said['{w}'][sys.run_of_a_way]" for w in self.ways]
         put(folder, "ways.py", "\n\n\n".join(code) + "\n")
         put(folder, f"evaluation/components/{self.called}/score.py", SCORER.replace("KEPT", self.called))
         put(folder, f"evaluation/components/{self.called}/cases.json", json.dumps([{"id": c, "args": {"said": said}} for c, said in self.said.items()]))
@@ -513,15 +514,19 @@ def run_mismatches(seed, folder):
         for words in (["init", "-q", "."], ["add", "-A"], ["-c", "user.name=T", "-c", "user.email=t@example.com", "commit", "-qm", "all"]):
             subprocess.run(["git", *words], check=True)
         if runs.sampled:
-            put(folder, ".git/run", "0")
+            sys.run_of_a_way = 0
             for way in runs.ways:
                 esoi("run", runs.called, "--impl", way, "--fresh", "--record", "--keep-going", "--sample", "5")
             with open("evaluation/components/per_case.csv", encoding="utf-8") as file:
                 runs.few = [row["case_id"] for row in csv.DictReader(file) if row["impl"] == "w0" and row["sample"]]
         for way in runs.ways[runs.sampled:]:
             for at in range(runs.times[way]):
-                put(folder, ".git/run", str(at))
-                esoi("run", runs.called, "--impl", way, "--fresh", "--record", "--keep-going", *(["--force", "the sample had failures"] if runs.sampled else []))
+                sys.run_of_a_way = at
+                esoi("run", runs.called, "--impl", way, *(["--fresh"] if at else []), "--record", "--keep-going")
+            if runs.tried_again:
+                sys.run_of_a_way = runs.times[way]
+                esoi("run", runs.called, "--impl", way)
+                differs("runs, record: nothing is new", "Nothing new to record" in esoi("run", runs.called, "--impl", way, "--record", "--keep-going")[1], True)
         of_runs(runs, differs)
     finally:
         os.chdir(place)

@@ -35,6 +35,27 @@ def own_output_store(tmp_path_factory, monkeypatch):
     monkeypatch.setenv("ESOI_REUSE_DIR", str(tmp_path_factory.mktemp("outputs")))
 
 
+@pytest.fixture(autouse=True, scope="module")
+def no_example_left_registered():
+    """The example packages a test file made are forgotten when that file ends. On 2027-01-01 four left behind by other files declared ``greet-a-person``
+    too, and a test that ran after them could no longer tell which one was meant. Nothing else is touched: another file may still use what it set up."""
+    from esoi.runtime.implementation_selection import selection_registry
+    before = set(selection_registry.REGISTRY)
+    yield
+    forget_examples({scope for scope, sid in set(selection_registry.REGISTRY) - before if sid == "greet-a-person" and scope} | {"demo"})
+
+
+def forget_examples(packages):
+    """The modules, the registrations and the search path of these copies of the example repository."""
+    from esoi.runtime.implementation_selection import selection_registry
+    for name in [n for n in sys.modules if n.split(".")[0] in {*packages, "greet_a_person"}]:    # from any folder: what is registered is forgotten for all
+        sys.modules.pop(name)
+    for key in [k for k in selection_registry.REGISTRY if k[0] in packages]:
+        selection_registry.REGISTRY.pop(key)
+    sys.path[:] = [entry for entry in sys.path    # or the next copy would import this one's code: the repository, or its evaluation/components
+                   if not any((folder / name / "greet.py").is_file() for folder in (Path(entry or "."), *Path(entry or ".").parents[:2]) for name in packages)]
+
+
 @pytest.fixture(autouse=True)
 def run_by_a_person(monkeypatch):
     """The tests say the same whether a person or an AI agent runs them: the variables an agent sets are taken away, and a test of them sets its own."""
@@ -45,7 +66,7 @@ def run_by_a_person(monkeypatch):
 
 @pytest.fixture(autouse=True)
 def adopted_finder(request):
-    """Adopt the test double finder for every test (ESOI ships none); a test of the hook itself asks for ``no_finder`` to release it."""
+    """Adopt the test double finder for every test; a test of the hook itself asks for ``no_finder`` to release it."""
     from esoi.understanding.find_applicable_solution import find_applicable
     from finder_double import finder
     find_applicable.adopt(None if "no_finder" in request.keywords else finder)
@@ -111,6 +132,7 @@ def repo(tmp_path_factory):
         TEMPLATE_REPO["root"] = root
     copy = tmp_path_factory.mktemp("case") / "demo"
     shutil.copytree(TEMPLATE_REPO["root"], copy)
+    forget_demo_package(copy)      # what a test without this fixture left behind
     yield copy
     forget_demo_package(copy)
 
@@ -120,12 +142,8 @@ def forget_demo_package(root):
     imports it and registers its solutions; left behind, the next copy would find this copy's ``demo`` modules and registry entries
     instead of its own, and fail with a missing module."""
     from esoi.runtime.implementation_selection import selection_registry
-    for name, module in list(sys.modules.items()):
-        if (name == "demo" or name.startswith("demo.")) and str(getattr(module, "__file__", "") or "").startswith(str(root)):
-            sys.modules.pop(name)
-    sys.path[:] = [entry for entry in sys.path if not str(entry).startswith(str(root))]    # or the next copy would import this one's code
-    for key in [k for k in selection_registry.REGISTRY if k[0] == "demo"]:
-        selection_registry.REGISTRY.pop(key)
+    sys.path[:] = [entry for entry in sys.path if not str(entry).startswith(str(root))]
+    forget_examples({"demo"})
     selection_registry.PROJECTS.clear()
 
 

@@ -10,7 +10,7 @@ from esoi.structure.intent_registry.interface import digest, for_component
 from esoi.optimization.leaderboard.case_identity import cases_digest
 from esoi.optimization.leaderboard.noted_by_hand import is_noted
 from esoi.optimization.leaderboard.results_log import is_partial, per_case_rows
-from esoi.optimization.when_metrics_are_run.know_what_a_result_measures import builds_on, what_it_read
+from esoi.optimization.when_metrics_are_run.know_what_a_result_measures import applied_way, builds_on, what_it_read
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.code_changed import code_changed_reason
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.code_provenance import external_code_paths, parse_code_shas
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.code_fingerprint import COLUMN, NOTED_FOR, content_of, stored_tree, tree_now
@@ -100,6 +100,7 @@ def changed_since_noted(config: Config, row: Dict[str, str]) -> str:
 def worked_out_reason(config: Config, component: str, row: Dict[str, str], strict: bool) -> str:
     """``stale_reason`` for a row: asked once per snapshot, since every rule that reads a history asks about the same rows."""
     return (defect_reason(config, component, row) or not_known(config, component, row) or other_cases_reason(config, component, row) or circumstances_stale(config, component, row)
+            or applied_way.stale_reason(config, row)   # another implementation of the way to measure is in use now
             or (code_reason(config, component, row) if strict else "")
             or builds_on.stale_reason(config, component, row)   # a foundation this row builds on changed (esoi.runtime.consumer_check.foundation)
             or (external_reason(config, row) if strict else ""))

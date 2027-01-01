@@ -2,9 +2,9 @@
 
 **Purpose:** Save teams choosing between alternatives the cost of measuring what others have already measured.
 
-Breadcrumb: [Top](../../../../../../esoi/README.md) > [Pragmatic Optimization](../../README.md) > [Run metrics when they can change a decision](../README.md) > Grade public evidence
+Breadcrumb: [Top](../../../../../../esoi/README.md) > [Pragmatic Optimization](../../README.md) > [when_metrics_are_run](../README.md) > Grade public evidence
 
-Part of [Run metrics when they can change a decision](../README.md)
+Part of [when_metrics_are_run](../README.md)
 
 ## [Grade public evidence](README.md) ([`public-evidence`](SPECS.md#public-evidence))
 

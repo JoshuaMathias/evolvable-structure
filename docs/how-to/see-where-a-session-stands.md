@@ -6,7 +6,7 @@ command: the AI does. What you both need is one folder on one computer.
 To begin, install the program. This is newer than release 0.21.0, so until the next one take it from here:
 
 ```
-pip install "esoi @ git+https://github.com/JoshuaMathias/evolvable-structure#subdirectory=implementations/python"
+pip install --upgrade esoi
 ```
 
 Run `esoi init` in a new folder, write what you want into `work.md`, and tell your AI:

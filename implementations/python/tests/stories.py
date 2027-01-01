@@ -380,11 +380,19 @@ def typing(out: io.StringIO, typed: Any) -> Any:
         print(f"{prompt}{said}")
         return said
     was, real, out.isatty = sys.stdin, builtins.input, lambda: True      # type: ignore[method-assign]
+    terminal = {name: os.environ.get(name) for name in ("TERM", "NO_COLOR")}
     sys.stdin, builtins.input = Keys(), ask
+    os.environ["TERM"] = "xterm"      # a machine without a terminal, as in a build, has none, and the questions then look different
+    os.environ.pop("NO_COLOR", None)
     try:
         yield
     finally:
         sys.stdin, builtins.input = was, real
+        for name, value in terminal.items():
+            if value is None:
+                os.environ.pop(name, None)
+            else:
+                os.environ[name] = value
 
 
 # ---- what ESOI says, compared with the model -----------------------------------------------------------------------------------------------------------------------------------------------

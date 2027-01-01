@@ -36,6 +36,18 @@ proposed foundation: would a metric in an unrelated domain use it with different
 domain's metric, and its measuring solutions are the ways of measuring it combines. A way of measuring that holds in any domain belongs in this library; one
 that holds only for one kind of system (a model judge for AI systems, for example) belongs in the library for that kind of system.
 
+### Whose cases they are
+
+Cases belong to a solution's metric, and measuring solutions use them:
+
+- **A case** is a situation one solution has to handle, such as "a guest books for two nights in April".
+- **A measuring solution** is a way to measure that many metrics use. It says what a case must look like, how many there are, how they are chosen and how each is scored. It holds none of the cases of the solutions it measures.
+- **A metric** puts the two together: this measuring solution, with these parameters, on these cases.
+
+Change the cases and you ask something else of this one solution. Improve the measuring solution and every metric that uses it measures better.
+
+A measuring solution is a solution too, so its own metric has cases of its own: pairs where it is known which one is better, to see whether it scores that one higher. Cases can also be used again, by a narrower solution from the one it specializes, and by a metric that builds on another.
+
 ## Every metric outputs a number
 
 Every metric outputs a number, so they are all the same kind. A rule that holds or does not, such as "a write stays inside
@@ -124,6 +136,19 @@ shown better than a (p=0.125, 4 of 30 cases disagree); more cases would settle i
 significant, so by themselves they only change the wording of a verdict; with `require_significance` they decide whether the
 selected arm stays. A looser value than ESOI's own is refused when the configuration is read. The verdict names the requirement that kept the
 selected arm, for example "it is significant at alpha 0.05 but the solution requires alpha 0.01".
+
+### Keep cases out of the choice, optional
+
+Whoever picks the best of many ways picks partly the luckiest, so its result on the same cases is too high. A share of the cases can be kept out of the choice:
+
+```
+[selection]
+holdout = 0.3                 # from 0 (the default, no case kept out) to below 1
+```
+
+The leader is then chosen on the other cases, and the verdict's figures are of the cases held out ("0.9 against 0.5 on the 12 cases held out"), while the lines
+beside it show each result on all cases. A switch needs a lead on both parts. Each result has to be recorded case by case (`esoi run --record`); without that, or with no
+case in one of the parts, there is no verdict. A case stays in its part when cases are added.
 
 ### Switch at a tier that is sufficient for you, optional
 
@@ -329,8 +354,33 @@ is the last stage, and public evidence has no tier.
 | 2 | Free checks on the implementation: unit tests, a formal review, a syntax check, a policy | How likely is it that the implementation correctly implements its specification? | never |
 | 3 | A real case end to end, mocking nothing relevant to the purpose ([what counts as real](metrics-must-be-real.md#what-real-means)) | How likely is it that the implementation works as intended? | never |
 | 4 | 30 diverse representative cases, or sufficient edge cases when deterministic | How likely does the implementation correctly handle a diverse set of cases? | yes, while one implementation is under consideration |
-| 5+ | Whatever lies between, as needed | | never |
+| 5 | 100 cases that cover every relevant kind of use and of perspective, chosen by a documented way | | never |
+| 6+ | Whatever lies between, as needed: 300 cases, then 1,000 | | never |
 | final | As objective as possible, within the solution's scope | | never |
+
+**Each tier has a solution of its own, with its defaults and guidance.** A stage that names it in `applies=` needs no other word, and whatever the stage does write wins:
+
+```
+primary-use [applies=measure-primary-use] > diverse [applies=measure-diverse-perspectives | sample=sample:50]
+```
+
+The first is one real case that has to pass, from the perspective of an end user. The second is tier 4 with 50 cases in place of 30, of which 90% have to pass.
+
+| Tier | It asks, in plain words | Solution |
+|---|---|---|
+| 1 | Is it worth trying? | [Measure idea quality](../../implementations/python/esoi/optimization/provide_measuring_solutions/measuring/SPECS.md#measure-idea-quality): the alternatives side by side, before anything is built |
+| 2 | Is the implementation itself high quality? | [Measure artifact quality](../../implementations/python/esoi/optimization/provide_measuring_solutions/measuring/SPECS.md#measure-artifact-quality): critical thinking and the free checks |
+| 3 | Does it work for its primary use case? | [Measure primary use](../../implementations/python/esoi/optimization/provide_measuring_solutions/measuring/SPECS.md#measure-primary-use): tried through the solution's interface |
+| 4 | Does it hold for people and situations that differ? | [Measure diverse perspectives](../../implementations/python/esoi/optimization/provide_measuring_solutions/measuring/SPECS.md#measure-diverse-perspectives) |
+| 5 | Is any kind of use or any point of view left out? | [Measure comprehensive perspectives](../../implementations/python/esoi/optimization/provide_measuring_solutions/measuring/SPECS.md#measure-comprehensive-perspectives) |
+| 6+ | Does it keep holding at a larger scale? | [Measure scaled robustness](../../implementations/python/esoi/optimization/provide_measuring_solutions/measuring/SPECS.md#measure-scaled-robustness) |
+| final | What happens when people really rely on it? | [Measure reality](../../implementations/python/esoi/optimization/provide_measuring_solutions/measuring/SPECS.md#measure-reality) |
+
+`esoi cascade` names the solution of every tier a metric has, and `esoi next` that of the next measurement, also for a stage that applies nothing.
+
+**When the perspectives are complete** is settled by [Measure perspective coverage](../../implementations/python/esoi/optimization/provide_measuring_solutions/measuring/SPECS.md#measure-perspective-coverage). List the kinds of use and the kinds of perspective first, and have someone who hasn't seen the lists make their own. Ask each perspective: would it argue
+that there is a better option than all the existing alternatives, justified by data or evidence that has not been proven wrong? They are complete when the second look finds no kind missing, every kind on both lists was heard, and each such argument is answered,
+by comparing its option or by evidence that shows it wrong. A voice that fits no kind shows that a list lacks one. In code: `esoi.run("measure-perspective-coverage", {"uses": ..., "perspectives": ..., "heard": ..., "second_look": ...})`.
 
 A tier's question is what its stage's result answers. Tiers 2 to 4 answer it with measured results against the stage's bar, never by
 someone writing a number; a stage that is itself a judgement (a formal review, an expert model) answers each question with a level of a

@@ -18,7 +18,7 @@ This sub-intent is an implementation of the solution `optimize-intent` of its pa
 
 ## How the solutions fit together
 
-These solutions make improvement by metric continuous. Provide measuring solutions gives every metric a measuring solution to apply with its own parameters, held in one hierarchy apart from the intents of the solutions they measure. In that hierarchy, Refine metrics toward owner value holds each metric to its intent owner's judgement, and has Compare implementations by metric compare alternative forms of a metric by the owner's ratings. Explore alternatives widens what is compared beyond what a solution's contributors already know, and each alternative found enters the comparison as an idea. Test metrics with known-worse implementations supplies deliberately worse implementations, which shows whether a metric rates a worse implementation lower. Replay real use measures an implementation on what people really asked, so a metric is judged on real use. Weigh metric parts folds accuracy, cost and time into one number, with weights from Set measure priorities from ideals, which records why and refuses to decide when its evidence decides nothing. Measure implementations on real cases measures every implementation as it is truly used, keeps each result with what produced it, and settles a case a script can decide with a scripted check before it spends a model call. Run metrics when they can change a decision weighs what a run costs against what it could change. It learns which results still describe what they measured from Check result freshness, and turns for what others have already measured to Grade public evidence. Grade public evidence grades what others report and sets each grade beside the standings that Compare implementations by metric holds. Compare implementations by metric reads each solution, its implementations and its metric from Hold intent specifications, and determines the best implementation tier by tier, stating how certain its lead is. It holds a part to the whole it serves by consulting Confirm against the parent metric. Promote the best implementation makes the implementation that Compare implementations by metric determines best its solution's selection, acting only on a lead stated certain and only on results produced on the same cases. Select implementations by context then serves that selection to all who depend on the solution. Work toward the next milestone finds the solution a request serves through Search specifications, directs the work to that solution's next priority, and shows what the work changed in the metric. It reads the metric's latest result from Compare implementations by metric. It trusts that result only when Check result freshness judges it current. It otherwise makes an offline run, within the limits that Run metrics when they can change a decision sets for it. Plan toward a milestone in periods turns each milestone into goals for shorter periods, so Work toward the next milestone knows what is next down to the day.
+These solutions make improvement by metric continuous. Provide measuring solutions gives every metric a measuring solution to apply with its own parameters, held in one hierarchy apart from the intents of the solutions they measure. In that hierarchy, Refine metrics toward owner value holds each metric to its intent owner's judgement, and has Compare implementations by metric compare alternative forms of a metric by the owner's ratings. Explore alternatives widens what is compared beyond what a solution's contributors already know, and each alternative found enters the comparison as an idea. Test metrics with known-worse implementations supplies deliberately worse implementations, which shows whether a metric rates a worse implementation lower. Replay real use measures an implementation on what people really asked, so a metric is judged on real use. Weigh metric parts folds accuracy, cost and time into one number, with weights from Set measure priorities from ideals, which records why and refuses to decide when its evidence decides nothing. Measure implementations on real cases measures every implementation as it is truly used, keeps each result with what produced it, and settles a case a script can decide with a scripted check before it spends a model call. Run metrics when they can change a decision weighs what a run costs against what it could change. It learns which results still describe what they measured from Check result freshness, and turns for what others have already measured to Grade public evidence. Grade public evidence grades what others report and sets each grade beside the standings that Compare implementations by metric holds. Compare implementations by metric reads each solution, its implementations and its metric from Hold intent specifications, and determines the best implementation tier by tier, stating how certain its lead is. It holds a part to the whole it serves by consulting Confirm against the parent metric. Promote the best implementation makes the implementation that Compare implementations by metric determines best its solution's selection, acting only on a lead stated certain and only on results produced on the same cases. Select implementations by context then serves that selection to all who depend on the solution. Work toward the next milestone finds the solution a request serves through Search specifications, directs the work to that solution's next priority, and shows what the work changed in the metric. It reads the metric's latest result from Compare implementations by metric. It trusts that result only when Check result freshness judges it current. It otherwise makes an offline run, within the limits that Run metrics when they can change a decision sets for it. Plan toward a milestone in periods turns each milestone into goals for shorter periods, so Work toward the next milestone knows what is next down to the day. Choose the highest leverage step names the one thing in a period that would change the most, rated by Measure leverage, and Keep next dates true moves a date that no longer says what comes next. Understand next focus orders from the highest containing solution down, and Know which scope applies now says which part the present moment belongs to.
 
 ## Diagram
 
@@ -94,12 +94,20 @@ Each solution as a function call: inputs by position, parameters by name, output
 alternative_ideas = alternative_exploration(solution_specification, implementations, known_results, perspectives=perspectives, stopping_gain=stopping_gain, specification_type=specification_type)
 before_work, after_work = keep_metric_record(work_request, intent_specification, kept_results, metric_reading_means=metric_reading_means, reading_time_limit=reading_time_limit)
 next_focus, candidates, priority = understand_next_focus(recipient, intent, current_focus, situation, scope=scope)
+scope = know_scope_for_now(blocks=blocks, now=now, actor=actor)
 standings = leaderboard(kept_results, metric_tiers, idea_ratings, project_lead_requirement=project_lead_requirement, caller_sufficient_tier=caller_sufficient_tier)
 result, case_outcomes, passed_share, passed_range, balanced_score, held_out_passed_share, kind_shares, repeat_agreement, gate_failures = measurement_harness(cases, scorer, implementation, services, cases=cases, pass_rule=pass_rule, gates=gates, held_out_cases=held_out_cases, repeats=repeats, spend_limit=spend_limit, weights=weights, cost_budget=cost_budget, time_budget=time_budget, implementation=implementation, perspective=perspective, holder=holder)
 goals = plan_toward_a_milestone_in_periods(milestone, readings, periods=periods, division=division)
+chosen, by, others = choose_highest_leverage(candidates, context, period)
+moves = keep_next_dates_true(items=items, context=context, today=today)
 promotion_outcome = promote_the_winner(determination, kept_results, specification, solution=solution, apply_mode=apply_mode, promotion_setting=promotion_setting)
 measuring_solution, parameters = provide_measuring_solutions(measured_solution, metric=metric)
 may_proceed, reason_declined, stale_results, worth_renewing, continue, stop_reason, selection_confidence = when_metrics_are_run(current_state, kept_runs, others_measurements, sequential_stopping_inputs, tiers=tiers, expiry=expiry, run_limit=run_limit, spend_approver=spend_approver, measurement_policy=measurement_policy, spend_bound=spend_bound, interval_validity=interval_validity)
+may_proceed, reason_declined, stale_results, worth_renewing, continue, stop_reason, selection_confidence = skip_a_tier(current_state, kept_runs, others_measurements, sequential_stopping_inputs, answer=answer)
+may_proceed, reason_declined, stale_results, worth_renewing, continue, stop_reason, selection_confidence = run_past_the_ceiling(current_state, kept_runs, others_measurements, sequential_stopping_inputs, answer=answer)
+may_proceed, reason_declined, stale_results, worth_renewing, continue, stop_reason, selection_confidence = run_despite_a_public_result(current_state, kept_runs, others_measurements, sequential_stopping_inputs, answer=answer)
+may_proceed, reason_declined, stale_results, worth_renewing, continue, stop_reason, selection_confidence = run_past_unsolved_failures(current_state, kept_runs, others_measurements, sequential_stopping_inputs, answer=answer)
+may_proceed, reason_declined, stale_results, worth_renewing, continue, stop_reason, selection_confidence = repeat_settled_cases(current_state, kept_runs, others_measurements, sequential_stopping_inputs, answer=answer)
 parent_result, parent_passed_share, confirmed, confirmed_reason, rank_agreement = parent_confirmation(part_results, parent_results, parent_metric=parent_metric, setting=setting, leaders=leaders, extra_leaders=extra_leaders)
 rated_lower = discriminating_cases(metric_cases, worse_implementations, likely_faults=likely_faults, perspective=perspective, holder=holder)
 case_answers, accepted_share, confusions = labelled_answer_check(implementation, labelled_cases=labelled_cases, accepted_answers=accepted_answers, parts=parts, part_assignment=part_assignment, seed=seed)
@@ -125,9 +133,9 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
 - **[Unaccounted improvement](SPECS.md#prob-improvement-unaccounted):** Work to improve an implementation begins without knowing which priority it should serve, and ends without knowing what it changed in the metric it was meant to raise.
 - **[Next step unknown](SPECS.md#prob-next-step-unknown):** Whoever should act next, a person or an AI, cannot tell which solution interface to use or which measurement to make toward a milestone, so progress waits for someone to decide it.
 - **[Narrow exploration](alternative_exploration/SPECS.md#prob-alternatives-unconsidered):** The alternatives compared for a solution are those its contributors already know, so a better way that lies in another field, perspective or method goes unproposed.
+- **[What is next ignores the time](keep_metric_record/SPECS.md#prob-next-ignores-the-time):** What is named as next does not fit the time it is asked in, because the person's schedule is not read.
 - **[Measurement of a copy](measurement_harness/SPECS.md#prob-evaluation-detached-from-shipped-code):** What is measured is a copy, a part or an earlier form of an implementation, and not the implementation as it is truly used.
-- **[Best implementation not in use](promote_the_winner/SPECS.md#prob-winner-not-adopted):** An implementation that its solution's metric shows to be better than the selected one is not put into use.
-- and 2 more: all 12 are in [when_metrics_are_run/SPECS.md](when_metrics_are_run/SPECS.md#problems)
+- and 5 more: all 15 are in [plan_in_periods/SPECS.md](plan_in_periods/SPECS.md#problems)
 
 **Ideals**
 
@@ -225,6 +233,30 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
     - **[Ask skeptics to try it](provide_measuring_solutions/measuring/SPECS.md#ask-skeptics-to-try-it):** Ensures what would stop people from using a project is found and solved before they meet it.
       - **Parameters:** Containing solution: ESOI. Perspectives: the hundred kept with the cases, drawn at random for three and ten; the first thirty for Tier 4. Failing: a flaw met in their own task that clearly justifies "careless", "novice" or "I can't rely on this", and that no supported way takes care of. Bar: it doesn't fail with 3 of 3, 8 of 10, 24 of 30 and 90 of 100.
 
+### [Know which scope applies now](keep_metric_record/README.md) ([`know-scope-for-now`](keep_metric_record/SPECS.md#know-scope-for-now))
+
+**Purpose:** Keep what is next fitting the time of day and week it is asked in.
+
+**Approach:** Read the actor's own schedule, take the most particular block that holds now, and say nothing when no block does.
+
+**Application question:** What part of your plans is this time for?
+
+**Out of scope:** Making a schedule. Ordering what lies inside a scope.
+
+- **Problems:**
+  - **[What is next ignores the time](keep_metric_record/SPECS.md#prob-next-ignores-the-time):** What is named as next does not fit the time it is asked in, because the person's schedule is not read.
+- **Ideals:**
+  - **[Greatest difference first](provide_measuring_solutions/measuring/leverage/SPECS.md#ideal-greatest-difference-first):** What changes the most in the long run deserves a near step before what merely presses.
+- **Uses:** [Evolve Python code](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code)
+- **Used by:** [Optimize intent](../README.md)
+- **Entry call:** `esoi.run("know-scope-for-now", ...)`
+- **Selected implementation:** **[Shortest Block Holding Now](keep_metric_record/SPECS.md#know-scope-for-nowshortest-block-holding-now):** Rules: of the actor's blocks that hold the moment, their own before everyone's, then the shortest.
+- **Latest result:** not measured yet
+- **Metric:** **[Check answers against labels](keep_metric_record/SPECS.md#metric-for-know-which-scope-applies-now):** Show the people who rely on an implementation's answers how well it does on cases it has not seen.
+  - **Formula:** [(labelled-answer-check, 1)]
+  - **Measured by:**
+    - **[Check answers against labels](measurement_harness/labelled_answer_check/README.md):** Show the people who rely on an implementation's answers how well it does on cases it has not seen.
+
 ### [Compare implementations by metric](leaderboard/README.md) ([`leaderboard`](leaderboard/SPECS.md#leaderboard))
 
 **Purpose:** Determine the best implementation of each solution by its metric.
@@ -246,7 +278,7 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
   - **[Trustworthy evidence](SPECS.md#ideal-trustworthy-evidence):** A decision is only as sound as the evidence beneath it. Evidence is trustworthy when what produced it is known, when it can be produced again, and when it is compared only with what is comparable. A metric remains a limited approximation, so trustworthy evidence states its own uncertainty.
   - **[Realized improvement](SPECS.md#ideal-best-available-implementation):** A better alternative has value only once it is in use, and an improvement is real only once the metric shows it.
 - **Uses:** [Hold intent specifications](../structure/intent_registry/README.md), [Confirm against the parent metric](leaderboard/parent_confirmation/README.md), [Evolve Python code](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code)
-- **Used by:** [Work toward the next milestone](keep_metric_record/README.md), [Measure implementations on real cases](measurement_harness/README.md), [Promote the best implementation](promote_the_winner/README.md), [Verify dependent systems](../runtime/consumer_check/README.md), [Select implementations by context](../runtime/implementation_selection/README.md), [Check the structure rules](../structure/structure_check/README.md), [Grade public evidence](when_metrics_are_run/public_evidence/README.md), [Optimize intent](../README.md), [Operate ESOI](../README.md), [Ensure structure](../README.md), [Communicate intent](../README.md)
+- **Used by:** [Work toward the next milestone](keep_metric_record/README.md), [Measure implementations on real cases](measurement_harness/README.md), [Promote the best implementation](promote_the_winner/README.md), [Verify dependent systems](../runtime/consumer_check/README.md), [Select implementations by context](../runtime/implementation_selection/README.md), [Check the structure rules](../structure/structure_check/README.md), [Grade public evidence](when_metrics_are_run/public_evidence/README.md), [Optimize intent](../README.md), [Operate ESOI](../README.md), [Ensure structure](../README.md), [Communicate intent](../README.md), [Reach an intended state](../structure/reach_an_intended_state/README.md)
 - **Entry call:** `esoi.run("leaderboard", '.')`
 - **Selected implementation:** **[Highest Result, with Exact Tests of Its Lead](leaderboard/SPECS.md#leaderboardmargin-leaderboard):** Determines as best the implementation with the highest result at the latest tier run, and names any other implementation that leads only at an earlier tier as the next worth measuring. The certainty of a lead is stated through exact statistical tests on the cases two implementations share: a paired test where the outcome of each case is kept, a test on totals where it is not, and a labelled best guess where no test is possible. Repeated measurements of one implementation on the same cases are pooled, and results on unlike cases are never compared. Ideas are compared before they are built, through the intent owner's ratings on a scale whose every value is defined.
 - **Latest result:** `live_leaderboard`, 100% (57 of 57 cases), 2026-11-10
@@ -309,6 +341,56 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
     - **[Measure the share of tries that turned out right](provide_measuring_solutions/measuring/SPECS.md#measure-success-share):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
       - **Parameters:** Right outcome: a goal of a period is met by the end of that period. Period: the period planned in. Perspective: the person whose goal it is.
 
+### [Choose the highest leverage step](plan_in_periods/README.md) ([`choose-highest-leverage`](plan_in_periods/SPECS.md#choose-highest-leverage))
+
+**Purpose:** Keep what would change the most from being crowded out of a period by what merely presses.
+
+**Approach:** Name the one thing in scope with the most leverage, say why, and give its next small step a near date that the person confirms.
+
+**Application question:** What would change the most if it were done this period?
+
+**Out of scope:** Dividing a milestone into goals. Ordering the other work. Writing anything without a confirmation.
+
+- **Problems:**
+  - **[The period fills with what presses](plan_in_periods/SPECS.md#prob-period-filled-by-urgency):** What is urgent or easy is done first in a period, and the step that would change the most has no near date of its own, so it waits.
+- **Ideals:**
+  - **[Greatest difference first](provide_measuring_solutions/measuring/leverage/SPECS.md#ideal-greatest-difference-first):** What changes the most in the long run deserves a near step before what merely presses.
+- **Uses:** [Measure leverage](provide_measuring_solutions/measuring/leverage/README.md), [Evolve Python code](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code)
+- **Used by:** [Optimize intent](../README.md)
+- **Entry call:** `esoi.run("choose-highest-leverage", ...)`
+- **Selected implementation:** **[Top of the Leverage Ranking](plan_in_periods/SPECS.md#choose-highest-leveragetop-of-leverage-rating):** Takes the first place of Measure leverage, and dates its next small step as many days ahead as the rating said it needs, never after the period ends.
+- **Latest result:** not measured yet
+- **Metric:** **[Check answers against labels](plan_in_periods/SPECS.md#metric-for-choose-the-highest-leverage-step):** Show the people who rely on an implementation's answers how well it does on cases it has not seen.
+  - **Formula:** [(labelled-answer-check, 1)]
+  - **Measured by:**
+    - **[Check answers against labels](measurement_harness/labelled_answer_check/README.md):** Show the people who rely on an implementation's answers how well it does on cases it has not seen.
+      - **Parameters:** Cases: a period's candidates and what matters. Accepted answer: the step the person added.
+
+### [Keep next dates true](plan_in_periods/README.md) ([`keep-next-dates-true`](plan_in_periods/SPECS.md#keep-next-dates-true))
+
+**Purpose:** Keep the order of what comes next right without asking a person to maintain it.
+
+**Approach:** Move a date only when it no longer says what comes next, move a person's own date only for a clear reason, and show every move with why and a way back.
+
+**Application question:** What dates here no longer say what comes next?
+
+**Out of scope:** Choosing how items without a date are ordered. Deciding what a milestone says. Ordering between items that share a date.
+
+- **Problems:**
+  - **[Dates stop saying what is next](plan_in_periods/SPECS.md#prob-dates-stop-saying-what-is-next):** Dates are set once and then pass or fall out of order, so they no longer say what to do next, and keeping them right is work or a stream of questions.
+- **Ideals:**
+  - **[Greatest difference first](provide_measuring_solutions/measuring/leverage/SPECS.md#ideal-greatest-difference-first):** What changes the most in the long run deserves a near step before what merely presses.
+- **Uses:** [Evolve Python code](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-python-code)
+- **Used by:** [Optimize intent](../README.md)
+- **Entry call:** `esoi.run("keep-next-dates-true", ...)`
+- **Selected implementation:** **[One Call Guarded by Who Set It](plan_in_periods/SPECS.md#keep-next-dates-trueone-call-guarded-by-who-set-it):** One model call sees every dated item and proposes moves. Code then drops any move of a person's date that neither passed nor changes its order with the item named as the reason.
+- **Latest result:** not measured yet
+- **Metric:** **[Check answers against labels](plan_in_periods/SPECS.md#metric-for-keep-next-dates-true):** Show the people who rely on an implementation's answers how well it does on cases it has not seen.
+  - **Formula:** [(labelled-answer-check, 1)]
+  - **Measured by:**
+    - **[Check answers against labels](measurement_harness/labelled_answer_check/README.md):** Show the people who rely on an implementation's answers how well it does on cases it has not seen.
+      - **Parameters:** Cases: a set of dated items and what matters. Accepted answer: the moves the person leaves standing.
+
 ### [Promote the best implementation](promote_the_winner/README.md) ([`promote-the-winner`](promote_the_winner/SPECS.md#promote-the-winner))
 
 **Purpose:** Make the best implementation of each solution its selection, for all who depend on it.
@@ -353,7 +435,7 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
   - **[Faithful measurement](SPECS.md#ideal-faithful-measurement):** The real thing, the problem solved in the wild, is what matters. A measurement has value to the degree that what it measures is what is truly used, in the conditions of its use, and that its result moves when the real outcome does.
   - **[Trustworthy evidence](SPECS.md#ideal-trustworthy-evidence):** A decision is only as sound as the evidence beneath it. Evidence is trustworthy when what produced it is known, when it can be produced again, and when it is compared only with what is comparable. A metric remains a limited approximation, so trustworthy evidence states its own uncertainty.
   - **[Measure defined once](provide_measuring_solutions/measuring/SPECS.md#ideal-measure-defined-once):** A way of measuring has one definition wherever it is used, and each metric that uses it gives only its own parameters.
-- **Uses:** [Refine metrics toward owner value](provide_measuring_solutions/measuring/metric_refinement/README.md), [Apply philosophy](../standards/apply_philosophy/README.md), [Evolve without breaking dependents](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents), [Measure exploration yield](provide_measuring_solutions/measuring/SPECS.md#measure-exploration-yield), [Measure metric discrimination](provide_measuring_solutions/measuring/SPECS.md#measure-case-discrimination), [Reproduce results from kept records](provide_measuring_solutions/measuring/SPECS.md#measure-provenance-completeness), [Measure application effort](provide_measuring_solutions/measuring/SPECS.md#measure-adoption-effort), [Measure intent fidelity](provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity), [Measure evolvability](provide_measuring_solutions/measuring/SPECS.md#measure-evolvability), [Measure intent owner value efficiency](provide_measuring_solutions/measuring/SPECS.md#measure-intent-owner-value-efficiency), [Measure contribution reach](provide_measuring_solutions/measuring/SPECS.md#measure-contribution-reach), [Measure structure return for cost](provide_measuring_solutions/measuring/SPECS.md#measure-structure-cost-against-catches), [Measure steps followed](provide_measuring_solutions/measuring/SPECS.md#measure-steps-followed), [Measure solution applicability](provide_measuring_solutions/measuring/SPECS.md#measure-solution-applicability), [Measure a count against a target](provide_measuring_solutions/measuring/SPECS.md#measure-count-against-target), [Measure the share of tries that turned out right](provide_measuring_solutions/measuring/SPECS.md#measure-success-share), [Measure days done in a row](provide_measuring_solutions/measuring/SPECS.md#measure-daily-streak), [Measure an outcome reached by a date](provide_measuring_solutions/measuring/SPECS.md#measure-outcome-by-date), [Rate a field against its definition](provide_measuring_solutions/measuring/SPECS.md#measure-field-rating), [Measure perspective coverage](provide_measuring_solutions/measuring/SPECS.md#measure-perspective-coverage), [Measure structure completeness](provide_measuring_solutions/measuring/SPECS.md#measure-structure-completeness), [Measure by an agent trial](provide_measuring_solutions/measuring/SPECS.md#measure-by-agent-trial), [Measure from a perspective](provide_measuring_solutions/measuring/SPECS.md#measure-by-perspective), [Compare with alternatives](provide_measuring_solutions/measuring/SPECS.md#compare-with-alternatives), [Ask skeptics to try it](provide_measuring_solutions/measuring/SPECS.md#ask-skeptics-to-try-it), [Measure change quality](provide_measuring_solutions/measuring/change_quality/README.md), [Measure screen quality](provide_measuring_solutions/measuring/screen_quality/README.md), [Measure structure fit](provide_measuring_solutions/measuring/structure_fit/README.md)
+- **Uses:** [Refine metrics toward owner value](provide_measuring_solutions/measuring/metric_refinement/README.md), [Apply philosophy](../standards/apply_philosophy/README.md), [Evolve without breaking dependents](../structure/provide_evolvable_approaches/evolvability/SPECS.md#evolve-without-breaking-dependents), [Measure exploration yield](provide_measuring_solutions/measuring/SPECS.md#measure-exploration-yield), [Measure metric discrimination](provide_measuring_solutions/measuring/SPECS.md#measure-case-discrimination), [Reproduce results from kept records](provide_measuring_solutions/measuring/SPECS.md#measure-provenance-completeness), [Measure application effort](provide_measuring_solutions/measuring/SPECS.md#measure-adoption-effort), [Measure intent fidelity](provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity), [Measure evolvability](provide_measuring_solutions/measuring/SPECS.md#measure-evolvability), [Measure intent owner value efficiency](provide_measuring_solutions/measuring/SPECS.md#measure-intent-owner-value-efficiency), [Measure contribution reach](provide_measuring_solutions/measuring/SPECS.md#measure-contribution-reach), [Measure structure return for cost](provide_measuring_solutions/measuring/SPECS.md#measure-structure-cost-against-catches), [Measure steps followed](provide_measuring_solutions/measuring/SPECS.md#measure-steps-followed), [Measure solution applicability](provide_measuring_solutions/measuring/SPECS.md#measure-solution-applicability), [Measure a count against a target](provide_measuring_solutions/measuring/SPECS.md#measure-count-against-target), [Measure the share of tries that turned out right](provide_measuring_solutions/measuring/SPECS.md#measure-success-share), [Measure days done in a row](provide_measuring_solutions/measuring/SPECS.md#measure-daily-streak), [Measure an outcome reached by a date](provide_measuring_solutions/measuring/SPECS.md#measure-outcome-by-date), [Rate a field against its definition](provide_measuring_solutions/measuring/SPECS.md#measure-field-rating), [Measure perspective coverage](provide_measuring_solutions/measuring/SPECS.md#measure-perspective-coverage), [Measure structure completeness](provide_measuring_solutions/measuring/SPECS.md#measure-structure-completeness), [Measure by an agent trial](provide_measuring_solutions/measuring/SPECS.md#measure-by-agent-trial), [Measure from a perspective](provide_measuring_solutions/measuring/SPECS.md#measure-by-perspective), [Compare with alternatives](provide_measuring_solutions/measuring/SPECS.md#compare-with-alternatives), [Ask skeptics to try it](provide_measuring_solutions/measuring/SPECS.md#ask-skeptics-to-try-it), [Measure scientific utility](provide_measuring_solutions/measuring/SPECS.md#measure-scientific-utility), [Measure fit with theory](provide_measuring_solutions/measuring/SPECS.md#measure-fit-with-theory), [Measure idea quality](provide_measuring_solutions/measuring/SPECS.md#measure-idea-quality), [Measure artifact quality](provide_measuring_solutions/measuring/SPECS.md#measure-artifact-quality), [Measure primary use](provide_measuring_solutions/measuring/SPECS.md#measure-primary-use), [Measure diverse perspectives](provide_measuring_solutions/measuring/SPECS.md#measure-diverse-perspectives), [Measure comprehensive perspectives](provide_measuring_solutions/measuring/SPECS.md#measure-comprehensive-perspectives), [Measure scaled robustness](provide_measuring_solutions/measuring/SPECS.md#measure-scaled-robustness), [Measure reality](provide_measuring_solutions/measuring/SPECS.md#measure-reality), [Measure change quality](provide_measuring_solutions/measuring/change_quality/README.md), [Measure leverage](provide_measuring_solutions/measuring/leverage/README.md), [Measure screen quality](provide_measuring_solutions/measuring/screen_quality/README.md), [Measure structure fit](provide_measuring_solutions/measuring/structure_fit/README.md)
 - **Used by:** [Optimize intent](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[Measuring Solutions](provide_measuring_solutions/measuring/README.md):** Every measuring solution is held in this one hierarchy, with Measurement quality as the sub-intent that refines them. A metric of any intent names one of its solutions and gives parameters, and the solution's own specification says what each parameter means.
@@ -388,6 +470,96 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
   - **Measured by:**
     - **[Measure implementations on real cases](measurement_harness/README.md):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
       - **Parameters:** Cases: occasions when a metric could be run or a result relied on, each with the decision that is right for it. Pass rule: an occasion passes when a measurement worth its cost is run, one not worth its cost is declined, and a result that no longer describes its implementation is reported before anything rests on it. Ensures: Ensures measurement is run where what it teaches is worth its cost, and that no decision rests on a result that no longer describes what was decided between. Limits: Whether a measurement was worth its cost is known only afterwards, and only for those that were run; the worth of a declined measurement is an estimate. A case made for the metric has a right outcome by construction. Each occasion weighs the same, though one costly mistake can outweigh many small ones.
+
+### [Run a tier before the one below has passed](when_metrics_are_run/README.md) ([`skip-a-tier`](when_metrics_are_run/SPECS.md#skip-a-tier))
+
+**Purpose:** Let the person or AI who is about to override see whether something else should be done instead.
+
+**Approach (inherited from when-metrics-are-run):** Order known improvements before measurement. Run a metric only while what may be learned outweighs its cost. Check after each round of cases and stop once the two best are clearly different.
+
+**Application question:** What will this tier show that passing the tier below would not, and why can it not wait until that one has passed?
+
+**Out of scope (inherited from when-metrics-are-run):** What a metric measures, and how.
+
+**Inherited:** approach, effects, inputs, knowledge, limitations, measures of success, metrics, milestones, out of scope, outputs, tags, usage notes, the current best implementation (on-a-decision) from when-metrics-are-run
+
+- **Used by:** [Optimize intent](../README.md)
+- **Entry call:** `esoi run --stale --plan`
+- **Selected implementation (inherited from when-metrics-are-run):** **[When a Decision Depends on It](when_metrics_are_run/SPECS.md#when-metrics-are-runon-a-decision):** A metric is run when a choice depends on its result: a new alternative, a change of selection, a suspected decline, or a release. Between such moments a change to an implementation only informs: the results that no longer describe it are listed, and none is renewed for its own sake. A run that may spend money begins with a small sample inside a limit set beforehand, with the approval the project's policy names, and a run whose outcome is already known is declined with the reason.
+- **Latest result:** not measured yet
+- **Metric (inherited from when-metrics-are-run):** **[Measure implementations on real cases](when_metrics_are_run/SPECS.md#metric-for-run-metrics-when-they-can-change-a-decision):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+
+### [Run an arm that cannot do better than one already kept](when_metrics_are_run/README.md) ([`run-past-the-ceiling`](when_metrics_are_run/SPECS.md#run-past-the-ceiling))
+
+**Purpose:** Let the person or AI who is about to override see whether something else should be done instead.
+
+**Approach (inherited from when-metrics-are-run):** Order known improvements before measurement. Run a metric only while what may be learned outweighs its cost. Check after each round of cases and stop once the two best are clearly different.
+
+**Application question:** A result already kept cannot be beaten here. What decision could this run still change?
+
+**Out of scope (inherited from when-metrics-are-run):** What a metric measures, and how.
+
+**Inherited:** approach, effects, inputs, knowledge, limitations, measures of success, metrics, milestones, out of scope, outputs, tags, usage notes, the current best implementation (on-a-decision) from when-metrics-are-run
+
+- **Used by:** [Optimize intent](../README.md)
+- **Entry call:** `esoi run --stale --plan`
+- **Selected implementation (inherited from when-metrics-are-run):** **[When a Decision Depends on It](when_metrics_are_run/SPECS.md#when-metrics-are-runon-a-decision):** A metric is run when a choice depends on its result: a new alternative, a change of selection, a suspected decline, or a release. Between such moments a change to an implementation only informs: the results that no longer describe it are listed, and none is renewed for its own sake. A run that may spend money begins with a small sample inside a limit set beforehand, with the approval the project's policy names, and a run whose outcome is already known is declined with the reason.
+- **Latest result:** not measured yet
+- **Metric (inherited from when-metrics-are-run):** **[Measure implementations on real cases](when_metrics_are_run/SPECS.md#metric-for-run-metrics-when-they-can-change-a-decision):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+
+### [Run although a public result exists](when_metrics_are_run/README.md) ([`run-despite-a-public-result`](when_metrics_are_run/SPECS.md#run-despite-a-public-result))
+
+**Purpose:** Let the person or AI who is about to override see whether something else should be done instead.
+
+**Approach (inherited from when-metrics-are-run):** Order known improvements before measurement. Run a metric only while what may be learned outweighs its cost. Check after each round of cases and stop once the two best are clearly different.
+
+**Application question:** Others have already measured this. What differs here that makes their result not answer it?
+
+**Out of scope (inherited from when-metrics-are-run):** What a metric measures, and how.
+
+**Inherited:** approach, effects, inputs, knowledge, limitations, measures of success, metrics, milestones, out of scope, outputs, tags, usage notes, the current best implementation (on-a-decision) from when-metrics-are-run
+
+- **Used by:** [Optimize intent](../README.md)
+- **Entry call:** `esoi run --stale --plan`
+- **Selected implementation (inherited from when-metrics-are-run):** **[When a Decision Depends on It](when_metrics_are_run/SPECS.md#when-metrics-are-runon-a-decision):** A metric is run when a choice depends on its result: a new alternative, a change of selection, a suspected decline, or a release. Between such moments a change to an implementation only informs: the results that no longer describe it are listed, and none is renewed for its own sake. A run that may spend money begins with a small sample inside a limit set beforehand, with the approval the project's policy names, and a run whose outcome is already known is declined with the reason.
+- **Latest result:** not measured yet
+- **Metric (inherited from when-metrics-are-run):** **[Measure implementations on real cases](when_metrics_are_run/SPECS.md#metric-for-run-metrics-when-they-can-change-a-decision):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+
+### [Run the whole set while failed cases are unsolved](when_metrics_are_run/README.md) ([`run-past-unsolved-failures`](when_metrics_are_run/SPECS.md#run-past-unsolved-failures))
+
+**Purpose:** Let the person or AI who is about to override see whether something else should be done instead.
+
+**Approach (inherited from when-metrics-are-run):** Order known improvements before measurement. Run a metric only while what may be learned outweighs its cost. Check after each round of cases and stop once the two best are clearly different.
+
+**Application question:** Has each failed case been run alone since its last fix? What would the whole set tell you that those runs would not?
+
+**Out of scope (inherited from when-metrics-are-run):** What a metric measures, and how.
+
+**Inherited:** approach, effects, inputs, knowledge, limitations, measures of success, metrics, milestones, out of scope, outputs, tags, usage notes, the current best implementation (on-a-decision) from when-metrics-are-run
+
+- **Used by:** [Optimize intent](../README.md)
+- **Entry call:** `esoi run --stale --plan`
+- **Selected implementation (inherited from when-metrics-are-run):** **[When a Decision Depends on It](when_metrics_are_run/SPECS.md#when-metrics-are-runon-a-decision):** A metric is run when a choice depends on its result: a new alternative, a change of selection, a suspected decline, or a release. Between such moments a change to an implementation only informs: the results that no longer describe it are listed, and none is renewed for its own sake. A run that may spend money begins with a small sample inside a limit set beforehand, with the approval the project's policy names, and a run whose outcome is already known is declined with the reason.
+- **Latest result:** not measured yet
+- **Metric (inherited from when-metrics-are-run):** **[Measure implementations on real cases](when_metrics_are_run/SPECS.md#metric-for-run-metrics-when-they-can-change-a-decision):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+
+### [Pay to repeat cases already settled](when_metrics_are_run/README.md) ([`repeat-settled-cases`](when_metrics_are_run/SPECS.md#repeat-settled-cases))
+
+**Purpose:** Let the person or AI who is about to override see whether something else should be done instead.
+
+**Approach (inherited from when-metrics-are-run):** Order known improvements before measurement. Run a metric only while what may be learned outweighs its cost. Check after each round of cases and stop once the two best are clearly different.
+
+**Application question:** These cases are settled on this version. What makes you doubt the results kept, and would a few of them show it?
+
+**Out of scope (inherited from when-metrics-are-run):** What a metric measures, and how.
+
+**Inherited:** approach, effects, inputs, knowledge, limitations, measures of success, metrics, milestones, out of scope, outputs, tags, usage notes, the current best implementation (on-a-decision) from when-metrics-are-run
+
+- **Used by:** [Optimize intent](../README.md)
+- **Entry call:** `esoi run --stale --plan`
+- **Selected implementation (inherited from when-metrics-are-run):** **[When a Decision Depends on It](when_metrics_are_run/SPECS.md#when-metrics-are-runon-a-decision):** A metric is run when a choice depends on its result: a new alternative, a change of selection, a suspected decline, or a release. Between such moments a change to an implementation only informs: the results that no longer describe it are listed, and none is renewed for its own sake. A run that may spend money begins with a small sample inside a limit set beforehand, with the approval the project's policy names, and a run whose outcome is already known is declined with the reason.
+- **Latest result:** not measured yet
+- **Metric (inherited from when-metrics-are-run):** **[Measure implementations on real cases](when_metrics_are_run/SPECS.md#metric-for-run-metrics-when-they-can-change-a-decision):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 
 ### [Confirm against the parent metric](leaderboard/parent_confirmation/README.md) ([`parent-confirmation`](leaderboard/parent_confirmation/SPECS.md#parent-confirmation))
 
@@ -628,7 +800,7 @@ grade, concerns, settling_measurement, admitted_results, source_weight = public_
 - **Used by:** [Rate a measure's specification](provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating/README.md), [Optimize intent](../README.md)
 - **Entry call:** `esoi.run("weighing-metric-parts", ...)`
 - **Selected implementation:** **[Priorities to Weights](measurement_harness/weighing/SPECS.md#weighing-metric-partspriorities-to-weights):** Turns the priorities of the solution into weights in proportion to their strength, the positive weights summing to 1 and a cost taking a negative weight, and writes each weight's reason, which is its priority's own, once in the weights record. It takes the level meanings and the pass bar from what the evidence standard supports (the finest difference between results and the certainty a result needs to pass) and normalizes each output by the bounds that output names. Nothing is asked of the owner.
-- **Latest result:** Stated Pairwise Priorities (`stated-priorities`), 100% (9 of 9 cases), 2026-12-23
+- **Latest result:** Stated Pairwise Priorities (`stated-priorities`), 100% (9 of 9 cases), 2026-12-26
 - **Metric:** **[Measure implementations on real cases](measurement_harness/weighing/SPECS.md#metric-for-weigh-metric-parts):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness.Passed share, 1)]
   - **Measured by:**
@@ -697,11 +869,19 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - **[Explore alternatives](alternative_exploration/README.md)** (solution with implementations): Widen the alternatives compared for a solution beyond what its contributors already know.
 - **[Work toward the next milestone](keep_metric_record/README.md)** (solution with implementations): Direct each piece of work to its solution's next priority, and show what it changed.
 - **[Understand next focus](keep_metric_record/README.md)** (solution with implementations): Direct present attention where it's most useful.
+- **[Know which scope applies now](keep_metric_record/README.md)** (solution with implementations): Keep what is next fitting the time of day and week it is asked in.
 - **[Compare implementations by metric](leaderboard/README.md)** (solution with implementations and parts below it): Determine the best implementation of each solution by its metric.
 - **[Measure implementations on real cases](measurement_harness/README.md)** (solution with implementations and parts below it): Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 - **[Plan toward a milestone in periods](plan_in_periods/README.md)** (solution with implementations): Show what to reach in each period, from now until a milestone is due.
+- **[Choose the highest leverage step](plan_in_periods/README.md)** (solution with implementations): Keep what would change the most from being crowded out of a period by what merely presses.
+- **[Keep next dates true](plan_in_periods/README.md)** (solution with implementations): Keep the order of what comes next right without asking a person to maintain it.
 - **[Promote the best implementation](promote_the_winner/README.md)** (solution with implementations): Make the best implementation of each solution its selection, for all who depend on it.
 - **[Run metrics when they can change a decision](when_metrics_are_run/README.md)** (solution with implementations and parts below it): Spare the people who run metrics from paying for measurements that cannot change a decision, and from skipping the ones a decision needs.
+- **[Run a tier before the one below has passed](when_metrics_are_run/README.md)** (solution with implementations and parts below it): Let the person or AI who is about to override see whether something else should be done instead.
+- **[Run an arm that cannot do better than one already kept](when_metrics_are_run/README.md)** (solution with implementations and parts below it): Let the person or AI who is about to override see whether something else should be done instead.
+- **[Run although a public result exists](when_metrics_are_run/README.md)** (solution with implementations and parts below it): Let the person or AI who is about to override see whether something else should be done instead.
+- **[Run the whole set while failed cases are unsolved](when_metrics_are_run/README.md)** (solution with implementations and parts below it): Let the person or AI who is about to override see whether something else should be done instead.
+- **[Pay to repeat cases already settled](when_metrics_are_run/README.md)** (solution with implementations and parts below it): Let the person or AI who is about to override see whether something else should be done instead.
 
 ## Specification files
 

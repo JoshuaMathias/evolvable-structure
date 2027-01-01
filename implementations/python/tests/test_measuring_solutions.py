@@ -130,12 +130,12 @@ def test_the_migration_reuses_a_solution_with_the_same_purpose(tmp_path):
     assert read(root / "esoi" / "metrics.csv")[0]["measuring_solution_ids"] == "already"
 
 
-def test_a_metric_states_its_switching_tier_as_the_default_and_the_configuration_overrides_it():
-    config = SimpleNamespace(switching={})
+def test_a_metric_states_its_switching_tier_as_the_default_and_the_configuration_overrides_it(tmp_path):
+    config = SimpleNamespace(switching={}, root=tmp_path, structure=tmp_path)
     assert switching_policy.sufficient_tier_for(config, "s", {"switching_tier": "Tier 3"}) == "3"
     assert switching_policy.sufficient_tier_for(config, "s", {"switching_tier": "final"}) == "final"
     assert switching_policy.sufficient_tier_for(config, "s", {}) == ""
-    stated = SimpleNamespace(switching={"s": {"sufficient_tier": "2"}})
+    stated = SimpleNamespace(switching={"s": {"sufficient_tier": "2"}}, root=tmp_path, structure=tmp_path)
     assert switching_policy.sufficient_tier_for(stated, "s", {"switching_tier": "Tier 3"}) == "2"
 
 
@@ -161,6 +161,18 @@ def test_the_same_claim_from_distinct_perspectives_is_two_knowledge_items(tmp_pa
     assert made and not repeated and distinct and len({first, again, other}) == 2
     rows = read(tmp_path / "esoi" / "knowledge.csv")
     assert [r["perspective"] for r in rows] == ["Joshua", "the dissertation's field"] and rows[1]["context"] == "ESOI, 2026"
+
+
+def test_feedback_is_a_kind_of_knowledge_that_names_who_gave_it(tmp_path):
+    from types import SimpleNamespace
+    from esoi.structure.intent_registry.config import load
+    from esoi.understanding.solution_consideration import knowledge
+    config = load(make_repo(tmp_path))
+    given = {"kind": "feedback", "solution_ids": ["sol"]}
+    knowledge.add(config, {**given, "claim": "The page is too long.", "source": "person:Ana, 2026-12-30"})
+    nameless, _ = knowledge.add(config, {**given, "claim": "The button is hard to find.", "source": "a survey"})
+    registry = SimpleNamespace(every_solution=lambda: [{"solution_id": "sol"}])
+    assert [key for key, problem in knowledge.problems(config, registry, {}) if "who gave it" in problem] == [nameless]
 
 
 OLD = {"approach": "See the metric's record and cascading conditionals.", "description": "Carries out metric-speed for sol.",

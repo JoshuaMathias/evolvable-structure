@@ -1,0 +1,3559 @@
+[
+ {
+  "id": "KIND-01",
+  "type": "KIND",
+  "domain": "physics",
+  "input": {
+   "question": "What brought the Tacoma Narrows bridge down that November day in 1940?"
+  },
+  "expected": {
+   "kind": "events"
+  }
+ },
+ {
+  "id": "KIND-02",
+  "type": "KIND",
+  "domain": "history",
+  "input": {
+   "question": "Why did that 1666 fire in London get so badly out of hand, when so many earlier ones had been put out?"
+  },
+  "expected": {
+   "kind": "events"
+  }
+ },
+ {
+  "id": "KIND-03",
+  "type": "KIND",
+  "domain": "economics",
+  "input": {
+   "question": "If the central bank puts interest rates up, what does that do to house prices?"
+  },
+  "expected": {
+   "kind": "interaction"
+  }
+ },
+ {
+  "id": "KIND-04",
+  "type": "KIND",
+  "domain": "meditation",
+  "input": {
+   "question": "By day six of a silent retreat, how do things feel from the inside for the person sitting there?"
+  },
+  "expected": {
+   "kind": "experience"
+  }
+ },
+ {
+  "id": "KIND-05",
+  "type": "KIND",
+  "domain": "parenting",
+  "input": {
+   "question": "Does cutting a toddler's nap short make evening tantrums more likely?"
+  },
+  "expected": {
+   "kind": "interaction"
+  }
+ },
+ {
+  "id": "KIND-06",
+  "type": "KIND",
+  "domain": "music",
+  "input": {
+   "question": "How does a jazz quartet with no conductor manage to speed up, slow down and land the ending together?"
+  },
+  "expected": {
+   "kind": "systems"
+  }
+ },
+ {
+  "id": "KIND-07",
+  "type": "KIND",
+  "domain": "farming",
+  "input": {
+   "question": "What does spreading gypsum do to how well water drains through my heavy sodic soil?"
+  },
+  "expected": {
+   "kind": "interaction"
+  }
+ },
+ {
+  "id": "KIND-08",
+  "type": "KIND",
+  "domain": "sports",
+  "input": {
+   "question": "What's it like to stand in goal facing the last penalty of a shootout?"
+  },
+  "expected": {
+   "kind": "experience"
+  }
+ },
+ {
+  "id": "KIND-09",
+  "type": "KIND",
+  "domain": "physics",
+  "input": {
+   "question": "If a neutron isn't a solid little ball, what's inside it?"
+  },
+  "expected": {
+   "kind": "structure"
+  }
+ },
+ {
+  "id": "KIND-10",
+  "type": "KIND",
+  "domain": "cooking",
+  "input": {
+   "question": "How do the yeasts and bacteria in my sourdough starter keep one another in balance for years with nobody managing them?"
+  },
+  "expected": {
+   "kind": "systems"
+  }
+ },
+ {
+  "id": "KIND-11",
+  "type": "KIND",
+  "domain": "culture",
+  "input": {
+   "question": "Why do the chain letters that have kept circulating longest nearly all carry both a threat and a promise?"
+  },
+  "expected": {
+   "kind": "evolution"
+  }
+ },
+ {
+  "id": "KIND-12",
+  "type": "KIND",
+  "domain": "cooking",
+  "input": {
+   "question": "How is one wheel of Parmesan different at 12, 24 and 36 months in the cellar?"
+  },
+  "expected": {
+   "kind": "change"
+  }
+ },
+ {
+  "id": "KIND-13",
+  "type": "KIND",
+  "domain": "etiquette",
+  "input": {
+   "question": "When my host in Kyoto insists I take the seat farthest from the door, what are they telling me?"
+  },
+  "expected": {
+   "kind": "meaning"
+  }
+ },
+ {
+  "id": "KIND-14",
+  "type": "KIND",
+  "domain": "religion",
+  "input": {
+   "question": "For mourners in imperial China, what did wearing plain white say?"
+  },
+  "expected": {
+   "kind": "meaning"
+  }
+ },
+ {
+  "id": "KIND-15",
+  "type": "KIND",
+  "domain": "ecology",
+  "input": {
+   "question": "How do thousands of termites with no architect between them keep their mound at a steady temperature?"
+  },
+  "expected": {
+   "kind": "systems"
+  }
+ },
+ {
+  "id": "KIND-16",
+  "type": "KIND",
+  "domain": "crafts",
+  "input": {
+   "question": "What actually goes into a traditional lime mortar?"
+  },
+  "expected": {
+   "kind": "structure"
+  }
+ },
+ {
+  "id": "KIND-17",
+  "type": "KIND",
+  "domain": "ecology",
+  "input": {
+   "question": "Over many generations, why have the guppies in the stretch of river full of predators become drabber than those upstream?"
+  },
+  "expected": {
+   "kind": "evolution"
+  }
+ },
+ {
+  "id": "KIND-18",
+  "type": "KIND",
+  "domain": "law",
+  "input": {
+   "question": "What is a judge signalling to the two sides by saying \"I'll take that under advisement\"?"
+  },
+  "expected": {
+   "kind": "meaning"
+  }
+ },
+ {
+  "id": "KIND-19",
+  "type": "KIND",
+  "domain": "language",
+  "input": {
+   "question": "Why should anyone in our village care whether our grandparents' dialect gets written down before it's gone?"
+  },
+  "expected": {
+   "kind": "value"
+  }
+ },
+ {
+  "id": "KIND-20",
+  "type": "KIND",
+  "domain": "family",
+  "input": {
+   "question": "My late aunt left a trunk of hand-stitched quilts. Is there any good reason to keep them, and who would care?"
+  },
+  "expected": {
+   "kind": "value"
+  }
+ },
+ {
+  "id": "KIND-21",
+  "type": "KIND",
+  "domain": "biology",
+  "input": {
+   "question": "What stages does a caterpillar's body pass through on its way to being a butterfly?"
+  },
+  "expected": {
+   "kind": "change"
+  }
+ },
+ {
+  "id": "KIND-22",
+  "type": "KIND",
+  "domain": "politics",
+  "input": {
+   "question": "Which bodies and offices make up the Swiss federal government?"
+  },
+  "expected": {
+   "kind": "structure"
+  }
+ },
+ {
+  "id": "KIND-23",
+  "type": "KIND",
+  "domain": "farming",
+  "input": {
+   "question": "Why is a bigger share of the ryegrass in our paddocks shrugging off glyphosate every season?"
+  },
+  "expected": {
+   "kind": "evolution"
+  }
+ },
+ {
+  "id": "KIND-24",
+  "type": "KIND",
+  "domain": "sports",
+  "input": {
+   "question": "If I sawed a golf ball in half, what would I find in there?"
+  },
+  "expected": {
+   "kind": "structure"
+  }
+ },
+ {
+  "id": "KIND-25",
+  "type": "KIND",
+  "domain": "law",
+  "input": {
+   "question": "Why should it matter to an ordinary citizen that court hearings are open to the public?"
+  },
+  "expected": {
+   "kind": "value"
+  }
+ },
+ {
+  "id": "KIND-26",
+  "type": "KIND",
+  "domain": "health",
+  "input": {
+   "question": "For someone born deaf, what is that first hour with a cochlear implant switched on like?"
+  },
+  "expected": {
+   "kind": "experience"
+  }
+ },
+ {
+  "id": "KIND-27",
+  "type": "KIND",
+  "domain": "software",
+  "input": {
+   "question": "Why did last Friday night's release take our checkout page offline?"
+  },
+  "expected": {
+   "kind": "events"
+  }
+ },
+ {
+  "id": "KIND-28",
+  "type": "KIND",
+  "domain": "meditation",
+  "input": {
+   "question": "How does a person's sitting practice usually develop between the first month and the tenth year?"
+  },
+  "expected": {
+   "kind": "change"
+  }
+ },
+ {
+  "id": "SORT-01",
+  "type": "SORT",
+  "domain": "mechanics",
+  "input": {
+   "statement": "Best practice: rotate your tyres every ten thousand kilometres."
+  },
+  "expected": {
+   "sort": "command"
+  }
+ },
+ {
+  "id": "SORT-02",
+  "type": "SORT",
+  "domain": "music",
+  "input": {
+   "statement": "At Tuesday's rehearsal the choir stood in a circle and stayed in tune to the last bar."
+  },
+  "expected": {
+   "sort": "observation"
+  }
+ },
+ {
+  "id": "SORT-03",
+  "type": "SORT",
+  "domain": "ethics",
+  "input": {
+   "statement": "A promise kept at real cost to yourself is one of the finest things a person can give."
+  },
+  "expected": {
+   "sort": "value"
+  }
+ },
+ {
+  "id": "SORT-04",
+  "type": "SORT",
+  "domain": "farming",
+  "input": {
+   "statement": "In our 2019 season, the mulched tomato row out-yielded the bare row beside it."
+  },
+  "expected": {
+   "sort": "observation"
+  }
+ },
+ {
+  "id": "SORT-05",
+  "type": "SORT",
+  "domain": "ecology",
+  "input": {
+   "statement": "On 3 March the creek behind the old mill rose forty centimetres overnight."
+  },
+  "expected": {
+   "sort": "observation"
+  }
+ },
+ {
+  "id": "SORT-06",
+  "type": "SORT",
+  "domain": "health",
+  "input": {
+   "statement": "The patient in bed four said her pain had eased an hour after the heat pack went on."
+  },
+  "expected": {
+   "sort": "observation"
+  }
+ },
+ {
+  "id": "SORT-07",
+  "type": "SORT",
+  "domain": "meditation",
+  "input": {
+   "statement": "Practitioners are gently reminded that the breath is to be watched and left uncontrolled."
+  },
+  "expected": {
+   "sort": "command"
+  }
+ },
+ {
+  "id": "SORT-08",
+  "type": "SORT",
+  "domain": "music",
+  "input": {
+   "statement": "Singing a phrase before playing it works wonders: students who do it play noticeably better in tune."
+  },
+  "expected": {
+   "sort": "law"
+  }
+ },
+ {
+  "id": "SORT-09",
+  "type": "SORT",
+  "domain": "parenting",
+  "input": {
+   "statement": "Wise parents, take note: phones go in the drawer before anyone sits down to dinner."
+  },
+  "expected": {
+   "sort": "command"
+  }
+ },
+ {
+  "id": "SORT-10",
+  "type": "SORT",
+  "domain": "ecology",
+  "input": {
+   "statement": "Good old hedgerows: fields bordered by them lose less topsoil to the wind."
+  },
+  "expected": {
+   "sort": "law"
+  }
+ },
+ {
+  "id": "SORT-11",
+  "type": "SORT",
+  "domain": "software",
+  "input": {
+   "statement": "You might want to back up the database before you run that migration."
+  },
+  "expected": {
+   "sort": "command"
+  }
+ },
+ {
+  "id": "SORT-12",
+  "type": "SORT",
+  "domain": "ecology",
+  "input": {
+   "statement": "An ancient forest is worth protecting for its own sake, whether or not anyone ever visits it."
+  },
+  "expected": {
+   "sort": "value"
+  }
+ },
+ {
+  "id": "SORT-13",
+  "type": "SORT",
+  "domain": "health",
+  "input": {
+   "statement": "Raising the price of cigarettes cuts the number of teenagers who take up smoking."
+  },
+  "expected": {
+   "sort": "law"
+  }
+ },
+ {
+  "id": "SORT-14",
+  "type": "SORT",
+  "domain": "crafts",
+  "input": {
+   "statement": "If I were you, I'd get the price of that commission in writing before cutting any wood."
+  },
+  "expected": {
+   "sort": "command"
+  }
+ },
+ {
+  "id": "SORT-15",
+  "type": "SORT",
+  "domain": "family",
+  "input": {
+   "statement": "Few things in a marriage are as precious as being able to laugh together."
+  },
+  "expected": {
+   "sort": "value"
+  }
+ },
+ {
+  "id": "SORT-16",
+  "type": "SORT",
+  "domain": "business",
+  "input": {
+   "statement": "Managers who own up to mistakes are marvels at getting problems into the open: their teams report far more of their own errors."
+  },
+  "expected": {
+   "sort": "law"
+  }
+ },
+ {
+  "id": "SORT-17",
+  "type": "SORT",
+  "domain": "cooking",
+  "input": {
+   "statement": "The longer bread dough ferments in a warm kitchen, the sourer the loaf comes out."
+  },
+  "expected": {
+   "sort": "law"
+  }
+ },
+ {
+  "id": "SORT-18",
+  "type": "SORT",
+  "domain": "software",
+  "input": {
+   "statement": "In a codebase, clarity is more to be prized than cleverness."
+  },
+  "expected": {
+   "sort": "value"
+  }
+ },
+ {
+  "id": "RANK-01",
+  "type": "RANK",
+  "domain": "meditation",
+  "input": {
+   "phenomenon": "Mind-wandering during breath practice",
+   "theory_a": [
+    "Meditators who slept poorly the night before lose track of the breath more often."
+   ],
+   "theory_b": [
+    "Sleep has nothing to do with how often a meditator loses track of the breath."
+   ],
+   "cases": [
+    {
+     "text": "One sitter reports a clear, steady session after barely sleeping.",
+     "reliability": 0.35
+    },
+    {
+     "text": "A study using random thought probes: far more lapses after short nights.",
+     "reliability": 0.85
+    },
+    {
+     "text": "A retreat leader's tally over many years: the drowsy morning after a late night brings the most lost counts.",
+     "reliability": 0.6
+    }
+   ]
+  },
+  "expected": {
+   "better": "a"
+  }
+ },
+ {
+  "id": "RANK-02",
+  "type": "RANK",
+  "domain": "cooking",
+  "input": {
+   "phenomenon": "How fast bread dough rises",
+   "theory_a": [
+    "Warmer dough, within ordinary kitchen temperatures, rises faster."
+   ],
+   "theory_b": [
+    "Dough with more salt in it rises faster."
+   ],
+   "cases": [
+    {
+     "text": "A bakery's timed trials: batches held at 27°C doubled well before identical batches held at 18°C.",
+     "reliability": 0.9
+    },
+    {
+     "text": "A home baker recalls that dough by the warm stove seemed to be ready sooner.",
+     "reliability": 0.5
+    },
+    {
+     "text": "A controlled test with everything else equal: the batch with double salt took much longer to double.",
+     "reliability": 0.9
+    }
+   ]
+  },
+  "expected": {
+   "better": "a"
+  }
+ },
+ {
+  "id": "RANK-03",
+  "type": "RANK",
+  "domain": "sports",
+  "input": {
+   "phenomenon": "Hamstring injuries in an amateur football club",
+   "theory_a": [
+    "Players' injuries have something to do with their preparation, one way or another."
+   ],
+   "theory_b": [
+    "Players who do regular eccentric hamstring exercises suffer fewer hamstring strains."
+   ],
+   "cases": [
+    {
+     "text": "Two seasons of physio records: the squads doing the exercises had about half as many strains.",
+     "reliability": 0.85
+    },
+    {
+     "text": "A team that dropped the exercises saw strains climb back the following season.",
+     "reliability": 0.7
+    },
+    {
+     "text": "A coach's impression that fit-looking players get hurt less.",
+     "reliability": 0.3
+    }
+   ]
+  },
+  "expected": {
+   "better": "b"
+  }
+ },
+ {
+  "id": "RANK-04",
+  "type": "RANK",
+  "domain": "health",
+  "input": {
+   "phenomenon": "Who gets afternoon headaches at a warehouse",
+   "theory_a": [
+    "Headaches are in some way bound up with how a person lives."
+   ],
+   "theory_b": [
+    "Workers who drink less water during the shift are more likely to get an afternoon headache."
+   ],
+   "cases": [
+    {
+     "text": "One picker says their headaches come on days they forget their bottle.",
+     "reliability": 0.5
+    },
+    {
+     "text": "When free water stations were installed, clinic visits for headache fell.",
+     "reliability": 0.75
+    },
+    {
+     "text": "A month of logged intake: headaches were about twice as common on low-water days.",
+     "reliability": 0.8
+    }
+   ]
+  },
+  "expected": {
+   "better": "b"
+  }
+ },
+ {
+  "id": "RANK-05",
+  "type": "RANK",
+  "domain": "physics",
+  "input": {
+   "phenomenon": "How long a pendulum takes to swing once and back",
+   "theory_a": [
+    "A heavier bob makes a pendulum take more time per swing."
+   ],
+   "theory_b": [
+    "A longer pendulum, swinging through a small angle, takes more time per swing."
+   ],
+   "cases": [
+    {
+     "text": "Lab timings: quadrupling the string length doubled the period.",
+     "reliability": 0.98
+    },
+    {
+     "text": "A pupil with a hand-held stopwatch thought the heavy bob seemed slightly slower once.",
+     "reliability": 0.2
+    },
+    {
+     "text": "Lab timings: swapping in a bob three times heavier, same length, left the period unchanged.",
+     "reliability": 0.98
+    }
+   ]
+  },
+  "expected": {
+   "better": "b"
+  }
+ },
+ {
+  "id": "RANK-06",
+  "type": "RANK",
+  "domain": "farming",
+  "input": {
+   "phenomenon": "How leggy tomato seedlings grow",
+   "theory_a": [
+    "Seedlings that get more light grow shorter, sturdier stems."
+   ],
+   "theory_b": [
+    "The amount of light a seedling gets makes no difference to how leggy it grows."
+   ],
+   "cases": [
+    {
+     "text": "A side-by-side trial: trays under lamps had stems half the length of trays in a dim corner.",
+     "reliability": 0.95
+    },
+    {
+     "text": "A nursery's records over five springs show the shadiest bench always produced the lankiest plants.",
+     "reliability": 0.85
+    },
+    {
+     "text": "A neighbour says their windowsill seedlings stretched badly during a cloudy fortnight.",
+     "reliability": 0.5
+    }
+   ]
+  },
+  "expected": {
+   "better": "a"
+  }
+ },
+ {
+  "id": "RANK-07",
+  "type": "RANK",
+  "domain": "music",
+  "input": {
+   "phenomenon": "Accuracy of a student's sight-reading",
+   "theory_a": [
+    "A student's sight-reading is shaped by musical factors of one sort or another."
+   ],
+   "theory_b": [
+    "Students who play unfamiliar pieces more often become more accurate sight-readers."
+   ],
+   "cases": [
+    {
+     "text": "A conservatory tracked sixty students: those reading new material daily improved most.",
+     "reliability": 0.85
+    },
+    {
+     "text": "Students who only polished set pieces barely improved over a year.",
+     "reliability": 0.75
+    },
+    {
+     "text": "A teacher's hunch that talent shows early.",
+     "reliability": 0.3
+    }
+   ]
+  },
+  "expected": {
+   "better": "b"
+  }
+ },
+ {
+  "id": "RANK-08",
+  "type": "RANK",
+  "domain": "teaching",
+  "input": {
+   "phenomenon": "Vocabulary retention in a language class",
+   "theory_a": [
+    "Reviewing words at spaced intervals improves how many are remembered a month later."
+   ],
+   "theory_b": [
+    "Reviewing words all in one sitting improves month-later recall more than spacing them out."
+   ],
+   "cases": [
+    {
+     "text": "An anonymous forum post claims cramming worked better for the poster's cousin.",
+     "reliability": 0.15
+    },
+    {
+     "text": "A randomised classroom study: the spaced group recalled far more words after thirty days.",
+     "reliability": 0.95
+    },
+    {
+     "text": "A replication at a second school found the same advantage for spacing.",
+     "reliability": 0.9
+    }
+   ]
+  },
+  "expected": {
+   "better": "a"
+  }
+ },
+ {
+  "id": "RANK-09",
+  "type": "RANK",
+  "domain": "business",
+  "input": {
+   "phenomenon": "Repeat custom at a café",
+   "theory_a": [
+    "Higher prices make customers more likely to come back."
+   ],
+   "theory_b": [
+    "Shorter waits at the counter make customers more likely to come back."
+   ],
+   "cases": [
+    {
+     "text": "After a price rise with nothing else changed, loyalty-card visits dropped noticeably.",
+     "reliability": 0.85
+    },
+    {
+     "text": "The owner once heard a customer say that expensive coffee feels worth returning for.",
+     "reliability": 0.25
+    },
+    {
+     "text": "Till and loyalty-card data: customers served within three minutes returned much more often than those kept ten.",
+     "reliability": 0.85
+    }
+   ]
+  },
+  "expected": {
+   "better": "b"
+  }
+ },
+ {
+  "id": "RANK-10",
+  "type": "RANK",
+  "domain": "software",
+  "input": {
+   "phenomenon": "Bugs reaching production",
+   "theory_a": [
+    "Changes reviewed by a second developer let fewer bugs into production."
+   ],
+   "theory_b": [
+    "The more lines a single change contains, the fewer bugs it lets into production."
+   ],
+   "cases": [
+    {
+     "text": "The same audit found the largest changes caused far more incidents than small ones.",
+     "reliability": 0.9
+    },
+    {
+     "text": "An audit of 4,000 merges found reviewed changes caused markedly fewer incidents than unreviewed ones.",
+     "reliability": 0.9
+    },
+    {
+     "text": "A developer remembers one huge change that shipped without any trouble.",
+     "reliability": 0.3
+    }
+   ]
+  },
+  "expected": {
+   "better": "a"
+  }
+ },
+ {
+  "id": "RANK-11",
+  "type": "RANK",
+  "domain": "parenting",
+  "input": {
+   "phenomenon": "How readily young children try new vegetables",
+   "theory_a": [
+    "Insisting that a child finish a vegetable makes them more willing to eat it later."
+   ],
+   "theory_b": [
+    "Offering a vegetable repeatedly without pressure makes a child more willing to eat it."
+   ],
+   "cases": [
+    {
+     "text": "A follow-up study found children who had been made to finish a food avoided it later.",
+     "reliability": 0.8
+    },
+    {
+     "text": "A grandparent insists that making them clear the plate always worked.",
+     "reliability": 0.25
+    },
+    {
+     "text": "A nursery trial: after ten relaxed tastings, most children ate more of the disliked vegetable.",
+     "reliability": 0.85
+    }
+   ]
+  },
+  "expected": {
+   "better": "b"
+  }
+ },
+ {
+  "id": "RANK-12",
+  "type": "RANK",
+  "domain": "religion",
+  "input": {
+   "phenomenon": "Whether members stay in a congregation",
+   "theory_a": [
+    "Whether a newcomer has friends there has no effect on whether they stay."
+   ],
+   "theory_b": [
+    "Newcomers who make friends within the congregation are more likely to still attend a year later."
+   ],
+   "cases": [
+    {
+     "text": "Membership records and surveys: newcomers with several friends were far more likely to remain after a year.",
+     "reliability": 0.85
+    },
+    {
+     "text": "One elder knows a devout loner who has attended for decades.",
+     "reliability": 0.6
+    },
+    {
+     "text": "Exit interviews: many who left said they never got to know anyone.",
+     "reliability": 0.7
+    }
+   ]
+  },
+  "expected": {
+   "better": "b"
+  }
+ },
+ {
+  "id": "RANK-13",
+  "type": "RANK",
+  "domain": "ecology",
+  "input": {
+   "phenomenon": "Algae blooms in farm ponds",
+   "theory_a": [
+    "Ponds are complex places where various influences may matter to algae in various ways."
+   ],
+   "theory_b": [
+    "More phosphorus running into a pond produces heavier algae blooms."
+   ],
+   "cases": [
+    {
+     "text": "Water tests across forty ponds: bloom density rose steadily with phosphorus level.",
+     "reliability": 0.9
+    },
+    {
+     "text": "A pond fenced off from fertiliser runoff cleared over two summers.",
+     "reliability": 0.75
+    },
+    {
+     "text": "A farmer thinks the green came after a hot spell.",
+     "reliability": 0.4
+    }
+   ]
+  },
+  "expected": {
+   "better": "b"
+  }
+ },
+ {
+  "id": "RANK-14",
+  "type": "RANK",
+  "domain": "crafts",
+  "input": {
+   "phenomenon": "Cracking in hand-thrown pottery",
+   "theory_a": [
+    "Pots dried more slowly crack less often."
+   ],
+   "theory_b": [
+    "Pots with thicker walls crack less often."
+   ],
+   "cases": [
+    {
+     "text": "A studio's kiln log over two years: covered, slow-dried pots cracked far less than those left in a draught.",
+     "reliability": 0.85
+    },
+    {
+     "text": "A beginner says their one chunky mug survived.",
+     "reliability": 0.3
+    },
+    {
+     "text": "A controlled batch from one clay body: the thick-walled pieces cracked more than the thin ones.",
+     "reliability": 0.9
+    }
+   ]
+  },
+  "expected": {
+   "better": "a"
+  }
+ },
+ {
+  "id": "RANK-15",
+  "type": "RANK",
+  "domain": "law",
+  "input": {
+   "phenomenon": "Whether people turn up to their court dates",
+   "theory_a": [
+    "Sending defendants a text reminder raises the share who appear."
+   ],
+   "theory_b": [
+    "Reminders have no bearing on whether defendants appear."
+   ],
+   "cases": [
+    {
+     "text": "A county trial assigning reminders at random found missed appearances fell by about a quarter.",
+     "reliability": 0.95
+    },
+    {
+     "text": "A second county saw appearance rates rise after introducing texts.",
+     "reliability": 0.75
+    },
+    {
+     "text": "One clerk doubts that anybody reads them.",
+     "reliability": 0.2
+    }
+   ]
+  },
+  "expected": {
+   "better": "a"
+  }
+ },
+ {
+  "id": "RANK-16",
+  "type": "RANK",
+  "domain": "history",
+  "input": {
+   "phenomenon": "Where medieval market towns grew fastest",
+   "theory_a": [
+    "Towns with access to a navigable river grew faster than those without."
+   ],
+   "theory_b": [
+    "Towns founded under a saint's name grew faster than others."
+   ],
+   "cases": [
+    {
+     "text": "Tax rolls across several counties show riverside towns expanding much faster.",
+     "reliability": 0.85
+    },
+    {
+     "text": "The same rolls show no faster growth, and often slower, in saint-named towns.",
+     "reliability": 0.85
+    },
+    {
+     "text": "A legend says one saint's town prospered overnight through its patron's favour.",
+     "reliability": 0.1
+    }
+   ]
+  },
+  "expected": {
+   "better": "a"
+  }
+ },
+ {
+  "id": "FIT-01",
+  "type": "FIT",
+  "domain": "business",
+  "input": {
+   "goal": "Get invoices paid on time",
+   "laws": [
+    {
+     "id": "L1",
+     "text": "Clients who have agreed the price in writing beforehand are more often on time."
+    },
+    {
+     "id": "L2",
+     "text": "Invoices that reach the client sooner after the job are more often paid on time."
+    },
+    {
+     "id": "L3",
+     "text": "Clients with an easier way to pay are more often on time."
+    }
+   ],
+   "strategy": [
+    {
+     "id": "S1",
+     "text": "Send the invoice the same day the work is finished."
+    },
+    {
+     "id": "S2",
+     "text": "Add a pay-by-card link to every invoice."
+    }
+   ]
+  },
+  "expected": {
+   "weakest_law": "L1",
+   "unexplained": []
+  }
+ },
+ {
+  "id": "FIT-02",
+  "type": "FIT",
+  "domain": "teaching",
+  "input": {
+   "goal": "Get more pupils speaking up in class",
+   "laws": [
+    {
+     "id": "L1",
+     "text": "Pupils given more thinking time after a question speak up more."
+    },
+    {
+     "id": "L2",
+     "text": "Pupils who see how the topic touches their own lives speak up more."
+    },
+    {
+     "id": "L3",
+     "text": "Pupils who have first tried out an answer with a partner speak up more."
+    }
+   ],
+   "strategy": [
+    {
+     "id": "S1",
+     "text": "Repaint the classroom door."
+    },
+    {
+     "id": "S2",
+     "text": "Count silently to ten before calling on anyone."
+    },
+    {
+     "id": "S3",
+     "text": "Run a two-minute pair talk before whole-class discussion."
+    }
+   ]
+  },
+  "expected": {
+   "weakest_law": "L2",
+   "unexplained": [
+    "S1"
+   ]
+  }
+ },
+ {
+  "id": "FIT-03",
+  "type": "FIT",
+  "domain": "meditation",
+  "input": {
+   "goal": "Keep a daily sitting practice going",
+   "laws": [
+    {
+     "id": "L1",
+     "text": "Company in practice makes people more likely to keep it up."
+    },
+    {
+     "id": "L2",
+     "text": "A shorter minimum session makes people more likely to keep it up."
+    },
+    {
+     "id": "L3",
+     "text": "Meeting a lapse with self-kindness makes people more likely to keep it up."
+    },
+    {
+     "id": "L4",
+     "text": "A fixed time and place for sitting makes people more likely to keep it up."
+    }
+   ],
+   "strategy": [
+    {
+     "id": "S1",
+     "text": "Read up on the price of antique singing bowls."
+    },
+    {
+     "id": "S2",
+     "text": "Join a small group that sits together twice a week."
+    },
+    {
+     "id": "S3",
+     "text": "Sit on the same cushion by the window straight after the morning tea."
+    },
+    {
+     "id": "S4",
+     "text": "Promise only five minutes on any day."
+    }
+   ]
+  },
+  "expected": {
+   "weakest_law": "L3",
+   "unexplained": [
+    "S1"
+   ]
+  }
+ },
+ {
+  "id": "FIT-04",
+  "type": "FIT",
+  "domain": "health",
+  "input": {
+   "goal": "Fall asleep faster at night",
+   "laws": [
+    {
+     "id": "L1",
+     "text": "A cooler bedroom shortens the time it takes to fall asleep."
+    },
+    {
+     "id": "L2",
+     "text": "Less bright screen light in the last hour before bed shortens the time it takes to fall asleep."
+    },
+    {
+     "id": "L3",
+     "text": "Less afternoon caffeine shortens the time it takes to fall asleep."
+    }
+   ],
+   "strategy": [
+    {
+     "id": "S1",
+     "text": "Switch to water or herbal tea after midday."
+    },
+    {
+     "id": "S2",
+     "text": "Leave the phone and laptop off for the hour before bed."
+    },
+    {
+     "id": "S3",
+     "text": "Buy a nicer journal for listing weekend errands."
+    }
+   ]
+  },
+  "expected": {
+   "weakest_law": "L1",
+   "unexplained": [
+    "S3"
+   ]
+  }
+ },
+ {
+  "id": "FIT-05",
+  "type": "FIT",
+  "domain": "software",
+  "input": {
+   "goal": "Have new developers ship their first change sooner",
+   "laws": [
+    {
+     "id": "L1",
+     "text": "Quicker answers to their questions get new developers to their first change sooner."
+    },
+    {
+     "id": "L2",
+     "text": "Smaller starter tasks get new developers to their first change sooner."
+    },
+    {
+     "id": "L3",
+     "text": "A shorter environment setup gets new developers to their first change sooner."
+    }
+   ],
+   "strategy": [
+    {
+     "id": "S1",
+     "text": "Pair each newcomer with a named colleague who replies within the hour."
+    },
+    {
+     "id": "S2",
+     "text": "Write one script that installs and configures everything."
+    },
+    {
+     "id": "S3",
+     "text": "Order branded hoodies for the whole department."
+    },
+    {
+     "id": "S4",
+     "text": "Redesign the company logo on the internal wiki."
+    }
+   ]
+  },
+  "expected": {
+   "weakest_law": "L2",
+   "unexplained": [
+    "S3",
+    "S4"
+   ]
+  }
+ },
+ {
+  "id": "FIT-06",
+  "type": "FIT",
+  "domain": "crafts",
+  "input": {
+   "goal": "Sell more hand-knitted garments at a market",
+   "laws": [
+    {
+     "id": "L1",
+     "text": "Offering more ways to pay sells more."
+    },
+    {
+     "id": "L2",
+     "text": "Shoppers who hear how a piece was made buy more often."
+    },
+    {
+     "id": "L3",
+     "text": "Shoppers who can try a garment on buy more often."
+    },
+    {
+     "id": "L4",
+     "text": "A stall that is easier to notice sells more."
+    }
+   ],
+   "strategy": [
+    {
+     "id": "S1",
+     "text": "Hang a tall bright banner above the table."
+    },
+    {
+     "id": "S2",
+     "text": "Alphabetise the pattern books at home."
+    },
+    {
+     "id": "S3",
+     "text": "Take cards and phone payments as well as cash."
+    },
+    {
+     "id": "S4",
+     "text": "Bring a mirror and a small changing screen."
+    }
+   ]
+  },
+  "expected": {
+   "weakest_law": "L2",
+   "unexplained": [
+    "S2"
+   ]
+  }
+ },
+ {
+  "id": "FIT-07",
+  "type": "FIT",
+  "domain": "law",
+  "input": {
+   "goal": "Have a legal aid clinic's clients arrive prepared",
+   "laws": [
+    {
+     "id": "L1",
+     "text": "Clients with help gathering their documents arrive better prepared."
+    },
+    {
+     "id": "L2",
+     "text": "Clients told plainly what to bring arrive better prepared."
+    },
+    {
+     "id": "L3",
+     "text": "Clients reminded closer to the day arrive better prepared."
+    }
+   ],
+   "strategy": [
+    {
+     "id": "S1",
+     "text": "Send a one-page checklist in everyday language."
+    },
+    {
+     "id": "S2",
+     "text": "Phone each one the afternoon before."
+    }
+   ]
+  },
+  "expected": {
+   "weakest_law": "L1",
+   "unexplained": []
+  }
+ },
+ {
+  "id": "FIT-08",
+  "type": "FIT",
+  "domain": "language",
+  "input": {
+   "goal": "Speak Welsh more confidently",
+   "laws": [
+    {
+     "id": "L1",
+     "text": "A larger everyday vocabulary builds confidence."
+    },
+    {
+     "id": "L2",
+     "text": "A firmer grasp of the mutation rules builds confidence."
+    },
+    {
+     "id": "L3",
+     "text": "More hours of conversation with patient speakers builds confidence."
+    }
+   ],
+   "strategy": [
+    {
+     "id": "S1",
+     "text": "Learn ten common words a day with flashcards."
+    },
+    {
+     "id": "S2",
+     "text": "Collect old maps of Snowdonia."
+    },
+    {
+     "id": "S3",
+     "text": "Meet a fluent neighbour for a chat twice a week."
+    },
+    {
+     "id": "S4",
+     "text": "Order a slate house sign with a Welsh name."
+    }
+   ]
+  },
+  "expected": {
+   "weakest_law": "L2",
+   "unexplained": [
+    "S2",
+    "S4"
+   ]
+  }
+ },
+ {
+  "id": "FIT-09",
+  "type": "FIT",
+  "domain": "parenting",
+  "input": {
+   "goal": "Have fewer fights between two siblings",
+   "laws": [
+    {
+     "id": "L1",
+     "text": "Clear turn-taking rules for shared things lead to fewer fights."
+    },
+    {
+     "id": "L2",
+     "text": "Children who each get regular one-to-one attention from a parent fight less."
+    },
+    {
+     "id": "L3",
+     "text": "Children who are less hungry fight less."
+    }
+   ],
+   "strategy": [
+    {
+     "id": "S1",
+     "text": "Give each child fifteen minutes alone with a parent every day."
+    },
+    {
+     "id": "S2",
+     "text": "Post a rota for the tablet and the front seat."
+    }
+   ]
+  },
+  "expected": {
+   "weakest_law": "L3",
+   "unexplained": []
+  }
+ },
+ {
+  "id": "FIT-10",
+  "type": "FIT",
+  "domain": "cooking",
+  "input": {
+   "goal": "Waste less food at home",
+   "laws": [
+    {
+     "id": "L1",
+     "text": "Households that understand date labels better throw away less food."
+    },
+    {
+     "id": "L2",
+     "text": "Leftovers that are more visible are thrown away less."
+    },
+    {
+     "id": "L3",
+     "text": "Planning meals before shopping reduces the food thrown away."
+    }
+   ],
+   "strategy": [
+    {
+     "id": "S1",
+     "text": "Write the week's dinners down before going to the shop."
+    },
+    {
+     "id": "S2",
+     "text": "Sharpen the kitchen knives each month."
+    },
+    {
+     "id": "S3",
+     "text": "Keep them in clear tubs at the front of the fridge."
+    }
+   ]
+  },
+  "expected": {
+   "weakest_law": "L1",
+   "unexplained": [
+    "S2"
+   ]
+  }
+ },
+ {
+  "id": "FIT-11",
+  "type": "FIT",
+  "domain": "music",
+  "input": {
+   "goal": "Keep an audience at a community choir's concerts",
+   "laws": [
+    {
+     "id": "L1",
+     "text": "Listeners who can follow the words are more likely to stay to the end."
+    },
+    {
+     "id": "L2",
+     "text": "Shorter concerts keep more of the audience to the end."
+    },
+    {
+     "id": "L3",
+     "text": "A warmer hall keeps more of the audience to the end."
+    },
+    {
+     "id": "L4",
+     "text": "Programmes with more familiar songs keep more of the audience to the end."
+    }
+   ],
+   "strategy": [
+    {
+     "id": "S1",
+     "text": "Put two well-known tunes in each half."
+    },
+    {
+     "id": "S2",
+     "text": "Project translations of the lyrics on a screen."
+    },
+    {
+     "id": "S3",
+     "text": "Trim the running time to seventy minutes."
+    }
+   ]
+  },
+  "expected": {
+   "weakest_law": "L3",
+   "unexplained": []
+  }
+ },
+ {
+  "id": "FIT-12",
+  "type": "FIT",
+  "domain": "history",
+  "input": {
+   "goal": "Help a village archive's visitors find their ancestors' records",
+   "laws": [
+    {
+     "id": "L1",
+     "text": "More legible copies lead visitors to more records."
+    },
+    {
+     "id": "L2",
+     "text": "A better name index leads visitors to more records."
+    },
+    {
+     "id": "L3",
+     "text": "Visitors who know more about old place names find more records."
+    }
+   ],
+   "strategy": [
+    {
+     "id": "S1",
+     "text": "Sell tea towels printed with the village crest."
+    },
+    {
+     "id": "S2",
+     "text": "Rescan the faded pages at high resolution."
+    },
+    {
+     "id": "S3",
+     "text": "Have volunteers index the parish registers by surname."
+    }
+   ]
+  },
+  "expected": {
+   "weakest_law": "L3",
+   "unexplained": [
+    "S1"
+   ]
+  }
+ },
+ {
+  "id": "FIT-13",
+  "type": "FIT",
+  "domain": "ecology",
+  "input": {
+   "goal": "Bring more wild bees to a city park",
+   "laws": [
+    {
+     "id": "L1",
+     "text": "Less pesticide spraying brings more wild bees."
+    },
+    {
+     "id": "L2",
+     "text": "More flowering plants across the season bring more wild bees."
+    },
+    {
+     "id": "L3",
+     "text": "More bare ground and dead stems for nesting bring more wild bees."
+    }
+   ],
+   "strategy": [
+    {
+     "id": "S1",
+     "text": "Sow a native mix that blooms from spring to autumn."
+    },
+    {
+     "id": "S2",
+     "text": "Leave sandy patches and hollow stalks standing over winter."
+    },
+    {
+     "id": "S3",
+     "text": "Add more litter bins beside the car park."
+    },
+    {
+     "id": "S4",
+     "text": "Install a bronze statue of a bee at the gate."
+    }
+   ]
+  },
+  "expected": {
+   "weakest_law": "L1",
+   "unexplained": [
+    "S3",
+    "S4"
+   ]
+  }
+ },
+ {
+  "id": "FIT-14",
+  "type": "FIT",
+  "domain": "politics",
+  "input": {
+   "goal": "Raise turnout in a neighbourhood's local elections",
+   "laws": [
+    {
+     "id": "L1",
+     "text": "People who have made a specific plan for voting are more likely to vote."
+    },
+    {
+     "id": "L2",
+     "text": "People who believe the race is close are more likely to vote."
+    },
+    {
+     "id": "L3",
+     "text": "People with an easier trip to the polls are more likely to vote."
+    },
+    {
+     "id": "L4",
+     "text": "People contacted face to face are more likely to vote."
+    }
+   ],
+   "strategy": [
+    {
+     "id": "S1",
+     "text": "Recruit residents to knock on their neighbours' doors."
+    },
+    {
+     "id": "S2",
+     "text": "Ask each person to say when and how they will get there."
+    },
+    {
+     "id": "S3",
+     "text": "Arrange lifts for anyone who lives far from the polling station."
+    }
+   ]
+  },
+  "expected": {
+   "weakest_law": "L2",
+   "unexplained": []
+  }
+ },
+ {
+  "id": "FIT-15",
+  "type": "FIT",
+  "domain": "physics",
+  "input": {
+   "goal": "Reduce heat lost from an old stone cottage",
+   "laws": [
+    {
+     "id": "L1",
+     "text": "Better insulated windows mean less heat lost."
+    },
+    {
+     "id": "L2",
+     "text": "Fewer draughts mean less heat lost."
+    },
+    {
+     "id": "L3",
+     "text": "A lower indoor temperature setting means less heat lost."
+    },
+    {
+     "id": "L4",
+     "text": "Thicker loft insulation means less heat lost."
+    }
+   ],
+   "strategy": [
+    {
+     "id": "S1",
+     "text": "Polish the brass door knocker."
+    },
+    {
+     "id": "S2",
+     "text": "Repoint the garden wall."
+    },
+    {
+     "id": "S3",
+     "text": "Fit secondary glazing."
+    },
+    {
+     "id": "S4",
+     "text": "Seal the gaps round the doors and windows."
+    },
+    {
+     "id": "S5",
+     "text": "Lay a deep layer of wool across the loft floor."
+    }
+   ]
+  },
+  "expected": {
+   "weakest_law": "L3",
+   "unexplained": [
+    "S1",
+    "S2"
+   ]
+  }
+ },
+ {
+  "id": "FIT-16",
+  "type": "FIT",
+  "domain": "religion",
+  "input": {
+   "goal": "Help members of a parish know one another",
+   "laws": [
+    {
+     "id": "L1",
+     "text": "People who visit one another's homes get to know one another better."
+    },
+    {
+     "id": "L2",
+     "text": "People who share meals get to know one another better."
+    },
+    {
+     "id": "L3",
+     "text": "People who work side by side get to know one another better."
+    }
+   ],
+   "strategy": [
+    {
+     "id": "S1",
+     "text": "Set up mixed teams to tend the churchyard."
+    },
+    {
+     "id": "S2",
+     "text": "Commission a new cover for the lectern."
+    },
+    {
+     "id": "S3",
+     "text": "Hold a potluck lunch after the service each month."
+    }
+   ]
+  },
+  "expected": {
+   "weakest_law": "L1",
+   "unexplained": [
+    "S2"
+   ]
+  }
+ },
+ {
+  "id": "FIT-17",
+  "type": "FIT",
+  "domain": "farming",
+  "input": {
+   "goal": "Get more eggs from a backyard flock",
+   "laws": [
+    {
+     "id": "L1",
+     "text": "Hens with a lighter load of mites lay more."
+    },
+    {
+     "id": "L2",
+     "text": "Hens under less threat from predators lay more."
+    },
+    {
+     "id": "L3",
+     "text": "Hens eating more protein lay more."
+    },
+    {
+     "id": "L4",
+     "text": "Hens that get more hours of light in winter lay more."
+    }
+   ],
+   "strategy": [
+    {
+     "id": "S1",
+     "text": "Add a high-protein feed to the daily ration."
+    },
+    {
+     "id": "S2",
+     "text": "Put a lamp on a timer in the coop for the dark mornings."
+    },
+    {
+     "id": "S3",
+     "text": "Close the gaps in the fence and lock the coop at dusk."
+    }
+   ]
+  },
+  "expected": {
+   "weakest_law": "L1",
+   "unexplained": []
+  }
+ },
+ {
+  "id": "FIT-18",
+  "type": "FIT",
+  "domain": "sports",
+  "input": {
+   "goal": "Run a faster half marathon",
+   "laws": [
+    {
+     "id": "L1",
+     "text": "More sleep leads to faster half marathon times."
+    },
+    {
+     "id": "L2",
+     "text": "Taking on carbohydrate during the race leads to faster half marathon times."
+    },
+    {
+     "id": "L3",
+     "text": "More running at threshold pace leads to faster half marathon times."
+    },
+    {
+     "id": "L4",
+     "text": "More weekly easy mileage leads to faster half marathon times."
+    }
+   ],
+   "strategy": [
+    {
+     "id": "S1",
+     "text": "Do one tempo session every week."
+    },
+    {
+     "id": "S2",
+     "text": "Add a relaxed run on two extra days, building up slowly."
+    },
+    {
+     "id": "S3",
+     "text": "Set a fixed, earlier lights-out."
+    },
+    {
+     "id": "S4",
+     "text": "Repaint the garage where the shoes are kept."
+    },
+    {
+     "id": "S5",
+     "text": "Buy a frame to display old race medals."
+    }
+   ]
+  },
+  "expected": {
+   "weakest_law": "L2",
+   "unexplained": [
+    "S4",
+    "S5"
+   ]
+  }
+ },
+ {
+  "id": "LADDER-01",
+  "type": "LADDER",
+  "domain": "software",
+  "input": {
+   "goal": "Release a web app more often",
+   "law": "Teams with a faster test suite release more often.",
+   "solution": "Make the test suite faster.",
+   "options": [
+    {
+     "id": "A",
+     "text": "Teams with clearer release notes get fewer support tickets."
+    },
+    {
+     "id": "B",
+     "text": "A faster test suite gets run more often."
+    },
+    {
+     "id": "C",
+     "text": "Running tests in parallel shortens the time the suite takes."
+    },
+    {
+     "id": "D",
+     "text": "Teams that release more often hear from users sooner."
+    }
+   ],
+   "ask": "Which option is the right law for the next level down?"
+  },
+  "expected": {
+   "answer": "C"
+  }
+ },
+ {
+  "id": "LADDER-02",
+  "type": "LADDER",
+  "domain": "meditation",
+  "input": {
+   "goal": "Be less reactive in arguments",
+   "law": "People who notice anger earlier in the body react less sharply.",
+   "solution": "Get better at noticing anger early in the body.",
+   "options": [
+    {
+     "id": "A",
+     "text": "Regular body-scan practice makes people quicker to notice bodily sensations."
+    },
+    {
+     "id": "B",
+     "text": "People who notice anger early can name it more precisely."
+    },
+    {
+     "id": "C",
+     "text": "Count to ten before answering anyone."
+    },
+    {
+     "id": "D",
+     "text": "People who react less sharply have warmer friendships."
+    }
+   ],
+   "ask": "Which option is the right law for the next level down?"
+  },
+  "expected": {
+   "answer": "A"
+  }
+ },
+ {
+  "id": "LADDER-03",
+  "type": "LADDER",
+  "domain": "business",
+  "input": {
+   "goal": "Open a small bakery",
+   "law": "A bakery with more regular customers is more likely to survive.",
+   "solution": "Build up a base of regular customers. (The person: Amara bakes well but has never sold anything, has no premises, and cannot say how they would find even a first buyer.)",
+   "options": [
+    {
+     "id": "A",
+     "text": "Simply do it"
+    },
+    {
+     "id": "B",
+     "text": "Break it down further"
+    }
+   ],
+   "ask": "Is the next step to break this down further, or can this person simply do it?"
+  },
+  "expected": {
+   "answer": "B"
+  }
+ },
+ {
+  "id": "LADDER-04",
+  "type": "LADDER",
+  "domain": "cooking",
+  "input": {
+   "goal": "Eat more vegetables",
+   "law": "People who keep cut vegetables within reach eat more of them.",
+   "solution": "Wash and slice some carrots this evening and put them at the front of the fridge. (The person: Ren cooks daily, has carrots, a knife and a fridge, and has a free hour this evening.)",
+   "options": [
+    {
+     "id": "A",
+     "text": "Simply do it"
+    },
+    {
+     "id": "B",
+     "text": "Break it down further"
+    }
+   ],
+   "ask": "Is the next step to break this down further, or can this person simply do it?"
+  },
+  "expected": {
+   "answer": "A"
+  }
+ },
+ {
+  "id": "LADDER-05",
+  "type": "LADDER",
+  "domain": "farming",
+  "input": {
+   "goal": "Lose fewer lambs in spring",
+   "law": "Lambs that get colostrum sooner after birth are less likely to die.",
+   "solution": "Get colostrum into newborn lambs sooner.",
+   "options": [
+    {
+     "id": "A",
+     "text": "Vaccinate the flock dog against kennel cough."
+    },
+    {
+     "id": "B",
+     "text": "Record each spring's losses in a ledger."
+    },
+    {
+     "id": "C",
+     "text": "Check the lambing shed every few hours and help any lamb that hasn't suckled."
+    },
+    {
+     "id": "D",
+     "text": "Put up windbreaks in the lower paddock."
+    }
+   ],
+   "ask": "Which option is the right solution for the next level down?"
+  },
+  "expected": {
+   "answer": "C"
+  }
+ },
+ {
+  "id": "LADDER-06",
+  "type": "LADDER",
+  "domain": "software",
+  "input": {
+   "goal": "Automate a monthly sales report",
+   "law": "Reports generated by a script take less time to produce.",
+   "solution": "Write a script that builds the report from the sales database. (The person: Halima runs a shop, has never written any code, and does not know what a database query is.)",
+   "options": [
+    {
+     "id": "A",
+     "text": "Break it down further"
+    },
+    {
+     "id": "B",
+     "text": "Simply do it"
+    }
+   ],
+   "ask": "Is the next step to break this down further, or can this person simply do it?"
+  },
+  "expected": {
+   "answer": "A"
+  }
+ },
+ {
+  "id": "LADDER-07",
+  "type": "LADDER",
+  "domain": "music",
+  "input": {
+   "goal": "Give better recitals",
+   "law": "Pianists whose pieces are more securely memorised give better recitals.",
+   "solution": "Memorise the pieces more securely.",
+   "options": [
+    {
+     "id": "A",
+     "text": "Practising from different starting points makes a memorised piece more secure."
+    },
+    {
+     "id": "B",
+     "text": "A recital is one of the loveliest things a musician can offer."
+    },
+    {
+     "id": "C",
+     "text": "A securely memorised piece leaves more attention free for tone."
+    },
+    {
+     "id": "D",
+     "text": "Pianists who give better recitals are invited back more often."
+    }
+   ],
+   "ask": "Which option is the right law for the next level down?"
+  },
+  "expected": {
+   "answer": "A"
+  }
+ },
+ {
+  "id": "LADDER-08",
+  "type": "LADDER",
+  "domain": "cooking",
+  "input": {
+   "goal": "Make pastry that comes out flakier",
+   "law": "Pastry whose butter stays colder until baking comes out flakier.",
+   "solution": "Keep the butter colder until baking.",
+   "options": [
+    {
+     "id": "A",
+     "text": "Brush the top with beaten egg."
+    },
+    {
+     "id": "B",
+     "text": "Knead the dough warmly by hand until the butter disappears."
+    },
+    {
+     "id": "C",
+     "text": "Choose a prettier pie dish."
+    },
+    {
+     "id": "D",
+     "text": "Chill the rolled dough in the fridge for half an hour before it goes in the oven."
+    }
+   ],
+   "ask": "Which option is the right solution for the next level down?"
+  },
+  "expected": {
+   "answer": "D"
+  }
+ },
+ {
+  "id": "LADDER-09",
+  "type": "LADDER",
+  "domain": "farming",
+  "input": {
+   "goal": "Harvest more maize",
+   "law": "Soil that holds more moisture yields more maize.",
+   "solution": "Get the soil to hold more moisture.",
+   "options": [
+    {
+     "id": "A",
+     "text": "Spread compost on the field before planting."
+    },
+    {
+     "id": "B",
+     "text": "Soil with more organic matter holds more moisture."
+    },
+    {
+     "id": "C",
+     "text": "Soil that holds more moisture grows more weeds."
+    },
+    {
+     "id": "D",
+     "text": "Fields that yield more maize bring in more income."
+    }
+   ],
+   "ask": "Which option is the right law for the next level down?"
+  },
+  "expected": {
+   "answer": "B"
+  }
+ },
+ {
+  "id": "LADDER-10",
+  "type": "LADDER",
+  "domain": "politics",
+  "input": {
+   "goal": "Get a safe crossing built outside a school",
+   "law": "A council that hears from more affected residents is more likely to fund a crossing.",
+   "solution": "Get more affected residents to contact the council.",
+   "options": [
+    {
+     "id": "A",
+     "text": "Hand parents at the school gate a ready-to-sign postcard addressed to their councillor."
+    },
+    {
+     "id": "B",
+     "text": "Write privately to a national newspaper's crossword editor."
+    },
+    {
+     "id": "C",
+     "text": "Ask drivers to slow down with a chalk message on the pavement."
+    },
+    {
+     "id": "D",
+     "text": "Study the engineering standards for raised crossings."
+    }
+   ],
+   "ask": "Which option is the right solution for the next level down?"
+  },
+  "expected": {
+   "answer": "A"
+  }
+ },
+ {
+  "id": "LADDER-11",
+  "type": "LADDER",
+  "domain": "ecology",
+  "input": {
+   "goal": "Get more trout spawning in a stream",
+   "law": "Streams with cooler summer water have more spawning trout.",
+   "solution": "Cool the stream's summer water.",
+   "options": [
+    {
+     "id": "A",
+     "text": "Streams with more clean gravel have more spawning trout."
+    },
+    {
+     "id": "B",
+     "text": "Streams with more spawning trout attract more herons."
+    },
+    {
+     "id": "C",
+     "text": "Cooler water holds more dissolved oxygen."
+    },
+    {
+     "id": "D",
+     "text": "More tree shade along the banks lowers summer water temperature."
+    }
+   ],
+   "ask": "Which option is the right law for the next level down?"
+  },
+  "expected": {
+   "answer": "D"
+  }
+ },
+ {
+  "id": "LADDER-12",
+  "type": "LADDER",
+  "domain": "business",
+  "input": {
+   "goal": "Keep more subscribers to a newsletter",
+   "law": "Readers who open more issues are less likely to unsubscribe.",
+   "solution": "Get readers to open more issues.",
+   "options": [
+    {
+     "id": "A",
+     "text": "Subscribers who stay longer are more likely to buy a course."
+    },
+    {
+     "id": "B",
+     "text": "Subject lines that name a concrete benefit get more issues opened."
+    },
+    {
+     "id": "C",
+     "text": "Readers who open more issues click more adverts."
+    },
+    {
+     "id": "D",
+     "text": "Making the unsubscribe link harder to find reduces cancellations."
+    }
+   ],
+   "ask": "Which option is the right law for the next level down?"
+  },
+  "expected": {
+   "answer": "B"
+  }
+ },
+ {
+  "id": "LADDER-13",
+  "type": "LADDER",
+  "domain": "health",
+  "input": {
+   "goal": "Have fewer falls among residents of a care home",
+   "law": "Residents with stronger legs fall less often.",
+   "solution": "Build up residents' leg strength.",
+   "options": [
+    {
+     "id": "A",
+     "text": "Residents with stronger legs walk to the garden more often."
+    },
+    {
+     "id": "B",
+     "text": "Residents who do sit-to-stand practice more often gain leg strength."
+    },
+    {
+     "id": "C",
+     "text": "Every resident deserves to move about without fear."
+    },
+    {
+     "id": "D",
+     "text": "Residents with brighter corridors fall less often."
+    }
+   ],
+   "ask": "Which option is the right law for the next level down?"
+  },
+  "expected": {
+   "answer": "B"
+  }
+ },
+ {
+  "id": "LADDER-14",
+  "type": "LADDER",
+  "domain": "teaching",
+  "input": {
+   "goal": "Improve pupils' essays",
+   "law": "Pupils who get feedback sooner write better essays.",
+   "solution": "Get feedback to pupils sooner.",
+   "options": [
+    {
+     "id": "A",
+     "text": "Give every pupil a list of ambitious vocabulary."
+    },
+    {
+     "id": "B",
+     "text": "Aim for essays that examiners admire."
+    },
+    {
+     "id": "C",
+     "text": "Set longer essays over the holidays."
+    },
+    {
+     "id": "D",
+     "text": "Mark a single paragraph from each pupil and hand it back the next day."
+    }
+   ],
+   "ask": "Which option is the right solution for the next level down?"
+  },
+  "expected": {
+   "answer": "D"
+  }
+ },
+ {
+  "id": "LADDER-15",
+  "type": "LADDER",
+  "domain": "software",
+  "input": {
+   "goal": "Cut customer complaints about an app",
+   "law": "Pages that load faster draw fewer complaints.",
+   "solution": "Make the pages load faster.",
+   "options": [
+    {
+     "id": "A",
+     "text": "Rewrite the error messages in a friendlier voice."
+    },
+    {
+     "id": "B",
+     "text": "Hire another person to answer complaint emails."
+    },
+    {
+     "id": "C",
+     "text": "Count the complaints every Monday."
+    },
+    {
+     "id": "D",
+     "text": "Compress the large images served on each page."
+    }
+   ],
+   "ask": "Which option is the right solution for the next level down?"
+  },
+  "expected": {
+   "answer": "D"
+  }
+ },
+ {
+  "id": "LADDER-16",
+  "type": "LADDER",
+  "domain": "crafts",
+  "input": {
+   "goal": "Keep a wool jumper lasting longer",
+   "law": "Wool washed cool and dried flat keeps its shape longer.",
+   "solution": "Hand-wash the jumper in cool water and lay it flat to dry. (The person: Pedro has washed woollens this way many times and has a basin, wool soap and a clear table.)",
+   "options": [
+    {
+     "id": "A",
+     "text": "Break it down further"
+    },
+    {
+     "id": "B",
+     "text": "Simply do it"
+    }
+   ],
+   "ask": "Is the next step to break this down further, or can this person simply do it?"
+  },
+  "expected": {
+   "answer": "B"
+  }
+ },
+ {
+  "id": "LADDER-17",
+  "type": "LADDER",
+  "domain": "sports",
+  "input": {
+   "goal": "Win more tennis matches",
+   "law": "Players who get more first serves in win more matches.",
+   "solution": "Raise the share of first serves that go in.",
+   "options": [
+    {
+     "id": "A",
+     "text": "Hit fifty serves at a target after every practice, aiming well inside the lines."
+    },
+    {
+     "id": "B",
+     "text": "Enter more tournaments this season."
+    },
+    {
+     "id": "C",
+     "text": "Swing as hard as possible on each first serve to force aces."
+    },
+    {
+     "id": "D",
+     "text": "Work on the backhand return against a partner."
+    }
+   ],
+   "ask": "Which option is the right solution for the next level down?"
+  },
+  "expected": {
+   "answer": "A"
+  }
+ },
+ {
+  "id": "LADDER-18",
+  "type": "LADDER",
+  "domain": "law",
+  "input": {
+   "goal": "Protect a family's wishes after a death",
+   "law": "Estates with a signed, witnessed will are settled more in line with the person's wishes.",
+   "solution": "Sign the finished will in front of two witnesses. (The person: Mr. Osei has the final will drafted and checked by his solicitor, and two eligible neighbours are waiting at his kitchen table.)",
+   "options": [
+    {
+     "id": "A",
+     "text": "Simply do it"
+    },
+    {
+     "id": "B",
+     "text": "Break it down further"
+    }
+   ],
+   "ask": "Is the next step to break this down further, or can this person simply do it?"
+  },
+  "expected": {
+   "answer": "A"
+  }
+ },
+ {
+  "id": "LADDER-19",
+  "type": "LADDER",
+  "domain": "meditation",
+  "input": {
+   "goal": "Feel steadier during a hard year",
+   "law": "People who keep a daily contemplative practice feel steadier.",
+   "solution": "Establish a daily contemplative practice. (The person: Dana has never meditated or prayed, doesn't know what kinds of practice exist, and says they have no idea where they would even begin.)",
+   "options": [
+    {
+     "id": "A",
+     "text": "Simply do it"
+    },
+    {
+     "id": "B",
+     "text": "Break it down further"
+    }
+   ],
+   "ask": "Is the next step to break this down further, or can this person simply do it?"
+  },
+  "expected": {
+   "answer": "B"
+  }
+ },
+ {
+  "id": "LADDER-20",
+  "type": "LADDER",
+  "domain": "health",
+  "input": {
+   "goal": "Sleep more deeply",
+   "law": "A darker bedroom leads to deeper sleep.",
+   "solution": "Make the bedroom darker.",
+   "options": [
+    {
+     "id": "A",
+     "text": "Stop drinking coffee after noon."
+    },
+    {
+     "id": "B",
+     "text": "Wake up feeling properly rested."
+    },
+    {
+     "id": "C",
+     "text": "Hang lined blackout curtains over the window."
+    },
+    {
+     "id": "D",
+     "text": "Open the window to let in cooler air."
+    }
+   ],
+   "ask": "Which option is the right solution for the next level down?"
+  },
+  "expected": {
+   "answer": "C"
+  }
+ },
+ {
+  "id": "H-01",
+  "type": "RANK",
+  "domain": "baking",
+  "input": {
+   "phenomenon": "How fast sourdough rises",
+   "theory_a": [
+    "The more wild yeast strains a starter holds, the faster its dough rises, because the strains feed on different sugars side by side: each added strain takes about ten minutes off the rise."
+   ],
+   "theory_b": [
+    "Warmer dough tends to rise faster."
+   ],
+   "cases": [
+    {
+     "text": "One bakery split a batch: the half kept at 26 degrees doubled in four hours, the half at 20 degrees in seven.",
+     "reliability": 0.9
+    },
+    {
+     "text": "Rising times logged through a year with one starter: shorter in the warm months.",
+     "reliability": 0.8
+    },
+    {
+     "text": "A baker who moved the bowls away from the oven found the same recipe took longer.",
+     "reliability": 0.7
+    }
+   ]
+  },
+  "expected": {
+   "better": "b"
+  },
+  "reason": "\"A law no case has tested is at most 0.5.\" No case varies or mentions the number of strains, so theory a is untested and accounts for none of the three cases; theory b accounts for all of them."
+ },
+ {
+  "id": "H-02",
+  "type": "RANK",
+  "domain": "sport",
+  "input": {
+   "phenomenon": "Leg cramps in marathon runners",
+   "theory_a": [
+    "Runners who start faster than their training pace tend to cramp more often."
+   ],
+   "theory_b": [
+    "In races run above 30 degrees, each extra gram of salt a runner takes per hour cuts their risk of cramp by a fifth."
+   ],
+   "cases": [
+    {
+     "text": "A 9-degree race: runners who went out well above training pace cramped about twice as often as the rest.",
+     "reliability": 0.85
+    },
+    {
+     "text": "A 14-degree race: most of those who cramped had run the first quarter faster than they trained.",
+     "reliability": 0.8
+    },
+    {
+     "text": "A 12-degree race: the runners who took salt cramped no more and no less than the others.",
+     "reliability": 0.85
+    }
+   ]
+  },
+  "expected": {
+   "better": "a"
+  },
+  "reason": "\"A case a law doesn't speak about neither supports nor contradicts it.\" Every race was cool, so theory b's law about races above 30 degrees is neither confirmed nor refuted, stays untested, and accounts for nothing; theory a accounts for two of three."
+ },
+ {
+  "id": "H-03",
+  "type": "RANK",
+  "domain": "language",
+  "input": {
+   "phenomenon": "Why some emigrants' children keep the family language",
+   "theory_a": [
+    "The prouder parents are of where they come from, the more their children tend to keep the family language, since a child takes over what the parents treasure as part of who they are."
+   ],
+   "theory_b": [
+    "The more hours a week a child hears the family language, the more of it they tend to keep."
+   ],
+   "cases": [
+    {
+     "text": "Parents who spoke proudly of their origins and used the language at every meal: the children kept it.",
+     "reliability": 0.8
+    },
+    {
+     "text": "Parents embarrassed by their origins who seldom used the language: the children lost it.",
+     "reliability": 0.8
+    },
+    {
+     "text": "Children with a full-time nanny who spoke the language to them all day: they kept it. The parents' feelings about their origins were not recorded.",
+     "reliability": 0.8
+    },
+    {
+     "text": "Children whose time with the language fell from thirty hours a week to three after a change of school: they lost most of it. The parents' feelings about their origins were not recorded.",
+     "reliability": 0.8
+    }
+   ]
+  },
+  "expected": {
+   "better": "b"
+  },
+  "reason": "\"then multiply by the share of the observations the theory accounts for\" Both laws give a direction, but theory a speaks to only two of the four cases and theory b accounts for all four."
+ },
+ {
+  "id": "H-04",
+  "type": "RANK",
+  "domain": "business",
+  "input": {
+   "phenomenon": "How many loaves a bakery sells in a day",
+   "theory_a": [
+    "The more people walk past a bakery in a day, the more loaves it tends to sell."
+   ],
+   "theory_b": [
+    "Every ten cents off the price of a loaf raises the number sold that day by five percent."
+   ],
+   "cases": [
+    {
+     "text": "A price test in one shop: ten cents off, five percent more loaves sold; twenty cents off, ten percent more. Passers-by were not counted.",
+     "reliability": 0.95
+    },
+    {
+     "text": "A shop that moved from a side street to the station sold far more at the same price.",
+     "reliability": 0.9
+    },
+    {
+     "text": "When roadworks closed the pavement, sales fell; prices had not changed.",
+     "reliability": 0.9
+    },
+    {
+     "text": "Market days, with twice the people in the street, are the best selling days at the usual price.",
+     "reliability": 0.9
+    },
+    {
+     "text": "Of six branches with one price list, the ones on the busiest streets sell most.",
+     "reliability": 0.9
+    }
+   ]
+  },
+  "expected": {
+   "better": "a"
+  },
+  "reason": "\"then multiply by the share of the observations the theory accounts for\" Theory b says more (1 against 0.5) but accounts for one case of five; theory a accounts for four. Roughly 0.95 x 1 x 0.2 = 0.19 against 0.9 x 0.5 x 0.8 = 0.36."
+ },
+ {
+  "id": "H-05",
+  "type": "RANK",
+  "domain": "learning",
+  "input": {
+   "phenomenon": "How much people still know a month after studying",
+   "theory_a": [
+    "People who spread their study over several days tend to remember more a month later than people who do it all in one day."
+   ],
+   "theory_b": [
+    "How much people remember a month later comes down to whether the way they studied was the way that suits how they learn."
+   ],
+   "cases": [
+    {
+     "text": "A trial with 200 students, equal study time: those who spread it scored higher a month later.",
+     "reliability": 0.95
+    },
+    {
+     "text": "A second trial in another country, with vocabulary: the same result.",
+     "reliability": 0.9
+    },
+    {
+     "text": "A student recalls that cramming always worked best for them.",
+     "reliability": 0.1
+    },
+    {
+     "text": "An anonymous comment online says spreading study out is a waste of time.",
+     "reliability": 0.05
+    }
+   ]
+  },
+  "expected": {
+   "better": "a"
+  },
+  "reason": "\"judged from the observations, each counted as much as it is reliable.\" The two reports against theory a count for almost nothing. Theory b gives no way to tell what 'suits' a person apart from the result, so it rules nothing out and says 0."
+ },
+ {
+  "id": "H-06",
+  "type": "RANK",
+  "domain": "music",
+  "input": {
+   "phenomenon": "Which violins soloists prefer to play",
+   "theory_a": [
+    "Soloists always prefer an old Italian violin to a newly made one."
+   ],
+   "theory_b": [
+    "Soloists who cannot tell which violin is which tend to prefer the newly made one."
+   ],
+   "cases": [
+    {
+     "text": "Blindfold test in a hotel room, 21 players: most chose a new violin to take home.",
+     "reliability": 0.9
+    },
+    {
+     "text": "Blindfold test in a concert hall, 10 soloists: the new violins were chosen more often.",
+     "reliability": 0.95
+    },
+    {
+     "text": "A dealer in old violins says every soloist who visits falls for the old ones.",
+     "reliability": 0.1
+    },
+    {
+     "text": "A film about a famous old violin shows its player calling it beyond compare.",
+     "reliability": 0.1
+    },
+    {
+     "text": "A visitor to a museum overheard that old violins are the ones players want.",
+     "reliability": 0.05
+    }
+   ]
+  },
+  "expected": {
+   "better": "b"
+  },
+  "reason": "\"One reliable contradiction sinks a law stated without exception.\" Two reliable tests contradict theory a's 'always', so it sinks. The three reports on its side outnumber the tests but count for almost nothing, and none describes soloists who cannot tell which is which, so none contradicts theory b."
+ },
+ {
+  "id": "H-07",
+  "type": "RANK",
+  "domain": "inner development",
+  "input": {
+   "phenomenon": "Sleep among people who take up meditation",
+   "theory_a": [
+    "Everyone who meditates daily for eight weeks sleeps better at the end than at the start."
+   ],
+   "theory_b": [
+    "People who meditate on more days of the week tend to sleep better."
+   ],
+   "cases": [
+    {
+     "text": "Sleep recorder, person 1: meditated daily for eight weeks, sleeps better.",
+     "reliability": 0.9
+    },
+    {
+     "text": "Sleep recorder, person 2: meditated daily for eight weeks, sleeps better.",
+     "reliability": 0.9
+    },
+    {
+     "text": "Sleep recorder, person 3: meditated once a week for eight weeks, sleep hardly changed.",
+     "reliability": 0.9
+    },
+    {
+     "text": "Sleep recorder, person 4: meditated daily for eight weeks, sleeps better.",
+     "reliability": 0.9
+    },
+    {
+     "text": "Sleep recorder, person 5: meditated daily for eight weeks, sleeps worse.",
+     "reliability": 0.9
+    }
+   ]
+  },
+  "expected": {
+   "better": "b"
+  },
+  "reason": "\"A tendency is contradicted by a pattern of cases, not by one.\" Person 5 sinks theory a, which says 'everyone', and is only one exception to theory b's tendency."
+ },
+ {
+  "id": "H-08",
+  "type": "RANK",
+  "domain": "engineering",
+  "input": {
+   "phenomenon": "How strong a concrete slab becomes",
+   "theory_a": [
+    "The longer a slab is kept wet after pouring, the stronger it tends to become."
+   ],
+   "theory_b": [
+    "Every slab kept wet for seven days after pouring reaches its full design strength by day 28."
+   ],
+   "cases": [
+    {
+     "text": "Laboratory test, slab 1: wet for seven days, full design strength on day 28.",
+     "reliability": 0.95
+    },
+    {
+     "text": "Laboratory test, slab 2: wet for seven days, full design strength on day 28.",
+     "reliability": 0.95
+    },
+    {
+     "text": "Laboratory test, slab 3: wet for one day, 60 percent of design strength on day 28.",
+     "reliability": 0.95
+    },
+    {
+     "text": "Laboratory test, slab 4: wet for three days, 80 percent of design strength on day 28.",
+     "reliability": 0.95
+    },
+    {
+     "text": "Laboratory test, slab 5: wet for seven days, 70 percent of design strength on day 28.",
+     "reliability": 0.95
+    }
+   ]
+  },
+  "expected": {
+   "better": "a"
+  },
+  "reason": "\"One reliable contradiction sinks a law stated without exception.\" Slab 5 is a reliable contradiction of theory b's 'every', so its precision is multiplied by nearly nothing; for theory a it is one exception to a tendency."
+ },
+ {
+  "id": "H-09",
+  "type": "RANK",
+  "domain": "beekeeping",
+  "input": {
+   "phenomenon": "Which hives survive the winter",
+   "theory_a": [
+    "Hives that go into winter with more honey tend to survive more often.",
+    "Hives with fewer mites in autumn tend to survive more often.",
+    "Every hive wrapped in insulation survives the winter."
+   ],
+   "theory_b": [
+    "Hives that go into winter with more honey tend to survive more often.",
+    "Hives with fewer mites in autumn tend to survive more often."
+   ],
+   "cases": [
+    {
+     "text": "Weighed hives over four winters: the heavier ones in October survived more often.",
+     "reliability": 0.9
+    },
+    {
+     "text": "An inspector's records: light hives made up most of the winter losses.",
+     "reliability": 0.85
+    },
+    {
+     "text": "Autumn mite counts in 80 hives: survivors had had far fewer mites.",
+     "reliability": 0.9
+    },
+    {
+     "text": "Apiaries that treated for mites in August lost fewer hives than those that didn't.",
+     "reliability": 0.85
+    },
+    {
+     "text": "Of ten insulated hives checked in March, six were dead. Their honey and mites had not been recorded.",
+     "reliability": 0.95
+    }
+   ]
+  },
+  "expected": {
+   "better": "b"
+  },
+  "reason": "\"Average over the laws\" The theories share two sound laws and account for the same four cases; theory a's third law is refuted by the dead insulated hives and pulls its average down by a third."
+ },
+ {
+  "id": "H-10",
+  "type": "RANK",
+  "domain": "climate",
+  "input": {
+   "phenomenon": "How cold a town's winter gets",
+   "theory_a": [
+    "Towns nearer the sea tend to have milder winters."
+   ],
+   "theory_b": [
+    "Towns on a valley floor, where the cold air that drains off the slopes at night collects and cannot get away, tend to have harsher winters."
+   ],
+   "cases": [
+    {
+     "text": "Weather station, open plain: town 5 km from the sea, mild winters.",
+     "reliability": 0.95
+    },
+    {
+     "text": "Weather station, open plain: town 40 km from the sea, fairly mild winters.",
+     "reliability": 0.95
+    },
+    {
+     "text": "Weather station, open plain: town 200 km from the sea, cold winters.",
+     "reliability": 0.95
+    },
+    {
+     "text": "Weather station, open plain: town 600 km from the sea, very cold winters.",
+     "reliability": 0.95
+    },
+    {
+     "text": "Weather station, narrow valley floor: town 10 km from the sea, very cold winters.",
+     "reliability": 0.95
+    }
+   ]
+  },
+  "expected": {
+   "better": "a"
+  },
+  "reason": "\"A tendency is contradicted by a pattern of cases, not by one.\" The valley town is one exception to theory a, which still accounts for four of five cases; theory b explains the exception but speaks to that case alone."
+ },
+ {
+  "id": "H-11",
+  "type": "RANK",
+  "domain": "product launches",
+  "input": {
+   "phenomenon": "Which new kitchen gadgets sell well",
+   "theory_a": [
+    "A gadget sells well when enough of the many things that matter to its market come together at the right moment."
+   ],
+   "theory_b": [
+    "Gadgets that more households have tried out before launch tend to sell better."
+   ],
+   "cases": [
+    {
+     "text": "Tried by 300 households first: sold out in a month.",
+     "reliability": 0.9
+    },
+    {
+     "text": "Tried by 200 households first: sold well.",
+     "reliability": 0.9
+    },
+    {
+     "text": "Tried by nobody first: most were sent back to the warehouse.",
+     "reliability": 0.9
+    },
+    {
+     "text": "Tried by 250 households first: sold poorly.",
+     "reliability": 0.9
+    }
+   ]
+  },
+  "expected": {
+   "better": "b"
+  },
+  "reason": "\"0 when it rules nothing out or predicts no relationship\" No sales figure could contradict theory a, so it says 0 although it never fails; theory b survives its one exception because it is a tendency."
+ },
+ {
+  "id": "H-12",
+  "type": "RANK",
+  "domain": "psychic development",
+  "input": {
+   "phenomenon": "When a psychic reading matches the sitter's facts",
+   "theory_a": [
+    "Readers who write their impressions down before the sitter speaks tend to have more of them confirmed."
+   ],
+   "theory_b": [
+    "A reading comes through when reader, sitter and moment are in true resonance. Resonance cannot be judged beforehand; it shows itself in whether the reading comes through."
+   ],
+   "cases": [
+    {
+     "text": "Forty scored readings: those written down first had more statements confirmed.",
+     "reliability": 0.85
+    },
+    {
+     "text": "A second reader's scored log over a year: the same difference.",
+     "reliability": 0.8
+    },
+    {
+     "text": "One scored reading was written down first and matched hardly anything.",
+     "reliability": 0.85
+    }
+   ]
+  },
+  "expected": {
+   "better": "a"
+  },
+  "reason": "\"0 when it rules nothing out or predicts no relationship\" Theory b defines resonance by the outcome, so no reading could contradict it and it says 0; theory a has one exception to a tendency."
+ },
+ {
+  "id": "H-13",
+  "type": "FIT",
+  "domain": "elder care",
+  "input": {
+   "goal": "Have fewer falls in a care home",
+   "laws": [
+    {
+     "id": "L1",
+     "text": "The stronger residents' legs are, the less often they fall."
+    },
+    {
+     "id": "L2",
+     "text": "The better lit the way to the bathroom is at night, the less often residents fall."
+    },
+    {
+     "id": "L3",
+     "text": "The fewer sedating medicines residents take, the less often they fall."
+    }
+   ],
+   "strategy": [
+    {
+     "id": "S1",
+     "text": "Lead chair-stand and stair exercises with all residents three times a week."
+    },
+    {
+     "id": "S2",
+     "text": "Sort each resident's medicines into a box with a compartment for every day of the week."
+    },
+    {
+     "id": "S3",
+     "text": "Fit lamps that switch on by themselves along the way to the bathroom."
+    }
+   ]
+  },
+  "expected": {
+   "weakest_law": "L3",
+   "unexplained": [
+    "S2"
+   ]
+  },
+  "reason": "\"unexplained solutions (those that move no cause any law names)\" Sorting medicines into a box leaves the number of sedating ones as it was, so S2 moves no named cause and L3 is unserved."
+ },
+ {
+  "id": "H-14",
+  "type": "FIT",
+  "domain": "language learning",
+  "input": {
+   "goal": "Remember more Spanish words",
+   "laws": [
+    {
+     "id": "L1",
+     "text": "Words met again after a gap of several days are remembered longer."
+    },
+    {
+     "id": "L2",
+     "text": "Words a learner has used in conversation are remembered longer."
+    },
+    {
+     "id": "L3",
+     "text": "Words learned together with a picture are remembered longer."
+    }
+   ],
+   "strategy": [
+    {
+     "id": "S1",
+     "text": "Read through each day's new words ten times that evening, then move on to the next day's for good."
+    },
+    {
+     "id": "S2",
+     "text": "Phone a Spanish-speaking friend every evening and work that day's new words in."
+    },
+    {
+     "id": "S3",
+     "text": "Draw a small picture beside each new word."
+    }
+   ]
+  },
+  "expected": {
+   "weakest_law": "L1",
+   "unexplained": []
+  },
+  "reason": "S1 rules out meeting the words again after a gap, so it moves the cause the wrong way: harmful, not unexplained (rule added after this case was written)."
+ },
+ {
+  "id": "H-15",
+  "type": "FIT",
+  "domain": "home energy",
+  "input": {
+   "goal": "Use less energy at home",
+   "laws": [
+    {
+     "id": "L1",
+     "text": "The lower the thermostat is set, the less energy a home uses."
+    },
+    {
+     "id": "L2",
+     "text": "The less air leaks around the windows, the less energy a home uses."
+    },
+    {
+     "id": "L3",
+     "text": "The less hot water is used, the less energy a home uses."
+    }
+   ],
+   "strategy": [
+    {
+     "id": "S1",
+     "text": "Turn the thermostat down from 20 to 18 degrees."
+    },
+    {
+     "id": "S2",
+     "text": "Seal the gaps around all the windows."
+    },
+    {
+     "id": "S3",
+     "text": "Set the thermostat two degrees higher than that whenever someone is in, which in this household is day and night."
+    },
+    {
+     "id": "S4",
+     "text": "Fit a shower head that uses half the water."
+    }
+   ]
+  },
+  "expected": {
+   "weakest_law": "L1",
+   "unexplained": []
+  },
+  "reason": "\"0 when none moves it or they cancel out\" S1 and S3 leave the thermostat at 20 around the clock, so L1 scores 0. Each of them does move a named cause, so neither is unexplained."
+ },
+ {
+  "id": "H-16",
+  "type": "FIT",
+  "domain": "personal inner development",
+  "input": {
+   "goal": "Answer family members less angrily",
+   "laws": [
+    {
+     "id": "L1",
+     "text": "The more hours a person sleeps, the less angrily they answer."
+    },
+    {
+     "id": "L2",
+     "text": "The sooner a person notices anger rising in the body, the less angrily they answer."
+    },
+    {
+     "id": "L3",
+     "text": "The fewer grievances a person leaves unspoken, the less angrily they answer."
+    }
+   ],
+   "strategy": [
+    {
+     "id": "S1",
+     "text": "Go to bed an hour earlier than now."
+    },
+    {
+     "id": "S2",
+     "text": "Get up an hour earlier than now and practise noticing the first bodily signs of anger."
+    },
+    {
+     "id": "S3",
+     "text": "Sit down with the family every Sunday and say what has been bothering you."
+    }
+   ]
+  },
+  "expected": {
+   "weakest_law": "L1",
+   "unexplained": []
+  },
+  "reason": "\"0 when none moves it or they cancel out\" The hour gained by S1 is lost again by S2, so the hours of sleep stay the same and L1 scores 0. S2 serves L2 and S3 serves L3; every solution moves a named cause."
+ },
+ {
+  "id": "H-17",
+  "type": "FIT",
+  "domain": "psychic development",
+  "input": {
+   "goal": "Receive more accurate impressions of a hidden picture",
+   "laws": [
+    {
+     "id": "L1",
+     "text": "The sooner a person learns whether an impression was right, the more accurate their impressions become."
+    },
+    {
+     "id": "L2",
+     "text": "The fewer hints a person has had about the picture, the more accurate their impressions, since hints set off guessing."
+    },
+    {
+     "id": "L3",
+     "text": "The calmer a person is at the start, the more accurate their impressions."
+    }
+   ],
+   "strategy": [
+    {
+     "id": "S1",
+     "text": "Have a partner seal a picture in an envelope without a word about it, write the impressions down, then open it at once and compare."
+    },
+    {
+     "id": "S2",
+     "text": "Collect accounts of well-known psychics who were famous for their calm."
+    }
+   ]
+  },
+  "expected": {
+   "weakest_law": "L3",
+   "unexplained": [
+    "S2"
+   ]
+  },
+  "reason": "\"One solution may serve several laws, and several may serve one.\" S1 serves both L1 (checked at once) and L2 (no hints). S2 is about calm but makes nobody calmer, so L3 is unserved and S2 is unexplained."
+ },
+ {
+  "id": "H-18",
+  "type": "FIT",
+  "domain": "gardening",
+  "input": {
+   "goal": "Harvest more tomatoes",
+   "laws": [
+    {
+     "id": "L1",
+     "text": "The more compost the soil holds, the more tomatoes the plants bear."
+    },
+    {
+     "id": "L2",
+     "text": "The more hours of direct sun the bed gets, the more tomatoes the plants bear."
+    },
+    {
+     "id": "L3",
+     "text": "The fewer slugs there are, the more tomatoes the plants bear. (served elsewhere)"
+    },
+    {
+     "id": "L4",
+     "text": "The more evenly the soil is watered, the more tomatoes the plants bear."
+    }
+   ],
+   "strategy": [
+    {
+     "id": "S1",
+     "text": "Dig in the full amount of compost the soil test called for."
+    },
+    {
+     "id": "S2",
+     "text": "Cut back one branch, so that the bed gets three and a half hours of direct sun instead of three; the harvest aimed at needs eight."
+    },
+    {
+     "id": "S3",
+     "text": "Water by a drip line on a timer that keeps the soil evenly moist all season."
+    }
+   ]
+  },
+  "expected": {
+   "weakest_law": "L2",
+   "unexplained": []
+  },
+  "reason": "\"A law the owner has marked as served elsewhere is left out of the average and listed.\" L3 has no solution but is left out. Of the rest, L2 is moved but not enough (0.5), while L1 and L4 are fully served."
+ },
+ {
+  "id": "H-19",
+  "type": "FIT",
+  "domain": "personal inner development",
+  "input": {
+   "goal": "Remember more dreams",
+   "laws": [
+    {
+     "id": "L1",
+     "text": "The longer a person sleeps, the more dreams they remember."
+    },
+    {
+     "id": "L2",
+     "text": "The sooner after waking a person writes, the more dreams they remember."
+    },
+    {
+     "id": "L3",
+     "text": "The more firmly a person resolves at bedtime to remember, the more dreams they remember. (served elsewhere)"
+    }
+   ],
+   "strategy": [
+    {
+     "id": "S1",
+     "text": "Keep a pen and notebook on the pillow and write before getting up."
+    },
+    {
+     "id": "S2",
+     "text": "At the end of each month, look up what the symbols in the dreams already written down are said to mean."
+    }
+   ]
+  },
+  "expected": {
+   "weakest_law": "L1",
+   "unexplained": [
+    "S2"
+   ]
+  },
+  "reason": "\"A law the owner has marked as served elsewhere is left out of the average and listed.\" L3 may not be named although nothing here serves it. That leaves L1, which no solution moves. Knowing what symbols mean moves none of the named causes."
+ },
+ {
+  "id": "H-20",
+  "type": "FIT",
+  "domain": "bicycle repair",
+  "input": {
+   "goal": "Give customers their bicycles back sooner",
+   "laws": [
+    {
+     "id": "L1",
+     "text": "The more bicycles a mechanic has in pieces at once, the longer each customer waits."
+    },
+    {
+     "id": "L2",
+     "text": "The more of the common spare parts are in stock, the shorter each customer waits."
+    },
+    {
+     "id": "L3",
+     "text": "The more exactly the fault is described at drop-off, the shorter each customer waits."
+    }
+   ],
+   "strategy": [
+    {
+     "id": "S1",
+     "text": "Take every bicycle apart the moment it comes in, so that each mechanic always has plenty in progress."
+    },
+    {
+     "id": "S2",
+     "text": "Keep three of each of the forty most used parts on the shelf."
+    },
+    {
+     "id": "S3",
+     "text": "Go through a one-page fault form with each customer at drop-off."
+    }
+   ]
+  },
+  "expected": {
+   "weakest_law": "L1",
+   "unexplained": []
+  },
+  "reason": "\"choose solutions that move that cause in the direction the law gives\" L1's cause has to be lowered and S1 raises it, so L1 is served least. S1 still moves a cause a law names, so by the definition it is not unexplained."
+ },
+ {
+  "id": "H-21",
+  "type": "FIT",
+  "domain": "personal inner development",
+  "input": {
+   "goal": "Worry less at night",
+   "laws": [
+    {
+     "id": "L1",
+     "text": "The more news a person takes in during the evening, the more they worry at night."
+    },
+    {
+     "id": "L2",
+     "text": "The more slowly a person breathes in bed, the less they worry at night."
+    },
+    {
+     "id": "L3",
+     "text": "The more open matters a person is still carrying in their head at bedtime, the more they worry at night."
+    }
+   ],
+   "strategy": [
+    {
+     "id": "S1",
+     "text": "Take the news apps off the phone and leave television and radio off after six."
+    },
+    {
+     "id": "S2",
+     "text": "Before brushing your teeth, write down every open matter with its next step, so that it needn't be kept in mind."
+    },
+    {
+     "id": "S3",
+     "text": "At lunchtime, learn from an anatomy book what the lungs do with each breath."
+    }
+   ]
+  },
+  "expected": {
+   "weakest_law": "L2",
+   "unexplained": [
+    "S3"
+   ]
+  },
+  "reason": "\"unexplained solutions (those that move no cause any law names)\" S1 and S2 lower the causes L1 and L3 say to lower. S3 concerns breathing but only adds knowledge at midday and slows no breath in bed, so L2 is unserved."
+ },
+ {
+  "id": "H-22",
+  "type": "FIT",
+  "domain": "volunteering",
+  "input": {
+   "goal": "Have food bank volunteers stay longer",
+   "laws": [
+    {
+     "id": "L1",
+     "text": "The more fellow volunteers a person knows by name, the longer they stay."
+    },
+    {
+     "id": "L2",
+     "text": "The more often volunteers hear what became of the food they packed, the longer they stay."
+    },
+    {
+     "id": "L3",
+     "text": "The more regular a volunteer's hours are, the longer they stay."
+    }
+   ],
+   "strategy": [
+    {
+     "id": "S1",
+     "text": "Give each volunteer the same weekly shift with the same five people, and have them learn each other's names on the first day."
+    },
+    {
+     "id": "S2",
+     "text": "Print the food bank's yearly budget on the back of the volunteers' aprons."
+    }
+   ]
+  },
+  "expected": {
+   "weakest_law": "L2",
+   "unexplained": [
+    "S2"
+   ]
+  },
+  "reason": "\"One solution may serve several laws, and several may serve one.\" S1 serves L1 and L3 at once. A budget tells volunteers nothing about what became of the food they packed, so S2 moves no named cause and L2 is unserved."
+ },
+ {
+  "id": "H-23",
+  "type": "LADDER",
+  "domain": "orchards",
+  "input": {
+   "goal": "Have more fruit on the apple trees",
+   "law": "Apple trees visited by more bees bear more fruit.",
+   "solution": "Bring more bees to the trees.",
+   "options": [
+    {
+     "id": "A",
+     "text": "The more bees call at an apple tree, the more of its blossom turns into fruit."
+    },
+    {
+     "id": "B",
+     "text": "Where more bees come, more wild flowers spring up between the rows."
+    },
+    {
+     "id": "C",
+     "text": "Sow wild flowers between the rows, since they attract bees."
+    },
+    {
+     "id": "D",
+     "text": "Orchards with more wild flowers between the rows draw more bees."
+    },
+    {
+     "id": "E",
+     "text": "Apple trees pruned every winter bear more fruit."
+    }
+   ],
+   "ask": "Which option is the right law for the next level down?"
+  },
+  "expected": {
+   "answer": "D"
+  },
+  "reason": "\"Take the laws of the best theory that name something which changes it and that can be acted on.\" The next law must name something that changes the number of bees: D. A restates the law above, B has the bees as cause, C is a command, E changes the fruit by another cause."
+ },
+ {
+  "id": "H-24",
+  "type": "LADDER",
+  "domain": "nursing",
+  "input": {
+   "goal": "Have fewer nurses leave the hospital",
+   "law": "Nurses with more say over their shifts leave less often.",
+   "solution": "Give nurses more say over their shifts.",
+   "options": [
+    {
+     "id": "A",
+     "text": "Nurses who are better paid leave less often."
+    },
+    {
+     "id": "B",
+     "text": "Wards that fill the rota by letting nurses sign up first give them more say over their shifts."
+    },
+    {
+     "id": "C",
+     "text": "Hospitals where nurses decide more about when they work lose fewer of them."
+    },
+    {
+     "id": "D",
+     "text": "Let nurses sign up for shifts before the ward manager fills the gaps."
+    },
+    {
+     "id": "E",
+     "text": "Nurses with more say over their shifts are more willing to sign up for the rota early."
+    }
+   ],
+   "ask": "Which option is the right law for the next level down?"
+  },
+  "expected": {
+   "answer": "B"
+  },
+  "reason": "\"Take the laws of the best theory that name something which changes it and that can be acted on.\" B names what raises nurses' say. A raises the goal by a neighbouring cause, C restates the law above, D is a command, E has nurses' say as cause."
+ },
+ {
+  "id": "H-25",
+  "type": "LADDER",
+  "domain": "personal inner development",
+  "input": {
+   "goal": "Respond more kindly in arguments",
+   "law": "People who notice their own reaction sooner respond more kindly.",
+   "solution": "Notice your own reaction sooner.",
+   "options": [
+    {
+     "id": "A",
+     "text": "People who notice their reactions sooner find it easier to keep up a daily body scan."
+    },
+    {
+     "id": "B",
+     "text": "The earlier someone catches what is stirring in them, the kinder their answer."
+    },
+    {
+     "id": "C",
+     "text": "People who have eaten and slept well respond more kindly."
+    },
+    {
+     "id": "D",
+     "text": "Do a ten-minute body scan every morning to catch reactions sooner."
+    },
+    {
+     "id": "E",
+     "text": "People who do a body scan every day notice their own reactions sooner."
+    }
+   ],
+   "ask": "Which option is the right law for the next level down?"
+  },
+  "expected": {
+   "answer": "E"
+  },
+  "reason": "\"Take the laws of the best theory that name something which changes it and that can be acted on.\" E names what makes noticing sooner. A is E with cause and effect exchanged, B restates the law above, C is a neighbouring cause of kindness, D is a command."
+ },
+ {
+  "id": "H-26",
+  "type": "LADDER",
+  "domain": "river care",
+  "input": {
+   "goal": "Have clearer water in the river",
+   "law": "The more soil washes off the fields, the murkier the river.",
+   "solution": "Have less soil wash off the fields.",
+   "options": [
+    {
+     "id": "A",
+     "text": "Rivers with more reeds along the bed run clearer."
+    },
+    {
+     "id": "B",
+     "text": "Fields that lose less soil grow a thicker winter crop."
+    },
+    {
+     "id": "C",
+     "text": "Fields under a winter crop lose less soil to the rain."
+    },
+    {
+     "id": "D",
+     "text": "The less earth the rain carries off the farmland, the clearer the river runs."
+    },
+    {
+     "id": "E",
+     "text": "Farmers ought to keep a crop on their fields through the winter."
+    }
+   ],
+   "ask": "Which option is the right law for the next level down?"
+  },
+  "expected": {
+   "answer": "C"
+  },
+  "reason": "\"That ideal guides the choice of the solutions one level below, which raise (or lower) that cause.\" The cause has to be lowered, and C names what lowers it. A clears the water by another cause, B is C reversed, D restates the law above, E tells someone what to do."
+ },
+ {
+  "id": "H-27",
+  "type": "LADDER",
+  "domain": "psychic development",
+  "input": {
+   "goal": "Receive clearer intuitive impressions",
+   "law": "The quieter a person's inner commentary, the clearer the impressions they receive.",
+   "solution": "Quiet the inner commentary.",
+   "options": [
+    {
+     "id": "A",
+     "text": "The longer a person sits in silence beforehand, the quieter their inner commentary."
+    },
+    {
+     "id": "B",
+     "text": "On Tuesday Mira sat in silence for twenty minutes and her inner commentary went quiet."
+    },
+    {
+     "id": "C",
+     "text": "The quieter a person's inner commentary, the longer they are able to sit in silence."
+    },
+    {
+     "id": "D",
+     "text": "People who check their impressions against the facts more often receive clearer ones."
+    },
+    {
+     "id": "E",
+     "text": "When the voice in the head falls still, impressions come through more clearly."
+    }
+   ],
+   "ask": "Which option is the right law for the next level down?"
+  },
+  "expected": {
+   "answer": "A"
+  },
+  "reason": "\"Take the laws of the best theory that name something which changes it and that can be acted on.\" A names what quiets the commentary. B is an observation of one case, C is A reversed, D is a neighbouring cause of clarity, E restates the law above."
+ },
+ {
+  "id": "H-28",
+  "type": "LADDER",
+  "domain": "medicine at home",
+  "input": {
+   "goal": "Miss fewer doses of medicine",
+   "law": "Patients with fewer dosing times a day miss fewer doses.",
+   "solution": "Bring down the number of dosing times a day.",
+   "next_law": "Patients whose medicines are all reviewed together by one pharmacist end up with fewer dosing times a day.",
+   "options": [
+    {
+     "id": "A",
+     "text": "Set a phone alarm for every dose."
+    },
+    {
+     "id": "B",
+     "text": "Cut the patient's dosing times from five a day to two."
+    },
+    {
+     "id": "C",
+     "text": "Have each specialist go over the medicines they prescribed themselves."
+    },
+    {
+     "id": "D",
+     "text": "Book an appointment in which one pharmacist goes over everything the patient takes."
+    },
+    {
+     "id": "E",
+     "text": "Patients whose medicines are all looked at together need fewer dosing times."
+    }
+   ],
+   "ask": "Given next_law, which option is the right solution for the next level down?"
+  },
+  "expected": {
+   "answer": "D"
+  },
+  "reason": "\"For each, choose solutions that move that cause in the direction the law gives.\" The next law's cause is a review of all medicines together by one pharmacist, and D brings it about. A acts on missed doses by another cause, B only repeats the solution above, C keeps the reviews apart, E is a law."
+ },
+ {
+  "id": "H-29",
+  "type": "LADDER",
+  "domain": "choir singing",
+  "input": {
+   "goal": "Have the choir sing better in tune",
+   "law": "Singers who hear the other parts better sing better in tune.",
+   "solution": "Help the singers hear the other parts better.",
+   "next_law": "The more singers of other parts a singer stands beside, the better they hear those parts.",
+   "options": [
+    {
+     "id": "A",
+     "text": "Stand all the sopranos together, all the altos together, and so on, so each section is sure of its part."
+    },
+    {
+     "id": "B",
+     "text": "Have the singers hear the other parts more clearly than they do now."
+    },
+    {
+     "id": "C",
+     "text": "At the next rehearsal, place each singer between two people who sing other parts."
+    },
+    {
+     "id": "D",
+     "text": "Give each singer an app that shows whether a note is sharp or flat."
+    },
+    {
+     "id": "E",
+     "text": "Singers placed among other parts hear those parts better."
+    }
+   ],
+   "ask": "Given next_law, which option is the right solution for the next level down?"
+  },
+  "expected": {
+   "answer": "C"
+  },
+  "reason": "\"For each, choose solutions that move that cause in the direction the law gives.\" The next law's cause is standing beside singers of other parts, and C brings it about. A does the opposite, B repeats the solution above, D acts on tuning by another cause, E restates the next law."
+ },
+ {
+  "id": "H-30",
+  "type": "LADDER",
+  "domain": "teamwork",
+  "input": {
+   "goal": "Find design mistakes earlier",
+   "law": "Teams that show each other unfinished work sooner find mistakes earlier.",
+   "solution": "Show each other unfinished work sooner.",
+   "next_law": "The more often a team's lead shows rough work of their own, the sooner the others show theirs.",
+   "options": [
+    {
+     "id": "A",
+     "text": "Have the team lead open Monday's meeting with a half-finished drawing of their own."
+    },
+    {
+     "id": "B",
+     "text": "Have every drawing checked by an outside engineer in its first week."
+    },
+    {
+     "id": "C",
+     "text": "Have the team lead ask everyone else to bring a half-finished drawing on Monday."
+    },
+    {
+     "id": "D",
+     "text": "Have everyone let the others see their work well before it is done."
+    },
+    {
+     "id": "E",
+     "text": "Have the team lead show a finished, polished drawing as an example of good work."
+    }
+   ],
+   "ask": "Given next_law, which option is the right solution for the next level down?"
+  },
+  "expected": {
+   "answer": "A"
+  },
+  "reason": "\"For each, choose solutions that move that cause in the direction the law gives.\" The next law's cause is the lead showing rough work of their own, and only A brings it about. B finds mistakes by another cause, C has the lead ask instead of show, D repeats the solution above, E shows finished work."
+ }
+]

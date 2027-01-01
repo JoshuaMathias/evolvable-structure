@@ -32,7 +32,7 @@ jobs:
       - name: The tests, the structure check and the hygiene scan pass
         run: |
           python -m pip install -e "implementations/python[dev]"
-          python -m pytest implementations/python/tests
+          python -m pytest implementations/python/tests   # [tests] in esoi.toml: the changed tests and a spread over the rest, not all
           esoi check
           esoi hygiene
       - name: Build and check

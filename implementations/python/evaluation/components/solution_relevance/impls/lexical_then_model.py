@@ -14,4 +14,4 @@ def build(meter):
 
     def answer(prompt):
         return chosen.answer([{"role": "user", "content": prompt}], model=model_arms.model())
-    return relevance_cases.runner(ROOT, "", rank=relevance.model_arm(answer, "lexical_index"))
+    return relevance_cases.runner(ROOT, "lexical_index", rank=relevance.model_arm(answer, "lexical_index"))

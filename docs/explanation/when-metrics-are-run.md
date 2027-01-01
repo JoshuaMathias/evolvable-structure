@@ -106,12 +106,12 @@ Two cases are known in advance to teach nothing, so the tools refuse them (`esoi
   time (`[balance.<component>]`) refuses it only when its recorded cost and seconds per case are both known and neither is lower,
   because a cheaper or faster arm can still win the balanced score; an unknown cost or time is never read as a loss. An arm that
   cannot spend money is never refused, since running it is free. `esoi run --stale` skips such an arm and says so (an arm named
-  with `--include` is a person's decision and runs). `--force "reason"` runs it anyway.
+  with `--include` is a person's decision and runs). `--force "GUARD: answer"` runs it anyway.
 - **The result is already public.** A number that an independent source published for the same candidate on the same benchmark
   need not be measured again to be known. A component declares its public benchmark, and when the project's evidence has an
   independent row for the arm on it, the run is refused and the public value is printed. A run is worth its cost only where
   something differs from what is known: the implementation or method, or the metric. So the run states what differs
-  (`--differs "harness: ..."`, or `prompt`, `settings`, `corpus`, `metric`), or `--force "reason"`.
+  (`--differs "harness: ..."`, or `prompt`, `settings`, `corpus`, `metric`), or `--force "GUARD: answer"`.
 
 Every override is recorded in the row's `details`, so a later reader sees why a run that looked redundant was made.
 
@@ -127,24 +127,27 @@ each case is next, and stops at the first failure so that it is fixed. The same 
 | Order | Cases | Settled when |
 |---|---|---|
 | 1. Never passed | failed every time so far, the latest failure first | it passes, and is then unsteady |
-| 2. Unsteady | has failed and has passed, those that failed last first | it passes twice in a row, or more often when results disagree (below) |
+| 2. Unsteady | has failed and has passed, those that failed last first | it has passed twice since it last failed |
 | 3. Not run yet | no recorded result, in the order of the set | it passes once |
-| 4. Passed on an earlier version | the code it measures has changed since, those that ever failed first | it passes once on this version |
+| 4. Passed once, on an earlier version | the code it measures has changed since, those that ever failed first | it passes a second time, and is then not run again for later versions |
 
-- **More passes when results disagree.** After a fix, two passes in a row settle a case. When a case passes on the very version it
-  failed on, nothing explains the pass, so each time the results on that version changed sides asks for one more pass, up to five. A case that
-  passes half the time gets two in a row one time in four, so two alone would settle many cases that still fail.
-- **What a new version keeps.** Every result stays in the case's history, so a change never sends the work back to the start: failures are
-  still first, and a run of passes carries over. What a change takes away is the right to call the tier passed, so an earlier pass is
-  rechecked once, last, when nothing is failing. Rechecking after each fix would be a whole run per fix. A version counts as changed only
+- **One pass each passes the tier, and two where a case had failed.** This is the default for every tier, the hundred cases of tier 5 included.
+  The goal is to get each case to green efficiently: a second pass is worth its cost where a failure gives a reason to doubt, and running every
+  case two or three times seldom is. A metric that needs more says so.
+- **What a new version keeps.** Every result stays in the case's history, so a change never sends the work back to the start. After a
+  substantial change the cases that passed only once are run once more, last, when nothing is failing. A case that has passed twice since it
+  last failed is not run again for later versions: a recorded result keeps its pass. When a change bears on such a case, name it (`--only A,B`).
+  Another implementation has a history of its own. A version counts as changed only
   when code the implementation measures changed, by the staleness rule below, so an unrelated commit rechecks nothing. An implementation that
   drives code in another repository names it (`[harness.also_runs]` in `esoi.toml`: `"component/implementation" = ["../app/src"]`), or a change there is not seen.
   What in that code is no code is named beside it (`":(exclude,glob)**/*.md"`), so that an edited page neither rechecks a case nor holds up a run.
   A case whose own wording changed starts a new history; the other cases of its file keep theirs.
 - **Uncommitted code** has no name a later run could recognise. Its results guide the order, but where a run may spend money the last recheck
   waits for the commit.
-- **Recording costs little.** `--record` reuses each case settled on this version and writes the result. The row names every case that
-  also failed on that version, so an unsteady case is not hidden behind a whole number.
+- **A recorded result counts the first answer of each case** on this version, passed or failed. Trying a failure again shows progress and never
+  changes the number, or a way that varies would look better than it is. So `--record` runs only the cases without an answer, such as those an
+  interrupted run left open, and says when nothing is new. An error counts as no answer unless a recorded run ended with it, since it may be an outage;
+  so a way that sometimes fails with an error can be tried again there.
 - **Named cases** (`--only A,B`) are run as asked, once each, in the same order, stopping at a failure. A pattern (`--only 'CHAT-*'`)
   names a set and is worked like a tier; a stage can name its cases the same way (`sample=only:CHAT-*`). `--failed` runs the cases that failed last.
   A failure that waits for someone's decision is left out by naming the others.
@@ -160,18 +163,18 @@ broken everywhere, and the answer changes what is done next:
 - giving two implementations comparable numbers, or a before and after for a decision someone is about to make.
 
 It does not pay at the beginning, when the first failure usually shows a cause many cases share, nor while known failures wait, nor to see
-how much a number moves by chance: the passes in a row above answer that for the cases where it matters.
+how much a number moves by chance: the second pass above answers that for the cases where it matters.
 
 `--keep-going "reason"` runs it. Where a run may spend money the reason is required and kept with the run, and the run is refused while a case is
-unsolved or fewer than three pass (half the set, when it is smaller than six); `--force "reason"` overrides that. A recorded run that may spend stops at
+unsolved or fewer than three pass (half the set, when it is smaller than six); `--force "GUARD: answer"` overrides that. A recorded run that may spend stops at
 its first failure too, unless a reason is given or the metric itself asks for every case (`stop=never`, or the final tier). A run that cannot spend
 is not held to this: a free whole run costs only its time, so a baseline that fails by design is recorded as before.
 
 A comparison between implementations rests on numbers obtained the same way for each. A tier worked to the end was improved on its own
 cases, so its number says that the tier is passed, not how the implementation does on cases it has not seen; held-out cases and later tiers say that.
 
-A later stage that covers cases an earlier stage ran for the same version reuses their rows (the run says so, and `details` records how
-many). Pass `--fresh` to run them again anyway, with `--force "reason"` where the run may spend.
+A later stage takes over the first answers an earlier stage got on the same version (the run says so, and `details` records how
+many). `--fresh --record` makes another independent run of every case, and says first what that is likely to cost; where it may spend it needs `--force "GUARD: answer"`.
 
 Improving comes before measuring, both for agility and to avoid the waste of reruns: improvements that are known and not blocked are
 finished before a metric is run.
@@ -291,3 +294,7 @@ change). The first two are counted by hand or from the results log; the third is
 The Python implementation reports a stale result and the file behind it (`esoi check` as one information line with a count, each row listed by `esoi check --findings` or `--strict`, `esoi run --stale --plan`,
 `esoi stale --explain <component>`), re-runs and re-records what is worth running (`esoi run --stale`), runs a staged sample with a budget (`esoi run <component> --impl <name> --sample 3 --max-calls N`), and
 records the time the check itself takes. See [apply-with-tools.md](../how-to/apply-with-tools.md).
+
+## Forcing a run past a guard
+
+Each guard that `--force` passes is a solution with its own application question, and the refusal asks it. Answer with `--force "GUARD: your answer"`, once for each guard; a bare reason is refused. The answer is recorded with the result. When answering shows there is something else to do, do that instead. The guards are `skip-a-tier`, `run-past-the-ceiling`, `run-despite-a-public-result`, `run-past-unsolved-failures` and `repeat-settled-cases`.

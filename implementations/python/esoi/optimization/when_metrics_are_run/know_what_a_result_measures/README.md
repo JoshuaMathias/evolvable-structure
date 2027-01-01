@@ -2,9 +2,9 @@
 
 **Purpose:** Tell which results still describe what they measured.
 
-Breadcrumb: [Top](../../../../../../esoi/README.md) > [Pragmatic Optimization](../../README.md) > [Run metrics when they can change a decision](../README.md) > Check result freshness
+Breadcrumb: [Top](../../../../../../esoi/README.md) > [Pragmatic Optimization](../../README.md) > [when_metrics_are_run](../README.md) > Check result freshness
 
-Part of [Run metrics when they can change a decision](../README.md)
+Part of [when_metrics_are_run](../README.md)
 
 ## [Check result freshness](README.md) ([`know-what-a-result-measures`](SPECS.md#know-what-a-result-measures))
 

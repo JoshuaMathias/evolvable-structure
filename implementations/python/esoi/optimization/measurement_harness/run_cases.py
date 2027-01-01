@@ -102,7 +102,7 @@ def rescore_one(case: Dict[str, Any], tools: Tools, reused: Dict[str, Any]) -> O
 
 def run_cases(cases: Iterable[Dict[str, Any]], tools: Tools, say: Callable[[str], None], stop_at_fail) -> Tuple[List[Dict[str, Any]], Dict[str, Any], str]:
     """Run the cases in order. ``stop_at_fail`` is ``False`` (run every case), ``True`` (stop at the first failing case) or a number of failing
-    cases to stop after (a stage's ``stop=failures:N``). Returns (rows, the spend carried over from reused rows, the reason it stopped early or '')."""
+    cases to stop after (a stage's ``stop=failures:N``). A failing row whose scorer says ``halts=False`` stays a failure and does not count towards the stop. Returns (rows, the spend carried over from reused rows, the reason it stopped early or '')."""
     limit = 0 if stop_at_fail is False else (1 if stop_at_fail is True else int(stop_at_fail))
     failed = 0
     reuse, log = tools.reuse, tools.log
@@ -129,7 +129,7 @@ def run_cases(cases: Iterable[Dict[str, Any]], tools: Tools, say: Callable[[str]
         row["cost_usd"] = round(spent, 12)
         say(f"[{row['id']:9}] {'PASS' if row['ok'] else 'ERROR' if run_log.raised(row) else 'FAIL'} calls={row['calls']} {row.get('got', '')} | {row.get('note', '')}")
         tools.heard(row)
-        failed += not row["ok"]
+        failed += not row["ok"] and row.get("halts", True)
         if limit and failed >= limit:
             return rows, reused, (f"stopped at the first failing case, {row['id']}" if limit == 1 else
                                   f"stopped after {failed} failing cases, at {row['id']}")

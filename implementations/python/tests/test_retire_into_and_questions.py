@@ -64,6 +64,7 @@ def test_an_application_question_asks_about_the_subject_and_never_which_option_o
     author's to change."""
     cfg, loaded = own
     top = {r["solution_id"] for r in read_csv(cfg.structure / "solutions.csv")} | {r["solution_id"] for r in read_csv(ROOT / "implementations/python/esoi/solutions.csv")}
+    top |= {"measure-artifact-quality"}   # worded by the author himself (2027-01-01)
     retired = archived_ids(cfg)
     wrong = [(r["solution_id"], r["application_question"]) for r in loaded.every_solution() if r["solution_id"] not in retired and r["solution_id"] not in top
              and ({"which", "intent", "intents", "implementation", "implementations"} & set(r.get("application_question", "").lower().replace(",", " ").replace("?", " ").split()))]
